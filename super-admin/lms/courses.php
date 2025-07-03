@@ -24,46 +24,25 @@
       border-radius: 8px;
       transition: transform 0.3s ease;
     }
-    
+
     .card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
     }
-    
+
     .stat-card-icon {
       font-size: 2rem;
       opacity: 0.3;
     }
-    
+
     .action-buttons .btn {
       padding: 0.25rem 0.5rem;
       font-size: 0.875rem;
     }
-    
+
     .modal-xl {
       max-width: 90%;
-    }
-
-    .sidebar-collapsed .sidebar-left {
-      width: 60px;
-    }
-    .sidebar-collapsed .main-content {
-      margin-left: 60px;
-    }
-    .sidebar-left {
-      transition: width 0.3s ease;
-    }
-    .main-content {
-      transition: margin-left 0.3s ease;
-    }
-    .navbar-toggler {
-      cursor: pointer;
-    }
-    .alert-container {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 9999;
+      /* Adjust width as needed */
     }
   </style>
 </head>
@@ -99,12 +78,13 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php if ($gender == 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
+                  <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
+                  <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } ?>
             </span>
           </a>
@@ -121,7 +101,7 @@
         </li>
       </ul>
     </nav>
-    
+
     <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
       <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
         <i class="fe fe-x"><span class="sr-only"></span></i>
@@ -189,8 +169,8 @@
             </a>
           </li>
         </ul>
- <!-- Lesson Materials -->
- <p class="text-muted nav-heading mt-4 mb-1">
+        <!-- Lesson Materials -->
+        <p class="text-muted nav-heading mt-4 mb-1">
           <span>Lesson Materials</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
@@ -233,7 +213,7 @@
         </ul>
       </nav>
     </aside>
-    
+
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -248,7 +228,7 @@
                 </button>
               </div>
             </div>
-            
+
             <!-- Stats Cards Row -->
             <div class="row mb-4">
               <?php
@@ -257,20 +237,20 @@
                 // Total Courses
                 $stmt = $pdo->query("SELECT COUNT(*) as total_courses FROM courses");
                 $total_courses = $stmt->fetch(PDO::FETCH_ASSOC)['total_courses'];
-                
+
                 // Total Students Enrolled
                 $stmt = $pdo->query("SELECT COUNT(DISTINCT student_id) as total_students FROM student_courses");
                 $total_students = $stmt->fetch(PDO::FETCH_ASSOC)['total_students'] ?? 0;
-                
+
               } catch (PDOException $e) {
                 // Default values if query fails
                 $total_courses = 0;
                 $total_students = 0;
               }
               ?>
-              
+
               <!-- Total Courses Card -->
-              <div class="col-md-6 col-xl-3 mb-4">
+              <div class="col-md-6 col-xl-6 mb-4">
                 <div class="card shadow">
                   <div class="card-body">
                     <div class="row align-items-center">
@@ -288,9 +268,9 @@
                   </div>
                 </div>
               </div>
-              
+
               <!-- Students Enrolled Card -->
-              <div class="col-md-6 col-xl-3 mb-4">
+              <div class="col-md-6 col-xl-6 mb-4">
                 <div class="card shadow">
                   <div class="card-body">
                     <div class="row align-items-center">
@@ -309,7 +289,7 @@
                 </div>
               </div>
             </div>
-            
+
             <!-- Courses Table -->
             <div class="row">
               <div class="col-md-12 mb-4">
@@ -342,7 +322,7 @@
                               ORDER BY c.created_at DESC
                             ");
                             $courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                            
+
                             if (empty($courses)) {
                               echo '<tr><td colspan="7" class="text-center text-muted">No courses found.</td></tr>';
                             } else {
@@ -399,8 +379,8 @@
   </div>
 
   <!-- Add Course Modal -->
-  <div class="modal fade" id="addCourseModal" tabindex="-1" role="dialog" aria-labelledby="addCourseModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+  <div class="modal fade" id="addCourseModal" tabindex="-1" role="dialog" aria-labelledby="addCourseModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-xl" role="document">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="addCourseModalLabel">Add New Course</h5>
@@ -408,67 +388,52 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <div class="modal-body">
-          <form id="addCourseForm" method="post" enctype="multipart/form-data">
-            <div class="form-row">
-              <div class="form-group col-md-6">
-                <label for="course_name">Course Name *</label>
-                <input type="text" class="form-control" id="course_name" name="course_name" required>
-              </div>
-              <div class="form-group col-md-6">
-                <label for="course_code">Course Code *</label>
-                <input type="text" class="form-control" id="course_code" name="course_code" required>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group col-md-6">
-                <label for="subject">Subject *</label>
-                <input type="text" class="form-control" id="subject" name="subject" required>
-              </div>
-              <div class="form-group col-md-6">
-                <label for="level">Level *</label>
-                <select class="form-control" id="level" name="level" required>
-                  <option value="">Select Level</option>
-                  <option value="Beginner">Beginner</option>
-                  <option value="Intermediate">Intermediate</option>
-                  <option value="Advanced">Advanced</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group col-md-6">
-                <label for="class_level">Class Level *</label>
-                <select class="form-control" id="class_level" name="class_level" required>
-                  <option value="">Select Class Level</option>
-                  <option value="Primary 1">Primary 1</option>
-                  <option value="Primary 2">Primary 2</option>
-                  <option value="Primary 3">Primary 3</option>
-                  <option value="Primary 4">Primary 4</option>
-                  <option value="Primary 5">Primary 5</option>
-                  <option value="Primary 6">Primary 6</option>
-                  <option value="JSS 1">JSS 1</option>
-                  <option value="JSS 2">JSS 2</option>
-                  <option value="JSS 3">JSS 3</option>
-                  <option value="SSS 1">SSS 1</option>
-                  <option value="SSS 2">SSS 2</option>
-                  <option value="SSS 3">SSS 3</option>
-                </select>
-              </div>
-              <div class="form-group col-md-6">
-                <label for="curriculum_type_id">Curriculum Type *</label>
-                <select class="form-control" id="curriculum_type_id" name="curriculum_type_id" required>
-                  <option value="">Select Curriculum Type</option>
-                  <?php
-                  try {
-                    $stmt = $pdo->query("SELECT id, name FROM curriculum_types ORDER BY name");
-                    while ($row = $stmt->fetch()) {
-                      echo '<option value="' . $row['id'] . '">' . htmlspecialchars($row['name']) . '</option>';
+        <form id="addCourseForm" method="post" action="save-course.php" enctype="multipart/form-data">
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="courseName">Course Name *</label>
+                  <input type="text" class="form-control" id="courseName" name="course_name" required>
+                </div>
+                <div class="form-group">
+                  <label for="courseCode">Course Code *</label>
+                  <input type="text" class="form-control" id="courseCode" name="course_code" required>
+                </div>
+                <div class="form-group">
+                  <label for="curriculumType">Curriculum Type *</label>
+                  <select class="form-control" id="curriculumType" name="curriculum_type_id" required>
+                    <option value="">Select Type</option>
+                    <?php
+                    // Get curriculum types from database
+                    try {
+                      $stmt = $pdo->query("SELECT id, name FROM curriculum_types ORDER BY name");
+                      $types = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+                      foreach ($types as $type) {
+                        echo '<option value="' . $type['id'] . '">' . htmlspecialchars($type['name']) . '</option>';
+                      }
+                    } catch (PDOException $e) {
+                      // Handle error
                     }
-                  } catch (PDOException $e) {
-                    error_log("Error fetching curriculum types: " . $e->getMessage());
-                  }
-                  ?>
-                </select>
+                    ?>
+                  </select>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="level">Level *</label>
+                  <input type="text" class="form-control" id="level" name="level" required>
+                </div>
+                <div class="form-group">
+                  <label for="thumbnail">Course Thumbnail</label>
+                  <div class="custom-file">
+                    <input type="file" class="custom-file-input" id="thumbnail" name="thumbnail" accept="image/*">
+                    <label class="custom-file-label" for="thumbnail">Choose file</label>
+                  </div>
+                  <small class="form-text text-muted">Recommended size: 600x400 pixels</small>
+                  <div id="thumbnailPreview" class="preview-thumbnail d-none"></div>
+                </div>
               </div>
             </div>
             <div class="form-group">
@@ -490,8 +455,8 @@
   </div>
 
   <!-- Edit Course Modal -->
-  <div class="modal fade" id="editCourseModal" tabindex="-1" role="dialog" aria-labelledby="editCourseModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+  <div class="modal fade" id="editCourseModal" tabindex="-1" role="dialog" aria-labelledby="editCourseModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-xl" role="document">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="editCourseModalLabel">Edit Course</h5>
@@ -499,78 +464,52 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <div class="modal-body">
-          <form id="editCourseForm">
-            <input type="hidden" id="editCourseId" name="course_id">
-            <div class="form-row">
-              <div class="form-group col-md-6">
-                <label for="editCourseName">Course Name *</label>
-                <input type="text" class="form-control" id="editCourseName" name="course_name" required>
-              </div>
-              <div class="form-group col-md-6">
-                <label for="editCourseCode">Course Code *</label>
-                <input type="text" class="form-control" id="editCourseCode" name="course_code" required>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group col-md-6">
-                <label for="editSubject">Subject *</label>
-                <input type="text" class="form-control" id="editSubject" name="subject" required>
-              </div>
-              <div class="form-group col-md-6">
-                <label for="editLevel">Level *</label>
-                <select class="form-control" id="editLevel" name="level" required>
-                  <option value="">Select Level</option>
-                  <option value="Beginner">Beginner</option>
-                  <option value="Intermediate">Intermediate</option>
-                  <option value="Advanced">Advanced</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group col-md-6">
-                <label for="editClassLevel">Class Level *</label>
-                <select class="form-control" id="editClassLevel" name="class_level" required>
-                  <option value="">Select Class Level</option>
-                  <option value="Primary 1">Primary 1</option>
-                  <option value="Primary 2">Primary 2</option>
-                  <option value="Primary 3">Primary 3</option>
-                  <option value="Primary 4">Primary 4</option>
-                  <option value="Primary 5">Primary 5</option>
-                  <option value="Primary 6">Primary 6</option>
-                  <option value="JSS 1">JSS 1</option>
-                  <option value="JSS 2">JSS 2</option>
-                  <option value="JSS 3">JSS 3</option>
-                  <option value="SSS 1">SSS 1</option>
-                  <option value="SSS 2">SSS 2</option>
-                  <option value="SSS 3">SSS 3</option>
-                </select>
-              </div>
-              <div class="form-group col-md-6">
-                <label for="editCurriculumType">Curriculum Type *</label>
-                <select class="form-control" id="editCurriculumType" name="curriculum_type_id" required>
-                  <option value="">Select Curriculum Type</option>
-                  <?php
-                  try {
-                    $stmt = $pdo->query("SELECT id, name FROM curriculum_types ORDER BY name");
-                    while ($row = $stmt->fetch()) {
-                      echo '<option value="' . $row['id'] . '">' . htmlspecialchars($row['name']) . '</option>';
+        <form id="editCourseForm" method="post" action="update-course.php" enctype="multipart/form-data">
+          <input type="hidden" id="editCourseId" name="course_id">
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="editCourseName">Course Name *</label>
+                  <input type="text" class="form-control" id="editCourseName" name="course_name" required>
+                </div>
+                <div class="form-group">
+                  <label for="editCourseCode">Course Code *</label>
+                  <input type="text" class="form-control" id="editCourseCode" name="course_code" required>
+                </div>
+                <div class="form-group">
+                  <label for="editCurriculumType">Curriculum Type *</label>
+                  <select class="form-control" id="editCurriculumType" name="curriculum_type_id" required>
+                    <?php
+                    // Get curriculum types from database
+                    try {
+                      $stmt = $pdo->query("SELECT id, name FROM curriculum_types ORDER BY name");
+                      $types = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+                      foreach ($types as $type) {
+                        echo '<option value="' . $type['id'] . '">' . htmlspecialchars($type['name']) . '</option>';
+                      }
+                    } catch (PDOException $e) {
+                      // Handle error
                     }
-                  } catch (PDOException $e) {
-                    error_log("Error fetching curriculum types: " . $e->getMessage());
-                  }
-                  ?>
-                </select>
+                    ?>
+                  </select>
+                </div>
               </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group col-md-6">
-                <label for="editStatus">Status *</label>
-                <select class="form-control" id="editStatus" name="status" required>
-                  <option value="active">Active</option>
-                  <option value="inactive">Inactive</option>
-                  <option value="draft">Draft</option>
-                </select>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="editLevel">Level *</label>
+                  <input type="text" class="form-control" id="editLevel" name="level" required>
+                </div>
+                <div class="form-group">
+                  <label for="editThumbnail">Course Thumbnail</label>
+                  <div class="custom-file">
+                    <input type="file" class="custom-file-input" id="editThumbnail" name="thumbnail" accept="image/*">
+                    <label class="custom-file-label" for="editThumbnail">Choose file</label>
+                  </div>
+                  <small class="form-text text-muted">Leave blank to keep current thumbnail</small>
+                  <div id="editThumbnailPreview" class="preview-thumbnail"></div>
+                </div>
               </div>
             </div>
             <div class="form-group">
@@ -594,7 +533,8 @@
   </div>
 
   <!-- Delete Confirmation Modal -->
-  <div class="modal fade" id="deleteCourseModal" tabindex="-1" role="dialog" aria-labelledby="deleteCourseModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+  <div class="modal fade" id="deleteCourseModal" tabindex="-1" role="dialog" aria-labelledby="deleteCourseModalLabel"
+    aria-hidden="true" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog modal-xl" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -607,7 +547,8 @@
           <input type="hidden" id="deleteCourseId" name="course_id">
           <div class="modal-body">
             <p>Are you sure you want to delete this course? This action cannot be undone.</p>
-            <p class="text-danger"><strong>Warning:</strong> All related topics, materials, and enrollments will also be deleted.</p>
+            <p class="text-danger"><strong>Warning:</strong> All related topics, materials, and enrollments will also be
+              deleted.</p>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
@@ -634,132 +575,43 @@
   <script src="../js/apps.js"></script>
 
   <script>
-    // Function to show notifications
-    function showNotification(type, message) {
-      // Remove any existing alerts
-      $('.alert').remove();
-      
-      // Create alert HTML
-      var alertHtml = '<div class="alert alert-' + type + ' alert-dismissible fade show" role="alert">' +
-        message +
-        '<button type="button" class="close" data-dismiss="alert" aria-label="Close">' +
-        '<span aria-hidden="true">&times;</span>' +
-        '</button>' +
-        '</div>';
-      
-      // Add the alert at the top of the page
-      $('.container-fluid').prepend(alertHtml);
-      
-      // Scroll to the alert
-      $('html, body').animate({
-        scrollTop: $('.alert').offset().top - 20
-      }, 500);
-      
-      // Auto-dismiss after 5 seconds
-      setTimeout(function() {
-        $('.alert').alert('close');
-      }, 5000);
-    }
-
-    $(document).ready(function() {
-      // Initialize SimpleBar for sidebar
-      new SimpleBar(document.getElementById('leftSidebar'));
-
-      // Menu button functionality
-      $('.collapseSidebar').on('click', function() {
-        $('.wrapper').toggleClass('sidebar-collapsed');
-        $('.sidebar-left').toggleClass('sidebar-collapsed');
-        $('.main-content').toggleClass('sidebar-collapsed');
-      });
-
-      // Initialize DataTable
-      var table = $('#coursesTable').DataTable({
-        "order": [[1, "desc"]],
-        "pageLength": 10,
-        "language": {
-          "search": "Search courses:",
-          "lengthMenu": "Show _MENU_ courses per page",
-          "info": "Showing _START_ to _END_ of _TOTAL_ courses",
-          "infoEmpty": "No courses found",
-          "infoFiltered": "(filtered from _MAX_ total courses)"
-        }
-      });
-
-      // Handle form submission for adding new course
-      $('#addCourseForm').on('submit', function(e) {
-        e.preventDefault();
-        console.log('Form submitted');
-        
-        const formData = new FormData(this);
-        
-        // Log form data for debugging
-        for (let pair of formData.entries()) {
-          console.log(pair[0] + ': ' + pair[1]);
-        }
-        
-        // Disable submit button and show loading state
-        const submitBtn = $('#saveCourseBtn');
-        const originalBtnText = submitBtn.html();
-        submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Adding...');
-        
-        $.ajax({
-          url: 'save-course.php',
-          type: 'POST',
-          data: formData,
-          processData: false,
-          contentType: false,
-          dataType: 'json',
-          success: function(response) {
-            console.log('Server response:', response);
-            if (response.success) {
-              // Show success message
-              showNotification('success', response.message);
-              // Close modal and reset form
-              $('#addCourseModal').modal('hide');
-              $('#addCourseForm')[0].reset();
-              // Reload the page
-              setTimeout(function() {
-                location.reload();
-              }, 1500);
-            } else {
-              // Show error message
-              showNotification('danger', response.message || 'Error adding course');
-              // Re-enable submit button
-              submitBtn.prop('disabled', false).html(originalBtnText);
+$(document).ready(function() {
+    // Initialize DataTable
+    $('#coursesTable').DataTable({
+        autoWidth: true,
+        "lengthMenu": [
+            [10, 25, 50, -1],
+            [10, 25, 50, "All"]
+        ]
+    });
+    
+    // Thumbnail preview for add course
+    $('#thumbnail').change(function() {
+        var file = this.files[0];
+        if (file) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                $('#thumbnailPreview').html('<img src="' + e.target.result + '" class="img-fluid" style="max-height: 150px;">')
+                                    .removeClass('d-none');
             }
-          },
-          error: function(xhr, status, error) {
-            console.error('AJAX Error:', {
-              status: status,
-              error: error,
-              response: xhr.responseText
-            });
-            
-            let errorMessage = 'Error processing server response. Please try again.';
-            
-            try {
-              // Try to parse the response as JSON
-              const response = JSON.parse(xhr.responseText);
-              if (response.message) {
-                errorMessage = response.message;
-              }
-            } catch (e) {
-              console.error('Error parsing error response:', e);
-              // If we can't parse the response, use the raw response text
-              if (xhr.responseText) {
-                errorMessage = 'Server error: ' + xhr.responseText.substring(0, 100);
-              }
+            reader.readAsDataURL(file);
+        }
+    });
+    
+    // Thumbnail preview for edit course
+    $('#editThumbnail').change(function() {
+        var file = this.files[0];
+        if (file) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                $('#editThumbnailPreview').html('<img src="' + e.target.result + '" class="img-fluid" style="max-height: 150px;">');
             }
-            
-            showNotification('danger', errorMessage);
-            // Re-enable submit button
-            submitBtn.prop('disabled', false).html(originalBtnText);
-          }
-        });
-      });
-
-      // Handle edit course button click
-      $(document).on('click', '.edit-course', function() {
+            reader.readAsDataURL(file);
+        }
+    });
+    
+    // Edit Course Button Click
+    $('.edit-course').click(function() {
         var courseId = $(this).data('id');
         var courseName = $(this).data('name');
         var courseCode = $(this).data('code');
@@ -769,9 +621,7 @@
         var description = $(this).data('description');
         var status = $(this).data('status');
         var thumbnail = $(this).data('thumbnail');
-        var curriculumTypeId = $(this).data('curriculum-type');
         
-        // Populate the edit form
         $('#editCourseId').val(courseId);
         $('#editCourseName').val(courseName);
         $('#editCourseCode').val(courseCode);
@@ -779,123 +629,97 @@
         $('#editLevel').val(level);
         $('#editClassLevel').val(classLevel);
         $('#editDescription').val(description);
-        $('#editCurriculumType').val(curriculumTypeId);
         
-        // Show current thumbnail if exists
+        // Set thumbnail preview if exists
         if (thumbnail) {
-          $('#editThumbnailPreview').html('<img src="../' + thumbnail + '" alt="Current thumbnail" class="img-thumbnail" style="max-width: 200px;">');
+            $('#editThumbnailPreview').html('<img src="../' + thumbnail + '" class="img-fluid" style="max-height: 150px;">');
         } else {
           $('#editThumbnailPreview').html('');
         }
         
-        // Show the edit modal
         $('#editCourseModal').modal('show');
-      });
-
-      // Handle update course button click
-      $('#updateCourseBtn').click(function() {
-        // Disable the update button to prevent double submission
-        $(this).prop('disabled', true);
-        
-        // Get form data
-        var formData = new FormData($('#editCourseForm')[0]);
-        
-        // Validate required fields
-        if (!formData.get('course_id') || !formData.get('course_name') || !formData.get('subject') || !formData.get('class_level')) {
-          showNotification('danger', 'Please fill in all required fields');
-          $(this).prop('disabled', false);
-          return;
-        }
-        
-        // Log the form data being sent
-        console.log('Sending form data:', Object.fromEntries(formData));
-        
-        $.ajax({
-          url: 'update-course.php',
-          type: 'POST',
-          data: formData,
-          processData: false,
-          contentType: false,
-          dataType: 'json',
-          success: function(response) {
-            console.log('Server response:', response);
-            
-            if (response.success) {
-              showNotification('success', response.message);
-              // Close the modal
-              $('#editCourseModal').modal('hide');
-              // Reload the page after a short delay to show the success message
-              setTimeout(function() {
-                location.reload();
-              }, 1500);
-            } else {
-              showNotification('danger', response.message || 'Failed to update course');
-              // Re-enable the update button
-              $('#updateCourseBtn').prop('disabled', false);
-            }
-          },
-          error: function(xhr, status, error) {
-            console.error('AJAX Error:', {
-              status: status,
-              error: error,
-              response: xhr.responseText
-            });
-            
-            var errorMessage = 'Error updating course';
-            try {
-              var response = JSON.parse(xhr.responseText);
-              if (response.message) {
-                errorMessage = response.message;
-              }
-            } catch (e) {
-              console.error('Error parsing error response:', e);
-              errorMessage += ': ' + error;
-            }
-            
-            showNotification('danger', errorMessage);
-            // Re-enable the update button
-            $('#updateCourseBtn').prop('disabled', false);
-          }
-        });
-      });
-
-      // Handle delete course
-      $(document).on('click', '.delete-course', function() {
+    });
+    
+    // Delete Course Button Click
+    $('.delete-course').click(function() {
         var courseId = $(this).data('id');
         $('#deleteCourseId').val(courseId);
         $('#deleteCourseModal').modal('show');
-      });
-
-      // Handle delete confirmation
-      $('#deleteCourseForm').submit(function(e) {
+    });
+    
+    // Form submission handling with AJAX
+    $('#addCourseForm, #editCourseForm, #deleteCourseForm').submit(function(e) {
         e.preventDefault();
-        var courseId = $('#deleteCourseId').val();
+        var form = $(this);
+        var url = form.attr('action');
+        var formData = new FormData(form[0]); // Use FormData to handle file uploads
+        var submitBtn = form.find('button[type="submit"]');
+        
+        // Disable submit button to prevent multiple submissions
+        submitBtn.prop('disabled', true);
+        submitBtn.html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...');
         
         $.ajax({
-          url: 'delete-course.php',
-          type: 'POST',
-          data: { course_id: courseId },
-          success: function(response) {
-            try {
-              var result = JSON.parse(response);
-              if (result.success) {
-                $('#deleteCourseModal').modal('hide');
-                location.reload(); // Reload the page to show updated data
-                showNotification('success', 'Course deleted successfully!');
-              } else {
-                showNotification('danger', result.message || 'Error deleting course');
-              }
-            } catch (e) {
-              showNotification('danger', 'Error processing server response');
+            type: "POST",
+            url: url,
+            data: formData,
+            processData: false, // Don't process the files
+            contentType: false, // Set content type to false as jQuery will tell the server its a query string request
+            dataType: 'json', // Expect JSON response
+            success: function(response) {
+                if (response.success) {
+                    // Show success message with toast notification
+                    showToast('success', response.message);
+                    // Reload the page after 1.5 seconds to see changes
+                    setTimeout(function() {
+                        location.reload();
+                    }, 1500);
+                } else {
+                    // Show error message
+                    showToast('danger', response.message || 'An error occurred');
+                }
+            },
+            error: function(xhr, status, error) {
+                var errorMessage = 'An error occurred';
+                try {
+                    var response = JSON.parse(xhr.responseText);
+                    errorMessage = response.message || errorMessage;
+                } catch (e) {
+                    errorMessage = xhr.statusText || errorMessage;
+                }
+                showToast('danger', errorMessage);
+            },
+            complete: function() {
+                submitBtn.prop('disabled', false);
+                submitBtn.html(form.attr('id') === 'deleteCourseForm' ? 'Delete Course' : 'Save Course');
             }
-          },
-          error: function() {
-            showNotification('danger', 'Error connecting to server');
-          }
         });
-      });
     });
-  </script>
-
-</body>
-</html>
+    
+    // Toast notification function
+    function showToast(type, message) {
+        var toast = $('<div class="toast align-items-center text-white bg-' + type + ' border-0" role="alert" aria-live="assertive" aria-atomic="true">' +
+                     '<div class="d-flex">' +
+                     '<div class="toast-body">' + message + '</div>' +
+                     '<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>' +
+                     '</div></div>');
+        
+        $('#toastContainer').append(toast);
+        var bsToast = new bootstrap.Toast(toast[0]);
+        bsToast.show();
+        
+        // Remove toast after it hides
+        toast.on('hidden.bs.toast', function() {
+            $(this).remove();
+        });
+    }
+    
+    // Add toast container if it doesn't exist
+    if ($('#toastContainer').length === 0) {
+        $('body').append('<div id="toastContainer" class="position-fixed bottom-0 end-0 p-3" style="z-index: 11"></div>');
+    }
+});
+</script>
+<?php require_once('./lms-footer.php'); ?>
+<!-- </body>
+</html> -->
