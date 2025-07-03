@@ -155,13 +155,19 @@
         // AJAX request to validate credentials
         $.ajax({
           type: 'POST',
-          url: 'validate_login.php', // Update with your PHP file for validating login
+          url: window.location.origin + '/strad/staffs/validate_login.php', // Use absolute path
           data: {
             email: email,
             password: password
           },
           dataType: 'json',
+          beforeSend: function() {
+            console.log('Sending AJAX request to:', window.location.origin + '/strad/staffs/validate_login.php');
+            console.log('Email:', email);
+            console.log('Password length:', password.length);
+          },
           success: function(response) {
+            console.log('Success response:', response);
             if (response.success) {
               displayPopup(response.message, true);
 
@@ -172,8 +178,34 @@
             }
           },
           error: function(xhr, status, error) {
-            console.error(xhr.responseText); // Log any errors to the console
-            displayPopup(response.message, false); // Show generic error message
+            console.error('AJAX Error:', status, error);
+            console.error('Response Text:', xhr.responseText);
+            console.error('Status Code:', xhr.status);
+            console.error('Response Headers:', xhr.getAllResponseHeaders());
+            
+            // Check if the response contains a successful JSON response despite the error
+            if (xhr.status === 200) {
+              try {
+                var response = JSON.parse(xhr.responseText);
+                if (response.success) {
+                  console.log('Success response found in error callback:', response);
+                  displayPopup(response.message, true);
+                  // Redirect to the specified URL
+                  window.location.href = response.redirect_url;
+                  return;
+                }
+              } catch(e) {
+                console.log('Could not parse response as JSON');
+              }
+            }
+            
+            // Try to parse response if it's JSON
+            try {
+              var response = JSON.parse(xhr.responseText);
+              displayPopup(response.message || 'Login failed. Please try again.', false);
+            } catch(e) {
+              displayPopup('Login failed. Please try again.', false);
+            }
           }
         });
       });

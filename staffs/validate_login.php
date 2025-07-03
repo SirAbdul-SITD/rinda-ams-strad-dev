@@ -1,6 +1,17 @@
 <?php
-// Include your database connection file (e.g., settings.php)
-require('db.php');
+// Start session
+session_start();
+
+// Enable error reporting for debugging
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+// Log the request method and data
+error_log("validate_login.php accessed - Method: " . $_SERVER['REQUEST_METHOD']);
+error_log("POST data: " . print_r($_POST, true));
+
+// Use db.php for database connection (without session checks)
+require_once __DIR__ . '/db.php';
 
 // Check if form data is submitted via POST
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -11,6 +22,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'] ?? null;
     $password = $_POST['password'] ?? null;
 
+    error_log("Email: " . $email);
+    error_log("Password provided: " . ($password ? 'Yes' : 'No'));
+
     // Validate email and password
     if (!empty($email) && !empty($password)) {
         // Check if email exists in database
@@ -20,8 +34,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $stmt->execute();
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
+        error_log("User found: " . ($user ? 'Yes' : 'No'));
+
         // Verify password if user exists
         if ($user && password_verify($password, $user['password'])) {
+            error_log("Password verified successfully");
             // Login successful
             $response['success'] = true;
             $response['message'] = 'Login successful.';
@@ -39,17 +56,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $redirect_url = $_SESSION['redirect_url'];
             unset($_SESSION['redirect_url']); // Clear the saved URL from the session
         } else {
-            $redirect_url = 'assessments/'; // Replace with your default page
+            $redirect_url = 'academics/index.php'; // Redirect to academics index page
         }
         
        $response['redirect_url'] = $redirect_url;
 
         } else {
+            error_log("Password verification failed");
             // Login failed
             $response['success'] = false;
             $response['message'] = 'Incorrect email or password.';
         }
     } else {
+        error_log("Empty email or password");
         // Invalid or missing email/password
         $response['success'] = false;
         $response['message'] = 'Please provide both email and password.';
@@ -59,6 +78,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     header('Content-Type: application/json');
     echo json_encode($response);
 } else {
+    error_log("Invalid request method: " . $_SERVER['REQUEST_METHOD']);
     // If form data is not submitted via POST, return an error
     $response['success'] = false;
     $response['message'] = 'Invalid request.';

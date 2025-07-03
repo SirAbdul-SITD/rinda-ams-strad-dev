@@ -14,7 +14,7 @@ ini_set('display_errors', 0);
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 	$_SESSION['redirect_url'] = $_SERVER['REQUEST_URI'];
 	// Redirect to login page
-	header("Location: ../login.php");
+	header("Location: login.php");
 	exit();
 }
 
@@ -29,9 +29,9 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 
 
 $servername = "localhost";
-$username = "riidalms_gha";
-$password = "K_TcmAcE?%_EZwqtkY";
-$database = "riidalms_gha";
+$username = "root";
+$password = "";
+$database = "rinda_ams";
 
 
 // $servername = "localhost";
@@ -45,20 +45,47 @@ try {
 
 	$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
-	echo "Connection failed: " . $e->getMessage();
+	error_log("Database connection failed: " . $e->getMessage());
+	die("Database connection failed. Please check your configuration.");
 }
 
-$query_session = "SELECT * FROM `general_settings`";
-$stmt_session = $pdo->query($query_session);
-$session_row = $stmt_session->fetch(PDO::FETCH_ASSOC);
-$session = $session_row['curr_session'];
-$curr_session = $session_row['curr_session'];
-$term = $session_row['term_id'];
-$term_name = $session_row['curr_term'];
-$school_name = $session_row['school_name'];
-$school_email = $session_row['email'];
-$school_address = $session_row['address'];
-$days_opened = $session_row['days_opened'];
+try {
+	$query_session = "SELECT * FROM `general_settings`";
+	$stmt_session = $pdo->query($query_session);
+	$session_row = $stmt_session->fetch(PDO::FETCH_ASSOC);
+	
+	if ($session_row) {
+		$session = $session_row['curr_session'];
+		$curr_session = $session_row['curr_session'];
+		$term = $session_row['term_id'];
+		$term_name = $session_row['curr_term'];
+		$school_name = $session_row['school_name'];
+		$school_email = $session_row['email'];
+		$school_address = $session_row['address'];
+		$days_opened = $session_row['days_opened'];
+	} else {
+		// Set default values if no settings found
+		$session = '2024/2025';
+		$curr_session = '2024/2025';
+		$term = 1;
+		$term_name = 'First Term';
+		$school_name = 'Rinda AMS';
+		$school_email = 'info@rindaams.com';
+		$school_address = 'School Address';
+		$days_opened = 0;
+	}
+} catch (PDOException $e) {
+	error_log("Error fetching general settings: " . $e->getMessage());
+	// Set default values if query fails
+	$session = '2024/2025';
+	$curr_session = '2024/2025';
+	$term = 1;
+	$term_name = 'First Term';
+	$school_name = 'Rinda AMS';
+	$school_email = 'info@rindaams.com';
+	$school_address = 'School Address';
+	$days_opened = 0;
+}
 
 
 $user_id = $_SESSION['user_id'];
