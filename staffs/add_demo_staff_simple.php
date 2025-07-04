@@ -10,7 +10,7 @@ try {
         'email' => 'demo@rindaams.com',
         'password' => 'demo123', // This will be hashed
         'gender' => 'Male',
-        'type' => 'staff',f
+        'type' => 'staff',
         'status' => 1
     ];
 
@@ -59,4 +59,4 @@ try {
     echo "Error: " . $e->getMessage();
     echo "<br><br>This might be due to missing required fields. Try the simple version.";
 }
-?> 
+?>
