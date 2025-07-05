@@ -50,41 +50,7 @@
         </a>
       </li>
     </ul>
-    <p class="text-muted nav-heading mt-4 mb-1">
-      <span>Personal</span>
-    </p>
-    <ul class="navbar-nav flex-fill w-100 mb-2">
-      <li class="nav-item">
-        <a class="nav-link" href="my_attendance.php">
-          <i class="fe fe-calendar fe-16"></i>
-          <span class="ml-3 item-text">My Attendance</span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="assignments.php">
-          <i class="fe fe-edit fe-16"></i>
-          <span class="ml-3 item-text">Assignments</span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="materials.php">
-          <i class="fe fe-file-text fe-16"></i>
-          <span class="ml-3 item-text">Materials</span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="penalties.php">
-          <i class="fe fe-alert-triangle fe-16"></i>
-          <span class="ml-3 item-text">Penalties</span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="request_leave.php">
-          <i class="fe fe-clock fe-16"></i>
-          <span class="ml-3 item-text">Request Leave</span>
-        </a>
-      </li>
-    </ul>
+
     <p class="text-muted nav-heading mt-4 mb-1">
       <span>Learning</span>
     </p>
@@ -122,6 +88,23 @@
         <a class="nav-link" href="all-classes.php">
           <i class="fe fe-home fe-16"></i>
           <span class="ml-3 item-text">All Classes</span>
+        </a>
+      </li>
+    </ul>
+    <p class="text-muted nav-heading mt-4 mb-1">
+      <span>Navigation</span>
+    </p>
+    <ul class="navbar-nav flex-fill w-100 mb-2">
+      <li class="nav-item">
+        <a class="nav-link" href="../profile/">
+          <i class="fe fe-user fe-16"></i>
+          <span class="ml-3 item-text">Profile</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="../assessments/">
+          <i class="fe fe-check-circle fe-16"></i>
+          <span class="ml-3 item-text">Assessments</span>
         </a>
       </li>
     </ul>

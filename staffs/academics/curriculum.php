@@ -1,11 +1,104 @@
 <?php
 require('../settings.php');
-$class = isset($_GET['class']) ? $_GET['class'] : null;
 ?>
 <!doctype html>
 <html lang="en">
 
-    <?php include 'header.php'; ?>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <link rel="icon" href="favicon.ico">
+  <title>Curriculum - LMS | Rinda AMS</title>
+  <!-- Simple bar CSS -->
+  <link rel="stylesheet" href="../css/simplebar.css">
+  <!-- Fonts CSS -->
+  <link href="../overpass-font.css" rel="stylesheet">
+  <!-- Icons CSS -->
+  <link rel="stylesheet" href="../css/feather.css">
+  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
+  <!-- Date Range Picker CSS -->
+  <link rel="stylesheet" href="../css/daterangepicker.css">
+  <!-- App CSS -->
+  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
+  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <style>
+    .card {
+      border-radius: 8px;
+    }
+    .class-card {
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .class-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .class-card.selected {
+      border: 2px solid #007bff;
+      background-color: #f8f9ff;
+    }
+    .main-content {
+      padding-top: 10px !important;
+      margin-top: 0 !important;
+    }
+    .container-fluid {
+      padding-top: 0 !important;
+      margin-top: 0 !important;
+    }
+  </style>
+</head>
+
+<body class="vertical light">
+  <div class="wrapper">
+    <nav class="topnav navbar navbar-light">
+      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
+        <i class="fe fe-menu navbar-toggler-icon"></i>
+      </button>
+      <ul class="nav">
+        <li class="nav-item">
+          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
+            <i class="fe fe-sun fe-16"></i>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
+            <span class="fe fe-grid fe-16"></span>
+          </a>
+        </li>
+        <li class="nav-item nav-notif">
+          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
+            <span class="fe fe-bell fe-16"></span>
+          </a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar avatar-sm mt-2">
+              <?php if ($gender == 'Female') { ?>
+                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
+              <?php } else { ?>
+                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
+              <?php } ?>
+            </span>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
+            <div class=" col-12 text-left">
+              <p style="padding: 0%; margin: 0%;">
+                <?= $full_name; ?>
+              </p>
+              <strong>
+                <?= $account_type; ?>
+              </strong>
+            </div>
+            <hr width="80%">
+            <a class="dropdown-item" href="../profile">Profile</a>
+            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../logout.php">Log out</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
     <?php include 'sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
@@ -13,853 +106,56 @@ $class = isset($_GET['class']) ? $_GET['class'] : null;
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="page-title">Curriculum</h2>
+                <h2 class="mb-2 page-title">Select Class for Curriculum</h2>
+                <p class="text-muted">Choose a class to manage its curriculum and course materials</p>
               </div>
             </div>
-            <?php if (!$class): ?>
-              <div class="card select-class-form">
-                <div class="card-body">
-                  <h5 class="card-title mb-3">Select a Class to View Curriculum</h5>
-                  <form method="get" action="">
-                    <div class="form-group">
-                      <label for="classSelect">Class</label>
-                      <select class="form-control" id="classSelect" name="class" required>
-                        <option value="">-- Select Class --</option>
-                        <?php foreach ($classList as $c): ?>
-                          <option value="<?= htmlspecialchars($c) ?>"><?= htmlspecialchars($c) ?></option>
-                        <?php endforeach; ?>
-                      </select>
-                    </div>
-                    <button type="submit" class="btn btn-primary">View Curriculum</button>
-                  </form>
-                </div>
-              </div>
-            <?php else: ?>
-              <div class="row">
-                <!-- Striped rows -->
-                <div class="col-md-12 my-4">
-                  <h2 class="h4 mb-1">Curriculum</h2>
-                  <p class="mb-4"></p>
+            
+            <div class="row my-4">
+              <div class="col-md-12">
                   <div class="card shadow">
                     <div class="card-body">
-                      <h5 class="card-title">
-                        <?= $class ?>
-                      </h5>
-                      <p class="card-text">Choose a subject to view its curriculum</p>
-                      <div class="toolbar row mb-3">
-                        <div class="col">
-                          <form class="form-inline">
-                            <div class="form-row">
-                              <div class="form-group col-auto ml-3">
-                                <label class="my-1 mr-2 sr-only" for="subjectSelect">Status</label>
+                    <h5 class="card-title mb-4">Available Classes</h5>
+                    <div class="row" id="classesContainer">
                                 <?php
-                                // Fetch subjects for the selected class
-                                if ($class) {
-                                  $query = "SELECT DISTINCT subject FROM curriculums WHERE class = ?";
-                                  $statement = $pdo->prepare($query);
-                                  $statement->execute([$class]);
-                                echo '<select class="custom-select my-1 mr-sm-2" id="subjectSelect">';
-                                echo '<option selected>Choose Subject...</option>';
-                                while ($row = $statement->fetch(PDO::FETCH_ASSOC)) {
-                                    echo '<option value="' . htmlspecialchars($row['subject']) . '">' . htmlspecialchars($row['subject']) . '</option>';
-                                }
-                                echo '</select>';
-                                } else {
-                                  echo '<select class="custom-select my-1 mr-sm-2" id="subjectSelect" disabled><option>Select a class first</option></select>';
+                      try {
+                        // Fetch only classes that exist in curriculums table
+                        $sql = "SELECT DISTINCT class FROM curriculums ORDER BY FIELD(class, 'Primary 1','Primary 2','Primary 3','Primary 4','Primary 5','Primary 6','Jss 1','Jss 2','Jss 3','SSS 1','SSS 2','SSS 3')";
+                        $stmt = $pdo->prepare($sql);
+                        $stmt->execute();
+                        $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                        
+                        if (empty($classes)) {
+                          echo '<div class="col-12 text-center text-muted">No classes available</div>';
+                        } else {
+                          foreach ($classes as $class) {
+                            $classUrl = urlencode($class['class']);
+                            echo '<div class="col-md-4 col-lg-3 mb-3">';
+                            echo '<div class="card class-card h-100" onclick="selectClass(\'' . $classUrl . '\')">';
+                            echo '<div class="card-body text-center">';
+                            echo '<i class="fe fe-users fe-48 text-primary mb-3"></i>';
+                            echo '<h6 class="card-title">' . htmlspecialchars($class['class']) . '</h6>';
+                            echo '<p class="card-text text-muted small">Click to manage curriculum</p>';
+                            echo '</div>';
+                            echo '</div>';
+                            echo '</div>';
+                          }
+                        }
+                      } catch (PDOException $e) {
+                        echo '<div class="col-12 text-center text-danger">Error loading classes: ' . $e->getMessage() . '</div>';
                                 }
                                 ?>
                               </div>
-
-
-                            </div>
-                          </form>
-                        </div>
-                        <div class="col ml-auto">
-                          <div class="dropdown float-right">
-                            <div class="form-group col-auto">
-                              <label for="search" class="sr-only">Search</label>
-                              <input type="text" class="form-control" id="search" value="" placeholder="Search Topics" oninput="filterTopics()">
                             </div>
                           </div>
                         </div>
                       </div>
-                      <table class="table table-bordered id">
-                        <thead>
-                          <tr role="row">
-                            <th>ID</th>
-                            <th>Topic</th>
-                            <th>Lesson Plan</th>
-                            <th>Lesson Content</th>
-                          </tr>
-                        </thead>
-                        <tbody id="tableBody">
-                          <!-- The table body will be populated dynamically using JavaScript -->
-                        </tbody>
-                      </table>
-                      <nav aria-label="Table Paging" class="mb-0 text-muted">
-                        <ul class="pagination justify-content-end mb-0">
-                          <li class="page-item"><a class="page-link" href="#">Previous</a></li>
-                          <li class="page-item"><a class="page-link" href="#">1</a></li>
-                          <li class="page-item"><a class="page-link" href="#">2</a></li>
-                          <li class="page-item"><a class="page-link" href="#">3</a></li>
-                          <li class="page-item"><a class="page-link" href="#">Next</a></li>
-                        </ul>
-                      </nav>
                     </div>
                   </div>
                 </div>
-              </div> <!-- end section --> <!-- end section -->
-            <?php endif; ?>
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
-     <?php include 'footer.php'; ?>
+    </main>
+  </div>
 
-  <?php if ($class == 'Primary 1') { ?>
-    <script>
-      // Function to populate the table based on the selected subject
-      function populateTable(selectedSubject) {
-        var tableBody = document.getElementById("tableBody");
-        tableBody.innerHTML = '';
-
-        if (selectedSubject in primaryOne) {
-          for (var theme in primaryOne[selectedSubject]) {
-            var subjectName = selectedSubject; //
-            var subjectName = selectedSubject; //
-            // Add row for theme
-            var themeRow = document.createElement("tr");
-            themeRow.setAttribute("role", "group");
-            themeRow.setAttribute("class", "bg-light");
-            themeRow.innerHTML = '<td colspan="10"><strong>Theme: ' + primaryOne[selectedSubject][theme]["Topic"] + '</strong></td>';
-            tableBody.appendChild(themeRow);
-
-            // Add rows for content
-            for (var i = 0; i < primaryOne[selectedSubject][theme]["Content"].length; i++) {
-              var contentRow = document.createElement("tr");
-              contentRow.innerHTML =
-                '<td>' + (i + 1) + '</td>' +
-                '<td>' + primaryOne[selectedSubject][theme]["Content"][i] + '</td>' +
-                '<td><a href="view-content.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 1') + '">View Content</a></td>' +
-                '<td><a href="view-plan.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 1') + '">View Plan</a></td>';
-              tableBody.appendChild(contentRow);
-            }
-          }
-        }
-      }
-
-
-      // Function to filter topics based on the search input
-      function filterTopics() {
-        var searchInput = document.getElementById("search").value.toLowerCase();
-        var tableBody = document.getElementById("tableBody");
-        var rows = tableBody.getElementsByTagName("tr");
-
-        for (var i = 0; i < rows.length; i++) {
-          var topicCell = rows[i].getElementsByTagName("td")[1];
-          if (topicCell) {
-            var topicText = topicCell.textContent || topicCell.innerText;
-            if (topicText.toLowerCase().indexOf(searchInput) > -1) {
-              rows[i].style.display = "";
-            } else {
-              rows[i].style.display = "none";
-            }
-          }
-        }
-      }
-
-      // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
-        var selectedSubject = this.value;
-        populateTable(selectedSubject);
-      });
-
-      // Initial population of the table
-      populateTable("Arabic"); // Default subject (you can change this as needed)
-    </script>
-
-  <?php } elseif ($class == 'Primary 2') { ?>
-
-    <script>
-      // Function to populate the table based on the selected subject
-      function populateTable(selectedSubject) {
-        var tableBody = document.getElementById("tableBody");
-        tableBody.innerHTML = ''; // Clear existing content
-
-        if (selectedSubject in primaryTwo) {
-          for (var theme in primaryTwo[selectedSubject]) {
-            var subjectName = selectedSubject; //
-            // Add row for theme
-            var themeRow = document.createElement("tr");
-            themeRow.setAttribute("role", "group");
-            themeRow.setAttribute("class", "bg-light");
-            themeRow.innerHTML = '<td colspan="10"><strong>Theme: ' + primaryTwo[selectedSubject][theme]["Topic"] + '</strong></td>';
-            tableBody.appendChild(themeRow);
-
-            // Add rows for content
-            for (var i = 0; i < primaryTwo[selectedSubject][theme]["Content"].length; i++) {
-              var contentRow = document.createElement("tr");
-              contentRow.innerHTML =
-                '<td>' + (i + 1) + '</td>' +
-                '<td>' + primaryTwo[selectedSubject][theme]["Content"][i] + '</td>' +
-                '<td><a href="view-content.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 2') + '">View Content</a></td>' +
-                '<td><a href="view-plan.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 2') + '">View Plan</a></td>';
-              tableBody.appendChild(contentRow);
-            }
-          }
-        }
-      }
-
-
-      // Function to filter topics based on the search input
-      function filterTopics() {
-        var searchInput = document.getElementById("search").value.toLowerCase();
-        var tableBody = document.getElementById("tableBody");
-        var rows = tableBody.getElementsByTagName("tr");
-
-        for (var i = 0; i < rows.length; i++) {
-          var topicCell = rows[i].getElementsByTagName("td")[1];
-          if (topicCell) {
-            var topicText = topicCell.textContent || topicCell.innerText;
-            if (topicText.toLowerCase().indexOf(searchInput) > -1) {
-              rows[i].style.display = "";
-            } else {
-              rows[i].style.display = "none";
-            }
-          }
-        }
-      }
-
-      // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
-        var selectedSubject = this.value;
-        populateTable(selectedSubject);
-      });
-
-      // Initial population of the table
-      populateTable("Arabic"); // Default subject (you can change this as needed)
-    </script>
-
-  <?php } elseif ($class == 'Primary 3') { ?>
-
-    <script>
-      // Function to populate the table based on the selected subject
-      function populateTable(selectedSubject) {
-        var tableBody = document.getElementById("tableBody");
-        tableBody.innerHTML = ''; // Clear existing content
-
-        if (selectedSubject in primaryThree) {
-          for (var theme in primaryThree[selectedSubject]) {
-            var subjectName = selectedSubject; //
-            // Add row for theme
-            var themeRow = document.createElement("tr");
-            themeRow.setAttribute("role", "group");
-            themeRow.setAttribute("class", "bg-light");
-            themeRow.innerHTML = '<td colspan="10"><strong>Theme: ' + primaryThree[selectedSubject][theme]["Topic"] + '</strong></td>';
-            tableBody.appendChild(themeRow);
-
-            // Add rows for content
-            for (var i = 0; i < primaryThree[selectedSubject][theme]["Content"].length; i++) {
-              var contentRow = document.createElement("tr");
-              contentRow.innerHTML =
-                '<td>' + (i + 1) + '</td>' +
-                '<td>' + primaryThree[selectedSubject][theme]["Content"][i] + '</td>' +
-                '<td><a href="view-content.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 3') + '">View Content</a></td>' +
-                '<td><a href="view-plan.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 3') + '">View Plan</a></td>';
-              tableBody.appendChild(contentRow);
-            }
-          }
-        }
-      }
-
-
-      // Function to filter topics based on the search input
-      function filterTopics() {
-        var searchInput = document.getElementById("search").value.toLowerCase();
-        var tableBody = document.getElementById("tableBody");
-        var rows = tableBody.getElementsByTagName("tr");
-
-        for (var i = 0; i < rows.length; i++) {
-          var topicCell = rows[i].getElementsByTagName("td")[1];
-          if (topicCell) {
-            var topicText = topicCell.textContent || topicCell.innerText;
-            if (topicText.toLowerCase().indexOf(searchInput) > -1) {
-              rows[i].style.display = "";
-            } else {
-              rows[i].style.display = "none";
-            }
-          }
-        }
-      }
-
-      // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
-        var selectedSubject = this.value;
-        populateTable(selectedSubject);
-      });
-
-      // Initial population of the table
-      populateTable("Arabic"); // Default subject (you can change this as needed)
-    </script>
-
-  <?php } elseif ($class == 'Primary 4') { ?>
-
-    <script>
-      // Function to populate the table based on the selected subject
-      function populateTable(selectedSubject) {
-        var tableBody = document.getElementById("tableBody");
-        tableBody.innerHTML = ''; // Clear existing content
-
-        if (selectedSubject in primaryFour) {
-          for (var theme in primaryFour[selectedSubject]) {
-            var subjectName = selectedSubject; //
-            // Add row for theme
-            var themeRow = document.createElement("tr");
-            themeRow.setAttribute("role", "group");
-            themeRow.setAttribute("class", "bg-light");
-            themeRow.innerHTML = '<td colspan="10"><strong>Theme: ' + primaryFour[selectedSubject][theme]["Topic"] + '</strong></td>';
-            tableBody.appendChild(themeRow);
-
-            // Add rows for content
-            for (var i = 0; i < primaryFour[selectedSubject][theme]["Content"].length; i++) {
-              var contentRow = document.createElement("tr");
-              contentRow.innerHTML =
-                '<td>' + (i + 1) + '</td>' +
-                '<td>' + primaryFour[selectedSubject][theme]["Content"][i] + '</td>' +
-                '<td><a href="view-content.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 4') + '">View Content</a></td>' +
-                '<td><a href="view-plan.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 4') + '">View Plan</a></td>';
-              tableBody.appendChild(contentRow);
-            }
-          }
-        }
-      }
-
-
-      // Function to filter topics based on the search input
-      function filterTopics() {
-        var searchInput = document.getElementById("search").value.toLowerCase();
-        var tableBody = document.getElementById("tableBody");
-        var rows = tableBody.getElementsByTagName("tr");
-
-        for (var i = 0; i < rows.length; i++) {
-          var topicCell = rows[i].getElementsByTagName("td")[1];
-          if (topicCell) {
-            var topicText = topicCell.textContent || topicCell.innerText;
-            if (topicText.toLowerCase().indexOf(searchInput) > -1) {
-              rows[i].style.display = "";
-            } else {
-              rows[i].style.display = "none";
-            }
-          }
-        }
-      }
-
-      // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
-        var selectedSubject = this.value;
-        populateTable(selectedSubject);
-      });
-
-      // Initial population of the table
-      populateTable("Arabic"); // Default subject (you can change this as needed)
-    </script>
-
-  <?php } elseif ($class == 'Primary 5') { ?>
-
-    <script>
-      // Function to populate the table based on the selected subject
-      function populateTable(selectedSubject) {
-        var tableBody = document.getElementById("tableBody");
-        tableBody.innerHTML = ''; // Clear existing content
-
-        if (selectedSubject in primaryFive) {
-          for (var theme in primaryFive[selectedSubject]) {
-            var subjectName = selectedSubject; //
-            // Add row for theme
-            var themeRow = document.createElement("tr");
-            themeRow.setAttribute("role", "group");
-            themeRow.setAttribute("class", "bg-light");
-            themeRow.innerHTML = '<td colspan="10"><strong>Theme: ' + primaryFive[selectedSubject][theme]["Topic"] + '</strong></td>';
-            tableBody.appendChild(themeRow);
-
-            // Add rows for content
-            for (var i = 0; i < primaryFive[selectedSubject][theme]["Content"].length; i++) {
-              var contentRow = document.createElement("tr");
-              contentRow.innerHTML =
-                '<td>' + (i + 1) + '</td>' +
-                '<td>' + primaryFive[selectedSubject][theme]["Content"][i] + '</td>' +
-                '<td><a href="view-content.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 5') + '">View Content</a></td>' +
-                '<td><a href="view-plan.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 5') + '">View Plan</a></td>';
-              tableBody.appendChild(contentRow);
-            }
-          }
-        }
-      }
-
-
-      // Function to filter topics based on the search input
-      function filterTopics() {
-        var searchInput = document.getElementById("search").value.toLowerCase();
-        var tableBody = document.getElementById("tableBody");
-        var rows = tableBody.getElementsByTagName("tr");
-
-        for (var i = 0; i < rows.length; i++) {
-          var topicCell = rows[i].getElementsByTagName("td")[1];
-          if (topicCell) {
-            var topicText = topicCell.textContent || topicCell.innerText;
-            if (topicText.toLowerCase().indexOf(searchInput) > -1) {
-              rows[i].style.display = "";
-            } else {
-              rows[i].style.display = "none";
-            }
-          }
-        }
-      }
-
-      // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
-        var selectedSubject = this.value;
-        populateTable(selectedSubject);
-      });
-
-      // Initial population of the table
-      populateTable("Arabic"); // Default subject (you can change this as needed)
-    </script>
-
-  <?php } elseif ($class == 'Primary 6') { ?>
-
-    <script>
-      // Function to populate the table based on the selected subject
-      function populateTable(selectedSubject) {
-        var tableBody = document.getElementById("tableBody");
-        tableBody.innerHTML = ''; // Clear existing content
-
-        if (selectedSubject in primarySix) {
-          for (var theme in primarySix[selectedSubject]) {
-            var subjectName = selectedSubject; //
-            // Add row for theme
-            var themeRow = document.createElement("tr");
-            themeRow.setAttribute("role", "group");
-            themeRow.setAttribute("class", "bg-light");
-            themeRow.innerHTML = '<td colspan="10"><strong>Theme: ' + primarySix[selectedSubject][theme]["Topic"] + '</strong></td>';
-            tableBody.appendChild(themeRow);
-
-            // Add rows for content
-            for (var i = 0; i < primarySix[selectedSubject][theme]["Content"].length; i++) {
-              var contentRow = document.createElement("tr");
-              contentRow.innerHTML =
-                '<td>' + (i + 1) + '</td>' +
-                '<td>' + primarySix[selectedSubject][theme]["Content"][i] + '</td>' +
-                '<td><a href="view-content.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 6') + '">View Content</a></td>' +
-                '<td><a href="view-plan.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 6') + '">View Plan</a></td>';
-              tableBody.appendChild(contentRow);
-            }
-          }
-        }
-      }
-
-
-      // Function to filter topics based on the search input
-      function filterTopics() {
-        var searchInput = document.getElementById("search").value.toLowerCase();
-        var tableBody = document.getElementById("tableBody");
-        var rows = tableBody.getElementsByTagName("tr");
-
-        for (var i = 0; i < rows.length; i++) {
-          var topicCell = rows[i].getElementsByTagName("td")[1];
-          if (topicCell) {
-            var topicText = topicCell.textContent || topicCell.innerText;
-            if (topicText.toLowerCase().indexOf(searchInput) > -1) {
-              rows[i].style.display = "";
-            } else {
-              rows[i].style.display = "none";
-            }
-          }
-        }
-      }
-
-      // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
-        var selectedSubject = this.value;
-        populateTable(selectedSubject);
-      });
-
-      // Initial population of the table
-      populateTable("Arabic"); // Default subject (you can change this as needed)
-    </script>
-
-  <?php } elseif ($class == 'Jss 1') { ?>
-
-    <script>
-      // Function to populate the table based on the selected subject
-      function populateTable(selectedSubject) {
-        var tableBody = document.getElementById("tableBody");
-        tableBody.innerHTML = ''; // Clear existing content
-
-        if (selectedSubject in jss1) {
-          for (var theme in jss1[selectedSubject]) {
-            var subjectName = selectedSubject; //
-            // Add row for theme
-            var themeRow = document.createElement("tr");
-            themeRow.setAttribute("role", "group");
-            themeRow.setAttribute("class", "bg-light");
-            themeRow.innerHTML = '<td colspan="10"><strong>Theme: ' + jss1[selectedSubject][theme]["Topic"] + '</strong></td>';
-            tableBody.appendChild(themeRow);
-
-            // Add rows for content
-            for (var i = 0; i < jss1[selectedSubject][theme]["Content"].length; i++) {
-              var contentRow = document.createElement("tr");
-              contentRow.innerHTML =
-                '<td>' + (i + 1) + '</td>' +
-                '<td>' + jss1[selectedSubject][theme]["Content"][i] + '</td>' +
-                '<td><a href="view-content.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Jss 1') + '">View Content</a></td>' +
-                '<td><a href="view-plan.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Jss 1') + '">View Plan</a></td>';
-              tableBody.appendChild(contentRow);
-            }
-          }
-        }
-      }
-
-
-      // Function to filter topics based on the search input
-      function filterTopics() {
-        var searchInput = document.getElementById("search").value.toLowerCase();
-        var tableBody = document.getElementById("tableBody");
-        var rows = tableBody.getElementsByTagName("tr");
-
-        for (var i = 0; i < rows.length; i++) {
-          var topicCell = rows[i].getElementsByTagName("td")[1];
-          if (topicCell) {
-            var topicText = topicCell.textContent || topicCell.innerText;
-            if (topicText.toLowerCase().indexOf(searchInput) > -1) {
-              rows[i].style.display = "";
-            } else {
-              rows[i].style.display = "none";
-            }
-          }
-        }
-      }
-
-      // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
-        var selectedSubject = this.value;
-        populateTable(selectedSubject);
-      });
-
-      // Initial population of the table
-      populateTable("Arabic"); // Default subject (you can change this as needed)
-    </script>
-
-  <?php } elseif ($class == 'Jss 2') { ?>
-
-    <script>
-      // Function to populate the table based on the selected subject
-      function populateTable(selectedSubject) {
-        var tableBody = document.getElementById("tableBody");
-        tableBody.innerHTML = ''; // Clear existing content
-
-        if (selectedSubject in jss2) {
-          for (var theme in jss2[selectedSubject]) {
-            var subjectName = selectedSubject; //
-            // Add row for theme
-            var themeRow = document.createElement("tr");
-            themeRow.setAttribute("role", "group");
-            themeRow.setAttribute("class", "bg-light");
-            themeRow.innerHTML = '<td colspan="10"><strong>Theme: ' + jss2[selectedSubject][theme]["Topic"] + '</strong></td>';
-            tableBody.appendChild(themeRow);
-
-            // Add rows for content
-            for (var i = 0; i < jss2[selectedSubject][theme]["Content"].length; i++) {
-              var contentRow = document.createElement("tr");
-              contentRow.innerHTML =
-                '<td>' + (i + 1) + '</td>' +
-                '<td>' + jss2[selectedSubject][theme]["Content"][i] + '</td>' +
-                '<td><a href="view-content.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Jss 2') + '">View Content</a></td>' +
-                '<td><a href="view-plan.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Jss 2') + '">View Plan</a></td>';
-              tableBody.appendChild(contentRow);
-            }
-          }
-        }
-      }
-
-
-      // Function to filter topics based on the search input
-      function filterTopics() {
-        var searchInput = document.getElementById("search").value.toLowerCase();
-        var tableBody = document.getElementById("tableBody");
-        var rows = tableBody.getElementsByTagName("tr");
-
-        for (var i = 0; i < rows.length; i++) {
-          var topicCell = rows[i].getElementsByTagName("td")[1];
-          if (topicCell) {
-            var topicText = topicCell.textContent || topicCell.innerText;
-            if (topicText.toLowerCase().indexOf(searchInput) > -1) {
-              rows[i].style.display = "";
-            } else {
-              rows[i].style.display = "none";
-            }
-          }
-        }
-      }
-
-      // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
-        var selectedSubject = this.value;
-        populateTable(selectedSubject);
-      });
-
-      // Initial population of the table
-      populateTable("Arabic"); // Default subject (you can change this as needed)
-    </script>
-
-  <?php } elseif ($class == 'Jss 3') { ?>
-
-    <script>
-      // Function to populate the table based on the selected subject
-      function populateTable(selectedSubject) {
-        var tableBody = document.getElementById("tableBody");
-        tableBody.innerHTML = ''; // Clear existing content
-
-        if (selectedSubject in jss3) {
-          for (var theme in jss3[selectedSubject]) {
-            var subjectName = selectedSubject; //
-            // Add row for theme
-            var themeRow = document.createElement("tr");
-            themeRow.setAttribute("role", "group");
-            themeRow.setAttribute("class", "bg-light");
-            themeRow.innerHTML = '<td colspan="10"><strong>Theme: ' + jss3[selectedSubject][theme]["Topic"] + '</strong></td>';
-            tableBody.appendChild(themeRow);
-
-            // Add rows for content
-            for (var i = 0; i < jss3[selectedSubject][theme]["Content"].length; i++) {
-              var contentRow = document.createElement("tr");
-              contentRow.innerHTML =
-                '<td>' + (i + 1) + '</td>' +
-                '<td>' + jss3[selectedSubject][theme]["Content"][i] + '</td>' +
-                '<td><a href="view-content.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Jss 3') + '">View Content</a></td>' +
-                '<td><a href="view-plan.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Jss 3') + '">View Plan</a></td>';
-              tableBody.appendChild(contentRow);
-            }
-          }
-        }
-      }
-
-
-      // Function to filter topics based on the search input
-      function filterTopics() {
-        var searchInput = document.getElementById("search").value.toLowerCase();
-        var tableBody = document.getElementById("tableBody");
-        var rows = tableBody.getElementsByTagName("tr");
-
-        for (var i = 0; i < rows.length; i++) {
-          var topicCell = rows[i].getElementsByTagName("td")[1];
-          if (topicCell) {
-            var topicText = topicCell.textContent || topicCell.innerText;
-            if (topicText.toLowerCase().indexOf(searchInput) > -1) {
-              rows[i].style.display = "";
-            } else {
-              rows[i].style.display = "none";
-            }
-          }
-        }
-      }
-
-      // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
-        var selectedSubject = this.value;
-        populateTable(selectedSubject);
-      });
-
-      // Initial population of the table
-      populateTable("Arabic"); // Default subject (you can change this as needed)
-    </script>
-
-  <?php } elseif ($class == 'SSS 1') { ?>
-
-    <script>
-      // Function to populate the table based on the selected subject
-      function populateTable(selectedSubject) {
-        var tableBody = document.getElementById("tableBody");
-        tableBody.innerHTML = ''; // Clear existing content
-
-        if (selectedSubject in sss1) {
-          for (var theme in sss1[selectedSubject]) {
-            var subjectName = selectedSubject; //
-            // Add row for theme
-            var themeRow = document.createElement("tr");
-            themeRow.setAttribute("role", "group");
-            themeRow.setAttribute("class", "bg-light");
-            themeRow.innerHTML = '<td colspan="10"><strong>Theme: ' + sss1[selectedSubject][theme]["Topic"] + '</strong></td>';
-            tableBody.appendChild(themeRow);
-
-            // Add rows for content
-            for (var i = 0; i < sss1[selectedSubject][theme]["Content"].length; i++) {
-              var contentRow = document.createElement("tr");
-              contentRow.innerHTML =
-                '<td>' + (i + 1) + '</td>' +
-                '<td>' + sss1[selectedSubject][theme]["Content"][i] + '</td>' +
-                '<td><a href="view-content.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('SSS 1') + '">View Content</a></td>' +
-                '<td><a href="view-plan.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('SSS 1') + '">View Plan</a></td>';
-              tableBody.appendChild(contentRow);
-            }
-          }
-        }
-      }
-
-
-      // Function to filter topics based on the search input
-      function filterTopics() {
-        var searchInput = document.getElementById("search").value.toLowerCase();
-        var tableBody = document.getElementById("tableBody");
-        var rows = tableBody.getElementsByTagName("tr");
-
-        for (var i = 0; i < rows.length; i++) {
-          var topicCell = rows[i].getElementsByTagName("td")[1];
-          if (topicCell) {
-            var topicText = topicCell.textContent || topicCell.innerText;
-            if (topicText.toLowerCase().indexOf(searchInput) > -1) {
-              rows[i].style.display = "";
-            } else {
-              rows[i].style.display = "none";
-            }
-          }
-        }
-      }
-
-      // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
-        var selectedSubject = this.value;
-        populateTable(selectedSubject);
-      });
-
-      // Initial population of the table
-      populateTable("Arabic"); // Default subject (you can change this as needed)
-    </script>
-
-  <?php } elseif ($class == 'SSS 2') { ?>
-
-    <script>
-      // Function to populate the table based on the selected subject
-      function populateTable(selectedSubject) {
-        var tableBody = document.getElementById("tableBody");
-        tableBody.innerHTML = ''; // Clear existing content
-
-        if (selectedSubject in sss2) {
-          for (var theme in sss2[selectedSubject]) {
-            var subjectName = selectedSubject; //
-            // Add row for theme
-            var themeRow = document.createElement("tr");
-            themeRow.setAttribute("role", "group");
-            themeRow.setAttribute("class", "bg-light");
-            themeRow.innerHTML = '<td colspan="10"><strong>Theme: ' + sss2[selectedSubject][theme]["Topic"] + '</strong></td>';
-            tableBody.appendChild(themeRow);
-
-            // Add rows for content
-            for (var i = 0; i < sss2[selectedSubject][theme]["Content"].length; i++) {
-              var contentRow = document.createElement("tr");
-              contentRow.innerHTML =
-                '<td>' + (i + 1) + '</td>' +
-                '<td>' + sss2[selectedSubject][theme]["Content"][i] + '</td>' +
-                '<td><a href="view-content.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('SSS 2') + '">View Content</a></td>' +
-                '<td><a href="view-plan.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('SSS 2') + '">View Plan</a></td>';
-              tableBody.appendChild(contentRow);
-            }
-          }
-        }
-      }
-
-
-      // Function to filter topics based on the search input
-      function filterTopics() {
-        var searchInput = document.getElementById("search").value.toLowerCase();
-        var tableBody = document.getElementById("tableBody");
-        var rows = tableBody.getElementsByTagName("tr");
-
-        for (var i = 0; i < rows.length; i++) {
-          var topicCell = rows[i].getElementsByTagName("td")[1];
-          if (topicCell) {
-            var topicText = topicCell.textContent || topicCell.innerText;
-            if (topicText.toLowerCase().indexOf(searchInput) > -1) {
-              rows[i].style.display = "";
-            } else {
-              rows[i].style.display = "none";
-            }
-          }
-        }
-      }
-
-      // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
-        var selectedSubject = this.value;
-        populateTable(selectedSubject);
-      });
-
-      // Initial population of the table
-      populateTable("Arabic"); // Default subject (you can change this as needed)
-    </script>
-
-  <?php } elseif ($class == 'SSS 3') { ?>
-
-    <script>
-      // Function to populate the table based on the selected subject
-      function populateTable(selectedSubject) {
-        var tableBody = document.getElementById("tableBody");
-        tableBody.innerHTML = ''; // Clear existing content
-
-        if (selectedSubject in sss3) {
-          for (var theme in sss3[selectedSubject]) {
-            var subjectName = selectedSubject; //
-            // Add row for theme
-            var themeRow = document.createElement("tr");
-            themeRow.setAttribute("role", "group");
-            themeRow.setAttribute("class", "bg-light");
-            themeRow.innerHTML = '<td colspan="10"><strong>Theme: ' + sss3[selectedSubject][theme]["Topic"] + '</strong></td>';
-            tableBody.appendChild(themeRow);
-
-            // Add rows for content
-            for (var i = 0; i < sss3[selectedSubject][theme]["Content"].length; i++) {
-              var contentRow = document.createElement("tr");
-              contentRow.innerHTML =
-                '<td>' + (i + 1) + '</td>' +
-                '<td>' + sss3[selectedSubject][theme]["Content"][i] + '</td>' +
-                '<td><a href="view-content.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('SSS 3') + '">View Content</a></td>' +
-                '<td><a href="view-plan.php?subtopic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryOne[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('SSS 3') + '">View Plan</a></td>';
-              tableBody.appendChild(contentRow);
-            }
-          }
-        }
-      }
-
-
-      // Function to filter topics based on the search input
-      function filterTopics() {
-        var searchInput = document.getElementById("search").value.toLowerCase();
-        var tableBody = document.getElementById("tableBody");
-        var rows = tableBody.getElementsByTagName("tr");
-
-        for (var i = 0; i < rows.length; i++) {
-          var topicCell = rows[i].getElementsByTagName("td")[1];
-          if (topicCell) {
-            var topicText = topicCell.textContent || topicCell.innerText;
-            if (topicText.toLowerCase().indexOf(searchInput) > -1) {
-              rows[i].style.display = "";
-            } else {
-              rows[i].style.display = "none";
-            }
-          }
-        }
-      }
-
-      // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
-        var selectedSubject = this.value;
-        populateTable(selectedSubject);
-      });
-
-      // Initial population of the table
-      populateTable("Arabic"); // Default subject (you can change this as needed)
-    </script>
-
-  <?php } ?>
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
@@ -871,11 +167,18 @@ $class = isset($_GET['class']) ? $_GET['class'] : null;
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script src="../js/apps.js"></script>
-  <script src="../lms/curriculum.js"></script>
   <script>
-    // Remove or disable all delete actions in curriculum.js for staff
+    function selectClass(className) {
+      // Remove previous selection
+      $('.class-card').removeClass('selected');
+      
+      // Add selection to clicked card
+      $(event.target).closest('.class-card').addClass('selected');
+      
+      // Redirect to manage curriculum page with selected class
+      window.location.href = 'manage_curriculum.php?class=' + className;
+    }
   </script>
+  <script src="../js/apps.js"></script>
 </body>
-
 </html>

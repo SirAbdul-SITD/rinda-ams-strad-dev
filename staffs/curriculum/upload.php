@@ -137,7 +137,7 @@
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="nigerian-curriculum.php">
+              <a class="nav-link" href="curriculum.php">
                 <i class="fe fe-flag fe-16"></i>
                 <span class="ml-3 item-text">Nigerian</span>
                 </i>
@@ -805,7 +805,7 @@
         });
         uppy.on('complete', (result) =>
         {
-          console.log('Upload complete! We’ve uploaded these files:', result.successful)
+          console.log('Upload complete! We've uploaded these files:', result.successful)
         });
       }
     </script> -->

@@ -399,21 +399,21 @@ try {
                         </div>
                       </div>
                       <div class="col-md-3 col-sm-6 mb-3">
-                        <div class="quick-action-card card border-0 bg-light text-center p-3" onclick="window.location.href='assignments.php'">
+                        <div class="quick-action-card card border-0 bg-light text-center p-3" onclick="window.location.href='../assessments/assignments.php'">
                           <i class="fe fe-edit fe-32 text-success mb-2"></i>
                           <h6>Create Assignment</h6>
                           <small class="text-muted">Add new assignments</small>
                         </div>
                       </div>
                       <div class="col-md-3 col-sm-6 mb-3">
-                        <div class="quick-action-card card border-0 bg-light text-center p-3" onclick="window.location.href='materials.php'">
+                        <div class="quick-action-card card border-0 bg-light text-center p-3" onclick="window.location.href='../assessments/materials.php'">
                           <i class="fe fe-file-text fe-32 text-info mb-2"></i>
                           <h6>Upload Materials</h6>
                           <small class="text-muted">Share learning resources</small>
                         </div>
                       </div>
                       <div class="col-md-3 col-sm-6 mb-3">
-                        <div class="quick-action-card card border-0 bg-light text-center p-3" onclick="window.location.href='request_leave.php'">
+                        <div class="quick-action-card card border-0 bg-light text-center p-3" onclick="window.location.href='../profile/request_leave.php'">
                           <i class="fe fe-clock fe-32 text-warning mb-2"></i>
                           <h6>Request Leave</h6>
                           <small class="text-muted">Submit leave application</small>

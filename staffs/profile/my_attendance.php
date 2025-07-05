@@ -24,8 +24,8 @@ $present = 0;
 $absent = 0;
 $trend = [];
 foreach ($records as $rec) {
-    if ($rec['status'] === 'Present') $present++;
-    if ($rec['status'] === 'Absent') $absent++;
+            if ($rec['status'] === 'present') $present++;
+            if ($rec['status'] === 'absent') $absent++;
     $trend[$rec['date']] = $rec['status'];
 }
 $percentage = $total_days ? round(($present / $total_days) * 100, 1) : 0;
@@ -106,7 +106,104 @@ for ($i = 29; $i >= 0; $i--) {
         </li>
       </ul>
     </nav>
-    <?php include 'sidebar.php'; ?>
+    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
+      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
+        <i class="fe fe-x"><span class="sr-only"></span></i>
+      </a>
+      <nav class="vertnav navbar navbar-light">
+        <!-- nav bar -->
+        <div class="w-100 mb-4 d-flex">
+          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
+            <span class="avatar avatar-sm mt-2">
+              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
+            </span>
+          </a>
+        </div>
+
+        <!-- Dashboard -->
+        <p class="text-muted nav-heading mt-4 mb-1">
+          <span>Dashboard</span>
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="index.php">
+              <i class="fe fe-home fe-16"></i>
+              <span class="ml-3 item-text">Overview</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Profile Management -->
+        <p class="text-muted nav-heading mt-4 mb-1">
+          <span>Profile</span>
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="profile.php">
+              <i class="fe fe-user fe-16"></i>
+              <span class="ml-3 item-text">My Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="edit_profile.php">
+              <i class="fe fe-edit-3 fe-16"></i>
+              <span class="ml-3 item-text">Edit Profile</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Attendance & Leave -->
+        <p class="text-muted nav-heading mt-4 mb-1">
+          <span>Attendance & Leave</span>
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <li class="nav-item active">
+            <a class="nav-link text-primary" href="my_attendance.php">
+              <i class="fe fe-calendar fe-16"></i>
+              <span class="ml-3 item-text">My Attendance</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="request_leave.php">
+              <i class="fe fe-clock fe-16"></i>
+              <span class="ml-3 item-text">Request Leave</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Penalties -->
+        <p class="text-muted nav-heading mt-4 mb-1">
+          <span>Disciplinary</span>
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="penalties.php">
+              <i class="fe fe-alert-triangle fe-16"></i>
+              <span class="ml-3 item-text">Penalties</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Navigation -->
+        <p class="text-muted nav-heading mt-4 mb-1">
+          <span>Navigation</span>
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="../academics/">
+              <i class="fe fe-book fe-16"></i>
+              <span class="ml-3 item-text">Academics</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../assessments/">
+              <i class="fe fe-check-circle fe-16"></i>
+              <span class="ml-3 item-text">Assessments</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">

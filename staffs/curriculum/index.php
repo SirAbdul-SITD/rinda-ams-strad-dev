@@ -169,7 +169,7 @@
           <ul class="navbar-nav flex-fill w-100 mb-2">
 
             <li class="nav-item">
-              <a class="nav-link" href="nigerian-curriculum.php">
+              <a class="nav-link" href="curriculum.php?class=Primary%201">
                 <i class="fe fe-flag fe-16"></i>
                 <span class="ml-3 item-text">Nigerian</span>
                 </i>
@@ -228,7 +228,7 @@
                           understanding of diverse disciplines. Regular updates ensure alignment with global educational
                           standards, making the NERDC curriculum a foundational element in shaping the educational
                           experience and preparing students for academic success and personal development in Nigeria.
-                          <a href="nigerian-curriculum.php" style="text-decoration: none">
+                          <a href="curriculum.php" style="text-decoration: none">
                             <div class="row" style="margin-left: 5%; margin-top: 3%;">
                               <div>Browse curriculum</div>
                               <div style="margin-left: 2%;"><span class="fe fe-check-circle"></span></div>

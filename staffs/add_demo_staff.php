@@ -8,11 +8,11 @@ try {
         'first_name' => 'Demo',
         'last_name' => 'Teacher',
         'email' => 'demo@rindaams.com',
-        'password' => 'demo123', // This will be hashed
+        'password' => 'demo123', 
         'gender' => 'Male',
         'type' => 'staff',
         'status' => 1,
-        'designation_id' => 1, // Assuming designation_id 1 exists
+        'designation_id' => 1, 
         'mobile_number' => '08012345678',
         'current_address' => 'Demo Address',
         'qualifications' => 'BSc Education',
@@ -20,7 +20,6 @@ try {
         'employment_date' => date('Y-m-d')
     ];
 
-    // Check if demo staff already exists
     $check_query = "SELECT COUNT(*) FROM staffs WHERE email = :email";
     $check_stmt = $pdo->prepare($check_query);
     $check_stmt->bindParam(':email', $demo_staff['email']);
@@ -33,10 +32,10 @@ try {
         echo "Email: " . $demo_staff['email'] . "<br>";
         echo "Password: " . $demo_staff['password'] . "<br>";
     } else {
-        // Hash the password
+
         $hashed_password = password_hash($demo_staff['password'], PASSWORD_DEFAULT);
 
-        // Insert demo staff
+
         $insert_query = "INSERT INTO staffs (
             first_name, last_name, email, password, gender, type, status, 
             designation_id, mobile_number, current_address, qualifications, 
