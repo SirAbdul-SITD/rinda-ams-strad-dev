@@ -61,12 +61,6 @@
           <span class="ml-3 item-text">Courses</span>
         </a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="curriculum.php">
-          <i class="fe fe-layers fe-16"></i>
-          <span class="ml-3 item-text">Curriculum</span>
-        </a>
-      </li>
     </ul>
     <p class="text-muted nav-heading mt-4 mb-1">
       <span>General</span>

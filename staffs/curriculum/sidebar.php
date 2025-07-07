@@ -4,17 +4,43 @@
   </a>
   <nav class="vertnav navbar navbar-light">
     <div class="w-100 mb-4 d-flex">
-      <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./curriculum.php">
+      <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
         <span class="avatar avatar-sm mt-2">
           <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
         </span>
       </a>
     </div>
+    <p class="text-muted nav-heading mt-4 mb-1">
+      <span>Dashboard</span>
+    </p>
     <ul class="navbar-nav flex-fill w-100 mb-2">
       <li class="nav-item">
-        <a class="nav-link active" href="curriculum.php">
-          <i class="fe fe-layers fe-16"></i>
-          <span class="ml-3 item-text">Curriculum</span>
+        <a class="nav-link" href="index.php">
+          <i class="fe fe-codesandbox fe-16"></i>
+          <span class="ml-3 item-text">Dashboard</span>
+        </a>
+      </li>
+    </ul>
+    <p class="text-muted nav-heading mt-4 mb-1">
+      <span>Curriculum</span>
+    </p>
+    <ul class="navbar-nav flex-fill w-100 mb-2">
+      <li class="nav-item">
+        <a class="nav-link" href="curriculum.php?class=Primary%201">
+          <i class="fe fe-flag fe-16"></i>
+          <span class="ml-3 item-text">Nigerian</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">
+          <i class="fe fe-flag fe-16"></i>
+          <span class="ml-3 item-text">British</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">
+          <i class="fe fe-flag fe-16"></i>
+          <span class="ml-3 item-text">American</span>
         </a>
       </li>
     </ul>

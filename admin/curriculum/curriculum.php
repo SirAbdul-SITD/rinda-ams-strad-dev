@@ -235,7 +235,7 @@ require('../settings.php');
                   <div class="card-body">
                     <h5 class="card-title mb-4">Available Classes</h5>
                     <div class="row" id="classesContainer">
-                      <?php
+                              <?php
                       try {
                         // Fetch only classes that exist in curriculums table
                         $sql = "SELECT DISTINCT class FROM curriculums ORDER BY FIELD(class, 'Primary 1','Primary 2','Primary 3','Primary 4','Primary 5','Primary 6','Jss 1','Jss 2','Jss 3','SSS 1','SSS 2','SSS 3')";

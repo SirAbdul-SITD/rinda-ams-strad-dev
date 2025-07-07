@@ -14,9 +14,9 @@ ini_set('display_errors', 0);
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 	if (php_sapi_name() !== 'cli') {
 		$_SESSION['redirect_url'] = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/staffs/curriculum/';
-		// Redirect to login page
-		header("Location: login.php");
-		exit();
+	// Redirect to login page
+	header("Location: login.php");
+	exit();
 	} else {
 		die("Not authenticated (CLI mode)");
 	}

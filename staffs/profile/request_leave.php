@@ -118,74 +118,74 @@
         </ul>
 
         <!-- Profile Management -->
-        <p class="text-muted nav-heading mt-4 mb-1">
+          <p class="text-muted nav-heading mt-4 mb-1">
           <span>Profile</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
+          </p>
+          <ul class="navbar-nav flex-fill w-100 mb-2">
+            <li class="nav-item">
             <a class="nav-link" href="profile.php">
               <i class="fe fe-user fe-16"></i>
               <span class="ml-3 item-text">My Profile</span>
-            </a>
-          </li>
-          <li class="nav-item">
+              </a>
+            </li>
+            <li class="nav-item">
             <a class="nav-link" href="edit_profile.php">
               <i class="fe fe-edit-3 fe-16"></i>
               <span class="ml-3 item-text">Edit Profile</span>
-            </a>
-          </li>
-        </ul>
+              </a>
+            </li>
+          </ul>
 
         <!-- Attendance & Leave -->
-        <p class="text-muted nav-heading mt-4 mb-1">
+          <p class="text-muted nav-heading mt-4 mb-1">
           <span>Attendance & Leave</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="my_attendance.php">
-              <i class="fe fe-calendar fe-16"></i>
-              <span class="ml-3 item-text">My Attendance</span>
-            </a>
-          </li>
-          <li class="nav-item active">
+          </p>
+          <ul class="navbar-nav flex-fill w-100 mb-2">
+            <li class="nav-item">
+              <a class="nav-link" href="my_attendance.php">
+                <i class="fe fe-calendar fe-16"></i>
+                <span class="ml-3 item-text">My Attendance</span>
+              </a>
+            </li>
+            <li class="nav-item active">
             <a class="nav-link text-primary" href="request_leave.php">
-              <i class="fe fe-clock fe-16"></i>
-              <span class="ml-3 item-text">Request Leave</span>
-            </a>
-          </li>
-        </ul>
+                <i class="fe fe-clock fe-16"></i>
+                <span class="ml-3 item-text">Request Leave</span>
+              </a>
+            </li>
+          </ul>
 
         <!-- Penalties -->
-        <p class="text-muted nav-heading mt-4 mb-1">
+          <p class="text-muted nav-heading mt-4 mb-1">
           <span>Disciplinary</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
+          </p>
+          <ul class="navbar-nav flex-fill w-100 mb-2">
+            <li class="nav-item">
             <a class="nav-link" href="penalties.php">
               <i class="fe fe-alert-triangle fe-16"></i>
               <span class="ml-3 item-text">Penalties</span>
-            </a>
-          </li>
-        </ul>
+              </a>
+            </li>
+          </ul>
 
         <!-- Navigation -->
-        <p class="text-muted nav-heading mt-4 mb-1">
+          <p class="text-muted nav-heading mt-4 mb-1">
           <span>Navigation</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
+          </p>
+          <ul class="navbar-nav flex-fill w-100 mb-2">
+            <li class="nav-item">
             <a class="nav-link" href="../academics/">
               <i class="fe fe-book fe-16"></i>
               <span class="ml-3 item-text">Academics</span>
-            </a>
-          </li>
-          <li class="nav-item">
+              </a>
+            </li>
+            <li class="nav-item">
             <a class="nav-link" href="../assessments/">
               <i class="fe fe-check-circle fe-16"></i>
               <span class="ml-3 item-text">Assessments</span>
-            </a>
-          </li>
-        </ul>
+              </a>
+            </li>
+          </ul>
       </nav>
     </aside>
     <main role="main" class="main-content">
