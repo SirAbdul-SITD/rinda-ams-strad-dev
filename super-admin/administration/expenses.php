@@ -1,4 +1,5 @@
 <?php require_once '../settings.php'; ?>
+<?php $activePage = 'expenses'; include 'sidebar.php'; ?>
 <!doctype html>
 <html lang="en">
 

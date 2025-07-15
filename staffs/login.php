@@ -20,65 +20,65 @@
   <link rel="stylesheet" href="css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="css/app-dark.css" id="darkTheme" disabled>
   <style>
-    .card {
-      border-radius: 8px;
+    .login-left {
+      background: #0056b3;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
     }
-
-
-    .popup {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      padding: 10px 20px;
-      border-radius: 5px;
-      font-size: 14px;
-      z-index: 9999;
+    .login-left .brand-logo {
+      width: 90px;
+      height: 90px;
+      margin-bottom: 1.5rem;
+      border-radius: 50%;
+      background: #fff;
       display: flex;
       align-items: center;
-      background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
+      justify-content: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .login-left h1 {
+      font-weight: 700;
+      font-size: 2.7rem;
       color: #fff;
+      margin-bottom: 0.3rem;
     }
-
-    .popup.success {
-      background-color: #4CAF50;
-      color: #fff;
+    .login-left p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+      margin-bottom: 0;
     }
-
-    .popup.error {
-      background-color: #F44336;
-      color: white;
+    .login-right {
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      background: #f8f9fa;
     }
-
-    .popup i {
-      margin-right: 5px;
-    }
-
-    @media (max-width: 768px) {
-      .desktop {
-        display: none;
-        min-width: 720px;
+    @media (max-width: 991.98px) {
+      .login-left {
+        min-height: 200px;
+        padding: 2rem 1rem;
       }
-    }
-
-
-    @media (min-width: 768px) {
-      .mobile {
-        display: none;
-        min-width: 720px;
+      .login-right {
+        min-height: auto;
+        padding: 2rem 1rem;
       }
     }
   </style>
 </head>
 
 <body class="light ">
-  <div class="wrapper vh-100">
-    <div class="row align-items-center h-100">
-      <div class="col-lg-6 d-none d-lg-flex">
-      </div> <!-- ./col -->
-      <div class="col-lg-6">
-        <div class="w-50 mx-auto">
-          <form class="mx-auto text-center">
+  <div class="container-fluid vh-100">
+    <div class="row h-100">
+      <!-- Left Side: Brand & Welcome -->
+      <div class="col-lg-6 login-left d-none d-lg-flex">
+        <div>
+          <div class="brand-logo mb-4 text-center">
+            <!-- <img src="../assets/images/logo.jpg" alt="Brand Logo" style="width: 70px; height: 70px; border-radius: 50%;"> -->
             <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
               <svg version="1.1" id="logo" class="navbar-brand-img brand-md" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
                 <g>
@@ -88,24 +88,36 @@
                 </g>
               </svg>
             </a>
-            <h1 class="h6 mb-3">Sign in</h1>
+          </div>
+          <h1>Welcome to Rinda AMS</h1>
+          <p>Empowering Education, Empowering You.<br>Sign in to access your dashboard and resources.</p>
+        </div>
+      </div>
+      <!-- Right Side: Login Form -->
+      <div class="col-lg-6 login-right d-flex align-items-center justify-content-center">
+        <div class="w-100" style="max-width: 400px;">
+          <form class="mx-auto text-center">
+            <a class="navbar-brand mx-auto mt-2 flex-fill text-center d-lg-none mb-4" href="./index.php">
+              <img src="../assets/images/logo.jpg" alt="Brand Logo" style="width: 60px; height: 60px; border-radius: 50%;">
+            </a>
+            <h1 class="h5 mb-3"></h1>
             <div class="form-group">
               <label for="inputEmail" class="sr-only">Email address</label>
-              <input type="email" id="inputEmail" class="form-control form-control-lg" placeholder="Email address" required="" autofocus="">
+              <input type="email" id="inputEmail" class="form-control form-control-lg" placeholder="Email address" required autofocus>
             </div>
             <div class="form-group">
               <label for="inputPassword" class="sr-only">Password</label>
-              <input type="password" id="inputPassword" class="form-control form-control-lg" placeholder="Password" required="">
+              <input type="password" id="inputPassword" class="form-control form-control-lg" placeholder="Password" required>
             </div>
-            <div class="checkbox mb-3">
+            <div class="checkbox mb-3 text-left">
               <label>
                 <input type="checkbox" value="remember-me"> Stay logged in </label>
             </div>
-            <button class="btn btn-lg btn-primary btn-block" type="submit">Let me in</button>
+            <button class="btn btn-lg btn-primary btn-block w-100" type="submit">Let me in</button>
           </form>
-        </div> <!-- .card -->
-      </div> <!-- ./col -->
-    </div> <!-- .row -->
+        </div>
+      </div>
+    </div>
   </div>
   <script src="js/jquery.min.js"></script>
   <script src="js/popper.min.js"></script>

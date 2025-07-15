@@ -85,22 +85,5 @@
         </a>
       </li>
     </ul>
-    <p class="text-muted nav-heading mt-4 mb-1">
-      <span>Navigation</span>
-    </p>
-    <ul class="navbar-nav flex-fill w-100 mb-2">
-      <li class="nav-item">
-        <a class="nav-link" href="../profile/">
-          <i class="fe fe-user fe-16"></i>
-          <span class="ml-3 item-text">Profile</span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="../assessments/">
-          <i class="fe fe-check-circle fe-16"></i>
-          <span class="ml-3 item-text">Assessments</span>
-        </a>
-      </li>
-    </ul>
   </nav>
 </aside> 

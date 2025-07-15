@@ -654,8 +654,7 @@ function editEvent($pdo) {
 
 <body class="vertical light">
   <div class="wrapper">
-    <!-- Header and sidebar code would go here -->
-    <?php require_once('admin-header.php'); ?>
+    <?php $activePage = 'calendar'; include 'sidebar.php'; ?>
     <main role="main" class="main-contentc">
       <div class="container-fluid">
         <!-- Message Alert -->

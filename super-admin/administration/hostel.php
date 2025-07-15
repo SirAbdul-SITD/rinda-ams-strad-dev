@@ -1,4 +1,5 @@
 <?php require_once '../settings.php'; ?>
+<?php $activePage = 'hostel'; include 'sidebar.php'; ?>
 <<<<<<< HEAD
 <?php
 
