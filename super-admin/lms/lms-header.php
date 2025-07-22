@@ -6,7 +6,7 @@ error_reporting(E_ALL);
 // Set PDO to throw exceptions
 // $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-$current_page = basename($_SERVER['PHP_SELF']);
+$current_page = isset($activePage) ? $activePage : basename($_SERVER['PHP_SELF']);
 
 require_once('../settings.php'); ?>
 <!doctype html>
@@ -245,8 +245,8 @@ require_once('../settings.php'); ?>
           <span>Dashboard</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="index.php">
+          <li class="nav-item<?= ($current_page == 'index.php' || $current_page == 'dashboard' || $current_page == 'dashboard.php') ? ' active' : '' ?>">
+            <a class="nav-link<?= ($current_page == 'index.php' || $current_page == 'dashboard' || $current_page == 'dashboard.php') ? ' text-primary' : '' ?>" href="index.php">
               <i class="fe fe-home fe-16"></i>
               <span class="ml-3 item-text">Dashboard</span>
             </a>
@@ -255,8 +255,8 @@ require_once('../settings.php'); ?>
 
         <!-- LMS -->
         <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="courses.php">
+          <li class="nav-item<?= ($current_page == 'courses.php') ? ' active' : '' ?>">
+            <a class="nav-link<?= ($current_page == 'courses.php') ? ' text-primary' : '' ?>" href="courses.php">
               <i class="fe fe-book fe-16"></i>
               <span class="ml-3 item-text">Courses</span>
             </a>
@@ -267,15 +267,15 @@ require_once('../settings.php'); ?>
               <span class="ml-3 item-text">Classes</span>
             </a>
           </li> -->
-          <li class="nav-item">
-            <a class="nav-link" href="nigerian-curriculum.php">
+          <li class="nav-item<?= ($current_page == 'nigerian-curriculum.php' || $current_page == 'curriculum.php') ? ' active' : '' ?>">
+            <a class="nav-link<?= ($current_page == 'nigerian-curriculum.php' || $current_page == 'curriculum.php') ? ' text-primary' : '' ?>" href="nigerian-curriculum.php">
               <i class="fe fe-layers fe-16"></i>
               <span class="ml-3 item-text">curriculums</span>
             </a>
           </li>
        
-          <li class="nav-item">
-            <a class="nav-link" href="chat.php">
+          <li class="nav-item<?= ($current_page == 'chat.php') ? ' active' : '' ?>">
+            <a class="nav-link<?= ($current_page == 'chat.php') ? ' text-primary' : '' ?>" href="chat.php">
               <i class="fe fe-refresh-cw fe-16"></i>
               <span class="ml-3 item-text">Generate</span>
             </a>
@@ -287,26 +287,26 @@ require_once('../settings.php'); ?>
           <span>Lesson Materials</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="audio.php">
+          <li class="nav-item<?= ($current_page == 'audio.php') ? ' active' : '' ?>">
+            <a class="nav-link<?= ($current_page == 'audio.php') ? ' text-primary' : '' ?>" href="audio.php">
               <i class="fe fe-music fe-16"></i>
               <span class="ml-3 item-text">Audio</span>
             </a>
           </li>
-          <li class="nav-item">
-            <a class="nav-link" href="videos.php">
+          <li class="nav-item<?= ($current_page == 'videos.php') ? ' active' : '' ?>">
+            <a class="nav-link<?= ($current_page == 'videos.php') ? ' text-primary' : '' ?>" href="videos.php">
               <i class="fe fe-film fe-16"></i>
               <span class="ml-3 item-text">Video</span>
             </a>
           </li>
-          <li class="nav-item">
-            <a class="nav-link" href="documents.php">
+          <li class="nav-item<?= ($current_page == 'documents.php') ? ' active' : '' ?>">
+            <a class="nav-link<?= ($current_page == 'documents.php') ? ' text-primary' : '' ?>" href="documents.php">
               <i class="fe fe-file-text fe-16"></i>
               <span class="ml-3 item-text">Documents</span>
             </a>
           </li>
-          <li class="nav-item">
-            <a class="nav-link" href="file-manager.php">
+          <li class="nav-item<?= ($current_page == 'file-manager.php') ? ' active' : '' ?>">
+            <a class="nav-link<?= ($current_page == 'file-manager.php') ? ' text-primary' : '' ?>" href="file-manager.php">
               <i class="fe fe-folder fe-16"></i>
               <span class="ml-3 item-text">File Manager</span>
             </a>
@@ -318,8 +318,8 @@ require_once('../settings.php'); ?>
           <span>Reports</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="reports.php">
+          <li class="nav-item<?= ($current_page == 'reports.php') ? ' active' : '' ?>">
+            <a class="nav-link<?= ($current_page == 'reports.php') ? ' text-primary' : '' ?>" href="reports.php">
               <i class="fe fe-pie-chart fe-16"></i>
               <span class="ml-3 item-text">Analytics</span>
             </a>

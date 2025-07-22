@@ -401,30 +401,6 @@
 
 
 
-                  <!-- Video.js library -->
-                  <script src="video.js"></script>
-
-                  <script>
-                    // Initialize Video.js player
-                    document.addEventListener('DOMContentLoaded', function() {
-                      var player = videojs('videoPlayer');
-
-                      // Listen for modal close event to pause the video
-                      $('#yourModal').on('hidden.bs.modal', function() {
-                        player.pause();
-                      });
-
-                      // Listen for click event on the video container to toggle fullscreen
-                      var videoContainer = document.querySelector('.video-container');
-                      videoContainer.addEventListener('click', function() {
-                        if (!player.isFullscreen()) {
-                          player.requestFullscreen();
-                        } else {
-                          player.exitFullscreen();
-                        }
-                      });
-                    });
-                  </script>
 
                   <!-- end video js -->
 
@@ -525,6 +501,31 @@
       </div>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
+
+                  <!-- Video.js library -->
+                  <script src="video.js"></script>
+
+                  <script>
+                    // Initialize Video.js player
+                    document.addEventListener('DOMContentLoaded', function() {
+                      var player = videojs('videoPlayer');
+
+                      // Listen for modal close event to pause the video
+                      $('#yourModal').on('hidden.bs.modal', function() {
+                        player.pause();
+                      });
+
+                      // Listen for click event on the video container to toggle fullscreen
+                      var videoContainer = document.querySelector('.video-container');
+                      videoContainer.addEventListener('click', function() {
+                        if (!player.isFullscreen()) {
+                          player.requestFullscreen();
+                        } else {
+                          player.exitFullscreen();
+                        }
+                      });
+                    });
+                  </script>
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>

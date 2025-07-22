@@ -42,10 +42,10 @@
         <div class="modal-body px-5">
           <div class="row align-items-center">
             <div class="col-6 text-center">
-              <div class="squircle bg-success justify-content-center">
+              <div class="squircle bg-secondary justify-content-center">
                 <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
               </div>
-              <p class="text-success">Dashboard</p>
+              <p class="text-secondary control-panel-text">Dashboard</p>
             </div>
             <div class="col-6 text-center con-item">
               <a href="../academiics/" style="text-decoration: none;">
@@ -59,10 +59,10 @@
           <div class="row align-items-center">
             <div class="col-6 text-center con-item">
               <a href="../lms" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
+                <div class="squircle bg-success justify-content-center">
                   <i class="fe fe-trello fe-32 align-self-center text-white"></i>
                 </div>
-                <p class="text-secondary control-panel-text">E-Learning</p>
+                <p class="text-success">E-Learning</p>
               </a>
             </div>
             <div class="col-6 text-center con-item">

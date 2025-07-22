@@ -423,5 +423,6 @@
       options: { responsive: true, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
     });
   </script>
+  <?php include 'noty-module.php' ?>
 </body>
 </html> 

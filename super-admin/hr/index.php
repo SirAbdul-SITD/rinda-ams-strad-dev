@@ -101,123 +101,7 @@
     </nav>
 
     <!-- Sidebar -->
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
-              <g>
-                <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
-                <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
-                <polygon class="st0" points="78,33 15,33 24,15 87,15 	" />
-              </g>
-            </svg>
-          </a>
-        </div>
-
-        <!-- Staffs Section -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Staffs</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="index.php">
-              <i class="fe fe-home fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="staff.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Staffs Directory</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="department.php">
-              <i class="fe fe-users fe-16"></i>
-              <span class="ml-3 item-text">Department</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="designation.php">
-              <i class="fe fe-book fe-16"></i>
-              <span class="ml-3 item-text">Designation</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="attendance.php">
-              <i class="fe fe-calendar fe-16"></i>
-              <span class="ml-3 item-text">Attendance</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="fingerprints.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Fingerprints</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="penalties.php">
-              <i class="fe fe-alert-triangle fe-16"></i>
-              <span class="ml-3 item-text">Penalties</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="penalties-types.php">
-              <i class="fe fe-list fe-16"></i>
-              <span class="ml-3 item-text">Penalty Types</span>
-            </a>
-          </li>
-        </ul>
-
-        <!-- Leave Section -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Leave</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="leave-application.php">
-              <i class="fe fe-home fe-16"></i>
-              <span class="ml-3 item-text">Leave Application</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="leave-category.php">
-              <i class="fe fe-copy fe-16"></i>
-              <span class="ml-3 item-text">Leave Category</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="approved-leave.php">
-              <i class="fe fe-server fe-16"></i>
-              <span class="ml-3 item-text">Approved Leave</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="pending-leave.php">
-              <i class="fe fe-fast-forward fe-16"></i>
-              <span class="ml-3 item-text">Pending Requests</span>
-            </a>
-          </li>
-        </ul>
-
-        <!-- Extras Section -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Extras</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="payroll.php">
-              <i class="fe fe-dollar-sign fe-16"></i>
-              <span class="ml-3 item-text">Payroll</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </aside>
+    <?php include 'sidebar.php'; ?>
 
     <!-- Main Content -->
     <main role="main" class="main-content">
@@ -533,6 +417,161 @@
           </div>
         </div>
       </div>
+      <!-- .container-fluid -->
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-sm" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="list-group list-group-flush my-n3">
+                  <div class="list-group-item bg-transparent">
+                    <div class="row align-items-center">
+                      <div class="col-auto">
+                        <span class="fe fe-box fe-24"></span>
+                      </div>
+                      <div class="col">
+                        <small><strong>Package has uploaded successfull</strong></small>
+                        <div class="my-0 text-muted small">Package is zipped and uploaded</div>
+                        <small class="badge badge-pill badge-light text-muted">1m ago</small>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="list-group-item bg-transparent">
+                    <div class="row align-items-center">
+                      <div class="col-auto">
+                        <span class="fe fe-download fe-24"></span>
+                      </div>
+                      <div class="col">
+                        <small><strong>Widgets are updated successfull</strong></small>
+                        <div class="my-0 text-muted small">Just create new layout Index, form, table</div>
+                        <small class="badge badge-pill badge-light text-muted">2m ago</small>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="list-group-item bg-transparent">
+                    <div class="row align-items-center">
+                      <div class="col-auto">
+                        <span class="fe fe-inbox fe-24"></span>
+                      </div>
+                      <div class="col">
+                        <small><strong>Notifications have been sent</strong></small>
+                        <div class="my-0 text-muted small">Fusce dapibus, tellus ac cursus commodo</div>
+                        <small class="badge badge-pill badge-light text-muted">30m ago</small>
+                      </div>
+                    </div> <!-- / .row -->
+                  </div>
+                  <div class="list-group-item bg-transparent">
+                    <div class="row align-items-center">
+                      <div class="col-auto">
+                        <span class="fe fe-link fe-24"></span>
+                      </div>
+                      <div class="col">
+                        <small><strong>Link was attached to menu</strong></small>
+                        <div class="my-0 text-muted small">New layout has been attached to the menu</div>
+                        <small class="badge badge-pill badge-light text-muted">1h ago</small>
+                      </div>
+                    </div>
+                  </div> <!-- / .row -->
+                </div> <!-- / .list-group -->
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal">Clear All</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body px-5">
+                <div class="row align-items-center">
+                  <div class="col-6 text-center">
+                    <a href="#" style="text-decoration: none;">
+                      <div class="squircle bg-secondary justify-content-center">
+                        <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
+                      </div>
+                      <p class="text-white">Dashboard</p>
+                    </a>
+                  </div>
+                  <div class="col-6 text-center">
+                    <a href="../academics/" style="text-decoration: none;">
+                      <div class="squircle bg-secondary justify-content-center">
+                        <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
+                      </div>
+                      <p class="text-white">Academics</p>
+                    </a>
+                  </div>
+                </div>
+                <div class="row align-items-center">
+                  <div class="col-6 text-center">
+                    <a href="../lms" style="text-decoration: none;">
+                      <div class="squircle bg-secondary justify-content-center">
+                        <i class="fe fe-trello fe-32 align-self-center text-white"></i>
+                      </div>
+                      <p class="text-white">E-Learning</p>
+                    </a>
+                  </div>
+                  <div class="col-6 text-center">
+                    <a href="../messages" style="text-decoration: none;">
+                      <div class="squircle bg-secondary justify-content-center">
+                        <i class="fe fe-mail fe-32 align-self-center text-white"></i>
+                      </div>
+                      <p class="text-white">Messages</p>
+                    </a>
+                  </div>
+                </div>
+                <div class="row align-items-center">
+                  <div class="col-6 text-center">
+                    <a href="../shop" style="text-decoration: none;">
+                      <div class="squircle bg-secondary justify-content-center">
+                        <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
+                      </div>
+                      <p class="text-white">Shop</p>
+                    </a>
+                  </div>
+                  <div class="col-6 text-center">
+                    <a href="#" style="text-decoration: none;">
+                      <div class="squircle bg-success justify-content-center text-white">
+                        <i class="fe fe-users fe-32 align-self-center"></i>
+                      </div>
+                      <p class="text-success">HR</p>
+                    </a>
+                  </div>
+                </div>
+                <div class="row align-items-center">
+                  <div class="col-6 text-center">
+                    <a href="../assessments" style="text-decoration: none;">
+                      <div class="squircle bg-secondary justify-content-center">
+                        <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
+                      </div>
+                      <p class="text-white">Assessments</p>
+                    </a>
+                  </div>
+                  <div class="col-6 text-center">
+                    <a href="#" style="text-decoration: none;">
+                      <div class="squircle bg-secondary justify-content-center">
+                        <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
+                      </div>
+                      <p class="text-muted">Settings</p>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
     </main>
   </div>
 

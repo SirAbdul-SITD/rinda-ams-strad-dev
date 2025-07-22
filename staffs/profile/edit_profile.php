@@ -364,6 +364,7 @@ $gender = $staff['gender'];
           </div>
         </div>
       </div>
+      <?php include 'footer.php' ?>
     </main>
   </div>
   <script src="../js/jquery.min.js"></script>

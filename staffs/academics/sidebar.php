@@ -1,3 +1,4 @@
+<?php if (!isset($current_page)) { $current_page = basename($_SERVER['PHP_SELF']); } ?>
 <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
   <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
     <i class="fe fe-x"><span class="sr-only"></span></i>
@@ -14,8 +15,8 @@
       <span>Dashboard</span>
     </p>
     <ul class="navbar-nav flex-fill w-100 mb-2">
-      <li class="nav-item">
-        <a class="nav-link" href="index.php">
+      <li class="nav-item <?php if($current_page == 'index.php') echo 'active'; ?>">
+        <a class="nav-link <?php if($current_page == 'index.php') echo 'text-primary'; ?>" href="index.php">
           <i class="fe fe-codesandbox fe-16"></i>
           <span class="ml-3 item-text">Dashboard</span>
         </a>
@@ -25,26 +26,26 @@
       <span>Academics</span>
     </p>
     <ul class="navbar-nav flex-fill w-100 mb-2">
-      <li class="nav-item">
-        <a class="nav-link" href="students.php">
+      <li class="nav-item <?php if($current_page == 'students.php') echo 'active'; ?>">
+        <a class="nav-link <?php if($current_page == 'students.php') echo 'text-primary'; ?>" href="students.php">
           <i class="fe fe-users fe-16"></i>
           <span class="ml-3 item-text">My Students</span>
         </a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="subjects.php">
+      <li class="nav-item <?php if($current_page == 'subjects.php') echo 'active'; ?>">
+        <a class="nav-link <?php if($current_page == 'subjects.php') echo 'text-primary'; ?>" href="subjects.php">
           <i class="fe fe-server fe-16"></i>
           <span class="ml-3 item-text">My Subjects</span>
         </a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="classes.php">
+      <li class="nav-item <?php if($current_page == 'classes.php') echo 'active'; ?>">
+        <a class="nav-link <?php if($current_page == 'classes.php') echo 'text-primary'; ?>" href="classes.php">
           <i class="fe fe-home fe-16"></i>
           <span class="ml-3 item-text">My Classes</span>
         </a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="mark_attendance.php">
+      <li class="nav-item <?php if($current_page == 'mark_attendance.php') echo 'active'; ?>">
+        <a class="nav-link <?php if($current_page == 'mark_attendance.php') echo 'text-primary'; ?>" href="mark_attendance.php">
           <i class="fe fe-calendar fe-16"></i>
           <span class="ml-3 item-text">Mark Student Attendance</span>
         </a>
@@ -55,8 +56,8 @@
       <span>Learning</span>
     </p>
     <ul class="navbar-nav flex-fill w-100 mb-2">
-      <li class="nav-item">
-        <a class="nav-link" href="courses.php">
+      <li class="nav-item <?php if($current_page == 'courses.php') echo 'active'; ?>">
+        <a class="nav-link <?php if($current_page == 'courses.php') echo 'text-primary'; ?>" href="courses.php">
           <i class="fe fe-book fe-16"></i>
           <span class="ml-3 item-text">Courses</span>
         </a>
@@ -66,20 +67,20 @@
       <span>General</span>
     </p>
     <ul class="navbar-nav flex-fill w-100 mb-2">
-      <li class="nav-item">
-        <a class="nav-link" href="all-students.php">
+      <li class="nav-item <?php if($current_page == 'all-students.php') echo 'active'; ?>">
+        <a class="nav-link <?php if($current_page == 'all-students.php') echo 'text-primary'; ?>" href="all-students.php">
           <i class="fe fe-users fe-16"></i>
           <span class="ml-3 item-text">All Students</span>
         </a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="all-subjects.php">
+      <li class="nav-item <?php if($current_page == 'all-subjects.php') echo 'active'; ?>">
+        <a class="nav-link <?php if($current_page == 'all-subjects.php') echo 'text-primary'; ?>" href="all-subjects.php">
           <i class="fe fe-server fe-16"></i>
           <span class="ml-3 item-text">All Subjects</span>
         </a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="all-classes.php">
+      <li class="nav-item <?php if($current_page == 'all-classes.php') echo 'active'; ?>">
+        <a class="nav-link <?php if($current_page == 'all-classes.php') echo 'text-primary'; ?>" href="all-classes.php">
           <i class="fe fe-home fe-16"></i>
           <span class="ml-3 item-text">All Classes</span>
         </a>
