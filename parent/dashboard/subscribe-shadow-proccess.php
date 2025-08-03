@@ -1,0 +1,95 @@
+<?php
+require '../settings.php';
+
+try {
+    if (isset($_POST['id']) && isset($_POST['duration'])) {
+        $id = $_POST['id'];
+        $duration = $_POST['duration'];
+
+        // Fetch the student details
+        $query = "SELECT s.id, s.class_id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.section_id, t.section 
+                  FROM students s 
+                  INNER JOIN classes c ON s.class_id = c.id 
+                  INNER JOIN sections t ON c.section_id = t.id 
+                  WHERE s.id = :id";
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+        $student = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$student) {
+            echo json_encode(['success' => false, 'message' => 'Student not found']);
+            exit();
+        }
+
+        // Determine shadow based on the class_id and section_id
+        $shadow = null;
+
+        if ($student['class_id'] == 1) {
+            echo json_encode(['success' => false, 'message' => 'Not applicable to student class']);
+            exit();
+        } elseif (in_array($student['class_id'], [2, 19, 20])) {
+            $shadow = 1;
+        } elseif ($student['section_id'] == 4) {
+            $shadow = 2;
+        } elseif ($student['section_id'] == 5) {
+            $shadow = 3;
+        }
+
+        if (!$shadow) {
+            echo json_encode(['success' => false, 'message' => 'Invalid duration or class/section: ']);
+            exit();
+        }
+
+        // Fetch the shadow amount
+        $query = "SELECT amount FROM shadow_fees WHERE id = :shadow";
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':shadow', $shadow, PDO::PARAM_INT);
+        $stmt->execute();
+        $shadowes = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$shadowes) {
+            echo json_encode(['success' => false, 'message' => 'Shadow amount not found']);
+            exit();
+        }
+
+        $amount = ($duration == '1') ? $shadowes['amount'] : $shadowes['amount'] * 3;
+
+        // Check if the subscription already exists
+        $query = "
+            SELECT status 
+            FROM shadow_members 
+            WHERE shadow_id = :shadow AND student_id = :student_id AND session = :session AND term = :term AND duration = :duration";
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':shadow', $shadow, PDO::PARAM_INT);
+        $stmt->bindParam(':student_id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':session', $curr_session, PDO::PARAM_STR);
+        $stmt->bindParam(':term', $term, PDO::PARAM_INT);
+        $stmt->bindParam(':duration', $duration, PDO::PARAM_STR);
+        $stmt->execute();
+        $member_available = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        if (count($member_available) > 0) {
+            echo json_encode(['success' => false, 'message' => 'A subscription like this already exists']);
+            exit();
+        }
+
+
+        // Format the amount with the Naira sign
+        $formatted_amount = '₦ ' . number_format($amount, 2);
+
+        echo json_encode([
+            'success' => true,
+            'formatted_amount' => $formatted_amount,
+            'duration' => $duration,
+            'amount' => $amount,
+            'shadow_id' => $shadow,
+            'student_id' => $student['id'],
+            'student_name' => $student['full_name']
+        ]);
+    } else {
+        echo json_encode(['success' => false, 'message' => 'Invalid Request']);
+    }
+} catch (Exception $e) {
+    echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
+}
