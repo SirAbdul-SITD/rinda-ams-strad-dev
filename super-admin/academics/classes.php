@@ -10,6 +10,8 @@
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
   <title>All Classes - Academics | Rinda AMS</title>
+  <!-- Custom styles for this page -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -23,16 +25,58 @@
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
   <style>
-    .card {
-      border-radius: 8px;
+    :root {
+      --primary-color: #4e73df;
+      --secondary-color: #858796;
+      --success-color: #1cc88a;
+      --info-color: #36b9cc;
+      --warning-color: #f6c23e;
+      --danger-color: #e74a3b;
     }
 
-    .modal-shortcut .con-item {
-      transition: transform 0.2s ease, color 0.2s ease;
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     }
 
-    .modal-shortcut .con-item:hover {
-      transform: scale(1.05);
+    .card { 
+      border-radius: 12px; 
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+    }
+    
+    .stat-card { 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+      color: white; 
+      border: none;
+    }
+    
+    .stat-card.success { 
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); 
+    }
+    
+    .stat-card.warning { 
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); 
+    }
+    
+    .stat-card.info { 
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); 
+    }
+    
+    .circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
+    
+    .circle-sm {
+      width: 40px;
+      height: 40px;
+    }
+    
+    .text-white-50 {
+      color: rgba(255, 255, 255, 0.8) !important;
     }
 
     .popup {
@@ -46,7 +90,6 @@
       display: flex;
       align-items: center;
       background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
       color: #fff;
     }
 
@@ -70,7 +113,6 @@
         min-width: 720px;
       }
     }
-
 
     @media (min-width: 768px) {
       .mobile {
@@ -143,21 +185,167 @@
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="page-title">All Classes</h2>
+            <!-- Page Header -->
+            <div class="row align-items-center mb-4">
+              <div class="col-md-6">
+                <h2 class="h3 mb-0 text-gray-800">Class Management</h2>
+                <p class="text-muted mb-0">Manage and monitor all class records</p>
               </div>
-              <div class="col-auto">
-                <button type="button" class="btn btn-primary" data-toggle="modal"
-                  data-target="#eventModal">Assign</button>
-                <button type="button" class="btn btn-success" id="addClassBtn">Add Class</button>
-
+              <div class="col-md-6 text-md-right">
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#eventModal">
+                  <i class="fe fe-user-plus mr-2"></i>Assign Teacher
+                </button>
+                <button type="button" class="btn btn-success" id="addClassBtn">
+                  <i class="fe fe-plus mr-2"></i>Add New Class
+                </button>
+              </div>
+            </div>
+            
+            <!-- Stats Cards -->
+            <?php
+            // Get class statistics with error handling
+            try {
+                $total_classes = $pdo->query("SELECT COUNT(*) FROM classes WHERE status = 1")->fetchColumn();
+                $total_sections = $pdo->query("SELECT COUNT(DISTINCT section_id) FROM classes WHERE status = 1")->fetchColumn();
+                
+                // Check if class_teachers table exists
+                $tableExists = $pdo->query("SHOW TABLES LIKE 'class_teachers'")->rowCount() > 0;
+                $total_teachers = $tableExists ? 
+                    $pdo->query("SELECT COUNT(DISTINCT teacher_id) FROM class_teachers")->fetchColumn() : 0;
+                
+                $total_students = $pdo->query("SELECT COUNT(*) FROM students WHERE status = 1")->fetchColumn();
+            } catch (PDOException $e) {
+                // Default values if any query fails
+                $total_classes = 0;
+                $total_sections = 0;
+                $total_teachers = 0;
+                $total_students = 0;
+                
+                // Log error but don't show to user
+                error_log("Error fetching class statistics: " . $e->getMessage());
+            }
+            ?>
+            <div class="row mb-4">
+              <div class="col-md-6 col-xl-3 mb-4">
+                <div class="card shadow stat-card">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-layers text-white mb-0"></i>
+                        </span>
+                      </div>
+                      <div class="col pr-0">
+                        <p class="small text-white-50 mb-0">Total Classes</p>
+                        <span class="h3 mb-0 text-white"><?= $total_classes ?></span>
+                        <span class="small text-white-50">Active</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6 col-xl-3 mb-4">
+                <div class="card shadow stat-card success">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-grid text-white mb-0"></i>
+                        </span>
+                      </div>
+                      <div class="col pr-0">
+                        <p class="small text-white-50 mb-0">Sections</p>
+                        <span class="h3 mb-0 text-white"><?= $total_sections ?></span>
+                        <span class="small text-white-50">Active</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6 col-xl-3 mb-4">
+                <div class="card shadow stat-card info">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-user text-white mb-0"></i>
+                        </span>
+                      </div>
+                      <div class="col pr-0">
+                        <p class="small text-white-50 mb-0">Teachers</p>
+                        <span class="h3 mb-0 text-white"><?= $total_teachers ?></span>
+                        <span class="small text-white-50">Assigned</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6 col-xl-3 mb-4">
+                <div class="card shadow stat-card warning">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-users text-white mb-0"></i>
+                        </span>
+                      </div>
+                      <div class="col pr-0">
+                        <p class="small text-white-50 mb-0">Students</p>
+                        <span class="h3 mb-0 text-white"><?= $total_students ?></span>
+                        <span class="small text-white-50">Enrolled</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
 
 
-            <div class="row my-4"><!-- Add Class -->
+            <!-- Classes Table -->
+            <div class="card shadow mb-4">
+              <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Class Records</h6>
+                <div class="dropdown no-arrow">
+                  <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                  </a>
+                  <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink">
+                    <div class="dropdown-header">Export Options:</div>
+                    <a class="dropdown-item" href="#"><i class="fas fa-file-pdf text-danger mr-2"></i>Export as PDF</a>
+                    <a class="dropdown-item" href="#"><i class="fas fa-file-excel text-success mr-2"></i>Export as Excel</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="#"><i class="fas fa-print text-gray-600 mr-2"></i>Print</a>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="row mb-4">
+                  <div class="col-md-6">
+                    <!-- <div class="search-box">
+                      <i class="fe fe-search"></i>
+                      <input type="text" class="form-control" id="searchInput" placeholder="Search classes...">
+                    </div> -->
+                  </div>
+                  <div class="col-md-6 text-md-right">
+                    <div class="btn-group">
+                      <button type="button" class="btn btn-outline-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fe fe-filter mr-2"></i>Filter
+                      </button>
+                      <div class="dropdown-menu dropdown-menu-right">
+                        <a class="dropdown-item" href="#">All Classes</a>
+                        <a class="dropdown-item" href="#">Active</a>
+                        <a class="dropdown-item" href="#">Inactive</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#">By Section</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Add Class -->
               <div class="col-md-12 mb-2" id="addClassForm" style="display: none;">
                 <div class="card shadow">
                   <div class="card-body">

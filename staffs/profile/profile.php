@@ -1,23 +1,59 @@
 <?php
+// Enable error reporting
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 require_once '../settings.php';
-if (!isset($_SESSION['user_id'])) { die('Session user_id not set'); }
-$staff_id = $_SESSION['user_id'];
-$stmt = $pdo->prepare('SELECT s.*, d.name AS department, g.name AS designation FROM staffs s 
-    LEFT JOIN departments d ON s.department_id = d.id 
-    LEFT JOIN designations g ON s.designation_id = g.id 
-    WHERE s.id = ?');
-$stmt->execute([$staff_id]);
-$staff = $stmt->fetch(PDO::FETCH_ASSOC);
-if (!$staff) { die('Staff profile not found.'); }
-$profile_img = '../../uploads/staff-profiles/' . ($staff['gender'] == 'Female' ? '2.jpeg' : '1.jpeg');
-if (!empty($staff['profile_image']) && file_exists('../../uploads/staff-profiles/' . $staff['profile_image'])) {
-    $profile_img = '../../uploads/staff-profiles/' . $staff['profile_image'];
-} elseif (file_exists('../../uploads/staff-profiles/' . $staff_id . '.jpeg')) {
-    $profile_img = '../../uploads/staff-profiles/' . $staff_id . '.jpeg';
+
+// Check if user is logged in
+if (!isset($_SESSION['user_id'])) { 
+    die('Error: User not logged in. Please log in first.');
 }
-$full_name = $staff['first_name'] . ' ' . $staff['last_name'];
-$account_type = $staff['type'];
-$gender = $staff['gender'];
+
+$staff_id = $_SESSION['user_id'];
+
+// Verify database connection
+if (!isset($pdo)) {
+    die('Error: Database connection failed');
+}
+
+try {
+    // First, check if the staff exists
+    $checkStmt = $pdo->prepare('SELECT id FROM staffs WHERE id = ?');
+    $checkStmt->execute([$staff_id]);
+    
+    if ($checkStmt->rowCount() === 0) {
+        die('Error: No staff found with ID: ' . htmlspecialchars($staff_id));
+    }
+
+    // Then fetch the full profile
+    $stmt = $pdo->prepare('SELECT s.*, d.name AS department, g.name AS designation 
+                          FROM staffs s 
+                          LEFT JOIN departments d ON s.department_id = d.id 
+                          LEFT JOIN designations g ON s.designation_id = g.id 
+                          WHERE s.id = ?');
+    $stmt->execute([$staff_id]);
+    $staff = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$staff) {
+        // Check for SQL errors
+        $error = $stmt->errorInfo();
+        die('Error fetching staff profile. SQL Error: ' . $error[2]);
+    }
+
+    $profile_img = '../../uploads/staff-profiles/' . ($staff['gender'] == 'Female' ? '2.jpeg' : '1.jpeg');
+    if (!empty($staff['profile_image']) && file_exists('../../uploads/staff-profiles/' . $staff['profile_image'])) {
+        $profile_img = '../../uploads/staff-profiles/' . $staff['profile_image'];
+    } elseif (file_exists('../../uploads/staff-profiles/' . $staff_id . '.jpeg')) {
+        $profile_img = '../../uploads/staff-profiles/' . $staff_id . '.jpeg';
+    }
+    $full_name = $staff['first_name'] . ' ' . $staff['last_name'];
+    $account_type = $staff['type'];
+    $gender = $staff['gender'];
+
+} catch (PDOException $e) {
+    die('Database Error: ' . $e->getMessage());
+}
 ?>
 <!doctype html>
 <html lang="en">

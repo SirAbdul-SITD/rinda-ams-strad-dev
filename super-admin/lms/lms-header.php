@@ -314,17 +314,7 @@ require_once('../settings.php'); ?>
         </ul>
 
         <!-- Reports -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Reports</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item<?= ($current_page == 'reports.php') ? ' active' : '' ?>">
-            <a class="nav-link<?= ($current_page == 'reports.php') ? ' text-primary' : '' ?>" href="reports.php">
-              <i class="fe fe-pie-chart fe-16"></i>
-              <span class="ml-3 item-text">Analytics</span>
-            </a>
-          </li>
-        </ul>
+       
       </nav>
     </aside>
     

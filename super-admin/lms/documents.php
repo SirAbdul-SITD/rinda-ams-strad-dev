@@ -524,7 +524,7 @@ function formatSize($bytes) {
         </ul>
 
         <!-- Reports -->
-        <p class="text-muted nav-heading mt-4 mb-1">
+        <!-- <p class="text-muted nav-heading mt-4 mb-1">
           <span>Reports</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
@@ -534,7 +534,7 @@ function formatSize($bytes) {
               <span class="ml-3 item-text">Analytics</span>
             </a>
           </li>
-        </ul>
+        </ul> -->
       </nav>
     </aside>
     

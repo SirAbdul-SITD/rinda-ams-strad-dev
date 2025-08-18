@@ -50,21 +50,30 @@ try {
     // Handle file upload if thumbnail is provided
     $thumbnail_path = null;
     if (isset($_FILES['thumbnail']) && $_FILES['thumbnail']['error'] === UPLOAD_ERR_OK) {
-        $upload_dir = 'uploads/courses/';
-        $full_upload_dir = __DIR__ . '/../' . $upload_dir;
+        // Define upload directories (relative and absolute paths)
+        $upload_dir = '/opt/lampp/htdocs/strad/super-admin/uploads/courses/';
+        $full_upload_dir = $upload_dir;
         
-        // Check if directory exists and is writable
+        // Create directory if it doesn't exist
         if (!file_exists($full_upload_dir)) {
-            // Try to create directory with proper permissions
-            if (!@mkdir($full_upload_dir, 0777, true)) {
-                error_log("Failed to create directory: " . $full_upload_dir . " - Error: " . error_get_last()['message']);
-                sendJsonResponse(false, 'Error creating upload directory. Please check server permissions.');
+            if (!@mkdir($full_upload_dir, 0755, true)) {
+                $error = error_get_last();
+                error_log("Failed to create directory: " . $full_upload_dir . " - Error: " . ($error ? $error['message'] : 'Unknown error'));
+                sendJsonResponse(false, 'Error creating upload directory. Please check server permissions. ' . 
+                    'The web server needs write permissions to the /super-admin/lms/uploads/courses/ directory.');
             }
-            // Ensure proper permissions after creation
-            @chmod($full_upload_dir, 0777);
-        } elseif (!is_writable($full_upload_dir)) {
-            error_log("Directory not writable: " . $full_upload_dir . " - Current permissions: " . substr(sprintf('%o', fileperms($full_upload_dir)), -4));
-            sendJsonResponse(false, 'Upload directory is not writable. Please check server permissions.');
+        }
+        
+        // Verify directory is writable
+        if (!is_writable($full_upload_dir)) {
+            $perms = substr(sprintf('%o', fileperms($full_upload_dir)), -4);
+            error_log("Directory not writable: " . $full_upload_dir . " - Current permissions: " . $perms);
+            
+            // Try to make it writable
+            if (!@chmod($full_upload_dir, 0755)) {
+                sendJsonResponse(false, 'Upload directory is not writable. Please make sure the web server has write permissions to: ' . 
+                    $full_upload_dir . ' (Current permissions: ' . $perms . ')');
+            }
         }
         
         $file_info = pathinfo($_FILES['thumbnail']['name']);
@@ -84,8 +93,20 @@ try {
         
         // Try to move the uploaded file
         if (!@move_uploaded_file($_FILES['thumbnail']['tmp_name'], $full_path)) {
-            error_log("Failed to move uploaded file to: " . $full_path . " - Error: " . error_get_last()['message']);
-            sendJsonResponse(false, 'Error uploading file. Please check server permissions.');
+            $error = error_get_last();
+            error_log("Failed to move uploaded file to: " . $full_path . " - Error: " . ($error ? $error['message'] : 'Unknown error'));
+            
+            // Check if the directory exists and is writable
+            $dir = dirname($full_path);
+            if (!is_dir($dir)) {
+                sendJsonResponse(false, 'Upload directory does not exist: ' . $dir);
+            } elseif (!is_writable($dir)) {
+                $perms = substr(sprintf('%o', fileperms($dir)), -4);
+                sendJsonResponse(false, 'Cannot write to directory: ' . $dir . 
+                    '. Please make sure the web server has write permissions. (Current permissions: ' . $perms . ')');
+            } else {
+                sendJsonResponse(false, 'Error saving uploaded file. Please try again or contact support.');
+            }
         }
         
         // Ensure proper file permissions

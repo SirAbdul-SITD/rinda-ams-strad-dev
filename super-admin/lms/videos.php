@@ -179,7 +179,7 @@ try {
     $folders = [];
 }
 ?>
-
+<?php include('./lms-header.php'); ?>
 <!-- Loading spinner -->
 <div class="spinner-container" id="loadingSpinner">
     <div class="spinner-border text-primary" role="status">
@@ -188,7 +188,7 @@ try {
 </div>
 
 <!-- Navigation -->
-<?php include('./lms-header.php'); ?>
+
 <div class="wrapper">
     <main role="main" class="main-content">
         <div class="container-fluid">

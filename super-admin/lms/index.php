@@ -33,21 +33,70 @@ require_once('../settings.php'); ?>
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
   <style>
-    .card {
-      border-radius: 8px;
+    :root {
+      --primary-color: #4e73df;
+      --secondary-color: #858796;
+      --success-color: #1cc88a;
+      --info-color: #36b9cc;
+      --warning-color: #f6c23e;
+      --danger-color: #e74a3b;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    .card { 
+      border-radius: 12px; 
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
       transition: transform 0.3s ease;
+      border: none;
     }
     
     .card:hover {
       transform: translateY(-5px);
       box-shadow: 0 10px 20px rgba(0,0,0,0.1);
     }
+
+    .stat-card { 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+      color: white; 
+      border: none;
+    }
+    
+    .stat-card.success { 
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); 
+    }
+    
+    .stat-card.warning { 
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); 
+    }
+    
+    .stat-card.info { 
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); 
+    }
+    
+    .circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
+    
+    .circle-sm {
+      width: 40px;
+      height: 40px;
+    }
+    
+    .text-white-50 {
+      color: rgba(255, 255, 255, 0.8) !important;
+    }
     
     .progress-sm {
       height: 0.5rem;
     }
-    
-    .stat-card-icon {
       font-size: 2rem;
       opacity: 0.3;
     }
@@ -243,17 +292,7 @@ require_once('../settings.php'); ?>
         </ul>
 
         <!-- Reports -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Reports</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="reports.php">
-              <i class="fe fe-pie-chart fe-16"></i>
-              <span class="ml-3 item-text">Analytics</span>
-            </a>
-          </li>
-        </ul>
+      
       </nav>
     </aside>
     
@@ -271,74 +310,71 @@ require_once('../settings.php'); ?>
             </div>
             
             <!-- Stats Cards Row -->
-            <div class="row">
-             
-            <?php
-// Get statistics data
-try {
-  // Total published videos
-  $stmt = $pdo->query("SELECT COUNT(*) as total FROM videos WHERE status = 'published'");
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  $total_videos = $row['total'] ?? 0;
+            <div class="row mb-4">
+              <?php
+              // Get statistics data
+              try {
+                // Total published videos
+                $stmt = $pdo->query("SELECT COUNT(*) as total FROM videos WHERE status = 'published'");
+                $row = $stmt->fetch(PDO::FETCH_ASSOC);
+                $total_videos = $row['total'] ?? 0;
 
-  // Total video views (assuming there's a 'views' column in `videos`)
-  $stmt = $pdo->query("SELECT SUM(views) as total_views FROM videos WHERE status = 'published'");
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  $video_views = $row['total_views'] ?? 0;
+                // Total video views
+                $stmt = $pdo->query("SELECT SUM(views) as total_views FROM videos WHERE status = 'published'");
+                $row = $stmt->fetch(PDO::FETCH_ASSOC);
+                $video_views = $row['total_views'] ?? 0;
 
-  // Total Audio Uploaded
-  $stmt = $pdo->query("SELECT COUNT(*) as total_audio FROM lms_audio WHERE status = 'published'");
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  $total_audio = $row['total_audio'] ?? 0;
+                // Total Audio Uploaded
+                $stmt = $pdo->query("SELECT COUNT(*) as total_audio FROM lms_audio WHERE status = 'published'");
+                $row = $stmt->fetch(PDO::FETCH_ASSOC);
+                $total_audio = $row['total_audio'] ?? 0;
 
-  // Total Audio Plays (last 30 days from `audio_stats`)
-  $stmt = $pdo->query("SELECT SUM(plays) as audio_plays FROM audio_stats WHERE date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)");
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  $audio_plays = $row['audio_plays'] ?? 0;
+                // Total Audio Plays (last 30 days)
+                $stmt = $pdo->query("SELECT SUM(plays) as audio_plays FROM audio_stats WHERE date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)");
+                $row = $stmt->fetch(PDO::FETCH_ASSOC);
+                $audio_plays = $row['audio_plays'] ?? 0;
 
-  // Total Courses
-  $stmt = $pdo->query("SELECT COUNT(*) as total_courses FROM courses");
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  $total_courses = $row['total_courses'] ?? 0;
+                // Total Courses
+                $stmt = $pdo->query("SELECT COUNT(*) as total_courses FROM courses");
+                $row = $stmt->fetch(PDO::FETCH_ASSOC);
+                $total_courses = $row['total_courses'] ?? 0;
 
-  // Total Curriculum
-  $stmt = $pdo->query("SELECT COUNT(*) as total_curriculum FROM curriculums");
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  $total_curriculum = $row['total_curriculum'] ?? 0;
+                // Total Curriculum
+                $stmt = $pdo->query("SELECT COUNT(*) as total_curriculum FROM curriculums");
+                $row = $stmt->fetch(PDO::FETCH_ASSOC);
+                $total_curriculum = $row['total_curriculum'] ?? 0;
 
-  $stmt = $pdo->query("SELECT SUM(views) as video_views_30 FROM video_stats WHERE date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)");
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  $video_views_30 = $row['video_views_30'] ?? 0;
+                // Video views last 30 days
+                $stmt = $pdo->query("SELECT SUM(views) as video_views_30 FROM video_stats WHERE date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)");
+                $row = $stmt->fetch(PDO::FETCH_ASSOC);
+                $video_views_30 = $row['video_views_30'] ?? 0;
 
-} catch (PDOException $e) {
-
-  $total_videos = 0;
-  $video_views = 0;
-  $total_audio = 0;
-  $audio_plays = 0;
-  $total_courses = 0;
-  $total_curriculum = 0;
-  $video_views_30 = 0;
-
-  echo "Error: " . $e->getMessage();
-}
-?>
-
+              } catch (PDOException $e) {
+                $total_videos = 0;
+                $video_views = 0;
+                $total_audio = 0;
+                $audio_plays = 0;
+                $total_courses = 0;
+                $total_curriculum = 0;
+                $video_views_30 = 0;
+                error_log("Error fetching LMS stats: " . $e->getMessage());
+              }
+              ?>
               
               <!-- Video Tutorials Card -->
               <div class="col-md-6 col-xl-3 mb-4">
-                <div class="card shadow">
+                <div class="card shadow stat-card">
                   <div class="card-body">
                     <div class="row align-items-center">
-                      <div class="col-8">
-                        <p class="mb-0 text-muted">Video Tutorials</p>
-                        <h3 class="mb-0"><?= number_format($total_videos) ?></h3>
-<p class="mb-0 text-success">
-  <span class="text-muted"><?= number_format($video_views) ?> views</span>
-</p>
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-film text-white mb-0"></i>
+                        </span>
                       </div>
-                      <div class="col-4 text-right">
-                        <span class="fe fe-film fe-32 text-primary stat-card-icon"></span>
+                      <div class="col pr-0">
+                        <p class="small text-white-50 mb-0">Video Tutorials</p>
+                        <span class="h3 mb-0 text-white"><?= number_format($total_videos) ?></span>
+                        <span class="small text-white-50"><?= number_format($video_views) ?> views</span>
                       </div>
                     </div>
                   </div>
@@ -347,58 +383,58 @@ try {
               
               <!-- Audio Uploads Card -->
               <div class="col-md-6 col-xl-3 mb-4">
-                <div class="card shadow">
+                <div class="card shadow stat-card success">
                   <div class="card-body">
                     <div class="row align-items-center">
-                      <div class="col-8">
-                        <p class="mb-0 text-muted">Audio Uploads</p>
-                        <h3 class="mb-0"><?= number_format($total_audio) ?></h3>
-                        <p class="mb-0 text-success">
-                          <span class="text-muted"><?= number_format($audio_plays) ?> plays</span>
-                        </p>
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-music text-white mb-0"></i>
+                        </span>
                       </div>
-                      <div class="col-4 text-right">
-                        <span class="fe fe-music fe-32 text-warning stat-card-icon"></span>
+                      <div class="col pr-0">
+                        <p class="small text-white-50 mb-0">Audio Uploads</p>
+                        <span class="h3 mb-0 text-white"><?= number_format($total_audio) ?></span>
+                        <span class="small text-white-50"><?= number_format($audio_plays) ?> plays</span>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
               
-              <!-- Courses Card -->
+              <!-- Total Courses Card -->
               <div class="col-md-6 col-xl-3 mb-4">
-                <div class="card shadow">
+                <div class="card shadow stat-card info">
                   <div class="card-body">
                     <div class="row align-items-center">
-                      <div class="col-8">
-                        <p class="mb-0 text-muted">Courses</p>
-                        <h3 class="mb-0"><?= number_format($total_courses) ?></h3>
-                        <p class="mb-0 text-success">
-                          <span class="text-muted">Available courses</span>
-                        </p>
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-book text-white mb-0"></i>
+                        </span>
                       </div>
-                      <div class="col-4 text-right">
-                        <span class="fe fe-layers fe-32 text-info stat-card-icon"></span>
+                      <div class="col pr-0">
+                        <p class="small text-white-50 mb-0">Total Courses</p>
+                        <span class="h3 mb-0 text-white"><?= number_format($total_courses) ?></span>
+                        <span class="small text-white-50"><?= number_format($total_curriculum) ?> curriculums</span>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
               
-              <!-- Curriculum Card -->
+              <!-- Monthly Views Card -->
               <div class="col-md-6 col-xl-3 mb-4">
-                <div class="card shadow">
+                <div class="card shadow stat-card warning">
                   <div class="card-body">
                     <div class="row align-items-center">
-                      <div class="col-8">
-                        <p class="mb-0 text-muted">Curriculum</p>
-                        <h3 class="mb-0"><?= number_format($total_curriculum) ?></h3>
-                        <p class="mb-0 text-success">
-                          <span class="text-muted">Learning materials</span>
-                        </p>
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-eye text-white mb-0"></i>
+                        </span>
                       </div>
-                      <div class="col-4 text-right">
-                        <span class="fe fe-file-text fe-32 text-danger stat-card-icon"></span>
+                      <div class="col pr-0">
+                        <p class="small text-white-50 mb-0">Monthly Views</p>
+                        <span class="h3 mb-0 text-white"><?= number_format($video_views_30) ?></span>
+                        <span class="small text-white-50">Last 30 days</span>
                       </div>
                     </div>
                   </div>
@@ -468,25 +504,18 @@ while ($row = $stmt_audio->fetch(PDO::FETCH_ASSOC)) {
                       } else {
                         foreach ($videos as $video) {
                           $time_ago = time_elapsed_string($video['created_at']);
-                          $thumbnail = '../assets/images/video-thumbnail.jpg'; // Default thumbnail
+                          // Removed thumbnail as requested
                           
                           echo '
-                          <div class="recent-activity-item" style="border-left-color: var(--primary);">
-                            <div class="row align-items-center">
-                              <div class="col-auto">
-                                <img src="' . $thumbnail . '" class="video-thumbnail" alt="Thumbnail">
-                              </div>
-                              <div class="col">
-                                <div class="d-flex justify-content-between">
-                                  <strong>' . htmlspecialchars($video['title']) . '</strong>
-                                  <small class="text-muted">' . $time_ago . '</small>
-                                </div>
-                                <p class="small text-muted mb-0">
-                                  <i class="fe fe-film mr-1 text-primary"></i>
-                                  ' . htmlspecialchars($video['subject']) . ' - ' . htmlspecialchars($video['class']) . '
-                                </p>
-                              </div>
+                          <div class="recent-activity-item" style="border-left: 3px solid var(--primary); padding-left: 15px; margin-bottom: 15px;">
+                            <div class="d-flex justify-content-between">
+                              <strong>' . htmlspecialchars($video['title']) . '</strong>
+                              <small class="text-muted">' . $time_ago . '</small>
                             </div>
+                            <p class="small text-muted mb-0">
+                              <i class="fe fe-film mr-1 text-primary"></i>
+                              ' . htmlspecialchars($video['subject']) . ' - ' . htmlspecialchars($video['class']) . '
+                            </p>
                           </div>';
                         }
                       }
@@ -666,123 +695,7 @@ while ($row = $stmt_audio->fetch(PDO::FETCH_ASSOC)) {
     </main>
   </div>
 
-  <!-- Modal Notifications -->
-  <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog"
-    aria-labelledby="defaultModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-sm" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body">
-          <div class="list-group list-group-flush my-n3">
-            <div class="list-group-item bg-transparent">
-              <div class="row align-items-center">
-                <div class="col text-center">
-                  <small><strong>You're well up to date</strong></small>
-                  <div class="my-0 text-muted small">No notifications available</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Shortcut -->
-  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog"
-    aria-labelledby="defaultModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body px-5">
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <div class="squircle bg-success justify-content-center">
-                <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-              </div>
-              <p class="text-success">Dashboard</p>
-            </div>
-            <div class="col-6 text-center con-item">
-              <a href="../academiics/" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary control-panel-text">Academics</p>
-              </a>
-            </div>
-          </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center con-item">
-              <a href="../lms" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary control-panel-text">E-Learning</p>
-              </a>
-            </div>
-            <div class="col-6 text-center con-item">
-              <a href="../messages" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary control-panel-text">Messages</p>
-              </a>
-            </div>
-          </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center con-item">
-              <a href="../shop" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary control-panel-text">Shop</p>
-              </a>
-            </div>
-            <div class="col-6 text-center con-item">
-              <a href="../hr/" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center text-white">
-                  <i class="fe fe-users fe-32 align-self-center"></i>
-                </div>
-                <p class="text-secondary control-panel-text">HR</p>
-              </a>
-            </div>
-          </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center con-item">
-              <a href="../assessments" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary control-panel-text">Assessments</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="#" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                </div>
-                <p class="text-muted">Settings</p>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
+  <?php include('./lms-footer.php'); ?>
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>

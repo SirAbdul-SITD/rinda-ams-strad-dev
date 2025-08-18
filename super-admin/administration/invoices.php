@@ -354,26 +354,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['session']) || isset($_
                                 </td>
                                 <td>
                                   <?php
-                                  $formatted_amount = '₦' . number_format($invoice['amount'], 2);
-                                  echo
-                                    $formatted_amount;
+                                  $amount = $invoice['amount'] ?? 0;
+                                  $formatted_amount = '₦' . number_format((float)$amount, 2);
+                                  echo $formatted_amount;
                                   ?>
                                 </td>
                                 <td>
                                   <?php
-                                  $formatted_amount = '₦' . number_format($invoice['paid_amount'], 2);
-                                  echo
-                                    $formatted_amount;
+                                  $paid_amount = $invoice['paid_amount'] ?? 0;
+                                  $formatted_amount = '₦' . number_format((float)$paid_amount, 2);
+                                  echo $formatted_amount;
                                   ?>
                                 </td>
                                 <td>
                                   <?php
                                   if ($invoice['status'] !== 'Paid' && $invoice['status'] !== 'Paid (Discounted)') {
-                                    $defaulting_balance = $invoice['amount'] - $invoice['paid_amount'];
+                                    $amount = $invoice['amount'] ?? 0;
+                                    $paid = $invoice['paid_amount'] ?? 0;
+                                    $defaulting_balance = $amount - $paid;
                                     if ($defaulting_balance == 0) {
-                                      echo "<p class='text-success'>₦ " . number_format($defaulting_balance, 2) . "</p>";
+                                      echo "<p class='text-success'>₦ " . number_format((float)$defaulting_balance, 2) . "</p>";
                                     } else {
-                                      echo "<p class='text-danger'>₦ " . number_format($defaulting_balance, 2) . "</p>";
+                                      echo "<p class='text-danger'>₦ " . number_format((float)$defaulting_balance, 2) . "</p>";
                                     }
                                   } else {
                                     echo "<p class='text-success'>₦ 0.00</p>";

@@ -19,6 +19,11 @@
   <!-- App CSS -->
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  
+  <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+  <script src="../js/jquery.min.js"></script>
+  <script src="../js/popper.min.js"></script>
+  <script src="../js/bootstrap.min.js"></script>
   <style>
     .card {
       border-radius: 8px;
@@ -40,9 +45,8 @@
       font-size: 0.875rem;
     }
 
-    .modal-xl {
-      max-width: 90%;
-      /* Adjust width as needed */
+    .modal-lg {
+      max-width: 800px;
     }
   </style>
 </head>
@@ -51,6 +55,8 @@
   <div class="wrapper">
     <!-- Alert Container -->
     <div class="alert-container"></div>
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 11"></div>
 
     <nav class="topnav navbar navbar-light">
       <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
@@ -121,9 +127,9 @@
         </div>
 
         <!-- Dashboard -->
-        <!-- <p class="text-muted nav-heading mt-4 mb-1">
+        <p class="text-muted nav-heading mt-4 mb-1">
           <span>Dashboard</span>
-        </p> -->
+        </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
           <li class="nav-item">
             <a class="nav-link" href="index.php">
@@ -192,15 +198,15 @@
               <span class="ml-3 item-text">Documents</span>
             </a>
           </li>
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="file-manager.php">
+          <li class="nav-item">
+            <a class="nav-link" href="file-manager.php">
               <i class="fe fe-folder fe-16"></i>
               <span class="ml-3 item-text">File Manager</span>
             </a>
           </li>
         </ul>
         <!-- Reports -->
-        <p class="text-muted nav-heading mt-4 mb-1">
+        <!-- <p class="text-muted nav-heading mt-4 mb-1">
           <span>Reports</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
@@ -210,7 +216,7 @@
               <span class="ml-3 item-text">Analytics</span>
             </a>
           </li>
-        </ul>
+        </ul> -->
       </nav>
     </aside>
 
@@ -302,7 +308,6 @@
                       <table class="table table-hover" id="coursesTable">
                         <thead class="thead-light">
                           <tr>
-                            <th>Thumbnail</th>
                             <th>Course Name</th>
                             <th>Subject</th>
                             <th>Class Level</th>
@@ -327,10 +332,14 @@
                               echo '<tr><td colspan="7" class="text-center text-muted">No courses found.</td></tr>';
                             } else {
                               foreach ($courses as $course) {
-                                $thumbnail = !empty($course['thumbnail']) ? '../' . $course['thumbnail'] : '../assets/images/default-course.jpg';
+                                $thumbnail = !empty($course['thumbnail']) ? $course['thumbnail'] : '../assets/images/default-course.jpg';
+                                // If thumbnail doesn't exist, use default
+                                if (!empty($course['thumbnail']) && !file_exists($course['thumbnail'])) {
+                                    $thumbnail = '../assets/images/default-course.jpg';
+                                }
                                 echo '
                                 <tr>
-                                  <td><img src="' . $thumbnail . '" alt="Course thumbnail" style="max-width: 80px; border-radius: 5px;"></td>
+                                 
                                   <td>' . htmlspecialchars($course['course_name'] ?? '') . '</td>
                                   <td>' . htmlspecialchars($course['subject'] ?? '') . '</td>
                                   <td>' . htmlspecialchars($course['class_level'] ?? '') . '</td>
@@ -380,7 +389,7 @@
 
   <!-- Add Course Modal -->
   <div class="modal fade" id="addCourseModal" tabindex="-1" role="dialog" aria-labelledby="addCourseModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
-    <div class="modal-dialog modal-xl" role="document">
+    <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="addCourseModalLabel">Add New Course</h5>
@@ -426,6 +435,19 @@
                   <input type="text" class="form-control" id="level" name="level" required>
                 </div>
                 <div class="form-group">
+                  <label for="subject">Subject *</label>
+                  <input type="text" class="form-control" id="subject" name="subject" required>
+                </div>
+                <div class="form-group">
+                  <label for="class_level">Class Level *</label>
+                  <select class="form-control" id="class_level" name="class_level" required>
+                    <option value="">Select Class Level</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                  </select>
+                </div>
+                <div class="form-group">
                   <label for="thumbnail">Course Thumbnail</label>
                   <div class="custom-file">
                     <input type="file" class="custom-file-input" id="thumbnail" name="thumbnail" accept="image/*">
@@ -440,10 +462,6 @@
               <label for="description">Description</label>
               <textarea class="form-control" id="description" name="description" rows="3"></textarea>
             </div>
-            <div class="form-group">
-              <label for="thumbnail">Course Thumbnail</label>
-              <input type="file" class="form-control-file" id="thumbnail" name="thumbnail" accept="image/*">
-            </div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
               <button type="submit" class="btn btn-primary" id="saveCourseBtn">Save Course</button>
@@ -456,7 +474,7 @@
 
   <!-- Edit Course Modal -->
   <div class="modal fade" id="editCourseModal" tabindex="-1" role="dialog" aria-labelledby="editCourseModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
-    <div class="modal-dialog modal-xl" role="document">
+    <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="editCourseModalLabel">Edit Course</h5>
@@ -476,6 +494,27 @@
                 <div class="form-group">
                   <label for="editCourseCode">Course Code *</label>
                   <input type="text" class="form-control" id="editCourseCode" name="course_code" required>
+                </div>
+                <div class="form-group">
+                  <label for="editSubject">Subject *</label>
+                  <input type="text" class="form-control" id="editSubject" name="subject" required>
+                </div>
+                <div class="form-group">
+                  <label for="editClassLevel">Class Level *</label>
+                  <select class="form-control" id="editClassLevel" name="class_level" required>
+                    <option value="">Select Class Level</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="editStatus">Status *</label>
+                  <select class="form-control" id="editStatus" name="status" required>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="draft">Draft</option>
+                  </select>
                 </div>
                 <div class="form-group">
                   <label for="editCurriculumType">Curriculum Type *</label>
@@ -507,8 +546,12 @@
                     <input type="file" class="custom-file-input" id="editThumbnail" name="thumbnail" accept="image/*">
                     <label class="custom-file-label" for="editThumbnail">Choose file</label>
                   </div>
-                  <small class="form-text text-muted">Leave blank to keep current thumbnail</small>
+                  <small class="form-text text-muted">Recommended size: 600x400 pixels</small>
                   <div id="editThumbnailPreview" class="preview-thumbnail"></div>
+                </div>
+                <div class="form-group">
+                  <label for="editLevel">Level *</label>
+                  <input type="text" class="form-control" id="editLevel" name="level" required>
                 </div>
               </div>
             </div>
@@ -516,17 +559,11 @@
               <label for="editDescription">Description</label>
               <textarea class="form-control" id="editDescription" name="description" rows="3"></textarea>
             </div>
-            <div class="form-group">
-              <label for="editThumbnail">Course Thumbnail</label>
-              <input type="file" class="form-control-file" id="editThumbnail" name="thumbnail" accept="image/*">
-              <small class="form-text text-muted">Leave blank to keep current thumbnail</small>
-              <div id="editThumbnailPreview" class="mt-2"></div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-primary" id="updateCourseBtn">Update Course</button>
             </div>
           </form>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-primary" id="updateCourseBtn">Update Course</button>
         </div>
       </div>
     </div>
@@ -610,18 +647,23 @@ $(document).ready(function() {
         }
     });
     
-    // Edit Course Button Click
-    $('.edit-course').click(function() {
-        var courseId = $(this).data('id');
-        var courseName = $(this).data('name');
-        var courseCode = $(this).data('code');
-        var subject = $(this).data('subject');
-        var level = $(this).data('level');
-        var classLevel = $(this).data('class');
-        var description = $(this).data('description');
-        var status = $(this).data('status');
-        var thumbnail = $(this).data('thumbnail');
+    // Edit Course Button Click - Using event delegation for dynamically loaded content
+    $(document).on('click', '.edit-course', function(e) {
+        e.preventDefault();
+        var $button = $(this);
+        var courseId = $button.data('id');
+        var courseName = $button.data('name');
+        var courseCode = $button.data('code');
+        var subject = $button.data('subject');
+        var level = $button.data('level');
+        var classLevel = $button.data('class');
+        var description = $button.data('description');
+        var status = $button.data('status');
+        var curriculumType = $button.data('curriculum-type');
+        var thumbnail = $button.data('thumbnail');
         
+        // Set form values
+        $('#editCourseForm')[0].reset();
         $('#editCourseId').val(courseId);
         $('#editCourseName').val(courseName);
         $('#editCourseCode').val(courseCode);
@@ -629,14 +671,22 @@ $(document).ready(function() {
         $('#editLevel').val(level);
         $('#editClassLevel').val(classLevel);
         $('#editDescription').val(description);
+        $('#editStatus').val(status);
+        
+        // Set curriculum type if it exists
+        if (curriculumType) {
+            $('#editCurriculumType').val(curriculumType).trigger('change');
+        }
         
         // Set thumbnail preview if exists
         if (thumbnail) {
-            $('#editThumbnailPreview').html('<img src="../' + thumbnail + '" class="img-fluid" style="max-height: 150px;">');
+            var thumbnailPath = thumbnail.startsWith('http') ? thumbnail : '../' + thumbnail;
+            $('#editThumbnailPreview').html('<img src="' + thumbnailPath + '" class="img-fluid" style="max-height: 150px;">');
         } else {
-          $('#editThumbnailPreview').html('');
+            $('#editThumbnailPreview').html('');
         }
         
+        // Show the modal
         $('#editCourseModal').modal('show');
     });
     
@@ -654,72 +704,211 @@ $(document).ready(function() {
         var url = form.attr('action');
         var formData = new FormData(form[0]); // Use FormData to handle file uploads
         var submitBtn = form.find('button[type="submit"]');
+        var isDeleteForm = form.attr('id') === 'deleteCourseForm';
         
         // Disable submit button to prevent multiple submissions
         submitBtn.prop('disabled', true);
-        submitBtn.html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...');
+        submitBtn.html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> ' + (isDeleteForm ? 'Deleting...' : 'Saving...'));
+        
+        // Clear previous alerts
+        $('.alert-container').html('');
         
         $.ajax({
             type: "POST",
             url: url,
             data: formData,
-            processData: false, // Don't process the files
-            contentType: false, // Set content type to false as jQuery will tell the server its a query string request
-            dataType: 'json', // Expect JSON response
+            processData: false,
+            contentType: false,
+            dataType: 'json',
             success: function(response) {
                 if (response.success) {
                     // Show success message with toast notification
-                    showToast('success', response.message);
-                    // Reload the page after 1.5 seconds to see changes
-                    setTimeout(function() {
-                        location.reload();
-                    }, 1500);
+                const successMessage = response.message || (isDeleteForm ? 'Course deleted successfully!' : 'Course saved successfully!');
+                const toast = showToast('success', successMessage);
+                
+                // Close the modal
+                const modal = form.closest('.modal');
+                modal.modal('hide');
+                
+                // If not a delete action, update the table row instead of reloading
+                if (!isDeleteForm && form.attr('id') === 'editCourseForm') {
+                  // Update the row data in the table
+                  const courseId = $('#editCourseId').val();
+                  const row = $(`button.edit-course[data-id="${courseId}"]`).closest('tr');
+                  
+                  if (row.length) {
+                    // Update the row with new data
+                    row.find('td:eq(1)').text($('#editCourseName').val());
+                    row.find('td:eq(2)').text($('#editSubject').val());
+                    row.find('td:eq(3)').text($('#editClassLevel').val());
+                    row.find('td:eq(4)').text($('#editDescription').val());
+                    
+                    // Update the data attributes on the edit button
+                    const editBtn = row.find('.edit-course');
+                    editBtn.data('name', $('#editCourseName').val());
+                    editBtn.data('code', $('#editCourseCode').val());
+                    editBtn.data('subject', $('#editSubject').val());
+                    editBtn.data('level', $('#editLevel').val());
+                    editBtn.data('class', $('#editClassLevel').val());
+                    editBtn.data('description', $('#editDescription').val());
+                    editBtn.data('status', $('#editStatus').val());
+                    editBtn.data('curriculum-type', $('#editCurriculumType').val());
+                    
+                    // Update thumbnail if it was changed
+                    if (response.thumbnail) {
+                      const thumbnailPath = response.thumbnail.startsWith('http') ? response.thumbnail : '../' + response.thumbnail;
+                      row.find('td:eq(0) img').attr('src', thumbnailPath);
+                      editBtn.data('thumbnail', response.thumbnail);
+                    }
+                  }
                 } else {
-                    // Show error message
+                  // For add/delete operations or if we can't find the row, reload the page
+                  setTimeout(function() {
+                    location.reload();
+                  }, 1500);
+                }
+                } else {
+                    // Show error message in alert container
+                    var alertHtml = '<div class="alert alert-danger alert-dismissible fade show" role="alert">' +
+                                  '<strong>Error!</strong> ' + (response.message || 'An error occurred.') +
+                                  '<button type="button" class="close" data-dismiss="alert" aria-label="Close">' +
+                                  '<span aria-hidden="true">&times;</span></button></div>';
+                    $('.alert-container').html(alertHtml);
+                    
+                    // Show error message with toast notification
                     showToast('danger', response.message || 'An error occurred');
                 }
             },
             error: function(xhr, status, error) {
-                var errorMessage = 'An error occurred';
+                // Log detailed error information to console
+                console.group('Form Submission Error');
+                console.error('Status:', status);
+                console.error('Error:', error);
+                console.error('Response:', xhr.responseText);
+                console.groupEnd();
+                
+                var errorMessage = 'An error occurred while processing your request.';
+                var response = null;
+                
                 try {
-                    var response = JSON.parse(xhr.responseText);
+                    response = JSON.parse(xhr.responseText);
                     errorMessage = response.message || errorMessage;
+                    
+                    if (response.errors) {
+                        console.error('Validation Errors:', response.errors);
+                        errorMessage += '<ul>';
+                        for (var field in response.errors) {
+                            errorMessage += '<li>' + response.errors[field] + '</li>';
+                        }
+                        errorMessage += '</ul>';
+                    }
+                    
+                    // Log server-side errors if available
+                    if (response.error) {
+                        console.error('Server Error:', response.error);
+                        if (response.trace) {
+                            console.error('Stack Trace:', response.trace);
+                        }
+                    }
                 } catch (e) {
+                    console.error('Error parsing response:', e);
                     errorMessage = xhr.statusText || errorMessage;
                 }
-                showToast('danger', errorMessage);
+                
+                // Log the complete XHR object for debugging
+                console.log('XHR Object:', xhr);
+                
+                // Show error message in alert container
+                var alertHtml = '<div class="alert alert-danger alert-dismissible fade show" role="alert">' +
+                              '<strong>Error!</strong> ' + errorMessage +
+                              '<button type="button" class="close" data-dismiss="alert" aria-label="Close">' +
+                              '<span aria-hidden="true">&times;</span></button></div>';
+                $('.alert-container').html(alertHtml);
+                
+                // Show error message with toast notification
+                let errorMsg = errorMessage;
+                if (typeof errorMessage === 'object') {
+                  errorMsg = 'An error occurred. Please check the form and try again.';
+                  if (errorMessage.responseJSON && errorMessage.responseJSON.message) {
+                    errorMsg = errorMessage.responseJSON.message;
+                  }
+                }
+                showToast('danger', errorMsg);
             },
             complete: function() {
                 submitBtn.prop('disabled', false);
-                submitBtn.html(form.attr('id') === 'deleteCourseForm' ? 'Delete Course' : 'Save Course');
+                submitBtn.html(isDeleteForm ? 'Delete Course' : (form.attr('id') === 'addCourseForm' ? 'Add Course' : 'Update Course'));
             }
         });
     });
     
-    // Toast notification function
+    // Reset form when modal is closed
+    $('.modal').on('hidden.bs.modal', function() {
+        $(this).find('form').trigger('reset');
+        $(this).find('.invalid-feedback').remove();
+        $(this).find('.is-invalid').removeClass('is-invalid');
+        $('.alert-container').html('');
+    });
+
+    // Show toast notification with better styling and auto-hide
     function showToast(type, message) {
-        var toast = $('<div class="toast align-items-center text-white bg-' + type + ' border-0" role="alert" aria-live="assertive" aria-atomic="true">' +
-                     '<div class="d-flex">' +
-                     '<div class="toast-body">' + message + '</div>' +
-                     '<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>' +
-                     '</div></div>');
-        
-        $('#toastContainer').append(toast);
-        var bsToast = new bootstrap.Toast(toast[0]);
-        bsToast.show();
-        
-        // Remove toast after it hides
-        toast.on('hidden.bs.toast', function() {
-            $(this).remove();
-        });
+      // Ensure toast container exists
+      let toastContainer = $('.toast-container');
+      if (toastContainer.length === 0) {
+        $('body').append('<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999"></div>');
+        toastContainer = $('.toast-container');
+      }
+      
+      const toastId = 'toast-' + Math.random().toString(36).substr(2, 9);
+      const icon = type === 'success' ? 'check-circle' : 
+                  type === 'warning' ? 'alert-triangle' : 'alert-circle';
+      
+      // Determine title based on type
+      let title = type.charAt(0).toUpperCase() + type.slice(1);
+      
+      const toastHTML = `
+        <div id="${toastId}" class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+          <div class="toast-header bg-${type} text-white">
+            <i class="fe fe-${icon} me-2"></i>
+            <strong class="me-auto">${title}</strong>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+          </div>
+          <div class="toast-body">
+            ${message}
+          </div>
+        </div>
+      `;
+      
+      // Add toast to container
+      toastContainer.append(toastHTML);
+      
+      // Initialize and show toast
+      const toastElement = $(`#${toastId}`);
+      const toast = new bootstrap.Toast(toastElement[0], {
+        animation: true,
+        autohide: true,
+        delay: 5000
+      });
+      
+      // Show the toast
+      toast.show();
+      
+      // Remove toast after it's hidden
+      toastElement.on('hidden.bs.toast', function () {
+        $(this).remove();
+      });
+      
+      // Return the toast element in case we need to reference it
+      return toastElement;
     }
     
     // Add toast container if it doesn't exist
-    if ($('#toastContainer').length === 0) {
-        $('body').append('<div id="toastContainer" class="position-fixed bottom-0 end-0 p-3" style="z-index: 11"></div>');
+    if ($('.toast-container').length === 0) {
+        $('body').append('<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 11"></div>');
     }
+    
+    // Initialize DataTable
+    $('.datatables-demo').DataTable();
 });
 </script>
 <?php require_once('./lms-footer.php'); ?>
-<!-- </body>
-</html> -->

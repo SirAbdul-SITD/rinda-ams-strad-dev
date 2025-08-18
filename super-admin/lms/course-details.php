@@ -300,8 +300,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
           <span>Dashboard</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="index.php">
+          <li class="nav-item">
+            <a class="nav-link" href="index.php">
               <i class="fe fe-home fe-16"></i>
               <span class="ml-3 item-text">Dashboard</span>
             </a>
@@ -310,30 +310,30 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         <!-- LMS -->
         <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="courses.php">
+          <li class="nav-item active">
+            <a class="nav-link text-primary" href="courses.php">
               <i class="fe fe-book fe-16"></i>
               <span class="ml-3 item-text">Courses</span>
             </a>
           </li>
-          <li class="nav-item">
+          <!-- <li class="nav-item">
             <a class="nav-link" href="classes.php">
               <i class="fe fe-users fe-16"></i>
               <span class="ml-3 item-text">Classes</span>
             </a>
-          </li>
+          </li> -->
           <li class="nav-item">
             <a class="nav-link" href="nigerian-curriculum.php">
               <i class="fe fe-layers fe-16"></i>
               <span class="ml-3 item-text">curriculums</span>
             </a>
           </li>
-          <li class="nav-item">
+          <!-- <li class="nav-item">
             <a class="nav-link" href="assignments.php">
               <i class="fe fe-edit fe-16"></i>
               <span class="ml-3 item-text">Assignments</span>
             </a>
-          </li>
+          </li> -->
           <li class="nav-item">
             <a class="nav-link" href="#">
               <i class="fe fe-refresh-cw fe-16"></i>
@@ -374,17 +374,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </ul>
 
         <!-- Reports -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Reports</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="reports.php">
-              <i class="fe fe-pie-chart fe-16"></i>
-              <span class="ml-3 item-text">Analytics</span>
-            </a>
-          </li>
-        </ul>
+      
       </nav>
     </aside>
 
@@ -430,14 +420,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                       <p><strong>Last Updated:</strong> <?= date('M j, Y', strtotime($course['updated_at'])) ?></p>
                     </div>
                   </div>
-                  <div class="mt-3">
+                  <!-- <div class="mt-3">
                     <a href="edit-course.php?id=<?= $courseId ?>" class="btn btn-primary mr-2">
                       <i class="fe fe-edit fe-12 mr-2"></i>Edit Course
                     </a>
                     <button class="btn btn-danger" data-toggle="modal" data-target="#deleteCourseModal">
                       <i class="fe fe-trash-2 fe-12 mr-2"></i>Delete Course
                     </button>
-                  </div>
+                  </div> -->
                 </div>
               </div>
             </div>
@@ -807,7 +797,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
       </div>
     </div>
   </div>
-
+  <?php include('./lms-footer.php'); ?>
   <!-- Toast Container -->
   <div id="toastContainer" style="position: fixed; bottom: 20px; right: 20px; z-index: 1100;"></div>
 <!-- Load jQuery -->

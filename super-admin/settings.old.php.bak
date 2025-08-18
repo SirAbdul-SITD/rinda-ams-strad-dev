@@ -1,0 +1,12 @@
+<?php
+// This file is maintained for backward compatibility
+// All functionality has been moved to /super-admin/settings/index.php
+
+// Start session if not already started
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Redirect to the new settings page
+header('Location: settings/');
+exit();

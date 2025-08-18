@@ -113,11 +113,21 @@ try {
     // Handle file upload if new thumbnail is provided
     $thumbnail_path = $current_course['thumbnail'];
     if (isset($_FILES['thumbnail']) && $_FILES['thumbnail']['error'] === UPLOAD_ERR_OK) {
-        $upload_dir = __DIR__ . '/course_thumbnails/';
+        $upload_dir = '/opt/lampp/htdocs/strad/super-admin/uploads/courses/';
         if (!file_exists($upload_dir)) {
-            if (!mkdir($upload_dir, 0777, true)) {
-                throw new Exception("Failed to create upload directory: " . $upload_dir);
+            if (!@mkdir($upload_dir, 0755, true)) {
+                $error = error_get_last();
+                error_log("Failed to create directory: " . $upload_dir . " - Error: " . ($error ? $error['message'] : 'Unknown error'));
+                sendResponse(false, 'Error creating upload directory. Please check server permissions.');
             }
+        }
+        
+        // Verify directory is writable
+        if (!is_writable($upload_dir)) {
+            $perms = substr(sprintf('%o', fileperms($upload_dir)), -4);
+            error_log("Directory not writable: " . $upload_dir . " - Current permissions: " . $perms);
+            sendResponse(false, 'Upload directory is not writable. Please make sure the web server has write permissions to: ' . 
+                $upload_dir . ' (Current permissions: ' . $perms . ')');
         }
         
         $file_info = pathinfo($_FILES['thumbnail']['name']);
@@ -131,22 +141,22 @@ try {
         
         // Generate unique filename
         $new_filename = uniqid() . '.' . $extension;
-        $upload_path = 'course_thumbnails/' . $new_filename;
-        $full_path = __DIR__ . '/' . $upload_path;
+        $relative_path = 'uploads/courses/' . $new_filename;
+        $full_path = $upload_dir . $new_filename;
         
         if (!move_uploaded_file($_FILES['thumbnail']['tmp_name'], $full_path)) {
             throw new Exception("Failed to move uploaded file. Check directory permissions: " . $upload_dir);
         }
         
         // Delete old thumbnail if exists
-        if ($current_course['thumbnail']) {
-            $old_thumbnail_path = __DIR__ . '/' . $current_course['thumbnail'];
-            if (file_exists($old_thumbnail_path)) {
-                unlink($old_thumbnail_path);
+        if (!empty($current_course['thumbnail'])) {
+            $old_thumbnail_path = __DIR__ . '/../' . $current_course['thumbnail'];
+            if (file_exists($old_thumbnail_path) && is_file($old_thumbnail_path)) {
+                @unlink($old_thumbnail_path);
             }
         }
         
-        $thumbnail_path = $upload_path;
+        $thumbnail_path = $relative_path;
     }
     
     // Prepare data for update

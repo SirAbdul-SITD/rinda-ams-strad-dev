@@ -1,14 +1,32 @@
-<?php require('../settings.php'); ?>
+<?php 
+require('../settings.php');
+
+try {
+  // Prepare SQL statement to fetch student data
+  $sql = "SELECT s.*, c.class
+          FROM students s
+          INNER JOIN classes c ON s.class_id = c.id
+          WHERE s.status = 1";
+  $stmt = $pdo->prepare($sql);
+  $stmt->execute();
+  $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+  // Handle database error
+  $error_message = 'Error: ' . $e->getMessage();
+  $students = []; // Initialize as empty array to prevent errors
+}
+?>
 <!doctype html>
 <html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
+  <meta name="description" content="Student Management - Rinda AMS">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Subjects | Rinda AMS</title>
+  <title>Students | Rinda AMS</title>
+  
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -21,61 +39,175 @@
   <!-- App CSS -->
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  
+  <!-- Custom styles for this page -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    .card {
-      border-radius: 8px;
+    :root {
+      --primary-color: #4e73df;
+      --secondary-color: #858796;
+      --success-color: #1cc88a;
+      --info-color: #36b9cc;
+      --warning-color: #f6c23e;
+      --danger-color: #e74a3b;
     }
 
-    .modal-shortcut .con-item {
-      transition: transform 0.2s ease, color 0.2s ease;
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     }
 
-    .modal-shortcut .con-item:hover {
-      transform: scale(1.05);
+    .card { 
+      border-radius: 12px; 
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
     }
-
-    .popup {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      padding: 10px 20px;
-      border-radius: 5px;
-      font-size: 14px;
-      z-index: 9999;
-      display: flex;
+    
+    .stat-card { 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+      color: white; 
+      border: none;
+    }
+    
+    .stat-card.success { 
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); 
+    }
+    
+    .stat-card.warning { 
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); 
+    }
+    
+    .stat-card.info { 
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); 
+    }
+    
+    .circle {
+      display: inline-flex;
       align-items: center;
-      background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
-      color: #fff;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
+    
+    .circle-sm {
+      width: 40px;
+      height: 40px;
+    }
+    
+    .text-white-50 {
+      color: rgba(255, 255, 255, 0.8) !important;
     }
 
-    .popup.success {
-      background-color: #4CAF50;
-      color: #fff;
+    .card-header {
+      background-color: #f8f9fc;
+      border-bottom: 1px solid #e3e6f0;
+      padding: 1rem 1.25rem;
     }
 
-    .popup.error {
-      background-color: #F44336;
-      color: white;
+    .table th {
+      border-top: none;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #5a5c69;
+      background-color: #f8f9fc;
     }
 
-    .popup i {
+    .table td {
+      vertical-align: middle;
+      padding: 1rem 0.75rem;
+      border-color: #e3e6f0;
+    }
+
+    .badge {
+      font-weight: 500;
+      padding: 0.35em 0.65em;
+      font-size: 0.75em;
+    }
+
+    .btn-sm {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    .action-btns .btn {
+      margin-right: 0.25rem;
+      border-radius: 0.35rem;
+    }
+
+    /* Responsive table */
+    @media (max-width: 768px) {
+      .table-responsive {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      
+      .table {
+        width: 100%;
+        margin-bottom: 1rem;
+        color: #5a5c69;
+      }
+      
+      .table th, .table td {
+        white-space: nowrap;
+      }
+    }
+
+    /* Status indicators */
+    .status-indicator {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
       margin-right: 5px;
     }
 
-    @media (max-width: 768px) {
-      .desktop {
-        display: none;
-        min-width: 720px;
-      }
+    .status-active {
+      background-color: var(--success-color);
     }
 
+    .status-inactive {
+      background-color: var(--secondary-color);
+    }
 
-    @media (min-width: 768px) {
-      .mobile {
-        display: none;
-        min-width: 720px;
-      }
+    /* Search and filter */
+    .search-box {
+      position: relative;
+      max-width: 300px;
+    }
+
+    .search-box input {
+      padding-left: 2.5rem;
+      border-radius: 2rem;
+      border: 1px solid #d1d3e2;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #b7b9cc;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #c1c9d4;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #aab4c0;
     }
   </style>
 </head>
@@ -141,45 +273,163 @@
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="mb-2 page-title">Active Students</h2>
+            <!-- Page Header -->
+            <div class="row align-items-center mb-4">
+              <div class="col-md-6">
+                <h2 class="h3 mb-0 text-gray-800">Student Management</h2>
+                <p class="text-muted mb-0">Manage and monitor all student records</p>
+              </div>
+              <!-- <div class="col-md-6 text-md-right">
+                <a href="add_student.php" class="btn btn-primary">
+                  <i class="fe fe-plus mr-2"></i>Add New Student
+                </a>
+              </div> -->
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="row mb-4">
+              <div class="col-md-6 col-xl-3 mb-4">
+                <div class="card shadow stat-card">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-users text-white mb-0"></i>
+                        </span>
+                      </div>
+                      <div class="col pr-0">
+                        <p class="small text-white-50 mb-0">Total Students</p>
+                        <span class="h3 mb-0 text-white"><?= count($students) ?></span>
+                        <span class="small text-white-50">Active</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6 col-xl-3 mb-4">
+                <div class="card shadow stat-card success">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-check-circle text-white mb-0"></i>
+                        </span>
+                      </div>
+                      <div class="col pr-0">
+                        <p class="small text-white-50 mb-0">Active Students</p>
+                        <span class="h3 mb-0 text-white"><?= count($students) ?></span>
+                        <span class="small text-white-50">Currently Enrolled</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6 col-xl-3 mb-4">
+                <div class="card shadow stat-card info">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-venus-mars text-white mb-0"></i>
+                        </span>
+                      </div>
+                      <div class="col pr-0">
+                        <p class="small text-white-50 mb-0">Gender Ratio</p>
+                        <span class="h3 mb-0 text-white">
+                          <?php 
+                            $male = count(array_filter($students, function($s) { return $s['gender'] === 'Male'; }));
+                            $female = count($students) - $male;
+                            echo "$male : $female";
+                          ?>
+                        </span>
+                        <span class="small text-white-50">Male : Female</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6 col-xl-3 mb-4">
+                <div class="card shadow stat-card warning">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-calendar text-white mb-0"></i>
+                        </span>
+                      </div>
+                      <div class="col pr-0">
+                        <p class="small text-white-50 mb-0">New This Month</p>
+                        <span class="h3 mb-0 text-white">0</span>
+                        <span class="small text-white-50">Recently Enrolled</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="row my-4">
-              <!-- Small table -->
-              <div class="col-md-12">
-                <div class="card shadow">
-                  <div class="card-body">
-                    <!-- table -->
-                    <table class="table datatables" id="dataTable-1">
-                      <thead>
-                        <tr>
-                          <th>#</th>
-                          <th>Admission No.</th>
-                          <th>Name</th>
-                          <th>Class</th>
-                          <th>Gender</th>
-                          <th>Religion</th>
-                          <th>Address</th>
-                          <th>Action</th>
-                        </tr>
-                      </thead>
+            
+            <!-- Search and Filter -->
+            <div class="card shadow mb-4">
+              <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Student Records</h6>
+                <div class="dropdown no-arrow">
+                  <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                  </a>
+                  <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink">
+                    <div class="dropdown-header">Export Options:</div>
+                    <a class="dropdown-item" href="#"><i class="fas fa-file-pdf text-danger mr-2"></i>Export as PDF</a>
+                    <a class="dropdown-item" href="#"><i class="fas fa-file-excel text-success mr-2"></i>Export as Excel</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="#"><i class="fas fa-print text-gray-600 mr-2"></i>Print</a>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="row mb-4">
+                  <div class="col-md-6">
+                    <div class="search-box">
+                      <i class="fe fe-search"></i>
+                      <input type="text" class="form-control" id="searchInput" placeholder="Search students...">
+                    </div>
+                  </div>
+                  <div class="col-md-6 text-md-right">
+                    <div class="btn-group">
+                      <button type="button" class="btn btn-outline-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fe fe-filter mr-2"></i>Filter
+                      </button>
+                      <div class="dropdown-menu dropdown-menu-right">
+                        <a class="dropdown-item" href="#">All Students</a>
+                        <a class="dropdown-item" href="#">Active</a>
+                        <a class="dropdown-item" href="#">Inactive</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#">By Class</a>
+                        <a class="dropdown-item" href="#">By Gender</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover" id="dataTable" width="100%" cellspacing="0">
+                    <thead class="thead-light">
+                      <tr>
+                        <th>#</th>
+                        <th>Student</th>
+                        <th>Admission No.</th>
+                        <th>Class</th>
+                        <th>Gender</th>
+                        <th>Contact</th>
+                        <th>Status</th>
+                        <th class="text-center">Actions</th>
+                      </tr>
+                    </thead>
                       <tbody>
                         <?php
-                        try {
-                          // Prepare SQL statement to fetch student data
-                          $sql = "SELECT s.*, c.class
-            FROM students s
-            INNER JOIN classes c ON s.class_id = c.id
-             WHERE s.status = 1";
-                          $stmt = $pdo->prepare($sql);
-                          $stmt->execute();
-                          $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                        } catch (PDOException $e) {
-                          // Handle database error
-                          echo 'Error: ' . $e->getMessage();
-                          die();
+                        if (isset($error_message)) {
+                          echo '<div class="alert alert-danger">' . $error_message . '</div>';
                         }
 
                         foreach ($students as $index => $student): ?>
@@ -367,13 +617,62 @@
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
+    $(document).ready(function() {
+      // Initialize DataTable
+      var table = $('#dataTable').DataTable({
+        responsive: true,
+        dom: "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6'f>>" +
+             "<'row'<'col-sm-12'tr>>" +
+             "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+        lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]],
+        language: {
+          paginate: {
+            previous: '<i class="fas fa-angle-left"></i>',
+            next: '<i class="fas fa-angle-right"></i>'
+          },
+          search: "",
+          searchPlaceholder: "Search students...",
+          lengthMenu: "Show _MENU_ entries",
+          info: "Showing _START_ to _END_ of _TOTAL_ entries",
+          infoEmpty: "No entries found",
+          infoFiltered: "(filtered from _MAX_ total entries)",
+          emptyTable: "No data available in table"
+        },
+        columnDefs: [
+          { orderable: false, targets: [0, 7] } // Disable sorting on # and Actions columns
+        ],
+        order: [[1, 'asc']], // Sort by Student Name by default
+        initComplete: function() {
+          // Add custom search box
+          $('.dataTables_filter input')
+            .attr('placeholder', 'Search students...')
+            .addClass('form-control form-control-sm')
+            .css({
+              'width': '250px',
+              'display': 'inline-block',
+              'margin-left': '10px'
+            });
+          
+          // Initialize tooltips
+          $('[data-toggle="tooltip"]').tooltip();
+        }
+      });
+
+      // Custom search input
+      $('#searchInput').on('keyup', function() {
+        table.search(this.value).draw();
+      });
     });
+
+    // Confirm delete function
+    function confirmDelete(admissionNo) {
+      if (confirm('Are you sure you want to delete this student?')) {
+        // Add your delete logic here
+        console.log('Deleting student with admission no: ' + admissionNo);
+        // You can make an AJAX call to delete the student
+        // window.location.href = 'delete_student.php?admission_no=' + admissionNo;
+      }
+    }
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->

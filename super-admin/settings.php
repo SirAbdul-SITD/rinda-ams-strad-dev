@@ -23,7 +23,7 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 $servername = "localhost";
 $username = "root";
 $password = "";
-$database = "rinda_ams";
+$database = "strad";
 
 try {
 	$pdo = new PDO("mysql:host=$servername;dbname=$database;charset=utf8", $username, $password);

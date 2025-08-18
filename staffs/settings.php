@@ -35,7 +35,7 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 $servername = "localhost";
 $username = "root";
 $password = "";
-$database = "rinda_ams";
+$database = "strad";
 
 
 // $servername = "localhost";

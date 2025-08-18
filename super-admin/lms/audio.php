@@ -471,7 +471,7 @@ try {
         </ul>
 
         <!-- Reports -->
-        <p class="text-muted nav-heading mt-4 mb-1">
+        <!-- <p class="text-muted nav-heading mt-4 mb-1">
           <span>Reports</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
@@ -481,7 +481,7 @@ try {
               <span class="ml-3 item-text">Analytics</span>
             </a>
           </li>
-        </ul>
+        </ul> -->
       </nav>
     </aside>
     
@@ -908,7 +908,7 @@ try {
       </div>
     </div>
   </div>
-
+  <?php include('./lms-footer.php'); ?>
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>

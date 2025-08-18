@@ -208,10 +208,10 @@ try {
                         </div>
                       </div>
                       <div class="col-md-3 col-sm-6 mb-3">
-                        <div class="quick-action-card card border-0 bg-light text-center p-3" onclick="window.location.href='teachers.php'">
+                        <div class="quick-action-card card border-0 bg-light text-center p-3" onclick="window.location.href='subjects.php'">
                           <i class="fe fe-user fe-32 text-success mb-2"></i>
-                          <h6>Manage Teachers</h6>
-                          <small class="text-muted">View and edit teachers</small>
+                          <h6>Manage Subjects</h6>
+                          <small class="text-muted">View and edit Subjects</small>
                         </div>
                       </div>
                       <div class="col-md-3 col-sm-6 mb-3">

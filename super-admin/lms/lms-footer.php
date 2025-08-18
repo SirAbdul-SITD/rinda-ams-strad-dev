@@ -48,7 +48,7 @@
               <p class="text-secondary control-panel-text">Dashboard</p>
             </div>
             <div class="col-6 text-center con-item">
-              <a href="../academiics/" style="text-decoration: none;">
+              <a href="../academics/" style="text-decoration: none;">
                 <div class="squircle bg-secondary justify-content-center">
                   <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
                 </div>
