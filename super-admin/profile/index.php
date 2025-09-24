@@ -273,6 +273,15 @@ try {
         .progress-bar {
             background-color: var(--primary);
         }
+        /* Ensure main content is not hidden under the fixed sidebar */
+        .main-content {
+            margin-left: 14rem; /* same as sidebar width */
+            padding: 1.5rem 1rem;
+        }
+        /* When sidebar is toggled/collapsed, allow content to expand */
+        body.sidebar-toggled .main-content {
+            margin-left: 0;
+        }
         
         @media (max-width: 768px) {
             .sidebar {
@@ -346,30 +355,32 @@ try {
     ?>
     
     <!-- Main Content -->
-    <div class="profile-container" style="max-width: 1200px; margin: auto; background: #f9f9f9; padding: 30px; border-radius: 8px; font-size: 1.1em;">
-    <div style="display: flex; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px;">
-        <img src="<?= $profile_img ?>" alt="Profile" style="width: 100px; height: 100px; border-radius: 6px; object-fit: cover; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.1);" 
-             onerror="this.onerror=null; this.src='/strad/assets/img/avatar/avatar-1.png'">
-        <div style="margin-left: 15px;">
-            <h2 style="margin: 0; font-size: 2em;"><?= !empty($full_name) ? $full_name : 'Super Admin' ?></h2>
-            <p><strong>Role:</strong> <?= $role ?></p>
+    <main role="main" class="main-content">
+      <div class="profile-container" style="max-width: 1200px; margin: auto; background: #f9f9f9; padding: 30px; border-radius: 8px; font-size: 1.1em;">
+        <div style="display: flex; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px;">
+            <img src="<?= $profile_img ?>" alt="Profile" style="width: 100px; height: 100px; border-radius: 6px; object-fit: cover; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.1);" 
+                 onerror="this.onerror=null; this.src='/strad/assets/img/avatar/avatar-1.png'">
+            <div style="margin-left: 15px;">
+                <h2 style="margin: 0; font-size: 2em;"><?= !empty($full_name) ? $full_name : 'Super Admin' ?></h2>
+                <p><strong>Role:</strong> <?= $role ?></p>
+            </div>
         </div>
-    </div>
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
-        <div>
-            <p style="font-size: 1.1em; margin-bottom: 15px;"><strong style="font-size: 1.1em;">Name:</strong> <?= !empty($full_name) ? $full_name : 'Not set' ?></p>
-            <p><strong>Email Address:</strong> <?= !empty($admin['email']) ? htmlspecialchars($admin['email'], ENT_QUOTES, 'UTF-8') : 'Not set' ?></p>
-            <p><strong>Phone Number:</strong> <?= !empty($admin['number']) ? htmlspecialchars($admin['number'], ENT_QUOTES, 'UTF-8') : 'Not set' ?></p>
-            <p><strong>Location:</strong> <?= !empty($admin['address']) ? htmlspecialchars($admin['address'], ENT_QUOTES, 'UTF-8') : 'Not set' ?></p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+            <div>
+                <p style="font-size: 1.1em; margin-bottom: 15px;"><strong style="font-size: 1.1em;">Name:</strong> <?= !empty($full_name) ? $full_name : 'Not set' ?></p>
+                <p><strong>Email Address:</strong> <?= !empty($admin['email']) ? htmlspecialchars($admin['email'], ENT_QUOTES, 'UTF-8') : 'Not set' ?></p>
+                <p><strong>Phone Number:</strong> <?= !empty($admin['number']) ? htmlspecialchars($admin['number'], ENT_QUOTES, 'UTF-8') : 'Not set' ?></p>
+                <p><strong>Location:</strong> <?= !empty($admin['address']) ? htmlspecialchars($admin['address'], ENT_QUOTES, 'UTF-8') : 'Not set' ?></p>
+            </div>
+            <div>
+                <p><strong>Gender:</strong> <?= $gender ?></p>
+                <p><strong>Role:</strong> <?= $role ?></p>
+                <p><strong>Account Status:</strong> <?= $status_text ?></p>
+            </div>
         </div>
-        <div>
-            <p><strong>Gender:</strong> <?= $gender ?></p>
-            <p><strong>Role:</strong> <?= $role ?></p>
-            <p><strong>Account Status:</strong> <?= $status_text ?></p>
-        </div>
-    </div>
-</div>
+      </div>
+    </main>
     
    <?php include 'lms-footer.php'; ?>
   

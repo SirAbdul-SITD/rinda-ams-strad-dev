@@ -110,7 +110,7 @@
                   <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
                 </div>
                 <p class="text-muted">Settings</p>
-              </a>
+              </a>$
             </div>
           </div>
         </div>

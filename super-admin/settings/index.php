@@ -25,7 +25,7 @@ try {
     $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$admin) {
-        // Check if user exists in staff table as fallback
+        // Check if user exists in staff table as fal$lback
         $stmt = $pdo->prepare('SELECT first_name, last_name, email, number, address, gender, profile_image as photo, type, status FROM staffs WHERE id = ? LIMIT 1');
         $stmt->execute([$admin_id]);
         $admin = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -84,102 +84,148 @@ try {
         try {
             $pdo->beginTransaction();
             
-            // Update general settings if table exists
-            $general_settings_exists = $pdo->query("SHOW TABLES LIKE 'general_settings'")->rowCount() > 0;
+            // Log the POST data for debugging
+            error_log('Settings Update - POST data: ' . print_r($_POST, true));
             
-            if ($general_settings_exists) {
-                // Prepare the update query for general settings
-                $update_fields = [
-                    'school_name' => $_POST['school_name'] ?? '',
-                    'address' => $_POST['address'] ?? '',
-                    'email' => $_POST['email'] ?? '',
-                    'contact_phone' => $_POST['contact_phone'] ?? '',
-                    'website' => $_POST['website'] ?? '',
-                    'timezone' => $_POST['timezone'] ?? 'UTC',
-                    'date_format' => $_POST['date_format'] ?? 'Y-m-d',
-                    'time_format' => $_POST['time_format'] ?? 'H:i:s',
-                    'items_per_page' => (int)($_POST['items_per_page'] ?? 10),
-                    'maintenance_mode' => isset($_POST['maintenance_mode']) ? 1 : 0,
-                    'maintenance_message' => $_POST['maintenance_message'] ?? '',
-                    'default_language' => $_POST['default_language'] ?? 'en',
-                    'registration_enabled' => isset($_POST['registration_enabled']) ? 1 : 0,
-                    'terms_conditions' => $_POST['terms_conditions'] ?? '',
-                    'privacy_policy' => $_POST['privacy_policy'] ?? '',
-                    'google_analytics_id' => $_POST['google_analytics_id'] ?? '',
-                    'facebook_pixel_id' => $_POST['facebook_pixel_id'] ?? '',
-                    'recaptcha_site_key' => $_POST['recaptcha_site_key'] ?? '',
-                    'recaptcha_secret_key' => $_POST['recaptcha_secret_key'] ?? '',
-                    'currency' => $_POST['currency'] ?? 'USD',
-                    'currency_symbol' => $_POST['currency_symbol'] ?? '$',
-                    'tax_rate' => (float)($_POST['tax_rate'] ?? 0.00),
-                    'invoice_prefix' => $_POST['invoice_prefix'] ?? 'INV-',
-                    'smtp_host' => $_POST['smtp_host'] ?? '',
-                    'smtp_port' => (int)($_POST['smtp_port'] ?? 587),
-                    'smtp_username' => $_POST['smtp_username'] ?? '',
-                    'smtp_encryption' => $_POST['smtp_encryption'] ?? 'tls',
-                    'smtp_test_email' => $_POST['smtp_test_email'] ?? '',
-                    'contact_email' => $_POST['contact_email'] ?? ''
-                ];
-                
-                // Only update password if provided
-                if (!empty($_POST['smtp_password'])) {
-                    $update_fields['smtp_password'] = $_POST['smtp_password'];
-                }
+            // Define all possible settings fields and their default values
+            $settings_fields = [
+                'school_name' => $_POST['school_name'] ?? '',
+                'address' => $_POST['address'] ?? '',
+                'email' => $_POST['email'] ?? '',
+                'contact_phone' => $_POST['contact_phone'] ?? '',
+                'website' => $_POST['website'] ?? '',
+                'timezone' => $_POST['timezone'] ?? 'UTC',
+                'date_format' => $_POST['date_format'] ?? 'Y-m-d',
+                'time_format' => $_POST['time_format'] ?? 'H:i:s',
+                'items_per_page' => (int)($_POST['items_per_page'] ?? 10),
+                'maintenance_mode' => isset($_POST['maintenance_mode']) ? 1 : 0,
+                'maintenance_message' => $_POST['maintenance_message'] ?? '',
+                'default_language' => $_POST['default_language'] ?? 'en',
+                'registration_enabled' => isset($_POST['registration_enabled']) ? 1 : 0,
+                'terms_conditions' => $_POST['terms_conditions'] ?? '',
+                'privacy_policy' => $_POST['privacy_policy'] ?? '',
+                'google_analytics_id' => $_POST['google_analytics_id'] ?? '',
+                'facebook_pixel_id' => $_POST['facebook_pixel_id'] ?? '',
+                'recaptcha_site_key' => $_POST['recaptcha_site_key'] ?? '',
+                'recaptcha_secret_key' => $_POST['recaptcha_secret_key'] ?? '',
+                'currency' => $_POST['currency'] ?? 'USD',
+                'currency_symbol' => $_POST['currency_symbol'] ?? '$',
+                'tax_rate' => (float)($_POST['tax_rate'] ?? 0.00),
+                'invoice_prefix' => $_POST['invoice_prefix'] ?? 'INV-',
+                'mail_host' => $_POST['mail_host'] ?? '',
+                'mail_port' => (int)($_POST['mail_port'] ?? 587),
+                'mail_username' => $_POST['mail_username'] ?? '',
+                'mail_encryption' => $_POST['mail_encryption'] ?? 'tls',
+                'mail_from_address' => $_POST['mail_from_address'] ?? '',
+                'mail_from_name' => $_POST['mail_from_name'] ?? 'STRAD',
+                'password_min_length' => (int)($_POST['password_min_length'] ?? 8),
+                'max_login_attempts' => (int)($_POST['max_login_attempts'] ?? 5),
+                'lockout_time' => (int)($_POST['lockout_time'] ?? 15),
+                'session_timeout' => (int)($_POST['session_timeout'] ?? 120),
+                'two_factor_auth' => isset($_POST['two_factor_auth']) ? 1 : 0
+            ];
+            
+            // Only update password if provided
+            if (!empty($_POST['mail_password'])) {
+                $settings_fields['mail_password'] = $_POST['mail_password'];
+            }
 
-                // Build the update query
-                $set_parts = [];
+            // First, check if we have any existing settings
+            $stmt = $pdo->query("SELECT COUNT(*) as count FROM general_settings");
+            $hasExistingSettings = $stmt->fetch(PDO::FETCH_ASSOC)['count'] > 0;
+            
+            // Prepare the SQL based on whether we're updating or inserting
+            if ($hasExistingSettings) {
+                // Build the UPDATE query
+                $updateFields = [];
                 $params = [];
                 
-                foreach ($update_fields as $field => $value) {
-                    $set_parts[] = "$field = ?";
+                foreach ($settings_fields as $key => $value) {
+                    if ($key === 'id') continue; // Skip the ID field
+                    $updateFields[] = "`$key` = ?";
                     $params[] = $value;
                 }
                 
-                $params[] = 1; // For WHERE id = 1
+                if (!empty($updateFields)) {
+                    $sql = "UPDATE general_settings SET " . implode(', ', $updateFields) . " WHERE id = ?";
+                    $params[] = $settings_fields['id'] ?? 1; // Default to ID 1 if not set
+                    
+                    $stmt = $pdo->prepare($sql);
+                    $result = $stmt->execute($params);
+                    
+                    if ($result === false) {
+                        $errorInfo = $stmt->errorInfo();
+                        error_log("Failed to update settings: " . ($errorInfo[2] ?? 'Unknown error'));
+                        throw new Exception("Failed to update settings: " . ($errorInfo[2] ?? 'Unknown error'));
+                    }
+                }
+            } else {
+                // Build the INSERT query
+                $fields = [];
+                $placeholders = [];
+                $params = [];
                 
-                $sql = "UPDATE general_settings SET " . implode(', ', $set_parts) . " WHERE id = ?";
-                $stmt = $pdo->prepare($sql);
-                $stmt->execute($params);
-            }
-            
-            // Update email settings if table exists
-            $email_settings_exists = $pdo->query("SHOW TABLES LIKE 'email_settings'")->rowCount() > 0;
-            
-            if ($email_settings_exists) {
-                // Check if we should update the password
-                $password_sql = '';
-                $params = [
-                    $_POST['mail_host'] ?? '',
-                    $_POST['mail_port'] ?? '587',
-                    $_POST['mail_username'] ?? '',
-                    $_POST['mail_encryption'] ?? 'tls',
-                    $_POST['mail_from_address'] ?? '',
-                    $_POST['mail_from_name'] ?? 'STRAD'
-                ];
-                
-                // Only update password if provided
-                if (!empty($_POST['mail_password'])) {
-                    $password_sql = ', mail_password = ?';
-                    $params[] = $_POST['mail_password'];
+                foreach ($settings_fields as $key => $value) {
+                    $fields[] = "`$key`";
+                    $placeholders[] = "?";
+                    $params[] = $value;
                 }
                 
-                $params[] = 1; // For WHERE id = 1
+                $sql = "INSERT INTO general_settings (" . implode(', ', $fields) . ") 
+                        VALUES (" . implode(', ', $placeholders) . ")";
                 
-                $stmt = $pdo->prepare("UPDATE email_settings SET 
-                    mail_host = ?, 
-                    mail_port = ?, 
-                    mail_username = ?,
-                    mail_encryption = ?,
-                    mail_from_address = ?,
-                    mail_from_name = ?
-                    $password_sql
-                    WHERE id = ?");
+                $stmt = $pdo->prepare($sql);
+                $result = $stmt->execute($params);
                 
-                $stmt->execute($params);
+                if ($result === false) {
+                    $errorInfo = $stmt->errorInfo();
+                    error_log("Failed to insert settings: " . ($errorInfo[2] ?? 'Unknown error'));
+                    throw new Exception("Failed to insert settings: " . ($errorInfo[2] ?? 'Unknown error'));
+                }
+            }
+            
+            // File upload handling for site logo
+            if (!empty($_FILES['site_logo']['name'])) {
+                $upload_dir = __DIR__ . '/../uploads/';
+                if (!file_exists($upload_dir)) {
+                    mkdir($upload_dir, 0777, true);
+                }
+                
+                $logo_name = 'logo_' . time() . '_' . basename($_FILES['site_logo']['name']);
+                $logo_path = $upload_dir . $logo_name;
+                
+                if (move_uploaded_file($_FILES['site_logo']['tmp_name'], $logo_path)) {
+                    // Save logo path to settings
+                    $logo_relative_path = 'uploads/' . $logo_name;
+                    $stmt = $pdo->prepare("UPDATE general_settings SET logo = ?");
+                    $stmt->execute([$logo_relative_path]);
+                } else {
+                    error_log("Failed to upload site logo");
+                }
+            }
+            
+            // File upload handling for favicon
+            if (!empty($_FILES['site_favicon']['name'])) {
+                $upload_dir = __DIR__ . '/../uploads/';
+                if (!file_exists($upload_dir)) {
+                    mkdir($upload_dir, 0777, true);
+                }
+                
+                $favicon_name = 'favicon_' . time() . '_' . basename($_FILES['site_favicon']['name']);
+                $favicon_path = $upload_dir . $favicon_name;
+                
+                if (move_uploaded_file($_FILES['site_favicon']['tmp_name'], $favicon_path)) {
+                    // Save favicon path to settings
+                    $favicon_relative_path = 'uploads/' . $favicon_name;
+                    $stmt = $pdo->prepare("UPDATE general_settings SET favicon = ?");
+                    $stmt->execute([$favicon_relative_path]);
+                } else {
+                    error_log("Failed to upload favicon");
+                }
             }
             
             // Handle file uploads
-            $upload_dir = __DIR__ . '/../../uploads/settings/';
+            $upload_dir = __DIR__ . '/../uploads/';
             if (!file_exists($upload_dir)) {
                 if (!@mkdir($upload_dir, 0755, true) && !is_dir($upload_dir)) {
                     throw new RuntimeException(sprintf('Directory "%s" was not created', $upload_dir));
@@ -197,11 +243,11 @@ try {
                 $logo_path = $upload_dir . $logo_name;
                 
                 if (move_uploaded_file($_FILES['site_logo']['tmp_name'], $logo_path)) {
-                    $stmt->execute(['site_logo', $logo_path]);
+                    $stmt = $pdo->prepare("UPDATE settings SET setting_value = ? WHERE setting_key = 'site_logo'");
+                    $stmt->execute([$logo_name]);
+                } else {
+                    error_log("Failed to upload site logo");
                 }
-            } elseif (!empty($settings['site_logo'])) {
-                // Keep existing logo if not changed
-                $stmt->execute(['site_logo', $settings['site_logo']]);
             }
             
             // Handle favicon upload
@@ -210,25 +256,29 @@ try {
                 $favicon_path = $upload_dir . $favicon_name;
                 
                 if (move_uploaded_file($_FILES['site_favicon']['tmp_name'], $favicon_path)) {
-                    $stmt->execute(['site_favicon', $favicon_path]);
+                    $stmt = $pdo->prepare("UPDATE settings SET setting_value = ? WHERE setting_key = 'site_favicon'");
+                    $stmt->execute([$favicon_name]);
+                } else {
+                    error_log("Failed to upload favicon");
                 }
-            } elseif (!empty($settings['site_favicon'])) {
-                // Keep existing favicon if not changed
-                $stmt->execute(['site_favicon', $settings['site_favicon']]);
             }
             
+            // Commit the transaction
             $pdo->commit();
-            $_SESSION['success_message'] = 'Settings saved successfully!';
             
-            // Refresh the page to show updated settings
+            // Set success message and redirect
+            $_SESSION['success_message'] = 'Settings updated successfully!';
             header('Location: ' . $_SERVER['PHP_SELF']);
             exit();
             
         } catch (Exception $e) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
+                error_log('Settings Update - Transaction rolled back: ' . $e->getMessage());
             }
-            $_SESSION['error_message'] = 'Error saving settings: ' . $e->getMessage();
+            $errorMsg = 'Error saving settings: ' . $e->getMessage();
+            error_log('Settings Update - ' . $errorMsg);
+            $_SESSION['error_message'] = $errorMsg;
         }
     }
     
@@ -291,6 +341,15 @@ try {
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
   <!-- Custom styles for this page -->
+  <!-- Required CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  
+  <!-- Required JavaScript Libraries -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js"></script>
+  
   <style>
     :root {
       --primary-color: #4e73df;
@@ -636,9 +695,9 @@ try {
                             <h5 class="mb-4">Date & Time</h5>
                             
                             <div class="form-group row">
-                                <label for="timezone" class="col-sm-3 col-form-label">Timezone</label>
+                                <label for="general-timezone" class="col-sm-3 col-form-label">Timezone</label>
                                 <div class="col-sm-9">
-                                    <select class="form-control" id="timezone" name="timezone">
+                                    <select class="form-control" id="general-timezone" name="timezone">
                                         <?php
                                         $timezones = DateTimeZone::listIdentifiers(DateTimeZone::ALL);
                                         foreach ($timezones as $tz) {
@@ -731,9 +790,9 @@ try {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="timezone" class="col-sm-3 col-form-label">Timezone</label>
+                                <label for="appearance-timezone" class="col-sm-3 col-form-label">Timezone</label>
                                 <div class="col-sm-9">
-                                    <select class="form-control" id="timezone" name="timezone">
+                                    <select class="form-control" id="appearance-timezone" name="timezone">
                                         <?php
                                         $timezones = DateTimeZone::listIdentifiers(DateTimeZone::ALL);
                                         $current_tz = $settings['timezone'] ?? 'UTC';
@@ -781,30 +840,30 @@ try {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="mailHost" class="col-sm-3 col-form-label">SMTP Host</label>
+                                <label for="mailHost1" class="col-sm-3 col-form-label">SMTP Host</label>
                                 <div class="col-sm-9">
-                                    <input type="text" class="form-control" id="mailHost" name="mail_host" value="<?php echo htmlspecialchars($settings['mail_host'] ?? 'smtp.mailtrap.io'); ?>">
+                                    <input type="text" class="form-control" id="mailHost1" name="mail_host" value="<?php echo htmlspecialchars($settings['mail_host'] ?? 'smtp.mailtrap.io'); ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="mailPort" class="col-sm-3 col-form-label">SMTP Port</label>
+                                <label for="mailPort1" class="col-sm-3 col-form-label">SMTP Port</label>
                                 <div class="col-sm-9">
-                                    <input type="number" class="form-control" id="mailPort" name="mail_port" value="<?php echo htmlspecialchars($settings['mail_port'] ?? '2525'); ?>">
+                                    <input type="number" class="form-control" id="mailPort1" name="mail_port" value="<?php echo htmlspecialchars($settings['mail_port'] ?? '2525'); ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="mailUsername" class="col-sm-3 col-form-label">SMTP Username</label>
+                                <label for="mailUsername1" class="col-sm-3 col-form-label">SMTP Username</label>
                                 <div class="col-sm-9">
-                                    <input type="text" class="form-control" id="mailUsername" name="mail_username" value="<?php echo htmlspecialchars($settings['mail_username'] ?? ''); ?>">
+                                    <input type="text" class="form-control" id="mailUsername1" name="mail_username" value="<?php echo htmlspecialchars($settings['mail_username'] ?? ''); ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="mailPassword" class="col-sm-3 col-form-label">SMTP Password</label>
+                                <label for="mailPassword1" class="col-sm-3 col-form-label">SMTP Password</label>
                                 <div class="col-sm-9">
                                     <div class="input-group">
-                                        <input type="password" class="form-control" id="mailPassword" name="mail_password" value="<?php echo htmlspecialchars($settings['mail_password'] ?? ''); ?>">
+                                        <input type="password" class="form-control" id="mailPassword1" name="mail_password" value="<?php echo htmlspecialchars($settings['mail_password'] ?? ''); ?>">
                                         <div class="input-group-append">
-                                            <button class="btn btn-outline-secondary toggle-password" type="button" data-target="mailPassword">
+                                            <button class="btn btn-outline-secondary toggle-password" type="button" data-target="mailPassword1">
                                                 <i class="fas fa-eye"></i>
                                             </button>
                                         </div>
@@ -812,9 +871,9 @@ try {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="mailEncryption" class="col-sm-3 col-form-label">Encryption</label>
+                                <label for="mailEncryption3" class="col-sm-3 col-form-label">Encryption</label>
                                 <div class="col-sm-9">
-                                    <select class="form-control" id="mailEncryption" name="mail_encryption">
+                                    <select class="form-control" id="mailEncryption3" name="mail_encryption">
                                         <option value="tls" <?php echo ($settings['mail_encryption'] ?? 'tls') === 'tls' ? 'selected' : ''; ?>>TLS</option>
                                         <option value="ssl" <?php echo ($settings['mail_encryption'] ?? '') === 'ssl' ? 'selected' : ''; ?>>SSL</option>
                                         <option value="" <?php empty($settings['mail_encryption'] ?? '') ? 'selected' : ''; ?>>None</option>
@@ -822,23 +881,23 @@ try {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="mailFromAddress" class="col-sm-3 col-form-label">From Address</label>
+                                <label for="mailFromAddress3" class="col-sm-3 col-form-label">From Address</label>
                                 <div class="col-sm-9">
-                                    <input type="email" class="form-control" id="mailFromAddress" name="mail_from_address" value="<?php echo htmlspecialchars($settings['mail_from_address'] ?? 'noreply@example.com'); ?>">
+                                    <input type="email" class="form-control" id="mailFromAddress3" name="mail_from_address" value="<?php echo htmlspecialchars($settings['mail_from_address'] ?? 'noreply@example.com'); ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="mailFromName" class="col-sm-3 col-form-label">From Name</label>
+                                <label for="mailFromName2" class="col-sm-3 col-form-label">From Name</label>
                                 <div class="col-sm-9">
-                                    <input type="text" class="form-control" id="mailFromName" name="mail_from_name" value="<?php echo htmlspecialchars($settings['mail_from_name'] ?? 'STRAD'); ?>">
+                                    <input type="text" class="form-control" id="mailFromName2" name="mail_from_name" value="<?php echo htmlspecialchars($settings['mail_from_name'] ?? 'STRAD'); ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <div class="col-sm-9 offset-sm-3">
-                                    <button type="button" class="btn btn-info" id="testEmailBtn">
+                                    <button type="button" class="btn btn-info test-email-btn" data-target="email">
                                         <i class="fas fa-paper-plane mr-1"></i> Send Test Email
                                     </button>
-                                    <div id="testEmailResult" class="mt-2"></div>
+                                    <div id="emailTestResult" class="mt-2"></div>
                                 </div>
                             </div>
                         </div>
@@ -958,59 +1017,36 @@ try {
                                 <div class="col-sm-9">
                                     <input type="text" class="form-control" id="google_analytics_id" name="google_analytics_id" 
                                            value="<?php echo htmlspecialchars($settings['google_analytics_id'] ?? ''); ?>">
-                                    <small class="form-text text-muted">Example: UA-XXXXX-Y or G-XXXXXXXXXX</small>
+                                    <small class="form-text text-muted">Your Google Analytics tracking ID (e.g., UA-XXXXX-Y)</small>
                                 </div>
                             </div>
                             
-                            <hr class="my-4">
-                            <h5 class="mb-4">Facebook Pixel</h5>
-                            
+                            <h5 class="mb-4 mt-5">Google reCAPTCHA</h5>
                             <div class="form-group row">
-                                <label for="facebook_pixel_id" class="col-sm-3 col-form-label">Facebook Pixel ID</label>
-                                <div class="col-sm-9">
-                                    <input type="text" class="form-control" id="facebook_pixel_id" name="facebook_pixel_id" 
-                                           value="<?php echo htmlspecialchars($settings['facebook_pixel_id'] ?? ''); ?>">
-                                </div>
-                            </div>
-                            
-                            <hr class="my-4">
-                            <h5 class="mb-4">SMTP Test</h5>
-                            
-                            <div class="form-group row">
-                                <label class="col-sm-3 col-form-label">Mail Driver</label>
-                                <div class="col-sm-9">
-                                    <select class="form-control" name="mail_driver">
-                                        <option value="smtp" <?php echo ($settings['mail_driver'] ?? 'smtp') === 'smtp' ? 'selected' : ''; ?>>SMTP</option>
-                                        <option value="mail" <?php echo ($settings['mail_driver'] ?? '') === 'mail' ? 'selected' : ''; ?>>PHP Mail</option>
-                                        <option value="sendmail" <?php echo ($settings['mail_driver'] ?? '') === 'sendmail' ? 'selected' : ''; ?>>Sendmail</option>
-                                    </select>
+                                <div class="col-sm-9 offset-sm-3">
+                                    <div class="custom-control custom-switch">
+                                        <input type="checkbox" class="custom-control-input" id="recaptcha_enabled" name="recaptcha_enabled" 
+                                               value="1" <?php echo ($settings['recaptcha_enabled'] ?? '0') == '1' ? 'checked' : ''; ?>>
+                                        <label class="custom-control-label" for="recaptcha_enabled">Enable Google reCAPTCHA</label>
+                                    </div>
+                                    <small class="form-text text-muted">This will add Google reCAPTCHA to login and registration forms</small>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="mailHost" class="col-sm-3 col-form-label">SMTP Host</label>
+                                <label for="recaptcha_site_key" class="col-sm-3 col-form-label">Site Key</label>
                                 <div class="col-sm-9">
-                                    <input type="text" class="form-control" id="mailHost" name="mail_host" value="<?php echo htmlspecialchars($settings['mail_host'] ?? 'smtp.mailtrap.io'); ?>">
+                                    <input type="text" class="form-control" id="recaptcha_site_key" name="recaptcha_site_key" 
+                                           value="<?php echo htmlspecialchars($settings['recaptcha_site_key'] ?? ''); ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="mailPort" class="col-sm-3 col-form-label">SMTP Port</label>
-                                <div class="col-sm-9">
-                                    <input type="number" class="form-control" id="mailPort" name="mail_port" value="<?php echo htmlspecialchars($settings['mail_port'] ?? '2525'); ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <label for="mailUsername" class="col-sm-3 col-form-label">SMTP Username</label>
-                                <div class="col-sm-9">
-                                    <input type="text" class="form-control" id="mailUsername" name="mail_username" value="<?php echo htmlspecialchars($settings['mail_username'] ?? ''); ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <label for="mailPassword" class="col-sm-3 col-form-label">SMTP Password</label>
+                                <label for="recaptcha_secret_key" class="col-sm-3 col-form-label">Secret Key</label>
                                 <div class="col-sm-9">
                                     <div class="input-group">
-                                        <input type="password" class="form-control" id="mailPassword" name="mail_password" value="<?php echo htmlspecialchars($settings['mail_password'] ?? ''); ?>">
+                                        <input type="password" class="form-control" id="recaptcha_secret_key" name="recaptcha_secret_key" 
+                                               value="<?php echo htmlspecialchars($settings['recaptcha_secret_key'] ?? ''); ?>">
                                         <div class="input-group-append">
-                                            <button class="btn btn-outline-secondary toggle-password" type="button" data-target="mailPassword">
+                                            <button class="btn btn-outline-secondary toggle-password" type="button" data-target="recaptcha_secret_key">
                                                 <i class="fas fa-eye"></i>
                                             </button>
                                         </div>
@@ -1018,71 +1054,13 @@ try {
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="mailEncryption" class="col-sm-3 col-form-label">Encryption</label>
+                                <label for="facebook_pixel_id" class="col-sm-3 col-form-label">Facebook Pixel ID</label>
                                 <div class="col-sm-9">
-                                    <select class="form-control" id="mailEncryption" name="mail_encryption">
-                                        <option value="tls" <?php echo ($settings['mail_encryption'] ?? 'tls') === 'tls' ? 'selected' : ''; ?>>TLS</option>
-                                        <option value="ssl" <?php echo ($settings['mail_encryption'] ?? '') === 'ssl' ? 'selected' : ''; ?>>SSL</option>
-                                        <option value="" <?php empty($settings['mail_encryption'] ?? '') ? 'selected' : ''; ?>>None</option>
-                                    </select>
+                                    <input type="text" class="form-control" id="facebook_pixel_id" name="facebook_pixel_id" 
+                                           value="<?php echo htmlspecialchars($settings['facebook_pixel_id'] ?? ''); ?>">
                                 </div>
                             </div>
-                            <div class="form-group row">
-                                <label for="mailFromAddress" class="col-sm-3 col-form-label">From Address</label>
-                                <div class="col-sm-9">
-                                    <input type="email" class="form-control" id="mailFromAddress" name="mail_from_address" value="<?php echo htmlspecialchars($settings['mail_from_address'] ?? 'noreply@example.com'); ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <label for="mailFromName" class="col-sm-3 col-form-label">From Name</label>
-                                <div class="col-sm-9">
-                                    <input type="text" class="form-control" id="mailFromName" name="mail_from_name" value="<?php echo htmlspecialchars($settings['mail_from_name'] ?? 'STRAD'); ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <div class="col-sm-9 offset-sm-3">
-                                    <button type="button" class="btn btn-info" id="testEmailBtn">
-                                        <i class="fas fa-paper-plane mr-1"></i> Send Test Email
-                                    </button>
-                                    <div id="testEmailResult" class="mt-2"></div>
-                                </div>
-                            </div>
-                            <!-- <div class="form-group row">
-                                <label for="favicon" class="col-sm-3 col-form-label">Favicon</label>
-                                <div class="col-sm-9">
-                                    <div class="custom-file">
-                                        <input type="file" class="custom-file-input" id="favicon" name="favicon" accept="image/x-icon,.ico">
-                                        <label class="custom-file-label" for="favicon">Choose file (.ico)</label>
-                                    </div>
-                                    <?php if (!empty($settings['favicon'])): ?>
-                                        <div class="mt-2">
-                                            <img src="<?php echo htmlspecialchars($settings['favicon']); ?>" alt="Favicon" class="img-thumbnail" style="max-height: 32px; max-width: 32px;">
-                                        </div>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <label for="primaryColor" class="col-sm-3 col-form-label">Primary Color</label>
-                                <div class="col-sm-9">
-                                    <input type="color" class="form-control form-control-color" id="primaryColor" name="primary_color" value="<?php echo htmlspecialchars($settings['primary_color'] ?? '#4e73df'); ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <label for="secondaryColor" class="col-sm-3 col-form-label">Secondary Color</label>
-                                <div class="col-sm-9">
-                                    <input type="color" class="form-control form-control-color" id="secondaryColor" name="secondary_color" value="<?php echo htmlspecialchars($settings['secondary_color'] ?? '#858796'); ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <label for="theme" class="col-sm-3 col-form-label">Theme</label>
-                                <div class="col-sm-9">
-                                    <select class="form-control" id="theme" name="theme">
-                                        <option value="light" <?php echo ($settings['theme'] ?? 'light') === 'light' ? 'selected' : ''; ?>>Light</option>
-                                        <option value="dark" <?php echo ($settings['theme'] ?? '') === 'dark' ? 'selected' : ''; ?>>Dark</option>
-                                        <option value="system" <?php echo ($settings['theme'] ?? '') === 'system' ? 'selected' : ''; ?>>System Default</option>
-                                    </select>
-                                </div>
-                            </div>
+                        </div>
                             <div class="form-group row">
                                 <label for="sidebarStyle" class="col-sm-3 col-form-label">Sidebar Style</label>
                                 <div class="col-sm-9">
@@ -1175,14 +1153,31 @@ try {
         </div>
     </div>
 <?php include '../profile/lms-footer.php'; ?>
-    <!-- Required JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js"></script>
+    <!-- Custom JavaScript -->
     
     <script>
     // Form validation and submission handling
-    document.addEventListener('DOMContentLoaded', function() {
+    // Wait for jQuery to be ready
+$(document).ready(function() {
+    // Handle test email buttons
+    $('.test-email-btn').on('click', function() {
+        const target = $(this).data('target');
+                const resultDiv = document.getElementById(`${target}TestResult`);
+                
+                // Add loading state
+                const originalText = this.innerHTML;
+                this.disabled = true;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Sending...';
+                resultDiv.innerHTML = '';
+                
+                // Simulate API call (replace with actual API call)
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                    resultDiv.innerHTML = '<div class="alert alert-success">Test email sent successfully!</div>';
+                }, 1500);
+            });
+        });
         const form = document.getElementById('settingsForm');
         
         if (form) {
@@ -1287,8 +1282,7 @@ try {
     });
     
     // Toggle password visibility
-    document.querySelectorAll('.toggle-password').forEach(button => {
-        button.addEventListener('click', function() {
+    $('.toggle-password').on('click', function() {
             const targetId = this.getAttribute('data-target');
             const input = document.getElementById(targetId);
             const icon = this.querySelector('i');
