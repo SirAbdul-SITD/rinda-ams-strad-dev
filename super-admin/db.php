@@ -7,9 +7,9 @@ ini_set('display_errors', 0);
 // error_reporting(E_ALL);
 
  $servername = "localhost";
- $username = "riidalms_gha";
+ $username = "stradafr_rindaams";
  $password = "K_TcmAcE?%_EZwqtkY";
- $database = "riidalms_gha";
+ $database = "stradafr_rindaams";
 
 // $servername = "localhost";
 // $username = "root";
