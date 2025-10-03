@@ -19,11 +19,18 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 	exit();
 }
 
+
 // Database configuration
+// $servername = "localhost";
+// $username = "root";
+// $password = "";
+// $database = "strad";
+
+
 $servername = "localhost";
-$username = "root";
-$password = "";
-$database = "strad";
+$username = "riidalms_gha";
+$password = "K_TcmAcE?%_EZwqtkY";
+$database = "riidalms_gha";
 
 try {
 	$pdo = new PDO("mysql:host=$servername;dbname=$database;charset=utf8", $username, $password);
