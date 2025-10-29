@@ -23,19 +23,10 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 }
 
 
-
-
-
-// $servername = "localhost";
-// $username = "riidalms_gha_dev";
-// $password = "=%6[qU$}GTD03-I3{N";
-// $database = "riidalms_gha_dev";
-
-
 $servername = "localhost";
-$username = "root";
-$password = "";
-$database = "strad";
+ $username = "stradafr_rindaams";
+ $password = "e(K(ELs~5l7bRoHzCJ";
+ $database = "stradafr_rindaams";
 
 
 // $servername = "localhost";
