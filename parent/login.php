@@ -277,13 +277,13 @@
   <div class="login-container">
     <!-- Left Section - Blue Background -->
     <div class="left-section">
-      <div class="logo-circle">
+      <!-- <div class="logo-circle">
         <div class="logo-icon">
           <div class="logo-line"></div>
           <div class="logo-line"></div>
           <div class="logo-line"></div>
         </div>
-      </div>
+      </div> -->
       <div class="welcome-text">
         <h1>Welcome to Rinda AMS</h1>
         <p>Empowering Education, Empowering You.<br>Sign in to access your dashboard and resources.</p>
