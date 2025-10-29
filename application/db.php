@@ -11,9 +11,9 @@ ini_set('display_errors', 0);
 
 
 $servername = "localhost";
-$username = "riidalms_gha";
-$password = "K_TcmAcE?%_EZwqtkY";
-$database = "riidalms_gha";
+$username = "root";
+$password = "";
+$database = "strad";
 
 // $servername = "localhost";
 // $username = "root";
