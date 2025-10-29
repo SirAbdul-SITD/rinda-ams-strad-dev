@@ -30,13 +30,10 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 // $username = "riidalms_gha_dev";
 // $password = "=%6[qU$}GTD03-I3{N";
 // $database = "riidalms_gha_dev";
-
-
 $servername = "localhost";
-$username = "root";
-$password = "";
-$database = "rinda_ams";
-
+ $username = "stradafr_rindaams";
+ $password = "e(K(ELs~5l7bRoHzCJ";
+ $database = "stradafr_rindaams";
 
 // $servername = "localhost";
 // $username = "root";
