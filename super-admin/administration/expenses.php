@@ -250,7 +250,15 @@
         <p class="text-muted nav-heading mt-4 mb-1">
           <span>Dashboard</span>
         </p>
+        
         <ul class="navbar-nav flex-fill w-100 mb-2">
+         <li class="nav-item">
+            <a class="nav-link" href="dashboard.php">
+              <i class="fe fe-codesandbox fe-16"></i>
+              <span class="ml-3 item-text">Dashboard</span>
+              </i>
+            </a>
+          </li>
           <li class="nav-item">
             <a class="nav-link" href="index.php">
               <i class="fe fe-codesandbox fe-16"></i>
@@ -604,6 +612,7 @@
                         <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
                       </div>
                       <p class="text-success">Dashboard</p>
+                      
                       <!-- </a> -->
                     </div>
                     <div class="col-6 text-center con-item">

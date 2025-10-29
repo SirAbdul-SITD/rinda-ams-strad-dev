@@ -428,7 +428,7 @@ if (isset($_POST['parent_id']) || isset($_GET['parent_id'])) {
 
               try {
                 // Prepare SQL statement to fetch parent-student relationships and dependent data with class names
-                $sql = "SELECT ps.student_id, s.firstName AS student_first_name, s.lastName AS student_last_name, s.id, ps.parent_id, s.photo, s.admission_no, c.class
+                $sql = "SELECT ps.student_id, s.firstName AS student_first_name, s.lastName AS student_last_name, s.id, ps.parent_id, s.photo, s.admission_no, c.class, s.gender AS student_gender
             FROM parent_student ps
             INNER JOIN students s ON ps.student_id = s.id
             INNER JOIN classes c ON s.class_id = c.id
@@ -458,8 +458,8 @@ if (isset($_POST['parent_id']) || isset($_GET['parent_id'])) {
                           <div class="col-auto pr-1">
                             <span class="avatar avatar-sm mt-2">
                               <?php
-                              if ($student['photo'] == null) {
-                                if ($student['gender'] == 'female') { ?>
+                              if ($dependent['photo'] == null) {
+                                if ($dependent['student_gender'] == 'female') { ?>
                                   <img src="https://strad.africa/uploads/student-profiles/2.jpeg" alt="Profile picture"
                                     class="avatar-img rounded-circle">
                                 <?php } else { ?>
@@ -467,7 +467,7 @@ if (isset($_POST['parent_id']) || isset($_GET['parent_id'])) {
                                     class="avatar-img rounded-circle">
                                 <?php }
                               } else { ?>
-                                <img src="https://strad.africa/uploads/student-profiles/<?= $student['photo'] ?>"
+                                <img src="https://strad.africa/uploads/student-profiles/<?= $dependent['photo'] ?>"
                                   alt="Profile picture" class="avatar-img rounded-circle">
                               <?php } ?>
                             </span>

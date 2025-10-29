@@ -177,7 +177,7 @@
                     <div class="mx-4">
                       <strong class="mb-0 text-uppercase text-muted">All time Sales</strong><br />
                       <h3>
-                        <?php echo '₦' . number_format($allTimeSales['all_time_sales'], 2); ?>
+                        <?php echo '₦' . number_format($allTimeSales['all_time_sales'] ?? 0, 2); ?>
                       </h3>
                       <p class="text-muted">This is the sales amount since the beginning of sales on this platform</p>
                     </div>
@@ -186,7 +186,7 @@
                         <div class="p-4">
                           <p class="small text-uppercase text-muted mb-0">Sales</p>
                           <span class="h4 mb-0">
-                            <?php echo '₦' . number_format($currentMonthSales['current_month_sales'], 2); ?>
+                            <?php echo '₦' . number_format($currentMonthSales['current_month_sales'] ?? 0, 2); ?>
                           </span>
                           <p class="small mb-0"><span class="text-muted ml-1">
                               <?= $currentMonth ?>
@@ -218,7 +218,7 @@
 
                     // Fetch total sales amount and number of orders for each month
                     $sql = "SELECT 
-            DATE_FORMAT(, '%Y-%m') AS order_month, 
+            DATE_FORMAT(order_date, '%Y-%m') AS order_month,
             SUM(total) AS total_sales,
             COUNT(*) AS order_count 
         FROM orders 

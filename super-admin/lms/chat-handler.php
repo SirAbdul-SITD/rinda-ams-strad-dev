@@ -52,4 +52,4 @@ try {
 
 echo trim($aiReply);
 
-file_put_contents("debug-log.txt", $response); 
+file_put_contents("/tmp/debug-log.txt", $response);

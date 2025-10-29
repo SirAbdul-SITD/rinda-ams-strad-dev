@@ -340,13 +340,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <div class="row">
                                 <p class="text-muted">Height At The Begining Of Term </p>
                                 <p class="student-religion">
-                                  <?= displayIfEmpty($result_info['start_height']); ?>
+                                  <?= displayIfEmpty($result_info['start_height'] ?? null); ?>
                                 </p>
                               </div>
                               <div class="row">
                                 <p class="text-muted">Weight At The Begining Of Term </p>
                                 <p class="student-blood-group">
-                                  <?= displayIfEmpty($result_info['start_weight']); ?>
+                                  <?= displayIfEmpty($result_info['start_weight'] ?? null); ?>
                                 </p>
                               </div>
                               <div class="row">
@@ -361,7 +361,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                   $stmt->bindParam(':pos', $pos);
                                   $stmt->execute();
                                   $class_teacher = $stmt->fetch(PDO::FETCH_ASSOC);
-                                  echo displayIfEmpty($class_teacher['full_name']);
+                                  echo displayIfEmpty($class_teacher['full_name'] ?? null);
 
                                   ?>
                                 </p>
@@ -369,13 +369,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <div class="row">
                                 <p class="text-muted">Award </p>
                                 <p class="student-weight">
-                                  <?= displayIfEmpty($result_info['award']); ?>
+                                  <?= displayIfEmpty($result_info['award'] ?? null); ?>
                                 </p>
                               </div>
                               <div class="row">
                                 <p class="text-muted">Significant Contribution </p>
                                 <p class="student-disorder">
-                                  <?= displayIfEmpty($result_info['contributions']); ?>
+                                  <?= displayIfEmpty($result_info['contributions'] ?? null); ?>
                                 </p>
                               </div>
                             </div>
@@ -404,20 +404,20 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <div class="row">
                                 <p class="text-muted">Total Days Present </p>
                                 <p class="student-admitted-term">
-                                  <?= displayIfEmpty($result_info['days_present']); ?>
+                                  <?= displayIfEmpty($result_info['days_present'] ?? null); ?>
                                 </p>
                               </div>
                               <div class="row">
                                 <p class="text-muted">Height At The End Of Term </p>
                                 <p class="student-admitted-session">
-                                  <?= displayIfEmpty($result_info['end_height']); ?>
+                                  <?= displayIfEmpty($result_info['end_height'] ?? null); ?>
                                 </p>
                               </div>
 
                               <div class="row">
                                 <p class="text-muted">Weight At The End Of Term </p>
                                 <p class="student-address">
-                                  <?= displayIfEmpty($result_info['end_weight']); ?>
+                                  <?= displayIfEmpty($result_info['end_weight'] ?? null); ?>
                                 </p>
                               </div>
                               <div class="row">
@@ -432,7 +432,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                   $stmt->bindParam(':pos', $pos);
                                   $stmt->execute();
                                   $class_teacher = $stmt->fetch(PDO::FETCH_ASSOC);
-                                  echo displayIfEmpty($class_teacher['full_name']);
+                                  echo displayIfEmpty($class_teacher['full_name'] ?? null);
 
                                   ?>
                                 </p>
@@ -440,7 +440,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <div class="row">
                                 <p class="text-muted">Office Held </p>
                                 <p class="student-state">
-                                  <?= displayIfEmpty($result_info['office_held']); ?>
+                                  <?= displayIfEmpty($result_info['office_held'] ?? null); ?>
                                 </p>
                               </div>
 
@@ -823,9 +823,10 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         $top_student_id = null;
 
                         // Query to fetch all students in the class
-                        $query_student = "SELECT id FROM students WHERE class_id = :class_id OR 2ndClass_id = :class_id";
+                        $query_student = "SELECT id FROM students WHERE class_id = :class_id OR 2ndClass_id = :class_id2";
                         $stmt_student = $pdo->prepare($query_student);
                         $stmt_student->bindParam(':class_id', $islamiyyaClass_id, PDO::PARAM_INT);
+                        $stmt_student->bindParam(':class_id2', $islamiyyaClass_id, PDO::PARAM_INT);
                         $stmt_student->execute();
                         $studentss = $stmt_student->fetchAll(PDO::FETCH_ASSOC);
 
@@ -1034,31 +1035,31 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="class_teacher">Class Teacher's Comment</label>
-                  <textarea id="class_teacher" name="class_teacher" class="form-control"><?= $result_info['class_teacher'] ?></textarea>
+                  <textarea id="class_teacher" name="class_teacher" class="form-control"><?= $result_info['class_teacher'] ?? '' ?></textarea>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="islamiyya_teacher">Islamiyya Teacher's Comment</label>
-                  <textarea id="islamiyya_teacher" name="islamiyya_teacher" class="form-control"><?= $result_info['islamiyya_teacher'] ?></textarea>
+                  <textarea id="islamiyya_teacher" name="islamiyya_teacher" class="form-control"><?= $result_info['islamiyya_teacher'] ?? '' ?></textarea>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="primary_head">Head Of Primary's Comment</label>
-                  <textarea id="primary_head" name="primary_head" class="form-control"><?= $result_info['primary_head'] ?></textarea>
+                  <textarea id="primary_head" name="primary_head" class="form-control"><?= $result_info['primary_head'] ?? '' ?></textarea>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="islamiyya_head">Head Of Islamiyya's Comment</label>
-                  <textarea id="islamiyya_head" name="islamiyya_head" class="form-control"><?= $result_info['islamiyya_head'] ?></textarea>
+                  <textarea id="islamiyya_head" name="islamiyya_head" class="form-control"><?= $result_info['islamiyya_head'] ?? '' ?></textarea>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="school_head">Head Of School Comment</label>
-                  <textarea id="school_head" name="school_head" class="form-control"><?= $result_info['school_head'] ?></textarea>
+                  <textarea id="school_head" name="school_head" class="form-control"><?= $result_info['school_head'] ?? '' ?></textarea>
                 </div>
               </div>
             </div>
@@ -1189,37 +1190,37 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               <div class="col-md-6">
                 <div class="form-group mb-3">
                   <label for="daysOpened">Days Present</label>
-                  <input type="number" id="daysPresent" name="daysPresent" value="<?= $result_info['days_present'] ?>" class="form-control" placeholder="Days present in school">
+                  <input type="number" id="daysPresent" name="daysPresent" value="<?= $result_info['days_present'] ?? '' ?>" class="form-control" placeholder="Days present in school">
                 </div>
                 <div class="form-group mb-3">
                   <label for="startHeight">Begining Of Term Height:</label>
-                  <input type="number" id="startHeight" name="startHeight" value="<?= $result_info['start_height'] ?>" class="form-control" placeholder="cm">
+                  <input type="number" id="startHeight" name="startHeight" value="<?= $result_info['start_height'] ?? '' ?>" class="form-control" placeholder="cm">
                 </div>
                 <div class="form-group mb-3">
                   <label for="startWeight">Begining Of Term Weight:</label>
-                  <input type="number" id="startWeight" name="startWeight" value="<?= $result_info['start_weight'] ?>" class="form-control" placeholder="lb">
+                  <input type="number" id="startWeight" name="startWeight" value="<?= $result_info['start_weight'] ?? '' ?>" class="form-control" placeholder="lb">
                 </div>
                 <div class="form-group mb-3">
                   <label for="officeHeld">Office Held</label>
-                  <input type="text" id="officeHeld" name="officeHeld" value="<?= $result_info['office_held'] ?>" class="form-control" placeholder="Office Held">
+                  <input type="text" id="officeHeld" name="officeHeld" value="<?= $result_info['office_held'] ?? '' ?>" class="form-control" placeholder="Office Held">
                 </div>
               </div> <!-- /.col -->
               <div class="col-md-6">
                 <div class="form-group mb-3">
                   <label for="award">Award</label>
-                  <input type="text" id="award" name="award" value="<?= $result_info['award'] ?>" class="form-control" placeholder="Merit award collected">
+                  <input type="text" id="award" name="award" value="<?= $result_info['award'] ?? '' ?>" class="form-control" placeholder="Merit award collected">
                 </div>
                 <div class="form-group mb-3">
                   <label for="endHeight">Height At The End Of Term:</label>
-                  <input type="number" id="endHeight" name="endHeight" value="<?= $result_info['end_height'] ?>" class="form-control" placeholder="cm">
+                  <input type="number" id="endHeight" name="endHeight" value="<?= $result_info['end_height'] ?? '' ?>" class="form-control" placeholder="cm">
                 </div>
                 <div class="form-group mb-3">
                   <label for="endWeight">Weight At The End Of Term:</label>
-                  <input type="number" id="endWeight" name="endWeight" value="<?= $result_info['end_weight'] ?>" class="form-control" placeholder="lb">
+                  <input type="number" id="endWeight" name="endWeight" value="<?= $result_info['end_weight'] ?? '' ?>" class="form-control" placeholder="lb">
                 </div>
                 <div class="form-group mb-3">
                   <label for="contributions">Significant Contribution</label>
-                  <input type="text" id="contributions" name="contributions" value="<?= $result_info['contribution'] ?>" class="form-control" placeholder="Contributions">
+                  <input type="text" id="contributions" name="contributions" value="<?= $result_info['contribution'] ?? '' ?>" class="form-control" placeholder="Contributions">
                 </div>
                 <input type="hidden" name="student_id" value="<?= $id ?>">
                 <input type="hidden" name="session" value="<?= $session ?>">

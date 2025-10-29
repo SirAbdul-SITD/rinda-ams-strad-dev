@@ -270,9 +270,10 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     $subject_name = $subjects_class['subject'];
 
                     // Fetch students
-                    $query_students = "SELECT * FROM students WHERE class_id = :class OR 2ndClass_id = :class ORDER BY firstName ASC";
+                    $query_students = "SELECT * FROM students WHERE class_id = :class OR 2ndClass_id = :class2 ORDER BY firstName ASC";
                     $stmt_students = $pdo->prepare($query_students);
                     $stmt_students->bindParam(':class', $class, PDO::PARAM_INT);
+                    $stmt_students->bindParam(':class2', $class, PDO::PARAM_INT);
                     $stmt_students->execute();
                     $students = $stmt_students->fetchAll(PDO::FETCH_ASSOC);
 
@@ -329,7 +330,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                             echo "<input type='hidden' name='assessment_id' value='{$assessment_id}'>";
                             echo "<input type='hidden' name='session' value='{$session}'>";
                             echo "<input type='hidden' name='term' value='{$term}'>";
-                            echo "<input type='number' class='form-control' name='marks' value='{$marks['mark']}' style='width: 70px; margin-bottom: 3px;'>";
+                            echo "<input type='number' class='form-control' name='marks' value='" . ($marks['mark'] ?? '') . "' style='width: 70px; margin-bottom: 3px;'>";
                             echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px' onclick='toggleButtonClass(this)'>Save</button>";
                             echo "</form>";
                             echo "</td>";

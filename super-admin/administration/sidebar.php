@@ -16,13 +16,13 @@ if (!isset($activePage)) $activePage = '';
     <p class="text-muted nav-heading mt-4 mb-1"><span>Dashboard</span></p>
     <ul class="navbar-nav flex-fill w-100 mb-2">
       <li class="nav-item<?php if ($activePage == 'dashboard') echo ' active'; ?>">
-        <a class="nav-link<?php if ($activePage == 'dashboard') echo ' text-primary'; ?>" href="dashboard.php">
+        <a class="nav-link<?php if ($activePage == 'dashboard') echo ' text-primary'; ?>" href="index.php">
           <i class="fe fe-codesandbox fe-16"></i>
           <span class="ml-3 item-text">Dashboard</span>
         </a>
       </li>
       <li class="nav-item<?php if ($activePage == 'fees') echo ' active'; ?>">
-        <a class="nav-link<?php if ($activePage == 'fees') echo ' text-primary'; ?>" href="index.php">
+        <a class="nav-link<?php if ($activePage == 'fees') echo ' text-primary'; ?>" href="fees.php">
           <i class="fe fe-layers fe-16"></i>
           <span class="ml-3 item-text">General Fees</span>
         </a>

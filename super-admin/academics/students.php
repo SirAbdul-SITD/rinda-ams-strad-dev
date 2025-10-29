@@ -417,8 +417,9 @@ try {
                     <thead class="thead-light">
                       <tr>
                         <th>#</th>
-                        <th>Student</th>
-                        <th>Admission No.</th>
+                     
+                        <th>Adm No.</th>
+                           <th>Student</th>
                         <th>Class</th>
                         <th>Gender</th>
                         <th>Contact</th>

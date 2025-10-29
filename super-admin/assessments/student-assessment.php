@@ -261,7 +261,7 @@
                         <h4 class="card-title">Marks Entry for
                           <?= $student['firstName'] ?>
                           <?= $student['lastName'] ?>
-                          <?= $student['class'] ?>
+                          - <?= $student['class'] ?? 'Unknown Class' ?>
                         </h4>
                         <table class="table table-hover">
                           <thead>
@@ -310,7 +310,7 @@
                                 echo "<input type='hidden' name='assessment_id' value='{$assessment_id}'>";
                                 echo "<input type='hidden' name='session' value='{$session}'>";
                                 echo "<input type='hidden' name='term' value='{$term}'>";
-                                echo "<input type='number' class='form-control' name='marks' value='{$marks['mark']}' style='width: 70px; margin-bottom: 3px;'>";
+                                echo "<input type='number' class='form-control' name='marks' value='" . ($marks ? $marks['mark'] : '') . "' style='width: 70px; margin-bottom: 3px;'>";
                                 echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px' onclick='toggleButtonClass(this)'>Save</button>";
                                 echo "</form>";
                                 echo "</td>";
