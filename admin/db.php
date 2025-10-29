@@ -8,9 +8,9 @@ session_start();
 
 
  $servername = "localhost";
- $username = "stradafr_rindaams";
+ $username = "riidalms_gha";
  $password = "K_TcmAcE?%_EZwqtkY";
- $database = "stradafr_rindaams";
+ $database = "riidalms_gha";
 
 
 // $servername = "localhost";
