@@ -6,11 +6,10 @@ session_start();
 // ini_set('display_startup_errors', 1);
 // error_reporting(E_ALL);
 
-
- $servername = "localhost";
- $username = "riidalms_gha";
- $password = "K_TcmAcE?%_EZwqtkY";
- $database = "riidalms_gha";
+$servername = "localhost";
+ $username = "stradafr_rindaams";
+ $password = "e(K(ELs~5l7bRoHzCJ";
+ $database = "stradafr_rindaams";
 
 
 // $servername = "localhost";
