@@ -8,16 +8,16 @@ ini_set('display_errors', 0);
 
 
 
-// $servername = "localhost";
-// $username = "riidalms_gha";
-// $password = "K_TcmAcE?%_EZwqtkY";
-// $database = "riidalms_gha";
-
-
 $servername = "localhost";
-$username = "root";
-$password = "";
-$database = "strad";
+$username = "riidalms_gha";
+$password = "K_TcmAcE?%_EZwqtkY";
+$database = "riidalms_gha";
+
+
+// $servername = "localhost";
+// $username = "root";
+// $password = "";
+// $database = "strad";
 
 
 try {
