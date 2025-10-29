@@ -21,9 +21,9 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 
 // Database configuration
 $servername = "localhost";
-$username = "root";
-$password = "";
-$database = "rinda_ams";
+ $username = "stradafr_rindaams";
+ $password = "e(K(ELs~5l7bRoHzCJ";
+ $database = "stradafr_rindaams";
 
 try {
 	$pdo = new PDO("mysql:host=$servername;dbname=$database;charset=utf8", $username, $password);
