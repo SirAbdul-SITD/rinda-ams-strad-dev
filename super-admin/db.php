@@ -7,6 +7,11 @@ ini_set('display_errors', 0);
 // error_reporting(E_ALL);
 
 
+// $servername = "localhost";
+// $username = "root";
+// $password = "";
+// $database = "strad";
+
 $servername = "localhost";
  $username = "stradafr_rindaams";
  $password = "e(K(ELs~5l7bRoHzCJ";

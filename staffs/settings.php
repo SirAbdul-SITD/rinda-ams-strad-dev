@@ -32,7 +32,7 @@ $servername = "localhost";
 // $servername = "localhost";
 // $username = "root";
 // $password = "";
-// $database = "gha";
+// $database = "strad";
 
 
 try {

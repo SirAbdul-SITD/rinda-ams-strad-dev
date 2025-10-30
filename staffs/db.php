@@ -14,6 +14,11 @@ $servername = "localhost";
  $password = "e(K(ELs~5l7bRoHzCJ";
  $database = "stradafr_rindaams";
 
+// $servername = "localhost";
+// $username = "root";
+// $password = "";
+// $database = "strad";
+
 try {
   $pdo = new PDO("mysql:host=$servername;dbname=$database;charset=utf8", $username, $password);
   $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
