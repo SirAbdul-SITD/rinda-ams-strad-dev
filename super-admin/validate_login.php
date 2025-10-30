@@ -35,6 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['account_type'] = $user['type'];
             $_SESSION['gender'] = $user['gender'];
             $_SESSION['admin_rights'] = $user['status'];
+            $_SESSION['login_success'] = true;
 
             if ($_SESSION['admin_rights'] != 1) {
                $response['success'] = false;
@@ -45,7 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $redirect_url = $_SESSION['redirect_url'];
                 unset($_SESSION['redirect_url']); // Clear the saved URL from the session
             } else {
-                $redirect_url = 'academics/'; // Replace with your default page
+                $redirect_url = 'administration/'; // Replace with your default page
             }
         
             $response['redirect_url'] = $redirect_url;

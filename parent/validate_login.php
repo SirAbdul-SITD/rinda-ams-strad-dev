@@ -35,6 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['account_type'] = 'Parent';
             $_SESSION['photo'] = $user['photo'];
             $_SESSION['phone'] = $user['phone'];
+            $_SESSION['login_success'] = true;
 
             
              if (isset($_SESSION['redirect_url'])) {

@@ -24,6 +24,31 @@
     .quick-action-card { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
     .quick-action-card:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
     .sidebar-active { color: #0056b3 !important; font-weight: bold; }
+    .popup {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 15px 25px;
+      border-radius: 8px;
+      font-size: 14px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      background-color: rgba(0, 10, 5, 0.9);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .popup.success {
+      background-color: #28a745;
+      color: #fff;
+    }
+    .popup.error {
+      background-color: #dc3545;
+      color: white;
+    }
+    .popup i {
+      margin-right: 8px;
+    }
   </style>
 </head>
 <body class="vertical light">
@@ -349,6 +374,35 @@
   <script src="../js/apps.js"></script>
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    //Function to display a popup message
+    function displayPopup(message, success) {
+      var popup = document.createElement('div');
+      popup.className = 'popup ' + (success ? 'success' : 'error');
+
+      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
+      var icon = document.createElement('i');
+      icon.className = iconClass;
+      popup.appendChild(icon);
+
+      var text = document.createElement('span');
+      text.textContent = message;
+      popup.appendChild(text);
+
+      document.body.appendChild(popup);
+
+      setTimeout(function() {
+        popup.remove();
+      }, 5000);
+    }
+
+    // Check for login success session flag
+    <?php if (isset($_SESSION['login_success']) && $_SESSION['login_success']): ?>
+      displayPopup('Welcome back, <?php echo htmlspecialchars($_SESSION['first_name'] . ' ' . $_SESSION['last_name']); ?>! You have successfully logged in.', true);
+      <?php unset($_SESSION['login_success']); ?>
+    <?php endif; ?>
+  </script>
   <script>
     // Fees Collection Trend
     const feesTrendChart = new Chart(document.getElementById('feesTrendChart').getContext('2d'), {

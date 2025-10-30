@@ -382,5 +382,34 @@ try {
   <script src="../js/tinycolor-min.js"></script>
   <script src="../js/config.js"></script>
   <script src="../js/apps.js"></script>
+
+  <script>
+    //Function to display a popup message
+    function displayPopup(message, success) {
+      var popup = document.createElement('div');
+      popup.className = 'popup ' + (success ? 'success' : 'error');
+
+      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
+      var icon = document.createElement('i');
+      icon.className = iconClass;
+      popup.appendChild(icon);
+
+      var text = document.createElement('span');
+      text.textContent = message;
+      popup.appendChild(text);
+
+      document.body.appendChild(popup);
+
+      setTimeout(function() {
+        popup.remove();
+      }, 5000);
+    }
+
+    // Check for login success session flag
+    <?php if (isset($_SESSION['login_success']) && $_SESSION['login_success']): ?>
+      displayPopup('Welcome back, <?php echo htmlspecialchars($_SESSION['first_name'] . ' ' . $_SESSION['last_name']); ?>! You have successfully logged in.', true);
+      <?php unset($_SESSION['login_success']); ?>
+    <?php endif; ?>
+  </script>
 </body>
 </html>

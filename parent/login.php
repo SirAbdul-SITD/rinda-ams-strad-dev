@@ -250,21 +250,21 @@
       .login-container {
         flex-direction: column;
       }
-      
+
       .left-section {
         flex: none;
         height: 200px;
         padding: 20px;
       }
-      
+
       .welcome-text h1 {
         font-size: 1.8rem;
       }
-      
+
       .welcome-text p {
         font-size: 1rem;
       }
-      
+
       .right-section {
         flex: 1;
         padding: 20px;

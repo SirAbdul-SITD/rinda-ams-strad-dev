@@ -51,6 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['last_name'] = $user['last_name'];
             $_SESSION['account_type'] = $user['type'];
             $_SESSION['gender'] = $user['gender'];
+            $_SESSION['login_success'] = true;
             
              if (isset($_SESSION['redirect_url'])) {
             $redirect_url = $_SESSION['redirect_url'];

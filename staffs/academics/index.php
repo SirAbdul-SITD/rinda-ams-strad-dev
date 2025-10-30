@@ -769,7 +769,15 @@ try {
   </script>
   
   <script src="../js/apps.js"></script>
-  
+
+  <script>
+    // Check for login success session flag
+    <?php if (isset($_SESSION['login_success']) && $_SESSION['login_success']): ?>
+      displayPopup('Welcome back, <?php echo htmlspecialchars($full_name); ?>! You have successfully logged in.', true);
+      <?php unset($_SESSION['login_success']); ?>
+    <?php endif; ?>
+  </script>
+
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
   <script>

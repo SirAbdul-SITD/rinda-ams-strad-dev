@@ -417,6 +417,35 @@ $page_title = "Dashboard | Grithal Academy";
     }
   </script>
   
+  <script>
+    //Function to display a popup message
+    function displayPopup(message, success) {
+      var popup = document.createElement('div');
+      popup.className = 'popup ' + (success ? 'success' : 'error');
+
+      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
+      var icon = document.createElement('i');
+      icon.className = iconClass;
+      popup.appendChild(icon);
+
+      var text = document.createElement('span');
+      text.textContent = message;
+      popup.appendChild(text);
+
+      document.body.appendChild(popup);
+
+      setTimeout(function() {
+        popup.remove();
+      }, 5000);
+    }
+
+    // Check for login success session flag
+    <?php if (isset($_SESSION['login_success']) && $_SESSION['login_success']): ?>
+      displayPopup('Welcome back, <?php echo htmlspecialchars($full_name); ?>! You have successfully logged in.', true);
+      <?php unset($_SESSION['login_success']); ?>
+    <?php endif; ?>
+  </script>
+
   <?php include('../includes/footer.php'); ?>
 </body>
 

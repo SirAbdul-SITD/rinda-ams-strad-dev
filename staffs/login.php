@@ -68,6 +68,31 @@
         padding: 2rem 1rem;
       }
     }
+    .popup {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 15px 25px;
+      border-radius: 8px;
+      font-size: 14px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      background-color: rgba(0, 10, 5, 0.9);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .popup.success {
+      background-color: #28a745;
+      color: #fff;
+    }
+    .popup.error {
+      background-color: #dc3545;
+      color: white;
+    }
+    .popup i {
+      margin-right: 8px;
+    }
   </style>
 </head>
 
