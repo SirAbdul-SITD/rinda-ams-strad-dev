@@ -192,7 +192,7 @@
         // AJAX request to validate credentials
         $.ajax({
           type: 'POST',
-          url: window.location.origin + '/strad/staffs/validate_login.php', // Use absolute path
+          url: window.location.origin + '/validate_login.php', // Use absolute path
           data: {
             email: email,
             password: password
