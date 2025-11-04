@@ -192,14 +192,14 @@
         // AJAX request to validate credentials
         $.ajax({
           type: 'POST',
-          url: window.location.origin + '/staffs/validate_login.php', // Use absolute path
+          url: window.location.origin + '/validate_login.php',// Use absolute path
           data: {
             email: email,
             password: password
           },
           dataType: 'json',
           beforeSend: function() {
-            console.log('Sending AJAX request to:', window.location.origin + '/staffs/validate_login.php');
+            console.log('Sending AJAX request to:', window.location.origin + '/validate_login.php');
             console.log('Email:', email);
             console.log('Password length:', password.length);
           },
