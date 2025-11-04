@@ -86,5 +86,4 @@
     </nav>
     <?php include 'sidebar.php'; ?>
   </div>
-</body>
-</html> 
+ 

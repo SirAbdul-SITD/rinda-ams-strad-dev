@@ -5,7 +5,6 @@ error_reporting(E_ALL);
 
 require('../settings.php');
 $page_title = 'Mark Student Attendance - Rinda AMS';
-include 'header.php';
 
 // Fetch classes assigned to this staff
 $user_id = $_SESSION['user_id'];
@@ -22,13 +21,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['class_id'], $_POST['a
     $attendance = $_POST['attendance']; // [student_id => status]
     $success = true;
     foreach ($attendance as $student_id => $status) {
+        // Whitelist allowed statuses to match DB enum
+        if (!in_array($status, ['Present','Absent'], true)) {
+            $status = 'Absent';
+        }
         // Upsert attendance record
         $stmt = $pdo->prepare('REPLACE INTO attendance (student_id, class_id, date, status, marked_by) VALUES (?, ?, ?, ?, ?)');
         if (!$stmt->execute([$student_id, $class_id, $attendance_date, $status, $user_id])) {
             $success = false;
         }
     }
-    $message = $success ? '<div class="alert alert-success">Attendance saved successfully!</div>' : '<div class="alert alert-danger">Error saving attendance.</div>';
+    if ($success) {
+        // Redirect to avoid resubmission and ensure clean rendering
+        $redir_date = urlencode($attendance_date);
+        header('Location: mark_attendance.php?class_id=' . urlencode($class_id) . '&attendance_date=' . $redir_date . '&saved=1');
+        exit;
+    } else {
+        $message = '<div class="alert alert-danger">Error saving attendance.</div>';
+    }
 }
 
 // Fetch students for selected class
@@ -39,6 +49,7 @@ if (isset($_GET['class_id']) && $_GET['class_id']) {
     $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 ?>
+<?php include 'header.php'; ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
     <div class="row justify-content-center">
@@ -47,7 +58,7 @@ if (isset($_GET['class_id']) && $_GET['class_id']) {
           <h2 class="page-title">Mark Student Attendance</h2>
           <a href="view_attendance.php" class="btn btn-info">View Attendance</a>
         </div>
-        <?= $message ?>
+        <?= isset($_GET['saved']) ? '<div class="alert alert-success">Attendance saved successfully!</div>' : $message ?>
         <form method="get" class="mb-4">
           <div class="form-row align-items-end">
             <div class="form-group col-md-4">
@@ -61,14 +72,15 @@ if (isset($_GET['class_id']) && $_GET['class_id']) {
             </div>
             <div class="form-group col-md-3">
               <label for="attendance_date">Date</label>
-              <input type="date" class="form-control" id="attendance_date" name="attendance_date" value="<?= date('Y-m-d') ?>" required>
+              <?php $selected_date = isset($_GET['attendance_date']) && $_GET['attendance_date'] ? $_GET['attendance_date'] : date('Y-m-d'); ?>
+              <input type="date" class="form-control" id="attendance_date" name="attendance_date" value="<?= htmlspecialchars($selected_date) ?>" required>
             </div>
           </div>
         </form>
         <?php if ($students): ?>
         <form method="post">
           <input type="hidden" name="class_id" value="<?= htmlspecialchars($_GET['class_id']) ?>">
-          <input type="hidden" name="attendance_date" value="<?= date('Y-m-d') ?>">
+          <input type="hidden" name="attendance_date" value="<?= htmlspecialchars($selected_date) ?>">
           <table class="table table-bordered">
             <thead>
               <tr>
@@ -84,7 +96,6 @@ if (isset($_GET['class_id']) && $_GET['class_id']) {
                     <select name="attendance[<?= $student['id'] ?>]" class="form-control" required>
                       <option value="Present">Present</option>
                       <option value="Absent">Absent</option>
-                      <option value="Late">Late</option>
                     </select>
                   </td>
                 </tr>

@@ -1,7 +1,5 @@
 <?php
 require('../settings.php');
-include 'header.php';
-$page_title = 'View Student Attendance - Rinda AMS';
 
 // Export logic
 if (isset($_GET['class_id']) && ($_GET['export_student'] ?? false || $_GET['export_all'] ?? false)) {
@@ -13,28 +11,46 @@ if (isset($_GET['class_id']) && ($_GET['export_student'] ?? false || $_GET['expo
     header('Expires: 0');
     header('Cache-Control: must-revalidate');
     header('Pragma: public');
-    $output = fopen('php://output', 'w');
     if ($output) {
-        fputcsv($output, ['Student Name', 'Date', 'Status']);
+        echo "Student Name,Date,Status\n";
         if (isset($_GET['export_student'])) {
             $student_id = $_GET['export_student'];
-            $stmt = $pdo->prepare('SELECT s.firstName, s.lastName, a.date, a.status FROM attendance a JOIN students s ON a.student_id = s.id WHERE a.class_id = ? AND a.student_id = ? ORDER BY a.date DESC');
+            $stmt = $pdo->prepare('SELECT s.firstName, s.lastName, a.date, a.status
+                                     FROM attendance a
+                                     JOIN students s ON a.student_id = s.id
+                                     JOIN (
+                                       SELECT student_id, class_id, date, MAX(id) AS max_id
+                                       FROM attendance
+                                       WHERE class_id = ? AND student_id = ?
+                                       GROUP BY student_id, class_id, date
+                                     ) latest ON latest.max_id = a.id
+                                     ORDER BY a.date DESC');
             $stmt->execute([$class_id, $student_id]);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                fputcsv($output, [$row['firstName'] . ' ' . $row['lastName'], $row['date'], $row['status']]);
+                echo trim($row['firstName']) . ' ' . trim($row['lastName']) . ',' . $row['date'] . ',' . $row['status'] . "\n";
             }
         } elseif (isset($_GET['export_all'])) {
-            $stmt = $pdo->prepare('SELECT s.firstName, s.lastName, a.date, a.status FROM attendance a JOIN students s ON a.student_id = s.id WHERE a.class_id = ? ORDER BY s.lastName, s.firstName, a.date DESC');
+            $stmt = $pdo->prepare('SELECT s.firstName, s.lastName, a.date, a.status
+                                     FROM attendance a
+                                     JOIN students s ON a.student_id = s.id
+                                     JOIN (
+                                       SELECT student_id, class_id, date, MAX(id) AS max_id
+                                       FROM attendance
+                                       WHERE class_id = ?
+                                       GROUP BY student_id, class_id, date
+                                     ) latest ON latest.max_id = a.id
+                                     ORDER BY s.lastName, s.firstName, a.date DESC');
             $stmt->execute([$class_id]);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                fputcsv($output, [$row['firstName'] . ' ' . $row['lastName'], $row['date'], $row['status']]);
+                echo trim($row['firstName']) . ' ' . trim($row['lastName']) . ',' . $row['date'] . ',' . $row['status'] . "\n";
             }
         }
-        fflush($output);
-        fclose($output);
     }
     exit;
 }
+
+include 'header.php';
+$page_title = 'View Student Attendance - Rinda AMS';
 
 // Fetch all classes assigned to this staff
 $user_id = $_SESSION['user_id'];

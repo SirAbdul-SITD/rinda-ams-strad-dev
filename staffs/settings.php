@@ -23,16 +23,16 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 }
 
 
-$servername = "localhost";
- $username = "stradafr_rindaams";
- $password = "e(K(ELs~5l7bRoHzCJ";
- $database = "stradafr_rindaams";
-
-
 // $servername = "localhost";
-// $username = "root";
-// $password = "";
-// $database = "strad";
+//  $username = "stradafr_rindaams";
+//  $password = "e(K(ELs~5l7bRoHzCJ";
+//  $database = "stradafr_rindaams";
+
+
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "strad";
 
 
 try {
