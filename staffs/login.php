@@ -199,7 +199,7 @@
           },
           dataType: 'json',
           beforeSend: function() {
-            console.log('Sending AJAX request to:', window.location.origin + '/strad/staffs/validate_login.php');
+            console.log('Sending AJAX request to:', window.location.origin + '/validate_login.php');
             console.log('Email:', email);
             console.log('Password length:', password.length);
           },
