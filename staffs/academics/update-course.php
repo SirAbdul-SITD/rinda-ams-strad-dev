@@ -82,14 +82,21 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
     ], 405);
 }
 
-// Validate required fields
-$required_fields = ['course_id', 'course_name', 'subject', 'class_level', 'curriculum_type_id', 'course_code', 'level'];
+// Validate required fields (Lesson: only id, name, subject, class)
+$required_fields = ['course_id', 'course_name', 'subject', 'class_level'];
 foreach ($required_fields as $field) {
     if (!isset($_POST[$field]) || empty($_POST[$field])) {
         sendResponse(false, "Missing required field: $field", [
             'received_data' => $_POST
         ], 400);
     }
+}
+
+// Enforce teacher subject assignment
+$checkSubject = $pdo->prepare("SELECT COUNT(*) FROM subjects WHERE assigned = ? AND subject = ?");
+$checkSubject->execute([$_SESSION['user_id'], $_POST['subject']]);
+if ($checkSubject->fetchColumn() == 0) {
+    sendResponse(false, 'You can only update lessons for subjects assigned to you.', null, 403);
 }
 
 try {
@@ -119,23 +126,29 @@ try {
         sendResponse(false, 'You can only update courses for classes assigned to you.', null, 403);
     }
     
-    // Check if course_code is unique (excluding current course)
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM courses WHERE course_code = ? AND course_id != ?");
-    $stmt->execute([$_POST['course_code'], $_POST['course_id']]);
-    if ($stmt->fetchColumn() > 0) {
-        sendResponse(false, 'Course code already exists', null, 400);
-    }
     
     // Handle file upload if new thumbnail is provided
     $thumbnail_path = $current_course['thumbnail'];
     if (isset($_FILES['thumbnail']) && $_FILES['thumbnail']['error'] === UPLOAD_ERR_OK) {
-        $upload_dir = __DIR__ . '/../../uploads/courses/';
-        if (!file_exists($upload_dir)) {
-            if (!mkdir($upload_dir, 0777, true)) {
-                throw new Exception("Failed to create upload directory: " . $upload_dir);
-            }
+        // Try multiple known directories and pick the first that exists and is writable
+        $candidates = [
+            ['abs' => __DIR__ . '/../../uploads/staff-profiles/', 'rel' => 'uploads/staff-profiles/'],
+            ['abs' => __DIR__ . '/../../uploads/courses/',        'rel' => 'uploads/courses/'],
+            ['abs' => __DIR__ . '/../../uploads/',                'rel' => 'uploads/'],
+        ];
+        $chosen = null;
+        foreach ($candidates as $cand) {
+            if (is_dir($cand['abs']) && is_writable($cand['abs'])) { $chosen = $cand; break; }
         }
-        
+        if ($chosen === null) {
+            foreach ($candidates as $cand) {
+                $exists = is_dir($cand['abs']);
+                $perms = $exists ? substr(sprintf('%o', fileperms($cand['abs'])), -4) : 'NA';
+                error_log('Upload candidate: ' . $cand['abs'] . ' exists=' . ($exists?'1':'0') . ' writable=' . ($exists && is_writable($cand['abs']) ? '1':'0') . ' perms=' . $perms);
+            }
+            sendResponse(false, 'Upload directory is not writable. Please check server permissions.', null, 400);
+        }
+
         $file_info = pathinfo($_FILES['thumbnail']['name']);
         $extension = strtolower($file_info['extension']);
         
@@ -147,11 +160,11 @@ try {
         
         // Generate unique filename
         $new_filename = uniqid() . '.' . $extension;
-        $upload_path = 'uploads/courses/' . $new_filename;
-        $full_path = $upload_dir . $new_filename;
+        $upload_path = $chosen['rel'] . $new_filename;
+        $full_path = rtrim($chosen['abs'], '/'). '/' . $new_filename;
         
         if (!move_uploaded_file($_FILES['thumbnail']['tmp_name'], $full_path)) {
-            throw new Exception("Failed to move uploaded file. Check directory permissions: " . $upload_dir);
+            throw new Exception('Failed to move uploaded file. Check directory permissions: ' . $full_path);
         }
         
         // Delete old thumbnail if exists
@@ -168,13 +181,10 @@ try {
     // Prepare data for update
     $data = [
         'course_name' => $_POST['course_name'],
-        'course_code' => $_POST['course_code'],
         'subject' => $_POST['subject'],
         'class_level' => $_POST['class_level'],
-        'level' => $_POST['level'],
         'description' => $_POST['description'] ?? null,
         'thumbnail' => $thumbnail_path,
-        'curriculum_type_id' => $_POST['curriculum_type_id'],
         'course_id' => $_POST['course_id']
     ];
     
@@ -184,13 +194,10 @@ try {
     // Update database
     $sql = "UPDATE courses SET 
             course_name = :course_name,
-            course_code = :course_code,
             subject = :subject,
             class_level = :class_level,
-            level = :level,
             description = :description,
             thumbnail = :thumbnail,
-            curriculum_type_id = :curriculum_type_id,
             updated_at = CURRENT_TIMESTAMP
             WHERE course_id = :course_id";
     
@@ -198,7 +205,7 @@ try {
     $result = $stmt->execute($data);
     
     if ($result) {
-        sendResponse(true, 'Course updated successfully', [
+        sendResponse(true, 'Lesson updated successfully', [
             'course_id' => $_POST['course_id'],
             'thumbnail' => $thumbnail_path
         ]);

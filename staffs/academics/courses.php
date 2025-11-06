@@ -1,4 +1,5 @@
 <?php require_once('../settings.php'); ?>
+<?php $user_id = $_SESSION['user_id']; ?>
 <!doctype html>
 <html lang="en">
 
@@ -8,7 +9,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Courses Management - Staff | <?= $school_name ?></title>
+  <title>Lessons Management - Staff | <?= $school_name ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -167,7 +168,7 @@
           <li class="nav-item active">
             <a class="nav-link text-primary" href="courses.php">
               <i class="fe fe-book fe-16"></i>
-              <span class="ml-3 item-text">Courses</span>
+              <span class="ml-3 item-text">Lessons</span>
             </a>
           </li>
         </ul>
@@ -206,11 +207,11 @@
           <div class="col-12">
             <div class="row align-items-center mb-4">
               <div class="col">
-                <h2 class="h5 page-title">Courses Management</h2>
+                <h2 class="h5 page-title">Lessons Management</h2>
               </div>
               <div class="col-auto">
                 <button class="btn btn-primary" data-toggle="modal" data-target="#addCourseModal">
-                  <i class="fe fe-plus fe-12 mr-2"></i>Add New Course
+                  <i class="fe fe-plus fe-12 mr-2"></i>Add New Lesson
                 </button>
               </div>
             </div>
@@ -220,18 +221,47 @@
               <?php
               // Get statistics data
               try {
-                // Total Courses
-                $stmt = $pdo->query("SELECT COUNT(*) as total_courses FROM courses");
-                $total_courses = $stmt->fetch(PDO::FETCH_ASSOC)['total_courses'];
+                // Total Lessons for this staff's assigned classes
+                $stmt = $pdo->prepare("
+                  SELECT COUNT(*) as total_lessons
+                  FROM courses c
+                  INNER JOIN assigned_classes ac ON c.class_level = (
+                    SELECT class FROM classes WHERE id = ac.class_id
+                  )
+                  WHERE ac.teacher_id = :user_id
+                ");
+                $stmt->execute([':user_id' => $user_id]);
+                $total_lessons = $stmt->fetch(PDO::FETCH_ASSOC)['total_lessons'] ?? 0;
 
-                // Total Students Enrolled
-                $stmt = $pdo->query("SELECT COUNT(DISTINCT student_id) as total_students FROM student_courses");
-                $total_students = $stmt->fetch(PDO::FETCH_ASSOC)['total_students'] ?? 0;
+                // Total Assessments Submitted by students for this staff's assigned classes and subjects (current session/term)
+                $sqlAssess = "
+                  SELECT COUNT(*) AS total_submissions
+                  FROM assessment_marks am
+                  WHERE am.class_id IN (
+                    SELECT ac.class_id FROM assigned_classes ac WHERE ac.teacher_id = :uid
+                  )
+                  AND am.subject_id IN (
+                    SELECT s.id FROM subjects s WHERE s.assigned = :uid
+                  )
+                ";
+                // Optionally filter by current session/term if available
+                if (isset($_SESSION['session_id'])) {
+                  $sqlAssess .= " AND am.session_id = :sid";
+                }
+                if (isset($_SESSION['term'])) {
+                  $sqlAssess .= " AND am.term = :term";
+                }
+                $stmtA = $pdo->prepare($sqlAssess);
+                $stmtA->bindValue(':uid', $user_id, PDO::PARAM_INT);
+                if (isset($_SESSION['session_id'])) { $stmtA->bindValue(':sid', $_SESSION['session_id'], PDO::PARAM_INT); }
+                if (isset($_SESSION['term'])) { $stmtA->bindValue(':term', $_SESSION['term'], PDO::PARAM_INT); }
+                $stmtA->execute();
+                $total_submissions = $stmtA->fetch(PDO::FETCH_ASSOC)['total_submissions'] ?? 0;
 
               } catch (PDOException $e) {
                 // Default values if query fails
-                $total_courses = 0;
-                $total_students = 0;
+                $total_lessons = 0;
+                $total_submissions = 0;
               }
               ?>
 
@@ -241,10 +271,10 @@
                   <div class="card-body">
                     <div class="row align-items-center">
                       <div class="col-8">
-                        <p class="mb-0 text-muted">Total Courses</p>
-                        <h3 class="mb-0"><?= number_format($total_courses) ?></h3>
+                        <p class="mb-0 text-muted">Total Lessons</p>
+                        <h3 class="mb-0"><?= number_format($total_lessons) ?></h3>
                         <p class="mb-0 text-success">
-                          <span class="text-muted">Available courses</span>
+                          <span class="text-muted">Available lessons</span>
                         </p>
                       </div>
                       <div class="col-4 text-right">
@@ -255,16 +285,16 @@
                 </div>
               </div>
 
-              <!-- Students Enrolled Card -->
+              <!-- Assessments Submitted Card -->
               <div class="col-md-6 col-xl-6 mb-4">
                 <div class="card shadow">
                   <div class="card-body">
                     <div class="row align-items-center">
                       <div class="col-8">
-                        <p class="mb-0 text-muted">Students Enrolled</p>
-                        <h3 class="mb-0"><?= number_format($total_students) ?></h3>
+                        <p class="mb-0 text-muted">Assessments Submitted</p>
+                        <h3 class="mb-0"><?= number_format($total_submissions) ?></h3>
                         <p class="mb-0 text-success">
-                          <span class="text-muted">Active enrollments</span>
+                          <span class="text-muted">Total submissions</span>
                         </p>
                       </div>
                       <div class="col-4 text-right">
@@ -281,7 +311,7 @@
               <div class="col-md-12 mb-4">
                 <div class="card shadow">
                   <div class="card-header">
-                    <strong class="card-title">All Courses</strong>
+                    <strong class="card-title">All Lessons</strong>
                   </div>
                   <div class="card-body">
                     <div class="table-responsive">
@@ -289,9 +319,9 @@
                         <thead class="thead-light">
                           <tr>
                             <th>Thumbnail</th>
-                            <th>Course Name</th>
+                            <th>Lesson Name</th>
                             <th>Subject</th>
-                            <th>Class Level</th>
+                            <th>Class</th>
                             <th>Description</th>
                             <th>Status</th>
                             <th>Actions</th>
@@ -299,62 +329,72 @@
                         </thead>
                         <tbody>
                           <?php
-                          // Get courses only for the staff's assigned classes
-                          try {
-                            $stmt = $pdo->prepare("
-                              SELECT c.*, ct.name as curriculum_type
-                              FROM courses c
-                              LEFT JOIN curriculum_types ct ON c.curriculum_type_id = ct.id
-                              INNER JOIN assigned_classes ac ON c.class_level = (
-                                SELECT class FROM classes WHERE id = ac.class_id
-                              )
-                              WHERE ac.teacher_id = :user_id
-                              ORDER BY c.created_at DESC
-                            ");
-                            $stmt->bindParam(':user_id', $user_id);
-                            $stmt->execute();
-                            $courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          $user_id = $_SESSION['user_id'] ?? null;
+                          if (!$user_id) {
+                            echo '<tr><td colspan="7" class="text-center text-muted">User ID not set.</td></tr>';
+                          } else {
+                            // Get lessons only for the staff's assigned classes and subjects
+                            try {
+                              $stmt = $pdo->prepare("
+                                SELECT c.*
+                                FROM courses c
+                                INNER JOIN assigned_classes ac ON ac.teacher_id = :user_id
+                                INNER JOIN classes cl ON cl.id = ac.class_id
+                                WHERE (c.status IS NULL OR c.status = 'active')
+                                  AND LOWER(TRIM(c.class_level)) = LOWER(TRIM(cl.class))
+                                  AND EXISTS (
+                                    SELECT 1 FROM subjects s
+                                    WHERE s.class_id = ac.class_id
+                                      AND s.assigned = :user_id
+                                      AND LOWER(TRIM(s.subject)) = LOWER(TRIM(c.subject))
+                                  )
+                                ORDER BY c.created_at DESC
+                              ");
+                              $stmt->bindParam(':user_id', $user_id, PDO::PARAM_INT);
+                              $stmt->execute();
+                              $courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                            if (empty($courses)) {
-                              echo '<tr><td colspan="7" class="text-center text-muted">No courses found.</td></tr>';
-                            } else {
-                              foreach ($courses as $course) {
-                                $thumbnail = !empty($course['thumbnail']) ? '../../' . $course['thumbnail'] : '../assets/images/default-course.jpg';
-                                echo '
-                                <tr>
-                                  <td><img src="' . $thumbnail . '" alt="Course thumbnail" style="max-width: 80px; border-radius: 5px;"></td>
-                                  <td>' . htmlspecialchars($course['course_name'] ?? '') . '</td>
-                                  <td>' . htmlspecialchars($course['subject'] ?? '') . '</td>
-                                  <td>' . htmlspecialchars($course['class_level'] ?? '') . '</td>
-                                  <td>' . htmlspecialchars($course['description'] ?? '') . '</td>
-                                  <td>' . ucfirst($course['status'] ?? 'active') . '</td>
-                                  <td class="action-buttons">
-                                    <a href="course-details.php?id=' . ($course['course_id'] ?? '') . '" class="btn btn-sm btn-info">
-                                      <i class="fe fe-eye"></i>
-                                    </a>
-                                    <button type="button" class="btn btn-sm btn-primary edit-course" 
-                                            data-id="' . ($course['course_id'] ?? '') . '"
-                                            data-name="' . htmlspecialchars($course['course_name'] ?? '') . '"
-                                            data-code="' . htmlspecialchars($course['course_code'] ?? '') . '"
-                                            data-subject="' . htmlspecialchars($course['subject'] ?? '') . '"
-                                            data-level="' . htmlspecialchars($course['level'] ?? '') . '"
-                                            data-class="' . htmlspecialchars($course['class_level'] ?? '') . '"
-                                            data-description="' . htmlspecialchars($course['description'] ?? '') . '"
-                                            data-status="' . htmlspecialchars($course['status'] ?? 'active') . '"
-                                            data-thumbnail="' . htmlspecialchars($course['thumbnail'] ?? '') . '"
-                                            data-curriculum-type="' . htmlspecialchars($course['curriculum_type_id'] ?? '') . '">
-                                      <i class="fe fe-edit"></i>
-                                    </button>
-                                    <button type="button" class="btn btn-sm btn-danger delete-course" 
-                                            data-id="' . ($course['course_id'] ?? '') . '">
-                                      <i class="fe fe-trash-2"></i>
-                                    </button>
-                                  </td>
-                                </tr>';
+                              if (empty($courses)) {
+                                echo '<tr><td colspan="7" class="text-center text-muted">No lessons found.</td></tr>';
+                              } else {
+                                foreach ($courses as $course) {
+                                  $thumbnail = !empty($course['thumbnail']) ? '../../' . $course['thumbnail'] : '../assets/images/default-course.jpg';
+                                  echo '
+                                  <tr>
+                                    <td><img src="' . $thumbnail . '" alt="Lesson thumbnail" style="max-width: 80px; border-radius: 5px;"></td>
+                                    <td>' . htmlspecialchars($course['course_name'] ?? '') . '</td>
+                                    <td>' . htmlspecialchars($course['subject'] ?? '') . '</td>
+                                    <td>' . htmlspecialchars($course['class_level'] ?? '') . '</td>
+                                    <td>' . htmlspecialchars($course['description'] ?? '') . '</td>
+                                    <td class="lesson-status">' . ucfirst($course['status'] ?? 'active') . '</td>
+                                    <td class="action-buttons">
+                                      <a href="course-details.php?id=' . ($course['course_id'] ?? '') . '" class="btn btn-sm btn-info">
+                                        <i class="fe fe-eye"></i>
+                                      </a>
+                                      <button type="button" class="btn btn-sm btn-primary edit-course" 
+                                              data-id="' . ($course['course_id'] ?? '') . '"
+                                              data-name="' . htmlspecialchars($course['course_name'] ?? '') . '"
+                                              data-code="' . htmlspecialchars($course['course_code'] ?? '') . '"
+                                              data-subject="' . htmlspecialchars($course['subject'] ?? '') . '"
+                                              data-level="' . htmlspecialchars($course['level'] ?? '') . '"
+                                              data-class="' . htmlspecialchars($course['class_level'] ?? '') . '"
+                                              data-description="' . htmlspecialchars($course['description'] ?? '') . '"
+                                              data-status="' . htmlspecialchars($course['status'] ?? 'active') . '"
+                                              data-thumbnail="' . htmlspecialchars($course['thumbnail'] ?? '') . '"
+                                              data-curriculum-type="' . htmlspecialchars($course['curriculum_type_id'] ?? '') . '">
+                                        <i class="fe fe-edit"></i>
+                                      </button>
+                                      <button type="button" class="btn btn-sm toggle-status ' . ((strtolower($course['status'] ?? 'active') === 'active') ? 'btn-warning' : 'btn-success') . '" 
+                                              data-id="' . ($course['course_id'] ?? '') . '">
+                                        ' . ((strtolower($course['status'] ?? 'active') === 'active') ? '<i class="fe fe-toggle-right"></i>' : '<i class="fe fe-toggle-left"></i>') . '
+                                      </button>
+                                    </td>
+                                  </tr>';
+                                }
                               }
+                            } catch (PDOException $e) {
+                              echo '<tr><td colspan="7" class="text-center text-muted">Unable to load courses.</td></tr>';
                             }
-                          } catch (PDOException $e) {
-                            echo '<tr><td colspan="7" class="text-center text-muted">Unable to load courses.</td></tr>';
                           }
                           ?>
                         </tbody>
@@ -375,7 +415,7 @@
     <div class="modal-dialog modal-xl" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="addCourseModalLabel">Add New Course</h5>
+          <h5 class="modal-title" id="addCourseModalLabel">Add New Lesson</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
@@ -385,44 +425,29 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label for="courseName">Course Name *</label>
+                  <label for="courseName">Lesson Name *</label>
                   <input type="text" class="form-control" id="courseName" name="course_name" required>
                 </div>
                 <div class="form-group">
-                  <label for="courseCode">Course Code *</label>
-                  <input type="text" class="form-control" id="courseCode" name="course_code" required>
-                </div>
-                <div class="form-group">
-                  <label for="curriculumType">Curriculum Type *</label>
-                  <select class="form-control" id="curriculumType" name="curriculum_type_id" required>
-                    <option value="">Select Type</option>
+                  <label for="subject">Subject *</label>
+                  <select class="form-control" id="subject" name="subject" required>
+                    <option value="">Select Subject</option>
                     <?php
-                    // Get curriculum types from database
                     try {
-                      $stmt = $pdo->query("SELECT id, name FROM curriculum_types ORDER BY name");
-                      $types = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                      foreach ($types as $type) {
-                        echo '<option value="' . $type['id'] . '">' . htmlspecialchars($type['name']) . '</option>';
+                      $stmt = $pdo->prepare("SELECT s.subject FROM subjects s WHERE s.assigned = ? ORDER BY s.subject");
+                      $stmt->execute([$user_id]);
+                      foreach ($stmt as $row) {
+                        echo '<option value="' . htmlspecialchars($row['subject']) . '">' . htmlspecialchars($row['subject']) . '</option>';
                       }
                     } catch (PDOException $e) {
-                      // Handle error
                     }
                     ?>
                   </select>
                 </div>
-                <div class="form-group">
-                  <label for="subject">Subject *</label>
-                  <input type="text" class="form-control" id="subject" name="subject" required>
-                </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label for="level">Level *</label>
-                  <input type="text" class="form-control" id="level" name="level" required>
-                </div>
-                <div class="form-group">
-                  <label for="classLevel">Class Level *</label>
+                  <label for="classLevel">Class *</label>
                   <select class="form-control" id="classLevel" name="class_level" required>
                     <option value="">Select Class</option>
                     <?php
@@ -448,7 +473,7 @@
                   </select>
                 </div>
                 <div class="form-group">
-                  <label for="thumbnail">Course Thumbnail</label>
+                  <label for="thumbnail">Lesson Thumbnail (optional)</label>
                   <div class="custom-file">
                     <input type="file" class="custom-file-input" id="thumbnail" name="thumbnail" accept="image/*">
                     <label class="custom-file-label" for="thumbnail">Choose file</label>
@@ -459,12 +484,12 @@
               </div>
             </div>
             <div class="form-group">
-              <label for="description">Description</label>
+              <label for="description">Description (optional)</label>
               <textarea class="form-control" id="description" name="description" rows="3"></textarea>
             </div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-              <button type="submit" class="btn btn-primary" id="saveCourseBtn">Save Course</button>
+              <button type="submit" class="btn btn-primary" id="saveCourseBtn">Save Lesson</button>
             </div>
           </form>
         </div>
@@ -477,7 +502,7 @@
     <div class="modal-dialog modal-xl" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="editCourseModalLabel">Edit Course</h5>
+          <h5 class="modal-title" id="editCourseModalLabel">Edit Lesson</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
@@ -488,43 +513,28 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label for="editCourseName">Course Name *</label>
+                  <label for="editCourseName">Lesson Name *</label>
                   <input type="text" class="form-control" id="editCourseName" name="course_name" required>
                 </div>
                 <div class="form-group">
-                  <label for="editCourseCode">Course Code *</label>
-                  <input type="text" class="form-control" id="editCourseCode" name="course_code" required>
-                </div>
-                <div class="form-group">
-                  <label for="editCurriculumType">Curriculum Type *</label>
-                  <select class="form-control" id="editCurriculumType" name="curriculum_type_id" required>
+                  <label for="editSubject">Subject *</label>
+                  <select class="form-control" id="editSubject" name="subject" required>
+                    <option value="">Select Subject</option>
                     <?php
-                    // Get curriculum types from database
                     try {
-                      $stmt = $pdo->query("SELECT id, name FROM curriculum_types ORDER BY name");
-                      $types = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                      foreach ($types as $type) {
-                        echo '<option value="' . $type['id'] . '">' . htmlspecialchars($type['name']) . '</option>';
+                      $stmt = $pdo->prepare("SELECT s.subject FROM subjects s WHERE s.assigned = ? ORDER BY s.subject");
+                      $stmt->execute([$user_id]);
+                      foreach ($stmt as $row) {
+                        echo '<option value=\"' . htmlspecialchars($row['subject']) . '\">' . htmlspecialchars($row['subject']) . '</option>';
                       }
-                    } catch (PDOException $e) {
-                      // Handle error
-                    }
+                    } catch (PDOException $e) { }
                     ?>
                   </select>
-                </div>
-                <div class="form-group">
-                  <label for="editSubject">Subject *</label>
-                  <input type="text" class="form-control" id="editSubject" name="subject" required>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label for="editLevel">Level *</label>
-                  <input type="text" class="form-control" id="editLevel" name="level" required>
-                </div>
-                <div class="form-group">
-                  <label for="editClassLevel">Class Level *</label>
+                  <label for="editClassLevel">Class *</label>
                   <select class="form-control" id="editClassLevel" name="class_level" required>
                     <option value="">Select Class</option>
                     <?php
@@ -550,7 +560,7 @@
                   </select>
                 </div>
                 <div class="form-group">
-                  <label for="editThumbnail">Course Thumbnail</label>
+                  <label for="editThumbnail">Lesson Thumbnail (optional)</label>
                   <div class="custom-file">
                     <input type="file" class="custom-file-input" id="editThumbnail" name="thumbnail" accept="image/*">
                     <label class="custom-file-label" for="editThumbnail">Choose file</label>
@@ -718,6 +728,107 @@ $(document).ready(function() {
             [10, 25, 50, -1],
             [10, 25, 50, "All"]
         ]
+    });
+
+    // Simple alert helper
+    function showAlert(msg, ok) {
+      var cls = ok ? 'alert-success' : 'alert-danger';
+      var html = '<div class="alert '+cls+' alert-dismissible fade show" role="alert">'
+               + msg
+               + '<button type="button" class="close" data-dismiss="alert" aria-label="Close">'
+               + '<span aria-hidden="true">&times;</span>'
+               + '</button></div>';
+      $('.alert-container').html(html);
+      setTimeout(function(){ $('.alert-container .alert').alert('close'); }, 4000);
+    }
+
+    // Add Lesson AJAX submit to avoid raw JSON page
+    $('#addCourseForm').on('submit', function(e){
+      e.preventDefault();
+      var fd = new FormData(this);
+      $.ajax({
+        url: 'save-course.php',
+        method: 'POST',
+        data: fd,
+        processData: false,
+        contentType: false,
+        dataType: 'json',
+        success: function(resp){
+          if (resp && resp.success) {
+            showAlert(resp.message || 'Lesson added successfully', true);
+            $('#addCourseModal').modal('hide');
+            setTimeout(function(){ location.reload(); }, 800);
+          } else {
+            showAlert((resp && resp.message) || 'Failed to add lesson', false);
+          }
+        },
+        error: function(xhr){
+          var m = 'Request failed';
+          try { var r = JSON.parse(xhr.responseText); if (r.message) m = r.message; } catch(e){}
+          showAlert(m, false);
+        }
+      });
+    });
+
+    // Edit Lesson AJAX submit
+    $('#updateCourseBtn').on('click', function(){
+      var form = document.getElementById('editCourseForm');
+      var fd = new FormData(form);
+      $.ajax({
+        url: 'update-course.php',
+        method: 'POST',
+        data: fd,
+        processData: false,
+        contentType: false,
+        dataType: 'json',
+        success: function(resp){
+          if (resp && resp.success) {
+            showAlert(resp.message || 'Lesson updated successfully', true);
+            $('#editCourseModal').modal('hide');
+            setTimeout(function(){ location.reload(); }, 800);
+          } else {
+            showAlert((resp && resp.message) || 'Update failed', false);
+          }
+        },
+        error: function(xhr){
+          var m = 'Request failed';
+          try { var r = JSON.parse(xhr.responseText); if (r.message) m = r.message; } catch(e){}
+          showAlert(m, false);
+        }
+      });
+    });
+
+    // Toggle lesson status
+    $(document).on('click', '.toggle-status', function() {
+        var btn = $(this);
+        var row = btn.closest('tr');
+        var lessonId = btn.data('id');
+        $.ajax({
+            type: 'POST',
+            url: 'delete-course.php', // now toggles status
+            data: { course_id: lessonId },
+            dataType: 'json',
+            success: function(resp) {
+                if (resp && resp.success) {
+                    // Flip status in UI
+                    var statusCell = row.find('.lesson-status');
+                    var current = (statusCell.text() || 'Active').trim().toLowerCase();
+                    var next = current === 'active' ? 'inactive' : 'active';
+                    statusCell.text(next.charAt(0).toUpperCase() + next.slice(1));
+                    // Update button style/icon
+                    if (next === 'inactive') {
+                        btn.removeClass('btn-success').addClass('btn-warning').html('<i class="fe fe-toggle-right"></i>');
+                    } else {
+                        btn.removeClass('btn-warning').addClass('btn-success').html('<i class="fe fe-toggle-left"></i>');
+                    }
+                } else {
+                    alert((resp && resp.message) ? resp.message : 'Unable to toggle status');
+                }
+            },
+            error: function() {
+                alert('Request failed. Check your connection.');
+            }
+        });
     });
     
     // Thumbnail preview for add course

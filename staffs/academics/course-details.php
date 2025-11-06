@@ -34,26 +34,21 @@ try {
         exit();
     }
 
-    // Get topics for this course
-    $stmt = $pdo->prepare("
-        SELECT * FROM course_topics 
-        WHERE course_id = ?
-        ORDER BY `order` ASC, created_at ASC
-    ");
+    // Ensure a default topic exists for this lesson (to store materials without exposing topics UI)
+    $stmt = $pdo->prepare("SELECT id FROM course_topics WHERE course_id = ? AND title = 'General' LIMIT 1");
     $stmt->execute([$courseId]);
-    $topics = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $defaultTopicId = $stmt->fetchColumn();
 
-    // Get materials for each topic
-    foreach ($topics as &$topic) {
-        $stmt = $pdo->prepare("
-            SELECT * FROM course_materials 
-            WHERE topic_id = ?
-            ORDER BY `order` ASC, created_at ASC
-        ");
-        $stmt->execute([$topic['id']]);
-        $topic['materials'] = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    if (!$defaultTopicId) {
+        $stmt = $pdo->prepare("INSERT INTO course_topics (course_id, title, description, `order`) VALUES (?, 'General', NULL, 0)");
+        $stmt->execute([$courseId]);
+        $defaultTopicId = $pdo->lastInsertId();
     }
-    unset($topic); // Break the reference
+
+    // Fetch all materials under the default topic
+    $stmt = $pdo->prepare("SELECT * FROM course_materials WHERE topic_id = ? ORDER BY `order` ASC, created_at ASC");
+    $stmt->execute([$defaultTopicId]);
+    $materials = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
     die("Error fetching course details: " . $e->getMessage());
@@ -387,10 +382,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
           <div class="col-12">
             <div class="row align-items-center mb-4">
               <div class="col">
-                <h2 class="h5 page-title">Course Details</h2>
+                <h2 class="h5 page-title">Lesson Details</h2>
                 <nav aria-label="breadcrumb">
                   <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="courses.php">Courses</a></li>
+                    <li class="breadcrumb-item"><a href="courses.php">Lessons</a></li>
                     <li class="breadcrumb-item active" aria-current="page"><?= htmlspecialchars($course['course_name']) ?></li>
                   </ol>
                 </nav>
@@ -423,10 +418,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                   </div>
                   <div class="mt-3">
                     <a href="edit-course.php?id=<?= $courseId ?>" class="btn btn-primary mr-2">
-                      <i class="fe fe-edit fe-12 mr-2"></i>Edit Course
+                      <i class="fe fe-edit fe-12 mr-2"></i>Edit Lesson
                     </a>
-                    <button class="btn btn-danger" data-toggle="modal" data-target="#deleteCourseModal">
-                      <i class="fe fe-trash-2 fe-12 mr-2"></i>Delete Course
+                    <button class="btn btn-warning" data-toggle="modal" data-target="#deleteCourseModal">
+                      <i class="fe fe-toggle-right fe-12 mr-2"></i>Enable/Disable Lesson
                     </button>
                   </div>
                 </div>
@@ -443,141 +438,125 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
               </div>
             </div>
             
-            <!-- Course Topics -->
+            <!-- Lesson Materials (no topics UI) -->
             <div class="card shadow mb-4">
               <div class="card-header d-flex justify-content-between align-items-center">
-                <h3 class="card-title">Course Topics</h3>
-                <button class="btn btn-sm btn-primary" data-toggle="modal" data-target="#addTopicModal">
-                  <i class="fe fe-plus fe-12 mr-2"></i>Add Topic
+                <h3 class="card-title">Lesson Materials</h3>
+                <button class="btn btn-sm btn-success" 
+                        data-toggle="modal" 
+                        data-target="#addMaterialModal"
+                        data-topic-id="<?= $defaultTopicId ?>"
+                        data-topic-title="General">
+                  <i class="fe fe-plus fe-12 mr-1"></i>Add Material
                 </button>
               </div>
               <div class="card-body">
-                <?php if (empty($topics)): ?>
-                  <p class="text-muted">No topics added yet.</p>
+                <?php if (empty($materials)): ?>
+                  <p class="text-muted">No materials added yet.</p>
                 <?php else: ?>
-                  <div class="accordion" id="topicsAccordion">
-                    <?php foreach ($topics as $topic): ?>
-                      <div class="topic-card card mb-2">
-                        <div class="topic-header d-flex justify-content-between align-items-center" 
-                             id="topicHeading<?= $topic['id'] ?>" 
-                             data-toggle="collapse" 
-                             data-target="#topicCollapse<?= $topic['id'] ?>" 
-                             aria-expanded="true" 
-                             aria-controls="topicCollapse<?= $topic['id'] ?>">
-                          <h4 class="mb-0"><?= htmlspecialchars($topic['title']) ?></h4>
+                  <div class="list-group">
+                    <?php foreach ($materials as $material): ?>
+                      <div class="material-item list-group-item list-group-item-action">
+                        <div class="d-flex align-items-center">
+                          <?php 
+                          $iconClass = '';
+                          $icon = '';
+                          switch ($material['type']) {
+                            case 'video':
+                              $iconClass = 'video-icon';
+                              $icon = 'fe fe-film';
+                              break;
+                            case 'pdf':
+                              $iconClass = 'pdf-icon';
+                              $icon = 'fe fe-file-text';
+                              break;
+                            case 'audio':
+                              $iconClass = 'audio-icon';
+                              $icon = 'fe fe-music';
+                              break;
+                            case 'link':
+                              $iconClass = 'link-icon';
+                              $icon = 'fe fe-link';
+                              break;
+                            default:
+                              $iconClass = 'document-icon';
+                              $icon = 'fe fe-file';
+                          }
+                          ?>
+                          <div class="material-icon <?= $iconClass ?>">
+                            <i class="<?= $icon ?>"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <h6 class="mb-1"><?= htmlspecialchars($material['title']) ?></h6>
+                            <small class="text-muted">
+                              <?php if ($material['type'] == 'link'): ?>
+                                <a href="<?= htmlspecialchars($material['external_url']) ?>" target="_blank">
+                                  <?= htmlspecialchars($material['external_url']) ?>
+                                </a>
+                              <?php else: ?>
+                                <?= ucfirst($material['type']) ?> 
+                                <?php if ($material['duration']): ?>
+                                  • <?= $material['duration'] ?> min
+                                <?php endif; ?>
+                              <?php endif; ?>
+                            </small>
+                          </div>
                           <div>
-                            <span class="badge badge-light"><?= count($topic['materials']) ?> materials</span>
-                            <i class="fe fe-chevron-down"></i>
+                            <?php if ($material['type'] != 'link' && $material['file_path']): ?>
+                              <a href="<?= htmlspecialchars($material['file_path']) ?>" 
+                                  class="btn btn-sm btn-outline-success mr-1" 
+                                  target="_blank">
+                                <i class="fe fe-download"></i>
+                              </a>
+                            <?php endif; ?>
+                            <a href="#" class="btn btn-sm btn-outline-primary mr-1 edit-material"
+                                data-id="<?= $material['id'] ?>"
+                                data-title="<?= htmlspecialchars($material['title']) ?>"
+                                data-type="<?= $material['type'] ?>"
+                                data-file-path="<?= htmlspecialchars($material['file_path'] ?? '') ?>"
+                                data-external-url="<?= htmlspecialchars($material['external_url'] ?? '') ?>"
+                                data-description="<?= htmlspecialchars($material['description'] ?? '') ?>"
+                                data-duration="<?= $material['duration'] ?? '' ?>"
+                                data-order="<?= $material['order'] ?? '' ?>">
+                              <i class="fe fe-edit"></i>
+                            </a>
+                            <a href="#" class="btn btn-sm btn-outline-danger delete-material"
+                                data-id="<?= $material['id'] ?>">
+                              <i class="fe fe-trash-2"></i>
+                            </a>
                           </div>
                         </div>
-                        
-                        <div id="topicCollapse<?= $topic['id'] ?>" class="collapse" aria-labelledby="topicHeading<?= $topic['id'] ?>" data-parent="#topicsAccordion">
-                          <div class="card-body">
-                            <?php if ($topic['description']): ?>
-                              <p><?= nl2br(htmlspecialchars($topic['description'])) ?></p>
-                            <?php endif; ?>
-                            
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                              <h5>Materials</h5>
-                              <button class="btn btn-sm btn-success" 
-                                      data-toggle="modal" 
-                                      data-target="#addMaterialModal"
-                                      data-topic-id="<?= $topic['id'] ?>"
-                                      data-topic-title="<?= htmlspecialchars($topic['title']) ?>">
-                                <i class="fe fe-plus fe-12 mr-1"></i>Add Material
-                              </button>
-                            </div>
-                            
-                            <?php if (empty($topic['materials'])): ?>
-                              <p class="text-muted">No materials added for this topic.</p>
-                            <?php else: ?>
-                              <div class="list-group">
-                                <?php foreach ($topic['materials'] as $material): ?>
-                                  <div class="material-item list-group-item list-group-item-action">
-                                    <div class="d-flex align-items-center">
-                                      <?php 
-                                      $iconClass = '';
-                                      $icon = '';
-                                      switch ($material['type']) {
-                                        case 'video':
-                                          $iconClass = 'video-icon';
-                                          $icon = 'fe fe-film';
-                                          break;
-                                        case 'pdf':
-                                          $iconClass = 'pdf-icon';
-                                          $icon = 'fe fe-file-text';
-                                          break;
-                                        case 'audio':
-                                          $iconClass = 'audio-icon';
-                                          $icon = 'fe fe-music';
-                                          break;
-                                        case 'link':
-                                          $iconClass = 'link-icon';
-                                          $icon = 'fe fe-link';
-                                          break;
-                                        default:
-                                          $iconClass = 'document-icon';
-                                          $icon = 'fe fe-file';
-                                      }
-                                      ?>
-                                      <div class="material-icon <?= $iconClass ?>">
-                                        <i class="<?= $icon ?>"></i>
-                                      </div>
-                                      <div class="flex-grow-1">
-                                        <h6 class="mb-1"><?= htmlspecialchars($material['title']) ?></h6>
-                                        <small class="text-muted">
-                                          <?php if ($material['type'] == 'link'): ?>
-                                            <a href="<?= htmlspecialchars($material['external_url']) ?>" target="_blank">
-                                              <?= htmlspecialchars($material['external_url']) ?>
-                                            </a>
-                                          <?php else: ?>
-                                            <?= ucfirst($material['type']) ?> 
-                                            <?php if ($material['duration']): ?>
-                                              • <?= $material['duration'] ?> min
-                                            <?php endif; ?>
-                                          <?php endif; ?>
-                                        </small>
-                                      </div>
-                                      <div>
-                                        <?php if ($material['type'] != 'link' && $material['file_path']): ?>
-                                          <a href="<?= htmlspecialchars($material['file_path']) ?>" 
-                                             class="btn btn-sm btn-outline-success mr-1" 
-                                             target="_blank">
-                                            <i class="fe fe-download"></i>
-                                          </a>
-                                        <?php endif; ?>
-                                        <a href="#" class="btn btn-sm btn-outline-primary mr-1 edit-material"
-                                           data-id="<?= $material['id'] ?>"
-                                           data-title="<?= htmlspecialchars($material['title']) ?>"
-                                           data-type="<?= $material['type'] ?>"
-                                           data-file-path="<?= htmlspecialchars($material['file_path'] ?? '') ?>"
-                                           data-external-url="<?= htmlspecialchars($material['external_url'] ?? '') ?>"
-                                           data-description="<?= htmlspecialchars($material['description'] ?? '') ?>"
-                                           data-duration="<?= $material['duration'] ?? '' ?>"
-                                           data-order="<?= $material['order'] ?? '' ?>">
-                                          <i class="fe fe-edit"></i>
-                                        </a>
-                                        <a href="#" class="btn btn-sm btn-outline-danger delete-material"
-                                           data-id="<?= $material['id'] ?>">
-                                          <i class="fe fe-trash-2"></i>
-                                        </a>
-                                      </div>
-                                    </div>
-                                    <?php if ($material['description']): ?>
-                                      <div class="mt-2">
-                                        <p class="mb-0 small"><?= nl2br(htmlspecialchars($material['description'])) ?></p>
-                                      </div>
-                                    <?php endif; ?>
-                                  </div>
-                                <?php endforeach; ?>
-                              </div>
-                            <?php endif; ?>
+                        <?php if ($material['description']): ?>
+                          <div class="mt-2">
+                            <p class="mb-0 small"><?= nl2br(htmlspecialchars($material['description'])) ?></p>
                           </div>
-                        </div>
+                        <?php endif; ?>
                       </div>
                     <?php endforeach; ?>
                   </div>
                 <?php endif; ?>
+              </div>
+            </div>
+
+            <!-- Assessments (attach to lesson) -->
+            <div class="card shadow mb-4">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="card-title">Assessments</h3>
+                <a href="../assessments/subjects.php" class="btn btn-sm btn-secondary">
+                  <i class="fe fe-external-link fe-12 mr-1"></i>Manage Subject Assessments
+                </a>
+              </div>
+              <div class="card-body">
+                <p class="text-muted mb-1">Attach existing subject/class assessments to this lesson, view submissions, and mark.</p>
+                <div class="alert alert-info mb-3">To enable per-lesson attachments, add table <code>lesson_assessments(lesson_id INT, assessment_id INT, created_at TIMESTAMP)</code> and endpoints to attach/detach. We can add this for you.</div>
+                <div>
+                  <a class="btn btn-sm btn-outline-primary mr-2" href="../assessments/subject-assessment.php">
+                    <i class="fe fe-plus"></i> Add/Attach Assessment
+                  </a>
+                  <a class="btn btn-sm btn-outline-success" href="../assessments/students.php">
+                    <i class="fe fe-check-square"></i> Mark Assessments
+                  </a>
+                </div>
               </div>
             </div>
           </div>

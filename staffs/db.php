@@ -20,8 +20,10 @@ $password = "";
 $database = "strad";
 
 try {
-  $pdo = new PDO("mysql:host=$servername;dbname=$database;charset=utf8", $username, $password);
+  $pdo = new PDO("mysql:host=$servername;dbname=$database;charset=utf8mb4", $username, $password);
   $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+  // Ensure connection uses utf8mb4 for emoji/unicode
+  $pdo->exec("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci");
 } catch (PDOException $e) {
     error_log("Database connection failed: " . $e->getMessage());
     die("Database connection failed. Please check your configuration.");

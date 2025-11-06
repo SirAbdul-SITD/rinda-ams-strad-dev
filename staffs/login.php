@@ -192,7 +192,7 @@
         // AJAX request to validate credentials
         $.ajax({
           type: 'POST',
-          url: window.location.origin + '/rinda/staffs/validate_login.php',// Use absolute path
+          url: 'validate_login.php',
           data: {
             email: email,
             password: password

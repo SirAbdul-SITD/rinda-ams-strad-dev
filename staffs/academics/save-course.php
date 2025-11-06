@@ -40,8 +40,8 @@ if ($stmt->fetchColumn() == 0) {
 error_log("POST data: " . print_r($_POST, true));
 error_log("FILES data: " . print_r($_FILES, true));
 
-// Validate input
-$required_fields = ['course_name', 'course_code', 'subject', 'level', 'class_level', 'curriculum_type_id'];
+// Validate input (Lesson: only name, subject, class)
+$required_fields = ['course_name', 'subject', 'class_level'];
 foreach ($required_fields as $field) {
     if (empty($_POST[$field])) {
         error_log("Missing required field: " . $field);
@@ -49,66 +49,66 @@ foreach ($required_fields as $field) {
     }
 }
 
+// Enforce teacher subject assignment
+$checkSubject = $pdo->prepare("SELECT COUNT(*) FROM subjects WHERE assigned = ? AND subject = ?");
+$checkSubject->execute([$_SESSION['user_id'], $_POST['subject']]);
+if ($checkSubject->fetchColumn() == 0) {
+    sendJsonResponse(false, 'You can only create lessons for subjects assigned to you.');
+}
+
 try {
-    // Check if course code already exists
+    // Auto-generate a unique lesson code
+    $auto_code = 'LES-' . substr(uniqid('', true), -8);
+    // Ensure code uniqueness
     $stmt = $pdo->prepare("SELECT COUNT(*) FROM courses WHERE course_code = ?");
-    $stmt->execute([$_POST['course_code']]);
-    if ($stmt->fetchColumn() > 0) {
-        error_log("Course code already exists: " . $_POST['course_code']);
-        sendJsonResponse(false, 'Course code already exists');
+    $stmt->execute([$auto_code]);
+    while ($stmt->fetchColumn() > 0) {
+        $auto_code = 'LES-' . substr(uniqid('', true), -8);
+        $stmt->execute([$auto_code]);
     }
-    
+
     // Handle file upload if thumbnail is provided
     $thumbnail_path = null;
     if (isset($_FILES['thumbnail']) && $_FILES['thumbnail']['error'] === UPLOAD_ERR_OK) {
-        $upload_dir = '../../uploads/courses/';
-        $full_upload_dir = __DIR__ . '/../../uploads/courses/';
-        
-        // Check if directory exists and is writable
-        if (!file_exists($full_upload_dir)) {
-            // Try to create directory with proper permissions
-            if (!@mkdir($full_upload_dir, 0777, true)) {
-                error_log("Failed to create directory: " . $full_upload_dir . " - Error: " . error_get_last()['message']);
-                sendJsonResponse(false, 'Error creating upload directory. Please check server permissions.');
-            }
-            // Ensure proper permissions after creation
-            @chmod($full_upload_dir, 0777);
-        } elseif (!is_writable($full_upload_dir)) {
-            error_log("Directory not writable: " . $full_upload_dir . " - Current permissions: " . substr(sprintf('%o', fileperms($full_upload_dir)), -4));
+        $full_upload_dir = __DIR__ . '/../../uploads/staff-profiles/';
+        // Ensure directory exists and is writable
+        if (!is_dir($full_upload_dir)) {
+            error_log('Upload dir missing: ' . $full_upload_dir);
             sendJsonResponse(false, 'Upload directory is not writable. Please check server permissions.');
         }
-        
+        if (!is_writable($full_upload_dir)) {
+            error_log('Upload dir not writable: ' . $full_upload_dir . ' perms=' . substr(sprintf('%o', fileperms($full_upload_dir)), -4));
+            sendJsonResponse(false, 'Upload directory is not writable. Please check server permissions.');
+        }
+
         $file_info = pathinfo($_FILES['thumbnail']['name']);
         $extension = strtolower($file_info['extension']);
-        
+
         // Validate file type
         $allowed_types = ['jpg', 'jpeg', 'png', 'gif'];
         if (!in_array($extension, $allowed_types)) {
-            error_log("Invalid file type: " . $extension);
             sendJsonResponse(false, 'Invalid file type. Allowed types: ' . implode(', ', $allowed_types));
         }
-        
-        // Generate unique filename
-        $filename = uniqid() . '.' . $extension;
-        $thumbnail_path = 'uploads/courses/' . $filename;
-        $full_path = $full_upload_dir . $filename;
-        
-        // Try to move the uploaded file
-        if (!@move_uploaded_file($_FILES['thumbnail']['tmp_name'], $full_path)) {
-            error_log("Failed to move uploaded file to: " . $full_path . " - Error: " . error_get_last()['message']);
-            sendJsonResponse(false, 'Error uploading file. Please check server permissions.');
+
+        // Generate unique filename and paths
+        $new_filename = uniqid() . '.' . $extension;
+        $upload_path = 'uploads/staff-profiles/' . $new_filename;
+        $full_path = $full_upload_dir . $new_filename;
+
+        if (!move_uploaded_file($_FILES['thumbnail']['tmp_name'], $full_path)) {
+            error_log('Failed to move uploaded file to: ' . $full_path);
+            sendJsonResponse(false, 'Failed to save uploaded file.');
         }
-        
-        // Ensure proper file permissions
-        @chmod($full_path, 0644);
+
+        $thumbnail_path = $upload_path;
     }
     
     // Prepare data for insertion
     $data = [
         'course_name' => $_POST['course_name'],
-        'course_code' => $_POST['course_code'],
-        'curriculum_type_id' => $_POST['curriculum_type_id'],
-        'level' => $_POST['level'],
+        'course_code' => $auto_code,
+        'curriculum_type_id' => null,
+        'level' => null,
         'description' => $_POST['description'] ?? null,
         'subject' => $_POST['subject'],
         'class_level' => $_POST['class_level'],
@@ -151,7 +151,7 @@ try {
     
     if ($result) {
         error_log("Course added successfully");
-        sendJsonResponse(true, 'Course added successfully');
+        sendJsonResponse(true, 'Lesson added successfully');
     } else {
         $error = $stmt->errorInfo();
         error_log("Database error: " . print_r($error, true));
