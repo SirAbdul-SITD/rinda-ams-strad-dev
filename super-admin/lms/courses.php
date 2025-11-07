@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Courses Management - Admin | <?= $school_name ?></title>
+  <title>Lessons Management - Admin | <?= $school_name ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -141,7 +141,7 @@
           <li class="nav-item active">
             <a class="nav-link text-primary" href="courses.php">
               <i class="fe fe-book fe-16"></i>
-              <span class="ml-3 item-text">Courses</span>
+              <span class="ml-3 item-text">Lessons</span>
             </a>
           </li>
           <!-- <li class="nav-item">
@@ -220,11 +220,11 @@
           <div class="col-12">
             <div class="row align-items-center mb-4">
               <div class="col">
-                <h2 class="h5 page-title">Courses Management</h2>
+                <h2 class="h5 page-title">Lessons Management</h2>
               </div>
               <div class="col-auto">
                 <button class="btn btn-primary" data-toggle="modal" data-target="#addCourseModal">
-                  <i class="fe fe-plus fe-12 mr-2"></i>Add New Course
+                  <i class="fe fe-plus fe-12 mr-2"></i>Add New Lesson
                 </button>
               </div>
             </div>
@@ -234,18 +234,18 @@
               <?php
               // Get statistics data
               try {
-                // Total Courses
-                $stmt = $pdo->query("SELECT COUNT(*) as total_courses FROM courses");
-                $total_courses = $stmt->fetch(PDO::FETCH_ASSOC)['total_courses'];
+                // Total Lessons
+                $stmt = $pdo->query("SELECT COUNT(*) as total_lessons FROM courses");
+                $total_lessons = $stmt->fetch(PDO::FETCH_ASSOC)['total_lessons'] ?? 0;
 
-                // Total Students Enrolled
-                $stmt = $pdo->query("SELECT COUNT(DISTINCT student_id) as total_students FROM student_courses");
-                $total_students = $stmt->fetch(PDO::FETCH_ASSOC)['total_students'] ?? 0;
+                // Assessments Submitted (all)
+                $stmt = $pdo->query("SELECT COUNT(*) as total_submissions FROM assessment_marks");
+                $total_submissions = $stmt->fetch(PDO::FETCH_ASSOC)['total_submissions'] ?? 0;
 
               } catch (PDOException $e) {
                 // Default values if query fails
-                $total_courses = 0;
-                $total_students = 0;
+                $total_lessons = 0;
+                $total_submissions = 0;
               }
               ?>
 
@@ -255,10 +255,10 @@
                   <div class="card-body">
                     <div class="row align-items-center">
                       <div class="col-8">
-                        <p class="mb-0 text-muted">Total Courses</p>
-                        <h3 class="mb-0"><?= number_format($total_courses) ?></h3>
+                        <p class="mb-0 text-muted">Total Lessons</p>
+                        <h3 class="mb-0"><?= number_format($total_lessons) ?></h3>
                         <p class="mb-0 text-success">
-                          <span class="text-muted">Available courses</span>
+                          <span class="text-muted">Available lessons</span>
                         </p>
                       </div>
                       <div class="col-4 text-right">
@@ -275,14 +275,14 @@
                   <div class="card-body">
                     <div class="row align-items-center">
                       <div class="col-8">
-                        <p class="mb-0 text-muted">Students Enrolled</p>
-                        <h3 class="mb-0"><?= number_format($total_students) ?></h3>
+                        <p class="mb-0 text-muted">Assessments Submitted</p>
+                        <h3 class="mb-0"><?= number_format($total_submissions) ?></h3>
                         <p class="mb-0 text-success">
-                          <span class="text-muted">Active enrollments</span>
+                          <span class="text-muted">Total submissions</span>
                         </p>
                       </div>
                       <div class="col-4 text-right">
-                        <span class="fe fe-users fe-32 text-warning stat-card-icon"></span>
+                        <span class="fe fe-check-square fe-32 text-warning stat-card-icon"></span>
                       </div>
                     </div>
                   </div>
@@ -295,7 +295,7 @@
               <div class="col-md-12 mb-4">
                 <div class="card shadow">
                   <div class="card-header">
-                    <strong class="card-title">All Courses</strong>
+                    <strong class="card-title">All Lessons</strong>
                   </div>
                   <div class="card-body">
                     <div class="table-responsive">
@@ -303,7 +303,7 @@
                         <thead class="thead-light">
                           <tr>
                             <th>Thumbnail</th>
-                            <th>Course Name</th>
+                            <th>Lesson Name</th>
                             <th>Subject</th>
                             <th>Class Level</th>
                             <th>Description</th>
@@ -383,7 +383,7 @@
     <div class="modal-dialog modal-xl" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="addCourseModalLabel">Add New Course</h5>
+          <h5 class="modal-title" id="addCourseModalLabel">Add New Lesson</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
@@ -393,19 +393,19 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label for="courseName">Course Name *</label>
+                  <label for="courseName">Lesson Name *</label>
                   <input type="text" class="form-control" id="courseName" name="course_name" required>
                 </div>
-                <div class="form-group">
-                  <label for="courseCode">Course Code *</label>
-                  <input type="text" class="form-control" id="courseCode" name="course_code" required>
+                <div class="form-group d-none">
+                  <label for="courseCode">Course Code</label>
+                  <input type="text" class="form-control" id="courseCode" name="course_code">
                 </div>
-                <div class="form-group">
-                  <label for="curriculumType">Curriculum Type *</label>
-                  <select class="form-control" id="curriculumType" name="curriculum_type_id" required>
+                <div class="form-group d-none">
+                  <label for="curriculumType">Curriculum Type</label>
+                  <select class="form-control" id="curriculumType" name="curriculum_type_id">
                     <option value="">Select Type</option>
                     <?php
-                    // Get curriculum types from database
+                    // Keep for compatibility if provided
                     try {
                       $stmt = $pdo->query("SELECT id, name FROM curriculum_types ORDER BY name");
                       $types = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -419,14 +419,36 @@
                     ?>
                   </select>
                 </div>
+                <div class="form-group">
+                  <label for="subject">Subject *</label>
+                  <input type="text" class="form-control" id="subject" name="subject" required>
+                </div>
               </div>
               <div class="col-md-6">
-                <div class="form-group">
-                  <label for="level">Level *</label>
-                  <input type="text" class="form-control" id="level" name="level" required>
+                <div class="form-group d-none">
+                  <label for="level">Level</label>
+                  <input type="text" class="form-control" id="level" name="level">
                 </div>
                 <div class="form-group">
-                  <label for="thumbnail">Course Thumbnail</label>
+                  <label for="classLevel">Class Level *</label>
+                  <select class="form-control" id="classLevel" name="class_level" required>
+                    <option value="">Select Class</option>
+                    <?php
+                    // Load all classes for admin
+                    try {
+                      $stmt = $pdo->query("SELECT class FROM classes ORDER BY class");
+                      $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                      foreach ($classes as $class) {
+                        echo '<option value="' . htmlspecialchars($class['class']) . '">' . htmlspecialchars($class['class']) . '</option>';
+                      }
+                    } catch (PDOException $e) {
+                      // Handle error
+                    }
+                    ?>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="thumbnail">Lesson Thumbnail</label>
                   <div class="custom-file">
                     <input type="file" class="custom-file-input" id="thumbnail" name="thumbnail" accept="image/*">
                     <label class="custom-file-label" for="thumbnail">Choose file</label>
@@ -439,10 +461,6 @@
             <div class="form-group">
               <label for="description">Description</label>
               <textarea class="form-control" id="description" name="description" rows="3"></textarea>
-            </div>
-            <div class="form-group">
-              <label for="thumbnail">Course Thumbnail</label>
-              <input type="file" class="form-control-file" id="thumbnail" name="thumbnail" accept="image/*">
             </div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>

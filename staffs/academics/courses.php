@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Courses Management - Staff | <?= $school_name ?></title>
+  <title>Lessons Management - Staff | <?= $school_name ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -167,7 +167,7 @@
           <li class="nav-item active">
             <a class="nav-link text-primary" href="courses.php">
               <i class="fe fe-book fe-16"></i>
-              <span class="ml-3 item-text">Courses</span>
+              <span class="ml-3 item-text">Lessons</span>
             </a>
           </li>
         </ul>
@@ -206,11 +206,11 @@
           <div class="col-12">
             <div class="row align-items-center mb-4">
               <div class="col">
-                <h2 class="h5 page-title">Courses Management</h2>
+                <h2 class="h5 page-title">Lessons Management</h2>
               </div>
               <div class="col-auto">
                 <button class="btn btn-primary" data-toggle="modal" data-target="#addCourseModal">
-                  <i class="fe fe-plus fe-12 mr-2"></i>Add New Course
+                  <i class="fe fe-plus fe-12 mr-2"></i>Add New Lesson
                 </button>
               </div>
             </div>
@@ -220,18 +220,20 @@
               <?php
               // Get statistics data
               try {
-                // Total Courses
-                $stmt = $pdo->query("SELECT COUNT(*) as total_courses FROM courses");
-                $total_courses = $stmt->fetch(PDO::FETCH_ASSOC)['total_courses'];
+                // Total Lessons the staff created, within assigned classes and subjects
+                $stmt = $pdo->prepare("\n                  SELECT COUNT(*) AS total_lessons\n                  FROM courses c\n                  INNER JOIN assigned_classes ac ON c.class_level = (\n                    SELECT class FROM classes WHERE id = ac.class_id\n                  )\n                  WHERE ac.teacher_id = :user_id\n                    AND c.created_by = :user_id\n                    AND EXISTS (\n                      SELECT 1 FROM subjects s\n                      INNER JOIN assigned_subjects asub ON s.id = asub.subject_id\n                      WHERE s.subject = c.subject AND asub.teacher_id = :user_id\n                    )\n                ");
+                $stmt->execute([':user_id' => $user_id]);
+                $total_lessons = $stmt->fetch(PDO::FETCH_ASSOC)['total_lessons'] ?? 0;
 
-                // Total Students Enrolled
-                $stmt = $pdo->query("SELECT COUNT(DISTINCT student_id) as total_students FROM student_courses");
-                $total_students = $stmt->fetch(PDO::FETCH_ASSOC)['total_students'] ?? 0;
+                // Assessments Submitted for staff's assigned classes
+                $stmt = $pdo->prepare("\n                  SELECT COUNT(*) AS total_submissions\n                  FROM assessment_marks am\n                  WHERE am.class_id IN (\n                    SELECT ac.class_id\n                    FROM assigned_classes ac\n                    WHERE ac.teacher_id = :user_id2\n                  )\n                ");
+                $stmt->execute([':user_id2' => $user_id]);
+                $total_submissions = $stmt->fetch(PDO::FETCH_ASSOC)['total_submissions'] ?? 0;
 
               } catch (PDOException $e) {
                 // Default values if query fails
-                $total_courses = 0;
-                $total_students = 0;
+                $total_lessons = 0;
+                $total_submissions = 0;
               }
               ?>
 
@@ -241,10 +243,10 @@
                   <div class="card-body">
                     <div class="row align-items-center">
                       <div class="col-8">
-                        <p class="mb-0 text-muted">Total Courses</p>
-                        <h3 class="mb-0"><?= number_format($total_courses) ?></h3>
+                        <p class="mb-0 text-muted">Total Lessons</p>
+                        <h3 class="mb-0"><?= number_format($total_lessons) ?></h3>
                         <p class="mb-0 text-success">
-                          <span class="text-muted">Available courses</span>
+                          <span class="text-muted">Available lessons</span>
                         </p>
                       </div>
                       <div class="col-4 text-right">
@@ -261,14 +263,14 @@
                   <div class="card-body">
                     <div class="row align-items-center">
                       <div class="col-8">
-                        <p class="mb-0 text-muted">Students Enrolled</p>
-                        <h3 class="mb-0"><?= number_format($total_students) ?></h3>
+                        <p class="mb-0 text-muted">Assessments Submitted</p>
+                        <h3 class="mb-0"><?= number_format($total_submissions) ?></h3>
                         <p class="mb-0 text-success">
-                          <span class="text-muted">Active enrollments</span>
+                          <span class="text-muted">Total submissions</span>
                         </p>
                       </div>
                       <div class="col-4 text-right">
-                        <span class="fe fe-users fe-32 text-warning stat-card-icon"></span>
+                        <span class="fe fe-check-square fe-32 text-warning stat-card-icon"></span>
                       </div>
                     </div>
                   </div>
@@ -281,7 +283,7 @@
               <div class="col-md-12 mb-4">
                 <div class="card shadow">
                   <div class="card-header">
-                    <strong class="card-title">All Courses</strong>
+                    <strong class="card-title">All Lessons</strong>
                   </div>
                   <div class="card-body">
                     <div class="table-responsive">
@@ -289,7 +291,7 @@
                         <thead class="thead-light">
                           <tr>
                             <th>Thumbnail</th>
-                            <th>Course Name</th>
+                            <th>Lesson Name</th>
                             <th>Subject</th>
                             <th>Class Level</th>
                             <th>Description</th>
@@ -301,22 +303,30 @@
                           <?php
                           // Get courses only for the staff's assigned classes
                           try {
-                            $stmt = $pdo->prepare("
-                              SELECT c.*, ct.name as curriculum_type
-                              FROM courses c
-                              LEFT JOIN curriculum_types ct ON c.curriculum_type_id = ct.id
-                              INNER JOIN assigned_classes ac ON c.class_level = (
-                                SELECT class FROM classes WHERE id = ac.class_id
-                              )
-                              WHERE ac.teacher_id = :user_id
-                              ORDER BY c.created_at DESC
-                            ");
-                            $stmt->bindParam(':user_id', $user_id);
-                            $stmt->execute();
-                            $courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                            try {
+                              // Strict filter (requires courses.created_by and assigned_subjects.teacher_id)
+                              $stmt = $pdo->prepare("\n                                SELECT c.*, ct.name as curriculum_type\n                                FROM courses c\n                                LEFT JOIN curriculum_types ct ON c.curriculum_type_id = ct.id\n                                INNER JOIN assigned_classes ac ON c.class_level = (\n                                  SELECT class FROM classes WHERE id = ac.class_id\n                                )\n                                WHERE ac.teacher_id = :user_id\n                                  AND c.created_by = :user_id\n                                  AND EXISTS (\n                                    SELECT 1 FROM subjects s\n                                    INNER JOIN assigned_subjects asub ON s.id = asub.subject_id\n                                    WHERE s.subject = c.subject AND asub.teacher_id = :user_id\n                                  )\n                                ORDER BY c.created_at DESC\n                              ");
+                              $stmt->bindParam(':user_id', $user_id);
+                              $stmt->execute();
+                              $courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                            } catch (PDOException $e1) {
+                              // Fallback when created_by or teacher_id column not present
+                              try {
+                                $stmt = $pdo->prepare("\n                                  SELECT c.*, ct.name as curriculum_type\n                                  FROM courses c\n                                  LEFT JOIN curriculum_types ct ON c.curriculum_type_id = ct.id\n                                  INNER JOIN assigned_classes ac ON c.class_level = (\n                                    SELECT class FROM classes WHERE id = ac.class_id\n                                  )\n                                  WHERE ac.teacher_id = :user_id\n                                    AND EXISTS (\n                                      SELECT 1 FROM subjects s\n                                      INNER JOIN assigned_subjects asub ON s.id = asub.subject_id\n                                      WHERE s.subject = c.subject AND (asub.teacher_id = :user_id OR asub.staff_id = :user_id)\n                                    )\n                                  ORDER BY c.created_at DESC\n                                ");
+                                $stmt->bindParam(':user_id', $user_id);
+                                $stmt->execute();
+                                $courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                              } catch (PDOException $e2) {
+                                // Last fallback: only class restriction
+                                $stmt = $pdo->prepare("\n                                  SELECT c.*, ct.name as curriculum_type\n                                  FROM courses c\n                                  LEFT JOIN curriculum_types ct ON c.curriculum_type_id = ct.id\n                                  INNER JOIN assigned_classes ac ON c.class_level = (\n                                    SELECT class FROM classes WHERE id = ac.class_id\n                                  )\n                                  WHERE ac.teacher_id = :user_id\n                                  ORDER BY c.created_at DESC\n                                ");
+                                $stmt->bindParam(':user_id', $user_id);
+                                $stmt->execute();
+                                $courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                              }
+                            }
 
                             if (empty($courses)) {
-                              echo '<tr><td colspan="7" class="text-center text-muted">No courses found.</td></tr>';
+                              echo '<tr><td colspan="7" class="text-center text-muted">No lessons found yet.</td></tr>';
                             } else {
                               foreach ($courses as $course) {
                                 $thumbnail = !empty($course['thumbnail']) ? '../../' . $course['thumbnail'] : '../assets/images/default-course.jpg';
@@ -345,7 +355,7 @@
                                             data-curriculum-type="' . htmlspecialchars($course['curriculum_type_id'] ?? '') . '">
                                       <i class="fe fe-edit"></i>
                                     </button>
-                                    <button type="button" class="btn btn-sm btn-danger delete-course" 
+                                    <button type="button" class="btn btn-sm btn-danger delete-course d-none" 
                                             data-id="' . ($course['course_id'] ?? '') . '">
                                       <i class="fe fe-trash-2"></i>
                                     </button>
@@ -375,7 +385,7 @@
     <div class="modal-dialog modal-xl" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="addCourseModalLabel">Add New Course</h5>
+          <h5 class="modal-title" id="addCourseModalLabel">Add New Lesson</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
@@ -385,16 +395,16 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <label for="courseName">Course Name *</label>
+                  <label for="courseName">Lesson Name *</label>
                   <input type="text" class="form-control" id="courseName" name="course_name" required>
                 </div>
-                <div class="form-group">
-                  <label for="courseCode">Course Code *</label>
-                  <input type="text" class="form-control" id="courseCode" name="course_code" required>
+                <div class="form-group d-none">
+                  <label for="courseCode">Course Code</label>
+                  <input type="text" class="form-control" id="courseCode" name="course_code">
                 </div>
-                <div class="form-group">
-                  <label for="curriculumType">Curriculum Type *</label>
-                  <select class="form-control" id="curriculumType" name="curriculum_type_id" required>
+                <div class="form-group d-none">
+                  <label for="curriculumType">Curriculum Type</label>
+                  <select class="form-control" id="curriculumType" name="curriculum_type_id">
                     <option value="">Select Type</option>
                     <?php
                     // Get curriculum types from database
@@ -413,13 +423,39 @@
                 </div>
                 <div class="form-group">
                   <label for="subject">Subject *</label>
-                  <input type="text" class="form-control" id="subject" name="subject" required>
+                  <select class="form-control" id="subject" name="subject" required>
+                    <option value="">Select Subject</option>
+                    <?php
+                    try {
+                      // Try with teacher_id; fallback to staff_id; avoid strict status filter
+                      try {
+                        $stmt = $pdo->prepare("\n                          SELECT DISTINCT s.subject\n                          FROM subjects s\n                          INNER JOIN assigned_subjects asub ON s.id = asub.subject_id\n                          WHERE asub.teacher_id = :user_id\n                          ORDER BY s.subject ASC\n                        ");
+                        $stmt->execute([':user_id' => $user_id]);
+                        $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                        if (!$subjects) { throw new Exception('Empty'); }
+                      } catch (Throwable $ex) {
+                        try {
+                          $stmt = $pdo->prepare("\n                            SELECT DISTINCT s.subject\n                            FROM subjects s\n                            INNER JOIN assigned_subjects asub ON s.id = asub.subject_id\n                            WHERE asub.staff_id = :user_id\n                            ORDER BY s.subject ASC\n                          ");
+                          $stmt->execute([':user_id' => $user_id]);
+                          $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                        } catch (Throwable $ex2) {
+                          $subjects = [];
+                        }
+                      }
+                      foreach ($subjects as $subj) {
+                        echo '<option value="' . htmlspecialchars($subj['subject']) . '">' . htmlspecialchars($subj['subject']) . '</option>';
+                      }
+                    } catch (PDOException $e) {
+                      // Handle error silently in UI
+                    }
+                    ?>
+                  </select>
                 </div>
               </div>
               <div class="col-md-6">
-                <div class="form-group">
-                  <label for="level">Level *</label>
-                  <input type="text" class="form-control" id="level" name="level" required>
+                <div class="form-group d-none">
+                  <label for="level">Level</label>
+                  <input type="text" class="form-control" id="level" name="level">
                 </div>
                 <div class="form-group">
                   <label for="classLevel">Class Level *</label>
@@ -464,7 +500,7 @@
             </div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-              <button type="submit" class="btn btn-primary" id="saveCourseBtn">Save Course</button>
+              <button type="submit" class="btn btn-primary" id="saveCourseBtn">Save Lesson</button>
             </div>
           </form>
         </div>
@@ -472,7 +508,7 @@
     </div>
   </div>
 
-  <!-- Edit Course Modal -->
+  <!-- Edit Lesson Modal -->
   <div class="modal fade" id="editCourseModal" tabindex="-1" role="dialog" aria-labelledby="editCourseModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog modal-xl" role="document">
       <div class="modal-content">
@@ -491,13 +527,13 @@
                   <label for="editCourseName">Course Name *</label>
                   <input type="text" class="form-control" id="editCourseName" name="course_name" required>
                 </div>
-                <div class="form-group">
-                  <label for="editCourseCode">Course Code *</label>
-                  <input type="text" class="form-control" id="editCourseCode" name="course_code" required>
+                <div class="form-group d-none">
+                  <label for="editCourseCode">Course Code</label>
+                  <input type="text" class="form-control" id="editCourseCode" name="course_code">
                 </div>
-                <div class="form-group">
-                  <label for="editCurriculumType">Curriculum Type *</label>
-                  <select class="form-control" id="editCurriculumType" name="curriculum_type_id" required>
+                <div class="form-group d-none">
+                  <label for="editCurriculumType">Curriculum Type</label>
+                  <select class="form-control" id="editCurriculumType" name="curriculum_type_id">
                     <?php
                     // Get curriculum types from database
                     try {
@@ -514,14 +550,28 @@
                   </select>
                 </div>
                 <div class="form-group">
-                  <label for="editSubject">Subject *</label>
-                  <input type="text" class="form-control" id="editSubject" name="subject" required>
+                  <label for="editSubject">Subject *</nlabel>
+                  <select class="form-control" id="editSubject" name="subject" required>
+                    <option value="">Select Subject</option>
+                    <?php
+                    try {
+                      $stmt = $pdo->prepare("\n                        SELECT s.subject\n                        FROM subjects s\n                        INNER JOIN assigned_subjects asub ON s.id = asub.subject_id\n                        WHERE asub.teacher_id = :user_id AND s.status = 1\n                        ORDER BY s.subject ASC\n                      ");
+                      $stmt->execute([':user_id' => $user_id]);
+                      $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                      foreach ($subjects as $subj) {
+                        echo '<option value="' . htmlspecialchars($subj['subject']) . '">' . htmlspecialchars($subj['subject']) . '</option>';
+                      }
+                    } catch (PDOException $e) {
+                      // Handle error silently in UI
+                    }
+                    ?>
+                  </select>
                 </div>
               </div>
               <div class="col-md-6">
-                <div class="form-group">
-                  <label for="editLevel">Level *</label>
-                  <input type="text" class="form-control" id="editLevel" name="level" required>
+                <div class="form-group d-none">
+                  <label for="editLevel">Level</label>
+                  <input type="text" class="form-control" id="editLevel" name="level">
                 </div>
                 <div class="form-group">
                   <label for="editClassLevel">Class Level *</label>
@@ -568,7 +618,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-primary" id="updateCourseBtn">Update Course</button>
+          <button type="button" class="btn btn-primary" id="updateCourseBtn">Update Lesson</button>
         </div>
       </div>
     </div>

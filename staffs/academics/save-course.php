@@ -41,12 +41,33 @@ error_log("POST data: " . print_r($_POST, true));
 error_log("FILES data: " . print_r($_FILES, true));
 
 // Validate input
-$required_fields = ['course_name', 'course_code', 'subject', 'level', 'class_level', 'curriculum_type_id'];
+$required_fields = ['course_name', 'subject', 'class_level'];
 foreach ($required_fields as $field) {
     if (empty($_POST[$field])) {
         error_log("Missing required field: " . $field);
         sendJsonResponse(false, ucfirst(str_replace('_', ' ', $field)) . ' is required');
     }
+}
+
+// Auto-generate or default optional fields if not provided
+$generated_code = 'LES-' . substr(uniqid('', true), -6);
+$level_value = $_POST['level'] ?? 'N/A';
+$curriculum_type_id = $_POST['curriculum_type_id'] ?? null;
+
+try {
+    if (!$curriculum_type_id) {
+        // Try to use 'Other' curriculum if it exists; otherwise fallback to first available id
+        $stmt = $pdo->prepare("SELECT id FROM curriculum_types WHERE name = 'Other' LIMIT 1");
+        $stmt->execute();
+        $curriculum_type_id = $stmt->fetchColumn();
+        if (!$curriculum_type_id) {
+            $stmt = $pdo->query("SELECT id FROM curriculum_types ORDER BY id ASC LIMIT 1");
+            $curriculum_type_id = $stmt->fetchColumn();
+        }
+    }
+} catch (PDOException $e) {
+    // If curriculum types table not present or query fails, set a safe default (null)
+    $curriculum_type_id = $curriculum_type_id ?: null;
 }
 
 try {
@@ -106,9 +127,9 @@ try {
     // Prepare data for insertion
     $data = [
         'course_name' => $_POST['course_name'],
-        'course_code' => $_POST['course_code'],
-        'curriculum_type_id' => $_POST['curriculum_type_id'],
-        'level' => $_POST['level'],
+        'course_code' => $generated_code,
+        'curriculum_type_id' => $curriculum_type_id,
+        'level' => $level_value,
         'description' => $_POST['description'] ?? null,
         'subject' => $_POST['subject'],
         'class_level' => $_POST['class_level'],
@@ -120,34 +141,76 @@ try {
     error_log("Data being inserted: " . print_r($data, true));
     
     // Insert into database
-    $sql = "INSERT INTO courses (
-                course_name, 
-                course_code, 
-                curriculum_type_id, 
-                level, 
-                description, 
-                subject, 
-                class_level, 
-                thumbnail, 
-                folder_id,
-                created_at,
-                updated_at
-            ) VALUES (
-                :course_name, 
-                :course_code, 
-                :curriculum_type_id, 
-                :level, 
-                :description, 
-                :subject, 
-                :class_level, 
-                :thumbnail, 
-                :folder_id,
-                CURRENT_TIMESTAMP,
-                CURRENT_TIMESTAMP
-            )";
-    
-    $stmt = $pdo->prepare($sql);
-    $result = $stmt->execute($data);
+    // Check if created_by column exists
+    $hasCreatedBy = false;
+    try {
+        $chk = $pdo->query("SHOW COLUMNS FROM courses LIKE 'created_by'");
+        $hasCreatedBy = (bool) $chk->fetch(PDO::FETCH_ASSOC);
+    } catch (Throwable $e) {
+        $hasCreatedBy = false;
+    }
+
+    if ($hasCreatedBy) {
+        $sql = "INSERT INTO courses (
+                    course_name, 
+                    course_code, 
+                    curriculum_type_id, 
+                    level, 
+                    description, 
+                    subject, 
+                    class_level, 
+                    thumbnail, 
+                    folder_id,
+                    created_by,
+                    created_at,
+                    updated_at
+                ) VALUES (
+                    :course_name, 
+                    :course_code, 
+                    :curriculum_type_id, 
+                    :level, 
+                    :description, 
+                    :subject, 
+                    :class_level, 
+                    :thumbnail, 
+                    :folder_id,
+                    :created_by,
+                    CURRENT_TIMESTAMP,
+                    CURRENT_TIMESTAMP
+                )";
+        $stmt = $pdo->prepare($sql);
+        $dataWithCreator = $data;
+        $dataWithCreator['created_by'] = $_SESSION['user_id'];
+        $result = $stmt->execute($dataWithCreator);
+    } else {
+        $sql = "INSERT INTO courses (
+                    course_name, 
+                    course_code, 
+                    curriculum_type_id, 
+                    level, 
+                    description, 
+                    subject, 
+                    class_level, 
+                    thumbnail, 
+                    folder_id,
+                    created_at,
+                    updated_at
+                ) VALUES (
+                    :course_name, 
+                    :course_code, 
+                    :curriculum_type_id, 
+                    :level, 
+                    :description, 
+                    :subject, 
+                    :class_level, 
+                    :thumbnail, 
+                    :folder_id,
+                    CURRENT_TIMESTAMP,
+                    CURRENT_TIMESTAMP
+                )";
+        $stmt = $pdo->prepare($sql);
+        $result = $stmt->execute($data);
+    }
     
     if ($result) {
         error_log("Course added successfully");

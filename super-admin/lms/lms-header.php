@@ -258,7 +258,7 @@ require_once('../settings.php'); ?>
           <li class="nav-item<?= ($current_page == 'courses.php') ? ' active' : '' ?>">
             <a class="nav-link<?= ($current_page == 'courses.php') ? ' text-primary' : '' ?>" href="courses.php">
               <i class="fe fe-book fe-16"></i>
-              <span class="ml-3 item-text">Courses</span>
+              <span class="ml-3 item-text">Lesson</span>
             </a>
           </li>
           <!-- <li class="nav-item">

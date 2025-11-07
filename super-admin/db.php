@@ -6,11 +6,15 @@ ini_set('display_errors', 0);
 // ini_set('display_startup_errors', 1);
 // error_reporting(E_ALL);
 
-$servername = "localhost";
- $username = "stradafr_rindaams";
- $password = "e(K(ELs~5l7bRoHzCJ";
- $database = "stradafr_rindaams";
+// $servername = "localhost";
+//  $username = "stradafr_rindaams";
+//  $password = "e(K(ELs~5l7bRoHzCJ";
+//  $database = "stradafr_rindaams";
 
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "strad";
 
 try {
   $pdo = new PDO("mysql:host=$servername;dbname=$database;charset=utf8", $username, $password);

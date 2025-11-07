@@ -9,10 +9,15 @@
 // Database connection for login validation
 // This file doesn't include session checks to avoid circular dependencies
 
+// $servername = "localhost";
+//  $username = "stradafr_rindaams";
+//  $password = "e(K(ELs~5l7bRoHzCJ";
+//  $database = "stradafr_rindaams";
+
 $servername = "localhost";
- $username = "stradafr_rindaams";
- $password = "e(K(ELs~5l7bRoHzCJ";
- $database = "stradafr_rindaams";
+$username = "root";
+$password = "";
+$database = "strad";
 
 try {
   $pdo = new PDO("mysql:host=$servername;dbname=$database;charset=utf8", $username, $password);

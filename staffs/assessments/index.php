@@ -249,17 +249,18 @@
                 <div class="card shadow">
                   <div class="card-body">
                     <?php
-                    $query = "SELECT s.*, c.class, CONCAT(u.first_name, u.last_name) AS teacher_name 
-                    FROM subjects s 
-                    INNER JOIN classes c ON s.class_id = c.id 
-                    LEFT JOIN staffs u ON s.assigned = u.id 
-                    WHERE s.status = 1 AND c.status = 1 AND s.assigned = :user
-                    ORDER BY s.class_id ASC";
+                     $query = "SELECT s.*, c.class, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name
+                     FROM subjects s
+                     INNER JOIN classes c ON s.class_id = c.id
+                     INNER JOIN assigned_subjects asub ON s.id = asub.subject_id
+                     LEFT JOIN staffs u ON asub.teacher_id = u.id
+                     WHERE s.status = 1 AND c.status = 1 AND asub.teacher_id = :user
+                     ORDER BY s.class_id ASC";
 
-                    $stmt = $pdo->prepare($query);
-                    $stmt->bindParam(':user', $user_id);
-                    $stmt->execute();
-                    $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                     $stmt = $pdo->prepare($query);
+                     $stmt->bindParam(':user', $user_id);
+                     $stmt->execute();
+                     $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 
                     if (count($subjects) === 0) {

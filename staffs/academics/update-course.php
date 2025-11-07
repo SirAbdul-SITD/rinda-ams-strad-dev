@@ -82,10 +82,10 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
     ], 405);
 }
 
-// Validate required fields
-$required_fields = ['course_id', 'course_name', 'subject', 'class_level', 'curriculum_type_id', 'course_code', 'level'];
+// Validate required fields (lesson essentials only)
+$required_fields = ['course_id', 'course_name', 'subject', 'class_level'];
 foreach ($required_fields as $field) {
-    if (!isset($_POST[$field]) || empty($_POST[$field])) {
+    if (!isset($_POST[$field]) || $_POST[$field] === '') {
         sendResponse(false, "Missing required field: $field", [
             'received_data' => $_POST
         ], 400);
@@ -165,16 +165,21 @@ try {
         $thumbnail_path = $upload_path;
     }
     
+    // Preserve existing fields when omitted
+    $new_course_code = $_POST['course_code'] ?? $current_course['course_code'];
+    $new_level = $_POST['level'] ?? $current_course['level'];
+    $new_curriculum_type_id = $_POST['curriculum_type_id'] ?? $current_course['curriculum_type_id'];
+
     // Prepare data for update
     $data = [
         'course_name' => $_POST['course_name'],
-        'course_code' => $_POST['course_code'],
+        'course_code' => $new_course_code,
         'subject' => $_POST['subject'],
         'class_level' => $_POST['class_level'],
-        'level' => $_POST['level'],
+        'level' => $new_level,
         'description' => $_POST['description'] ?? null,
         'thumbnail' => $thumbnail_path,
-        'curriculum_type_id' => $_POST['curriculum_type_id'],
+        'curriculum_type_id' => $new_curriculum_type_id,
         'course_id' => $_POST['course_id']
     ];
     

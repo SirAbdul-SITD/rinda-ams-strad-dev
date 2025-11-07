@@ -351,8 +351,9 @@
                     <?php
                     // Fetch subjects assigned to the teacher
                     $stmt = $pdo->prepare("SELECT s.*, c.class FROM subjects s 
-                                         INNER JOIN classes c ON s.class_id = c.id 
-                                         WHERE s.assigned = :user_id AND s.status = 1");
+                                         INNER JOIN classes c ON s.class_id = c.id
+                                         INNER JOIN assigned_subjects asub ON s.id = asub.subject_id
+                                         WHERE asub.teacher_id = :user_id AND s.status = 1");
                     $stmt->bindParam(':user_id', $user_id);
                     $stmt->execute();
                     $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);

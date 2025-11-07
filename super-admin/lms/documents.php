@@ -475,7 +475,7 @@ function formatSize($bytes) {
           <li class="nav-item">
             <a class="nav-link" href="courses.php">
               <i class="fe fe-book fe-16"></i>
-              <span class="ml-3 item-text">Courses</span>
+              <span class="ml-3 item-text">Lesson</span>
             </a>
           </li>
           <li class="nav-item">

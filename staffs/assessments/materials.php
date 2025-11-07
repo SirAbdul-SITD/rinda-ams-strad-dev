@@ -214,7 +214,8 @@
                   INNER JOIN subjects s ON m.subject_id = s.id
                   INNER JOIN classes c ON m.class_id = c.id
                   INNER JOIN staffs u ON m.uploaded_by = u.id
-                  WHERE (m.uploaded_by = :user_id OR s.assigned = :user_id)
+                  INNER JOIN assigned_subjects asub ON s.id = asub.subject_id
+                  WHERE (m.uploaded_by = :user_id OR asub.teacher_id = :user_id)
                   ORDER BY m.uploaded_at DESC";
           $stmt = $pdo->prepare($sql);
           $stmt->bindParam(':user_id', $user_id);
@@ -286,7 +287,7 @@
                   <select class="form-control" id="subject_id" name="subject_id" required>
                     <option value="">Select Subject</option>
                     <?php
-                    $stmt = $pdo->prepare("SELECT s.*, c.class FROM subjects s INNER JOIN classes c ON s.class_id = c.id WHERE s.assigned = :user_id AND s.status = 1");
+                    $stmt = $pdo->prepare("SELECT s.*, c.class FROM subjects s INNER JOIN classes c ON s.class_id = c.id INNER JOIN assigned_subjects asub ON s.id = asub.subject_id WHERE asub.teacher_id = :user_id AND s.status = 1");
                     $stmt->bindParam(':user_id', $user_id);
                     $stmt->execute();
                     $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);

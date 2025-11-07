@@ -59,7 +59,7 @@
       <li class="nav-item <?php if($current_page == 'courses.php') echo 'active'; ?>">
         <a class="nav-link <?php if($current_page == 'courses.php') echo 'text-primary'; ?>" href="courses.php">
           <i class="fe fe-book fe-16"></i>
-          <span class="ml-3 item-text">Courses</span>
+          <span class="ml-3 item-text">Lesson</span>
         </a>
       </li>
     </ul>

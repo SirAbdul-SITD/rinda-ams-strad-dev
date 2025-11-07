@@ -30,10 +30,11 @@ try {
 
 // My Subjects Count - Simplified query
 try {
-    $my_subjects_query = "SELECT COUNT(*) as count 
-                         FROM subjects s 
-                         INNER JOIN classes c ON s.class_id = c.id 
-                         WHERE s.status = 1 AND c.status = 1 AND s.assigned = :user_id";
+    $my_subjects_query = "SELECT COUNT(*) as count
+                         FROM subjects s
+                         INNER JOIN classes c ON s.class_id = c.id
+                         INNER JOIN assigned_subjects asub ON s.id = asub.subject_id
+                         WHERE s.status = 1 AND c.status = 1 AND asub.teacher_id = :user_id";
     $stmt = $pdo->prepare($my_subjects_query);
     $stmt->bindParam(':user_id', $user_id);
     $stmt->execute();

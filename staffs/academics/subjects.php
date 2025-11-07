@@ -207,8 +207,9 @@
                     $query = "SELECT s.*, c.class, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name 
                     FROM subjects s 
                     INNER JOIN classes c ON s.class_id = c.id 
-                    LEFT JOIN staffs u ON s.assigned = u.id 
-                    WHERE s.status = 1 AND c.status = 1 AND s.assigned = :user_id
+                    INNER JOIN assigned_subjects asub ON s.id = asub.subject_id
+                    LEFT JOIN staffs u ON asub.teacher_id = u.id
+                    WHERE s.status = 1 AND c.status = 1 AND asub.teacher_id = :user_id
                     ORDER BY s.class_id ASC, s.subject ASC";
 
                     $stmt = $pdo->prepare($query);
@@ -493,7 +494,9 @@
     });
 
 
-    document.getElementById("force_assign").addEventListener("click", function () {
+    const forceAssignBtn = document.getElementById("force_assign");
+    if (forceAssignBtn) {
+      forceAssignBtn.addEventListener("click", function () {
       $.ajax({
         type: 'POST',
         url: 'force_assign_subject_teacher.php',
@@ -519,6 +522,7 @@
         },
       });
     });
+    }
   </script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
@@ -643,13 +647,15 @@
 
 
   <script>
-    $('.select2').select2({
-      theme: 'bootstrap4',
-    });
-    $('.select2-multi').select2({
-      multiple: true,
-      theme: 'bootstrap4',
-    });
+    if (typeof $ !== 'undefined' && $.fn.select2) {
+      $('.select2').select2({
+        theme: 'bootstrap4',
+      });
+      $('.select2-multi').select2({
+        multiple: true,
+        theme: 'bootstrap4',
+      });
+    }
     $('.drgpicker').daterangepicker({
       singleDatePicker: true,
       timePicker: false,
