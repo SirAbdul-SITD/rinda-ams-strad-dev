@@ -90,6 +90,9 @@ try {
 
 // Handle form submissions
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    // Debug: Log all POST data
+    error_log("Course Details POST: " . print_r($_POST, true));
+    error_log("Course Details FILES: " . print_r($_FILES, true));
     if (isset($_POST['add_topic'])) {
         // Add new topic
         try {
@@ -451,15 +454,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <span class="avatar avatar-sm mt-2">
               <?php if ($gender == 'Female') { ?>
                 <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?><!-- Load jQuery -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-<!-- Load the stickOnScroll plugin -->
-<script src="path/to/jquery.stickOnScroll.js"></script>
-
-<!-- Then your app code -->
-<script src="js/apps.js"></script>
-
+              <?php } else { ?>
                 <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } ?>
             </span>
@@ -1268,6 +1263,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   <script src="../js/simplebar.min.js"></script>
   <script src="../js/jquery.dataTables.min.js"></script>
   <script src="../js/dataTables.bootstrap4.min.js"></script>
+  <script src="../../super-admin/js/jquery.stickOnScroll.js"></script>
   <script src="../js/apps.js"></script>
   
   <script>
@@ -1445,9 +1441,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     });
     console.log("Setting topic_id:", topicId);
 
+    // Debug: Check if modal button exists
+    console.log('Add Material button exists:', $('[data-target="#addMaterialDirectModal"]').length);
+    
+    // Debug: Modal click handler
+    $('[data-target="#addMaterialDirectModal"]').click(function() {
+      console.log('Add Material button clicked');
+    });
+    
+    // Debug: Modal show event
+    $('#addMaterialDirectModal').on('show.bs.modal', function() {
+      console.log('Add Material Direct Modal is opening');
+    });
+    
     // Handle material type change for direct material modal
     $('#directMaterialType').change(function() {
       var type = $(this).val();
+      console.log('Material type changed to:', type);
       if (type === 'link') {
         $('#directFileUploadGroup').addClass('d-none');
         $('#directExternalUrlGroup').removeClass('d-none');
@@ -1589,8 +1599,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     });
 
     $('#addMaterialModal form, #addMaterialDirectModal form').submit(function(e) {
+      console.log('Material form submitted');
       var title = $(this).find('input[name="material_title"]').val().trim();
       var type = $(this).find('select[name="material_type"]').val();
+      
+      console.log('Title:', title, 'Type:', type);
       
       if (!title) {
         e.preventDefault();
@@ -1608,6 +1621,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
       
       if (type === 'link') {
         var url = $(this).find('input[name="external_url"]').val().trim();
+        console.log('External URL:', url);
         if (!url) {
           e.preventDefault();
           showAlert('danger', 'External URL is required for link type.');
@@ -1616,6 +1630,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
       } else {
         var file = $(this).find('input[name="material_file"]')[0].files[0];
+        console.log('File selected:', file);
         if (!file) {
           e.preventDefault();
           showAlert('danger', 'Please select a file to upload.');
@@ -1623,6 +1638,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
           return false;
         }
       }
+      
+      console.log('Form validation passed, submitting...');
     });
 
     $('#addAssessmentForm').submit(function(e) {
@@ -1644,8 +1661,28 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
       }
     });
 
+    // Debug: Add a simple test button
+    if ($('#debugTest').length === 0) {
+      $('body').append('<button id="debugTest" style="position: fixed; top: 10px; right: 10px; z-index: 9999; background: red; color: white; padding: 10px;">Test Add Material</button>');
+    }
+    
+    $('#debugTest').click(function() {
+      console.log('Debug test clicked');
+      // Create a simple form and submit it
+      var testForm = $('<form method="post" action="" style="display: none;">' +
+        '<input type="hidden" name="add_material_direct" value="1">' +
+        '<input type="hidden" name="material_title" value="Test Material">' +
+        '<input type="hidden" name="material_type" value="link">' +
+        '<input type="hidden" name="external_url" value="https://example.com">' +
+        '<input type="hidden" name="material_description" value="Test description">' +
+        '</form>');
+      $('body').append(testForm);
+      testForm.submit();
+    });
+
     // Handle all form submissions with loading states
     $('form').submit(function() {
+      console.log('Form submitted:', $(this).attr('id') || 'no-id');
       var submitBtn = $(this).find('button[type="submit"]');
       var originalText = submitBtn.text();
       
