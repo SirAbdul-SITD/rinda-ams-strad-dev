@@ -17,19 +17,48 @@ $courseId = $_GET['id'];
 
 // Get course details and check if staff can access it
 try {
+    // First, get the course details
     $stmt = $pdo->prepare("
         SELECT c.*, ct.name as curriculum_type 
         FROM courses c
-        JOIN curriculum_types ct ON c.curriculum_type_id = ct.id
-        INNER JOIN assigned_classes ac ON c.class_level = (
-            SELECT class FROM classes WHERE id = ac.class_id
-        )
-        WHERE c.course_id = ? AND ac.teacher_id = ?
+        LEFT JOIN curriculum_types ct ON c.curriculum_type_id = ct.id
+        WHERE c.course_id = ?
     ");
-    $stmt->execute([$courseId, $user_id]);
+    $stmt->execute([$courseId]);
     $course = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$course) {
+        header('Location: courses.php');
+        exit();
+    }
+    
+    // Check if staff has access to this course (by staff_id or created_by)
+    $hasAccess = false;
+    
+    // Check if staff_id and created_by columns exist
+    try {
+        $stmt = $pdo->query("SHOW COLUMNS FROM courses LIKE 'staff_id'");
+        $hasStaffId = (bool) $stmt->fetch();
+        $stmt = $pdo->query("SHOW COLUMNS FROM courses LIKE 'created_by'");
+        $hasCreatedBy = (bool) $stmt->fetch();
+        
+        if ($hasStaffId && isset($course['staff_id']) && $course['staff_id'] == $user_id) {
+            $hasAccess = true;
+        }
+        if ($hasCreatedBy && isset($course['created_by']) && $course['created_by'] == $user_id) {
+            $hasAccess = true;
+        }
+        
+        // If no staff tracking columns, allow access (fallback)
+        if (!$hasStaffId && !$hasCreatedBy) {
+            $hasAccess = true;
+        }
+    } catch (PDOException $e) {
+        // If column check fails, allow access (fallback)
+        $hasAccess = true;
+    }
+    
+    if (!$hasAccess) {
         header('Location: courses.php');
         exit();
     }
@@ -75,10 +104,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $_POST['topic_description'] ?? null,
                 $_POST['topic_order'] ?? 0
             ]);
-            header("Location: course-details.php?id=$courseId");
+            header("Location: course-details.php?id=$courseId&success=topic_added");
             exit();
         } catch (PDOException $e) {
-            $topicError = "Error adding topic: " . $e->getMessage();
+            header("Location: course-details.php?id=$courseId&error=" . urlencode("Error adding topic: " . $e->getMessage()));
+            exit();
         }
       } elseif (isset($_POST['add_material'])) {
         // Add new material
@@ -141,12 +171,180 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $_POST['material_order'] ?? 0
             ]);
             
-            header("Location: course-details.php?id=$courseId");
+            header("Location: course-details.php?id=$courseId&success=material_added");
             exit();
         } catch (PDOException $e) {
-            $materialError = "Database error: " . $e->getMessage();
+            header("Location: course-details.php?id=$courseId&error=" . urlencode("Database error: " . $e->getMessage()));
+            exit();
         } catch (Exception $e) {
-            $materialError = $e->getMessage();
+            header("Location: course-details.php?id=$courseId&error=" . urlencode($e->getMessage()));
+            exit();
+        }
+    } elseif (isset($_POST['add_material_direct'])) {
+        // Add material directly to course (create a default topic first)
+        try {
+            $uploadPath = null;
+            $externalUrl = null;
+            
+            // First, check if there's a default "General Materials" topic for this course
+            $stmt = $pdo->prepare("SELECT id FROM course_topics WHERE course_id = ? AND title = 'General Materials' LIMIT 1");
+            $stmt->execute([$courseId]);
+            $defaultTopic = $stmt->fetch(PDO::FETCH_ASSOC);
+            
+            if (!$defaultTopic) {
+                // Create a default topic for direct materials
+                $stmt = $pdo->prepare("INSERT INTO course_topics (course_id, title, description, `order`) VALUES (?, 'General Materials', 'General lesson materials', 0)");
+                $stmt->execute([$courseId]);
+                $defaultTopicId = $pdo->lastInsertId();
+            } else {
+                $defaultTopicId = $defaultTopic['id'];
+            }
+            
+            // Get course folder path
+            $courseFolder = './uploads/courses/' . preg_replace('/[^a-zA-Z0-9-_]/', '_', $course['course_name']) . '_' . $courseId;
+            
+            if ($_POST['material_type'] != 'link' && !empty($_FILES['material_file']['name'])) {
+                // Create course folder if it doesn't exist
+                if (!file_exists($courseFolder)) {
+                    if (!mkdir($courseFolder, 0777, true)) {
+                        throw new Exception("Failed to create course folder: " . $courseFolder);
+                    }
+                }
+                
+                // Create subfolder by material type
+                $typeFolder = $courseFolder . '/' . $_POST['material_type'] . 's';
+                if (!file_exists($typeFolder)) {
+                    if (!mkdir($typeFolder, 0777, true)) {
+                        throw new Exception("Failed to create material type folder: " . $typeFolder);
+                    }
+                }
+                
+                $fileExt = pathinfo($_FILES['material_file']['name'], PATHINFO_EXTENSION);
+                $fileName = 'material_' . time() . '_' . uniqid() . '.' . $fileExt;
+                $targetPath = $typeFolder . '/' . $fileName;
+                
+                if (move_uploaded_file($_FILES['material_file']['tmp_name'], $targetPath)) {
+                    $uploadPath = 'uploads/courses/' . preg_replace('/[^a-zA-Z0-9-_]/', '_', $course['course_name']) . '_' . $courseId . '/' . $_POST['material_type'] . 's/' . $fileName;
+                } else {
+                    throw new Exception("Failed to upload material file. Check folder permissions.");
+                }
+            } elseif ($_POST['material_type'] == 'link') {
+                $externalUrl = $_POST['external_url'];
+            }
+            
+            // Insert into course_materials table using the default topic
+            $stmt = $pdo->prepare("
+                INSERT INTO course_materials 
+                (topic_id, title, type, file_path, external_url, description, duration, `order`) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ");
+            $stmt->execute([
+                $defaultTopicId,
+                $_POST['material_title'],
+                $_POST['material_type'],
+                $uploadPath,
+                $externalUrl,
+                $_POST['material_description'] ?? null,
+                $_POST['duration'] ?? null,
+                $_POST['material_order'] ?? 0
+            ]);
+            
+            header("Location: course-details.php?id=$courseId&success=material_added");
+            exit();
+        } catch (PDOException $e) {
+            header("Location: course-details.php?id=$courseId&error=" . urlencode("Database error: " . $e->getMessage()));
+            exit();
+        } catch (Exception $e) {
+            header("Location: course-details.php?id=$courseId&error=" . urlencode($e->getMessage()));
+            exit();
+        }
+    } elseif (isset($_POST['add_assessment'])) {
+        // Add new assignment using existing assignments table
+        try {
+            // Get class_id and subject_id from the course
+            $stmt = $pdo->prepare("
+                SELECT c.class_level, c.subject 
+                FROM courses c 
+                WHERE c.course_id = ?
+            ");
+            $stmt->execute([$courseId]);
+            $courseInfo = $stmt->fetch(PDO::FETCH_ASSOC);
+            
+            // Get class_id from class name
+            $stmt = $pdo->prepare("SELECT id FROM classes WHERE class = ? LIMIT 1");
+            $stmt->execute([$courseInfo['class_level']]);
+            $classInfo = $stmt->fetch(PDO::FETCH_ASSOC);
+            $class_id = $classInfo ? $classInfo['id'] : null;
+            
+            // Get subject_id from subject name
+            $stmt = $pdo->prepare("SELECT id FROM subjects WHERE subject = ? LIMIT 1");
+            $stmt->execute([$courseInfo['subject']]);
+            $subjectInfo = $stmt->fetch(PDO::FETCH_ASSOC);
+            $subject_id = $subjectInfo ? $subjectInfo['id'] : null;
+            
+            // Calculate due date (default to 1 week from now if not specified)
+            $due_date = isset($_POST['due_date']) ? $_POST['due_date'] : date('Y-m-d H:i:s', strtotime('+1 week'));
+            
+            $stmt = $pdo->prepare("
+                INSERT INTO assignments 
+                (title, description, class_id, subject_id, teacher_id, due_date, max_score, date_created) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, NOW())
+            ");
+            $stmt->execute([
+                $_POST['assessment_title'],
+                $_POST['assessment_description'] ?? null,
+                $class_id,
+                $subject_id,
+                $user_id,
+                $due_date,
+                $_POST['total_marks']
+            ]);
+            
+            header("Location: course-details.php?id=$courseId&success=assignment_added");
+            exit();
+        } catch (PDOException $e) {
+            header("Location: course-details.php?id=$courseId&error=" . urlencode("Error adding assignment: " . $e->getMessage()));
+            exit();
+        }
+    } elseif (isset($_POST['delete_material_direct'])) {
+        // Delete material from course_materials table
+        try {
+            // First get the topic_id to verify it belongs to this course
+            $stmt = $pdo->prepare("
+                SELECT cm.id FROM course_materials cm 
+                INNER JOIN course_topics ct ON cm.topic_id = ct.id 
+                WHERE cm.id = ? AND ct.course_id = ?
+            ");
+            $stmt->execute([$_POST['material_id'], $courseId]);
+            
+            if ($stmt->fetch()) {
+                $stmt = $pdo->prepare("DELETE FROM course_materials WHERE id = ?");
+                $stmt->execute([$_POST['material_id']]);
+                
+                header("Location: course-details.php?id=$courseId&success=material_deleted");
+                exit();
+            } else {
+                header("Location: course-details.php?id=$courseId&error=" . urlencode("Material not found or access denied"));
+                exit();
+            }
+        } catch (PDOException $e) {
+            header("Location: course-details.php?id=$courseId&error=" . urlencode("Error deleting material: " . $e->getMessage()));
+            exit();
+        } catch (Exception $e) {
+            header("Location: course-details.php?id=$courseId&error=" . urlencode($e->getMessage()));
+            exit();
+        }
+    } elseif (isset($_POST['delete_assessment'])) {
+        // Delete assignment
+        try {
+            $stmt = $pdo->prepare("DELETE FROM assignments WHERE id = ? AND teacher_id = ?");
+            $stmt->execute([$_POST['assessment_id'], $user_id]);
+            
+            header("Location: course-details.php?id=$courseId&success=assignment_deleted");
+            exit();
+        } catch (PDOException $e) {
+            header("Location: course-details.php?id=$courseId&error=" . urlencode("Error deleting assignment: " . $e->getMessage()));
+            exit();
         }
     }
 }
@@ -345,7 +543,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
           <li class="nav-item active">
             <a class="nav-link text-primary" href="courses.php">
               <i class="fe fe-book fe-16"></i>
-              <span class="ml-3 item-text">Courses</span>
+              <span class="ml-3 item-text">Lesson</span>
             </a>
           </li>
         </ul>
@@ -405,8 +603,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <div class="course-header">
               <div class="row">
                 <div class="col-md-3">
-                  <img src="<?= $course['thumbnail'] ? '../../' . htmlspecialchars($course['thumbnail']) : '../assets/images/default-course.jpg' ?>" 
-                       alt="Course thumbnail" class="course-thumbnail-lg img-fluid">
+                  <?php if (!empty($course['thumbnail'])): ?>
+                    <img src="../../<?= htmlspecialchars($course['thumbnail']) ?>" 
+                         alt="Course thumbnail" class="course-thumbnail-lg img-fluid"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="d-none align-items-center justify-content-center bg-primary text-white course-thumbnail-lg" style="border-radius: 8px;">
+                      <i class="fe fe-book" style="font-size: 4rem;"></i>
+                    </div>
+                  <?php else: ?>
+                    <div class="d-flex align-items-center justify-content-center bg-primary text-white course-thumbnail-lg" style="border-radius: 8px;">
+                      <i class="fe fe-book" style="font-size: 4rem;"></i>
+                    </div>
+                  <?php endif; ?>
                 </div>
                 <div class="col-md-9">
                   <h1><?= htmlspecialchars($course['course_name']) ?></h1>
@@ -443,13 +651,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
               </div>
             </div>
             
-            <!-- Course Topics -->
+            <!-- Lesson Materials -->
             <div class="card shadow mb-4">
               <div class="card-header d-flex justify-content-between align-items-center">
-                <h3 class="card-title">Course Topics</h3>
-                <button class="btn btn-sm btn-primary" data-toggle="modal" data-target="#addTopicModal">
-                  <i class="fe fe-plus fe-12 mr-2"></i>Add Topic
-                </button>
+                <h3 class="card-title">Lesson Materials</h3>
+                <div>
+                  <button class="btn btn-sm btn-success mr-2" data-toggle="modal" data-target="#addMaterialDirectModal">
+                    <i class="fe fe-file-plus fe-12 mr-1"></i>Add Material
+                  </button>
+                  <button class="btn btn-sm btn-primary" data-toggle="modal" data-target="#addTopicModal">
+                    <i class="fe fe-plus fe-12 mr-1"></i>Add Topic
+                  </button>
+                </div>
               </div>
               <div class="card-body">
                 <?php if (empty($topics)): ?>
@@ -578,6 +791,124 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <?php endforeach; ?>
                   </div>
                 <?php endif; ?>
+                
+
+              </div>
+            </div>
+            
+            <!-- Lesson Assignments -->
+            <div class="card shadow mb-4">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="card-title">Lesson Assignments</h3>
+                <button class="btn btn-sm btn-warning" data-toggle="modal" data-target="#addAssessmentModal">
+                  <i class="fe fe-clipboard fe-12 mr-1"></i>Add Assignment
+                </button>
+              </div>
+              <div class="card-body">
+                <?php
+                // Get assignments for this course using existing assignments table
+                try {
+                  // Get class_id and subject_id from the course
+                  $stmt = $pdo->prepare("
+                    SELECT c.class_level, c.subject 
+                    FROM courses c 
+                    WHERE c.course_id = ?
+                  ");
+                  $stmt->execute([$courseId]);
+                  $courseInfo = $stmt->fetch(PDO::FETCH_ASSOC);
+                  
+                  if ($courseInfo) {
+                    // Get class_id from class name
+                    $stmt = $pdo->prepare("SELECT id FROM classes WHERE class = ? LIMIT 1");
+                    $stmt->execute([$courseInfo['class_level']]);
+                    $classInfo = $stmt->fetch(PDO::FETCH_ASSOC);
+                    
+                    // Get subject_id from subject name
+                    $stmt = $pdo->prepare("SELECT id FROM subjects WHERE subject = ? LIMIT 1");
+                    $stmt->execute([$courseInfo['subject']]);
+                    $subjectInfo = $stmt->fetch(PDO::FETCH_ASSOC);
+                    
+                    if ($classInfo && $subjectInfo) {
+                      $stmt = $pdo->prepare("
+                        SELECT * FROM assignments 
+                        WHERE class_id = ? AND subject_id = ? AND teacher_id = ?
+                        ORDER BY created_at DESC
+                      ");
+                      $stmt->execute([$classInfo['id'], $subjectInfo['id'], $user_id]);
+                      $assessments = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                    } else {
+                      $assessments = [];
+                    }
+                  } else {
+                    $assessments = [];
+                  }
+                } catch (PDOException $e) {
+                  $assessments = [];
+                }
+                ?>
+                
+                <?php if (empty($assessments)): ?>
+                  <p class="text-muted">No assignments created yet.</p>
+                <?php else: ?>
+                  <div class="table-responsive">
+                    <table class="table table-hover">
+                      <thead>
+                        <tr>
+                          <th>Assignment Title</th>
+                          <th>Type</th>
+                          <th>Max Score</th>
+                          <th>Due Date</th>
+                          <th>Status</th>
+                          <th>Created</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <?php foreach ($assessments as $assessment): ?>
+                          <tr>
+                            <td>
+                              <strong><?= htmlspecialchars($assessment['title']) ?></strong>
+                              <?php if ($assessment['description']): ?>
+                                <br><small class="text-muted"><?= htmlspecialchars(substr($assessment['description'], 0, 100)) ?>...</small>
+                              <?php endif; ?>
+                            </td>
+                            <td>
+                              <span class="badge badge-primary">
+                                Assignment
+                              </span>
+                            </td>
+                            <td><?= $assessment['max_score'] ?></td>
+                            <td><?= $assessment['due_date'] ? date('M j, Y', strtotime($assessment['due_date'])) : 'No due date' ?></td>
+                            <td>
+                              <span class="badge badge-success">
+                                Active
+                              </span>
+                            </td>
+                            <td><?= date('M j, Y', strtotime($assessment['created_at'])) ?></td>
+                            <td>
+                              <a href="assignment-details.php?id=<?= $assessment['id'] ?>" class="btn btn-sm btn-info" title="View Details">
+                                <i class="fe fe-eye"></i>
+                              </a>
+                              <button class="btn btn-sm btn-primary edit-assessment" title="Edit Assignment"
+                                      data-id="<?= $assessment['id'] ?>"
+                                      data-title="<?= htmlspecialchars($assessment['title']) ?>"
+                                      data-description="<?= htmlspecialchars($assessment['description']) ?>"
+                                      data-max-score="<?= $assessment['max_score'] ?>"
+                                      data-due-date="<?= $assessment['due_date'] ?>">
+                                <i class="fe fe-edit"></i>
+                              </button>
+                              <button class="btn btn-sm btn-danger delete-assessment" title="Delete Assignment"
+                                      data-id="<?= $assessment['id'] ?>"
+                                      data-title="<?= htmlspecialchars($assessment['title']) ?>">
+                                <i class="fe fe-trash-2"></i>
+                              </button>
+                            </td>
+                          </tr>
+                        <?php endforeach; ?>
+                      </tbody>
+                    </table>
+                  </div>
+                <?php endif; ?>
               </div>
             </div>
           </div>
@@ -621,9 +952,88 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     </div>
   </div>
 
-  <!-- Add Material Modal -->
+  <!-- Add Material Directly Modal -->
+  <div class="modal fade" id="addMaterialDirectModal" tabindex="-1" role="dialog" aria-labelledby="addMaterialDirectModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="addMaterialDirectModalLabel">Add Lesson Material</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form method="post" action="" enctype="multipart/form-data">
+          <input type="hidden" name="add_material_direct" value="1">
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="directMaterialTitle">Material Title *</label>
+              <input type="text" class="form-control" id="directMaterialTitle" name="material_title" required>
+            </div>
+            <div class="form-group">
+              <label for="directMaterialType">Material Type *</label>
+              <select class="form-control" id="directMaterialType" name="material_type" required>
+                <option value="">Select Type</option>
+                <option value="video">Video (MP4, AVI, MOV, WMV)</option>
+                <option value="audio">Audio (MP3, WAV, M4A, OGG)</option>
+                <option value="document">Document (PDF, DOC, DOCX, TXT)</option>
+                <option value="image">Image (JPG, PNG, GIF, BMP)</option>
+                <option value="presentation">Presentation (PPT, PPTX)</option>
+                <option value="link">External Link</option>
+              </select>
+            </div>
+            <div class="form-group" id="directFileUploadGroup">
+              <label for="directMaterialFile">Upload File *</label>
+              <div class="custom-file">
+                <input type="file" class="custom-file-input" id="directMaterialFile" name="material_file">
+                <label class="custom-file-label" for="directMaterialFile">Choose file</label>
+              </div>
+              <small class="form-text text-muted">
+                <strong>Supported formats:</strong><br>
+                • Video: MP4, AVI, MOV, WMV (max 100MB)<br>
+                • Audio: MP3, WAV, M4A, OGG (max 50MB)<br>
+                • Document: PDF, DOC, DOCX, TXT (max 25MB)<br>
+                • Image: JPG, PNG, GIF, BMP (max 10MB)<br>
+                • Presentation: PPT, PPTX (max 50MB)
+              </small>
+            </div>
+            <div class="form-group d-none" id="directExternalUrlGroup">
+              <label for="directExternalUrl">External URL *</label>
+              <input type="url" class="form-control" id="directExternalUrl" name="external_url" placeholder="https://example.com">
+              <small class="form-text text-muted">Enter a valid URL for external resources (YouTube, Google Drive, etc.)</small>
+            </div>
+            <div class="form-group">
+              <label for="directMaterialDescription">Description</label>
+              <textarea class="form-control" id="directMaterialDescription" name="material_description" rows="3" placeholder="Brief description of the material..."></textarea>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="directDuration">Duration (minutes)</label>
+                  <input type="number" class="form-control" id="directDuration" name="duration" min="1" placeholder="e.g., 30">
+                  <small class="form-text text-muted">Estimated time to complete (optional)</small>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="directMaterialOrder">Display Order</label>
+                  <input type="number" class="form-control" id="directMaterialOrder" name="material_order" min="0" value="0">
+                  <small class="form-text text-muted">Lower numbers appear first</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-success">Add Material</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Material to Topic Modal -->
   <div class="modal fade" id="addMaterialModal" tabindex="-1" role="dialog" aria-labelledby="addMaterialModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
-    <div class="modal-dialog modal-lg" role="document"> <!-- Changed to modal-lg for larger size -->
+    <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="addMaterialModalLabel">Add Material to <span id="materialTopicTitle"></span></h5>
@@ -634,27 +1044,25 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <form method="post" action="" enctype="multipart/form-data">
           <input type="hidden" name="add_material" value="1">
           <input type="hidden" name="topic_id" id="materialTopicId">
-
           <div class="modal-body">
             <div class="form-group">
               <label for="materialTitle">Material Title *</label>
               <input type="text" class="form-control" id="materialTitle" name="material_title" required>
             </div>
-            <input type="hidden" name="updated_at" value="<?php echo date('Y-m-d H:i:s'); ?>">
-
             <div class="form-group">
-              <label for="materialType">Type *</label>
+              <label for="materialType">Material Type *</label>
               <select class="form-control" id="materialType" name="material_type" required>
                 <option value="">Select Type</option>
-                <option value="video">Video</option>
-                <option value="pdf">PDF</option>
-                <option value="audio">Audio</option>
+                <option value="video">Video (MP4, AVI, MOV)</option>
+                <option value="audio">Audio (MP3, WAV, M4A)</option>
+                <option value="document">Document (PDF, DOC, DOCX)</option>
+                <option value="image">Image (JPG, PNG, GIF)</option>
+                <option value="presentation">Presentation (PPT, PPTX)</option>
                 <option value="link">External Link</option>
-                <option value="document">Document</option>
               </select>
             </div>
             <div class="form-group" id="fileUploadGroup">
-              <label for="materialFile">File *</label>
+              <label for="materialFile">Upload File *</label>
               <div class="custom-file">
                 <input type="file" class="custom-file-input" id="materialFile" name="material_file">
                 <label class="custom-file-label" for="materialFile">Choose file</label>
@@ -665,21 +1073,73 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
               <input type="url" class="form-control" id="externalUrl" name="external_url">
             </div>
             <div class="form-group">
-              <label for="duration">Duration (minutes)</label>
-              <input type="number" class="form-control" id="duration" name="duration" min="1">
-            </div>
-            <div class="form-group">
               <label for="materialDescription">Description</label>
               <textarea class="form-control" id="materialDescription" name="material_description" rows="3"></textarea>
             </div>
-            <div class="form-group">
-              <label for="materialOrder">Order</label>
-              <input type="number" class="form-control" id="materialOrder" name="material_order" min="0" value="0">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="duration">Duration (minutes)</label>
+                  <input type="number" class="form-control" id="duration" name="duration" min="1">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="materialOrder">Display Order</label>
+                  <input type="number" class="form-control" id="materialOrder" name="material_order" min="0" value="0">
+                </div>
+              </div>
             </div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-primary">Add Material</button>
+            <button type="submit" class="btn btn-success">Add Material</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Assessment Modal -->
+  <div class="modal fade" id="addAssessmentModal" tabindex="-1" role="dialog" aria-labelledby="addAssessmentModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="addAssessmentModalLabel">Add Assignment</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form method="post" action="" id="addAssessmentForm">
+          <input type="hidden" name="add_assessment" value="1">
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="assessmentTitle">Assignment Title *</label>
+              <input type="text" class="form-control" id="assessmentTitle" name="assessment_title" required>
+            </div>
+            <div class="form-group">
+              <label for="assessmentDescription">Description</label>
+              <textarea class="form-control" id="assessmentDescription" name="assessment_description" rows="4" placeholder="Describe the assignment objectives and instructions..."></textarea>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="totalMarks">Max Score *</label>
+                  <input type="number" class="form-control" id="totalMarks" name="total_marks" min="1" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="dueDate">Due Date</label>
+                  <input type="datetime-local" class="form-control" id="dueDate" name="due_date">
+                  <small class="form-text text-muted">Leave empty for 1 week from now</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-warning">Create Assignment</button>
           </div>
         </form>
       </div>
@@ -984,6 +1444,221 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
       }
     });
     console.log("Setting topic_id:", topicId);
+
+    // Handle material type change for direct material modal
+    $('#directMaterialType').change(function() {
+      var type = $(this).val();
+      if (type === 'link') {
+        $('#directFileUploadGroup').addClass('d-none');
+        $('#directExternalUrlGroup').removeClass('d-none');
+        $('#directMaterialFile').removeAttr('required');
+        $('#directExternalUrl').attr('required', 'required');
+      } else {
+        $('#directFileUploadGroup').removeClass('d-none');
+        $('#directExternalUrlGroup').addClass('d-none');
+        $('#directMaterialFile').attr('required', 'required');
+        $('#directExternalUrl').removeAttr('required');
+      }
+    });
+
+    // Success message handling
+    <?php if (isset($_GET['success'])): ?>
+      var successType = '<?= $_GET['success'] ?>';
+      var message = '';
+      switch(successType) {
+        case 'topic_added':
+          message = 'Topic added successfully!';
+          break;
+        case 'material_added':
+          message = 'Material added successfully!';
+          break;
+        case 'material_deleted':
+          message = 'Material deleted successfully!';
+          break;
+        case 'assignment_added':
+          message = 'Assignment created successfully!';
+          break;
+        case 'assignment_deleted':
+          message = 'Assignment deleted successfully!';
+          break;
+        default:
+          message = 'Operation completed successfully!';
+      }
+      
+      showAlert('success', message);
+      
+      // Remove success parameter from URL
+      if (window.history.replaceState) {
+        var url = window.location.href.split('?')[0] + '?id=<?= $courseId ?>';
+        window.history.replaceState({}, document.title, url);
+      }
+    <?php endif; ?>
+
+    // Error message handling
+    <?php if (isset($_GET['error'])): ?>
+      var errorMessage = '<?= addslashes($_GET['error']) ?>';
+      showAlert('danger', errorMessage);
+      
+      // Remove error parameter from URL
+      if (window.history.replaceState) {
+        var url = window.location.href.split('?')[0] + '?id=<?= $courseId ?>';
+        window.history.replaceState({}, document.title, url);
+      }
+    <?php endif; ?>
+
+    // Enhanced alert function
+    function showAlert(type, message) {
+      var alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+      var iconClass = type === 'success' ? 'fe-check-circle' : 'fe-alert-circle';
+      
+      var alert = $('<div class="alert ' + alertClass + ' alert-dismissible fade show" role="alert">' +
+                   '<i class="fe ' + iconClass + ' mr-2"></i>' + message +
+                   '<button type="button" class="close" data-dismiss="alert" aria-label="Close">' +
+                   '<span aria-hidden="true">&times;</span>' +
+                   '</button>' +
+                   '</div>');
+      
+      // Add to top of main content
+      $('.main-content .container-fluid').prepend(alert);
+      
+      // Auto-hide after 5 seconds
+      setTimeout(function() {
+        alert.fadeOut(300, function() {
+          $(this).remove();
+        });
+      }, 5000);
+    }
+
+    // Delete direct material confirmation
+    $('.delete-direct-material').click(function(e) {
+      e.preventDefault();
+      var materialId = $(this).data('id');
+      if (confirm('Are you sure you want to delete this material?')) {
+        // Create a form and submit it
+        var form = $('<form method="post" action="">' +
+                    '<input type="hidden" name="delete_material_direct" value="1">' +
+                    '<input type="hidden" name="material_id" value="' + materialId + '">' +
+                    '</form>');
+        $('body').append(form);
+        form.submit();
+      }
+    });
+
+    // Delete assessment confirmation
+    $('.delete-assessment').click(function(e) {
+      e.preventDefault();
+      var assessmentId = $(this).data('id');
+      var assessmentTitle = $(this).data('title');
+      if (confirm('Are you sure you want to delete the assignment "' + assessmentTitle + '"?')) {
+        // Create a form and submit it
+        var form = $('<form method="post" action="">' +
+                    '<input type="hidden" name="delete_assessment" value="1">' +
+                    '<input type="hidden" name="assessment_id" value="' + assessmentId + '">' +
+                    '</form>');
+        $('body').append(form);
+        form.submit();
+      }
+    });
+
+    // Handle file input label update
+    $('.custom-file-input').on('change', function() {
+      var fileName = $(this).val().split('\\').pop();
+      $(this).siblings('.custom-file-label').addClass('selected').html(fileName);
+      
+      // Validate file size
+      var file = this.files[0];
+      if (file) {
+        var maxSize = 100 * 1024 * 1024; // 100MB
+        if (file.size > maxSize) {
+          showAlert('danger', 'File size too large. Maximum size is 100MB.');
+          $(this).val('');
+          $(this).siblings('.custom-file-label').removeClass('selected').html('Choose file');
+        }
+      }
+    });
+
+    // Form validation before submission
+    $('#addTopicModal form').submit(function(e) {
+      var title = $('#topicTitle').val().trim();
+      if (!title) {
+        e.preventDefault();
+        showAlert('danger', 'Topic title is required.');
+        $('#topicTitle').focus();
+        return false;
+      }
+    });
+
+    $('#addMaterialModal form, #addMaterialDirectModal form').submit(function(e) {
+      var title = $(this).find('input[name="material_title"]').val().trim();
+      var type = $(this).find('select[name="material_type"]').val();
+      
+      if (!title) {
+        e.preventDefault();
+        showAlert('danger', 'Material title is required.');
+        $(this).find('input[name="material_title"]').focus();
+        return false;
+      }
+      
+      if (!type) {
+        e.preventDefault();
+        showAlert('danger', 'Material type is required.');
+        $(this).find('select[name="material_type"]').focus();
+        return false;
+      }
+      
+      if (type === 'link') {
+        var url = $(this).find('input[name="external_url"]').val().trim();
+        if (!url) {
+          e.preventDefault();
+          showAlert('danger', 'External URL is required for link type.');
+          $(this).find('input[name="external_url"]').focus();
+          return false;
+        }
+      } else {
+        var file = $(this).find('input[name="material_file"]')[0].files[0];
+        if (!file) {
+          e.preventDefault();
+          showAlert('danger', 'Please select a file to upload.');
+          $(this).find('input[name="material_file"]').focus();
+          return false;
+        }
+      }
+    });
+
+    $('#addAssessmentForm').submit(function(e) {
+      var title = $('#assessmentTitle').val().trim();
+      var marks = $('#totalMarks').val();
+      
+      if (!title) {
+        e.preventDefault();
+        showAlert('danger', 'Assignment title is required.');
+        $('#assessmentTitle').focus();
+        return false;
+      }
+      
+      if (!marks || marks < 1) {
+        e.preventDefault();
+        showAlert('danger', 'Max score must be at least 1.');
+        $('#totalMarks').focus();
+        return false;
+      }
+    });
+
+    // Handle all form submissions with loading states
+    $('form').submit(function() {
+      var submitBtn = $(this).find('button[type="submit"]');
+      var originalText = submitBtn.text();
+      
+      // Show loading state
+      submitBtn.prop('disabled', true);
+      submitBtn.html('<span class="spinner-border spinner-border-sm mr-2" role="status"></span>Processing...');
+      
+      // Re-enable after 10 seconds as fallback
+      setTimeout(function() {
+        submitBtn.prop('disabled', false);
+        submitBtn.text(originalText);
+      }, 10000);
+    });
 
   </script>
 </body>

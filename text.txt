@@ -1,0 +1,35 @@
+subjects.php:845 Uncaught TypeError: $(...).timepicker is not a function     at subjects.php:845:22
+
+debug-datatables.js:8 === DataTables Debug Info ===
+
+debug-datatables.js:11 Table exists: false
+
+debug-datatables.js:14 ❌ Table not found: #dataTable-1
+
+datatables-init.js:12 DataTables: Table not found: #dataTable-1
+
+﻿this SELECT * FROM `assigned_subjects`
+
+Profiling
+
+[ Edit inline ] [ Edit ] [ Explain SQL ] [ Create PHP code ] [ Refresh ]
+
+idteacher_idsubject_idmodified_bycreate_datetime,,,,                   right SELECT * FROM `subjects`
+
+Profiling [ Edit inline ] [ Edit ] [ Explain SQL ] [ Create PHP code ] [ Refresh ]
+
+                1                 2                 3                 4                 5                 6                 7                 8 
+
+|
+
+Show all
+
+|
+
+Number of rows:                                              25                               50                               100                               250                               500                           
+
+Filter rows:
+
+Sort by key:                                    PRIMARY (ASC)                                   PRIMARY (DESC)                                   idx_subjects_class (ASC)                                   idx_subjects_class (DESC)                                   idx_subjects_assigned (ASC)                                   idx_subjects_assigned (DESC)                                   None                               
+
+idsubjectclass_idassignedmodified_bycreate_datetimestatuscreated_at and also  in /staffs/academics/view_attendance.php?class_id=3&export_student=1052 when try to export students attendance individual or export all students attendance are not working - "Student Name",Date,Status "Hamdallah Abubakar",2025-11-04,Absent "Hamdallah Abubakar",2025-11-04,Absent    for all students - "Student Name",Date,Status "Bashir Abdulhameed ",2025-11-04,Present "Bashir Abdulhameed ",2025-11-04,Present "Usman Abdulkadir",2025-11-04,Present "Usman Abdulkadir",2025-11-04,Present "Jamaldeen Abdullateef",2025-11-04,Present "Jamaldeen Abdullateef",2025-11-04,Present "Hamdallah Abubakar",2025-11-04,Absent "Hamdallah Abubakar",2025-11-04,Absent "Fatima Aminu Buhari",2025-11-04,Present "Fatima Aminu Buhari",2025-11-04,Present "Maryam Busari",2025-11-04,Present "Maryam Busari",2025-11-04,Absent "Saadik Zakari Falke",2025-11-04,Present "Saadik Zakari Falke",2025-11-04,Present "Hadeeya Hussien",2025-11-04,Present "Hadeeya Hussien",2025-11-04,Present "Teslim Kashim",2025-11-04,Present "Teslim Kashim",2025-11-04,Present "Fatima Naana Muhammad",2025-11-04,Present "Fatima Naana Muhammad",2025-11-04,Present "Yusuf Mustapha",2025-11-04,Present "Yusuf Mustapha",2025-11-04,Present "Tahir Shamsuddeen",2025-11-04,Present "Tahir Shamsuddeen",2025-11-04,Present "Arfan Sherriff",2025-11-04,Present "Arfan Sherriff",2025-11-04,Present "Adam Adam Waniyo",2025-11-04,Present "Adam Adam Waniyo",2025-11-04,Present

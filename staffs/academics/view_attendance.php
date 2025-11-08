@@ -3,36 +3,139 @@ require('../settings.php');
 include 'header.php';
 $page_title = 'View Student Attendance - Rinda AMS';
 
-// Export logic
-if (isset($_GET['class_id']) && ($_GET['export_student'] ?? false || $_GET['export_all'] ?? false)) {
-    $class_id = $_GET['class_id'];
-    $filename = 'attendance_export_' . date('Ymd_His') . '.csv';
-    header('Content-Description: File Transfer');
-    header('Content-Type: application/octet-stream');
-    header('Content-Disposition: attachment; filename="' . $filename . '"');
-    header('Expires: 0');
-    header('Cache-Control: must-revalidate');
-    header('Pragma: public');
-    $output = fopen('php://output', 'w');
-    if ($output) {
-        fputcsv($output, ['Student Name', 'Date', 'Status']);
+// Debug mode - show what data would be exported
+if (isset($_GET['debug']) && isset($_GET['class_id']) && ($_GET['export_student'] ?? false || $_GET['export_all'] ?? false)) {
+    $class_id = intval($_GET['class_id']);
+    echo "<div class='container mt-4'><h3>Debug: Export Data Preview</h3>";
+    
+    try {
         if (isset($_GET['export_student'])) {
-            $student_id = $_GET['export_student'];
-            $stmt = $pdo->prepare('SELECT s.firstName, s.lastName, a.date, a.status FROM attendance a JOIN students s ON a.student_id = s.id WHERE a.class_id = ? AND a.student_id = ? ORDER BY a.date DESC');
+            $student_id = intval($_GET['export_student']);
+            $stmt = $pdo->prepare('
+                SELECT DISTINCT s.firstName, s.lastName, a.date, a.status 
+                FROM attendance a 
+                JOIN students s ON a.student_id = s.id 
+                WHERE a.class_id = ? AND a.student_id = ? 
+                ORDER BY a.date DESC
+            ');
             $stmt->execute([$class_id, $student_id]);
-            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                fputcsv($output, [$row['firstName'] . ' ' . $row['lastName'], $row['date'], $row['status']]);
-            }
-        } elseif (isset($_GET['export_all'])) {
-            $stmt = $pdo->prepare('SELECT s.firstName, s.lastName, a.date, a.status FROM attendance a JOIN students s ON a.student_id = s.id WHERE a.class_id = ? ORDER BY s.lastName, s.firstName, a.date DESC');
+            echo "<p>Query for student ID: $student_id in class ID: $class_id</p>";
+        } else {
+            $stmt = $pdo->prepare('
+                SELECT DISTINCT s.firstName, s.lastName, a.date, a.status 
+                FROM attendance a 
+                JOIN students s ON a.student_id = s.id 
+                WHERE a.class_id = ? 
+                ORDER BY s.lastName, s.firstName, a.date DESC
+            ');
             $stmt->execute([$class_id]);
-            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                fputcsv($output, [$row['firstName'] . ' ' . $row['lastName'], $row['date'], $row['status']]);
-            }
+            echo "<p>Query for all students in class ID: $class_id</p>";
         }
-        fflush($output);
-        fclose($output);
+        
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        echo "<p>Found " . count($rows) . " records</p>";
+        
+        // Show the actual SQL query for debugging
+        echo "<p><strong>SQL Query:</strong> " . htmlspecialchars($stmt->queryString) . "</p>";
+        echo "<p><strong>Parameters:</strong> class_id=" . $class_id;
+        if (isset($student_id)) echo ", student_id=" . $student_id;
+        echo "</p>";
+        
+        if (count($rows) > 0) {
+            echo "<table class='table table-sm'><thead><tr><th>Student Name</th><th>Date</th><th>Status</th></tr></thead><tbody>";
+            foreach ($rows as $row) {
+                echo "<tr><td>" . htmlspecialchars($row['firstName'] . ' ' . $row['lastName']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['date']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['status']) . "</td></tr>";
+            }
+            echo "</tbody></table>";
+        } else {
+            echo "<p class='text-warning'>No records found!</p>";
+        }
+        
+    } catch (Exception $e) {
+        echo "<p class='text-danger'>Error: " . htmlspecialchars($e->getMessage()) . "</p>";
     }
+    
+    echo "<a href='?class_id=$class_id' class='btn btn-secondary'>Back to Attendance</a></div>";
+    exit;
+}
+
+// Test export - simple version
+if (isset($_GET['test']) && isset($_GET['class_id'])) {
+    $class_id = intval($_GET['class_id']);
+    
+    header('Content-Type: text/csv');
+    header('Content-Disposition: attachment; filename="test_export.csv"');
+    
+    echo "Student Name,Date,Status\n";
+    echo "Test Student,2025-11-07,Present\n";
+    echo "Another Student,2025-11-07,Absent\n";
+    exit;
+}
+
+// Export logic - simplified version like the working test
+if (isset($_GET['class_id']) && ($_GET['export_student'] ?? false || $_GET['export_all'] ?? false)) {
+    $class_id = intval($_GET['class_id']);
+    
+    // Use same headers as working test export
+    header('Content-Type: text/csv');
+    header('Content-Disposition: attachment; filename="attendance_export_' . date('Ymd_His') . '.csv"');
+    
+    // Start CSV output
+    echo "Student Name,Date,Status\n";
+    
+    try {
+        if (isset($_GET['export_student'])) {
+            // Export single student
+            $student_id = intval($_GET['export_student']);
+            $stmt = $pdo->prepare('
+                SELECT DISTINCT s.firstName, s.lastName, a.date, a.status 
+                FROM attendance a 
+                JOIN students s ON a.student_id = s.id 
+                WHERE a.class_id = ? AND a.student_id = ? 
+                ORDER BY a.date DESC
+            ');
+            $stmt->execute([$class_id, $student_id]);
+            
+        } elseif (isset($_GET['export_all'])) {
+            // Export all students
+            $stmt = $pdo->prepare('
+                SELECT DISTINCT s.firstName, s.lastName, a.date, a.status 
+                FROM attendance a 
+                JOIN students s ON a.student_id = s.id 
+                WHERE a.class_id = ? 
+                ORDER BY s.lastName, s.firstName, a.date DESC
+            ');
+            $stmt->execute([$class_id]);
+        }
+        
+        // Output each row
+        $count = 0;
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $studentName = $row['firstName'] . ' ' . $row['lastName'];
+            $date = $row['date'];
+            $status = $row['status'];
+            
+            // Escape commas and quotes in CSV
+            $studentName = '"' . str_replace('"', '""', $studentName) . '"';
+            $date = '"' . str_replace('"', '""', $date) . '"';
+            $status = '"' . str_replace('"', '""', $status) . '"';
+            
+            echo "$studentName,$date,$status\n";
+            $count++;
+        }
+        
+        // If no records found
+        if ($count === 0) {
+            echo '"No attendance records found","",""\n';
+        }
+        
+    } catch (Exception $e) {
+        echo '"Error: ' . str_replace('"', '""', $e->getMessage()) . '","",""\n';
+        error_log("Attendance Export Error: " . $e->getMessage());
+    }
+    
     exit;
 }
 
@@ -55,7 +158,7 @@ if ($class_id) {
     $student_ids = array_column($students, 'id');
     if ($student_ids) {
         $in = str_repeat('?,', count($student_ids) - 1) . '?';
-        $stmt = $pdo->prepare("SELECT * FROM attendance WHERE student_id IN ($in) ORDER BY date DESC");
+        $stmt = $pdo->prepare("SELECT * FROM attendance WHERE student_id IN ($in) GROUP BY student_id, date, status ORDER BY date DESC, student_id ASC");
         $stmt->execute($student_ids);
         $attendance_records = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -99,13 +202,18 @@ if ($class_id) {
                       <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName']) ?></td>
                       <td><?= htmlspecialchars($record['date']) ?></td>
                       <td><?= htmlspecialchars($record['status']) ?></td>
-                      <td><a href="?class_id=<?= $class_id ?>&export_student=<?= $student['id'] ?>" class="btn btn-sm btn-outline-primary">Export</a></td>
+                      <td><a href="export_attendance.php?class_id=<?= $class_id ?>&export_student=<?= $student['id'] ?>" class="btn btn-sm btn-outline-primary">Export</a></td>
                     </tr>
                   <?php endforeach; ?>
                 <?php endforeach; ?>
               </tbody>
             </table>
-            <a href="?class_id=<?= $class_id ?>&export_all=1" class="btn btn-success mt-3">Export All Students</a>
+            <div class="mt-3">
+              <a href="export_attendance.php?class_id=<?= $class_id ?>" class="btn btn-success">Export All Students CSV</a>
+              <a href="?class_id=<?= $class_id ?>&export_all=1&debug=1" class="btn btn-info ml-2">Debug Export</a>
+              <button onclick="exportTableToCSV('attendance_<?= date('Ymd_His') ?>.csv')" class="btn btn-secondary ml-2">Backup Export</button>
+              <a href="?class_id=<?= $class_id ?>&export_all=1&test=1" class="btn btn-warning ml-2">Test Export</a>
+            </div>
           </div>
         </div>
         <?php elseif($class_id): ?>
@@ -134,5 +242,32 @@ $(document).ready(function() {
     ]
   });
 });
+
+// Backup CSV export function
+function exportTableToCSV(filename) {
+  var csv = [];
+  var rows = document.querySelectorAll("#attendanceTable tr");
+  
+  for (var i = 0; i < rows.length; i++) {
+    var row = [], cols = rows[i].querySelectorAll("td, th");
+    
+    for (var j = 0; j < cols.length - 1; j++) { // Skip last column (Export button)
+      var cellText = cols[j].innerText.replace(/"/g, '""'); // Escape quotes
+      row.push('"' + cellText + '"');
+    }
+    
+    csv.push(row.join(","));
+  }
+  
+  // Download CSV file
+  var csvFile = new Blob([csv.join("\n")], {type: "text/csv"});
+  var downloadLink = document.createElement("a");
+  downloadLink.download = filename;
+  downloadLink.href = window.URL.createObjectURL(csvFile);
+  downloadLink.style.display = "none";
+  document.body.appendChild(downloadLink);
+  downloadLink.click();
+  document.body.removeChild(downloadLink);
+}
 </script>
 <?php include 'footer.php'; ?> 

@@ -541,6 +541,7 @@
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
+  <script src='../js/datatables-init.js'></script>
   <script src='../js/jquery.validate.min.js'></script>
 
   <script>
@@ -924,13 +925,8 @@
     })();
   </script>
   <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
+    // Initialize DataTable with safe initialization
+    initializeDefaultDataTable('#dataTable-1');
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->

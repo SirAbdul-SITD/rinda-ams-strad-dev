@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
+  <!-- Timepicker CSS -->
+  <link rel="stylesheet" href="../css/jquery.timepicker.css">
   <!-- App CSS -->
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
@@ -408,6 +410,10 @@
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script src='../js/jquery.validate.min.js'></script>
+  <script src='../js/jquery.mask.min.js'></script>
+  <script src='../js/jquery.timepicker.js'></script>
+  <script src='../js/datatables-init.js'></script>
+  <script src='../js/debug-datatables.js'></script>
 
   <script>
     //Function to display a popup message
@@ -698,26 +704,29 @@
       }
     }, cb);
     cb(start, end);
-    $('.input-placeholder').mask("00/00/0000", {
-      placeholder: "__/__/____"
-    });
-    $('.input-zip').mask('00000-000', {
-      placeholder: "____-___"
-    });
-    $('.input-money').mask("#.##0,00", {
-      reverse: true
-    });
-    $('.input-phoneus').mask('(000) 000-0000');
-    $('.input-mixed').mask('AAA 000-S0S');
-    $('.input-ip').mask('0ZZ.0ZZ.0ZZ.0ZZ', {
-      translation: {
-        'Z': {
-          pattern: /[0-9]/,
-          optional: true
-        }
-      },
-      placeholder: "___.___.___.___"
-    });
+    // Input masks - only if mask plugin is available
+    if (typeof $ !== 'undefined' && $.fn.mask) {
+      $('.input-placeholder').mask("00/00/0000", {
+        placeholder: "__/__/____"
+      });
+      $('.input-zip').mask('00000-000', {
+        placeholder: "____-___"
+      });
+      $('.input-money').mask("#.##0,00", {
+        reverse: true
+      });
+      $('.input-phoneus').mask('(000) 000-0000');
+      $('.input-mixed').mask('AAA 000-S0S');
+      $('.input-ip').mask('0ZZ.0ZZ.0ZZ.0ZZ', {
+        translation: {
+          'Z': {
+            pattern: /[0-9]/,
+            optional: true
+          }
+        },
+        placeholder: "___.___.___.___"
+      });
+    }
     // editor
     var editor = document.getElementById('editor');
     if (editor) {
@@ -800,12 +809,25 @@
     })();
   </script>
   <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
+    $(document).ready(function() {
+      // Check if table exists and has data before initializing DataTables
+      if ($('#dataTable-1').length && $('#dataTable-1 tbody tr').length > 0) {
+        try {
+          $('#dataTable-1').DataTable({
+            "autoWidth": true,
+            "lengthMenu": [
+              [16, 32, 64, -1],
+              [16, 32, 64, "All"]
+            ],
+            "destroy": true,
+            "columnDefs": [
+              { "orderable": false, "targets": 4 } // Disable sorting on Action column
+            ]
+          });
+        } catch (error) {
+          console.error('DataTables initialization error:', error);
+        }
+      }
     });
   </script>
   <script src="../js/apps.js"></script>

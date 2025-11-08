@@ -220,10 +220,38 @@
               <?php
               // Get statistics data
               try {
-                // Total Lessons the staff created, within assigned classes and subjects
-                $stmt = $pdo->prepare("\n                  SELECT COUNT(*) AS total_lessons\n                  FROM courses c\n                  INNER JOIN assigned_classes ac ON c.class_level = (\n                    SELECT class FROM classes WHERE id = ac.class_id\n                  )\n                  WHERE ac.teacher_id = :user_id\n                    AND c.created_by = :user_id\n                    AND EXISTS (\n                      SELECT 1 FROM subjects s\n                      INNER JOIN assigned_subjects asub ON s.id = asub.subject_id\n                      WHERE s.subject = c.subject AND asub.teacher_id = :user_id\n                    )\n                ");
-                $stmt->execute([':user_id' => $user_id]);
-                $total_lessons = $stmt->fetch(PDO::FETCH_ASSOC)['total_lessons'] ?? 0;
+                // Total Lessons created by this staff member
+                try {
+                  // Check which columns exist
+                  $hasStaffId = false;
+                  $hasCreatedBy = false;
+                  try {
+                    $stmt = $pdo->query("SHOW COLUMNS FROM courses LIKE 'staff_id'");
+                    $hasStaffId = (bool) $stmt->fetch();
+                    $stmt = $pdo->query("SHOW COLUMNS FROM courses LIKE 'created_by'");
+                    $hasCreatedBy = (bool) $stmt->fetch();
+                  } catch (PDOException $e) {
+                    // Ignore column check errors
+                  }
+                  
+                  if ($hasStaffId && $hasCreatedBy) {
+                    $stmt = $pdo->prepare("SELECT COUNT(*) AS total_lessons FROM courses WHERE staff_id = :user_id OR created_by = :user_id");
+                    $stmt->execute([':user_id' => $user_id]);
+                    $total_lessons = $stmt->fetch(PDO::FETCH_ASSOC)['total_lessons'] ?? 0;
+                  } elseif ($hasCreatedBy) {
+                    $stmt = $pdo->prepare("SELECT COUNT(*) AS total_lessons FROM courses WHERE created_by = :user_id");
+                    $stmt->execute([':user_id' => $user_id]);
+                    $total_lessons = $stmt->fetch(PDO::FETCH_ASSOC)['total_lessons'] ?? 0;
+                  } elseif ($hasStaffId) {
+                    $stmt = $pdo->prepare("SELECT COUNT(*) AS total_lessons FROM courses WHERE staff_id = :user_id");
+                    $stmt->execute([':user_id' => $user_id]);
+                    $total_lessons = $stmt->fetch(PDO::FETCH_ASSOC)['total_lessons'] ?? 0;
+                  } else {
+                    $total_lessons = 0;
+                  }
+                } catch (PDOException $e) {
+                  $total_lessons = 0;
+                }
 
                 // Assessments Submitted for staff's assigned classes
                 $stmt = $pdo->prepare("\n                  SELECT COUNT(*) AS total_submissions\n                  FROM assessment_marks am\n                  WHERE am.class_id IN (\n                    SELECT ac.class_id\n                    FROM assigned_classes ac\n                    WHERE ac.teacher_id = :user_id2\n                  )\n                ");
@@ -301,66 +329,113 @@
                         </thead>
                         <tbody>
                           <?php
-                          // Get courses only for the staff's assigned classes
+                          // Get courses created by this staff member
                           try {
+                            $courses = [];
+                            
+                            // Check if staff_id and created_by columns exist
+                            $hasStaffId = false;
+                            $hasCreatedBy = false;
                             try {
-                              // Strict filter (requires courses.created_by and assigned_subjects.teacher_id)
-                              $stmt = $pdo->prepare("\n                                SELECT c.*, ct.name as curriculum_type\n                                FROM courses c\n                                LEFT JOIN curriculum_types ct ON c.curriculum_type_id = ct.id\n                                INNER JOIN assigned_classes ac ON c.class_level = (\n                                  SELECT class FROM classes WHERE id = ac.class_id\n                                )\n                                WHERE ac.teacher_id = :user_id\n                                  AND c.created_by = :user_id\n                                  AND EXISTS (\n                                    SELECT 1 FROM subjects s\n                                    INNER JOIN assigned_subjects asub ON s.id = asub.subject_id\n                                    WHERE s.subject = c.subject AND asub.teacher_id = :user_id\n                                  )\n                                ORDER BY c.created_at DESC\n                              ");
-                              $stmt->bindParam(':user_id', $user_id);
-                              $stmt->execute();
+                              $stmt = $pdo->query("SHOW COLUMNS FROM courses LIKE 'staff_id'");
+                              $hasStaffId = (bool) $stmt->fetch();
+                              $stmt = $pdo->query("SHOW COLUMNS FROM courses LIKE 'created_by'");
+                              $hasCreatedBy = (bool) $stmt->fetch();
+                            } catch (PDOException $e) {
+                              // Ignore column check errors
+                            }
+                            
+                            // Primary query: Get courses by staff ID
+                            if ($hasStaffId && $hasCreatedBy) {
+                              // Use both staff_id and created_by for maximum coverage
+                              $stmt = $pdo->prepare("
+                                SELECT c.*, ct.name as curriculum_type
+                                FROM courses c
+                                LEFT JOIN curriculum_types ct ON c.curriculum_type_id = ct.id
+                                WHERE c.staff_id = :user_id OR c.created_by = :user_id
+                                ORDER BY c.created_at DESC
+                              ");
+                              $stmt->execute([':user_id' => $user_id]);
                               $courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                            } catch (PDOException $e1) {
-                              // Fallback when created_by or teacher_id column not present
-                              try {
-                                $stmt = $pdo->prepare("\n                                  SELECT c.*, ct.name as curriculum_type\n                                  FROM courses c\n                                  LEFT JOIN curriculum_types ct ON c.curriculum_type_id = ct.id\n                                  INNER JOIN assigned_classes ac ON c.class_level = (\n                                    SELECT class FROM classes WHERE id = ac.class_id\n                                  )\n                                  WHERE ac.teacher_id = :user_id\n                                    AND EXISTS (\n                                      SELECT 1 FROM subjects s\n                                      INNER JOIN assigned_subjects asub ON s.id = asub.subject_id\n                                      WHERE s.subject = c.subject AND (asub.teacher_id = :user_id OR asub.staff_id = :user_id)\n                                    )\n                                  ORDER BY c.created_at DESC\n                                ");
-                                $stmt->bindParam(':user_id', $user_id);
-                                $stmt->execute();
-                                $courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                              } catch (PDOException $e2) {
-                                // Last fallback: only class restriction
-                                $stmt = $pdo->prepare("\n                                  SELECT c.*, ct.name as curriculum_type\n                                  FROM courses c\n                                  LEFT JOIN curriculum_types ct ON c.curriculum_type_id = ct.id\n                                  INNER JOIN assigned_classes ac ON c.class_level = (\n                                    SELECT class FROM classes WHERE id = ac.class_id\n                                  )\n                                  WHERE ac.teacher_id = :user_id\n                                  ORDER BY c.created_at DESC\n                                ");
-                                $stmt->bindParam(':user_id', $user_id);
-                                $stmt->execute();
-                                $courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                              }
+                            } elseif ($hasCreatedBy) {
+                              // Use created_by only
+                              $stmt = $pdo->prepare("
+                                SELECT c.*, ct.name as curriculum_type
+                                FROM courses c
+                                LEFT JOIN curriculum_types ct ON c.curriculum_type_id = ct.id
+                                WHERE c.created_by = :user_id
+                                ORDER BY c.created_at DESC
+                              ");
+                              $stmt->execute([':user_id' => $user_id]);
+                              $courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                            } elseif ($hasStaffId) {
+                              // Use staff_id only
+                              $stmt = $pdo->prepare("
+                                SELECT c.*, ct.name as curriculum_type
+                                FROM courses c
+                                LEFT JOIN curriculum_types ct ON c.curriculum_type_id = ct.id
+                                WHERE c.staff_id = :user_id
+                                ORDER BY c.created_at DESC
+                              ");
+                              $stmt->execute([':user_id' => $user_id]);
+                              $courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                            } else {
+                              // Fallback: No staff tracking columns available
+                              $courses = [];
                             }
 
+                            // Debug info (only show in development)
+                            if (isset($_GET['debug']) && $_GET['debug'] == '1') {
+                              echo '<tr><td colspan="7" class="text-center text-info">Debug: Found ' . count($courses) . ' courses for user ID ' . $user_id . '</td></tr>';
+                            }
+                            
                             if (empty($courses)) {
-                              echo '<tr><td colspan="7" class="text-center text-muted">No lessons found yet.</td></tr>';
+                              // Don't add the "no data" row here - let DataTables handle it
+                              // echo '<tr><td colspan="7" class="text-center text-muted">No lessons found yet.</td></tr>';
                             } else {
                               foreach ($courses as $course) {
-                                $thumbnail = !empty($course['thumbnail']) ? '../../' . $course['thumbnail'] : '../assets/images/default-course.jpg';
-                                echo '
-                                <tr>
-                                  <td><img src="' . $thumbnail . '" alt="Course thumbnail" style="max-width: 80px; border-radius: 5px;"></td>
-                                  <td>' . htmlspecialchars($course['course_name'] ?? '') . '</td>
-                                  <td>' . htmlspecialchars($course['subject'] ?? '') . '</td>
-                                  <td>' . htmlspecialchars($course['class_level'] ?? '') . '</td>
-                                  <td>' . htmlspecialchars($course['description'] ?? '') . '</td>
-                                  <td>' . ucfirst($course['status'] ?? 'active') . '</td>
-                                  <td class="action-buttons">
-                                    <a href="course-details.php?id=' . ($course['course_id'] ?? '') . '" class="btn btn-sm btn-info">
-                                      <i class="fe fe-eye"></i>
-                                    </a>
-                                    <button type="button" class="btn btn-sm btn-primary edit-course" 
-                                            data-id="' . ($course['course_id'] ?? '') . '"
-                                            data-name="' . htmlspecialchars($course['course_name'] ?? '') . '"
-                                            data-code="' . htmlspecialchars($course['course_code'] ?? '') . '"
-                                            data-subject="' . htmlspecialchars($course['subject'] ?? '') . '"
-                                            data-level="' . htmlspecialchars($course['level'] ?? '') . '"
-                                            data-class="' . htmlspecialchars($course['class_level'] ?? '') . '"
-                                            data-description="' . htmlspecialchars($course['description'] ?? '') . '"
-                                            data-status="' . htmlspecialchars($course['status'] ?? 'active') . '"
-                                            data-thumbnail="' . htmlspecialchars($course['thumbnail'] ?? '') . '"
-                                            data-curriculum-type="' . htmlspecialchars($course['curriculum_type_id'] ?? '') . '">
-                                      <i class="fe fe-edit"></i>
-                                    </button>
-                                    <button type="button" class="btn btn-sm btn-danger delete-course d-none" 
-                                            data-id="' . ($course['course_id'] ?? '') . '">
-                                      <i class="fe fe-trash-2"></i>
-                                    </button>
-                                  </td>
-                                </tr>';
+                                // Ensure all required fields have default values
+                                $course_id = $course['course_id'] ?? 0;
+                                $course_name = $course['course_name'] ?? 'Untitled Course';
+                                $course_code = $course['course_code'] ?? '';
+                                $subject = $course['subject'] ?? 'General';
+                                $class_level = $course['class_level'] ?? 'N/A';
+                                $description = $course['description'] ?? 'No description';
+                                $status = $course['status'] ?? 'active';
+                                $level = $course['level'] ?? '';
+                                $curriculum_type_id = $course['curriculum_type_id'] ?? '';
+                                // Truncate description if too long
+                                $short_description = strlen($description) > 50 ? substr($description, 0, 50) . '...' : $description;
+                                
+                                echo '<tr>';
+                                // Use icon or image for thumbnail
+                                if (!empty($course['thumbnail'])) {
+                                  $thumbnail = '../../' . $course['thumbnail'];
+                                  echo '<td><img src="' . htmlspecialchars($thumbnail) . '" alt="Course thumbnail" style="max-width: 80px; height: 60px; object-fit: cover; border-radius: 5px;" onerror="this.innerHTML=\'<div class=\\\"d-flex align-items-center justify-content-center bg-primary text-white\\\" style=\\\"width: 80px; height: 60px; border-radius: 5px;\\\"><i class=\\\"fe fe-book fe-24\\\"></i></div>\'"></td>';
+                                } else {
+                                  echo '<td><div class="d-flex align-items-center justify-content-center bg-primary text-white" style="width: 80px; height: 60px; border-radius: 5px;"><i class="fe fe-book fe-24"></i></div></td>';
+                                }
+                                echo '<td>' . htmlspecialchars($course_name) . '</td>';
+                                echo '<td>' . htmlspecialchars($subject) . '</td>';
+                                echo '<td>' . htmlspecialchars($class_level) . '</td>';
+                                echo '<td title="' . htmlspecialchars($description) . '">' . htmlspecialchars($short_description) . '</td>';
+                                echo '<td><span class="badge badge-' . ($status === 'active' ? 'success' : ($status === 'inactive' ? 'secondary' : 'warning')) . '">' . ucfirst($status) . '</span></td>';
+                                echo '<td class="action-buttons">';
+                                echo '<a href="course-details.php?id=' . $course_id . '" class="btn btn-sm btn-info" title="View Details"><i class="fe fe-eye"></i></a> ';
+                                echo '<button type="button" class="btn btn-sm btn-primary edit-course" title="Edit Course"';
+                                echo ' data-id="' . $course_id . '"';
+                                echo ' data-name="' . htmlspecialchars($course_name) . '"';
+                                echo ' data-code="' . htmlspecialchars($course_code) . '"';
+                                echo ' data-subject="' . htmlspecialchars($subject) . '"';
+                                echo ' data-level="' . htmlspecialchars($level) . '"';
+                                echo ' data-class="' . htmlspecialchars($class_level) . '"';
+                                echo ' data-description="' . htmlspecialchars($description) . '"';
+                                echo ' data-status="' . htmlspecialchars($status) . '"';
+                                echo ' data-thumbnail="' . htmlspecialchars($course['thumbnail'] ?? '') . '"';
+                                echo ' data-curriculum-type="' . htmlspecialchars($curriculum_type_id) . '">';
+                                echo '<i class="fe fe-edit"></i></button>';
+                                echo '</td>';
+                                echo '</tr>';
                               }
                             }
                           } catch (PDOException $e) {
@@ -435,7 +510,7 @@
                         if (!$subjects) { throw new Exception('Empty'); }
                       } catch (Throwable $ex) {
                         try {
-                          $stmt = $pdo->prepare("\n                            SELECT DISTINCT s.subject\n                            FROM subjects s\n                            INNER JOIN assigned_subjects asub ON s.id = asub.subject_id\n                            WHERE asub.staff_id = :user_id\n                            ORDER BY s.subject ASC\n                          ");
+                          $stmt = $pdo->prepare("\n                            SELECT DISTINCT s.subject\n                            FROM subjects s\n                            INNER JOIN assigned_subjects asub ON s.id = asub.subject_id\n                            WHERE asub.teacher_id = :user_id\n                            ORDER BY s.subject ASC\n                          ");
                           $stmt->execute([':user_id' => $user_id]);
                           $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (Throwable $ex2) {
@@ -756,19 +831,79 @@
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
+  <script src='../js/datatables-init.js'></script>
   <script src="../js/select2.min.js"></script>
   <script src="../js/apps.js"></script>
 
+
+
   <script>
 $(document).ready(function() {
-    // Initialize DataTable
-    $('#coursesTable').DataTable({
-        autoWidth: true,
-        "lengthMenu": [
-            [10, 25, 50, -1],
-            [10, 25, 50, "All"]
-        ]
-    });
+    // Initialize DataTable with proper validation
+    function initCoursesTable() {
+        var table = $('#coursesTable');
+        
+        if (!table.length) {
+            console.error('Table #coursesTable not found');
+            return;
+        }
+        
+        // Get table structure info
+        var headerCols = table.find('thead tr:first th').length;
+        var bodyRows = table.find('tbody tr');
+        
+        console.log('Courses table - Header columns:', headerCols, 'Body rows:', bodyRows.length);
+        
+        // Fix any row column mismatches instead of failing
+        bodyRows.each(function(index) {
+            var row = $(this);
+            var rowCols = row.find('td').length;
+            if (rowCols !== headerCols && rowCols > 0) {
+                console.log('Fixing row ' + index + ': ' + rowCols + ' -> ' + headerCols + ' columns');
+                
+                if (rowCols < headerCols) {
+                    // Add missing cells
+                    for (var i = rowCols; i < headerCols; i++) {
+                        row.append('<td></td>');
+                    }
+                } else if (rowCols > headerCols) {
+                    // Remove extra cells
+                    row.find('td').slice(headerCols).remove();
+                }
+            }
+        });
+        
+        // Initialize DataTable
+        try {
+            // Destroy existing instance if it exists
+            if ($.fn.DataTable.isDataTable('#coursesTable')) {
+                table.DataTable().destroy();
+            }
+            
+            table.DataTable({
+                responsive: true,
+                "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+                "columnDefs": [
+                    { "orderable": false, "targets": [0, 6] },
+                    { "searchable": false, "targets": [0, 6] }
+                ],
+                "order": [[ 1, "asc" ]],
+                "language": {
+                    "emptyTable": "No lessons found yet.",
+                    "zeroRecords": "No matching lessons found."
+                },
+                "destroy": true,
+                "autoWidth": false
+            });
+            
+            console.log('DataTable initialized successfully');
+        } catch (error) {
+            console.error('DataTable initialization error:', error);
+        }
+    }
+    
+    // Wait for DOM to be ready, then initialize
+    setTimeout(initCoursesTable, 200);
     
     // Thumbnail preview for add course
     $('#thumbnail').change(function() {
@@ -887,6 +1022,13 @@ $(document).ready(function() {
         var formData = new FormData(form[0]); // Use FormData to handle file uploads
         var submitBtn = form.find('button[type="submit"]');
         
+        console.log('Form submission started for:', form.attr('id'));
+        console.log('Action URL:', url);
+        console.log('Form data entries:');
+        for (var pair of formData.entries()) {
+            console.log(pair[0] + ': ' + pair[1]);
+        }
+        
         // Disable submit button to prevent multiple submissions
         submitBtn.prop('disabled', true);
         submitBtn.html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...');
@@ -899,6 +1041,7 @@ $(document).ready(function() {
             contentType: false, // Set content type to false as jQuery will tell the server its a query string request
             dataType: 'json', // Expect JSON response
             success: function(response) {
+                console.log('AJAX Success:', response);
                 if (response.success) {
                     // Show success message with toast notification
                     showToast('success', response.message);
@@ -912,6 +1055,8 @@ $(document).ready(function() {
                 }
             },
             error: function(xhr, status, error) {
+                console.log('AJAX Error:', xhr, status, error);
+                console.log('Response text:', xhr.responseText);
                 var errorMessage = 'An error occurred';
                 try {
                     var response = JSON.parse(xhr.responseText);
@@ -928,27 +1073,37 @@ $(document).ready(function() {
         });
     });
     
-    // Toast notification function
+    // Toast notification function (Bootstrap 4 compatible)
     function showToast(type, message) {
-        var toast = $('<div class="toast align-items-center text-white bg-' + type + ' border-0" role="alert" aria-live="assertive" aria-atomic="true">' +
-                     '<div class="d-flex">' +
-                     '<div class="toast-body">' + message + '</div>' +
-                     '<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>' +
-                     '</div></div>');
-        
-        $('#toastContainer').append(toast);
-        var bsToast = new bootstrap.Toast(toast[0]);
-        bsToast.show();
-        
-        // Remove toast after it hides
-        toast.on('hidden.bs.toast', function() {
+        // Remove any existing alerts first
+        $('.alert-container .alert').fadeOut(300, function() {
             $(this).remove();
         });
+        
+        // Create Bootstrap 4 alert
+        var alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+        var iconClass = type === 'success' ? 'fe-check-circle' : 'fe-alert-circle';
+        
+        var alert = $('<div class="alert ' + alertClass + ' alert-dismissible fade show" role="alert">' +
+                     '<i class="fe ' + iconClass + ' mr-2"></i>' + message +
+                     '<button type="button" class="close" data-dismiss="alert" aria-label="Close">' +
+                     '<span aria-hidden="true">&times;</span>' +
+                     '</button>' +
+                     '</div>');
+        
+        $('.alert-container').append(alert);
+        
+        // Auto-hide after 5 seconds
+        setTimeout(function() {
+            alert.fadeOut(300, function() {
+                $(this).remove();
+            });
+        }, 5000);
     }
     
-    // Add toast container if it doesn't exist
-    if ($('#toastContainer').length === 0) {
-        $('body').append('<div id="toastContainer" class="position-fixed bottom-0 end-0 p-3" style="z-index: 11"></div>');
+    // Add alert container styling if it doesn't exist
+    if ($('.alert-container').length === 0) {
+        $('body').prepend('<div class="alert-container position-fixed" style="top: 80px; right: 20px; z-index: 1050; max-width: 400px;"></div>');
     }
 });
 </script>
