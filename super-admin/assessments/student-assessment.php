@@ -100,7 +100,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -236,7 +237,7 @@
                 <div class="card-body">
                   <?php
                   require_once '../settings.php'; // Include your settings file with database connection
-
+                  
                   // Check if the student ID is provided in the request
                   if (isset($_REQUEST['student'])) {
                     $student_id = $_REQUEST['student'];
@@ -249,7 +250,7 @@
                     $student = $stmt_student->fetch(PDO::FETCH_ASSOC);
 
                     if ($student) {
-                      
+
                       $query_subjects = "SELECT s.id AS subject_id, s.subject, c.class FROM subjects s INNER JOIN classes c ON s.class_id = c.id WHERE s.class_id = :class_id";
                       $stmt_subjects = $pdo->prepare($query_subjects);
                       $stmt_subjects->bindParam(':class_id', $class_id, PDO::PARAM_INT);
@@ -257,7 +258,7 @@
                       $subjects = $stmt_subjects->fetchAll(PDO::FETCH_ASSOC);
 
                       if ($subjects) {
-                  ?>
+                        ?>
                         <h4 class="card-title">Marks Entry for
                           <?= $student['firstName'] ?>
                           <?= $student['lastName'] ?>
@@ -320,7 +321,7 @@
                             ?>
                           </tbody>
                         </table>
-                  <?php
+                        <?php
                       } else {
                         echo "<div class='alert alert-danger'>No subjects found for the student's class.</div>";
                       }
@@ -340,11 +341,13 @@
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
 
-        <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+        <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+          aria-hidden="true">
           <div class="modal-dialog modal-sm" role="document">
             <div class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+                <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                  data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
               </div>
               <div class="modal-body">
                 <div class="list-group list-group-flush my-n3">
@@ -357,11 +360,13 @@
                   </div>
                 </div> <!-- / .list-group -->
               </div>
-              <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+              <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                  disabled>Clear All</button> </div>
             </div>
           </div>
         </div>
-        <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+        <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog"
+          aria-labelledby="defaultModalLabel" aria-hidden="true">
           <div class="modal-dialog" role="document">
             <div class="modal-content">
               <div class="modal-header">
@@ -469,7 +474,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 
@@ -502,13 +507,13 @@
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 1000);
     }
 
-    $(document).ready(function() {
-      $('.add_marks_form').submit(function(event) {
+    $(document).ready(function () {
+      $('.add_marks_form').submit(function (event) {
         event.preventDefault(); // Prevent the default form submission
 
         // Serialize form data
@@ -520,7 +525,7 @@
           type: 'POST',
           data: formData,
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             // Handle the response
             if (response.success) {
               displayPopup(response.message, true);
@@ -529,7 +534,7 @@
               displayPopup(response.message, false);
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             console.error(xhr.responseText);
             // Handle errors if any
           }

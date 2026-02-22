@@ -10,7 +10,7 @@ require('../settings.php'); ?>
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="favicon.ico">
-  <title>Human Resources | Rinda AMS</title>
+  <title>Staffs - Human Resources | Rinda AMS</title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -37,7 +37,8 @@ require('../settings.php'); ?>
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
       <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+          placeholder="Type something..." aria-label="Search">
       </form>
       <ul class="nav">
         <li class="nav-item">
@@ -57,7 +58,8 @@ require('../settings.php'); ?>
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
             </span>
@@ -94,7 +96,8 @@ require('../settings.php'); ?>
                     </div>
                     <div class="col-auto">
                       <a href="add-staff.php">
-                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#eventModal"><span class="fe fe-plus fe-16 mr-3"></span>New</button></a>
+                        <button type="button" class="btn btn-primary" data-toggle="modal"
+                          data-target="#eventModal"><span class="fe fe-plus fe-16 mr-3"></span>New</button></a>
                     </div>
                   </div>
                   <div class="card shadow">
@@ -139,7 +142,7 @@ require('../settings.php'); ?>
                             </tr>
                           </thead>
                           <tbody>
-                            <?php foreach ($staffs as $key => $staff) : ?>
+                            <?php foreach ($staffs as $key => $staff): ?>
                               <tr>
                                 <td></td>
                                 <td>
@@ -169,10 +172,11 @@ require('../settings.php'); ?>
                                 <td>
                                   <?php echo $staff['employment_date']; ?>
                                 </td>
-                                <!-- <td>
-                                <button>Edit</button>
-                                <button>Delete</button>
-                              </td> -->
+                                <td>
+                                  <button>View</button>
+                                  <button>Edit</button>
+                                  <button>Delete</button>
+                                </td>
                               </tr>
                             <?php endforeach; ?>
                           </tbody>
@@ -186,7 +190,8 @@ require('../settings.php'); ?>
             </div> <!-- .col-12 -->
           </div> <!-- .row -->
         </div> <!-- .container-fluid -->
-        <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+        <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+          aria-hidden="true">
           <div class="modal-dialog modal-sm" role="document">
             <div class="modal-content">
               <div class="modal-header">
@@ -254,7 +259,8 @@ require('../settings.php'); ?>
           </div>
         </div>
 
-        <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+        <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog"
+          aria-labelledby="defaultModalLabel" aria-hidden="true">
           <div class="modal-dialog" role="document">
             <div class="modal-content">
               <div class="modal-header">
@@ -354,17 +360,19 @@ require('../settings.php'); ?>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
+    $(function () {
+      $('#dataTable-1').DataTable({
+        autoWidth: true,
+        lengthMenu: [[16, 32, 64, -1], [16, 32, 64, "All"]],
+        language: {
+          emptyTable: "None added yet!"
+        }
+      });
     });
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

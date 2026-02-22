@@ -79,7 +79,8 @@
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
       <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+          placeholder="Type something..." aria-label="Search">
       </form>
       <ul class="nav">
         <li class="nav-item">
@@ -99,7 +100,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
             </span>
@@ -129,7 +131,8 @@
         <!-- nav bar -->
         <div class="w-100 mb-4 d-flex">
           <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
+            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
               <g>
                 <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
                 <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
@@ -194,54 +197,54 @@
         </ul>
 
         <!-- Leave Section -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Leave</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="leave-application.php">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">Leave Application</span>
-              </a>
-            </li>
-            <li class="nav-item active">
+        <p class="text-muted nav-heading mt-4 mb-1">
+          <span>Leave</span>
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="leave-application.php">
+              <i class="fe fe-home fe-16"></i>
+              <span class="ml-3 item-text">Leave Application</span>
+            </a>
+          </li>
+          <li class="nav-item active">
             <a class="nav-link text-primary" href="leave-category.php">
-                <i class="fe fe-copy fe-16"></i>
-                <span class="ml-3 item-text">Leave Category</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="approved-leave.php">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">Approved Leave</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="pending-leave.php">
-                <i class="fe fe-fast-forward fe-16"></i>
-                <span class="ml-3 item-text">Pending Requests</span>
-              </a>
-            </li>
-          </ul>
+              <i class="fe fe-copy fe-16"></i>
+              <span class="ml-3 item-text">Leave Category</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="approved-leave.php">
+              <i class="fe fe-server fe-16"></i>
+              <span class="ml-3 item-text">Approved Leave</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pending-leave.php">
+              <i class="fe fe-fast-forward fe-16"></i>
+              <span class="ml-3 item-text">Pending Requests</span>
+            </a>
+          </li>
+        </ul>
 
         <!-- Extras Section -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extras</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <!-- <li class="nav-item">
+        <p class="text-muted nav-heading mt-4 mb-1">
+          <span>Extras</span>
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <!-- <li class="nav-item">
               <a class="nav-link" href="message.php">
                 <i class="fe fe-copy fe-16"></i>
                 <span class="ml-3 item-text">Message</span>
               </a>
             </li> -->
-            <li class="nav-item">
-              <a class="nav-link" href="payroll.php">
-                <i class="fe fe-dollar-sign fe-16"></i>
-                <span class="ml-3 item-text">Payroll</span>
-              </a>
-            </li>
-          </ul>
+          <li class="nav-item">
+            <a class="nav-link" href="payroll.php">
+              <i class="fe fe-dollar-sign fe-16"></i>
+              <span class="ml-3 item-text">Payroll</span>
+            </a>
+          </li>
+        </ul>
       </nav>
     </aside>
     <main role="main" class="main-content">
@@ -256,7 +259,8 @@
                     <h2 class="page-title">Leave Category</h2>
                   </div>
                   <div class="col-auto">
-                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModal"><span class="fe fe-plus fe-16 mr-3"></span>New</button>
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModal"><span
+                        class="fe fe-plus fe-16 mr-3"></span>New</button>
                   </div>
                 </div>
                 <div class="card shadow">
@@ -276,29 +280,36 @@
                           </tr>
                         </thead>
                         <tbody>
-                    <?php
-                    // Query to select all departments
-                    $query = "SELECT * FROM leave_categories";
-                    $stmt = $pdo->prepare($query);
-                    $stmt->execute();
-                    $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          <?php
+                          // Query to select all departments
+                          $query = "SELECT * FROM leave_categories";
+                          $stmt = $pdo->prepare($query);
+                          $stmt->execute();
+                          $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                    if (count($categories) === 0) {
-                      echo '<div class="text-center">None Added Yet!</div>';
-                    } else {
-                    ?>
-                          <?php foreach ($categories as $index => $category) : ?>
+                          if (count($categories) === 0) {
+                            echo '<div class="text-center">None Added Yet!</div>';
+                          } else {
+                            ?>
+                            <?php foreach ($categories as $index => $category): ?>
                               <tr data-id="<?= $category['id'] ?>">
                                 <td><?= $index + 1 ?></td>
                                 <td class="category-name"> <?= htmlspecialchars($category['category']) ?> </td>
                                 <td class="category-days"> <?= htmlspecialchars($category['days']) ?> </td>
-                              <td>
-                                  <button class="btn btn-sm btn-outline-info view-btn" data-id="<?= $category['id'] ?>" data-name="<?= htmlspecialchars($category['category']) ?>" data-days="<?= htmlspecialchars($category['days']) ?>"><i class="fe fe-eye"></i></button>
-                                  <button class="btn btn-sm btn-outline-primary edit-btn" data-id="<?= $category['id'] ?>" data-name="<?= htmlspecialchars($category['category']) ?>" data-days="<?= htmlspecialchars($category['days']) ?>"><i class="fe fe-edit"></i></button>
-                                  <button class="btn btn-sm btn-outline-danger delete-btn" data-id="<?= $category['id'] ?>"><i class="fe fe-trash"></i></button>
-                              </td>
-                            </tr>
-                          <?php endforeach; ?>
+                                <td>
+                                  <button class="btn btn-sm btn-outline-info view-btn" data-id="<?= $category['id'] ?>"
+                                    data-name="<?= htmlspecialchars($category['category']) ?>"
+                                    data-days="<?= htmlspecialchars($category['days']) ?>"><i
+                                      class="fe fe-eye"></i></button>
+                                  <button class="btn btn-sm btn-outline-primary edit-btn" data-id="<?= $category['id'] ?>"
+                                    data-name="<?= htmlspecialchars($category['category']) ?>"
+                                    data-days="<?= htmlspecialchars($category['days']) ?>"><i
+                                      class="fe fe-edit"></i></button>
+                                  <button class="btn btn-sm btn-outline-danger delete-btn"
+                                    data-id="<?= $category['id'] ?>"><i class="fe fe-trash"></i></button>
+                                </td>
+                              </tr>
+                            <?php endforeach; ?>
                           <?php } ?>
                         </tbody>
                       </table>
@@ -313,7 +324,8 @@
 
 
       <!-- new category-->
-      <div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+      <div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -344,11 +356,13 @@
 
 
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -361,11 +375,13 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -473,7 +489,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 
@@ -503,17 +519,17 @@
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 5000);
     }
 
 
 
-    $(document).ready(function() {
+    $(document).ready(function () {
 
       // Event listener for saving changes
-      $('#categorySaveBtn').on('click', function() {
+      $('#categorySaveBtn').on('click', function () {
         console.log('clicked');
         var Title = $('#category-name').val();
         var leaveDays = $('#days').val();
@@ -526,18 +542,18 @@
             name: Title,
             days: leaveDays,
           },
-          success: function(response) {
+          success: function (response) {
             // Parse the JSON response
             var responseData = JSON.parse(response);
             displayPopup(responseData.message, responseData.success);
             if (responseData.success == true) {
               $('#newModal').modal('hide');
-              setTimeout(function() {
+              setTimeout(function () {
                 location.reload();
               }, 2000);
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             // Display error message
             displayPopup(xhr.responseText, false);
             console.error(xhr.responseText);
@@ -546,7 +562,7 @@
       });
 
       // Open Add Modal
-      $('.btn-primary[data-target="#addModal"]').on('click', function() {
+      $('.btn-primary[data-target="#addModal"]').on('click', function () {
         $('#categoryModalLabel').text('Add Leave Category');
         $('#categoryForm')[0].reset();
         $('#category-id').val('');
@@ -554,7 +570,7 @@
       });
 
       // Open Edit Modal
-      $(document).on('click', '.edit-btn', function() {
+      $(document).on('click', '.edit-btn', function () {
         $('#addModalLabel').text('Edit Leave Category');
         $('#category-name').val($(this).data('name'));
         $('#days').val($(this).data('days'));
@@ -562,7 +578,7 @@
       });
 
       // Save (Add/Edit)
-      $('#saveCategoryBtn').on('click', function(e) {
+      $('#saveCategoryBtn').on('click', function (e) {
         e.preventDefault();
         var id = $('#category-id').val();
         var name = $('#category-name-input').val();
@@ -573,20 +589,20 @@
           type: 'POST',
           data: { id: id, name: name, days: days },
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             displayPopup(response.message, response.success);
             if (response.success) {
-              setTimeout(function() { location.reload(); }, 1200);
+              setTimeout(function () { location.reload(); }, 1200);
             }
           },
-          error: function(xhr) {
+          error: function (xhr) {
             displayPopup('Server error. Try again.', false);
           }
         });
       });
 
       // Delete
-      $(document).on('click', '.delete-btn', function() {
+      $(document).on('click', '.delete-btn', function () {
         var id = $(this).data('id');
         if (confirm('Are you sure you want to delete this category?')) {
           $.ajax({
@@ -594,13 +610,13 @@
             type: 'POST',
             data: { id: id },
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
               displayPopup(response.message, response.success);
               if (response.success) {
-                setTimeout(function() { location.reload(); }, 1200);
+                setTimeout(function () { location.reload(); }, 1200);
               }
             },
-            error: function(xhr) {
+            error: function (xhr) {
               displayPopup('Server error. Try again.', false);
             }
           });
@@ -608,7 +624,7 @@
       });
 
       // View
-      $(document).on('click', '.view-btn', function() {
+      $(document).on('click', '.view-btn', function () {
         $('#view-category-name').val($(this).data('name'));
         $('#view-category-days').val($(this).data('days'));
         $('#viewCategoryModal').modal('show');
@@ -617,7 +633,8 @@
   </script>
 
   <!-- View Modal -->
-  <div class="modal fade" id="viewCategoryModal" tabindex="-1" role="dialog" aria-labelledby="viewCategoryModalLabel" aria-hidden="true">
+  <div class="modal fade" id="viewCategoryModal" tabindex="-1" role="dialog" aria-labelledby="viewCategoryModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">

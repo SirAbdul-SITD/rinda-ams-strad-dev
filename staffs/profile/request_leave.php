@@ -22,23 +22,105 @@
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
   <style>
-    .card { border-radius: 8px; }
-    .popup { position: fixed; top: 20px; right: 20px; padding: 10px 20px; border-radius: 5px; font-size: 14px; z-index: 9999; display: flex; align-items: center; background-color: rgba(0, 10, 5, 0.8); color: #fff; }
-    .popup.success { background-color: #4CAF50; color: #fff; }
-    .popup.error { background-color: #F44336; color: white; }
-    .popup i { margin-right: 5px; }
-    .leave-status { padding: 5px 10px; border-radius: 15px; font-size: 12px; font-weight: 500; }
-    .status-pending { background-color: #fff3e0; color: #ef6c00; }
-    .status-approved { background-color: #e8f5e9; color: #2e7d32; }
-    .status-rejected { background-color: #ffebee; color: #c62828; }
-    .status-canceled { background-color: #f5f5f5; color: #757575; }
-    .leave-type { padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; }
-    .type-sick { background-color: #ffebee; color: #c62828; }
-    .type-casual { background-color: #e3f2fd; color: #1565c0; }
-    .type-annual { background-color: #f3e5f5; color: #7b1fa2; }
-    .type-emergency { background-color: #fff3e0; color: #ef6c00; }
-    @media (max-width: 768px) { .desktop { display: none; min-width: 720px; } }
-    @media (min-width: 768px) { .mobile { display: none; min-width: 720px; } }
+    .card {
+      border-radius: 8px;
+    }
+
+    .popup {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 14px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      background-color: rgba(0, 10, 5, 0.8);
+      color: #fff;
+    }
+
+    .popup.success {
+      background-color: #4CAF50;
+      color: #fff;
+    }
+
+    .popup.error {
+      background-color: #F44336;
+      color: white;
+    }
+
+    .popup i {
+      margin-right: 5px;
+    }
+
+    .leave-status {
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-pending {
+      background-color: #fff3e0;
+      color: #ef6c00;
+    }
+
+    .status-approved {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .status-rejected {
+      background-color: #ffebee;
+      color: #c62828;
+    }
+
+    .status-canceled {
+      background-color: #f5f5f5;
+      color: #757575;
+    }
+
+    .leave-type {
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .type-sick {
+      background-color: #ffebee;
+      color: #c62828;
+    }
+
+    .type-casual {
+      background-color: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .type-annual {
+      background-color: #f3e5f5;
+      color: #7b1fa2;
+    }
+
+    .type-emergency {
+      background-color: #fff3e0;
+      color: #ef6c00;
+    }
+
+    @media (max-width: 768px) {
+      .desktop {
+        display: none;
+        min-width: 720px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .mobile {
+        display: none;
+        min-width: 720px;
+      }
+    }
   </style>
 </head>
 
@@ -65,7 +147,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -118,74 +201,74 @@
         </ul>
 
         <!-- Profile Management -->
-          <p class="text-muted nav-heading mt-4 mb-1">
+        <p class="text-muted nav-heading mt-4 mb-1">
           <span>Profile</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <li class="nav-item">
             <a class="nav-link" href="profile.php">
               <i class="fe fe-user fe-16"></i>
               <span class="ml-3 item-text">My Profile</span>
-              </a>
-            </li>
-            <li class="nav-item">
+            </a>
+          </li>
+          <li class="nav-item">
             <a class="nav-link" href="edit_profile.php">
               <i class="fe fe-edit-3 fe-16"></i>
               <span class="ml-3 item-text">Edit Profile</span>
-              </a>
-            </li>
-          </ul>
+            </a>
+          </li>
+        </ul>
 
         <!-- Attendance & Leave -->
-          <p class="text-muted nav-heading mt-4 mb-1">
+        <p class="text-muted nav-heading mt-4 mb-1">
           <span>Attendance & Leave</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="my_attendance.php">
-                <i class="fe fe-calendar fe-16"></i>
-                <span class="ml-3 item-text">My Attendance</span>
-              </a>
-            </li>
-            <li class="nav-item active">
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="my_attendance.php">
+              <i class="fe fe-calendar fe-16"></i>
+              <span class="ml-3 item-text">My Attendance</span>
+            </a>
+          </li>
+          <li class="nav-item active">
             <a class="nav-link text-primary" href="request_leave.php">
-                <i class="fe fe-clock fe-16"></i>
-                <span class="ml-3 item-text">Request Leave</span>
-              </a>
-            </li>
-          </ul>
+              <i class="fe fe-clock fe-16"></i>
+              <span class="ml-3 item-text">Request Leave</span>
+            </a>
+          </li>
+        </ul>
 
         <!-- Penalties -->
-          <p class="text-muted nav-heading mt-4 mb-1">
+        <p class="text-muted nav-heading mt-4 mb-1">
           <span>Disciplinary</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <li class="nav-item">
             <a class="nav-link" href="penalties.php">
               <i class="fe fe-alert-triangle fe-16"></i>
               <span class="ml-3 item-text">Penalties</span>
-              </a>
-            </li>
-          </ul>
+            </a>
+          </li>
+        </ul>
 
         <!-- Navigation -->
-          <p class="text-muted nav-heading mt-4 mb-1">
+        <p class="text-muted nav-heading mt-4 mb-1">
           <span>Navigation</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <li class="nav-item">
             <a class="nav-link" href="../academics/">
               <i class="fe fe-book fe-16"></i>
               <span class="ml-3 item-text">Academics</span>
-              </a>
-            </li>
-            <li class="nav-item">
+            </a>
+          </li>
+          <li class="nav-item">
             <a class="nav-link" href="../assessments/">
               <i class="fe fe-check-circle fe-16"></i>
               <span class="ml-3 item-text">Assessments</span>
-              </a>
-            </li>
-          </ul>
+            </a>
+          </li>
+        </ul>
       </nav>
     </aside>
     <main role="main" class="main-content">
@@ -218,22 +301,22 @@
                               <option value="">Select Leave Category</option>
                               <?php
                               try {
-                                  $query = "SELECT * FROM leave_categories ORDER BY `leave_categories`.`category` ASC";
-                                  $stmt = $pdo->prepare($query);
-                                  $stmt->execute();
-                                  $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                                  
-                                  if (count($categories) === 0) {
-                                      echo '<option value="" selected disabled>No categories available</option>';
-                                  } else {
-                                      foreach ($categories as $category) :
-                                          $x = $category['id'];
-                                          $y = $category['category'];
-                                          echo "<option value='$x'>$y</option>";
-                                      endforeach;
-                                  }
+                                $query = "SELECT * FROM leave_categories ORDER BY `leave_categories`.`category` ASC";
+                                $stmt = $pdo->prepare($query);
+                                $stmt->execute();
+                                $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+                                if (count($categories) === 0) {
+                                  echo '<option value="" selected disabled>No categories available</option>';
+                                } else {
+                                  foreach ($categories as $category):
+                                    $x = $category['id'];
+                                    $y = $category['category'];
+                                    echo "<option value='$x'>$y</option>";
+                                  endforeach;
+                                }
                               } catch (Exception $e) {
-                                  echo '<option value="" selected disabled>Error loading categories</option>';
+                                echo '<option value="" selected disabled>Error loading categories</option>';
                               }
                               ?>
                             </select>
@@ -250,7 +333,9 @@
                         <div class="col-12">
                           <div class="form-group">
                             <label for="explanatory_note">Explanatory Note <span class="text-danger">*</span></label>
-                            <textarea class="form-control" id="explanatory_note" name="explanatory_note" rows="3" required placeholder="Please provide a detailed explanation for your leave request..."></textarea>
+                            <textarea class="form-control" id="explanatory_note" name="explanatory_note" rows="3"
+                              required
+                              placeholder="Please provide a detailed explanation for your leave request..."></textarea>
                           </div>
                         </div>
                       </div>
@@ -298,19 +383,19 @@
                         <?php
                         // Fetch leave requests for the logged-in staff - match super-admin structure
                         try {
-                            $sql = "SELECT la.*, lc.category as category_name 
+                          $sql = "SELECT la.*, lc.category as category_name 
                                    FROM leave_applications la 
                                    LEFT JOIN leave_categories lc ON la.category_id = lc.id 
                                    WHERE la.staff_id = :user_id 
                                    ORDER BY la.id DESC";
-                            $stmt = $pdo->prepare($sql);
-                            $stmt->bindParam(':user_id', $user_id);
-                            $stmt->execute();
-                            $leave_requests = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          $stmt = $pdo->prepare($sql);
+                          $stmt->bindParam(':user_id', $user_id);
+                          $stmt->execute();
+                          $leave_requests = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (Exception $e) {
-                            $leave_requests = [];
+                          $leave_requests = [];
                         }
-                        
+
                         if (empty($leave_requests)): ?>
                           <tr>
                             <td colspan="7" class="text-center text-muted py-4">
@@ -319,29 +404,31 @@
                             </td>
                           </tr>
                         <?php else:
-                        foreach ($leave_requests as $index => $leave) :
-                          $statusClass = $leave['status'] === 'pending' ? 'status-pending' : 
-                                       ($leave['status'] === 'approved' ? 'status-approved' : 'status-rejected');
-                        ?>
-                        <tr>
-                          <td><?= $index + 1 ?></td>
-                          <td><?= htmlspecialchars($leave['category_name'] ?? 'Unknown') ?></td>
-                          <td><?= date('M d, Y', strtotime($leave['start_date'])) ?></td>
-                          <td><?= htmlspecialchars($leave['explanatory_note']) ?></td>
-                          <td><span class="leave-status <?= $statusClass ?>"><?= ucfirst($leave['status'] ?? 'pending') ?></span></td>
-                          <td><?= date('M d, Y', strtotime($leave['created_at'] ?? 'now')) ?></td>
-                          <td>
-                            <?php if (($leave['status'] ?? 'pending') === 'pending') : ?>
-                              <button class="btn btn-sm btn-danger" onclick="cancelLeave(<?= $leave['id'] ?>)">
-                                <i class="fe fe-x"></i> Cancel
-                              </button>
-                            <?php endif; ?>
-                            <button class="btn btn-sm btn-info" onclick="viewLeave(<?= $leave['id'] ?>)">
-                              <i class="fe fe-eye"></i> View
-                            </button>
-                          </td>
-                        </tr>
-                        <?php endforeach; endif; ?>
+                          foreach ($leave_requests as $index => $leave):
+                            $statusClass = $leave['status'] === 'pending' ? 'status-pending' :
+                              ($leave['status'] === 'approved' ? 'status-approved' : 'status-rejected');
+                            ?>
+                            <tr>
+                              <td><?= $index + 1 ?></td>
+                              <td><?= htmlspecialchars($leave['category_name'] ?? 'Unknown') ?></td>
+                              <td><?= date('M d, Y', strtotime($leave['start_date'])) ?></td>
+                              <td><?= htmlspecialchars($leave['explanatory_note']) ?></td>
+                              <td><span
+                                  class="leave-status <?= $statusClass ?>"><?= ucfirst($leave['status'] ?? 'pending') ?></span>
+                              </td>
+                              <td><?= date('M d, Y', strtotime($leave['created_at'] ?? 'now')) ?></td>
+                              <td>
+                                <?php if (($leave['status'] ?? 'pending') === 'pending'): ?>
+                                  <button class="btn btn-sm btn-danger" onclick="cancelLeave(<?= $leave['id'] ?>)">
+                                    <i class="fe fe-x"></i> Cancel
+                                  </button>
+                                <?php endif; ?>
+                                <button class="btn btn-sm btn-info" onclick="viewLeave(<?= $leave['id'] ?>)">
+                                  <i class="fe fe-eye"></i> View
+                                </button>
+                              </td>
+                            </tr>
+                          <?php endforeach; endif; ?>
                       </tbody>
                     </table>
                   </div>
@@ -355,7 +442,8 @@
   </div>
 
   <!-- View Leave Modal -->
-  <div class="modal fade" id="viewLeaveModal" tabindex="-1" role="dialog" aria-labelledby="viewLeaveModalLabel" aria-hidden="true">
+  <div class="modal fade" id="viewLeaveModal" tabindex="-1" role="dialog" aria-labelledby="viewLeaveModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -375,7 +463,7 @@
   </div>
 
   <!-- Notifications modal -->
-<?php include 'footer.php' ?>
+  <?php include 'footer.php' ?>
 
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
@@ -396,12 +484,12 @@
         type: 'POST',
         data: { id: id },
         dataType: 'json',
-        success: function(response) {
+        success: function (response) {
           if (response.success) {
             const leave = response.leave;
-            const statusClass = leave.status === 'pending' ? 'status-pending' : 
-                             (leave.status === 'approved' ? 'status-approved' : 'status-rejected');
-            
+            const statusClass = leave.status === 'pending' ? 'status-pending' :
+              (leave.status === 'approved' ? 'status-approved' : 'status-rejected');
+
             const content = `
               <div class="row">
                 <div class="col-md-6">
@@ -420,14 +508,14 @@
                 </div>
               </div>
             `;
-            
+
             $('#viewLeaveContent').html(content);
             $('#viewLeaveModal').modal('show');
           } else {
             displayPopup(response.message, false);
           }
         },
-        error: function(xhr, status, error) {
+        error: function (xhr, status, error) {
           console.error(xhr.responseText);
           displayPopup('An error occurred while fetching leave details', false);
         }
@@ -441,17 +529,17 @@
           type: 'POST',
           data: { id: id },
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             if (response.success) {
               displayPopup(response.message, true);
-              setTimeout(function() {
+              setTimeout(function () {
                 location.reload();
               }, 2000);
             } else {
               displayPopup(response.message, false);
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             console.error(xhr.responseText);
             displayPopup('An error occurred while canceling leave request', false);
           }
@@ -462,14 +550,14 @@
     function displayPopup(message, success) {
       var popup = $('<div class="popup ' + (success ? 'success' : 'error') + '"><i class="fe ' + (success ? 'fe-check-circle' : 'fe-alert-circle') + '"></i><span>' + message + '</span></div>');
       $('body').append(popup);
-      setTimeout(function() {
-        popup.fadeOut(500, function() {
+      setTimeout(function () {
+        popup.fadeOut(500, function () {
           $(this).remove();
         });
       }, 5000);
     }
 
-    $(document).ready(function() {
+    $(document).ready(function () {
       // DataTable init
       $('#dataTable-1').DataTable({
         autoWidth: true,
@@ -480,33 +568,33 @@
       });
 
       // Request Leave Form Submission
-      $('#requestLeaveForm').on('submit', function(e) {
+      $('#requestLeaveForm').on('submit', function (e) {
         e.preventDefault();
-        
+
         // Get form data
         var formData = $(this).serialize();
-        
+
         // Add user_id to form data
         formData += '&user_id=<?= $user_id ?>';
-        
+
         $.ajax({
           url: 'submit_leave.php',
           type: 'POST',
           data: formData,
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             if (response.success) {
               displayPopup(response.message, true);
               // Reset the form
               $('#requestLeaveForm')[0].reset();
-              setTimeout(function() {
+              setTimeout(function () {
                 location.reload();
               }, 2000);
             } else {
               displayPopup(response.message, false);
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             console.error(xhr.responseText);
             displayPopup('An error occurred while submitting your leave request', false);
           }
@@ -516,7 +604,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 
@@ -527,4 +615,5 @@
     gtag('config', 'UA-56159088-1');
   </script>
 </body>
+
 </html>

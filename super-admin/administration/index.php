@@ -1,5 +1,6 @@
 <?php require '../settings.php'; ?>
-<?php $activePage = 'fees'; include 'sidebar.php'; ?>
+<?php $activePage = 'dashboard';
+include 'sidebar.php'; ?>
 <!doctype html>
 <html lang="en">
 
@@ -9,83 +10,54 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>General Fees - Admin | <?= $school_name ?></title>
-  <!-- Simple bar CSS -->
+  <title>Administration Dashboard - Super Admin | <?= $school_name ?></title>
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
   <link href="overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <!-- Date Range Picker CSS -->
-  <!-- jquery -->
-  <script src="jquery-3.6.0.min.js"></script>
-
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
   <style>
     .card {
-      border-radius: 8px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     }
 
-    .modal-shortcut .con-item {
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .modal-shortcut .con-item:hover {
-      transform: scale(1.05);
-    }
-
-    .popup {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      padding: 10px 20px;
-      border-radius: 5px;
-      font-size: 14px;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
-      color: #fff;
-    }
-
-    .popup.success {
-      background-color: #4CAF50;
-      color: #fff;
-    }
-
-    .popup.error {
-      background-color: #F44336;
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       color: white;
     }
 
-    .popup i {
-      margin-right: 5px;
+    .stat-card.success {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
     }
 
-    @media (max-width: 768px) {
-      .desktop {
-        display: none;
-        min-width: 720px;
-      }
+    .stat-card.warning {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
     }
 
-
-    @media (min-width: 768px) {
-      .mobile {
-        display: none;
-        min-width: 720px;
-      }
+    .stat-card.info {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
     }
-    .sidebar-active { color: #0056b3 !important; font-weight: bold; }
+
+    .quick-action-card {
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .quick-action-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebar-active {
+      color: #0056b3 !important;
+      font-weight: bold;
+    }
   </style>
 </head>
 
-<body class="vertical  light  ">
+<body class="vertical light">
   <div class="wrapper">
     <nav class="topnav navbar navbar-light">
       <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
@@ -116,8 +88,7 @@
           <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
+              <?php if ($gender == 'Female') { ?>
                 <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } else { ?>
                 <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
@@ -125,13 +96,9 @@
             </span>
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
+            <div class="col-12 text-left">
+              <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
+              <strong><?= $account_type; ?></strong>
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
@@ -145,387 +112,288 @@
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row align-items-center my-3">
+            <div class="row align-items-center mb-4">
               <div class="col">
-                <h3 class="page-title">General Fees</h3>
+                <h2 class="h4 page-title text-primary">Welcome, <?= $full_name; ?>!</h2>
+                <p class="text-muted mb-0">Here's a quick overview of the school's finances and subscriptions.</p>
               </div>
               <div class="col-auto">
-                <button type="button" class="btn  btn-primary" data-toggle="modal" data-target="#newModal"><span
-                    class="fe fe-plus fe-16 mr-3"></span>New</button>
+                <span class="text-muted mr-2"><?= date('l, F j, Y') ?></span>
               </div>
             </div>
-            <div class="row">
-              <!-- Striped rows -->
-              <div class="col-md-12 my-4">
-                <div class="card shadow">
+            <!-- Statistics Cards -->
+            <div class="row mb-4">
+              <?php
+              // Total Fees Types
+              try {
+                $stmt = $pdo->query("SELECT COUNT(*) FROM compulsory_fees");
+                $total_fees = $stmt->fetchColumn();
+              } catch (Exception $e) {
+                $total_fees = 0;
+              }
+              // Total Invoices
+              try {
+                $stmt = $pdo->query("SELECT COUNT(*) FROM fees_invoices");
+                $total_invoices = $stmt->fetchColumn();
+              } catch (Exception $e) {
+                $total_invoices = 0;
+              }
+              // Total Paid Invoices
+              try {
+                $stmt = $pdo->query("SELECT COUNT(*) FROM fees_invoices where status = 'Paid'");
+                $paid_invoices = $stmt->fetchColumn();
+              } catch (Exception $e) {
+                $paid_invoices = 0;
+              }
+              // Total Unpaid Invoices
+              try {
+                $stmt = $pdo->query("SELECT COUNT(*) FROM fees_invoices where status != 'Paid'");
+                $unpaid_invoices = $stmt->fetchColumn();
+              } catch (Exception $e) {
+                $unpaid_invoices = 0;
+              }
+              // Total Expenses
+              try {
+                $stmt = $pdo->query("SELECT COUNT(*) FROM expenses");
+                $total_expenses = $stmt->fetchColumn();
+              } catch (Exception $e) {
+                $total_expenses = 0;
+              }
+              // Total Subscriptions (sum of all types)
+              try {
+                $stmt = $pdo->query("SELECT COUNT(*) FROM subscriptions");
+                $total_subs = $stmt->fetchColumn();
+              } catch (Exception $e) {
+                $total_subs = 0;
+              }
+              ?>
+              <div class="col-md-6 col-xl-3 mb-4">
+                <div class="card shadow stat-card">
                   <div class="card-body">
-                    <!-- table -->
-                    <table class="table datatables" id="dataTable-1">
-                      <thead>
-                        <tr>
-
-                          <th>#</th>
-                          <th>Class</th>
-                          <th>Category</th>
-                          <th>First Term</th>
-                          <th>Second Term</th>
-                          <th>Third Term</th>
-                          <th>Updated By</th>
-                          <th>Updated On</th>
-                          <th>Action</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-
-                        <?php
-                        $query = "SELECT c.*, x.class, CONCAT(a.first_name, ' ', a.last_name) AS full_name, a.id, c.id AS fee_id
-                        FROM compulsory_fees c 
-                        INNER JOIN classes x ON c.class_id = x.id
-                        LEFT JOIN admin a ON c.updated_by = a.id ORDER BY `type` ASC";
-                        $stmt = $pdo->prepare($query);
-                        $stmt->execute();
-                        $fees_type = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                        if (!$fees_type) {
-                          implode($fees_type);
-                          echo '<p class="text-center">None added Yet!</p>';
-                        } else {
-                          foreach ($fees_type as $index => $fees): ?>
-                            <tr>
-
-                              <td>
-                                <input type="hidden" value="<?= $fees['fee_id']; ?>" class="edit-fee-id" ?>
-                                <input type="hidden" value="<?= $fees['type']; ?>" class="edit-fee-type" ?>
-                                <input type="hidden" value="<?= $fees['first_term']; ?>" class="edit-fee-first_term" ?>
-                                <input type="hidden" value="<?= $fees['second_term']; ?>" class="edit-fee-second_term"
-                                  ?>
-                                <input type="hidden" value="<?= $fees['third_term']; ?>" class="edit-fee-third_term" ?>
-
-                                <?= $index + 1 ?>
-                              </td>
-
-                              <td>
-                                <p class="mb-0 text-muted"><strong>
-                                    <?= $fees['class'] ?></strong>
-                                </p>
-                              </td>
-                              <td>
-                                <p class="mb-0 text-muted">
-                                  <?= $fees['type'] ?>
-                                </p>
-                              </td>
-                              <td>
-                                <p class="mb-0 text-muted">
-                                  <?php $formatted_amount = '₦' . number_format($fees['first_term'], 2);
-                                  echo $formatted_amount;
-                                  ?>
-                                </p>
-                              </td>
-                              <td>
-                                <p class="mb-0 text-muted">
-                                  <?php $formatted_amount = '₦' . number_format($fees['second_term'], 2);
-                                  echo $formatted_amount;
-                                  ?>
-                                </p>
-                              </td>
-                              <td class="mb-0 text-muted">
-                                <?php $formatted_amount = '₦' . number_format($fees['third_term'], 2);
-                                echo $formatted_amount;
-                                ?>
-                              </td>
-
-                              <td class="text-muted">
-                                <?= $fees['full_name'] ?>
-                              </td>
-                              <td class="text-muted">
-                                <?= $fees['updated_on'] ?>
-                              </td>
-                              <td>
-                                <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                                  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                  <span class="text-muted sr-only">Action</span>
-                                </button>
-                                <div class="dropdown-menu dropdown-menu-right">
-                                  <a class="dropdown-item edit">Edit</a>
-                                  <a class="dropdown-item remove">Delete</a>
-                                </div>
-                              </td>
-                            </tr>
-                          <?php endforeach;
-                        } ?>
-
-
-                      </tbody>
-
-                    </table>
-                  </div>
-                </div>
-              </div> <!-- customized table -->
-            </div> <!-- end section -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
-
-
-
-      <!-- edit Modal-->
-      <div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="editModalLabel">Edit Fee</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body">
-              <form id="editForm">
-                <div class="form-group">
-                  <label for="edit-fee-type" class="col-form-label">Fee Category:</label>
-                  <input type="text" class="form-control" name="edit-fee-type" id="edit-fee-type">
-                </div>
-
-                <div class="form-group">
-                  <label for="edit-fee-first_term" class="col-form-label">First Term Amount:</label>
-                  <input type="number" class="form-control" name="edit-fee-first_term" id="edit-fee-first_term">
-                </div>
-
-                <div class="form-group">
-                  <label for="edit-fee-second_term" class="col-form-label">Second Term Amount:</label>
-                  <input type="number" class="form-control" name="edit-fee-second_term" id="edit-fee-second_term">
-                </div>
-
-                <div class="form-group">
-                  <label for="edit-fee-third_term" class="col-form-label">Third Term Amount:</label>
-                  <input type="number" class="form-control" name="edit-fee-third_term" id="edit-fee-third_term">
-                </div>
-
-                <input type="hidden" name="edit-fee-id" id="edit-fee-id" value="">
-              </form>
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn mb-2 btn-primary w-100" id="saveChangesBtn">Save
-                Changes</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- end edit -->
-
-
-
-      <!-- new Modal-->
-      <div class="modal fade" id="newModal" tabindex="-1" role="dialog" aria-labelledby="newModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="newModalLabel">Add New Fee Type</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body">
-              <form id="newForm">
-                <div class="form-row">
-                  <div class="form-group col-6">
-                    <label for="fee-name" class="col-form-label">Fees Type:</label>
-                    <input type="text" class="form-control" name="type" required>
-                  </div>
-                  <div class="form-group col-6">
-                    <label for="class" class="col-form-label">Class</label>
-                    <select id="classSelect" class="form-control" name="class" required>
-                      <?php
-                      $query = "SELECT c.*, s.id AS section_id, s.section FROM classes c INNER JOIN sections s ON c.section_id = s.id WHERE c.status = 1 ORDER BY c.class ASC";
-                      $stmt = $pdo->prepare($query);
-                      $stmt->execute();
-                      $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                      if (count($classes) === 0) {
-                        echo '<option value="" disabled>No class added yet!</option>';
-                      } else {
-                        echo '<option value="" selected disabled>Select Class</option>';
-                        foreach ($classes as $class) {
-                          $classId = $class['id'];
-                          $className = $class['class'];
-                          $classSection = $class['section'];
-                          echo "<option value='$classId'>$className - $classSection Section</option>";
-                        }
-                      }
-                      ?>
-
-                    </select>
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label for="first_term" class="col-form-label">First Term Amount:</label>
-                  <input type="number" class="form-control" name="first_term" required>
-                </div>
-
-                <div class="form-group">
-                  <label for="second_term" class="col-form-label">Second Term Amount:</label>
-                  <input type="number" class="form-control" name="second_term" required>
-                </div>
-
-                <div class="form-group">
-                  <label for="third_term" class="col-form-label">Third Term Amount:</label>
-                  <input type="number" class="form-control" name="third_term" required>
-                </div>
-
-              </form>
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn mb-2 btn-primary w-100" id="saveBtn">Add
-                New Fee</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- end new -->
-
-
-
-      <!-- RemoveConfirmModal -->
-      <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel">Confirmation</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body">
-              Are you sure you want to delete this fee?
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-              <button type="button" class="btn btn-danger confirm-remove">Delete</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog"
-        aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
+                    <div class="row align-items-center">
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-dollar-sign fe-16 text-primary"></i>
+                        </span>
+                      </div>
+                      <div class="col pr-0">
+                        <p class="small text-white-90 mb-0">Total Expenses</p>
+                        <span class="h3 mb-0 text-white"><?= number_format($total_expenses) ?></span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block"
-                data-dismiss="modal" disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
-
-
-
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog"
-        aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <!-- <a href="#" style="text-decoration: none;"> -->
-                  <div class="squircle bg-success justify-content-center">
-                    <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                  </div>
-                  <p class="text-success">Dashboard</p>
-                  <!-- </a> -->
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../academics/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Academics</p>
-                  </a>
                 </div>
               </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
+              <div class="col-md-6 col-xl-3 mb-4">
+                <div class="card shadow stat-card info">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-file-text text-info"></i>
+                        </span>
+                      </div>
+                      <div class="col pr-0">
+                        <p class="small text-white-90 mb-0">Total Invoices</p>
+                        <span class="h3 mb-0 text-white"><?= number_format($total_invoices) ?></span>
+                      </div>
                     </div>
-                    <p class="text-secondary control-panel-text">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">HR</p>
-                  </a>
+                  </div>
                 </div>
               </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
+              <div class="col-md-6 col-xl-3 mb-4">
+                <div class="card shadow stat-card success">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-credit-card text-success"></i>
+                        </span>
+                      </div>
+                      <div class="col pr-0">
+                        <p class="small text-white-90 mb-0">Total Paid</p>
+                        <span class="h3 mb-0 text-white"><?= number_format($paid_invoices) ?></span>
+                      </div>
                     </div>
-                    <p class="text-secondary control-panel-text">Assessments</p>
-                  </a>
+                  </div>
                 </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
+              </div>
+              <div class="col-md-6 col-xl-3 mb-4">
+                <div class="card shadow stat-card warning">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-3 text-center">
+                        <span class="circle circle-sm bg-white bg-opacity-25">
+                          <i class="fe fe-16 fe-coffee text-warning "></i>
+                        </span>
+                      </div>
+                      <div class="col pr-0">
+                        <p class="small text-white-90 mb-0">Total Unpaid</p>
+                        <span class="h3 mb-0 text-white"><?= number_format($unpaid_invoices) ?></span>
+                      </div>
                     </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
+                  </div>
                 </div>
               </div>
             </div>
+            <!-- Quick Actions -->
+            <div class="row mb-4">
+              <div class="col-12">
+                <div class="card shadow">
+                  <div class="card-header">
+                    <h5 class="card-title mb-0">Quick Actions</h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="quick-action-card card border-0 bg-light text-center p-3"
+                          onclick="window.location.href='fees.php'">
+                          <i class="fe fe-layers fe-32 text-primary mb-2"></i>
+                          <h6>General Fees</h6>
+                          <small class="text-muted">Manage all fees</small>
+                        </div>
+                      </div>
+                      <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="quick-action-card card border-0 bg-light text-center p-3"
+                          onclick="window.location.href='invoices.php'">
+                          <i class="fe fe-file-text fe-32 text-success mb-2"></i>
+                          <h6>Invoices</h6>
+                          <small class="text-muted">View and manage invoices</small>
+                        </div>
+                      </div>
+                      <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="quick-action-card card border-0 bg-light text-center p-3"
+                          onclick="window.location.href='expenses.php'">
+                          <i class="fe fe-credit-card fe-32 text-danger mb-2"></i>
+                          <h6>Expenses</h6>
+                          <small class="text-muted">Track school expenses</small>
+                        </div>
+                      </div>
+                      <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="quick-action-card card border-0 bg-light text-center p-3"
+                          onclick="window.location.href='calendar.php'">
+                          <i class="fe fe-calendar fe-32 text-warning mb-2"></i>
+                          <h6>Calendar</h6>
+                          <small class="text-muted">Academic Calendar</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- You can add more dashboard widgets here -->
+
+            <!-- Analytics Charts Row -->
+            <?php
+            // --- FEES COLLECTION TREND (by session & term) ---
+            $feesTrendLabels = [];
+            $feesTrendData = [];
+            $feesQuery = "SELECT session, term, SUM(paid_amount) as total
+                          FROM fees_invoices WHERE status = 'Paid'
+                          GROUP BY session, term ORDER BY session DESC, term DESC LIMIT 8";
+            $feesStmt = $pdo->query($feesQuery);
+            $feesRows = $feesStmt->fetchAll(PDO::FETCH_ASSOC);
+            $feesRows = array_reverse($feesRows); // Chronological order
+            $termNames = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
+            foreach ($feesRows as $row) {
+              $label = $row['session'] . ' - ' . ($termNames[$row['term']] ?? 'Term ' . $row['term']);
+              $feesTrendLabels[] = $label;
+              $feesTrendData[] = (float) $row['total'];
+            }
+
+            // --- EXPENSES BREAKDOWN (by description) ---
+            $expensesLabels = [];
+            $expensesData = [];
+            $expensesColors = [];
+            $expenseQuery = "SELECT description, SUM(amount) as total FROM expenses GROUP BY description ORDER BY total DESC";
+            $expenseStmt = $pdo->query($expenseQuery);
+            $expenseRows = $expenseStmt->fetchAll(PDO::FETCH_ASSOC);
+            $colorPalette = ['#0056b3', '#f39c12', '#e74c3c', '#27ae60', '#8e44ad', '#16a085', '#d35400', '#2c3e50'];
+            $colorIdx = 0;
+            foreach ($expenseRows as $row) {
+              $expensesLabels[] = $row['description'];
+              $expensesData[] = (float) $row['total'];
+              $expensesColors[] = $colorPalette[$colorIdx++ % count($colorPalette)];
+            }
+
+            // --- INVOICES STATUS ---
+            $invStatusLabels = ['Paid', 'Unpaid'];
+            $invStatusData = [0, 0];
+            $invStatusQuery = "SELECT status, COUNT(*) as total FROM fees_invoices GROUP BY status";
+            $invStatusStmt = $pdo->query($invStatusQuery);
+            $invStatusRows = $invStatusStmt->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($invStatusRows as $row) {
+              if (strtolower($row['status']) == 'paid')
+                $invStatusData[0] = (int) $row['total'];
+              else
+                $invStatusData[1] += (int) $row['total'];
+            }
+
+            // --- FEES VS EXPENSES COMPARISON (by session & term) ---
+            $feesVsExpensesLabels = [];
+            $feesVsData = [];
+            $expensesVsData = [];
+            // Get total expenses once
+            $totalExpenses = 0;
+            $expTotalStmt = $pdo->query("SELECT SUM(amount) as total FROM expenses");
+            if ($expTotalStmt) {
+              $totalExpenses = $expTotalStmt->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
+            }
+            $feesVsQuery = "SELECT session, term, SUM(paid_amount) as total FROM fees_invoices WHERE status = 'Paid' GROUP BY session, term ORDER BY session DESC, term DESC LIMIT 8";
+            $feesVsStmt = $pdo->query($feesVsQuery);
+            $feesVsRows = $feesVsStmt->fetchAll(PDO::FETCH_ASSOC);
+            $feesVsRows = array_reverse($feesVsRows);
+            foreach ($feesVsRows as $row) {
+              $label = $row['session'] . ' - ' . ($termNames[$row['term']] ?? 'Term ' . $row['term']);
+              $feesVsExpensesLabels[] = $label;
+              $feesVsData[] = (float) $row['total'];
+              // Use total expenses for each bar
+              $expensesVsData[] = (float) $totalExpenses;
+            }
+            ?>
+            <div class="row mb-4">
+              <div class="col-lg-8 mb-4">
+                <div class="card shadow h-100">
+                  <div class="card-header"><strong>Fees Collection Trend (by Session & Term)</strong></div>
+                  <div class="card-body">
+                    <canvas id="feesTrendChart" height="180"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 mb-4">
+                <div class="card shadow h-100">
+                  <div class="card-header"><strong>Expenses Breakdown</strong></div>
+                  <div class="card-body">
+                    <canvas id="expensesBreakdownChart" height="180"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-4">
+              <div class="col-md-8 mb-4">
+                <div class="card shadow h-100">
+                  <div class="card-header"><strong>Fees vs Expenses (by Session & Term)</strong></div>
+                  <div class="card-body">
+                    <canvas id="feesVsExpensesChart" height="180"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 mb-4">
+                <div class="card shadow h-100">
+                  <div class="card-header"><strong>Invoices Status</strong></div>
+                  <div class="card-body">
+                    <canvas id="invoicesStatusChart" height="180"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- End Analytics Charts Row -->
           </div>
         </div>
       </div>
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
+    </main>
+  </div>
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
@@ -537,187 +405,85 @@
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script src='../js/jquery.validate.min.js'></script>
-  <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
-  </script>
-
-  <!-- edit fee -->
-  <script>
-    //Function to display a popup message
-    function displayPopup(message, success) {
-      var popup = document.createElement('div');
-      popup.className = 'popup ' + (success ? 'success' : 'error');
-
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
-      var icon = document.createElement('i');
-      icon.className = iconClass;
-      popup.appendChild(icon);
-
-      var text = document.createElement('span');
-      text.textContent = message;
-      popup.appendChild(text);
-
-      document.body.appendChild(popup);
-
-      setTimeout(function () {
-        popup.remove();
-      }, 5000);
-    }
-
-    $(document).ready(function () {
-      // Event listener for the edit option
-      $('.table').on('click', '.dropdown-item.edit', function () {
-        // $('').on('click'
-
-        var row = $(this).closest('tr');
-        var feeId = row.find('.edit-fee-id').val();
-        var feeName = row.find('.edit-fee-type').val();
-        var first_term = row.find('.edit-fee-first_term').val();
-        var second_term = row.find('.edit-fee-second_term').val();
-        var third_term = row.find('.edit-fee-third_term').val();
-
-
-        // Update form fields with retrieved data
-        $('#edit-fee-id').val(feeId);
-        $('#edit-fee-type').val(feeName);
-        $('#edit-fee-first_term').val(first_term);
-        $('#edit-fee-second_term').val(second_term);
-        $('#edit-fee-third_term').val(third_term);
-
-        // Show the edit modal
-        $('#editModal').modal('show');
-      });
-    });
-  </script>
-  <script>
-    // Event listener for saving changes
-    $('#saveChangesBtn').on('click', function () {
-
-      form = $('#editForm');
-
-      // Perform AJAX request to update fee information in the database
-      $.ajax({
-        url: 'update-fee.php',
-        type: 'POST',
-        data: form.serialize(),
-        success: function (response) {
-          // Handle success
-          console.log(response);
-          displayPopup('Information updated successfully.', true);
-          // Optionally update the UI to reflect the changes
-          // For example, update the title of the fee row
-          $('#editModal').modal('hide');
-          setTimeout(function () {
-            location.reload();
-          }, 1000);
-        },
-        error: function (xhr, status, error) {
-          // Handle error
-          // console.error(xhr.responseText);
-        }
-      });
-    });
-  </script>
-
-  <!-- add fee -->
-  <script>
-    $(document).ready(function () {
-
-      // Event listener for saving changes
-      $('#saveBtn').on('click', function () {
-
-        form = $('#newForm');
-        // Perform AJAX request to update fee information in the database
-        $.ajax({
-          url: 'add-fee.php',
-          type: 'POST',
-          data: form.serialize(),
-          dataType: 'json',
-          success: function (response) {
-            if (response.success) {
-              displayPopup(response.message, true);
-              // Remove the row from the table
-              $('#newModal').modal('hide');
-              setTimeout(function () {
-                location.reload();
-              }, 1000);
-            } else {
-              displayPopup(response.message, false);
-            }
-          },
-          error: function (xhr, status, error) {
-            // Handle error
-            console.error(xhr.responseText);
-          }
-        });
-      });
-    });
-  </script>
-
-  <!-- remove fee -->
-  <script>
-    // Event delegation for remove action
-    $(document).ready(function () {
-      // Event listener for the edit option
-      $('.dropdown-item.remove').on('click', function () {
-
-        var row = $(this).closest('tr');
-        var feesId = row.find('.edit-fee-id').val();
-        var feeName = row.find('.edit-fee-type').val();
-
-        // Show confirmation modal
-        $('#confirmationModal').modal('show');
-
-        // Add click event listener to the confirmation button
-        $('.confirm-remove').off('click').on('click', function () {
-          // Send AJAX request to remove the subject
-          $.ajax({
-            type: 'POST',
-            url: 'remove_fee.php',
-            data: {
-              id: feesId
-            },
-            dataType: 'json',
-            success: function (response) {
-              if (response.success) {
-                // Remove the row from the table
-                row.remove();
-                displayPopup(response.message, true);
-              } else {
-                displayPopup(response.message, false);
-              }
-            },
-            error: function (error, xhr) {
-              displayPopup('Error occurred during request. Contact Admin', false);
-            },
-          });
-
-          // Hide the modal after action
-          $('#confirmationModal').modal('hide');
-        });
-      });
-    });
-  </script>
-
+  <script src="../js/select2.min.js"></script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
+    // Fees Collection Trend
+    const feesTrendChart = new Chart(document.getElementById('feesTrendChart').getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: <?= json_encode($feesTrendLabels) ?>,
+        datasets: [{
+          label: 'Fees Collected',
+          data: <?= json_encode($feesTrendData) ?>,
+          backgroundColor: 'rgba(0,86,179,0.1)',
+          borderColor: '#0056b3',
+          borderWidth: 3,
+          pointBackgroundColor: '#0056b3',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+    // Expenses Breakdown
+    const expensesBreakdownChart = new Chart(document.getElementById('expensesBreakdownChart').getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: <?= json_encode($expensesLabels) ?>,
+        datasets: [{
+          data: <?= json_encode($expensesData) ?>,
+          backgroundColor: <?= json_encode($expensesColors) ?>,
+          borderWidth: 2
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+    // Invoices Status
+    const invoicesStatusChart = new Chart(document.getElementById('invoicesStatusChart').getContext('2d'), {
+      type: 'pie',
+      data: {
+        labels: <?= json_encode($invStatusLabels) ?>,
+        datasets: [{
+          data: <?= json_encode($invStatusData) ?>,
+          backgroundColor: ['#27ae60', '#e74c3c'],
+          borderWidth: 2
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+    // Fees vs Expenses Comparison
+    const feesVsExpensesChart = new Chart(document.getElementById('feesVsExpensesChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: <?= json_encode($feesVsExpensesLabels) ?>,
+        datasets: [
+          {
+            label: 'Fees Collected',
+            data: <?= json_encode($feesVsData) ?>,
+            backgroundColor: 'rgba(0,86,179,0.7)',
+            borderColor: '#0056b3',
+            borderWidth: 2
+          },
+          {
+            label: 'Expenses',
+            data: <?= json_encode($expensesVsData) ?>,
+            backgroundColor: 'rgba(231,76,60,0.7)',
+            borderColor: '#e74c3c',
+            borderWidth: 2
+          }
+        ]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
+    });
   </script>
+  <?php include 'noty-module.php' ?>
 </body>
 
 </html>

@@ -61,7 +61,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -241,7 +242,8 @@
 
 
                   </div>
-                  <form action="upload-item.php" method="POST" class=" needs-validation" id="tinydash-dropzone" novalidate>
+                  <form action="upload-item.php" method="POST" class=" needs-validation" id="tinydash-dropzone"
+                    novalidate>
 
                     <div class="input-space">
 
@@ -249,7 +251,8 @@
 
                       <div class="form-group mb-3">
                         <label for="address-wpalaceholder">Title</label>
-                        <input type="text" id="address-wpalaceholder" class="form-control" placeholder="Name your upload" required name='name'>
+                        <input type="text" id="address-wpalaceholder" class="form-control"
+                          placeholder="Name your upload" required name='name'>
                         <div class="valid-feedback"> Looks good! </div>
                         <div class="invalid-feedback"> Bad title</div>
                       </div>
@@ -271,9 +274,9 @@
                             if (count($classes) === 0) {
                               echo '<p class="text-center">No class added Yet!</p>';
                             } else {
-                              foreach ($classes as $class) : ?>
+                              foreach ($classes as $class): ?>
                                 <option value="<?= $class['class']; ?>"> <?= $class['class'] ?></option>
-                            <?php endforeach;
+                              <?php endforeach;
                             } ?>
                           </select>
                           <div class="invalid-feedback"> Please select a class. </div>
@@ -294,9 +297,9 @@
                             if (count($subjects) === 0) {
                               echo '<p class="text-center">No class added Yet!</p>';
                             } else {
-                              foreach ($subjects as $subject) : ?>
+                              foreach ($subjects as $subject): ?>
                                 <option value="<?= $subject['subject']; ?>"> <?= $subject['subject'] ?></option>
-                            <?php endforeach;
+                              <?php endforeach;
                             } ?>
                           </select>
                           <div class="invalid-feedback"> Please select a subject. </div>
@@ -322,9 +325,9 @@
                             if (count($upload_status) === 0) {
                               echo '<p class="text-center">No class added Yet!</p>';
                             } else {
-                              foreach ($upload_status as $type) : ?>
+                              foreach ($upload_status as $type): ?>
                                 <option value="<?= $type['type']; ?>"> <?= $type['type'] ?></option>
-                            <?php endforeach;
+                              <?php endforeach;
                             } ?>
                           </select>
                           <div class="invalid-feedback"> Please select a class. </div>
@@ -351,9 +354,9 @@
                             if (count($folders) === 0) {
                               echo '<p class="text-center">No class added Yet!</p>';
                             } else {
-                              foreach ($folders as $folder) : ?>
+                              foreach ($folders as $folder): ?>
                                 <option value="<?= $folder['name']; ?>"> <?= $folder['name'] ?></option>
-                            <?php endforeach;
+                              <?php endforeach;
                             } ?>
                           </select>
                           <div class="invalid-feedback"> Please select a folder. </div>
@@ -366,14 +369,16 @@
                         <div class="form-row">
                           <div class="col-md-6">
                             <div class="custom-control custom-radio">
-                              <input type="radio" class="custom-control-input" id="customControlValidation23" name="permission" checked required value='1'>
+                              <input type="radio" class="custom-control-input" id="customControlValidation23"
+                                name="permission" checked required value='1'>
                               <label class="custom-control-label" for="customControlValidation23">Private</label>
                               <p class="text-muted"> Only I & management will be able to see this. </p>
                             </div>
                           </div>
                           <div class="col-md-6">
                             <div class="custom-control custom-radio mb-3">
-                              <input type="radio" class="custom-control-input" id="customControlValidation34" name="permission" required value='2'>
+                              <input type="radio" class="custom-control-input" id="customControlValidation34"
+                                name="permission" required value='2'>
                               <label class="custom-control-label" for="customControlValidation34">Public</label>
                               <p class="text-muted"> Others will be able to see this.
                               </p>
@@ -387,7 +392,8 @@
                           <div class="form-group mb-3">
                             <p class="mb-3">Available To Teachers</p>
                             <div class="custom-control custom-switch">
-                              <input type="checkbox" checked class="custom-control-input" id="customSwitch1" name='students'>
+                              <input type="checkbox" checked class="custom-control-input" id="customSwitch1"
+                                name='students'>
                               <label class="custom-control-label" for="customSwitch1">Yes</label>
                             </div>
                           </div>
@@ -455,11 +461,13 @@
           </div>
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -472,11 +480,13 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -647,42 +657,42 @@
         ['bold', 'italic', 'underline', 'strike'],
         ['blockquote', 'code-block'],
         [{
-            'header': 1
-          },
-          {
-            'header': 2
-          }
+          'header': 1
+        },
+        {
+          'header': 2
+        }
         ],
         [{
-            'list': 'ordered'
-          },
-          {
-            'list': 'bullet'
-          }
+          'list': 'ordered'
+        },
+        {
+          'list': 'bullet'
+        }
         ],
         [{
-            'script': 'sub'
-          },
-          {
-            'script': 'super'
-          }
+          'script': 'sub'
+        },
+        {
+          'script': 'super'
+        }
         ],
         [{
-            'indent': '-1'
-          },
-          {
-            'indent': '+1'
-          }
+          'indent': '-1'
+        },
+        {
+          'indent': '+1'
+        }
         ], // outdent/indent
         [{
           'direction': 'rtl'
         }], // text direction
         [{
-            'color': []
-          },
-          {
-            'background': []
-          }
+          'color': []
+        },
+        {
+          'background': []
+        }
         ], // dropdown with defaults from theme
         [{
           'align': []
@@ -697,14 +707,14 @@
       });
     }
     // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function() {
+    (function () {
       'use strict';
-      window.addEventListener('load', function() {
+      window.addEventListener('load', function () {
         // Fetch all the forms we want to apply custom Bootstrap validation styles to
         var forms = document.getElementsByClassName('needs-validation');
         // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function(form) {
-          form.addEventListener('submit', function(event) {
+        var validation = Array.prototype.filter.call(forms, function (form) {
+          form.addEventListener('submit', function (event) {
             if (form.checkValidity() === false) {
               event.preventDefault();
               event.stopPropagation();
@@ -811,7 +821,7 @@
     </script> -->
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

@@ -100,7 +100,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -229,14 +230,16 @@
                           <td>1</td>
                           <td>Primary One</td>
                           <td>Primary</td>
-                          <td><a href="curriculum.php?class=Primary%201" style="text-decoration: none;">Explore <span class="fe fe-arrow-right"></span></a></td>
+                          <td><a href="curriculum.php?class=Primary%201" style="text-decoration: none;">Explore <span
+                                class="fe fe-arrow-right"></span></a></td>
 
                         </tr>
                         <tr>
                           <td>2</td>
                           <td>Primary Two</td>
                           <td>Primary</td>
-                          <td><a href="curriculum.php?class=Primary%202" style="text-decoration: none;">Explore <span class="fe fe-arrow-right"></span></a></td>
+                          <td><a href="curriculum.php?class=Primary%202" style="text-decoration: none;">Explore <span
+                                class="fe fe-arrow-right"></span></a></td>
 
                         </tr>
                         <!-- Continue adding rows for Primary Three to SS3 -->
@@ -245,14 +248,16 @@
                           <td>3</td>
                           <td>Primary Three</td>
                           <td>Primary</td>
-                          <td><a href="curriculum.php?class=Primary%203" style="text-decoration: none;">Explore <span class="fe fe-arrow-right"></span></a></td>
+                          <td><a href="curriculum.php?class=Primary%203" style="text-decoration: none;">Explore <span
+                                class="fe fe-arrow-right"></span></a></td>
 
                         </tr>
                         <tr>
                           <td>4</td>
                           <td>Primary Four</td>
                           <td>Primary</td>
-                          <td><a href="curriculum.php?class=Primary%204" style="text-decoration: none;">Explore <span class="fe fe-arrow-right"></span></a></td>
+                          <td><a href="curriculum.php?class=Primary%204" style="text-decoration: none;">Explore <span
+                                class="fe fe-arrow-right"></span></a></td>
 
                         </tr>
 
@@ -261,7 +266,8 @@
                           <td>5</td>
                           <td>Primary Five</td>
                           <td>Primary</td>
-                          <td><a href="curriculum.php?class=Primary%205" style="text-decoration: none;">Explore <span class="fe fe-arrow-right"></span></a></td>
+                          <td><a href="curriculum.php?class=Primary%205" style="text-decoration: none;">Explore <span
+                                class="fe fe-arrow-right"></span></a></td>
 
                         </tr>
 
@@ -270,7 +276,8 @@
                           <td>6</td>
                           <td>Primary Six</td>
                           <td>Primary</td>
-                          <td><a href="curriculum.php?class=Primary%206" style="text-decoration: none;">Explore <span class="fe fe-arrow-right"></span></a></td>
+                          <td><a href="curriculum.php?class=Primary%206" style="text-decoration: none;">Explore <span
+                                class="fe fe-arrow-right"></span></a></td>
 
                         </tr>
 
@@ -278,21 +285,24 @@
                           <td>7</td>
                           <td>Jss One</td>
                           <td>Junior Secondary</td>
-                          <td><a href="curriculum.php?class=Jss%201" style="text-decoration: none;">Explore <span class="fe fe-arrow-right"></span></a></td>
+                          <td><a href="curriculum.php?class=Jss%201" style="text-decoration: none;">Explore <span
+                                class="fe fe-arrow-right"></span></a></td>
 
                         </tr>
                         <tr>
                           <td>8</td>
                           <td>Jss Two</td>
                           <td>Junior Secondary</td>
-                          <td><a href="curriculum.php?class=Jss%202" style="text-decoration: none;">Explore <span class="fe fe-arrow-right"></span></a></td>
+                          <td><a href="curriculum.php?class=Jss%202" style="text-decoration: none;">Explore <span
+                                class="fe fe-arrow-right"></span></a></td>
 
                         </tr>
                         <tr>
                           <td>9</td>
                           <td>Jss Three</td>
                           <td>Junior Secondary</td>
-                          <td><a href="curriculum.php?class=Jss%203" style="text-decoration: none;">Explore <span class="fe fe-arrow-right"></span></a></td>
+                          <td><a href="curriculum.php?class=Jss%203" style="text-decoration: none;">Explore <span
+                                class="fe fe-arrow-right"></span></a></td>
 
                         </tr>
 
@@ -301,21 +311,24 @@
                           <td>10</td>
                           <td>SSS One</td>
                           <td>Senior Secondary</td>
-                          <td><a href="curriculum.php?class=SSS%201" style="text-decoration: none;">Explore <span class="fe fe-arrow-right"></span></a></td>
+                          <td><a href="curriculum.php?class=SSS%201" style="text-decoration: none;">Explore <span
+                                class="fe fe-arrow-right"></span></a></td>
 
                         </tr>
                         <tr>
                           <td>11</td>
                           <td>SSSS Two</td>
                           <td>Senior Secondary</td>
-                          <td><a href="curriculum.php?class=SSS%202" style="text-decoration: none;">Explore <span class="fe fe-arrow-right"></span></a></td>
+                          <td><a href="curriculum.php?class=SSS%202" style="text-decoration: none;">Explore <span
+                                class="fe fe-arrow-right"></span></a></td>
 
                         </tr>
                         <tr>
                           <td>12</td>
                           <td>SSS Three</td>
                           <td>Senior Secondary</td>
-                          <td><a href="curriculum.php?class=SSS%203" style="text-decoration: none;">Explore <span class="fe fe-arrow-right"></span></a></td>
+                          <td><a href="curriculum.php?class=SSS%203" style="text-decoration: none;">Explore <span
+                                class="fe fe-arrow-right"></span></a></td>
 
                         </tr>
                       </tbody>
@@ -326,7 +339,8 @@
             </div> <!-- .col-12 -->
           </div> <!-- .row -->
         </div> <!-- .container-fluid -->
-        <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+        <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+          aria-hidden="true">
           <div class="modal-dialog modal-sm" role="document">
             <div class="modal-content">
               <div class="modal-header">
@@ -393,7 +407,8 @@
             </div>
           </div>
         </div>
-        <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+        <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog"
+          aria-labelledby="defaultModalLabel" aria-hidden="true">
           <div class="modal-dialog" role="document">
             <div class="modal-content">
               <div class="modal-header">
@@ -485,7 +500,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

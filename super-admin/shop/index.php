@@ -96,7 +96,8 @@
             </a>
           </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
               <span class="avatar avatar-sm mt-2">
                 <?php
                 if ($gender == 'Female') { ?>
@@ -142,8 +143,10 @@
                     </div>
                   </div>
                   <div class="form-group">
-                    <button type="button" class="btn btn-sm"><span class="fe fe-refresh-ccw fe-16 text-muted"></span></button>
-                    <button type="button" class="btn btn-sm mr-2"><span class="fe fe-filter fe-16 text-muted"></span></button>
+                    <button type="button" class="btn btn-sm"><span
+                        class="fe fe-refresh-ccw fe-16 text-muted"></span></button>
+                    <button type="button" class="btn btn-sm mr-2"><span
+                        class="fe fe-filter fe-16 text-muted"></span></button>
                   </div>
                 </form>
               </div>
@@ -215,7 +218,7 @@
                     </div>
                     <?php
                     // Your database connection and other configurations here
-
+                    
                     // Fetch total sales amount and number of orders for each month
                     $sql = "SELECT 
             DATE_FORMAT(, '%Y-%m') AS order_month, 
@@ -249,13 +252,13 @@
                       var columnChart;
                       var columnChartoptions = {
                         series: [{
-                            name: "Sales",
-                            data: <?php echo $totalSalesJSON; ?>
-                          },
-                          {
-                            name: "Orders",
-                            data: <?php echo $orderCountJSON; ?>
-                          }
+                          name: "Sales",
+                          data: <?php echo $totalSalesJSON; ?>
+                        },
+                        {
+                          name: "Orders",
+                          data: <?php echo $orderCountJSON; ?>
+                        }
                         ],
                         chart: {
                           type: "bar",
@@ -275,7 +278,7 @@
                         },
                         yaxis: {
                           labels: {
-                            formatter: function(val) {
+                            formatter: function (val) {
                               return val.toFixed(2); // Format y-axis labels
                             }
                           }
@@ -483,7 +486,7 @@ GROUP BY MONTH(order_date)";
                       },
                       tooltip: {
                         y: {
-                          formatter: function(val) {
+                          formatter: function (val) {
                             if (val > 1) {
                               return val + " orders"
                             } else {
@@ -570,7 +573,7 @@ GROUP BY MONTH(order_date)";
                     var chartColors = <?php echo json_encode($chartColors); ?>;
 
                     // Create data object with x and y values for each product
-                    var chartData = chartSeries.map(function(item) {
+                    var chartData = chartSeries.map(function (item) {
                       return {
                         x: item.x,
                         y: item.y
@@ -675,11 +678,13 @@ GROUP BY MONTH(order_date)";
         </div>
       </div> <!-- .row -->
   </div> <!-- .container-fluid -->
-  <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+  <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-sm" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+          <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+            data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
         </div>
         <div class="modal-body">
           <div class="list-group list-group-flush my-n3">
@@ -692,12 +697,14 @@ GROUP BY MONTH(order_date)";
             </div>
           </div> <!-- / .list-group -->
         </div>
-        <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+        <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+            disabled>Clear All</button> </div>
       </div>
     </div>
   </div>
 
-  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -901,42 +908,42 @@ GROUP BY MONTH(order_date)";
         ['bold', 'italic', 'underline', 'strike'],
         ['blockquote', 'code-block'],
         [{
-            'header': 1
-          },
-          {
-            'header': 2
-          }
+          'header': 1
+        },
+        {
+          'header': 2
+        }
         ],
         [{
-            'list': 'ordered'
-          },
-          {
-            'list': 'bullet'
-          }
+          'list': 'ordered'
+        },
+        {
+          'list': 'bullet'
+        }
         ],
         [{
-            'script': 'sub'
-          },
-          {
-            'script': 'super'
-          }
+          'script': 'sub'
+        },
+        {
+          'script': 'super'
+        }
         ],
         [{
-            'indent': '-1'
-          },
-          {
-            'indent': '+1'
-          }
+          'indent': '-1'
+        },
+        {
+          'indent': '+1'
+        }
         ], // outdent/indent
         [{
           'direction': 'rtl'
         }], // text direction
         [{
-            'color': []
-          },
-          {
-            'background': []
-          }
+          'color': []
+        },
+        {
+          'background': []
+        }
         ], // dropdown with defaults from theme
         [{
           'align': []
@@ -951,14 +958,14 @@ GROUP BY MONTH(order_date)";
       });
     }
     // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function() {
+    (function () {
       'use strict';
-      window.addEventListener('load', function() {
+      window.addEventListener('load', function () {
         // Fetch all the forms we want to apply custom Bootstrap validation styles to
         var forms = document.getElementsByClassName('needs-validation');
         // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function(form) {
-          form.addEventListener('submit', function(event) {
+        var validation = Array.prototype.filter.call(forms, function (form) {
+          form.addEventListener('submit', function (event) {
             if (form.checkValidity() === false) {
               event.preventDefault();
               event.stopPropagation();
@@ -990,7 +997,7 @@ GROUP BY MONTH(order_date)";
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

@@ -1,18 +1,125 @@
-<?php require('../settings.php');
+<?php
+declare(strict_types=1);
 
-if (isset($_POST['admission_no']) || isset($_GET['admission_no'])) {
-  $admission_no = $_POST['admission_no'] ?? $_GET['admission_no'];
-} else {
+require('../settings.php');
+
+function e(string $v): string
+{
+  return htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+}
+
+// Ensure CSRF token exists (shared with other pages)
+if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+  $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrf = $_SESSION['csrf_token'];
+
+// ---- Input + CSRF gate ----
+// SECURITY: prefer POST only (keep GET support only if you really need it)
+$admission_no = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $postedCsrf = $_POST['csrf_token'] ?? '';
+  if (!is_string($postedCsrf) || !hash_equals($csrf, $postedCsrf)) {
+    http_response_code(419);
+    exit('Invalid session. Please refresh and try again.');
+  }
+  $admission_no = $_POST['admission_no'] ?? null;
+} elseif (isset($_GET['admission_no'])) {
+  // If you keep GET, sanitize and ALSO require a CSRF token in query string (optional but recommended)
+  // For now, allow GET for backwards compatibility but restrict it.
+  $admission_no = $_GET['admission_no'];
+}
+
+if (!is_string($admission_no) || trim($admission_no) === '') {
   header("Location: students.php");
   exit;
 }
 
+$admission_no = trim($admission_no);
+
+// Safe defaults for header
+$gender = isset($gender) && is_string($gender) ? $gender : 'Male';
+$full_name = isset($full_name) && is_string($full_name) && $full_name !== '' ? $full_name : 'Super Admin';
+$account_type = isset($account_type) && is_string($account_type) && $account_type !== '' ? $account_type : 'Super Admin';
+
+// ---- Helpers (moved outside if blocks) ----
+function displayIfEmpty(?string $value): string
+{
+  $v = trim((string) $value);
+  return $v === '' ? 'Nill' : $v;
+}
+
+function getTermName(int $term): string
+{
+  return match ($term) {
+    1 => 'First Term',
+    2 => 'Second Term',
+    3 => 'Third Term',
+    default => 'Unknown Term',
+  };
+}
+
+function getSessionName(PDO $pdo, int $sessionId): string
+{
+  try {
+    $stmt = $pdo->prepare("SELECT session FROM sessions WHERE id = :id LIMIT 1");
+    $stmt->execute([':id' => $sessionId]);
+    $row = $stmt->fetch();
+    return $row && isset($row['session']) ? (string) $row['session'] : 'Unknown Session';
+  } catch (Throwable $e) {
+    error_log('[student.php] getSessionName failed: ' . $e->getMessage());
+    return 'Unknown Session';
+  }
+}
+
+// ---- Load student ----
+$student = null;
+$load_error = false;
+
+try {
+  // Select only what you actually use, and alias class name
+  $sql = "
+    SELECT
+      s.id,
+      s.admission_no,
+      s.firstName,
+      s.lastName,
+      s.class_id,
+      s.gender,
+      s.religion,
+      s.address,
+      s.city,
+      s.state,
+      s.country,
+      s.dob,
+      s.email,
+      s.phoneNumber,
+      s.term,
+      s.session,
+      s.join_date,
+      s.photo,
+      s.bloodGroup,
+      s.height,
+      s.weight,
+      s.disorder,
+      s.status,
+      c.class AS class_name
+    FROM students s
+    INNER JOIN classes c ON s.class_id = c.id
+    WHERE s.admission_no = :admission_no
+    LIMIT 1
+  ";
+  $stmt = $pdo->prepare($sql);
+  $stmt->execute([':admission_no' => $admission_no]);
+  $student = $stmt->fetch();
+} catch (Throwable $e) {
+  error_log('[student.php] Failed loading student: ' . $e->getMessage());
+  $load_error = true;
+}
 ?>
 <!doctype html>
 <html lang="en">
-<form id="hiddenForm" method="POST">
-  <input type="hidden" name="admission_no" value="<?= $admission_no ?>">
-</form>
 
 <head>
   <meta charset="utf-8">
@@ -21,18 +128,15 @@ if (isset($_POST['admission_no']) || isset($_GET['admission_no'])) {
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
   <title>Student Profile - Academics | Rinda AMS</title>
-  <!-- Simple bar CSS -->
+
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
   <link href="../overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+
   <style>
     .card {
       border-radius: 8px;
@@ -57,7 +161,6 @@ if (isset($_POST['admission_no']) || isset($_GET['admission_no'])) {
       display: flex;
       align-items: center;
       background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
       color: #fff;
     }
 
@@ -82,7 +185,6 @@ if (isset($_POST['admission_no']) || isset($_GET['admission_no'])) {
       }
     }
 
-
     @media (min-width: 768px) {
       .mobile {
         display: none;
@@ -92,16 +194,20 @@ if (isset($_POST['admission_no']) || isset($_GET['admission_no'])) {
   </style>
 </head>
 
-<body class="vertical  light  ">
+<body class="vertical light">
+
+  <!-- hidden form must be inside body to keep valid HTML -->
+  <form id="hiddenForm" method="POST" action="student.php" style="display:none;">
+    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+    <input type="hidden" name="admission_no" value="<?= e($admission_no) ?>">
+  </form>
+
   <div class="wrapper">
     <nav class="topnav navbar navbar-light">
       <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
+
       <ul class="nav">
         <li class="nav-item">
           <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
@@ -116,29 +222,25 @@ if (isset($_POST['admission_no']) || isset($_GET['admission_no'])) {
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
-
           </a>
         </li>
+
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
+              <?php if ($gender === 'Female') { ?>
                 <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } else { ?>
                 <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } ?>
             </span>
           </a>
+
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
+            <div class="col-12 text-left">
+              <p style="padding: 0%; margin: 0%;"><?= e($full_name); ?></p>
+              <strong><?= e($account_type); ?></strong>
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
@@ -148,220 +250,50 @@ if (isset($_POST['admission_no']) || isset($_GET['admission_no'])) {
         </li>
       </ul>
     </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-        </div>
 
-        <!-- <div class="btn-box w-100 mt-4 mb-1">
-          <a href="../" class="btn mb-2 btn-primary btn-lg btn-block">
-            <i class="fe fe-arrow-left fe-12 mx-2"></i><span class="small">Back To Dashboard</span>
-          </a>
-        </div> -->
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-              </i>
-            </a>
-          </li>
+    <?php include 'sidebar.php'; ?>
 
-          <!-- Acadmics -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Academics</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="classes.php">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">Class</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="section.php">
-                <i class="fe fe-copy fe-16"></i>
-                <span class="ml-3 item-text">Section</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="subjects.php">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">Subject</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="class_management.php">
-                <i class="fe fe-fast-forward fe-16"></i>
-                <span class="ml-3 item-text">Class Management</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-          <!-- Admission -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Admission</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="admit_student.php">
-                <i class="fe fe-user-plus fe-16"></i>
-                <span class="ml-3 item-text">Admit New Student</span>
-                </i>
-              </a>
-            </li>
-            <!-- <li class="nav-item">
-              <a class="nav-link" href="enroll_student.php">
-                <i class="fe fe-user-plus fe-16"></i>
-                <span class="ml-3 item-text">Enroll into Islamiyyah</span>
-                </i>
-              </a>
-            </li> -->
-            <li class="nav-item">
-              <a class="nav-link" href="applications.php">
-                <i class="fe fe-file-plus fe-16"></i>
-                <span class="ml-3 item-text">Student Applications</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="admissions.php">
-                <i class="fe fe-file-text fe-16"></i>
-                <span class="ml-3 item-text">Admitted Students</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="parents.php">
-                <i class="fe fe-zoom-in fe-16"></i>
-                <span class="ml-3 item-text">Manage Student Parents</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-
-          <!-- Extra -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extra</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-slash fe-16"></i>
-                <span class="ml-3 item-text">Disable Students</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="export-data.php">
-                <i class="fe fe-printer fe-16"></i>
-                <span class="ml-3 item-text">Students Export</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-      </nav>
-    </aside>
 
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
+
             <div class="row align-items-center my-3">
               <div class="col">
                 <h2 class="page-title">Student Profile</h2>
               </div>
             </div>
-            <div class="col-md-12 mb-12 my-3 " id="studentInfoWindow">
+
+            <?php if ($load_error): ?>
+              <div class="alert alert-danger">Could not load student right now. Please refresh.</div>
+            <?php endif; ?>
+
+            <div class="col-md-12 mb-12 my-3" id="studentInfoWindow">
               <div class="card profile shadow">
                 <div class="card-body my-4">
                   <div class="row align-items-center">
-                    <?php
-                    // Assuming you have already established a PDO connection named $pdo
-                    
 
-
-                    // SQL query to fetch student data based on admission number
-                    $sql = "SELECT s.*, c.class
-                    FROM students s
-                    INNER JOIN classes c ON s.class_id = c.id
-                    WHERE s.admission_no = :admission_no";
-
-                    $stmt = $pdo->prepare($sql);
-                    $stmt->bindParam(':admission_no', $admission_no);
-                    $stmt->execute();
-                    $student = $stmt->fetch(PDO::FETCH_ASSOC);
-
-                    // Function to display "Nill" if value is empty
-                    function displayIfEmpty($value)
-                    {
-                      return empty($value) ? 'Nill' : $value;
-                    }
-
-                    // Check if student data exists
-                    if ($student) {
-
-
-
-                      function getSessionName($sessionId)
-                      {
-                        global $pdo;
-                        $query = "SELECT session FROM sessions WHERE id = :sessionId";
-                        $stmt = $pdo->prepare($query);
-                        $stmt->bindParam(':sessionId', $sessionId, PDO::PARAM_INT);
-                        $stmt->execute();
-                        $result = $stmt->fetch(PDO::FETCH_ASSOC);
-                        return ($result) ? $result['session'] : "Unknown Session";
-                      }
-
-
-
-                      function getTermName($term)
-                      {
-                        switch ($term) {
-                          case 1:
-                            return "First Term";
-                            break;
-                          case 2:
-                            return "Second Term";
-                            break;
-                          case 3:
-                            return "Third Term";
-                            break;
-                          default:
-                            return "Unknown Term";
-                        }
-                      }
-                      // Output the student data in the form
-                      ?>
+                    <?php if ($student): ?>
                       <div class="col-md-3 text-center mb-5">
                         <a href="#!" class="avatar avatar-xl">
-                          <?php if (!empty($student['photo'])) { ?>
-                            <img src="../../uploads/student-profiles/<?= $student['photo'] ?>" alt="..."
+                          <?php if (!empty($student['photo'])): ?>
+                            <img
+                              src="../../uploads/student-profiles/<?= htmlspecialchars((string) $student['photo'], ENT_QUOTES, 'UTF-8'); ?>"
+                              alt="Student Photo" class="avatar-img rounded-circle">
+
+                          <?php elseif ($student['gender'] === 'Male'): ?>
+                            <img src="../../uploads/student-profiles/1.jpeg" alt="Male Student"
                               class="avatar-img rounded-circle">
-                          <?php } else { ?>
-                            <img src="../../uploads/student-profiles/1.png" alt="..." class="avatar-img rounded-circle">
-                          <?php } ?>
 
+                          <?php elseif ($student['gender'] === 'Female'): ?>
+                            <img src="../../uploads/student-profiles/2.jpeg" alt="Female Student"
+                              class="avatar-img rounded-circle">
 
+                          <?php else: ?>
+                            <img src="../../uploads/student-profiles/1.jpeg" alt="Student"
+                              class="avatar-img rounded-circle">
+                          <?php endif; ?>
                         </a>
                       </div>
 
@@ -369,321 +301,334 @@ if (isset($_POST['admission_no']) || isset($_GET['admission_no'])) {
                         <div class="row align-items-center">
                           <div class="col-md-7">
                             <h4 class="mb-1 student-name">
-                              <?= displayIfEmpty($student['firstName'] . ' ' . $student['lastName']); ?>
+                              <?= e(displayIfEmpty(($student['firstName'] ?? '') . ' ' . ($student['lastName'] ?? ''))); ?>
                             </h4>
-                            <p class="mb-3"><span class="badge badge-dark student-grade">
-                                <?= displayIfEmpty($student['admission_no']); ?>
-                              </span></p>
+                            <p class="mb-3">
+                              <span class="badge badge-dark student-grade">
+                                <?= e(displayIfEmpty((string) ($student['admission_no'] ?? ''))); ?>
+                              </span>
+                            </p>
                           </div>
-                          <div class="col">
-                          </div>
+                          <div class="col"></div>
                         </div>
+
                         <div class="row mb-4">
                           <div class="col-md-7">
                             <div class="row">
                               <p class="text-muted">Class: </p>
-                              <p class="student-class">
-                                <?= displayIfEmpty($student['class']); ?>
+                              <p class="student-class"><?= e(displayIfEmpty((string) ($student['class_name'] ?? ''))); ?>
                               </p>
                             </div>
                             <div class="row">
                               <p class="text-muted">Gender: </p>
-                              <p class="student-gender">
-                                <?= displayIfEmpty($student['gender']); ?>
-                              </p>
+                              <p class="student-gender"><?= e(displayIfEmpty((string) ($student['gender'] ?? ''))); ?></p>
                             </div>
                             <div class="row">
                               <p class="text-muted">Date of Birth: </p>
-                              <p class="student-dob">
-                                <?= displayIfEmpty($student['dob']); ?>
-                              </p>
+                              <p class="student-dob"><?= e(displayIfEmpty((string) ($student['dob'] ?? ''))); ?></p>
                             </div>
                             <div class="row">
                               <p class="text-muted">Religion: </p>
-                              <p class="student-religion">
-                                <?= displayIfEmpty($student['religion']); ?>
+                              <p class="student-religion"><?= e(displayIfEmpty((string) ($student['religion'] ?? ''))); ?>
                               </p>
                             </div>
                             <div class="row">
                               <p class="text-muted">Blood Group: </p>
                               <p class="student-blood-group">
-                                <?= displayIfEmpty($student['bloodGroup']); ?>
+                                <?= e(displayIfEmpty((string) ($student['bloodGroup'] ?? ''))); ?>
                               </p>
                             </div>
                             <div class="row">
                               <p class="text-muted">Height: </p>
-                              <p class="student-height">
-                                <?= displayIfEmpty($student['height']); ?>
-                              </p>
+                              <p class="student-height"><?= e(displayIfEmpty((string) ($student['height'] ?? ''))); ?></p>
                             </div>
                             <div class="row">
                               <p class="text-muted">Weight: </p>
-                              <p class="student-weight">
-                                <?= displayIfEmpty($student['weight']); ?>
-                              </p>
+                              <p class="student-weight"><?= e(displayIfEmpty((string) ($student['weight'] ?? ''))); ?></p>
                             </div>
                             <div class="row">
                               <p class="text-muted">Disorder: </p>
-                              <p class="student-disorder">
-                                <?= displayIfEmpty($student['disorder']); ?>
+                              <p class="student-disorder"><?= e(displayIfEmpty((string) ($student['disorder'] ?? ''))); ?>
                               </p>
                             </div>
                           </div>
+
                           <div class="col">
                             <div class="row">
                               <p class="text-muted">Email: </p>
-                              <p class="student-email">
-                                <?= displayIfEmpty($student['email']); ?>
-                              </p>
+                              <p class="student-email"><?= e(displayIfEmpty((string) ($student['email'] ?? ''))); ?></p>
                             </div>
                             <div class="row">
                               <p class="text-muted">Phone Number: </p>
-                              <p class="student-phone">
-                                <?= displayIfEmpty($student['phoneNumber']); ?>
+                              <p class="student-phone"><?= e(displayIfEmpty((string) ($student['phoneNumber'] ?? ''))); ?>
                               </p>
                             </div>
                             <div class="row">
                               <p class="text-muted">Admitted Term: </p>
                               <p class="student-admitted-term">
-                                <?= displayIfEmpty(getTermName($student['term'])); ?>
+                                <?= e(displayIfEmpty(getTermName((int) ($student['term'] ?? 0)))); ?>
                               </p>
                             </div>
                             <div class="row">
                               <p class="text-muted">Admitted Session: </p>
                               <p class="student-admitted-session">
-                                <?= displayIfEmpty(getSessionName($student['session'])); ?>
+                                <?= e(displayIfEmpty(getSessionName($pdo, (int) ($student['session'] ?? 0)))); ?>
                               </p>
                             </div>
-
                             <div class="row">
                               <p class="text-muted">Address: </p>
-                              <p class="student-address">
-                                <?= displayIfEmpty($student['address']); ?>
+                              <p class="student-address"><?= e(displayIfEmpty((string) ($student['address'] ?? ''))); ?>
                               </p>
                             </div>
                             <div class="row">
                               <p class="text-muted">City: </p>
-                              <p class="student-city">
-                                <?= displayIfEmpty($student['city']); ?>
-                              </p>
+                              <p class="student-city"><?= e(displayIfEmpty((string) ($student['city'] ?? ''))); ?></p>
                             </div>
                             <div class="row">
                               <p class="text-muted">State: </p>
-                              <p class="student-state">
-                                <?= displayIfEmpty($student['state']); ?>
-                              </p>
+                              <p class="student-state"><?= e(displayIfEmpty((string) ($student['state'] ?? ''))); ?></p>
                             </div>
                             <div class="row">
                               <p class="text-muted">Country: </p>
-                              <p class="student-country">
-                                <?= displayIfEmpty($student['country']); ?>
+                              <p class="student-country"><?= e(displayIfEmpty((string) ($student['country'] ?? ''))); ?>
                               </p>
                             </div>
                           </div>
                         </div>
-                        <div class="row ">
+
+                        <div class="row">
                           <div class="col-md-4 mb-2">
-                            <span class=" mb-0 ">Admission Date <span id="student-joined">
-                                <?= displayIfEmpty($student['join_date']); ?>
-                              </span></span>
+                            <span class="mb-0">Admission Date <span
+                                id="student-joined"><?= e(displayIfEmpty((string) ($student['join_date'] ?? ''))); ?></span></span>
                           </div>
+
                           <div class="row mb-2">
                             <form class="m-1" action="edit_student.php" method="post">
-                              <input type="hidden" name="admission_no" value="<?php echo $admission_no; ?>">
+                              <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                              <input type="hidden" name="admission_no" value="<?= e((string) $admission_no); ?>">
                               <button type="submit" class="btn mb-2 btn-outline-primary">Edit Profile</button>
                             </form>
+
                             <form class="m-1" action="parents.php" method="post">
-                              <input type="hidden" name="id" value="<?php echo $student['id']; ?>">
+                              <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                              <input type="hidden" name="id" value="<?= (int) $student['id']; ?>">
                               <button type="submit" class="btn mb-2 btn-outline-primary">Manage Parents</button>
                             </form>
+
                             <form class="m-1" action="class_management.php" method="post">
-                              <input type="hidden" name="id" value="<?= $student['id'] ?>">
+                              <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                              <input type="hidden" name="id" value="<?= (int) $student['id']; ?>">
                               <button type="submit" class="btn mb-2 btn-outline-primary">Manage Class</button>
                             </form>
 
-                            <?php if ($student['status'] == 1) { ?>
+                            <?php if ((int) $student['status'] === 1): ?>
                               <form class="m-1" id="change-student-status" method="post">
-                                <input type="hidden" name="studentId" value="<?= $student['id']; ?>">
+                                <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                                <input type="hidden" name="studentId" value="<?= (int) $student['id']; ?>">
                                 <input type="hidden" name="status" value="0">
-                                <button type="submit"
-                                  class="change-status btn mb-2 btn-outline-danger change-status">Disable Student</button>
+                                <button type="submit" class="change-status btn mb-2 btn-outline-danger">Disable
+                                  Student</button>
                               </form>
-
-                            <?php } else { ?>
+                            <?php else: ?>
                               <form class="m-1" id="change-student-status" method="post">
-                                <input type="hidden" name="studentId" value="<?= $student['id']; ?>">
+                                <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                                <input type="hidden" name="studentId" value="<?= (int) $student['id']; ?>">
                                 <input type="hidden" name="status" value="1">
                                 <button type="submit" class="change-status btn mb-2 btn-outline-success">Enable
                                   Student</button>
                               </form>
+                            <?php endif; ?>
 
-                            <?php } ?>
-
-                            <!-- <button type="button" class="btn mb-2 btn-outline-secondary"></button>
-                            <button type="button" class="btn mb-2 btn-outline-success">Manage Class</button>
-                            <button type="button" class="btn mb-2 btn-outline-danger">Disable</button> -->
                           </div>
                         </div>
+
                       </div>
-                      <?php
-                    } else {
-                      // If student data not found, display a message
-                      echo "Student data not found.";
-                    }
-                    ?>
+                    <?php else: ?>
+                      <div class="col-12">
+                        <div class="alert alert-warning mb-0">Student data not found.</div>
+                      </div>
+                    <?php endif; ?>
 
                   </div>
-                </div> <!-- / .row- -->
-              </div> <!-- / .card-body - -->
-            </div> <!-- / .card- -->
-          </div> <!-- / .col- -->
-
-        </div> <!-- .col-12 -->
-      </div> <!-- .row -->
-  </div> <!-- .container-fluid -->
-
-
-
-  <!-- RemoveConfirmModal -->
-  <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">Confirmation</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body">
-          Are you sure you want to disable this student?
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-danger confirm-remove">Change Status</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Notification Modal -->
-  <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-sm" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-            data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-        </div>
-        <div class="modal-body">
-          <div class="list-group list-group-flush my-n3">
-            <div class="list-group-item bg-transparent">
-              <div class="row align-items-center">
-                <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                  <div class="my-0 text-muted small">No notifications available</div>
                 </div>
               </div>
             </div>
-          </div> <!-- / .list-group -->
-        </div>
-        <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-            disabled>Clear All</button> </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- Menu Modal -->
-  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body px-5">
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="#" style="text-decoration: none;">
-                <div class="squircle bg-success justify-content-center">
-                  <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-success">Academics</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../assessments" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Assessments</p>
-              </a>
-            </div>
           </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="../curriculum" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Curriculum</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../resources" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Resources</p>
-              </a>
-            </div>
-          </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="../target" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Target</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../profile" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center text-white">
-                  <i class="fe fe-user fe-32 align-self-center"></i>
-                </div>
-                <p class="text-secondary">Profile</p>
-              </a>
-            </div>
-          </div>
-
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Assign Warning Modal -->
-  <div class="modal fade" id="warningModel" tabindex="-1" role="dialog" aria-labelledby="warningModelTitle"
-    aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-      <div class="modal-content">
-        <div class="modal-header justify-content-center">
-          <h5 class="modal-title text-center" id="warningModelTitle">Subject Already Assigned</h5>
-        </div>
-        <div class="modal-body">This Subject Is Already Assigned to another teacher, do you want to change teacher
-          assign to this subject?</div>
-        <div class="modal-footer">
-          <button type="button" class="btn mb-2 btn-secondary" data-dismiss="modal">Cancel</button>
-          <button type="button" class="btn mb-2 btn-primary" id="force_assign">Change Role</button>
+      <!-- Confirmation modal (unchanged) -->
+      <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel">Confirmation</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">Are you sure you want to disable this student?</div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+              <button type="button" class="btn btn-danger confirm-remove">Change Status</button>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-  </main> <!-- main -->
 
-  </div> <!-- .wrapper -->
+      <!-- Notification modal (unchanged) -->
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-sm" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="list-group list-group-flush my-n3">
+                <div class="list-group-item bg-transparent">
+                  <div class="row align-items-center">
+                    <div class="col text-center">
+                      <small><strong>You're well up to date</strong></small>
+                      <div class="my-0 text-muted small">No notifications available</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications modal -->
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-sm" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="list-group list-group-flush my-n3">
+                <div class="list-group-item bg-transparent">
+                  <div class="row align-items-center">
+                    <div class="col text-center">
+                      <small><strong>You're well up to date</strong></small>
+                      <div class="my-0 text-muted small">No notifications available</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body px-5">
+              <div class="row align-items-center">
+                <div class="col-6 text-center con-item">
+                  <a href="../administration/" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary control-panel-text">Dashboard</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center">
+                  <a href="#" style="text-decoration: none;">
+                    <div class="squircle bg-success justify-content-center">
+                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-success">Academics</p>
+                  </a>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center con-item">
+                  <a href="../lms" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary control-panel-text">E-Learning</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center con-item">
+                  <a href="../messages" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary control-panel-text">Messages</p>
+                  </a>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center con-item">
+                  <a href="../shop" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary control-panel-text">Shop</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center con-item">
+                  <a href="../hr/" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center text-white">
+                      <i class="fe fe-users fe-32 align-self-center"></i>
+                    </div>
+                    <p class="text-secondary control-panel-text">HR</p>
+                  </a>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center con-item">
+                  <a href="../assessments" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary control-panel-text">Assessments</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center">
+                  <a href="#" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
+                    </div>
+                    <p class="text-muted">Settings</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
@@ -695,114 +640,17 @@ if (isset($_POST['admission_no']) || isset($_GET['admission_no'])) {
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script src='../js/jquery.validate.min.js'></script>
-
-  <script>
-    document.getElementById('sectionSelect').addEventListener('change', function () {
-      var sectionSelect = this.value;
-      var classSelect = document.getElementById('classSelect');
-      var studentSelect = document.getElementById('studentSelect');
-
-      // Clear existing options in the class select field
-      classSelect.innerHTML = '<option value="" selected disabled>Select Class</option>';
-      studentSelect.innerHTML = '<option value="" selected disabled>Select Student</option>';
-
-      if (sectionSelect !== '') {
-        // Make an AJAX request to fetch classes for the selected section
-        $.ajax({
-          type: 'POST',
-          url: 'fetch_classes.php', // Update the URL to your server endpoint
-          data: {
-            section_id: sectionSelect
-          },
-          dataType: 'json',
-          success: function (response) {
-            if (response.success) {
-              // Populate the class select field with the retrieved classes
-              response.classes.forEach(function (classInfo) {
-                var option = document.createElement('option');
-                option.value = classInfo.id;
-                option.text = classInfo.class;
-                classSelect.appendChild(option);
-              });
-              // Enable the class select field
-              classSelect.disabled = false;
-            } else {
-              // Handle error response
-              // console.error('Failed to fetch classes:', response.message);
-            }
-          },
-          error: function (xhr, status, error) {
-            // console.error('Error occurred during request:', error);
-          }
-        });
-      } else {
-        // Disable the class select field if no section is selected
-        classSelect.disabled = true;
-        studentSelect.disabled = true;
-      }
-    });
-
-    document.getElementById('classSelect').addEventListener('change', function () {
-      var classSelect = this.value;
-      var studentSelect = document.getElementById('studentSelect');
-
-      // Clear existing options in the subject select field
-      studentSelect.innerHTML = '<option value="" selected disabled>Select Student</option>';
-
-      if (classSelect !== '') {
-        // Make an AJAX request to fetch students for the selected class
-        $.ajax({
-          type: 'POST',
-          url: 'fetch_students.php', // Update the URL to your server endpoint
-          data: {
-            class_id: classSelect
-          },
-          dataType: 'json',
-          success: function (response) {
-            if (response.success) {
-              // Populate the student select field with the retrieved students
-              response.students.forEach(function (student) {
-                var option = document.createElement('option');
-                option.value = student.id;
-                option.text = student.firstName + " " + student.lastName;
-                studentSelect.appendChild(option);
-              });
-              // Enable the student select field
-              studentSelect.disabled = false;
-            } else {
-              // Handle error response
-              // console.error('Failed to fetch students:', response.message);
-            }
-          },
-          error: function (xhr, status, error) {
-            // console.error('Error occurred during request:', error);
-          }
-        });
-      } else {
-        // Disable the student select field if no class is selected
-        studentSelect.disabled = true;
-      }
-    });
-  </script>
-
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const removeButtons = document.querySelectorAll('.change-status');
 
-
-
       removeButtons.forEach(function (button) {
         button.addEventListener('click', function (event) {
           event.preventDefault();
-
-          // Show confirmation modal
           $('#confirmationModal').modal('show');
 
-          // Add click event listener to the confirmation button
           $('.confirm-remove').off('click').on('click', function () {
-            // Send AJAX request to remove the subject
             $.ajax({
               type: 'POST',
               url: 'switch_student_status.php',
@@ -810,43 +658,31 @@ if (isset($_POST['admission_no']) || isset($_GET['admission_no'])) {
               dataType: 'json',
               success: function (response) {
                 if (response.success) {
-                  // button.classList.remove('text-muted');
-                  // button.classList.Add('text-muted');
-                  // button.innerText = 'Enable';
-
                   displayPopup(response.message, true);
                   setTimeout(function () {
-                    document.getElementById('hiddenForm').submit()
-                  }, 2000);
-
+                    document.getElementById('hiddenForm').submit();
+                  }, 1200);
                 } else {
                   displayPopup(response.message, false);
                 }
               },
-              error: function (error, xhr) {
+              error: function () {
                 displayPopup('Error occurred during request. Contact Admin', false);
-              },
+              }
             });
 
-            // Hide the modal after action
             $('#confirmationModal').modal('hide');
           });
         });
       });
-
     });
-  </script>
 
-
-  <script>
-    //Function to display a popup message
     function displayPopup(message, success) {
       var popup = document.createElement('div');
       popup.className = 'popup ' + (success ? 'success' : 'error');
 
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
       var icon = document.createElement('i');
-      icon.className = iconClass;
+      icon.className = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
       popup.appendChild(icon);
 
       var text = document.createElement('span');
@@ -854,319 +690,10 @@ if (isset($_POST['admission_no']) || isset($_GET['admission_no'])) {
       popup.appendChild(text);
 
       document.body.appendChild(popup);
-
-      setTimeout(function () {
-        popup.remove();
-      }, 5000);
+      setTimeout(function () { popup.remove(); }, 5000);
     }
-
-
-
-
-    // Add class form js
-    document.querySelectorAll(".add_subject_form").forEach(function (form) {
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        $.ajax({
-          type: 'POST',
-          url: 'add_subject.php',
-          data: $(this).serialize(),
-          dataType: 'json',
-          success: function (response) {
-            if (response.success) {
-              displayPopup(response.message, true);
-              // Refresh the page after 2 seconds
-              setTimeout(function () {
-                location.reload();
-              }, 2000);
-            } else {
-              displayPopup(response.message, false);
-            }
-
-          },
-          error: function (error, xhr) {
-            displayPopup('Error occurred during request. Contact Admin', false);
-          },
-        });
-      });
-    });
-
-
-    // Assign Class Teacher js
-    document.querySelectorAll(".assign_subject_form").forEach(function (form) {
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        $.ajax({
-          type: 'POST',
-          url: 'assign_subject_form.php',
-          data: $(this).serialize(),
-          dataType: 'json',
-          success: function (response) {
-            $('#assignTeacher').modal('hide');
-            if (response.success) {
-              displayPopup(response.message, true);
-              // Refresh the page after 2 seconds
-              setTimeout(function () {
-                location.reload();
-              }, 2000);
-            } else {
-              $('#warningModel').modal('show');
-            }
-          },
-          error: function (error, xhr) {
-            displayPopup('Error occurred during request. Contact Admin', false);
-          },
-        });
-      });
-    });
-
-
-    document.getElementById("force_assign").addEventListener("click", function () {
-      $.ajax({
-        type: 'POST',
-        url: 'force_assign_subject_teacher.php',
-        data: $('.assign_subject_form').serialize(),
-        dataType: 'json',
-        beforeSend: function () {
-          $('#warningModel').modal('hide');
-        },
-        success: function (response) {
-          if (response.success) {
-            displayPopup(response.message, true);
-            // Refresh the page after 2 seconds
-            setTimeout(function () {
-              location.reload();
-            }, 2000);
-          } else {
-            displayPopup(response.message, false);
-          }
-        },
-        error: function (xhr, status, error) {
-          displayPopup('Error occurred during request. Contact Admin', false);
-          // console.error('Error:', error); // Log the error to the console for debugging
-        },
-      });
-    });
-
-
-    document.querySelectorAll(".student-info-form").forEach(function (form) {
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        var studentInfoWindow = document.getElementById('studentInfoWindow');
-
-        $.ajax({
-          type: 'POST',
-          url: 'get_student_info.php',
-          data: $(this).serialize(),
-          dataType: 'json',
-          beforeSend: function () {
-            // $('#warningModel').modal('hide');
-          },
-          // Update student info window with received data
-          success: function (response) {
-            if (response.success) {
-              // Display student information
-              var student = response.student;
-              document.getElementById('studentName').innerText = student.firstName + ' ' + student.lastName;
-              document.getElementById('student-joined').innerText = student.join_date;
-              document.getElementById('studentReg').innerText = student.admission_no;
-              document.getElementById('studentGender').innerText = student.gender;
-              document.getElementById('studentDOB').innerText = student.dob;
-              document.getElementById('studentClass').innerText = student.class;
-              document.getElementById('studentAddress').innerText = student.address;
-              // document.getElementById('studentParentPhone').innerText = student.parent_phone;
-
-              // Show the student info window
-              studentInfoWindow.style.display = 'block';
-            } else {
-              displayPopup(response.message, false);
-            }
-
-          },
-          error: function (xhr, status, error) {
-            studentInfoWindow.style.display = 'block';
-            displayPopup('Error occurred during request. Contact Admin', false);
-            // console.error('Error:', error); // Log the error to the console for debugging
-          },
-        });
-      });
-    });
-  </script>
-  <script>
-    $('.select2').select2({
-      theme: 'bootstrap4',
-    });
-    $('.select2-multi').select2({
-      multiple: true,
-      theme: 'bootstrap4',
-    });
-    $('.drgpicker').daterangepicker({
-      singleDatePicker: true,
-      timePicker: false,
-      showDropdowns: true,
-      locale: {
-        format: 'MM/DD/YYYY'
-      }
-    });
-    $('.time-input').timepicker({
-      'scrollDefault': 'now',
-      'zindex': '9999' /* fix modal open */
-    });
-    /** date range picker */
-    if ($('.datetimes').length) {
-      $('.datetimes').daterangepicker({
-        timePicker: true,
-        startDate: moment().startOf('hour'),
-        endDate: moment().startOf('hour').add(32, 'hour'),
-        locale: {
-          format: 'M/DD hh:mm A'
-        }
-      });
-    }
-    var start = moment().subtract(29, 'days');
-    var end = moment();
-
-    function cb(start, end) {
-      $('#reportrange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
-    }
-    $('#reportrange').daterangepicker({
-      startDate: start,
-      endDate: end,
-      ranges: {
-        'Today': [moment(), moment()],
-        'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-        'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-        'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-        'This Month': [moment().startOf('month'), moment().endOf('month')],
-        'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
-      }
-    }, cb);
-    cb(start, end);
-    $('.input-placeholder').mask("00/00/0000", {
-      placeholder: "__/__/____"
-    });
-    $('.input-zip').mask('00000-000', {
-      placeholder: "____-___"
-    });
-    $('.input-money').mask("#.##0,00", {
-      reverse: true
-    });
-    $('.input-phoneus').mask('(000) 000-0000');
-    $('.input-mixed').mask('AAA 000-S0S');
-    $('.input-ip').mask('0ZZ.0ZZ.0ZZ.0ZZ', {
-      translation: {
-        'Z': {
-          pattern: /[0-9]/,
-          optional: true
-        }
-      },
-      placeholder: "___.___.___.___"
-    });
-    // editor
-    var editor = document.getElementById('editor');
-    if (editor) {
-      var toolbarOptions = [
-        [{
-          'font': []
-        }],
-        [{
-          'header': [1, 2, 3, 4, 5, 6, false]
-        }],
-        ['bold', 'italic', 'underline', 'strike'],
-        ['blockquote', 'code-block'],
-        [{
-          'header': 1
-        },
-        {
-          'header': 2
-        }
-        ],
-        [{
-          'list': 'ordered'
-        },
-        {
-          'list': 'bullet'
-        }
-        ],
-        [{
-          'script': 'sub'
-        },
-        {
-          'script': 'super'
-        }
-        ],
-        [{
-          'indent': '-1'
-        },
-        {
-          'indent': '+1'
-        }
-        ], // outdent/indent
-        [{
-          'direction': 'rtl'
-        }], // text direction
-        [{
-          'color': []
-        },
-        {
-          'background': []
-        }
-        ], // dropdown with defaults from theme
-        [{
-          'align': []
-        }],
-        ['clean'] // remove formatting button
-      ];
-      var quill = new Quill(editor, {
-        modules: {
-          toolbar: toolbarOptions
-        },
-        theme: 'snow'
-      });
-    }
-    // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function () {
-      'use strict';
-      window.addEventListener('load', function () {
-        // Fetch all the forms we want to apply custom Bootstrap validation styles to
-        var forms = document.getElementsByClassName('needs-validation');
-        // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function (form) {
-          form.addEventListener('submit', function (event) {
-            if (form.checkValidity() === false) {
-              event.preventDefault();
-              event.stopPropagation();
-            }
-            form.classList.add('was-validated');
-          }, false);
-        });
-      }, false);
-    })();
-  </script>
-  <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

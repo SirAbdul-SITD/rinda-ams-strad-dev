@@ -113,9 +113,9 @@
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
-                    <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
+                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } else { ?>
-                    <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
+                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } ?>
             </span>
           </a>
@@ -587,166 +587,166 @@
 
                         ?>
 
-                            <div id="fatherInfo" class="parent-info" style="display: block;">
-                              <h5>Select a Father</h5>
-                              <div class="col-md-12 mb-4">
-                                <div class="card-body">
-                                  <div class="list-group list-group-flush my-n3">
-                                    <?php foreach ($parentsData as $parent): ?>
-                                          <div class="list-group-item">
-                                            <div class="row">
-                                              <div class="col-auto">
-                                                <div class="avatar avatar-sm mt-2">
-                                                  <!-- Placeholder image for avatar -->
-                                                  <img src="../assets/avatars/default-avatar.jpg" alt="Avatar"
-                                                    class="avatar-img rounded-circle">
-                                                </div>
-                                              </div>
+                        <div id="fatherInfo" class="parent-info" style="display: block;">
+                          <h5>Select a Father</h5>
+                          <div class="col-md-12 mb-4">
+                            <div class="card-body">
+                              <div class="list-group list-group-flush my-n3">
+                                <?php foreach ($parentsData as $parent): ?>
+                                  <div class="list-group-item">
+                                    <div class="row">
+                                      <div class="col-auto">
+                                        <div class="avatar avatar-sm mt-2">
+                                          <!-- Placeholder image for avatar -->
+                                          <img src="../assets/avatars/default-avatar.jpg" alt="Avatar"
+                                            class="avatar-img rounded-circle">
+                                        </div>
+                                      </div>
 
-                                              <div class="col">
-                                                <small><strong>
-                                                    <?= $parent['lastName'] . ', ' . $parent['firstName'] ?>
-                                                  </strong></small>
-                                                <div class="my-0 text-muted small">Occupation:
-                                                  <?= $parent['occupation'] ?>
-                                                </div>
-                                                <?php
-                                                // Fetch the number of dependants under this parent from the database
-                                                try {
-                                                  $stmtDependants = $pdo->prepare("SELECT COUNT(*) FROM parent_student WHERE parent_id = ?");
-                                                  $stmtDependants->execute([$parent['id']]);
-                                                  $numDependants = $stmtDependants->fetchColumn();
-                                                } catch (PDOException $e) {
-                                                  $numDependants = 'Error fetching data';
-                                                }
-                                                ?>
-                                                <small class="badge badge-light text-muted">
-                                                  <?= $numDependants ?> dependant
-                                                  <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
-                                                </small>
-                                              </div>
-                                              <div class="col-auto">
-                                                <div class="custom-control custom-radio">
-                                                  <input type="radio" id="father<?= $parent['id'] ?>" name="fatherId"
-                                                    value="<?= $parent['id'] ?>" class="custom-control-input" required>
-                                                  <label class="custom-control-label" for="father<?= $parent['id'] ?>"></label>
-                                                </div>
-                                              </div>
-                                            </div>
-                                          </div>
-                                    <?php endforeach; ?>
-                                  </div> <!-- / .list-group -->
-                                </div> <!-- / .card-body -->
-                              </div> <!-- / .col-md-3 -->
-                            </div>
+                                      <div class="col">
+                                        <small><strong>
+                                            <?= $parent['lastName'] . ', ' . $parent['firstName'] ?>
+                                          </strong></small>
+                                        <div class="my-0 text-muted small">Occupation:
+                                          <?= $parent['occupation'] ?>
+                                        </div>
+                                        <?php
+                                        // Fetch the number of dependants under this parent from the database
+                                        try {
+                                          $stmtDependants = $pdo->prepare("SELECT COUNT(*) FROM parent_student WHERE parent_id = ?");
+                                          $stmtDependants->execute([$parent['id']]);
+                                          $numDependants = $stmtDependants->fetchColumn();
+                                        } catch (PDOException $e) {
+                                          $numDependants = 'Error fetching data';
+                                        }
+                                        ?>
+                                        <small class="badge badge-light text-muted">
+                                          <?= $numDependants ?> dependant
+                                          <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
+                                        </small>
+                                      </div>
+                                      <div class="col-auto">
+                                        <div class="custom-control custom-radio">
+                                          <input type="radio" id="father<?= $parent['id'] ?>" name="fatherId"
+                                            value="<?= $parent['id'] ?>" class="custom-control-input" required>
+                                          <label class="custom-control-label" for="father<?= $parent['id'] ?>"></label>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                <?php endforeach; ?>
+                              </div> <!-- / .list-group -->
+                            </div> <!-- / .card-body -->
+                          </div> <!-- / .col-md-3 -->
+                        </div>
 
-                            <div id="motherInfo" class="parent-info" style="display: none;">
-                              <h5>Select a Mother</h5>
-                              <div class="col-md-12 mb-4">
-                                <div class="card-body">
-                                  <div class="list-group list-group-flush my-n3">
-                                    <?php foreach ($parentsData as $parent): ?>
-                                          <div class="list-group-item">
-                                            <div class="row">
-                                              <div class="col-auto">
-                                                <div class="avatar avatar-sm mt-2">
-                                                  <!-- Placeholder image for avatar -->
-                                                  <img src="../assets/avatars/default-avatar.jpg" alt="Avatar"
-                                                    class="avatar-img rounded-circle">
-                                                </div>
-                                              </div>
-                                              <div class="col">
-                                                <small><strong>
-                                                    <?= $parent['lastName'] . ', ' . $parent['firstName'] ?>
-                                                  </strong></small>
-                                                <div class="my-0 text-muted small">Occupation:
-                                                  <?= $parent['occupation'] ?>
-                                                </div>
-                                                <?php
-                                                // Fetch the number of dependants under this parent from the database
-                                                try {
-                                                  $stmtDependants = $pdo->prepare("SELECT COUNT(*) FROM parent_student WHERE parent_id = ?");
-                                                  $stmtDependants->execute([$parent['id']]);
-                                                  $numDependants = $stmtDependants->fetchColumn();
-                                                } catch (PDOException $e) {
-                                                  $numDependants = 'Error fetching data';
-                                                }
-                                                ?>
-                                                <small class="badge badge-light text-muted">
-                                                  <?= $numDependants ?> dependant
-                                                  <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
-                                                </small>
-                                              </div>
-                                              <div class="col-auto">
-                                                <div class="custom-control custom-radio">
-                                                  <input type="radio" id="mother<?= $parent['id'] ?>" name="motherId"
-                                                    value="<?= $parent['id'] ?>" class="custom-control-input" required>
-                                                  <label class="custom-control-label" for="mother<?= $parent['id'] ?>"></label>
-                                                </div>
-                                              </div>
-                                            </div>
-                                          </div>
-                                    <?php endforeach; ?>
-                                  </div> <!-- / .list-group -->
-                                </div> <!-- / .card-body -->
-                              </div> <!-- / .col-md-3 -->
-                            </div>
-
-
-                            <div id="guardianInfo" class="parent-info" style="display: none;">
-                              <h5>Select a Guardian</h5>
-                              <div class="col-md-12 mb-4">
-                                <div class="card-body">
-                                  <div class="list-group list-group-flush my-n3">
-                                    <?php foreach ($parentsData as $parent): ?>
-                                          <div class="list-group-item">
-                                            <div class="row">
-                                              <div class="col-auto">
-                                                <div class="avatar avatar-sm mt-2">
-                                                  <!-- Placeholder image for avatar -->
-                                                  <img src="../assets/avatars/default-avatar.jpg" alt="Avatar"
-                                                    class="avatar-img rounded-circle">
-                                                </div>
-                                              </div>
-                                              <div class="col">
-                                                <small><strong>
-                                                    <?= $parent['lastName'] . ', ' . $parent['firstName'] ?>
-                                                  </strong></small>
-                                                <div class="my-0 text-muted small">Occupation:
-                                                  <?= $parent['occupation'] ?>
-                                                </div>
-                                                <?php
-                                                // Fetch the number of dependants under this parent from the database
-                                                try {
-                                                  $stmtDependants = $pdo->prepare("SELECT COUNT(*) FROM parent_student WHERE parent_id = ?");
-                                                  $stmtDependants->execute([$parent['id']]);
-                                                  $numDependants = $stmtDependants->fetchColumn();
-                                                } catch (PDOException $e) {
-                                                  $numDependants = 'Error fetching data';
-                                                }
-                                                ?>
-                                                <small class="badge badge-light text-muted">
-                                                  <?= $numDependants ?> dependant
-                                                  <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
-                                                </small>
-                                              </div>
-                                              <div class="col-auto">
-                                                <div class="custom-control custom-radio">
-                                                  <input type="radio" id="guardian<?= $parent['id'] ?>" name="guardianId"
-                                                    value="<?= $parent['id'] ?>" class="custom-control-input" required>
-                                                  <label class="custom-control-label" for="guardian<?= $parent['id'] ?>"></label>
-                                                </div>
-                                              </div>
-                                            </div>
-                                          </div>
-                                    <?php endforeach; ?>
-                                  </div> <!-- / .list-group -->
-                                </div> <!-- / .card-body -->
-                              </div> <!-- / .col-md-3 -->
-                            </div>
+                        <div id="motherInfo" class="parent-info" style="display: none;">
+                          <h5>Select a Mother</h5>
+                          <div class="col-md-12 mb-4">
+                            <div class="card-body">
+                              <div class="list-group list-group-flush my-n3">
+                                <?php foreach ($parentsData as $parent): ?>
+                                  <div class="list-group-item">
+                                    <div class="row">
+                                      <div class="col-auto">
+                                        <div class="avatar avatar-sm mt-2">
+                                          <!-- Placeholder image for avatar -->
+                                          <img src="../assets/avatars/default-avatar.jpg" alt="Avatar"
+                                            class="avatar-img rounded-circle">
+                                        </div>
+                                      </div>
+                                      <div class="col">
+                                        <small><strong>
+                                            <?= $parent['lastName'] . ', ' . $parent['firstName'] ?>
+                                          </strong></small>
+                                        <div class="my-0 text-muted small">Occupation:
+                                          <?= $parent['occupation'] ?>
+                                        </div>
+                                        <?php
+                                        // Fetch the number of dependants under this parent from the database
+                                        try {
+                                          $stmtDependants = $pdo->prepare("SELECT COUNT(*) FROM parent_student WHERE parent_id = ?");
+                                          $stmtDependants->execute([$parent['id']]);
+                                          $numDependants = $stmtDependants->fetchColumn();
+                                        } catch (PDOException $e) {
+                                          $numDependants = 'Error fetching data';
+                                        }
+                                        ?>
+                                        <small class="badge badge-light text-muted">
+                                          <?= $numDependants ?> dependant
+                                          <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
+                                        </small>
+                                      </div>
+                                      <div class="col-auto">
+                                        <div class="custom-control custom-radio">
+                                          <input type="radio" id="mother<?= $parent['id'] ?>" name="motherId"
+                                            value="<?= $parent['id'] ?>" class="custom-control-input" required>
+                                          <label class="custom-control-label" for="mother<?= $parent['id'] ?>"></label>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                <?php endforeach; ?>
+                              </div> <!-- / .list-group -->
+                            </div> <!-- / .card-body -->
+                          </div> <!-- / .col-md-3 -->
+                        </div>
 
 
-                            <div class="help-text text-muted">(*) Mandatory</div>
+                        <div id="guardianInfo" class="parent-info" style="display: none;">
+                          <h5>Select a Guardian</h5>
+                          <div class="col-md-12 mb-4">
+                            <div class="card-body">
+                              <div class="list-group list-group-flush my-n3">
+                                <?php foreach ($parentsData as $parent): ?>
+                                  <div class="list-group-item">
+                                    <div class="row">
+                                      <div class="col-auto">
+                                        <div class="avatar avatar-sm mt-2">
+                                          <!-- Placeholder image for avatar -->
+                                          <img src="../assets/avatars/default-avatar.jpg" alt="Avatar"
+                                            class="avatar-img rounded-circle">
+                                        </div>
+                                      </div>
+                                      <div class="col">
+                                        <small><strong>
+                                            <?= $parent['lastName'] . ', ' . $parent['firstName'] ?>
+                                          </strong></small>
+                                        <div class="my-0 text-muted small">Occupation:
+                                          <?= $parent['occupation'] ?>
+                                        </div>
+                                        <?php
+                                        // Fetch the number of dependants under this parent from the database
+                                        try {
+                                          $stmtDependants = $pdo->prepare("SELECT COUNT(*) FROM parent_student WHERE parent_id = ?");
+                                          $stmtDependants->execute([$parent['id']]);
+                                          $numDependants = $stmtDependants->fetchColumn();
+                                        } catch (PDOException $e) {
+                                          $numDependants = 'Error fetching data';
+                                        }
+                                        ?>
+                                        <small class="badge badge-light text-muted">
+                                          <?= $numDependants ?> dependant
+                                          <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
+                                        </small>
+                                      </div>
+                                      <div class="col-auto">
+                                        <div class="custom-control custom-radio">
+                                          <input type="radio" id="guardian<?= $parent['id'] ?>" name="guardianId"
+                                            value="<?= $parent['id'] ?>" class="custom-control-input" required>
+                                          <label class="custom-control-label" for="guardian<?= $parent['id'] ?>"></label>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                <?php endforeach; ?>
+                              </div> <!-- / .list-group -->
+                            </div> <!-- / .card-body -->
+                          </div> <!-- / .col-md-3 -->
+                        </div>
+
+
+                        <div class="help-text text-muted">(*) Mandatory</div>
                       <?php } ?>
                     </section>
 
@@ -1366,7 +1366,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

@@ -30,6 +30,7 @@
       align-items: center;
       text-align: center;
     }
+
     .login-left .brand-logo {
       width: 90px;
       height: 90px;
@@ -39,30 +40,35 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
     }
+
     .login-left h1 {
       font-weight: 700;
       font-size: 2.7rem;
       color: #fff;
       margin-bottom: 0.3rem;
     }
+
     .login-left p {
       font-size: 1.2rem;
       opacity: 0.95;
       margin-bottom: 0;
     }
+
     .login-right {
       display: flex;
       align-items: center;
       min-height: 100vh;
       background: #f8f9fa;
     }
+
     @media (max-width: 991.98px) {
       .login-left {
         min-height: 200px;
         padding: 2rem 1rem;
       }
+
       .login-right {
         min-height: auto;
         padding: 2rem 1rem;
@@ -80,7 +86,8 @@
           <div class="brand-logo mb-4 text-center">
             <!-- <img src="../assets/images/logo.jpg" alt="Brand Logo" style="width: 70px; height: 70px; border-radius: 50%;"> -->
             <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-              <svg version="1.1" id="logo" class="navbar-brand-img brand-md" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
+              <svg version="1.1" id="logo" class="navbar-brand-img brand-md" xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
                 <g>
                   <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
                   <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
@@ -98,16 +105,19 @@
         <div class="w-100" style="max-width: 400px;">
           <form class="mx-auto text-center">
             <a class="navbar-brand mx-auto mt-2 flex-fill text-center d-lg-none mb-4" href="./index.php">
-              <img src="../assets/images/logo.jpg" alt="Brand Logo" style="width: 60px; height: 60px; border-radius: 50%;">
+              <img src="../assets/images/logo.jpg" alt="Brand Logo"
+                style="width: 60px; height: 60px; border-radius: 50%;">
             </a>
             <h1 class="h5 mb-3"></h1>
             <div class="form-group">
               <label for="inputEmail" class="sr-only">Email address</label>
-              <input type="email" id="inputEmail" class="form-control form-control-lg" placeholder="Email address" required autofocus>
+              <input type="email" id="inputEmail" class="form-control form-control-lg" placeholder="Email address"
+                required autofocus>
             </div>
             <div class="form-group">
               <label for="inputPassword" class="sr-only">Password</label>
-              <input type="password" id="inputPassword" class="form-control form-control-lg" placeholder="Password" required>
+              <input type="password" id="inputPassword" class="form-control form-control-lg" placeholder="Password"
+                required>
             </div>
             <div class="checkbox mb-3 text-left">
               <label>
@@ -147,7 +157,7 @@
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 5000);
     }
@@ -155,10 +165,10 @@
 
 
 
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
       const loginForm = document.querySelector('form');
 
-      loginForm.addEventListener('submit', function(event) {
+      loginForm.addEventListener('submit', function (event) {
         event.preventDefault();
 
         const email = document.getElementById('inputEmail').value;
@@ -173,12 +183,12 @@
             password: password
           },
           dataType: 'json',
-          beforeSend: function() {
+          beforeSend: function () {
             console.log('Sending AJAX request to:', window.location.origin + '/strad/staffs/validate_login.php');
             console.log('Email:', email);
             console.log('Password length:', password.length);
           },
-          success: function(response) {
+          success: function (response) {
             console.log('Success response:', response);
             if (response.success) {
               displayPopup(response.message, true);
@@ -189,12 +199,12 @@
               displayPopup(response.message, false); // Show error message if login fails
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             console.error('AJAX Error:', status, error);
             console.error('Response Text:', xhr.responseText);
             console.error('Status Code:', xhr.status);
             console.error('Response Headers:', xhr.getAllResponseHeaders());
-            
+
             // Check if the response contains a successful JSON response despite the error
             if (xhr.status === 200) {
               try {
@@ -206,16 +216,16 @@
                   window.location.href = response.redirect_url;
                   return;
                 }
-              } catch(e) {
+              } catch (e) {
                 console.log('Could not parse response as JSON');
               }
             }
-            
+
             // Try to parse response if it's JSON
             try {
               var response = JSON.parse(xhr.responseText);
               displayPopup(response.message || 'Login failed. Please try again.', false);
-            } catch(e) {
+            } catch (e) {
               displayPopup('Login failed. Please try again.', false);
             }
           }
@@ -225,7 +235,7 @@
   </script>
 
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

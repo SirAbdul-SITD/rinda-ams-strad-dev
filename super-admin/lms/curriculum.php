@@ -32,6 +32,7 @@ if (isset($_GET['class'])) {
     .card {
       border-radius: 8px;
     }
+
     /* Loading overlay styles */
     .loading-overlay {
       position: fixed;
@@ -46,7 +47,7 @@ if (isset($_GET['class'])) {
       align-items: center;
       z-index: 9999;
     }
-    
+
     /* Progress bar container */
     .progress-container {
       width: 80%;
@@ -55,7 +56,7 @@ if (isset($_GET['class'])) {
       border-radius: 10px;
       margin: 20px 0;
     }
-    
+
     /* Progress bar */
     .progress-bar {
       width: 0%;
@@ -64,14 +65,14 @@ if (isset($_GET['class'])) {
       border-radius: 10px;
       transition: width 0.3s ease;
     }
-    
+
     /* Loading text */
     .loading-text {
       margin-top: 15px;
       font-size: 18px;
       color: #333;
     }
-    
+
     /* Spinner animation */
     .spinner {
       width: 50px;
@@ -84,8 +85,13 @@ if (isset($_GET['class'])) {
     }
 
     @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
     }
   </style>
 </head>
@@ -106,7 +112,8 @@ if (isset($_GET['class'])) {
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
       <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+          placeholder="Type something..." aria-label="Search">
       </form>
       <ul class="nav">
         <li class="nav-item">
@@ -126,7 +133,8 @@ if (isset($_GET['class'])) {
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
             </span>
@@ -156,7 +164,8 @@ if (isset($_GET['class'])) {
         <!-- nav bar -->
         <div class="w-100 mb-4 d-flex">
           <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
+            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
               <g>
                 <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
                 <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
@@ -166,8 +175,8 @@ if (isset($_GET['class'])) {
           </a>
         </div>
         <!-- Dashboard -->
-           <!-- Dashboard -->
-           <p class="text-muted nav-heading mt-4 mb-1">
+        <!-- Dashboard -->
+        <p class="text-muted nav-heading mt-4 mb-1">
           <span>Dashboard</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
@@ -306,7 +315,8 @@ if (isset($_GET['class'])) {
                         <div class="dropdown float-right">
                           <div class="form-group col-auto">
                             <label for="search" class="sr-only">Search</label>
-                            <input type="text" class="form-control" id="search" value="" placeholder="Search Topics" oninput="filterTopics()">
+                            <input type="text" class="form-control" id="search" value="" placeholder="Search Topics"
+                              oninput="filterTopics()">
                           </div>
                         </div>
                       </div>
@@ -340,7 +350,8 @@ if (isset($_GET['class'])) {
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -407,7 +418,8 @@ if (isset($_GET['class'])) {
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -547,7 +559,7 @@ if (isset($_GET['class'])) {
       }
 
       // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
+      document.getElementById("subjectSelect").addEventListener("change", function () {
         var selectedSubject = this.value;
         populateTable(selectedSubject);
       });
@@ -585,39 +597,39 @@ if (isset($_GET['class'])) {
             }
           }
         }
-      } 
+      }
       // hello
 
-      <?php } elseif ($class == 'Primary 3') { ?>
-    <script>
-      // Function to populate the table based on the selected subject
-      function populateTable(selectedSubject) {
-        var tableBody = document.getElementById("tableBody");
-        tableBody.innerHTML = ''; // Clear existing content
+    <?php } elseif ($class == 'Primary 3') { ?>
+        < script >
+        // Function to populate the table based on the selected subject
+        function populateTable(selectedSubject) {
+          var tableBody = document.getElementById("tableBody");
+          tableBody.innerHTML = ''; // Clear existing content
 
-        if (selectedSubject in primaryThree) {
-          for (var theme in primaryThree[selectedSubject]) {
-            var subjectName = selectedSubject; //
-            // Add row for theme
-            var themeRow = document.createElement("tr");
-            themeRow.setAttribute("role", "group");
-            themeRow.setAttribute("class", "bg-light");
-            themeRow.innerHTML = '<td colspan="10"><strong>Theme: ' + primaryThree[selectedSubject][theme]["Topic"] + '</strong></td>';
-            tableBody.appendChild(themeRow);
+          if (selectedSubject in primaryThree) {
+            for (var theme in primaryThree[selectedSubject]) {
+              var subjectName = selectedSubject; //
+              // Add row for theme
+              var themeRow = document.createElement("tr");
+              themeRow.setAttribute("role", "group");
+              themeRow.setAttribute("class", "bg-light");
+              themeRow.innerHTML = '<td colspan="10"><strong>Theme: ' + primaryThree[selectedSubject][theme]["Topic"] + '</strong></td>';
+              tableBody.appendChild(themeRow);
 
-            // Add rows for content
-            for (var i = 0; i < primaryThree[selectedSubject][theme]["Content"].length; i++) {
-              var contentRow = document.createElement("tr");
-              contentRow.innerHTML =
-                '<td>' + (i + 1) + '</td>' +
-                '<td>' + primaryThree[selectedSubject][theme]["Content"][i] + '</td>' +
-                '<td><a href="view-content.php?subtopic=' + encodeURIComponent(primaryThree[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryThree[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 3') + '" onclick="showLoader()">View Content</a></td>' +
-                '<td><a href="view-plan.php?subtopic=' + encodeURIComponent(primaryThree[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryThree[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 3') + '" onclick="showLoader()">View Plan</a></td>';
-              tableBody.appendChild(contentRow);
+              // Add rows for content
+              for (var i = 0; i < primaryThree[selectedSubject][theme]["Content"].length; i++) {
+                var contentRow = document.createElement("tr");
+                contentRow.innerHTML =
+                  '<td>' + (i + 1) + '</td>' +
+                  '<td>' + primaryThree[selectedSubject][theme]["Content"][i] + '</td>' +
+                  '<td><a href="view-content.php?subtopic=' + encodeURIComponent(primaryThree[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryThree[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 3') + '" onclick="showLoader()">View Content</a></td>' +
+                  '<td><a href="view-plan.php?subtopic=' + encodeURIComponent(primaryThree[selectedSubject][theme]["Content"][i]) + '&topic=' + encodeURIComponent(primaryThree[selectedSubject][theme]["Topic"]) + '&subject=' + encodeURIComponent(subjectName) + '&class=' + encodeURIComponent('Primary 3') + '" onclick="showLoader()">View Plan</a></td>';
+                tableBody.appendChild(contentRow);
+              }
             }
           }
         }
-      }
 
       // Function to filter topics based on the search input
       function filterTopics() {
@@ -639,7 +651,7 @@ if (isset($_GET['class'])) {
       }
 
       // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
+      document.getElementById("subjectSelect").addEventListener("change", function () {
         var selectedSubject = this.value;
         populateTable(selectedSubject);
       });
@@ -648,7 +660,7 @@ if (isset($_GET['class'])) {
       populateTable("Arabic"); // Default subject (you can change this as needed)
     </script>
 
-<?php } elseif ($class == 'Primary 4') { ?>
+  <?php } elseif ($class == 'Primary 4') { ?>
     <script>
       // Function to populate the table based on the selected subject
       function populateTable(selectedSubject) {
@@ -699,7 +711,7 @@ if (isset($_GET['class'])) {
       }
 
       // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
+      document.getElementById("subjectSelect").addEventListener("change", function () {
         var selectedSubject = this.value;
         populateTable(selectedSubject);
       });
@@ -708,7 +720,7 @@ if (isset($_GET['class'])) {
       populateTable("Arabic"); // Default subject (you can change this as needed)
     </script>
 
-<?php } elseif ($class == 'Primary 5') { ?>
+  <?php } elseif ($class == 'Primary 5') { ?>
     <script>
       // Function to populate the table based on the selected subject
       function populateTable(selectedSubject) {
@@ -759,7 +771,7 @@ if (isset($_GET['class'])) {
       }
 
       // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
+      document.getElementById("subjectSelect").addEventListener("change", function () {
         var selectedSubject = this.value;
         populateTable(selectedSubject);
       });
@@ -768,7 +780,7 @@ if (isset($_GET['class'])) {
       populateTable("Arabic"); // Default subject (you can change this as needed)
     </script>
 
-<?php } elseif ($class == 'Primary 6') { ?>
+  <?php } elseif ($class == 'Primary 6') { ?>
     <script>
       // Function to populate the table based on the selected subject
       function populateTable(selectedSubject) {
@@ -819,7 +831,7 @@ if (isset($_GET['class'])) {
       }
 
       // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
+      document.getElementById("subjectSelect").addEventListener("change", function () {
         var selectedSubject = this.value;
         populateTable(selectedSubject);
       });
@@ -828,7 +840,7 @@ if (isset($_GET['class'])) {
       populateTable("Arabic"); // Default subject (you can change this as needed)
     </script>
 
-<?php } elseif ($class == 'Jss 1') { ?>
+  <?php } elseif ($class == 'Jss 1') { ?>
     <script>
       // Function to populate the table based on the selected subject
       function populateTable(selectedSubject) {
@@ -879,7 +891,7 @@ if (isset($_GET['class'])) {
       }
 
       // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
+      document.getElementById("subjectSelect").addEventListener("change", function () {
         var selectedSubject = this.value;
         populateTable(selectedSubject);
       });
@@ -888,7 +900,7 @@ if (isset($_GET['class'])) {
       populateTable("Arabic"); // Default subject (you can change this as needed)
     </script>
 
-<?php } elseif ($class == 'Jss 2') { ?>
+  <?php } elseif ($class == 'Jss 2') { ?>
     <script>
       // Function to populate the table based on the selected subject
       function populateTable(selectedSubject) {
@@ -939,7 +951,7 @@ if (isset($_GET['class'])) {
       }
 
       // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
+      document.getElementById("subjectSelect").addEventListener("change", function () {
         var selectedSubject = this.value;
         populateTable(selectedSubject);
       });
@@ -948,7 +960,7 @@ if (isset($_GET['class'])) {
       populateTable("Arabic"); // Default subject (you can change this as needed)
     </script>
 
-<?php } elseif ($class == 'Jss 3') { ?>
+  <?php } elseif ($class == 'Jss 3') { ?>
     <script>
       // Function to populate the table based on the selected subject
       function populateTable(selectedSubject) {
@@ -998,10 +1010,10 @@ if (isset($_GET['class'])) {
         }
       }
 
-   
+
 
       // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
+      document.getElementById("subjectSelect").addEventListener("change", function () {
         var selectedSubject = this.value;
         populateTable(selectedSubject);
       });
@@ -1010,7 +1022,7 @@ if (isset($_GET['class'])) {
       populateTable("Arabic"); // Default subject (you can change this as needed)
     </script>
 
-    <?php } elseif ($class == 'SSS 1') { ?>
+  <?php } elseif ($class == 'SSS 1') { ?>
     <script>
       // Function to populate the table based on the selected subject
       function populateTable(selectedSubject) {
@@ -1061,7 +1073,7 @@ if (isset($_GET['class'])) {
       }
 
       // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
+      document.getElementById("subjectSelect").addEventListener("change", function () {
         var selectedSubject = this.value;
         populateTable(selectedSubject);
       });
@@ -1070,7 +1082,7 @@ if (isset($_GET['class'])) {
       populateTable("Arabic"); // Default subject (you can change this as needed)
     </script>
 
-<?php } elseif ($class == 'SSS 2') { ?>
+  <?php } elseif ($class == 'SSS 2') { ?>
     <script>
       // Function to populate the table based on the selected subject
       function populateTable(selectedSubject) {
@@ -1121,7 +1133,7 @@ if (isset($_GET['class'])) {
       }
 
       // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
+      document.getElementById("subjectSelect").addEventListener("change", function () {
         var selectedSubject = this.value;
         populateTable(selectedSubject);
       });
@@ -1130,7 +1142,7 @@ if (isset($_GET['class'])) {
       populateTable("Arabic"); // Default subject (you can change this as needed)
     </script>
 
-<?php } elseif ($class == 'SSS 3') { ?>
+  <?php } elseif ($class == 'SSS 3') { ?>
     <script>
       // Function to populate the table based on the selected subject
       function populateTable(selectedSubject) {
@@ -1182,7 +1194,7 @@ if (isset($_GET['class'])) {
 
 
       // Add event listener for subject selection
-      document.getElementById("subjectSelect").addEventListener("change", function() {
+      document.getElementById("subjectSelect").addEventListener("change", function () {
         var selectedSubject = this.value;
         populateTable(selectedSubject);
       });
@@ -1215,7 +1227,7 @@ if (isset($_GET['class'])) {
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 
@@ -1225,7 +1237,7 @@ if (isset($_GET['class'])) {
     gtag('js', new Date());
     gtag('config', 'UA-56159088-1');
   </script>
-   <script>
+  <script>
     $('#dataTable-1').DataTable({
       autoWidth: true,
       "lengthMenu": [
@@ -1237,10 +1249,10 @@ if (isset($_GET['class'])) {
     function showLoader() {
       // Set flag in session storage to show loader on next page
       sessionStorage.setItem('showLoader', 'true');
-      
+
       // Show loader immediately for better UX
       document.getElementById('loadingOverlay').style.display = 'flex';
-      
+
       // Start progress animation
       let progress = 0;
       const progressBar = document.getElementById('progressBar');
@@ -1255,14 +1267,14 @@ if (isset($_GET['class'])) {
     }
 
     // For the content page (view-content.php), add this to handle the loader:
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
       const loadingOverlay = document.getElementById('loadingOverlay');
-      
+
       // Check if we should show loader (for content generation pages)
       if (sessionStorage.getItem('showLoader') === 'true') {
         loadingOverlay.style.display = 'flex';
         sessionStorage.removeItem('showLoader');
-        
+
         // Start progress animation
         let progress = 0;
         const progressBar = document.getElementById('progressBar');
@@ -1274,9 +1286,9 @@ if (isset($_GET['class'])) {
           }
           progressBar.style.width = progress + '%';
         }, 300);
-        
+
         // Hide overlay when content is loaded
-        window.addEventListener('load', function() {
+        window.addEventListener('load', function () {
           // Give it a little delay for better UX
           setTimeout(() => {
             loadingOverlay.style.display = 'none';
@@ -1287,7 +1299,7 @@ if (isset($_GET['class'])) {
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

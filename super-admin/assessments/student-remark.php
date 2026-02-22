@@ -127,7 +127,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -284,7 +285,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             // Check if student data exists
             if ($student) {
               // Output the student data in the form
-            ?>
+              ?>
               <div class="row">
                 <div class="col-md-12" id="studentInfoWindow">
                   <div class="card profile shadow">
@@ -296,12 +297,15 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                             <?php
                             if ($student['photo'] == null) {
                               if ($student['gender'] == 'female') { ?>
-                                <img src="../../uploads/student-profiles/2.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
+                                <img src="../../uploads/student-profiles/2.jpeg" alt="Profile picture"
+                                  class="avatar-img rounded-circle">
                               <?php } else { ?>
-                                <img src="../../uploads/student-profiles/1.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
+                                <img src="../../uploads/student-profiles/1.jpeg" alt="Profile picture"
+                                  class="avatar-img rounded-circle">
                               <?php }
                             } else { ?>
-                              <img src="../../uploads/student-profiles/<?= $student['photo'] ?>" alt="Profile picture" class="avatar-img rounded-circle">
+                              <img src="../../uploads/student-profiles/<?= $student['photo'] ?>" alt="Profile picture"
+                                class="avatar-img rounded-circle">
                             <?php } ?>
                           </span>
                           <div class="col-12">
@@ -451,16 +455,20 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
                               <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".gradingModal" class="btn mb-2 btn-outline-secondary">Grading System</button>
+                                <button href="./#" data-toggle="modal" data-target=".gradingModal"
+                                  class="btn mb-2 btn-outline-secondary">Grading System</button>
                               </span>
                               <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".resultInfo" class="btn mb-2 btn-outline-success">Update Result Info</button>
+                                <button href="./#" data-toggle="modal" data-target=".resultInfo"
+                                  class="btn mb-2 btn-outline-success">Update Result Info</button>
                               </span>
                               <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".pastResults" class="btn mb-2 btn-outline-success">Browse Past Results</button>
+                                <button href="./#" data-toggle="modal" data-target=".pastResults"
+                                  class="btn mb-2 btn-outline-success">Browse Past Results</button>
                               </span>
                               <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".resultComment" class="btn mb-2 btn-outline-success">Facilitators Remarks</button>
+                                <button href="./#" data-toggle="modal" data-target=".resultComment"
+                                  class="btn mb-2 btn-outline-success">Facilitators Remarks</button>
                               </span>
 
                             </div>
@@ -468,19 +476,19 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         </div>
 
 
-                      <?php
-                    } else {
-                      // If student data not found, display a message
-                      echo "Student data not found.";
-                    }
-                      ?>
+                        <?php
+            } else {
+              // If student data not found, display a message
+              echo "Student data not found.";
+            }
+            ?>
 
-                      </div>
+                    </div>
 
-                    </div> <!-- / .row- -->
-                  </div> <!-- / .card-body - -->
-                </div> <!-- / .card- -->
-              </div>
+                  </div> <!-- / .row- -->
+                </div> <!-- / .card-body - -->
+              </div> <!-- / .card- -->
+            </div>
           </div> <!-- / .col- -->
 
           <!--<div class="row my-4">-->
@@ -506,7 +514,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       $stmt_check_assessment_type->bindParam(':exams', $exams);
                       $stmt_check_assessment_type->execute();
                       $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                      echo ($assessment_type ? "<td style='color: black'>" . $assessment_type['assessment_type']  . "</td>" : '');
+                      echo ($assessment_type ? "<td style='color: black'>" . $assessment_type['assessment_type'] . "</td>" : '');
 
                       ?>
                       <th style='color: black'>TOTAL MARKS</th>
@@ -689,7 +697,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           <?php
           if ($student['multiClass'] == 1) {
             $islamiyyaClass_id = $student['2ndClass_id'];
-          ?>
+            ?>
 
             <!--<div class="row">-->
             <!-- Small table -->
@@ -715,7 +723,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         $stmt_check_assessment_type->bindParam(':exams', $exams);
                         $stmt_check_assessment_type->execute();
                         $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                        echo ($assessment_type ? "<td style='color: black'>" . $assessment_type['assessment_type']  . "</td>" : '');
+                        echo ($assessment_type ? "<td style='color: black'>" . $assessment_type['assessment_type'] . "</td>" : '');
 
                         ?>
                         <th style='color: black'>TOTAL MARKS</th>
@@ -896,7 +904,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             </div>
             <!--</div>-->
 
-          <?php  } ?>
+          <?php } ?>
 
 
 
@@ -906,7 +914,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
   <!-- GradingModal -->
-  <div class="modal fade gradingModal modal-popup" id="gradingModal" tabindex="-1" role="dialog" aria-labelledby="Grading System" aria-hidden="true">
+  <div class="modal fade gradingModal modal-popup" id="gradingModal" tabindex="-1" role="dialog"
+    aria-labelledby="Grading System" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -959,7 +968,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   </div>
 
   <!-- Past Results -->
-  <div class="modal fade pastResults modal-popup" id="pastResults" tabindex="-1" role="dialog" aria-labelledby="Past Results" aria-hidden="true">
+  <div class="modal fade pastResults modal-popup" id="pastResults" tabindex="-1" role="dialog"
+    aria-labelledby="Past Results" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -985,7 +995,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       echo '<option value="" selected disabled>No Previous Session Exist</option>';
                     } else {
                       echo "<option value='' selected>Select Session</option>";
-                      foreach ($db_sessions as $db_session) :
+                      foreach ($db_sessions as $db_session):
                         $past_sessions = $db_session['session'];
                         echo "<option value='$past_sessions'>$past_sessions Session</option>";
                       endforeach;
@@ -1019,7 +1029,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   </div>
 
   <!-- Comments -->
-  <div class="modal fade resultComment modal-popup" id="resultComment" tabindex="-1" role="dialog" aria-labelledby="Past Results" aria-hidden="true">
+  <div class="modal fade resultComment modal-popup" id="resultComment" tabindex="-1" role="dialog"
+    aria-labelledby="Past Results" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -1034,31 +1045,36 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="class_teacher">Class Teacher's Comment</label>
-                  <textarea id="class_teacher" name="class_teacher" class="form-control"><?= $result_info['class_teacher'] ?></textarea>
+                  <textarea id="class_teacher" name="class_teacher"
+                    class="form-control"><?= $result_info['class_teacher'] ?></textarea>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="islamiyya_teacher">Islamiyya Teacher's Comment</label>
-                  <textarea id="islamiyya_teacher" name="islamiyya_teacher" class="form-control"><?= $result_info['islamiyya_teacher'] ?></textarea>
+                  <textarea id="islamiyya_teacher" name="islamiyya_teacher"
+                    class="form-control"><?= $result_info['islamiyya_teacher'] ?></textarea>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="primary_head">Head Of Primary's Comment</label>
-                  <textarea id="primary_head" name="primary_head" class="form-control"><?= $result_info['primary_head'] ?></textarea>
+                  <textarea id="primary_head" name="primary_head"
+                    class="form-control"><?= $result_info['primary_head'] ?></textarea>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="islamiyya_head">Head Of Islamiyya's Comment</label>
-                  <textarea id="islamiyya_head" name="islamiyya_head" class="form-control"><?= $result_info['islamiyya_head'] ?></textarea>
+                  <textarea id="islamiyya_head" name="islamiyya_head"
+                    class="form-control"><?= $result_info['islamiyya_head'] ?></textarea>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="school_head">Head Of School Comment</label>
-                  <textarea id="school_head" name="school_head" class="form-control"><?= $result_info['school_head'] ?></textarea>
+                  <textarea id="school_head" name="school_head"
+                    class="form-control"><?= $result_info['school_head'] ?></textarea>
                 </div>
               </div>
             </div>
@@ -1080,11 +1096,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
   <!-- Notification Modal -->
-  <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+  <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-sm" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+          <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+            data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
         </div>
         <div class="modal-body">
           <div class="list-group list-group-flush my-n3">
@@ -1097,13 +1115,15 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             </div>
           </div> <!-- / .list-group -->
         </div>
-        <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+        <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+            disabled>Clear All</button> </div>
       </div>
     </div>
   </div>
 
   <!-- Menu Modal -->
-  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -1174,7 +1194,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   </div>
 
   <!-- Update Result Info -->
-  <div class="modal fade resultInfo w-80" id="resultInfo" tabindex="-1" role="dialog" aria-labelledby="Result Infol" aria-hidden="true">
+  <div class="modal fade resultInfo w-80" id="resultInfo" tabindex="-1" role="dialog" aria-labelledby="Result Infol"
+    aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
       <div class="modal-content">
         <div class="modal-header justify-content-center">
@@ -1189,37 +1210,45 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               <div class="col-md-6">
                 <div class="form-group mb-3">
                   <label for="daysOpened">Days Present</label>
-                  <input type="number" id="daysPresent" name="daysPresent" value="<?= $result_info['days_present'] ?>" class="form-control" placeholder="Days present in school">
+                  <input type="number" id="daysPresent" name="daysPresent" value="<?= $result_info['days_present'] ?>"
+                    class="form-control" placeholder="Days present in school">
                 </div>
                 <div class="form-group mb-3">
                   <label for="startHeight">Begining Of Term Height:</label>
-                  <input type="number" id="startHeight" name="startHeight" value="<?= $result_info['start_height'] ?>" class="form-control" placeholder="cm">
+                  <input type="number" id="startHeight" name="startHeight" value="<?= $result_info['start_height'] ?>"
+                    class="form-control" placeholder="cm">
                 </div>
                 <div class="form-group mb-3">
                   <label for="startWeight">Begining Of Term Weight:</label>
-                  <input type="number" id="startWeight" name="startWeight" value="<?= $result_info['start_weight'] ?>" class="form-control" placeholder="lb">
+                  <input type="number" id="startWeight" name="startWeight" value="<?= $result_info['start_weight'] ?>"
+                    class="form-control" placeholder="lb">
                 </div>
                 <div class="form-group mb-3">
                   <label for="officeHeld">Office Held</label>
-                  <input type="text" id="officeHeld" name="officeHeld" value="<?= $result_info['office_held'] ?>" class="form-control" placeholder="Office Held">
+                  <input type="text" id="officeHeld" name="officeHeld" value="<?= $result_info['office_held'] ?>"
+                    class="form-control" placeholder="Office Held">
                 </div>
               </div> <!-- /.col -->
               <div class="col-md-6">
                 <div class="form-group mb-3">
                   <label for="award">Award</label>
-                  <input type="text" id="award" name="award" value="<?= $result_info['award'] ?>" class="form-control" placeholder="Merit award collected">
+                  <input type="text" id="award" name="award" value="<?= $result_info['award'] ?>" class="form-control"
+                    placeholder="Merit award collected">
                 </div>
                 <div class="form-group mb-3">
                   <label for="endHeight">Height At The End Of Term:</label>
-                  <input type="number" id="endHeight" name="endHeight" value="<?= $result_info['end_height'] ?>" class="form-control" placeholder="cm">
+                  <input type="number" id="endHeight" name="endHeight" value="<?= $result_info['end_height'] ?>"
+                    class="form-control" placeholder="cm">
                 </div>
                 <div class="form-group mb-3">
                   <label for="endWeight">Weight At The End Of Term:</label>
-                  <input type="number" id="endWeight" name="endWeight" value="<?= $result_info['end_weight'] ?>" class="form-control" placeholder="lb">
+                  <input type="number" id="endWeight" name="endWeight" value="<?= $result_info['end_weight'] ?>"
+                    class="form-control" placeholder="lb">
                 </div>
                 <div class="form-group mb-3">
                   <label for="contributions">Significant Contribution</label>
-                  <input type="text" id="contributions" name="contributions" value="<?= $result_info['contribution'] ?>" class="form-control" placeholder="Contributions">
+                  <input type="text" id="contributions" name="contributions" value="<?= $result_info['contribution'] ?>"
+                    class="form-control" placeholder="Contributions">
                 </div>
                 <input type="hidden" name="student_id" value="<?= $id ?>">
                 <input type="hidden" name="session" value="<?= $session ?>">
@@ -1271,7 +1300,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 5000);
     }
@@ -1279,10 +1308,10 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
 
-    document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("DOMContentLoaded", function () {
       const form = document.querySelector("#update-result-info");
       if (form) {
-        form.addEventListener("submit", function(event) {
+        form.addEventListener("submit", function (event) {
           event.preventDefault();
 
           $.ajax({
@@ -1290,18 +1319,18 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             url: 'update-result-info.php',
             data: $(this).serialize(),
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
               if (response.success) {
                 displayPopup(response.message, true);
                 // Refresh the page after 2 seconds
-                setTimeout(function() {
+                setTimeout(function () {
                   location.reload();
                 }, 2000);
               } else {
                 displayPopup(response.message, false);
               }
             },
-            error: function(xhr, status, error) {
+            error: function (xhr, status, error) {
               console.log(xhr, status, error);
               displayPopup(error);
             }
@@ -1310,10 +1339,10 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
       }
     });
 
-    document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("DOMContentLoaded", function () {
       const form = document.querySelector("#update-result-remarks");
       if (form) {
-        form.addEventListener("submit", function(event) {
+        form.addEventListener("submit", function (event) {
           event.preventDefault();
 
           $.ajax({
@@ -1321,18 +1350,18 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             url: 'update-result-remarks.php',
             data: $(this).serialize(),
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
               if (response.success) {
                 displayPopup(response.message, true);
                 // Refresh the page after 2 seconds
-                setTimeout(function() {
+                setTimeout(function () {
                   location.reload();
                 }, 2000);
               } else {
                 displayPopup(response.message, false);
               }
             },
-            error: function(xhr, status, error) {
+            error: function (xhr, status, error) {
               console.log(xhr, status, error);
               displayPopup(error);
             }
@@ -1424,42 +1453,42 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
         ['bold', 'italic', 'underline', 'strike'],
         ['blockquote', 'code-block'],
         [{
-            'header': 1
-          },
-          {
-            'header': 2
-          }
+          'header': 1
+        },
+        {
+          'header': 2
+        }
         ],
         [{
-            'list': 'ordered'
-          },
-          {
-            'list': 'bullet'
-          }
+          'list': 'ordered'
+        },
+        {
+          'list': 'bullet'
+        }
         ],
         [{
-            'script': 'sub'
-          },
-          {
-            'script': 'super'
-          }
+          'script': 'sub'
+        },
+        {
+          'script': 'super'
+        }
         ],
         [{
-            'indent': '-1'
-          },
-          {
-            'indent': '+1'
-          }
+          'indent': '-1'
+        },
+        {
+          'indent': '+1'
+        }
         ], // outdent/indent
         [{
           'direction': 'rtl'
         }], // text direction
         [{
-            'color': []
-          },
-          {
-            'background': []
-          }
+          'color': []
+        },
+        {
+          'background': []
+        }
         ], // dropdown with defaults from theme
         [{
           'align': []
@@ -1474,14 +1503,14 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
       });
     }
     // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function() {
+    (function () {
       'use strict';
-      window.addEventListener('load', function() {
+      window.addEventListener('load', function () {
         // Fetch all the forms we want to apply custom Bootstrap validation styles to
         var forms = document.getElementsByClassName('needs-validation');
         // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function(form) {
-          form.addEventListener('submit', function(event) {
+        var validation = Array.prototype.filter.call(forms, function (form) {
+          form.addEventListener('submit', function (event) {
             if (form.checkValidity() === false) {
               event.preventDefault();
               event.stopPropagation();
@@ -1503,7 +1532,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

@@ -161,7 +161,8 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </li>
       </ul>
     </nav>
-    <?php $activePage = 'notice-board'; include 'sidebar.php'; ?>
+    <?php $activePage = 'notice-board';
+    include 'sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -205,28 +206,27 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     </div>
                   </div>
                   <div class="card-body">
-                  <div style="max-height: 54vh; overflow-y: auto;">
-  <?php foreach ($otherNotices as $notice): ?>
-    <?php 
-      $subject = $notice['subject'] ?? 'Event';
-      $content = $notice['content'] ?? '';
-      $startDate = $notice['start_date'] ?? '';
-      $formattedDate = $startDate ? date('D d/m/Y', strtotime($startDate)) : 'N/A';
-    ?>
-    <div class="mr-1 alert alert-secondary other-notice-item"
-      data-subject="<?= htmlspecialchars($subject) ?>"
-      data-content="<?= htmlspecialchars($content) ?>"
-      data-date="<?= $formattedDate ?>">
-      
-      <div class="d-flex w-100 justify-content-between">
-        <span class="fe fe-bell fe-16 mr-2"></span>
-        <small><?= $formattedDate ?></small>
-      </div>
-      
-      <?= htmlspecialchars($subject) ?>
-    </div>
-  <?php endforeach; ?>
-</div>
+                    <div style="max-height: 54vh; overflow-y: auto;">
+                      <?php foreach ($otherNotices as $notice): ?>
+                        <?php
+                        $subject = $notice['subject'] ?? 'Event';
+                        $content = $notice['content'] ?? '';
+                        $startDate = $notice['start_date'] ?? '';
+                        $formattedDate = $startDate ? date('D d/m/Y', strtotime($startDate)) : 'N/A';
+                        ?>
+                        <div class="mr-1 alert alert-secondary other-notice-item"
+                          data-subject="<?= htmlspecialchars($subject) ?>"
+                          data-content="<?= htmlspecialchars($content) ?>" data-date="<?= $formattedDate ?>">
+
+                          <div class="d-flex w-100 justify-content-between">
+                            <span class="fe fe-bell fe-16 mr-2"></span>
+                            <small><?= $formattedDate ?></small>
+                          </div>
+
+                          <?= htmlspecialchars($subject) ?>
+                        </div>
+                      <?php endforeach; ?>
+                    </div>
 
                   </div>
                 </div>
@@ -535,7 +535,7 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
   <script src="../js/config.js"></script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

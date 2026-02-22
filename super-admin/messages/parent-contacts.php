@@ -161,9 +161,9 @@ $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
+                  <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
+                  <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } ?>
             </span>
           </a>
@@ -221,13 +221,13 @@ $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </a>
           </li>
 
-          <li class="nav-item">
+          <!-- <li class="nav-item">
             <a class="nav-link" href="notifications.php">
               <i class="fe fe-navigation fe-16"></i>
               <span class="ml-3 item-text">Notifications</span>
               </i>
             </a>
-          </li>
+          </li> -->
 
 
 
@@ -273,21 +273,21 @@ $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);
           <ul class="navbar-nav flex-fill w-100 mb-2">
 
             <li class="nav-item">
-              <a class="nav-link" href="notice-log.php">
+              <a class="nav-link" href=#>
                 <i class="fe fe-file-text fe-16"></i>
                 <span class="ml-3 item-text">Rinda Notice Log</span>
                 </i>
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="chat-log.php">
+              <a class="nav-link" href=#>
                 <i class="fe fe-file-text fe-16"></i>
                 <span class="ml-3 item-text">Rinda Chats Log</span>
                 </i>
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="rinda-message-settings.php">
+              <a class="nav-link" href=#>
                 <i class="fe fe-tool fe-16"></i>
                 <span class="ml-3 item-text">Rinda Message Settings</span>
                 </i>
@@ -315,134 +315,134 @@ $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
             <div class="row">
               <?php foreach ($parents as $parent): ?>
-                <div class="col-md-3">
-                  <div class="card shadow mb-4">
-                    <div class="card-body text-center">
-                      <div class="avatar avatar-lg mt-4">
-                        <a href="#">
-                          <img src="../assets/avatars/face-4.jpg" alt="..." class="avatar-img rounded-circle">
-                        </a>
-                      </div>
-                      <div class="card-text my-2">
-                        <strong
-                          class="card-title my-0"><?= htmlspecialchars($parent['firstName'] . ' ' . $parent['lastName']) ?></strong>
-                        <p class="small text-muted mb-0"><?= htmlspecialchars($parent['occupation']) ?></p>
-                        <p class="small">
-                          <span class="badge badge-light text-muted"><?= htmlspecialchars($parent['state']) ?></span>
-                        </p>
-                      </div>
-                    </div>
-                    <div class="card-footer">
-                      <div class="row align-items-center justify-content-between">
-                        <div class="col-auto">
-                          <small>
-                            <span class="dot dot-lg bg-info mr-1"></span>
-                            <?= $parent['kids_count'] ?> kid<?= $parent['kids_count'] != 1 ? 's' : '' ?>
-                          </small>
+                  <div class="col-md-3">
+                    <div class="card shadow mb-4">
+                      <div class="card-body text-center">
+                        <div class="avatar avatar-lg mt-4">
+                          <a href="#">
+                            <img src="../assets/avatars/face-4.jpg" alt="..." class="avatar-img rounded-circle">
+                          </a>
                         </div>
-                        <div class="col-auto">
-                          <div class="file-action">
-                            <button type="button"
-                              class="btn btn-link dropdown-toggle more-vertical p-0 text-muted mx-auto"
-                              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                              <span class="text-muted sr-only">Action</span>
-                            </button>
-                            <div class="dropdown-menu m-2">
-                              <form action="../academics/parent.php" method="post" target="_blank">
-                                <input type="hidden" name="parent_id" value="<?= $parent['id'] ?>">
-                                <button type="submit" class="dropdown-item">
-                                  <i class="fe fe-meh fe-12 mr-4"></i>Profile
-                                </button>
-                              </form>
+                        <div class="card-text my-2">
+                          <strong
+                            class="card-title my-0"><?= htmlspecialchars($parent['firstName'] . ' ' . $parent['lastName']) ?></strong>
+                          <p class="small text-muted mb-0"><?= htmlspecialchars($parent['occupation']) ?></p>
+                          <p class="small">
+                            <span class="badge badge-light text-muted"><?= htmlspecialchars($parent['state']) ?></span>
+                          </p>
+                        </div>
+                      </div>
+                      <div class="card-footer">
+                        <div class="row align-items-center justify-content-between">
+                          <div class="col-auto">
+                            <small>
+                              <span class="dot dot-lg bg-info mr-1"></span>
+                              <?= $parent['kids_count'] ?> kid<?= $parent['kids_count'] != 1 ? 's' : '' ?>
+                            </small>
+                          </div>
+                          <div class="col-auto">
+                            <div class="file-action">
+                              <button type="button"
+                                class="btn btn-link dropdown-toggle more-vertical p-0 text-muted mx-auto"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="text-muted sr-only">Action</span>
+                              </button>
+                              <div class="dropdown-menu m-2">
+                                <form action="../academics/parent.php" method="post" target="_blank">
+                                  <input type="hidden" name="parent_id" value="<?= $parent['id'] ?>">
+                                  <button type="submit" class="dropdown-item">
+                                    <i class="fe fe-meh fe-12 mr-4"></i>Profile
+                                  </button>
+                                </form>
 
 
-                              <!-- <a class="dropdown-item" href="#"></a> -->
-                              <!-- <a class="dropdown-item" href="#"></a> -->
-                              <a class="dropdown-item" href="#"><i class="fe fe-message-circle fe-12 mr-4"></i>Chats</a>
-                              <form action="compile-notification.php" method="post" target="_blank">
-                                <input type="hidden" name="x_id" value="<?= $parent['id'] ?>">
-                                <input type="hidden" name="type" value="parent">
-                                <button type="submit" class="dropdown-item">
-                                  <i class="fe fe-mail fe-12 mr-4"></i>Notifications
-                                </button>
-                              </form>
+                                <!-- <a class="dropdown-item" href="#"></a> -->
+                                <!-- <a class="dropdown-item" href="#"></a> -->
+                                <a class="dropdown-item" href="#"><i class="fe fe-message-circle fe-12 mr-4"></i>Chats</a>
+                                <form action="compile-notification.php" method="post" target="_blank">
+                                  <input type="hidden" name="x_id" value="<?= $parent['id'] ?>">
+                                  <input type="hidden" name="type" value="parent">
+                                  <button type="submit" class="dropdown-item">
+                                    <i class="fe fe-mail fe-12 mr-4"></i>Notifications
+                                  </button>
+                                </form>
 
+                              </div>
                             </div>
                           </div>
                         </div>
-                      </div>
-                    </div> <!-- /.card-footer -->
+                      </div> <!-- /.card-footer -->
+                    </div>
                   </div>
-                </div>
               <?php endforeach; ?>
             </div>
 
             <?php if ($totalPages > 1): ?>
-              <nav aria-label="Contacts Pagination" class="mt-4">
-                <ul class="pagination justify-content-end">
+                <nav aria-label="Contacts Pagination" class="mt-4">
+                  <ul class="pagination justify-content-end">
 
-                  <!-- Previous button -->
-                  <?php if ($page > 1): ?>
-                    <li class="page-item">
-                      <a class="page-link" href="?search=<?= urlencode($search) ?>&page=<?= $page - 1 ?>">Previous</a>
+                    <!-- Previous button -->
+                    <?php if ($page > 1): ?>
+                        <li class="page-item">
+                          <a class="page-link" href="?search=<?= urlencode($search) ?>&page=<?= $page - 1 ?>">Previous</a>
+                        </li>
+                    <?php endif; ?>
+
+                    <!-- First page -->
+                    <li class="page-item <?= ($page == 1) ? 'active' : '' ?>">
+                      <a class="page-link" href="?search=<?= urlencode($search) ?>&page=1">1</a>
                     </li>
-                  <?php endif; ?>
 
-                  <!-- First page -->
-                  <li class="page-item <?= ($page == 1) ? 'active' : '' ?>">
-                    <a class="page-link" href="?search=<?= urlencode($search) ?>&page=1">1</a>
-                  </li>
+                    <!-- Dots before current - 1 -->
+                    <?php if ($page > 3): ?>
+                        <li class="page-item disabled"><span class="page-link">...</span></li>
+                    <?php endif; ?>
 
-                  <!-- Dots before current - 1 -->
-                  <?php if ($page > 3): ?>
-                    <li class="page-item disabled"><span class="page-link">...</span></li>
-                  <?php endif; ?>
+                    <!-- Current page -1 -->
+                    <?php if ($page - 1 > 1): ?>
+                        <li class="page-item">
+                          <a class="page-link"
+                            href="?search=<?= urlencode($search) ?>&page=<?= $page - 1 ?>"><?= $page - 1 ?></a>
+                        </li>
+                    <?php endif; ?>
 
-                  <!-- Current page -1 -->
-                  <?php if ($page - 1 > 1): ?>
-                    <li class="page-item">
-                      <a class="page-link"
-                        href="?search=<?= urlencode($search) ?>&page=<?= $page - 1 ?>"><?= $page - 1 ?></a>
-                    </li>
-                  <?php endif; ?>
+                    <!-- Current page -->
+                    <?php if ($page != 1 && $page != $totalPages): ?>
+                        <li class="page-item active">
+                          <a class="page-link" href="?search=<?= urlencode($search) ?>&page=<?= $page ?>"><?= $page ?></a>
+                        </li>
+                    <?php endif; ?>
 
-                  <!-- Current page -->
-                  <?php if ($page != 1 && $page != $totalPages): ?>
-                    <li class="page-item active">
-                      <a class="page-link" href="?search=<?= urlencode($search) ?>&page=<?= $page ?>"><?= $page ?></a>
-                    </li>
-                  <?php endif; ?>
+                    <!-- Current page +1 -->
+                    <?php if ($page + 1 < $totalPages): ?>
+                        <li class="page-item">
+                          <a class="page-link"
+                            href="?search=<?= urlencode($search) ?>&page=<?= $page + 1 ?>"><?= $page + 1 ?></a>
+                        </li>
+                    <?php endif; ?>
 
-                  <!-- Current page +1 -->
-                  <?php if ($page + 1 < $totalPages): ?>
-                    <li class="page-item">
-                      <a class="page-link"
-                        href="?search=<?= urlencode($search) ?>&page=<?= $page + 1 ?>"><?= $page + 1 ?></a>
-                    </li>
-                  <?php endif; ?>
+                    <!-- Dots after current + 1 -->
+                    <?php if ($page < $totalPages - 2): ?>
+                        <li class="page-item disabled"><span class="page-link">...</span></li>
+                    <?php endif; ?>
 
-                  <!-- Dots after current + 1 -->
-                  <?php if ($page < $totalPages - 2): ?>
-                    <li class="page-item disabled"><span class="page-link">...</span></li>
-                  <?php endif; ?>
+                    <!-- Last page -->
+                    <?php if ($totalPages > 1): ?>
+                        <li class="page-item <?= ($page == $totalPages) ? 'active' : '' ?>">
+                          <a class="page-link"
+                            href="?search=<?= urlencode($search) ?>&page=<?= $totalPages ?>"><?= $totalPages ?></a>
+                        </li>
+                    <?php endif; ?>
 
-                  <!-- Last page -->
-                  <?php if ($totalPages > 1): ?>
-                    <li class="page-item <?= ($page == $totalPages) ? 'active' : '' ?>">
-                      <a class="page-link"
-                        href="?search=<?= urlencode($search) ?>&page=<?= $totalPages ?>"><?= $totalPages ?></a>
-                    </li>
-                  <?php endif; ?>
+                    <!-- Next button -->
+                    <?php if ($page < $totalPages): ?>
+                        <li class="page-item">
+                          <a class="page-link" href="?search=<?= urlencode($search) ?>&page=<?= $page + 1 ?>">Next</a>
+                        </li>
+                    <?php endif; ?>
 
-                  <!-- Next button -->
-                  <?php if ($page < $totalPages): ?>
-                    <li class="page-item">
-                      <a class="page-link" href="?search=<?= urlencode($search) ?>&page=<?= $page + 1 ?>">Next</a>
-                    </li>
-                  <?php endif; ?>
-
-                </ul>
-              </nav>
+                  </ul>
+                </nav>
             <?php endif; ?>
 
           </div> <!-- .col-12 -->
@@ -578,7 +578,7 @@ $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);
   <script src="../js/config.js"></script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

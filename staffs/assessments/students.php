@@ -56,7 +56,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -161,8 +162,8 @@
             </a>
           </li>
         </ul>
-  <!-- Assignments & Materials -->
-  <p class="text-muted nav-heading mt-4 mb-1">
+        <!-- Assignments & Materials -->
+        <p class="text-muted nav-heading mt-4 mb-1">
           <span>Teaching Resources</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
@@ -188,7 +189,8 @@
             <div class="row align-items-center my-3">
               <div class="col">
                 <h2 class="mb-2 page-title">Assigned Students</h2>
-                <p class="mb-3">The following students are from classes assigned to you, Please select a students to add or update their assessment marks</p>
+                <p class="mb-3">The following students are from classes assigned to you, Please select a students to add
+                  or update their assessment marks</p>
               </div>
             </div>
             <div class="row my-4">
@@ -225,7 +227,7 @@
                           die();
                         }
 
-                        foreach ($students as $index => $student) : ?>
+                        foreach ($students as $index => $student): ?>
                           <tr>
                             <td>
                               <?= $index + 1 ?>
@@ -244,7 +246,8 @@
                               <form action="student-assessment.php" method="POST">
                                 <input type="hidden" name="student" value="<?= $student['id']; ?>">
                                 <input type="hidden" name="class_id" value="<?= $student['class_id']; ?>">
-                                <button type="submit" class="btn  w-100 btn-primary"><i class="fe fe-user-check fe-16"></i> Process student assessment</button>
+                                <button type="submit" class="btn  w-100 btn-primary"><i
+                                    class="fe fe-user-check fe-16"></i> Process student assessment</button>
                               </form>
 
                             </td>
@@ -263,11 +266,13 @@
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -280,11 +285,13 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -376,7 +383,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

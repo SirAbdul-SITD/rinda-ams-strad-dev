@@ -79,95 +79,97 @@
 
       <?php
 
-   
-          $email = $_GET['email'];
+
+      $email = $_GET['email'];
       ?>
 
 
 
-          <form class="col-lg-6 col-md-4 col-10 mx-auto text-center">
-            <div class="mx-auto text-center my-4">
-              <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="#">
-                <img src='logo.jpg' alt='Grit Hall Logo' style='
+      <form class="col-lg-6 col-md-4 col-10 mx-auto text-center">
+        <div class="mx-auto text-center my-4">
+          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="#">
+            <img src='logo.jpg' alt='Grit Hall Logo' style='
                   width: 60px;
                   height: 60px;
                   border-radius: 50%;
                   align-self: center;
                 ' />
-              </a>
-              <h2 class="my-3">Reset Password</h2>
+          </a>
+          <h2 class="my-3">Reset Password</h2>
+        </div>
+        <p class="text-muted"><?= $email ?></p>
+        <div class="col">
+          <p class="mb-2">Password requirements</p>
+          <p class="small text-muted mb-2 text-left"> To create a new password, you have to meet all of the following
+            requirements: </p>
+          <ul class="small text-muted pl-4 mb-0 text-left">
+            <li> Minimum 8 characters </li>
+            <li> At least one number </li>
+            <li> Can’t be the same as a previous password </li>
+          </ul>
+
+        </div>
+        <div class="row mb-4">
+          <div class="col">
+            <div class="form-group">
+              <label for="inputPassword5">New Password</label>
+              <input type="password" class="form-control required" id="password" name="password"
+                oninput="validatePassword1()">
             </div>
-            <p class="text-muted"><?= $email ?></p>
-            <div class="col">
-              <p class="mb-2">Password requirements</p>
-              <p class="small text-muted mb-2 text-left"> To create a new password, you have to meet all of the following
-                requirements: </p>
-              <ul class="small text-muted pl-4 mb-0 text-left">
-                <li> Minimum 8 characters </li>
-                <li> At least one number </li>
-                <li> Can’t be the same as a previous password </li>
-              </ul>
-
+            <div class="form-group">
+              <label for="inputPassword6">Confirm Password</label>
+              <input type="password" class="form-control required" id="inputPassword6" name="confirm_password"
+                oninput="validatePassword2()">
             </div>
-            <div class="row mb-4">
-              <div class="col">
-                <div class="form-group">
-                  <label for="inputPassword5">New Password</label>
-                  <input type="password" class="form-control required" id="password" name="password" oninput="validatePassword1()">
-                </div>
-                <div class="form-group">
-                  <label for="inputPassword6">Confirm Password</label>
-                  <input type="password" class="form-control required" id="inputPassword6" name="confirm_password" oninput="validatePassword2()">
-                </div>
-                <p id="message"></p>
-              </div>
+            <p id="message"></p>
+          </div>
 
-            </div>
+        </div>
 
-            <script>
-              function validatePassword1() {
-                const password = document.getElementById('inputPassword5').value;
-                const message = document.getElementById('message');
+        <script>
+          function validatePassword1() {
+            const password = document.getElementById('inputPassword5').value;
+            const message = document.getElementById('message');
 
-                // Password requirements: Minimum 8 characters, at least one number
-                const passwordPattern = /^(?=.*\d)(?=.*[a-zA-Z]).{8,}$/;
+            // Password requirements: Minimum 8 characters, at least one number
+            const passwordPattern = /^(?=.*\d)(?=.*[a-zA-Z]).{8,}$/;
 
-                if (!password.match(passwordPattern)) {
-                  message.innerText = "Password must meet the requirements: Minimum 8 characters, and at least one number";
-                  message.style = "color : red";
-                } else {
-                  message.innerText = "Passwords meet the requirements";
-                  message.style = "color : green";
-                }
-              }
+            if (!password.match(passwordPattern)) {
+              message.innerText = "Password must meet the requirements: Minimum 8 characters, and at least one number";
+              message.style = "color : red";
+            } else {
+              message.innerText = "Passwords meet the requirements";
+              message.style = "color : green";
+            }
+          }
 
-              function validatePassword2() {
-                const password = document.getElementById('inputPassword5').value;
-                const confirmPassword = document.getElementById('inputPassword6').value;
-                const message = document.getElementById('message');
+          function validatePassword2() {
+            const password = document.getElementById('inputPassword5').value;
+            const confirmPassword = document.getElementById('inputPassword6').value;
+            const message = document.getElementById('message');
 
-                // Password requirements: Minimum 8 characters, at least one number
-                const passwordPattern = /^(?=.*\d)(?=.*[a-zA-Z]).{8,}$/;
+            // Password requirements: Minimum 8 characters, at least one number
+            const passwordPattern = /^(?=.*\d)(?=.*[a-zA-Z]).{8,}$/;
 
-                if (password !== confirmPassword) {
-                  message.innerText = "Passwords do not match";
-                  message.style = "color : red";
-                } else if (!password.match(passwordPattern)) {
-                  message.innerText = "Passwords match but do not meet the requirements: Minimum 8 characters, and at least one number";
-                  message.style = "color : red";
-                } else {
-                  message.innerText = "Passwords match and meet the requirements";
-                  message.style = "color : green";
-                }
-              }
-            </script>
-            <input type="hidden" id="email" value="<?= $email ?>">
-            <button class="btn btn-lg btn-success btn-block" type="submit">Reset Password</button>
-            <p class="mt-5 mb-3 text-muted text-center">Powered By STRAD Africa © 2024</p>
-          </form>
+            if (password !== confirmPassword) {
+              message.innerText = "Passwords do not match";
+              message.style = "color : red";
+            } else if (!password.match(passwordPattern)) {
+              message.innerText = "Passwords match but do not meet the requirements: Minimum 8 characters, and at least one number";
+              message.style = "color : red";
+            } else {
+              message.innerText = "Passwords match and meet the requirements";
+              message.style = "color : green";
+            }
+          }
+        </script>
+        <input type="hidden" id="email" value="<?= $email ?>">
+        <button class="btn btn-lg btn-success btn-block" type="submit">Reset Password</button>
+        <p class="mt-5 mb-3 text-muted text-center">Powered By STRAD Africa © 2024</p>
+      </form>
 
-        
-        
+
+
       <div class="col-lg-3 col-md-4 col-10 mx-auto text-center">
         <a href="login.php" style="text-decoration: none;">
           <button class="btn btn-lg btn-primary btn-block" type="button">Back to login</button>
@@ -186,7 +188,7 @@
   <script src="js/config.js"></script>
   <script src="js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
 
   <script>
     //Function to display a popup message
@@ -205,7 +207,7 @@
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 5000);
     }
@@ -213,10 +215,10 @@
 
 
 
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
       const loginForm = document.querySelector('form');
 
-      loginForm.addEventListener('submit', function(event) {
+      loginForm.addEventListener('submit', function (event) {
         event.preventDefault();
 
         const email = document.getElementById('email').value;
@@ -231,7 +233,7 @@
             password: password,
           },
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             if (response.success) {
               displayPopup(response.message, true);
 
@@ -241,7 +243,7 @@
               displayPopup(response.message, false); // Show error message if login fails
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
 
           }
         });
