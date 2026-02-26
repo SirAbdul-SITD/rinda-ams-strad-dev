@@ -119,7 +119,7 @@ function sanitize_redirect_url(string $url, string $default = 'administration/')
 try {
     // IMPORTANT: include gender since you store it in session
     $query = "
-        SELECT id, email, password, first_name, last_name, type, status
+        SELECT id, email, password, first_name, last_name, type, privilege, status
         FROM super_admin
         WHERE email = :email
         LIMIT 1
@@ -146,13 +146,13 @@ try {
     }
 
     // Access check before writing session
-    $adminRights = (int) ($user['status'] ?? 0);
+    $adminRights = (int) ($user['privilege'] ?? 0);
     if ($adminRights !== 1) {
         $_SESSION['login_attempts']++;
         respond([
             'success' => false,
             'message' => 'Access Denied.',
-            'redirect_url' => '../access-denied.php'
+            'redirect_url' => 'access-denied.php'
         ], 403);
     }
 

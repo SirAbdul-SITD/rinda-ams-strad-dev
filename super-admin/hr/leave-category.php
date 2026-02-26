@@ -153,7 +153,7 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="staff.php">
+            <a class="nav-link" href="staffs.php">
               <i class="fe fe-codesandbox fe-16"></i>
               <span class="ml-3 item-text">Staffs Directory</span>
             </a>

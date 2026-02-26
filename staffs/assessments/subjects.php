@@ -155,9 +155,9 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="students.php">
+            <a class="nav-link" href="classes.php">
               <i class="fe fe-user-check fe-16"></i>
-              <span class="ml-3 item-text">Mark by student</span>
+              <span class="ml-3 item-text">Mark by Class</span>
               </i>
             </a>
           </li>

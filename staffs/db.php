@@ -17,14 +17,14 @@
 $servername = "localhost";
 $username = "root";
 $password = "";
-$database = "strad";
+$database = "rinda";
 
 try {
   $pdo = new PDO("mysql:host=$servername;dbname=$database;charset=utf8", $username, $password);
   $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
-    error_log("Database connection failed: " . $e->getMessage());
-    die("Database connection failed. Please check your configuration.");
+  error_log("Database connection failed: " . $e->getMessage());
+  die("Database connection failed. Please check your configuration.");
 }
 
 ?>

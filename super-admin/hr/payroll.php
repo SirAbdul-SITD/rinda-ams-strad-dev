@@ -25,6 +25,7 @@
     .card {
       border-radius: 8px;
     }
+
     .popup {
       position: fixed;
       top: 20px;
@@ -38,37 +39,46 @@
       background-color: rgba(0, 10, 5, 0.8);
       color: #fff;
     }
+
     .popup.success {
       background-color: #4CAF50;
       color: #fff;
     }
+
     .popup.error {
       background-color: #F44336;
       color: white;
     }
+
     .popup i {
       margin-right: 5px;
     }
+
     .salary-card {
       transition: transform 0.2s;
     }
+
     .salary-card:hover {
       transform: translateY(-5px);
     }
+
     .status-badge {
       padding: 5px 10px;
       border-radius: 15px;
       font-size: 12px;
       font-weight: 600;
     }
+
     .status-paid {
       background-color: #e8f5e9;
       color: #2e7d32;
     }
+
     .status-pending {
       background-color: #fff3e0;
       color: #ef6c00;
     }
+
     .status-processing {
       background-color: #e3f2fd;
       color: #1565c0;
@@ -84,7 +94,8 @@
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
       <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+          placeholder="Type something..." aria-label="Search">
       </form>
       <ul class="nav">
         <li class="nav-item">
@@ -104,7 +115,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
             </span>
@@ -131,7 +143,8 @@
       <nav class="vertnav navbar navbar-light">
         <div class="w-100 mb-4 d-flex">
           <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
+            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
               <g>
                 <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
                 <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
@@ -153,7 +166,7 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="staff.php">
+            <a class="nav-link" href="staffs.php">
               <i class="fe fe-codesandbox fe-16"></i>
               <span class="ml-3 item-text">Staffs Directory</span>
             </a>
@@ -256,7 +269,8 @@
               <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#generatePayrollModal">
                 <i class="fe fe-plus fe-16 mr-2"></i>Generate Payroll
               </button>
-              <button type="button" class="btn btn-outline-primary" data-toggle="modal" data-target="#payrollReportModal">
+              <button type="button" class="btn btn-outline-primary" data-toggle="modal"
+                data-target="#payrollReportModal">
                 <i class="fe fe-download fe-16 mr-2"></i>Download Report
               </button>
             </div>
@@ -266,32 +280,32 @@
         <?php
         // Fetch payroll summary
         try {
-            // Total salary paid this month
-            $current_month = date('Y-m');
-            $query_total_salary = "SELECT SUM(net_salary) as total FROM payroll WHERE DATE_FORMAT(payment_date, '%Y-%m') = ?";
-            $stmt_total_salary = $pdo->prepare($query_total_salary);
-            $stmt_total_salary->execute([$current_month]);
-            $total_salary = $stmt_total_salary->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
+          // Total salary paid this month
+          $current_month = date('Y-m');
+          $query_total_salary = "SELECT SUM(net_salary) as total FROM payroll WHERE DATE_FORMAT(payment_date, '%Y-%m') = ?";
+          $stmt_total_salary = $pdo->prepare($query_total_salary);
+          $stmt_total_salary->execute([$current_month]);
+          $total_salary = $stmt_total_salary->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
 
-            // Pending payments
-            $query_pending = "SELECT COUNT(*) as pending FROM payroll WHERE status = 'pending'";
-            $stmt_pending = $pdo->query($query_pending);
-            $pending_payments = $stmt_pending->fetch(PDO::FETCH_ASSOC)['pending'];
+          // Pending payments
+          $query_pending = "SELECT COUNT(*) as pending FROM payroll WHERE status = 'pending'";
+          $stmt_pending = $pdo->query($query_pending);
+          $pending_payments = $stmt_pending->fetch(PDO::FETCH_ASSOC)['pending'];
 
-            // Total deductions this month
-            $query_deductions = "SELECT SUM(total_deductions) as total FROM payroll WHERE DATE_FORMAT(payment_date, '%Y-%m') = ?";
-            $stmt_deductions = $pdo->prepare($query_deductions);
-            $stmt_deductions->execute([$current_month]);
-            $total_deductions = $stmt_deductions->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
+          // Total deductions this month
+          $query_deductions = "SELECT SUM(total_deductions) as total FROM payroll WHERE DATE_FORMAT(payment_date, '%Y-%m') = ?";
+          $stmt_deductions = $pdo->prepare($query_deductions);
+          $stmt_deductions->execute([$current_month]);
+          $total_deductions = $stmt_deductions->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
 
-            // Total allowances this month
-            $query_allowances = "SELECT SUM(total_allowances) as total FROM payroll WHERE DATE_FORMAT(payment_date, '%Y-%m') = ?";
-            $stmt_allowances = $pdo->prepare($query_allowances);
-            $stmt_allowances->execute([$current_month]);
-            $total_allowances = $stmt_allowances->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
+          // Total allowances this month
+          $query_allowances = "SELECT SUM(total_allowances) as total FROM payroll WHERE DATE_FORMAT(payment_date, '%Y-%m') = ?";
+          $stmt_allowances = $pdo->prepare($query_allowances);
+          $stmt_allowances->execute([$current_month]);
+          $total_allowances = $stmt_allowances->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
 
         } catch (PDOException $e) {
-            echo "Error: " . $e->getMessage();
+          echo "Error: " . $e->getMessage();
         }
         ?>
 
@@ -393,55 +407,55 @@
                     <tbody>
                       <?php
                       try {
-                          $query = "SELECT p.*, s.first_name, s.last_name, d.department 
+                        $query = "SELECT p.*, s.first_name, s.last_name, d.department 
                                   FROM payroll p 
                                   JOIN staffs s ON p.staff_id = s.id 
                                   JOIN departments d ON s.department_id = d.id 
                                   ORDER BY p.payment_date DESC 
                                   LIMIT 10";
-                          $stmt = $pdo->query($query);
-                          while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                              $status_class = '';
-                              switch ($row['status']) {
-                                  case 'paid':
-                                      $status_class = 'status-paid';
-                                      break;
-                                  case 'pending':
-                                      $status_class = 'status-pending';
-                                      break;
-                                  case 'processing':
-                                      $status_class = 'status-processing';
-                                      break;
-                              }
-                              ?>
-                              <tr>
-                                <td><?= $row['first_name'] . ' ' . $row['last_name'] ?></td>
-                                <td><?= $row['department'] ?></td>
-                                <td>$<?= number_format($row['basic_salary'], 2) ?></td>
-                                <td>$<?= number_format($row['total_allowances'], 2) ?></td>
-                                <td>$<?= number_format($row['total_deductions'], 2) ?></td>
-                                <td>$<?= number_format($row['net_salary'], 2) ?></td>
-                                <td><?= date('M d, Y', strtotime($row['payment_date'])) ?></td>
-                                <td>
-                                  <span class="status-badge <?= $status_class ?>">
-                                    <?= ucfirst($row['status']) ?>
-                                  </span>
-                                </td>
-                                <td>
-                                  <button class="btn btn-sm btn-primary view-payslip" data-id="<?= $row['id'] ?>">
-                                    <i class="fe fe-eye"></i>
-                                  </button>
-                                  <?php if ($row['status'] == 'pending') { ?>
-                                    <button class="btn btn-sm btn-success process-payment" data-id="<?= $row['id'] ?>">
-                                      <i class="fe fe-check"></i>
-                                    </button>
-                                  <?php } ?>
-                                </td>
-                              </tr>
-                              <?php
+                        $stmt = $pdo->query($query);
+                        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                          $status_class = '';
+                          switch ($row['status']) {
+                            case 'paid':
+                              $status_class = 'status-paid';
+                              break;
+                            case 'pending':
+                              $status_class = 'status-pending';
+                              break;
+                            case 'processing':
+                              $status_class = 'status-processing';
+                              break;
                           }
+                          ?>
+                          <tr>
+                            <td><?= $row['first_name'] . ' ' . $row['last_name'] ?></td>
+                            <td><?= $row['department'] ?></td>
+                            <td>$<?= number_format($row['basic_salary'], 2) ?></td>
+                            <td>$<?= number_format($row['total_allowances'], 2) ?></td>
+                            <td>$<?= number_format($row['total_deductions'], 2) ?></td>
+                            <td>$<?= number_format($row['net_salary'], 2) ?></td>
+                            <td><?= date('M d, Y', strtotime($row['payment_date'])) ?></td>
+                            <td>
+                              <span class="status-badge <?= $status_class ?>">
+                                <?= ucfirst($row['status']) ?>
+                              </span>
+                            </td>
+                            <td>
+                              <button class="btn btn-sm btn-primary view-payslip" data-id="<?= $row['id'] ?>">
+                                <i class="fe fe-eye"></i>
+                              </button>
+                              <?php if ($row['status'] == 'pending') { ?>
+                                <button class="btn btn-sm btn-success process-payment" data-id="<?= $row['id'] ?>">
+                                  <i class="fe fe-check"></i>
+                                </button>
+                              <?php } ?>
+                            </td>
+                          </tr>
+                          <?php
+                        }
                       } catch (PDOException $e) {
-                          echo "Error: " . $e->getMessage();
+                        echo "Error: " . $e->getMessage();
                       }
                       ?>
                     </tbody>
@@ -456,7 +470,8 @@
   </div>
 
   <!-- Generate Payroll Modal -->
-  <div class="modal fade" id="generatePayrollModal" tabindex="-1" role="dialog" aria-labelledby="generatePayrollModalLabel" aria-hidden="true">
+  <div class="modal fade" id="generatePayrollModal" tabindex="-1" role="dialog"
+    aria-labelledby="generatePayrollModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -483,13 +498,13 @@
                 <option value="">All Departments</option>
                 <?php
                 try {
-                    $query = "SELECT * FROM departments ORDER BY department";
-                    $stmt = $pdo->query($query);
-                    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                        echo "<option value='{$row['id']}'>{$row['department']}</option>";
-                    }
+                  $query = "SELECT * FROM departments ORDER BY department";
+                  $stmt = $pdo->query($query);
+                  while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                    echo "<option value='{$row['id']}'>{$row['department']}</option>";
+                  }
                 } catch (PDOException $e) {
-                    echo "Error: " . $e->getMessage();
+                  echo "Error: " . $e->getMessage();
                 }
                 ?>
               </select>
@@ -505,7 +520,8 @@
   </div>
 
   <!-- Payroll Report Modal -->
-  <div class="modal fade" id="payrollReportModal" tabindex="-1" role="dialog" aria-labelledby="payrollReportModalLabel" aria-hidden="true">
+  <div class="modal fade" id="payrollReportModal" tabindex="-1" role="dialog" aria-labelledby="payrollReportModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -537,161 +553,163 @@
       </div>
     </div>
   </div>
-<!-- .container-fluid -->
-<div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-          <div class="modal-dialog modal-sm" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">&times;</span>
-                </button>
-              </div>
-              <div class="modal-body">
-                <div class="list-group list-group-flush my-n3">
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-box fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Package has uploaded successfull</strong></small>
-                        <div class="my-0 text-muted small">Package is zipped and uploaded</div>
-                        <small class="badge badge-pill badge-light text-muted">1m ago</small>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-download fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Widgets are updated successfull</strong></small>
-                        <div class="my-0 text-muted small">Just create new layout Index, form, table</div>
-                        <small class="badge badge-pill badge-light text-muted">2m ago</small>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-inbox fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Notifications have been sent</strong></small>
-                        <div class="my-0 text-muted small">Fusce dapibus, tellus ac cursus commodo</div>
-                        <small class="badge badge-pill badge-light text-muted">30m ago</small>
-                      </div>
-                    </div> <!-- / .row -->
-                  </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-link fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Link was attached to menu</strong></small>
-                        <div class="my-0 text-muted small">New layout has been attached to the menu</div>
-                        <small class="badge badge-pill badge-light text-muted">1h ago</small>
-                      </div>
-                    </div>
-                  </div> <!-- / .row -->
-                </div> <!-- / .list-group -->
-              </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal">Clear All</button>
+  <!-- .container-fluid -->
+  <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="list-group list-group-flush my-n3">
+            <div class="list-group-item bg-transparent">
+              <div class="row align-items-center">
+                <div class="col-auto">
+                  <span class="fe fe-box fe-24"></span>
+                </div>
+                <div class="col">
+                  <small><strong>Package has uploaded successfull</strong></small>
+                  <div class="my-0 text-muted small">Package is zipped and uploaded</div>
+                  <small class="badge badge-pill badge-light text-muted">1m ago</small>
+                </div>
               </div>
             </div>
-          </div>
+            <div class="list-group-item bg-transparent">
+              <div class="row align-items-center">
+                <div class="col-auto">
+                  <span class="fe fe-download fe-24"></span>
+                </div>
+                <div class="col">
+                  <small><strong>Widgets are updated successfull</strong></small>
+                  <div class="my-0 text-muted small">Just create new layout Index, form, table</div>
+                  <small class="badge badge-pill badge-light text-muted">2m ago</small>
+                </div>
+              </div>
+            </div>
+            <div class="list-group-item bg-transparent">
+              <div class="row align-items-center">
+                <div class="col-auto">
+                  <span class="fe fe-inbox fe-24"></span>
+                </div>
+                <div class="col">
+                  <small><strong>Notifications have been sent</strong></small>
+                  <div class="my-0 text-muted small">Fusce dapibus, tellus ac cursus commodo</div>
+                  <small class="badge badge-pill badge-light text-muted">30m ago</small>
+                </div>
+              </div> <!-- / .row -->
+            </div>
+            <div class="list-group-item bg-transparent">
+              <div class="row align-items-center">
+                <div class="col-auto">
+                  <span class="fe fe-link fe-24"></span>
+                </div>
+                <div class="col">
+                  <small><strong>Link was attached to menu</strong></small>
+                  <div class="my-0 text-muted small">New layout has been attached to the menu</div>
+                  <small class="badge badge-pill badge-light text-muted">1h ago</small>
+                </div>
+              </div>
+            </div> <!-- / .row -->
+          </div> <!-- / .list-group -->
         </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal">Clear All</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-          <div class="modal-dialog" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">&times;</span>
-                </button>
-              </div>
-              <div class="modal-body px-5">
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="#" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Dashboard</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="../academics/" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Academics</p>
-                    </a>
-                  </div>
+  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body px-5">
+          <div class="row align-items-center">
+            <div class="col-6 text-center">
+              <a href="#" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
                 </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../lms" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">E-Learning</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="../messages" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Messages</p>
-                    </a>
-                  </div>
+                <p class="text-white">Dashboard</p>
+              </a>
+            </div>
+            <div class="col-6 text-center">
+              <a href="../academics/" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
                 </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../shop" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Shop</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="#" style="text-decoration: none;">
-                      <div class="squircle bg-success justify-content-center text-white">
-                        <i class="fe fe-users fe-32 align-self-center"></i>
-                      </div>
-                      <p class="text-success">HR</p>
-                    </a>
-                  </div>
+                <p class="text-white">Academics</p>
+              </a>
+            </div>
+          </div>
+          <div class="row align-items-center">
+            <div class="col-6 text-center">
+              <a href="../lms" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-trello fe-32 align-self-center text-white"></i>
                 </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../assessments" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Assessments</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="#" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                      </div>
-                      <p class="text-muted">Settings</p>
-                    </a>
-                  </div>
+                <p class="text-white">E-Learning</p>
+              </a>
+            </div>
+            <div class="col-6 text-center">
+              <a href="../messages" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-mail fe-32 align-self-center text-white"></i>
                 </div>
-              </div>
+                <p class="text-white">Messages</p>
+              </a>
+            </div>
+          </div>
+          <div class="row align-items-center">
+            <div class="col-6 text-center">
+              <a href="../shop" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
+                </div>
+                <p class="text-white">Shop</p>
+              </a>
+            </div>
+            <div class="col-6 text-center">
+              <a href="#" style="text-decoration: none;">
+                <div class="squircle bg-success justify-content-center text-white">
+                  <i class="fe fe-users fe-32 align-self-center"></i>
+                </div>
+                <p class="text-success">HR</p>
+              </a>
+            </div>
+          </div>
+          <div class="row align-items-center">
+            <div class="col-6 text-center">
+              <a href="../assessments" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
+                </div>
+                <p class="text-white">Assessments</p>
+              </a>
+            </div>
+            <div class="col-6 text-center">
+              <a href="#" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
+                </div>
+                <p class="text-muted">Settings</p>
+              </a>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
   <!-- Scripts -->
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
@@ -707,7 +725,7 @@
   <script src="../js/apps.js"></script>
 
   <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
       // Initialize DataTable
       $('#payrollTable').DataTable({
         autoWidth: true,
@@ -718,7 +736,7 @@
       });
 
       // Generate Payroll
-      $('#generatePayrollBtn').click(function() {
+      $('#generatePayrollBtn').click(function () {
         const month = $('#payrollMonth').val();
         const paymentDate = $('#paymentDate').val();
         const department = $('#department').val();
@@ -731,7 +749,7 @@
             payment_date: paymentDate,
             department: department
           },
-          success: function(response) {
+          success: function (response) {
             const data = JSON.parse(response);
             if (data.success) {
               displayPopup(data.message, true);
@@ -741,20 +759,20 @@
               displayPopup(data.message, false);
             }
           },
-          error: function() {
+          error: function () {
             displayPopup('Error generating payroll', false);
           }
         });
       });
 
       // Process Payment
-      $('.process-payment').click(function() {
+      $('.process-payment').click(function () {
         const payrollId = $(this).data('id');
         $.ajax({
           url: 'process-payment.php',
           type: 'POST',
           data: { id: payrollId },
-          success: function(response) {
+          success: function (response) {
             const data = JSON.parse(response);
             if (data.success) {
               displayPopup(data.message, true);
@@ -763,20 +781,20 @@
               displayPopup(data.message, false);
             }
           },
-          error: function() {
+          error: function () {
             displayPopup('Error processing payment', false);
           }
         });
       });
 
       // View Payslip
-      $('.view-payslip').click(function() {
+      $('.view-payslip').click(function () {
         const payrollId = $(this).data('id');
         window.open(`view-payslip.php?id=${payrollId}`, '_blank');
       });
 
       // Download Report
-      $('#downloadReportBtn').click(function() {
+      $('#downloadReportBtn').click(function () {
         const month = $('#reportMonth').val();
         const type = $('#reportType').val();
         window.location.href = `download-payroll-report.php?month=${month}&type=${type}`;
@@ -787,7 +805,7 @@
     function displayPopup(message, success) {
       const popup = document.createElement('div');
       popup.className = `popup ${success ? 'success' : 'error'}`;
-      
+
       const icon = document.createElement('i');
       icon.className = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
       popup.appendChild(icon);
@@ -802,4 +820,5 @@
     }
   </script>
 </body>
-</html> 
+
+</html>

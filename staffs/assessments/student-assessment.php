@@ -9,18 +9,15 @@
   <meta name="author" content="">
   <link rel="icon" href="favicon.ico">
   <title>Process - Assessments | Rinda AMS</title>
-  <!-- Simple bar CSS -->
+
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
   <link href="overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+
   <style>
     .card {
       border-radius: 8px;
@@ -37,7 +34,6 @@
       display: flex;
       align-items: center;
       background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
       color: #fff;
     }
 
@@ -62,12 +58,108 @@
       }
     }
 
-
     @media (min-width: 768px) {
       .mobile {
         display: none;
         min-width: 720px;
       }
+    }
+
+    /* === Marks entry table UI fixes === */
+    .marks-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 8px;
+    }
+
+    .marks-table {
+      min-width: 1200px;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .marks-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: inherit;
+    }
+
+    .marks-table thead th:first-child,
+    .marks-table tbody td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 6;
+      background: inherit;
+    }
+
+    .marks-table thead th:first-child,
+    .marks-table tbody td:first-child {
+      width: 220px;
+      min-width: 220px;
+      max-width: 220px;
+      white-space: normal;
+      word-break: break-word;
+      vertical-align: middle;
+    }
+
+    .marks-table thead th:not(:first-child),
+    .marks-table tbody td:not(:first-child) {
+      width: 110px;
+      min-width: 110px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .marks-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .marks-input {
+      width: 90px !important;
+      max-width: 90px;
+      text-align: center;
+      padding: 6px 8px;
+    }
+
+    .marks-btn {
+      width: 90px;
+      padding: 6px 8px;
+      white-space: nowrap;
+    }
+
+    /* Subject column styling */
+    .subject-cell {
+      background: #2f3640;
+      font-weight: 600;
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Make sure sticky keeps color */
+    .marks-table tbody td.subject-cell {
+      background: #2f3640;
+    }
+
+    /* Make sure sticky keeps color */
+    .marks-table thead th.subject-cell {
+      background: #2f3640;
+    }
+
+    /* Add subtle separation shadow when scrolling */
+    .marks-table tbody td.subject-cell::after,
+    .marks-table thead th:first-child::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      top: 0;
+      height: 100%;
+      width: 6px;
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.25), transparent);
+      pointer-events: none;
     }
   </style>
 </head>
@@ -78,10 +170,7 @@
       <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
+
       <ul class="nav">
         <li class="nav-item">
           <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
@@ -96,7 +185,6 @@
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
-
           </a>
         </li>
         <li class="nav-item dropdown">
@@ -128,12 +216,12 @@
         </li>
       </ul>
     </nav>
+
     <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
       <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
         <i class="fe fe-x"><span class="sr-only"></span></i>
       </a>
       <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
         <div class="w-100 mb-4 d-flex">
           <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
             <span class="avatar avatar-sm mt-2">
@@ -142,7 +230,6 @@
           </a>
         </div>
 
-        <!-- Assessments -->
         <p class="text-muted nav-heading mt-4 mb-1">
           <span>Assessment</span>
         </p>
@@ -163,8 +250,6 @@
           </li>
         </ul>
 
-
-        <!-- Questions -->
         <p class="text-muted nav-heading mt-4 mb-1">
           <span>Questions</span>
         </p>
@@ -185,8 +270,6 @@
           </li>
         </ul>
 
-
-        <!-- Remarks -->
         <p class="text-muted nav-heading mt-4 mb-1">
           <span>Results</span>
         </p>
@@ -206,7 +289,7 @@
             </a>
           </li>
         </ul>
-        <!-- Assignments & Materials -->
+
         <p class="text-muted nav-heading mt-4 mb-1">
           <span>Teaching Resources</span>
         </p>
@@ -226,6 +309,7 @@
         </ul>
       </nav>
     </aside>
+
     <script>
       function toggleButtonClass(button) {
         if (button.classList.contains('btn-secondary')) {
@@ -234,230 +318,284 @@
         }
       }
     </script>
+
     <main role="main" class="main-content">
       <div class="row justify-content-center">
         <div class="col-12">
           <div class="row">
-            <!-- Small table -->
             <div class="col-md-12 my-4">
-              <!-- <div class="row align-items-center my-3">
-                <div class="col">
-                  <h2 class="page-title">Assessment Types</h2>
-                </div>
-                <div class="col-auto">
-                  <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModel"><span
-                      class="fe fe-plus fe-16 mr-3"></span>New</button>
-                </div>
-              </div> -->
               <div class="card shadow">
-
                 <div class="card-body">
                   <?php
-                  require_once '../settings.php'; // Include your settings file with database connection
-                  
-                  // Check if the student ID is provided in the request
-                  if (isset($_REQUEST['student'])) {
-                    $student_id = $_REQUEST['student'];
-                    $class_id = $_REQUEST['class_id'];
+                  // Inputs
+                  $student_id = isset($_REQUEST['student']) ? (int) $_REQUEST['student'] : 0;
+                  $class_id = isset($_REQUEST['class_id']) ? (int) $_REQUEST['class_id'] : 0;
 
-                    // Fetch student details
-                    $query_student = "SELECT * FROM students WHERE id = :student_id";
-                    $stmt_student = $pdo->prepare($query_student);
-                    $stmt_student->bindParam(':student_id', $student_id, PDO::PARAM_INT);
-                    $stmt_student->execute();
-                    $student = $stmt_student->fetch(PDO::FETCH_ASSOC);
+                  if ($student_id <= 0 || $class_id <= 0) {
+                    echo "<div class='alert alert-danger'>Student ID not provided.</div>";
+                  } else {
+                    try {
+                      // Teacher must be assigned to this class
+                      $qAssigned = "SELECT 1 FROM assigned_classes WHERE teacher_id = :tid AND class_id = :cid LIMIT 1";
+                      $sAssigned = $pdo->prepare($qAssigned);
+                      $sAssigned->bindValue(':tid', (int) $user_id, PDO::PARAM_INT);
+                      $sAssigned->bindValue(':cid', (int) $class_id, PDO::PARAM_INT);
+                      $sAssigned->execute();
+                      $isAssigned = (bool) $sAssigned->fetchColumn();
 
-                    if ($student) {
-                      // Fetch subjects for the student's class
-                  
-                      $query_subjects = "SELECT s.id AS subject_id, s.subject, c.class FROM subjects s INNER JOIN classes c ON s.class_id = c.id WHERE s.class_id = :class_id";
-                      $stmt_subjects = $pdo->prepare($query_subjects);
-                      $stmt_subjects->bindParam(':class_id', $class_id, PDO::PARAM_INT);
-                      $stmt_subjects->execute();
-                      $subjects = $stmt_subjects->fetchAll(PDO::FETCH_ASSOC);
+                      if (!$isAssigned) {
+                        echo "<div class='alert alert-danger'>You are not assigned to this class.</div>";
+                      } else {
 
-                      if ($subjects) {
-                        ?>
-                        <h4 class="card-title">Marks Entry for
-                          <?= $student['firstName'] ?>
-                          <?= $student['lastName'] ?>
-                          <?= $student['class'] ?>
-                        </h4>
-                        <table class="table table-hover">
-                          <thead>
-                            <tr>
-                              <th>Subject</th>
-                              <?php
-                              // Fetch assessment types
-                              $query_assessment_types = "SELECT * FROM assessment_types WHERE class_id = :class_id ORDER BY `assessment_types`.`assessment_id` ASC";
-                              $stmt_assessment_types = $pdo->prepare($query_assessment_types);
-                              $stmt_assessment_types->bindParam(':class_id', $class_id, PDO::PARAM_INT);
-                              $stmt_assessment_types->execute();
-                              $assessment_types = $stmt_assessment_types->fetchAll(PDO::FETCH_ASSOC);
+                        // Student must belong to this class (main or second)
+                        $qStudent = "
+                          SELECT s.id, s.firstName, s.lastName
+                          FROM students s
+                          WHERE s.id = :sid
+                            AND s.status = 1
+                            AND (s.class_id = :cid1 OR s.`2ndClass_id` = :cid2)
+                          LIMIT 1
+                        ";
+                        $stStudent = $pdo->prepare($qStudent);
+                        $stStudent->bindValue(':sid', $student_id, PDO::PARAM_INT);
+                        $stStudent->bindValue(':cid1', $class_id, PDO::PARAM_INT);
+                        $stStudent->bindValue(':cid2', $class_id, PDO::PARAM_INT);
+                        $stStudent->execute();
+                        $student = $stStudent->fetch(PDO::FETCH_ASSOC);
 
-                              foreach ($assessment_types as $assessment_type) {
-                                echo "<th>{$assessment_type['assessment_type']}</th>";
+                        if (!$student) {
+                          echo "<div class='alert alert-danger'>Student not found in this class.</div>";
+                        } else {
+
+                          // Class name
+                          $qClass = "SELECT class FROM classes WHERE id = :cid LIMIT 1";
+                          $stClass = $pdo->prepare($qClass);
+                          $stClass->bindValue(':cid', $class_id, PDO::PARAM_INT);
+                          $stClass->execute();
+                          $classRow = $stClass->fetch(PDO::FETCH_ASSOC);
+                          $className = $classRow ? $classRow['class'] : '';
+
+                          // Subjects
+                          $qSubjects = "
+                            SELECT s.id AS subject_id, s.subject
+                            FROM subjects s
+                            WHERE s.class_id = :cid
+                            ORDER BY s.subject ASC
+                          ";
+                          $stSubjects = $pdo->prepare($qSubjects);
+                          $stSubjects->bindValue(':cid', $class_id, PDO::PARAM_INT);
+                          $stSubjects->execute();
+                          $subjects = $stSubjects->fetchAll(PDO::FETCH_ASSOC);
+
+                          if (!$subjects) {
+                            echo "<div class='alert alert-danger'>No subjects found for the student's class.</div>";
+                          } else {
+
+                            // Assessment types
+                            $qTypes = "SELECT assessment_id, assessment_type FROM assessment_types WHERE class_id = :cid ORDER BY assessment_id ASC";
+                            $stTypes = $pdo->prepare($qTypes);
+                            $stTypes->bindValue(':cid', $class_id, PDO::PARAM_INT);
+                            $stTypes->execute();
+                            $assessment_types = $stTypes->fetchAll(PDO::FETCH_ASSOC);
+
+                            if (!$assessment_types) {
+                              echo "<div class='alert alert-danger'>No assessment types found for this class.</div>";
+                            } else {
+
+                              // Preload marks
+                              $qAllMarks = "
+                                SELECT subject_id, assessment_id, mark
+                                FROM assessment_marks
+                                WHERE student_id = :sid
+                                  AND session = :sess
+                                  AND term = :trm
+                              ";
+                              $stAllMarks = $pdo->prepare($qAllMarks);
+                              $stAllMarks->bindValue(':sid', $student_id, PDO::PARAM_INT);
+                              $stAllMarks->bindValue(':sess', $session, PDO::PARAM_STR);
+                              $stAllMarks->bindValue(':trm', (int) $term, PDO::PARAM_INT);
+                              $stAllMarks->execute();
+                              $allMarksRows = $stAllMarks->fetchAll(PDO::FETCH_ASSOC);
+
+                              $marksMap = [];
+                              foreach ($allMarksRows as $mr) {
+                                $sid = (int) $mr['subject_id'];
+                                $aid = (int) $mr['assessment_id'];
+                                $marksMap[$sid][$aid] = $mr['mark'];
                               }
                               ?>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <?php
-                            foreach ($subjects as $subject) {
-                              echo "<tr>";
-                              echo "<td>{$subject['subject']}</td>";
+                              <h4 class="card-title">Marks Entry for
+                                <?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8') ?>
+                                <?= htmlspecialchars($className, ENT_QUOTES, 'UTF-8') ?>
+                              </h4>
 
-                              foreach ($assessment_types as $assessment_type) {
-                                $assessment_id = $assessment_type['assessment_id'];
+                              <div class="table-responsive marks-table-wrap">
+                                <table class="table table-hover marks-table">
+                                  <thead>
+                                    <tr>
+                                      <th class="subject-cell">Subject</th>
+                                      <?php foreach ($assessment_types as $assessment_type) { ?>
+                                        <th><?= htmlspecialchars($assessment_type['assessment_type'], ENT_QUOTES, 'UTF-8') ?></th>
+                                      <?php } ?>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <?php
+                                    foreach ($subjects as $subject) {
+                                      $subId = (int) $subject['subject_id'];
+                                      echo "<tr>";
+                                      echo "<td class='subject-cell'>" . htmlspecialchars($subject['subject'], ENT_QUOTES, 'UTF-8') . "</td>";
 
-                                // Fetch marks for this student and assessment type
-                                $query_marks = "SELECT * FROM assessment_marks WHERE student_id = :student_id AND assessment_id = :assessment_id AND subject_id = :subject_id AND session = :session AND term = :term";
-                                $stmt_marks = $pdo->prepare($query_marks);
-                                $stmt_marks->bindParam(':student_id', $student_id, PDO::PARAM_INT);
-                                $stmt_marks->bindParam(':subject_id', $subject['subject_id'], PDO::PARAM_INT);
-                                $stmt_marks->bindParam(':assessment_id', $assessment_id, PDO::PARAM_INT);
-                                $stmt_marks->bindParam(':session', $session);
-                                $stmt_marks->bindParam(':term', $term, PDO::PARAM_INT);
-                                $stmt_marks->execute();
-                                $marks = $stmt_marks->fetch(PDO::FETCH_ASSOC);
+                                      foreach ($assessment_types as $assessment_type) {
+                                        $assessment_id = (int) $assessment_type['assessment_id'];
+                                        $val = $marksMap[$subId][$assessment_id] ?? '';
 
-                                // Display input field to enter marks
-                                echo "<td>";
-                                echo "<form class='add_marks_form'>";
-                                echo "<input type='hidden' name='student_id' value='{$student_id}'>";
-                                echo "<input type='hidden' name='class_id' value='{$class_id}'>";
-                                echo "<input type='hidden' name='subject_id' value='{$subject['subject_id']}'>";
-                                echo "<input type='hidden' name='assessment_id' value='{$assessment_id}'>";
-                                echo "<input type='hidden' name='session' value='{$session}'>";
-                                echo "<input type='hidden' name='term' value='{$term}'>";
-                                echo "<input type='number' class='form-control' name='marks' value='{$marks['mark']}' style='width: 70px; margin-bottom: 3px;'>";
-                                echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px' onclick='toggleButtonClass(this)'>Save</button>";
-                                echo "</form>";
-                                echo "</td>";
-                              }
-                              echo "</tr>";
+                                        echo "<td>";
+                                        echo "<form class='add_marks_form'>";
+                                        echo "<input type='hidden' name='student_id' value='{$student_id}'>";
+                                        echo "<input type='hidden' name='class_id' value='{$class_id}'>";
+                                        echo "<input type='hidden' name='subject_id' value='{$subId}'>";
+                                        echo "<input type='hidden' name='assessment_id' value='{$assessment_id}'>";
+                                        echo "<input type='hidden' name='session' value='" . htmlspecialchars($session, ENT_QUOTES, 'UTF-8') . "'>";
+                                        echo "<input type='hidden' name='term' value='{$term}'>";
+
+                                        echo "<div class='marks-cell'>";
+                                        echo "<input type='number' class='form-control marks-input' name='marks' value='" . htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8') . "'>";
+                                        echo "<button type='submit' class='btn btn-sm btn-secondary marks-btn' onclick='toggleButtonClass(this)'>Save</button>";
+                                        echo "</div>";
+
+                                        echo "</form>";
+                                        echo "</td>";
+                                      }
+
+                                      echo "</tr>";
+                                    }
+                                    ?>
+                                  </tbody>
+                                </table>
+                              </div>
+                              <?php
                             }
-                            ?>
-                          </tbody>
-                        </table>
-                        <?php
-                      } else {
-                        echo "<div class='alert alert-danger'>No subjects found for the student's class.</div>";
+                          }
+                        }
                       }
-                    } else {
-                      echo "<div class='alert alert-danger'>Student not found.</div>";
+                    } catch (PDOException $e) {
+                      echo "<div class='alert alert-danger'>Error: " . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . "</div>";
+                      die();
                     }
-                  } else {
-                    // Redirect or display an error message if the student ID is not provided
-                    echo "<div class='alert alert-danger'>Student ID not provided.</div>";
                   }
                   ?>
-
-
                 </div>
-              </div> <!-- customized table -->
-            </div> <!-- end section -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-
-        <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-          aria-hidden="true">
-          <div class="modal-dialog modal-sm" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                  data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
               </div>
-              <div class="modal-body">
-                <div class="list-group list-group-flush my-n3">
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                        <div class="my-0 text-muted small">No notifications available</div>
+            </div>
+          </div>
+
+          <!-- Notifications modal -->
+          <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog"
+            aria-labelledby="defaultModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <div class="modal-body">
+                  <div class="list-group list-group-flush my-n3">
+                    <div class="list-group-item bg-transparent">
+                      <div class="row align-items-center">
+                        <div class="col text-center">
+                          <small><strong>You're well up to date</strong></small>
+                          <div class="my-0 text-muted small">No notifications available</div>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div> <!-- / .list-group -->
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear
+                    All</button>
+                </div>
               </div>
-              <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                  disabled>Clear All</button> </div>
             </div>
           </div>
-        </div>
-        <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog"
-          aria-labelledby="defaultModalLabel" aria-hidden="true">
-          <div class="modal-dialog" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">&times;</span>
-                </button>
-              </div>
-              <div class="modal-body px-5">
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../academics" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-secondary">Academics</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="#" style="text-decoration: none;">
-                      <div class="squircle bg-success justify-content-center">
-                        <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-success">Assessments</p>
-                    </a>
-                  </div>
-                </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../curriculum" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-secondary">Curriculum</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="../resources" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-secondary">Resources</p>
-                    </a>
-                  </div>
-                </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../target" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-secondary">Target</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="../profile" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center text-white">
-                        <i class="fe fe-user fe-32 align-self-center"></i>
-                      </div>
-                      <p class="text-secondary">Profile</p>
-                    </a>
-                  </div>
-                </div>
 
+          <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog"
+            aria-labelledby="defaultModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <div class="modal-body px-5">
+                  <div class="row align-items-center">
+                    <div class="col-6 text-center">
+                      <a href="../academics" style="text-decoration: none;">
+                        <div class="squircle bg-secondary justify-content-center">
+                          <i class="fe fe-award fe-32 align-self-center text-white"></i>
+                        </div>
+                        <p class="text-secondary">Academics</p>
+                      </a>
+                    </div>
+                    <div class="col-6 text-center">
+                      <a href="#" style="text-decoration: none;">
+                        <div class="squircle bg-success justify-content-center">
+                          <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
+                        </div>
+                        <p class="text-success">Assessments</p>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="row align-items-center">
+                    <div class="col-6 text-center">
+                      <a href="../curriculum" style="text-decoration: none;">
+                        <div class="squircle bg-secondary justify-content-center">
+                          <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
+                        </div>
+                        <p class="text-secondary">Curriculum</p>
+                      </a>
+                    </div>
+                    <div class="col-6 text-center">
+                      <a href="../resources" style="text-decoration: none;">
+                        <div class="squircle bg-secondary justify-content-center">
+                          <i class="fe fe-archive fe-32 align-self-center text-white"></i>
+                        </div>
+                        <p class="text-secondary">Resources</p>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="row align-items-center">
+                    <div class="col-6 text-center">
+                      <a href="../target" style="text-decoration: none;">
+                        <div class="squircle bg-secondary justify-content-center">
+                          <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
+                        </div>
+                        <p class="text-secondary">Target</p>
+                      </a>
+                    </div>
+                    <div class="col-6 text-center">
+                      <a href="../profile" style="text-decoration: none;">
+                        <div class="squircle bg-secondary justify-content-center text-white">
+                          <i class="fe fe-user fe-32 align-self-center"></i>
+                        </div>
+                        <p class="text-secondary">Profile</p>
+                      </a>
+                    </div>
+                  </div>
+
+                </div>
               </div>
             </div>
           </div>
+
         </div>
       </div>
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
-
+    </main>
+  </div>
 
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
@@ -470,6 +608,7 @@
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
+
   <script>
     $('#dataTable-1').DataTable({
       autoWidth: true,
@@ -479,38 +618,26 @@
       ]
     });
 
-    /** date range picker */
     if ($('.datetimes').length) {
       $('.datetimes').daterangepicker({
         timePicker: true,
         startDate: moment().startOf('hour'),
         endDate: moment().startOf('hour').add(32, 'hour'),
-        locale: {
-          format: 'M/DD hh:mm A'
-        }
+        locale: { format: 'M/DD hh:mm A' }
       });
     }
   </script>
+
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
 
   <script>
     window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'UA-56159088-1');
   </script>
 
-
-
-
-
-
   <script>
-    // Function to display a popup message
     function displayPopup(message, success) {
       var popup = document.createElement('div');
       popup.className = 'popup ' + (success ? 'success' : 'error');
@@ -525,44 +652,33 @@
       popup.appendChild(text);
 
       document.body.appendChild(popup);
-
-      setTimeout(function () {
-        popup.remove();
-      }, 1000);
+      setTimeout(function () { popup.remove(); }, 1000);
     }
 
     $(document).ready(function () {
       $('.add_marks_form').submit(function (event) {
-        event.preventDefault(); // Prevent the default form submission
-
-        // Serialize form data
+        event.preventDefault();
         var formData = $(this).serialize();
 
-        // Submit form data via AJAX
         $.ajax({
           url: 'save-marks.php',
           type: 'POST',
           data: formData,
           dataType: 'json',
           success: function (response) {
-            // Handle the response
             if (response.success) {
               displayPopup(response.message, true);
-              // Optionally, update the UI or perform any other action
             } else {
               displayPopup(response.message, false);
             }
           },
           error: function (xhr, status, error) {
             console.error(xhr.responseText);
-            // Handle errors if any
           }
         });
       });
     });
   </script>
-
-
 
 </body>
 
