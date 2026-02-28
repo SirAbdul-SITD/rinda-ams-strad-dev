@@ -58,7 +58,7 @@
           <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
+              <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
             </span>
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
@@ -636,11 +636,11 @@
             <div class="modal-body px-5">
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
+                  <a href="../administration" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Dashboard</p>
+                    <p class="text-muted">Dashboard</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
@@ -648,7 +648,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Academics</p>
+                    <p class="text-muted">Academics</p>
                   </a>
                 </div>
               </div>
@@ -658,7 +658,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-trello fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">E-Learning</p>
+                    <p class="text-muted">E-Learning</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
@@ -666,7 +666,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-mail fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Messages</p>
+                    <p class="text-muted">Messages</p>
                   </a>
                 </div>
               </div>
@@ -676,7 +676,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Shop</p>
+                    <p class="text-muted">Shop</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
@@ -694,7 +694,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Assessments</p>
+                    <p class="text-muted">Assessments</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">

@@ -502,12 +502,12 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     <tr>
                       <th style='color: black'>SUBJECTS</th>
 
-                      <th style='color: black'>CA 1</th>
-                      <th style='color: black'>CA 2</th>
-                      <th style='color: black'>CA 3</th>
-                      <th style='color: black'>CA 4</th>
+                      <th style='color: black'>Class Work</th>
+                      <th style='color: black'>Home Work</th>
+                      <th style='color: black'>First Test</th>
+                      <th style='color: black'>Second Test</th>
                       <?php
-                      $exams = 'Exams';
+                      $exams = 'Exam';
                       $query_check_assessment_type = "SELECT * FROM assessment_types WHERE class_id = :class_id AND assessment_type = :exams";
                       $stmt_check_assessment_type = $pdo->prepare($query_check_assessment_type);
                       $stmt_check_assessment_type->bindParam(':class_id', $class_id);
@@ -517,9 +517,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       echo ($assessment_type ? "<td style='color: black'>" . $assessment_type['assessment_type'] . "</td>" : '');
 
                       ?>
-                      <th style='color: black'>TOTAL MARKS</th>
-                      <th style='color: black'>SUBJECT GRADE</th>
-                      <th style='color: black'>HIGHEST SCORE</th>
+                      <th style='color: black'>TOTAL</th>
+                      <th style='color: black'>GRADE</th>
+                      <th style='color: black'>REMARKS</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -594,97 +594,37 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
                       // 			// Determine and display subject grade based on total marks
                       echo "<td class='text-left'>";
-                      if ($total_marks <= 40) {
-                        echo "'E'(Retake)";
-                      } elseif ($total_marks >= 41 && $total_marks <= 49) {
-                        echo "'D' FAIR";
-                      } elseif ($total_marks >= 50 && $total_marks <= 59) {
-                        echo "'C' (PASS)";
+                      if ($total_marks <= 30) {
+                        echo "E";
+                      } elseif ($total_marks >= 40 && $total_marks <= 59) {
+                        echo "D";
                       } elseif ($total_marks >= 60 && $total_marks <= 69) {
-                        echo "'B-' (GOOD)";
+                        echo "C";
                       } elseif ($total_marks >= 70 && $total_marks <= 79) {
-                        echo "'B+' (GOOD SHOW)";
-                      } elseif ($total_marks >= 80 && $total_marks <= 89) {
-                        echo "'A-' (VERY GOOD)";
-                      } elseif ($total_marks >= 90 && $total_marks <= 100) {
-                        echo "'A+' (EXCELLENT)";
+                        echo "B";
+                      } elseif ($total_marks >= 80 && $total_marks <= 100) {
+                        echo "A";
+                      } else {
+                        echo "Invalid Total Marks"; // or any default message
+                      }
+
+                      echo "</td>";
+
+                      echo "<td class='text-left'>";
+                      if ($total_marks <= 30) {
+                        echo "FAIR";
+                      } elseif ($total_marks >= 40 && $total_marks <= 59) {
+                        echo "PASS";
+                      } elseif ($total_marks >= 60 && $total_marks <= 69) {
+                        echo "GOOD";
+                      } elseif ($total_marks >= 70 && $total_marks <= 79) {
+                        echo "VERY GOOD";
+                      } elseif ($total_marks >= 80 && $total_marks <= 100) {
+                        echo "EXCELLENT";
                       } else {
                         echo "Invalid Total Marks"; // or any default message
                       }
                       echo "</td>";
-
-
-
-
-
-                      $max_total_marks = 0;
-                      $top_student_id = null;
-
-                      // Query to fetch all students in the class
-                      $query_student = "SELECT id FROM students WHERE class_id = :class_id";
-                      $stmt_student = $pdo->prepare($query_student);
-                      $stmt_student->bindParam(':class_id', $class_id, PDO::PARAM_INT);
-                      $stmt_student->execute();
-                      $studentss = $stmt_student->fetchAll(PDO::FETCH_ASSOC);
-
-                      // Loop through each student to calculate their total marks
-                      foreach ($studentss as $students) {
-                        $student_id = $students['id'];
-
-                        // Query to fetch the best 4 CA marks for the student and subject
-                        $query_ca_marks = "SELECT m.mark FROM assessment_marks m
-                               INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
-                               WHERE m.student_id = :student_id 
-                               AND m.subject_id = :subject_id 
-                               AND m.session = :session
-                               AND m.term = :term
-                               AND t.assessment_type != :exams
-                               ORDER BY m.mark DESC LIMIT 4";
-                        $stmt_ca_marks = $pdo->prepare($query_ca_marks);
-                        $stmt_ca_marks->bindParam(':student_id', $student_id);
-                        $stmt_ca_marks->bindParam(':subject_id', $subject_id);
-                        $stmt_ca_marks->bindParam(':session', $session);
-                        $stmt_ca_marks->bindParam(':term', $term);
-                        $stmt_ca_marks->bindParam(':exams', $exams);
-                        $stmt_ca_marks->execute();
-                        $ca_marks = $stmt_ca_marks->fetchAll(PDO::FETCH_ASSOC);
-
-                        // Calculate total CA marks for the student
-                        $total_ca_marks = 0;
-                        foreach ($ca_marks as $ca_mark) {
-                          $total_ca_marks += $ca_mark['mark'];
-                        }
-
-                        // Query to fetch the exam mark for the student and subject
-                        $query_exam_mark = "SELECT m.mark FROM assessment_marks m
-                                INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
-                                WHERE m.student_id = :student_id 
-                                AND m.subject_id = :subject_id 
-                                AND m.session = :session
-                                AND m.term = :term
-                                AND t.assessment_type = :exams";
-                        $stmt_exam_mark = $pdo->prepare($query_exam_mark);
-                        $stmt_exam_mark->bindParam(':student_id', $student_id);
-                        $stmt_exam_mark->bindParam(':subject_id', $subject_id);
-                        $stmt_exam_mark->bindParam(':session', $session);
-                        $stmt_exam_mark->bindParam(':term', $term);
-                        $stmt_exam_mark->bindParam(':exams', $exams);
-                        $stmt_exam_mark->execute();
-                        $exam_mark = $stmt_exam_mark->fetch(PDO::FETCH_ASSOC);
-
-                        // Calculate total marks for the student
-                        $exam_mark_value = $exam_mark ? $exam_mark['mark'] : 0;
-                        $total_marks = $total_ca_marks + $exam_mark_value;
-
-                        // Update the maximum total marks and the corresponding student ID if the current student's total marks are higher
-                        if ($total_marks > $max_total_marks) {
-                          $max_total_marks = $total_marks;
-                          $top_student_id = $student_id;
-                        }
-                      }
-
-                      // Display the maximum total marks and the corresponding student ID
-                      echo "<td>" . $max_total_marks . "</td>";
                     }
                     ?>
                   </tbody>

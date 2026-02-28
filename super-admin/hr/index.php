@@ -27,20 +27,25 @@
       border-radius: 8px;
       box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
     }
+
     .card-header {
       background-color: #f8f9fc;
       border-bottom: 1px solid #e3e6f0;
     }
+
     .metric-card {
       transition: transform 0.2s;
     }
+
     .metric-card:hover {
       transform: translateY(-5px);
     }
+
     .chart-container {
       position: relative;
       height: 300px;
     }
+
     .activity-icon {
       width: 40px;
       height: 40px;
@@ -61,7 +66,8 @@
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
       <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+          placeholder="Type something..." aria-label="Search">
       </form>
       <ul class="nav">
         <li class="nav-item">
@@ -81,9 +87,10 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
+              <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
             </span>
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
@@ -128,92 +135,92 @@
 
         // Fetch total employees count
         try {
-            $query_total_employees = "SELECT COUNT(*) as total FROM staffs";
-            $stmt_total_employees = $pdo->query($query_total_employees);
-            $total_employees = $stmt_total_employees->fetch(PDO::FETCH_ASSOC)['total'];
+          $query_total_employees = "SELECT COUNT(*) as total FROM staffs";
+          $stmt_total_employees = $pdo->query($query_total_employees);
+          $total_employees = $stmt_total_employees->fetch(PDO::FETCH_ASSOC)['total'];
         } catch (PDOException $e) {
-            echo "Error fetching total employees: " . $e->getMessage();
-            $total_employees = 0;
+          echo "Error fetching total employees: " . $e->getMessage();
+          $total_employees = 0;
         }
 
         // Fetch present employees today
         try {
-            $today = date('Y-m-d');
-            $query_present = "SELECT COUNT(*) as present FROM staffs_attendance WHERE date = ? AND status = 'present'";
-            $stmt_present = $pdo->prepare($query_present);
-            $stmt_present->execute([$today]);
-            $present_today = $stmt_present->fetch(PDO::FETCH_ASSOC)['present'];
+          $today = date('Y-m-d');
+          $query_present = "SELECT COUNT(*) as present FROM staffs_attendance WHERE date = ? AND status = 'present'";
+          $stmt_present = $pdo->prepare($query_present);
+          $stmt_present->execute([$today]);
+          $present_today = $stmt_present->fetch(PDO::FETCH_ASSOC)['present'];
         } catch (PDOException $e) {
-            echo "Error fetching present employees: " . $e->getMessage();
-            $present_today = 0;
+          echo "Error fetching present employees: " . $e->getMessage();
+          $present_today = 0;
         }
 
         // Fetch employees on leave today
         try {
-            $query_on_leave = "SELECT COUNT(*) as on_leave FROM leave_applications WHERE start_date <= ? AND end_date >= ? AND status = 'approved'";
-            $stmt_on_leave = $pdo->prepare($query_on_leave);
-            $stmt_on_leave->execute([$today, $today]);
-            $on_leave = $stmt_on_leave->fetch(PDO::FETCH_ASSOC)['on_leave'];
+          $query_on_leave = "SELECT COUNT(*) as on_leave FROM leave_applications WHERE start_date <= ? AND end_date >= ? AND status = 'approved'";
+          $stmt_on_leave = $pdo->prepare($query_on_leave);
+          $stmt_on_leave->execute([$today, $today]);
+          $on_leave = $stmt_on_leave->fetch(PDO::FETCH_ASSOC)['on_leave'];
         } catch (PDOException $e) {
-            echo "Error fetching employees on leave: " . $e->getMessage();
-            $on_leave = 0;
+          echo "Error fetching employees on leave: " . $e->getMessage();
+          $on_leave = 0;
         }
 
         // Fetch pending leave requests
         try {
-            $query_pending_leaves = "SELECT COUNT(*) as pending FROM leave_applications WHERE status = 'pending'";
-            $stmt_pending_leaves = $pdo->query($query_pending_leaves);
-            $pending_leaves = $stmt_pending_leaves->fetch(PDO::FETCH_ASSOC)['pending'];
+          $query_pending_leaves = "SELECT COUNT(*) as pending FROM leave_applications WHERE status = 'pending'";
+          $stmt_pending_leaves = $pdo->query($query_pending_leaves);
+          $pending_leaves = $stmt_pending_leaves->fetch(PDO::FETCH_ASSOC)['pending'];
         } catch (PDOException $e) {
-            echo "Error fetching pending leaves: " . $e->getMessage();
-            $pending_leaves = 0;
+          echo "Error fetching pending leaves: " . $e->getMessage();
+          $pending_leaves = 0;
         }
 
-        // Fetch department distribution
+        // Fetch designation distribution
         try {
-            $query_departments = "SELECT d.department as name, COUNT(s.id) as count 
-                                FROM departments d 
-                                LEFT JOIN staffs s ON d.id = s.department_id 
+          $query_designations = "SELECT d.designation as name, COUNT(s.id) as count 
+                                FROM designations d
+                                LEFT JOIN staffs s ON d.id = s.designation_id 
                                 GROUP BY d.id";
-            $stmt_departments = $pdo->query($query_departments);
-            $departments = $stmt_departments->fetchAll(PDO::FETCH_ASSOC);
+          $stmt_designations = $pdo->query($query_designations);
+          $designations = $stmt_designations->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
-            echo "Error fetching department distribution: " . $e->getMessage();
-            $departments = [];
+          echo "Error fetching designation distribution: " . $e->getMessage();
+          $designations = [];
         }
 
         // Fetch attendance trend for the week
         try {
-            $week_start = date('Y-m-d', strtotime('monday this week'));
-            $week_end = date('Y-m-d', strtotime('sunday this week'));
-            $query_attendance_trend = "SELECT date, 
+          $week_start = date('Y-m-d', strtotime('monday this week'));
+          $week_end = date('Y-m-d', strtotime('sunday this week'));
+          $query_attendance_trend = "SELECT date, 
                                      COUNT(CASE WHEN status = 'present' THEN 1 END) as present,
                                      COUNT(CASE WHEN status = 'absent' THEN 1 END) as absent
                                      FROM staffs_attendance 
                                      WHERE date BETWEEN ? AND ?
                                      GROUP BY date
                                      ORDER BY date";
-            $stmt_attendance_trend = $pdo->prepare($query_attendance_trend);
-            $stmt_attendance_trend->execute([$week_start, $week_end]);
-            $attendance_trend = $stmt_attendance_trend->fetchAll(PDO::FETCH_ASSOC);
+          $stmt_attendance_trend = $pdo->prepare($query_attendance_trend);
+          $stmt_attendance_trend->execute([$week_start, $week_end]);
+          $attendance_trend = $stmt_attendance_trend->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
-            echo "Error fetching attendance trend: " . $e->getMessage();
-            $attendance_trend = [];
+          echo "Error fetching attendance trend: " . $e->getMessage();
+          $attendance_trend = [];
         }
 
         // Fetch gender distribution
         try {
-            $query_gender = "SELECT gender, COUNT(*) as count FROM staffs GROUP BY gender";
-            $stmt_gender = $pdo->query($query_gender);
-            $gender_distribution = $stmt_gender->fetchAll(PDO::FETCH_ASSOC);
+          $query_gender = "SELECT gender, COUNT(*) as count FROM staffs GROUP BY gender";
+          $stmt_gender = $pdo->query($query_gender);
+          $gender_distribution = $stmt_gender->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
-            echo "Error fetching gender distribution: " . $e->getMessage();
-            $gender_distribution = [];
+          echo "Error fetching gender distribution: " . $e->getMessage();
+          $gender_distribution = [];
         }
 
         // Fetch age distribution
         try {
-            $query_age = "SELECT 
+          $query_age = "SELECT 
                          CASE 
                              WHEN TIMESTAMPDIFF(YEAR, dob, CURDATE()) BETWEEN 18 AND 25 THEN '18-25'
                              WHEN TIMESTAMPDIFF(YEAR, dob, CURDATE()) BETWEEN 26 AND 35 THEN '26-35'
@@ -226,16 +233,16 @@
                          WHERE dob IS NOT NULL
                          GROUP BY age_group
                          ORDER BY age_group";
-            $stmt_age = $pdo->query($query_age);
-            $age_distribution = $stmt_age->fetchAll(PDO::FETCH_ASSOC);
+          $stmt_age = $pdo->query($query_age);
+          $age_distribution = $stmt_age->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
-            echo "Error fetching age distribution: " . $e->getMessage();
-            $age_distribution = [];
+          echo "Error fetching age distribution: " . $e->getMessage();
+          $age_distribution = [];
         }
 
         // Fetch recent activities
         try {
-            $query_activities = "SELECT 'leave' as type, 
+          $query_activities = "SELECT 'leave' as type, 
                                CONCAT(s.first_name, ' ', s.last_name) as employee_name,
                                'applied for leave' as action,
                                la.create_datetime as timestamp
@@ -244,11 +251,11 @@
                                WHERE la.create_datetime >= DATE_SUB(NOW(), INTERVAL 7 DAY)
                                ORDER BY la.create_datetime DESC
                                LIMIT 5";
-            $stmt_activities = $pdo->query($query_activities);
-            $recent_activities = $stmt_activities->fetchAll(PDO::FETCH_ASSOC);
+          $stmt_activities = $pdo->query($query_activities);
+          $recent_activities = $stmt_activities->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
-            echo "Error fetching recent activities: " . $e->getMessage();
-            $recent_activities = [];
+          echo "Error fetching recent activities: " . $e->getMessage();
+          $recent_activities = [];
         }
         ?>
 
@@ -326,15 +333,15 @@
 
         <!-- Charts Row -->
         <div class="row">
-          <!-- Department Distribution -->
+          <!-- designation Distribution -->
           <div class="col-md-6">
             <div class="card shadow mb-4">
               <div class="card-header">
-                <h4 class="card-title">Department Distribution</h4>
+                <h4 class="card-title">designation Distribution</h4>
               </div>
               <div class="card-body">
                 <div class="chart-container">
-                  <canvas id="departmentChart"></canvas>
+                  <canvas id="designationChart"></canvas>
                 </div>
               </div>
             </div>
@@ -394,22 +401,23 @@
               <div class="card-body">
                 <div class="list-group list-group-flush">
                   <?php foreach ($recent_activities as $activity): ?>
-                  <div class="list-group-item px-0">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <div class="activity-icon">
-                          <span class="fe fe-<?= $activity['type'] == 'leave' ? 'calendar' : 'user-check' ?> fe-24 text-primary"></span>
+                    <div class="list-group-item px-0">
+                      <div class="row align-items-center">
+                        <div class="col-auto">
+                          <div class="activity-icon">
+                            <span
+                              class="fe fe-<?= $activity['type'] == 'leave' ? 'calendar' : 'user-check' ?> fe-24 text-primary"></span>
+                          </div>
+                        </div>
+                        <div class="col">
+                          <h6 class="mb-1"><?= $activity['employee_name'] ?></h6>
+                          <p class="small text-muted mb-0"><?= $activity['action'] ?></p>
+                        </div>
+                        <div class="col-auto">
+                          <small class="text-muted"><?= date('M d, Y H:i', strtotime($activity['timestamp'])) ?></small>
                         </div>
                       </div>
-                      <div class="col">
-                        <h6 class="mb-1"><?= $activity['employee_name'] ?></h6>
-                        <p class="small text-muted mb-0"><?= $activity['action'] ?></p>
-                      </div>
-                      <div class="col-auto">
-                        <small class="text-muted"><?= date('M d, Y H:i', strtotime($activity['timestamp'])) ?></small>
-                      </div>
                     </div>
-                  </div>
                   <?php endforeach; ?>
                 </div>
               </div>
@@ -418,160 +426,162 @@
         </div>
       </div>
       <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-          <div class="modal-dialog modal-sm" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">&times;</span>
-                </button>
-              </div>
-              <div class="modal-body">
-                <div class="list-group list-group-flush my-n3">
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-box fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Package has uploaded successfull</strong></small>
-                        <div class="my-0 text-muted small">Package is zipped and uploaded</div>
-                        <small class="badge badge-pill badge-light text-muted">1m ago</small>
-                      </div>
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-sm" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="list-group list-group-flush my-n3">
+                <div class="list-group-item bg-transparent">
+                  <div class="row align-items-center">
+                    <div class="col-auto">
+                      <span class="fe fe-box fe-24"></span>
+                    </div>
+                    <div class="col">
+                      <small><strong>Package has uploaded successfull</strong></small>
+                      <div class="my-0 text-muted small">Package is zipped and uploaded</div>
+                      <small class="badge badge-pill badge-light text-muted">1m ago</small>
                     </div>
                   </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-download fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Widgets are updated successfull</strong></small>
-                        <div class="my-0 text-muted small">Just create new layout Index, form, table</div>
-                        <small class="badge badge-pill badge-light text-muted">2m ago</small>
-                      </div>
+                </div>
+                <div class="list-group-item bg-transparent">
+                  <div class="row align-items-center">
+                    <div class="col-auto">
+                      <span class="fe fe-download fe-24"></span>
+                    </div>
+                    <div class="col">
+                      <small><strong>Widgets are updated successfull</strong></small>
+                      <div class="my-0 text-muted small">Just create new layout Index, form, table</div>
+                      <small class="badge badge-pill badge-light text-muted">2m ago</small>
                     </div>
                   </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-inbox fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Notifications have been sent</strong></small>
-                        <div class="my-0 text-muted small">Fusce dapibus, tellus ac cursus commodo</div>
-                        <small class="badge badge-pill badge-light text-muted">30m ago</small>
-                      </div>
-                    </div> <!-- / .row -->
-                  </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-link fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Link was attached to menu</strong></small>
-                        <div class="my-0 text-muted small">New layout has been attached to the menu</div>
-                        <small class="badge badge-pill badge-light text-muted">1h ago</small>
-                      </div>
+                </div>
+                <div class="list-group-item bg-transparent">
+                  <div class="row align-items-center">
+                    <div class="col-auto">
+                      <span class="fe fe-inbox fe-24"></span>
+                    </div>
+                    <div class="col">
+                      <small><strong>Notifications have been sent</strong></small>
+                      <div class="my-0 text-muted small">Fusce dapibus, tellus ac cursus commodo</div>
+                      <small class="badge badge-pill badge-light text-muted">30m ago</small>
                     </div>
                   </div> <!-- / .row -->
-                </div> <!-- / .list-group -->
-              </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal">Clear All</button>
-              </div>
+                </div>
+                <div class="list-group-item bg-transparent">
+                  <div class="row align-items-center">
+                    <div class="col-auto">
+                      <span class="fe fe-link fe-24"></span>
+                    </div>
+                    <div class="col">
+                      <small><strong>Link was attached to menu</strong></small>
+                      <div class="my-0 text-muted small">New layout has been attached to the menu</div>
+                      <small class="badge badge-pill badge-light text-muted">1h ago</small>
+                    </div>
+                  </div>
+                </div> <!-- / .row -->
+              </div> <!-- / .list-group -->
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal">Clear All</button>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-          <div class="modal-dialog" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">&times;</span>
-                </button>
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body px-5">
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../administration" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-muted">Dashboard</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center">
+                  <a href="../academics/" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-muted">Academics</p>
+                  </a>
+                </div>
               </div>
-              <div class="modal-body px-5">
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="#" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Dashboard</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="../academics/" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Academics</p>
-                    </a>
-                  </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../lms" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-muted">E-Learning</p>
+                  </a>
                 </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../lms" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">E-Learning</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="../messages" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Messages</p>
-                    </a>
-                  </div>
+                <div class="col-6 text-center">
+                  <a href="../messages" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-muted">Messages</p>
+                  </a>
                 </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../shop" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Shop</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="#" style="text-decoration: none;">
-                      <div class="squircle bg-success justify-content-center text-white">
-                        <i class="fe fe-users fe-32 align-self-center"></i>
-                      </div>
-                      <p class="text-success">HR</p>
-                    </a>
-                  </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../shop" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-muted">Shop</p>
+                  </a>
                 </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../assessments" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Assessments</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="#" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                      </div>
-                      <p class="text-muted">Settings</p>
-                    </a>
-                  </div>
+                <div class="col-6 text-center">
+                  <a href="#" style="text-decoration: none;">
+                    <div class="squircle bg-success justify-content-center text-white">
+                      <i class="fe fe-users fe-32 align-self-center"></i>
+                    </div>
+                    <p class="text-success">HR</p>
+                  </a>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../assessments" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-muted">Assessments</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center">
+                  <a href="#" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
+                    </div>
+                    <p class="text-muted">Settings</p>
+                  </a>
                 </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
     </main>
   </div>
 
@@ -590,14 +600,14 @@
 
   <!-- Chart Initialization -->
   <script>
-    // Department Distribution Chart
-    const departmentCtx = document.getElementById('departmentChart').getContext('2d');
-    new Chart(departmentCtx, {
+    // designation Distribution Chart
+    const designationCtx = document.getElementById('designationChart').getContext('2d');
+    new Chart(designationCtx, {
       type: 'doughnut',
       data: {
-        labels: <?= json_encode(array_column($departments, 'name')) ?>,
+        labels: <?= json_encode(array_column($designations, 'name')) ?>,
         datasets: [{
-          data: <?= json_encode(array_column($departments, 'count')) ?>,
+          data: <?= json_encode(array_column($designations, 'count')) ?>,
           backgroundColor: [
             '#4e73df',
             '#1cc88a',
@@ -708,4 +718,4 @@
   </script>
 </body>
 
-</html> 
+</html>

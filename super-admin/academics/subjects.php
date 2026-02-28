@@ -207,12 +207,23 @@
                 <div class="card shadow">
                   <div class="card-body">
                     <?php
-                    $query = "SELECT s.*, c.class, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name 
-                    FROM subjects s 
-                    INNER JOIN classes c ON s.class_id = c.id 
-                    LEFT JOIN staffs u ON s.assigned = u.id 
-                    WHERE s.status = 1 AND c.status = 1
-                    ORDER BY s.class_id ASC";
+                    $query = "
+  SELECT 
+    s.*,
+    c.class,
+    GROUP_CONCAT(DISTINCT CONCAT(u.first_name, ' ', u.last_name) ORDER BY u.first_name SEPARATOR ', ') AS teacher_name
+  FROM subjects s
+  INNER JOIN classes c 
+    ON s.class_id = c.id
+  LEFT JOIN assigned_subjects a 
+    ON a.subject_id = s.id
+  LEFT JOIN staffs u 
+    ON u.id = a.teacher_id
+  WHERE s.status = 1 
+    AND c.status = 1
+  GROUP BY s.id
+  ORDER BY s.class_id ASC, s.subject ASC
+";
 
                     $stmt = $pdo->prepare($query);
                     $stmt->execute();

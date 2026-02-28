@@ -103,7 +103,7 @@
           <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
+              <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
             </span>
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
@@ -152,7 +152,7 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="staff.php">
+            <a class="nav-link" href="staffs.php">
               <i class="fe fe-codesandbox fe-16"></i>
               <span class="ml-3 item-text">Staffs Directory</span>
             </a>
@@ -300,76 +300,76 @@
           // Check if query was successful
           if ($stmt->rowCount() > 0) {
             ?>
-            <div class="col-12">
-              <h2 class="mb-2 page-title">Approved Leave Requests</h2>
-              <div class="row my-4">
-                <!-- Small table -->
-                <div class="col-md-12">
-                  <div class="card shadow">
-                    <div class="card-body">
-                      <!-- table -->
-                      <table class="table datatables" id="dataTable-1">
-                        <thead>
-                          <tr>
-                            <th>#</th>
-                            <th>Name</th>
-                            <th>Category</th>
-                            <th>From</th>
-                            <th>To</th>
-                            <th>Apply Date</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <?php
-                          $i = 1;
-                          while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                            ?>
-                            <tr data-id="<?= $row['id']; ?>">
-                              <td><?= $i++; ?></td>
-                              <td><?= $row['name']; ?></td>
-                              <td><?= $row['category']; ?></td>
-                              <td><?= date('Y-m-d', strtotime($row['start_date'])); ?></td>
-                              <td><?= date('Y-m-d', strtotime($row['end_date'])); ?></td>
-                              <td><?= date('Y-m-d', strtotime($row['apply_date'])); ?></td>
-                              <td class="status-cell" style="color: green">
-                                <?= $row['status']; ?>
-                              </td>
-                              <td>
-                                <div class="btn-group">
-                                  <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <span class="text-muted sr-only">Action</span>
-                                  </button>
-                                  <div class="dropdown-menu dropdown-menu-right">
-                                    <a class="dropdown-item view-reason" href="#">View Reason</a>
-                                    <a class="dropdown-item terminate-action" href="#">Terminate</a>
-                                  </div>
-                                </div>
-                              </td>
+              <div class="col-12">
+                <h2 class="mb-2 page-title">Approved Leave Requests</h2>
+                <div class="row my-4">
+                  <!-- Small table -->
+                  <div class="col-md-12">
+                    <div class="card shadow">
+                      <div class="card-body">
+                        <!-- table -->
+                        <table class="table datatables" id="dataTable-1">
+                          <thead>
+                            <tr>
+                              <th>#</th>
+                              <th>Name</th>
+                              <th>Category</th>
+                              <th>From</th>
+                              <th>To</th>
+                              <th>Apply Date</th>
+                              <th>Status</th>
+                              <th>Action</th>
                             </tr>
-                          <?php } ?>
-                        </tbody>
-                      </table>
+                          </thead>
+                          <tbody>
+                            <?php
+                            $i = 1;
+                            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                              ?>
+                                <tr data-id="<?= $row['id']; ?>">
+                                  <td><?= $i++; ?></td>
+                                  <td><?= $row['name']; ?></td>
+                                  <td><?= $row['category']; ?></td>
+                                  <td><?= date('Y-m-d', strtotime($row['start_date'])); ?></td>
+                                  <td><?= date('Y-m-d', strtotime($row['end_date'])); ?></td>
+                                  <td><?= date('Y-m-d', strtotime($row['apply_date'])); ?></td>
+                                  <td class="status-cell" style="color: green">
+                                    <?= $row['status']; ?>
+                                  </td>
+                                  <td>
+                                    <div class="btn-group">
+                                      <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
+                                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <span class="text-muted sr-only">Action</span>
+                                      </button>
+                                      <div class="dropdown-menu dropdown-menu-right">
+                                        <a class="dropdown-item view-reason" href="#">View Reason</a>
+                                        <a class="dropdown-item terminate-action" href="#">Terminate</a>
+                                      </div>
+                                    </div>
+                                  </td>
+                                </tr>
+                            <?php } ?>
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
           <?php } else { ?>
-            <div class="col-12">
-              <h2 class="mb-2 page-title">Approved Leave Requests</h2>
-              <div class="row my-4">
-                <div class="col-md-12">
-                  <div class="card shadow">
-                    <div class="card-body">
-                      <div class="text-center">No approved leave requests found.</div>
+              <div class="col-12">
+                <h2 class="mb-2 page-title">Approved Leave Requests</h2>
+                <div class="row my-4">
+                  <div class="col-md-12">
+                    <div class="card shadow">
+                      <div class="card-body">
+                        <div class="text-center">No approved leave requests found.</div>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
           <?php } ?>
 
         </div> <!-- .row -->
@@ -436,11 +436,11 @@
             <div class="modal-body px-5">
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
+                  <a href="../administration" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Dashboard</p>
+                    <p class="text-muted">Dashboard</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
@@ -448,7 +448,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Academics</p>
+                    <p class="text-muted">Academics</p>
                   </a>
                 </div>
               </div>
@@ -458,7 +458,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-trello fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">E-Learning</p>
+                    <p class="text-muted">E-Learning</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
@@ -466,7 +466,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-mail fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Messages</p>
+                    <p class="text-muted">Messages</p>
                   </a>
                 </div>
               </div>
@@ -476,7 +476,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Shop</p>
+                    <p class="text-muted">Shop</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
@@ -494,7 +494,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Assessments</p>
+                    <p class="text-muted">Assessments</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">

@@ -110,7 +110,7 @@
           <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
+              <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
             </span>
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
@@ -158,8 +158,8 @@
               <span class="ml-3 item-text">Dashboard</span>
             </a>
           </li>
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="staff.php">
+          <li class="nav-item">
+            <a class="nav-link text-primary" href="staffs.php">
               <i class="fe fe-codesandbox fe-16"></i>
               <span class="ml-3 item-text">Staffs Directory</span>
             </a>
@@ -170,85 +170,83 @@
               <span class="ml-3 item-text">Department</span>
             </a>
           </li>
-          <li class="nav-item">
+          <li class="nav-item active">
             <a class="nav-link" href="designation.php">
               <i class="fe fe-book fe-16"></i>
               <span class="ml-3 item-text">Designation</span>
             </a>
           </li>
+          <li class="nav-item">
+            <a class="nav-link" href="attendance.php">
+              <i class="fe fe-calendar fe-16"></i>
+              <span class="ml-3 item-text">Attendance</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="fingerprints.php">
+              <i class="fe fe-codesandbox fe-16"></i>
+              <span class="ml-3 item-text">Fingerprints</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="penalties.php">
+              <i class="fe fe-alert-triangle fe-16"></i>
+              <span class="ml-3 item-text">Penalties</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="penalties-types.php">
+              <i class="fe fe-list fe-16"></i>
+              <span class="ml-3 item-text">Penalty Types</span>
+            </a>
+          </li>
+        </ul>
 
+        <!-- Leave -->
+        <p class="text-muted nav-heading mt-4 mb-1">
+          <span>Leave</span>
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="leave-application.php">
+              <i class="fe fe-home fe-16"></i>
+              <span class="ml-3 item-text">Leave Application</span>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="leave-category.php">
+              <i class="fe fe-copy fe-16"></i>
+              <span class="ml-3 item-text">Leave Category</span>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="approved-leave.php">
+              <i class="fe fe-server fe-16"></i>
+              <span class="ml-3 item-text">Approved Leave</span>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pending-leave.php">
+              <i class="fe fe-fast-forward fe-16"></i>
+              <span class="ml-3 item-text">Pending Requests</span>
+          </li>
+        </ul>
 
-
-
-
-          <!-- Leave -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Leave</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="leave-application.php">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">Leave Application</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="leave-category.php">
-                <i class="fe fe-copy fe-16"></i>
-                <span class="ml-3 item-text">Leave Category</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="approved-leave.php">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">Approved Leave</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="pending-leave.php">
-                <i class="fe fe-fast-forward fe-16"></i>
-                <span class="ml-3 item-text">Pending Requests</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-
-          <!-- Extras -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extras</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <!-- <li class="nav-item">
-              <a class="nav-link" href="#">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">Attendance</span>
-                </i>
-              </a>
-            </li> -->
-            <li class="nav-item">
-              <a class="nav-link" href="message.php">
-                <i class="fe fe-copy fe-16"></i>
-                <span class="ml-3 item-text">Message</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">Payroll</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="penalties.php">
-                <i class="fe fe-alert-triangle fe-16"></i>
-                <span class="ml-3 item-text">Penalties</span>
-              </a>
-            </li>
-          </ul>
+        <!-- Extras -->
+        <p class="text-muted nav-heading mt-4 mb-1">
+          <span>Extras</span>
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <!-- <li class="nav-item">
+            <a class="nav-link" href="message.php">
+              <i class="fe fe-copy fe-16"></i>
+              <span class="ml-3 item-text">Message</span>
+            </a>
+          </li> -->
+          <li class="nav-item">
+            <a class="nav-link" href="payroll.php">
+              <i class="fe fe-dollar-sign fe-16"></i>
+              <span class="ml-3 item-text">Payroll</span>
+            </a>
+          </li>
+        </ul>
       </nav>
     </aside>
     <main role="main" class="main-content">
@@ -264,7 +262,9 @@
               <div class="card-body">
                 <form id="example-form" action="dump-staff.php" method="POST">
                   <div id="wizard">
-
+                    <!-- ====== SECURITY: CSRF field ====== -->
+                    <input type="hidden" name="csrf_token"
+                      value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
 
                     <h3>BASIC INFO</h3>
                     <section>
@@ -273,22 +273,19 @@
                       <div class="form-row">
                         <div class="form-group col-md-6">
                           <label for="select-designation">Designation *</label>
-                          <select class="custom-select required" id="select-designation" name="designation" required>
+                          <select class="custom-select required" id="select-designation" name="designation_id" required>
                             <option value="" selected disabled>Select</option>
                             <?php
-                            // Query to fetch designations from the database along with department names
                             $query = "SELECT d.*, dp.department FROM designations d INNER JOIN departments dp ON d.department_id = dp.id";
                             $stmt = $pdo->prepare($query);
                             $stmt->execute();
                             $designations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                            // Group designations by department
                             $groupedDesignations = [];
                             foreach ($designations as $designation) {
                               $groupedDesignations[$designation['department']][] = $designation;
                             }
 
-                            // Loop through the grouped designations and populate the select options
                             foreach ($groupedDesignations as $department => $designations) {
                               echo '<optgroup label="Department: ' . $department . '">';
                               foreach ($designations as $designation) {
@@ -300,26 +297,23 @@
                           </select>
                         </div>
 
-
                         <div class="form-group col-md-6">
-                          <label for="example-date">Employment Date</label>
-                          <input class="form-control" id="example-date" type="date" name="employment-date">
+                          <label for="employment_date">Employment Date</label>
+                          <input class="form-control" id="employment_date" type="date" name="employment_date">
                         </div>
                       </div>
-
 
                       <!-- Names -->
                       <div class="form-row">
                         <div class="form-group col-md-6">
                           <label for="name">First name *</label>
-                          <input id="name" name="firstName" type="text" class="form-control required" required>
+                          <input id="name" name="first_name" type="text" class="form-control required" required>
                         </div>
                         <div class="form-group col-md-6">
                           <label for="surname">Last name *</label>
-                          <input id="surname" name="lastName" type="text" class="form-control required" required>
+                          <input id="surname" name="last_name" type="text" class="form-control required" required>
                         </div>
                       </div>
-
 
                       <!-- Gender &  Date of birth-->
                       <div class="form-row">
@@ -337,13 +331,11 @@
                         </div>
                       </div>
 
-
-
                       <!-- Marital Status &  Email-->
                       <div class="form-row">
                         <div class="form-group col-md-6">
                           <label for="custom-select">Marital Status</label>
-                          <select class="custom-select" id="custom-select" name="marital-status">
+                          <select class="custom-select" id="custom-select" name="marital_status">
                             <option value="Single">Single</option>
                             <option value="Married">Married</option>
                             <option value="Divorced">Divorced</option>
@@ -356,36 +348,32 @@
                         </div>
                       </div>
 
-
-
                       <!-- number &  emergency number-->
                       <div class="form-row">
                         <div class="form-group col-md-6">
                           <label for="custom-phone">Mobile Number *</label>
                           <input class="form-control required input-phoneus" id="custom-phone" placeholder="09012345678"
-                            name="mobileNumber" required>
+                            name="mobile_number" required>
                         </div>
 
                         <div class="form-group col-md-6">
                           <label for="custom-phone">Emergency Contact</label>
                           <input class="form-control input-phoneus" id="custom-phone" placeholder="09012345678"
-                            name="emergencyContact">
+                            name="emergency_contact">
                         </div>
                       </div>
-
-
 
                       <!-- addresses-->
                       <div class="form-row">
                         <div class="form-group col-md-6">
                           <label for="form-control">Current Address</label>
-                          <textarea class="form-control" name="currentAddress" id="example-textarea"
+                          <textarea class="form-control" name="current_address" id="example-textarea"
                             rows="3"></textarea>
                         </div>
 
                         <div class="form-group col-md-6">
                           <label for="form-control">Permanent Address</label>
-                          <textarea class="form-control" name="permanentAddress" id="example-textarea"
+                          <textarea class="form-control" name="permanent_address" id="example-textarea"
                             rows="3"></textarea>
                         </div>
                       </div>
@@ -403,18 +391,12 @@
                           <textarea class="form-control" name="experience" id="example-textarea" rows="4"></textarea>
                         </div>
                       </div>
-
-
-
                     </section>
-
 
 
                     <h3>PAYROLL DETAILS</h3>
                     <section>
-                      <!-- Salary & Contract Type-->
                       <div class="form-row">
-
                         <div class="form-group col-md-6">
                           <label for="number">Salary Amount</label>
                           <input id="number" name="salary" type="number" class="form-control required number">
@@ -422,13 +404,12 @@
 
                         <div class="form-group col-md-6">
                           <label for="custom-select">Contract Type</label>
-                          <select class="custom-select required" id="custom-select" name="contract-status">
+                          <select class="custom-select required" id="custom-select" name="contract_type">
                             <option value="" selected disabled>Select</option>
                             <option value="Permanent">Permanent</option>
                             <option value="Contract">Contract</option>
                           </select>
                         </div>
-
                       </div>
                     </section>
 
@@ -437,39 +418,43 @@
 
                     <h3>BANK DETAILS</h3>
                     <section>
-
-
                       <div class="form-group">
                         <label for="text">Bank Name</label>
-                        <input id="text" name="bankName" type="text" class="form-control required text">
+                        <input id="text" name="bank_name" type="text" class="form-control required text">
                       </div>
 
-
                       <div class="form-row">
-
                         <div class="form-group col-md-6">
                           <label for="text">Account Name</label>
-                          <input id="text" name="accountName" type="text" class="form-control required text">
+                          <input id="text" name="account_name" type="text" class="form-control required text">
                         </div>
 
                         <div class="form-group col-md-6">
                           <label for="number">Account Number</label>
-                          <input id="number" name="accountNumber" type="number" class="form-control required number">
+                          <input id="number" name="account_number" type="number" class="form-control required number">
                         </div>
-
                       </div>
-
-
                     </section>
-                    <!--                     
-                    <h3>DOCUMENTS</h3>
+
+
+                    <!-- <h3>DOCUMENTS</h3>
                     <section>
-                      <div class="card-header">
-                        <strong>Upload all supporting documents (resume, application letter etc...)</strong>
+                      <div class="row">
+                        <div class="col-md-12">
+                          <div class="form-group">
+                            <label for="staff_docs">Upload all supporting documents (resume, application letter
+                              etc...)</label>
+                            <div id="my-dropzone" class="dropzone">
+                              <div class="dz-message needsclick">
+                                <div class="circle circle-lg bg-primary">
+                                  <i class="fe fe-upload fe-24 text-white"></i>
+                                </div>
+                                <h5 class="text-muted mt-4">Drop file here or click to upload</h5>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
                       </div>
-
-                      <div id="drag-drop-area"></div>
-
                     </section> -->
 
 
@@ -478,66 +463,10 @@
                     <section>
 
 
-                      <!-- <h3>Terms and Conditions</h3>
-
-                      <ol>
-                        <li>
-                          <strong>Application Submission:</strong> By submitting this application form, you agree to
-                          provide accurate and complete information. Any false or misleading information may result in
-                          the rejection of your application or termination of enrollment if discovered at a later date.
-                        </li>
-                        <li>
-                          <strong>Application Fee:</strong> A non-refundable application fee may be requiredddd upon
-                          submission of this application. Payment details will be provided upon completion of the form.
-                        </li>
-                        <li>
-                          <strong>Enrollment Process:</strong> Completion of this application does not guarantee
-                          admission. Admission decisions are made based on various factors including academic
-                          performance, conduct, and availability of space.
-                        </li>
-                        <li>
-                          <strong>Acceptance:</strong> If your application is accepted, you agree to adhere to the
-                          rules, policies, and regulations of the school as outlined in the student handbook. Failure to
-                          comply may result in disciplinary action.
-                        </li>
-                        <li>
-                          <strong>Tuition and Fees:</strong> Tuition and fees are subject to change and are payable in
-                          accordance with the school's schedule. Failure to pay tuition and fees may result in the
-                          withholding of academic records or dismissal from the school.
-                        </li>
-                        <li>
-                          <strong>Withdrawal:</strong> If you wish to withdraw your application or enrollment, written
-                          notice must be provided to the school administration. Refunds, if applicable, will be subject
-                          to the school's withdrawal policy.
-                        </li>
-                        <li>
-                          <strong>Health and Safety:</strong> The school reserves the right to require medical
-                          examinations and immunizations as deemed necessary for the health and safety of all students.
-                          Parents/guardians are responsible for informing the school of any health concerns or
-                          conditions.
-                        </li>
-                        <li>
-                          <strong>Code of Conduct:</strong> Students are expected to conduct themselves in a manner that
-                          upholds the values and principles of the school community. Any behavior deemed inappropriate
-                          or disruptive may result in disciplinary action.
-                        </li>
-                        <li>
-                          <strong>Privacy:</strong> The information provided in this application will be treated
-                          confidentially and used only for the purpose of admission and enrollment at the school.
-                          Personal data will be handled in accordance with applicable privacy laws.
-                        </li>
-                        <li>
-                          <strong>Agreement:</strong> By submitting this application form, you acknowledge that you have
-                          read, understood, and agree to abide by the terms and conditions outlined above.
-                        </li>
-                      </ol> -->
-
                       <p>Kindly review and confirm the accuracy of the provided information, ensuring it is free from
                         errors. Select "Finish" to proceed with adding a new staff or "Previous" to review your input.
                       </p>
 
-                      <!-- <input id="acceptTerms" name="acceptTerms" type="checkbox" class="requiredddd"> <label
-                        for="acceptTerms">Information is accurate.</label> -->
                     </section>
 
 
@@ -587,11 +516,11 @@
             <div class="modal-body px-5">
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
+                  <a href="../administration" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Dashboard</p>
+                    <p class="text-muted">Dashboard</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
@@ -599,7 +528,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Academics</p>
+                    <p class="text-muted">Academics</p>
                   </a>
                 </div>
               </div>
@@ -609,7 +538,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-trello fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">E-Learning</p>
+                    <p class="text-muted">E-Learning</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
@@ -617,7 +546,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-mail fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Messages</p>
+                    <p class="text-muted">Messages</p>
                   </a>
                 </div>
               </div>
@@ -627,7 +556,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Shop</p>
+                    <p class="text-muted">Shop</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
@@ -645,7 +574,7 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-white">Assessments</p>
+                    <p class="text-muted">Assessments</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
@@ -727,6 +656,20 @@
         label.innerText = 'Yes';
       }
     }
+
+    // Dropzone (add CSRF + admission_no to upload requests)
+    Dropzone.autoDiscover = false;
+    $("#my-dropzone").dropzone({
+      url: "upload_staff_docs.php",
+      paramName: "file",
+      maxFilesize: 5, // reduce from 50MB unless you truly need 50
+      acceptedFiles: "image/jpeg,image/png,image/webp",
+      params: {
+        csrf_token: <?= json_encode($csrf) ?>,
+        admission_no: <?= json_encode($admission_no) ?>
+      }
+    });
+
   </script>
   <script>
     $('.select2').select2({
@@ -900,7 +843,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
 
@@ -1595,7 +1538,26 @@
               }
             },
             error: function (xhr, status, error) {
-              // Handle error
+
+              let message = "Something went wrong. Please try again.";
+
+              // If backend returns JSON
+              if (xhr.responseJSON && xhr.responseJSON.message) {
+                message = xhr.responseJSON.message;
+              }
+              // If backend returns text but not auto-parsed
+              else if (xhr.responseText) {
+                try {
+                  const parsed = JSON.parse(xhr.responseText);
+                  if (parsed.message) {
+                    message = parsed.message;
+                  }
+                } catch (e) {
+                  message = xhr.responseText;
+                }
+              }
+
+              displayPopup(message, false); // false = error styling
               console.error(xhr.responseText);
             }
           });

@@ -15,7 +15,7 @@ ini_set('display_errors', 0);
 $servername = "localhost";
 $username = "root";
 $password = "";
-$database = "rinda";
+$database = "kia";
 
 try {
   $pdo = new PDO("mysql:host=$servername;dbname=$database;charset=utf8", $username, $password);

@@ -9,7 +9,7 @@ try {
     // Get filter parameters
     $start_date = $_GET['start_date'] ?? date('Y-m-d', strtotime('-30 days'));
     $end_date = $_GET['end_date'] ?? date('Y-m-d');
-    $department_id = $_GET['department_id'] ?? '';
+    $designation_id = $_GET['designation_id'] ?? '';
     $status = $_GET['status'] ?? '';
 
     // Build the query
@@ -17,21 +17,21 @@ try {
                 a.date,
                 s.first_name,
                 s.last_name,
-                d.department,
+                d.designation,
                 a.status,
                 a.check_in,
                 a.check_out,
                 TIMESTAMPDIFF(HOUR, a.check_in, a.check_out) as working_hours
               FROM staffs_attendance a
               JOIN staffs s ON a.staff_id = s.id
-              LEFT JOIN departments d ON s.department_id = d.id
+              LEFT JOIN designations d ON s.designation_id = d.id
               WHERE a.date BETWEEN ? AND ?";
 
     $params = [$start_date, $end_date];
 
-    if ($department_id) {
-        $query .= " AND s.department_id = ?";
-        $params[] = $department_id;
+    if ($designation_id) {
+        $query .= " AND s.designation_id = ?";
+        $params[] = $designation_id;
     }
 
     if ($status) {
@@ -55,13 +55,13 @@ try {
     echo "Period: " . date('M d, Y', strtotime($start_date)) . " to " . date('M d, Y', strtotime($end_date)) . "\n\n";
 
     // Headers
-    echo "Date\tEmployee Name\tDepartment\tStatus\tCheck In\tCheck Out\tWorking Hours\n";
+    echo "Date\tEmployee Name\tdesignation\tStatus\tCheck In\tCheck Out\tWorking Hours\n";
 
     // Data rows
     foreach ($attendance_data as $row) {
         echo date('M d, Y', strtotime($row['date'])) . "\t";
         echo $row['first_name'] . ' ' . $row['last_name'] . "\t";
-        echo $row['department'] . "\t";
+        echo $row['designation'] . "\t";
         echo ucfirst($row['status']) . "\t";
         echo ($row['check_in'] ? date('h:i A', strtotime($row['check_in'])) : '-') . "\t";
         echo ($row['check_out'] ? date('h:i A', strtotime($row['check_out'])) : '-') . "\t";
@@ -79,4 +79,4 @@ try {
         'success' => false,
         'message' => 'Error generating report: ' . $e->getMessage()
     ]);
-} 
+}

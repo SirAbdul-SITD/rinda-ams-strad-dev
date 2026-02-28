@@ -28,7 +28,7 @@ if ($admin_rights !== 1) {
 $servername = "localhost";
 $username = "root";
 $password = "";
-$database = "rinda";
+$database = "kia";
 
 try {
 	$pdo = new PDO(

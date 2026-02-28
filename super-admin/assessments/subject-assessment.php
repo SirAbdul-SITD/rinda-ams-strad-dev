@@ -272,7 +272,7 @@
                     <table class="table table-hover">
                       <thead>
                         <tr>
-                          <th>Student Name</th>
+                          <th>Student Names</th>
                           <?php
                           // Fetch assessment types
                           $query_assessment_types = "SELECT * FROM assessment_types WHERE class_id = :class ORDER BY `assessment_types`.`assessment_id` ASC";

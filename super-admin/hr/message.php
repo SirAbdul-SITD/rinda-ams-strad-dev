@@ -1,11 +1,11 @@
-<?php 
+<?php
 require_once '../settings.php';
 require_once '../auth.php';
 
 // Check if user is logged in
 if (!isLoggedIn()) {
-    header('Location: ../login.php');
-    exit();
+  header('Location: ../login.php');
+  exit();
 }
 
 // Get departments and designations for bulk messaging
@@ -52,6 +52,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
     .card {
       border-radius: 8px;
     }
+
     .popup {
       position: fixed;
       top: 20px;
@@ -65,36 +66,45 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
       background-color: rgba(0, 10, 5, 0.8);
       color: #fff;
     }
+
     .popup.success {
       background-color: #4CAF50;
       color: #fff;
     }
+
     .popup.error {
       background-color: #F44336;
       color: white;
     }
+
     .popup i {
       margin-right: 5px;
     }
+
     .message-card {
       transition: transform 0.2s;
     }
+
     .message-card:hover {
       transform: translateY(-5px);
     }
+
     .select2-container {
       width: 100% !important;
     }
+
     .message-history {
       max-height: 400px;
       overflow-y: auto;
     }
+
     .message-item {
       border-left: 3px solid #4e73df;
       margin-bottom: 1rem;
       padding: 1rem;
       background-color: #f8f9fc;
     }
+
     .message-item.unread {
       border-left-color: #e74a3b;
       background-color: #fff;
@@ -110,7 +120,8 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
       <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+          placeholder="Type something..." aria-label="Search">
       </form>
       <ul class="nav">
         <li class="nav-item">
@@ -130,9 +141,10 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
+              <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
             </span>
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
@@ -157,7 +169,8 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
       <nav class="vertnav navbar navbar-light">
         <div class="w-100 mb-4 d-flex">
           <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
+            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
               <g>
                 <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
                 <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
@@ -179,7 +192,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="staff.php">
+            <a class="nav-link" href="staffs.php">
               <i class="fe fe-codesandbox fe-16"></i>
               <span class="ml-3 item-text">Staffs Directory</span>
             </a>
@@ -427,7 +440,8 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 </div>
                 <div class="d-flex justify-content-between align-items-center mt-3">
                   <div class="text-muted">
-                    Showing <span id="showingStart">0</span> to <span id="showingEnd">0</span> of <span id="totalRecords">0</span> messages
+                    Showing <span id="showingStart">0</span> to <span id="showingEnd">0</span> of <span
+                      id="totalRecords">0</span> messages
                   </div>
                   <nav>
                     <ul class="pagination mb-0" id="pagination">
@@ -444,7 +458,8 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
   </div>
 
   <!-- New Message Modal -->
-  <div class="modal fade" id="newMessageModal" tabindex="-1" role="dialog" aria-labelledby="newMessageModalLabel" aria-hidden="true">
+  <div class="modal fade" id="newMessageModal" tabindex="-1" role="dialog" aria-labelledby="newMessageModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -492,7 +507,8 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
   </div>
 
   <!-- Bulk Message Modal -->
-  <div class="modal fade" id="bulkMessageModal" tabindex="-1" role="dialog" aria-labelledby="bulkMessageModalLabel" aria-hidden="true">
+  <div class="modal fade" id="bulkMessageModal" tabindex="-1" role="dialog" aria-labelledby="bulkMessageModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -557,7 +573,8 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
   </div>
 
   <!-- View Message Modal -->
-  <div class="modal fade" id="viewMessageModal" tabindex="-1" role="dialog" aria-labelledby="viewMessageModalLabel" aria-hidden="true">
+  <div class="modal fade" id="viewMessageModal" tabindex="-1" role="dialog" aria-labelledby="viewMessageModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -590,7 +607,8 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
   </div>
 
   <!-- Edit Message Modal -->
-  <div class="modal fade" id="editMessageModal" tabindex="-1" role="dialog" aria-labelledby="editMessageModalLabel" aria-hidden="true">
+  <div class="modal fade" id="editMessageModal" tabindex="-1" role="dialog" aria-labelledby="editMessageModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -635,7 +653,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
   <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
 
   <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
       let currentPage = 1;
       let currentStatus = 'all';
       let statusChart = null;
@@ -651,7 +669,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
       loadMessageHistory();
 
       // Handle status filter
-      $('.dropdown-item[data-status]').click(function(e) {
+      $('.dropdown-item[data-status]').click(function (e) {
         e.preventDefault();
         currentStatus = $(this).data('status');
         currentPage = 1;
@@ -659,26 +677,26 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
       });
 
       // Handle refresh button
-      $('#refreshBtn').click(function() {
+      $('#refreshBtn').click(function () {
         loadMessageStats();
         loadMessageHistory();
       });
 
       // Handle pagination
-      $(document).on('click', '.page-link', function(e) {
+      $(document).on('click', '.page-link', function (e) {
         e.preventDefault();
         currentPage = $(this).data('page');
         loadMessageHistory();
       });
 
       // Handle view message
-      $(document).on('click', '.view-message', function() {
+      $(document).on('click', '.view-message', function () {
         const messageId = $(this).data('id');
         viewMessage(messageId);
       });
 
       // Handle delete message
-      $('#deleteMessageBtn').click(function() {
+      $('#deleteMessageBtn').click(function () {
         const messageId = $('#editMessageId').val();
         if (confirm('Are you sure you want to delete this message?')) {
           deleteMessage(messageId);
@@ -686,13 +704,13 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
       });
 
       // Handle edit message
-      $('#editMessageBtn').click(function() {
+      $('#editMessageBtn').click(function () {
         $('#viewMessageModal').modal('hide');
         $('#editMessageModal').modal('show');
       });
 
       // Handle save edit
-      $('#saveEditBtn').click(function() {
+      $('#saveEditBtn').click(function () {
         const messageId = $('#editMessageId').val();
         const subject = $('#editSubject').val();
         const message = $('#editMessage').val();
@@ -706,7 +724,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
             subject: subject,
             message: message
           },
-          success: function(response) {
+          success: function (response) {
             const data = JSON.parse(response);
             displayPopup(data.message, data.success);
             if (data.success) {
@@ -714,7 +732,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
               loadMessageHistory();
             }
           },
-          error: function() {
+          error: function () {
             displayPopup('Error updating message', false);
           }
         });
@@ -725,7 +743,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
           url: 'message-operations.php',
           type: 'POST',
           data: { action: 'get_stats' },
-          success: function(response) {
+          success: function (response) {
             const data = JSON.parse(response);
             if (data.success) {
               updateStats(data.stats);
@@ -744,7 +762,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
             page: currentPage,
             status: currentStatus === 'all' ? '' : currentStatus
           },
-          success: function(response) {
+          success: function (response) {
             const data = JSON.parse(response);
             if (data.success) {
               updateMessageTable(data);
@@ -762,7 +780,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
             action: 'view',
             message_id: messageId
           },
-          success: function(response) {
+          success: function (response) {
             const data = JSON.parse(response);
             if (data.success) {
               displayMessage(data.message, data.attachments);
@@ -779,7 +797,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
             action: 'delete',
             message_id: messageId
           },
-          success: function(response) {
+          success: function (response) {
             const data = JSON.parse(response);
             displayPopup(data.message, data.success);
             if (data.success) {
@@ -932,7 +950,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
         $('#messageRecipient').text(message.recipient_name);
         $('#messageDate').text(moment(message.created_at).format('MMM D, YYYY HH:mm'));
         $('#messageContent').html(message.message.replace(/\n/g, '<br>'));
-        
+
         // Display attachments
         const attachmentsDiv = $('#messageAttachments');
         attachmentsDiv.empty();
@@ -968,7 +986,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
       function displayPopup(message, success) {
         const popup = document.createElement('div');
         popup.className = `popup ${success ? 'success' : 'error'}`;
-        
+
         const icon = document.createElement('i');
         icon.className = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
         popup.appendChild(icon);
@@ -984,4 +1002,5 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
     });
   </script>
 </body>
-</html> 
+
+</html>

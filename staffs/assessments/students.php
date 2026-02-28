@@ -1,4 +1,9 @@
-<?php require('../settings.php'); ?>
+<?php require('../settings.php');
+$class_id = null;
+if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
+  $class_id = (int) $_POST['class_id'];
+}
+?>
 <!doctype html>
 <html lang="en">
 
@@ -110,10 +115,10 @@
               </i>
             </a>
           </li>
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="#">
+          <li class="nav-item">
+            <a class="nav-link" href="classes.php">
               <i class="fe fe-user-check fe-16"></i>
-              <span class="ml-3 item-text">Mark by student</span>
+              <span class="ml-3 item-text">Mark by Class</span>
               </i>
             </a>
           </li>
@@ -212,17 +217,65 @@
                       <tbody>
                         <?php
                         try {
-                          // Prepare SQL statement to fetch student data
-                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, a.teacher_id, a.class_id
-            FROM students s INNER JOIN classes c ON s.class_id = c.id OR s.2ndClass_id = c.id
-            LEFT JOIN assigned_classes a ON c.id = a.class_id
-            WHERE s.status = 1 AND a.teacher_id = :user";
-                          $stmt = $pdo->prepare($sql);
-                          $stmt->bindParam(':user', $user_id);
-                          $stmt->execute();
-                          $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          if (!empty($class_id)) {
+
+                            $sql = "
+      SELECT DISTINCT
+        s.admission_no,
+        s.id,
+        CONCAT(s.firstName, ' ', s.lastName) AS full_name,
+        c.class,
+        a.teacher_id,
+        a.class_id
+      FROM students s
+      INNER JOIN classes c
+        ON c.id IN (s.class_id, s.`2ndClass_id`)
+      INNER JOIN assigned_classes a
+        ON a.class_id = c.id
+      WHERE
+        s.status = 1
+        AND a.teacher_id = :user
+        AND (
+          s.class_id = :class_id1
+          OR s.`2ndClass_id` = :class_id2
+        )
+      ORDER BY c.class ASC, s.firstName ASC
+    ";
+
+                            $stmt = $pdo->prepare($sql);
+                            $stmt->bindValue(':user', $user_id, PDO::PARAM_INT);
+                            $stmt->bindValue(':class_id1', (int) $class_id, PDO::PARAM_INT);
+                            $stmt->bindValue(':class_id2', (int) $class_id, PDO::PARAM_INT);
+                            $stmt->execute();
+                            $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+                          } else {
+
+                            $sql = "
+                                      SELECT DISTINCT
+                                        s.admission_no,
+                                        s.id,
+                                        CONCAT(s.firstName, ' ', s.lastName) AS full_name,
+                                        c.class,
+                                        a.teacher_id,
+                                        a.class_id
+                                      FROM students s
+                                      INNER JOIN classes c
+                                        ON c.id IN (s.class_id, s.`2ndClass_id`)
+                                      INNER JOIN assigned_classes a
+                                        ON a.class_id = c.id
+                                      WHERE
+                                        s.status = 1
+                                        AND a.teacher_id = :user
+                                      ORDER BY c.class ASC, s.firstName ASC
+                                    ";
+
+                            $stmt = $pdo->prepare($sql);
+                            $stmt->bindValue(':user', $user_id, PDO::PARAM_INT);
+                            $stmt->execute();
+                            $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          }
                         } catch (PDOException $e) {
-                          // Handle database error
                           echo 'Error: ' . $e->getMessage();
                           die();
                         }

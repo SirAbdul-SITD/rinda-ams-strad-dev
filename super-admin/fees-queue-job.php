@@ -1,7 +1,7 @@
 <?php
 require_once 'settings.php';
 
-$curr_session = '2023/2024';
+$curr_session = '2025/2026';
 
 $query = "SELECT 
             s.id, 

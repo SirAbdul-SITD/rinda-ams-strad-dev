@@ -209,9 +209,9 @@
                               </td>
                               <td>
                                 <form action="students.php" method="POST">
-                                  <input type="hidden" name="class" value="<?= $class['id']; ?>">
+                                  <input type="hidden" name="class_id" value="<?= $class['id']; ?>">
                                   <button type="submit" class="btn  w-100 btn-primary">
-                                    Process student assessment</button>
+                                    View student</button>
                                 </form>
                               </td>
                             </tr>
