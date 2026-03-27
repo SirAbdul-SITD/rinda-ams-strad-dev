@@ -99,7 +99,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -153,9 +154,9 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="students.php">
+            <a class="nav-link" href="classes.php">
               <i class="fe fe-user-check fe-16"></i>
-              <span class="ml-3 item-text">Mark by student</span>
+              <span class="ml-3 item-text">Mark by Class</span>
               </i>
             </a>
           </li>
@@ -204,8 +205,8 @@
             </a>
           </li>
         </ul>
-          <!-- Assignments & Materials -->
-          <p class="text-muted nav-heading mt-4 mb-1">
+        <!-- Assignments & Materials -->
+        <p class="text-muted nav-heading mt-4 mb-1">
           <span>Teaching Resources</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
@@ -263,7 +264,7 @@
                                   echo '<option value="" selected disabled>No Previous Session Exist</option>';
                                 } else {
                                   echo "<option value='' selected>Select Session</option>";
-                                  foreach ($db_sessions as $db_session) :
+                                  foreach ($db_sessions as $db_session):
                                     $past_sessions = $db_session['session'];
                                     echo "<option value='$past_sessions'>$past_sessions Session</option>";
                                   endforeach;
@@ -314,7 +315,7 @@
                                   echo '<option value="" selected disabled>No Previous Session Exist</option>';
                                 } else {
                                   echo "<option value='' selected>Select Session</option>";
-                                  foreach ($db_sessions as $db_session) :
+                                  foreach ($db_sessions as $db_session):
                                     $past_sessions = $db_session['session'];
                                     echo "<option value='$past_sessions'>$past_sessions Session</option>";
                                   endforeach;
@@ -350,7 +351,8 @@
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -379,7 +381,8 @@
         </div>
       </div>
       <!-- Menu Modal -->
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -465,13 +468,13 @@
     function setCookie(name, value) {
       document.cookie = name + "=" + value + "; path=/";
 
-      setTimeout(function() {
+      setTimeout(function () {
         window.location.href = 'choose-templates.php';
       }, 1);
     }
   </script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

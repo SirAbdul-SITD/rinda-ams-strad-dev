@@ -77,7 +77,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -203,26 +204,30 @@
                   if (count($files) === 0) {
                     echo '<p class="text-center">None added Yet!</p>';
                   } else {
-                    foreach ($files as $index => $file) :
+                    foreach ($files as $index => $file):
 
                       if ($file['type'] == 'video') {
                         # Video...
-                  ?>
+                        ?>
                         <div class="col-md-3 video-card">
                           <div class="card shadow text-center mb-4">
                             <div class="card-body file">
 
-                              <button type="button" class="btn btn-link" data-toggle="modal" data-target="#vidModel" data-src="file-manager/videos/<?= $file['title'] ?>.<?= $file['extension'] ?>">
+                              <button type="button" class="btn btn-link" data-toggle="modal" data-target="#vidModel"
+                                data-src="file-manager/videos/<?= $file['title'] ?>.<?= $file['extension'] ?>">
                                 <div class="circle circle-lg bg-light my-4">
                                   <span class="fe fe-film fe-24 text-info"></span>
                                 </div>
                                 <div class="file-info">
-                                  <span class="badge badge-light text-muted mr-2 vid-subject" id="vidsubject-<?= $file['id'] ?>"><?= $file['subject'] ?></span>
-                                  <span class="badge badge-pill badge-light text-muted vid-class" id="vidclass-<?= $file['id'] ?>"><?= $file['class'] ?></span>
+                                  <span class="badge badge-light text-muted mr-2 vid-subject"
+                                    id="vidsubject-<?= $file['id'] ?>"><?= $file['subject'] ?></span>
+                                  <span class="badge badge-pill badge-light text-muted vid-class"
+                                    id="vidclass-<?= $file['id'] ?>"><?= $file['class'] ?></span>
                                 </div>
                               </button>
 
-                              <div class="modal fade modal-full" id="vidModel" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static">
+                              <div class="modal fade modal-full" id="vidModel" tabindex="-1" role="dialog"
+                                aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static">
                                 <div class="modal-dialog modal-dialog-centered" role="document">
                                   <div class="modal-content">
                                     <div class="modal-header">
@@ -233,7 +238,8 @@
                                     <div class="modal-body">
                                       <div class="video-container">
                                         <video id="videoPlayer" class="video-js vjs-default-skin" controls preload="auto">
-                                          <source src="file-manager/videos/<?= $file['title'] ?>.<?= $file['extension'] ?>" type="video/<?= $file['extension'] ?>">
+                                          <source src="file-manager/videos/<?= $file['title'] ?>.<?= $file['extension'] ?>"
+                                            type="video/<?= $file['extension'] ?>">
                                           <!-- Other video sources if needed -->
                                         </video>
                                       </div>
@@ -255,22 +261,26 @@
 
                       <?php } elseif ($file['type'] == 'audio') {
                         # Audio...
-                      ?>
+                        ?>
                         <div class="col-md-3 audio-card">
                           <div class="card shadow text-center mb-4">
                             <div class="card-body file">
 
-                              <button type="button" class="btn btn-link" data-toggle="modal" data-target="#yourModal" data-src="file-manager/audio/<?= $file['title'] ?>.<?= $file['extension'] ?>">
+                              <button type="button" class="btn btn-link" data-toggle="modal" data-target="#yourModal"
+                                data-src="file-manager/audio/<?= $file['title'] ?>.<?= $file['extension'] ?>">
                                 <div class="circle circle-lg bg-light my-4">
                                   <span class="fe fe-music fe-24 text-info"></span>
                                 </div>
                                 <div class="file-info">
-                                  <span class="badge badge-light text-muted mr-2 vid-subject" id="audiosubject-<?= $file['id'] ?>"><?= $file['subject'] ?></span>
-                                  <span class="badge badge-pill badge-light text-muted vid-class" id="audioclass-<?= $file['id'] ?>"><?= $file['class'] ?></span>
+                                  <span class="badge badge-light text-muted mr-2 vid-subject"
+                                    id="audiosubject-<?= $file['id'] ?>"><?= $file['subject'] ?></span>
+                                  <span class="badge badge-pill badge-light text-muted vid-class"
+                                    id="audioclass-<?= $file['id'] ?>"><?= $file['class'] ?></span>
                                 </div>
                               </button>
 
-                              <div class="modal fade modal-full" id="yourModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static">
+                              <div class="modal fade modal-full" id="yourModal" tabindex="-1" role="dialog"
+                                aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static">
                                 <div class="modal-dialog modal-dialog-centered" role="document">
                                   <div class="modal-content">
                                     <div class="modal-header">
@@ -281,7 +291,8 @@
                                     <div class="modal-body">
                                       <div class="audio-container">
                                         <audio id="audioPlayer" controls preload="auto">
-                                          <source src="file-manager/audio/<?= $file['title'] ?>.<?= $file['extension'] ?>" type="audio/<?= $file['extension'] ?>">
+                                          <source src="file-manager/audio/<?= $file['title'] ?>.<?= $file['extension'] ?>"
+                                            type="audio/<?= $file['extension'] ?>">
                                           <!-- Other audio sources if needed -->
                                         </audio>
                                       </div>
@@ -303,22 +314,26 @@
 
                       <?php } elseif ($file['type'] == 'document') {
                         # Documents...
-                      ?>
+                        ?>
                         <div class="col-md-3 audio-card">
                           <div class="card shadow text-center mb-4">
                             <div class="card-body file">
 
-                              <button type="button" class="btn btn-link" data-toggle="modal" data-target="#yourModal" data-src="file-manager/audio/<?= $file['title'] ?>.<?= $file['extension'] ?>">
+                              <button type="button" class="btn btn-link" data-toggle="modal" data-target="#yourModal"
+                                data-src="file-manager/audio/<?= $file['title'] ?>.<?= $file['extension'] ?>">
                                 <div class="circle circle-lg bg-light my-4">
                                   <span class="fe fe-file-text fe-24 text-info"></span>
                                 </div>
                                 <div class="file-info">
-                                  <span class="badge badge-light text-muted mr-2 vid-subject" id="audiosubject-<?= $file['id'] ?>"><?= $file['subject'] ?></span>
-                                  <span class="badge badge-pill badge-light text-muted vid-class" id="audioclass-<?= $file['id'] ?>"><?= $file['class'] ?></span>
+                                  <span class="badge badge-light text-muted mr-2 vid-subject"
+                                    id="audiosubject-<?= $file['id'] ?>"><?= $file['subject'] ?></span>
+                                  <span class="badge badge-pill badge-light text-muted vid-class"
+                                    id="audioclass-<?= $file['id'] ?>"><?= $file['class'] ?></span>
                                 </div>
                               </button>
 
-                              <div class="modal fade modal-full" id="yourModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static">
+                              <div class="modal fade modal-full" id="yourModal" tabindex="-1" role="dialog"
+                                aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static">
                                 <div class="modal-dialog modal-dialog-centered" role="document">
                                   <div class="modal-content">
                                     <div class="modal-header">
@@ -329,7 +344,8 @@
                                     <div class="modal-body">
                                       <div class="audio-container">
                                         <audio id="audioPlayer" controls preload="auto">
-                                          <source src="file-manager/audio/<?= $file['title'] ?>.<?= $file['extension'] ?>" type="audio/<?= $file['extension'] ?>">
+                                          <source src="file-manager/audio/<?= $file['title'] ?>.<?= $file['extension'] ?>"
+                                            type="audio/<?= $file['extension'] ?>">
                                           <!-- Other audio sources if needed -->
                                         </audio>
                                       </div>
@@ -347,25 +363,29 @@
                             </div> <!-- .card-footer -->
                           </div> <!-- .card -->
                         </div><!-- .col -->
-                      <?php
+                        <?php
                       } elseif ($file['type'] == 'image') {
                         # Image...
-                      ?>
+                        ?>
                         <div class="col-md-3 audio-card">
                           <div class="card shadow text-center mb-4">
                             <div class="card-body file">
 
-                              <button type="button" class="btn btn-link" data-toggle="modal" data-target="#yourModal" data-src="file-manager/audio/<?= $file['title'] ?>.<?= $file['extension'] ?>">
+                              <button type="button" class="btn btn-link" data-toggle="modal" data-target="#yourModal"
+                                data-src="file-manager/audio/<?= $file['title'] ?>.<?= $file['extension'] ?>">
                                 <div class="circle circle-lg bg-light my-4">
                                   <span class="fe fe-image fe-24 text-info"></span>
                                 </div>
                                 <div class="file-info">
-                                  <span class="badge badge-light text-muted mr-2 vid-subject" id="audiosubject-<?= $file['id'] ?>"><?= $file['subject'] ?></span>
-                                  <span class="badge badge-pill badge-light text-muted vid-class" id="audioclass-<?= $file['id'] ?>"><?= $file['class'] ?></span>
+                                  <span class="badge badge-light text-muted mr-2 vid-subject"
+                                    id="audiosubject-<?= $file['id'] ?>"><?= $file['subject'] ?></span>
+                                  <span class="badge badge-pill badge-light text-muted vid-class"
+                                    id="audioclass-<?= $file['id'] ?>"><?= $file['class'] ?></span>
                                 </div>
                               </button>
 
-                              <div class="modal fade modal-full" id="yourModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static">
+                              <div class="modal fade modal-full" id="yourModal" tabindex="-1" role="dialog"
+                                aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static">
                                 <div class="modal-dialog modal-dialog-centered" role="document">
                                   <div class="modal-content">
                                     <div class="modal-header">
@@ -376,7 +396,8 @@
                                     <div class="modal-body">
                                       <div class="audio-container">
                                         <audio id="audioPlayer" controls preload="auto">
-                                          <source src="file-manager/audio/<?= $file['title'] ?>.<?= $file['extension'] ?>" type="audio/<?= $file['extension'] ?>">
+                                          <source src="file-manager/audio/<?= $file['title'] ?>.<?= $file['extension'] ?>"
+                                            type="audio/<?= $file['extension'] ?>">
                                           <!-- Other audio sources if needed -->
                                         </audio>
                                       </div>
@@ -394,7 +415,7 @@
                             </div> <!-- .card-footer -->
                           </div> <!-- .card -->
                         </div><!-- .col -->
-                  <?php
+                        <?php
                       }
                     endforeach;
                   } ?>
@@ -410,11 +431,13 @@
           </div> <!-- .col -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -427,11 +450,13 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -502,30 +527,30 @@
     </main> <!-- main -->
   </div> <!-- .wrapper -->
 
-                  <!-- Video.js library -->
-                  <script src="video.js"></script>
+  <!-- Video.js library -->
+  <script src="video.js"></script>
 
-                  <script>
-                    // Initialize Video.js player
-                    document.addEventListener('DOMContentLoaded', function() {
-                      var player = videojs('videoPlayer');
+  <script>
+    // Initialize Video.js player
+    document.addEventListener('DOMContentLoaded', function () {
+      var player = videojs('videoPlayer');
 
-                      // Listen for modal close event to pause the video
-                      $('#yourModal').on('hidden.bs.modal', function() {
-                        player.pause();
-                      });
+      // Listen for modal close event to pause the video
+      $('#yourModal').on('hidden.bs.modal', function () {
+        player.pause();
+      });
 
-                      // Listen for click event on the video container to toggle fullscreen
-                      var videoContainer = document.querySelector('.video-container');
-                      videoContainer.addEventListener('click', function() {
-                        if (!player.isFullscreen()) {
-                          player.requestFullscreen();
-                        } else {
-                          player.exitFullscreen();
-                        }
-                      });
-                    });
-                  </script>
+      // Listen for click event on the video container to toggle fullscreen
+      var videoContainer = document.querySelector('.video-container');
+      videoContainer.addEventListener('click', function () {
+        if (!player.isFullscreen()) {
+          player.requestFullscreen();
+        } else {
+          player.exitFullscreen();
+        }
+      });
+    });
+  </script>
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
@@ -537,7 +562,7 @@
   <script src="../js/config.js"></script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

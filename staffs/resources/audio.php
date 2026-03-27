@@ -80,7 +80,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -205,33 +206,40 @@
                   if (count($audio) === 0) {
                     echo '<p class="text-center">None added Yet!</p>';
                   } else {
-                    foreach ($audio as $index => $aud) : ?>
+                    foreach ($audio as $index => $aud): ?>
 
                       <div class="col-md-3 audio-card">
                         <div class="card shadow text-center mb-4">
                           <div class="card-body file">
                             <div class="file-action">
-                              <button type="button" class="btn btn-link dropdown-toggle more-vertical p-0 text-muted mx-auto" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                              <button type="button"
+                                class="btn btn-link dropdown-toggle more-vertical p-0 text-muted mx-auto"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="text-muted sr-only">Action</span>
                               </button>
                               <div class="dropdown-menu m-2">
                                 <a class="dropdown-item edit" href="#"><i class="fe fe-edit-3 fe-12 mr-4"></i>edit</a>
                                 <a class="dropdown-item delete" href="#"><i class="fe fe-delete fe-12 mr-4"></i>Delete</a>
                                 <a class="dropdown-item share" href="#"><i class="fe fe-share fe-12 mr-4"></i>Share</a>
-                                <a class="dropdown-item download" href="download-audio.php?id=<?= $aud['id']; ?>"><i class="fe fe-download fe-12 mr-4"></i>Download</a>
+                                <a class="dropdown-item download" href="download-audio.php?id=<?= $aud['id']; ?>"><i
+                                    class="fe fe-download fe-12 mr-4"></i>Download</a>
                               </div>
                             </div>
-                            <button type="button" class="btn btn-link" data-toggle="modal" data-target="#yourModal" data-src="file-manager/audio/<?= $aud['title'] ?>.<?= $aud['extension'] ?>">
+                            <button type="button" class="btn btn-link" data-toggle="modal" data-target="#yourModal"
+                              data-src="file-manager/audio/<?= $aud['title'] ?>.<?= $aud['extension'] ?>">
                               <div class="circle circle-lg bg-light my-4">
                                 <span class="fe fe-music fe-24 text-info"></span>
                               </div>
                               <div class="file-info">
-                                <span class="badge badge-light text-muted mr-2 vid-subject" id="audiosubject-<?= $aud['id'] ?>"><?= $aud['subject'] ?></span>
-                                <span class="badge badge-pill badge-light text-muted vid-class" id="audioclass-<?= $aud['id'] ?>"><?= $aud['class'] ?></span>
+                                <span class="badge badge-light text-muted mr-2 vid-subject"
+                                  id="audiosubject-<?= $aud['id'] ?>"><?= $aud['subject'] ?></span>
+                                <span class="badge badge-pill badge-light text-muted vid-class"
+                                  id="audioclass-<?= $aud['id'] ?>"><?= $aud['class'] ?></span>
                               </div>
                             </button>
 
-                            <div class="modal fade modal-full" id="yourModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static">
+                            <div class="modal fade modal-full" id="yourModal" tabindex="-1" role="dialog"
+                              aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static">
                               <div class="modal-dialog modal-dialog-centered" role="document">
                                 <div class="modal-content">
                                   <div class="modal-header">
@@ -242,7 +250,8 @@
                                   <div class="modal-body">
                                     <div class="audio-container">
                                       <audio id="audioPlayer" controls preload="auto">
-                                        <source src="file-manager/audio/<?= $aud['title'] ?>.<?= $aud['extension'] ?>" type="audio/<?= $aud['extension'] ?>">
+                                        <source src="file-manager/audio/<?= $aud['title'] ?>.<?= $aud['extension'] ?>"
+                                          type="audio/<?= $aud['extension'] ?>">
                                         <!-- Other audio sources if needed -->
                                       </audio>
                                     </div>
@@ -260,14 +269,15 @@
                           </div> <!-- .card-footer -->
                         </div> <!-- .card -->
                       </div><!-- .col -->
-                  <?php endforeach;
+                    <?php endforeach;
                   } ?>
 
 
 
 
                   <!-- edit -->
-                  <div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+                  <div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel"
+                    aria-hidden="true">
                     <div class="modal-dialog" role="document">
                       <div class="modal-content">
                         <div class="modal-header">
@@ -325,9 +335,9 @@
 
 
                   <script>
-                    $(document).ready(function() {
+                    $(document).ready(function () {
                       // Event listener for the edit option
-                      $('.dropdown-item.edit').on('click', function() {
+                      $('.dropdown-item.edit').on('click', function () {
                         var card = $(this).closest('.card');
                         var audioId = card.find('.audio-id').text();
                         var audiotitle = card.find('.audio-title').text();
@@ -343,7 +353,7 @@
                       });
 
                       // Event listener for saving changes
-                      $('#saveChangesBtn').on('click', function() {
+                      $('#saveChangesBtn').on('click', function () {
                         var audioIdentity = $('#edit-audio-id').val();
                         var newTitle = $('#edit-audio-name').val();
                         var newClass = $('#edit-custom-class').val();
@@ -359,7 +369,7 @@
                             class: newClass,
                             subject: newSubject
                           },
-                          success: function(response) {
+                          success: function (response) {
                             // Handle success
                             console.log(response);
                             // Optionally update the UI to reflect the changes
@@ -370,7 +380,7 @@
                             // Close the edit modal
                             $('#editModal').modal('hide');
                           },
-                          error: function(xhr, status, error) {
+                          error: function (xhr, status, error) {
                             // Handle error
                             console.error(xhr.responseText);
                           }
@@ -383,7 +393,8 @@
 
 
                   <!-- Confirm delete Modal -->
-                  <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalTitle" aria-hidden="true">
+                  <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog"
+                    aria-labelledby="confirmDeleteModalTitle" aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered" role="document">
                       <div class="modal-content">
                         <div class="modal-header">
@@ -406,9 +417,9 @@
                   <!-- Delete -->
 
                   <script>
-                    $(document).ready(function() {
+                    $(document).ready(function () {
                       // Event listener for the delete option
-                      $('.dropdown-item.delete').on('click', function(event) {
+                      $('.dropdown-item.delete').on('click', function (event) {
                         event.preventDefault();
                         var card = $(this).closest('.card');
                         var audioId = card.find('.audio-id').text();
@@ -419,7 +430,7 @@
                         $('#confirmDeleteModal').modal('show');
 
                         // Event listener for the confirm delete button inside the modal
-                        $('#confirmDeleteBtn').on('click', function() {
+                        $('#confirmDeleteBtn').on('click', function () {
                           // Send AJAX request to delete the document
                           $.ajax({
                             url: 'delete-audio.php',
@@ -427,13 +438,13 @@
                             data: {
                               id: audioId
                             },
-                            success: function(response) {
+                            success: function (response) {
                               // Handle success
                               console.log(response);
                               // Optionally remove the row from the table
                               audioCard.remove();
                             },
-                            error: function(xhr, status, error) {
+                            error: function (xhr, status, error) {
                               // Handle error
                               console.error(xhr.responseText);
                             }
@@ -452,7 +463,8 @@
 
                   <!-- share -->
                   <!-- Share Modal -->
-                  <div class="modal fade" id="shareModal" tabindex="-1" role="dialog" aria-labelledby="shareModalTitle" aria-hidden="true">
+                  <div class="modal fade" id="shareModal" tabindex="-1" role="dialog" aria-labelledby="shareModalTitle"
+                    aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered" role="document">
                       <div class="modal-content">
                         <div class="modal-header">
@@ -473,8 +485,8 @@
                   </div>
 
                   <script>
-                    $(document).ready(function() {
-                      $('.dropdown-item.share').on('click', function() {
+                    $(document).ready(function () {
+                      $('.dropdown-item.share').on('click', function () {
                         var card = $(this).closest('.card');
                         var audioId = card.find('.audio-id').text();
                         var shareLink = window.location.origin + '/view-audio.php?id=' + audioId;
@@ -494,11 +506,13 @@
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -511,13 +525,15 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
 
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -616,7 +632,7 @@
   <script src="../js/apexcharts.custom.js"></script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

@@ -56,7 +56,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -175,7 +176,7 @@
             if (count($documents) === 0) {
               echo '<p class="text-center">None added Yet!</p>';
             } else {
-            ?>
+              ?>
               <table class="table table-borderless table-striped">
                 <thead>
                   <tr>
@@ -187,7 +188,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <?php foreach ($documents as $index => $docx) : ?>
+                  <?php foreach ($documents as $index => $docx): ?>
                     <tr>
                       <td class="text-center">
                         <div class="circle circle-sm bg-light">
@@ -224,14 +225,16 @@
                       </td>
                       <td>
                         <div class="file-action">
-                          <button type="button" class="btn btn-link dropdown-toggle more-vertical p-0 text-muted mx-auto" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          <button type="button" class="btn btn-link dropdown-toggle more-vertical p-0 text-muted mx-auto"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <span class="text-muted sr-only">Action</span>
                           </button>
                           <div class="dropdown-menu m-2">
                             <a class="dropdown-item rename" href="#"><i class="fe fe-edit-3 fe-12 mr-4"></i>Rename</a>
                             <a class="dropdown-item delete" href="#"><i class="fe fe-delete fe-12 mr-4"></i>Delete</a>
                             <a class="dropdown-item share" href="#"><i class="fe fe-share fe-12 mr-4"></i>Share</a>
-                            <a class="dropdown-item download" href="download-docx.php?id=<?= $docx['id']; ?>"><i class="fe fe-download fe-12 mr-4"></i>Download</a>
+                            <a class="dropdown-item download" href="download-docx.php?id=<?= $docx['id']; ?>"><i
+                                class="fe fe-download fe-12 mr-4"></i>Download</a>
                           </div>
                         </div>
                       </td>
@@ -242,7 +245,8 @@
             <?php } ?>
 
             <!-- Confirm delete Modal -->
-            <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalTitle" aria-hidden="true">
+            <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog"
+              aria-labelledby="confirmDeleteModalTitle" aria-hidden="true">
               <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
                   <div class="modal-header">
@@ -264,9 +268,9 @@
 
             <!-- Delete -->
             <script>
-              $(document).ready(function() {
+              $(document).ready(function () {
                 // Event listener for the delete option
-                $('.dropdown-item.delete').on('click', function(event) {
+                $('.dropdown-item.delete').on('click', function (event) {
                   event.preventDefault();
                   var row = $(this).closest('tr');
                   var id = row.find('.docx-id').text();
@@ -275,7 +279,7 @@
                   $('#confirmDeleteModal').modal('show');
 
                   // Event listener for the confirm delete button inside the modal
-                  $('#confirmDeleteBtn').on('click', function() {
+                  $('#confirmDeleteBtn').on('click', function () {
                     // Send AJAX request to delete the document
                     $.ajax({
                       url: 'delete-docx.php',
@@ -283,13 +287,13 @@
                       data: {
                         id: id
                       },
-                      success: function(response) {
+                      success: function (response) {
                         // Handle success
                         console.log(response);
                         // Optionally remove the row from the table
                         row.remove();
                       },
-                      error: function(xhr, status, error) {
+                      error: function (xhr, status, error) {
                         // Handle error
                         console.error(xhr.responseText);
                       }
@@ -304,8 +308,8 @@
 
             <!-- renaming -->
             <script>
-              $(document).ready(function() {
-                $('.dropdown-item.rename').on('click', function(event) {
+              $(document).ready(function () {
+                $('.dropdown-item.rename').on('click', function (event) {
                   event.preventDefault();
                   var row = $(this).closest('tr');
                   var inputField = row.find('input');
@@ -317,7 +321,7 @@
                   saveButton.removeClass('d-none');
                 });
 
-                $('.save-btn').on('click', function() {
+                $('.save-btn').on('click', function () {
                   var row = $(this).closest('tr');
                   var id = row.find('.docx-id').text();
                   var newTitle = row.find('input[type="text"]').val();
@@ -329,13 +333,13 @@
                       id: id,
                       newTitle: newTitle
                     },
-                    success: function(response) {
+                    success: function (response) {
                       // Handle success
                       row.find('.save-btn').addClass('d-none');
                       row.find('input').addClass('d-none');
                       row.find('.doc-title').text(newTitle); // Update displayed title
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                       // Handle error
                       console.error(xhr.responseText);
                     }
@@ -347,7 +351,8 @@
 
             <!-- share -->
             <!-- Share Modal -->
-            <div class="modal fade" id="shareModal" tabindex="-1" role="dialog" aria-labelledby="shareModalTitle" aria-hidden="true">
+            <div class="modal fade" id="shareModal" tabindex="-1" role="dialog" aria-labelledby="shareModalTitle"
+              aria-hidden="true">
               <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
                   <div class="modal-header">
@@ -368,8 +373,8 @@
             </div>
 
             <script>
-              $(document).ready(function() {
-                $('.dropdown-item.share').on('click', function() {
+              $(document).ready(function () {
+                $('.dropdown-item.share').on('click', function () {
                   var row = $(this).closest('tr');
                   var docId = row.find('.docx-id').text();
                   var shareLink = window.location.origin + '/view-document.php?id=' + docId; // Adjust the URL as needed
@@ -385,11 +390,13 @@
           </div>
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -402,11 +409,13 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -487,7 +496,7 @@
   <script src="../js/config.js"></script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

@@ -1,6 +1,8 @@
 <?php
 require_once '../settings.php';
-if (!isset($_SESSION['user_id'])) { die('Session user_id not set'); }
+if (!isset($_SESSION['user_id'])) {
+  die('Session user_id not set');
+}
 $staff_id = $_SESSION['user_id'];
 $stmt = $pdo->prepare('SELECT s.*, d.name AS department, g.name AS designation FROM staffs s 
     LEFT JOIN departments d ON s.department_id = d.id 
@@ -8,12 +10,14 @@ $stmt = $pdo->prepare('SELECT s.*, d.name AS department, g.name AS designation F
     WHERE s.id = ?');
 $stmt->execute([$staff_id]);
 $staff = $stmt->fetch(PDO::FETCH_ASSOC);
-if (!$staff) { die('Staff profile not found.'); }
+if (!$staff) {
+  die('Staff profile not found.');
+}
 $profile_img = '../../uploads/staff-profiles/' . ($staff['gender'] == 'Female' ? '2.jpeg' : '1.jpeg');
 if (!empty($staff['profile_image']) && file_exists('../../uploads/staff-profiles/' . $staff['profile_image'])) {
-    $profile_img = '../../uploads/staff-profiles/' . $staff['profile_image'];
+  $profile_img = '../../uploads/staff-profiles/' . $staff['profile_image'];
 } elseif (file_exists('../../uploads/staff-profiles/' . $staff_id . '.jpeg')) {
-    $profile_img = '../../uploads/staff-profiles/' . $staff_id . '.jpeg';
+  $profile_img = '../../uploads/staff-profiles/' . $staff_id . '.jpeg';
 }
 $full_name = $staff['first_name'] . ' ' . $staff['last_name'];
 $account_type = $staff['type'];
@@ -21,6 +25,7 @@ $gender = $staff['gender'];
 ?>
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -36,29 +41,112 @@ $gender = $staff['gender'];
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
   <style>
-    .profile-card { max-width: 1200px; margin: 30px auto; border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); background: #fff; }
-    .profile-header { display: flex; align-items: center; padding: 32px 32px 16px 32px; border-bottom: 1px solid #eee; }
-    .profile-header img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #f3f3f3; }
-    .profile-header .info { margin-left: 32px; }
-    .profile-header .info h2 { margin: 0 0 8px 0; font-size: 2rem; }
-    .profile-header .info .designation { color: #888; font-size: 1.1rem; }
-    .profile-header .edit-btn { margin-left: auto; }
-    .profile-section { padding: 24px 32px; }
-    .profile-section h4 { margin-bottom: 16px; color: #333; }
-    .profile-section .row { display: flex; flex-wrap: wrap; }
-    .profile-section .col { flex: 1 1 300px; margin-bottom: 16px; }
-    .profile-section .label { color: #888; font-size: 0.95rem; }
-    .profile-section .value { font-size: 1.08rem; font-weight: 500; }
-    .profile-cards-container { display: flex; gap: 24px; margin-top: 24px; }
-    .profile-card-left, .profile-card-right { flex: 1; background: #fff; border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+    .profile-card {
+      max-width: 1200px;
+      margin: 30px auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+      background: #fff;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      padding: 32px 32px 16px 32px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .profile-header img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #f3f3f3;
+    }
+
+    .profile-header .info {
+      margin-left: 32px;
+    }
+
+    .profile-header .info h2 {
+      margin: 0 0 8px 0;
+      font-size: 2rem;
+    }
+
+    .profile-header .info .designation {
+      color: #888;
+      font-size: 1.1rem;
+    }
+
+    .profile-header .edit-btn {
+      margin-left: auto;
+    }
+
+    .profile-section {
+      padding: 24px 32px;
+    }
+
+    .profile-section h4 {
+      margin-bottom: 16px;
+      color: #333;
+    }
+
+    .profile-section .row {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .profile-section .col {
+      flex: 1 1 300px;
+      margin-bottom: 16px;
+    }
+
+    .profile-section .label {
+      color: #888;
+      font-size: 0.95rem;
+    }
+
+    .profile-section .value {
+      font-size: 1.08rem;
+      font-weight: 500;
+    }
+
+    .profile-cards-container {
+      display: flex;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .profile-card-left,
+    .profile-card-right {
+      flex: 1;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+    }
+
     @media (max-width: 768px) {
-      .profile-cards-container { flex-direction: column; }
-      .profile-header { flex-direction: column; align-items: flex-start; }
-      .profile-header .info { margin-left: 0; margin-top: 16px; }
-      .profile-section { padding: 16px; }
+      .profile-cards-container {
+        flex-direction: column;
+      }
+
+      .profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .profile-header .info {
+        margin-left: 0;
+        margin-top: 16px;
+      }
+
+      .profile-section {
+        padding: 16px;
+      }
     }
   </style>
 </head>
+
 <body class="vertical  light  ">
   <div class="wrapper">
     <nav class="topnav navbar navbar-light">
@@ -82,7 +170,8 @@ $gender = $staff['gender'];
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php if ($gender == 'Female') { ?>
                 <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
@@ -214,123 +303,126 @@ $gender = $staff['gender'];
                 <div class="info">
                   <h2><?= htmlspecialchars($staff['first_name'] . ' ' . $staff['last_name']) ?></h2>
                   <div class="designation">
-                    <?= htmlspecialchars($staff['designation'] ?? '-') ?>, <?= htmlspecialchars($staff['department'] ?? '-') ?>
+                    <?= htmlspecialchars($staff['designation'] ?? '-') ?>,
+                    <?= htmlspecialchars($staff['department'] ?? '-') ?>
                   </div>
                   <div class="mt-2">
-                    <span class="badge badge-pill badge-primary">Status: <?= $staff['status'] == 1 ? 'Active' : 'Inactive' ?></span>
+                    <span class="badge badge-pill badge-primary">Status:
+                      <?= $staff['status'] == 1 ? 'Active' : 'Inactive' ?></span>
                     <span class="badge badge-pill badge-secondary">Type: <?= htmlspecialchars($staff['type']) ?></span>
                   </div>
                 </div>
-                <a href="edit_profile.php" class="btn btn-sm btn-outline-primary edit-btn"><i class="fe fe-edit"></i> Edit Profile</a>
+                <a href="edit_profile.php" class="btn btn-sm btn-outline-primary edit-btn"><i class="fe fe-edit"></i>
+                  Edit Profile</a>
               </div>
-              
+
               <div class="profile-cards-container">
                 <!-- Left Card - Personal Information & Address -->
                 <div class="profile-card-left">
-              <div class="profile-section">
-                <h4>Personal Information</h4>
-                <div class="row">
-                  <div class="col">
-                    <div class="label">Gender</div>
-                    <div class="value"><?= htmlspecialchars($staff['gender']) ?></div>
+                  <div class="profile-section">
+                    <h4>Personal Information</h4>
+                    <div class="row">
+                      <div class="col">
+                        <div class="label">Gender</div>
+                        <div class="value"><?= htmlspecialchars($staff['gender']) ?></div>
+                      </div>
+                      <div class="col">
+                        <div class="label">Date of Birth</div>
+                        <div class="value"><?= htmlspecialchars($staff['dob']) ?></div>
+                      </div>
+                      <div class="col">
+                        <div class="label">Marital Status</div>
+                        <div class="value"><?= htmlspecialchars($staff['marital_status']) ?></div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col">
+                        <div class="label">Email</div>
+                        <div class="value"><?= htmlspecialchars($staff['email']) ?></div>
+                      </div>
+                      <div class="col">
+                        <div class="label">Mobile Number</div>
+                        <div class="value"><?= htmlspecialchars($staff['mobile_number']) ?></div>
+                      </div>
+                      <div class="col">
+                        <div class="label">Emergency Contact</div>
+                        <div class="value"><?= htmlspecialchars($staff['emergency_contact']) ?></div>
+                      </div>
+                    </div>
                   </div>
-                  <div class="col">
-                    <div class="label">Date of Birth</div>
-                    <div class="value"><?= htmlspecialchars($staff['dob']) ?></div>
-                  </div>
-                  <div class="col">
-                    <div class="label">Marital Status</div>
-                    <div class="value"><?= htmlspecialchars($staff['marital_status']) ?></div>
+
+                  <div class="profile-section">
+                    <h4>Address</h4>
+                    <div class="row">
+                      <div class="col">
+                        <div class="label">Current Address</div>
+                        <div class="value"><?= nl2br(htmlspecialchars($staff['current_address'])) ?></div>
+                      </div>
+                      <div class="col">
+                        <div class="label">Permanent Address</div>
+                        <div class="value"><?= nl2br(htmlspecialchars($staff['permanent_address'])) ?></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div class="row">
-                  <div class="col">
-                    <div class="label">Email</div>
-                    <div class="value"><?= htmlspecialchars($staff['email']) ?></div>
-                  </div>
-                  <div class="col">
-                    <div class="label">Mobile Number</div>
-                    <div class="value"><?= htmlspecialchars($staff['mobile_number']) ?></div>
-                  </div>
-                  <div class="col">
-                    <div class="label">Emergency Contact</div>
-                    <div class="value"><?= htmlspecialchars($staff['emergency_contact']) ?></div>
-                  </div>
-                </div>
-              </div>
-                  
-              <div class="profile-section">
-                <h4>Address</h4>
-                <div class="row">
-                  <div class="col">
-                    <div class="label">Current Address</div>
-                    <div class="value"><?= nl2br(htmlspecialchars($staff['current_address'])) ?></div>
-                  </div>
-                  <div class="col">
-                    <div class="label">Permanent Address</div>
-                    <div class="value"><?= nl2br(htmlspecialchars($staff['permanent_address'])) ?></div>
-                  </div>
-                </div>
-              </div>
-                </div>
-                
+
                 <!-- Right Card - Employment Details, Bank Details, etc. -->
                 <div class="profile-card-right">
-              <div class="profile-section">
-                <h4>Employment Details</h4>
-                <div class="row">
-                  <div class="col">
-                    <div class="label">Employment Date</div>
-                    <div class="value"><?= htmlspecialchars($staff['employment_date']) ?></div>
+                  <div class="profile-section">
+                    <h4>Employment Details</h4>
+                    <div class="row">
+                      <div class="col">
+                        <div class="label">Employment Date</div>
+                        <div class="value"><?= htmlspecialchars($staff['employment_date']) ?></div>
+                      </div>
+                      <div class="col">
+                        <div class="label">Contract Type</div>
+                        <div class="value"><?= htmlspecialchars($staff['contract_type']) ?></div>
+                      </div>
+                      <div class="col">
+                        <div class="label">Salary</div>
+                        <div class="value"><?= htmlspecialchars($staff['salary']) ?></div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col">
+                        <div class="label">Qualifications</div>
+                        <div class="value"><?= nl2br(htmlspecialchars($staff['qualifications'])) ?></div>
+                      </div>
+                      <div class="col">
+                        <div class="label">Experience</div>
+                        <div class="value"><?= nl2br(htmlspecialchars($staff['experience'])) ?></div>
+                      </div>
+                    </div>
                   </div>
-                  <div class="col">
-                    <div class="label">Contract Type</div>
-                    <div class="value"><?= htmlspecialchars($staff['contract_type']) ?></div>
+
+                  <div class="profile-section">
+                    <h4>Bank Details</h4>
+                    <div class="row">
+                      <div class="col">
+                        <div class="label">Bank Name</div>
+                        <div class="value"><?= htmlspecialchars($staff['bank_name']) ?></div>
+                      </div>
+                      <div class="col">
+                        <div class="label">Account Name</div>
+                        <div class="value"><?= htmlspecialchars($staff['account_name']) ?></div>
+                      </div>
+                      <div class="col">
+                        <div class="label">Account Number</div>
+                        <div class="value"><?= htmlspecialchars($staff['account_number']) ?></div>
+                      </div>
+                    </div>
                   </div>
-                  <div class="col">
-                    <div class="label">Salary</div>
-                    <div class="value"><?= htmlspecialchars($staff['salary']) ?></div>
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="col">
-                    <div class="label">Qualifications</div>
-                    <div class="value"><?= nl2br(htmlspecialchars($staff['qualifications'])) ?></div>
-                  </div>
-                  <div class="col">
-                    <div class="label">Experience</div>
-                    <div class="value"><?= nl2br(htmlspecialchars($staff['experience'])) ?></div>
-                  </div>
-                </div>
-              </div>
-                  
-              <div class="profile-section">
-                <h4>Bank Details</h4>
-                <div class="row">
-                  <div class="col">
-                    <div class="label">Bank Name</div>
-                    <div class="value"><?= htmlspecialchars($staff['bank_name']) ?></div>
-                  </div>
-                  <div class="col">
-                    <div class="label">Account Name</div>
-                    <div class="value"><?= htmlspecialchars($staff['account_name']) ?></div>
-                  </div>
-                  <div class="col">
-                    <div class="label">Account Number</div>
-                    <div class="value"><?= htmlspecialchars($staff['account_number']) ?></div>
-                  </div>
-                </div>
-              </div>
-                  
-              <div class="profile-section" style="border-top:1px solid #eee;">
-                <div class="row">
-                  <div class="col">
-                    <div class="label">Created At</div>
-                    <div class="value"><?= htmlspecialchars($staff['created_at']) ?></div>
-                  </div>
-                  <div class="col">
-                    <div class="label">Last Updated</div>
-                    <div class="value"><?= htmlspecialchars($staff['updated_at']) ?></div>
+
+                  <div class="profile-section" style="border-top:1px solid #eee;">
+                    <div class="row">
+                      <div class="col">
+                        <div class="label">Created At</div>
+                        <div class="value"><?= htmlspecialchars($staff['created_at']) ?></div>
+                      </div>
+                      <div class="col">
+                        <div class="label">Last Updated</div>
+                        <div class="value"><?= htmlspecialchars($staff['updated_at']) ?></div>
                       </div>
                     </div>
                   </div>
@@ -376,7 +468,7 @@ $gender = $staff['gender'];
   <script src='../js/quill.min.js'></script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
@@ -384,4 +476,5 @@ $gender = $staff['gender'];
     gtag('config', 'UA-56159088-1');
   </script>
 </body>
-</html> 
+
+</html>

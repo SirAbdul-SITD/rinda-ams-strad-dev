@@ -79,7 +79,8 @@
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
       <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+          placeholder="Type something..." aria-label="Search">
       </form>
       <ul class="nav">
         <li class="nav-item">
@@ -99,7 +100,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
             </span>
@@ -130,7 +132,8 @@
                     <h2 class="page-title">Departments</h2>
                   </div>
                   <div class="col-auto">
-                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModel"><span class="fe fe-plus fe-16 mr-3"></span>New</button>
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModel"><span
+                        class="fe fe-plus fe-16 mr-3"></span>New</button>
                   </div>
                 </div>
                 <div class="card shadow">
@@ -166,7 +169,7 @@
                     if (count($departments) === 0) {
                       echo '<div class="text-center">None Added Yet!</div>';
                     } else {
-                    ?>
+                      ?>
                       <table class="table table-borderless table-hover">
                         <thead>
                           <tr>
@@ -176,14 +179,15 @@
                           </tr>
                         </thead>
                         <tbody>
-                          <?php foreach ($departments as $index => $department) : ?>
+                          <?php foreach ($departments as $index => $department): ?>
                             <tr>
                               <td>
                                 <?= $index + 1 ?>
                               </td>
                               <td>
                                 <p class="mb-0 text-muted">
-                                  <strong class="mb-0 text-muted department-name" data-department-id="<?= $department['id'] ?>">
+                                  <strong class="mb-0 text-muted department-name"
+                                    data-department-id="<?= $department['id'] ?>">
                                     <?= $department['department'] ?>
                                   </strong>
                                   <input type="hidden" class="department-id" value="<?= $department['id'] ?>">
@@ -192,7 +196,8 @@
                               <td>
                                 <button class="btn btn-sm btn-primary edit-button" type="button"><i class="fe fe-edit"></i>
                                   Edit</button>
-                                <button class="btn btn-sm btn-danger remove-button" type="button"><i class="fe fe-trash"></i>
+                                <button class="btn btn-sm btn-danger remove-button" type="button"><i
+                                    class="fe fe-trash"></i>
                                   Remove</button>
                               </td>
                             </tr>
@@ -212,7 +217,8 @@
 
 
       <!-- new Department-->
-      <div class="modal fade" id="addModel" tabindex="-1" role="dialog" aria-labelledby="addModelLabel" aria-hidden="true">
+      <div class="modal fade" id="addModel" tabindex="-1" role="dialog" aria-labelledby="addModelLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -239,7 +245,8 @@
 
 
       <!-- RemoveConfirmModal -->
-      <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -260,7 +267,8 @@
       </div>
 
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -290,7 +298,8 @@
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -400,7 +409,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 
@@ -433,19 +442,19 @@
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 5000);
     }
 
 
 
-    $(document).ready(function() {
+    $(document).ready(function () {
 
 
 
       // Event listener for saving changes
-      $('#DepartmentSaveBtn').on('click', function() {
+      $('#DepartmentSaveBtn').on('click', function () {
         var newTitle = $('#department-name').val();
 
         // Perform AJAX request to update department information in the database
@@ -455,18 +464,18 @@
           data: {
             name: newTitle,
           },
-          success: function(response) {
+          success: function (response) {
             // Parse the JSON response
             var responseData = JSON.parse(response);
             displayPopup(responseData.message, responseData.success);
             if (responseData.success == true) {
               $('#newModal').modal('hide');
-              setTimeout(function() {
+              setTimeout(function () {
                 location.reload();
               }, 2000);
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             // Display error message
             displayPopup(xhr.responseText, false);
             console.error(xhr.responseText);
@@ -495,7 +504,7 @@
             id: departmentId,
             name: newValue
           },
-          success: function(response) {
+          success: function (response) {
             var responseData = JSON.parse(response);
             if (responseData.success) {
               displayPopup(responseData.message, responseData.success);
@@ -505,7 +514,7 @@
               displayPopup(responseData.message, responseData.success);
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             console.error(xhr.responseText);
             displayPopup('An error occurred while updating the department.', false);
           }
@@ -519,7 +528,7 @@
     }
 
     // Event listener for Edit/Save button
-    $(document).on('click', '.edit-button', function() {
+    $(document).on('click', '.edit-button', function () {
       toggleEdit(this);
     });
 
@@ -535,7 +544,7 @@
       $('#confirmationModal').modal('show');
 
       // Add click event listener to the confirmation button
-      $('.confirm-remove').off('click').on('click', function() {
+      $('.confirm-remove').off('click').on('click', function () {
         // Send AJAX request to remove the department
         $.ajax({
           type: 'POST',
@@ -544,7 +553,7 @@
             id: id
           }, // Pass the department ID
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             if (response.success) {
               // Remove the row from the table
               departmentRow.remove();
@@ -553,7 +562,7 @@
               displayPopup(response.message, false);
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             displayPopup('Error occurred during request. Contact Admin', false);
           },
         });
@@ -564,7 +573,7 @@
     };
 
     // Event listener for Edit/Save button
-    $(document).on('click', '.remove-button', function() {
+    $(document).on('click', '.remove-button', function () {
       removeDepartment(this);
     });
   </script>

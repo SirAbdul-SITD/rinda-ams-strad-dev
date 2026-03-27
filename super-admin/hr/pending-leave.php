@@ -80,7 +80,8 @@
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
       <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+          placeholder="Type something..." aria-label="Search">
       </form>
       <ul class="nav">
         <li class="nav-item">
@@ -100,7 +101,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
             </span>
@@ -130,7 +132,8 @@
         <!-- nav bar -->
         <div class="w-100 mb-4 d-flex">
           <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
+            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
               <g>
                 <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
                 <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
@@ -150,7 +153,7 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="staff.php">
+            <a class="nav-link" href="staffs.php">
               <i class="fe fe-codesandbox fe-16"></i>
               <span class="ml-3 item-text">Staffs Directory</span>
             </a>
@@ -277,19 +280,19 @@
             ORDER BY la.create_datetime DESC";
 
           try {
-              $stmt = $pdo->query($sql);
-              $rowCount = $stmt->rowCount();
-              echo "<!-- Debug: Number of rows found: " . $rowCount . " -->";
-              
-              if ($rowCount === 0) {
-                  // Check if there are any records in the table
-                  $checkSql = "SELECT COUNT(*) as total FROM leave_applications WHERE status = 'Pending'";
-                  $checkStmt = $pdo->query($checkSql);
-                  $totalPending = $checkStmt->fetch(PDO::FETCH_ASSOC)['total'];
-                  echo "<!-- Debug: Total pending records in table: " . $totalPending . " -->";
-              }
+            $stmt = $pdo->query($sql);
+            $rowCount = $stmt->rowCount();
+            echo "<!-- Debug: Number of rows found: " . $rowCount . " -->";
+
+            if ($rowCount === 0) {
+              // Check if there are any records in the table
+              $checkSql = "SELECT COUNT(*) as total FROM leave_applications WHERE status = 'Pending'";
+              $checkStmt = $pdo->query($checkSql);
+              $totalPending = $checkStmt->fetch(PDO::FETCH_ASSOC)['total'];
+              echo "<!-- Debug: Total pending records in table: " . $totalPending . " -->";
+            }
           } catch (PDOException $e) {
-              echo "<!-- Debug: Database error: " . $e->getMessage() . " -->";
+            echo "<!-- Debug: Database error: " . $e->getMessage() . " -->";
           }
           ?>
           <div class="col-12">
@@ -318,7 +321,7 @@
                         if ($stmt->rowCount() > 0) {
                           $i = 1;
                           while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                        ?>
+                            ?>
                             <tr data-id="<?= $row['id']; ?>">
                               <td><?= $i++; ?></td>
                               <td><?= $row['name']; ?></td>
@@ -331,7 +334,8 @@
                               </td>
                               <td>
                                 <div class="btn-group">
-                                  <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                  <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <span class="text-muted sr-only">Action</span>
                                   </button>
                                   <div class="dropdown-menu dropdown-menu-right">
@@ -342,10 +346,10 @@
                                 </div>
                               </td>
                             </tr>
-                        <?php 
+                            <?php
                           }
                         } else {
-                        ?>
+                          ?>
                           <tr>
                             <td colspan="8" class="text-center">No pending leave requests found.</td>
                           </tr>
@@ -364,7 +368,8 @@
 
 
       <!-- ApproveConfirmModal -->
-      <div class="modal fade" id="approveConfirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal fade" id="approveConfirmationModal" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -385,7 +390,8 @@
       </div>
 
       <!-- rejectConfirmModal -->
-      <div class="modal fade" id="rejectConfirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal fade" id="rejectConfirmationModal" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -406,7 +412,8 @@
       </div>
 
       <!-- requestReason -->
-      <div class="modal fade" id="requestReasonModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal fade" id="requestReasonModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -426,11 +433,13 @@
       </div>
 
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -443,11 +452,13 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -564,7 +575,7 @@
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 5000);
     }
@@ -572,7 +583,7 @@
 
 
     // Event delegation for actions
-    document.body.addEventListener('click', function(event) {
+    document.body.addEventListener('click', function (event) {
       if (event.target.classList.contains('approve-action')) {
         event.preventDefault();
         const parentTr = event.target.closest('tr');
@@ -583,7 +594,7 @@
         $('#approveConfirmationModal').modal('show');
 
         // Add click event listener to the confirmation button
-        $('#approveConfirmationModal').one('click', '.confirm-approve', function() {
+        $('#approveConfirmationModal').one('click', '.confirm-approve', function () {
           // Send AJAX request to approve the request
           $.ajax({
             type: 'POST',
@@ -593,7 +604,7 @@
               status: status
             },
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
               if (response.success) {
                 // Remove the row from the table
                 parentTr.remove();
@@ -602,10 +613,10 @@
                 displayPopup(response.message, false);
               }
             },
-            error: function(error, xhr) {
+            error: function (error, xhr) {
               displayPopup('Error occurred during request. Contact Admin', false);
             },
-            complete: function() {
+            complete: function () {
               // Hide the modal after action
               $('#approveConfirmationModal').modal('hide');
             },
@@ -621,7 +632,7 @@
         $('#rejectConfirmationModal').modal('show');
 
         // Add click event listener to the confirmation button
-        $('#rejectConfirmationModal').one('click', '.confirm-reject', function() {
+        $('#rejectConfirmationModal').one('click', '.confirm-reject', function () {
           // Send AJAX request to reject the request
           $.ajax({
             type: 'POST',
@@ -631,7 +642,7 @@
               status: status
             },
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
               if (response.success) {
 
                 parentTr.querySelector('.status-cell').style.color = 'red';
@@ -641,10 +652,10 @@
                 displayPopup(response.message, false);
               }
             },
-            error: function(error, xhr) {
+            error: function (error, xhr) {
               displayPopup('Error occurred during request. Contact Admin', false);
             },
-            complete: function() {
+            complete: function () {
               // Hide the modal after action
               $('#rejectConfirmationModal').modal('hide');
             },
@@ -663,7 +674,7 @@
             id: Id
           },
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             if (response.success) {
               $('#request-reason').text(response.message.explanatory_note); // Accessing explanatory_note property
               $('#requestReasonModal').modal('show');
@@ -671,7 +682,7 @@
               displayPopup(response.message, false);
             }
           },
-          error: function(error, xhr) {
+          error: function (error, xhr) {
             displayPopup('Error occurred during request. Contact Admin', false);
           },
         });
@@ -689,7 +700,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

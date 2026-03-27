@@ -1,3 +1,6 @@
+<?php
+require_once '../settings.php';
+?>
 <!doctype html>
 <html lang="en">
 
@@ -91,7 +94,8 @@
         </li>
       </ul>
     </nav>
-    <?php $activePage = 'room-types'; include 'sidebar.php'; ?>
+    <?php $activePage = 'room-types';
+    include 'sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -385,7 +389,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

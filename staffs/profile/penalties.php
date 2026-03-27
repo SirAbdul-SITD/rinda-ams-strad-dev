@@ -137,7 +137,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -296,15 +297,16 @@
                         $penalties = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         foreach ($penalties as $index => $penalty):
                           $statusClass = $penalty['status'] === 'active' ? 'status-active' : 'status-resolved';
-                        ?>
-                        <tr>
-                          <td><?= $index + 1 ?></td>
-                          <td><?= htmlspecialchars($penalty['type']) ?></td>
-                          <td><?= htmlspecialchars($penalty['description']) ?></td>
-                          <td><?= number_format($penalty['amount'], 2) ?></td>
-                          <td><?= date('M d, Y', strtotime($penalty['date'])) ?></td>
-                          <td><span class="penalty-status <?= $statusClass ?>"><?= ucfirst($penalty['status']) ?></span></td>
-                        </tr>
+                          ?>
+                          <tr>
+                            <td><?= $index + 1 ?></td>
+                            <td><?= htmlspecialchars($penalty['type']) ?></td>
+                            <td><?= htmlspecialchars($penalty['description']) ?></td>
+                            <td><?= number_format($penalty['amount'], 2) ?></td>
+                            <td><?= date('M d, Y', strtotime($penalty['date'])) ?></td>
+                            <td><span class="penalty-status <?= $statusClass ?>"><?= ucfirst($penalty['status']) ?></span>
+                            </td>
+                          </tr>
                         <?php endforeach; ?>
                       </tbody>
                     </table>
@@ -343,7 +345,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 
@@ -355,4 +357,4 @@
   </script>
 </body>
 
-</html> 
+</html>

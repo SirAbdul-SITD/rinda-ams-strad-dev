@@ -100,7 +100,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -272,7 +273,7 @@
                       <tbody>
                         <?php
                         // Assuming you have already established a PDO connection named $pdo
-
+                        
                         // SQL query to fetch student data along with class information
                         $sql = "SELECT s.*, c.class
                         FROM students s
@@ -284,7 +285,7 @@
 
                         // Output the student data in the table
                         foreach ($students as $index => $student) {
-                        ?>
+                          ?>
                           <tr>
                             <td>
                               <?= $index + 1; ?>
@@ -303,12 +304,14 @@
                             </td>
                             <td>
                               <div class="custom-control custom-switch">
-                                <input type="checkbox" <?= $student['status'] == 1 ? 'checked' : ''; ?> class="custom-control-input student-status-toggle" id="student-<?= $student['id']; ?>" data-student-id="<?= $student['id']; ?>">
+                                <input type="checkbox" <?= $student['status'] == 1 ? 'checked' : ''; ?>
+                                  class="custom-control-input student-status-toggle" id="student-<?= $student['id']; ?>"
+                                  data-student-id="<?= $student['id']; ?>">
                                 <label class="custom-control-label" for="student-<?= $student['id']; ?>"></label>
                               </div>
                             </td>
                           </tr>
-                        <?php
+                          <?php
                         }
                         ?>
 
@@ -324,11 +327,13 @@
       </div> <!-- .container-fluid -->
 
       <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -341,13 +346,15 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
 
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -447,14 +454,14 @@
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 5000);
     }
 
 
     document.addEventListener("DOMContentLoaded", function () {
-    // Use event delegation to handle dynamically added checkboxes
+      // Use event delegation to handle dynamically added checkboxes
       document.addEventListener('change', function (event) {
         // Check if the event target is a checkbox with the class 'student-status-toggle'
         if (event.target.classList.contains('student-status-toggle')) {
@@ -503,7 +510,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

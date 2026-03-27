@@ -113,7 +113,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -167,9 +168,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="students.php">
+            <a class="nav-link" href="classes.php">
               <i class="fe fe-user-check fe-16"></i>
-              <span class="ml-3 item-text">Mark by student</span>
+              <span class="ml-3 item-text">Mark by Class</span>
               </i>
             </a>
           </li>
@@ -216,8 +217,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             </a>
           </li>
         </ul>
-  <!-- Assignments & Materials -->
-  <p class="text-muted nav-heading mt-4 mb-1">
+        <!-- Assignments & Materials -->
+        <p class="text-muted nav-heading mt-4 mb-1">
           <span>Teaching Resources</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
@@ -243,7 +244,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             <div class="row align-items-center my-3">
               <div class="col">
                 <h2 class="page-title">Assigned Subjects</h2>
-                <p class="mb-3">The following subjects are assigned to you, Please select a subject to update assessment marks for <?= $term_name ?> - <?= $session ?> Session</p>
+                <p class="mb-3">The following subjects are assigned to you, Please select a subject to update assessment
+                  marks for <?= $term_name ?> - <?= $session ?> Session</p>
               </div>
             </div>
 
@@ -276,7 +278,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     if (count($subjects) === 0) {
                       echo '<p class="text-center">None added Yet!</p>';
                     } else {
-                    ?>
+                      ?>
                       <!-- table -->
                       <table class="table datatables" id="dataTable-1">
                         <thead>
@@ -290,7 +292,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         </thead>
                         <tbody>
                           <?php
-                          foreach ($subjects as $index => $subject) : ?>
+                          foreach ($subjects as $index => $subject): ?>
                             <tr data-id="<?= $subject['id']; ?>">
                               <td>
                                 <?= $index + 1; ?>
@@ -302,8 +304,10 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                 <div class="input-group" style="display: none;">
                                   <input type="text" class="form-control" value="<?= $subject['subject']; ?>">
                                   <div class="input-group-append">
-                                    <button class="btn btn-danger cancel-button" type="button"><span class="fe fe-x-circle "></span></button>
-                                    <button class="btn btn-success save-button" type="button"><span class="fe fe-check-circle "></span></button>
+                                    <button class="btn btn-danger cancel-button" type="button"><span
+                                        class="fe fe-x-circle "></span></button>
+                                    <button class="btn btn-success save-button" type="button"><span
+                                        class="fe fe-check-circle "></span></button>
                                   </div>
                                 </div>
                               </td>
@@ -315,7 +319,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                   <input type="hidden" name="subject" value="<?= $subject['id']; ?>">
                                   <input type="hidden" name="session" value="<?= $session; ?>">
                                   <input type="hidden" name="term" value="<?= $term; ?>">
-                                  <button type="submit" class="btn  w-100 btn-primary"><i class="fe fe-check-circle fe-16"></i> Process subject assessment</button>
+                                  <button type="submit" class="btn  w-100 btn-primary"><i
+                                      class="fe fe-check-circle fe-16"></i> Process subject assessment</button>
                                 </form>
 
                               </td>
@@ -339,7 +344,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
       <!-- Assign Modal -->
-      <div class="modal fade" id="assignTeacher" tabindex="-1" role="dialog" aria-labelledby="assignTeacherLabel" aria-hidden="true">
+      <div class="modal fade" id="assignTeacher" tabindex="-1" role="dialog" aria-labelledby="assignTeacherLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -365,7 +371,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         echo '<option value="" selected disabled>No subject added Yet!</option>';
                       } else {
                         echo "<option value=''>Select Subject</option>";
-                        foreach ($subjects as $subject) :
+                        foreach ($subjects as $subject):
                           $x = $subject['id'];
                           $y = $subject['subject'];
                           $z = $subject['class'];
@@ -389,7 +395,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         echo '<option value="" selected disabled>No Teacher added Yet!</option>';
                       } else {
                         echo "<option value=''>Select Teacher</option>";
-                        foreach ($teachers as $teacher) :
+                        foreach ($teachers as $teacher):
                           $x = $teacher['id'];
                           $y = $teacher['first_name'] . ' ' . $teacher['last_name'];
                           $z = $teacher['email'];
@@ -415,7 +421,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
       <!-- RemoveConfirmModal -->
-      <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -435,11 +442,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
         </div>
       </div>
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -452,12 +461,14 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -528,7 +539,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
       </div>
 
       <!-- Assign Warning Modal -->
-      <div class="modal fade" id="warningModel" tabindex="-1" role="dialog" aria-labelledby="warningModelTitle" aria-hidden="true">
+      <div class="modal fade" id="warningModel" tabindex="-1" role="dialog" aria-labelledby="warningModelTitle"
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="modal-content">
             <div class="modal-header justify-content-center">
@@ -577,7 +589,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 5000);
     }
@@ -586,8 +598,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
     // Add class form js
-    document.querySelectorAll(".add_subject_form").forEach(function(form) {
-      form.addEventListener("submit", function(event) {
+    document.querySelectorAll(".add_subject_form").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
         event.preventDefault();
 
         $.ajax({
@@ -595,11 +607,11 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           url: 'add_subject.php',
           data: $(this).serialize(),
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             if (response.success) {
               displayPopup(response.message, true);
               // Refresh the page after 2 seconds
-              setTimeout(function() {
+              setTimeout(function () {
                 location.reload();
               }, 2000);
             } else {
@@ -607,7 +619,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             }
 
           },
-          error: function(error, xhr) {
+          error: function (error, xhr) {
             displayPopup('Error occurred during request. Contact Admin', false);
           },
         });
@@ -616,8 +628,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
     // Assign Class Teacher js
-    document.querySelectorAll(".assign_subject_form").forEach(function(form) {
-      form.addEventListener("submit", function(event) {
+    document.querySelectorAll(".assign_subject_form").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
         event.preventDefault();
 
         $.ajax({
@@ -625,19 +637,19 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           url: 'assign_subject_form.php',
           data: $(this).serialize(),
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             $('#assignTeacher').modal('hide');
             if (response.success) {
               displayPopup(response.message, true);
               // Refresh the page after 2 seconds
-              setTimeout(function() {
+              setTimeout(function () {
                 location.reload();
               }, 2000);
             } else {
               $('#warningModel').modal('show');
             }
           },
-          error: function(error, xhr) {
+          error: function (error, xhr) {
             displayPopup('Error occurred during request. Contact Admin', false);
           },
         });
@@ -645,27 +657,27 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
     });
 
 
-    document.getElementById("force_assign").addEventListener("click", function() {
+    document.getElementById("force_assign").addEventListener("click", function () {
       $.ajax({
         type: 'POST',
         url: 'force_assign_subject_teacher.php',
         data: $('.assign_subject_form').serialize(),
         dataType: 'json',
-        beforeSend: function() {
+        beforeSend: function () {
           $('#warningModel').modal('hide');
         },
-        success: function(response) {
+        success: function (response) {
           if (response.success) {
             displayPopup(response.message, true);
             // Refresh the page after 2 seconds
-            setTimeout(function() {
+            setTimeout(function () {
               location.reload();
             }, 2000);
           } else {
             displayPopup(response.message, false);
           }
         },
-        error: function(xhr, status, error) {
+        error: function (xhr, status, error) {
           displayPopup('Error occurred during request. Contact Admin', false);
           // console.error('Error:', error); // Log the error to the console for debugging
         },
@@ -673,12 +685,12 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
     });
   </script>
   <script>
-    document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("DOMContentLoaded", function () {
 
       const addSubjectBtn = $('#addSubjectBtn');
       const addSubjectForm = $('#addSubjectForm');
 
-      addSubjectBtn.click(function() {
+      addSubjectBtn.click(function () {
         if (addSubjectForm.is(':hidden')) {
           // Show the add subject form
           addSubjectForm.slideDown();
@@ -691,7 +703,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
       });
 
       // Event delegation for edit action
-      document.body.addEventListener('click', function(event) {
+      document.body.addEventListener('click', function (event) {
         if (event.target.classList.contains('edit-action')) {
           event.preventDefault();
           const parentTr = event.target.closest('tr');
@@ -708,7 +720,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
           // Save button
           const saveButton = inputGroup.querySelector('.save-button');
-          saveButton.addEventListener('click', function() {
+          saveButton.addEventListener('click', function () {
             const newName = inputElement.value;
 
             $.ajax({
@@ -719,7 +731,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                 newName: newName
               }, // Pass subject ID and new name
               dataType: 'json',
-              success: function(response) {
+              success: function (response) {
                 if (response.success) {
                   displayPopup(response.message, true);
                   // Update text with input value
@@ -732,7 +744,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                   displayPopup(response.message, false);
                 }
               },
-              error: function(error, xhr) {
+              error: function (error, xhr) {
                 displayPopup('Error occurred during request. Contact Admin', false);
               },
             });
@@ -740,7 +752,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
           // Cancel button
           const cancelButton = inputGroup.querySelector('.cancel-button');
-          cancelButton.addEventListener('click', function() {
+          cancelButton.addEventListener('click', function () {
             // Hide input field and show span without changing the text
             inputGroup.style.display = 'none';
             spanElement.style.display = 'inline-block';
@@ -749,7 +761,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
       });
 
       // Event delegation for remove action
-      document.body.addEventListener('click', function(event) {
+      document.body.addEventListener('click', function (event) {
         if (event.target.classList.contains('remove-action')) {
           event.preventDefault();
           const parentTr = event.target.closest('tr');
@@ -759,7 +771,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           $('#confirmationModal').modal('show');
 
           // Add click event listener to the confirmation button
-          $('.confirm-remove').off('click').on('click', function() {
+          $('.confirm-remove').off('click').on('click', function () {
             // Send AJAX request to remove the subject
             $.ajax({
               type: 'POST',
@@ -768,7 +780,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                 id: subjectId
               },
               dataType: 'json',
-              success: function(response) {
+              success: function (response) {
                 if (response.success) {
                   // Remove the row from the table
                   parentTr.remove();
@@ -777,7 +789,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                   displayPopup(response.message, false);
                 }
               },
-              error: function(error, xhr) {
+              error: function (error, xhr) {
                 displayPopup('Error occurred during request. Contact Admin', false);
               },
             });
@@ -872,42 +884,42 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
         ['bold', 'italic', 'underline', 'strike'],
         ['blockquote', 'code-block'],
         [{
-            'header': 1
-          },
-          {
-            'header': 2
-          }
+          'header': 1
+        },
+        {
+          'header': 2
+        }
         ],
         [{
-            'list': 'ordered'
-          },
-          {
-            'list': 'bullet'
-          }
+          'list': 'ordered'
+        },
+        {
+          'list': 'bullet'
+        }
         ],
         [{
-            'script': 'sub'
-          },
-          {
-            'script': 'super'
-          }
+          'script': 'sub'
+        },
+        {
+          'script': 'super'
+        }
         ],
         [{
-            'indent': '-1'
-          },
-          {
-            'indent': '+1'
-          }
+          'indent': '-1'
+        },
+        {
+          'indent': '+1'
+        }
         ], // outdent/indent
         [{
           'direction': 'rtl'
         }], // text direction
         [{
-            'color': []
-          },
-          {
-            'background': []
-          }
+          'color': []
+        },
+        {
+          'background': []
+        }
         ], // dropdown with defaults from theme
         [{
           'align': []
@@ -922,14 +934,14 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
       });
     }
     // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function() {
+    (function () {
       'use strict';
-      window.addEventListener('load', function() {
+      window.addEventListener('load', function () {
         // Fetch all the forms we want to apply custom Bootstrap validation styles to
         var forms = document.getElementsByClassName('needs-validation');
         // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function(form) {
-          form.addEventListener('submit', function(event) {
+        var validation = Array.prototype.filter.call(forms, function (form) {
+          form.addEventListener('submit', function (event) {
             if (form.checkValidity() === false) {
               event.preventDefault();
               event.stopPropagation();
@@ -951,7 +963,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

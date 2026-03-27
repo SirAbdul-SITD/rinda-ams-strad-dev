@@ -1,4 +1,11 @@
-<?php require('../settings.php'); ?>
+<?php
+require('../settings.php');
+
+$class_id = null;
+if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
+  $class_id = (int) $_POST['class_id'];
+}
+?>
 <!doctype html>
 <html lang="en">
 
@@ -37,7 +44,6 @@
       display: flex;
       align-items: center;
       background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
       color: #fff;
     }
 
@@ -62,7 +68,6 @@
       }
     }
 
-
     @media (min-width: 768px) {
       .mobile {
         display: none;
@@ -72,16 +77,13 @@
   </style>
 </head>
 
-<body class="vertical  light  ">
+<body class="vertical light">
   <div class="wrapper">
     <nav class="topnav navbar navbar-light">
       <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
+
       <ul class="nav">
         <li class="nav-item">
           <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
@@ -96,14 +98,13 @@
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
-
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
+              <?php if ($gender == 'Female') { ?>
                 <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } else { ?>
                 <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
@@ -127,7 +128,9 @@
         </li>
       </ul>
     </nav>
+
     <?php include 'sidebar.php'; ?>
+
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -137,12 +140,11 @@
                 <h2 class="mb-2 page-title">My Students</h2>
               </div>
             </div>
+
             <div class="row my-4">
-              <!-- Small table -->
               <div class="col-md-12">
                 <div class="card shadow">
                   <div class="card-body">
-                    <!-- table -->
                     <table class="table datatables" id="dataTable-1">
                       <thead>
                         <tr>
@@ -159,49 +161,70 @@
                       <tbody>
                         <?php
                         try {
-                          // Prepare SQL statement to fetch student data for the logged-in teacher
-                          $sql = "SELECT s.admission_no, s.id, s.firstName, s.lastName, s.gender, s.religion, s.address,
-                                         CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, a.teacher_id, a.class_id
-            FROM students s
-            INNER JOIN classes c ON s.class_id = c.id OR s.2ndClass_id = c.id
-                                  INNER JOIN assigned_classes a ON c.id = a.class_id
-                                  WHERE s.status = 1 AND a.teacher_id = :user_id
-                                  ORDER BY c.class ASC, s.firstName ASC";
-                          $stmt = $pdo->prepare($sql);
-                          $stmt->bindParam(':user_id', $user_id);
-                          $stmt->execute();
-                          $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          if ($class_id) {
+                            $sql = "
+                              SELECT DISTINCT
+                                s.admission_no, s.id, s.firstName, s.lastName, s.gender, s.religion, s.address,
+                                CONCAT(s.firstName, ' ', s.lastName) AS full_name,
+                                c.class
+                              FROM students s
+                              INNER JOIN classes c
+                                ON c.id IN (s.class_id, s.`2ndClass_id`)
+                              INNER JOIN assigned_classes a
+                                ON a.class_id = c.id
+                              WHERE
+                                s.status = 1
+                                AND a.teacher_id = :user_id
+                                AND (
+                                  s.class_id = :class_id1
+                                  OR s.`2ndClass_id` = :class_id2
+                                )
+                              ORDER BY c.class ASC, s.firstName ASC
+                            ";
+                            $stmt = $pdo->prepare($sql);
+                            $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
+                            $stmt->bindValue(':class_id1', $class_id, PDO::PARAM_INT);
+                            $stmt->bindValue(':class_id2', $class_id, PDO::PARAM_INT);
+                            $stmt->execute();
+                            $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          } else {
+                            $sql = "
+                              SELECT DISTINCT
+                                s.admission_no, s.id, s.firstName, s.lastName, s.gender, s.religion, s.address,
+                                CONCAT(s.firstName, ' ', s.lastName) AS full_name,
+                                c.class
+                              FROM students s
+                              INNER JOIN classes c
+                                ON c.id IN (s.class_id, s.`2ndClass_id`)
+                              INNER JOIN assigned_classes a
+                                ON a.class_id = c.id
+                              WHERE
+                                s.status = 1
+                                AND a.teacher_id = :user_id
+                              ORDER BY c.class ASC, s.firstName ASC
+                            ";
+                            $stmt = $pdo->prepare($sql);
+                            $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
+                            $stmt->execute();
+                            $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          }
                         } catch (PDOException $e) {
-                          // Handle database error
                           echo 'Error: ' . $e->getMessage();
                           die();
                         }
 
-                        foreach ($students as $index => $student) : ?>
+                        foreach ($students as $index => $student): ?>
                           <tr>
+                            <td><?= $index + 1 ?></td>
+                            <td><?= $student['admission_no'] ?></td>
+                            <td><?= $student['full_name'] ?></td>
+                            <td><?= $student['class'] ?></td>
+                            <td><?= $student['gender'] ?></td>
+                            <td><?= $student['religion'] ?></td>
+                            <td><?= $student['address'] ?></td>
                             <td>
-                              <?= $index + 1 ?>
-                            </td>
-                            <td>
-                              <?= $student['admission_no'] ?>
-                            </td>
-                            <td>
-                              <?= $student['full_name'] ?>
-                            </td>
-                            <td>
-                              <?= $student['class'] ?>
-                            </td>
-                            <td>
-                              <?= $student['gender'] ?>
-                            </td>
-                            <td>
-                              <?= $student['religion'] ?>
-                            </td>
-                            <td>
-                              <?= $student['address'] ?>
-                            </td>
-                            <td>
-                              <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                              <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="text-muted sr-only">Action</span>
                               </button>
                               <div class="dropdown-menu dropdown-menu-right">
@@ -209,50 +232,52 @@
                                   <input type="hidden" name="admission_no" value="<?= $student['admission_no'] ?>">
                                   <button type="submit" class="dropdown-item">View</button>
                                 </form>
-
                               </div>
                             </td>
                           </tr>
                         <?php endforeach; ?>
-
                       </tbody>
                     </table>
                   </div>
                 </div>
-              </div> <!-- simple table -->
-
-
+              </div>
             </div> <!-- end section -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
-
+          </div>
+        </div>
+      </div>
 
       <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
                 <div class="list-group-item bg-transparent">
                   <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
+                    <div class="col text-center">
+                      <small><strong>You're well up to date</strong></small>
                       <div class="my-0 text-muted small">No notifications available</div>
                     </div>
                   </div>
                 </div>
-              </div> <!-- / .list-group -->
+              </div>
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button>
+            </div>
           </div>
         </div>
       </div>
 
-
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -322,8 +347,9 @@
         </div>
       </div>
 
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
+    </main>
+  </div>
+
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
@@ -335,6 +361,7 @@
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
+
   <script>
     $('#dataTable-1').DataTable({
       autoWidth: true,
@@ -344,15 +371,12 @@
       ]
     });
   </script>
+
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'UA-56159088-1');
   </script>

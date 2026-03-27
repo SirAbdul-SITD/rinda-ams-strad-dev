@@ -86,7 +86,8 @@
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
       <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+          placeholder="Type something..." aria-label="Search">
       </form>
       <ul class="nav">
         <li class="nav-item">
@@ -106,7 +107,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
             </span>
@@ -136,7 +138,8 @@
         <!-- nav bar -->
         <div class="w-100 mb-4 d-flex">
           <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
+            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
               <g>
                 <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
                 <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
@@ -261,7 +264,9 @@
               <div class="card-body">
                 <form id="example-form" action="dump-staff.php" method="POST">
                   <div id="wizard">
-
+                    <!-- ====== SECURITY: CSRF field ====== -->
+                    <input type="hidden" name="csrf_token"
+                      value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
 
                     <h3>BASIC INFO</h3>
                     <section>
@@ -270,22 +275,19 @@
                       <div class="form-row">
                         <div class="form-group col-md-6">
                           <label for="select-designation">Designation *</label>
-                          <select class="custom-select required" id="select-designation" name="designation" required>
+                          <select class="custom-select required" id="select-designation" name="designation_id" required>
                             <option value="" selected disabled>Select</option>
                             <?php
-                            // Query to fetch designations from the database along with department names
                             $query = "SELECT d.*, dp.department FROM designations d INNER JOIN departments dp ON d.department_id = dp.id";
                             $stmt = $pdo->prepare($query);
                             $stmt->execute();
                             $designations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                            // Group designations by department
                             $groupedDesignations = [];
                             foreach ($designations as $designation) {
                               $groupedDesignations[$designation['department']][] = $designation;
                             }
 
-                            // Loop through the grouped designations and populate the select options
                             foreach ($groupedDesignations as $department => $designations) {
                               echo '<optgroup label="Department: ' . $department . '">';
                               foreach ($designations as $designation) {
@@ -297,26 +299,23 @@
                           </select>
                         </div>
 
-
                         <div class="form-group col-md-6">
-                          <label for="example-date">Employment Date</label>
-                          <input class="form-control" id="example-date" type="date" name="employment-date">
+                          <label for="employment_date">Employment Date</label>
+                          <input class="form-control" id="employment_date" type="date" name="employment_date">
                         </div>
                       </div>
-
 
                       <!-- Names -->
                       <div class="form-row">
                         <div class="form-group col-md-6">
                           <label for="name">First name *</label>
-                          <input id="name" name="firstName" type="text" class="form-control required" required>
+                          <input id="name" name="first_name" type="text" class="form-control required" required>
                         </div>
                         <div class="form-group col-md-6">
                           <label for="surname">Last name *</label>
-                          <input id="surname" name="lastName" type="text" class="form-control required" required>
+                          <input id="surname" name="last_name" type="text" class="form-control required" required>
                         </div>
                       </div>
-
 
                       <!-- Gender &  Date of birth-->
                       <div class="form-row">
@@ -334,13 +333,11 @@
                         </div>
                       </div>
 
-
-
                       <!-- Marital Status &  Email-->
                       <div class="form-row">
                         <div class="form-group col-md-6">
                           <label for="custom-select">Marital Status</label>
-                          <select class="custom-select" id="custom-select" name="marital-status">
+                          <select class="custom-select" id="custom-select" name="marital_status">
                             <option value="Single">Single</option>
                             <option value="Married">Married</option>
                             <option value="Divorced">Divorced</option>
@@ -353,33 +350,33 @@
                         </div>
                       </div>
 
-
-
                       <!-- number &  emergency number-->
                       <div class="form-row">
                         <div class="form-group col-md-6">
                           <label for="custom-phone">Mobile Number *</label>
-                          <input class="form-control required input-phoneus" id="custom-phone" placeholder="09012345678" name="mobileNumber" required>
+                          <input class="form-control required input-phoneus" id="custom-phone" placeholder="09012345678"
+                            name="mobile_number" required>
                         </div>
 
                         <div class="form-group col-md-6">
                           <label for="custom-phone">Emergency Contact</label>
-                          <input class="form-control input-phoneus" id="custom-phone" placeholder="09012345678" name="emergencyContact">
+                          <input class="form-control input-phoneus" id="custom-phone" placeholder="09012345678"
+                            name="emergency_contact">
                         </div>
                       </div>
-
-
 
                       <!-- addresses-->
                       <div class="form-row">
                         <div class="form-group col-md-6">
                           <label for="form-control">Current Address</label>
-                          <textarea class="form-control" name="currentAddress" id="example-textarea" rows="3"></textarea>
+                          <textarea class="form-control" name="current_address" id="example-textarea"
+                            rows="3"></textarea>
                         </div>
 
                         <div class="form-group col-md-6">
                           <label for="form-control">Permanent Address</label>
-                          <textarea class="form-control" name="permanentAddress" id="example-textarea" rows="3"></textarea>
+                          <textarea class="form-control" name="permanent_address" id="example-textarea"
+                            rows="3"></textarea>
                         </div>
                       </div>
 
@@ -387,7 +384,8 @@
                       <div class="form-row">
                         <div class="form-group col-md-6">
                           <label for="form-control">Qualifications</label>
-                          <textarea class="form-control" name="qualifications" id="example-textarea" rows="4"></textarea>
+                          <textarea class="form-control" name="qualifications" id="example-textarea"
+                            rows="4"></textarea>
                         </div>
 
                         <div class="form-group col-md-6">
@@ -395,18 +393,12 @@
                           <textarea class="form-control" name="experience" id="example-textarea" rows="4"></textarea>
                         </div>
                       </div>
-
-
-
                     </section>
-
 
 
                     <h3>PAYROLL DETAILS</h3>
                     <section>
-                      <!-- Salary & Contract Type-->
                       <div class="form-row">
-
                         <div class="form-group col-md-6">
                           <label for="number">Salary Amount</label>
                           <input id="number" name="salary" type="number" class="form-control required number">
@@ -414,13 +406,12 @@
 
                         <div class="form-group col-md-6">
                           <label for="custom-select">Contract Type</label>
-                          <select class="custom-select required" id="custom-select" name="contract-status">
+                          <select class="custom-select required" id="custom-select" name="contract_type">
                             <option value="" selected disabled>Select</option>
                             <option value="Permanent">Permanent</option>
                             <option value="Contract">Contract</option>
                           </select>
                         </div>
-
                       </div>
                     </section>
 
@@ -429,39 +420,43 @@
 
                     <h3>BANK DETAILS</h3>
                     <section>
-
-
                       <div class="form-group">
                         <label for="text">Bank Name</label>
-                        <input id="text" name="bankName" type="text" class="form-control required text">
+                        <input id="text" name="bank_name" type="text" class="form-control required text">
                       </div>
 
-
                       <div class="form-row">
-
                         <div class="form-group col-md-6">
                           <label for="text">Account Name</label>
-                          <input id="text" name="accountName" type="text" class="form-control required text">
+                          <input id="text" name="account_name" type="text" class="form-control required text">
                         </div>
 
                         <div class="form-group col-md-6">
                           <label for="number">Account Number</label>
-                          <input id="number" name="accountNumber" type="number" class="form-control required number">
+                          <input id="number" name="account_number" type="number" class="form-control required number">
                         </div>
-
                       </div>
-
-
                     </section>
-                    <!--                     
-                    <h3>DOCUMENTS</h3>
+
+
+                    <!-- <h3>DOCUMENTS</h3>
                     <section>
-                      <div class="card-header">
-                        <strong>Upload all supporting documents (resume, application letter etc...)</strong>
+                      <div class="row">
+                        <div class="col-md-12">
+                          <div class="form-group">
+                            <label for="staff_docs">Upload all supporting documents (resume, application letter
+                              etc...)</label>
+                            <div id="my-dropzone" class="dropzone">
+                              <div class="dz-message needsclick">
+                                <div class="circle circle-lg bg-primary">
+                                  <i class="fe fe-upload fe-24 text-white"></i>
+                                </div>
+                                <h5 class="text-muted mt-4">Drop file here or click to upload</h5>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
                       </div>
-
-                      <div id="drag-drop-area"></div>
-
                     </section> -->
 
 
@@ -470,66 +465,10 @@
                     <section>
 
 
-                      <!-- <h3>Terms and Conditions</h3>
-
-                      <ol>
-                        <li>
-                          <strong>Application Submission:</strong> By submitting this application form, you agree to
-                          provide accurate and complete information. Any false or misleading information may result in
-                          the rejection of your application or termination of enrollment if discovered at a later date.
-                        </li>
-                        <li>
-                          <strong>Application Fee:</strong> A non-refundable application fee may be requiredddd upon
-                          submission of this application. Payment details will be provided upon completion of the form.
-                        </li>
-                        <li>
-                          <strong>Enrollment Process:</strong> Completion of this application does not guarantee
-                          admission. Admission decisions are made based on various factors including academic
-                          performance, conduct, and availability of space.
-                        </li>
-                        <li>
-                          <strong>Acceptance:</strong> If your application is accepted, you agree to adhere to the
-                          rules, policies, and regulations of the school as outlined in the student handbook. Failure to
-                          comply may result in disciplinary action.
-                        </li>
-                        <li>
-                          <strong>Tuition and Fees:</strong> Tuition and fees are subject to change and are payable in
-                          accordance with the school's schedule. Failure to pay tuition and fees may result in the
-                          withholding of academic records or dismissal from the school.
-                        </li>
-                        <li>
-                          <strong>Withdrawal:</strong> If you wish to withdraw your application or enrollment, written
-                          notice must be provided to the school administration. Refunds, if applicable, will be subject
-                          to the school's withdrawal policy.
-                        </li>
-                        <li>
-                          <strong>Health and Safety:</strong> The school reserves the right to require medical
-                          examinations and immunizations as deemed necessary for the health and safety of all students.
-                          Parents/guardians are responsible for informing the school of any health concerns or
-                          conditions.
-                        </li>
-                        <li>
-                          <strong>Code of Conduct:</strong> Students are expected to conduct themselves in a manner that
-                          upholds the values and principles of the school community. Any behavior deemed inappropriate
-                          or disruptive may result in disciplinary action.
-                        </li>
-                        <li>
-                          <strong>Privacy:</strong> The information provided in this application will be treated
-                          confidentially and used only for the purpose of admission and enrollment at the school.
-                          Personal data will be handled in accordance with applicable privacy laws.
-                        </li>
-                        <li>
-                          <strong>Agreement:</strong> By submitting this application form, you acknowledge that you have
-                          read, understood, and agree to abide by the terms and conditions outlined above.
-                        </li>
-                      </ol> -->
-
                       <p>Kindly review and confirm the accuracy of the provided information, ensuring it is free from
                         errors. Select "Finish" to proceed with adding a new staff or "Previous" to review your input.
                       </p>
 
-                      <!-- <input id="acceptTerms" name="acceptTerms" type="checkbox" class="requiredddd"> <label
-                        for="acceptTerms">Information is accurate.</label> -->
                     </section>
 
 
@@ -542,11 +481,13 @@
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -559,11 +500,13 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -715,6 +658,20 @@
         label.innerText = 'Yes';
       }
     }
+
+    // Dropzone (add CSRF + admission_no to upload requests)
+    Dropzone.autoDiscover = false;
+    $("#my-dropzone").dropzone({
+      url: "upload_staff_docs.php",
+      paramName: "file",
+      maxFilesize: 5, // reduce from 50MB unless you truly need 50
+      acceptedFiles: "image/jpeg,image/png,image/webp",
+      params: {
+        csrf_token: <?= json_encode($csrf) ?>,
+        admission_no: <?= json_encode($admission_no) ?>
+      }
+    });
+
   </script>
   <script>
     $('.select2').select2({
@@ -799,42 +756,42 @@
         ['bold', 'italic', 'underline', 'strike'],
         ['blockquote', 'code-block'],
         [{
-            'header': 1
-          },
-          {
-            'header': 2
-          }
+          'header': 1
+        },
+        {
+          'header': 2
+        }
         ],
         [{
-            'list': 'ordered'
-          },
-          {
-            'list': 'bullet'
-          }
+          'list': 'ordered'
+        },
+        {
+          'list': 'bullet'
+        }
         ],
         [{
-            'script': 'sub'
-          },
-          {
-            'script': 'super'
-          }
+          'script': 'sub'
+        },
+        {
+          'script': 'super'
+        }
         ],
         [{
-            'indent': '-1'
-          },
-          {
-            'indent': '+1'
-          }
+          'indent': '-1'
+        },
+        {
+          'indent': '+1'
+        }
         ], // outdent/indent
         [{
           'direction': 'rtl'
         }], // text direction
         [{
-            'color': []
-          },
-          {
-            'background': []
-          }
+          'color': []
+        },
+        {
+          'background': []
+        }
         ], // dropdown with defaults from theme
         [{
           'align': []
@@ -849,14 +806,14 @@
       });
     }
     // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function() {
+    (function () {
       'use strict';
-      window.addEventListener('load', function() {
+      window.addEventListener('load', function () {
         // Fetch all the forms we want to apply custom Bootstrap validation styles to
         var forms = document.getElementsByClassName('needs-validation');
         // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function(form) {
-          form.addEventListener('submit', function(event) {
+        var validation = Array.prototype.filter.call(forms, function (form) {
+          form.addEventListener('submit', function (event) {
             if (form.checkValidity() === false) {
               event.preventDefault();
               event.stopPropagation();
@@ -882,7 +839,7 @@
         endpoint: 'https://master.tus.io/files/'
       });
       uppy.on('complete', (result) => {
-        console.log('Upload complete! We've uploaded these files:', result.successful)
+        console.log('Upload complete! We've uploaded these files: ', result.successful)
       });
     }
   </script>
@@ -902,7 +859,7 @@
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
   <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
       // Define citiesByState object
       const citiesByState = {
         "FCT": [
@@ -1503,7 +1460,7 @@
 
         document.body.appendChild(popup);
 
-        setTimeout(function() {
+        setTimeout(function () {
           popup.remove();
         }, 5000);
       }
@@ -1518,10 +1475,10 @@
           data: {
             designationId: designationId
           },
-          success: function(response) {
+          success: function (response) {
             $('#number').val(response); // Populate the input field with salary amount
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             console.error('Error fetching salary:', error);
             // Optionally display an error message to the user
           }
@@ -1529,7 +1486,7 @@
       }
 
       // Event listener for changes in the select element
-      $('#select-designation').change(function() {
+      $('#select-designation').change(function () {
         var designationId = $(this).val();
         populateSalary(designationId);
       });
@@ -1555,15 +1512,15 @@
         headerTag: "h3",
         bodyTag: "section",
         transitionEffect: "slideLeft",
-        onStepChanging: function(event, currentIndex, newIndex) {
+        onStepChanging: function (event, currentIndex, newIndex) {
           form.validate().settings.ignore = ":disabled,:hidden";
           return form.valid();
         },
-        onFinishing: function(event, currentIndex) {
+        onFinishing: function (event, currentIndex) {
           form.validate().ignore;
           return form.valid();
         },
-        onFinished: function(event, currentIndex) {
+        onFinished: function (event, currentIndex) {
           console.log('printed');
           // Submit the form via AJAX
           $.ajax({
@@ -1573,17 +1530,36 @@
             // beforeSend: function () {
             // $('#warningModel').modal('hide');
             // },
-            success: function(response) {
+            success: function (response) {
               // Handle success response
               displayPopup(response.message, response.success);
               if (response.success) {
-                setTimeout(function() {
+                setTimeout(function () {
                   location.reload();
                 }, 1000);
               }
             },
-            error: function(xhr, status, error) {
-              // Handle error
+            error: function (xhr, status, error) {
+
+              let message = "Something went wrong. Please try again.";
+
+              // If backend returns JSON
+              if (xhr.responseJSON && xhr.responseJSON.message) {
+                message = xhr.responseJSON.message;
+              }
+              // If backend returns text but not auto-parsed
+              else if (xhr.responseText) {
+                try {
+                  const parsed = JSON.parse(xhr.responseText);
+                  if (parsed.message) {
+                    message = parsed.message;
+                  }
+                } catch (e) {
+                  message = xhr.responseText;
+                }
+              }
+
+              displayPopup(message, false); // false = error styling
               console.error(xhr.responseText);
             }
           });
@@ -1591,22 +1567,22 @@
       });
 
       // Event listener for student state dropdown change
-      $('#student_state').on('change', function() {
+      $('#student_state').on('change', function () {
         populateCities(this, document.getElementById("student_city"));
       });
 
       // Event listener for father state dropdown change
-      $('#father_state').on('change', function() {
+      $('#father_state').on('change', function () {
         populateCities(this, document.getElementById("father_city"));
       });
 
       // Event listener for mother state dropdown change
-      $('#mother_state').on('change', function() {
+      $('#mother_state').on('change', function () {
         populateCities(this, document.getElementById("mother_city"));
       });
 
       // Event listener for guardian state dropdown change
-      $('#guardian_state').on('change', function() {
+      $('#guardian_state').on('change', function () {
         populateCities(this, document.getElementById("guardian_city"));
       });
 

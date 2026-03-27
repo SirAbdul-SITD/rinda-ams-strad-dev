@@ -39,7 +39,8 @@
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
       <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+          placeholder="Type something..." aria-label="Search">
       </form>
       <ul class="nav">
         <li class="nav-item">
@@ -59,7 +60,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
             </span>
@@ -84,7 +86,8 @@
       <nav class="navbar navbar-expand-lg navbar-light bg-white flex-row border-bottom shadow">
         <div class="container-fluid">
           <a class="navbar-brand mx-lg-1 mr-0" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
+            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
               <g>
                 <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
                 <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
@@ -125,7 +128,8 @@
             </ul>
           </div>
           <form class="form-inline ml-md-auto d-none d-lg-flex searchform text-muted">
-            <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+            <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+              placeholder="Type something..." aria-label="Search">
           </form>
           <ul class="navbar-nav d-flex flex-row">
             <li class="nav-item">
@@ -145,7 +149,8 @@
               </a>
             </li>
             <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <span class="avatar avatar-sm mt-2">
                   <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
                 </span>
@@ -175,16 +180,20 @@
               <div class="col-md">
                 <ul class="nav nav-pills justify-content-start">
                   <li class="nav-item">
-                    <a class="nav-link active bg-transparent pr-2 pl-0 text-primary" href="#">All <span class="badge badge-pill bg-primary text-white ml-2">164</span></a>
+                    <a class="nav-link active bg-transparent pr-2 pl-0 text-primary" href="#">All <span
+                        class="badge badge-pill bg-primary text-white ml-2">164</span></a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link text-muted px-2" href="#">Pending <span class="badge badge-pill bg-white border text-muted ml-2">64</span></a>
+                    <a class="nav-link text-muted px-2" href="#">Pending <span
+                        class="badge badge-pill bg-white border text-muted ml-2">64</span></a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link text-muted px-2" href="#">Processing <span class="badge badge-pill bg-white border text-muted ml-2">48</span></a>
+                    <a class="nav-link text-muted px-2" href="#">Processing <span
+                        class="badge badge-pill bg-white border text-muted ml-2">48</span></a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link text-muted px-2" href="#">Completed <span class="badge badge-pill bg-white border text-muted ml-2">52</span></a>
+                    <a class="nav-link text-muted px-2" href="#">Completed <span
+                        class="badge badge-pill bg-white border text-muted ml-2">52</span></a>
                   </li>
                 </ul>
               </div>
@@ -197,12 +206,14 @@
                   <a href="#" class="text-muted"><i class="fe fe-x mx-1"></i></a>
                   <span class="text-muted">April 14, 2020 - May 13, 2020</span>
                 </span>
-                <button type="button" class="btn" data-toggle="modal" data-target=".modal-slide"><span class="fe fe-filter fe-16 text-muted"></span></button>
+                <button type="button" class="btn" data-toggle="modal" data-target=".modal-slide"><span
+                    class="fe fe-filter fe-16 text-muted"></span></button>
                 <button type="button" class="btn"><span class="fe fe-refresh-ccw fe-16 text-muted"></span></button>
               </div>
             </div>
             <!-- Slide Modal -->
-            <div class="modal fade modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+            <div class="modal fade modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+              aria-hidden="true">
               <div class="modal-dialog" role="document">
                 <div class="modal-content">
                   <div class="modal-header">
@@ -333,7 +344,8 @@
                   <td><span class="dot dot-lg bg-success mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -361,7 +373,8 @@
                   <td><span class="dot dot-lg bg-warning mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -389,7 +402,8 @@
                   <td><span class="dot dot-lg bg-primary mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -417,7 +431,8 @@
                   <td><span class="dot dot-lg bg-primary mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -445,7 +460,8 @@
                   <td><span class="dot dot-lg bg-success mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -473,7 +489,8 @@
                   <td><span class="dot dot-lg bg-success mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -501,7 +518,8 @@
                   <td><span class="dot dot-lg bg-warning mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -529,7 +547,8 @@
                   <td><span class="dot dot-lg bg-primary mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -557,7 +576,8 @@
                   <td><span class="dot dot-lg bg-success mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -585,7 +605,8 @@
                   <td><span class="dot dot-lg bg-success mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -613,7 +634,8 @@
                   <td><span class="dot dot-lg bg-success mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -641,7 +663,8 @@
                   <td><span class="dot dot-lg bg-warning mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -669,7 +692,8 @@
                   <td><span class="dot dot-lg bg-warning mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -697,7 +721,8 @@
                   <td><span class="dot dot-lg bg-success mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -725,7 +750,8 @@
                   <td><span class="dot dot-lg bg-warning mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -753,7 +779,8 @@
                   <td><span class="dot dot-lg bg-success mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -781,7 +808,8 @@
                   <td><span class="dot dot-lg bg-success mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -809,7 +837,8 @@
                   <td><span class="dot dot-lg bg-success mr-2"></span></td>
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                       </button>
                       <div class="dropdown-menu dropdown-menu-right">
@@ -834,11 +863,13 @@
           </div>
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -851,11 +882,13 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -1044,42 +1077,42 @@
         ['bold', 'italic', 'underline', 'strike'],
         ['blockquote', 'code-block'],
         [{
-            'header': 1
-          },
-          {
-            'header': 2
-          }
+          'header': 1
+        },
+        {
+          'header': 2
+        }
         ],
         [{
-            'list': 'ordered'
-          },
-          {
-            'list': 'bullet'
-          }
+          'list': 'ordered'
+        },
+        {
+          'list': 'bullet'
+        }
         ],
         [{
-            'script': 'sub'
-          },
-          {
-            'script': 'super'
-          }
+          'script': 'sub'
+        },
+        {
+          'script': 'super'
+        }
         ],
         [{
-            'indent': '-1'
-          },
-          {
-            'indent': '+1'
-          }
+          'indent': '-1'
+        },
+        {
+          'indent': '+1'
+        }
         ], // outdent/indent
         [{
           'direction': 'rtl'
         }], // text direction
         [{
-            'color': []
-          },
-          {
-            'background': []
-          }
+          'color': []
+        },
+        {
+          'background': []
+        }
         ], // dropdown with defaults from theme
         [{
           'align': []
@@ -1094,14 +1127,14 @@
       });
     }
     // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function() {
+    (function () {
       'use strict';
-      window.addEventListener('load', function() {
+      window.addEventListener('load', function () {
         // Fetch all the forms we want to apply custom Bootstrap validation styles to
         var forms = document.getElementsByClassName('needs-validation');
         // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function(form) {
-          form.addEventListener('submit', function(event) {
+        var validation = Array.prototype.filter.call(forms, function (form) {
+          form.addEventListener('submit', function (event) {
             if (form.checkValidity() === false) {
               event.preventDefault();
               event.stopPropagation();
@@ -1133,7 +1166,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

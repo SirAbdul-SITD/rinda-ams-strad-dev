@@ -8,7 +8,8 @@ if (isset($_COOKIE['type']) && !empty($_COOKIE['type'])) {
   exit;
 }
 
-?>
+require_once "../settings.php"
+  ?>
 <!doctype html>
 <html lang="en">
 
@@ -234,21 +235,21 @@ if (isset($_COOKIE['type']) && !empty($_COOKIE['type'])) {
           <ul class="navbar-nav flex-fill w-100 mb-2">
 
             <li class="nav-item">
-              <a class="nav-link" href="notice-log.php">
+              <a class="nav-link" href=#>
                 <i class="fe fe-file-text fe-16"></i>
                 <span class="ml-3 item-text">Rinda Notice Log</span>
                 </i>
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="chat-log.php">
+              <a class="nav-link" href=#>
                 <i class="fe fe-file-text fe-16"></i>
                 <span class="ml-3 item-text">Rinda Chats Log</span>
                 </i>
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="rinda-message-settings.php">
+              <a class="nav-link" href=#>
                 <i class="fe fe-tool fe-16"></i>
                 <span class="ml-3 item-text">Rinda Message Settings</span>
                 </i>
@@ -2159,7 +2160,7 @@ if (isset($_COOKIE['type']) && !empty($_COOKIE['type'])) {
     }
   </script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

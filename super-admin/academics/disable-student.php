@@ -34,7 +34,6 @@
       transform: scale(1.05);
     }
 
-
     .popup {
       position: fixed;
       top: 20px;
@@ -46,7 +45,6 @@
       display: flex;
       align-items: center;
       background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
       color: #fff;
     }
 
@@ -71,7 +69,6 @@
       }
     }
 
-
     @media (min-width: 768px) {
       .mobile {
         display: none;
@@ -87,10 +84,6 @@
       <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
       <ul class="nav">
         <li class="nav-item">
           <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
@@ -105,15 +98,13 @@
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
-
           </a>
         </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
+              <?php if ($gender == 'Female') { ?>
                 <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } else { ?>
                 <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
@@ -150,11 +141,9 @@
             </div>
 
             <div class="row my-4">
-              <!-- Small table -->
               <div class="col-md-12">
                 <div class="card shadow">
                   <div class="card-body">
-                    <!-- table -->
                     <table class="table datatables" id="dataTable-1">
                       <thead>
                         <tr>
@@ -168,59 +157,44 @@
                       </thead>
                       <tbody>
                         <?php
-                        // Assuming you have already established a PDO connection named $pdo
-                        
-                        // SQL query to fetch student data along with class information
+                        // Only show active/non-removed students if you want:
+                        // WHERE s.status IN (0,1) (depending on your meaning). Keeping your original query logic.
                         $sql = "SELECT s.*, c.class
-                        FROM students s
-                        INNER JOIN classes c ON s.class_id = c.id";
+                          FROM students s
+                          INNER JOIN classes c ON s.class_id = c.id";
 
                         $stmt = $pdo->prepare($sql);
                         $stmt->execute();
                         $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                        // Output the student data in the table
-                        foreach ($students as $index => $student) {
-                          ?>
+                        foreach ($students as $index => $student) { ?>
                           <tr>
-                            <td>
-                              <?= $index + 1; ?>
-                            </td>
-                            <td>
-                              <?= $student['admission_no']; ?>
-                            </td>
-                            <td>
-                              <?= $student['firstName'] . ' ' . $student['lastName']; ?>
-                            </td>
-                            <td>
-                              <?= $student['class'] ?>
-                            </td>
-                            <td>
-                              <?= $student['gender']; ?>
-                            </td>
+                            <td><?= $index + 1; ?></td>
+                            <td><?= $student['admission_no']; ?></td>
+                            <td><?= $student['firstName'] . ' ' . $student['lastName']; ?></td>
+                            <td><?= $student['class']; ?></td>
+                            <td><?= $student['gender']; ?></td>
                             <td>
                               <div class="custom-control custom-switch">
-                                <input type="checkbox" <?= $student['status'] == 1 ? 'checked' : ''; ?>
-                                  class="custom-control-input student-status-toggle" id="student-<?= $student['id']; ?>"
-                                  data-student-id="<?= $student['id']; ?>">
-                                <label class="custom-control-label" for="student-<?= $student['id']; ?>"></label>
+                                <input type="checkbox" <?= ((int) $student['status'] === 1) ? 'checked' : ''; ?>
+                                  class="custom-control-input student-status-toggle"
+                                  id="student-<?= (int) $student['id']; ?>" data-student-id="<?= (int) $student['id']; ?>"
+                                  data-csrf="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                                <label class="custom-control-label" for="student-<?= (int) $student['id']; ?>"></label>
                               </div>
                             </td>
                           </tr>
-                          <?php
-                        }
-                        ?>
-
+                        <?php } ?>
                       </tbody>
-
                     </table>
                   </div>
                 </div>
-              </div> <!-- simple table -->
-            </div> <!-- end section -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
 
       <!-- Notifications modal -->
       <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
@@ -240,14 +214,13 @@
                     </div>
                   </div>
                 </div>
-              </div> <!-- / .list-group -->
+              </div>
             </div>
             <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
                 disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
-
 
       <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
         aria-hidden="true">
@@ -337,8 +310,9 @@
         </div>
       </div>
 
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
+    </main>
+  </div>
+
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
@@ -350,13 +324,13 @@
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
+
   <script>
-    //Function to display a popup message
     function displayPopup(message, success) {
       var popup = document.createElement('div');
       popup.className = 'popup ' + (success ? 'success' : 'error');
 
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
+      var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
       var icon = document.createElement('i');
       icon.className = iconClass;
       popup.appendChild(icon);
@@ -372,46 +346,36 @@
       }, 5000);
     }
 
-
     document.addEventListener("DOMContentLoaded", function () {
-      // Use event delegation to handle dynamically added checkboxes
       document.addEventListener('change', function (event) {
-        // Check if the event target is a checkbox with the class 'student-status-toggle'
         if (event.target.classList.contains('student-status-toggle')) {
           const checkbox = event.target;
-          const studentId = checkbox.dataset.studentId; // Get the student ID from the data attribute
-          const status = checkbox.checked ? 1 : 0; // Get the new status of the student
+          const studentId = checkbox.dataset.studentId;
+          const status = checkbox.checked ? 1 : 0;
+          const csrf = checkbox.dataset.csrf;
 
-          // Send AJAX request to switch student status
           $.ajax({
             type: 'POST',
             url: 'switch_student_status.php',
-            data: {
-              studentId: studentId,
-              status: status
-            },
+            data: { studentId: studentId, status: status, csrf_token: csrf },
             dataType: 'json',
             success: function (response) {
               if (response.success) {
                 displayPopup(response.message, true);
               } else {
-                // If the request fails, revert the checkbox to its previous state
                 checkbox.checked = !checkbox.checked;
                 displayPopup(response.message, false);
               }
             },
             error: function () {
-              // If an error occurs, revert the checkbox to its previous state
               checkbox.checked = !checkbox.checked;
-              alert('Error occurred during request. Please try again.');
+              displayPopup('Error occurred during request. Please try again.', false);
             }
           });
         }
       });
     });
-
   </script>
-
 
   <script>
     $('#dataTable-1').DataTable({
@@ -422,15 +386,11 @@
       ]
     });
   </script>
+
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'UA-56159088-1');
   </script>

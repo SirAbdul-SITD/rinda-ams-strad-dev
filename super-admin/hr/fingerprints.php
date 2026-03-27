@@ -29,7 +29,8 @@
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
       <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+          placeholder="Type something..." aria-label="Search">
       </form>
       <ul class="nav">
         <li class="nav-item">
@@ -49,7 +50,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
             </span>
@@ -76,7 +78,8 @@
       <nav class="vertnav navbar navbar-light">
         <div class="w-100 mb-4 d-flex">
           <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
+            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
               <g>
                 <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
                 <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
@@ -98,7 +101,7 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="staff.php">
+            <a class="nav-link" href="staffs.php">
               <i class="fe fe-codesandbox fe-16"></i>
               <span class="ml-3 item-text">Staffs Directory</span>
             </a>
@@ -242,9 +245,8 @@
                           <td><?= date('M d, Y H:i', strtotime($row['created_at'])) ?></td>
                           <td><?= date('M d, Y H:i', strtotime($row['updated_at'])) ?></td>
                           <td>
-                            <button class="btn btn-sm btn-outline-danger delete-fingerprint" 
-                                    data-id="<?= $row['id'] ?>"
-                                    data-staff="<?= htmlspecialchars($row['first_name'] . ' ' . $row['last_name']) ?>">
+                            <button class="btn btn-sm btn-outline-danger delete-fingerprint" data-id="<?= $row['id'] ?>"
+                              data-staff="<?= htmlspecialchars($row['first_name'] . ' ' . $row['last_name']) ?>">
                               <i class="fe fe-trash-2"></i>
                             </button>
                           </td>
@@ -285,10 +287,10 @@
                               ORDER BY s.first_name";
                 $staff_stmt = $pdo->query($staff_query);
                 while ($staff = $staff_stmt->fetch(PDO::FETCH_ASSOC)) {
-                  echo "<option value='" . $staff['id'] . "'>" . 
-                       htmlspecialchars($staff['first_name'] . ' ' . $staff['last_name']) . 
-                       ' (' . htmlspecialchars($staff['department'] ?? 'No Department') . ')' .
-                       "</option>";
+                  echo "<option value='" . $staff['id'] . "'>" .
+                    htmlspecialchars($staff['first_name'] . ' ' . $staff['last_name']) .
+                    ' (' . htmlspecialchars($staff['department'] ?? 'No Department') . ')' .
+                    "</option>";
                 }
                 ?>
               </select>
@@ -318,161 +320,163 @@
       </div>
     </div>
   </div>
-<!-- .container-fluid -->
-<div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-          <div class="modal-dialog modal-sm" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">&times;</span>
-                </button>
-              </div>
-              <div class="modal-body">
-                <div class="list-group list-group-flush my-n3">
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-box fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Package has uploaded successfull</strong></small>
-                        <div class="my-0 text-muted small">Package is zipped and uploaded</div>
-                        <small class="badge badge-pill badge-light text-muted">1m ago</small>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-download fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Widgets are updated successfull</strong></small>
-                        <div class="my-0 text-muted small">Just create new layout Index, form, table</div>
-                        <small class="badge badge-pill badge-light text-muted">2m ago</small>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-inbox fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Notifications have been sent</strong></small>
-                        <div class="my-0 text-muted small">Fusce dapibus, tellus ac cursus commodo</div>
-                        <small class="badge badge-pill badge-light text-muted">30m ago</small>
-                      </div>
-                    </div> <!-- / .row -->
-                  </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-link fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Link was attached to menu</strong></small>
-                        <div class="my-0 text-muted small">New layout has been attached to the menu</div>
-                        <small class="badge badge-pill badge-light text-muted">1h ago</small>
-                      </div>
-                    </div>
-                  </div> <!-- / .row -->
-                </div> <!-- / .list-group -->
-              </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal">Clear All</button>
+  <!-- .container-fluid -->
+  <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="list-group list-group-flush my-n3">
+            <div class="list-group-item bg-transparent">
+              <div class="row align-items-center">
+                <div class="col-auto">
+                  <span class="fe fe-box fe-24"></span>
+                </div>
+                <div class="col">
+                  <small><strong>Package has uploaded successfull</strong></small>
+                  <div class="my-0 text-muted small">Package is zipped and uploaded</div>
+                  <small class="badge badge-pill badge-light text-muted">1m ago</small>
+                </div>
               </div>
             </div>
-          </div>
+            <div class="list-group-item bg-transparent">
+              <div class="row align-items-center">
+                <div class="col-auto">
+                  <span class="fe fe-download fe-24"></span>
+                </div>
+                <div class="col">
+                  <small><strong>Widgets are updated successfull</strong></small>
+                  <div class="my-0 text-muted small">Just create new layout Index, form, table</div>
+                  <small class="badge badge-pill badge-light text-muted">2m ago</small>
+                </div>
+              </div>
+            </div>
+            <div class="list-group-item bg-transparent">
+              <div class="row align-items-center">
+                <div class="col-auto">
+                  <span class="fe fe-inbox fe-24"></span>
+                </div>
+                <div class="col">
+                  <small><strong>Notifications have been sent</strong></small>
+                  <div class="my-0 text-muted small">Fusce dapibus, tellus ac cursus commodo</div>
+                  <small class="badge badge-pill badge-light text-muted">30m ago</small>
+                </div>
+              </div> <!-- / .row -->
+            </div>
+            <div class="list-group-item bg-transparent">
+              <div class="row align-items-center">
+                <div class="col-auto">
+                  <span class="fe fe-link fe-24"></span>
+                </div>
+                <div class="col">
+                  <small><strong>Link was attached to menu</strong></small>
+                  <div class="my-0 text-muted small">New layout has been attached to the menu</div>
+                  <small class="badge badge-pill badge-light text-muted">1h ago</small>
+                </div>
+              </div>
+            </div> <!-- / .row -->
+          </div> <!-- / .list-group -->
         </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal">Clear All</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-          <div class="modal-dialog" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">&times;</span>
-                </button>
-              </div>
-              <div class="modal-body px-5">
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="#" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Dashboard</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="../academics/" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Academics</p>
-                    </a>
-                  </div>
+  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body px-5">
+          <div class="row align-items-center">
+            <div class="col-6 text-center">
+              <a href="#" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
                 </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../lms" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">E-Learning</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="../messages" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Messages</p>
-                    </a>
-                  </div>
+                <p class="text-white">Dashboard</p>
+              </a>
+            </div>
+            <div class="col-6 text-center">
+              <a href="../academics/" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
                 </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../shop" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Shop</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="#" style="text-decoration: none;">
-                      <div class="squircle bg-success justify-content-center text-white">
-                        <i class="fe fe-users fe-32 align-self-center"></i>
-                      </div>
-                      <p class="text-success">HR</p>
-                    </a>
-                  </div>
+                <p class="text-white">Academics</p>
+              </a>
+            </div>
+          </div>
+          <div class="row align-items-center">
+            <div class="col-6 text-center">
+              <a href="../lms" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-trello fe-32 align-self-center text-white"></i>
                 </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../assessments" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Assessments</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="#" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                      </div>
-                      <p class="text-muted">Settings</p>
-                    </a>
-                  </div>
+                <p class="text-white">E-Learning</p>
+              </a>
+            </div>
+            <div class="col-6 text-center">
+              <a href="../messages" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-mail fe-32 align-self-center text-white"></i>
                 </div>
-              </div>
+                <p class="text-white">Messages</p>
+              </a>
+            </div>
+          </div>
+          <div class="row align-items-center">
+            <div class="col-6 text-center">
+              <a href="../shop" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
+                </div>
+                <p class="text-white">Shop</p>
+              </a>
+            </div>
+            <div class="col-6 text-center">
+              <a href="#" style="text-decoration: none;">
+                <div class="squircle bg-success justify-content-center text-white">
+                  <i class="fe fe-users fe-32 align-self-center"></i>
+                </div>
+                <p class="text-success">HR</p>
+              </a>
+            </div>
+          </div>
+          <div class="row align-items-center">
+            <div class="col-6 text-center">
+              <a href="../assessments" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
+                </div>
+                <p class="text-white">Assessments</p>
+              </a>
+            </div>
+            <div class="col-6 text-center">
+              <a href="#" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
+                </div>
+                <p class="text-muted">Settings</p>
+              </a>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
   <!-- Scripts -->
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
@@ -483,7 +487,7 @@
   <script src="../js/apps.js"></script>
 
   <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
       // Initialize DataTable
       $('#fingerprintsTable').DataTable({
         order: [[0, 'asc']],
@@ -491,7 +495,7 @@
       });
 
       // Save Fingerprint
-      $('#saveFingerprintBtn').click(function() {
+      $('#saveFingerprintBtn').click(function () {
         var formData = $('#fingerprintForm').serialize();
         var $btn = $(this);
         $btn.prop('disabled', true);
@@ -501,7 +505,7 @@
           type: 'POST',
           data: formData,
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             if (response.success) {
               location.reload();
             } else {
@@ -509,7 +513,7 @@
               $btn.prop('disabled', false);
             }
           },
-          error: function() {
+          error: function () {
             alert('Error connecting to the server');
             $btn.prop('disabled', false);
           }
@@ -517,7 +521,7 @@
       });
 
       // Delete Fingerprint
-      $(document).on('click', '.delete-fingerprint', function() {
+      $(document).on('click', '.delete-fingerprint', function () {
         if (confirm('Are you sure you want to delete this fingerprint registration?')) {
           var id = $(this).data('id');
           var $btn = $(this);
@@ -528,7 +532,7 @@
             type: 'POST',
             data: { id: id },
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
               if (response.success) {
                 location.reload();
               } else {
@@ -536,7 +540,7 @@
                 $btn.prop('disabled', false);
               }
             },
-            error: function() {
+            error: function () {
               alert('Error connecting to the server');
               $btn.prop('disabled', false);
             }
@@ -546,4 +550,5 @@
     });
   </script>
 </body>
-</html> 
+
+</html>

@@ -129,9 +129,9 @@ $content = isset($_COOKIE['content']) ? $_COOKIE['content'] : '';
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
+                  <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
+                  <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } ?>
             </span>
           </a>
@@ -189,13 +189,13 @@ $content = isset($_COOKIE['content']) ? $_COOKIE['content'] : '';
             </a>
           </li>
 
-          <li class="nav-item">
+          <!-- <li class="nav-item">
             <a class="nav-link" href="notifications.php">
               <i class="fe fe-navigation fe-16"></i>
               <span class="ml-3 item-text">Notifications</span>
               </i>
             </a>
-          </li>
+          </li> -->
 
 
 
@@ -241,21 +241,21 @@ $content = isset($_COOKIE['content']) ? $_COOKIE['content'] : '';
           <ul class="navbar-nav flex-fill w-100 mb-2">
 
             <li class="nav-item">
-              <a class="nav-link" href="notice-log.php">
+              <a class="nav-link" href=#>
                 <i class="fe fe-file-text fe-16"></i>
                 <span class="ml-3 item-text">Rinda Notice Log</span>
                 </i>
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="chat-log.php">
+              <a class="nav-link" href=#>
                 <i class="fe fe-file-text fe-16"></i>
                 <span class="ml-3 item-text">Rinda Chats Log</span>
                 </i>
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="rinda-message-settings.php">
+              <a class="nav-link" href=#>
                 <i class="fe fe-tool fe-16"></i>
                 <span class="ml-3 item-text">Rinda Message Settings</span>
                 </i>
@@ -716,7 +716,7 @@ $content = isset($_COOKIE['content']) ? $_COOKIE['content'] : '';
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

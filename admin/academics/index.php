@@ -100,7 +100,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -250,11 +251,11 @@
             <div class="row align-items-center mb-2">
               <div class="col">
                 <h2 class="h5 page-title">Good day <?php
-                                                    if ($gender == 'Male') {
-                                                      echo 'Ustadhz';
-                                                    } elseif ($gender == 'Female') {
-                                                      echo 'Mrs';
-                                                    } ?>
+                if ($gender == 'Male') {
+                  echo 'Ustadhz';
+                } elseif ($gender == 'Female') {
+                  echo 'Mrs';
+                } ?>
                   <?= $full_name; ?>
                 </h2>
               </div>
@@ -272,26 +273,26 @@
                       <div class="col pr-0">
                         <p class="small text-muted mb-0">My Students</p>
                         <span class="h3 mb-0 text-white"> <?php
-                                                          try {
-                                                            // Prepare SQL statement to fetch student data
-                                                            $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, a.teacher_id, a.class_id
+                        try {
+                          // Prepare SQL statement to fetch student data
+                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, a.teacher_id, a.class_id
             FROM students s
             INNER JOIN classes c ON s.class_id = c.id OR s.2ndClass_id = c.id
             LEFT JOIN assigned_classes a ON c.id = a.class_id
             WHERE s.status = 1 AND a.teacher_id = :user";
-                                                            $stmt = $pdo->prepare($sql);
-                                                            $stmt->bindParam(':user', $user_id);
-                                                            $stmt->execute();
-                                                            $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                                                          } catch (PDOException $e) {
-                                                            // Handle database error
-                                                            echo 'Error: ' . $e->getMessage();
-                                                            die();
-                                                          }
-                                                          if (count($students) != 0) {
-                                                            echo count($students);
-                                                          }
-                                                          ?></span>
+                          $stmt = $pdo->prepare($sql);
+                          $stmt->bindParam(':user', $user_id);
+                          $stmt->execute();
+                          $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                        } catch (PDOException $e) {
+                          // Handle database error
+                          echo 'Error: ' . $e->getMessage();
+                          die();
+                        }
+                        if (count($students) != 0) {
+                          echo count($students);
+                        }
+                        ?></span>
                         <span class="small text-muted">Total</span>
                       </div>
                     </div>
@@ -310,15 +311,15 @@
                       <div class="col pr-0">
                         <p class="small text-muted mb-0">My Subjects</p>
                         <span class="h3 mb-0"><?php
-                                              $query = "SELECT s.*, c.class FROM subjects s INNER JOIN classes c ON s.class_id = c.id LEFT JOIN staffs u ON s.assigned = u.id WHERE s.status = 1 AND c.status = 1 AND s.assigned = :user ORDER BY s.class_id ASC";
-                                              $stmt = $pdo->prepare($query);
-                                              $stmt->bindParam(':user', $user_id);
-                                              $stmt->execute();
-                                              $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                                              if (count($subjects) != 0) {
-                                                echo count($subjects);
-                                              }
-                                              ?></span>
+                        $query = "SELECT s.*, c.class FROM subjects s INNER JOIN classes c ON s.class_id = c.id LEFT JOIN staffs u ON s.assigned = u.id WHERE s.status = 1 AND c.status = 1 AND s.assigned = :user ORDER BY s.class_id ASC";
+                        $stmt = $pdo->prepare($query);
+                        $stmt->bindParam(':user', $user_id);
+                        $stmt->execute();
+                        $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                        if (count($subjects) != 0) {
+                          echo count($subjects);
+                        }
+                        ?></span>
                         <span class="small text-success">Total</span>
                       </div>
                     </div>
@@ -337,20 +338,20 @@
                       <div class="col pr-0">
                         <p class="small text-muted mb-0">My Classes</p>
                         <span class="h3 mb-0"><?php
-                                              try {
-                                                $sql = "SELECT * FROM assigned_classes WHERE teacher_id = :user";
-                                                $stmt = $pdo->prepare($sql);
-                                                $stmt->bindParam(':user', $user_id);
-                                                $stmt->execute();
-                                                $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                                              } catch (PDOException $e) {
-                                                echo 'Error: ' . $e->getMessage();
-                                                die();
-                                              }
-                                              if (count($classes) != 0) {
-                                                echo count($classes);
-                                              }
-                                              ?></span>
+                        try {
+                          $sql = "SELECT * FROM assigned_classes WHERE teacher_id = :user";
+                          $stmt = $pdo->prepare($sql);
+                          $stmt->bindParam(':user', $user_id);
+                          $stmt->execute();
+                          $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                        } catch (PDOException $e) {
+                          echo 'Error: ' . $e->getMessage();
+                          die();
+                        }
+                        if (count($classes) != 0) {
+                          echo count($classes);
+                        }
+                        ?></span>
                         <span class="small text-success">Total</span>
                       </div>
                     </div>
@@ -369,19 +370,19 @@
                       <div class="col pr-0">
                         <p class="small text-muted mb-0">All Students</p>
                         <span class="h3 mb-0"><?php
-                                              try {
-                                                $sql = "SELECT * FROM students WHERE status = 1";
-                                                $stmt = $pdo->prepare($sql);
-                                                $stmt->execute();
-                                                $allStudents = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                                              } catch (PDOException $e) {
-                                                echo 'Error: ' . $e->getMessage();
-                                                die();
-                                              }
-                                              if (count($allStudents) != 0) {
-                                                echo count($allStudents);
-                                              }
-                                              ?></span>
+                        try {
+                          $sql = "SELECT * FROM students WHERE status = 1";
+                          $stmt = $pdo->prepare($sql);
+                          $stmt->execute();
+                          $allStudents = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                        } catch (PDOException $e) {
+                          echo 'Error: ' . $e->getMessage();
+                          die();
+                        }
+                        if (count($allStudents) != 0) {
+                          echo count($allStudents);
+                        }
+                        ?></span>
                         <span class="small text-success">Total</span>
                       </div>
                     </div>
@@ -577,11 +578,13 @@
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -594,12 +597,14 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -785,42 +790,42 @@
         ['bold', 'italic', 'underline', 'strike'],
         ['blockquote', 'code-block'],
         [{
-            'header': 1
-          },
-          {
-            'header': 2
-          }
+          'header': 1
+        },
+        {
+          'header': 2
+        }
         ],
         [{
-            'list': 'ordered'
-          },
-          {
-            'list': 'bullet'
-          }
+          'list': 'ordered'
+        },
+        {
+          'list': 'bullet'
+        }
         ],
         [{
-            'script': 'sub'
-          },
-          {
-            'script': 'super'
-          }
+          'script': 'sub'
+        },
+        {
+          'script': 'super'
+        }
         ],
         [{
-            'indent': '-1'
-          },
-          {
-            'indent': '+1'
-          }
+          'indent': '-1'
+        },
+        {
+          'indent': '+1'
+        }
         ], // outdent/indent
         [{
           'direction': 'rtl'
         }], // text direction
         [{
-            'color': []
-          },
-          {
-            'background': []
-          }
+          'color': []
+        },
+        {
+          'background': []
+        }
         ], // dropdown with defaults from theme
         [{
           'align': []
@@ -835,14 +840,14 @@
       });
     }
     // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function() {
+    (function () {
       'use strict';
-      window.addEventListener('load', function() {
+      window.addEventListener('load', function () {
         // Fetch all the forms we want to apply custom Bootstrap validation styles to
         var forms = document.getElementsByClassName('needs-validation');
         // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function(form) {
-          form.addEventListener('submit', function(event) {
+        var validation = Array.prototype.filter.call(forms, function (form) {
+          form.addEventListener('submit', function (event) {
             if (form.checkValidity() === false) {
               event.preventDefault();
               event.stopPropagation();
@@ -874,7 +879,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

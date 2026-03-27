@@ -76,7 +76,8 @@
           </ul>
         </div>
         <form class="form-inline ml-md-auto d-none d-lg-flex searchform text-muted">
-          <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+          <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+            placeholder="Type something..." aria-label="Search">
         </form>
         <ul class="navbar-nav d-flex flex-row">
           <li class="nav-item">
@@ -96,7 +97,8 @@
             </a>
           </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
               <span class="avatar avatar-sm mt-2">
                 <?php
                 if ($gender == 'Female') { ?>
@@ -151,16 +153,19 @@
                     ?>
                     <!-- Display counts in the navigation -->
                     <li class="nav-item">
-                      <a class="nav-link active bg-transparent pr-2 pl-0 text-primary" href="#">All <span class="badge badge-pill bg-primary text-white ml-2"><?php echo $all_count; ?></span></a>
+                      <a class="nav-link active bg-transparent pr-2 pl-0 text-primary" href="#">All <span
+                          class="badge badge-pill bg-primary text-white ml-2"><?php echo $all_count; ?></span></a>
                     </li>
 
                     <li class="nav-item">
-                      <a class="nav-link text-muted px-2" href="#">Processing <span class="badge badge-pill bg-white border text-muted ml-2">
+                      <a class="nav-link text-muted px-2" href="#">Processing <span
+                          class="badge badge-pill bg-white border text-muted ml-2">
                           <?php echo $processing_count; ?>
                         </span></a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link text-muted px-2" href="#">Completed <span class="badge badge-pill bg-white border text-muted ml-2">
+                      <a class="nav-link text-muted px-2" href="#">Completed <span
+                          class="badge badge-pill bg-white border text-muted ml-2">
                           <?php echo $completed_count; ?>
                         </span></a>
                     </li>
@@ -254,7 +259,8 @@
 
 
       <!-- Change Status Modal -->
-      <div class="modal fade" id="changeStatusModal" tabindex="-1" role="dialog" aria-labelledby="changeStatusModalLabel" aria-hidden="true">
+      <div class="modal fade" id="changeStatusModal" tabindex="-1" role="dialog"
+        aria-labelledby="changeStatusModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -286,7 +292,8 @@
 
 
       <!-- Modal for displaying order items -->
-      <div class="modal fade" id="orderItemsModal" tabindex="-1" role="dialog" aria-labelledby="orderItemsModalLabel" aria-hidden="true">
+      <div class="modal fade" id="orderItemsModal" tabindex="-1" role="dialog" aria-labelledby="orderItemsModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -306,11 +313,13 @@
       </div>
 
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -323,11 +332,13 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -534,42 +545,42 @@
         ['bold', 'italic', 'underline', 'strike'],
         ['blockquote', 'code-block'],
         [{
-            'header': 1
-          },
-          {
-            'header': 2
-          }
+          'header': 1
+        },
+        {
+          'header': 2
+        }
         ],
         [{
-            'list': 'ordered'
-          },
-          {
-            'list': 'bullet'
-          }
+          'list': 'ordered'
+        },
+        {
+          'list': 'bullet'
+        }
         ],
         [{
-            'script': 'sub'
-          },
-          {
-            'script': 'super'
-          }
+          'script': 'sub'
+        },
+        {
+          'script': 'super'
+        }
         ],
         [{
-            'indent': '-1'
-          },
-          {
-            'indent': '+1'
-          }
+          'indent': '-1'
+        },
+        {
+          'indent': '+1'
+        }
         ], // outdent/indent
         [{
           'direction': 'rtl'
         }], // text direction
         [{
-            'color': []
-          },
-          {
-            'background': []
-          }
+          'color': []
+        },
+        {
+          'background': []
+        }
         ], // dropdown with defaults from theme
         [{
           'align': []
@@ -584,14 +595,14 @@
       });
     }
     // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function() {
+    (function () {
       'use strict';
-      window.addEventListener('load', function() {
+      window.addEventListener('load', function () {
         // Fetch all the forms we want to apply custom Bootstrap validation styles to
         var forms = document.getElementsByClassName('needs-validation');
         // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function(form) {
-          form.addEventListener('submit', function(event) {
+        var validation = Array.prototype.filter.call(forms, function (form) {
+          form.addEventListener('submit', function (event) {
             if (form.checkValidity() === false) {
               event.preventDefault();
               event.stopPropagation();
@@ -623,7 +634,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 
@@ -635,10 +646,10 @@
   </script>
 
   <script>
-    document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("DOMContentLoaded", function () {
       var searchInput = document.getElementById('searchInput');
 
-      searchInput.addEventListener('keyup', function() {
+      searchInput.addEventListener('keyup', function () {
         var searchValue = searchInput.value.trim();
 
         // Send an AJAX request to fetch search results
@@ -649,7 +660,7 @@
     function fetchSearchResults(searchValue) {
       // Make an AJAX request to fetch search results
       var xhr = new XMLHttpRequest();
-      xhr.onreadystatechange = function() {
+      xhr.onreadystatechange = function () {
         if (this.readyState == 4 && this.status == 200) {
           // Update the table with the search results
           updateTable(JSON.parse(this.responseText));
@@ -663,7 +674,7 @@
       var tableBody = document.querySelector("#dataTable-1 tbody");
       tableBody.innerHTML = '';
 
-      data.forEach(function(order) {
+      data.forEach(function (order) {
         var newRow = document.createElement('tr');
         newRow.innerHTML = `
             <td>${order.order_ref}</td>
@@ -708,14 +719,14 @@
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 1000);
     }
 
 
     // JavaScript code to handle click event of "View Items" link
-    $(document).on('click', '.view-items-link', function() {
+    $(document).on('click', '.view-items-link', function () {
       var orderId = $(this).data('order-id');
 
       // AJAX request to fetch order items
@@ -725,11 +736,11 @@
         data: {
           order_id: orderId
         },
-        success: function(response) {
+        success: function (response) {
           $('#orderItemsList').html(response);
           $('#orderItemsModal').modal('show');
         },
-        error: function(xhr, status, error) {
+        error: function (xhr, status, error) {
           console.error('Error fetching order items:', error);
         }
       });
@@ -737,7 +748,7 @@
 
 
     // Handle click on "Change status" dropdown item
-    $('.change-status-link').click(function() {
+    $('.change-status-link').click(function () {
       // Get the order ID from the data attribute
       var orderId = $(this).data('order-id');
 
@@ -750,7 +761,7 @@
 
 
     // Handle click on "Save changes" button in the modal
-    $('#saveStatusBtn').click(function() {
+    $('#saveStatusBtn').click(function () {
       // Get the form data
       var formData = $('#changeStatusForm').serialize();
 
@@ -759,18 +770,18 @@
         url: 'update_status.php', // Replace with your PHP file handling the update
         method: 'POST',
         data: formData,
-        success: function(response) {
+        success: function (response) {
           // Handle success response
           displayPopup(response, true);
           // console.log(response);
           // Close the modal
           $('#changeStatusModal').modal('hide');
           // Optionally, reload or update the page content
-          setTimeout(function() {
+          setTimeout(function () {
             location.reload();
           }, 1000);
         },
-        error: function(xhr, status, error) {
+        error: function (xhr, status, error) {
           // Handle error response
           console.error(xhr.responseText);
         }

@@ -100,7 +100,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -259,7 +260,7 @@
                       <tbody>
                         <?php
                         // Assuming you have already established a PDO connection named $pdo
-
+                        
                         // SQL query to fetch student data along with class information
                         $sql = "SELECT s.*, c.class
         FROM students s
@@ -271,7 +272,7 @@
 
                         // Output the student data in the table
                         foreach ($students as $index => $student) {
-                        ?>
+                          ?>
                           <tr>
                             <td>
                               <?= $index + 1; ?>
@@ -290,7 +291,7 @@
                             </td>
 
                           </tr>
-                        <?php
+                          <?php
                         }
                         ?>
 
@@ -306,11 +307,13 @@
       </div> <!-- .container-fluid -->
 
       <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -323,13 +326,15 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
 
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -429,16 +434,16 @@
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 5000);
     }
 
 
-    document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("DOMContentLoaded", function () {
       // Add event listener to all checkboxes with the class 'student-status-toggle'
-      document.querySelectorAll('.student-status-toggle').forEach(function(checkbox) {
-        checkbox.addEventListener('change', function() {
+      document.querySelectorAll('.student-status-toggle').forEach(function (checkbox) {
+        checkbox.addEventListener('change', function () {
           const studentId = this.dataset.studentId; // Get the student ID from the data attribute
           const status = this.checked ? 1 : 0; // Get the new status of the student
 
@@ -451,7 +456,7 @@
               status: status
             },
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
               displayPopup(response.message, true);
               if (!response.success) {
                 // If the request fails, revert the checkbox to its previous state
@@ -459,7 +464,7 @@
                 displayPopup(response.message, false);
               }
             },
-            error: function() {
+            error: function () {
               // If an error occurs, revert the checkbox to its previous state
               checkbox.checked = !checkbox.checked;
               alert('Error occurred during request. Please try again.');
@@ -482,7 +487,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

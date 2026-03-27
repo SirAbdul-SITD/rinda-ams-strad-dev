@@ -79,7 +79,8 @@
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
       <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+          placeholder="Type something..." aria-label="Search">
       </form>
       <ul class="nav">
         <li class="nav-item">
@@ -99,7 +100,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
             </span>
@@ -129,7 +131,8 @@
         <!-- nav bar -->
         <div class="w-100 mb-4 d-flex">
           <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
+            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
               <g>
                 <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
                 <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
@@ -149,7 +152,7 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="staff.php">
+            <a class="nav-link" href="staffs.php">
               <i class="fe fe-codesandbox fe-16"></i>
               <span class="ml-3 item-text">Staffs Directory</span>
             </a>
@@ -192,56 +195,56 @@
           </li>
         </ul>
 
-          <!-- Leave -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Leave</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="leave-application.php">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">Leave Application</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="leave-category.php">
-                <i class="fe fe-copy fe-16"></i>
-                <span class="ml-3 item-text">Leave Category</span>
-              </a>
-            </li>
-            <li class="nav-item active">
+        <!-- Leave -->
+        <p class="text-muted nav-heading mt-4 mb-1">
+          <span>Leave</span>
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="leave-application.php">
+              <i class="fe fe-home fe-16"></i>
+              <span class="ml-3 item-text">Leave Application</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="leave-category.php">
+              <i class="fe fe-copy fe-16"></i>
+              <span class="ml-3 item-text">Leave Category</span>
+            </a>
+          </li>
+          <li class="nav-item active">
             <a class="nav-link text-primary" href="approved-leave.php">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">Approved Leave</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="pending-leave.php">
-                <i class="fe fe-fast-forward fe-16"></i>
-                <span class="ml-3 item-text">Pending Requests</span>
-              </a>
-            </li>
-          </ul>
+              <i class="fe fe-server fe-16"></i>
+              <span class="ml-3 item-text">Approved Leave</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pending-leave.php">
+              <i class="fe fe-fast-forward fe-16"></i>
+              <span class="ml-3 item-text">Pending Requests</span>
+            </a>
+          </li>
+        </ul>
 
-          <!-- Extras -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extras</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <!-- <li class="nav-item">
+        <!-- Extras -->
+        <p class="text-muted nav-heading mt-4 mb-1">
+          <span>Extras</span>
+        </p>
+        <ul class="navbar-nav flex-fill w-100 mb-2">
+          <!-- <li class="nav-item">
               <a class="nav-link" href="#">
                 <i class="fe fe-home fe-16"></i>
                 <span class="ml-3 item-text">Attendance</span>
                 </i>
               </a>
             </li> -->
-            <li class="nav-item">
-              <a class="nav-link" href="payroll.php">
-                <i class="fe fe-dollar-sign fe-16"></i>
-                <span class="ml-3 item-text">Payroll</span>
-              </a>
-            </li>
-          </ul>
+          <li class="nav-item">
+            <a class="nav-link" href="payroll.php">
+              <i class="fe fe-dollar-sign fe-16"></i>
+              <span class="ml-3 item-text">Payroll</span>
+            </a>
+          </li>
+        </ul>
       </nav>
     </aside>
     <main role="main" class="main-content">
@@ -277,26 +280,26 @@
                 ORDER BY la.create_datetime DESC";
 
           try {
-          $stmt = $pdo->query($sql);
-              $rowCount = $stmt->rowCount();
-              echo "<!-- Debug: Number of rows found: " . $rowCount . " -->";
-              
-              if ($rowCount === 0) {
-                  // Check if there are any records in the table
-                  $checkSql = "SELECT COUNT(*) as total FROM leave_applications WHERE LOWER(status) = LOWER('Approved')";
-                  $checkStmt = $pdo->query($checkSql);
-                  $totalApproved = $checkStmt->fetch(PDO::FETCH_ASSOC)['total'];
-                  echo "<!-- Debug: Total approved records in table: " . $totalApproved . " -->";
-              }
+            $stmt = $pdo->query($sql);
+            $rowCount = $stmt->rowCount();
+            echo "<!-- Debug: Number of rows found: " . $rowCount . " -->";
+
+            if ($rowCount === 0) {
+              // Check if there are any records in the table
+              $checkSql = "SELECT COUNT(*) as total FROM leave_applications WHERE LOWER(status) = LOWER('Approved')";
+              $checkStmt = $pdo->query($checkSql);
+              $totalApproved = $checkStmt->fetch(PDO::FETCH_ASSOC)['total'];
+              echo "<!-- Debug: Total approved records in table: " . $totalApproved . " -->";
+            }
           } catch (PDOException $e) {
-              echo "<!-- Debug: Database error: " . $e->getMessage() . " -->";
+            echo "<!-- Debug: Database error: " . $e->getMessage() . " -->";
           }
           ?>
 
           <?php
           // Check if query was successful
           if ($stmt->rowCount() > 0) {
-          ?>
+            ?>
             <div class="col-12">
               <h2 class="mb-2 page-title">Approved Leave Requests</h2>
               <div class="row my-4">
@@ -322,7 +325,7 @@
                           <?php
                           $i = 1;
                           while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                          ?>
+                            ?>
                             <tr data-id="<?= $row['id']; ?>">
                               <td><?= $i++; ?></td>
                               <td><?= $row['name']; ?></td>
@@ -335,12 +338,13 @@
                               </td>
                               <td>
                                 <div class="btn-group">
-                                  <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                  <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <span class="text-muted sr-only">Action</span>
                                   </button>
                                   <div class="dropdown-menu dropdown-menu-right">
                                     <a class="dropdown-item view-reason" href="#">View Reason</a>
-                                      <a class="dropdown-item terminate-action" href="#">Terminate</a>
+                                    <a class="dropdown-item terminate-action" href="#">Terminate</a>
                                   </div>
                                 </div>
                               </td>
@@ -373,7 +377,8 @@
 
 
       <!-- terminateConfirmModal -->
-      <div class="modal fade" id="terminateConfirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal fade" id="terminateConfirmationModal" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -394,11 +399,13 @@
       </div>
 
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -411,11 +418,13 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -532,7 +541,7 @@
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 5000);
     }
@@ -540,7 +549,7 @@
 
 
     // Event delegation for actions
-    document.body.addEventListener('click', function(event) {
+    document.body.addEventListener('click', function (event) {
       if (event.target.classList.contains('resume-action')) {
         event.preventDefault();
         const parentTr = event.target.closest('tr');
@@ -556,7 +565,7 @@
             status: status
           },
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             if (response.success) {
               // Remove the row from the table
               parentTr.querySelector('.status-cell').style.color = 'green';
@@ -566,7 +575,7 @@
               displayPopup(response.message, false);
             }
           },
-          error: function(error, xhr) {
+          error: function (error, xhr) {
             displayPopup('Error occurred during request. Contact Admin', false);
           },
         });
@@ -580,7 +589,7 @@
         $('#terminateConfirmationModal').modal('show');
 
         // Add click event listener to the confirmation button
-        $('#terminateConfirmationModal').one('click', '.confirm-termination', function() {
+        $('#terminateConfirmationModal').one('click', '.confirm-termination', function () {
           // Send AJAX request to reject the request
           $.ajax({
             type: 'POST',
@@ -590,7 +599,7 @@
               status: status
             },
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
               if (response.success) {
 
                 parentTr.querySelector('.status-cell').style.color = 'red';
@@ -600,10 +609,10 @@
                 displayPopup(response.message, false);
               }
             },
-            error: function(error, xhr) {
+            error: function (error, xhr) {
               displayPopup('Error occurred during request. Contact Admin', false);
             },
-            complete: function() {
+            complete: function () {
               // Hide the modal after action
               $('#terminateConfirmationModal').modal('hide');
             },
@@ -622,7 +631,7 @@
             id: Id
           },
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             if (response.success) {
               $('#request-reason').text(response.message.explanatory_note); // Accessing explanatory_note property
               $('#requestReasonModal').modal('show');
@@ -630,7 +639,7 @@
               displayPopup(response.message, false);
             }
           },
-          error: function(error, xhr) {
+          error: function (error, xhr) {
             displayPopup('Error occurred during request. Contact Admin', false);
           },
         });
@@ -651,7 +660,7 @@
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

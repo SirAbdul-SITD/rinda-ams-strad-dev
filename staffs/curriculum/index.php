@@ -99,7 +99,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -211,13 +212,19 @@
               <div class="col-md-12 mb-4">
                 <div class="d-flex flex-row tab-icon">
                   <div class="nav flex-column nav-pills" id="v-pills-tab3" role="tablist" aria-orientation="vertical">
-                    <a class="nav-link py-3 active" id="v-pills-home-tab3" data-toggle="pill" href="#v-pills-home3" role="tab" aria-controls="v-pills-home3" aria-selected="true" style="width: max-content;">Nigerian
+                    <a class="nav-link py-3 active" id="v-pills-home-tab3" data-toggle="pill" href="#v-pills-home3"
+                      role="tab" aria-controls="v-pills-home3" aria-selected="true" style="width: max-content;">Nigerian
                       Curriculum</a>
-                    <a class="nav-link py-3" id="v-pills-profile-tab3" data-toggle="pill" href="#v-pills-profile3" role="tab" aria-controls="v-pills-profile3" aria-selected="false" style="width: max-content;">British curriculum</a>
-                    <a class="nav-link py-3" id="v-pills-messages-tab3" data-toggle="pill" href="#v-pills-messages3" role="tab" aria-controls="v-pills-messages3" aria-selected="false" style="width: max-content;">American Curriculum</a>
+                    <a class="nav-link py-3" id="v-pills-profile-tab3" data-toggle="pill" href="#v-pills-profile3"
+                      role="tab" aria-controls="v-pills-profile3" aria-selected="false"
+                      style="width: max-content;">British curriculum</a>
+                    <a class="nav-link py-3" id="v-pills-messages-tab3" data-toggle="pill" href="#v-pills-messages3"
+                      role="tab" aria-controls="v-pills-messages3" aria-selected="false"
+                      style="width: max-content;">American Curriculum</a>
                   </div>
                   <div class="tab-content w-110" id="v-pills-tabContent3">
-                    <div class="tab-pane fade show active" id="v-pills-home3" role="tabpanel" aria-labelledby="v-pills-home-tab3">
+                    <div class="tab-pane fade show active" id="v-pills-home3" role="tabpanel"
+                      aria-labelledby="v-pills-home-tab3">
                       <div class="card mb-0">
                         <div class="card-body">The NERDC (Nigeria Educational Research and Development Council)
                           curriculum serves as a comprehensive educational framework in Nigeria, spanning primary to
@@ -237,7 +244,8 @@
                         </div>
                       </div>
                     </div>
-                    <div class="tab-pane fade" id="v-pills-profile3" role="tabpanel" aria-labelledby="v-pills-profile-tab3">
+                    <div class="tab-pane fade" id="v-pills-profile3" role="tabpanel"
+                      aria-labelledby="v-pills-profile-tab3">
                       <div class="card mb-0">
                         <div class="card-body">The British National Curriculum is a comprehensive educational framework
                           employed in the United Kingdom, providing a structured approach to learning across various
@@ -258,7 +266,8 @@
                         </div>
                       </div>
                     </div>
-                    <div class="tab-pane fade" id="v-pills-messages3" role="tabpanel" aria-labelledby="v-pills-messages-tab3">
+                    <div class="tab-pane fade" id="v-pills-messages3" role="tabpanel"
+                      aria-labelledby="v-pills-messages-tab3">
                       <div class="card mb-0">
                         <div class="card-body">The American curriculum is a diverse and flexible educational framework
                           utilized across the United States, encompassing a wide range of subjects and grade levels.
@@ -287,11 +296,13 @@
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -304,11 +315,13 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -389,7 +402,7 @@
   <script src="../js/config.js"></script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 

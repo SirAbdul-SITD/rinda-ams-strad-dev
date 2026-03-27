@@ -122,9 +122,9 @@ if (isset($_POST['id'])) {
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
-                    <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
+                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } else { ?>
-                    <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
+                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } ?>
             </span>
           </a>
@@ -329,42 +329,42 @@ if (isset($_POST['id'])) {
                       </thead>
                       <tbody>
                         <?php if (!empty($parents)): ?>
-                              <?php foreach ($parents as $index => $parent): ?>
-                                    <tr>
-                                      <td>
-                                        <?= $index + 1 ?>
-                                      </td>
-                                      <td>
-                                        <?= $parent['firstName'] . ' ' . $parent['lastName'] ?>
-                                      </td>
-                                      <td>
-                                        <?= $parent['relationship_type'] ?>
-                                      </td>
-                                      <td>
-                                        <?= $parent['email'] ?>
-                                      </td>
-                                      <td>
-                                        <?= $parent['phoneNumber'] ?>
-                                      </td>
-                                      <td>
-                                        <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                                          data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                          <span class="text-muted sr-only">Action</span>
-                                        </button>
-                                        <div class="dropdown-menu dropdown-menu-right">
-                                          <form action="message-parent.php" method="post">
-                                            <input type="hidden" name="parent_id" value="<?= $parent['id'] ?>">
-                                            <button type="submit" class="dropdown-item">Send Message</button>
-                                          </form>
+                          <?php foreach ($parents as $index => $parent): ?>
+                            <tr>
+                              <td>
+                                <?= $index + 1 ?>
+                              </td>
+                              <td>
+                                <?= $parent['firstName'] . ' ' . $parent['lastName'] ?>
+                              </td>
+                              <td>
+                                <?= $parent['relationship_type'] ?>
+                              </td>
+                              <td>
+                                <?= $parent['email'] ?>
+                              </td>
+                              <td>
+                                <?= $parent['phoneNumber'] ?>
+                              </td>
+                              <td>
+                                <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
+                                  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                  <span class="text-muted sr-only">Action</span>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                  <form action="message-parent.php" method="post">
+                                    <input type="hidden" name="parent_id" value="<?= $parent['id'] ?>">
+                                    <button type="submit" class="dropdown-item">Send Message</button>
+                                  </form>
 
-                                        </div>
-                                      </td>
-                                    </tr>
-                              <?php endforeach; ?>
+                                </div>
+                              </td>
+                            </tr>
+                          <?php endforeach; ?>
                         <?php else: ?>
-                              <tr>
-                                <td colspan="6" class="text-center">No parents found for this student.</td>
-                              </tr>
+                          <tr>
+                            <td colspan="6" class="text-center">No parents found for this student.</td>
+                          </tr>
                         <?php endif; ?>
                       </tbody>
                     </table>
@@ -518,7 +518,7 @@ if (isset($_POST['id'])) {
   </script>
   <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 
