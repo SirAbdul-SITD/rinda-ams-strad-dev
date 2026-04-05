@@ -17,20 +17,20 @@ if (isset($_POST['send_message'])) {
 
     if ($parent && $channel == 'email') {
       $to = $parent['email'];
-      $headers = "From: RINDA AMS <support@strad.africa>\r\n";
+      $headers = "From: noreply@rindaams.com\r\n";
       $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
       if (mail($to, $subject, $message, $headers)) {
-        $_SESSION['toast'] = ['type' => 'success', 'message' => 'Message sent successfully to ' . $parent['firstName'] . " " . $parent['lastName'];
+        $_SESSION['toast'] = "Message sent successfully to " . $parent['firstName'] . " " . $parent['lastName'];
       } else {
-        $_SESSION['toast'] = ['type' => 'danger', 'message' => 'Failed to send message. Please try again.'];
+        $_SESSION['toast'] = "Failed to send message. Please try again.";
       }
     } else {
-      $_SESSION['toast'] = ['type' => 'danger', 'message' => 'Parent not found or invalid channel.'];
+      $_SESSION['toast'] = "Parent not found or invalid channel.";
     }
   } catch (PDOException $e) {
     error_log($e->getMessage());
-    $_SESSION['toast'] = ['type' => 'danger', 'message' => 'An error occurred. Please try again.'];
+    $_SESSION['toast'] = "An error occurred. Please try again.";
   }
 
   header("Location: manage_parents.php");
@@ -71,8 +71,8 @@ if (isset($_POST['parent_id'])) {
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Message Parent - Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Message Parent | Rinda AMS</title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -88,6 +88,14 @@ if (isset($_POST['parent_id'])) {
   <style>
     .card {
       border-radius: 8px;
+    }
+
+    .modal-shortcut .con-item {
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-shortcut .con-item:hover {
+      transform: scale(1.05);
     }
 
     .popup {
@@ -399,60 +407,77 @@ if (isset($_POST['parent_id'])) {
             </div>
             <div class="modal-body px-5">
               <div class="row align-items-center">
+                <div class="col-6 text-center con-item">
+                  <a href="../administration/" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary control-panel-text">Dashboard</p>
+                  </a>
+                </div>
                 <div class="col-6 text-center">
                   <a href="#" style="text-decoration: none;">
                     <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
+                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
                     </div>
                     <p class="text-success">Academics</p>
                   </a>
                 </div>
-                <div class="col-6 text-center">
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center con-item">
+                  <a href="../lms" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary control-panel-text">E-Learning</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center con-item">
+                  <a href="../messages" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary control-panel-text">Messages</p>
+                  </a>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center con-item">
+                  <a href="../shop" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary control-panel-text">Shop</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center con-item">
+                  <a href="../hr/" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center text-white">
+                      <i class="fe fe-users fe-32 align-self-center"></i>
+                    </div>
+                    <p class="text-secondary control-panel-text">HR</p>
+                  </a>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center con-item">
                   <a href="../assessments" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
+                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-secondary">Assessments</p>
+                    <p class="text-secondary control-panel-text">Assessments</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center">
+                  <a href="#" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
+                    </div>
+                    <p class="text-muted">Settings</p>
                   </a>
                 </div>
               </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Curriculum</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../resources" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Resources</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Target</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../profile" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-user fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary">Profile</p>
-                  </a>
-                </div>
-              </div>
-
             </div>
           </div>
         </div>
