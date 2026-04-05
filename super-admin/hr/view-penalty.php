@@ -33,7 +33,7 @@ try {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>View Penalty | Rinda AMS</title>
+    <title>View Penalty | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
     <link rel="stylesheet" href="../css/simplebar.css">
     <link href="overpass-font.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/feather.css">

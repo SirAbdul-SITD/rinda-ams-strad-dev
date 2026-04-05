@@ -29,7 +29,7 @@ if (!isset($csrf) || !is_string($csrf) || $csrf === '') {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="favicon.ico">
-  <title>Staffs - Human Resources | Rinda AMS</title>
+  <title>Staffs - Human Resources | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->

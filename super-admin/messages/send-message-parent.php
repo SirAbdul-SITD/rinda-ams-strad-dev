@@ -43,17 +43,17 @@ try {
     // Build query based on "whom" selection
     if (empty($recipient_ids) || in_array(0, $recipient_ids)) {
         // Send to all parents
-        $stmt = $pdo->prepare("SELECT id, firstName, lastName, email, phoneNumber FROM parents WHERE email IS NOT NULL AND email != ''");
+        $stmt = $pdo->prepare("SELECT id, firstName, lastName, email, phoneNumber FROM parents WHERE email IS NOT NULL AND email != '' AND status = 1");
         $stmt->execute();
     } elseif ($whom == '1') {
         // Send to all EXCEPT selected
         $placeholders = implode(',', array_fill(0, count($recipient_ids), '?'));
-        $stmt = $pdo->prepare("SELECT id, firstName, lastName, email, phoneNumber FROM parents WHERE id NOT IN ($placeholders) AND email IS NOT NULL AND email != ''");
+        $stmt = $pdo->prepare("SELECT id, firstName, lastName, email, phoneNumber FROM parents WHERE id NOT IN ($placeholders) AND email IS NOT NULL AND email != '' AND status = 1");
         $stmt->execute($recipient_ids);
     } else {
         // Send to selected only
         $placeholders = implode(',', array_fill(0, count($recipient_ids), '?'));
-        $stmt = $pdo->prepare("SELECT id, firstName, lastName, email, phoneNumber FROM parents WHERE id IN ($placeholders) AND email IS NOT NULL AND email != ''");
+        $stmt = $pdo->prepare("SELECT id, firstName, lastName, email, phoneNumber FROM parents WHERE id IN ($placeholders) AND email IS NOT NULL AND email != '' AND status = 1");
         $stmt->execute($recipient_ids);
     }
 

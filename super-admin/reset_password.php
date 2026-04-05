@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="logo.jpg">
-  <title>Rinda AMS - Rinda AMS</title>
+  <title>Rinda AMS - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="css/simplebar.css">
   <!-- Fonts CSS -->
@@ -80,7 +80,11 @@
       <?php
 
 
-      $email = $_GET['email'];
+      $email = isset($_GET['email']) ? trim($_GET['email']) : '';
+      if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+          echo '<p class="text-danger text-center mt-5">Invalid email address.</p>';
+          exit;
+      }
       ?>
 
 
@@ -97,7 +101,7 @@
           </a>
           <h2 class="my-3">Reset Password</h2>
         </div>
-        <p class="text-muted"><?= $email ?></p>
+        <p class="text-muted"><?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?></p>
         <div class="col">
           <p class="mb-2">Password requirements</p>
           <p class="small text-muted mb-2 text-left"> To create a new password, you have to meet all of the following

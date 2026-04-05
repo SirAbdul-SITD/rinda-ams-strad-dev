@@ -148,7 +148,7 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Student Invoices - Admin | Rinda AMS</title>
+  <title>Student Invoices - Admin | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
 
   <link rel="stylesheet" href="../css/simplebar.css">
   <link href="overpass-font.css" rel="stylesheet">

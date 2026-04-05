@@ -110,7 +110,7 @@ if (isset($_GET['subtopic'])) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="favicon.ico">
-  <title>Lesson Plan - Rinda AMS</title>
+  <title>Lesson Plan - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->

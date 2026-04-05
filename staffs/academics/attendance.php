@@ -4,7 +4,7 @@ if (isset($_GET['reg'])) {
   $reg = $_GET['reg'];
 
 
-  $query = "SELECT * FROM students WHERE reg = :reg";
+  $query = "SELECT * FROM students WHERE reg = :reg AND status = 1";
   $stmt = $pdo->prepare($query);
   $stmt->execute(['reg' => $reg]);
   $student = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -21,7 +21,7 @@ if (isset($_GET['reg'])) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="favicon.ico">
-  <title>Rinda AMS - Rinda AMS</title>
+  <title>Rinda AMS - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->

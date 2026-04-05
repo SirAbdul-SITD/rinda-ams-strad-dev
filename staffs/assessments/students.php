@@ -13,7 +13,7 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="favicon.ico">
-  <title>Students - Assessment | Rinda AMS</title>
+  <title>Students - Assessment | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->

@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="favicon.ico">
-  <title>Parents - Rinda AMS</title>
+  <title>Parents - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -240,7 +240,7 @@
                         <?php
                         try {
                           // Prepare SQL statement to fetch parent records
-                          $sql = "SELECT * FROM parents";
+                          $sql = "SELECT * FROM parents WHERE status = 1";
                           $stmt = $pdo->prepare($sql);
                           $stmt->execute();
                           $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);

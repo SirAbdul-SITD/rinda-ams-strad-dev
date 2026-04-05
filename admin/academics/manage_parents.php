@@ -17,7 +17,7 @@ if (isset($_POST['id'])) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="favicon.ico">
-  <title>Manage Parent - Rinda AMS</title>
+  <title>Manage Parent - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -259,29 +259,15 @@ if (isset($_POST['id'])) {
       $student_id = $_POST['id'];
 
       try {
-        // Query the parent_student table to get parent IDs associated with the student ID
-        $sql = "SELECT parent_id FROM parent_student WHERE student_id = :student_id AND status = 1";
+        // Single JOIN query instead of N+1 loop
+        $sql = "SELECT p.id, p.firstName, p.lastName, p.email, p.phoneNumber, p.occupation, ps.relationship_type
+                FROM parents p
+                INNER JOIN parent_student ps ON p.id = ps.parent_id
+                WHERE ps.student_id = :student_id AND ps.status = 1 AND p.status = 1";
         $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':student_id', $student_id);
+        $stmt->bindParam(':student_id', $student_id, PDO::PARAM_INT);
         $stmt->execute();
-        $parent_student_rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        // Fetch parent information from the parents table for each parent ID
-        $parents = [];
-        foreach ($parent_student_rows as $row) {
-          $parent_id = $row['parent_id'];
-          $sql_parent = "SELECT p.id, p.firstName, p.lastName, p.email, p.phoneNumber, p.occupation, ps.relationship_type
-                           FROM parents p
-                           INNER JOIN parent_student ps ON p.id = ps.parent_id
-                           WHERE p.id = :parent_id AND p.status = 1";
-          $stmt_parent = $pdo->prepare($sql_parent);
-          $stmt_parent->bindParam(':parent_id', $parent_id);
-          $stmt_parent->execute();
-          $parent = $stmt_parent->fetch(PDO::FETCH_ASSOC);
-          if ($parent) {
-            $parents[] = $parent;
-          }
-        }
+        $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);
       } catch (PDOException $e) {
         // Handle database error
         error_log($e->getMessage());

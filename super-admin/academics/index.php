@@ -45,7 +45,7 @@ $account_type = isset($account_type) && $account_type !== '' ? (string) $account
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Dashboard - Academics | Rinda AMS</title>
+  <title>Dashboard - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <link rel="stylesheet" href="../css/simplebar.css">
   <link href="../overpass-font.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/feather.css">

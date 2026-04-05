@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="favicon.ico">
-  <title>Process - Assessments | Rinda AMS</title>
+  <title>Process - Assessments | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
 
   <link rel="stylesheet" href="../css/simplebar.css">
   <link href="overpass-font.css" rel="stylesheet">

@@ -2,12 +2,27 @@
 
 require('../settings.php');
 
-$user = 1;
+
+header('Content-Type: application/json; charset=utf-8');
+
+// CSRF validation
+$csrf = $_POST['csrf_token'] ?? '';
+if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    echo json_encode(['success' => false, 'message' => 'Invalid session. Please refresh and try again.']);
+    exit;
+}
+
+$user = (int) ($_SESSION['user_id'] ?? $_SESSION['staff_id'] ?? 1);
 
 // Check if class and subject are set in the POST data
 if (isset($_POST['class']) && isset($_POST['subject'])) {
-    $class = $_POST['class'];
-    $subject = $_POST['subject'];
+    $class = (int) $_POST['class'];
+    $subject = trim($_POST['subject']);
+
+    if (strlen($subject) > 100 || $subject === '') {
+        echo json_encode(['success' => false, 'message' => 'Subject name is required (max 100 characters).']);
+        exit;
+    }
 
     // Check if the subject with the same name already exists for the selected class
     $query = "SELECT * FROM subjects WHERE class_id = :class AND subject = :subject";

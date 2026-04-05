@@ -8,7 +8,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <link rel="icon" href="favicon.ico">
-    <title>Images - Resources | Rinda AMS</title>
+    <title>Images - Resources | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
     <!-- Simple bar CSS -->
     <link rel="stylesheet" href="../css/simplebar.css">
     <!-- Fonts CSS -->

@@ -35,7 +35,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="favicon.ico">
-  <title>Compile Results - Assessment | Rinda AMS</title>
+  <title>Compile Results - Assessment | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->

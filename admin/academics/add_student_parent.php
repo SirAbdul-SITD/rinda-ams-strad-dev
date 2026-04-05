@@ -17,7 +17,7 @@ if (isset($_POST['id'])) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="favicon.ico">
-  <title>Add Parent - Rinda AMS</title>
+  <title>Add Parent - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -309,7 +309,7 @@ if (isset($_POST['id'])) {
 
                       // Retrieve parent data from the database
                       try {
-                        $stmt = $pdo->query("SELECT * FROM parents");
+                        $stmt = $pdo->query("SELECT * FROM parents WHERE status = 1");
                         $parentsData = $stmt->fetchAll(PDO::FETCH_ASSOC);
                       } catch (PDOException $e) {
                         $response = ['success' => false, 'message' => 'Error fetching parent data: ' . $e->getMessage()];

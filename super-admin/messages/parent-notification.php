@@ -15,7 +15,7 @@ $content = isset($_COOKIE['content']) ? $_COOKIE['content'] : '';
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Compile Notification - Messages | Rinda AMS</title>
+  <title>Compile Notification - Messages | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -509,7 +509,7 @@ $content = isset($_COOKIE['content']) ? $_COOKIE['content'] : '';
                         <select required class="form-control select2-multi required" id="recipients" name="recipients"
                           aria-placeholder="Search Teachers" multiple>
                           <?php
-                          $query = "SELECT id, CONCAT(firstName, ' ', lastName) AS full_name FROM parents ORDER BY firstName ASC";
+                          $query = "SELECT id, CONCAT(firstName, ' ', lastName) AS full_name FROM parents WHERE status = 1 ORDER BY firstName ASC";
                           $stmt = $pdo->prepare($query);
                           $stmt->execute();
                           $teachers = $stmt->fetchAll(PDO::FETCH_ASSOC);

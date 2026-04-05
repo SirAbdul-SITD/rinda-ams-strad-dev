@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Parents - Academics | Rinda AMS</title>
+  <title>Parents - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -162,7 +162,7 @@
                       <tbody>
                         <?php
                         try {
-                          $sql = "SELECT * FROM parents ORDER BY id DESC";
+                          $sql = "SELECT * FROM parents WHERE status = 1 ORDER BY id DESC";
                           $stmt = $pdo->prepare($sql);
                           $stmt->execute();
                           $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);

@@ -123,7 +123,7 @@ try {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="favicon.ico">
-  <title>Lesson Content - <?= htmlspecialchars("$subject: $topic") ?> | Rinda AMS</title>
+  <title>Lesson Content - <?= htmlspecialchars("$subject: $topic") ?> | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->

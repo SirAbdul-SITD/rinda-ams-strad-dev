@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Add Parent | Rinda AMS</title>
+  <title>Add Parent | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
 
   <link rel="stylesheet" href="../css/simplebar.css">
   <link href="../overpass-font.css" rel="stylesheet">

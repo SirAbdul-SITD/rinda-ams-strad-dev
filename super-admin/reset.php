@@ -3,8 +3,17 @@ require_once 'db.php';
 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') {
-    $email = $_POST['email'];
-    $newPassword = $_POST['password'];
+    $email = trim($_POST['email'] ?? '');
+    $newPassword = $_POST['password'] ?? '';
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        echo json_encode(['success' => false, 'message' => 'Invalid email address.']);
+        exit;
+    }
+    if (strlen($newPassword) < 6) {
+        echo json_encode(['success' => false, 'message' => 'Password must be at least 6 characters.']);
+        exit;
+    }
 
     try {
       
@@ -32,7 +41,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_SERVER['HTTP_X_REQUESTED_W
             $response['message'] = 'No user found with the provided email, or the new password is the same as the old one';
         }
     } catch (PDOException $e) {
-        echo "Error: " . $e->getMessage();
+        error_log('reset.php error: ' . $e->getMessage());
+        echo json_encode(['success' => false, 'message' => 'An error occurred. Please try again.']);
     }
 
     header('Content-Type: application/json');

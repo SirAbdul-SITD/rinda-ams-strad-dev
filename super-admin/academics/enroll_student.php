@@ -12,7 +12,7 @@ require '../settings.php';
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Enroll into Islamiyyah - Academics | Rinda AMS</title>
+  <title>Enroll into Islamiyyah - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->

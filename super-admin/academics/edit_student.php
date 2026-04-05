@@ -105,7 +105,7 @@ $pickup_number3 = (string) $student['pickup_number3'];
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Edit Students - Academics | Rinda AMS</title>
+  <title>Edit Students - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
 
   <link rel="stylesheet" href="../css/simplebar.css">
   <link href="../overpass-font.css" rel="stylesheet">

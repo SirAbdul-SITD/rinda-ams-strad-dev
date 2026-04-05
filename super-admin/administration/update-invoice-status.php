@@ -17,7 +17,7 @@ if (isset($_POST['ref']) && isset($_POST['student_id'])) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Update Invoice Status - Administration | Rinda AMS</title>
+  <title>Update Invoice Status - Administration | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->

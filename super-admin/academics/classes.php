@@ -9,7 +9,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>All Classes - Academics | Rinda AMS</title>
+  <title>All Classes - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <link rel="stylesheet" href="../css/simplebar.css">
   <link href="../overpass-font.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/feather.css">
