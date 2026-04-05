@@ -2,8 +2,8 @@
 require '../settings.php';
 
 // Enable error reporting
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
 error_reporting(E_ALL);
 
 // Start session
@@ -15,13 +15,13 @@ if (session_status() === PHP_SESSION_NONE) {
 $upload_dir = './uploads/';
 
 if (!file_exists($upload_dir)) {
-    if (!mkdir($upload_dir, 0777, true)) {
+    if (!mkdir($upload_dir, 0755, true)) {
         die("Failed to create upload directory. Please create it manually at: $upload_dir");
     }
 }
 
 if (!is_writable($upload_dir)) {
-    if (!chmod($upload_dir, 0777)) {
+    if (!chmod($upload_dir, 0755)) {
         die("Directory not writable. Please run:<br>
             <code>sudo chown -R daemon:daemon $upload_dir</code><br>
             <code>sudo chmod -R 777 $upload_dir</code>");
@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Create physical directory if needed
                 $folder_path = $base_upload_dir . $folder_name;
                 if (!file_exists($folder_path)) {
-                    if (!mkdir($folder_path, 0777, true)) {
+                    if (!mkdir($folder_path, 0755, true)) {
                         throw new Exception("Failed to create folder directory");
                     }
                 }
@@ -139,7 +139,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($folder) {
                         $upload_path = $base_upload_dir . $folder['name'] . '/';
                         if (!file_exists($upload_path)) {
-                            mkdir($upload_path, 0777, true);
+                            mkdir($upload_path, 0755, true);
                         }
                     }
                 }
@@ -1464,8 +1464,8 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
     // Show toast notifications
     <?php if (isset($_SESSION['toast'])): ?>
       new Noty({
-        type: '<?= $_SESSION['toast']['type'] ?>',
-        text: '<?= $_SESSION['toast']['message'] ?>',
+        type: <?= json_encode(htmlspecialchars((string)($_SESSION['toast']['type'] ?? ''), ENT_QUOTES, 'UTF-8')) ?>,
+        text: <?= json_encode(htmlspecialchars((string)($_SESSION['toast']['message'] ?? ''), ENT_QUOTES, 'UTF-8')) ?>,
         timeout: 3000,
         progressBar: true,
         layout: 'topRight'

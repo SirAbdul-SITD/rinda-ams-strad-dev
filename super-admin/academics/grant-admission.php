@@ -264,7 +264,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   } catch (Exception $e) {
     // Rollback transaction on exception
     $pdo->rollBack();
-    $response = ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
+    $response = ['success' => false, 'message' => 'An error occurred. Please try again.'];
   }
 } else {
   // If the request method is not POST, return an error response

@@ -1,12 +1,12 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
 error_reporting(E_ALL);
 require('../settings.php');
 $user_id = $_SESSION['user_id'];
 
 set_exception_handler(function ($e) {
-  echo '<pre>' . $e->getMessage() . '</pre>';
+  error_log($e->getMessage());
   exit;
 });
 

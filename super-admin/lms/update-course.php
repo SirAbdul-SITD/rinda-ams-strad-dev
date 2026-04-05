@@ -115,7 +115,7 @@ try {
     if (isset($_FILES['thumbnail']) && $_FILES['thumbnail']['error'] === UPLOAD_ERR_OK) {
         $upload_dir = __DIR__ . '/course_thumbnails/';
         if (!file_exists($upload_dir)) {
-            if (!mkdir($upload_dir, 0777, true)) {
+            if (!mkdir($upload_dir, 0755, true)) {
                 throw new Exception("Failed to create upload directory: " . $upload_dir);
             }
         }

@@ -260,7 +260,7 @@ require('../settings.php');
                           }
                         }
                       } catch (PDOException $e) {
-                        echo '<div class="col-12 text-center text-danger">Error loading classes: ' . $e->getMessage() . '</div>';
+                        error_log($e->getMessage());
                       }
                       ?>
                     </div>

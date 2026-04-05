@@ -98,7 +98,7 @@ try {
     echo "<p><strong>Total records:</strong> " . $count['total'] . "</p>";
     
 } catch (PDOException $e) {
-    echo "<p><strong>Database Error:</strong> " . $e->getMessage() . "</p>";
+    error_log($e->getMessage());
     
     // Try alternative connection methods
     echo "<h3>Trying alternative connections...</h3>";

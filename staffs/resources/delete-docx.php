@@ -24,7 +24,7 @@ if (isset($_POST['id'])) {
         }
     } catch (PDOException $e) {
         // If an exception occurs, send an error response with the error message
-        echo json_encode(['status' => 'error', 'message' => 'Error: ' . $e->getMessage()]);
+        echo json_encode(['status' => 'error', 'message' => 'An error occurred. Please try again.']);
     }
 } else {
     // If the ID parameter is not set, send an error response

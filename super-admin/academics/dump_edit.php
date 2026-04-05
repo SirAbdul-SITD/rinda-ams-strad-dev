@@ -1,66 +1,77 @@
 <?php
-
 require_once '../settings.php';
 
-// Initialize response array
+header('Content-Type: application/json');
+
 $response = ['success' => false, 'message' => ''];
 
-// Check if the request method is POST
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    try {
-        // Begin transaction
-        $pdo->beginTransaction();
-
-        // Update student data
-        $updateColumns = [];
-        $updateValues = [];
-        $studentFields = [
-            'student_firstName',
-            'student_lastName',
-            'student_gender',
-            'student_dob',
-            'student_religion',
-            'student_address',
-            'student_country',
-            'student_state',
-            'student_city',
-            'admission_no',
-        ];
-
-        // Check if all required fields are provided
-        foreach ($studentFields as $field) {
-            if (empty($_POST[$field])) {
-                throw new Exception(ucfirst(str_replace('_', ' ', $field)) . ' is required.');
-            }
-            $updateColumns[] = str_replace('student_', '', $field) . ' = ?';
-            $updateValues[] = $_POST[$field];
-        }
-
-        // Prepare and execute the update statement for student data
-        $sqlStudent = "UPDATE students SET " . implode(', ', $updateColumns) . " WHERE admission_no = ?";
-        $updateValues[] = $_POST['admission_no']; // Add admission number to the update values
-        $stmtStudent = $pdo->prepare($sqlStudent);
-        $stmtStudent->execute($updateValues);
-
-        // Commit the transaction
-        $pdo->commit();
-
-        // Set success message
-        $response = ['success' => true, 'message' => 'Student info updated successfully.'];
-
-    } catch (Exception $e) {
-        // Rollback the transaction on error
-        $pdo->rollBack();
-
-        // Set error message
-        $response = ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
-    }
-} else {
-    // If the request method is not POST, return an error response
-    $response = ['success' => false, 'message' => 'Invalid request method.'];
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
+    exit;
 }
 
-// Send JSON response
-header('Content-Type: application/json');
+// Field whitelist and type validation
+$allowedFields = [
+    'student_firstName' => ['type' => 'string', 'max' => 100],
+    'student_lastName'  => ['type' => 'string', 'max' => 100],
+    'student_gender'    => ['type' => 'enum',   'values' => ['Male', 'Female', 'Other']],
+    'student_dob'       => ['type' => 'date'],
+    'student_religion'  => ['type' => 'string', 'max' => 100],
+    'student_address'   => ['type' => 'string', 'max' => 500],
+    'student_country'   => ['type' => 'string', 'max' => 100],
+    'student_state'     => ['type' => 'string', 'max' => 100],
+    'student_city'      => ['type' => 'string', 'max' => 100],
+    'admission_no'      => ['type' => 'string', 'max' => 50],
+];
+
+try {
+    $pdo->beginTransaction();
+
+    $updateColumns = [];
+    $updateValues  = [];
+
+    foreach ($allowedFields as $field => $rules) {
+        $value = isset($_POST[$field]) ? trim((string) $_POST[$field]) : '';
+
+        if ($value === '') {
+            throw new Exception(ucfirst(str_replace(['student_', '_'], ['', ' '], $field)) . ' is required.');
+        }
+
+        // Type validation
+        if ($rules['type'] === 'string' && strlen($value) > $rules['max']) {
+            throw new Exception(ucfirst(str_replace(['student_', '_'], ['', ' '], $field)) . ' is too long.');
+        }
+        if ($rules['type'] === 'date' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
+            throw new Exception('Invalid date format for ' . $field . '. Expected YYYY-MM-DD.');
+        }
+        if ($rules['type'] === 'enum' && !in_array($value, $rules['values'], true)) {
+            throw new Exception('Invalid value for ' . $field . '.');
+        }
+
+        $col = str_replace('student_', '', $field);
+        $updateColumns[] = "`$col` = ?";
+        $updateValues[]  = $value;
+    }
+
+    $admissionNo = trim((string) ($_POST['admission_no'] ?? ''));
+    if ($admissionNo === '') {
+        throw new Exception('Admission number is required.');
+    }
+
+    $sql  = "UPDATE students SET " . implode(', ', $updateColumns) . " WHERE admission_no = ?";
+    $updateValues[] = $admissionNo;
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($updateValues);
+
+    $pdo->commit();
+    $response = ['success' => true, 'message' => 'Student info updated successfully.'];
+
+} catch (Exception $e) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+    error_log('dump_edit error: ' . $e->getMessage());
+    $response = ['success' => false, 'message' => $e->getMessage()];
+}
+
 echo json_encode($response);
-?>

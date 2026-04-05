@@ -1,0 +1,96 @@
+<?php
+/**
+ * Centralized configuration loader.
+ * Reads database credentials from .env file at project root.
+ * All modules (admin, staffs, super-admin, application) should use this.
+ */
+
+// Prevent direct access
+if (basename($_SERVER['PHP_SELF'] ?? '') === 'config.php') {
+    http_response_code(403);
+    exit('Forbidden');
+}
+
+/**
+ * Load .env file and return values as associative array.
+ */
+function load_env(string $path): array
+{
+    $env = [];
+    if (!file_exists($path)) {
+        return $env;
+    }
+    $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        $line = trim($line);
+        if ($line === '' || $line[0] === '#') {
+            continue;
+        }
+        $parts = explode('=', $line, 2);
+        if (count($parts) === 2) {
+            $key = trim($parts[0]);
+            $value = trim($parts[1]);
+            $env[$key] = $value;
+        }
+    }
+    return $env;
+}
+
+// Load environment variables from project root
+$_ENV_CONFIG = load_env(__DIR__ . '/../.env');
+
+// Database configuration
+define('DB_HOST', $_ENV_CONFIG['DB_HOST'] ?? 'localhost');
+define('DB_USERNAME', $_ENV_CONFIG['DB_USERNAME'] ?? 'root');
+define('DB_PASSWORD', $_ENV_CONFIG['DB_PASSWORD'] ?? '');
+define('DB_DATABASE', $_ENV_CONFIG['DB_DATABASE'] ?? 'rinda');
+
+// Production mode: disable error display, enable logging
+ini_set('display_errors', '0');
+ini_set('display_startup_errors', '0');
+ini_set('log_errors', '1');
+error_reporting(E_ALL);
+
+/**
+ * Create a PDO database connection with secure defaults.
+ */
+function create_pdo(): PDO
+{
+    try {
+        $pdo = new PDO(
+            'mysql:host=' . DB_HOST . ';dbname=' . DB_DATABASE . ';charset=utf8mb4',
+            DB_USERNAME,
+            DB_PASSWORD,
+            [
+                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES   => false,
+            ]
+        );
+        return $pdo;
+    } catch (PDOException $e) {
+        error_log('Database Connection Error: ' . $e->getMessage());
+        http_response_code(500);
+        exit('Server error. Please try again later.');
+    }
+}
+
+/**
+ * HTML-escape helper to prevent XSS.
+ */
+if (!function_exists('e')) {
+    function e(string $value): string
+    {
+        return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+    }
+}
+
+/**
+ * JSON-escape helper for embedding PHP values in JavaScript.
+ */
+if (!function_exists('js_escape')) {
+    function js_escape($value): string
+    {
+        return json_encode($value, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE);
+    }
+}

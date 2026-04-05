@@ -11,7 +11,7 @@ $base_upload_dir = '/opt/lampp/htdocs/strad/super-admin/lms/uploads/';
 
 // Ensure base upload directory exists and is writable
 if (!file_exists($base_upload_dir)) {
-    if (!mkdir($base_upload_dir, 0777, true)) {
+    if (!mkdir($base_upload_dir, 0755, true)) {
         die("Failed to create upload directory. Please create it manually at: $base_upload_dir");
     }
 }
@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $folder_path .= $parent['name'] . '/';
                         // Ensure parent directory exists
                         if (!file_exists($folder_path)) {
-                            if (!mkdir($folder_path, 0777, true)) {
+                            if (!mkdir($folder_path, 0755, true)) {
                                 throw new Exception("Parent directory doesn't exist and couldn't be created");
                             }
                         }
@@ -78,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $folder_path .= $folder_name;
                 
                 if (!file_exists($folder_path)) {
-                    if (!mkdir($folder_path, 0777, true)) {
+                    if (!mkdir($folder_path, 0755, true)) {
                         throw new Exception("Failed to create folder directory at: $folder_path");
                     }
                 }
@@ -149,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $upload_path .= $folder['name'] . '/';
                         // Ensure target directory exists
                         if (!file_exists($upload_path)) {
-                            if (!mkdir($upload_path, 0777, true)) {
+                            if (!mkdir($upload_path, 0755, true)) {
                                 throw new Exception("Target directory doesn't exist and couldn't be created");
                             }
                         }
@@ -1311,8 +1311,8 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
     // Show toast notifications
     <?php if (isset($_SESSION['toast'])): ?>
       new Noty({
-        type: '<?= $_SESSION['toast']['type'] ?>',
-        text: '<?= $_SESSION['toast']['message'] ?>',
+        type: <?= json_encode(htmlspecialchars((string)($_SESSION['toast']['type'] ?? ''), ENT_QUOTES, 'UTF-8')) ?>,
+        text: <?= json_encode(htmlspecialchars((string)($_SESSION['toast']['message'] ?? ''), ENT_QUOTES, 'UTF-8')) ?>,
         timeout: 3000,
         progressBar: true,
         layout: 'topRight'

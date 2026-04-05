@@ -65,8 +65,10 @@ try {
         ];
 
         $curl = curl_init();
+        $cf_account_id = $_ENV_CONFIG['CLOUDFLARE_ACCOUNT_ID'] ?? '';
+        $api_token = $_ENV_CONFIG['CLOUDFLARE_API_TOKEN'] ?? '';
         curl_setopt_array($curl, [
-            CURLOPT_URL => "https://api.cloudflare.com/client/v4/accounts/d1e60664f7c51233c8e7a57dfac06c45/ai/run/@cf/meta/llama-3-8b-instruct",
+            CURLOPT_URL => "https://api.cloudflare.com/client/v4/accounts/{$cf_account_id}/ai/run/@cf/meta/llama-3-8b-instruct",
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_MAXREDIRS => 10,
@@ -75,7 +77,7 @@ try {
             CURLOPT_CUSTOMREQUEST => "POST",
             CURLOPT_POSTFIELDS => json_encode($data),
             CURLOPT_HTTPHEADER => [
-                "Authorization: Bearer uR7zBKWFD1nyU63AWTvry6wNBFkJfRkCfz8LnuBf",
+                "Authorization: Bearer {$api_token}",
                 "Content-Type: application/json"
             ],
         ]);

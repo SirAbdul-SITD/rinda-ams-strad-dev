@@ -627,7 +627,7 @@
 
 
                   </div>
-                  <input type="hidden" name="admission_no" value="<?= $_POST['admission_no'] ?>">
+                  <input type="hidden" name="admission_no" value="<?= htmlspecialchars($_POST['admission_no'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                 </form>
               </div> <!-- .card-body -->
             </div> <!-- .card -->

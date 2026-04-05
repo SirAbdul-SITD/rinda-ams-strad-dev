@@ -1,0 +1,24 @@
+# Environment configuration
+.env
+
+# Error logs
+error_log
+*/error_log
+*/*/error_log
+
+# OS files
+.DS_Store
+*/.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Debug/test files
+test_*.php
+debug_*.php
+temp.php
+testground.php

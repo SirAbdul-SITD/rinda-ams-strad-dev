@@ -1,7 +1,7 @@
 <?php
 // Enable error reporting
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
 error_reporting(E_ALL);
 
 require_once('../settings.php');
@@ -16,7 +16,7 @@ $upload_dir = '/opt/lampp/htdocs/strad/super-admin/lms/uploads/documents/';
 
 // Create upload directory if it doesn't exist
 if (!file_exists($upload_dir)) {
-    mkdir($upload_dir, 0777, true);
+    mkdir($upload_dir, 0755, true);
 }
 
 // Debug logging
@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $folder_path = $upload_dir . $folder . '/';
                 if (!file_exists($folder_path)) {
-                    mkdir($folder_path, 0777, true);
+                    mkdir($folder_path, 0755, true);
                 }
 
                 $file_name = $_FILES['document_file']['name'];
@@ -115,7 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $new_folder_path = $upload_dir . $new_folder . '/';
 
                     if (!file_exists($new_folder_path)) {
-                        mkdir($new_folder_path, 0777, true);
+                        mkdir($new_folder_path, 0755, true);
                     }
 
                     $new_path = $new_folder_path . basename($old_path);
@@ -1178,8 +1178,8 @@ function formatSize($bytes) {
     // Show toast notifications
     <?php if (isset($_SESSION['toast'])): ?>
       new Noty({
-        type: '<?= $_SESSION['toast']['type'] ?>',
-        text: '<?= $_SESSION['toast']['message'] ?>',
+        type: <?= json_encode(htmlspecialchars((string)($_SESSION['toast']['type'] ?? ''), ENT_QUOTES, 'UTF-8')) ?>,
+        text: <?= json_encode(htmlspecialchars((string)($_SESSION['toast']['message'] ?? ''), ENT_QUOTES, 'UTF-8')) ?>,
         timeout: 3000,
         progressBar: true,
         layout: 'topRight'

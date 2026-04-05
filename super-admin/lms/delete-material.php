@@ -46,7 +46,7 @@ try {
     http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => 'Error: ' . $e->getMessage()
+        'message' => 'An error occurred. Please try again.'
     ]);
 }
 ?>

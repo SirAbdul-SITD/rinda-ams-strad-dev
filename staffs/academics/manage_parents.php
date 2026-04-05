@@ -270,7 +270,7 @@ if (isset($_POST['id'])) {
         }
       } catch (PDOException $e) {
         // Handle database error
-        echo 'Error: ' . $e->getMessage();
+        error_log($e->getMessage());
         die();
       }
     } else {

@@ -209,7 +209,7 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
                             $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                           }
                         } catch (PDOException $e) {
-                          echo 'Error: ' . $e->getMessage();
+                          error_log($e->getMessage());
                           die();
                         }
 

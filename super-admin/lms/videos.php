@@ -1,6 +1,6 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
 error_reporting(E_ALL);
 
 require_once('../settings.php');
@@ -586,8 +586,8 @@ $(document).ready(function() {
     // Show toast notifications
     <?php if (isset($_SESSION['toast'])): ?>
         new Noty({
-            type: '<?= $_SESSION['toast']['type'] ?>',
-            text: '<?= $_SESSION['toast']['message'] ?>',
+            type: <?= json_encode(htmlspecialchars((string)($_SESSION['toast']['type'] ?? ''), ENT_QUOTES, 'UTF-8')) ?>,
+            text: <?= json_encode(htmlspecialchars((string)($_SESSION['toast']['message'] ?? ''), ENT_QUOTES, 'UTF-8')) ?>,
             timeout: 3000,
             progressBar: true,
             layout: 'topRight'

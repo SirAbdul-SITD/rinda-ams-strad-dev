@@ -1,10 +1,14 @@
 <?php
 
-// Cloudflare API endpoint
-$api_url = 'https://api.cloudflare.com/client/v4/accounts/d1e60664f7c51233c8e7a57dfac06c45/ai/run/@cf/meta/llama-2-7b-chat-int8';
+// Load config for API credentials
+require_once __DIR__ . '/../../includes/config.php';
 
-// API token
-$api_token = 'CdxR28zn5E_OQX_wCnWd-DO40yOWWuHpZJJ4R6vf';
+// Cloudflare API endpoint
+$cf_account_id = $_ENV_CONFIG['CLOUDFLARE_ACCOUNT_ID'] ?? '';
+$api_url = 'https://api.cloudflare.com/client/v4/accounts/' . $cf_account_id . '/ai/run/@cf/meta/llama-2-7b-chat-int8';
+
+// API token from environment
+$api_token = $_ENV_CONFIG['CLOUDFLARE_API_TOKEN'] ?? '';
 
 // Data to be sent in the request
 $data = array(
@@ -32,7 +36,7 @@ curl_setopt_array($curl, array(
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_ENCODING => '',
     CURLOPT_MAXREDIRS => 10,
-    CURLOPT_TIMEOUT => 0,
+    CURLOPT_TIMEOUT => 30,
     CURLOPT_FOLLOWLOCATION => true,
     CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
     CURLOPT_CUSTOMREQUEST => 'POST',
@@ -48,13 +52,11 @@ $response = curl_exec($curl);
 
 // Check for errors
 if (curl_errno($curl)) {
-    echo 'Error: ' . curl_error($curl);
+    error_log('Cloudflare API Error: ' . curl_error($curl));
+    echo json_encode(['error' => 'API request failed']);
+} else {
+    echo $response;
 }
 
 // Close cURL session
 curl_close($curl);
-
-// Output the response
-echo $response;
-
-?>

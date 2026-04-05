@@ -3,7 +3,7 @@ require_once '../settings.php';
 
 // Enable error reporting for debugging
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
 
 // Function to log errors with more details
 function logError($message, $context = []) {
@@ -21,7 +21,7 @@ try {
     $length = isset($_POST['length']) ? intval($_POST['length']) : 10;
     $search = isset($_POST['search']['value']) ? $_POST['search']['value'] : '';
     $order_column = isset($_POST['order'][0]['column']) ? intval($_POST['order'][0]['column']) : 5;
-    $order_dir = isset($_POST['order'][0]['dir']) ? $_POST['order'][0]['dir'] : 'desc';
+    $order_dir = isset($_POST['order'][0]['dir']) && in_array(strtolower($_POST['order'][0]['dir']), ['asc', 'desc']) ? strtolower($_POST['order'][0]['dir']) : 'desc';
 
     // Log request parameters
     logError("Request parameters", [

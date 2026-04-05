@@ -90,12 +90,12 @@ try {
         // Check if directory exists and is writable
         if (!file_exists($full_upload_dir)) {
             // Try to create directory with proper permissions
-            if (!@mkdir($full_upload_dir, 0777, true)) {
+            if (!@mkdir($full_upload_dir, 0755, true)) {
                 error_log("Failed to create directory: " . $full_upload_dir . " - Error: " . error_get_last()['message']);
                 sendJsonResponse(false, 'Error creating upload directory. Please check server permissions.');
             }
             // Ensure proper permissions after creation
-            @chmod($full_upload_dir, 0777);
+            @chmod($full_upload_dir, 0755);
         } elseif (!is_writable($full_upload_dir)) {
             error_log("Directory not writable: " . $full_upload_dir . " - Current permissions: " . substr(sprintf('%o', fileperms($full_upload_dir)), -4));
             sendJsonResponse(false, 'Upload directory is not writable. Please check server permissions.');

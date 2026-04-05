@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
-ini_set('display_errors', '1');
-ini_set('log_errors', '1');
+
+// Load centralized config
+require_once __DIR__ . '/../includes/config.php';
+
 // Start or resume the session safely
 if (session_status() === PHP_SESSION_NONE) {
 	session_start();
@@ -12,7 +14,6 @@ $user_id = $_SESSION['user_id'] ?? null;
 $email = $_SESSION['email'] ?? null;
 
 if (!$user_id || !$email) {
-	// store only safe path (avoid weird redirect payloads)
 	$_SESSION['redirect_url'] = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
 	header("Location: ../login.php");
 	exit();
@@ -25,27 +26,7 @@ if ($admin_rights !== 3) {
 }
 
 // ---------- DB Connection ----------
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "rinda";
-
-try {
-	$pdo = new PDO(
-		"mysql:host={$servername};dbname={$database};charset=utf8mb4",
-		$username,
-		$password,
-		[
-			PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-			PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-			PDO::ATTR_EMULATE_PREPARES => false,
-		]
-	);
-} catch (PDOException $e) {
-	error_log("Database Connection Error: " . $e->getMessage());
-	http_response_code(500);
-	exit("Server error. Please try again later.");
-}
+$pdo = create_pdo();
 
 // ---------- General Settings ----------
 $curr_session = '';
@@ -58,7 +39,6 @@ $school_address = '';
 $days_opened = 0;
 
 try {
-	// Make deterministic (adjust id/column name if different)
 	$stmt_session = $pdo->query("SELECT * FROM general_settings LIMIT 1");
 	$session_row = $stmt_session->fetch();
 
@@ -99,10 +79,3 @@ $full_name = (isset($_SESSION['first_name'], $_SESSION['last_name']))
 
 $account_type = (string) ($_SESSION['account_type'] ?? 'Staff');
 $gender = (string) ($_SESSION['gender'] ?? 'Male');
-
-if (!function_exists('e')) {
-	function e(string $value): string
-	{
-		return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-	}
-}

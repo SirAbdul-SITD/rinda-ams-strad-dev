@@ -38,7 +38,7 @@ try {
     $start = $_POST['start'] ?? 0;
     $length = $_POST['length'] ?? 10;
     $order_column = $_POST['order'][0]['column'] ?? 0;
-    $order_dir = $_POST['order'][0]['dir'] ?? 'desc';
+    $order_dir = (isset($_POST['order'][0]['dir']) && in_array(strtolower($_POST['order'][0]['dir']), ['asc', 'desc'])) ? strtolower($_POST['order'][0]['dir']) : 'desc';
     
     // Map column index to column name
     $columns = ['course_name', 'subject', 'class_level', 'description', 'status'];

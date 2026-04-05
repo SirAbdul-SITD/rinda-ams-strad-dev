@@ -1,6 +1,6 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
 error_reporting(E_ALL);
 
 require_once('../settings.php');
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Create folder if needed
                 if (!file_exists($folder_path)) {
-                    if (!mkdir($folder_path, 0777, true)) {
+                    if (!mkdir($folder_path, 0755, true)) {
                         throw new Exception("Failed to create folder: $folder_path");
                     }
                 }
@@ -105,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     $new_folder_path = AUDIO_BASE_PATH . $new_folder['name'] . '/';
                     if (!file_exists($new_folder_path)) {
-                        if (!mkdir($new_folder_path, 0777, true)) {
+                        if (!mkdir($new_folder_path, 0755, true)) {
                             throw new Exception("Failed to create new folder path.");
                         }
                     }
@@ -161,7 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         } catch (Exception $e) {
             debug_log("Error: " . $e->getMessage());
-            $_SESSION['toast'] = ['type' => 'danger', 'message' => 'Error: ' . $e->getMessage()];
+            $_SESSION['toast'] = ['type' => 'danger', 'message' => 'An error occurred. Please try again.'];
             header("Location: audio.php");
             exit();
         }
@@ -943,8 +943,8 @@ try {
     // Show toast notification if exists
     <?php if (isset($_SESSION['toast'])): ?>
       new Noty({
-        type: '<?= $_SESSION['toast']['type'] ?>',
-        text: '<?= $_SESSION['toast']['message'] ?>',
+        type: <?= json_encode(htmlspecialchars((string)($_SESSION['toast']['type'] ?? ''), ENT_QUOTES, 'UTF-8')) ?>,
+        text: <?= json_encode(htmlspecialchars((string)($_SESSION['toast']['message'] ?? ''), ENT_QUOTES, 'UTF-8')) ?>,
         timeout: 3000,
         progressBar: true,
         layout: 'topRight'

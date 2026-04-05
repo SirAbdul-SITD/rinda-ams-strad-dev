@@ -286,7 +286,7 @@
                           $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (PDOException $e) {
                           // Handle database error
-                          echo 'Error: ' . $e->getMessage();
+                          error_log($e->getMessage());
                           die();
                         }
                         if (count($students) != 0) {
@@ -345,7 +345,7 @@
                           $stmt->execute();
                           $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (PDOException $e) {
-                          echo 'Error: ' . $e->getMessage();
+                          error_log($e->getMessage());
                           die();
                         }
                         if (count($classes) != 0) {
@@ -376,7 +376,7 @@
                           $stmt->execute();
                           $allStudents = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (PDOException $e) {
-                          echo 'Error: ' . $e->getMessage();
+                          error_log($e->getMessage());
                           die();
                         }
                         if (count($allStudents) != 0) {

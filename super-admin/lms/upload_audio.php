@@ -23,17 +23,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
             throw new Exception("Title is required.");
         }
 
-        // Validate file type
-        $allowed_types = ['audio/mpeg', 'audio/wav', 'audio/ogg', 'audio/mp3'];
-        $file_type = $_FILES['audio_file']['type'];
+        // Validate file type using finfo (not client-supplied MIME)
+        $allowed_types = ['audio/mpeg', 'audio/wav', 'audio/ogg', 'audio/x-wav'];
+        $finfo     = finfo_open(FILEINFO_MIME_TYPE);
+        $file_type = finfo_file($finfo, $_FILES['audio_file']['tmp_name']);
+        finfo_close($finfo);
 
-        if (!in_array($file_type, $allowed_types)) {
+        // Validate extension too
+        $file_ext_check = strtolower(pathinfo($_FILES['audio_file']['name'], PATHINFO_EXTENSION));
+        $allowed_exts   = ['mp3', 'wav', 'ogg'];
+
+        if (!in_array($file_type, $allowed_types) || !in_array($file_ext_check, $allowed_exts)) {
             throw new Exception("Invalid file type. Only MP3, WAV, and OGG files are allowed.");
+        }
+
+        // File size limit: 50MB
+        if ($_FILES['audio_file']['size'] > 50 * 1024 * 1024) {
+            throw new Exception("File too large. Maximum size is 50MB.");
         }
 
         // Create upload directory if not exists
         $upload_dir = '../../uploads/audio/';
-        if (!file_exists($upload_dir) && !mkdir($upload_dir, 0777, true)) {
+        if (!file_exists($upload_dir) && !mkdir($upload_dir, 0755, true)) {
             throw new Exception("Failed to create upload directory.");
         }
 
@@ -65,10 +76,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 
     } catch (Exception $e) {
         // Log error to file and session
-        file_put_contents('debug_log.txt', "[" . date('Y-m-d H:i:s') . "] Error: " . $e->getMessage() . "\n", FILE_APPEND);
+        error_log("[upload_audio] Error: " . $e->getMessage());
         $_SESSION['toast'] = [
             'type' => 'danger',
-            'message' => 'Error: ' . $e->getMessage()
+            'message' => 'An error occurred. Please try again.'
         ];
     }
 

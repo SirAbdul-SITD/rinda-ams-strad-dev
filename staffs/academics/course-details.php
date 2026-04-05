@@ -1,6 +1,6 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
 error_reporting(E_ALL);
 ?>
 <?php 
@@ -131,7 +131,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             if ($_POST['material_type'] != 'link' && !empty($_FILES['material_file']['name'])) {
                 // Create course folder if it doesn't exist
                 if (!file_exists($courseFolder)) {
-                    if (!mkdir($courseFolder, 0777, true)) {
+                    if (!mkdir($courseFolder, 0755, true)) {
                         throw new Exception("Failed to create course folder: " . $courseFolder);
                     }
                 }
@@ -139,7 +139,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 // Create subfolder by material type if it doesn't exist
                 $typeFolder = $courseFolder . '/' . $_POST['material_type'] . 's';
                 if (!file_exists($typeFolder)) {
-                    if (!mkdir($typeFolder, 0777, true)) {
+                    if (!mkdir($typeFolder, 0755, true)) {
                         throw new Exception("Failed to create material type folder: " . $typeFolder);
                     }
                 }
@@ -209,7 +209,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             if ($_POST['material_type'] != 'link' && !empty($_FILES['material_file']['name'])) {
                 // Create course folder if it doesn't exist
                 if (!file_exists($courseFolder)) {
-                    if (!mkdir($courseFolder, 0777, true)) {
+                    if (!mkdir($courseFolder, 0755, true)) {
                         throw new Exception("Failed to create course folder: " . $courseFolder);
                     }
                 }
@@ -217,7 +217,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 // Create subfolder by material type
                 $typeFolder = $courseFolder . '/' . $_POST['material_type'] . 's';
                 if (!file_exists($typeFolder)) {
-                    if (!mkdir($typeFolder, 0777, true)) {
+                    if (!mkdir($typeFolder, 0755, true)) {
                         throw new Exception("Failed to create material type folder: " . $typeFolder);
                     }
                 }
@@ -1473,7 +1473,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     // Success message handling
     <?php if (isset($_GET['success'])): ?>
-      var successType = '<?= $_GET['success'] ?>';
+      var successType = <?= json_encode(htmlspecialchars($_GET['success'] ?? '', ENT_QUOTES, 'UTF-8')) ?>;
       var message = '';
       switch(successType) {
         case 'topic_added':
@@ -1506,7 +1506,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     // Error message handling
     <?php if (isset($_GET['error'])): ?>
-      var errorMessage = '<?= addslashes($_GET['error']) ?>';
+      var errorMessage = <?= json_encode(htmlspecialchars($_GET['error'] ?? '', ENT_QUOTES, 'UTF-8')) ?>;
       showAlert('danger', errorMessage);
       
       // Remove error parameter from URL

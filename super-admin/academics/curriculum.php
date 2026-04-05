@@ -1,7 +1,7 @@
 <?php
 require('../settings.php');
 if (isset($_GET['class'])) {
-  $class = $_GET['class'];
+  $class = isset($_GET['class']) ? trim($_GET['class']) : '';
 } else {
   throw new Exception("Error: No class selected", 1);
 }
@@ -263,7 +263,7 @@ if (isset($_GET['class'])) {
                 <div class="card shadow">
                   <div class="card-body">
                     <h5 class="card-title">
-                      <?= $class ?>
+                      <?= htmlspecialchars($class, ENT_QUOTES, 'UTF-8') ?>
                     </h5>
                     <p class="card-text">Choose a subject to view its curriculum</p>
                     <div class="toolbar row mb-3">
@@ -274,8 +274,8 @@ if (isset($_GET['class'])) {
                               <label class="my-1 mr-2 sr-only" for="subjectSelect">Status</label>
                               <?php
                               // Fetch subjects for 'Primary 2'
-                              $query = "SELECT DISTINCT subject FROM curriculums WHERE class = '$class'";
-                              $statement = $pdo->query($query);
+                              $statement = $pdo->prepare("SELECT DISTINCT subject FROM curriculums WHERE LOWER(class) = LOWER(:class)");
+                              $statement->execute([':class' => $class]);
 
                               // Create select options
                               echo '<select class="custom-select my-1 mr-sm-2" id="subjectSelect">';
@@ -283,7 +283,8 @@ if (isset($_GET['class'])) {
 
                               // Loop through the fetched subjects and add them as options
                               while ($row = $statement->fetch(PDO::FETCH_ASSOC)) {
-                                echo '<option value="' . $row['subject'] . '">' . $row['subject'] . '</option>';
+                                $subj = htmlspecialchars($row['subject'], ENT_QUOTES, 'UTF-8');
+                                echo '<option value="' . \$subj . '">' . \$subj . '</option>';
                               }
 
                               echo '</select>';

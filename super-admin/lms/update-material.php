@@ -34,14 +34,14 @@ try {
     if ($_POST['material_type'] != 'link' && !empty($_FILES['material_file']['name'])) {
         // Create folders if they don't exist
         if (!file_exists($courseFolder)) {
-            if (!mkdir($courseFolder, 0777, true)) {
+            if (!mkdir($courseFolder, 0755, true)) {
                 throw new Exception("Failed to create course folder");
             }
         }
         
         $typeFolder = $courseFolder . '/' . $_POST['material_type'] . 's';
         if (!file_exists($typeFolder)) {
-            if (!mkdir($typeFolder, 0777, true)) {
+            if (!mkdir($typeFolder, 0755, true)) {
                 throw new Exception("Failed to create material type folder");
             }
         }
@@ -116,7 +116,7 @@ try {
     http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => 'Error: ' . $e->getMessage()
+        'message' => 'An error occurred. Please try again.'
     ]);
 }
 ?>

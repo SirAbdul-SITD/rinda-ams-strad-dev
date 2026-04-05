@@ -183,7 +183,7 @@
                             $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                           }
                         } catch (PDOException $e) {
-                          echo 'Error: ' . $e->getMessage();
+                          error_log($e->getMessage());
                           die();
                         }
 
