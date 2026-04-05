@@ -1,5 +1,7 @@
 <?php
-require("settings.php");
+require('../settings.php');
+
+\$api_key = \$_ENV_CONFIG['OPENAI_API_KEY'] ?? '';
 
 if (isset($_GET['subtopic'])) {
 
@@ -71,7 +73,8 @@ if (isset($_GET['subtopic'])) {
         if (curl_errno($ch)) {
             echo 'cURL error: ' . curl_error($ch);
         } else {
-            $content = $api_response['choices'][0]['message']['content'];
+            $responseData = json_decode($api_response, true);
+            $content = $responseData['choices'][0]['message']['content'] ?? '';
 
             $stmt = $pdo->prepare("INSERT INTO curriculum_contents (class, subject, topic, subtopic, content) VALUES (:class, :subject, :topic, :subtopic, :content)");
             $stmt->bindParam(':class', $class, PDO::PARAM_STR);

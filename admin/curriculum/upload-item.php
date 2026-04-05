@@ -2,7 +2,7 @@
 // Check if the form is submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Include your database connection file
-    include "settings.php"; // Replace "db_connection.php" with the actual filename
+    include '../settings.php'; // Replace "db_connection.php" with the actual filename
 
     // Define variables and initialize with empty values
     $name = $class = $subject = $folder = $permission = $file = "";

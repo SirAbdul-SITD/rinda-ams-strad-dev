@@ -1,6 +1,6 @@
 <?php
 
-require 'settings.php';
+require '../settings.php';
 
 // OpenAI API endpoint
 $api_url = 'https://api.openai.com/v1/chat/completions';

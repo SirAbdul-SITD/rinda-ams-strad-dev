@@ -403,7 +403,7 @@
                         </div>
                         <form id="start-new">
                             <div class="modal-body">
-                                <p>Enter your email to receive your application reference number and subsiquent update on your update application.</p>
+                                <p>Enter your email to receive your application reference number and subsequent updates on your application.</p>
                                 <input type="email" name="email" id="email" class="form-control w-100" required placeholder="example@email.com">
                             </div>
                             <div class="modal-footer">
@@ -446,7 +446,7 @@
                                     <div class="hand minute"></div>
                                 </div>
                             </div>
-                            <strong>Proccessing <span class="dot-flashing"></span></strong>
+                            <strong>Processing <span class="dot-flashing"></span></strong>
                         </div>
                     </div>
                 </div>

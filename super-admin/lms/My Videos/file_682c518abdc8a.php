@@ -30,8 +30,7 @@ if (!is_writable($upload_dir)) {
 
 // Debug logging
 function debug_log($message) {
-    file_put_contents('file_manager_debug.log', date('[Y-m-d H:i:s] ') . $message . PHP_EOL, FILE_APPEND);
-}
+    }
 
 // Handle form submissions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

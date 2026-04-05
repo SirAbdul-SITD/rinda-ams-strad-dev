@@ -171,7 +171,7 @@
                         <?php
                         try {
                           // Prepare SQL statement to fetch student data
-                          $sql = "SELECT DISTINCT s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, s.2ndClass_id, s.init_class_id, s.session,
+                          $sql = "SELECT DISTINCT s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, s.`2ndClass_id`, s.init_class_id, s.session,
                 CASE 
                     WHEN s.term = 1 THEN 'First Term'
                     WHEN s.term = 2 THEN 'Second Term'
@@ -180,7 +180,7 @@
                 END AS term,
                 s.join_date 
             FROM students s
-            INNER JOIN classes c ON s.class_id = c.id OR s.2ndClass_id = c.id";
+            INNER JOIN classes c ON s.class_id = c.id OR s.`2ndClass_id` = c.id";
                           $stmt = $pdo->prepare($sql);
                           $stmt->execute();
                           $students = $stmt->fetchAll(PDO::FETCH_ASSOC);

@@ -10,19 +10,14 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // Debug logging
-function debug_log($message) {
-    file_put_contents('audio_debug.log', date('Y-m-d H:i:s') . ' - ' . $message . "\n", FILE_APPEND);
-}
 
 define('AUDIO_BASE_PATH', '/opt/lampp/htdocs/strad/super-admin/lms/uploads/audio/');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    debug_log('POST request received');
 
     if (isset($_POST['action'])) {
         try {
             $action = $_POST['action'];
-            debug_log("Action: $action");
 
             if ($action === 'upload_audio') {
                 if (empty($_POST['title'])) throw new Exception("Title is required.");
@@ -65,7 +60,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $filename = uniqid('audio_') . '.' . $file_ext;
                 $file_path = $folder_path . $filename;
 
-                debug_log("Saving to: $file_path");
 
                 if (!move_uploaded_file($_FILES['audio_file']['tmp_name'], $file_path)) {
                     throw new Exception("Failed to move uploaded file.");
@@ -160,7 +154,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit();
 
         } catch (Exception $e) {
-            debug_log("Error: " . $e->getMessage());
             $_SESSION['toast'] = ['type' => 'danger', 'message' => 'An error occurred. Please try again.'];
             header("Location: audio.php");
             exit();
@@ -190,7 +183,6 @@ try {
     $stmt = $pdo->query("SELECT id, name FROM folders ORDER BY name");
     $folders = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    debug_log("Database error: " . $e->getMessage());
     $total_audio = 0;
     $total_plays = 0;
     $audio_files = [];

@@ -20,9 +20,6 @@ if (!file_exists($upload_dir)) {
 }
 
 // Debug logging
-function debug_log($message) {
-    file_put_contents('document_debug.log', date('[Y-m-d H:i:s] ') . $message . PHP_EOL, FILE_APPEND);
-}
 
 // Handle form submissions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -254,7 +251,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit();
         }
     } catch (Exception $e) {
-        debug_log("Error: " . $e->getMessage());
         $_SESSION['toast'] = [
             'type' => 'danger',
             'message' => $e->getMessage()
@@ -303,7 +299,6 @@ try {
     $subjects = [];
     $folders = [];
     
-    debug_log("Database error: " . $e->getMessage());
 }
 
 // Function to get file icon based on type

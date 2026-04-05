@@ -19,7 +19,7 @@ try {
     // Verify the penalty belongs to a student assigned to the logged-in teacher
     $verify_sql = "SELECT p.id FROM penalties p
                    INNER JOIN students s ON p.student_id = s.id
-                   INNER JOIN classes c ON s.class_id = c.id OR s.2ndClass_id = c.id
+                   INNER JOIN classes c ON s.class_id = c.id OR s.`2ndClass_id` = c.id
                    INNER JOIN assigned_classes a ON c.id = a.class_id
                    WHERE p.id = :penalty_id AND a.teacher_id = :user_id";
     $verify_stmt = $pdo->prepare($verify_sql);

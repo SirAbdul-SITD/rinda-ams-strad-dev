@@ -16,13 +16,14 @@ if (isset($_POST['id']) && is_numeric($_POST['parent_id'])) {
         $stmt->bindParam(':status', $status, PDO::PARAM_INT);
         $stmt->execute();
 
-        if ($stmt) {
+        if ($stmt->rowCount() > 0) {
             $response = ['success' => true, 'message' => 'Dependants Unlinked Successfully'];
         } else {
             $response = ['success' => false, 'message' => 'Student not found or already removed.'];
         }
     } catch (PDOException $e) {
-        $response = ['success' => false, 'message' => 'Error updating removing dependant: ' . $e->getMessage()];
+        error_log('unlink-student error: ' . $e->getMessage());
+        $response = ['success' => false, 'message' => 'An error occurred while removing dependant.'];
     }
 } else {
     $response = ['success' => false, 'message' => 'Invalid request.'];

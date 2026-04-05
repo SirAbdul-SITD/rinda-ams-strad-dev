@@ -1,6 +1,8 @@
 <?php
 
-require 'settings.php';
+require '../settings.php';
+
+\$api_key = \$_ENV_CONFIG['OPENAI_API_KEY'] ?? '';
 
 // OpenAI API endpoint
 $api_url = 'https://api.openai.com/v1/chat/completions';

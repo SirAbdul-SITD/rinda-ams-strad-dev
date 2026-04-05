@@ -35,11 +35,11 @@ if (isset($_GET['subtopic'])) {
     $planRow = $stmt->fetch(PDO::FETCH_ASSOC);
 
 
-    if ($contentRow) {
-      // Entry exists, extract content and return success
-      $content = $contentRow['content'];
+    if ($planRow) {
+      // Entry exists, extract plan and use it for content generation
+      $plan = $planRow['plan'];
       // Entry doesn't exist, proceed with the API call
-      $userMessage = "Generate detailed lesson plan to teach" . $class . " students this: " . $content . " under this subtopic:" . $subtopic . "and topic: " . $topic;
+      $userMessage = "Generate detailed lesson plan to teach" . $class . " students this: " . $plan . " under this subtopic:" . $subtopic . "and topic: " . $topic;
     } else {
       // Entry doesn't exist, proceed with the API call
       $userMessage = "Generate detailed plan to teach" . $class . " students this subtopic: " . $subtopic . " under this topic:" . $topic;

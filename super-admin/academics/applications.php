@@ -800,7 +800,7 @@
                   <div class="hand minute"></div>
                 </div>
               </div>
-              <strong>Proccessing <span class="dot-flashing"></span></strong>
+              <strong>Processing <span class="dot-flashing"></span></strong>
             </div>
           </div>
         </div>

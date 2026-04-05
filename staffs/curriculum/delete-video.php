@@ -1,6 +1,6 @@
 <?php
 // Include your database connection file
-require 'settings.php';
+require '../settings.php';
 
 // Check if the ID parameter is set in the POST request
 if (isset($_POST['id'])) {

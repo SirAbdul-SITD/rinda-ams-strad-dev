@@ -20,8 +20,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $city = $_POST['city'] ?? null;
     $office_address = $_POST['office_address'] ?? null;
     $ps = $_POST['ps'] ?? null;
-    $password = $_POST['number'] ?? null;
-    $confirmPassword = $_POST['number'] ?? null;
+    $password = $_POST['password'] ?? null;
+    $confirmPassword = $_POST['confirmPassword'] ?? null;
 
     $requiredFields = [
 
@@ -90,7 +90,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         } catch (PDOException $e) {
             // Handle database errors
             $response['success'] = false;
-            $response['message'] = "Error: " . $e->getMessage();
+            error_log('register_parent error: ' . $e->getMessage());
+            $response['message'] = "A database error occurred. Please try again.";
         }
     }
 

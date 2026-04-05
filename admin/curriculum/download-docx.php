@@ -1,5 +1,5 @@
 <?php
-require 'settings.php';
+require '../settings.php';
 // Check if the document ID is provided
 if (isset($_GET['id'])) {
     // Get the document ID

@@ -1,7 +1,7 @@
 <?php
 require_once('../settings.php'); 
 
-$apiKey = 'mn5l1lNpjZcoLuAUunrUKS8ldIroPLg75jU56HJK';
+$apiKey = $_ENV_CONFIG['COHERE_API_KEY'] ?? '';
 $input = $_POST['message'] ?? '';
 $userId = $_SESSION['user_id'] ?? null;
 
@@ -39,7 +39,6 @@ $responseData = json_decode($response, true);
 if (isset($responseData['text'])) {
     $aiReply = $responseData['text'];
 } else {
-    file_put_contents('/tmp/debug-log.txt', $response); 
     $aiReply = "⚠️ Sorry, the AI could not generate a response. Please try again.";
 }
 
@@ -51,5 +50,3 @@ try {
 }
 
 echo trim($aiReply);
-
-file_put_contents("debug-log.txt", $response); 

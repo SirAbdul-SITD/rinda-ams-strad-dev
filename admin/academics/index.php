@@ -277,7 +277,7 @@
                           // Prepare SQL statement to fetch student data
                           $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, a.teacher_id, a.class_id
             FROM students s
-            INNER JOIN classes c ON s.class_id = c.id OR s.2ndClass_id = c.id
+            INNER JOIN classes c ON s.class_id = c.id OR s.`2ndClass_id` = c.id
             LEFT JOIN assigned_classes a ON c.id = a.class_id
             WHERE s.status = 1 AND a.teacher_id = :user";
                           $stmt = $pdo->prepare($sql);

@@ -27,7 +27,7 @@ try {
 
     // Verify the student is assigned to the logged-in teacher
     $verify_sql = "SELECT s.id FROM students s
-                   INNER JOIN classes c ON s.class_id = c.id OR s.2ndClass_id = c.id
+                   INNER JOIN classes c ON s.class_id = c.id OR s.`2ndClass_id` = c.id
                    INNER JOIN assigned_classes a ON c.id = a.class_id
                    WHERE s.id = :student_id AND a.teacher_id = :user_id AND s.status = 1";
     $verify_stmt = $pdo->prepare($verify_sql);

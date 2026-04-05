@@ -696,7 +696,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
           <?php
           if ($student['multiClass'] == 1) {
-            $islamiyyaClass_id = $student['2ndClass_id'];
+            $islamiyyaClass_id = $student['`2ndClass_id`'];
             ?>
 
             <!--<div class="row">-->
@@ -831,7 +831,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         $top_student_id = null;
 
                         // Query to fetch all students in the class
-                        $query_student = "SELECT id FROM students WHERE class_id = :class_id OR 2ndClass_id = :class_id";
+                        $query_student = "SELECT id FROM students WHERE class_id = :class_id OR `2ndClass_id` = :class_id";
                         $stmt_student = $pdo->prepare($query_student);
                         $stmt_student->bindParam(':class_id', $islamiyyaClass_id, PDO::PARAM_INT);
                         $stmt_student->execute();

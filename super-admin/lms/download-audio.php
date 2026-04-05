@@ -1,5 +1,5 @@
 <?php
-require 'settings.php';
+require '../settings.php';
 // Check if the audio ID is provided
 if (isset($_GET['id'])) {
 

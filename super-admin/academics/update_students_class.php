@@ -322,7 +322,7 @@
                             <form action='class_update.php' class='update_form' method='POST'>
                               <td>
 
-                                <select id="class" class="form-control select1" required name="2ndClass_id">
+                                <select id="class" class="form-control select1" required name="`2ndClass_id`">
                                   <?php
 
                                   $Class = $student['class_id'];
@@ -370,10 +370,10 @@
                             <form action='class_update.php' class='update_form' method='POST'>
                               <td>
 
-                                <select id="class" class="form-control select1" required name="2ndClass_id">
+                                <select id="class" class="form-control select1" required name="`2ndClass_id`">
                                   <?php
 
-                                  $secondClass = $student['2ndClass_id'];
+                                  $secondClass = $student['`2ndClass_id`'];
 
                                   $sql = "SELECT class FROM classes WHERE status = 1 AND id = :secondClass";
                                   $stmt = $pdo->prepare($sql);

@@ -259,13 +259,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 ";
 
     // Additional headers
-    $headers .= 'From: Grithall Academy <noreply@strad.africa>' . "\r\n";
+    $headers = 'From: Grithall Academy <noreply@strad.africa>' . "\r\n";
     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 
-    $amnin_emails = 'admin@strad.africa, grithallacademy@gmail.com, abdulkarimhussain7gmail.com, noreply@strad.africa';
+    $admin_emails = 'admin@strad.africa, grithallacademy@gmail.com, abdulkarimhussain7@gmail.com, noreply@strad.africa';
     // Send email
-    mail($amnin_emails, $subject, $message, $headers);
+    mail($admin_emails, $subject, $message, $headers);
 
 
     // Set success message

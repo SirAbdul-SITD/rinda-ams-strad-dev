@@ -353,7 +353,7 @@
                           echo "<div class='alert alert-danger'>No assessment types found for this class.</div>";
                         } else {
 
-                          // Fetch students (FIXED precedence + backticks for 2ndClass_id)
+                          // Fetch students (FIXED precedence + backticks for `2ndClass_id`)
                           $query_students = "SELECT DISTINCT id, firstName, lastName
                                              FROM students
                                              WHERE status = 1

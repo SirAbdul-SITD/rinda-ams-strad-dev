@@ -1,6 +1,6 @@
 <?php
 // Include your database connection file
-require 'settings.php';
+require '../settings.php';
 
 // Check if the form data has been submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {

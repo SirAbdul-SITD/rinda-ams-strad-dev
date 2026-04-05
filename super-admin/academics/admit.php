@@ -38,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             '2ndJoin_date',
             '2ndSession',
             '2ndTerm',
-            '2ndClass_id'
+            '`2ndClass_id`'
         ];
 
         $requiredFields = [
@@ -103,7 +103,7 @@ $insertValues[] = $initC;
 
         // Insert 2nd data if provided
         if (!empty($_POST['2ndClass_id']) && !empty($_POST['2ndSession']) && !empty($_POST['2ndTerm']) && !empty($_POST['2ndJoin_date'])) {
-            $updateColumns = ['2ndClass_id', '2ndSession', '2ndTerm', '2ndJoin_date'];
+            $updateColumns = ['`2ndClass_id`', '2ndSession', '2ndTerm', '2ndJoin_date'];
             $updateValues = [$_POST['2ndClass_id'], $_POST['2ndSession'], $_POST['2ndTerm'], $_POST['2ndJoin_date']];
             $updateColumns[] = 'multiClass';
             $updateValues[] = 1;

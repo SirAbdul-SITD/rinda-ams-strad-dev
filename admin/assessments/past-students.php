@@ -211,7 +211,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         try {
                           // Prepare SQL statement to fetch student data
                           $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, a.teacher_id, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name, a.class_id
-            FROM students s INNER JOIN classes c ON s.class_id = c.id OR s.2ndClass_id = c.id
+            FROM students s INNER JOIN classes c ON s.class_id = c.id OR s.`2ndClass_id` = c.id
             LEFT JOIN assigned_classes a ON c.id = a.class_id
             LEFT JOIN staffs u ON a.teacher_id = u.id 
             WHERE s.status = 1";

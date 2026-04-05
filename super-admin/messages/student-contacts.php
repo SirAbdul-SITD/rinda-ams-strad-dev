@@ -10,7 +10,7 @@ $offset = ($page - 1) * $limit;
 $baseSQL = "
     FROM students s
     LEFT JOIN classes c ON s.class_id = c.id
-    LEFT JOIN classes c2 ON s.2ndClass_id = c2.id
+    LEFT JOIN classes c2 ON s.`2ndClass_id` = c2.id
 ";
 
 // Search filtering

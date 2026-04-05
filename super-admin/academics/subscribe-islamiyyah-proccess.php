@@ -22,7 +22,7 @@ try {
                 s.id AS student_id, 
                 i.id AS fee_id, 
                 i.type,
-                s.2ndClass_id,
+                s.`2ndClass_id`,
                 CASE
                     WHEN i.first_term = 0 AND i.second_term = 0 AND i.third_term = 0 THEN i.annual
                     ELSE i.first_term
@@ -55,7 +55,7 @@ try {
             throw new Exception("No students found or invalid class ID.");
         } 
         
-        if (!empty($student['2ndClass_id'])) {
+        if (!empty($student['`2ndClass_id`'])) {
             throw new Exception("Student already enrolled into islamiyyah.");
         }
 

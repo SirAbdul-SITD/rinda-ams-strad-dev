@@ -256,7 +256,7 @@
         <div class="row justify-content-center">
           <div class="col-12 col-lg-10">
             <h3 class="page-title">Add Staff</h3>
-            <p>Use the form below to admit a new staff. all field marked by astrix (*) most be filled</p>
+            <p>Use the form below to add a new staff. All fields marked by asterisk (*) must be filled</p>
             <div class="card my-4">
               <div class="card-header">
                 <strong>Admission Form</strong>

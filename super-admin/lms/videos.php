@@ -9,9 +9,6 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-function debug_log($message) {
-    file_put_contents('video_debug.log', date('[Y-m-d H:i:s] ') . $message . PHP_EOL, FILE_APPEND);
-}
 
 // Extract YouTube video ID
 function getYouTubeVideoId($url) {
@@ -138,7 +135,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         }
     } catch (Exception $e) {
-        debug_log("Error: " . $e->getMessage());
         $_SESSION['toast'] = [
             'type' => 'danger',
             'message' => $e->getMessage()
@@ -169,7 +165,6 @@ try {
     $folders = $pdo->query("SELECT id, name FROM folders ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
-    debug_log("DB Error: " . $e->getMessage());
     $total_videos = 0;
     $total_views = 0;
     $published_videos = 0;

@@ -143,7 +143,7 @@
         <div class="row justify-content-center">
           <div class="col-12 col-lg-10">
             <h3 class="page-title">New Student Admission</h3>
-            <p>Use the form below to admit a new student. all field marked by astrix (*) most be filled</p>
+            <p>Use the form below to admit a new student. All fields marked by asterisk (*) must be filled</p>
             <div class="card my-4">
               <div class="card-header">
                 <strong>Admission Form</strong>
@@ -546,8 +546,8 @@
 
                           <div class="col-md-6">
                             <div class="form-group">
-                              <label for="2ndClass_id">Additional Class *</label>
-                              <select id="2ndClass_id" class="form-control select1" name="2ndClass_id">
+                              <label for="`2ndClass_id`">Additional Class *</label>
+                              <select id="`2ndClass_id`" class="form-control select1" name="`2ndClass_id`">
                                 <?php
                                 $query = "SELECT c.*, s.section FROM classes c INNER JOIN sections s ON c.section_id = s.id  WHERE s.status = 1 AND c.status = 1 ORDER BY c.section_id ASC";
                                 $stmt = $pdo->prepare($query);

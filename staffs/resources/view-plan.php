@@ -1,5 +1,5 @@
 <?php
-require("settings.php");
+require('../settings.php');
 
 
 if (isset($_GET['subtopic'])) {
@@ -44,19 +44,19 @@ if (isset($_GET['subtopic'])) {
     }
 
 
-    $data = json_encode([
-      'model' => 'gpt-3.5-turbo',
+    $data = [
+      "max_tokens" => 2048,
       'messages' => [
         [
           "role" => "system",
-          "content" => "You're a class teacher responsible for generating detailed topic content in easy explanations providing examples where needed for easy understanding of " . $class . " pupils",
+          "content" => "You're a class teacher responsible for generating detailed lesson plan in easy steps providing detailed guide where needed for easy understanding of " . $class . " pupils",
         ],
         [
           'role' => 'user',
           'content' => $userMessage,
         ],
       ],
-    ]);
+    ];
 
     $curl = curl_init();
 
@@ -95,7 +95,7 @@ if (isset($_GET['subtopic'])) {
       $stmt->execute();
     }
 
-    curl_close($ch);
+    curl_close($curl);
   }
 }
 

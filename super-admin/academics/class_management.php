@@ -196,7 +196,7 @@
                             <!-- Conventional -->
                             <form action="class_update.php" class="update_form" method="POST">
                               <td>
-                                <select class="form-control select1" required name="2ndClass_id">
+                                <select class="form-control select1" required name="`2ndClass_id`">
                                   <?php
                                   $Class = (int) ($student['class_id'] ?? 0);
 
@@ -239,9 +239,9 @@
                             <!-- Islamiyyah -->
                             <form action="class_update.php" class="update_form" method="POST">
                               <td>
-                                <select class="form-control select1" required name="2ndClass_id">
+                                <select class="form-control select1" required name="`2ndClass_id`">
                                   <?php
-                                  $secondClass = (int) ($student['2ndClass_id'] ?? 0);
+                                  $secondClass = (int) ($student['`2ndClass_id`'] ?? 0);
 
                                   $twoClass = 'Select Class';
                                   if ($secondClass > 0) {

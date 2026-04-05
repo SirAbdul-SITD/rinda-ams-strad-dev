@@ -58,7 +58,7 @@ session_destroy();
       <div class="mx-auto text-center">
         <h1 class="display-1 m-0 font-weight-bolder text-muted" style="font-size:80px;">Access Denied</h1>
         <h1 class="mb-1 text-muted font-weight-bold">You're Not Welcomed Here!</h1>
-        <h6 class="mb-3 text-muted">Your account has no previledge to access this dashboard, Please check the link if
+        <h6 class="mb-3 text-muted">Your account has no privilege to access this dashboard, Please check the link if
           you made a mistake.</h6>
         <a href="https://gha.riidalms.com.ng/home" class="btn btn-lg btn-primary px-5">Back to Home</a>
       </div>

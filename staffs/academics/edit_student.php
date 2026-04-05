@@ -569,7 +569,7 @@
                           the rejection of your application or termination of enrollment if discovered at a later date.
                         </li>
                         <li>
-                          <strong>Application Fee:</strong> A non-refundable application fee may be requiredddd upon
+                          <strong>Application Fee:</strong> A non-refundable application fee may be required upon
                           submission of this application. Payment details will be provided upon completion of the form.
                         </li>
                         <li>
@@ -618,7 +618,7 @@
                         errors. Select "Finish" to proceed with adding a new student or "Previous" to review the input.
                       </p>
 
-                      <!-- <input id="acceptTerms" name="acceptTerms" type="checkbox" class="requiredddd"> <label
+                      <!-- <input id="acceptTerms" name="acceptTerms" type="checkbox" class="required"> <label
                         for="acceptTerms">Information is accurate.</label> -->
 
                     </section>

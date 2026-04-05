@@ -331,7 +331,7 @@
                     <label for="class">Subjects</label>
                     <select id="class" class="form-control select1" required name="subject">
                       <?php
-                      $query = "SELECT s.*, c.id AS class_id, c.class FROM subjects s INNER JOIN classes c ON s.class_id = class_id  WHERE s.status = 1 AND c.status = 1 ORDER BY s.subject ASC";
+                      $query = "SELECT s.*, c.id AS class_id, c.class FROM subjects s INNER JOIN classes c ON s.class_id = c.id  WHERE s.status = 1 AND c.status = 1 ORDER BY s.subject ASC";
                       $stmt = $pdo->prepare($query);
                       $stmt->execute();
                       $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);

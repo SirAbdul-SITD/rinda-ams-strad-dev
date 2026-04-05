@@ -4,7 +4,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit('Method not allowed.');
 }
 
-include "settings.php";
+include '../settings.php';
 
 // Auth check
 if (!isset($_SESSION['user_id'])) {

@@ -39,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         
 
         // Prepare and execute the update statement for student data
-        $sqlStudent = "UPDATE students SET 2ndClass_id = :class,  multiClass = 1 WHERE id = :id";
+        $sqlStudent = "UPDATE students SET `2ndClass_id` = :class,  multiClass = 1 WHERE id = :id";
         $stmtStudent = $pdo->prepare($sqlStudent);
         $stmtStudent->bindParam(':class', $class, PDO::PARAM_INT);
         $stmtStudent->bindParam(':id', $id, PDO::PARAM_INT);

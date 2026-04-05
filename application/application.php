@@ -1,5 +1,10 @@
 <?php require('db.php');
-$ref = $_SESSION['ref']; ?>
+$ref = $_SESSION['ref'] ?? '';
+if (empty($ref)) {
+    header('Location: index.php');
+    exit;
+}
+?>
 <!doctype html>
 <html lang="en">
 
@@ -86,7 +91,7 @@ $ref = $_SESSION['ref']; ?>
         <div class="row justify-content-center">
           <div class="col-12 ">
             <h3 class="page-title mt-5">New Student Admission</h3>
-            <p>Fill the form below to sbmit a new student application. all field marked by astrix (*) most be filled</p>
+            <p>Fill the form below to submit a new student application. All fields marked by asterisk (*) must be filled</p>
             <div class="card my-4">
               <div class="card-header">
                 <strong>Admission Form</strong>

@@ -30,7 +30,8 @@ try {
         $response = ['success' => false, 'message' => 'Link not found or already removed.'];
     }
 } catch (PDOException $e) {
-    $response = ['success' => false, 'message' => 'Database error: ' . $e->getMessage()];
+    error_log('unlink-student error: ' . $e->getMessage());
+    $response = ['success' => false, 'message' => 'A database error occurred. Please try again.'];
 }
 
 echo json_encode($response);

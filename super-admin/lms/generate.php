@@ -1,5 +1,7 @@
 <?php
-require("settings.php");
+require('../settings.php');
+
+\$api_key = \$_ENV_CONFIG['OPENAI_API_KEY'] ?? '';
 
 try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -57,7 +59,8 @@ try {
             if (curl_errno($ch)) {
                 echo 'cURL error: ' . curl_error($ch);
             } else {
-                $content = $api_response['choices'][0]['message']['content'];
+                $responseData = json_decode($api_response, true);
+                $content = $responseData['choices'][0]['message']['content'] ?? '';
 
                 $stmt = $pdo->prepare("INSERT INTO curriculum_contents (class, subject, topic, subtopic, content) VALUES (:class, :subject, :topic, :subtopic, :content)");
                 $stmt->bindParam(':class', $class, PDO::PARAM_STR);
@@ -75,10 +78,12 @@ try {
         }
     }
 } catch (PDOException $e) {
-    $response = ['response' => 'error', 'message' => $e->getMessage()];
+    error_log('generate.php error: ' . $e->getMessage());
+    $response = ['response' => 'error', 'message' => 'A database error occurred. Please try again.'];
     echo json_encode($response);
 } catch (Exception $e) {
-    $response = ['response' => 'error', 'message' => $e->getMessage()];
+    error_log('generate.php error: ' . $e->getMessage());
+    $response = ['response' => 'error', 'message' => 'An error occurred. Please try again.'];
     echo json_encode($response);
 }
 ?>
