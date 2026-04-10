@@ -1,563 +1,232 @@
-<!doctype html>
-<html lang="en">
+<?php
+declare(strict_types=1);
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Vehicle - Transportation | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="../css/feather.css">
-  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .card {
-      border-radius: 8px;
+$pageTitle  = 'Vehicles';
+$activePage = 'vehicles';
+
+require_once __DIR__ . '/../settings.php';
+
+if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrf = $_SESSION['csrf_token'];
+
+$flash = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $posted = $_POST['csrf_token'] ?? '';
+    if (!is_string($posted) || !hash_equals($_SESSION['csrf_token'], $posted)) {
+        $flash = ['type' => 'error', 'message' => 'Invalid session. Please refresh and try again.'];
+    } else {
+        $action = $_POST['action'] ?? '';
+        try {
+            if ($action === 'create') {
+                $stmt = $pdo->prepare(
+                    'INSERT INTO vehicles (plate_number, model, capacity, vehicle_type, driver_id, status)
+                     VALUES (:plate_number, :model, :capacity, :vehicle_type, :driver_id, "active")'
+                );
+                $stmt->execute([
+                    ':plate_number' => trim((string) ($_POST['plate_number'] ?? '')),
+                    ':model'        => trim((string) ($_POST['model'] ?? '')),
+                    ':capacity'     => (int) ($_POST['capacity'] ?? 0),
+                    ':vehicle_type' => $_POST['vehicle_type'] ?? 'bus',
+                    ':driver_id'    => !empty($_POST['driver_id']) ? (int) $_POST['driver_id'] : null,
+                ]);
+                $flash = ['type' => 'success', 'message' => 'Vehicle added.'];
+            } elseif ($action === 'delete') {
+                $id = (int) ($_POST['id'] ?? 0);
+                if ($id > 0) {
+                    $stmt = $pdo->prepare('UPDATE vehicles SET status = "retired" WHERE id = :id');
+                    $stmt->execute([':id' => $id]);
+                    $flash = ['type' => 'success', 'message' => 'Vehicle retired.'];
+                }
+            }
+        } catch (PDOException $e) {
+            error_log('vehicles action failed: ' . $e->getMessage());
+            if ((int) $e->getCode() === 23000) {
+                $flash = ['type' => 'error', 'message' => 'That plate number is already registered.'];
+            } else {
+                $flash = ['type' => 'error', 'message' => 'Unable to complete the action.'];
+            }
+        }
     }
+}
 
-    .modal-shortcut .con-item {
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
+// Load vehicles with driver info
+$vehicles = [];
+try {
+    $vehicles = $pdo->query(
+        "SELECT v.id, v.plate_number, v.model, v.capacity, v.vehicle_type, v.status,
+                v.driver_id,
+                CASE WHEN d.id IS NULL THEN NULL
+                     ELSE CONCAT(d.first_name, ' ', d.last_name) END AS driver_name
+         FROM vehicles v
+         LEFT JOIN drivers d ON d.id = v.driver_id
+         WHERE v.status != 'retired'
+         ORDER BY v.plate_number"
+    )->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    error_log('vehicles list failed: ' . $e->getMessage());
+}
 
-    .modal-shortcut .con-item:hover {
-      transform: scale(1.05);
-    }
-  </style>
-</head>
+// Load drivers for the select
+$drivers = [];
+try {
+    $drivers = $pdo->query(
+        "SELECT id, CONCAT(first_name, ' ', last_name) AS full_name
+         FROM drivers WHERE status = 1 ORDER BY first_name"
+    )->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    // ignore
+}
 
-<body class="vertical  light  ">
-  <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
-          placeholder="Type something..." aria-label="Search">
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/../includes/sidebar.php';
+?>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <?php if ($flash): ?>
+          <div class="alert alert-<?= $flash['type'] === 'success' ? 'success' : 'danger' ?> alert-dismissible fade show" role="alert">
+            <?= htmlspecialchars($flash['message'], ENT_QUOTES, 'UTF-8') ?>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span>&times;</span></button>
+          </div>
+        <?php endif; ?>
+
+        <div class="row align-items-center my-3">
+          <div class="col">
+            <h3 class="page-title">Vehicles</h3>
+            <p class="text-muted mb-0">Registered school transport vehicles.</p>
+          </div>
+          <div class="col-auto">
+            <button class="btn btn-primary" data-toggle="modal" data-target="#addVehicleModal">
+              <span class="fe fe-plus fe-16 mr-2"></span>Add Vehicle
+            </button>
+          </div>
+        </div>
+
+        <div class="card shadow">
+          <div class="card-body">
+            <table class="table table-hover" id="vehiclesTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Plate #</th>
+                  <th>Model</th>
+                  <th>Type</th>
+                  <th>Capacity</th>
+                  <th>Assigned Driver</th>
+                  <th>Status</th>
+                  <th class="text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <?php if (empty($vehicles)): ?>
+                  <tr><td colspan="8" class="text-center text-muted py-4">No vehicles on file yet.</td></tr>
+                <?php else: ?>
+                  <?php foreach ($vehicles as $i => $v): ?>
+                    <tr>
+                      <td><?= $i + 1 ?></td>
+                      <td><strong><?= htmlspecialchars((string) $v['plate_number'], ENT_QUOTES, 'UTF-8') ?></strong></td>
+                      <td><?= htmlspecialchars((string) ($v['model'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                      <td><?= htmlspecialchars((string) $v['vehicle_type'], ENT_QUOTES, 'UTF-8') ?></td>
+                      <td><?= (int) $v['capacity'] ?></td>
+                      <td><?= htmlspecialchars((string) ($v['driver_name'] ?? '—'), ENT_QUOTES, 'UTF-8') ?></td>
+                      <td>
+                        <span class="badge badge-<?= $v['status'] === 'active' ? 'success' : 'warning' ?>">
+                          <?= htmlspecialchars((string) $v['status'], ENT_QUOTES, 'UTF-8') ?>
+                        </span>
+                      </td>
+                      <td class="text-right">
+                        <form method="post" class="d-inline"
+                          onsubmit="return confirm('Retire this vehicle?');">
+                          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
+                          <input type="hidden" name="action" value="delete">
+                          <input type="hidden" name="id" value="<?= (int) $v['id'] ?>">
+                          <button type="submit" class="btn btn-sm btn-outline-danger">
+                            <span class="fe fe-x"></span> Retire
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                <?php endif; ?>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="addVehicleModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <form method="post" action="">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
+        <input type="hidden" name="action" value="create">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Add Vehicle</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button>
+          </div>
+          <div class="modal-body">
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label>Plate Number</label>
+                <input type="text" name="plate_number" class="form-control" required maxlength="20">
+              </div>
+              <div class="form-group col-md-6">
+                <label>Model</label>
+                <input type="text" name="model" class="form-control" maxlength="100">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-4">
+                <label>Type</label>
+                <select name="vehicle_type" class="custom-select">
+                  <option value="bus">Bus</option>
+                  <option value="van">Van</option>
+                  <option value="car">Car</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group col-md-4">
+                <label>Capacity</label>
+                <input type="number" name="capacity" class="form-control" min="1" max="200" value="1">
+              </div>
+              <div class="form-group col-md-4">
+                <label>Driver</label>
+                <select name="driver_id" class="custom-select">
+                  <option value="">Unassigned</option>
+                  <?php foreach ($drivers as $d): ?>
+                    <option value="<?= (int) $d['id'] ?>">
+                      <?= htmlspecialchars((string) $d['full_name'], ENT_QUOTES, 'UTF-8') ?>
+                    </option>
+                  <?php endforeach; ?>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add Vehicle</button>
+          </div>
+        </div>
       </form>
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
-              <g>
-                <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
-                <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
-                <polygon class="st0" points="78,33 15,33 24,15 87,15 	" />
-              </g>
-            </svg>
-          </a>
-        </div>
-
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">General Fees</span>
-              </i>
-            </a>
-          </li>
-
-
-
-          <li class="nav-item">
-            <a class="nav-link" href="invoices.php">
-              <i class="fe fe-users fe-16"></i>
-              <span class="ml-3 item-text">Student Invoices</span>
-              </i>
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="expenses.php">
-              <i class="fe fe-users fe-16"></i>
-              <span class="ml-3 item-text">School Expenses</span>
-              </i>
-            </a>
-          </li>
-
-          <!-- Subscriptions Types -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Subscriptions</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-
-            <li class="nav-item">
-              <a class="nav-link" href="breakfast.php">
-                <i class="fe fe-coffee fe-16"></i>
-                <span class="ml-3 item-text">Breakfast</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="lunch.php">
-                <i class="fe fe-slack fe-16"></i>
-                <span class="ml-3 item-text">Lunch</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="shuttle.php">
-                <i class="fe fe-truck fe-16"></i>
-                <span class="ml-3 item-text">Shuttle</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="iep.php">
-                <i class="fe fe-briefcase fe-16"></i>
-                <span class="ml-3 item-text">IEP</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="shadow.php">
-                <i class="fe fe-award fe-16"></i>
-                <span class="ml-3 item-text">Shadow</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-
-          <!-- Hostel -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Hostel</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link text-muted" href="#">
-                <i class="fe fe-file-plus fe-16"></i>
-                <span class="ml-3 item-text">Hostels</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-muted" href="#">
-                <i class="fe fe-user-plus fe-16"></i>
-                <span class="ml-3 item-text">Room Types</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-muted" href="#">
-                <i class="fe fe-file-plus fe-16"></i>
-                <span class="ml-3 item-text">Membership</span>
-                </i>
-              </a>
-            </li>
-
-
-          </ul>
-
-          <!-- Extra -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extra</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="drivers.php">
-                <i class="fe fe-slash fe-16"></i>
-                <span class="ml-3 item-text">Drivers</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="route.php">
-                <i class="fe fe-printer fe-16"></i>
-                <span class="ml-3 item-text">Routes</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item active">
-              <a class="nav-link text-primary" href="#">
-                <i class="fe fe-file-plus fe-16"></i>
-                <span class="ml-3 item-text">Vehicle</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="transport-membership.php">
-                <i class="fe fe-file-plus fe-16"></i>
-                <span class="ml-3 item-text">Membership</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-      </nav>
-    </aside>
-    <main role="main" class="main-content">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="row">
-              <!-- Small table -->
-              <div class="col-md-12 my-4">
-                <div class="row align-items-center my-3">
-                  <div class="col">
-                    <h3 class="page-title">Vehicles</h3>
-                  </div>
-                  <div class="col-auto">
-                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#eventModal"><span
-                        class="fe fe-plus fe-16 mr-3"></span>New</button>
-                  </div>
-                </div>
-                <div class="card shadow">
-                  <div class="card-body">
-                    <!-- table -->
-                    <table class="table table-borderless table-hover">
-                      <thead>
-                        <tr>
-
-                          <th>#</th>
-                          <th>Plate No</th>
-                          <th>Model No</th>
-                          <th>Driver Name</th>
-                          <th>Action</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <!-- Row 1 -->
-                        <tr>
-                          <td>1</td>
-                          <td>
-                            <p class="mb-0 text-muted"><strong>RBC-205DE</strong></p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">S-23M</p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">Mus Abbas</p>
-                          </td>
-                          <td>
-                            <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                              <span class="text-muted sr-only">Action</span>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-right">
-                              <a class="dropdown-item" href="#">Edit</a>
-                              <a class="dropdown-item" href="#">Remove</a>
-                            </div>
-                          </td>
-                        </tr>
-
-                        <!-- Row 2 -->
-                        <tr>
-                          <td>2</td>
-                          <td>
-                            <p class="mb-0 text-muted"><strong>LKJ-897FG</strong></p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">X-45N</p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">Ali Khan</p>
-                          </td>
-                          <td>
-                            <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                              <span class="text-muted sr-only">Action</span>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-right">
-                              <a class="dropdown-item" href="#">Edit</a>
-                              <a class="dropdown-item" href="#">Remove</a>
-                            </div>
-                          </td>
-                        </tr>
-
-                        <!-- Row 3 -->
-                        <tr>
-                          <td>3</td>
-                          <td>
-                            <p class="mb-0 text-muted"><strong>PQR-123GH</strong></p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">Y-78O</p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">Fatima Ahmed</p>
-                          </td>
-                          <td>
-                            <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                              <span class="text-muted sr-only">Action</span>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-right">
-                              <a class="dropdown-item" href="#">Edit</a>
-                              <a class="dropdown-item" href="#">Remove</a>
-                            </div>
-                          </td>
-                        </tr>
-
-                        <!-- Row 4 -->
-                        <tr>
-                          <td>4</td>
-                          <td>
-                            <p class="mb-0 text-muted"><strong>XYZ-456KL</strong></p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">Z-90P</p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">Aisha Mahmood</p>
-                          </td>
-                          <td>
-                            <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                              <span class="text-muted sr-only">Action</span>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-right">
-                              <a class="dropdown-item" href="#">Edit</a>
-                              <a class="dropdown-item" href="#">Remove</a>
-                            </div>
-                          </td>
-                        </tr>
-
-                        <!-- Row 5 -->
-                        <tr>
-                          <td>5</td>
-                          <td>
-                            <p class="mb-0 text-muted"><strong>MNO-789IJ</strong></p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">A-12Q</p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">Hassan Ali</p>
-                          </td>
-                          <td>
-                            <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                              <span class="text-muted sr-only">Action</span>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-right">
-                              <a class="dropdown-item" href="#">Edit</a>
-                              <a class="dropdown-item" href="#">Remove</a>
-                            </div>
-                          </td>
-                        </tr>
-
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div> <!-- customized table -->
-            </div> <!-- end section -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <!-- <a href="#" style="text-decoration: none;"> -->
-                  <div class="squircle bg-success justify-content-center">
-                    <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                  </div>
-                  <p class="text-success">Dashboard</p>
-                  <!-- </a> -->
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../academics/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='js/daterangepicker.js'></script>
-  <script src='js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src='js/jquery.dataTables.min.js'></script>
-  <script src='js/dataTables.bootstrap4.min.js'></script>
-  <script>
-    $('#dataTable-1').DataTable({
+    </div>
+  </div>
+</main>
+<?php
+$extraScripts = <<<'HTML'
+<script>
+  if ($.fn && $.fn.DataTable) {
+    $('#vehiclesTable').DataTable({
       autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
+      lengthMenu: [[16, 32, 64, -1], [16, 32, 64, 'All']]
     });
-  </script>
-  <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
-</body>
-
-</html>
+  }
+</script>
+HTML;
+require_once __DIR__ . '/../includes/foot.php';
