@@ -356,11 +356,7 @@ require_once('../settings.php');
                           ?>
                           <tr>
                             <td>
-                              <?php if (in_array($invoice['student_id'], $inserted)) {
-                                continue; // Skip this student if already inserted
-                              } else {
-                                $index + 1;
-                              } ?>
+                              <?= $index + 1 ?>
                             </td>
                             <td>
                               <?= $invoice['full_name'] ?>
@@ -372,13 +368,7 @@ require_once('../settings.php');
                               <?= $displayType ?>
                             </td>
                             <td>
-                              <?php if (in_array($invoice['student_id'], $inserted)) {
-                                continue; // Skip this student if already inserted
-                              } else {
-                                $formatted_amount = '₦' . number_format($invoice['total_amount'], 2);
-                                echo
-                                  $formatted_amount;
-                              } ?>
+                              <?= '₦' . number_format((float) $invoice['total_amount'], 2) ?>
                             </td>
                           </tr>
                         <?php endforeach; ?>

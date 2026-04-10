@@ -8,8 +8,8 @@ if (isset($_POST['iep_id'], $_POST['student_id'], $_POST['amount_fare'])) {
   $fee = $_POST['amount_fare'];
 
   // Check if the subscription already exists
-  $query = "SELECT status 
-            FROM _members 
+  $query = "SELECT status
+            FROM iep_members
             WHERE iep_id = :iep_id AND student_id = :student_id AND session = :session AND term = :term";
   $stmt = $pdo->prepare($query);
   $stmt->bindParam(':iep_id', $iep_id);
@@ -22,7 +22,7 @@ if (isset($_POST['iep_id'], $_POST['student_id'], $_POST['amount_fare'])) {
   if (count($member_available) > 0) {
   } else {
 
-    $insertQuery = "INSERT INTO `_members` (`iep_id`, `parent_id`, `student_id`, `fee`, session, term) VALUES (:iep_id, :parent_id, :student_id, :fee, :session, :term)";
+    $insertQuery = "INSERT INTO `iep_members` (`iep_id`, `parent_id`, `student_id`, `fee`, session, term) VALUES (:iep_id, :parent_id, :student_id, :fee, :session, :term)";
     $insertQ = $pdo->prepare($insertQuery);
     $insertQ->bindParam(':iep_id', $iep_id, PDO::PARAM_INT);
     $insertQ->bindParam(':parent_id', $user_id, PDO::PARAM_INT);

@@ -1,5 +1,5 @@
 <?php require '../settings.php'; ?>
-<?php $activePage = 'dashboard';
+<?php $activePage = 'administration-dashboard';
 include 'sidebar.php'; ?>
 <!doctype html>
 <html lang="en">
