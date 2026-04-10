@@ -153,37 +153,60 @@ $school_name = get_school_name();
 
     document.addEventListener('DOMContentLoaded', function () {
       const loginForm = document.querySelector('form');
+      const loginBtn = loginForm ? loginForm.querySelector('button[type="submit"]') : null;
+
+      if (!loginForm) {
+        return;
+      }
 
       loginForm.addEventListener('submit', function (event) {
         event.preventDefault();
 
-        const email = document.getElementById('inputEmail').value;
+        const email = document.getElementById('inputEmail').value.trim();
         const password = document.getElementById('inputPassword').value;
 
-        // AJAX request to validate credentials
+        if (!email || !password) {
+          displayPopup('Please provide both email and password.', false);
+          return;
+        }
+
+        if (loginBtn) {
+          loginBtn.disabled = true;
+          loginBtn.textContent = 'Signing in...';
+        }
+
         $.ajax({
           type: 'POST',
-          url: 'validate_login.php', // Update with your PHP file for validating login
+          url: 'validate_login.php',
           data: {
             email: email,
             password: password
           },
-          dataType: 'json',
-          success: function (response) {
-            if (response.success) {
-              displayPopup(response.message, true);
-
-              // Redirect to index.php
-              window.location.href = response.redirect_url;
+          dataType: 'json'
+        })
+          .done(function (response) {
+            if (response && response.success) {
+              displayPopup(response.message || 'Login successful.', true);
+              setTimeout(function () {
+                window.location.href = response.redirect_url || 'academics/';
+              }, 600);
             } else {
-              displayPopup(response.message, false); // Show error message if login fails
+              displayPopup((response && response.message) ? response.message : 'Incorrect email or password.', false);
             }
-          },
-          error: function (xhr, status, error) {
-            console.error(xhr.responseText); // Log any errors to the console
-            displayPopup(response.message, false); // Show generic error message
-          }
-        });
+          })
+          .fail(function (xhr) {
+            var fallbackMessage = 'Unable to process login. Please try again.';
+            var message =
+              (xhr.responseJSON && xhr.responseJSON.message) ||
+              fallbackMessage;
+            displayPopup(message, false);
+          })
+          .always(function () {
+            if (loginBtn) {
+              loginBtn.disabled = false;
+              loginBtn.textContent = 'Let me in';
+            }
+          });
       });
     });
   </script>
