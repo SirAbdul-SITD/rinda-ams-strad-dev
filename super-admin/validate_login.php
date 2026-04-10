@@ -117,9 +117,9 @@ function sanitize_redirect_url(string $url, string $default = 'administration/')
 }
 
 try {
-    // IMPORTANT: include gender since you store it in session
+    // Match the actual super_admin schema (no `privilege` column)
     $query = "
-        SELECT id, email, password, first_name, last_name, type, privilege, status
+        SELECT id, email, password, first_name, last_name, type, status
         FROM super_admin
         WHERE email = :email
         LIMIT 1
@@ -145,9 +145,9 @@ try {
         ], 401);
     }
 
-    // Access check before writing session
-    $adminRights = (int) ($user['privilege'] ?? 0);
-    if ($adminRights !== 1) {
+    // Access check: account must be active
+    $status = (int) ($user['status'] ?? 0);
+    if ($status !== 1) {
         $_SESSION['login_attempts']++;
         respond([
             'success' => false,
@@ -155,6 +155,8 @@ try {
             'redirect_url' => 'access-denied.php'
         ], 403);
     }
+
+    $adminRights = 1; // All active super_admin rows have full rights
 
     // Successful login: regenerate session ID
     session_regenerate_id(true);
