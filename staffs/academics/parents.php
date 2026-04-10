@@ -254,7 +254,7 @@
                         <?php
                         try {
                           // Prepare SQL statement to fetch parent records
-                          $sql = "SELECT p.id, p.firstName AS parent_first_name, p.lastName AS parent_last_name, p.email, p.phoneNumber, p.address, p.city, p.state, p.occupation, p.country FROM parents p";
+                          $sql = "SELECT p.id, p.firstName AS parent_first_name, p.lastName AS parent_last_name, p.email, p.phoneNumber, p.address, p.state, p.state_of_origin, p.occupation FROM parents p WHERE p.status = 1";
                           $stmt = $pdo->prepare($sql);
                           $stmt->execute();
                           $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);

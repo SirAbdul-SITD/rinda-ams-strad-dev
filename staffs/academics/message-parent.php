@@ -21,7 +21,7 @@ if (isset($_POST['send_message'])) {
       $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
       if (mail($to, $subject, $message, $headers)) {
-        $_SESSION['toast'] = ['type' => 'success', 'message' => 'Message sent successfully to ' . $parent['firstName'] . " " . $parent['lastName'];
+        $_SESSION['toast'] = ['type' => 'success', 'message' => 'Message sent successfully to ' . $parent['firstName'] . " " . $parent['lastName']];
       } else {
         $_SESSION['toast'] = ['type' => 'danger', 'message' => 'Failed to send message. Please try again.'];
       }
