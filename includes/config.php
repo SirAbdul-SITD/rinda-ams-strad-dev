@@ -94,3 +94,34 @@ if (!function_exists('js_escape')) {
         return json_encode($value, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE);
     }
 }
+
+/**
+ * Safely fetch the school name from general_settings.
+ * Returns a fallback if the DB is unreachable or the setting is missing.
+ * Never throws, never exits — safe to call from public pages like login.
+ */
+if (!function_exists('get_school_name')) {
+    function get_school_name(string $default = 'Rinda AMS'): string
+    {
+        try {
+            $pdo = new PDO(
+                'mysql:host=' . DB_HOST . ';dbname=' . DB_DATABASE . ';charset=utf8mb4',
+                DB_USERNAME,
+                DB_PASSWORD,
+                [
+                    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    PDO::ATTR_EMULATE_PREPARES   => false,
+                ]
+            );
+            $stmt = $pdo->query("SELECT school_name FROM general_settings LIMIT 1");
+            $row = $stmt->fetch();
+            if ($row && !empty($row['school_name'])) {
+                return (string) $row['school_name'];
+            }
+        } catch (Throwable $e) {
+            error_log('get_school_name failed: ' . $e->getMessage());
+        }
+        return $default;
+    }
+}

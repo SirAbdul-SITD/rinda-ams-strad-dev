@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+// Load config to get school name safely (no auth guard, no DB exit)
+require_once __DIR__ . '/../includes/config.php';
+$school_name = get_school_name();
+
 // ---- Security headers (safe defaults) ----
 header('X-Frame-Options: DENY'); // prevent clickjacking
 header('X-Content-Type-Options: nosniff');

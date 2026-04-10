@@ -1,3 +1,8 @@
+<?php
+// Load config to get school name safely (no auth guard, no DB exit)
+require_once __DIR__ . '/../includes/config.php';
+$school_name = get_school_name();
+?>
 <!doctype html>
 <html lang="en">
 
@@ -7,7 +12,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="favicon.ico">
-  <title>Login - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Login - <?= htmlspecialchars($school_name) ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="css/simplebar.css">
   <!-- Fonts CSS -->
