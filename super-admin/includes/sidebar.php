@@ -202,7 +202,7 @@ $openIf = function (array $pages) use ($activePage) {
         </ul>
       </li>
 
-      <?php $transportOpen = $openIf(['vehicles', 'drivers', 'route', 'shuttle', 'shuttle-membership', 'transport-membership']); ?>
+      <?php $transportOpen = $openIf(['vehicles', 'drivers', 'route', 'shuttle', 'shuttle-membership']); ?>
       <li class="nav-item dropdown<?= $transportOpen ? ' active' : '' ?>">
         <a href="#adminTransport" data-toggle="collapse" aria-expanded="<?= $transportOpen ? 'true' : 'false' ?>"
           class="dropdown-toggle nav-link<?= $transportOpen ? ' text-primary' : '' ?>">

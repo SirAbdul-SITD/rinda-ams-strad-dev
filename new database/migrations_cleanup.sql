@@ -105,7 +105,7 @@ CREATE TABLE IF NOT EXISTS `lunch_members` (
 
 CREATE TABLE IF NOT EXISTS `shuttle_members` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `shuttle_id` INT(11) NOT NULL,
+  `route_id` INT(11) NOT NULL,
   `parent_id` INT(11) UNSIGNED DEFAULT NULL,
   `student_id` INT(11) UNSIGNED NOT NULL,
   `fee` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
@@ -116,7 +116,7 @@ CREATE TABLE IF NOT EXISTS `shuttle_members` (
   `status` ENUM('Paid','Unpaid') NOT NULL DEFAULT 'Unpaid',
   PRIMARY KEY (`id`),
   KEY `student_id` (`student_id`),
-  KEY `shuttle_id` (`shuttle_id`)
+  KEY `route_id` (`route_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;
