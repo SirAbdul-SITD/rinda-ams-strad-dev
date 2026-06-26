@@ -18,13 +18,15 @@ if (isset($_POST['type']) && isset($_POST['class'])) {
             $response = ['success' => false, 'message' => "All Three Terms Can't Be Null"];
         } else {
              // Add the new subject
-        $insertQuery = "INSERT INTO `compulsory_fees` (`type`, `class_id`, `first_term`, `second_term`, `third_term`, `updated_by`) VALUES (:type, :class_id, :first_term, :second_term, :third_term, :updated_by)";
+			$annual = $first_term + $second_term + $third_term;
+        $insertQuery = "INSERT INTO `compulsory_fees` (`type`, `class_id`, `first_term`, `second_term`, `third_term`, `annual`, `updated_by`) VALUES (:type, :class_id, :first_term, :second_term, :third_term, :annual, :updated_by)";
         $insertQ = $pdo->prepare($insertQuery);
         $insertQ->bindParam(':type', $type, PDO::PARAM_STR);
         $insertQ->bindParam(':class_id', $class, PDO::PARAM_INT);
-        $insertQ->bindParam(':first_term', $first_term, PDO::PARAM_STR);
-        $insertQ->bindParam(':second_term', $second_term, PDO::PARAM_STR);
-        $insertQ->bindParam(':third_term', $third_term, PDO::PARAM_STR);
+        $insertQ->bindParam(':first_term', $first_term, PDO::PARAM_INT);
+        $insertQ->bindParam(':second_term', $second_term, PDO::PARAM_INT);
+        $insertQ->bindParam(':third_term', $third_term, PDO::PARAM_INT);
+		$insertQ->bindParam(':annual', $annual, PDO::PARAM_INT);
         $insertQ->bindParam(':updated_by', $user_id, PDO::PARAM_INT);
         $insertQ->execute();
 
