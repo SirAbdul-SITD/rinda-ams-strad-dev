@@ -399,11 +399,20 @@ if (!function_exists('hr_ensure')) {
             if ($amt <= 0) {
                 continue;
             }
+            $what = $r['kind'] === 'advance' ? 'Salary advance' : 'Loan';
             if ($amt > $room) {
-                $notes[] = ($r['kind'] === 'advance' ? 'Salary advance' : 'Loan') . ' instalment carried to next month';
-                continue;
+                // Take as much as the net pay allows rather than nothing, so a
+                // large advance is still recovered over the following months.
+                $part = round(max(0.0, $room), 2);
+                if ($part <= 0) {
+                    $notes[] = "$what: no net pay left this month, ₦" . number_format($amt, 2) . ' carried to next month';
+                    continue;
+                }
+                $notes[] = "$what: only ₦" . number_format($part, 2) . ' of the ₦' . number_format($amt, 2)
+                    . ' due fitted in net pay; ₦' . number_format($amt - $part, 2) . ' carried to next month';
+                $amt = $part;
             }
-            $label = ($r['kind'] === 'advance' ? 'Salary advance' : 'Loan') . ' repayment (balance after: ₦' . number_format($balance - $amt, 2) . ')';
+            $label = "$what repayment (balance after: ₦" . number_format($balance - $amt, 2) . ')';
             $ded[] = ['type' => 'loan', 'label' => $label, 'amount' => $amt, 'ref' => (int) $r['id']];
             $room -= $amt;
         }

@@ -45,12 +45,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } elseif (!preg_match('/^\d{4}-\d{2}$/', $start)) {
                     $flash = ['type' => 'danger', 'message' => 'Choose the first month to deduct from.'];
                 } else {
+                    // What this person would take home that month before this loan,
+                    // to warn when the repayment can't come off in one go.
+                    $netBefore = null;
+                    try {
+                        $netBefore = (float) hr_compute($pdo, $sid, $start, hr_settings($pdo))['net'];
+                    } catch (Throwable $e) {
+                        error_log('loans: net preview failed: ' . $e->getMessage());
+                    }
                     $pdo->prepare('INSERT INTO staff_loans (staff_id, kind, amount, monthly, start_month, note, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)')
                         ->execute([$sid, $kind, $amt, $monthly, $start . '-01', mb_substr(trim((string) ($_POST['note'] ?? '')), 0, 255) ?: null, (int) $user_id]);
                     $when = date('F Y', strtotime($start . '-01'));
                     $flash = ['type' => 'success', 'message' => $kind === 'advance'
                         ? 'Salary advance of ' . $money($amt) . " recorded. It will come off the $when payslip."
                         : 'Loan of ' . $money($amt) . ' recorded. ' . $money($monthly) . " will come off each payslip from $when."];
+                    if ($netBefore !== null && $monthly > $netBefore) {
+                        $flash = ['type' => 'warning', 'message' => ($kind === 'advance' ? 'Salary advance of ' . $money($amt) . ' recorded. ' : 'Loan of ' . $money($amt) . ' recorded. ')
+                            . "Their net pay for $when is only about " . $money(max(0, $netBefore)) . ', so payroll will take what fits each month and carry the rest'
+                            . ' (about ' . (int) ceil($monthly / max(1, $netBefore)) . ' months for this ' . ($kind === 'advance' ? 'advance' : 'instalment') . ').'
+                            . ' To leave them some pay, change the monthly amount to a smaller figure.'];
+                    }
                     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Staff loan added', 'hr/loans.php', "staff=$sid amount=$amt");
                 }
             } elseif ($action === 'repay') {
