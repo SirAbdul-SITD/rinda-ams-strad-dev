@@ -8,7 +8,7 @@
  *   $activePage = 'fees';
  *   require_once __DIR__ . '/../includes/head.php';
  *   require_once __DIR__ . '/../includes/topbar.php';
- *   require_once __DIR__ . '/../includes/sidebar.php';
+ *   require_once __DIR__ . '/sidebar.php';            // the module's own sidebar
  *   // <main class="main-content">...</main>
  *   require_once __DIR__ . '/../includes/foot.php';
  */

@@ -138,7 +138,7 @@ function e($v): string
       </ul>
     </nav>
 
-    <?php include 'sidebar.php'; ?>
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
 
     <main role="main" class="main-content">
       <div class="container-fluid">
@@ -548,6 +548,7 @@ function e($v): string
 
     });
   </script>
+  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 </body>
 
 </html>

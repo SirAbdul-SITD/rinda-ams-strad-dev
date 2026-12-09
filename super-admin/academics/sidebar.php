@@ -1,4 +1,28 @@
 <?php
-// Delegates to the shared super-admin sidebar.
-// $activePage should be set by the including page.
-require __DIR__ . '/../includes/sidebar.php';
+// Academics module sidebar. Only Academics pages belong here.
+require_once __DIR__ . '/../includes/module-sidebar.php';
+
+render_module_sidebar([
+    ['heading' => 'Dashboard'],
+    ['label' => 'Dashboard', 'href' => 'index.php', 'icon' => 'grid'],
+
+    ['heading' => 'Academics'],
+    ['label' => 'Students', 'href' => 'students.php', 'icon' => 'users',
+     'match' => ['student.php', 'edit_student.php', 'delete-student.php', 'select-student.php', 'link-student.php']],
+    ['label' => 'Classes', 'href' => 'classes.php', 'icon' => 'home'],
+    ['label' => 'Sections', 'href' => 'section.php', 'icon' => 'copy'],
+    ['label' => 'Subjects', 'href' => 'subjects.php', 'icon' => 'server'],
+    ['label' => 'Student Groups', 'href' => 'groups.php', 'icon' => 'layers'],
+    ['label' => 'Class Management', 'href' => 'class_management.php', 'icon' => 'fast-forward',
+     'match' => ['update_students_class.php']],
+    ['label' => 'Parents', 'href' => 'parents.php', 'icon' => 'user-check',
+     'match' => ['parent.php', 'add_parent.php', 'edit_parent.php', 'manage_parents.php', 'add_student_parent.php', 'message-parent.php']],
+    ['label' => 'Disable Students', 'href' => 'disable-student.php', 'icon' => 'slash'],
+
+    ['heading' => 'Admissions'],
+    ['label' => 'Applications', 'href' => 'applications.php', 'icon' => 'file-plus',
+     'match' => ['process.php', 'application-status.php', 'update-application-status.php', 'blank-page.php']],
+    ['label' => 'Admitted Students', 'href' => 'admissions.php', 'icon' => 'file-text'],
+    ['label' => 'Admit New Student', 'href' => 'admit_student.php', 'icon' => 'user-plus'],
+    ['label' => 'Enroll into Islamiyyah', 'href' => 'enroll_student.php', 'icon' => 'book-open'],
+]);

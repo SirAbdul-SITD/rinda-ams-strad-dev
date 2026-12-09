@@ -434,104 +434,7 @@ function formatSize($bytes) {
       </ul>
     </nav>
     
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
-              <g>
-                <polygon class="st0" points="78,105 15,105 24,87 87,87" />
-                <polygon class="st0" points="96,69 33,69 42,51 105,51" />
-                <polygon class="st0" points="78,33 15,33 24,15 87,15" />
-              </g>
-            </svg>
-          </a>
-        </div>
-
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-home fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-            </a>
-          </li>
-        </ul>
-
-        <!-- LMS -->
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="courses.php">
-              <i class="fe fe-book fe-16"></i>
-              <span class="ml-3 item-text">Lesson</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="nigerian-curriculum.php">
-              <i class="fe fe-layers fe-16"></i>
-              <span class="ml-3 item-text">Curriculums</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="chat.php">
-              <i class="fe fe-refresh-cw fe-16"></i>
-              <span class="ml-3 item-text">Generate</span>
-            </a>
-          </li>
-        </ul>
-
-        <!-- Lesson Materials -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Lesson Materials</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="audio.php">
-              <i class="fe fe-music fe-16"></i>
-              <span class="ml-3 item-text">Audio</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="videos.php">
-              <i class="fe fe-film fe-16"></i>
-              <span class="ml-3 item-text">Video</span>
-            </a>
-          </li>
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="documents.php">
-              <i class="fe fe-file-text fe-16"></i>
-              <span class="ml-3 item-text">Documents</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="file-manager.php">
-              <i class="fe fe-folder fe-16"></i>
-              <span class="ml-3 item-text">File Manager</span>
-            </a>
-          </li>
-        </ul>
-
-        <!-- Reports -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Reports</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="reports.php">
-              <i class="fe fe-pie-chart fe-16"></i>
-              <span class="ml-3 item-text">Analytics</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </aside>
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
     
     <main role="main" class="main-content">
       <div class="container-fluid">
@@ -1398,5 +1301,6 @@ function formatSize($bytes) {
     });
   });
   </script>
+  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 </body>
 </html>

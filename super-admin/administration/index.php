@@ -1,6 +1,6 @@
 <?php require '../settings.php'; ?>
 <?php $activePage = 'administration-dashboard';
-include 'sidebar.php'; ?>
+ ?>
 <!doctype html>
 <html lang="en">
 
@@ -108,6 +108,7 @@ include 'sidebar.php'; ?>
         </li>
       </ul>
     </nav>
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -484,6 +485,7 @@ include 'sidebar.php'; ?>
     });
   </script>
   <?php include 'noty-module.php' ?>
+  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 </body>
 
 </html>

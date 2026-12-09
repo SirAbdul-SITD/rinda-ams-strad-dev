@@ -748,7 +748,7 @@ foreach ($allEvents as $ev) {
         </nav>
 
         <?php $activePage = 'calendar';
-        include 'sidebar.php'; ?>
+        require_once __DIR__ . '/sidebar.php'; ?>
 
         <main role="main" class="main-content">
             <div class="container-fluid">
@@ -1404,6 +1404,7 @@ foreach ($allEvents as $ev) {
 
         });
     </script>
+  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 </body>
 
 </html>
