@@ -65,7 +65,7 @@ try {
         respond(['success' => false, 'message' => 'Server configuration error.'], 500);
     }
 
-    $stmt = $pdo->prepare("SELECT id, email, password, first_name, last_name, type, gender, admin FROM staffs WHERE email = :email LIMIT 1");
+    $stmt = $pdo->prepare("SELECT id, email, password, first_name, last_name, type, gender, admin, status FROM staffs WHERE email = :email LIMIT 1");
     $stmt->execute([':email' => $email]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -76,6 +76,10 @@ try {
     }
 
     // Check admin rights BEFORE writing session
+    if ((int) ($user['status'] ?? 0) !== 1) {
+        $_SESSION['admin_login_attempts']++;
+        respond(['success' => false, 'message' => 'Your account is disabled. Please contact the school administrator.'], 403);
+    }
     $adminRights = (int) ($user['admin'] ?? 0);
     if ($adminRights !== 1) {
         $_SESSION['admin_login_attempts']++;

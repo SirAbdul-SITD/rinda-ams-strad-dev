@@ -1,0 +1,298 @@
+<?php
+// Settings > School & Term: school details, the current academic year and
+// term, days opened/closed (printed on report cards) and term dates.
+declare(strict_types=1);
+
+$pageTitle  = 'School & Term';
+$activePage = 'settings';
+
+require_once __DIR__ . '/../settings.php';
+
+$csrf = $_SESSION['csrf_token'];
+$h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+
+const TERM_NAMES = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
+
+$flash = $_SESSION['school_settings_flash'] ?? null;
+unset($_SESSION['school_settings_flash']);
+$errors = [];
+
+$row = $pdo->query('SELECT * FROM general_settings ORDER BY id LIMIT 1')->fetch(PDO::FETCH_ASSOC) ?: [];
+$sessionRows = $pdo->query('SELECT session, status FROM sessions ORDER BY session DESC')->fetchAll(PDO::FETCH_ASSOC);
+$sessionNames = array_column($sessionRows, 'session');
+
+$in = [
+    'school_name' => (string) ($row['school_name'] ?? ''),
+    'email' => (string) ($row['email'] ?? ''),
+    'address' => (string) ($row['address'] ?? ''),
+    'curr_session' => (string) ($row['curr_session'] ?? ''),
+    'term_id' => (int) ($row['term_id'] ?? 1),
+    'days_opened' => $row['days_opened'] ?? '',
+    'days_closed' => $row['days_closed'] ?? '',
+];
+
+$dateOk = function (string $d): bool {
+    $dt = DateTime::createFromFormat('Y-m-d', $d);
+    return $dt && $dt->format('Y-m-d') === $d;
+};
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+        $errors[] = 'Invalid session. Please refresh and try again.';
+    }
+    foreach (['school_name' => 200, 'email' => 225, 'address' => 2000, 'curr_session' => 30] as $k => $max) {
+        $in[$k] = mb_substr(trim((string) ($_POST[$k] ?? '')), 0, $max);
+    }
+    $in['term_id'] = (int) ($_POST['term_id'] ?? 0);
+    foreach (['days_opened', 'days_closed'] as $k) {
+        $v = trim((string) ($_POST[$k] ?? ''));
+        if ($v !== '' && (!ctype_digit($v) || (int) $v > 366)) {
+            $errors[] = 'Days opened and days closed must be whole numbers between 0 and 366.';
+        }
+        $in[$k] = $v;
+    }
+    if ($in['school_name'] === '') {
+        $errors[] = 'School name is required.';
+    }
+    if ($in['email'] === '' || !filter_var($in['email'], FILTER_VALIDATE_EMAIL)) {
+        $errors[] = 'A valid school email is required.';
+    }
+    if (!in_array($in['curr_session'], $sessionNames, true)) {
+        $errors[] = 'Choose the current academic year (add it under Academic Years first).';
+    }
+    if (!isset(TERM_NAMES[$in['term_id']])) {
+        $errors[] = 'Choose the current term.';
+    }
+
+    // Term dates for the chosen academic year (optional, but both or neither).
+    $terms = [];
+    foreach (TERM_NAMES as $t => $label) {
+        $start = trim((string) ($_POST['term_start'][$t] ?? ''));
+        $end = trim((string) ($_POST['term_end'][$t] ?? ''));
+        if ($start === '' && $end === '') {
+            $terms[$t] = null;
+            continue;
+        }
+        if (!$dateOk($start) || !$dateOk($end)) {
+            $errors[] = "$label needs both an opening and a closing date.";
+        } elseif ($end < $start) {
+            $errors[] = "$label closes before it opens.";
+        } else {
+            $terms[$t] = [$start, $end];
+        }
+    }
+    $prevEnd = null;
+    foreach ($terms as $t => $range) {
+        if ($range && $prevEnd && $range[0] <= $prevEnd) {
+            $errors[] = TERM_NAMES[$t] . ' must open after the previous term closes.';
+        }
+        $prevEnd = $range[1] ?? $prevEnd;
+    }
+
+    if (!$errors) {
+        try {
+            $pdo->beginTransaction();
+            $values = [$in['school_name'], $in['email'], $in['address'], $in['curr_session'], TERM_NAMES[$in['term_id']],
+                $in['term_id'], $in['days_opened'] === '' ? null : (int) $in['days_opened'],
+                $in['days_closed'] === '' ? null : (int) $in['days_closed']];
+            if ($row) {
+                $pdo->prepare('UPDATE general_settings SET school_name = ?, email = ?, address = ?, curr_session = ?,
+                    curr_term = ?, term_id = ?, days_opened = ?, days_closed = ? WHERE id = ?')
+                    ->execute(array_merge($values, [(int) $row['id']]));
+            } else {
+                $pdo->prepare('INSERT INTO general_settings (school_name, email, address, curr_session, curr_term,
+                    term_id, days_opened, days_closed) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')->execute($values);
+            }
+            $save = $pdo->prepare('INSERT INTO academic_terms (session, term_id, start_date, end_date) VALUES (?, ?, ?, ?)
+                ON DUPLICATE KEY UPDATE start_date = VALUES(start_date), end_date = VALUES(end_date)');
+            $clear = $pdo->prepare('DELETE FROM academic_terms WHERE session = ? AND term_id = ?');
+            foreach ($terms as $t => $range) {
+                $range ? $save->execute([$in['curr_session'], $t, $range[0], $range[1]])
+                       : $clear->execute([$in['curr_session'], $t]);
+            }
+            $pdo->commit();
+            $_SESSION['school_settings_flash'] = ['type' => 'success', 'message' => 'Settings saved.'];
+            header('Location: index.php');
+            exit;
+        } catch (PDOException $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            error_log('settings save: ' . $e->getMessage());
+            $errors[] = 'Could not save the settings. Has the latest database migration been run?';
+        }
+    }
+}
+
+// Term dates shown: what was typed after a failed save, else the stored ones.
+$termDates = [];
+try {
+    $st = $pdo->prepare('SELECT term_id, start_date, end_date FROM academic_terms WHERE session = ?');
+    $st->execute([$in['curr_session']]);
+    foreach ($st as $r) {
+        $termDates[(int) $r['term_id']] = [$r['start_date'], $r['end_date']];
+    }
+} catch (PDOException $e) {
+    error_log('settings terms: ' . $e->getMessage());
+}
+if ($errors) {
+    foreach (TERM_NAMES as $t => $_) {
+        $termDates[$t] = [(string) ($_POST['term_start'][$t] ?? ''), (string) ($_POST['term_end'][$t] ?? '')];
+    }
+}
+$allTerms = [];
+try {
+    foreach ($pdo->query('SELECT session, term_id, start_date, end_date FROM academic_terms') as $r) {
+        $allTerms[$r['session']][(int) $r['term_id']] = [$r['start_date'], $r['end_date']];
+    }
+} catch (PDOException $e) {
+    error_log('settings all terms: ' . $e->getMessage());
+}
+$savedSession = (string) ($row['curr_session'] ?? '');
+$savedTerm = (int) ($row['term_id'] ?? 0);
+
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/sidebar.php';
+?>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12 col-xl-9">
+        <h2 class="page-title my-3">School &amp; Term</h2>
+        <?php if ($flash): ?>
+          <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
+        <?php endif; ?>
+        <?php foreach ($errors as $err): ?>
+          <div class="alert alert-danger"><?= $h($err) ?></div>
+        <?php endforeach; ?>
+
+        <form method="post" id="schoolSettingsForm" data-session="<?= $h($savedSession) ?>" data-term="<?= $savedTerm ?>">
+          <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+
+          <div class="card shadow mb-4">
+            <div class="card-header"><strong>School</strong></div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="school_name">School name</label>
+                  <input class="form-control" id="school_name" name="school_name" maxlength="200" required value="<?= $h($in['school_name']) ?>">
+                  <small class="form-text text-muted">Shown on every page title, emails and report cards.</small>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="email">School email</label>
+                  <input type="email" class="form-control" id="email" name="email" maxlength="225" required value="<?= $h($in['email']) ?>">
+                </div>
+              </div>
+              <div class="form-group mb-0">
+                <label for="address">Address</label>
+                <textarea class="form-control" id="address" name="address" rows="2" maxlength="2000"><?= $h($in['address']) ?></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow mb-4">
+            <div class="card-header"><strong>Current academic year &amp; term</strong></div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="curr_session">Academic year</label>
+                  <select class="custom-select" id="curr_session" name="curr_session" required>
+                    <?php if (!$sessionNames): ?><option value="">Add an academic year first</option><?php endif; ?>
+                    <?php foreach ($sessionRows as $s): ?>
+                      <option value="<?= $h($s['session']) ?>"<?= $s['session'] === $in['curr_session'] ? ' selected' : '' ?>>
+                        <?= $h($s['session']) ?><?= (int) $s['status'] === 1 ? '' : ' (closed)' ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                  <small class="form-text text-muted"><a href="sessions.php">Manage academic years</a></small>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="term_id">Term</label>
+                  <select class="custom-select" id="term_id" name="term_id" required>
+                    <?php foreach (TERM_NAMES as $t => $label): ?>
+                      <option value="<?= $t ?>"<?= $t === $in['term_id'] ? ' selected' : '' ?>><?= $h($label) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                </div>
+              </div>
+              <p class="text-muted small mb-0">Fees, attendance, results and invoices are recorded against the current
+                academic year and term. Change these when the new term starts.</p>
+            </div>
+          </div>
+
+          <div class="card shadow mb-4">
+            <div class="card-header"><strong>Term dates</strong> <span class="text-muted small">for the academic year above</span></div>
+            <div class="card-body">
+              <p class="text-muted small">When school opens (resumes) and closes (vacation) each term. Used by the
+                Academic Calendar and attendance.</p>
+              <?php foreach (TERM_NAMES as $t => $label):
+                  [$s, $e] = $termDates[$t] ?? ['', '']; ?>
+                <div class="form-row align-items-end">
+                  <div class="form-group col-md-3"><label class="mb-0 font-weight-bold"><?= $h($label) ?></label></div>
+                  <div class="form-group col-md-4">
+                    <label for="term_start_<?= $t ?>" class="small">Opens</label>
+                    <input type="date" class="form-control" id="term_start_<?= $t ?>" name="term_start[<?= $t ?>]" value="<?= $h($s) ?>">
+                  </div>
+                  <div class="form-group col-md-4">
+                    <label for="term_end_<?= $t ?>" class="small">Closes</label>
+                    <input type="date" class="form-control" id="term_end_<?= $t ?>" name="term_end[<?= $t ?>]" value="<?= $h($e) ?>">
+                  </div>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          </div>
+
+          <div class="card shadow mb-4">
+            <div class="card-header"><strong>Days this term</strong> <span class="text-muted small">printed on report cards</span></div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="days_opened">Days school opened</label>
+                  <input type="number" class="form-control" id="days_opened" name="days_opened" min="0" max="366" value="<?= $h($in['days_opened']) ?>">
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="days_closed">Days school closed</label>
+                  <input type="number" class="form-control" id="days_closed" name="days_closed" min="0" max="366" value="<?= $h($in['days_closed']) ?>">
+                  <small class="form-text text-muted">Holidays and other closures during the term.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary mb-5" id="saveSettings">Save settings</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+<?php
+$termsJson = json_encode($allTerms, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+$extraScripts = <<<JS
+<script>
+var TERM_DATES = $termsJson;
+</script>
+JS;
+$extraScripts .= <<<'JS'
+<script>
+$(function () {
+  // Show the chosen academic year's own term dates.
+  $('#curr_session').on('change', function () {
+    var d = TERM_DATES[this.value] || {};
+    [1, 2, 3].forEach(function (t) {
+      $('#term_start_' + t).val(d[t] ? d[t][0] : '');
+      $('#term_end_' + t).val(d[t] ? d[t][1] : '');
+    });
+  });
+  $('#schoolSettingsForm').on('submit', function () {
+    var f = $(this);
+    var changed = $('#curr_session').val() !== String(f.data('session')) || $('#term_id').val() !== String(f.data('term'));
+    if (changed) {
+      return confirm('Change the current academic year/term to ' + $('#curr_session').val() + ', '
+        + $('#term_id option:selected').text() + '? New fees, attendance and results will be recorded against it.');
+    }
+    return true;
+  });
+});
+</script>
+JS;
+require_once __DIR__ . '/../includes/foot.php';

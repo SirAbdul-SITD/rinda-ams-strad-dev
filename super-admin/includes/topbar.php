@@ -5,7 +5,7 @@
  */
 
 $__currentDir = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? __FILE__));
-$__knownModules = ['academics', 'assessments', 'administration', 'hr', 'lms', 'messages', 'shop', 'profile'];
+$__knownModules = ['academics', 'assessments', 'administration', 'hr', 'lms', 'messages', 'shop', 'profile', 'settings'];
 $tbPrefix = in_array($__currentDir, $__knownModules, true) ? '../' : '';
 
 $__full_name = $full_name ?? 'Super Admin';
@@ -54,7 +54,8 @@ $__avatar = $__gender === 'Female'
         </div>
         <hr width="80%">
         <a class="dropdown-item" href="<?= $tbPrefix ?>profile/index.php">Profile</a>
-        <a class="dropdown-item" href="<?= $tbPrefix ?>profile/settings.php">Settings</a>
+        <a class="dropdown-item" href="<?= $tbPrefix ?>profile/settings.php">Account Settings</a>
+        <a class="dropdown-item" href="<?= $tbPrefix ?>settings/index.php">School Settings</a>
         <a class="dropdown-item" href="<?= $tbPrefix ?>logout.php">Log out</a>
       </div>
     </li>

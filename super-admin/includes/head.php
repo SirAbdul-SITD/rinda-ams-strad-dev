@@ -16,7 +16,7 @@
 require_once __DIR__ . '/../settings.php';
 
 $__currentDir = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? __FILE__));
-$__knownModules = ['academics', 'assessments', 'administration', 'hr', 'lms', 'messages', 'shop', 'profile'];
+$__knownModules = ['academics', 'assessments', 'administration', 'hr', 'lms', 'messages', 'shop', 'profile', 'settings'];
 $hdPrefix = in_array($__currentDir, $__knownModules, true) ? '../' : '';
 
 $__pageTitle = isset($pageTitle) && $pageTitle !== '' ? (string) $pageTitle : 'Super Admin';

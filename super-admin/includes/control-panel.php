@@ -9,10 +9,11 @@
  *   <?php require __DIR__ . '/../includes/control-panel.php'; ?>
  */
 
-$__cpModules = ['administration', 'academics', 'lms', 'messages', 'shop', 'hr', 'assessments'];
+$__cpModules = ['administration', 'academics', 'lms', 'messages', 'shop', 'hr', 'assessments', 'settings'];
 $__cpDir     = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? ''));
 $__cpCurrent = in_array($__cpDir, $__cpModules, true) ? $__cpDir : '';
-$__cpPrefix  = $__cpCurrent !== '' ? '../' : '';
+// Pages one folder down (any module, or My Account) link up a level.
+$__cpPrefix  = in_array($__cpDir, array_merge($__cpModules, ['profile']), true) ? '../' : '';
 
 // [module folder, label, feather icon]
 $__cpTiles = [
@@ -23,7 +24,7 @@ $__cpTiles = [
     ['shop',           'Shop',           'shopping-bag'],
     ['hr',             'HR',             'users'],
     ['assessments',    'Assessments',    'check-circle'],
-    [null,             'Settings',       'settings'], // no settings page yet
+    ['settings',       'Settings',       'settings'],
 ];
 ?>
 <style>

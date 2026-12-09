@@ -1,0 +1,245 @@
+<?php
+// Settings > Permissions: who may sign in where.
+//  - Staff portal access  (staffs.privilege = 3)
+//  - Admin portal access  (staffs.admin = 1)
+//  - Super admin accounts (super_admin table)
+declare(strict_types=1);
+
+$pageTitle  = 'Permissions';
+$activePage = 'permissions';
+
+require_once __DIR__ . '/../settings.php';
+
+$csrf = $_SESSION['csrf_token'];
+$h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+
+$flash = $_SESSION['permissions_flash'] ?? null;
+unset($_SESSION['permissions_flash']);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = (string) ($_POST['action'] ?? '');
+    $id = (int) ($_POST['id'] ?? 0);
+    $result = ['type' => 'danger', 'message' => 'Unknown action.'];
+    try {
+        if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+            throw new RuntimeException('Invalid session. Please refresh and try again.');
+        }
+        if ($action === 'staff_access') {
+            $portal = !empty($_POST['staff_portal']) ? 3 : 0;
+            $admin = !empty($_POST['admin_portal']) ? 1 : 0;
+            $st = $pdo->prepare('UPDATE staffs SET privilege = ?, admin = ? WHERE id = ?');
+            $st->execute([$portal, $admin, $id]);
+            $name = $pdo->prepare("SELECT CONCAT(first_name, ' ', last_name) FROM staffs WHERE id = ?");
+            $name->execute([$id]);
+            $result = ['type' => 'success', 'message' => 'Access updated for ' . ($name->fetchColumn() ?: 'staff') . '.'];
+        } elseif ($action === 'add_admin') {
+            $first = trim((string) ($_POST['first_name'] ?? ''));
+            $last = trim((string) ($_POST['last_name'] ?? ''));
+            $email = trim((string) ($_POST['email'] ?? ''));
+            $pass = (string) ($_POST['password'] ?? '');
+            if ($first === '' || $last === '') {
+                throw new RuntimeException('First and last name are required.');
+            }
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                throw new RuntimeException('Enter a valid email address.');
+            }
+            if (strlen($pass) < 8) {
+                throw new RuntimeException('The password must be at least 8 characters.');
+            }
+            $dup = $pdo->prepare('SELECT COUNT(*) FROM super_admin WHERE email = ?');
+            $dup->execute([$email]);
+            if ($dup->fetchColumn()) {
+                throw new RuntimeException('A super admin with that email already exists.');
+            }
+            $pdo->prepare("INSERT INTO super_admin (first_name, last_name, email, type, password, status)
+                VALUES (?, ?, ?, 'Super Admin', ?, 1)")
+                ->execute([mb_substr($first, 0, 200), mb_substr($last, 0, 200), $email, password_hash($pass, PASSWORD_DEFAULT)]);
+            $result = ['type' => 'success', 'message' => "$first $last can now sign in to the super admin portal."];
+        } elseif ($action === 'admin_status') {
+            $status = ($_POST['status'] ?? '') === '1' ? 1 : 0;
+            if ($status === 0) {
+                if ($id === (int) $user_id) {
+                    throw new RuntimeException("You can't disable your own account.");
+                }
+                $active = (int) $pdo->query('SELECT COUNT(*) FROM super_admin WHERE status = 1')->fetchColumn();
+                if ($active <= 1) {
+                    throw new RuntimeException('At least one super admin must stay active.');
+                }
+            }
+            $pdo->prepare('UPDATE super_admin SET status = ? WHERE id = ?')->execute([$status, $id]);
+            $result = ['type' => 'success', 'message' => $status ? 'Super admin enabled.' : 'Super admin disabled. They can no longer sign in.'];
+        } elseif ($action === 'admin_password') {
+            $pass = (string) ($_POST['password'] ?? '');
+            if (strlen($pass) < 8) {
+                throw new RuntimeException('The password must be at least 8 characters.');
+            }
+            $pdo->prepare('UPDATE super_admin SET password = ? WHERE id = ?')->execute([password_hash($pass, PASSWORD_DEFAULT), $id]);
+            $result = ['type' => 'success', 'message' => 'Password reset. Share the new password with the account holder.'];
+        }
+    } catch (RuntimeException $e) {
+        $result = ['type' => 'danger', 'message' => $e->getMessage()];
+    } catch (PDOException $e) {
+        error_log('permissions: ' . $e->getMessage());
+        $result = ['type' => 'danger', 'message' => 'Could not save. Has the latest database migration been run?'];
+    }
+    $_SESSION['permissions_flash'] = $result;
+    header('Location: permissions.php' . (str_starts_with($action, 'admin') || $action === 'add_admin' ? '#admins' : ''));
+    exit;
+}
+
+$staff = [];
+try {
+    $staff = $pdo->query("SELECT s.id, s.first_name, s.last_name, s.email, s.status, s.privilege, s.admin, d.designation
+        FROM staffs s LEFT JOIN designations d ON d.id = s.designation_id
+        ORDER BY s.first_name, s.last_name")->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    error_log('permissions staff: ' . $e->getMessage());
+    $flash = ['type' => 'danger', 'message' => 'Could not load staff. Has the latest database migration been run?'];
+}
+$admins = $pdo->query('SELECT id, first_name, last_name, email, status FROM super_admin ORDER BY first_name')->fetchAll(PDO::FETCH_ASSOC);
+
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/sidebar.php';
+?>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12 col-xl-10">
+        <h2 class="page-title my-3">Permissions</h2>
+        <?php if ($flash): ?>
+          <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
+        <?php endif; ?>
+
+        <div class="card shadow mb-4">
+          <div class="card-header"><strong>Staff access</strong></div>
+          <div class="card-body">
+            <p class="text-muted small">Staff portal: teachers' and staff's own dashboard. Admin portal: the school
+              administration dashboard. Disabled staff (HR &gt; Staff) can't sign in anywhere.</p>
+            <table class="table table-sm" id="staffAccessTable">
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Staff portal</th><th>Admin portal</th><th></th></tr></thead>
+              <tbody>
+                <?php foreach ($staff as $s):
+                    $sid = (int) $s['id']; ?>
+                  <tr>
+                    <td><?= $h(trim($s['first_name'] . ' ' . $s['last_name'])) ?>
+                      <?= (int) $s['status'] === 1 ? '' : '<span class="badge badge-secondary ml-1">Disabled</span>' ?></td>
+                    <td><?= $h($s['email']) ?></td>
+                    <td><?= $h($s['designation'] ?? '') ?></td>
+                    <td><div class="custom-control custom-switch">
+                      <input type="checkbox" class="custom-control-input" id="sp_<?= $sid ?>" name="staff_portal" value="1" form="access_<?= $sid ?>" <?= (int) $s['privilege'] === 3 ? 'checked' : '' ?>>
+                      <label class="custom-control-label" for="sp_<?= $sid ?>"></label></div></td>
+                    <td><div class="custom-control custom-switch">
+                      <input type="checkbox" class="custom-control-input" id="ap_<?= $sid ?>" name="admin_portal" value="1" form="access_<?= $sid ?>" <?= (int) $s['admin'] === 1 ? 'checked' : '' ?>>
+                      <label class="custom-control-label" for="ap_<?= $sid ?>"></label></div></td>
+                    <td class="text-right">
+                      <form method="post" id="access_<?= $sid ?>">
+                        <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                        <input type="hidden" name="action" value="staff_access">
+                        <input type="hidden" name="id" value="<?= $sid ?>">
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+                      </form>
+                    </td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card shadow mb-4" id="admins">
+          <div class="card-header d-flex align-items-center">
+            <strong class="mr-auto">Super admins</strong>
+            <button type="button" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#addAdminModal">
+              <span class="fe fe-plus mr-1"></span>Add super admin</button>
+          </div>
+          <div class="card-body">
+            <p class="text-muted small">Super admins have full access to every module, including these settings.</p>
+            <table class="table table-sm mb-0">
+              <thead><tr><th>Name</th><th>Email</th><th>Status</th><th class="text-right">Action</th></tr></thead>
+              <tbody>
+                <?php foreach ($admins as $a):
+                    $aid = (int) $a['id']; ?>
+                  <tr>
+                    <td><?= $h($a['first_name'] . ' ' . $a['last_name']) ?><?= $aid === (int) $user_id ? ' <span class="badge badge-info">You</span>' : '' ?></td>
+                    <td><?= $h($a['email']) ?></td>
+                    <td><?= (int) $a['status'] === 1 ? 'Active' : '<span class="text-muted">Disabled</span>' ?></td>
+                    <td class="text-right text-nowrap">
+                      <button type="button" class="btn btn-sm btn-outline-secondary reset-pass" data-id="<?= $aid ?>" data-name="<?= $h($a['first_name'] . ' ' . $a['last_name']) ?>">Reset password</button>
+                      <?php if ($aid !== (int) $user_id): ?>
+                        <form method="post" class="d-inline admin-status-form">
+                          <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                          <input type="hidden" name="action" value="admin_status">
+                          <input type="hidden" name="id" value="<?= $aid ?>">
+                          <input type="hidden" name="status" value="<?= (int) $a['status'] === 1 ? '0' : '1' ?>">
+                          <button type="submit" class="btn btn-sm <?= (int) $a['status'] === 1 ? 'btn-outline-danger' : 'btn-outline-success' ?>">
+                            <?= (int) $a['status'] === 1 ? 'Disable' : 'Enable' ?></button>
+                        </form>
+                      <?php endif; ?>
+                    </td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="addAdminModal" tabindex="-1" role="dialog" aria-labelledby="addAdminLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <form method="post" class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="addAdminLabel">Add Super Admin</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
+        <div class="modal-body">
+          <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+          <input type="hidden" name="action" value="add_admin">
+          <div class="form-row">
+            <div class="form-group col-6"><label for="admin_first">First name</label><input class="form-control" id="admin_first" name="first_name" required></div>
+            <div class="form-group col-6"><label for="admin_last">Last name</label><input class="form-control" id="admin_last" name="last_name" required></div>
+          </div>
+          <div class="form-group"><label for="admin_email">Email</label><input type="email" class="form-control" id="admin_email" name="email" required></div>
+          <div class="form-group mb-0"><label for="admin_pass">Password</label><input type="password" class="form-control" id="admin_pass" name="password" minlength="8" required autocomplete="new-password">
+            <small class="form-text text-muted">At least 8 characters. They can change it under My Account.</small></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="addAdminSave">Add</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal fade" id="resetPassModal" tabindex="-1" role="dialog" aria-labelledby="resetPassLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <form method="post" class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="resetPassLabel">Reset password</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
+        <div class="modal-body">
+          <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+          <input type="hidden" name="action" value="admin_password">
+          <input type="hidden" name="id" value="">
+          <div class="form-group mb-0"><label for="reset_pass">New password for <span id="resetName"></span></label>
+            <input type="password" class="form-control" id="reset_pass" name="password" minlength="8" required autocomplete="new-password"></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Reset</button></div>
+      </form>
+    </div>
+  </div>
+</main>
+<?php
+$extraScripts = <<<'JS'
+<script>
+$(function () {
+  $(document).on('click', '.reset-pass', function () {
+    var d = $(this).data();
+    $('#resetPassModal [name=id]').val(d.id); $('#resetName').text(d.name); $('#reset_pass').val('');
+    $('#resetPassModal').modal('show');
+  });
+  $(document).on('submit', '.admin-status-form', function () {
+    return $(this).find('[name=status]').val() === '1' || confirm('Disable this super admin? They will no longer be able to sign in.');
+  });
+});
+</script>
+JS;
+require_once __DIR__ . '/../includes/foot.php';

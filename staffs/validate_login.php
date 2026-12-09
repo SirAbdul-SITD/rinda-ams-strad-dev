@@ -145,6 +145,15 @@ try {
         ], 401);
     }
 
+    // Disabled staff (HR > Staff status) may not sign in.
+    if ((int) ($user['status'] ?? 0) !== 1) {
+        $_SESSION['login_attempts']++;
+        respond([
+            'success' => false,
+            'message' => 'Your account is disabled. Please contact the school administrator.'
+        ], 403);
+    }
+
     // Access check before writing session
     $adminRights = (int) ($user['privilege'] ?? 0);
     if ($adminRights !== 3) {
