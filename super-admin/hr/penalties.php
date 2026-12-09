@@ -127,8 +127,8 @@
               <strong><?= $account_type; ?></strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item text-muted" href="#">Profile</a>
-            <a class="dropdown-item text-muted" href="#">Settings</a>
+            <a class="dropdown-item text-muted" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item text-muted" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>

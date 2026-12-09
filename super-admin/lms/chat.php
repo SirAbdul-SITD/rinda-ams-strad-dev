@@ -7,7 +7,6 @@ $stmt = $pdo->prepare("SELECT message, response, created_at FROM ai_chat_history
 $stmt->execute([$userId]);
 $chatHistory = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
-<body class="vertical light">
 <?php require_once('./lms-header.php'); ?>
 
 <main role="main" class="main-content">

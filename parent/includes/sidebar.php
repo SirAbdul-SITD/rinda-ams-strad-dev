@@ -140,10 +140,10 @@ function getLinkClass($page_name) {
         </a>
       </li>
 
-      <li class="nav-item">
-        <a class="nav-link" href="#">
-          <i class="fe fe-info fe-16"></i>
-          <span class="ml-3 item-text">About Grithal</span>
+      <li class="nav-item <?= isActive('support.php') ?>">
+        <a class="<?= getLinkClass('support.php') ?>" href="support.php">
+          <i class="fe fe-life-buoy fe-16"></i>
+          <span class="ml-3 item-text">Help &amp; Support</span>
         </a>
       </li>
     </ul>

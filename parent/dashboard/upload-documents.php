@@ -14,7 +14,7 @@ if (isset($_GET['ref'])) {
     <meta name="description" content="">
     <meta name="author" content="">
     <link rel="icon" href="../assets/images/logo.jpg">
-    <title>Upload Documents | Grithal Academy</title>
+    <title>Upload Documents | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
     <!-- Simple bar CSS -->
     <link rel="stylesheet" href="../css/simplebar.css">
     <!-- Fonts CSS -->
@@ -287,9 +287,9 @@ if (isset($_GET['ref'])) {
             </li>  -->
 
                         <li class="nav-item">
-                            <a class="nav-link" href="#">
-                                <i class="fe fe-info fe-16"></i>
-                                <span class="ml-3 item-text">About Grithal</span>
+                            <a class="nav-link" href="support.php">
+                                <i class="fe fe-life-buoy fe-16"></i>
+                                <span class="ml-3 item-text">Help &amp; Support</span>
                                 </i>
                             </a>
                         </li>
@@ -704,15 +704,6 @@ if (isset($_GET['ref'])) {
     </script>
 
     <script src="../js/apps.js"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        gtag('js', new Date());
-        gtag('config', 'UA-56159088-1');
-    </script>
 
     <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>

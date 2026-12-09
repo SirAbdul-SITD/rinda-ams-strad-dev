@@ -20,6 +20,7 @@
   function cb(start, end) {
     $('#reportrange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
   }
+  if ($.fn.daterangepicker && $('#reportrange').length) {
   $('#reportrange').daterangepicker({
     startDate: start,
     endDate: end,
@@ -33,8 +34,10 @@
     }
   }, cb);
   cb(start, end);
+  }
 
-  // Input masks
+  // Input masks (only where the mask plugin is loaded)
+  if ($.fn.mask) {
   $('.input-placeholder').mask("00/00/0000", {
     placeholder: "__/__/____"
   });
@@ -55,9 +58,10 @@
     },
     placeholder: "___.___.___.___"
   });
+  }
 
   // DataTable initialization
-  if ($('#dataTable-1').length) {
+  if ($.fn.DataTable && $('#dataTable-1').length) {
     $('#dataTable-1').DataTable({
       autoWidth: true,
       "lengthMenu": [
@@ -84,36 +88,7 @@
     }, false);
   })();
 
-  // Uppy file upload (if element exists)
-  var uptarg = document.getElementById('drag-drop-area');
-  if (uptarg) {
-    var uppy = Uppy.Core().use(Uppy.Dashboard, {
-      inline: true,
-      target: uptarg,
-      proudlyDisplayPoweredByUppy: false,
-      theme: 'dark',
-      width: 770,
-      height: 210,
-      plugins: ['Webcam']
-    }).use(Uppy.Tus, {
-      endpoint: 'https://master.tus.io/files/'
-    });
-    uppy.on('complete', (result) => {
-      console.log('Upload complete! We've uploaded these files:', result.successful)
-    });
-  }
 </script>
 
 <script src="../js/apps.js"></script>
 
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-
-  function gtag() {
-    dataLayer.push(arguments);
-  }
-  gtag('js', new Date());
-  gtag('config', 'UA-56159088-1');
-</script>

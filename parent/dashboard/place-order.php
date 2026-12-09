@@ -115,7 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
                         <p>If you have any questions or need further assistance, feel free to contact us.</p>
                         </div>
                         <div class='footer'>
-                            <p>Thank you for choosing Grithal Academy,</p>
+                            <p>Thank you for choosing {$SCH['name']},</p>
                             <p>The {$SCH['name']} Team</p>
                             <p>This is an automated message. Please do not reply to this email.</p>
                         </div>
@@ -194,7 +194,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
                             <p><strong>Total Amount:</strong> ₦$total</p>
                             </div>
                         <div class='footer'>
-                            <p>Thank you for choosing Grithal Academy,</p>
+                            <p>Thank you for choosing {$SCH['name']},</p>
                             <p>The {$SCH['name']} Team</p>
                             <p>This is an automated message. Please do not reply to this email.</p>
                         </div>

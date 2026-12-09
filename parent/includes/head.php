@@ -1,7 +1,7 @@
 <?php
 // Default page title if not set
 if (!isset($page_title)) {
-    $page_title = "Dashboard | Grithal Academy";
+    $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
 }
 ?>
 <head>

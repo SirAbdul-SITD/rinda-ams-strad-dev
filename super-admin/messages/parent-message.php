@@ -155,10 +155,10 @@ $content = isset($_COOKIE['content']) ? $_COOKIE['content'] : '';
           <div class="col-12">
             <div class="row align-items-center mb-4">
               <div class="col">
-                <h2 class="h5 page-title"><small class="text-muted text-uppercase">Ticket</small><br />#342</h2>
+                <h2 class="h5 page-title"><small class="text-muted text-uppercase">Messages</small><br />New notification</h2>
               </div>
               <div class="col-auto">
-                <button type="button" class="btn btn-secondary">Close</button>
+                <a href="index.php" class="btn btn-secondary">Close</a>
               </div>
             </div> <!-- .row -->
             <form>
@@ -514,17 +514,6 @@ $content = isset($_COOKIE['content']) ? $_COOKIE['content'] : '';
     }
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

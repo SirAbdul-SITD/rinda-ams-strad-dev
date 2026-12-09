@@ -1,6 +1,6 @@
 <?php 
 require('../settings.php'); 
-$page_title = "Invoices | Grithal Academy";
+$page_title = "Invoices | " . ($SCH['name'] ?? 'Rinda');
 ?>
 <!doctype html>
 <html lang="en">

@@ -11,6 +11,11 @@ declare(strict_types=1);
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/membership-enroll.php';
 
+if (!isset($membership) || !is_array($membership)) {
+    // Opened directly: this file is included by the per-service pages.
+    header('Location: index.php');
+    exit;
+}
 $cfg = $membership;
 $pageTitle  = $cfg['title'];
 $activePage = $cfg['active'];

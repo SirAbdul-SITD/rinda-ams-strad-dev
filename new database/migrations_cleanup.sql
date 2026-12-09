@@ -415,6 +415,37 @@ CALL rinda_add_column('notices', 'parents', 'TINYINT(1) DEFAULT 0');
 -- not allow, so saving it failed.
 CALL rinda_modify_column('staffs_attendance', 'status', "ENUM('present','absent','late','half-day') NOT NULL");
 
+-- Messages > Support Tickets: parents open tickets in the parent portal
+-- (Help & Support) and the school answers them in super-admin. The pages also
+-- create these tables on first use.
+CREATE TABLE IF NOT EXISTS support_tickets (
+  id INT NOT NULL AUTO_INCREMENT,
+  requester_type ENUM('parent','staff') NOT NULL DEFAULT 'parent',
+  requester_id INT NOT NULL,
+  subject VARCHAR(160) NOT NULL,
+  category VARCHAR(30) NOT NULL DEFAULT 'general',
+  priority ENUM('low','normal','high') NOT NULL DEFAULT 'normal',
+  status ENUM('open','in_progress','resolved','closed') NOT NULL DEFAULT 'open',
+  last_reply_by ENUM('requester','school') NOT NULL DEFAULT 'requester',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_requester (requester_type, requester_id),
+  KEY idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS support_ticket_replies (
+  id INT NOT NULL AUTO_INCREMENT,
+  ticket_id INT NOT NULL,
+  author_type ENUM('parent','staff','school') NOT NULL,
+  author_id INT NOT NULL,
+  author_name VARCHAR(160) NOT NULL DEFAULT '',
+  body TEXT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_ticket (ticket_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- Academics > Parents: links whose parent row no longer exists. A new parent
 -- that reuses such an id would otherwise inherit the old parent's children.
 DELETE ps FROM parent_student ps

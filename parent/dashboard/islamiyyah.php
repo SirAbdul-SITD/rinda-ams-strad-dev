@@ -12,7 +12,7 @@ require_once('../settings.php');
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Islamiyyah | Grithal Academy</title>
+  <title>Islamiyyah | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -257,9 +257,9 @@ require_once('../settings.php');
             </li>  -->
 
             <li class="nav-item">
-              <a class="nav-link" href="#">
-                <i class="fe fe-info fe-16"></i>
-                <span class="ml-3 item-text">About Grithal</span>
+              <a class="nav-link" href="support.php">
+                <i class="fe fe-life-buoy fe-16"></i>
+                <span class="ml-3 item-text">Help &amp; Support</span>
                 </i>
               </a>
             </li>
@@ -516,17 +516,6 @@ require_once('../settings.php');
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

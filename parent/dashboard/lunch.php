@@ -34,7 +34,7 @@ if (isset($_POST['lunch_id'], $_POST['student_id'], $_POST['amount_fare'])) {
   }
 }
 ?>
-<?php $page_title = "Lunch | Grithal Academy"; ?>
+<?php $page_title = "Lunch | " . ($SCH['name'] ?? 'Rinda'); ?>
 <?php include('../includes/head.php'); ?>
 
 <body class="vertical  light  ">

@@ -256,13 +256,13 @@ if (!$invoiceCheck->fetchColumn()) {
                           <?= $item['description'] ?>
                         </td>
                         <td class="text-right">
-                          <?= '$' . number_format($item['unit_price'], 2) ?>
+                          <?= '₦' . number_format($item['unit_price'], 2) ?>
                         </td>
                         <td class="text-right">
                           <?= $item['quantity'] ?>
                         </td>
                         <td class="text-right">
-                          <?= '$' . number_format($item['unit_price'] * $item['quantity'], 2) ?>
+                          <?= '₦' . number_format($item['unit_price'] * $item['quantity'], 2) ?>
                         </td>
                         <td>
                           <?php
@@ -286,10 +286,9 @@ if (!$invoiceCheck->fetchColumn()) {
                     <!-- <img src="../assets/images/qrcode.svg" class="navbar-brand-img brand-sm mx-auto my-4" alt="..."> -->
                   </div>
                   <div class="col-md-5">
-                    <!-- <p class="text-muted small">
-                      <strong>Note :</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam hendrerit
-                      nisi sed sollicitudin pellentesque. Nunc posuere purus rhoncus pulvinar aliquam.
-                    </p> -->
+                    <?php if (!empty($SCH['bank_account_number'])): ?>
+                    <p class="text-muted small"><strong>How to pay:</strong> <?= htmlspecialchars($SCH['bank_sentence']) ?></p>
+                    <?php endif; ?>
                   </div>
                   <?php
                   // Assuming $totalAmount, $paidAmount, and $balance are defined or calculated somewhere in your PHP code
@@ -302,20 +301,17 @@ if (!$invoiceCheck->fetchColumn()) {
                     <div class="text-right mr-2">
                       <p class="mb-2 h6">
                         <span class="text-muted">Invoice Total : </span>
-                        <strong>$
-                          <?= number_format($totalAmount, 2) ?>
+                        <strong>₦<?= number_format($totalAmount, 2) ?>
                         </strong>
                       </p>
                       <p class="mb-2 h6">
                         <span class="text-muted">Total Paid : </span>
-                        <strong>$
-                          <?= number_format($paidAmount, 2) ?>
+                        <strong>₦<?= number_format($paidAmount, 2) ?>
                         </strong>
                       </p>
                       <p class="mb-2 h6">
                         <span class="text-muted">Total Outstanding: </span>
-                        <span>$
-                          <?= number_format($balance, 2) ?>
+                        <span>₦<?= number_format($balance, 2) ?>
                         </span>
                       </p>
                     </div>
@@ -377,17 +373,6 @@ if (!$invoiceCheck->fetchColumn()) {
   <script src="../js/tinycolor-min.js"></script>
   <script src="../js/config.js"></script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

@@ -1,6 +1,6 @@
 <?php
 require_once('../settings.php');
-$page_title = "Breakfast | Grithal Academy";
+$page_title = "Breakfast | " . ($SCH['name'] ?? 'Rinda');
 
 if (isset($_POST['breakfast_id'], $_POST['student_id'], $_POST['amount_fare'])) {
 
