@@ -14,9 +14,7 @@ render_module_sidebar([
     ['label' => 'Generate', 'href' => 'chat.php', 'icon' => 'refresh-cw'],
 
     ['heading' => 'Materials'],
-    ['label' => 'Audio', 'href' => 'audio.php', 'icon' => 'music'],
-    ['label' => 'Video', 'href' => 'videos.php', 'icon' => 'film'],
-    ['label' => 'Documents', 'href' => 'documents.php', 'icon' => 'file-text'],
-    ['label' => 'Upload', 'href' => 'upload.php', 'icon' => 'upload'],
-    ['label' => 'File Manager', 'href' => 'file-manager.php', 'icon' => 'folder'],
+    ['label' => 'All materials', 'href' => 'materials.php', 'icon' => 'folder',
+     'match' => ['audio.php', 'videos.php', 'documents.php', 'file-manager.php']],
+    ['label' => 'Add material', 'href' => 'upload.php', 'icon' => 'plus'],
 ]);

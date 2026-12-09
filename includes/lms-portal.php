@@ -1,15 +1,16 @@
 <?php
 /**
- * The Learning Materials list and upload form shared by the staff portal
- * (teachers) and the admin portal (management). Each portal page keeps its
- * own header and sidebar and calls:
+ * The Learning Materials library and "add material" form, shared by the
+ * super-admin E-Learning module, the admin portal (management) and the staff
+ * portal (teachers). Each page keeps its own header and sidebar and calls:
  *
- *   $viewer = ['kind' => 'staff'|'admin', 'id' => (int) $user_id];
- *   lms_portal_post($pdo, $viewer);            // handles edit / delete / upload, then redirects
+ *   $viewer = ['kind' => 'staff'|'admin'|'super-admin', 'id' => (int) $user_id,
+ *              'list' => 'index.php', 'add' => 'upload.php', 'file' => 'file.php'];
+ *   lms_portal_post($pdo, $viewer);            // handles add / edit / delete, then redirects
  *   echo lms_portal_list_html($pdo, $viewer);  // or lms_portal_upload_html(...)
  *
  * Teachers see what lms_staff_condition() allows and can change or delete only
- * their own uploads. Admins (management) see and manage everything.
+ * their own materials. Management (admin, super admin) sees and manages all.
  */
 
 require_once __DIR__ . '/lms-materials.php';
@@ -20,6 +21,11 @@ if (!function_exists('lms_portal_post')) {
         return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
     }
 
+    function lms_portal_url(array $viewer, string $key): string
+    {
+        return (string) ($viewer[$key] ?? ['list' => 'index.php', 'add' => 'upload.php', 'file' => 'file.php'][$key]);
+    }
+
     function lms_portal_csrf(): string
     {
         if (empty($_SESSION['csrf_token'])) {
@@ -28,7 +34,7 @@ if (!function_exists('lms_portal_post')) {
         return $_SESSION['csrf_token'];
     }
 
-    /** One file the viewer may see, or null. */
+    /** One material the viewer may see, or null. */
     function lms_portal_file(PDO $pdo, array $viewer, int $id): ?array
     {
         $st = $pdo->prepare('SELECT f.* FROM files f WHERE f.id = ?');
@@ -45,25 +51,29 @@ if (!function_exists('lms_portal_post')) {
         return $viewer['kind'] !== 'staff' || lms_staff_owns($row, (int) $viewer['id']);
     }
 
-    /** Handles POSTed upload / edit / delete. Redirects (PRG) when it handled one. */
-    function lms_portal_post(PDO $pdo, array $viewer, string $back = 'index.php'): void
+    /** Handles POSTed add / edit / delete. Redirects (PRG) when it handled one. */
+    function lms_portal_post(PDO $pdo, array $viewer, ?string $back = null): void
     {
         lms_ensure($pdo);
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['lms_action'])) {
             return;
         }
+        $back = $back ?? lms_portal_url($viewer, 'list');
         $flash = ['type' => 'danger', 'message' => 'Your session expired. Please try again.'];
+        $action = (string) $_POST['lms_action'];
         if (hash_equals(lms_portal_csrf(), (string) ($_POST['csrf_token'] ?? ''))) {
-            $action = (string) $_POST['lms_action'];
             try {
                 if ($action === 'upload') {
                     lms_save_upload($pdo, $_FILES['file'] ?? null, $_POST, $viewer['kind'], (int) $viewer['id']);
-                    $flash = ['type' => 'success', 'message' => '"' . trim((string) $_POST['name']) . '" was uploaded (' . lms_audience_label($_POST['audience'] ?? '') . ').'];
-                    $back = 'index.php';
+                    $flash = ['type' => 'success', 'message' => '"' . trim((string) $_POST['name']) . '" was added (' . lms_audience_label($_POST['audience'] ?? '') . ').'];
+                    $back = lms_portal_url($viewer, 'list');
+                    if (function_exists('activity_log') && $viewer['kind'] === 'super-admin') {
+                        activity_log($pdo, 'super-admin', (int) $viewer['id'], (string) ($GLOBALS['full_name'] ?? ''), 'Material added', 'lms/materials.php', trim((string) $_POST['name']));
+                    }
                 } else {
                     $row = lms_portal_file($pdo, $viewer, (int) ($_POST['id'] ?? 0));
                     if (!$row || !lms_portal_can_manage($viewer, $row)) {
-                        $flash = ['type' => 'danger', 'message' => 'You can only change files you uploaded.'];
+                        $flash = ['type' => 'danger', 'message' => 'You can only change materials you added.'];
                     } elseif ($action === 'edit') {
                         lms_update($pdo, (int) $row['id'], $_POST);
                         $flash = ['type' => 'success', 'message' => 'Saved.'];
@@ -75,7 +85,8 @@ if (!function_exists('lms_portal_post')) {
             } catch (RuntimeException $e) {
                 $flash = ['type' => 'danger', 'message' => $e->getMessage()];
                 if ($action === 'upload') {
-                    $back = 'upload.php';
+                    $_SESSION['lms_draft'] = array_intersect_key($_POST, array_flip(['kind', 'name', 'class', 'subject', 'term', 'week', 'topic', 'description', 'url', 'content', 'audience']));
+                    $back = lms_portal_url($viewer, 'add');
                 }
             } catch (Throwable $e) {
                 error_log('lms portal: ' . $e->getMessage());
@@ -106,26 +117,81 @@ if (!function_exists('lms_portal_post')) {
 
     function lms_portal_options(array $items, string $selected, string $blank): string
     {
+        // A plain list uses each item as its value; a keyed array (terms, weeks:
+        // keys "1".."15", which PHP stores as ints) uses the key.
+        $list = array_is_list($items);
         $html = '<option value="">' . lms_portal_h($blank) . '</option>';
-        foreach ($items as $i) {
-            $html .= '<option value="' . lms_portal_h($i) . '"' . ($i === $selected ? ' selected' : '') . '>' . lms_portal_h($i) . '</option>';
+        foreach ($items as $k => $i) {
+            $v = $list ? (string) $i : (string) $k;
+            $html .= '<option value="' . lms_portal_h($v) . '"' . ($v === $selected ? ' selected' : '') . '>' . lms_portal_h($i) . '</option>';
         }
         return $html;
     }
 
-    /** The materials list with filters. $fileUrl is the page that streams a file (?id=). */
-    function lms_portal_list_html(PDO $pdo, array $viewer, string $fileUrl = 'file.php'): string
+    function lms_portal_terms(): array
+    {
+        return ['1' => 'First term', '2' => 'Second term', '3' => 'Third term'];
+    }
+
+    function lms_portal_weeks(): array
+    {
+        $w = [];
+        for ($i = 1; $i <= 15; $i++) {
+            $w[(string) $i] = 'Week ' . $i;
+        }
+        return $w;
+    }
+
+    /** "JSS 1 · Maths · Term 1, week 3 · Fractions" */
+    function lms_portal_where(array $r): string
+    {
+        $when = '';
+        if ($r['term'] ?? null) {
+            $when = 'Term ' . (int) $r['term'] . (($r['week'] ?? null) ? ', week ' . (int) $r['week'] : '');
+        } elseif ($r['week'] ?? null) {
+            $when = 'Week ' . (int) $r['week'];
+        }
+        $parts = array_filter([trim((string) ($r['class'] ?? '')) ?: 'All classes', trim((string) ($r['subject'] ?? '')), $when, trim((string) ($r['topic'] ?? ''))]);
+        return implode(' · ', $parts);
+    }
+
+    /** Class / subject / term / week / topic / description fields (add and edit). */
+    function lms_portal_detail_fields(PDO $pdo, array $v, string $p, array $classes, array $subjects): string
     {
         $h = 'lms_portal_h';
+        $cls = trim((string) ($v['class'] ?? ''));
+        $sub = trim((string) ($v['subject'] ?? ''));
+        $classes = array_values(array_unique(array_merge($classes, array_filter([$cls]))));
+        $subjects = array_values(array_unique(array_merge($subjects, array_filter([$sub]))));
+        return '<div class="form-row">'
+            . '<div class="form-group col-md-6"><label for="' . $p . 'Class">Class</label><select class="custom-select" id="' . $p . 'Class" name="class">' . lms_portal_options($classes, $cls, 'All classes') . '</select></div>'
+            . '<div class="form-group col-md-6"><label for="' . $p . 'Subject">Subject</label><select class="custom-select" id="' . $p . 'Subject" name="subject">' . lms_portal_options($subjects, $sub, 'No particular subject') . '</select></div>'
+            . '</div><div class="form-row">'
+            . '<div class="form-group col-6 col-md-3"><label for="' . $p . 'Term">Term</label><select class="custom-select" id="' . $p . 'Term" name="term">' . lms_portal_options(lms_portal_terms(), (string) ($v['term'] ?? ''), 'Any term') . '</select></div>'
+            . '<div class="form-group col-6 col-md-3"><label for="' . $p . 'Week">Week</label><select class="custom-select" id="' . $p . 'Week" name="week">' . lms_portal_options(lms_portal_weeks(), (string) ($v['week'] ?? ''), 'Any week') . '</select></div>'
+            . '<div class="form-group col-md-6"><label for="' . $p . 'Topic">Topic <span class="text-muted small">(optional)</span></label><input class="form-control" id="' . $p . 'Topic" name="topic" maxlength="255" value="' . $h($v['topic'] ?? '') . '" placeholder="e.g. Fractions"></div>'
+            . '</div>'
+            . '<div class="form-group"><label for="' . $p . 'Desc">Description <span class="text-muted small">(optional)</span></label><textarea class="form-control" id="' . $p . 'Desc" name="description" rows="2" maxlength="2000" placeholder="What it is and how to use it">' . $h($v['description'] ?? '') . '</textarea></div>';
+    }
+
+    /** The materials list with filters. */
+    function lms_portal_list_html(PDO $pdo, array $viewer): string
+    {
+        $h = 'lms_portal_h';
+        $fileUrl = lms_portal_url($viewer, 'file');
+        $listUrl = lms_portal_url($viewer, 'list');
         $type = (string) ($_GET['type'] ?? '');
-        $type = in_array($type, ['video', 'audio', 'image', 'document'], true) ? $type : '';
+        $type = isset(LMS_TYPE_NAMES[$type]) ? $type : '';
         $class = trim((string) ($_GET['class'] ?? ''));
         $subject = trim((string) ($_GET['subject'] ?? ''));
+        $term = (string) ($_GET['term'] ?? '');
+        $term = isset(lms_portal_terms()[$term]) ? $term : '';
+        $aud = (string) ($_GET['audience'] ?? '');
+        $aud = in_array($aud, LMS_AUDIENCES, true) ? $aud : '';
         $q = trim((string) ($_GET['q'] ?? ''));
-        $folder = (int) ($_GET['folder'] ?? 0);
         $mine = $viewer['kind'] === 'staff' && ($_GET['mine'] ?? '') === '1';
 
-        $where = ['1 = 1'];
+        $where = ["f.type <> 'other'"];
         $params = [];
         if ($viewer['kind'] === 'staff') {
             $where[] = lms_staff_condition();
@@ -135,60 +201,59 @@ if (!function_exists('lms_portal_post')) {
             $where[] = "f.uploader_type = 'staff' AND f.uploaded_by = ?";
             $params[] = (int) $viewer['id'];
         }
-        if ($type !== '') {
-            $where[] = 'f.type = ?';
-            $params[] = $type;
-        }
-        if ($class !== '') {
-            $where[] = 'TRIM(f.class) = ?';
-            $params[] = $class;
-        }
-        if ($subject !== '') {
-            $where[] = 'TRIM(f.subject) = ?';
-            $params[] = $subject;
-        }
-        if ($folder) {
-            $where[] = 'f.folder = ?';
-            $params[] = $folder;
+        foreach (['type' => [$type, 'f.type = ?'], 'class' => [$class, 'TRIM(f.class) = ?'], 'subject' => [$subject, 'TRIM(f.subject) = ?'],
+                  'term' => [$term, 'f.term = ?'], 'audience' => [$aud, "COALESCE(f.audience, 'teachers') = ?"]] as [$val, $sql]) {
+            if ($val !== '') {
+                $where[] = $sql;
+                $params[] = $val;
+            }
         }
         if ($q !== '') {
-            $where[] = '(f.title LIKE ? OR f.file_name LIKE ?)';
-            $params[] = '%' . $q . '%';
-            $params[] = '%' . $q . '%';
+            $where[] = '(f.title LIKE ? OR f.topic LIKE ? OR f.description LIKE ? OR f.file_name LIKE ?)';
+            array_push($params, "%$q%", "%$q%", "%$q%", "%$q%");
         }
-        $st = $pdo->prepare('SELECT f.* FROM files f WHERE ' . implode(' AND ', $where) . ' ORDER BY f.uploaded_at DESC, f.id DESC LIMIT 500');
+        $st = $pdo->prepare('SELECT f.* FROM files f WHERE ' . implode(' AND ', $where)
+            . ' ORDER BY f.uploaded_at DESC, f.id DESC LIMIT 500');
         $st->execute($params);
         $rows = $st->fetchAll(PDO::FETCH_ASSOC);
         $classes = lms_portal_classes($pdo);
         $subjects = lms_portal_subjects($pdo);
-        $folders = $pdo->query('SELECT id, name FROM folders ORDER BY name')->fetchAll(PDO::FETCH_KEY_PAIR);
         $csrf = lms_portal_csrf();
-        $typeNames = ['' => 'All files', 'video' => 'Videos', 'audio' => 'Audio', 'image' => 'Pictures', 'document' => 'Documents'];
+        $filtered = $type . $class . $subject . $term . $aud . $q !== '' || $mine;
 
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12">
     <div class="d-flex flex-wrap align-items-center my-3">
-      <h2 class="page-title mb-0 mr-auto"><?= $h($typeNames[$type]) ?></h2>
-      <a class="btn btn-primary" href="upload.php"><span class="fe fe-upload mr-1"></span>Upload</a>
+      <div class="mr-auto">
+        <h2 class="page-title mb-0">Learning materials</h2>
+        <p class="text-muted mb-0 small">Notes, worksheets, videos and links for each class and subject<?= $viewer['kind'] === 'staff' ? '' : '. Choose who can see each one: management, teachers, or parents of the class' ?>.</p>
+      </div>
+      <a class="btn btn-primary mt-2 mt-md-0" href="<?= $h(lms_portal_url($viewer, 'add')) ?>"><span class="fe fe-plus mr-1"></span>Add material</a>
     </div>
     <?= lms_portal_flash() ?>
-    <form class="card shadow-sm mb-3" method="get">
+    <form class="card shadow-sm mb-3" method="get" action="<?= $h($listUrl) ?>">
       <div class="card-body py-3">
         <div class="form-row align-items-end">
-          <div class="col-6 col-md-2 mb-2"><label class="small mb-1" for="lmsType">Type</label>
-            <select class="custom-select custom-select-sm" id="lmsType" name="type"><?php foreach ($typeNames as $k => $v): ?><option value="<?= $k ?>"<?= $k === $type ? ' selected' : '' ?>><?= $h($v) ?></option><?php endforeach; ?></select></div>
-          <div class="col-6 col-md-2 mb-2"><label class="small mb-1" for="lmsClass">Class</label>
+          <div class="col-6 col-md mb-2"><label class="small mb-1" for="lmsType">Type</label>
+            <select class="custom-select custom-select-sm" id="lmsType" name="type"><?= lms_portal_options(LMS_TYPE_NAMES, $type, 'All types') ?></select></div>
+          <div class="col-6 col-md mb-2"><label class="small mb-1" for="lmsClass">Class</label>
             <select class="custom-select custom-select-sm" id="lmsClass" name="class"><?= lms_portal_options($classes, $class, 'All classes') ?></select></div>
-          <div class="col-6 col-md-2 mb-2"><label class="small mb-1" for="lmsSubject">Subject</label>
+          <div class="col-6 col-md mb-2"><label class="small mb-1" for="lmsSubject">Subject</label>
             <select class="custom-select custom-select-sm" id="lmsSubject" name="subject"><?= lms_portal_options($subjects, $subject, 'All subjects') ?></select></div>
-          <?php if ($folders): ?><div class="col-6 col-md-2 mb-2"><label class="small mb-1" for="lmsFolder">Folder</label>
-            <select class="custom-select custom-select-sm" id="lmsFolder" name="folder"><option value="">All folders</option><?php foreach ($folders as $fid => $fname): ?><option value="<?= (int) $fid ?>"<?= $folder === (int) $fid ? ' selected' : '' ?>><?= $h($fname) ?></option><?php endforeach; ?></select></div><?php endif; ?>
-          <div class="col-6 col-md-<?= $folders ? 2 : 3 ?> mb-2"><label class="small mb-1" for="lmsQ">Search</label>
-            <input class="form-control form-control-sm" id="lmsQ" name="q" value="<?= $h($q) ?>" placeholder="Title"></div>
-          <div class="col-12 col-md-2 mb-2">
-            <?php if ($viewer['kind'] === 'staff'): ?><div class="custom-control custom-checkbox small mb-1"><input type="checkbox" class="custom-control-input" id="lmsMine" name="mine" value="1"<?= $mine ? ' checked' : '' ?>><label class="custom-control-label" for="lmsMine">Only my uploads</label></div><?php endif; ?>
-            <button class="btn btn-sm btn-outline-primary btn-block">Show</button></div>
+          <div class="col-6 col-md mb-2"><label class="small mb-1" for="lmsTerm">Term</label>
+            <select class="custom-select custom-select-sm" id="lmsTerm" name="term"><?= lms_portal_options(lms_portal_terms(), $term, 'All terms') ?></select></div>
+          <?php if ($viewer['kind'] !== 'staff'): ?>
+            <div class="col-6 col-md mb-2"><label class="small mb-1" for="lmsAud">Who can see</label>
+              <select class="custom-select custom-select-sm" id="lmsAud" name="audience"><?= lms_portal_options(['management' => 'Management only', 'teachers' => 'Teachers', 'parents' => 'Teachers & parents'], $aud, 'Anyone') ?></select></div>
+          <?php endif; ?>
+          <div class="col-6 col-md mb-2"><label class="small mb-1" for="lmsQ">Search</label>
+            <input class="form-control form-control-sm" id="lmsQ" name="q" value="<?= $h($q) ?>" placeholder="Title or topic"></div>
+          <div class="col-12 col-md-auto mb-2">
+            <?php if ($viewer['kind'] === 'staff'): ?><div class="custom-control custom-checkbox small mb-1"><input type="checkbox" class="custom-control-input" id="lmsMine" name="mine" value="1"<?= $mine ? ' checked' : '' ?>><label class="custom-control-label" for="lmsMine">Only mine</label></div><?php endif; ?>
+            <button class="btn btn-sm btn-outline-primary">Show</button>
+            <?php if ($filtered): ?><a class="btn btn-sm btn-link" href="<?= $h($listUrl) ?>">Clear</a><?php endif; ?>
+          </div>
         </div>
       </div>
     </form>
@@ -197,18 +262,22 @@ if (!function_exists('lms_portal_post')) {
       <div class="list-group list-group-flush">
         <?php foreach ($rows as $r):
             $id = (int) $r['id'];
-            $can = lms_portal_can_manage($viewer, $r); ?>
+            $isFile = !in_array($r['type'], ['link', 'note'], true);
+            $can = lms_portal_can_manage($viewer, $r);
+            $open = $fileUrl . (strpos($fileUrl, '?') === false ? '?' : '&') . 'id=' . $id; ?>
           <div class="list-group-item">
             <div class="d-flex flex-wrap align-items-center">
               <span class="fe fe-<?= lms_type_icon($r['type']) ?> fe-24 text-muted mr-3"></span>
-              <div class="mr-auto" style="min-width:0">
-                <a class="font-weight-bold" href="<?= $h($fileUrl) ?>?id=<?= $id ?>" target="_blank" rel="noopener"><?= $h($r['title']) ?></a>
-                <div class="small text-muted"><?= $h(trim(($r['class'] ?? '') . ' · ' . ($r['subject'] ?? ''), ' ·')) ?: 'No class' ?> · <?= $h(lms_human_size($r['size'])) ?> · <?= $h(date('j M Y', strtotime((string) $r['uploaded_at']))) ?><?= ($r['uploader_type'] ?? '') === 'staff' && (int) $r['uploaded_by'] === (int) $viewer['id'] && $viewer['kind'] === 'staff' ? ' · uploaded by you' : '' ?></div>
+              <div class="mr-auto" style="min-width:0;flex:1 1 260px">
+                <a class="font-weight-bold" href="<?= $h($open) ?>" target="_blank" rel="noopener"><?= $h($r['title']) ?></a>
+                <div class="small text-muted"><?= $h(lms_portal_where($r)) ?></div>
+                <?php if (trim((string) ($r['description'] ?? '')) !== ''): ?><div class="small"><?= $h($r['description']) ?></div><?php endif; ?>
+                <div class="small text-muted"><?= $h(rtrim(LMS_TYPE_NAMES[$r['type']] ?? 'File', 's')) ?><?= $isFile && $r['size'] ? ' · ' . $h(lms_human_size($r['size'])) : '' ?> · <?= $h(date('j M Y', strtotime((string) $r['uploaded_at']))) ?><?= $viewer['kind'] === 'staff' && lms_staff_owns($r, (int) $viewer['id']) ? ' · added by you' : '' ?></div>
               </div>
               <div class="mt-2 mt-md-0 text-nowrap">
                 <?= lms_audience_badge($r['audience'] ?? null) ?>
-                <a class="btn btn-sm btn-outline-secondary ml-2" href="<?= $h($fileUrl) ?>?id=<?= $id ?>" target="_blank" rel="noopener">Open</a>
-                <a class="btn btn-sm btn-outline-secondary" href="<?= $h($fileUrl) ?>?id=<?= $id ?>&amp;download=1">Download</a>
+                <a class="btn btn-sm btn-outline-secondary ml-2" href="<?= $h($open) ?>" target="_blank" rel="noopener"><?= $r['type'] === 'link' ? 'Visit' : 'Open' ?></a>
+                <?php if ($isFile): ?><a class="btn btn-sm btn-outline-secondary" href="<?= $h($open) ?>&amp;download=1">Download</a><?php endif; ?>
                 <?php if ($can): ?><button type="button" class="btn btn-sm btn-outline-primary" onclick="var e=document.getElementById('lmsEdit<?= $id ?>');e.hidden=!e.hidden">Edit</button><?php endif; ?>
               </div>
             </div>
@@ -216,23 +285,25 @@ if (!function_exists('lms_portal_post')) {
               <div id="lmsEdit<?= $id ?>" hidden class="border-top mt-3 pt-3">
                 <form method="post">
                   <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="id" value="<?= $id ?>">
-                  <div class="form-row">
-                    <div class="form-group col-md-4"><label class="small" for="t<?= $id ?>">Title</label><input class="form-control form-control-sm" id="t<?= $id ?>" name="title" value="<?= $h($r['title']) ?>" maxlength="255" required></div>
-                    <div class="form-group col-md-4"><label class="small" for="c<?= $id ?>">Class</label><select class="custom-select custom-select-sm" id="c<?= $id ?>" name="class"><?= lms_portal_options(array_unique(array_merge($classes, array_filter([trim((string) $r['class'])]))), trim((string) $r['class']), 'No class') ?></select></div>
-                    <div class="form-group col-md-4"><label class="small" for="s<?= $id ?>">Subject</label><select class="custom-select custom-select-sm" id="s<?= $id ?>" name="subject"><?= lms_portal_options(array_unique(array_merge($subjects, array_filter([trim((string) $r['subject'])]))), trim((string) $r['subject']), 'No subject') ?></select></div>
-                  </div>
+                  <div class="form-group"><label for="t<?= $id ?>">Title</label><input class="form-control" id="t<?= $id ?>" name="title" value="<?= $h($r['title']) ?>" maxlength="255" required></div>
+                  <?php if ($r['type'] === 'link'): ?>
+                    <div class="form-group"><label for="u<?= $id ?>">Web address</label><input type="url" class="form-control" id="u<?= $id ?>" name="url" value="<?= $h($r['file_path']) ?>" required></div>
+                  <?php elseif ($r['type'] === 'note'): ?>
+                    <div class="form-group"><label for="n<?= $id ?>">Note</label><textarea class="form-control" id="n<?= $id ?>" name="content" rows="6" required><?= $h($r['content'] ?? '') ?></textarea></div>
+                  <?php endif; ?>
+                  <?= lms_portal_detail_fields($pdo, $r, 'e' . $id, $classes, $subjects) ?>
                   <?= lms_audience_field(lms_audience($r['audience'] ?? null), $viewer['kind'] === 'staff' ? 'staff' : 'management', 'audience') ?>
                   <button class="btn btn-sm btn-primary" name="lms_action" value="edit">Save</button>
-                  <button class="btn btn-sm btn-outline-danger" name="lms_action" value="delete" formnovalidate onclick="return confirm('Delete this file for everyone?')">Delete</button>
+                  <button class="btn btn-sm btn-outline-danger" name="lms_action" value="delete" formnovalidate onclick="return confirm('Delete this for everyone?')">Delete</button>
                 </form>
               </div>
             <?php endif; ?>
           </div>
         <?php endforeach; ?>
-        <?php if (!$rows): ?><div class="list-group-item text-center text-muted py-5">No files here yet.</div><?php endif; ?>
+        <?php if (!$rows): ?><div class="list-group-item text-center text-muted py-5"><?= $filtered ? 'Nothing matches these filters.' : 'No materials yet. Use "Add material" to share the first one.' ?></div><?php endif; ?>
       </div>
     </div>
-    <?php if ($viewer['kind'] === 'staff'): ?><p class="small text-muted">You see files shared with teachers, plus your own. You can edit or delete only files you uploaded.</p><?php endif; ?>
+    <?php if ($viewer['kind'] === 'staff'): ?><p class="small text-muted">You see materials shared with teachers, plus your own. You can edit or delete only what you added.</p><?php endif; ?>
   </div></div>
 </div>
 <?php
@@ -244,36 +315,62 @@ if (!function_exists('lms_portal_post')) {
         }, $html);
     }
 
-    /** The upload form. */
+    /** The "add material" form: a file, a web link or a written note. */
     function lms_portal_upload_html(PDO $pdo, array $viewer): string
     {
         $h = 'lms_portal_h';
-        $folders = $pdo->query('SELECT id, name FROM folders ORDER BY name')->fetchAll(PDO::FETCH_ASSOC);
+        $d = $_SESSION['lms_draft'] ?? [];
+        unset($_SESSION['lms_draft']);
+        $kind = in_array($d['kind'] ?? '', ['file', 'link', 'note'], true) ? $d['kind'] : 'file';
         ob_start(); ?>
 <div class="container-fluid">
-  <div class="row justify-content-center"><div class="col-12 col-lg-8">
-    <div class="d-flex align-items-center my-3"><h2 class="page-title mb-0 mr-auto">Upload a file</h2><a class="btn btn-outline-secondary" href="index.php">Back to files</a></div>
+  <div class="row justify-content-center"><div class="col-12 col-lg-9">
+    <div class="d-flex align-items-center my-3"><h2 class="page-title mb-0 mr-auto">Add material</h2><a class="btn btn-outline-secondary" href="<?= $h(lms_portal_url($viewer, 'list')) ?>">Back to materials</a></div>
     <?= lms_portal_flash() ?>
-    <form method="post" enctype="multipart/form-data" class="card shadow-sm">
+    <form method="post" enctype="multipart/form-data" class="card shadow-sm" id="lmsAddForm" action="<?= $h(lms_portal_url($viewer, 'add')) ?>">
       <input type="hidden" name="csrf_token" value="<?= $h(lms_portal_csrf()) ?>"><input type="hidden" name="lms_action" value="upload">
       <div class="card-body">
-        <div class="form-group"><label for="upTitle">Title</label><input class="form-control" id="upTitle" name="name" maxlength="255" required placeholder="e.g. Fractions – week 3 notes"></div>
-        <div class="form-row">
-          <div class="form-group col-md-6"><label for="upClass">Class</label><select class="custom-select" id="upClass" name="class"><?= lms_portal_options(lms_portal_classes($pdo), '', 'Choose a class') ?></select></div>
-          <div class="form-group col-md-6"><label for="upSubject">Subject</label><select class="custom-select" id="upSubject" name="subject"><?= lms_portal_options(lms_portal_subjects($pdo), '', 'Choose a subject') ?></select></div>
+        <div class="form-group">
+          <label class="d-block">What are you adding?</label>
+          <div class="btn-group btn-group-toggle flex-wrap" data-toggle="buttons">
+            <?php foreach (['file' => ['upload', 'A file'], 'link' => ['link', 'A link (e.g. YouTube)'], 'note' => ['edit-3', 'A written note']] as $k => [$icon, $label]): ?>
+              <label class="btn btn-outline-primary<?= $kind === $k ? ' active' : '' ?>"><input type="radio" name="kind" value="<?= $k ?>" autocomplete="off"<?= $kind === $k ? ' checked' : '' ?>><span class="fe fe-<?= $icon ?> mr-1"></span><?= $h($label) ?></label>
+            <?php endforeach; ?>
+          </div>
         </div>
-        <?php if ($folders): ?>
-          <div class="form-group"><label for="upFolder">Folder <span class="text-muted">(optional)</span></label><select class="custom-select" id="upFolder" name="folder"><option value="">No folder</option><?php foreach ($folders as $f): ?><option value="<?= (int) $f['id'] ?>"><?= $h($f['name']) ?></option><?php endforeach; ?></select></div>
-        <?php endif; ?>
-        <?= lms_audience_field('teachers', $viewer['kind'] === 'staff' ? 'staff' : 'management') ?>
-        <div class="form-group mb-0"><label for="upFile">File</label><input type="file" class="form-control-file" id="upFile" name="file" required
+        <div class="form-group"><label for="upTitle">Title</label><input class="form-control" id="upTitle" name="name" maxlength="255" required value="<?= $h($d['name'] ?? '') ?>" placeholder="e.g. Fractions – worksheet 2"></div>
+
+        <div class="form-group lms-kind" data-kind="file"><label for="upFile">File</label><input type="file" class="form-control-file" id="upFile" name="file"
           accept="<?= $h('.' . implode(',.', array_merge(...array_values(LMS_EXTENSIONS)))) ?>">
-          <small class="form-text text-muted">Video, audio, picture or document (PDF, Word, PowerPoint, Excel…). Up to 100MB, or the server's limit if lower.</small></div>
+          <small class="form-text text-muted">Document (PDF, Word, PowerPoint, Excel…), picture, audio or video. Up to 100MB, or the server's limit if lower.</small></div>
+        <div class="form-group lms-kind" data-kind="link"><label for="upUrl">Web address</label><input type="url" class="form-control" id="upUrl" name="url" value="<?= $h($d['url'] ?? '') ?>" placeholder="https://www.youtube.com/watch?v=…">
+          <small class="form-text text-muted">A YouTube video, a website or a shared document. People open it in a new tab.</small></div>
+        <div class="form-group lms-kind" data-kind="note"><label for="upContent">Note</label><textarea class="form-control" id="upContent" name="content" rows="8" placeholder="Type or paste the note"><?= $h($d['content'] ?? '') ?></textarea></div>
+
+        <?= lms_portal_detail_fields($pdo, $d, 'up', lms_portal_classes($pdo), lms_portal_subjects($pdo)) ?>
+        <?= lms_audience_field((string) ($d['audience'] ?? 'teachers'), $viewer['kind'] === 'staff' ? 'staff' : 'management') ?>
       </div>
-      <div class="card-footer text-right"><button class="btn btn-primary"><span class="fe fe-upload mr-1"></span>Upload</button></div>
+      <div class="card-footer text-right"><button class="btn btn-primary"><span class="fe fe-check mr-1"></span>Add</button></div>
     </form>
   </div></div>
 </div>
+<script>
+(function () {
+  var form = document.getElementById('lmsAddForm');
+  function show() {
+    var k = (form.querySelector('input[name=kind]:checked') || {}).value || 'file';
+    form.querySelectorAll('.lms-kind').forEach(function (el) {
+      var on = el.getAttribute('data-kind') === k;
+      el.style.display = on ? '' : 'none';
+      el.querySelectorAll('input,textarea').forEach(function (i) { i.required = on; });
+    });
+  }
+  form.querySelectorAll('input[name=kind]').forEach(function (r) { r.addEventListener('change', show); });
+  // Bootstrap's button toggles change the radio without a change event in some versions.
+  form.querySelectorAll('.btn-group-toggle label').forEach(function (l) { l.addEventListener('click', function () { setTimeout(show, 0); }); });
+  show();
+})();
+</script>
 <?php
         return (string) ob_get_clean();
     }

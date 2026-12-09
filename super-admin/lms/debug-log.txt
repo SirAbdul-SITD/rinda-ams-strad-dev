@@ -1,1 +1,0 @@
-{"id":"64a3d03b-eb8e-4c0f-92c1-8eb7cc0177b3","message":"model 'command-r' was removed on September 15, 2025. See https://docs.cohere.com/docs/models#command for a list of models you can use instead."}

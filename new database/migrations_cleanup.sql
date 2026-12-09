@@ -577,6 +577,48 @@ CALL rinda_add_column('files', 'audience', "ENUM('management','teachers','parent
 CALL rinda_add_column('files', 'uploader_type', 'VARCHAR(20) NULL DEFAULT NULL');
 UPDATE files SET audience = IF(for_parents = 1, 'parents', 'teachers') WHERE audience IS NULL;
 
+-- E-Learning: one Materials library. Audio, Documents, Videos and Notes used to
+-- live in their own tables; they are copied into `files` once (legacy_src +
+-- legacy_id stop a second copy). Links and written notes are kinds of material.
+CALL rinda_add_column('files', 'description', 'TEXT NULL');
+CALL rinda_add_column('files', 'content', 'MEDIUMTEXT NULL');
+CALL rinda_add_column('files', 'topic', 'VARCHAR(255) NULL');
+CALL rinda_add_column('files', 'term', 'TINYINT NULL');
+CALL rinda_add_column('files', 'week', 'TINYINT NULL');
+CALL rinda_add_column('files', 'legacy_src', 'VARCHAR(20) NULL');
+CALL rinda_add_column('files', 'legacy_id', 'INT NULL');
+ALTER TABLE files MODIFY type ENUM('image','video','audio','document','link','note','other') DEFAULT 'other';
+ALTER TABLE files ADD UNIQUE KEY IF NOT EXISTS uq_legacy (legacy_src, legacy_id);
+INSERT IGNORE INTO files (title, file_name, file_path, type, size, folder, uploader_type, permission, subject, topic, audience,
+    for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+SELECT a.title, SUBSTRING_INDEX(a.file_path, '/', -1), a.file_path, 'audio', a.size, a.folder_id, 'super-admin',
+    IF(a.status = 'published', 'public', 'private'), NULLIF(a.subject, ''), NULLIF(a.topic, ''),
+    IF(a.status = 'published', 'teachers', 'management'), IF(a.status = 'published', 1, 0), 0, 0,
+    COALESCE(a.created_at, NOW()), 'lms_audio', a.id
+FROM lms_audio a;
+INSERT IGNORE INTO files (title, file_name, file_path, type, size, folder, uploaded_by, uploader_type, permission, class, subject,
+    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+SELECT d.title, d.file_name, d.file_path,
+    IF(LOWER(SUBSTRING_INDEX(d.file_name, '.', -1)) IN ('jpg','jpeg','png','gif','webp','bmp'), 'image', 'document'),
+    d.file_size, d.folder_id, d.added_by, 'super-admin', 'public', NULLIF(d.class, ''), NULLIF(d.subject, ''),
+    'teachers', 1, 0, 0, COALESCE(d.date, NOW()), 'lms_documents', d.id
+FROM lms_documents d;
+INSERT IGNORE INTO files (title, file_name, file_path, type, folder, uploader_type, permission, class, subject, description,
+    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+SELECT v.title, v.title, v.youtube_url, IF(v.youtube_url REGEXP '^https?://', 'link', 'video'), v.folder_id, 'super-admin',
+    IF(v.status = 'published', 'public', 'private'), NULLIF(v.class, ''), NULLIF(v.subject, ''), NULLIF(v.description, ''),
+    IF(v.status = 'published', 'teachers', 'management'), IF(v.status = 'published', 1, 0), 0, 0,
+    COALESCE(v.created_at, NOW()), 'videos', v.id
+FROM videos v
+WHERE v.youtube_url <> '' AND NOT EXISTS (SELECT 1 FROM files f WHERE f.file_path = v.youtube_url AND f.legacy_src IS NULL);
+INSERT IGNORE INTO files (title, file_name, file_path, type, uploaded_by, uploader_type, permission, topic, content,
+    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+SELECT n.title, n.title, '', 'note', n.created_by, 'super-admin', 'public', NULLIF(NULLIF(n.folder, ''), 'General'), n.content,
+    'teachers', 1, 0, 0, COALESCE(n.created_at, NOW()), 'lms_notes', n.id
+FROM lms_notes n;
+UPDATE files f JOIN folders d ON d.id = f.folder SET f.topic = d.name WHERE (f.topic IS NULL OR f.topic = '');
+UPDATE files SET type = 'link' WHERE type IN ('video', 'other') AND file_path REGEXP '^https?://';
+
 -- Sign-in: staff temporary passwords and one-hour "forgot password" links for every portal.
 CALL rinda_add_column('staffs', 'must_change_password', 'TINYINT(1) NOT NULL DEFAULT 0');
 CREATE TABLE IF NOT EXISTS account_password_resets (

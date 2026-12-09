@@ -19,6 +19,9 @@ require_once __DIR__ . '/../super-admin/lms/upload-paths.php';
 
 if (!function_exists('lms_ensure')) {
     define('LMS_AUDIENCES', ['management', 'teachers', 'parents']);
+    // What a material can be: an uploaded file (video/audio/image/document),
+    // a web link (e.g. YouTube) or a note written on the page.
+    define('LMS_TYPE_NAMES', ['document' => 'Documents', 'video' => 'Videos', 'audio' => 'Audio', 'image' => 'Pictures', 'link' => 'Links', 'note' => 'Written notes']);
     define('LMS_MAX_BYTES', 100 * 1024 * 1024);
     define('LMS_EXTENSIONS', [
         'video' => ['mp4', 'webm', 'ogg', 'ogv', 'mov', 'avi', 'mkv', 'm4v', '3gp'],
@@ -27,11 +30,15 @@ if (!function_exists('lms_ensure')) {
         'document' => ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt', 'csv', 'rtf', 'odt', 'ods', 'odp'],
     ]);
 
-    /** Adds the audience columns (also done by the migration). */
+    /**
+     * Adds the audience / term / week / topic columns (also done by the
+     * migration) and moves materials from the older Audio, Documents, Video and
+     * Notes tables into `files`, so everything lives in one library.
+     */
     function lms_ensure(PDO $pdo): void
     {
         static $done = false;
-        if ($done || (($_SESSION['lms_schema_v'] ?? 0) === 1)) {
+        if ($done || (($_SESSION['lms_schema_v'] ?? 0) === 2)) {
             return;
         }
         $has = function (string $col) use ($pdo): bool {
@@ -48,8 +55,96 @@ if (!function_exists('lms_ensure')) {
         // Old rows: anything already offered to parents stays with parents; the
         // rest stays visible to teachers, as it was before.
         $pdo->exec("UPDATE files SET audience = IF(for_parents = 1, 'parents', 'teachers') WHERE audience IS NULL");
+        foreach ([
+            'description' => 'TEXT NULL', 'content' => 'MEDIUMTEXT NULL', 'topic' => 'VARCHAR(255) NULL',
+            'term' => 'TINYINT NULL', 'week' => 'TINYINT NULL', 'legacy_src' => 'VARCHAR(20) NULL', 'legacy_id' => 'INT NULL',
+        ] as $col => $def) {
+            if (!$has($col)) {
+                $pdo->exec("ALTER TABLE files ADD COLUMN `$col` $def");
+            }
+        }
+        $type = (string) $pdo->query("SELECT COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'files' AND COLUMN_NAME = 'type'")->fetchColumn();
+        if (strpos($type, "'note'") === false) {
+            $pdo->exec("ALTER TABLE files MODIFY type ENUM('image','video','audio','document','link','note','other') DEFAULT 'other'");
+        }
+        if (!$pdo->query("SHOW INDEX FROM files WHERE Key_name = 'uq_legacy'")->fetch()) {
+            $pdo->exec('ALTER TABLE files ADD UNIQUE KEY uq_legacy (legacy_src, legacy_id)');
+        }
+        lms_migrate_legacy($pdo);
         $done = true;
-        $_SESSION['lms_schema_v'] = 1;
+        $_SESSION['lms_schema_v'] = 2;
+    }
+
+    /**
+     * Copies rows from the old per-type tables into `files` once (INSERT IGNORE
+     * on legacy_src + legacy_id). The old tables are left as they are.
+     */
+    function lms_migrate_legacy(PDO $pdo): void
+    {
+        $exists = fn(string $t) => (bool) $pdo->query("SELECT 1 FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = " . $pdo->quote($t))->fetchColumn();
+        $imgs = "'jpg','jpeg','png','gif','webp','bmp'";
+        if ($exists('lms_audio')) {
+            $pdo->exec("INSERT IGNORE INTO files (title, file_name, file_path, type, size, folder, uploader_type, permission, subject, topic, audience,
+                    for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+                SELECT a.title, SUBSTRING_INDEX(a.file_path, '/', -1), a.file_path, 'audio', a.size, a.folder_id, 'super-admin',
+                    IF(a.status = 'published', 'public', 'private'), NULLIF(a.subject, ''), NULLIF(a.topic, ''),
+                    IF(a.status = 'published', 'teachers', 'management'), IF(a.status = 'published', 1, 0), 0, 0,
+                    COALESCE(a.created_at, NOW()), 'lms_audio', a.id
+                FROM lms_audio a");
+        }
+        if ($exists('lms_documents')) {
+            $pdo->exec("INSERT IGNORE INTO files (title, file_name, file_path, type, size, folder, uploaded_by, uploader_type, permission, class, subject,
+                    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+                SELECT d.title, d.file_name, d.file_path,
+                    IF(LOWER(SUBSTRING_INDEX(d.file_name, '.', -1)) IN ($imgs), 'image', 'document'),
+                    d.file_size, d.folder_id, d.added_by, 'super-admin', 'public', NULLIF(d.class, ''), NULLIF(d.subject, ''),
+                    'teachers', 1, 0, 0, COALESCE(d.date, NOW()), 'lms_documents', d.id
+                FROM lms_documents d");
+        }
+        if ($exists('videos')) {
+            // The Video page also wrote a copy into files; skip those.
+            $pdo->exec("INSERT IGNORE INTO files (title, file_name, file_path, type, folder, uploader_type, permission, class, subject, description,
+                    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+                SELECT v.title, v.title, v.youtube_url, IF(v.youtube_url REGEXP '^https?://', 'link', 'video'), v.folder_id, 'super-admin',
+                    IF(v.status = 'published', 'public', 'private'), NULLIF(v.class, ''), NULLIF(v.subject, ''), NULLIF(v.description, ''),
+                    IF(v.status = 'published', 'teachers', 'management'), IF(v.status = 'published', 1, 0), 0, 0,
+                    COALESCE(v.created_at, NOW()), 'videos', v.id
+                FROM videos v
+                WHERE v.youtube_url <> '' AND NOT EXISTS (SELECT 1 FROM files f WHERE f.file_path = v.youtube_url AND f.legacy_src IS NULL)");
+        }
+        if ($exists('lms_notes')) {
+            $pdo->exec("INSERT IGNORE INTO files (title, file_name, file_path, type, uploaded_by, uploader_type, permission, topic, content,
+                    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+                SELECT n.title, n.title, '', 'note', n.created_by, 'super-admin', 'public', NULLIF(NULLIF(n.folder, ''), 'General'), n.content,
+                    'teachers', 1, 0, 0, COALESCE(n.created_at, NOW()), 'lms_notes', n.id
+                FROM lms_notes n");
+        }
+        // Folders become the topic, so nothing is lost when folders go away.
+        if ($exists('folders')) {
+            $pdo->exec("UPDATE files f JOIN folders d ON d.id = f.folder SET f.topic = d.name WHERE (f.topic IS NULL OR f.topic = '')");
+        }
+        // Links saved by the old Video page are links, not video files.
+        $pdo->exec("UPDATE files SET type = 'link' WHERE type IN ('video', 'other') AND file_path REGEXP '^https?://'");
+    }
+
+    /** Only simple formatting from written notes: no scripts, styles or attributes. */
+    function lms_safe_html(?string $html): string
+    {
+        $html = (string) $html;
+        if (!preg_match('/<[a-z][\s\S]*>/i', $html)) {
+            return nl2br(htmlspecialchars($html, ENT_QUOTES, 'UTF-8'));
+        }
+        $html = preg_replace('#<(script|style|iframe|object|embed)[^>]*>.*?</\1>#is', '', $html);
+        $html = strip_tags($html, '<p><br><b><strong><i><em><u><ul><ol><li><h1><h2><h3><h4><h5><h6><table><thead><tbody><tr><th><td><blockquote><hr>');
+        return preg_replace('#<(/?)([a-z0-9]+)\b[^>]*>#i', '<$1$2>', $html);
+    }
+
+    /** Term (1-3) and week (1-15) from a form, or null. */
+    function lms_term_week(array $post): array
+    {
+        $t = (int) ($post['term'] ?? 0);
+        $w = (int) ($post['week'] ?? 0);
+        return [$t >= 1 && $t <= 3 ? $t : null, $w >= 1 && $w <= 15 ? $w : null];
     }
 
     function lms_audience(?string $a): string
@@ -182,7 +277,7 @@ if (!function_exists('lms_ensure')) {
 
     function lms_type_icon(?string $type): string
     {
-        return ['video' => 'film', 'audio' => 'music', 'image' => 'image', 'document' => 'file-text'][$type] ?? 'file';
+        return ['video' => 'film', 'audio' => 'music', 'image' => 'image', 'document' => 'file-text', 'link' => 'link', 'note' => 'edit-3'][$type] ?? 'file';
     }
 
     /**
@@ -193,6 +288,22 @@ if (!function_exists('lms_ensure')) {
     function lms_stream(array $row, bool $download = false): void
     {
         $path = (string) ($row['file_path'] ?? '');
+        if (($row['type'] ?? '') === 'note') {
+            $t = htmlspecialchars((string) $row['title'], ENT_QUOTES, 'UTF-8');
+            $body = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+                . "<title>$t</title><style>body{font-family:system-ui,Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.6;color:#222}"
+                . 'h1{font-size:1.5rem}.meta{color:#777;font-size:.9rem;margin-bottom:1.5rem}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px}</style></head><body>'
+                . "<h1>$t</h1><div class=\"meta\">" . htmlspecialchars(trim(($row['class'] ?? '') . ' · ' . ($row['subject'] ?? '') . ' · ' . ($row['topic'] ?? ''), ' ·'), ENT_QUOTES, 'UTF-8') . '</div>'
+                . lms_safe_html($row['content'] ?? '') . '</body></html>';
+            header('Content-Type: text/html; charset=UTF-8');
+            header('X-Content-Type-Options: nosniff');
+            header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'");
+            if ($download) {
+                header('Content-Disposition: attachment; filename="' . addcslashes(preg_replace('/[^\w .()-]+/u', '_', (string) $row['title']) ?: 'note', '"\\') . '.html"');
+            }
+            echo $body;
+            exit;
+        }
         if (preg_match('#^https?://#i', $path)) {
             header('Location: ' . $path);
             exit;
@@ -264,6 +375,10 @@ if (!function_exists('lms_ensure')) {
         if ($title === '') {
             throw new RuntimeException('Please enter a title.');
         }
+        $kind = (string) ($post['kind'] ?? 'file');
+        if ($kind === 'link' || $kind === 'note') {
+            return lms_save_entry($pdo, $kind, $title, $post, $uploaderType, $uploaderId);
+        }
         if (!$file || $file['error'] === UPLOAD_ERR_NO_FILE) {
             throw new RuntimeException('Please choose a file to upload.');
         }
@@ -325,16 +440,56 @@ if (!function_exists('lms_ensure')) {
         }
         $rel = ($sub === '' ? '' : $sub . '/') . $unique;
         $legacy = lms_legacy_columns($audience);
+        [$term, $week] = lms_term_week($post);
         try {
             $pdo->prepare('INSERT INTO files (title, file_name, file_path, type, size, folder, uploaded_by, uploader_type, permission,
-                    class, subject, audience, for_teachers, for_parents, for_students)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+                    class, subject, audience, for_teachers, for_parents, for_students, topic, term, week, description)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
                 ->execute([$title, basename((string) $file['name']), $rel, $category, (int) $file['size'], $folderId, $uploaderId, $uploaderType,
-                    $legacy['permission'], $class ?: null, $subject ?: null, $audience, $legacy['for_teachers'], $legacy['for_parents'], 0]);
+                    $legacy['permission'], $class ?: null, $subject ?: null, $audience, $legacy['for_teachers'], $legacy['for_parents'], 0,
+                    lms_field($post, 'topic', 255), $term, $week, lms_field($post, 'description', 2000)]);
         } catch (Throwable $e) {
             lms_delete_file($rel);
             throw $e;
         }
+        return (int) $pdo->lastInsertId();
+    }
+
+    function lms_field(array $post, string $key, int $max): ?string
+    {
+        $v = mb_substr(trim((string) ($post[$key] ?? '')), 0, $max);
+        return $v === '' ? null : $v;
+    }
+
+    /** A web link or written note (no file on disk). */
+    function lms_save_entry(PDO $pdo, string $kind, string $title, array $post, string $uploaderType, int $uploaderId): int
+    {
+        $audience = lms_audience((string) ($post['audience'] ?? ''));
+        $class = lms_field($post, 'class', 100);
+        if ($audience === 'parents' && $class === null) {
+            throw new RuntimeException('Choose the class whose parents should see this.');
+        }
+        $url = '';
+        $content = null;
+        if ($kind === 'link') {
+            $url = trim((string) ($post['url'] ?? ''));
+            if (!preg_match('#^https?://#i', $url) || !filter_var($url, FILTER_VALIDATE_URL)) {
+                throw new RuntimeException('Enter a full web address starting with https:// (for example a YouTube link).');
+            }
+        } else {
+            $content = trim((string) ($post['content'] ?? ''));
+            if ($content === '') {
+                throw new RuntimeException('Write the note before saving.');
+            }
+        }
+        $legacy = lms_legacy_columns($audience);
+        [$term, $week] = lms_term_week($post);
+        $pdo->prepare('INSERT INTO files (title, file_name, file_path, type, size, uploaded_by, uploader_type, permission, class, subject,
+                audience, for_teachers, for_parents, for_students, topic, term, week, description, content)
+                VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?)')
+            ->execute([$title, $title, mb_substr($url, 0, 2000), $kind, $uploaderId, $uploaderType, $legacy['permission'], $class,
+                lms_field($post, 'subject', 255), $audience, $legacy['for_teachers'], $legacy['for_parents'],
+                lms_field($post, 'topic', 255), $term, $week, lms_field($post, 'description', 2000), $content]);
         return (int) $pdo->lastInsertId();
     }
 
@@ -351,15 +506,44 @@ if (!function_exists('lms_ensure')) {
             throw new RuntimeException('Choose the class whose parents should see this.');
         }
         $legacy = lms_legacy_columns($audience);
-        $pdo->prepare('UPDATE files SET title = ?, class = ?, subject = ?, audience = ?, permission = ?, for_teachers = ?, for_parents = ?, for_students = 0 WHERE id = ?')
+        [$term, $week] = lms_term_week($post);
+        $pdo->prepare('UPDATE files SET title = ?, class = ?, subject = ?, audience = ?, permission = ?, for_teachers = ?, for_parents = ?, for_students = 0,
+                topic = ?, term = ?, week = ?, description = ? WHERE id = ?')
             ->execute([$title, $class ?: null, mb_substr(trim((string) ($post['subject'] ?? '')), 0, 255) ?: null, $audience,
-                $legacy['permission'], $legacy['for_teachers'], $legacy['for_parents'], $id]);
+                $legacy['permission'], $legacy['for_teachers'], $legacy['for_parents'],
+                lms_field($post, 'topic', 255), $term, $week, lms_field($post, 'description', 2000), $id]);
+        $st = $pdo->prepare('SELECT type FROM files WHERE id = ?');
+        $st->execute([$id]);
+        $type = $st->fetchColumn();
+        if ($type === 'link' && isset($post['url'])) {
+            $url = trim((string) $post['url']);
+            if (!preg_match('#^https?://#i', $url) || !filter_var($url, FILTER_VALIDATE_URL)) {
+                throw new RuntimeException('Enter a full web address starting with https://.');
+            }
+            $pdo->prepare('UPDATE files SET file_path = ? WHERE id = ?')->execute([mb_substr($url, 0, 2000), $id]);
+        } elseif ($type === 'note' && isset($post['content']) && trim((string) $post['content']) !== '') {
+            $pdo->prepare('UPDATE files SET content = ? WHERE id = ?')->execute([trim((string) $post['content']), $id]);
+        }
     }
 
     /** Delete the row and the file behind it. */
     function lms_delete(PDO $pdo, array $row): void
     {
         $pdo->prepare('DELETE FROM files WHERE id = ?')->execute([(int) $row['id']]);
+        // Moved from an old table: remove it there too, or it would be copied back.
+        $src = (string) ($row['legacy_src'] ?? '');
+        if (in_array($src, ['lms_audio', 'lms_documents', 'videos', 'lms_notes'], true)) {
+            $pdo->prepare("DELETE FROM `$src` WHERE id = ?")->execute([(int) $row['legacy_id']]);
+        }
+        if (($row['type'] ?? '') === 'link') {
+            try { // the old Video page kept a second copy of each link
+                $pdo->prepare('DELETE FROM videos WHERE youtube_url = ?')->execute([(string) $row['file_path']]);
+            } catch (Throwable $e) {
+            }
+        }
+        if (in_array($row['type'] ?? '', ['link', 'note'], true)) {
+            return;
+        }
         $abs = lms_file_abs($row);
         if ($abs !== '') {
             @unlink($abs);

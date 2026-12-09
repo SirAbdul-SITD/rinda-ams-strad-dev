@@ -115,127 +115,22 @@ lms_portal_post($pdo, $lmsViewer, 'upload.php');
         <i class="fe fe-arrow-left fe-12 mx-2"></i><span class="small">Back To Dashboard</span>
       </a>
     </div> -->
-        <!-- Dashboard -->
         <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
+          <span>Learning materials</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
           <li class="nav-item">
             <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-              </i>
+              <i class="fe fe-folder fe-16"></i>
+              <span class="ml-3 item-text">All materials</span>
             </a>
           </li>
-          <!-- <li class="nav-item active">
-        <a class="nav-link text-primary" href="#">
-          <i class="fe fe-users fe-16"></i>
-          <span class="ml-3 item-text">Students</span>
-          </i>
-        </a>
-      </li> -->
-
-
-
-          <!-- Curriculum -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Curriculum</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="index.php">
-                <i class="fe fe-globe fe-16"></i>
-                <span class="ml-3 item-text">Default</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="nigerian-curriculum.php">
-                <i class="fe fe-flag fe-16"></i>
-                <span class="ml-3 item-text">Nigerian</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">
-                <i class="fe fe-flag fe-16"></i>
-                <span class="ml-3 item-text">British</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">
-                <i class="fe fe-flag fe-16"></i>
-                <span class="ml-3 item-text">American</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="#">
-                <i class="fe fe-refresh-cw fe-16"></i>
-                <span class="ml-3 item-text">Generate</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-          <!-- Lesson Materials -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Lesson Materials</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-
-            <li class="nav-item">
-              <a class="nav-link" href="audio.php">
-                <i class="fe fe-music fe-16"></i>
-                <span class="ml-3 item-text">Audio</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="videos.php">
-                <i class="fe fe-film fe-16"></i>
-                <span class="ml-3 item-text">Video</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="documents.php">
-                <i class="fe fe-file-text fe-16"></i>
-                <span class="ml-3 item-text">Documents</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="file-manager.php">
-                <i class="fe fe-folder fe-16"></i>
-                <span class="ml-3 item-text">File Manager</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-
-          <!-- Extra -->
-          <!-- <p class="text-muted nav-heading mt-4 mb-1">
-        <span>Extra</span>
-      </p>
-      <ul class="navbar-nav flex-fill w-100 mb-2">
-        <li class="nav-item">
-          <a class="nav-link" href="disable-student.php">
-            <i class="fe fe-slash fe-16"></i>
-            <span class="ml-3 item-text">Disable Students</span>
-            </i>
-          </a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="export-data.php">
-            <i class="fe fe-printer fe-16"></i>
-            <span class="ml-3 item-text">Students Export</span>
-            </i>
-          </a>
-        </li> -->
+          <li class="nav-item active">
+            <a class="nav-link text-primary" href="upload.php">
+              <i class="fe fe-plus fe-16"></i>
+              <span class="ml-3 item-text">Add material</span>
+            </a>
+          </li>
         </ul>
       </nav>
     </aside>

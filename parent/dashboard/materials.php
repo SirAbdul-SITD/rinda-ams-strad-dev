@@ -11,11 +11,11 @@ $files = lms_parent_files($pdo, (int) $user_id);
 
 $type = (string) ($_GET['type'] ?? '');
 $q = trim((string) ($_GET['q'] ?? ''));
-if (in_array($type, ['video', 'audio', 'image', 'document'], true)) {
+if (isset(LMS_TYPE_NAMES[$type])) {
     $files = array_values(array_filter($files, fn($f) => $f['type'] === $type));
 }
 if ($q !== '') {
-    $files = array_values(array_filter($files, fn($f) => stripos($f['title'] . ' ' . $f['subject'] . ' ' . $f['file_name'], $q) !== false));
+    $files = array_values(array_filter($files, fn($f) => stripos($f['title'] . ' ' . $f['subject'] . ' ' . $f['file_name'] . ' ' . ($f['topic'] ?? '') . ' ' . ($f['description'] ?? ''), $q) !== false));
 }
 
 // Group by class, then subject
@@ -25,7 +25,7 @@ foreach ($files as $f) {
     $sub = trim((string) $f['subject']) !== '' ? trim((string) $f['subject']) : 'General';
     $groups[$cls][$sub][] = $f;
 }
-$typeNames = ['' => 'All types', 'document' => 'Documents', 'video' => 'Videos', 'audio' => 'Audio', 'image' => 'Pictures'];
+$typeNames = ['' => 'All types'] + LMS_TYPE_NAMES;
 ?>
 <!doctype html>
 <html lang="en">
@@ -55,7 +55,7 @@ $typeNames = ['' => 'All types', 'document' => 'Documents', 'video' => 'Videos',
               </select>
             </div>
             <div class="col-md-5 mb-2">
-              <input type="search" name="q" value="<?= $h($q) ?>" class="form-control" placeholder="Search by title or subject">
+              <input type="search" name="q" value="<?= $h($q) ?>" class="form-control" placeholder="Search by title, subject or topic">
             </div>
             <div class="col-auto mb-2"><button class="btn btn-primary" type="submit">Search</button></div>
           </form>
@@ -72,22 +72,30 @@ $typeNames = ['' => 'All types', 'document' => 'Documents', 'video' => 'Videos',
                   <h6 class="text-muted text-uppercase small mt-2 mb-2"><?= $h($sub) ?></h6>
                   <div class="list-group list-group-flush mb-3">
                     <?php foreach ($items as $f):
-                      $isLink = (bool) preg_match('#^https?://#i', (string) $f['file_path']); ?>
+                      $isLink = $f['type'] === 'link' || (bool) preg_match('#^https?://#i', (string) $f['file_path']);
+                      $isNote = $f['type'] === 'note';
+                      $when = [];
+                      if (!empty($f['term'])) $when[] = 'Term ' . (int) $f['term'];
+                      if (!empty($f['week'])) $when[] = 'week ' . (int) $f['week'];
+                      $meta = array_filter([LMS_TYPE_NAMES[$f['type']] ?? ucfirst((string) $f['type']), implode(', ', $when), (string) ($f['topic'] ?? '')], fn($x) => $x !== ''); ?>
                       <div class="list-group-item px-0">
                         <div class="row align-items-center">
                           <div class="col-auto"><span class="fe fe-<?= lms_type_icon($f['type']) ?> fe-24 text-muted"></span></div>
                           <div class="col">
                             <strong><?= $h($f['title']) ?></strong>
                             <div class="small text-muted">
-                              <?= $h(ucfirst((string) $f['type'])) ?>
+                              <?= $h(implode(' · ', $meta)) ?>
                               <?= $f['size'] ? ' &middot; ' . $h(lms_human_size($f['size'])) : '' ?>
                               &middot; <?= $h(date('j M Y', strtotime((string) $f['uploaded_at']))) ?>
                             </div>
+                            <?php if (trim((string) ($f['description'] ?? '')) !== ''): ?>
+                              <div class="small mt-1"><?= nl2br($h($f['description'])) ?></div>
+                            <?php endif; ?>
                           </div>
                           <div class="col-auto">
                             <a class="btn btn-sm btn-outline-primary" href="material-file.php?id=<?= (int) $f['id'] ?>" target="_blank" rel="noopener">
-                              <span class="fe fe-eye mr-1"></span><?= $isLink ? 'Watch' : 'Open' ?></a>
-                            <?php if (!$isLink): ?>
+                              <span class="fe fe-<?= $isLink ? 'external-link' : 'eye' ?> mr-1"></span><?= $isLink ? 'Visit' : ($isNote ? 'Read' : 'Open') ?></a>
+                            <?php if (!$isLink && !$isNote): ?>
                               <a class="btn btn-sm btn-outline-secondary" href="material-file.php?id=<?= (int) $f['id'] ?>&amp;download=1">
                                 <span class="fe fe-download mr-1"></span>Download</a>
                             <?php endif; ?>

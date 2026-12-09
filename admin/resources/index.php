@@ -28,7 +28,6 @@ lms_portal_post($pdo, $lmsViewer, 'index.php' . (($_SERVER['QUERY_STRING'] ?? ''
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
 
-  <link rel="stylesheet" href="video-js.css">
   <script src="jquery-3.6.0.min.js"></script>
   <!-- Bootstrap CSS (if not already included) -->
   <style>
@@ -127,63 +126,22 @@ lms_portal_post($pdo, $lmsViewer, 'index.php' . (($_SERVER['QUERY_STRING'] ?? ''
           </a>
         </div>
 
-        <!-- Dashboard -->
         <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
+          <span>Learning materials</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
           <li class="nav-item active">
-            <a class="nav-link text-primary" href="#">
+            <a class="nav-link text-primary" href="index.php">
               <i class="fe fe-folder fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-              </i>
+              <span class="ml-3 item-text">All materials</span>
             </a>
           </li>
-
-          <!-- My Files -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>My Files</span>
-          </p>
           <li class="nav-item">
-            <a class="nav-link" href="audio.php">
-              <i class="fe fe-music fe-16"></i>
-              <span class="ml-3 item-text">Audio</span>
-              </i>
+            <a class="nav-link" href="upload.php">
+              <i class="fe fe-plus fe-16"></i>
+              <span class="ml-3 item-text">Add material</span>
             </a>
           </li>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="images.php">
-                <i class="fe fe-image fe-16"></i>
-                <span class="ml-3 item-text">Image</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="videos.php">
-                <i class="fe fe-film fe-16"></i>
-                <span class="ml-3 item-text">Video</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="documents.php">
-                <i class="fe fe-file-text fe-16"></i>
-                <span class="ml-3 item-text">Documents</span>
-                </i>
-              </a>
-            </li>
-
-
-            <!-- <li class="nav-item">
-              <a class="nav-link" href="upload.php">
-                <i class="fe fe-upload-cloud fe-16"></i>
-                <span class="ml-3 item-text">Upload</span>
-                </i>
-              </a>
-            </li> -->
-          </ul>
         </ul>
       </nav>
     </aside>

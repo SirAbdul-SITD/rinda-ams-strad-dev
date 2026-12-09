@@ -1,4 +1,4 @@
 <?php
-// Kept so old links work: the file list now lives on index.php.
-header('Location: index.php?type=audio');
+// Audio, Video, Documents, Pictures and File Manager are now one list: Learning materials.
+header('Location: index.php?type=audio', true, 301);
 exit;
