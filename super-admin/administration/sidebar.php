@@ -19,7 +19,7 @@ render_module_sidebar([
     ['heading' => 'Services'],
     ['label' => 'Hostel', 'icon' => 'home', 'children' => [
         ['label' => 'Hostels', 'href' => 'hostel.php'],
-        ['label' => 'Room Types', 'href' => 'room-types.php'],
+        ['label' => 'Rooms', 'href' => 'room-types.php'],
         ['label' => 'Membership', 'href' => 'hostel-membership.php'],
     ]],
     ['label' => 'Transport', 'icon' => 'truck', 'children' => [

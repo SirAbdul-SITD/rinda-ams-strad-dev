@@ -76,16 +76,29 @@ if (isset($_GET['delete_id'])) {
   $id = (int) $_GET['delete_id'];
 
   try {
-    $sql = "DELETE FROM hostels WHERE id = :id";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([':id' => $id]);
-    $success_msg = "Hostel deleted successfully!";
+    $inUse = $pdo->prepare("SELECT COUNT(*) FROM hostel_members WHERE hostel_id = ? AND status = 'active'");
+    $inUse->execute([$id]);
+    if ($inUse->fetchColumn() > 0) {
+      $_SESSION['hostel_flash'] = ['error', 'Students are still checked in to this hostel. Check them out first.'];
+    } else {
+      $pdo->prepare('DELETE FROM hostel_rooms WHERE hostel_id = ?')->execute([$id]);
+      $stmt = $pdo->prepare("DELETE FROM hostels WHERE id = :id");
+      $stmt->execute([':id' => $id]);
+      $_SESSION['hostel_flash'] = ['success', 'Hostel deleted successfully!'];
+    }
   } catch (PDOException $e) {
-    $error_msg = "Delete Error: " . $e->getMessage();
+    error_log('hostel delete: ' . $e->getMessage());
+    $_SESSION['hostel_flash'] = ['error', 'Could not delete the hostel.'];
   }
 
   header("Location: " . $_SERVER['PHP_SELF']);
   exit();
+}
+
+if (!empty($_SESSION['hostel_flash'])) {
+  [$__t, $__m] = $_SESSION['hostel_flash'];
+  unset($_SESSION['hostel_flash']);
+  if ($__t === 'success') { $success_msg = $__m; } else { $error_msg = $__m; }
 }
 
 // Get hostel statistics

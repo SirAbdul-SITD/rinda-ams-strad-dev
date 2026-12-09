@@ -1,318 +1,217 @@
 <?php
-require_once '../settings.php';
+// Administration > Hostel > Rooms: the rooms in each hostel (used when
+// assigning a student in Hostel Membership).
+declare(strict_types=1);
+
+$pageTitle  = 'Hostel Rooms';
+$activePage = 'room-types';
+
+require_once __DIR__ . '/../settings.php';
+
+if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrf = $_SESSION['csrf_token'];
+$h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+
+$flash = $_SESSION['room_flash'] ?? null;
+unset($_SESSION['room_flash']);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = $_POST['action'] ?? '';
+    $id = (int) ($_POST['id'] ?? 0);
+    $result = null;
+    if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+        $result = ['type' => 'danger', 'message' => 'Invalid session. Please refresh and try again.'];
+    } elseif ($action === 'delete') {
+        try {
+            $used = $pdo->prepare("SELECT COUNT(*) FROM hostel_members WHERE room_id = ? AND status = 'active'");
+            $used->execute([$id]);
+            if ($used->fetchColumn() > 0) {
+                $result = ['type' => 'danger', 'message' => 'Students are still in this room. Check them out or move them first.'];
+            } else {
+                $pdo->prepare('UPDATE hostel_members SET room_id = NULL WHERE room_id = ?')->execute([$id]);
+                $pdo->prepare('DELETE FROM hostel_rooms WHERE id = ?')->execute([$id]);
+                $result = ['type' => 'success', 'message' => 'Room deleted.'];
+            }
+        } catch (PDOException $e) {
+            error_log('room-types delete: ' . $e->getMessage());
+            $result = ['type' => 'danger', 'message' => 'Could not delete the room.'];
+        }
+    } elseif ($action === 'save') {
+        $hostel = (int) ($_POST['hostel_id'] ?? 0);
+        $number = trim((string) ($_POST['room_number'] ?? ''));
+        $capacity = (int) ($_POST['capacity'] ?? 0);
+        $status = (int) ($_POST['status'] ?? 1) === 1 ? 1 : 0;
+        if ($hostel <= 0 || $number === '' || mb_strlen($number) > 20 || $capacity < 1) {
+            $result = ['type' => 'danger', 'message' => 'Choose a hostel, enter a room number (up to 20 characters) and a capacity of at least 1.'];
+        } else {
+            try {
+                $dup = $pdo->prepare('SELECT COUNT(*) FROM hostel_rooms WHERE hostel_id = ? AND room_number = ? AND id <> ?');
+                $dup->execute([$hostel, $number, $id]);
+                if ($dup->fetchColumn() > 0) {
+                    $result = ['type' => 'danger', 'message' => 'That hostel already has a room with this number.'];
+                } elseif ($id > 0) {
+                    $pdo->prepare('UPDATE hostel_rooms SET hostel_id = ?, room_number = ?, capacity = ?, status = ? WHERE id = ?')
+                        ->execute([$hostel, $number, $capacity, $status, $id]);
+                    $result = ['type' => 'success', 'message' => 'Room updated.'];
+                } else {
+                    $pdo->prepare('INSERT INTO hostel_rooms (hostel_id, room_number, capacity, status) VALUES (?, ?, ?, ?)')
+                        ->execute([$hostel, $number, $capacity, $status]);
+                    $result = ['type' => 'success', 'message' => 'Room added.'];
+                }
+            } catch (PDOException $e) {
+                error_log('room-types save: ' . $e->getMessage());
+                $result = ['type' => 'danger', 'message' => 'Could not save the room.'];
+            }
+        }
+    }
+    $_SESSION['room_flash'] = $result;
+    header('Location: room-types.php');
+    exit;
+}
+
+$hostels = [];
+$rooms = [];
+try {
+    $hostels = $pdo->query('SELECT id, hostel_name, hostel_type FROM hostels ORDER BY hostel_name')->fetchAll(PDO::FETCH_ASSOC);
+    // Occupancy comes from the students currently checked in
+    $rooms = $pdo->query("SELECT r.*, h.hostel_name,
+            (SELECT COUNT(*) FROM hostel_members m WHERE m.room_id = r.id AND m.status = 'active') AS in_room
+        FROM hostel_rooms r LEFT JOIN hostels h ON h.id = r.hostel_id
+        ORDER BY h.hostel_name, r.room_number")->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    error_log('room-types list: ' . $e->getMessage());
+    $flash = ['type' => 'danger', 'message' => 'Could not load rooms. Has the latest database migration been run?'];
+}
+
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/sidebar.php';
 ?>
-<!doctype html>
-<html lang="en">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Room Types - Hostel | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="../css/feather.css">
-  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .card {
-      border-radius: 8px;
-    }
-
-    .modal-shortcut .con-item {
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .modal-shortcut .con-item:hover {
-      transform: scale(1.05);
-    }
-  </style>
-</head>
-
-<body class="vertical  light  ">
-  <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
-          placeholder="Type something..." aria-label="Search">
-      </form>
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item" href="../profile/index.php">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="row align-items-center my-3">
+          <div class="col"><h2 class="page-title mb-0">Hostel Rooms</h2></div>
+          <div class="col-auto">
+            <button type="button" class="btn btn-primary" id="newRoomBtn" <?= $hostels ? '' : 'disabled title="Add a hostel first"' ?>>
+              <span class="fe fe-plus fe-16 mr-2"></span>New Room</button>
           </div>
-        </li>
-      </ul>
-    </nav>
-    <?php $activePage = 'room-types';
-    require_once __DIR__ . '/sidebar.php'; ?>
-    <main role="main" class="main-content">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="row">
-              <!-- Small table -->
-              <div class="col-md-12 my-4">
-                <div class="row align-items-center my-3">
-                  <div class="col">
-                    <h3 class="page-title">Room Types</h3>
-                  </div>
-                  <div class="col-auto">
-                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#eventModal"><span
-                        class="fe fe-plus fe-16 mr-3"></span>New</button>
-                  </div>
-                </div>
-                <div class="card shadow">
-                  <div class="card-body">
-                    <!-- table -->
-                    <table class="table table-borderless table-hover">
-                      <thead>
-                        <tr>
-                          <th>#</th>
-                          <th>Room</th>
-                          <th>Hostel</th>
-                          <th>Intake</th>
-                          <th>Action</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <!-- Row 1 -->
-                        <tr>
-                          <td>1</td>
-                          <td>
-                            <p class="mb-0 text-muted"><strong>BQ: 23</strong></p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">Liberty Hostel</p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">23</p>
-                          </td>
-                          <td>
-                            <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                              <span class="text-muted sr-only">Action</span>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-right">
-                              <a class="dropdown-item" href="#">Edit</a>
-                              <a class="dropdown-item" href="#">Remove</a>
-                            </div>
-                          </td>
-                        </tr>
-                        <!-- Row 2 -->
-                        <tr>
-                          <td>2</td>
-                          <td>
-                            <p class="mb-0 text-muted"><strong>AQ: 15</strong></p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">Heritage Hostel</p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">15</p>
-                          </td>
-                          <td>
-                            <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                              <span class="text-muted sr-only">Action</span>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-right">
-                              <a class="dropdown-item" href="#">Edit</a>
-                              <a class="dropdown-item" href="#">Remove</a>
-                            </div>
-                          </td>
-                        </tr>
-
-                        <!-- Row 3 -->
-                        <tr>
-                          <td>3</td>
-                          <td>
-                            <p class="mb-0 text-muted"><strong>CQ: 10</strong></p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">Pioneer Hostel</p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">10</p>
-                          </td>
-                          <td>
-                            <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                              <span class="text-muted sr-only">Action</span>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-right">
-                              <a class="dropdown-item" href="#">Edit</a>
-                              <a class="dropdown-item" href="#">Remove</a>
-                            </div>
-                          </td>
-                        </tr>
-
-                        <!-- Row 4 -->
-                        <tr>
-                          <td>4</td>
-                          <td>
-                            <p class="mb-0 text-muted"><strong>DQ: 7</strong></p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">Sunshine Hostel</p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">7</p>
-                          </td>
-                          <td>
-                            <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                              <span class="text-muted sr-only">Action</span>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-right">
-                              <a class="dropdown-item" href="#">Edit</a>
-                              <a class="dropdown-item" href="#">Remove</a>
-                            </div>
-                          </td>
-                        </tr>
-
-                        <!-- Row 5 -->
-                        <tr>
-                          <td>5</td>
-                          <td>
-                            <p class="mb-0 text-muted"><strong>GQ: 18</strong></p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">Riverside Hostel</p>
-                          </td>
-                          <td>
-                            <p class="mb-0 text-muted">18</p>
-                          </td>
-                          <td>
-                            <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                              <span class="text-muted sr-only">Action</span>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-right">
-                              <a class="dropdown-item" href="#">Edit</a>
-                              <a class="dropdown-item" href="#">Remove</a>
-                            </div>
-                          </td>
-                        </tr>
-
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div> <!-- customized table -->
-            </div> <!-- end section -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
+        </div>
+        <?php if ($flash): ?>
+          <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
+        <?php endif; ?>
+        <?php if (!$hostels): ?>
+          <div class="alert alert-info">Add a hostel under <a href="hostel.php">Hostels</a> before adding rooms.</div>
+        <?php endif; ?>
+        <div class="card shadow">
+          <div class="card-body">
+            <table class="table datatables" id="roomsTable">
+              <thead>
+                <tr><th>#</th><th>Room</th><th>Hostel</th><th>Capacity</th><th>Occupied</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                <?php foreach ($rooms as $i => $r): ?>
+                  <tr>
+                    <td><?= $i + 1 ?></td>
+                    <td><strong><?= $h($r['room_number']) ?></strong></td>
+                    <td class="text-muted"><?= $h($r['hostel_name'] ?? 'Unknown hostel') ?></td>
+                    <td class="text-muted"><?= (int) $r['capacity'] ?></td>
+                    <td class="text-muted"><?= (int) $r['in_room'] ?> / <?= (int) $r['capacity'] ?>
+                      <?php if ((int) $r['in_room'] >= (int) $r['capacity']): ?><span class="badge badge-warning ml-1">Full</span><?php endif; ?></td>
+                    <td><span class="badge badge-<?= $r['status'] ? 'success' : 'secondary' ?>"><?= $r['status'] ? 'Available' : 'Closed' ?></span></td>
+                    <td>
+                      <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false"><span class="text-muted sr-only">Action</span></button>
+                      <div class="dropdown-menu dropdown-menu-right">
+                        <a class="dropdown-item edit-room" href="#" data-id="<?= (int) $r['id'] ?>" data-hostel="<?= (int) $r['hostel_id'] ?>"
+                          data-number="<?= $h($r['room_number']) ?>" data-capacity="<?= (int) $r['capacity'] ?>" data-status="<?= (int) $r['status'] ?>">Edit</a>
+                        <form method="post" class="d-inline delete-room-form">
+                          <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                          <input type="hidden" name="action" value="delete">
+                          <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
+                          <button type="submit" class="dropdown-item text-danger" data-number="<?= $h($r['room_number']) ?>">Delete</button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
-      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src='../js/jquery.dataTables.min.js'></script>
-  <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
-  </script>
-  <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
+    </div>
+  </div>
 
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
-</body>
-
-</html>
+  <div class="modal fade" id="roomModal" tabindex="-1" role="dialog" aria-labelledby="roomModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <form method="post" class="modal-content" id="roomForm">
+        <div class="modal-header">
+          <h5 class="modal-title" id="roomModalLabel">New Room</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+          <input type="hidden" name="action" value="save">
+          <input type="hidden" name="id" value="">
+          <div class="form-group">
+            <label for="hostel_id">Hostel</label>
+            <select class="custom-select" id="hostel_id" name="hostel_id" required>
+              <option value="">Select hostel</option>
+              <?php foreach ($hostels as $hs): ?>
+                <option value="<?= (int) $hs['id'] ?>"><?= $h($hs['hostel_name']) ?> (<?= $h($hs['hostel_type']) ?>)</option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="room_number">Room number / name</label>
+              <input type="text" class="form-control" id="room_number" name="room_number" maxlength="20" required>
+            </div>
+            <div class="form-group col-6">
+              <label for="capacity">Beds (capacity)</label>
+              <input type="number" class="form-control" id="capacity" name="capacity" min="1" value="1" required>
+            </div>
+          </div>
+          <div class="form-group mb-0">
+            <label for="status">Status</label>
+            <select class="custom-select" id="status" name="status">
+              <option value="1">Available</option>
+              <option value="0">Closed</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="roomSave">Add Room</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+<?php
+$extraScripts = <<<'JS'
+<script>
+$(function () {
+  $('#roomsTable').DataTable({ pageLength: 25, order: [] });
+  $('#newRoomBtn').on('click', function () {
+    var f = $('#roomForm')[0]; f.reset(); $(f).find('[name=id]').val('');
+    $('#roomModalLabel').text('New Room'); $('#roomSave').text('Add Room'); $('#roomModal').modal('show');
+  });
+  $(document).on('click', '.edit-room', function (e) {
+    e.preventDefault();
+    var d = $(this).data(), f = $('#roomForm');
+    f.find('[name=id]').val(d.id); $('#hostel_id').val(String(d.hostel)); $('#room_number').val(d.number);
+    $('#capacity').val(d.capacity); $('#status').val(String(d.status));
+    $('#roomModalLabel').text('Edit Room'); $('#roomSave').text('Save Changes'); $('#roomModal').modal('show');
+  });
+  $(document).on('submit', '.delete-room-form', function () {
+    return confirm('Delete room ' + $(this).find('button').data('number') + '?');
+  });
+});
+</script>
+JS;
+require_once __DIR__ . '/../includes/foot.php';

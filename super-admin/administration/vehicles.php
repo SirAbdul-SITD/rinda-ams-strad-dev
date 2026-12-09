@@ -33,6 +33,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ':driver_id'    => !empty($_POST['driver_id']) ? (int) $_POST['driver_id'] : null,
                 ]);
                 $flash = ['type' => 'success', 'message' => 'Vehicle added.'];
+            } elseif ($action === 'update') {
+                $status = in_array($_POST['status'] ?? '', ['active', 'maintenance'], true) ? $_POST['status'] : 'active';
+                $type = in_array($_POST['vehicle_type'] ?? '', ['bus', 'van', 'car', 'other'], true) ? $_POST['vehicle_type'] : 'bus';
+                $stmt = $pdo->prepare(
+                    'UPDATE vehicles SET plate_number = :plate_number, model = :model, capacity = :capacity,
+                     vehicle_type = :vehicle_type, driver_id = :driver_id, status = :status WHERE id = :id'
+                );
+                $stmt->execute([
+                    ':plate_number' => trim((string) ($_POST['plate_number'] ?? '')),
+                    ':model'        => trim((string) ($_POST['model'] ?? '')),
+                    ':capacity'     => (int) ($_POST['capacity'] ?? 0),
+                    ':vehicle_type' => $type,
+                    ':driver_id'    => !empty($_POST['driver_id']) ? (int) $_POST['driver_id'] : null,
+                    ':status'       => $status,
+                    ':id'           => (int) ($_POST['id'] ?? 0),
+                ]);
+                $flash = ['type' => 'success', 'message' => 'Vehicle updated.'];
             } elseif ($action === 'delete') {
                 $id = (int) ($_POST['id'] ?? 0);
                 if ($id > 0) {
@@ -137,6 +154,10 @@ require_once __DIR__ . '/sidebar.php';
                         </span>
                       </td>
                       <td class="text-right">
+                        <button type="button" class="btn btn-sm btn-outline-primary edit-vehicle"
+                          data-vehicle="<?= htmlspecialchars(json_encode($v), ENT_QUOTES, 'UTF-8') ?>">
+                          <span class="fe fe-edit-2"></span> Edit
+                        </button>
                         <form method="post" class="d-inline"
                           onsubmit="return confirm('Retire this vehicle?');">
                           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
@@ -159,12 +180,13 @@ require_once __DIR__ . '/sidebar.php';
 
   <div class="modal fade" id="addVehicleModal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog" role="document">
-      <form method="post" action="">
+      <form method="post" action="" id="vehicleForm">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
         <input type="hidden" name="action" value="create">
+        <input type="hidden" name="id" value="">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title">Add Vehicle</h5>
+            <h5 class="modal-title" id="vehicleModalTitle">Add Vehicle</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button>
           </div>
           <div class="modal-body">
@@ -194,7 +216,7 @@ require_once __DIR__ . '/sidebar.php';
               </div>
               <div class="form-group col-md-4">
                 <label>Driver</label>
-                <select name="driver_id" class="custom-select">
+                <select name="driver_id" class="custom-select" id="vehicleDriver">
                   <option value="">Unassigned</option>
                   <?php foreach ($drivers as $d): ?>
                     <option value="<?= (int) $d['id'] ?>">
@@ -204,10 +226,17 @@ require_once __DIR__ . '/sidebar.php';
                 </select>
               </div>
             </div>
+            <div class="form-group d-none" id="vehicleStatusGroup">
+              <label>Status</label>
+              <select name="status" class="custom-select">
+                <option value="active">Active</option>
+                <option value="maintenance">Under maintenance</option>
+              </select>
+            </div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-primary">Add Vehicle</button>
+            <button type="submit" class="btn btn-primary" id="vehicleSave">Add Vehicle</button>
           </div>
         </div>
       </form>
@@ -224,6 +253,24 @@ $extraScripts = <<<'HTML'
       lengthMenu: [[16, 32, 64, -1], [16, 32, 64, 'All']]
     });
   }
+  $('[data-target="#addVehicleModal"]').on('click', function () {
+    var f = $('#vehicleForm'); f[0].reset(); f.find('[name=action]').val('create'); f.find('[name=id]').val('');
+    $('#vehicleStatusGroup').addClass('d-none'); $('#vehicleModalTitle, #vehicleSave').text('Add Vehicle');
+  });
+  $(document).on('click', '.edit-vehicle', function () {
+    var v = $(this).data('vehicle'), f = $('#vehicleForm');
+    f.find('[name=action]').val('update'); f.find('[name=id]').val(v.id);
+    f.find('[name=plate_number]').val(v.plate_number); f.find('[name=model]').val(v.model || '');
+    f.find('[name=vehicle_type]').val(v.vehicle_type); f.find('[name=capacity]').val(v.capacity);
+    var drv = v.driver_id ? String(v.driver_id) : '';
+    if (drv && !$('#vehicleDriver option[value="' + drv + '"]').length) {
+      $('#vehicleDriver').append($('<option>').val(drv).text(v.driver_name || 'Current driver'));
+    }
+    $('#vehicleDriver').val(drv); f.find('[name=status]').val(v.status);
+    $('#vehicleStatusGroup').removeClass('d-none');
+    $('#vehicleModalTitle').text('Edit Vehicle'); $('#vehicleSave').text('Save Changes');
+    $('#addVehicleModal').modal('show');
+  });
 </script>
 HTML;
 require_once __DIR__ . '/../includes/foot.php';

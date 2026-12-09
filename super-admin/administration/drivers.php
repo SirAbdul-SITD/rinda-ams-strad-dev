@@ -31,10 +31,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ':first_name' => trim((string) ($_POST['first_name'] ?? '')),
                     ':last_name'  => trim((string) ($_POST['last_name'] ?? '')),
                     ':phone'      => trim((string) ($_POST['phone'] ?? '')),
-                    ':license_no' => trim((string) ($_POST['license_no'] ?? '')),
+                    // blank licence = NULL, so several drivers can have none (column is unique)
+                    ':license_no' => trim((string) ($_POST['license_no'] ?? '')) ?: null,
                     ':address'    => trim((string) ($_POST['address'] ?? '')),
                 ]);
                 $flash = ['type' => 'success', 'message' => 'Driver added.'];
+            } elseif ($action === 'update') {
+                $stmt = $pdo->prepare(
+                    'UPDATE drivers SET first_name = :first_name, last_name = :last_name, phone = :phone,
+                     license_no = :license_no, address = :address WHERE id = :id'
+                );
+                $stmt->execute([
+                    ':first_name' => trim((string) ($_POST['first_name'] ?? '')),
+                    ':last_name'  => trim((string) ($_POST['last_name'] ?? '')),
+                    ':phone'      => trim((string) ($_POST['phone'] ?? '')),
+                    ':license_no' => trim((string) ($_POST['license_no'] ?? '')) ?: null,
+                    ':address'    => trim((string) ($_POST['address'] ?? '')),
+                    ':id'         => (int) ($_POST['id'] ?? 0),
+                ]);
+                $flash = ['type' => 'success', 'message' => 'Driver updated.'];
             } elseif ($action === 'delete') {
                 $id = (int) ($_POST['id'] ?? 0);
                 if ($id > 0) {
@@ -114,6 +129,10 @@ require_once __DIR__ . '/sidebar.php';
                       <td><?= htmlspecialchars((string) ($d['license_no'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
                       <td><?= htmlspecialchars((string) ($d['address'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
                       <td class="text-right">
+                        <button type="button" class="btn btn-sm btn-outline-primary edit-driver"
+                          data-driver="<?= htmlspecialchars(json_encode($d), ENT_QUOTES, 'UTF-8') ?>">
+                          <span class="fe fe-edit-2"></span> Edit
+                        </button>
                         <form method="post" class="d-inline"
                           onsubmit="return confirm('Retire this driver?');">
                           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
@@ -136,12 +155,13 @@ require_once __DIR__ . '/sidebar.php';
 
   <div class="modal fade" id="addDriverModal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog" role="document">
-      <form method="post" action="">
+      <form method="post" action="" id="driverForm">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
         <input type="hidden" name="action" value="create">
+        <input type="hidden" name="id" value="">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title">Add Driver</h5>
+            <h5 class="modal-title" id="driverModalTitle">Add Driver</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button>
           </div>
           <div class="modal-body">
@@ -172,7 +192,7 @@ require_once __DIR__ . '/sidebar.php';
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-primary">Add Driver</button>
+            <button type="submit" class="btn btn-primary" id="driverSave">Add Driver</button>
           </div>
         </div>
       </form>
@@ -189,6 +209,17 @@ $extraScripts = <<<'HTML'
       lengthMenu: [[16, 32, 64, -1], [16, 32, 64, 'All']]
     });
   }
+  $('[data-target="#addDriverModal"]').on('click', function () {
+    var f = $('#driverForm'); f[0].reset(); f.find('[name=action]').val('create'); f.find('[name=id]').val('');
+    $('#driverModalTitle, #driverSave').text('Add Driver');
+  });
+  $(document).on('click', '.edit-driver', function () {
+    var d = $(this).data('driver'), f = $('#driverForm');
+    f.find('[name=action]').val('update'); f.find('[name=id]').val(d.id);
+    ['first_name', 'last_name', 'phone', 'license_no', 'address'].forEach(function (k) { f.find('[name=' + k + ']').val(d[k] || ''); });
+    $('#driverModalTitle').text('Edit Driver'); $('#driverSave').text('Save Changes');
+    $('#addDriverModal').modal('show');
+  });
 </script>
 HTML;
 require_once __DIR__ . '/../includes/foot.php';
