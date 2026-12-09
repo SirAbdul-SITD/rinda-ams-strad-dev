@@ -1,4 +1,4 @@
-<?php require_once('../settings.php'); ?>
+<?php require_once('../settings.php'); require_once __DIR__ . '/product-image.php'; ?>
 <!doctype html>
 <html lang="en">
 
@@ -120,20 +120,20 @@
                           <!-- Category Overlay -->
                           <span class="badge badge-primary position-absolute p-1"
                             style="top: 10px; left: 0;   border-top-left-radius: 0px; border-bottom-left-radius: 0px;">
-                            <?php echo $product['category_name']; ?>
+                            <?= htmlspecialchars((string) $product['category_name']) ?>
                           </span>
-                          <img src="https://strad.africa/uploads/shop/<?php echo $product['image_url']; ?>"
+                          <img src="<?= htmlspecialchars(shop_image_url($product['image_url'])) ?>"
                             class="card-img-top h-60" alt="Product Image">
                           <div class="card-body d-flex flex-column">
                             <h5 class="card-title">
-                              <?php echo $product['name']; ?>
+                              <?= htmlspecialchars((string) $product['name']) ?>
                             </h5>
                             <p class="card-text">
-                              <?php echo $product['description']; ?>
+                              <?= htmlspecialchars((string) $product['description']) ?>
                             </p>
                             <div class="row">
                               <p class="col-6 h5 mb-2 card-text">
-                                <?php echo '$' . $product['price']; ?>
+                                <?= '₦' . number_format((float) $product['price'], 2) ?>
                               </p>
                               <p class="col-6  mb-2 card-text">
                                 <?php echo $product['quantity_available'] . ' In Stock'; ?>
@@ -144,10 +144,10 @@
                               data-product-name="<?php echo htmlspecialchars($product['name']); ?>"
                               data-product-description="<?php echo htmlspecialchars($product['description']); ?>"
                               data-product-category-id="<?php echo $product['category_id']; ?>"
-                              data-category-name="<?php echo $product['category_name']; ?>"
+                              data-category-name="<?= htmlspecialchars((string) $product['category_name']) ?>"
                               data-available-quantity="<?php echo $product['quantity_available']; ?>"
                               data-product-price="<?php echo $product['price']; ?>"
-                              data-product-image="<?php echo $product['image_url']; ?>">
+                              data-product-image="<?= htmlspecialchars(shop_image_url($product['image_url'])) ?>">
                               Edit Product
                             </button>
                           </div>
@@ -323,7 +323,8 @@
               </form>
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn btn-primary w-100" id="editProductBtn">Save changes</button>
+              <button type="button" class="btn btn-outline-danger" id="deleteProductBtn">Delete</button>
+              <button type="button" class="btn btn-primary flex-fill" id="editProductBtn">Save changes</button>
             </div>
           </div>
         </div>
@@ -618,35 +619,18 @@
 
 
 
+    // Add / edit / delete all answer with JSON {success, message}
+    function sendProduct(url, formData, modal) {
+      $.ajax({ url: url, type: 'POST', data: formData, processData: false, contentType: false, dataType: 'json' })
+        .done(function (r) {
+          displayPopup(r.message, r.success);
+          if (r.success) { $(modal).modal('hide'); setTimeout(function () { location.reload(); }, 1000); }
+        })
+        .fail(function () { displayPopup('Could not reach the server. Please try again.', false); });
+    }
     document.getElementById('addProductBtn').addEventListener('click', function () {
-      var form = document.getElementById('addProductForm');
-      var formData = new FormData(form);
-
-      // AJAX request to send form data
-      var xhr = new XMLHttpRequest();
-      xhr.open('POST', 'add_product.php', true);
-      xhr.onload = function () {
-        if (xhr.status === 200) {
-          // Success
-          console.log(xhr.responseText);
-          // Optionally, close the modal or display a success message
-          $('#addModel').modal('hide');
-          // Refresh the product list or perform any other necessary action
-        } else {
-          // Error
-          console.error('Error occurred while adding product');
-        }
-      };
-      xhr.onerror = function () {
-        console.error('AJAX request failed');
-      };
-      xhr.send(formData);
+      sendProduct('add_product.php', new FormData(document.getElementById('addProductForm')), '#addModel');
     });
-
-
-
-
-
 
     $(document).ready(function () {
       $('.edit-product-btn').click(function () {
@@ -664,9 +648,10 @@
         $('#edit-product-name').val(productName);
         $('#edit-product-description').val(productDescription);
         $('#edit-product-price').val(productPrice);
-        $('#edit-product-category').val(productCategory);
+        $('#edit-categories').val(String(productCategory)).trigger('change');
         $('#edit-product-quantity').val(productQuantity);
-        $('#edit-product-thumbnail').attr('src', 'https://strad.africa/uploads/shop/' + productImage);
+        $('#edit-product-thumbnail').attr('src', productImage);
+        $('#edit-product-image').val('');
 
         // Show the edit modal
         $('#editModel').modal('show');
@@ -675,30 +660,12 @@
 
 
     document.getElementById('editProductBtn').addEventListener('click', function () {
-      var form = document.getElementById('editProductForm');
-      var formData = new FormData(form);
-
-      // AJAX request to send form data
-      var xhr = new XMLHttpRequest();
-      xhr.open('POST', 'update_product.php', true);
-      xhr.onload = function () {
-        if (xhr.status === 200) {
-          // Success
-          displayPopup(xhr.responseText, true);
-          // Optionally, close the modal or display a success message
-          $('#editModel').modal('hide');
-          setTimeout(function () {
-            location.reload();
-          }, 1000);
-        } else {
-          // Error
-          displayPopup('Error occurred while updating product', true);
-        }
-      };
-      xhr.onerror = function () {
-        console.error('AJAX request failed');
-      };
-      xhr.send(formData);
+      sendProduct('update_product.php', new FormData(document.getElementById('editProductForm')), '#editModel');
+    });
+    document.getElementById('deleteProductBtn').addEventListener('click', function () {
+      if (!confirm('Delete ' + $('#edit-product-name').val() + '? This cannot be undone.')) return;
+      var fd = new FormData(); fd.append('product_id', $('#edit-product-id').val());
+      sendProduct('delete_product.php', fd, '#editModel');
     });
   </script>
 

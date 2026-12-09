@@ -1,77 +1,48 @@
 <?php
-// Check if the form is submitted via AJAX
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
-    // Include your database connection file
-    require_once '../settings.php';
+// Shop > Products: edit a product (JSON).
+require_once '../settings.php';
+require_once __DIR__ . '/product-image.php';
+header('Content-Type: application/json');
 
-    // Get the product ID from the form data
-    $productId = $_POST['product_id'];
-
-    // Retrieve other form data
-    $productName = $_POST['edit-product-name'];
-    $productDescription = $_POST['edit-product-description'];
-    $productCategory = $_POST['edit-category']; // Corrected variable name
-    $productQuantity = $_POST['edit-product-quantity'];
-    $productPrice = $_POST['edit-product-price'];
-
-    // Check if an image file was uploaded
-    if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
-        // Process the uploaded image
-        $imageFile = $_FILES['image']['tmp_name'];
-        $imageFileName = $_FILES['image']['name'];
-        // Move the uploaded file to a desired location
-        $uploadDirectory = '../../uploads/shop/';
-        $destination = $uploadDirectory . $imageFileName;
-        move_uploaded_file($imageFile, $destination);
-
-        // Prepare and execute SQL statement to update the product
-        $sql = "UPDATE products SET 
-            name = :name, 
-            description = :description, 
-            price = :price, 
-            quantity_available = :quantity, 
-            category_id = :category, 
-            image_url = :image_url 
-            WHERE id = :id";
-
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':name', $productName);
-        $stmt->bindParam(':description', $productDescription);
-        $stmt->bindParam(':price', $productPrice);
-        $stmt->bindParam(':category', $productCategory);
-        $stmt->bindParam(':quantity', $productQuantity);
-        $stmt->bindParam(':image_url', $destination);
-        $stmt->bindParam(':id', $productId);
-    } else {
-        // If no new image was uploaded, keep the existing image
-
-        // Prepare and execute SQL statement to update the product
-        $sql = "UPDATE products SET 
-            name = :name, 
-            description = :description, 
-            price = :price, 
-            category_id = :category, 
-            quantity_available = :quantity 
-            WHERE id = :id";
-
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':name', $productName);
-        $stmt->bindParam(':description', $productDescription);
-        $stmt->bindParam(':price', $productPrice);
-        $stmt->bindParam(':category', $productCategory);
-        $stmt->bindParam(':quantity', $productQuantity);
-        $stmt->bindParam(':id', $productId);
-    }
-
-    if ($stmt->execute()) {
-        // Success response
-        echo 'Product updated successfully';
-    } else {
-        // Error response
-        echo 'Error occurred while updating product';
-    }
-} else {
-    // If the request is not AJAX or product ID is not provided
-    echo 'Invalid request';
+function product_reply(bool $ok, string $message): void
+{
+    echo json_encode(['success' => $ok, 'message' => $message]);
+    exit;
 }
-?>
+
+$id = (int) ($_POST['product_id'] ?? 0);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $id <= 0) {
+    product_reply(false, 'Invalid request.');
+}
+$name = trim((string) ($_POST['edit-product-name'] ?? ''));
+$description = trim((string) ($_POST['edit-product-description'] ?? ''));
+$category = trim((string) ($_POST['edit-category'] ?? ''));
+$price = $_POST['edit-product-price'] ?? '';
+$quantity = $_POST['edit-product-quantity'] ?? '';
+if ($name === '' || $category === '' || !is_numeric($price) || $price < 0 || !is_numeric($quantity) || $quantity < 0) {
+    product_reply(false, 'Enter a name, category, price and stock (no negative numbers).');
+}
+
+try {
+    $old = $pdo->prepare('SELECT image_url FROM products WHERE id = ?');
+    $old->execute([$id]);
+    $oldImage = $old->fetchColumn();
+    if ($oldImage === false) {
+        product_reply(false, 'Product not found.');
+    }
+    $image = $oldImage;
+    if (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE) {
+        $image = shop_save_image($_FILES['image'], $id);
+    }
+    $pdo->prepare('UPDATE products SET name = ?, description = ?, price = ?, category_id = ?, quantity_available = ?, image_url = ? WHERE id = ?')
+        ->execute([$name, $description, $price, $category, (int) $quantity, $image, $id]);
+    if ($image !== $oldImage) {
+        shop_delete_image($oldImage);
+    }
+    product_reply(true, 'Product updated.');
+} catch (RuntimeException $e) {
+    product_reply(false, $e->getMessage());
+} catch (PDOException $e) {
+    error_log('update_product.php: ' . $e->getMessage());
+    product_reply(false, 'Could not update the product. Please try again.');
+}

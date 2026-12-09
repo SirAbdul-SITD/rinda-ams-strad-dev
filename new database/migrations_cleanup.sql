@@ -328,6 +328,8 @@ CALL rinda_auto_increment_id('invoices');
 -- adding a department or designation failed.
 CALL rinda_modify_column('departments', 'name', "VARCHAR(255) NOT NULL DEFAULT ''");
 CALL rinda_modify_column('designations', 'name', "VARCHAR(255) NOT NULL DEFAULT ''");
+-- Staff > course materials: the upload form saves a description.
+CALL rinda_add_column('materials', 'description', 'TEXT DEFAULT NULL');
 -- Parent shop orders: only `total` is used; `total_amount` was required too.
 CALL rinda_modify_column('orders', 'total_amount', 'DECIMAL(10,2) NOT NULL DEFAULT 0');
 

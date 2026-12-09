@@ -476,7 +476,7 @@
                           <span class="badge badge-primary position-absolute p-1" style="top: 10px; left: 0;   border-top-left-radius: 0px; border-bottom-left-radius: 0px;">
                             <?php echo $product['category_name']; ?>
                           </span>
-                          <img src="https://grithallacademy.com.ng/uploads/shop/<?php echo $product['image_url']; ?>" class="card-img-top h-60" alt="Product Image">
+                          <img src="../../uploads/shop/<?= rawurlencode(basename((string) $product['image_url'])) ?>" class="card-img-top h-60" alt="Product Image">
                           <div class="card-body d-flex flex-column">
                             <h5 class="card-title">
                               <?php echo $product['name']; ?>
@@ -1091,7 +1091,7 @@
         $('#p-price').val(productPrice);
         $('#edit-product-category').val(productCategory);
         $('#edit-product-quantity').val(productQuantity);
-        $('#edit-product-thumbnail').attr('src', 'https://grithallacademy.com.ng/uploads/shop/' + productImage);
+        $('#edit-product-thumbnail').attr('src', '../../uploads/shop/' + encodeURIComponent(productImage));
 
         // Show the edit modal
         $('#editModel').modal('show');

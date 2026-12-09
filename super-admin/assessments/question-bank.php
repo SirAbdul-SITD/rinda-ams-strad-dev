@@ -1,283 +1,194 @@
-<?php require('../settings.php') ?>
-<!doctype html>
-<html lang="en">
+<?php
+// Assessments > Question Bank: past questions and answers by subject and class.
+declare(strict_types=1);
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Question Bank - Assessment | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="../css/feather.css">
-  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .card {
-      border-radius: 8px;
+$pageTitle  = 'Question Bank';
+$activePage = 'question-bank';
+
+require_once __DIR__ . '/../settings.php';
+
+if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrf = $_SESSION['csrf_token'];
+$h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+
+$flash = $_SESSION['qbank_flash'] ?? null;
+unset($_SESSION['qbank_flash']);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = $_POST['action'] ?? '';
+    $id = (int) ($_POST['id'] ?? 0);
+    $result = null;
+    if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+        $result = ['type' => 'danger', 'message' => 'Invalid session. Please refresh and try again.'];
+    } elseif ($action === 'delete') {
+        $pdo->prepare('DELETE FROM question_bank WHERE id = ?')->execute([$id]);
+        $result = ['type' => 'success', 'message' => 'Question deleted.'];
+    } elseif ($action === 'save') {
+        $f = [];
+        foreach (['source', 'question', 'answer', 'subject', 'class'] as $k) {
+            $f[$k] = trim((string) ($_POST[$k] ?? ''));
+        }
+        if ($f['question'] === '' || $f['subject'] === '' || $f['class'] === '') {
+            $result = ['type' => 'danger', 'message' => 'Question, subject and class are required.'];
+        } else {
+            try {
+                if ($id > 0) {
+                    $pdo->prepare('UPDATE question_bank SET source = ?, question = ?, answer = ?, subject = ?, class = ? WHERE id = ?')
+                        ->execute([$f['source'], $f['question'], $f['answer'], $f['subject'], $f['class'], $id]);
+                    $result = ['type' => 'success', 'message' => 'Question updated.'];
+                } else {
+                    $pdo->prepare('INSERT INTO question_bank (source, question, answer, subject, class) VALUES (?, ?, ?, ?, ?)')
+                        ->execute([$f['source'], $f['question'], $f['answer'], $f['subject'], $f['class']]);
+                    $result = ['type' => 'success', 'message' => 'Question added.'];
+                }
+            } catch (PDOException $e) {
+                error_log('question-bank save: ' . $e->getMessage());
+                $result = ['type' => 'danger', 'message' => 'Could not save the question.'];
+            }
+        }
     }
+    $_SESSION['qbank_flash'] = $result;
+    header('Location: question-bank.php');
+    exit;
+}
 
-    .popup {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      padding: 10px 20px;
-      border-radius: 5px;
-      font-size: 14px;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
-      color: #fff;
-    }
+$questions = $pdo->query('SELECT * FROM question_bank ORDER BY subject, class, id DESC')->fetchAll(PDO::FETCH_ASSOC);
+$subjects = $pdo->query('SELECT DISTINCT subject FROM subjects WHERE subject IS NOT NULL AND subject <> "" ORDER BY subject')->fetchAll(PDO::FETCH_COLUMN);
+$classes = $pdo->query('SELECT class FROM classes ORDER BY section_id, class')->fetchAll(PDO::FETCH_COLUMN);
 
-    .popup.success {
-      background-color: #4CAF50;
-      color: #fff;
-    }
-
-    .popup.error {
-      background-color: #F44336;
-      color: white;
-    }
-
-    .popup i {
-      margin-right: 5px;
-    }
-  </style>
-</head>
-
-<body class="vertical  light  ">
-  <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item" href="../profile/index.php">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/sidebar.php';
+?>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="row align-items-center my-3">
+          <div class="col">
+            <h2 class="h4 mb-1">Question Bank</h2>
+            <p class="text-muted mb-0">Past questions and answers by subject and class.</p>
           </div>
-        </li>
-      </ul>
-    </nav>
-    <?php require_once __DIR__ . '/sidebar.php'; ?>
-    <main role="main" class="main-content">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="row">
-              <!-- Small table -->
-              <div class="col-md-12 my-4">
-                <h2 class="h4 mb-1">Question Bank</h2>
-                <p class="mb-3">Welcome to our Question Bank – a hub of knowledge and exploration. Dive in and discover
-                  a world of learning across various subjects. Let your curiosity guide you through our rich collection
-                  of past questions, each a gateway to new insights and understanding.</p>
-                <div class="card shadow">
-                  <div class="card-body">
-
-                    <!-- table -->
-                    <table class="table datatables" id="dataTable-1">
-                      <thead>
-                        <tr>
-                          <th>#</th>
-                          <th>From</th>
-                          <th>Question</th>
-                          <th>Answer</th>
-                          <th>Subject</th>
-                          <th>Class</th>
-                          <th>Copy</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <!-- Row 1 -->
-                        <?php
-                        // Assuming you have already established a database connection
-                        
-                        $query = "SELECT * FROM question_bank";
-                        $stmt = $pdo->query($query);
-
-                        if ($stmt->rowCount() > 0) {
-                          while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                            // Output each row as a table row
-                            echo "<tr>";
-                            echo "<td>{$row['id']}</td>";
-                            echo "<td>{$row['source']}</td>";
-                            echo "<td>{$row['question']}</td>";
-                            echo "<td>{$row['answer']}</td>";
-                            echo "<td>{$row['subject']}</td>";
-                            echo "<td>{$row['class']}</td>";
-                            echo "<td><button class='btn btn-sm copy-icon' data-question='{$row['question']}' title='Copy Question'><i class='fe fe-copy fe-24'></i></button></td>";
-                            echo "</tr>";
-                          }
-                        } else {
-                          // Empty table: DataTables shows its own "No data available" message.
-                        }
-                        ?>
-
-
-                      </tbody>
-                    </table>
-
-
-
-                  </div>
-                </div>
-              </div> <!-- customized table -->
-            </div> <!-- end section -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
+          <div class="col-auto">
+            <button type="button" class="btn btn-primary" id="newQuestionBtn"><span class="fe fe-plus fe-16 mr-2"></span>New Question</button>
+          </div>
+        </div>
+        <?php if ($flash): ?>
+          <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
+        <?php endif; ?>
+        <div class="card shadow">
+          <div class="card-body">
+            <table class="table datatables" id="questionsTable">
+              <thead>
+                <tr><th>#</th><th>From</th><th>Question</th><th>Answer</th><th>Subject</th><th>Class</th><th></th></tr>
+              </thead>
+              <tbody>
+                <?php foreach ($questions as $i => $q): ?>
+                  <tr>
+                    <td><?= $i + 1 ?></td>
+                    <td class="text-muted"><?= $h($q['source']) ?></td>
+                    <td style="white-space:pre-line"><?= $h($q['question']) ?></td>
+                    <td class="text-muted" style="white-space:pre-line"><?= $h($q['answer']) ?></td>
+                    <td><?= $h($q['subject']) ?></td>
+                    <td><?= $h($q['class']) ?></td>
+                    <td class="text-nowrap">
+                      <button type="button" class="btn btn-sm copy-question" title="Copy question" data-question="<?= $h($q['question']) ?>"><i class="fe fe-copy"></i></button>
+                      <button type="button" class="btn btn-sm edit-question" title="Edit" data-q="<?= $h(json_encode($q)) ?>"><i class="fe fe-edit-2"></i></button>
+                      <form method="post" class="d-inline delete-question-form">
+                        <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="id" value="<?= (int) $q['id'] ?>">
+                        <button type="submit" class="btn btn-sm text-danger" title="Delete"><i class="fe fe-trash-2"></i></button>
+                      </form>
+                    </td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
-      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src='../js/jquery.dataTables.min.js'></script>
-  <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
-  </script>
-  <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
+    </div>
+  </div>
 
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
-
-  <script>
-    //Function to display a popup message
-    function displayPopup(message, success) {
-      var popup = document.createElement('div');
-      popup.className = 'popup ' + (success ? 'success' : 'error');
-
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
-      var icon = document.createElement('i');
-      icon.className = iconClass;
-      popup.appendChild(icon);
-
-      var text = document.createElement('span');
-      text.textContent = message;
-      popup.appendChild(text);
-
-      document.body.appendChild(popup);
-
-      setTimeout(function () {
-        popup.remove();
-      }, 2000);
-    }
-
-
-    document.querySelectorAll('.copy-icon').forEach(function (button) {
-      button.addEventListener('click', function () {
-        var row = this.closest('tr');
-        var question = row.querySelector('td:nth-child(3)').textContent;
-        navigator.clipboard.writeText(question)
-          .then(function () {
-            displayPopup("Copied! Question: " + question, true);
-          })
-          .catch(function (error) {
-            console.error('Error copying to clipboard: ', error);
-          });
-      });
-    });
-  </script>
-
-</body>
-
-</html>
+  <div class="modal fade" id="questionModal" tabindex="-1" role="dialog" aria-labelledby="questionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+      <form method="post" class="modal-content" id="questionForm">
+        <div class="modal-header">
+          <h5 class="modal-title" id="questionModalLabel">New Question</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+          <input type="hidden" name="action" value="save">
+          <input type="hidden" name="id" value="">
+          <div class="form-row">
+            <div class="form-group col-md-4">
+              <label for="qSubject">Subject</label>
+              <select class="custom-select" id="qSubject" name="subject" required>
+                <option value="">Select subject</option>
+                <?php foreach ($subjects as $s): ?><option value="<?= $h($s) ?>"><?= $h($s) ?></option><?php endforeach; ?>
+              </select>
+            </div>
+            <div class="form-group col-md-4">
+              <label for="qClass">Class</label>
+              <select class="custom-select" id="qClass" name="class" required>
+                <option value="">Select class</option>
+                <?php foreach ($classes as $c): ?><option value="<?= $h($c) ?>"><?= $h($c) ?></option><?php endforeach; ?>
+              </select>
+            </div>
+            <div class="form-group col-md-4">
+              <label for="qSource">From (exam / year)</label>
+              <input type="text" class="form-control" id="qSource" name="source" maxlength="255" placeholder="e.g. 2024 Third Term Exam">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="qQuestion">Question</label>
+            <textarea class="form-control" id="qQuestion" name="question" rows="4" required></textarea>
+          </div>
+          <div class="form-group mb-0">
+            <label for="qAnswer">Answer</label>
+            <textarea class="form-control" id="qAnswer" name="answer" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="questionSave">Add Question</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+<?php
+$extraScripts = <<<'JS'
+<script>
+$(function () {
+  $('#questionsTable').DataTable({ pageLength: 25, order: [], language: { emptyTable: 'No questions yet. Use New Question to add one.' } });
+  function keep(sel, v) { // keep a subject/class name that is no longer in the list
+    v = v ? String(v) : '';
+    if (v && !$(sel + ' option').filter(function () { return this.value === v; }).length) $(sel).append($('<option>').val(v).text(v));
+    $(sel).val(v);
+  }
+  $('#newQuestionBtn').on('click', function () {
+    var f = $('#questionForm')[0]; f.reset(); $(f).find('[name=id]').val('');
+    $('#questionModalLabel').text('New Question'); $('#questionSave').text('Add Question'); $('#questionModal').modal('show');
+  });
+  $(document).on('click', '.edit-question', function () {
+    var q = $(this).data('q'), f = $('#questionForm');
+    f.find('[name=id]').val(q.id); keep('#qSubject', q.subject); keep('#qClass', q.class);
+    $('#qSource').val(q.source || ''); $('#qQuestion').val(q.question || ''); $('#qAnswer').val(q.answer || '');
+    $('#questionModalLabel').text('Edit Question'); $('#questionSave').text('Save Changes'); $('#questionModal').modal('show');
+  });
+  $(document).on('submit', '.delete-question-form', function () { return confirm('Delete this question?'); });
+  $(document).on('click', '.copy-question', function () {
+    var btn = $(this), text = String(btn.data('question'));
+    var done = function () { btn.attr('title', 'Copied').find('i').removeClass('fe-copy').addClass('fe-check'); };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done); }
+    else { var t = $('<textarea>').val(text).appendTo('body').select(); document.execCommand('copy'); t.remove(); done(); }
+  });
+});
+</script>
+JS;
+require_once __DIR__ . '/../includes/foot.php';

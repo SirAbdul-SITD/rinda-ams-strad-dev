@@ -1,19 +1,20 @@
 <?php
 require_once '../settings.php';
+header('Content-Type: application/json');
 
 // Check if the form is submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Retrieve the id, name, and description from the form
-    $id = $_POST["id"];
-    $name = $_POST["name"];
-    $description = $_POST["description"];
+    $id = (int) ($_POST["id"] ?? 0);
+    $name = trim((string) ($_POST["name"] ?? ''));
+    $description = trim((string) ($_POST["description"] ?? '')); // optional, as when adding
 
     // Validate input
-    if (empty($id) || empty($name) || empty($description)) {
+    if ($id <= 0 || $name === '') {
         // Handle empty fields
         $response = array(
             "success" => false,
-            "message" => "All fields are required."
+            "message" => "Enter a category name."
         );
     } else {
         try {
@@ -23,7 +24,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt->execute([$name, $description, $id]);
 
             // Check if the update was successful
-            if ($stmt->rowCount() > 0) {
+            $exists = $pdo->prepare('SELECT COUNT(*) FROM product_categories WHERE category_id = ?');
+            $exists->execute([$id]);
+            if ($stmt->rowCount() > 0 || $exists->fetchColumn() > 0) {
                 $response = array(
                     "success" => true,
                     "message" => "Category updated successfully."
