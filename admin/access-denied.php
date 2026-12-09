@@ -1,6 +1,7 @@
 <?php
 // Start the session
-session_start();
+require_once __DIR__ . '/../includes/session.php';
+secure_session_start();
 
 // Unset all of the session variables
 $_SESSION = array();

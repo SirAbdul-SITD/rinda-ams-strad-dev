@@ -3,7 +3,8 @@
 ob_start();
 
 // Start session before any output
-session_start();
+require_once __DIR__ . '/../../includes/session.php';
+secure_session_start();
 
 // Disable error display but enable logging
 ini_set('display_errors', 0);

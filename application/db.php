@@ -1,7 +1,8 @@
 <?php
 // Start the session
 if (session_status() === PHP_SESSION_NONE) {
-	session_start();
+	require_once __DIR__ . '/../includes/session.php';
+	secure_session_start();
 }
 
 // Load centralized config

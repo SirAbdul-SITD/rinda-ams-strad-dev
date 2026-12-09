@@ -23,8 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Session hardening
-$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-    || (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443);
+$isHttps = secure_session_is_https();
 
 if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.use_strict_mode', '1');
@@ -116,7 +115,7 @@ try {
         $redirect_url = 'academics/';
     }
 
-    respond(['success' => true, 'message' => 'Login successful.', 'sessionId' => session_id(), 'redirect_url' => $redirect_url], 200);
+    respond(['success' => true, 'message' => 'Login successful.', 'redirect_url' => $redirect_url], 200);
 
 } catch (Throwable $e) {
     error_log('Admin login error: ' . $e->getMessage());

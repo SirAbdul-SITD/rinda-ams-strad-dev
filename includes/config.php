@@ -51,6 +51,10 @@ ini_set('display_startup_errors', '0');
 ini_set('log_errors', '1');
 error_reporting(E_ALL);
 
+// Safe session cookies (HttpOnly, SameSite, Secure on HTTPS, strict mode).
+require_once __DIR__ . '/session.php';
+secure_session_settings();
+
 /**
  * Create a PDO database connection with secure defaults.
  */

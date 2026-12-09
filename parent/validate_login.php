@@ -27,8 +27,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             // Login successful
             $response['success'] = true;
             $response['message'] = 'Login successful.';
-            $response['sessionId'] = session_id(); // You can generate a custom session ID if needed
-            // After confirming the credentials
+            // New session id on sign-in, so an id planted before login is useless.
+            session_regenerate_id(true);
             $_SESSION['user_id'] = $user['id']; // Set user ID
             $_SESSION['email'] = $email; // Set email
 
@@ -36,7 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['last_name'] = $user['lastName'];
             $_SESSION['account_type'] = 'Parent';
             $_SESSION['photo'] = $user['photo'];
-            $_SESSION['phone'] = $user['phone'];
+            $_SESSION['phone'] = $user['phoneNumber'] ?? '';
             $_SESSION['login_success'] = true;
 
             

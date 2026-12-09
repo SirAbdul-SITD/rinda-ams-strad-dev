@@ -11,26 +11,8 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
 
-// ---- Session hardening ----
-$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-  || (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443);
-
-if (session_status() === PHP_SESSION_NONE) {
-  // Use secure cookie params where possible
-  session_set_cookie_params([
-    'lifetime' => 0,
-    'path' => '/',
-    'domain' => '',
-    'secure' => $isHttps,     // only true on HTTPS
-    'httponly' => true,
-    'samesite' => 'Lax',      // Lax is good for login pages
-  ]);
-
-  ini_set('session.use_strict_mode', '1');
-  ini_set('session.use_only_cookies', '1');
-
-  session_start();
-}
+// ---- Session hardening (includes/session.php) ----
+secure_session_start();
 
 // CSRF token for this login form
 if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token']) || strlen($_SESSION['csrf_token']) < 32) {
