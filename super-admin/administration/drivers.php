@@ -106,9 +106,6 @@ require_once __DIR__ . '/sidebar.php';
                 </tr>
               </thead>
               <tbody>
-                <?php if (empty($drivers)): ?>
-                  <tr><td colspan="6" class="text-center text-muted py-4">No drivers on file yet.</td></tr>
-                <?php else: ?>
                   <?php foreach ($drivers as $i => $d): ?>
                     <tr>
                       <td><?= $i + 1 ?></td>
@@ -129,7 +126,6 @@ require_once __DIR__ . '/sidebar.php';
                       </td>
                     </tr>
                   <?php endforeach; ?>
-                <?php endif; ?>
               </tbody>
             </table>
           </div>
@@ -188,6 +184,7 @@ $extraScripts = <<<'HTML'
 <script>
   if ($.fn && $.fn.DataTable) {
     $('#driversTable').DataTable({
+      language: { emptyTable: 'No drivers on file yet.' },
       autoWidth: true,
       lengthMenu: [[16, 32, 64, -1], [16, 32, 64, 'All']]
     });

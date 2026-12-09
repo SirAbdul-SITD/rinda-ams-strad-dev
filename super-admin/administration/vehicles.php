@@ -123,9 +123,6 @@ require_once __DIR__ . '/sidebar.php';
                 </tr>
               </thead>
               <tbody>
-                <?php if (empty($vehicles)): ?>
-                  <tr><td colspan="8" class="text-center text-muted py-4">No vehicles on file yet.</td></tr>
-                <?php else: ?>
                   <?php foreach ($vehicles as $i => $v): ?>
                     <tr>
                       <td><?= $i + 1 ?></td>
@@ -152,7 +149,6 @@ require_once __DIR__ . '/sidebar.php';
                       </td>
                     </tr>
                   <?php endforeach; ?>
-                <?php endif; ?>
               </tbody>
             </table>
           </div>
@@ -223,6 +219,7 @@ $extraScripts = <<<'HTML'
 <script>
   if ($.fn && $.fn.DataTable) {
     $('#vehiclesTable').DataTable({
+      language: { emptyTable: 'No vehicles on file yet.' },
       autoWidth: true,
       lengthMenu: [[16, 32, 64, -1], [16, 32, 64, 'All']]
     });

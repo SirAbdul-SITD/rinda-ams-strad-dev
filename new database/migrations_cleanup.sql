@@ -5,6 +5,24 @@
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- ---------------------------------------------------------------
+-- Academic terms: start/end dates of each term, used by the
+-- Academic Calendar to show "Week N of <term>".
+-- `session` uses the same format as general_settings.curr_session
+-- (e.g. '2024/2025'); `term_id` is 1, 2 or 3.
+-- ---------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `academic_terms` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `session` VARCHAR(30) NOT NULL,
+  `term_id` TINYINT(1) NOT NULL,
+  `start_date` DATE NOT NULL,
+  `end_date` DATE NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `session_term_unique` (`session`, `term_id`),
+  KEY `date_range` (`start_date`, `end_date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- ---------------------------------------------------------------
 -- Hostel: rooms and member allocations
 -- ---------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `hostel_rooms` (

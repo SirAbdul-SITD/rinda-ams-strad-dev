@@ -166,10 +166,18 @@ function getTermForDate(PDO $pdo, string $date, ?string $session = null): ?array
 
     $sql .= " ORDER BY start_date DESC LIMIT 1";
 
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute($params);
+    // academic_terms comes from "new database/migrations_cleanup.sql". If that
+    // hasn't been run yet, fall back to "no term found" (the page then shows
+    // the ISO week number) instead of crashing.
+    try {
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        error_log('calendar: academic_terms lookup failed: ' . $e->getMessage());
+        return null;
+    }
 
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
     return $row ?: null;
 }
 
@@ -558,6 +566,7 @@ foreach ($allEvents as $ev) {
     <link rel="stylesheet" href="../css/simplebar.css">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
+    <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
     <link rel="stylesheet" href="../css/feather.css">
 
     <style>
@@ -1158,6 +1167,7 @@ foreach ($allEvents as $ev) {
     <script src="../js/bootstrap.min.js"></script>
     <script src="../js/simplebar.min.js"></script>
     <script src="../js/moment.min.js"></script>
+    <script src="../js/tinycolor-min.js"></script>
     <script src="../js/config.js"></script>
 
     <script>

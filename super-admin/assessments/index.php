@@ -72,9 +72,6 @@ require_once __DIR__ . '/sidebar.php';
                 </tr>
               </thead>
               <tbody>
-                <?php if (empty($subjects)): ?>
-                  <tr><td colspan="5" class="text-center text-muted py-4">No subjects configured yet.</td></tr>
-                <?php else: ?>
                   <?php foreach ($subjects as $i => $s): ?>
                     <tr>
                       <td><?= $i + 1 ?></td>
@@ -97,7 +94,6 @@ require_once __DIR__ . '/sidebar.php';
                       </td>
                     </tr>
                   <?php endforeach; ?>
-                <?php endif; ?>
               </tbody>
             </table>
           </div>
@@ -157,6 +153,7 @@ $extraScripts = <<<'HTML'
 <script>
   if ($.fn && $.fn.DataTable) {
     $('#subjectsTable').DataTable({
+      language: { emptyTable: 'No subjects configured yet.' },
       autoWidth: true,
       lengthMenu: [[16, 32, 64, -1], [16, 32, 64, 'All']]
     });

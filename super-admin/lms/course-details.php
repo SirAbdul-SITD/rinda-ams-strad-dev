@@ -257,7 +257,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <script src="path/to/jquery.stickOnScroll.js"></script>
 
 <!-- Then your app code -->
-<script src="js/apps.js"></script>
 
                 <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } ?>
@@ -708,7 +707,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <script src="path/to/jquery.stickOnScroll.js"></script>
 
 <!-- Then your app code -->
-<script src="js/apps.js"></script>
 
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>

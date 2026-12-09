@@ -370,12 +370,12 @@ if (isset($_POST['shadow_id'], $_POST['student_id'], $_POST['amount_fare'])) {
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
   <script src="../js/simplebar.min.js"></script>
-  <script src='js/daterangepicker.js'></script>
-  <script src='js/jquery.stickOnScroll.js'></script>
+  <script src='../js/daterangepicker.js'></script>
+  <script src='../js/jquery.stickOnScroll.js'></script>
   <script src="../js/tinycolor-min.js"></script>
   <script src="../js/config.js"></script>
-  <script src='js/jquery.dataTables.min.js'></script>
-  <script src='js/dataTables.bootstrap4.min.js'></script>
+  <script src='../js/jquery.dataTables.min.js'></script>
+  <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
     $('#dataTable-1').DataTable({
       autoWidth: true,

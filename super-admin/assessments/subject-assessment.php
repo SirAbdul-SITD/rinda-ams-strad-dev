@@ -293,6 +293,9 @@
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+    <script src="../js/jquery.timepicker.js"></script>
+    <script src="../js/jquery.mask.min.js"></script>
+    <script src="../js/quill.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>

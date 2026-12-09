@@ -155,9 +155,6 @@ require_once __DIR__ . '/sidebar.php';
                 </tr>
               </thead>
               <tbody>
-                <?php if (empty($subscribers)): ?>
-                  <tr><td colspan="8" class="text-center text-muted py-4">No lunch subscribers this term yet.</td></tr>
-                <?php else: ?>
                   <?php foreach ($subscribers as $i => $m): ?>
                     <tr>
                       <td><?= $i + 1 ?></td>
@@ -181,7 +178,6 @@ require_once __DIR__ . '/sidebar.php';
                       </td>
                     </tr>
                   <?php endforeach; ?>
-                <?php endif; ?>
               </tbody>
             </table>
           </div>
@@ -246,6 +242,7 @@ $extraScripts = <<<'HTML'
 <script>
   if ($.fn && $.fn.DataTable) {
     $('#lunchMembersTable').DataTable({
+      language: { emptyTable: 'No lunch subscribers this term yet.' },
       autoWidth: true,
       lengthMenu: [[16, 32, 64, -1], [16, 32, 64, 'All']]
     });

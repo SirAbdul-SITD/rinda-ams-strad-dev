@@ -163,7 +163,7 @@
                             echo "</tr>";
                           }
                         } else {
-                          echo "<tr class='text-center'><td colspan='7'>No data available</td></tr>";
+                          // Empty table: DataTables shows its own "No data available" message.
                         }
                         ?>
 

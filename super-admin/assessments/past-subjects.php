@@ -28,6 +28,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
+  <link rel="stylesheet" href="../css/select2.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
@@ -398,6 +399,10 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <script src="../js/select2.min.js"></script>
+    <script src="../js/jquery.timepicker.js"></script>
+    <script src="../js/jquery.mask.min.js"></script>
+    <script src="../js/quill.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>

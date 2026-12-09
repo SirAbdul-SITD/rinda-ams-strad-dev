@@ -153,13 +153,6 @@ require_once __DIR__ . '/sidebar.php';
                 </tr>
               </thead>
               <tbody>
-                <?php if (empty($members)): ?>
-                  <tr>
-                    <td colspan="8" class="text-center text-muted py-4">
-                      No students allocated to a hostel for this term yet.
-                    </td>
-                  </tr>
-                <?php else: ?>
                   <?php foreach ($members as $i => $m): ?>
                     <tr>
                       <td><?= $i + 1 ?></td>
@@ -177,7 +170,6 @@ require_once __DIR__ . '/sidebar.php';
                       </td>
                     </tr>
                   <?php endforeach; ?>
-                <?php endif; ?>
               </tbody>
             </table>
           </div>
@@ -259,6 +251,7 @@ $extraScripts = <<<'HTML'
 <script>
   if ($.fn && $.fn.DataTable) {
     $('#hostelMembersTable').DataTable({
+      language: { emptyTable: 'No students allocated to a hostel for this term yet.' },
       autoWidth: true,
       lengthMenu: [[16, 32, 64, -1], [16, 32, 64, 'All']]
     });
