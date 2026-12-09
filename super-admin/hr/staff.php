@@ -61,13 +61,13 @@ $login = $st->fetch(PDO::FETCH_ASSOC) ?: [];
 $hasPassword = trim((string) ($login['password'] ?? '')) !== '';
 $usesEmail = $hasPassword && password_verify((string) $login['email'], (string) $login['password']);
 if (!$hasPassword) {
-    $pwState = ['danger', 'No password yet: cannot sign in'];
+    $pwState = ['danger', 'No password yet, so they cannot sign in.'];
 } elseif ($usesEmail) {
-    $pwState = ['warning', 'Password is their email address: must change at next sign-in'];
+    $pwState = ['warning', 'Password is their email address. They must change it at next sign-in.'];
 } elseif (!empty($login['must_change_password'])) {
-    $pwState = ['info', 'Temporary password: not signed in and changed it yet'];
+    $pwState = ['info', 'Temporary password. They have not signed in and changed it yet.'];
 } else {
-    $pwState = ['success', 'Has set their own password'];
+    $pwState = ['success', 'They have set their own password.'];
 }
 $loginFlash = staff_login_flash_html((int) $staff['id']);
 $loginError = $_SESSION['staff_login_error'] ?? '';
@@ -102,8 +102,9 @@ require_once __DIR__ . '/sidebar.php';
         <?= $loginFlash ?>
         <?php if ($loginError): ?><div class="alert alert-danger"><?= $h($loginError) ?></div><?php endif; ?>
         <div class="row">
-          <div class="col-md-4 mb-4">
-            <div class="card shadow text-center">
+          <div class="col-lg-4 mb-4"><div class="row">
+          <div class="col-md-6 col-lg-12 mb-4 mb-lg-0">
+            <div class="card shadow text-center h-100">
               <div class="card-body">
                 <?php if (!empty($staff['profile_image'])): ?>
                   <img src="<?= $h($staff['profile_image']) ?>" alt="" class="avatar-img rounded-circle mb-3" style="width:96px;height:96px;object-fit:cover">
@@ -113,20 +114,22 @@ require_once __DIR__ . '/sidebar.php';
                 <p class="mb-1"><?= $h($staff['email'] ?? '') ?></p>
                 <p class="text-muted mb-3"><?= $h($staff['mobile_number'] ?? '') ?></p>
                 <div class="row text-center border-top pt-3">
-                  <div class="col"><strong><?= $counts['leave'] ?></strong><br><small class="text-muted">Leave requests</small></div>
-                  <div class="col"><strong><?= $counts['penalties'] ?></strong><br><small class="text-muted">Penalties</small></div>
-                  <div class="col"><strong><?= $counts['payslips'] ?></strong><br><small class="text-muted">Payslips</small></div>
+                  <div class="col px-1"><strong><?= $counts['leave'] ?></strong><br><small class="text-muted text-nowrap">Leave</small></div>
+                  <div class="col px-1"><strong><?= $counts['penalties'] ?></strong><br><small class="text-muted text-nowrap">Penalties</small></div>
+                  <div class="col px-1"><strong><?= $counts['payslips'] ?></strong><br><small class="text-muted text-nowrap">Payslips</small></div>
                 </div>
               </div>
             </div>
-            <div class="card shadow mt-4" id="sign-in">
+          </div>
+          <div class="col-md-6 col-lg-12 mt-lg-4">
+            <div class="card shadow h-100" id="sign-in">
               <div class="card-header"><strong>Portal sign-in</strong></div>
               <div class="card-body">
-                <p class="mb-1 small">Signs in with: <code><?= $h($login['email'] ?? '') ?></code></p>
+                <p class="mb-1 small text-break">Signs in with: <code><?= $h($login['email'] ?? '') ?></code></p>
                 <p class="mb-1 small">Staff portal: <?= (int) ($login['privilege'] ?? 0) === 3 ? '<span class="text-success">allowed</span>' : '<span class="text-muted">not allowed</span>' ?>
                   &middot; Admin portal: <?= (int) ($login['admin'] ?? 0) === 1 ? '<span class="text-success">allowed</span>' : '<span class="text-muted">not allowed</span>' ?>
                   <a href="../settings/permissions.php" class="ml-1">Change</a></p>
-                <p class="mb-3"><span class="badge badge-<?= $h($pwState[0]) ?>"><?= $h($pwState[1]) ?></span></p>
+                <p class="mb-3 small d-flex"><span class="fe fe-circle text-<?= $h($pwState[0]) ?> mr-2 mt-1" aria-hidden="true"></span><span><?= $h($pwState[1]) ?></span></p>
                 <form method="post" action="staff-login.php" onsubmit="return confirm('Give <?= $h(addslashes($staff['first_name'])) ?> a new temporary password? Their current password will stop working.');">
                   <input type="hidden" name="csrf_token" value="<?= $h($_SESSION['csrf_token']) ?>">
                   <input type="hidden" name="staff_id" value="<?= (int) $staff['id'] ?>">
@@ -139,7 +142,8 @@ require_once __DIR__ . '/sidebar.php';
               </div>
             </div>
           </div>
-          <div class="col-md-8">
+          </div></div>
+          <div class="col-lg-8">
             <?php foreach ($sections as $title => $fields): ?>
               <div class="card shadow mb-4">
                 <div class="card-header"><strong><?= $h($title) ?></strong></div>
