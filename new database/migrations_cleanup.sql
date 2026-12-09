@@ -330,6 +330,12 @@ CALL rinda_modify_column('departments', 'name', "VARCHAR(255) NOT NULL DEFAULT '
 CALL rinda_modify_column('designations', 'name', "VARCHAR(255) NOT NULL DEFAULT ''");
 -- Staff > course materials: the upload form saves a description.
 CALL rinda_add_column('materials', 'description', 'TEXT DEFAULT NULL');
+
+-- Academics > Parents: links whose parent row no longer exists. A new parent
+-- that reuses such an id would otherwise inherit the old parent's children.
+DELETE ps FROM parent_student ps
+  LEFT JOIN parents p ON p.id = ps.parent_id
+  WHERE p.id IS NULL;
 -- Parent shop orders: only `total` is used; `total_amount` was required too.
 CALL rinda_modify_column('orders', 'total_amount', 'DECIMAL(10,2) NOT NULL DEFAULT 0');
 
