@@ -316,27 +316,31 @@
                   </button>
                 </div>
                 <div class="modal-body">
-
+                  <form id="newForm">
                   <div class="form-group">
-                    <label for="category" class="col-form-label">Category</label>
-                    <input type="text" class="form-control" name="category" required>
+                    <label for="new-route" class="col-form-label">Route:</label>
+                    <input type="text" class="form-control" id="new-route" name="route" placeholder="e.g. Wuse - Maitama" required>
                   </div>
 
-
                   <div class="form-group">
-                    <label for="fare" class="col-form-label">Amount:</label>
-                    <input type="number" class="form-control" name="fare" required>
-                  </div>
-
-
-                  <div class="form-group">
-                    <label for="route" class="col-form-label">Duration:</label>
-                    <select id="route" class="form-control" name="route" required>
-                      <option value='One day'>One day</option>
-                      <option value='Fridays'>Fridays</option>
-                      <option value='One Week'>One Week</option>
-                      <option value='Term'>Term</option>
+                    <label for="new-route-type" class="col-form-label">Type:</label>
+                    <select id="new-route-type" class="form-control" name="type" required>
+                      <option value="One-way">One-way</option>
+                      <option value="Both-ways">Both-ways</option>
                     </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="new-route-category" class="col-form-label">Days:</label>
+                    <select id="new-route-category" class="form-control" name="category" required>
+                      <option value="Weekdays">Weekdays</option>
+                      <option value="Weekends">Weekends</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="new-route-fare" class="col-form-label">Fare:</label>
+                    <input type="number" class="form-control" id="new-route-fare" name="fare" min="0" step="0.01" required>
                   </div>
 
                   </form>

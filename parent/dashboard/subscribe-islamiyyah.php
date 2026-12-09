@@ -477,7 +477,7 @@ require '../settings.php';
                                 $stmt->execute();
                                 $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                                if (count($students) > !0) {
+                                if (count($students) === 0) {
                                   echo '<option value="" selected disabled>You  Have No Dependant</option>';
                                 } else {
                                   echo "<option value='' selected disabled>Select Dependant</option>";
@@ -508,7 +508,7 @@ require '../settings.php';
                                 $stmt = $pdo->query($query);
                                 $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                                if (count($classes) > !0) {
+                                if (count($classes) === 0) {
                                   echo '<option value="" selected disabled>None</option>';
                                 } else {
                                   echo "<option value='' selected disabled>Select Class</option>";

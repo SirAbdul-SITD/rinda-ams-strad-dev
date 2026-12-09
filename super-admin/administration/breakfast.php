@@ -307,6 +307,7 @@
                   </button>
                 </div>
                 <div class="modal-body">
+                  <form id="newForm">
 
                   <div class="form-group">
                     <label for="category" class="col-form-label">Category</label>

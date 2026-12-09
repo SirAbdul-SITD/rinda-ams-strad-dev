@@ -170,28 +170,23 @@ require '../settings.php';
                         <div class="row col-12">
                           <div class="col-md-12">
                             <div class="form-group mb-3">
-                              <label for="dependant">Select Dependant</label>
+                              <label for="dependant">Select Student</label>
                               <select class="form-control select1" required name="id">
                                 <?php
-                                $sql = "SELECT DISTINCT s.firstName, s.id, s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class
+                                // Active students not already in an Islamiyyah class
+                                $sql = "SELECT s.id, s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class
                                   FROM students s
-                                  INNER JOIN classes c ON s.class_id = c.id
-                                  INNER JOIN parent_student p ON p.student_id = s.id
-                                  WHERE s.status = 1 AND p.parent_id = :user";
-
-                                $stmt = $pdo->prepare($sql);
-                                $stmt->bindParam(':user', $user_id);
-                                $stmt->execute();
-                                $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                                if (count($students) > !0) {
-                                  echo '<option value="" selected disabled>You  Have No Dependant</option>';
+                                  LEFT JOIN classes c ON s.class_id = c.id
+                                  WHERE s.status = 1 AND (s.`2ndClass_id` IS NULL OR s.`2ndClass_id` = 0)
+                                  ORDER BY s.firstName, s.lastName";
+                                $students = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+                                if (count($students) === 0) {
+                                  echo '<option value="" selected disabled>No students available to enroll</option>';
                                 } else {
-                                  echo "<option value='' selected disabled>Select Dependant</option>";
+                                  echo "<option value='' selected disabled>Select Student</option>";
                                   foreach ($students as $student):
-                                    $dependant = $student['full_name'];
-                                    $dependant_id = $student['id'];
-                                    echo "<option value='$dependant_id'>$dependant</option>";
+                                    $label = $student['full_name'] . ($student['class'] ? ' — ' . $student['class'] : '') . ($student['admission_no'] ? ' (' . $student['admission_no'] . ')' : '');
+                                    echo '<option value="' . (int) $student['id'] . '">' . htmlspecialchars($label) . '</option>';
                                   endforeach;
                                 }
                                 ?>
@@ -211,18 +206,16 @@ require '../settings.php';
                               <label for="class">Class</label>
                               <select class="form-control select1" required name="class">
                                 <?php
-                                $query = "SELECT * FROM classes WHERE section_id = 3";
-                                $stmt = $pdo->query($query);
-                                $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                                if (count($classes) > !0) {
-                                  echo '<option value="" selected disabled>None</option>';
+                                $query = "SELECT c.id, c.class FROM classes c
+                                  WHERE c.section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3)
+                                  ORDER BY c.class";
+                                $classes = $pdo->query($query)->fetchAll(PDO::FETCH_ASSOC);
+                                if (count($classes) === 0) {
+                                  echo '<option value="" selected disabled>No Islamiyyah classes set up</option>';
                                 } else {
                                   echo "<option value='' selected disabled>Select Class</option>";
                                   foreach ($classes as $class):
-                                    $islamiyyah_class_id = $class['id'];
-                                    $islamiyyah_class_name = $class['class'];
-                                    echo "<option value='$islamiyyah_class_id'>$islamiyyah_class_name</option>";
+                                    echo '<option value="' . (int) $class['id'] . '">' . htmlspecialchars($class['class']) . '</option>';
                                   endforeach;
                                 }
                                 ?>
@@ -456,8 +449,8 @@ require '../settings.php';
                 displayPopup(response.message, true);
 
                 setTimeout(function () {
-                  window.location.href = 'admissions.php';
-                }, 500);
+                  window.location.href = '../administration/islamiyyah-membership.php';
+                }, 1500);
 
               } else {
                 displayPopup(response.message, false);
@@ -466,7 +459,7 @@ require '../settings.php';
           },
           error: function (xhr, status, error) {
             $('#loadingModal').modal('hide');
-            displayPopup(response.message, false);
+            displayPopup('Could not enroll the student. Please try again.', false);
             console.error(xhr, status, error);
             // Handle errors if any
           }

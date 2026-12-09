@@ -156,7 +156,7 @@ require_once('../settings.php');
                     <h3 class="page-title">Islamiyyah</h3>
                   </div>
                   <div class="col-auto">
-                    <a href="subscribe-islamiyyah.php">
+                    <a href="../academics/enroll_student.php">
                       <button type="button" class="btn btn-primary"><span
                           class="fe fe-plus fe-16 mr-3"></span>Enroll</button></a>
                   </div>
@@ -190,7 +190,7 @@ require_once('../settings.php');
                                 FROM students s 
                                 INNER JOIN fees_invoices i ON i.student_id = s.id 
                                 INNER JOIN classes c ON c.id = i.class_id 
-                                INNER JOIN parent_student p ON p.student_id = s.id 
+                                LEFT JOIN parent_student p ON p.student_id = s.id 
                                 WHERE s.status = 1 
                                   AND (i.type = :type1 OR i.type = :type2)
                                   AND i.amount != 0 

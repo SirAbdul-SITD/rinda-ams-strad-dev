@@ -162,8 +162,14 @@
               }
               // Total Subscriptions (sum of all types)
               try {
-                $stmt = $pdo->query("SELECT COUNT(*) FROM subscriptions");
-                $total_subs = $stmt->fetchColumn();
+                $total_subs = 0;
+                foreach (['breakfast_members', 'lunch_members', 'shuttle_members', 'hostel_members', 'iep_members', 'shadow_members', 'islamiyyah_members'] as $members_table) {
+                  try {
+                    $total_subs += (int) $pdo->query("SELECT COUNT(*) FROM `$members_table`")->fetchColumn();
+                  } catch (Exception $e) {
+                    // table not installed on this school's database
+                  }
+                }
               } catch (Exception $e) {
                 $total_subs = 0;
               }

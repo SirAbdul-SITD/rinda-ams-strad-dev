@@ -267,6 +267,29 @@ CALL rinda_add_column('files', 'for_teachers', 'TINYINT(1) NOT NULL DEFAULT 0');
 CALL rinda_add_column('files', 'for_parents', 'TINYINT(1) NOT NULL DEFAULT 0');
 CALL rinda_add_column('files', 'for_students', 'TINYINT(1) NOT NULL DEFAULT 0');
 
+-- Administration > Breakfast/Lunch/Shuttle/IEP/Shadow/Islamiyyah: enrolling a
+-- student creates an unpaid membership, so payment fields start empty.
+CALL rinda_modify_column('breakfast_members', 'paid_amount', 'DOUBLE NOT NULL DEFAULT 0');
+CALL rinda_modify_column('breakfast_members', 'payment_date', 'DATE DEFAULT NULL');
+CALL rinda_modify_column('breakfast_members', 'parent_id', 'INT(11) DEFAULT NULL');
+CALL rinda_modify_column('lunch_members', 'paid_amount', 'DOUBLE NOT NULL DEFAULT 0');
+CALL rinda_modify_column('lunch_members', 'updated_on', 'DATE DEFAULT NULL');
+CALL rinda_modify_column('lunch_members', 'parent_id', 'INT(11) DEFAULT NULL');
+CALL rinda_modify_column('shuttle_members', 'paid_amount', 'DOUBLE NOT NULL DEFAULT 0');
+CALL rinda_modify_column('shuttle_members', 'payment_date', 'DATE DEFAULT NULL');
+CALL rinda_modify_column('shuttle_members', 'parent_id', 'INT(11) DEFAULT NULL');
+CALL rinda_modify_column('iep_members', 'paid_amount', 'DOUBLE NOT NULL DEFAULT 0');
+CALL rinda_modify_column('iep_members', 'payment_date', 'DATE DEFAULT NULL');
+CALL rinda_modify_column('iep_members', 'duration', 'VARCHAR(225) DEFAULT NULL');
+CALL rinda_modify_column('iep_members', 'parent_id', 'INT(11) DEFAULT NULL');
+CALL rinda_modify_column('shadow_members', 'paid_amount', 'DOUBLE NOT NULL DEFAULT 0');
+CALL rinda_modify_column('shadow_members', 'payment_date', 'DATE DEFAULT NULL');
+CALL rinda_modify_column('shadow_members', 'duration', 'VARCHAR(225) DEFAULT NULL');
+CALL rinda_modify_column('shadow_members', 'parent_id', 'INT(11) DEFAULT NULL');
+CALL rinda_modify_column('islamiyyah_members', 'paid_amount', 'DOUBLE NOT NULL DEFAULT 0');
+CALL rinda_modify_column('islamiyyah_members', 'payment_date', 'DATE DEFAULT NULL');
+CALL rinda_modify_column('islamiyyah_members', 'parent_id', 'INT(11) DEFAULT NULL');
+
 DROP PROCEDURE IF EXISTS rinda_add_column;
 DROP PROCEDURE IF EXISTS rinda_modify_column;
 
