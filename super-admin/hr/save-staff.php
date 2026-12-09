@@ -180,16 +180,42 @@ try {
      :emergency_contact, :current_address, :permanent_address, :qualifications, :experience, :salary, :contract_type,
      :bank_name, :account_name, :account_number, 1)";
 
-    $pdo->prepare($sql)->execute($values);
-    $newId = (int) $pdo->lastInsertId();
-
-    // Sign-in: a temporary password, shown once on the staff page (and emailed if asked).
-    $f = staff_issue_and_flash($pdo, $SCH, $newId, !empty($_POST['send_login']), false);
+    // Staff row and sign-in are saved together: if anything fails, nothing is saved,
+    // so trying again does not hit "email already exists".
+    acct_ensure($pdo); // may change tables, which cannot happen inside a transaction
+    $pdo->beginTransaction();
+    try {
+        $pdo->prepare($sql)->execute($values);
+        $newId = (int) $pdo->lastInsertId();
+        // Sign-in: a temporary password, shown once on the staff page (emailed after saving if asked).
+        $f = staff_issue_and_flash($pdo, $SCH, $newId, false, false);
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $e;
+    }
+    if (!empty($_POST['send_login'])) {
+        try {
+            $st = $pdo->prepare('SELECT id, first_name, last_name, email FROM staffs WHERE id = ?');
+            $st->execute([$newId]);
+            $f['sent'] = staff_send_login_email($SCH, $st->fetch(PDO::FETCH_ASSOC), $f['password'], false);
+        } catch (Throwable $e) {
+            error_log('save-staff email: ' . $e->getMessage());
+            $f['sent'] = false;
+        }
+        $_SESSION['staff_login_flash'] = $f;
+    }
 
     respond(['success' => true, 'message' => 'Staff added successfully.' . ($f['sent'] === true ? ' Sign-in details emailed.' : ''),
         'redirect_url' => 'staff.php?id=' . $newId], 200);
 
-} catch (PDOException $e) {
-    error_log('save-staff: ' . $e->getMessage());
-    respond(['success' => false, 'message' => 'Could not save staff. Please try again.'], 500);
+} catch (Throwable $e) {
+    error_log('save-staff: ' . get_class($e) . ': ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    $hint = '';
+    if ($e instanceof PDOException && preg_match("/Unknown column|doesn't exist|denied/i", $e->getMessage())) {
+        $hint = ' The database may need the latest update (migrations_cleanup.sql).';
+    }
+    respond(['success' => false, 'message' => 'Could not save staff. Nothing was saved, so you can try again.' . $hint], 500);
 }

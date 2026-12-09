@@ -742,8 +742,11 @@ $fsel = function (string $k, string $value) use ($edit): string {
                     message = parsed.message;
                   }
                 } catch (e) {
-                  message = xhr.responseText;
+                  // An HTML error page or PHP output: don't dump it in the popup
+                  message = "The server could not save this (error " + xhr.status + "). Please try again; if it keeps happening, check the server's PHP error log.";
                 }
+              } else {
+                message = "The server could not save this (error " + xhr.status + ") and gave no reason. Please check the server's PHP error log.";
               }
 
               displayPopup(message, false); // false = error styling

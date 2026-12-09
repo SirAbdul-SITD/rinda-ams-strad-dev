@@ -158,7 +158,16 @@ if (!function_exists('acct_ensure')) {
             return false;
         }
         $headers = 'From: ' . $school['mail_from'] . "\r\nContent-Type: text/plain; charset=UTF-8\r\n";
-        return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
+        if (!function_exists('mail')) {
+            error_log('mail() is disabled on this server; email "' . $subject . '" not sent.');
+            return false;
+        }
+        try {
+            return (bool) @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
+        } catch (Throwable $e) {
+            error_log('mail failed: ' . $e->getMessage());
+            return false;
+        }
     }
 
     /** Emails a staff member how to sign in. */
@@ -197,7 +206,15 @@ if (!function_exists('acct_ensure')) {
             throw new RuntimeException('Staff member not found.');
         }
         $plain = staff_issue_password($pdo, $staffId);
-        $sent = $email ? staff_send_login_email($school, $staff, $plain, $isReset) : null;
+        $sent = null;
+        if ($email) {
+            try {
+                $sent = staff_send_login_email($school, $staff, $plain, $isReset);
+            } catch (Throwable $e) {
+                error_log('staff login email: ' . $e->getMessage());
+                $sent = false;
+            }
+        }
         return $_SESSION['staff_login_flash'] = [
             'id' => $staffId,
             'name' => trim($staff['first_name'] . ' ' . $staff['last_name']),

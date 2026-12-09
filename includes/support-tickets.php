@@ -111,5 +111,13 @@ function ticket_mail(array $SCH, array $to, string $subject, string $body, strin
     $headers = 'From: ' . $SCH['mail_from'] . "\r\n"
         . ($replyTo && filter_var($replyTo, FILTER_VALIDATE_EMAIL) ? 'Reply-To: ' . $replyTo . "\r\n" : '')
         . "Content-Type: text/plain; charset=UTF-8\r\n";
-    @mail(implode(', ', $to), '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
+    if (!function_exists('mail')) {
+        error_log('mail() is disabled on this server; email "' . $subject . '" not sent.');
+        return;
+    }
+    try {
+        @mail(implode(', ', $to), '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
+    } catch (Throwable $e) {
+        error_log('mail failed: ' . $e->getMessage());
+    }
 }
