@@ -22,7 +22,7 @@ const LINK_FIELDS = [
     'site_url' => ['Main website address', 255, 'url', 'Where the uploads folder is served, e.g. https://grithallacademy.com.ng. The parent portal loads photos from here.'],
     'parent_portal_url' => ['Parent portal address', 255, 'url', 'Used for links in emails to parents, e.g. https://parent.strad.africa.'],
     'application_portal_url' => ['Application portal address', 255, 'url', 'Used for links in admission emails.'],
-    'mail_from_email' => ['Send emails from', 255, 'email', 'The "from" address on emails the system sends.'],
+    'mail_from_email' => ['Send emails from', 255, 'email', 'The "from" address on emails the system sends. When SMTP is set up (see Email sending below), the SMTP mailbox is used instead.'],
     'notify_emails' => ['Notify about new applications', 1000, 'emails', 'One or more addresses, separated by commas.'],
 ];
 
@@ -371,8 +371,34 @@ require_once __DIR__ . '/sidebar.php';
           <?php if (!$hasDaysClosed || !$hasTerms || !$hasLinks): ?>
             <p class="text-muted small">Term dates, days closed and payment details appear here once the latest database migration has been run.</p>
           <?php endif; ?>
-          <button type="submit" class="btn btn-primary mb-5" id="saveSettings">Save settings</button>
+          <button type="submit" class="btn btn-primary mb-4" id="saveSettings">Save settings</button>
         </form>
+
+        <?php
+          $smtp = smtp_config();
+          $smtpOn = smtp_configured();
+          $nativeMail = !$smtpOn && !in_array('mail', array_map('trim', explode(',', (string) ini_get('disable_functions'))), true);
+        ?>
+        <div class="card shadow-sm mb-5" id="email">
+          <div class="card-header"><strong>Email sending</strong> <span class="text-muted small">receipts, password resets, messages and notices</span></div>
+          <div class="card-body">
+            <?php if ($smtpOn): ?>
+              <p class="mb-2"><span class="fe fe-check-circle text-success mr-1"></span>Sending through <strong><?= $h($smtp['host']) ?></strong> (port <?= (int) $smtp['port'] ?>, <?= $h(strtoupper($smtp['secure'])) ?>) as <strong><?= $h($smtp['from']) ?></strong>.</p>
+            <?php elseif ($nativeMail): ?>
+              <p class="mb-2"><span class="fe fe-info text-primary mr-1"></span>Sending with the server's built-in mail. If emails don't arrive, set up SMTP.</p>
+            <?php else: ?>
+              <p class="mb-2"><span class="fe fe-alert-triangle text-warning mr-1"></span><strong>Emails are not being sent.</strong> This server has PHP mail() switched off, so SMTP must be set up.</p>
+            <?php endif; ?>
+            <p class="small text-muted">SMTP is set in the <code>.env</code> file on the server (the password is never stored in the database):
+              <code>SMTP_HOST</code>, <code>SMTP_PORT</code> (465 or 587), <code>SMTP_SECURE</code> (ssl or tls), <code>SMTP_USERNAME</code>, <code>SMTP_PASSWORD</code> and <code>MAIL_FROM</code>. Your hosting provider gives you these for a mailbox.</p>
+            <form method="post" action="email-test.php" class="form-inline">
+              <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+              <label class="mr-2 mb-2" for="testTo">Send a test email to</label>
+              <input type="email" class="form-control mr-2 mb-2" id="testTo" name="to" required value="<?= $h((string) ($_SESSION['email'] ?? '')) ?>" placeholder="you@example.com">
+              <button class="btn btn-outline-primary mb-2"><span class="fe fe-send mr-1"></span>Send test</button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
   </div>

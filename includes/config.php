@@ -11,21 +11,6 @@ if (basename($_SERVER['PHP_SELF'] ?? '') === 'config.php') {
     exit('Forbidden');
 }
 
-/*
- * Some hosts disable PHP's mail(). In PHP 8 a disabled function counts as not
- * existing, so every page that sends an email would crash with a fatal error
- * (after saving its data), and the user would see "could not save". This
- * stand-in logs the email instead and reports it as not sent, so pages carry on
- * and say "email could not be sent".
- */
-if (!function_exists('mail')) {
-    function mail($to, $subject, $message, $additional_headers = [], $additional_params = ''): bool
-    {
-        error_log('mail() is disabled on this server; email "' . (is_string($subject) ? $subject : '') . '" not sent.');
-        return false;
-    }
-}
-
 /**
  * Load .env file and return values as associative array.
  */
@@ -53,6 +38,30 @@ function load_env(string $path): array
 
 // Load environment variables from project root
 $_ENV_CONFIG = load_env(__DIR__ . '/../.env');
+
+/*
+ * Email. Some hosts disable PHP's mail() (shared hosting usually does). In PHP 8
+ * a disabled function counts as not existing, so this file defines mail()
+ * itself: it sends through SMTP when SMTP_HOST is set in .env (see
+ * includes/smtp-mail.php), and otherwise logs the email and reports it as not
+ * sent, so pages carry on and say "email could not be sent" instead of crashing.
+ */
+require_once __DIR__ . '/smtp-mail.php';
+if (!function_exists('mail')) {
+    function mail($to, $subject, $message, $additional_headers = [], $additional_params = ''): bool
+    {
+        if (smtp_configured()) {
+            try {
+                return smtp_send((string) $to, (string) $subject, (string) $message, $additional_headers);
+            } catch (Throwable $e) {
+                error_log('smtp: ' . $e->getMessage());
+                return false;
+            }
+        }
+        error_log('mail() is disabled on this server and SMTP is not set up in .env; email "' . (is_string($subject) ? $subject : '') . '" not sent.');
+        return false;
+    }
+}
 
 // Database configuration
 define('DB_HOST', $_ENV_CONFIG['DB_HOST'] ?? 'localhost');
