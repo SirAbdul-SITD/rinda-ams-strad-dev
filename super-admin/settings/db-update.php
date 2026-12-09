@@ -1,0 +1,243 @@
+<?php
+// Settings > Database update: runs "new database/migrations_cleanup.sql" from
+// inside the app, one statement at a time, and lists any statement the
+// database refuses together with its error message. Safe to run again: the
+// file only adds what is missing and never deletes data.
+declare(strict_types=1);
+
+$pageTitle  = 'Database update';
+$activePage = 'db-update';
+
+require_once __DIR__ . '/../settings.php';
+
+$csrf = $_SESSION['csrf_token'];
+$h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+$file = dirname(__DIR__, 2) . '/new database/migrations_cleanup.sql';
+
+/**
+ * Split a .sql file into statements: honours DELIMITER lines (used for the
+ * helper procedures), quotes, backticks and -- / # / block comments.
+ * Returns [[line number, statement], ...].
+ */
+function dbu_split(string $sql): array
+{
+    $out = [];
+    $delim = ';';
+    $buf = '';
+    $start = 0;
+    $line = 1;
+    $n = strlen($sql);
+    $q = null;
+    $atLineStart = true;
+    for ($i = 0; $i < $n; $i++) {
+        $c = $sql[$i];
+        if ($q === null && $atLineStart && trim($buf) === '' && preg_match('/\G[ \t]*DELIMITER[ \t]+(\S+)[ \t]*\r?\n?/Ai', $sql, $m, 0, $i)) {
+            $delim = $m[1];
+            $i += strlen($m[0]) - 1;
+            $line += substr_count($m[0], "\n");
+            $buf = '';
+            $atLineStart = true;
+            continue;
+        }
+        $atLineStart = false;
+        if ($q !== null) {
+            $buf .= $c;
+            if ($c === '\\' && $q !== '`' && $i + 1 < $n) {
+                $buf .= $sql[++$i];
+            } elseif ($c === $q) {
+                $q = null;
+            }
+            if ($c === "\n") {
+                $line++;
+            }
+            continue;
+        }
+        if ($c === "'" || $c === '"' || $c === '`') {
+            $q = $c;
+        } elseif (($c === '-' && substr($sql, $i, 3) === '-- ') || $c === '#' || ($c === '-' && substr($sql, $i, 3) === "--\n")) {
+            $e = strpos($sql, "\n", $i);
+            $i = $e === false ? $n : $e;
+            $line++;
+            $buf .= "\n";
+            $atLineStart = true;
+            continue;
+        } elseif ($c === '/' && ($sql[$i + 1] ?? '') === '*') {
+            $e = strpos($sql, '*/', $i + 2);
+            $e = $e === false ? $n : $e + 2;
+            $line += substr_count(substr($sql, $i, $e - $i), "\n");
+            $i = $e - 1;
+            continue;
+        }
+        if (trim($buf) === '' && !ctype_space($c)) {
+            $start = $line;
+        }
+        if (substr_compare($sql, $delim, $i, strlen($delim)) === 0) {
+            if (trim($buf) !== '') {
+                $out[] = [$start, trim($buf)];
+            }
+            $buf = '';
+            $i += strlen($delim) - 1;
+            continue;
+        }
+        $buf .= $c;
+        if ($c === "\n") {
+            $line++;
+            $atLineStart = true;
+        }
+    }
+    if (trim($buf) !== '') {
+        $out[] = [$start, trim($buf)];
+    }
+    return $out;
+}
+
+/**
+ * The update file's helper procedures (rinda_add_column and friends), done in
+ * PHP instead, so the update also works on hosts that don't allow stored
+ * procedures. Returns false for any other statement.
+ */
+function dbu_helper(PDO $pdo, string $stmt): bool
+{
+    if (preg_match('/^(DROP|CREATE)\s+PROCEDURE\b/i', $stmt)) {
+        return true; // not needed: the CALLs below are done here
+    }
+    if (!preg_match('/^CALL\s+(rinda_\w+)\s*\((.*)\)\s*$/is', $stmt, $m)) {
+        return false;
+    }
+    preg_match_all("/'((?:[^'\\\\]|\\\\.|'')*)'|\"((?:[^\"\\\\]|\\\\.|\"\")*)\"/s", $m[2], $mm, PREG_SET_ORDER);
+    $args = array_map(fn($x) => isset($x[2]) && $x[2] !== '' ? str_replace('""', '"', stripcslashes($x[2])) : str_replace("''", "'", stripcslashes($x[1])), $mm);
+    $has = function (string $sql, array $p) use ($pdo): bool {
+        $st = $pdo->prepare($sql);
+        $st->execute($p);
+        return (bool) $st->fetchColumn();
+    };
+    $tableOk = fn(string $t) => $has('SELECT 1 FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?', [$t]);
+    $colOk = fn(string $t, string $c) => $has('SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?', [$t, $c]);
+    $q = fn(string $n) => '`' . str_replace('`', '``', $n) . '`';
+    switch (strtolower($m[1])) {
+        case 'rinda_add_column':
+            [$t, $c, $def] = $args + ['', '', ''];
+            if ($tableOk($t) && !$colOk($t, $c)) {
+                $pdo->exec('ALTER TABLE ' . $q($t) . ' ADD COLUMN ' . $q($c) . ' ' . $def);
+            }
+            return true;
+        case 'rinda_modify_column':
+            [$t, $c, $def] = $args + ['', '', ''];
+            if ($colOk($t, $c)) {
+                $pdo->exec('ALTER TABLE ' . $q($t) . ' MODIFY COLUMN ' . $q($c) . ' ' . $def);
+            }
+            return true;
+        case 'rinda_auto_increment_id':
+            $t = (string) ($args[0] ?? '');
+            if ($has("SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = 'id' AND EXTRA NOT LIKE '%auto_increment%'", [$t])) {
+                if (!$has("SELECT 1 FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_TYPE = 'PRIMARY KEY'", [$t])) {
+                    $pdo->exec('ALTER TABLE ' . $q($t) . ' ADD PRIMARY KEY (`id`)');
+                }
+                $pdo->exec('ALTER TABLE ' . $q($t) . ' MODIFY COLUMN `id` INT(11) NOT NULL AUTO_INCREMENT');
+            }
+            return true;
+        case 'rinda_add_files_uq_legacy':
+            if (!$has("SELECT 1 FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'files' AND INDEX_NAME = 'uq_legacy'", [])) {
+                $pdo->exec('ALTER TABLE files ADD UNIQUE KEY uq_legacy (legacy_src, legacy_id)');
+            }
+            return true;
+    }
+    return false;
+}
+
+$result = $_SESSION['dbu_result'] ?? null;
+unset($_SESSION['dbu_result']);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+        $_SESSION['dbu_result'] = ['error' => 'Your session expired. Please try again.'];
+    } elseif (!is_readable($file)) {
+        $_SESSION['dbu_result'] = ['error' => 'The update file "new database/migrations_cleanup.sql" is not on the server. Upload it with the rest of the code and try again.'];
+    } else {
+        @set_time_limit(600);
+        $t0 = microtime(true);
+        $ok = 0;
+        $fails = [];
+        // Plain-text queries (not server-side prepares), which CREATE PROCEDURE needs;
+        // every result set is read and dropped so the next statement can run.
+        $pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES, true);
+        foreach (dbu_split((string) file_get_contents($file)) as [$ln, $stmt]) {
+            try {
+                if (dbu_helper($pdo, $stmt)) {
+                    $ok++;
+                    continue;
+                }
+                $q = $pdo->query($stmt);
+                do {
+                    if ($q->columnCount() > 0) {
+                        $q->fetchAll();
+                    }
+                } while ($q->nextRowset());
+                $q->closeCursor();
+                $ok++;
+            } catch (PDOException $e) {
+                $info = $e->errorInfo;
+                $fails[] = ['line' => $ln, 'sql' => mb_substr($stmt, 0, 600), 'code' => (string) ($info[1] ?? $e->getCode()), 'error' => (string) ($info[2] ?? $e->getMessage())];
+            }
+        }
+        $_SESSION['dbu_result'] = ['ok' => $ok, 'fails' => $fails, 'secs' => round(microtime(true) - $t0, 1)];
+        activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'update', 'settings/db-update.php',
+            "Ran database update: $ok statements done, " . count($fails) . ' refused');
+    }
+    header('Location: db-update.php');
+    exit;
+}
+
+$version = (string) $pdo->query('SELECT VERSION()')->fetchColumn();
+
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/sidebar.php';
+?>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12 col-xl-10">
+        <h2 class="page-title my-3">Database update</h2>
+        <p class="text-muted">After new code is uploaded, this adds the tables and columns it needs to your database. It only adds what is missing; it never deletes or changes your school's records, marks or results, so it is safe to run more than once. Take a <a href="backup.php">backup</a> first.</p>
+
+        <?php if (!empty($result['error'])): ?>
+          <div class="alert alert-danger"><?= $h($result['error']) ?></div>
+        <?php elseif ($result): ?>
+          <?php if (!$result['fails']): ?>
+            <div class="alert alert-success">Done. All <?= (int) $result['ok'] ?> steps ran without problems (<?= $h($result['secs']) ?> seconds).</div>
+          <?php else: ?>
+            <div class="alert alert-warning"><strong><?= count($result['fails']) ?> step<?= count($result['fails']) === 1 ? '' : 's' ?> refused by the database</strong>, <?= (int) $result['ok'] ?> done. The rest of the update still ran. Send the list below to your developer.</div>
+            <div class="card shadow-sm mb-4" id="dbuFails"><div class="list-group list-group-flush">
+              <?php foreach ($result['fails'] as $f): ?>
+                <div class="list-group-item">
+                  <div class="small"><strong>Line <?= (int) $f['line'] ?></strong> &middot; error <?= $h($f['code']) ?>: <span class="text-danger"><?= $h($f['error']) ?></span></div>
+                  <pre class="small bg-light p-2 mb-0 mt-1" style="white-space:pre-wrap;max-height:160px;overflow:auto"><?= $h($f['sql']) ?></pre>
+                </div>
+              <?php endforeach; ?>
+            </div></div>
+          <?php endif; ?>
+        <?php endif; ?>
+
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <p class="mb-1">Database: <strong><?= $h($version) ?></strong></p>
+            <p class="mb-3 small">
+              <?php if (!is_readable($file)): ?>
+                <span class="fe fe-alert-triangle text-warning mr-1"></span>The update file <code>new database/migrations_cleanup.sql</code> is missing on this server.
+              <?php else: ?>
+                <span class="fe fe-check-circle text-success mr-1"></span>Update file found (<?= $h(date('j M Y', (int) filemtime($file))) ?>).
+              <?php endif; ?>
+            </p>
+            <form method="post" id="dbuForm" onsubmit="if (!confirm('Run the database update now? Take a backup first if you have not.')) return false; this.querySelector('button').disabled = true; this.querySelector('button').textContent = 'Updating… this can take a minute';">
+              <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+              <button class="btn btn-primary"<?= is_readable($file) ? '' : ' disabled' ?>><span class="fe fe-database mr-1"></span>Run database update</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<?php
+require_once __DIR__ . '/../includes/foot.php';
