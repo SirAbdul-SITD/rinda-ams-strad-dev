@@ -194,7 +194,8 @@ try {
             <div class="card-header"><strong class="card-title mb-0">Penalties &amp; absences</strong></div>
             <div class="card-body">
               <div class="custom-control custom-switch mb-2"><input type="checkbox" class="custom-control-input" id="pen" name="penalties_to_payroll" value="1" <?= $check('penalties_to_payroll') ?>><label class="custom-control-label" for="pen">Take unpaid staff penalties (fines) from the next payroll</label></div>
-              <p class="small text-muted">Each penalty is deducted once and marked resolved when the payroll that takes it is paid. If it is more than the staff member's net pay, payroll takes what fits and the rest comes off the next month.</p>
+              <p class="small text-muted">Each penalty is deducted once and marked resolved when the payroll that takes it is paid. If it is more than the staff member's net pay, payroll takes what fits and the rest comes off the next month.
+                When this is off, penalties are only recorded: payroll ignores them, and you mark them resolved yourself on the Penalties page once collected. If you turn it on later, every penalty still unresolved is taken from the next payroll.</p>
               <div class="custom-control custom-switch mb-2"><input type="checkbox" class="custom-control-input" id="abs" name="absence_deduction_on" value="1" <?= $check('absence_deduction_on') ?>><label class="custom-control-label" for="abs">Deduct pay for unexplained absence</label></div>
               <p class="small text-muted">Days marked absent in staff attendance that are not covered by approved leave are deducted at basic salary ÷ working days in the month.</p>
               <div class="border rounded p-3 small bg-light">
@@ -206,7 +207,7 @@ try {
                 </ul>
                 For this to work, give the penalty the <em>same date</em> as the absence. The simplest setup is to pick one:
                 <strong>automatic deduction</strong> for every absence, or <strong>penalties</strong> if you prefer to decide case by case.
-                <?php if ($check('absence_deduction_on') && $check('penalties_to_payroll') && $absenceTypes): ?>
+                <?php if ($check('absence_deduction_on') && $absenceTypes): ?>
                   <div class="text-warning mt-2"><span class="fe fe-alert-triangle mr-1"></span>You also have a penalty type for absence (<?= $h(implode(', ', $absenceTypes)) ?>). Use it only when you want a fixed fine <em>instead of</em> the day's pay.</div>
                 <?php endif; ?>
               </div>

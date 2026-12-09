@@ -382,12 +382,11 @@ if (!function_exists('hr_ensure')) {
             $onLeave = hr_leave_dates($pdo, $staffId, $first, $last);
             // A day that already has a fine is not docked again: the fine is the
             // charge for that day. This stops an absence costing the person twice.
-            $fined = [];
-            if ($settings['penalties_to_payroll'] === '1') {
-                $pf = $pdo->prepare("SELECT DISTINCT date FROM penalties WHERE staff_id = ? AND date BETWEEN ? AND ? AND amount > 0");
-                $pf->execute([$staffId, $first, $last]);
-                $fined = array_flip(array_column($pf->fetchAll(PDO::FETCH_ASSOC), 'date'));
-            }
+            // This applies even when fines are not taken through payroll (the school
+            // may collect them another way); the fine is still that day's charge.
+            $pf = $pdo->prepare("SELECT DISTINCT date FROM penalties WHERE staff_id = ? AND date BETWEEN ? AND ? AND amount > 0");
+            $pf->execute([$staffId, $first, $last]);
+            $fined = array_flip(array_column($pf->fetchAll(PDO::FETCH_ASSOC), 'date'));
             $unpaidDays = array_filter($absent, fn($d) => !isset($onLeave[$d]));
             $skipped = count(array_filter($unpaidDays, fn($d) => isset($fined[$d])));
             $unpaid = count($unpaidDays) - $skipped;
