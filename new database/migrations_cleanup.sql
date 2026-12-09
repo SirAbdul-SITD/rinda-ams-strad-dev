@@ -331,6 +331,50 @@ CALL rinda_modify_column('designations', 'name', "VARCHAR(255) NOT NULL DEFAULT 
 -- Staff > course materials: the upload form saves a description.
 CALL rinda_add_column('materials', 'description', 'TEXT DEFAULT NULL');
 
+-- Academics > Promote Students: each promotion run is a batch; every change
+-- to a student is logged so the latest batch can be undone.
+CREATE TABLE IF NOT EXISTS `student_promotion_batches` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `mode` VARCHAR(20) NOT NULL,
+  `session` VARCHAR(30) DEFAULT NULL,
+  `summary` TEXT,
+  `students_moved` INT(11) NOT NULL DEFAULT 0,
+  `created_by` INT(11) DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `undone_at` DATETIME DEFAULT NULL,
+  `undone_by` INT(11) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `student_promotion_log` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `batch_id` INT(11) NOT NULL,
+  `student_id` INT(11) NOT NULL,
+  `field` VARCHAR(20) NOT NULL,
+  `old_class_id` INT(11) DEFAULT NULL,
+  `new_class_id` INT(11) DEFAULT NULL,
+  `old_status` INT(11) DEFAULT NULL,
+  `new_status` INT(11) DEFAULT NULL,
+  `old_multi` INT(11) DEFAULT NULL,
+  `new_multi` INT(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `batch` (`batch_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Where each class was last promoted to, so next year's mapping is prefilled.
+CREATE TABLE IF NOT EXISTS `class_promotion_map` (
+  `class_id` INT(11) NOT NULL,
+  `target` VARCHAR(20) NOT NULL,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`class_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Settings > Permissions: the staff portal login checks staffs.privilege
+-- (3 = may sign in to the staff portal). Existing staff keep access.
+CALL rinda_add_column('staffs', 'privilege', 'INT(11) NOT NULL DEFAULT 3');
+-- Settings > School: days the school was closed this term (report cards).
+CALL rinda_add_column('general_settings', 'days_closed', 'INT(11) DEFAULT NULL');
+
 -- Academics > Parents: links whose parent row no longer exists. A new parent
 -- that reuses such an id would otherwise inherit the old parent's children.
 DELETE ps FROM parent_student ps

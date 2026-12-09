@@ -15,6 +15,7 @@ render_module_sidebar([
     ['label' => 'Student Groups', 'href' => 'groups.php', 'icon' => 'layers'],
     ['label' => 'Class Management', 'href' => 'class_management.php', 'icon' => 'fast-forward',
      'match' => ['update_students_class.php']],
+    ['label' => 'Promote Students', 'href' => 'promotion.php', 'icon' => 'trending-up'],
     ['label' => 'Parents', 'href' => 'parents.php', 'icon' => 'user-check',
      'match' => ['parent.php', 'add_parent.php', 'edit_parent.php', 'manage_parents.php', 'add_student_parent.php', 'message-parent.php']],
     ['label' => 'Disable Students', 'href' => 'disable-student.php', 'icon' => 'slash'],
