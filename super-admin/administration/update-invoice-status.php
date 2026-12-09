@@ -221,8 +221,8 @@ if (isset($_POST['ref']) && isset($_POST['student_id'])) {
                   });
                 </script>
 
-                <input type="hidden" value="<?= $ref ?>" name="ref">
-                <input type="hidden" value="<?= $student_id ?>" name="student_id">
+                <input type="hidden" value="<?= htmlspecialchars((string) $ref, ENT_QUOTES, 'UTF-8') ?>" name="ref">
+                <input type="hidden" value="<?= (int) $student_id ?>" name="student_id">
               </div>
               <div class="modal-footer d-flex justify-content-between">
                 <button type="submit" class="btn mb-2 btn-primary w-100">Update Status</button>
@@ -335,7 +335,7 @@ if (isset($_POST['ref']) && isset($_POST['student_id'])) {
                 location.href = 'invoices.php';
               }, 2000);
             } else {
-              $('#warningModel').modal('show');
+              displayPopup(response.message || 'Could not update the invoice.', false);
             }
           },
           error: function (error, xhr) {

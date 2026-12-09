@@ -588,9 +588,8 @@
             location.reload();
           }, 1000);
         },
-        error: function (xhr, status, error) {
-          // Handle error response
-          console.error(xhr.responseText);
+        error: function (xhr) {
+          displayPopup(xhr.responseText || 'Could not update the order status.', false);
         }
       });
     });

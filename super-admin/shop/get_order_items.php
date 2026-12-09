@@ -19,13 +19,13 @@ if (isset($_POST['order_id'])) {
 
   // Output order items
   foreach ($orderItems as $item) {
-    echo "<p>{$item['quantity']} - {$item['name']} = $ {$item['price_at_purchase']}</p>";
+    echo '<p>' . (int) $item['quantity'] . ' - ' . htmlspecialchars((string) $item['name'], ENT_QUOTES, 'UTF-8') . ' = ₦' . number_format((float) $item['price_at_purchase'], 2) . '</p>';
     // Add the price of the current item to the total sum
     $totalSum += $item['price_at_purchase'];
   }
 
   // Output total sum
-  echo "<p>Total = $ {$totalSum}</p>";
+  echo '<p>Total = ₦' . number_format((float) $totalSum, 2) . '</p>';
 } else {
   echo "Invalid request";
 }
