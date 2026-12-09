@@ -411,6 +411,10 @@ CALL rinda_add_column('notices', 'students', 'TINYINT(1) DEFAULT 0');
 CALL rinda_add_column('notices', 'staffs', 'TINYINT(1) DEFAULT 0');
 CALL rinda_add_column('notices', 'parents', 'TINYINT(1) DEFAULT 0');
 
+-- HR > Attendance offers a "Half Day" status, which the status list did
+-- not allow, so saving it failed.
+CALL rinda_modify_column('staffs_attendance', 'status', "ENUM('present','absent','late','half-day') NOT NULL");
+
 -- Academics > Parents: links whose parent row no longer exists. A new parent
 -- that reuses such an id would otherwise inherit the old parent's children.
 DELETE ps FROM parent_student ps

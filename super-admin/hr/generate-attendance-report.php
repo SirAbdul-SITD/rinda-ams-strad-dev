@@ -7,31 +7,32 @@ ini_set('display_errors', 0);
 
 try {
     // Get filter parameters
-    $start_date = $_GET['start_date'] ?? date('Y-m-d', strtotime('-30 days'));
-    $end_date = $_GET['end_date'] ?? date('Y-m-d');
-    $designation_id = $_GET['designation_id'] ?? '';
-    $status = $_GET['status'] ?? '';
+    $isDate = static fn($v) => is_string($v) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $v);
+    $start_date = $isDate($_GET['start_date'] ?? null) ? $_GET['start_date'] : date('Y-m-d', strtotime('-30 days'));
+    $end_date = $isDate($_GET['end_date'] ?? null) ? $_GET['end_date'] : date('Y-m-d');
+    $department_id = (int) ($_GET['department_id'] ?? 0);
+    $status = (string) ($_GET['status'] ?? '');
 
     // Build the query
     $query = "SELECT 
                 a.date,
                 s.first_name,
                 s.last_name,
-                d.designation,
+                dp.department,
                 a.status,
                 a.check_in,
                 a.check_out,
-                TIMESTAMPDIFF(HOUR, a.check_in, a.check_out) as working_hours
+                a.working_hours
               FROM staffs_attendance a
               JOIN staffs s ON a.staff_id = s.id
-              LEFT JOIN designations d ON s.designation_id = d.id
+              LEFT JOIN departments dp ON s.department_id = dp.id
               WHERE a.date BETWEEN ? AND ?";
 
     $params = [$start_date, $end_date];
 
-    if ($designation_id) {
-        $query .= " AND s.designation_id = ?";
-        $params[] = $designation_id;
+    if ($department_id > 0) {
+        $query .= " AND s.department_id = ?";
+        $params[] = $department_id;
     }
 
     if ($status) {
@@ -55,13 +56,13 @@ try {
     echo "Period: " . date('M d, Y', strtotime($start_date)) . " to " . date('M d, Y', strtotime($end_date)) . "\n\n";
 
     // Headers
-    echo "Date\tEmployee Name\tdesignation\tStatus\tCheck In\tCheck Out\tWorking Hours\n";
+    echo "Date\tEmployee Name\tDepartment\tStatus\tCheck In\tCheck Out\tWorking Hours\n";
 
     // Data rows
     foreach ($attendance_data as $row) {
         echo date('M d, Y', strtotime($row['date'])) . "\t";
         echo $row['first_name'] . ' ' . $row['last_name'] . "\t";
-        echo $row['designation'] . "\t";
+        echo ($row['department'] ?? '') . "\t";
         echo ucfirst($row['status']) . "\t";
         echo ($row['check_in'] ? date('h:i A', strtotime($row['check_in'])) : '-') . "\t";
         echo ($row['check_out'] ? date('h:i A', strtotime($row['check_out'])) : '-') . "\t";

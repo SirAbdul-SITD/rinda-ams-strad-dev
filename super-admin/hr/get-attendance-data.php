@@ -52,11 +52,12 @@ try {
     if ($length > 500)
         $length = 500;
 
-    $search = get_str('search', '');
+    // DataTables sends the search box as search[value]
+    $search = is_array($_GET['search'] ?? null) ? trim((string) ($_GET['search']['value'] ?? '')) : get_str('search', '');
     $start_date = valid_date($_GET['start_date'] ?? null);
     $end_date = valid_date($_GET['end_date'] ?? null);
 
-    $designation_id = get_int('designation_id', 0);
+    $department_id = get_int('department_id', 0);
     $status = strtolower(get_str('status', ''));
 
     $allowedStatus = ['present', 'absent', 'late', 'half-day'];
@@ -68,7 +69,7 @@ try {
     $from = "
     FROM staffs_attendance a
     JOIN staffs s ON a.staff_id = s.id
-    LEFT JOIN designations d ON s.designation_id = d.id
+    LEFT JOIN departments dp ON s.department_id = dp.id
   ";
 
     // Filters
@@ -76,11 +77,9 @@ try {
     $params = [];
 
     if ($search !== '') {
-        $where .= " AND (s.first_name LIKE ? OR s.last_name LIKE ? OR d.designation LIKE ?)";
-        $like = "%{$search}%";
-        $params[] = $like;
-        $params[] = $like;
-        $params[] = $like;
+        $where .= " AND (s.first_name LIKE ? OR s.last_name LIKE ? OR CONCAT(s.first_name, ' ', s.last_name) LIKE ? OR dp.department LIKE ? OR a.status LIKE ?)";
+        $like = '%' . addcslashes($search, '%_\\') . '%';
+        array_push($params, $like, $like, $like, $like, $like);
     }
 
     if ($start_date && $end_date) {
@@ -95,9 +94,9 @@ try {
         $params[] = $end_date;
     }
 
-    if ($designation_id > 0) {
-        $where .= " AND s.designation_id = ?";
-        $params[] = $designation_id;
+    if ($department_id > 0) {
+        $where .= " AND s.department_id = ?";
+        $params[] = $department_id;
     }
 
     if ($status !== '') {
@@ -114,26 +113,32 @@ try {
     $stmtFiltered->execute($params);
     $recordsFiltered = (int) $stmtFiltered->fetchColumn();
 
+    // Column order clicked in the table (whitelisted)
+    $sortable = [0 => 'a.date', 1 => 's.first_name', 2 => 'dp.department', 3 => 'a.status',
+        4 => 'a.check_in', 5 => 'a.check_out', 6 => 'a.working_hours'];
+    $orderCol = (int) ($_GET['order'][0]['column'] ?? 0);
+    $orderDir = strtolower((string) ($_GET['order'][0]['dir'] ?? 'desc')) === 'asc' ? 'ASC' : 'DESC';
+    $orderBy = ($sortable[$orderCol] ?? 'a.date') . " {$orderDir}, a.date DESC, s.first_name";
+
     // 3) Fetch page rows
     $sql = "
-    SELECT a.*, s.first_name, s.last_name, d.designation
+    SELECT a.*, s.first_name, s.last_name, dp.department
     {$from}
     {$where}
-    ORDER BY a.date DESC, s.first_name
-    LIMIT :start, :len
+    ORDER BY {$orderBy}
+    LIMIT ?, ?
   ";
 
     $stmt = $pdo->prepare($sql);
 
-    // bind filter params in order
+    // Filter values first, then the page offset and size (all positional:
+    // PDO refuses a query that mixes ? and :named placeholders).
     $i = 1;
     foreach ($params as $p) {
-        $stmt->bindValue($i, $p);
-        $i++;
+        $stmt->bindValue($i++, $p);
     }
-
-    $stmt->bindValue(':start', $start, PDO::PARAM_INT);
-    $stmt->bindValue(':len', $length, PDO::PARAM_INT);
+    $stmt->bindValue($i++, $start, PDO::PARAM_INT);
+    $stmt->bindValue($i, $length, PDO::PARAM_INT);
 
     $stmt->execute();
     $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -159,7 +164,7 @@ try {
         $formatted[] = [
             'date' => $row['date'] ? date('M d, Y', strtotime((string) $row['date'])) : '-',
             'employee' => htmlspecialchars(trim(($row['first_name'] ?? '') . ' ' . ($row['last_name'] ?? ''))),
-            'designation' => htmlspecialchars((string) ($row['designation'] ?? '')),
+            'department' => htmlspecialchars((string) ($row['department'] ?? '')) ?: '-',
             'status' => '<span class="attendance-status ' . $status_class . '">' . ucfirst((string) $row['status']) . '</span>',
             'check_in' => !empty($row['check_in']) ? date('h:i A', strtotime((string) $row['check_in'])) : '-',
             'check_out' => !empty($row['check_out']) ? date('h:i A', strtotime((string) $row['check_out'])) : '-',

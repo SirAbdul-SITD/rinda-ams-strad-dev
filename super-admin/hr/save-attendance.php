@@ -64,6 +64,14 @@ try {
     $check_ins = $_POST['check_in'] ?? [];
     $check_outs = $_POST['check_out'] ?? [];
 
+    // "Half Day" needs the latest database migration; say so instead of failing.
+    if (in_array('half-day', array_map(static fn($v) => strtolower((string) $v), (array) $statuses), true)) {
+        $col = $pdo->query("SHOW COLUMNS FROM staffs_attendance LIKE 'status'")->fetch(PDO::FETCH_ASSOC);
+        if ($col && stripos((string) $col['Type'], "'half-day'") === false) {
+            respond(['success' => false, 'message' => 'Half Day can be saved once the latest database update (new database/migrations_cleanup.sql) has been run. Please choose another status for now.'], 422);
+        }
+    }
+
     $pdo->beginTransaction();
 
     // EDIT existing single record
@@ -118,6 +126,8 @@ try {
     (staff_id, date, status, check_in, check_out, working_hours)
     VALUES (?, ?, ?, ?, ?, ?)");
 
+    $saved = 0;
+    $skipped = 0;
     foreach ($staff_ids as $sid) {
         $staff_id = (int) $sid;
         if ($staff_id <= 0)
@@ -134,7 +144,8 @@ try {
         // avoid duplicates
         $existsChk->execute([$staff_id, $date]);
         if ($existsChk->fetchColumn()) {
-            // skip or throw; choose skip to avoid blocking bulk
+            // Already marked for this date: leave it (use Edit to change it)
+            $skipped++;
             continue;
         }
 
@@ -153,10 +164,15 @@ try {
         $working_hours = calc_hours($check_in, $check_out);
 
         $ins->execute([$staff_id, $date, $status, $check_in ?: null, $check_out ?: null, $working_hours]);
+        $saved++;
     }
 
     $pdo->commit();
-    respond(['success' => true, 'message' => 'Attendance saved successfully.']);
+    $msg = $saved > 0 ? "Attendance saved for {$saved} staff." : 'No new attendance was saved.';
+    if ($skipped > 0) {
+        $msg .= " {$skipped} already had attendance for this date and were left unchanged (use Edit in the table to change them).";
+    }
+    respond(['success' => true, 'message' => $msg]);
 
 } catch (Throwable $e) {
     if ($pdo->inTransaction())

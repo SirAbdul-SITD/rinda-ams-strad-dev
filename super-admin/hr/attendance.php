@@ -263,6 +263,7 @@ function e($v): string
           <form id="attendanceForm" method="post">
             <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
             <input type="hidden" id="attendance_id" name="attendance_id">
+            <input type="hidden" id="edit_staff_id" name="edit_staff_id">
 
             <div class="form-group">
               <label>Date</label>
@@ -282,15 +283,15 @@ function e($v): string
                 </thead>
                 <tbody id="attendanceStaffList">
                   <?php
-                  $staff_query = "SELECT s.id, s.first_name, s.last_name, d.designation
+                  $staff_query = "SELECT s.id, s.first_name, s.last_name, dp.department
                                  FROM staffs s
-                                 LEFT JOIN designations d ON s.designation_id = d.id
-                                 ORDER BY s.first_name";
+                                 LEFT JOIN departments dp ON s.department_id = dp.id
+                                 ORDER BY s.first_name, s.last_name";
                   $staff_stmt = $pdo->query($staff_query);
                   while ($staff = $staff_stmt->fetch(PDO::FETCH_ASSOC)) {
                     $staff_id = (int) $staff['id'];
                     $staff_name = trim(($staff['first_name'] ?? '') . ' ' . ($staff['last_name'] ?? ''));
-                    $department = $staff['designation'] ?? '';
+                    $department = $staff['department'] ?? '';
                     ?>
                     <tr data-staff-row="<?= $staff_id ?>">
                       <td>
@@ -422,8 +423,17 @@ function e($v): string
       });
 
       // Open Mark Attendance modal
+      // Show every staff row with fresh values (after an edit showed only one).
+      function resetAttendanceForm() {
+        $('#attendance_id, #edit_staff_id').val('');
+        $('#attendanceStaffList tr').show();
+        $('#attendanceStaffList select[name^="status["]').val('present').trigger('change');
+        $('#attendanceStaffList input[type="time"]').val('');
+        $('#markAttendanceModalLabel').text('Mark Attendance');
+      }
+
       $('#markAttendanceBtn').click(function () {
-        $('#attendance_id').val('');
+        resetAttendanceForm();
         $('#attendance_date').val(moment().format('YYYY-MM-DD'));
         $('#markAttendanceModal').modal('show');
       });
@@ -437,15 +447,19 @@ function e($v): string
         var checkin = $(this).data('checkin');
         var checkout = $(this).data('checkout');
 
+        resetAttendanceForm();
         $('#attendance_id').val(attendanceId || '');
+        $('#edit_staff_id').val(staffId || '');
         $('#attendance_date').val(date || moment().format('YYYY-MM-DD'));
+        $('#markAttendanceModalLabel').text('Edit Attendance');
 
         if (staffId) {
           var $row = $('#attendanceStaffList').find('tr[data-staff-row="' + staffId + '"]');
+          $('#attendanceStaffList tr').not($row).hide();
           if ($row.length) {
             $row.find('select[name="status[' + staffId + ']"]').val(status || 'present').trigger('change');
-            $row.find('input[name="check_in[' + staffId + ']"]').val(checkin || '');
-            $row.find('input[name="check_out[' + staffId + ']"]').val(checkout || '');
+            $row.find('input[name="check_in[' + staffId + ']"]').val(String(checkin || '').slice(0, 5));
+            $row.find('input[name="check_out[' + staffId + ']"]').val(String(checkout || '').slice(0, 5));
           }
         }
 
@@ -471,6 +485,11 @@ function e($v): string
       // Init status toggles
       $('select[name^="status["]').each(function () { $(this).trigger('change'); });
 
+      // The Save button is disabled while saving; ready it each time the form opens.
+      $('#markAttendanceModal').on('show.bs.modal', function () {
+        $('#saveAttendanceBtn').prop('disabled', false);
+      });
+
       // Save Attendance
       $('#saveAttendanceBtn').click(function () {
         var $saveBtn = $(this);
@@ -484,6 +503,7 @@ function e($v): string
           success: function (response) {
             if (response && response.success) {
               displayPopup(response.message || 'Attendance saved.', true);
+              $saveBtn.prop('disabled', false);
               $('#markAttendanceModal').modal('hide');
               table.ajax.reload(null, false);
             } else {
@@ -513,7 +533,7 @@ function e($v): string
         var reportUrl = 'generate-attendance-report.php?' + $.param({
           start_date: startDate,
           end_date: endDate,
-          designation_id: $('#departmentFilter').val() || '',
+          department_id: $('#departmentFilter').val() || '',
           status: $('#statusFilter').val() || ''
         });
 
