@@ -17,4 +17,7 @@ render_module_sidebar([
     ['label' => 'All materials', 'href' => 'materials.php', 'icon' => 'folder',
      'match' => ['audio.php', 'videos.php', 'documents.php', 'file-manager.php']],
     ['label' => 'Add material', 'href' => 'upload.php', 'icon' => 'plus'],
+
+    ['heading' => 'Homework'],
+    ['label' => 'Assignments', 'href' => 'assignments.php', 'icon' => 'clipboard'],
 ]);

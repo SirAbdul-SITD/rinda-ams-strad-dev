@@ -619,6 +619,26 @@ FROM lms_notes n;
 UPDATE files f JOIN folders d ON d.id = f.folder SET f.topic = d.name WHERE (f.topic IS NULL OR f.topic = '');
 UPDATE files SET type = 'link' WHERE type IN ('video', 'other') AND file_path REGEXP '^https?://';
 
+-- E-Learning > Assignments: session/term, optional C.A. column and attachment
+-- name on each assignment; one marking row per pupil.
+CALL rinda_add_column('assignments', 'session', 'VARCHAR(16) NULL');
+CALL rinda_add_column('assignments', 'term', 'INT NULL');
+CALL rinda_add_column('assignments', 'ca_assessment_id', 'INT NULL');
+CALL rinda_add_column('assignments', 'attachment_name', 'VARCHAR(255) NULL');
+CALL rinda_add_column('assignments', 'notified_at', 'DATETIME NULL');
+CREATE TABLE IF NOT EXISTS assignment_scores (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  assignment_id INT NOT NULL,
+  student_id INT NOT NULL,
+  status ENUM('done','late','missing','excused') NULL,
+  score DECIMAL(6,2) NULL,
+  comment VARCHAR(500) NULL,
+  marked_by INT NULL,
+  marked_at DATETIME NULL,
+  UNIQUE KEY uq_asg_student (assignment_id, student_id),
+  KEY idx_student (student_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- Sign-in: staff temporary passwords and one-hour "forgot password" links for every portal.
 CALL rinda_add_column('staffs', 'must_change_password', 'TINYINT(1) NOT NULL DEFAULT 0');
 CREATE TABLE IF NOT EXISTS account_password_resets (

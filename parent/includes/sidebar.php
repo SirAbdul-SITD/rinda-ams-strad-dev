@@ -140,6 +140,13 @@ function getLinkClass($page_name) {
         </a>
       </li>
 
+      <li class="nav-item <?= isActive('assignments.php') ?>">
+        <a class="<?= getLinkClass('assignments.php') ?>" href="assignments.php">
+          <i class="fe fe-clipboard fe-16"></i>
+          <span class="ml-3 item-text">Homework</span>
+        </a>
+      </li>
+
       <li class="nav-item <?= isActive('timetable.php') ?>">
         <a class="<?= getLinkClass('timetable.php') ?>" href="timetable.php">
           <i class="fe fe-clock fe-16"></i>
