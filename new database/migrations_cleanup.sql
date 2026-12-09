@@ -686,6 +686,13 @@ CREATE TABLE IF NOT EXISTS lesson_note_reviewers (
     added_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Settings > AI drafting: which AI service drafts lesson notes (keys stay in .env).
+CREATE TABLE IF NOT EXISTS app_settings (
+    name VARCHAR(64) NOT NULL PRIMARY KEY,
+    value TEXT NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- Sign-in: staff temporary passwords and one-hour "forgot password" links for every portal.
 CALL rinda_add_column('staffs', 'must_change_password', 'TINYINT(1) NOT NULL DEFAULT 0');
 CREATE TABLE IF NOT EXISTS account_password_resets (

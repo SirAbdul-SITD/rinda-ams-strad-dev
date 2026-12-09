@@ -7,6 +7,7 @@
  */
 
 require_once __DIR__ . '/lesson-notes.php';
+require_once __DIR__ . '/ai-draft.php';
 
 if (!function_exists('ln_ui_post')) {
     function ln_ui_csrf(): string
@@ -69,6 +70,9 @@ if (!function_exists('ln_ui_post')) {
             return;
         }
         $self = $v['self'];
+        if ($_POST['ln_action'] === 'ai_draft') {
+            ln_ui_ai_draft($pdo, $v);
+        }
         if (!hash_equals(ln_ui_csrf(), (string) ($_POST['csrf_token'] ?? ''))) {
             ln_ui_flash('Your session expired. Please try again.', 'danger');
             ln_ui_go($self);
@@ -148,6 +152,69 @@ if (!function_exists('ln_ui_post')) {
             ln_ui_flash($e->getMessage(), 'danger');
         }
         ln_ui_go($back);
+    }
+
+    /**
+     * "Draft with AI" on the lesson-note form: answers with JSON
+     * {ok, sections} or {ok:false, error}. Saves nothing.
+     */
+    function ln_ui_ai_draft(PDO $pdo, array $v): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        $fail = function (string $msg, int $code = 400): void {
+            http_response_code($code);
+            echo json_encode(['ok' => false, 'error' => $msg]);
+            exit;
+        };
+        if (!hash_equals(ln_ui_csrf(), (string) ($_POST['csrf_token'] ?? ''))) {
+            $fail('Your session expired. Reload the page and try again.', 403);
+        }
+        if ($v['kind'] !== 'staff') {
+            $fail('Lesson notes are written by teachers in the staff portal.', 403);
+        }
+        $subjectId = (int) ($_POST['subject_id'] ?? 0);
+        $subject = null;
+        foreach (asg_subjects($pdo, (int) $v['id']) as $s) {
+            if ((int) $s['id'] === $subjectId) {
+                $subject = $s;
+            }
+        }
+        $term = (int) ($_POST['term'] ?? 0);
+        $week = (int) ($_POST['week'] ?? 0);
+        $topic = trim((string) ($_POST['topic'] ?? ''));
+        if (!$subject) {
+            $fail('Choose one of your subjects first.');
+        }
+        if ($term < 1 || $term > 3 || $week < 1 || $week > LN_WEEKS || $topic === '') {
+            $fail('Choose the term and week, and type the topic first.');
+        }
+        // At most 20 drafts an hour for each teacher, so the school's AI bill stays small.
+        $recent = array_filter((array) ($_SESSION['ln_ai_times'] ?? []), fn($t) => $t > time() - 3600);
+        if (count($recent) >= 20) {
+            $fail('You have drafted 20 notes in the last hour. Please wait a while before drafting more.', 429);
+        }
+        $recent[] = time();
+        $_SESSION['ln_ai_times'] = array_values($recent);
+        $st = $pdo->prepare('SELECT details FROM scheme_of_work WHERE subject_id = ? AND term = ? AND week = ?');
+        $st->execute([$subjectId, $term, $week]);
+        // Let other pages of this teacher load while the AI service answers.
+        session_write_close();
+        try {
+            $sections = ai_draft_lesson_note($pdo, [
+                'subject' => $subject['subject'], 'class' => $subject['class'], 'term' => $term, 'week' => $week, 'topic' => mb_substr($topic, 0, 255),
+                'subtopic' => mb_substr(trim((string) ($_POST['subtopic'] ?? '')), 0, 255), 'duration' => mb_substr(trim((string) ($_POST['duration'] ?? '')), 0, 50),
+                'scheme' => (string) ($st->fetchColumn() ?: ''),
+            ]);
+        } catch (RuntimeException $e) {
+            $fail($e->getMessage(), 502);
+        } catch (Throwable $e) {
+            error_log('lesson notes AI: ' . $e->getMessage());
+            $fail('Something went wrong while drafting. Please try again.', 500);
+        }
+        ln_ui_log($pdo, $v, 'create', "Drafted a lesson note with AI: \"$topic\" ({$subject['subject']}, {$subject['class']})");
+        echo json_encode(['ok' => true, 'sections' => $sections], JSON_UNESCAPED_UNICODE);
+        exit;
     }
 
     function ln_ui_badge(string $status): string
@@ -280,6 +347,15 @@ if (!function_exists('ln_ui_post')) {
         unset($_SESSION['ln_draft']);
         [, $curTerm] = asg_current_term($pdo);
         $val = $d + ($n ?? []) + ['term' => $curTerm ?: 1];
+        if (!$n && !$d) {
+            // From a curriculum page's "View Plan" link: start with its topic.
+            foreach (['topic', 'subtopic'] as $k) {
+                $g = trim((string) ($_GET[$k] ?? ''));
+                if ($g !== '') {
+                    $val[$k] = mb_substr($g, 0, 255);
+                }
+            }
+        }
         $subjects = asg_subjects($pdo, (int) $v['id']);
         // Scheme topics for the teacher's subjects, so choosing a week fills the topic.
         $scheme = [];
@@ -292,6 +368,7 @@ if (!function_exists('ln_ui_post')) {
             }
         }
         $back = $n ? $v['self'] . '?id=' . (int) $n['id'] : $v['self'];
+        $aiOn = $subjects && ai_ready($pdo);
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12 col-lg-10">
@@ -321,6 +398,14 @@ if (!function_exists('ln_ui_post')) {
           <div class="form-group col-md-4"><label for="lnSub">Sub-topic <span class="text-muted small">(optional)</span></label><input class="form-control" id="lnSub" name="subtopic" maxlength="255" value="<?= asg_h($val['subtopic'] ?? '') ?>"></div>
           <div class="form-group col-md-2"><label for="lnDur">Duration</label><input class="form-control" id="lnDur" name="duration" maxlength="50" value="<?= asg_h($val['duration'] ?? '') ?>" placeholder="40 minutes"></div>
         </div>
+        <?php if ($aiOn): ?>
+          <div class="alert alert-light border d-flex flex-wrap align-items-center mb-3" id="lnAiBox">
+            <div class="mr-auto mb-2 mb-md-0" style="flex:1 1 260px"><span class="fe fe-zap text-primary mr-1"></span><strong>Draft with AI.</strong>
+              <span class="small text-muted">Fills the sections below from the subject, class, topic and scheme of work. Read and correct it before you submit; nothing is saved until you press Save.</span></div>
+            <button type="button" class="btn btn-sm btn-primary" id="lnAiBtn"><span class="fe fe-zap mr-1"></span>Draft with AI</button>
+            <div class="w-100 small mt-2" id="lnAiMsg" role="status" hidden></div>
+          </div>
+        <?php endif; ?>
         <?php foreach (LN_SECTIONS as $k => [$label, $ph]): ?>
           <div class="form-group"><label for="ln_<?= $k ?>"><?= asg_h($label) ?><?= in_array($k, ['objectives', 'presentation'], true) ? '' : ' <span class="text-muted small">(optional)</span>' ?></label>
             <textarea class="form-control" id="ln_<?= $k ?>" name="<?= $k ?>" rows="<?= $k === 'presentation' ? 8 : 3 ?>" placeholder="<?= asg_h($ph) ?>"><?= asg_h($val[$k] ?? '') ?></textarea></div>
@@ -348,6 +433,29 @@ if (!function_exists('ln_ui_post')) {
   }
   [s, t, w].forEach(function (el) { el.addEventListener('change', function () { look(true); }); });
   look(false);
+
+  var btn = document.getElementById('lnAiBtn'), msg = document.getElementById('lnAiMsg');
+  if (!btn) return;
+  var keys = <?= json_encode(array_keys(LN_SECTIONS)) ?>;
+  function say(text, bad) { msg.hidden = false; msg.className = 'w-100 small mt-2 ' + (bad ? 'text-danger' : 'text-muted'); msg.textContent = text; }
+  btn.addEventListener('click', function () {
+    if (!s.value || !w.value || !topic.value.trim()) { say('Choose the subject and week, and type the topic first.', true); return; }
+    var written = keys.some(function (k) { return document.getElementById('ln_' + k).value.trim() !== ''; });
+    if (written && !confirm('Replace what you have written in the sections below with the AI draft?')) return;
+    var fd = new FormData(document.getElementById('lnForm'));
+    fd.set('ln_action', 'ai_draft');
+    btn.disabled = true;
+    say('Drafting… this can take up to a minute.');
+    fetch(<?= json_encode($v['self']) ?>, {method: 'POST', body: fd, credentials: 'same-origin'})
+      .then(function (r) { return r.json().catch(function () { return {ok: false, error: 'The server sent back something unexpected. Please try again.'}; }); })
+      .then(function (d) {
+        if (!d.ok) { say(d.error || 'Drafting failed. Please try again.', true); return; }
+        keys.forEach(function (k) { if (typeof d.sections[k] === 'string') document.getElementById('ln_' + k).value = d.sections[k]; });
+        say('Draft filled in. Read it through and correct anything before you save.');
+      })
+      .catch(function () { say('Could not reach the server. Check your connection and try again.', true); })
+      .then(function () { btn.disabled = false; });
+  });
 })();
 </script>
 <?php
