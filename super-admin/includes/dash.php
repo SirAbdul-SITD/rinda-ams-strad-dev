@@ -52,6 +52,7 @@ if (!function_exists('dash_rows')) {
         return <<<'CSS'
 <style>
   .kpi .h4 { font-weight: 600; }
+  .kpi .kpi-value { overflow-wrap: anywhere; line-height: 1.2; }
   .kpi .kpi-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex: 0 0 44px; }
   .kpi .kpi-icon .fe { font-size: 20px; }
   .bg-soft-primary { background: rgba(27, 104, 255, .12); color: #1b68ff; }
@@ -93,8 +94,8 @@ CSS;
             . '<div class="kpi-icon bg-soft-' . dash_h($tone) . ' mr-3"><span class="fe fe-' . dash_h($icon) . '"></span></div>'
             . '<div class="flex-fill" style="min-width:0">'
             . '<div class="small text-muted">' . dash_h($label) . '</div>'
-            . '<div class="h4 mb-0 text-truncate" title="' . dash_h($value) . '">' . dash_h($value) . '</div>'
-            . '<div class="small text-muted text-truncate" title="' . dash_h($sub) . '">' . dash_h($sub) . '</div>'
+            . '<div class="h4 mb-0 kpi-value" title="' . dash_h($value) . '">' . dash_h($value) . '</div>'
+            . '<div class="small text-muted" title="' . dash_h($sub) . '">' . dash_h($sub) . '</div>'
             . '</div></div>';
         if ($bar !== null) {
             $tone2 = $bar >= 75 ? 'success' : ($bar >= 40 ? 'warning' : 'danger');
