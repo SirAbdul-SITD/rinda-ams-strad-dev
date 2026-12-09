@@ -29,6 +29,9 @@ try {
     header('Location: ' . $back);
     exit;
 }
+$back = ($_POST['back'] ?? '') === 'permissions'
+    ? '../settings/permissions.php?login=' . $f['key']
+    : 'staff.php?id=' . $staffId . '&login=' . $f['key'] . '#sign-in';
 try {
     activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'Reset staff password', 'hr/staff-login.php',
         'Issued a temporary password for ' . $f['name'] . ($f['sent'] ? ' (emailed)' : ''));

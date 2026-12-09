@@ -236,6 +236,9 @@ if (!function_exists('acct_ensure')) {
             'password' => $plain,
             'sent' => $sent,
             'reset' => $isReset,
+            // Shown only on the page the browser is sent to next (?login=key), within 15 minutes.
+            'key' => bin2hex(random_bytes(8)),
+            'at' => time(),
         ];
     }
 
@@ -243,7 +246,14 @@ if (!function_exists('acct_ensure')) {
     function staff_login_flash_html(int $staffId = 0): string
     {
         $f = $_SESSION['staff_login_flash'] ?? null;
-        if (!$f || ($staffId && (int) $f['id'] !== $staffId)) {
+        if (!$f) {
+            return '';
+        }
+        if (time() - (int) ($f['at'] ?? 0) > 900) {
+            unset($_SESSION['staff_login_flash']); // never shown in time: drop it
+            return '';
+        }
+        if (($staffId && (int) $f['id'] !== $staffId) || !hash_equals((string) ($f['key'] ?? ''), (string) ($_GET['login'] ?? ''))) {
             return '';
         }
         unset($_SESSION['staff_login_flash']);

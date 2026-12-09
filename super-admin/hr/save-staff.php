@@ -209,7 +209,7 @@ try {
     }
 
     respond(['success' => true, 'message' => 'Staff added successfully.' . ($f['sent'] === true ? ' Sign-in details emailed.' : ''),
-        'redirect_url' => 'staff.php?id=' . $newId], 200);
+        'redirect_url' => 'staff.php?id=' . $newId . '&login=' . $f['key']], 200);
 
 } catch (Throwable $e) {
     error_log('save-staff: ' . get_class($e) . ': ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
