@@ -34,6 +34,8 @@ $admission_no = trim($admission_no);
 $fields = [
     'firstName',
     'lastName',
+    'phoneNumber',
+    'email',
     'class_id',
     'state',
     'address',
@@ -69,7 +71,12 @@ $state = $norm($_POST['state'] ?? '');
 $address = $norm($_POST['address'] ?? '');
 
 if ($firstName === '' || $lastName === '' || $state === '' || $address === '') {
-    respond(['success' => false, 'message' => 'Please fill all required fields.'], 422);
+    respond(['success' => false, 'message' => 'Please fill all required fields: first name, last name, state and address.'], 422);
+}
+
+$emailIn = $norm($_POST['email'] ?? '');
+if ($emailIn !== '' && !filter_var($emailIn, FILTER_VALIDATE_EMAIL)) {
+    respond(['success' => false, 'message' => 'Please enter a valid email address.'], 422);
 }
 
 // Validate class_id

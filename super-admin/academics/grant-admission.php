@@ -37,20 +37,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $pronoun = 'her';
     }
 
-    // Get the last admission number
-    $sqlCheckAdmission = "SELECT admission_no FROM `students` ORDER BY `id` DESC LIMIT 1";
-    $stmtCheckAdmission = $pdo->prepare($sqlCheckAdmission);
-    $stmtCheckAdmission->execute();
-    $existingAdmissions = $stmtCheckAdmission->fetch(PDO::FETCH_ASSOC);
-
-    $last_admission_no = $existingAdmissions ? $existingAdmissions['admission_no'] : "GHA/2017/0000";
-
-    // Generate new admission number
-    $prefix = "GHA/2017/";
-    $numeric_part = substr($last_admission_no, strlen($prefix)); // Get the numeric part
-    $numeric_part = (int) $numeric_part + 1; // Increment
-    $numeric_part = str_pad($numeric_part, 4, '0', STR_PAD_LEFT); // Pad with leading zeros
-    $admission_no = $prefix . $numeric_part;
+    require_once __DIR__ . '/admission-number.php';
+    $admission_no = next_admission_no($pdo);
 
     // Prepare the SQL query
     $sql = "

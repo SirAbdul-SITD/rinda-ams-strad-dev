@@ -546,8 +546,8 @@
 
                           <div class="col-md-6">
                             <div class="form-group">
-                              <label for="`2ndClass_id`">Additional Class *</label>
-                              <select id="`2ndClass_id`" class="form-control select1" name="`2ndClass_id`">
+                              <label for="2ndClass_id">Additional Class *</label>
+                              <select id="2ndClass_id" class="form-control select1" name="2ndClass_id">
                                 <?php
                                 $query = "SELECT c.*, s.section FROM classes c INNER JOIN sections s ON c.section_id = s.id  WHERE s.status = 1 AND c.status = 1 ORDER BY c.section_id ASC";
                                 $stmt = $pdo->prepare($query);
@@ -574,22 +574,8 @@
                         </div>
 
                         <?php
-                        $sqlCheckAdmission = "SELECT admission_no FROM `students` ORDER BY `students`.`id` DESC LIMIT 1";
-                        $stmtCheckAdmission = $pdo->prepare($sqlCheckAdmission);
-                        $stmtCheckAdmission->execute();
-                        $existingAdmissions = $stmtCheckAdmission->fetch(PDO::FETCH_ASSOC);
-
-                        if ($existingAdmissions) {
-                          $last_admission_no = $existingAdmissions['admission_no'];
-                        } else {
-                          $last_admission_no = "GHA/2017/0000";
-                        }
-
-                        $prefix = "GHA/2017/";
-                        $numeric_part = substr($last_admission_no, strlen($prefix)); // Get the numeric part
-                        $numeric_part = (int) $numeric_part + 1; // Increment
-                        $numeric_part = str_pad($numeric_part, 4, '0', STR_PAD_LEFT); // Pad with leading zeros
-                        $new_admission_no = $prefix . $numeric_part;
+                        require_once __DIR__ . '/admission-number.php';
+                        $new_admission_no = next_admission_no($pdo);
                         ?>
                       </div>
                     </section>
@@ -668,7 +654,8 @@
 
                   </div>
 
-                  <input type="hidden" value="<?= $new_admission_no ?>" name="admission_no">
+                  <input type="hidden" value="<?= htmlspecialchars($new_admission_no) ?>" name="admission_no">
+                  <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                 </form>
               </div> <!-- .card-body -->
             </div> <!-- .card -->
@@ -1008,14 +995,17 @@
             // beforeSend: function () {
             // $('#warningModel').modal('hide');
             // },
+            dataType: 'json',
             success: function (response) {
-              // Handle success response
               displayPopup(response.message, response.success);
-              console.log(response);
+              if (response.success) {
+                // Reload for a clean form and the next admission number.
+                setTimeout(function () { window.location.reload(); }, 2500);
+              }
             },
-            error: function (xhr, status, error) {
-              // Handle error
-              console.error(xhr.responseText);
+            error: function (xhr) {
+              var msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Could not admit the student. Please try again.';
+              displayPopup(msg, false);
             }
           });
         }

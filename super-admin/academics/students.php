@@ -245,6 +245,7 @@ try {
                                   <input type="hidden" name="admission_no" value="<?= e($admission_no); ?>">
                                   <button type="submit" class="dropdown-item">Edit</button>
                                 </form>
+                                <a class="dropdown-item text-danger" href="delete-student.php?admission_no=<?= e(urlencode((string) $admission_no)); ?>">Delete</a>
                               </div>
                             </td>
                           </tr>

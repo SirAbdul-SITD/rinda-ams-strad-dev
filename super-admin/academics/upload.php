@@ -63,6 +63,14 @@ $ext = $allowed[$mime];
 // Determine student id safely
 // Prefer explicit student id via session photo_id, but validate it.
 $studentId = $_SESSION['photo_id'] ?? null;
+$postedNo = trim((string) ($_POST['admission_no'] ?? ''));
+if ($postedNo !== '') {
+    // The edit page sends its own student's admission number; use it so a
+    // second open edit tab can't redirect the photo to another student.
+    $byNo = $pdo->prepare('SELECT id FROM students WHERE admission_no = ? LIMIT 1');
+    $byNo->execute([$postedNo]);
+    $studentId = $byNo->fetchColumn() ?: null;
+}
 $studentId = filter_var($studentId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 if ($studentId === false) {
     respond(['success' => false, 'message' => 'Invalid target student. Reload the page and try again.'], 422);

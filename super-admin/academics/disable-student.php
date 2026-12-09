@@ -170,10 +170,10 @@
                         foreach ($students as $index => $student) { ?>
                           <tr>
                             <td><?= $index + 1; ?></td>
-                            <td><?= $student['admission_no']; ?></td>
-                            <td><?= $student['firstName'] . ' ' . $student['lastName']; ?></td>
-                            <td><?= $student['class']; ?></td>
-                            <td><?= $student['gender']; ?></td>
+                            <td><?= htmlspecialchars((string) $student['admission_no']); ?></td>
+                            <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName']); ?></td>
+                            <td><?= htmlspecialchars((string) $student['class']); ?></td>
+                            <td><?= htmlspecialchars((string) $student['gender']); ?></td>
                             <td>
                               <div class="custom-control custom-switch">
                                 <input type="checkbox" <?= ((int) $student['status'] === 1) ? 'checked' : ''; ?>

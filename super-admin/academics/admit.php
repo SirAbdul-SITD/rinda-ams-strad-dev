@@ -1,191 +1,101 @@
 <?php
+// Admit New Student (admit_student.php wizard) -> JSON {success, message}.
+declare(strict_types=1);
 
 require_once '../settings.php';
+require_once __DIR__ . '/admission-number.php';
 
-// Initialize response array
-$response = ['success' => false, 'message' => ''];
-
-// Check if the request method is POST
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    try {
-        // Begin transaction
-        $pdo->beginTransaction();
-
-        // Insert student data
-        $insertColumns = [];
-        $insertValues = [];
-        $studentFields = [
-            'student_firstName',
-            'student_lastName',
-            'student_gender',
-            'student_dob',
-            'student_religion',
-            'student_email',
-            'student_phoneNumber',
-            'student_bloodGroup',
-            'student_height',
-            'student_weight',
-            'student_disorder',
-            'student_address',
-            'student_country',
-            'student_state',
-            'student_city',
-            'admission_no',
-            'join_date',
-            'session',
-            'class_id',
-            'term',
-            '2ndJoin_date',
-            '2ndSession',
-            '2ndTerm',
-            '`2ndClass_id`'
-        ];
-
-        $requiredFields = [
-            'student_firstName',
-            'student_lastName',
-            'student_gender',
-            // 'student_dob',
-            // 'student_religion',
-            // 'student_address',
-            // 'student_country',
-            // 'student_state',
-            // 'student_city',
-            // 'admission_no',
-            // 'join_date',
-            // 'session',
-            'class_id',
-            // 'term'
-        ];
-
-
-
-        // Check if all required fields are provided
-        foreach ($requiredFields as $field) {
-            if (empty($_POST[$field])) {
-                throw new Exception(ucfirst(str_replace('_', ' ', $field)) . ' is required.');
-            }
-        }
-
-
-        $initC = $_POST['class_id'];
-
-        // Check if all required fields are provided
-        // foreach ($studentFields as $field) {
-        //     $insertColumns[] = str_replace('student_', '', $field);
-        //     $insertColumns[] = 'init_class_id';
-        //     $insertValues[] = $_POST[$field];
-        //     $insertValues[] = $initC;
-        // }
-
-
-        // Check if all required fields are provided
-foreach ($studentFields as $field) {
-    $insertColumns[] = str_replace('student_', '', $field);
-    $insertValues[] = !empty($_POST[$field]) ? $_POST[$field] : null;
-}
-
-
-// Add 'init_class_id' only once
-$insertColumns[] = 'init_class_id';
-$insertValues[] = $initC;
-
-
-
-        // Prepare and execute the insert statement for student data
-        $placeholders = implode(', ', array_fill(0, count($insertColumns), '?'));
-        $sqlStudent = "INSERT INTO students (" . implode(', ', $insertColumns) . ") VALUES (" . $placeholders . ")";
-        $stmtStudent = $pdo->prepare($sqlStudent);
-        $stmtStudent->execute($insertValues);
-
-        // Get the last inserted student ID
-        $studentId = $pdo->lastInsertId();
-
-        // Insert 2nd data if provided
-        if (!empty($_POST['2ndClass_id']) && !empty($_POST['2ndSession']) && !empty($_POST['2ndTerm']) && !empty($_POST['2ndJoin_date'])) {
-            $updateColumns = ['`2ndClass_id`', '2ndSession', '2ndTerm', '2ndJoin_date'];
-            $updateValues = [$_POST['2ndClass_id'], $_POST['2ndSession'], $_POST['2ndTerm'], $_POST['2ndJoin_date']];
-            $updateColumns[] = 'multiClass';
-            $updateValues[] = 1;
-
-            // Prepare and execute the update statement for 2nd data
-            $placeholders = implode(' = ?, ', $updateColumns) . ' = ?';
-            $sqlSecond = "UPDATE students SET " . $placeholders . " WHERE id = ?";
-            $stmtSecond = $pdo->prepare($sqlSecond);
-            $updateValues[] = $studentId;
-            $stmtSecond->execute($updateValues);
-        }
-
-        // // Check if any parent (father, mother, or guardian) is selected
-        // $selectedParents = [];
-        // if (isset($_POST['fatherId'])) {
-        //     $selectedParents[] = $_POST['fatherId'];
-        // }
-        // if (isset($_POST['motherId'])) {
-        //     $selectedParents[] = $_POST['motherId'];
-        // }
-        // if (isset($_POST['guardianId'])) {
-        //     $selectedParents[] = $_POST['guardianId'];
-        // }
-
-        // // Check for duplicate parent IDs
-        // if (count($selectedParents) !== count(array_unique($selectedParents))) {
-        //     throw new Exception('Duplicate parent detected. Each parent type should have a unique individual.');
-        // }
-
-        // // Insert parent-student relationships into the parent_student table
-        // foreach ($selectedParents as $parentId) {
-        //     // Initialize parent type for the current parent
-        //     $parentType = '';
-
-        //     // Determine the parent type for the current parent
-        //     if (isset($_POST['fatherId']) && $_POST['fatherId'] == $parentId) {
-        //         $parentType = 'father';
-        //     }
-        //     if (isset($_POST['motherId']) && $_POST['motherId'] == $parentId) {
-        //         $parentType = 'mother';
-        //     }
-        //     if (isset($_POST['guardianId']) && $_POST['guardianId'] == $parentId) {
-        //         $parentType = 'guardian';
-        //     }
-
-        //     // Check if the parent-student relationship already exists
-        //     $sqlCheckRelationship = "SELECT COUNT(*) FROM parent_student WHERE parent_id = ? AND student_id = ? AND relationship_type = ?";
-        //     $stmtCheckRelationship = $pdo->prepare($sqlCheckRelationship);
-        //     $stmtCheckRelationship->execute([$parentId, $studentId, $parentType]);
-        //     $existingRelationships = $stmtCheckRelationship->fetchColumn();
-
-        //     // If the relationship doesn't exist, insert it
-        //     if ($existingRelationships == 0) {
-        //         // Insert parent-student relationship into the parent_student table
-        //         $sqlParentStudent = "INSERT INTO parent_student (parent_id, student_id, relationship_type) VALUES (?, ?, ?)";
-        //         $stmtParentStudent = $pdo->prepare($sqlParentStudent);
-        //         // Bind parameters
-        //         $stmtParentStudent->bindValue(1, $parentId);
-        //         $stmtParentStudent->bindValue(2, $studentId);
-        //         $stmtParentStudent->bindValue(3, $parentType);
-        //         // Execute the statement
-        //         $stmtParentStudent->execute();
-        //     }
-        // }
-
-        // Commit the transaction
-        $pdo->commit();
-
-        // Set success message
-        $response = ['success' => true, 'message' => 'New student admitted successfully.'];
-    } catch (Exception $e) {
-        // Rollback the transaction on error
-        $pdo->rollBack();
-
-        // Set error message
-        $response = ['success' => false, 'message' => 'An error occurred. Please try again.'];
-    }
-} else {
-    // If the request method is not POST, return an error response
-    $response = ['success' => false, 'message' => 'Invalid request method.'];
-}
-
-// Send JSON response
 header('Content-Type: application/json');
-echo json_encode($response);
+
+function admit_respond(bool $ok, string $message, int $code = 200, array $extra = []): void
+{
+    http_response_code($code);
+    echo json_encode(['success' => $ok, 'message' => $message] + $extra);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    admit_respond(false, 'Invalid request method.', 405);
+}
+if (!hash_equals($_SESSION['csrf_token'], (string) ($_POST['csrf_token'] ?? ''))) {
+    admit_respond(false, 'Invalid session. Please refresh and try again.', 419);
+}
+
+$post = fn(string $k) => trim((string) ($_POST[$k] ?? ''));
+
+// form field => students column
+$fields = [
+    'student_firstName' => 'firstName', 'student_lastName' => 'lastName', 'student_gender' => 'gender',
+    'student_dob' => 'dob', 'student_religion' => 'religion', 'student_email' => 'email',
+    'student_phoneNumber' => 'phoneNumber', 'student_bloodGroup' => 'bloodGroup',
+    'student_height' => 'height', 'student_weight' => 'weight', 'student_disorder' => 'disorder',
+    'student_address' => 'address', 'student_country' => 'country', 'student_state' => 'state',
+    'student_city' => 'city', 'join_date' => 'join_date', 'session' => 'session',
+    'class_id' => 'class_id', 'term' => 'term',
+];
+$required = ['student_firstName' => 'First name', 'student_lastName' => 'Last name',
+    'student_gender' => 'Gender', 'class_id' => 'Class'];
+foreach ($required as $k => $label) {
+    if ($post($k) === '') {
+        admit_respond(false, "$label is required.", 422);
+    }
+}
+$email = $post('student_email');
+if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    admit_respond(false, 'Please enter a valid email address.', 422);
+}
+
+$classId = (int) $post('class_id');
+$check = $pdo->prepare('SELECT COUNT(*) FROM classes WHERE id = ? AND status = 1');
+$check->execute([$classId]);
+if (!$check->fetchColumn()) {
+    admit_respond(false, 'Please choose a valid class.', 422);
+}
+
+$columns = [];
+$values = [];
+foreach ($fields as $input => $column) {
+    $v = $post($input);
+    $columns[] = "`$column`";
+    $values[] = $v === '' ? null : $v;
+}
+$columns[] = '`init_class_id`';
+$values[] = $classId;
+$columns[] = '`modified_by`';
+$values[] = (int) $user_id;
+
+// Optional second class (student attends two classes).
+$second = ['2ndClass_id' => $post('2ndClass_id'), '2ndSession' => $post('2ndSession'),
+    '2ndTerm' => $post('2ndTerm'), '2ndJoin_date' => $post('2ndJoin_date')];
+if (!empty($_POST['class']) && $second['2ndClass_id'] !== '') {
+    foreach ($second as $column => $v) {
+        $columns[] = "`$column`";
+        $values[] = $v === '' ? null : $v;
+    }
+    $columns[] = '`multiClass`';
+    $values[] = 1;
+}
+
+// Use the number shown on the form unless someone else has taken it meanwhile.
+$admissionNo = $post('admission_no');
+$columns[] = '`admission_no`';
+$sql = 'INSERT INTO students (' . implode(', ', $columns) . ') VALUES ('
+    . implode(', ', array_fill(0, count($columns), '?')) . ')';
+
+for ($attempt = 0; $attempt < 3; $attempt++) {
+    if ($admissionNo === '' || $attempt > 0) {
+        $admissionNo = next_admission_no($pdo);
+    }
+    try {
+        $pdo->prepare($sql)->execute(array_merge($values, [$admissionNo]));
+        admit_respond(true, "Student admitted with admission number $admissionNo.", 200,
+            ['admission_no' => $admissionNo, 'id' => (int) $pdo->lastInsertId()]);
+    } catch (PDOException $e) {
+        if ($e->getCode() === '23000' && str_contains($e->getMessage(), 'admission_no')) {
+            continue; // duplicate number, take the next one
+        }
+        error_log('[admit.php] ' . $e->getMessage());
+        admit_respond(false, 'Could not admit the student. Please check the details and try again.', 500);
+    }
+}
+admit_respond(false, 'Could not assign an admission number. Please try again.', 500);

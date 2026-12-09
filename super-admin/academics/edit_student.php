@@ -582,6 +582,7 @@ $pickup_number3 = (string) $student['pickup_number3'];
   <script src="../js/jquery.validate.min.js"></script>
   <script src='../js/select2.min.js'></script>
   <script src='../js/dropzone.min.js'></script>
+  <script>Dropzone.autoDiscover = false;</script>
 
   <script>
     $(document).ready(function () {
@@ -627,8 +628,8 @@ $pickup_number3 = (string) $student['pickup_number3'];
                 displayPopup((response && response.message) ? response.message : 'Update failed', false);
               }
             },
-            error: function () {
-              displayPopup('Error occurred during request. Contact Admin', false);
+            error: function (xhr) {
+              displayPopup((xhr.responseJSON && xhr.responseJSON.message) || 'Error occurred during request. Contact Admin', false);
             }
           });
         }

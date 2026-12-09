@@ -8,7 +8,7 @@ render_module_sidebar([
 
     ['heading' => 'Academics'],
     ['label' => 'Students', 'href' => 'students.php', 'icon' => 'users',
-     'match' => ['student.php', 'edit_student.php', 'delete-student.php', 'select-student.php', 'link-student.php']],
+     'match' => ['student.php', 'edit_student.php', 'select-student.php', 'link-student.php']],
     ['label' => 'Classes', 'href' => 'classes.php', 'icon' => 'home'],
     ['label' => 'Sections', 'href' => 'section.php', 'icon' => 'copy'],
     ['label' => 'Subjects', 'href' => 'subjects.php', 'icon' => 'server'],
@@ -18,6 +18,7 @@ render_module_sidebar([
     ['label' => 'Parents', 'href' => 'parents.php', 'icon' => 'user-check',
      'match' => ['parent.php', 'add_parent.php', 'edit_parent.php', 'manage_parents.php', 'add_student_parent.php', 'message-parent.php']],
     ['label' => 'Disable Students', 'href' => 'disable-student.php', 'icon' => 'slash'],
+    ['label' => 'Delete Students', 'href' => 'delete-student.php', 'icon' => 'trash-2'],
 
     ['heading' => 'Admissions'],
     ['label' => 'Applications', 'href' => 'applications.php', 'icon' => 'file-plus',

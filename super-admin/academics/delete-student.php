@@ -1,257 +1,164 @@
-<?php require_once '../settings.php'; ?>
-<!doctype html>
-<html lang="en">
+<?php
+// Academics > Students > Delete: permanently remove a student added by mistake.
+// Students with academic or financial history are refused (disable them instead)
+// so results, invoices and attendance are never lost.
+declare(strict_types=1);
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Delete Student | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="../css/feather.css">
-  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .card {
-      border-radius: 8px;
+$pageTitle  = 'Delete Student';
+$activePage = 'delete-student';
+
+require_once __DIR__ . '/../settings.php';
+
+$csrf = $_SESSION['csrf_token'];
+$h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+
+// Records that must be kept: if any exist, the student can only be disabled.
+const STUDENT_HISTORY_TABLES = [
+    'result_info'                    => 'results',
+    'assessment_marks'               => 'assessment marks',
+    'student_assessment_submissions' => 'assessment submissions',
+    'invoices'                       => 'invoices',
+    'invoice'                        => 'invoices',
+    'fees_invoices'                  => 'fee invoices',
+    'attendance'                     => 'attendance records',
+];
+// Links that go away with the student.
+const STUDENT_LINK_TABLES = [
+    'parent_student', 'student_courses', 'shadow_members', 'hostel_members', 'breakfast_members',
+    'lunch_members', 'islamiyyah_members', 'iep_members', 'shuttle_members',
+];
+
+$flash = $_SESSION['student_delete_flash'] ?? null;
+unset($_SESSION['student_delete_flash']);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete') {
+    $id = (int) ($_POST['id'] ?? 0);
+    if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+        $result = ['type' => 'danger', 'message' => 'Invalid session. Please refresh and try again.'];
+    } else {
+        try {
+            $st = $pdo->prepare('SELECT id, firstName, lastName, photo FROM students WHERE id = ?');
+            $st->execute([$id]);
+            $student = $st->fetch(PDO::FETCH_ASSOC);
+            if (!$student) {
+                $result = ['type' => 'danger', 'message' => 'Student not found.'];
+            } else {
+                $name = trim($student['firstName'] . ' ' . $student['lastName']);
+                $found = [];
+                foreach (STUDENT_HISTORY_TABLES as $table => $label) {
+                    $c = $pdo->prepare("SELECT COUNT(*) FROM `$table` WHERE student_id = ?");
+                    $c->execute([$id]);
+                    if ((int) $c->fetchColumn() > 0 && !in_array($label, $found, true)) {
+                        $found[] = $label;
+                    }
+                }
+                if ($found) {
+                    $result = ['type' => 'warning', 'message' => "$name has " . implode(', ', $found)
+                        . ' on record, so they cannot be deleted. Use Disable Students instead to keep their history.'];
+                } else {
+                    $pdo->beginTransaction();
+                    foreach (STUDENT_LINK_TABLES as $table) {
+                        $pdo->prepare("DELETE FROM `$table` WHERE student_id = ?")->execute([$id]);
+                    }
+                    $pdo->prepare('DELETE FROM students WHERE id = ?')->execute([$id]);
+                    $pdo->commit();
+
+                    $photo = basename((string) ($student['photo'] ?? ''));
+                    $path = __DIR__ . '/../../uploads/student-profiles/' . $photo;
+                    if ($photo !== '' && is_file($path)) {
+                        @unlink($path);
+                    }
+                    $result = ['type' => 'success', 'message' => "$name has been deleted."];
+                }
+            }
+        } catch (PDOException $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            error_log('delete-student: ' . $e->getMessage());
+            $result = ['type' => 'danger', 'message' => 'Could not delete the student.'];
+        }
     }
+    $_SESSION['student_delete_flash'] = $result;
+    header('Location: delete-student.php');
+    exit;
+}
 
-    .modal-shortcut .con-item {
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
+$students = [];
+try {
+    $students = $pdo->query("SELECT s.id, s.admission_no, s.firstName, s.lastName, s.phoneNumber, s.status, c.class
+        FROM students s LEFT JOIN classes c ON c.id = s.class_id
+        ORDER BY s.firstName, s.lastName")->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    error_log('delete-student list: ' . $e->getMessage());
+    $flash = ['type' => 'danger', 'message' => 'Could not load students.'];
+}
+$search = (string) ($_GET['admission_no'] ?? '');
 
-    .modal-shortcut .con-item:hover {
-      transform: scale(1.05);
-    }
-  </style>
-</head>
-
-<body class="vertical  light  ">
-  <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
-          placeholder="Type something..." aria-label="Search">
-      </form>
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
-              <strong><?= $account_type; ?></strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item text-muted" href="#">Profile</a>
-            <a class="dropdown-item text-muted" href="#">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/sidebar.php';
+?>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="row align-items-center my-3">
+          <div class="col">
+            <h2 class="page-title mb-1">Delete Student</h2>
+            <p class="text-muted mb-0">Only for students added by mistake. Students with results, invoices or attendance can't be deleted; disable them instead.</p>
           </div>
-        </li>
-      </ul>
-    </nav>
-    <?php require_once __DIR__ . '/sidebar.php'; ?>
-    <main role="main" class="main-content">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="mb-2 page-title">Delete Student</h2>
-              </div>
-            </div>
-
-            <div class="row my-4">
-              <!-- Small table -->
-              <div class="col-md-12">
-                <div class="card shadow">
-                  <div class="card-body">
-                    <!-- table -->
-                    <table class="table datatables" id="dataTable-1">
-                      <thead>
-                        <tr>
-                          <th>#</th>
-                          <th>Reg No</th>
-                          <th>Name</th>
-                          <th>Class</th>
-                          <th>Contact</th>
-                          <th>Action</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>1</td>
-                          <td>FCP/CCS/1030</td>
-                          <td>Abdulkarim Hussain</td>
-                          <td>Grade 4</td>
-                          <td>(478) 446-9234</td>
-                          <td>
-                            <button class="btn btn-danger">
-                              <i class="fe fe-trash-2 fe-16"></i>
-                            </button>
-                          </td>
-                        </tr>
-
-                        <tr>
-                          <td>1</td>
-                          <td>FCP/CCS/1030</td>
-                          <td>Abdulkarim Hussain</td>
-                          <td>Grade 4</td>
-                          <td>(478) 446-9234</td>
-                          <td>
-                            <button class="btn btn-danger">
-                              <i class="fe fe-trash-2 fe-16"></i>
-                            </button>
-                          </td>
-                        </tr>
-
-                        <tr>
-                          <td>1</td>
-                          <td>FCP/CCS/1030</td>
-                          <td>Abdulkarim Hussain</td>
-                          <td>Grade 4</td>
-                          <td>(478) 446-9234</td>
-                          <td>
-                            <button class="btn btn-danger">
-                              <i class="fe fe-trash-2 fe-16"></i>
-                            </button>
-                          </td>
-                        </tr>
-
-                        <tr>
-                          <td>1</td>
-                          <td>FCP/CCS/1030</td>
-                          <td>Abdulkarim Hussain</td>
-                          <td>Grade 4</td>
-                          <td>(478) 446-9234</td>
-                          <td>
-                            <button class="btn btn-danger">
-                              <i class="fe fe-trash-2 fe-16"></i>
-                            </button>
-                          </td>
-                        </tr>
-
-                        <tr>
-                          <td>1</td>
-                          <td>FCP/CCS/1030</td>
-                          <td>Abdulkarim Hussain</td>
-                          <td>Grade 4</td>
-                          <td>(478) 446-9234</td>
-                          <td>
-                            <button class="btn btn-danger">
-                              <i class="fe fe-trash-2 fe-16"></i>
-                            </button>
-
-                          </td>
-                        </tr>
-
-
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div> <!-- simple table -->
-            </div> <!-- end section -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
-
-      <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
+        </div>
+        <?php if ($flash): ?>
+          <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
+        <?php endif; ?>
+        <div class="card shadow">
+          <div class="card-body">
+            <table class="table datatables" id="deleteStudentsTable">
+              <thead>
+                <tr><th>#</th><th>Reg No</th><th>Name</th><th>Class</th><th>Contact</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                <?php foreach ($students as $i => $s):
+                    $name = trim($s['firstName'] . ' ' . $s['lastName']); ?>
+                  <tr>
+                    <td><?= $i + 1 ?></td>
+                    <td><?= $h($s['admission_no']) ?></td>
+                    <td><?= $h($name) ?></td>
+                    <td><?= $h($s['class'] ?? '—') ?></td>
+                    <td><?= $h($s['phoneNumber']) ?></td>
+                    <td><?= (int) $s['status'] === 1
+                        ? '<span class="badge badge-success">Active</span>'
+                        : '<span class="badge badge-secondary">Disabled</span>' ?></td>
+                    <td>
+                      <form method="post" class="delete-student-form d-inline" data-name="<?= $h($name) ?>">
+                        <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="id" value="<?= (int) $s['id'] ?>">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                          <i class="fe fe-trash-2 fe-14"></i></button>
+                      </form>
+                    </td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
-
-
-      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
-
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src='../js/jquery.dataTables.min.js'></script>
-  <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
-  </script>
-  <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
-</body>
-
-</html>
+    </div>
+  </div>
+</main>
+<?php
+$searchJs = json_encode($search, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
+$extraScripts = <<<JS
+<script>
+$(function () {
+  $('#deleteStudentsTable').DataTable({ pageLength: 25, order: [], search: { search: $searchJs } });
+  $(document).on('submit', '.delete-student-form', function () {
+    return confirm('Permanently delete ' + $(this).data('name') + '? This cannot be undone.');
+  });
+});
+</script>
+JS;
+require_once __DIR__ . '/../includes/foot.php';
