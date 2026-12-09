@@ -109,8 +109,17 @@ try {
 
         $working_hours = calc_hours($check_in, $check_out);
 
+        // Moving the record to another day that already has attendance would make two for one day.
+        $clash = $pdo->prepare('SELECT id FROM staffs_attendance WHERE staff_id = ? AND date = ? AND id <> ? LIMIT 1');
+        $clash->execute([$edit_staff_id, $date, $attendance_id]);
+        if ($clash->fetchColumn()) {
+            $pdo->rollBack();
+            respond(['success' => false, 'message' => 'This staff member already has attendance on ' . date('j M Y', strtotime($date)) . '. Edit that day instead.'], 422);
+        }
+
+        // Edited by HR: later fingerprint imports will not overwrite it.
         $upd = $pdo->prepare("UPDATE staffs_attendance
-      SET date = ?, status = ?, check_in = ?, check_out = ?, working_hours = ?
+      SET date = ?, status = ?, check_in = ?, check_out = ?, working_hours = ?, source = 'manual'
       WHERE id = ? AND staff_id = ?");
         $upd->execute([$date, $status, $check_in ?: null, $check_out ?: null, $working_hours, $attendance_id, $edit_staff_id]);
 
@@ -128,8 +137,8 @@ try {
     $existsChk = $pdo->prepare("SELECT id FROM staffs_attendance WHERE staff_id = ? AND date = ? LIMIT 1");
 
     $ins = $pdo->prepare("INSERT INTO staffs_attendance
-    (staff_id, date, status, check_in, check_out, working_hours)
-    VALUES (?, ?, ?, ?, ?, ?)");
+    (staff_id, date, status, check_in, check_out, working_hours, source)
+    VALUES (?, ?, ?, ?, ?, ?, 'manual')");
 
     $saved = 0;
     $skipped = 0;

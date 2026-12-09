@@ -66,7 +66,7 @@ if (!function_exists('hr_ensure')) {
     function hr_ensure(PDO $pdo): void
     {
         static $done = false;
-        if ($done || (isset($_SESSION['hr_schema_v']) && $_SESSION['hr_schema_v'] === 3)) {
+        if ($done || (isset($_SESSION['hr_schema_v']) && $_SESSION['hr_schema_v'] === 4)) {
             $done = true;
             return;
         }
@@ -147,9 +147,20 @@ if (!function_exists('hr_ensure')) {
         hr_add_column($pdo, 'staffs', 'pension_pin', 'VARCHAR(40) NULL');
         hr_add_column($pdo, 'staffs', 'tax_id', 'VARCHAR(40) NULL');
         hr_add_column($pdo, 'staffs', 'annual_rent', 'DECIMAL(12,2) NULL');
+        // Where an attendance row came from: manual (HR), fingerprint (file import) or device (live API).
+        if (!hr_column_exists($pdo, 'staffs_attendance', 'source')) {
+            $pdo->exec("ALTER TABLE staffs_attendance ADD COLUMN source VARCHAR(20) NULL DEFAULT NULL");
+            $pdo->exec("UPDATE staffs_attendance SET source = 'fingerprint' WHERE notes IN ('Fingerprint', 'No fingerprint')");
+        }
+        // One row per staff per day. Older data may hold duplicates: those are cleaned by the
+        // migration (keeps the latest); until then the key is simply not added.
+        $hasKey = $pdo->query("SHOW INDEX FROM staffs_attendance WHERE Key_name = 'uq_staff_date'")->fetch();
+        if (!$hasKey && !$pdo->query('SELECT 1 FROM staffs_attendance GROUP BY staff_id, date HAVING COUNT(*) > 1 LIMIT 1')->fetch()) {
+            $pdo->exec('ALTER TABLE staffs_attendance ADD UNIQUE KEY uq_staff_date (staff_id, date)');
+        }
 
         $done = true;
-        $_SESSION['hr_schema_v'] = 3;
+        $_SESSION['hr_schema_v'] = 4;
     }
 
     function hr_settings(PDO $pdo): array
@@ -831,32 +842,63 @@ if (!function_exists('hr_ensure')) {
     }
 
     /** Insert or update the one attendance row for a staff member and day. Returns 'added' or 'updated'. */
-    function hr_attendance_upsert(PDO $pdo, int $staffId, string $date, string $status, ?string $in, ?string $out, ?string $note = null): string
+    function hr_attendance_upsert(PDO $pdo, int $staffId, string $date, string $status, ?string $in, ?string $out, ?string $note = null, string $source = 'fingerprint'): string
     {
         $hours = null;
         if ($in && $out && strtotime($out) > strtotime($in)) {
             $hours = round((strtotime($out) - strtotime($in)) / 3600, 2);
         }
-        $st = $pdo->prepare('SELECT id FROM staffs_attendance WHERE staff_id = ? AND date = ? ORDER BY id LIMIT 1');
+        $st = $pdo->prepare('SELECT id FROM staffs_attendance WHERE staff_id = ? AND date = ? ORDER BY id DESC LIMIT 1');
         $st->execute([$staffId, $date]);
         $id = $st->fetchColumn();
         if ($id) {
-            $pdo->prepare('UPDATE staffs_attendance SET status = ?, check_in = ?, check_out = ?, working_hours = ?, notes = COALESCE(?, notes) WHERE id = ?')
-                ->execute([$status, $in, $out, $hours, $note, $id]);
+            $pdo->prepare('UPDATE staffs_attendance SET status = ?, check_in = ?, check_out = ?, working_hours = ?, notes = COALESCE(?, notes), source = ? WHERE id = ?')
+                ->execute([$status, $in, $out, $hours, $note, $source, $id]);
             return 'updated';
         }
-        $pdo->prepare('INSERT INTO staffs_attendance (staff_id, date, status, check_in, check_out, working_hours, notes) VALUES (?, ?, ?, ?, ?, ?, ?)')
-            ->execute([$staffId, $date, $status, $in, $out, $hours, $note]);
+        $pdo->prepare('INSERT INTO staffs_attendance (staff_id, date, status, check_in, check_out, working_hours, notes, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+            ->execute([$staffId, $date, $status, $in, $out, $hours, $note, $source]);
         return 'added';
+    }
+
+    /** Attendance already saved for these staff between two dates: [staffId][date] => row (latest row wins). */
+    function hr_attendance_existing(PDO $pdo, array $staffIds, string $from, string $to): array
+    {
+        $staffIds = array_values(array_unique(array_map('intval', $staffIds)));
+        if (!$staffIds) {
+            return [];
+        }
+        $in = implode(',', array_fill(0, count($staffIds), '?'));
+        $st = $pdo->prepare("SELECT id, staff_id, date, status, check_in, check_out, source FROM staffs_attendance
+            WHERE staff_id IN ($in) AND date BETWEEN ? AND ? ORDER BY id");
+        $st->execute(array_merge($staffIds, [$from, $to]));
+        $out = [];
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            $out[(int) $r['staff_id']][$r['date']] = $r;
+        }
+        return $out;
+    }
+
+    /** True for rows HR typed in (or edited) on the platform, as opposed to device / file imports. */
+    function hr_attendance_is_manual(?array $row): bool
+    {
+        return $row !== null && !in_array($row['source'] ?? null, ['fingerprint', 'device'], true);
     }
 
     /**
      * Turns fingerprint punches into attendance. $punches = [[staffId, 'Y-m-d H:i:s'], ...].
      * First punch of the day is check-in, last is check-out (if there are two or more).
+     *
+     * Days already in attendance:
+     *  - from an earlier fingerprint import or the device: merged (earliest in, latest
+     *    out), so importing overlapping files twice is safe;
+     *  - entered or edited by HR on the platform: kept as they are ($replaceManual
+     *    false, the default) and listed in 'differences' when the punches disagree,
+     *    or replaced by the punches ($replaceManual true).
      * With $markAbsent, active staff with no punch on a weekday in the file's date
      * range are marked absent, unless they are on approved leave or already marked.
      */
-    function hr_attendance_from_punches(PDO $pdo, array $punches, array $settings, bool $markAbsent): array
+    function hr_attendance_from_punches(PDO $pdo, array $punches, array $settings, bool $markAbsent, bool $replaceManual = false): array
     {
         $days = [];
         foreach ($punches as [$sid, $ts]) {
@@ -865,19 +907,60 @@ if (!function_exists('hr_ensure')) {
             $cur = $days[$sid][$d] ?? [$t, $t];
             $days[$sid][$d] = [min($cur[0], $t), max($cur[1], $t)];
         }
-        $out = ['added' => 0, 'updated' => 0, 'late' => 0, 'absent' => 0, 'from' => null, 'to' => null];
-        foreach ($days as $sid => $byDate) {
-            foreach ($byDate as $d => [$in, $last]) {
-                $status = hr_attendance_status($in, $settings);
-                if ($status === 'late') {
-                    $out['late']++;
-                }
-                $out[hr_attendance_upsert($pdo, (int) $sid, $d, $status, $in, $last !== $in ? $last : null, 'Fingerprint')]++;
+        $out = ['added' => 0, 'updated' => 0, 'unchanged' => 0, 'kept' => 0, 'replaced' => 0, 'late' => 0, 'absent' => 0,
+            'from' => null, 'to' => null, 'differences' => []];
+        foreach ($days as $byDate) {
+            foreach (array_keys($byDate) as $d) {
                 $out['from'] = $out['from'] === null ? $d : min($out['from'], $d);
                 $out['to'] = $out['to'] === null ? $d : max($out['to'], $d);
             }
         }
-        if ($markAbsent && $out['from']) {
+        if ($out['from'] === null) {
+            return $out;
+        }
+        $existing = hr_attendance_existing($pdo, array_keys($days), $out['from'], $out['to']);
+        foreach ($days as $sid => $byDate) {
+            foreach ($byDate as $d => [$in, $last]) {
+                $row = $existing[$sid][$d] ?? null;
+                $punchStatus = hr_attendance_status($in, $settings);
+                if ($row && hr_attendance_is_manual($row)) {
+                    if (!$replaceManual) {
+                        $out['kept']++;
+                        if ($row['status'] !== $punchStatus || ($row['check_in'] && substr($row['check_in'], 0, 5) !== substr($in, 0, 5))) {
+                            $out['differences'][] = ['staff_id' => (int) $sid, 'date' => $d, 'saved' => $row['status'],
+                                'saved_in' => $row['check_in'] ? substr($row['check_in'], 0, 5) : null, 'punch' => $punchStatus, 'punch_in' => substr($in, 0, 5)];
+                        }
+                        continue;
+                    }
+                    $out['replaced']++;
+                } elseif ($row) {
+                    // Earlier import / device: combine both sets of punches.
+                    if ($row['check_in']) {
+                        $in = min($in, $row['check_in']);
+                    }
+                    foreach ([$row['check_out'], $row['check_in']] as $t) {
+                        if ($t) {
+                            $last = max($last, $t);
+                        }
+                    }
+                    $punchStatus = hr_attendance_status($in, $settings);
+                    $same = $row['status'] === $punchStatus && $row['check_in'] === $in
+                        && (string) $row['check_out'] === (string) ($last !== $in ? $last : '');
+                    if ($same) {
+                        $out['unchanged']++;
+                        continue;
+                    }
+                }
+                if ($punchStatus === 'late') {
+                    $out['late']++;
+                }
+                $r = hr_attendance_upsert($pdo, (int) $sid, $d, $punchStatus, $in, $last !== $in ? $last : null, 'Fingerprint', 'fingerprint');
+                if (!($row && hr_attendance_is_manual($row))) {
+                    $out[$r]++;
+                }
+            }
+        }
+        if ($markAbsent) {
             $staff = $pdo->query('SELECT id FROM staffs WHERE status = 1')->fetchAll(PDO::FETCH_COLUMN);
             $marked = $pdo->prepare('SELECT COUNT(*) FROM staffs_attendance WHERE staff_id = ? AND date = ?');
             foreach ($staff as $sid) {
@@ -889,7 +972,7 @@ if (!function_exists('hr_ensure')) {
                     }
                     $marked->execute([$sid, $ds]);
                     if (!$marked->fetchColumn()) {
-                        hr_attendance_upsert($pdo, (int) $sid, $ds, 'absent', null, null, 'No fingerprint');
+                        hr_attendance_upsert($pdo, (int) $sid, $ds, 'absent', null, null, 'No fingerprint', 'fingerprint');
                         $out['absent']++;
                     }
                 }
@@ -911,6 +994,7 @@ if (!function_exists('hr_ensure')) {
                 SEC_TO_TIME(AVG(TIME_TO_SEC(a.check_in))) AS avg_in
             FROM staffs s LEFT JOIN designations ds ON ds.id = s.designation_id LEFT JOIN departments dp ON dp.id = COALESCE(s.department_id, ds.department_id)
             LEFT JOIN staffs_attendance a ON a.staff_id = s.id AND a.date BETWEEN ? AND ?
+                AND a.id = (SELECT MAX(a2.id) FROM staffs_attendance a2 WHERE a2.staff_id = a.staff_id AND a2.date = a.date)
             WHERE s.status = 1 GROUP BY s.id ORDER BY s.first_name, s.last_name");
         $st->execute([$from, $to]);
         $rows = [];

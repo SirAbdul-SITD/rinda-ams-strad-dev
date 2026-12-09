@@ -151,13 +151,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($action === 'save' && $preview) {
             try {
                 $pdo->beginTransaction();
-                $r = hr_attendance_from_punches($pdo, $preview['punches'], $settings, !empty($_POST['mark_absent']));
+                $replace = ($_POST['manual'] ?? 'keep') === 'replace';
+                $r = hr_attendance_from_punches($pdo, $preview['punches'], $settings, !empty($_POST['mark_absent']), $replace);
                 $pdo->commit();
                 unset($_SESSION['attimp_preview']);
-                $flash = ['type' => 'success', 'message' => "Attendance saved for {$r['from']} to {$r['to']}: {$r['added']} new, {$r['updated']} updated, {$r['late']} late"
-                    . (!empty($_POST['mark_absent']) ? ", {$r['absent']} marked absent" : '') . '.'];
+                $parts = ["{$r['added']} new"];
+                if ($r['updated']) {
+                    $parts[] = "{$r['updated']} updated from earlier imports";
+                }
+                if ($r['unchanged']) {
+                    $parts[] = "{$r['unchanged']} already imported (no change)";
+                }
+                if ($r['kept']) {
+                    $parts[] = "{$r['kept']} entered on the platform and kept";
+                }
+                if ($r['replaced']) {
+                    $parts[] = "{$r['replaced']} entered on the platform and replaced";
+                }
+                $parts[] = "{$r['late']} late";
+                if (!empty($_POST['mark_absent'])) {
+                    $parts[] = "{$r['absent']} marked absent";
+                }
+                $flash = ['type' => 'success', 'message' => 'Attendance saved for ' . date('j M', strtotime($r['from'])) . ' – ' . date('j M Y', strtotime($r['to'])) . ': ' . implode(', ', $parts) . '.',
+                    'differences' => array_slice($r['differences'], 0, 200), 'more' => max(0, count($r['differences']) - 200)];
                 activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Imported fingerprint log', 'hr/attendance-import.php',
-                    "{$preview['file']} {$r['from']}..{$r['to']} added={$r['added']} updated={$r['updated']}");
+                    "{$preview['file']} {$r['from']}..{$r['to']} added={$r['added']} updated={$r['updated']} kept={$r['kept']} replaced={$r['replaced']}");
             } catch (Throwable $e) {
                 if ($pdo->inTransaction()) {
                     $pdo->rollBack();
@@ -191,7 +209,25 @@ if ($preview) {
         $names[$s['id']] = $s['name'];
     }
     uksort($grid, fn($a, $b) => strcmp($names[$a] ?? '', $names[$b] ?? ''));
+    $existing = hr_attendance_existing($pdo, $ids, $preview['from'], $preview['to']);
+    $manualCount = 0;
+    foreach ($existing as $sid => $byDay) {
+        foreach ($byDay as $d => $row) {
+            if (isset($grid[$sid][$d]) && hr_attendance_is_manual($row)) {
+                $manualCount++;
+            }
+        }
+    }
 }
+// Names for the "differences" list after saving
+if (!empty($flash['differences'])) {
+    $ids = array_unique(array_column($flash['differences'], 'staff_id'));
+    $in = implode(',', array_map('intval', $ids));
+    foreach (dash_rows($pdo, "SELECT id, CONCAT(first_name, ' ', last_name) AS name FROM staffs WHERE id IN ($in)") as $s) {
+        $names[$s['id']] = $s['name'];
+    }
+}
+$statusLabel = ['present' => 'Present', 'late' => 'Late', 'absent' => 'Absent', 'half-day' => 'Half day'];
 $registered = (int) $pdo->query('SELECT COUNT(*) FROM staff_fingerprints')->fetchColumn();
 
 $extraHead = dash_css();
@@ -205,6 +241,28 @@ require_once __DIR__ . '/sidebar.php';
       <div class="col-12 col-xl-10">
         <?= dash_header('Import fingerprint log', 'Turn the clock-in machine\'s export into staff attendance', '<a class="btn btn-outline-primary" href="attendance.php"><span class="fe fe-arrow-left mr-1"></span>Attendance</a>') ?>
         <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
+        <?php if (!empty($flash['differences'])): ?>
+          <div class="card shadow-sm mb-4">
+            <div class="card-header"><strong>Kept your entries where the fingerprint disagrees (<?= count($flash['differences']) + (int) $flash['more'] ?>)</strong>
+              <div class="small text-muted">These days were entered on the platform, so they were not changed. Check them and edit any that are wrong on the <a href="attendance.php">Attendance</a> page.</div></div>
+            <div class="table-responsive">
+              <table class="table table-sm mb-0">
+                <thead><tr><th>Staff</th><th>Day</th><th>On the platform</th><th>Fingerprint says</th></tr></thead>
+                <tbody>
+                  <?php foreach ($flash['differences'] as $df): ?>
+                    <tr>
+                      <td><?= $h($names[$df['staff_id']] ?? ('#' . $df['staff_id'])) ?></td>
+                      <td><?= $h(date('D j M Y', strtotime($df['date']))) ?></td>
+                      <td><?= $h($statusLabel[$df['saved']] ?? $df['saved']) ?><?= $df['saved_in'] ? ' · in ' . $h($df['saved_in']) : '' ?></td>
+                      <td><?= $h($statusLabel[$df['punch']] ?? $df['punch']) ?> · in <?= $h($df['punch_in']) ?></td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+              <?php if ($flash['more']): ?><p class="small text-muted px-3 my-2">And <?= (int) $flash['more'] ?> more.</p><?php endif; ?>
+            </div>
+          </div>
+        <?php endif; ?>
 
         <?php if (!$preview): ?>
           <div class="card shadow-sm mb-4">
@@ -252,7 +310,7 @@ require_once __DIR__ . '/sidebar.php';
             <?php endif; ?>
             <div class="table-responsive">
               <table class="table table-sm mb-0">
-                <thead><tr><th>Staff</th><th>Day</th><th>In</th><th>Out</th><th>Will be</th></tr></thead>
+                <thead><tr><th>Staff</th><th>Day</th><th>In</th><th>Out</th><th>Fingerprint says</th><th>Already on the platform</th></tr></thead>
                 <tbody>
                   <?php $shown = 0; foreach ($grid as $sid => $days): ksort($days); foreach ($days as $d => [$in, $out]): if (++$shown > 300) break 2;
                       $st = hr_attendance_status($in, $settings); ?>
@@ -262,6 +320,10 @@ require_once __DIR__ . '/sidebar.php';
                       <td><?= $h($in) ?></td>
                       <td><?= $out !== $in ? $h($out) : '<span class="text-muted">—</span>' ?></td>
                       <td><span class="badge badge-<?= $st === 'late' ? 'warning' : 'success' ?>"><?= $st === 'late' ? 'Late' : 'Present' ?></span></td>
+                      <td class="small"><?php $ex = $existing[$sid][$d] ?? null;
+                        if (!$ex): ?><span class="text-muted">—</span><?php
+                        else: ?><?= $h($statusLabel[$ex['status']] ?? $ex['status']) ?><?= $ex['check_in'] ? ' · in ' . $h(substr($ex['check_in'], 0, 5)) : '' ?>
+                          <span class="text-muted">(<?= hr_attendance_is_manual($ex) ? 'entered on the platform' : 'earlier import' ?>)</span><?php endif; ?></td>
                     </tr>
                   <?php endforeach; endforeach; ?>
                 </tbody>
@@ -273,7 +335,18 @@ require_once __DIR__ . '/sidebar.php';
                 <input type="checkbox" class="custom-control-input" id="abs" name="mark_absent" value="1">
                 <label class="custom-control-label" for="abs">Mark active staff with no punch on a weekday in this period as absent (skips approved leave and days already marked)</label>
               </div>
-              <p class="small text-muted">Days already in attendance for these staff are updated with the punch times.</p>
+              <p class="small text-muted mb-2">Days from an earlier fingerprint import are combined with these punches (earliest in, latest out), so importing the same or an overlapping file again is safe.</p>
+              <?php if ($manualCount): ?>
+                <p class="mb-1"><strong><?= $manualCount ?> day<?= $manualCount === 1 ? ' was' : 's were' ?> already entered on the platform.</strong> For those:</p>
+                <div class="custom-control custom-radio">
+                  <input type="radio" class="custom-control-input" id="mKeep" name="manual" value="keep" checked>
+                  <label class="custom-control-label" for="mKeep">Keep what is on the platform <span class="text-muted">(you will see a list where the fingerprint disagrees)</span></label>
+                </div>
+                <div class="custom-control custom-radio mb-3">
+                  <input type="radio" class="custom-control-input" id="mReplace" name="manual" value="replace">
+                  <label class="custom-control-label" for="mReplace">Replace them with the fingerprint times</label>
+                </div>
+              <?php endif; ?>
               <button class="btn btn-primary" name="action" value="save">Save attendance</button>
               <button class="btn btn-secondary" name="action" value="cancel" formnovalidate>Start again</button>
             </div>

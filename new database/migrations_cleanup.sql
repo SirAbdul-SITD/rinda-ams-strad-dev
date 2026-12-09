@@ -593,6 +593,19 @@ CREATE TABLE IF NOT EXISTS account_password_resets (
 -- Old reset links (stored in plain text, never expired) stop working.
 DELETE FROM password_reset;
 
+-- HR > Attendance: where each row came from, and one row per staff per day.
+CALL rinda_add_column('staffs_attendance', 'source', 'VARCHAR(20) NULL DEFAULT NULL');
+UPDATE staffs_attendance SET source = 'fingerprint' WHERE source IS NULL AND notes IN ('Fingerprint', 'No fingerprint');
+-- Duplicates (same staff, same day) double-counted in summaries: keep the latest entry of each day.
+DELETE a FROM staffs_attendance a
+  JOIN staffs_attendance b ON b.staff_id = a.staff_id AND b.date = a.date AND b.id > a.id;
+SET @rinda_has_key := (SELECT COUNT(*) FROM information_schema.STATISTICS
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'staffs_attendance' AND INDEX_NAME = 'uq_staff_date');
+SET @rinda_sql := IF(@rinda_has_key = 0, 'ALTER TABLE staffs_attendance ADD UNIQUE KEY uq_staff_date (staff_id, date)', 'SELECT 1');
+PREPARE rinda_stmt FROM @rinda_sql;
+EXECUTE rinda_stmt;
+DEALLOCATE PREPARE rinda_stmt;
+
 -- Academics > Parents: links whose parent row no longer exists. A new parent
 -- that reuses such an id would otherwise inherit the old parent's children.
 DELETE ps FROM parent_student ps
