@@ -3,7 +3,9 @@
  * Assignments (homework): a teacher sets work for one of their subjects,
  * parents of that class see it (and are emailed), the teacher records each
  * pupil's score, and can copy the scores into one C.A. column of the result
- * sheet (assessment_marks), scaled to that column's marks.
+ * sheet (assessment_marks), scaled to that column's marks. The copy is opt-in
+ * and only fills empty marks; replacing an existing mark is a separate,
+ * per-pupil choice (asg_ca_replace). assessment_types is only read.
  *
  * Tables
  *   assignments        the work: class, subject, teacher, due date, max score,
@@ -292,8 +294,8 @@ if (!function_exists('asg_ensure')) {
     /**
      * Save the score sheet. $post['score'][student], ['status'][student],
      * ['comment'][student]. With $toCa, scores are also written (scaled) into
-     * the assignment's C.A. column for its session and term.
-     * Returns [saved, copied to C.A.].
+     * the assignment's C.A. column for its session and term, but only for
+     * pupils with no mark there yet. Returns [saved, copied, skipped].
      */
     function asg_save_scores(PDO $pdo, array $row, array $post, int $markedBy, bool $toCa): array
     {
@@ -334,7 +336,7 @@ if (!function_exists('asg_ensure')) {
             }
             $rows[$sid] = [$status, $score, $comment];
         }
-        $saved = $copied = 0;
+        $saved = $copied = $skipped = 0;
         $caRows = [];
         $pdo->beginTransaction();
         try {
@@ -347,19 +349,17 @@ if (!function_exists('asg_ensure')) {
                     $caRows[$sid] = round($score / $max * $ca['marks'], 2);
                 }
             }
+            // Fill empty only: a pupil who already has a mark in this C.A.
+            // column is left alone (see asg_ca_replace to change it on purpose).
             if ($ca && $caRows) {
-                $find = $pdo->prepare('SELECT id FROM assessment_marks WHERE student_id = ? AND subject_id = ? AND class_id = ? AND session = ? AND term = ? AND assessment_id = ? LIMIT 1');
-                $upd = $pdo->prepare('UPDATE assessment_marks SET mark = ? WHERE id = ?');
+                $have = asg_ca_existing($pdo, $row);
                 $ins = $pdo->prepare('INSERT INTO assessment_marks (student_id, subject_id, class_id, session, term, assessment_id, mark) VALUES (?, ?, ?, ?, ?, ?, ?)');
                 foreach ($caRows as $sid => $mark) {
-                    $key = [$sid, (int) $row['subject_id'], (int) $row['class_id'], (string) $row['session'], (int) $row['term'], (string) (int) $row['ca_assessment_id']];
-                    $find->execute($key);
-                    $existing = $find->fetchColumn();
-                    if ($existing) {
-                        $upd->execute([$mark, (int) $existing]);
-                    } else {
-                        $ins->execute(array_merge($key, [$mark]));
+                    if (array_key_exists($sid, $have)) {
+                        $skipped++;
+                        continue;
                     }
+                    $ins->execute([$sid, (int) $row['subject_id'], (int) $row['class_id'], (string) $row['session'], (int) $row['term'], (string) (int) $row['ca_assessment_id'], $mark]);
                     $copied++;
                 }
             }
@@ -368,7 +368,71 @@ if (!function_exists('asg_ensure')) {
             $pdo->rollBack();
             throw $e;
         }
-        return [$saved, $copied];
+        return [$saved, $copied, $skipped];
+    }
+
+    /** [student_id => mark] already in the assignment's C.A. column for its session and term. */
+    function asg_ca_existing(PDO $pdo, array $row): array
+    {
+        if (empty($row['ca_assessment_id']) || empty($row['session']) || empty($row['term'])) {
+            return [];
+        }
+        $st = $pdo->prepare('SELECT student_id, MAX(mark) FROM assessment_marks
+                              WHERE subject_id = ? AND class_id = ? AND session = ? AND term = ? AND assessment_id = ? GROUP BY student_id');
+        $st->execute([(int) $row['subject_id'], (int) $row['class_id'], (string) $row['session'], (int) $row['term'], (string) (int) $row['ca_assessment_id']]);
+        return array_map('floatval', $st->fetchAll(PDO::FETCH_KEY_PAIR));
+    }
+
+    /**
+     * Pupils with a homework score whose C.A. column already holds a
+     * different mark: [[id, name, score, scaled, current], ...].
+     */
+    function asg_ca_conflicts(PDO $pdo, array $row): array
+    {
+        $ca = asg_ca_columns($pdo, (int) $row['class_id'])[(int) ($row['ca_assessment_id'] ?? 0)] ?? null;
+        if (!$ca || (float) $row['max_score'] <= 0) {
+            return [];
+        }
+        $have = asg_ca_existing($pdo, $row);
+        $out = [];
+        foreach (asg_sheet($pdo, $row) as $p) {
+            $sid = (int) $p['id'];
+            if ($p['score'] === null || !array_key_exists($sid, $have)) {
+                continue;
+            }
+            $scaled = round((float) $p['score'] / (float) $row['max_score'] * $ca['marks'], 2);
+            if (abs($scaled - $have[$sid]) >= 0.005) {
+                $out[] = ['id' => $sid, 'name' => $p['name'], 'score' => (float) $p['score'], 'scaled' => $scaled, 'current' => $have[$sid]];
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * Replace the C.A. mark of the chosen pupils with their (scaled) homework
+     * score. Only pupils listed by asg_ca_conflicts can be changed. Returns
+     * [[name, old, new], ...] for the log.
+     */
+    function asg_ca_replace(PDO $pdo, array $row, array $studentIds): array
+    {
+        $want = array_flip(array_map('intval', $studentIds));
+        $upd = $pdo->prepare('UPDATE assessment_marks SET mark = ? WHERE student_id = ? AND subject_id = ? AND class_id = ? AND session = ? AND term = ? AND assessment_id = ?');
+        $done = [];
+        $pdo->beginTransaction();
+        try {
+            foreach (asg_ca_conflicts($pdo, $row) as $c) {
+                if (!isset($want[$c['id']])) {
+                    continue;
+                }
+                $upd->execute([$c['scaled'], $c['id'], (int) $row['subject_id'], (int) $row['class_id'], (string) $row['session'], (int) $row['term'], (string) (int) $row['ca_assessment_id']]);
+                $done[] = [$c['name'], $c['current'], $c['scaled']];
+            }
+            $pdo->commit();
+        } catch (Throwable $e) {
+            $pdo->rollBack();
+            throw $e;
+        }
+        return $done;
     }
 
     /** Email parents of the class about a new assignment. Returns [emailed, failed, without email]. */

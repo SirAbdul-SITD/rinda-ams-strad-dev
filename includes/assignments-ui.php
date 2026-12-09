@@ -101,13 +101,37 @@ if (!function_exists('asg_ui_post')) {
                 exit;
             }
             if ($action === 'scores') {
-                [$saved, $copied] = asg_save_scores($pdo, $row, $_POST, (int) $viewer['id'], !empty($_POST['to_ca']));
+                [$saved, $copied, $skipped] = asg_save_scores($pdo, $row, $_POST, (int) $viewer['id'], !empty($_POST['to_ca']));
                 $msg = 'Saved marking for ' . $saved . ' pupil' . ($saved === 1 ? '' : 's') . '.';
                 if (!empty($_POST['to_ca'])) {
-                    $msg .= ' ' . $copied . ' score' . ($copied === 1 ? '' : 's') . ' copied into ' . (asg_ca_columns($pdo, (int) $row['class_id'])[(int) $row['ca_assessment_id']]['name'] ?? 'C.A.') . '.';
+                    $caName = asg_ca_columns($pdo, (int) $row['class_id'])[(int) $row['ca_assessment_id']]['name'] ?? 'C.A.';
+                    $msg .= ' ' . $copied . ' score' . ($copied === 1 ? '' : 's') . ' copied into empty ' . $caName . ' marks.';
+                    if ($skipped) {
+                        $diff = count(asg_ca_conflicts($pdo, $row));
+                        $msg .= ' ' . $skipped . ' pupil' . ($skipped === 1 ? '' : 's') . ' already had a ' . $caName . ' mark and ' . ($skipped === 1 ? 'was' : 'were') . ' left as they are'
+                            . ($diff ? '; ' . $diff . ' of them ' . ($diff === 1 ? 'has' : 'have') . ' a different mark, listed below.' : ' (same mark as the homework).');
+                    }
                 }
                 asg_ui_log($pdo, $viewer, 'update', "Marked assignment \"{$row['title']}\"" . (!empty($_POST['to_ca']) ? ' and copied scores to C.A.' : ''));
                 asg_ui_flash($msg);
+                header('Location: ' . $back);
+                exit;
+            }
+            if ($action === 'ca_replace') {
+                $ids = (array) ($_POST['replace'] ?? []);
+                if (!$ids) {
+                    throw new RuntimeException('Tick the pupils whose C.A. mark you want to replace.');
+                }
+                $done = asg_ca_replace($pdo, $row, $ids);
+                if (!$done) {
+                    throw new RuntimeException('Nothing was replaced: those marks no longer differ from the homework.');
+                }
+                $list = implode(', ', array_map(fn($d) => $d[0] . ' ' . $d[1] . ' → ' . $d[2], $done));
+                asg_ui_log($pdo, $viewer, 'update', "Replaced C.A. marks from assignment \"{$row['title']}\": $list");
+                if ($viewer['kind'] === 'staff') {
+                    error_log("assignments: staff {$viewer['id']} replaced C.A. marks from assignment {$row['id']}: $list");
+                }
+                asg_ui_flash('Replaced the C.A. mark of ' . count($done) . ' pupil' . (count($done) === 1 ? '' : 's') . '.');
                 header('Location: ' . $back);
                 exit;
             }
@@ -380,11 +404,29 @@ if (!function_exists('asg_ui_post')) {
           <div class="card-footer d-flex flex-wrap align-items-center">
             <?php if ($ca): ?>
               <div class="custom-control custom-checkbox mr-auto mb-2 mb-md-0"><input type="checkbox" class="custom-control-input" id="asgToCa" name="to_ca" value="1">
-                <label class="custom-control-label" for="asgToCa">Also copy scores into <?= asg_h($ca['name']) ?> (scaled to <?= $fmt($ca['marks']) ?> marks). This replaces what is there for these pupils.</label></div>
+                <label class="custom-control-label" for="asgToCa">Also copy scores into <?= asg_h($ca['name']) ?> (scaled to <?= $fmt($ca['marks']) ?> marks), only for pupils with no <?= asg_h($ca['name']) ?> mark yet. Existing marks are never changed here.</label></div>
             <?php else: ?><span class="small text-muted mr-auto">Link a C.A. column (Edit) to copy scores into the result sheet.</span><?php endif; ?>
             <button class="btn btn-primary"<?= $sheet ? '' : ' disabled' ?>><span class="fe fe-check mr-1"></span>Save marking</button>
           </div>
         </form>
+        <?php $conf = $ca ? asg_ca_conflicts($pdo, $row) : []; if ($conf): ?>
+          <form method="post" class="card shadow-sm mt-4 border-warning" id="asgConflicts" onsubmit="return confirm('Replace the existing <?= asg_h(addslashes($ca['name'])) ?> mark of the ticked pupils on the result sheet?')">
+            <input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="id" value="<?= $id ?>"><input type="hidden" name="asg_action" value="ca_replace">
+            <div class="card-header"><strong><?= count($conf) ?> pupil<?= count($conf) === 1 ? '' : 's' ?> already <?= count($conf) === 1 ? 'has' : 'have' ?> a different <?= asg_h($ca['name']) ?> mark</strong>
+              <div class="small text-muted">These were not changed. Only replace a mark if you are sure, for example when this homework is meant to be that C.A.</div></div>
+            <div class="table-responsive"><table class="table table-sm mb-0">
+              <thead><tr><th style="width:40px"></th><th>Pupil</th><th>Homework</th><th><?= asg_h($ca['name']) ?> now</th><th>Would become</th></tr></thead>
+              <tbody>
+                <?php foreach ($conf as $c): ?>
+                  <tr><td><input type="checkbox" name="replace[]" value="<?= (int) $c['id'] ?>" aria-label="Replace for <?= asg_h($c['name']) ?>"></td>
+                    <td><?= asg_h($c['name']) ?></td><td><?= $fmt($c['score']) ?> / <?= $fmt($max) ?></td>
+                    <td><strong><?= $fmt($c['current']) ?></strong></td><td><?= $fmt($c['scaled']) ?></td></tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table></div>
+            <div class="card-footer text-right"><button class="btn btn-outline-warning"><span class="fe fe-alert-triangle mr-1"></span>Replace ticked C.A. marks</button></div>
+          </form>
+        <?php endif; ?>
       </div>
     </div>
   </div></div>
