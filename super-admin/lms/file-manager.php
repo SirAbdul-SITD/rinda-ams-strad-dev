@@ -7,6 +7,8 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . '/upload-paths.php';
+require_once __DIR__ . '/../../includes/lms-materials.php';
+lms_ensure($pdo);
 
 // Uploads live in lms/uploads/ on whatever server this runs on
 $base_upload_dir = LMS_UPLOAD_DIR;
@@ -153,8 +155,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Insert into database
                 $stmt = $pdo->prepare("INSERT INTO files 
-                    (title, file_name, file_path, type, size, folder, uploaded_by, permission) 
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+                    (title, file_name, file_path, type, size, folder, uploaded_by, uploader_type, permission, audience, for_teachers, for_parents, for_students) 
+                    VALUES (?, ?, ?, ?, ?, ?, ?, 'super-admin', ?, ?, ?, ?, 0)");
+                $audience = ($_POST['file_audience'] ?? '') === 'management' ? 'management' : 'teachers';
+                $legacy = lms_legacy_columns($audience);
                 
                 $success = $stmt->execute([
                     $_POST['file_title'],
@@ -164,7 +168,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $file_size,
                     $target_folder,
                     $_SESSION['user_id'] ?? null,
-                    $_POST['file_permission'] ?? 'private'
+                    $legacy['permission'],
+                    $audience,
+                    $legacy['for_teachers'],
+                    $legacy['for_parents'],
                 ]);
                 
                 if (!$success) {
@@ -381,33 +388,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'message' => 'Item moved successfully!'
                 ];
             } elseif ($_POST['action'] === 'update_permission') {
-                // Update permission for file or folder
-                if (empty($_POST['item_id']) || empty($_POST['item_type']) || empty($_POST['permission'])) {
+                // "Who can see this?" for a file (folders have no access setting of their own)
+                if (empty($_POST['item_id']) || ($_POST['item_type'] ?? '') !== 'file') {
                     throw new Exception("Required parameters missing");
                 }
-                
-                $valid_permissions = ['private', 'public'];
-                if (!in_array($_POST['permission'], $valid_permissions)) {
-                    throw new Exception("Invalid permission value");
+                $audience = (string) ($_POST['audience'] ?? '');
+                if (!in_array($audience, LMS_AUDIENCES, true)) {
+                    throw new Exception("Invalid choice");
                 }
-                
-                if ($_POST['item_type'] === 'file') {
-                    $stmt = $pdo->prepare("UPDATE files SET permission = ? WHERE id = ?");
-                } elseif ($_POST['item_type'] === 'folder') {
-                    $stmt = $pdo->prepare("UPDATE folders SET permission = ? WHERE id = ?");
-                } else {
-                    throw new Exception("Invalid item type");
+                $stmt = $pdo->prepare("SELECT title, class, subject FROM files WHERE id = ?");
+                $stmt->execute([(int) $_POST['item_id']]);
+                $row = $stmt->fetch(PDO::FETCH_ASSOC);
+                if (!$row) {
+                    throw new Exception("File not found");
                 }
-                
-                $success = $stmt->execute([$_POST['permission'], $_POST['item_id']]);
-                
-                if (!$success) {
-                    throw new Exception("Database error: " . implode(" ", $stmt->errorInfo()));
+                lms_update($pdo, (int) $_POST['item_id'], ['title' => $row['title'], 'class' => $row['class'], 'subject' => $row['subject'], 'audience' => $audience]);
+                if (!empty($_SERVER['HTTP_X_REQUESTED_WITH'])) {
+                    header('Content-Type: application/json');
+                    echo json_encode(['ok' => true, 'audience' => $audience, 'badge' => lms_audience_badge($audience)]);
+                    exit;
                 }
-                
                 $_SESSION['toast'] = [
                     'type' => 'success',
-                    'message' => 'Permission updated successfully!'
+                    'message' => 'Updated who can see this file.'
                 ];
             }
             
@@ -463,6 +466,8 @@ try {
         folder, 
         uploaded_by, 
         permission, 
+        audience,
+        class,
         uploaded_at,
         'files' AS source_table
     FROM files 
@@ -480,6 +485,8 @@ try {
         folder_id AS folder, 
         NULL AS uploaded_by, 
         'private' AS permission, 
+        NULL AS audience,
+        NULL AS class,
         created_at AS uploaded_at,
         'lms_audio' AS source_table
     FROM lms_audio 
@@ -497,6 +504,8 @@ try {
         folder_id AS folder, 
         added_by AS uploaded_by, 
         'public' AS permission, 
+        NULL AS audience,
+        NULL AS class,
         created_at AS uploaded_at,
         'videos' AS source_table
     FROM videos 
@@ -514,6 +523,8 @@ try {
         folder_id AS folder, 
         added_by AS uploaded_by, 
         'private' AS permission, 
+        NULL AS audience,
+        NULL AS class,
         date AS uploaded_at,
         'lms_documents' AS source_table
     FROM lms_documents 
@@ -845,13 +856,6 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
                                   </a>
                                 </div>
                               </div>
-                              <span class="badge badge-light permission-badge" data-permission="<?= $folder['permission'] ?>">
-                                <?php if ($folder['permission'] == 'public'): ?>
-                                  <i class="fe fe-users fe-12"></i> Public
-                                <?php else: ?>
-                                  <i class="fe fe-lock fe-12"></i> Private
-                                <?php endif; ?>
-                              </span>
                             </div>
                           </div>
                         </div>
@@ -895,13 +899,7 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
                                   </a>
                                 </div>
                               </div>
-                              <span class="badge badge-light permission-badge" data-permission="<?= $file['permission'] ?>">
-                                <?php if ($file['permission'] == 'public'): ?>
-                                  <i class="fe fe-users fe-12"></i> Public
-                                <?php else: ?>
-                                  <i class="fe fe-lock fe-12"></i> Private
-                                <?php endif; ?>
-                              </span>
+                              <?php if (($file['source_table'] ?? 'files') === 'files'): ?><a href="#" class="permission-badge" title="Click to change who can see this" data-audience="<?= htmlspecialchars(lms_audience($file['audience'])) ?>" data-has-class="<?= trim((string) ($file['class'] ?? '')) !== '' ? '1' : '0' ?>"><?= lms_audience_badge($file['audience']) ?></a><?php endif; ?>
                             </div>
                           </div>
                         </div>
@@ -926,7 +924,7 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
                               <th>Type</th>
                               <th>Size</th>
                               <th>Modified</th>
-                              <th>Permission</th>
+                              <th>Who can see it</th>
                               <th>Actions</th>
                             </tr>
                           </thead>
@@ -954,13 +952,7 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
                                 </td>
                                 <td><?= date('M j, Y', strtotime($folder['created_at'])) ?></td>
                                 <td>
-                                  <span class="badge badge-light permission-badge" data-permission="<?= $folder['permission'] ?>">
-                                    <?php if ($folder['permission'] == 'public'): ?>
-                                      <i class="fe fe-users fe-12"></i> Public
-                                    <?php else: ?>
-                                      <i class="fe fe-lock fe-12"></i> Private
-                                    <?php endif; ?>
-                                  </span>
+                                  <span class="text-muted">&mdash;</span>
                                 </td>
                                 <td>
                                   <div class="dropdown">
@@ -1005,13 +997,7 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
                                 <td><?= formatSize($file['size']) ?></td>
                                 <td><?= date('M j, Y', strtotime($file['uploaded_at'])) ?></td>
                                 <td>
-                                  <span class="badge badge-light permission-badge" data-permission="<?= $file['permission'] ?>">
-                                    <?php if ($file['permission'] == 'public'): ?>
-                                      <i class="fe fe-users fe-12"></i> Public
-                                    <?php else: ?>
-                                      <i class="fe fe-lock fe-12"></i> Private
-                                    <?php endif; ?>
-                                  </span>
+                                  <?php if (($file['source_table'] ?? 'files') === 'files'): ?><a href="#" class="permission-badge" title="Click to change who can see this" data-audience="<?= htmlspecialchars(lms_audience($file['audience'])) ?>" data-has-class="<?= trim((string) ($file['class'] ?? '')) !== '' ? '1' : '0' ?>"><?= lms_audience_badge($file['audience']) ?></a><?php endif; ?>
                                 </td>
                                 <td>
                                   <div class="dropdown">
@@ -1079,13 +1065,6 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
               <label for="folderName">Folder Name *</label>
               <input type="text" class="form-control" id="folderName" name="folder_name" required>
             </div>
-            <div class="form-group">
-              <label for="folderPermission">Permission</label>
-              <select class="form-control" id="folderPermission" name="permission">
-                <option value="private">Private (Only you can access)</option>
-                <option value="public">Public (Anyone can access)</option>
-              </select>
-            </div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
@@ -1115,11 +1094,12 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
               <input type="text" class="form-control" id="fileTitle" name="file_title" required>
             </div>
             <div class="form-group">
-              <label for="filePermission">Permission</label>
-              <select class="form-control" id="filePermission" name="file_permission">
-                <option value="private">Private (Only you can access)</option>
-                <option value="public">Public (Anyone can access)</option>
+              <label for="fileAudience">Who can see this?</label>
+              <select class="form-control" id="fileAudience" name="file_audience">
+                <option value="teachers">Teachers (all staff)</option>
+                <option value="management">Management only</option>
               </select>
+              <small class="form-text text-muted">To share with parents of a class, use <a href="upload.php">Upload</a>, where you choose the class.</small>
             </div>
             <div class="form-group">
               <label>File *</label>
@@ -1443,61 +1423,31 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
       $('#moveItemModal').modal('show');
     });
 
-    // Toggle permission
-    $('.permission-badge').on('click', function() {
-      const currentPermission = $(this).data('permission');
-      const newPermission = currentPermission === 'public' ? 'private' : 'public';
-      const itemId = $(this).closest('.file-item, .folder-item').data('id');
-      const itemType = $(this).closest('.file-item').length ? 'file' : 'folder';
-      
-      // Show loading
-      const badge = $(this);
-      badge.html('<i class="fe fe-loader fe-12 fa-spin"></i> Updating...');
-      
-      // AJAX call to update permission
+    // Change who can see a file: Management only -> Teachers -> Parents (needs a class) -> ...
+    $('.permission-badge').on('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const link = $(this);
+      const order = link.data('has-class') == 1 ? ['management', 'teachers', 'parents'] : ['management', 'teachers'];
+      const current = String(link.data('audience'));
+      const next = order[(order.indexOf(current) + 1) % order.length];
+      const itemId = link.closest('.file-item').data('id');
+      const before = link.html();
+      link.html('<span class="badge badge-light">Updating...</span>');
       $.ajax({
         url: 'file-manager.php',
         type: 'POST',
-        data: {
-          action: 'update_permission',
-          item_id: itemId,
-          item_type: itemType,
-          permission: newPermission
+        dataType: 'json',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        data: { action: 'update_permission', item_id: itemId, item_type: 'file', audience: next },
+        success: function(res) {
+          link.html(res.badge);
+          link.data('audience', res.audience);
+          new Noty({ type: 'success', text: 'Updated who can see this file', timeout: 2000, progressBar: true, layout: 'topRight' }).show();
         },
-        success: function(response) {
-          // Update badge display
-          if (newPermission === 'public') {
-            badge.html('<i class="fe fe-users fe-12"></i> Public');
-          } else {
-            badge.html('<i class="fe fe-lock fe-12"></i> Private');
-          }
-          badge.data('permission', newPermission);
-          
-          // Show success message
-          new Noty({
-            type: 'success',
-            text: 'Permission updated successfully',
-            timeout: 2000,
-            progressBar: true,
-            layout: 'topRight'
-          }).show();
-        },
-        error: function(xhr) {
-          // Revert to original state
-          if (currentPermission === 'public') {
-            badge.html('<i class="fe fe-users fe-12"></i> Public');
-          } else {
-            badge.html('<i class="fe fe-lock fe-12"></i> Private');
-          }
-          
-          // Show error message
-          new Noty({
-            type: 'error',
-            text: 'Failed to update permission',
-            timeout: 2000,
-            progressBar: true,
-            layout: 'topRight'
-          }).show();
+        error: function() {
+          link.html(before);
+          new Noty({ type: 'error', text: 'Could not change who can see this file', timeout: 2000, progressBar: true, layout: 'topRight' }).show();
         }
       });
     });

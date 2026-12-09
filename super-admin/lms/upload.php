@@ -1,4 +1,4 @@
-<?php require '../settings.php' ?>
+<?php require '../settings.php'; require_once __DIR__ . '/../../includes/lms-materials.php'; lms_ensure($pdo); ?>
 <!doctype html>
 <html lang="en">
 
@@ -108,14 +108,6 @@
 
                   $classes = $pdo->query("SELECT id, class FROM classes ORDER BY class ASC")->fetchAll(PDO::FETCH_ASSOC);
                   $subjects = $pdo->query("SELECT s.subject, s.class_id FROM subjects s ORDER BY s.subject ASC")->fetchAll(PDO::FETCH_ASSOC);
-                  try {
-                    $upload_types = $pdo->query("SELECT type FROM upload_type WHERE status = 'allowed' ORDER BY type ASC")->fetchAll(PDO::FETCH_COLUMN);
-                  } catch (PDOException $e) {
-                    $upload_types = [];
-                  }
-                  if (!$upload_types) {
-                    $upload_types = ['Audio', 'Document', 'Picture', 'Video'];
-                  }
                   $all_folders = $pdo->query("SELECT id, name, parent_id FROM folders ORDER BY name ASC")->fetchAll(PDO::FETCH_ASSOC);
                   ?>
                   <form action="upload-item.php" method="POST" enctype="multipart/form-data" class="needs-validation" id="uploadForm" novalidate>
@@ -143,28 +135,17 @@
                         </div>
 
                         <div class="col-md-6 mb-3">
-                          <label for="uploadSubject">Subject</label>
-                          <select class="form-control" id="uploadSubject" required name="subject">
+                          <label for="uploadSubject">Subject <small class="text-muted">(optional)</small></label>
+                          <select class="form-control" id="uploadSubject" name="subject">
                             <option value="">Select a class first</option>
                           </select>
                           <div class="invalid-feedback">Please select a subject.</div>
                         </div>
                       </div>
 
-                      <!-- Type & Folder -->
+                      <!-- Folder -->
                       <div class="form-row">
-                        <div class="col-md-6 mb-3">
-                          <label for="uploadType">Type</label>
-                          <select class="form-control" id="uploadType" required name="type">
-                            <option value="">Select Type</option>
-                            <?php foreach ($upload_types as $type): ?>
-                              <option value="<?= htmlspecialchars($type) ?>"><?= htmlspecialchars($type) ?></option>
-                            <?php endforeach; ?>
-                          </select>
-                          <div class="invalid-feedback">Please select a type.</div>
-                        </div>
-
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-12 mb-3">
                           <label for="uploadFolder">Folder</label>
                           <select class="form-control" id="uploadFolder" name="folder">
                             <option value="">Main folder (no sub-folder)</option>
@@ -184,57 +165,7 @@
                         </div>
                       </div>
 
-                      <div class="mb-3">
-                        <p class="mb-2">Permission</p>
-                        <div class="form-row">
-                          <div class="col-md-6">
-                            <div class="custom-control custom-radio">
-                              <input type="radio" class="custom-control-input" id="permPrivate"
-                                name="permission" checked required value="private">
-                              <label class="custom-control-label" for="permPrivate">Private</label>
-                              <p class="text-muted"> Only I & management will be able to see this. </p>
-                            </div>
-                          </div>
-                          <div class="col-md-6">
-                            <div class="custom-control custom-radio mb-3">
-                              <input type="radio" class="custom-control-input" id="permPublic"
-                                name="permission" required value="public">
-                              <label class="custom-control-label" for="permPublic">Public</label>
-                              <p class="text-muted"> Others will be able to see this. </p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="form-row">
-                        <div class="col-md-4">
-                          <div class="form-group mb-3">
-                            <p class="mb-3">Available To Teachers</p>
-                            <div class="custom-control custom-switch">
-                              <input type="checkbox" checked class="custom-control-input" id="forTeachers" name="for_teachers" value="1">
-                              <label class="custom-control-label" for="forTeachers">Yes</label>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-md-4">
-                          <div class="form-group mb-3">
-                            <p class="mb-3">Available To Parents</p>
-                            <div class="custom-control custom-switch">
-                              <input type="checkbox" class="custom-control-input" id="forParents" name="for_parents" value="1">
-                              <label class="custom-control-label" for="forParents">Yes</label>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-md-4">
-                          <div class="form-group mb-3">
-                            <p class="mb-3">Available To Students</p>
-                            <div class="custom-control custom-switch">
-                              <input type="checkbox" class="custom-control-input" id="forStudents" name="for_students" value="1">
-                              <label class="custom-control-label" for="forStudents">Yes</label>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                      <?= lms_audience_field('teachers', 'management') ?>
 
                       <!-- upload area -->
                       <div class="custom-file mb-3">
@@ -242,7 +173,7 @@
                         <label class="custom-file-label" for="uploadFile">Choose file...</label>
                         <div class="invalid-feedback">Please select what to upload</div>
                       </div>
-                      <small class="form-text text-muted">Maximum size 100MB (or the server's upload limit, if lower).</small>
+                      <small class="form-text text-muted">Videos, audio, pictures and documents (PDF, Word, Excel, PowerPoint). Maximum size 100MB (or the server's upload limit, if lower).</small>
 
                       <button class="btn btn-primary" style="margin-top: 15px; width: 100%;" type="submit">Submit Upload</button>
                     </div>
@@ -464,21 +395,8 @@
         return;
       }
       var list = (window.uploadSubjects || []).filter(function (s) { return String(s.class_id) === classId; });
-      $subject.append(new Option(list.length ? 'Select Subject' : 'No subjects for this class', ''));
+      $subject.append(new Option(list.length ? 'Any subject' : 'No subjects for this class', ''));
       list.forEach(function (s) { $subject.append(new Option(s.subject, s.subject)); });
-    });
-
-    // Limit the file picker to the chosen type
-    var acceptByType = {
-      video: 'video/*,.mp4,.webm,.mov,.avi,.mkv,.m4v',
-      audio: 'audio/*,.mp3,.wav,.ogg,.m4a,.aac',
-      picture: 'image/*,.jpg,.jpeg,.png,.gif,.webp,.bmp',
-      image: 'image/*,.jpg,.jpeg,.png,.gif,.webp,.bmp',
-      document: '.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.rtf,.odt,.ods,.odp'
-    };
-    $('#uploadType').on('change', function () {
-      var accept = acceptByType[String($(this).val()).toLowerCase()];
-      if (accept) { $('#uploadFile').attr('accept', accept); } else { $('#uploadFile').removeAttr('accept'); }
     });
 
     // Show the chosen file name

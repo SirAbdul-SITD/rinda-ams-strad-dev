@@ -67,8 +67,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Insert into files table so it shows in file-manager
                 $virtual_file_path = "https://www.youtube.com/watch?v=" . $video_id;
-                $stmt = $pdo->prepare("INSERT INTO files (title, file_name, file_path, type, size, folder, uploaded_by, permission) 
-                                       VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+                require_once __DIR__ . '/../../includes/lms-materials.php';
+                lms_ensure($pdo);
+                $stmt = $pdo->prepare("INSERT INTO files (title, file_name, file_path, type, size, folder, uploaded_by, permission, uploader_type, audience, for_teachers, for_parents, for_students) 
+                                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'super-admin', 'teachers', 1, 0, 0)");
                 $stmt->execute([
                     $title,
                     $video_id . '.youtube', // fake extension for display

@@ -571,6 +571,12 @@ CALL rinda_add_column('leave_applications', 'decided_by', 'INT(11) NULL');
 CALL rinda_add_column('leave_applications', 'decided_at', 'DATETIME NULL');
 CALL rinda_add_column('leave_applications', 'decision_note', 'VARCHAR(500) NULL');
 
+-- E-Learning: one "who can see this" choice per file (management / teachers / parents of the file's class).
+-- Old rows keep what they had: offered to parents -> parents, everything else -> teachers.
+CALL rinda_add_column('files', 'audience', "ENUM('management','teachers','parents') NULL DEFAULT NULL");
+CALL rinda_add_column('files', 'uploader_type', 'VARCHAR(20) NULL DEFAULT NULL');
+UPDATE files SET audience = IF(for_parents = 1, 'parents', 'teachers') WHERE audience IS NULL;
+
 -- Academics > Parents: links whose parent row no longer exists. A new parent
 -- that reuses such an id would otherwise inherit the old parent's children.
 DELETE ps FROM parent_student ps

@@ -1,58 +1,25 @@
 <?php
-// Include your database connection file
-require '../settings.php';
-
-// Check if the form data has been submitted
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Validate and sanitize input data
-    $vidId = isset($_POST['id']) ? $_POST['id'] : null;
-    $newTitle = isset($_POST['title']) ? $_POST['title'] : null;
-    $newClass = isset($_POST['class']) ? $_POST['class'] : null;
-    $newSubject = isset($_POST['subject']) ? $_POST['subject'] : null;
-
-    // Validate inputs (add more validation as needed)
-    if ($vidId && $newTitle && $newClass && $newSubject) {
-        // Prepare and execute the SQL statement to update video information
-        $query = "UPDATE files SET title = :title, class = :class, subject = :subject WHERE id = :id";
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':title', $newTitle);
-        $stmt->bindParam(':class', $newClass);
-        $stmt->bindParam(':subject', $newSubject);
-        $stmt->bindParam(':id', $vidId);
-        
-        if ($stmt->execute()) {
-            // If the update was successful, return success message
-            $response = [
-                'status' => 'success',
-                'message' => 'Video information updated successfully.'
-            ];
-            echo json_encode($response);
-            exit();
-        } else {
-            // If the update failed, return error message
-            $response = [
-                'status' => 'error',
-                'message' => 'Failed to update video information. Please try again.'
-            ];
-            echo json_encode($response);
-            exit();
-        }
-    } else {
-        // If required inputs are missing, return error message
-        $response = [
-            'status' => 'error',
-            'message' => 'Please provide all required information.'
-        ];
-        echo json_encode($response);
-        exit();
-    }
+// JSON rename kept for older screens. Teachers can change only their own uploads; who can see it is unchanged.
+require_once '../settings.php';
+require_once __DIR__ . '/../../includes/lms-portal.php';
+header('Content-Type: application/json');
+lms_ensure($pdo);
+$viewer = ['kind' => 'staff', 'id' => (int) $user_id];
+$row = lms_portal_file($pdo, $viewer, (int) ($_POST['id'] ?? 0));
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals(lms_portal_csrf(), (string) ($_POST['csrf_token'] ?? ''))) {
+    echo json_encode(['status' => 'error', 'message' => 'Your session expired. Reload the page and try again.']);
+} elseif (!$row || !lms_portal_can_manage($viewer, $row)) {
+    echo json_encode(['status' => 'error', 'message' => 'You can only change files you uploaded.']);
 } else {
-    // If request method is not POST, return error message
-    $response = [
-        'status' => 'error',
-        'message' => 'Invalid request method.'
-    ];
-    echo json_encode($response);
-    exit();
+    try {
+        lms_update($pdo, (int) $row['id'], [
+            'title' => $_POST['title'] ?? $_POST['name'] ?? $row['title'],
+            'class' => $_POST['class'] ?? $row['class'],
+            'subject' => $_POST['subject'] ?? $row['subject'],
+            'audience' => $row['audience'] ?? 'teachers',
+        ]);
+        echo json_encode(['status' => 'success', 'message' => 'Saved.']);
+    } catch (RuntimeException $e) {
+        echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);
+    }
 }
-?>
