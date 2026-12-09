@@ -170,6 +170,16 @@ try {
   $unread_notifications = 0;
 }
 
+// Latest messages from the school (Super Admin > Messages / HR) for the bell panel
+try {
+  $stmt = $pdo->prepare("SELECT id, subject, message, is_read, created_at FROM staff_messages
+                         WHERE staff_id = ? ORDER BY created_at DESC, id DESC LIMIT 15");
+  $stmt->execute([$user_id]);
+  $staff_messages = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (Exception $e) {
+  $staff_messages = [];
+}
+
 // --- End Enhanced Dashboard Data Queries ---
 ?>
 
@@ -749,6 +759,7 @@ try {
         </div>
         <div class="modal-body">
           <div class="list-group list-group-flush my-n3">
+            <?php if (empty($staff_messages)): ?>
             <div class="list-group-item bg-transparent">
               <div class="row align-items-center">
                 <div class="col text-center"> <small><strong>You're well up to date</strong></small>
@@ -756,6 +767,18 @@ try {
                 </div>
               </div>
             </div>
+            <?php else: foreach ($staff_messages as $msg): ?>
+            <div class="list-group-item bg-transparent">
+              <div class="row align-items-center">
+                <div class="col-auto"><span class="fe fe-mail fe-24 <?= $msg['is_read'] ? 'text-muted' : 'text-primary' ?>"></span></div>
+                <div class="col">
+                  <small><strong><?= htmlspecialchars($msg['subject']) ?></strong></small>
+                  <div class="my-0 small" style="white-space:pre-line"><?= htmlspecialchars($msg['message']) ?></div>
+                  <small class="badge badge-pill badge-light text-muted"><?= htmlspecialchars(date('j M Y, g:ia', strtotime($msg['created_at']))) ?></small>
+                </div>
+              </div>
+            </div>
+            <?php endforeach; endif; ?>
           </div> <!-- / .list-group -->
         </div>
         <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
@@ -877,6 +900,12 @@ try {
           });
         }, 5000);
       };
+
+      // Opening the bell marks the messages as read
+      $('.modal-notif').on('shown.bs.modal', function () {
+        if (!$('.notification-badge').length) return;
+        $.post('mark-messages-read.php', function () { $('.notification-badge').hide(); });
+      });
 
       // Refresh dashboard data via AJAX
       function refreshDashboardData() {

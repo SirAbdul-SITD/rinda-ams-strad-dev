@@ -129,6 +129,13 @@
 
     <main role="main" class="main-content">
       <div class="container-fluid">
+        <?php if (!empty($_SESSION['parent_flash'])): ?>
+          <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+            <?= htmlspecialchars((string) $_SESSION['parent_flash'], ENT_QUOTES, 'UTF-8') ?>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span>&times;</span></button>
+          </div>
+          <?php unset($_SESSION['parent_flash']); ?>
+        <?php endif; ?>
         <div class="row justify-content-center">
           <div class="col-12">
             <div class="row align-items-center my-3">
@@ -196,6 +203,7 @@
                                   <input type="hidden" name="parent_id" value="<?= e((string) $pid) ?>">
                                   <button type="submit" class="dropdown-item">View</button>
                                 </form>
+                                <a class="dropdown-item" href="edit_parent.php?parent_id=<?= (int) $pid ?>">Edit</a>
                               </div>
                             </td>
                           </tr>

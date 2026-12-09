@@ -148,6 +148,13 @@ function displayIfEmpty($value)
 
     <main role="main" class="main-content">
       <div class="container-fluid">
+        <?php if (!empty($_SESSION['parent_flash'])): ?>
+          <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+            <?= htmlspecialchars((string) $_SESSION['parent_flash'], ENT_QUOTES, 'UTF-8') ?>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span>&times;</span></button>
+          </div>
+          <?php unset($_SESSION['parent_flash']); ?>
+        <?php endif; ?>
         <div class="row justify-content-center">
           <div class="col-12">
 
@@ -252,6 +259,8 @@ function displayIfEmpty($value)
                               <input type="hidden" name="parent_id" value="<?= (int) $parent_id ?>">
                               <button type="submit" class="btn ml-2 btn-outline-success">Manage Dependents</button>
                             </form>
+
+                            <a href="edit_parent.php?parent_id=<?= (int) $parent_id ?>" class="btn ml-2 btn-outline-secondary">Edit Details</a>
                           </div>
                         </div>
                       </div>

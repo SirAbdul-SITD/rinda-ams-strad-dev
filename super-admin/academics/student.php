@@ -409,11 +409,13 @@ try {
                               <button type="submit" class="btn mb-2 btn-outline-primary">Edit Profile</button>
                             </form>
 
-                            <form class="m-1" action="parents.php" method="post">
+                            <form class="m-1" action="manage_parents.php" method="post">
                               <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                               <input type="hidden" name="id" value="<?= (int) $student['id']; ?>">
                               <button type="submit" class="btn mb-2 btn-outline-primary">Manage Parents</button>
                             </form>
+
+                            <a class="m-1 btn mb-2 btn-outline-primary" href="attendance.php?id=<?= (int) $student['id']; ?>">Attendance</a>
 
                             <form class="m-1" action="class_management.php" method="post">
                               <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">

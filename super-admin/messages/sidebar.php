@@ -7,7 +7,8 @@ render_module_sidebar([
     ['label' => 'Dashboard', 'href' => 'index.php', 'icon' => 'grid',
      'match' => ['choose-templates.php', 'compile-message.php', 'compile-notification.php',
                  'parent-message.php', 'parent-notification.php', 'teacher-notification.php',
-                 'staff-notification.php', 'student-notification.php']],
+                 'staff-notification.php', 'student-notification.php',
+                 'compose.php', 'teacher-message.php', 'staff-message.php', 'student-message.php']],
 
     ['heading' => 'Send'],
     ['label' => 'Send Notification', 'href' => 'notification-select.php', 'icon' => 'navigation'],
