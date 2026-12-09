@@ -51,6 +51,14 @@ try {
         respond(['success' => true, 'message' => 'Class already removed.']);
     }
 
+    // Students must be moved first, or they would be left in a hidden class.
+    $inUse = $pdo->prepare("SELECT COUNT(*) FROM students WHERE class_id = :id");
+    $inUse->execute([':id' => $classId]);
+    $count = (int) $inUse->fetchColumn();
+    if ($count > 0) {
+        respond(['success' => false, 'message' => "This class still has {$count} student(s). Move them to another class first."], 409);
+    }
+
     // Soft delete
     $status = 3;
     $update = $pdo->prepare("UPDATE classes SET status = :status, modified_by = :user WHERE id = :id");

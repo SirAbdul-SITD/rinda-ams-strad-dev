@@ -509,8 +509,9 @@
                 displayPopup(response.message, false);
               }
             },
-            error: function () {
-              displayPopup('Error occurred during request. Contact Admin', false);
+            error: function (xhr) {
+              const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Error occurred during request. Contact Admin';
+              displayPopup(msg, false);
             },
           });
 
@@ -549,8 +550,9 @@
                 displayPopup(response.message, false);
               }
             },
-            error: function () {
-              displayPopup('Error occurred during request. Contact Admin', false);
+            error: function (xhr) {
+              const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Error occurred during request. Contact Admin';
+              displayPopup(msg, false);
             },
           });
         });
@@ -575,8 +577,9 @@
                 $('#warningModel').modal('show');
               }
             },
-            error: function () {
-              displayPopup('Error occurred during request. Contact Admin', false);
+            error: function (xhr) {
+              const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Error occurred during request. Contact Admin';
+              displayPopup(msg, false);
             },
           });
         });

@@ -7,6 +7,11 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// One CSRF token per session, used by every form and AJAX handler.
+if (empty($_SESSION['csrf_token'])) {
+	$_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 // Redirect to the parent login if not signed in
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
     $_SESSION['redirect_url'] = $_SERVER['REQUEST_URI'];

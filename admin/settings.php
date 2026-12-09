@@ -7,6 +7,11 @@ if (session_status() === PHP_SESSION_NONE) {
 	session_start();
 }
 
+// One CSRF token per session, used by every form and AJAX handler.
+if (empty($_SESSION['csrf_token'])) {
+	$_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 // Check if user ID and email session variables are not set
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 	$_SESSION['redirect_url'] = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';

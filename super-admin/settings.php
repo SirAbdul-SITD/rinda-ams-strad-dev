@@ -9,6 +9,11 @@ if (session_status() === PHP_SESSION_NONE) {
 	session_start();
 }
 
+// One CSRF token per session, used by every form and AJAX handler.
+if (empty($_SESSION['csrf_token'])) {
+	$_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 // ---------- Auth Guard ----------
 $user_id = $_SESSION['user_id'] ?? null;
 $email = $_SESSION['email'] ?? null;
