@@ -17,6 +17,11 @@ $stmt->execute([
 
 ]);
 $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Every notice, for the manage table (edit / delete)
+$allNotices = $pdo->query("SELECT * FROM notices ORDER BY start_date DESC, id DESC")->fetchAll(PDO::FETCH_ASSOC);
+$latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' => date('Y-m-d'),
+    'content' => 'Use the New button to post the first notice.'];
 ?>
 <!doctype html>
 <html lang="en">
@@ -183,7 +188,7 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <div class="card-body">
                       <div class="" role="alert">
                         <div class="d-flex w-100 justify-content-between mb-3">
-                          <h4 class="alert-heading"><?= htmlspecialchars($latestNotice['subject']) ?></h4>
+                          <h4 class="alert-heading"><?= htmlspecialchars((string) ($latestNotice['subject'] ?: $latestNotice['title'])) ?></h4>
                           <span><?= date('D d/m/Y', strtotime($latestNotice['start_date'])) ?></span>
                         </div>
                         <div style="max-height: 53vh; overflow-y: auto;">
@@ -232,6 +237,40 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 </div>
               </div>
             </div> <!-- end section -->
+
+            <div class="card shadow mb-4">
+              <div class="card-header"><strong class="card-title mb-0">All Notices</strong></div>
+              <div class="card-body">
+                <?php if (!$allNotices): ?>
+                  <p class="text-muted mb-0">No notices yet.</p>
+                <?php else: ?>
+                  <table class="table table-hover mb-0">
+                    <thead><tr><th>Subject</th><th>From</th><th>To</th><th>Notify</th><th>Posted by</th><th></th></tr></thead>
+                    <tbody>
+                      <?php foreach ($allNotices as $n):
+                        $notify = array_filter([$n['notify_parents'] ? 'Parents' : '', $n['notify_staff'] ? 'Staff' : '']); ?>
+                        <tr>
+                          <td><?= htmlspecialchars((string) ($n['subject'] ?: $n['title'])) ?></td>
+                          <td class="text-muted"><?= $n['start_date'] ? date('d/m/Y', strtotime($n['start_date'])) : '' ?></td>
+                          <td class="text-muted"><?= $n['end_date'] ? date('d/m/Y', strtotime($n['end_date'])) : '—' ?></td>
+                          <td class="text-muted"><?= htmlspecialchars($notify ? implode(', ', $notify) : '—') ?></td>
+                          <td class="text-muted"><?= htmlspecialchars((string) $n['posted_by']) ?></td>
+                          <td class="text-right">
+                            <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown"
+                              aria-haspopup="true" aria-expanded="false"><span class="text-muted sr-only">Action</span></button>
+                            <div class="dropdown-menu dropdown-menu-right">
+                              <a class="dropdown-item edit-notice" href="#" data-notice="<?= htmlspecialchars(json_encode($n), ENT_QUOTES) ?>">Edit</a>
+                              <a class="dropdown-item text-danger delete-notice" href="#" data-id="<?= (int) $n['id'] ?>"
+                                data-subject="<?= htmlspecialchars((string) ($n['subject'] ?: $n['title'])) ?>">Delete</a>
+                            </div>
+                          </td>
+                        </tr>
+                      <?php endforeach; ?>
+                    </tbody>
+                  </table>
+                <?php endif; ?>
+              </div>
+            </div>
 
           </div> <!-- .row -->
         </div> <!-- .container-fluid -->
@@ -317,6 +356,7 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
               </div>
               <div class="modal-body">
                 <form id="newForm" class="needs-validation" novalidate>
+                  <input type="hidden" name="id" value="">
                   <div class="form-group">
                     <label for="subject">Subject:*</label>
                     <input type="text" class="form-control" name="subject" id="subject" required>
@@ -354,20 +394,20 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <!-- Parents Group -->
                     <div class="form-group col-6">
                       <div class="custom-control custom-switch mb-2">
-                        <input type="checkbox" class="custom-control-input" id="toggleParents">
+                        <input type="checkbox" class="custom-control-input" id="toggleParents" name="toggleParents" value="1">
                         <label class="custom-control-label" for="toggleParents">Parents</label>
                       </div>
                       <div>
                         <div class="custom-control custom-checkbox">
-                          <input type="checkbox" class="custom-control-input" id="parentEmail" disabled>
+                          <input type="checkbox" class="custom-control-input" id="parentEmail" name="parentEmail" value="1" disabled>
                           <label class="custom-control-label" for="parentEmail">Send Email</label>
                         </div>
                         <div class="custom-control custom-checkbox">
-                          <input type="checkbox" class="custom-control-input" id="parentWhatsApp" disabled>
+                          <input type="checkbox" class="custom-control-input" id="parentWhatsApp" name="parentWhatsApp" value="1" disabled>
                           <label class="custom-control-label" for="parentWhatsApp">Send to WhatsApp</label>
                         </div>
                         <div class="custom-control custom-checkbox">
-                          <input type="checkbox" class="custom-control-input" id="parentSMS" disabled>
+                          <input type="checkbox" class="custom-control-input" id="parentSMS" name="parentSMS" value="1" disabled>
                           <label class="custom-control-label" for="parentSMS">Send to SMS</label>
                         </div>
                       </div>
@@ -376,20 +416,20 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <!-- Staffs Group -->
                     <div class="form-group col-6">
                       <div class="custom-control custom-switch mb-2">
-                        <input type="checkbox" class="custom-control-input" id="toggleStaffs">
+                        <input type="checkbox" class="custom-control-input" id="toggleStaffs" name="toggleStaffs" value="1">
                         <label class="custom-control-label" for="toggleStaffs">Staffs</label>
                       </div>
                       <div>
                         <div class="custom-control custom-checkbox">
-                          <input type="checkbox" class="custom-control-input" id="staffEmail" disabled>
+                          <input type="checkbox" class="custom-control-input" id="staffEmail" name="staffEmail" value="1" disabled>
                           <label class="custom-control-label" for="staffEmail">Send Email</label>
                         </div>
                         <div class="custom-control custom-checkbox">
-                          <input type="checkbox" class="custom-control-input" id="staffWhatsApp" disabled>
+                          <input type="checkbox" class="custom-control-input" id="staffWhatsApp" name="staffWhatsApp" value="1" disabled>
                           <label class="custom-control-label" for="staffWhatsApp">Send to WhatsApp</label>
                         </div>
                         <div class="custom-control custom-checkbox">
-                          <input type="checkbox" class="custom-control-input" id="staffSMS" disabled>
+                          <input type="checkbox" class="custom-control-input" id="staffSMS" name="staffSMS" value="1" disabled>
                           <label class="custom-control-label" for="staffSMS">Send to SMS</label>
                         </div>
                       </div>
@@ -458,6 +498,49 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
     gtag('js', new Date());
     gtag('config', 'UA-56159088-1');
+  </script>
+
+  <script>
+    $(function () {
+      function setToggle(id, on) {
+        var el = document.getElementById(id);
+        el.checked = !!Number(on);
+        el.dispatchEvent(new Event('change')); // the page's toggles listen natively
+      }
+      function popup(msg, ok) {
+        var d = $('<div class="popup"></div>').addClass(ok ? 'success' : 'error').text(msg).appendTo('body');
+        setTimeout(function () { d.remove(); }, 4000);
+      }
+      $('[data-target="#newModal"]').on('click', function () {
+        var f = $('#newForm'); f[0].reset(); f.find('[name=id]').val('');
+        ['toggleEndDate', 'toggleParents', 'toggleStaffs'].forEach(function (id) { setToggle(id, 0); });
+        $('#newModalLabel').text('Add New Notice'); $('#saveBtn').text('Add Notice');
+      });
+      $(document).on('click', '.edit-notice', function (e) {
+        e.preventDefault();
+        var n = $(this).data('notice'), f = $('#newForm');
+        f[0].reset(); f.find('[name=id]').val(n.id);
+        $('#subject').val(n.subject || n.title); $('#content').val(n.content); $('#start_date').val(n.start_date);
+        setToggle('toggleEndDate', n.end_date ? 1 : 0); $('#end_date').val(n.end_date || '');
+        setToggle('toggleParents', n.notify_parents); setToggle('toggleStaffs', n.notify_staff);
+        $('#parentEmail').prop('checked', !!Number(n.notify_parents_email));
+        $('#parentWhatsApp').prop('checked', !!Number(n.notify_parents_whatsapp));
+        $('#parentSMS').prop('checked', !!Number(n.notify_parents_sms));
+        $('#staffEmail').prop('checked', !!Number(n.notify_staff_email));
+        $('#staffWhatsApp').prop('checked', !!Number(n.notify_staff_whatsapp));
+        $('#staffSMS').prop('checked', !!Number(n.notify_staff_sms));
+        $('#newModalLabel').text('Edit Notice'); $('#saveBtn').text('Save Changes');
+        $('#newModal').modal('show');
+      });
+      $(document).on('click', '.delete-notice', function (e) {
+        e.preventDefault();
+        var d = $(this).data();
+        if (!confirm('Delete the notice "' + d.subject + '"?')) return;
+        $.post('delete-notice.php', { id: d.id }, null, 'json')
+          .done(function (r) { popup(r.message, r.success); if (r.success) setTimeout(function () { location.reload(); }, 900); })
+          .fail(function () { popup('Could not delete the notice.', false); });
+      });
+    });
   </script>
 
   <!-- add notice -->
@@ -531,9 +614,8 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
               displayPopup(response.message, false);
             }
           },
-          error: function (xhr, status, error) {
-            // Handle error
-            console.error(xhr.responseText);
+          error: function () {
+            displayPopup('Could not save the notice. Please try again.', false);
           }
         });
       });
