@@ -181,6 +181,7 @@ if (isset($_GET['subtopic'])) {
             <hr width="80%">
             <a class="dropdown-item" href="../settings/profile.php">Profile</a>
             <a class="dropdown-item" href="../settings">Settings</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>

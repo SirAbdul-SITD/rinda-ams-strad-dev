@@ -66,7 +66,7 @@ try {
         respond(['success' => false, 'message' => 'Server configuration error.'], 500);
     }
 
-    $stmt = $pdo->prepare("SELECT id, email, password, first_name, last_name, type, gender, admin, status FROM staffs WHERE email = :email LIMIT 1");
+    $stmt = $pdo->prepare("SELECT * FROM staffs WHERE email = :email LIMIT 1");
     $stmt->execute([':email' => $email]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -102,6 +102,13 @@ try {
     $_SESSION['account_type'] = (string) ($user['type'] ?? '');
     $_SESSION['gender']       = (string) ($user['gender'] ?? '');
     $_SESSION['admin_rights'] = $adminRights;
+    // Temporary password, or still signing in with their email address: choose a new one first.
+    require_once __DIR__ . '/../includes/account-security.php';
+    if (staff_needs_new_password($user, $password)) {
+        $_SESSION['must_change_password'] = 1;
+    } else {
+        unset($_SESSION['must_change_password']);
+    }
 
     // Redirect
     if (isset($_SESSION['redirect_url']) && is_string($_SESSION['redirect_url'])) {
@@ -113,6 +120,11 @@ try {
         }
     } else {
         $redirect_url = 'academics/';
+    }
+
+    if (!empty($_SESSION['must_change_password'])) {
+        $_SESSION['after_password_change'] = $redirect_url;
+        $redirect_url = 'change-password.php';
     }
 
     respond(['success' => true, 'message' => 'Login successful.', 'redirect_url' => $redirect_url], 200);

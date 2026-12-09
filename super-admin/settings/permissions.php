@@ -9,6 +9,8 @@ $pageTitle  = 'Permissions';
 $activePage = 'permissions';
 
 require_once __DIR__ . '/../settings.php';
+require_once __DIR__ . '/../../includes/account-security.php';
+acct_ensure($pdo);
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -87,9 +89,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
+$loginFlash = staff_login_flash_html();
+if (!empty($_SESSION['staff_login_error'])) {
+    $flash = ['type' => 'danger', 'message' => $_SESSION['staff_login_error']];
+    unset($_SESSION['staff_login_error']);
+}
 $staff = [];
 try {
-    $staff = $pdo->query("SELECT s.id, s.first_name, s.last_name, s.email, s.status, s.privilege, s.admin, d.designation
+    $staff = $pdo->query("SELECT s.id, s.first_name, s.last_name, s.email, s.status, s.privilege, s.admin, d.designation,
+        (s.password IS NULL OR s.password = '') AS no_password, s.must_change_password
         FROM staffs s LEFT JOIN designations d ON d.id = s.designation_id
         ORDER BY s.first_name, s.last_name")->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
@@ -110,6 +118,7 @@ require_once __DIR__ . '/sidebar.php';
         <?php if ($flash): ?>
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
         <?php endif; ?>
+        <?= $loginFlash ?>
 
         <div class="card shadow mb-4">
           <div class="card-header"><strong>Staff access</strong></div>
@@ -123,7 +132,8 @@ require_once __DIR__ . '/sidebar.php';
                     $sid = (int) $s['id']; ?>
                   <tr>
                     <td><?= $h(trim($s['first_name'] . ' ' . $s['last_name'])) ?>
-                      <?= (int) $s['status'] === 1 ? '' : '<span class="badge badge-secondary ml-1">Disabled</span>' ?></td>
+                      <?= (int) $s['status'] === 1 ? '' : '<span class="badge badge-secondary ml-1">Disabled</span>' ?>
+                      <?= (int) $s['no_password'] === 1 ? '<span class="badge badge-danger ml-1">No password</span>' : ((int) $s['must_change_password'] === 1 ? '<span class="badge badge-info ml-1">Temporary password</span>' : '') ?></td>
                     <td><?= $h($s['email']) ?></td>
                     <td><?= $h($s['designation'] ?? '') ?></td>
                     <td><div class="custom-control custom-switch">
@@ -132,8 +142,9 @@ require_once __DIR__ . '/sidebar.php';
                     <td><div class="custom-control custom-switch">
                       <input type="checkbox" class="custom-control-input" id="ap_<?= $sid ?>" name="admin_portal" value="1" form="access_<?= $sid ?>" <?= (int) $s['admin'] === 1 ? 'checked' : '' ?>>
                       <label class="custom-control-label" for="ap_<?= $sid ?>"></label></div></td>
-                    <td class="text-right">
-                      <form method="post" id="access_<?= $sid ?>">
+                    <td class="text-right text-nowrap">
+                      <button type="button" class="btn btn-sm btn-outline-secondary staff-reset-pass" data-id="<?= $sid ?>" data-name="<?= $h(trim($s['first_name'] . ' ' . $s['last_name'])) ?>" data-email="<?= $h($s['email']) ?>"><?= (int) $s['no_password'] === 1 ? 'Create password' : 'Reset password' ?></button>
+                      <form method="post" class="d-inline" id="access_<?= $sid ?>">
                         <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
                         <input type="hidden" name="action" value="staff_access">
                         <input type="hidden" name="id" value="<?= $sid ?>">
@@ -209,6 +220,28 @@ require_once __DIR__ . '/sidebar.php';
     </div>
   </div>
 
+  <div class="modal fade" id="staffResetModal" tabindex="-1" role="dialog" aria-labelledby="staffResetLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <form method="post" action="../hr/staff-login.php" class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="staffResetLabel">New temporary password</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
+        <div class="modal-body">
+          <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+          <input type="hidden" name="back" value="permissions">
+          <input type="hidden" name="staff_id" value="">
+          <p>Give <strong id="staffResetName"></strong> a new temporary password? Their current password stops working.
+            The new one is shown on the next screen, and they choose their own when they sign in.</p>
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" id="staffResetEmail" name="send_email" value="1" checked>
+            <label class="custom-control-label" for="staffResetEmail">Email it to <span id="staffResetAddr"></span></label>
+          </div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create password</button></div>
+      </form>
+    </div>
+  </div>
+
   <div class="modal fade" id="resetPassModal" tabindex="-1" role="dialog" aria-labelledby="resetPassLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <form method="post" class="modal-content">
@@ -235,6 +268,11 @@ $(function () {
     var d = $(this).data();
     $('#resetPassModal [name=id]').val(d.id); $('#resetName').text(d.name); $('#reset_pass').val('');
     $('#resetPassModal').modal('show');
+  });
+  $(document).on('click', '.staff-reset-pass', function () {
+    var d = $(this).data();
+    $('#staffResetModal [name=staff_id]').val(d.id); $('#staffResetName').text(d.name); $('#staffResetAddr').text(d.email);
+    $('#staffResetModal').modal('show');
   });
   $(document).on('submit', '.admin-status-form', function () {
     return $(this).find('[name=status]').val() === '1' || confirm('Disable this super admin? They will no longer be able to sign in.');

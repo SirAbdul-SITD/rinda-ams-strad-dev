@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require('db.php');
+require_once __DIR__ . '/../includes/account-security.php';
 require_once __DIR__ . '/../includes/activity-log.php';
 activity_log_watch_login('staffs');
 
@@ -120,7 +121,7 @@ function sanitize_redirect_url(string $url, string $default = 'administration/')
 try {
     // IMPORTANT: include gender since you store it in session
     $query = "
-        SELECT id, email, password, first_name, last_name, type, privilege, status
+        SELECT *
         FROM staffs
         WHERE email = :email
         LIMIT 1
@@ -197,6 +198,12 @@ try {
     $_SESSION['account_type'] = (string) ($user['type'] ?? '');
     $_SESSION['gender'] = (string) ($user['gender'] ?? '');
     $_SESSION['admin_rights'] = $adminRights;
+    // Temporary password, or still signing in with their email address: choose a new one first.
+    if (staff_needs_new_password($user, $password)) {
+        $_SESSION['must_change_password'] = 1;
+    } else {
+        unset($_SESSION['must_change_password']);
+    }
 
     // Redirect logic (sanitized)
     if (isset($_SESSION['redirect_url']) && is_string($_SESSION['redirect_url'])) {
@@ -204,6 +211,11 @@ try {
         unset($_SESSION['redirect_url']);
     } else {
         $redirect_url = 'academics/';
+    }
+
+    if (!empty($_SESSION['must_change_password'])) {
+        $_SESSION['after_password_change'] = $redirect_url;
+        $redirect_url = 'change-password.php';
     }
 
     respond([

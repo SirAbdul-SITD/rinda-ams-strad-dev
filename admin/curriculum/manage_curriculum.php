@@ -78,6 +78,7 @@ if (isset($_GET['class'])) {
             <hr width="80%">
             <a class="dropdown-item text-muted" href="../profile">Profile</a>
             <a class="dropdown-item text-muted" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>

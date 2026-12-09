@@ -31,5 +31,7 @@ render_login_page([
   'palette'      => ['#0f766e', '#0ea5e9', '#6366f1'],
   'csrf'         => $csrfToken,
   'redirect'     => 'academics/',
-  'links'        => [],
+  'links'        => [
+    ['href' => 'forgot-password.php', 'label' => 'Forgot password?', 'inline' => true],
+  ],
 ]);

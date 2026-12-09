@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 require_once '../settings.php';
 require_once __DIR__ . '/staff-lookup.php';
+require_once __DIR__ . '/../../includes/account-security.php';
+acct_ensure($pdo);
 
 $staff = load_staff($pdo, requested_staff_id());
 if (!$staff) {
@@ -52,6 +54,25 @@ if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
+// Portal sign-in state
+$st = $pdo->prepare('SELECT email, password, privilege, admin, must_change_password FROM staffs WHERE id = ?');
+$st->execute([(int) $staff['id']]);
+$login = $st->fetch(PDO::FETCH_ASSOC) ?: [];
+$hasPassword = trim((string) ($login['password'] ?? '')) !== '';
+$usesEmail = $hasPassword && password_verify((string) $login['email'], (string) $login['password']);
+if (!$hasPassword) {
+    $pwState = ['danger', 'No password yet: cannot sign in'];
+} elseif ($usesEmail) {
+    $pwState = ['warning', 'Password is their email address: must change at next sign-in'];
+} elseif (!empty($login['must_change_password'])) {
+    $pwState = ['info', 'Temporary password: not signed in and changed it yet'];
+} else {
+    $pwState = ['success', 'Has set their own password'];
+}
+$loginFlash = staff_login_flash_html((int) $staff['id']);
+$loginError = $_SESSION['staff_login_error'] ?? '';
+unset($_SESSION['staff_login_error']);
+
 require_once __DIR__ . '/../includes/head.php';
 require_once __DIR__ . '/../includes/topbar.php';
 require_once __DIR__ . '/sidebar.php';
@@ -78,6 +99,8 @@ require_once __DIR__ . '/sidebar.php';
           </div>
         </div>
 
+        <?= $loginFlash ?>
+        <?php if ($loginError): ?><div class="alert alert-danger"><?= $h($loginError) ?></div><?php endif; ?>
         <div class="row">
           <div class="col-md-4 mb-4">
             <div class="card shadow text-center">
@@ -94,6 +117,25 @@ require_once __DIR__ . '/sidebar.php';
                   <div class="col"><strong><?= $counts['penalties'] ?></strong><br><small class="text-muted">Penalties</small></div>
                   <div class="col"><strong><?= $counts['payslips'] ?></strong><br><small class="text-muted">Payslips</small></div>
                 </div>
+              </div>
+            </div>
+            <div class="card shadow mt-4" id="sign-in">
+              <div class="card-header"><strong>Portal sign-in</strong></div>
+              <div class="card-body">
+                <p class="mb-1 small">Signs in with: <code><?= $h($login['email'] ?? '') ?></code></p>
+                <p class="mb-1 small">Staff portal: <?= (int) ($login['privilege'] ?? 0) === 3 ? '<span class="text-success">allowed</span>' : '<span class="text-muted">not allowed</span>' ?>
+                  &middot; Admin portal: <?= (int) ($login['admin'] ?? 0) === 1 ? '<span class="text-success">allowed</span>' : '<span class="text-muted">not allowed</span>' ?>
+                  <a href="../settings/permissions.php" class="ml-1">Change</a></p>
+                <p class="mb-3"><span class="badge badge-<?= $h($pwState[0]) ?>"><?= $h($pwState[1]) ?></span></p>
+                <form method="post" action="staff-login.php" onsubmit="return confirm('Give <?= $h(addslashes($staff['first_name'])) ?> a new temporary password? Their current password will stop working.');">
+                  <input type="hidden" name="csrf_token" value="<?= $h($_SESSION['csrf_token']) ?>">
+                  <input type="hidden" name="staff_id" value="<?= (int) $staff['id'] ?>">
+                  <div class="custom-control custom-checkbox mb-2">
+                    <input type="checkbox" class="custom-control-input" id="send_email" name="send_email" value="1" checked>
+                    <label class="custom-control-label small" for="send_email">Email it to them</label>
+                  </div>
+                  <button type="submit" class="btn btn-sm btn-outline-primary btn-block"><?= $hasPassword ? 'Reset password' : 'Create password' ?></button>
+                </form>
               </div>
             </div>
           </div>

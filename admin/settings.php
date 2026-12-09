@@ -22,6 +22,13 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 	exit();
 }
 
+// Must choose a new password first (temporary password or email used as password)
+if (!empty($_SESSION['must_change_password'])) {
+	require_once __DIR__ . '/../includes/account-security.php';
+	header('Location: ' . acct_prefix_to(__DIR__) . 'change-password.php');
+	exit();
+}
+
 // Create database connection
 $pdo = create_pdo();
 require_once __DIR__ . '/../includes/activity-log.php';

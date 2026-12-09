@@ -243,6 +243,13 @@ $fsel = function (string $k, string $value) use ($edit): string {
                         <div class="form-group col-md-6">
                           <label for="email">Email *</label>
                           <input id="email" name="email" type="text" class="form-control required email" required value="<?= $fv('email') ?>">
+                          <?php if (!$edit): ?>
+                            <div class="custom-control custom-checkbox mt-2">
+                              <input type="checkbox" class="custom-control-input" id="send_login" name="send_login" value="1" checked>
+                              <label class="custom-control-label" for="send_login">Email the staff portal sign-in details to this address</label>
+                            </div>
+                            <small class="form-text text-muted">A temporary password is created and shown after saving. They choose their own at first sign-in.</small>
+                          <?php endif; ?>
                         </div>
                       </div>
 
@@ -714,7 +721,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
                   <?php if ($edit): ?>
                   window.location.href = 'staff.php?id=<?= (int) $edit['id'] ?>';
                   <?php else: ?>
-                  location.reload();
+                  if (response.redirect_url) { window.location.href = response.redirect_url; } else { location.reload(); }
                   <?php endif; ?>
                 }, 1000);
               }

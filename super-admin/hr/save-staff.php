@@ -6,6 +6,7 @@
 declare(strict_types=1);
 
 require('../settings.php');
+require_once __DIR__ . '/../../includes/account-security.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -180,8 +181,13 @@ try {
      :bank_name, :account_name, :account_number, 1)";
 
     $pdo->prepare($sql)->execute($values);
+    $newId = (int) $pdo->lastInsertId();
 
-    respond(['success' => true, 'message' => 'Staff added successfully.'], 200);
+    // Sign-in: a temporary password, shown once on the staff page (and emailed if asked).
+    $f = staff_issue_and_flash($pdo, $SCH, $newId, !empty($_POST['send_login']), false);
+
+    respond(['success' => true, 'message' => 'Staff added successfully.' . ($f['sent'] === true ? ' Sign-in details emailed.' : ''),
+        'redirect_url' => 'staff.php?id=' . $newId], 200);
 
 } catch (PDOException $e) {
     error_log('save-staff: ' . $e->getMessage());

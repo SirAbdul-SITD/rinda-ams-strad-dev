@@ -30,6 +30,13 @@ if ($admin_rights !== 3) {
 	exit();
 }
 
+// Must choose a new password first (temporary password or email used as password)
+if (!empty($_SESSION['must_change_password'])) {
+	require_once __DIR__ . '/../includes/account-security.php';
+	header('Location: ' . acct_prefix_to(__DIR__) . 'change-password.php');
+	exit();
+}
+
 // ---------- DB Connection ----------
 $pdo = create_pdo();
 require_once __DIR__ . '/../includes/activity-log.php';

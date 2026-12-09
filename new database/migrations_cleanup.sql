@@ -577,6 +577,22 @@ CALL rinda_add_column('files', 'audience', "ENUM('management','teachers','parent
 CALL rinda_add_column('files', 'uploader_type', 'VARCHAR(20) NULL DEFAULT NULL');
 UPDATE files SET audience = IF(for_parents = 1, 'parents', 'teachers') WHERE audience IS NULL;
 
+-- Sign-in: staff temporary passwords and one-hour "forgot password" links for every portal.
+CALL rinda_add_column('staffs', 'must_change_password', 'TINYINT(1) NOT NULL DEFAULT 0');
+CREATE TABLE IF NOT EXISTS account_password_resets (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  account_type VARCHAR(20) NOT NULL,
+  account_id INT NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  used_at DATETIME NULL DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_token (token_hash),
+  KEY idx_account (account_type, account_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+-- Old reset links (stored in plain text, never expired) stop working.
+DELETE FROM password_reset;
+
 -- Academics > Parents: links whose parent row no longer exists. A new parent
 -- that reuses such an id would otherwise inherit the old parent's children.
 DELETE ps FROM parent_student ps
