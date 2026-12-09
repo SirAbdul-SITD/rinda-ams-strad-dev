@@ -260,7 +260,7 @@ require '../settings.php';
             <div class="modal-header justify-content-center">
               <h5 class="modal-title text-center" id="successModalTitle">Route Fare</h5>
             </div>
-            <form id="proceed-new" method="POST" action="islamiyyah.php">
+            <form id="proceed-new" method="GET" action="../administration/islamiyyah.php">
               <div class="modal-body">
                 <p class="text-center">Below is the fare for your route configuration, please make this payment to the
                   below account to enroll <span id="student_name"></span> on school islamiyyah</p>

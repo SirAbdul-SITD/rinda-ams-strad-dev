@@ -75,8 +75,8 @@
               <strong><?= $account_type; ?></strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item text-muted" href="#">Profile</a>
-            <a class="dropdown-item text-muted" href="#">Settings</a>
+            <a class="dropdown-item text-muted" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item text-muted" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
@@ -98,11 +98,9 @@
                 <div class="card shadow mb-4">
                   <div class="card-body">
                     <?php
-                    $query = "SELECT * FROM groups ORDER BY `groups`.`group` ASC";
-                    $stmt = $pdo->prepare($query);
-                    $stmt->execute();
-                    $groups = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
+                    $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+                    $groups = $pdo->query("SELECT * FROM `groups` ORDER BY `group` ASC")->fetchAll(PDO::FETCH_ASSOC);
+                    $classNames = $pdo->query("SELECT class FROM classes ORDER BY section_id, class")->fetchAll(PDO::FETCH_COLUMN);
                     if (count($groups) === 0) {
                       echo '<p class="text-center">None added Yet!</p>';
                     } else {
@@ -112,14 +110,25 @@
                       </div>
                       <div class="row">
                         <div class="col-md-12">
-                          <?php
-                          foreach ($groups as $index => $group): ?>
+                          <?php foreach ($groups as $group):
+                            $range = array_map('trim', explode(' - ', (string) $group['range'], 2)); ?>
                             <div class="row align-items-center my-3">
                               <div class="col">
-                                <strong>
-                                  <?= $group['group']; ?> Section
-                                </strong>
-                                <div class="my-0 text-muted small"><?= $group['range']; ?></div>
+                                <strong><?= $h($group['group']) ?></strong>
+                                <div class="my-0 text-muted small">
+                                  <?= $h($group['range'] ?: 'All classes') ?><?= $group['fees'] !== null && $group['fees'] !== '' ? ' · Fee: ' . $h($group['fees']) : '' ?>
+                                </div>
+                              </div>
+                              <div class="col-auto">
+                                <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown"
+                                  aria-haspopup="true" aria-expanded="false"><span class="text-muted sr-only">Action</span></button>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                  <a class="dropdown-item edit-group" href="#" data-id="<?= (int) $group['id'] ?>"
+                                    data-name="<?= $h($group['group']) ?>" data-from="<?= $h($range[0] ?? '') ?>"
+                                    data-to="<?= $h($range[1] ?? '') ?>" data-fees="<?= $h($group['fees']) ?>">Edit</a>
+                                  <a class="dropdown-item text-danger delete-group" href="#" data-id="<?= (int) $group['id'] ?>"
+                                    data-name="<?= $h($group['group']) ?>">Delete</a>
+                                </div>
                               </div>
                             </div>
                           <?php endforeach; ?>
@@ -132,58 +141,40 @@
               <div class="col-md-4 mb-4">
                 <div class="card shadow">
                   <div class="card-body">
-                    <strong>Add New Groups</strong>
-                    <form action="" method="post">
+                    <strong id="groupFormTitle">Add New Group</strong>
+                    <form id="groupForm" method="post" class="mt-2">
+                      <input type="hidden" name="id" value="">
                       <div class="form-group">
-                        <input class="form-control form-control" type="text" name="section" placeholder="Section Title"
-                          required>
-                        <div class="invalid-feedback"> Please provide a valid section name. </div>
+                        <label for="groupName">Group name</label>
+                        <input class="form-control" type="text" id="groupName" name="group" maxlength="255" required>
                       </div>
                       <div class="form-row">
                         <div class="form-group col-md-6">
-                          <select class="custom-select" id="custom-select" required>
-                            <option selected disabled>From</option>
-                            <option value="1">Grade 1</option>
-                            <option value="2">Grade 2</option>
-                            <option value="3">Grade 3</option>
-                            <option value="3">Grade 4</option>
-                            <option value="3">Grade 5</option>
-                            <option value="3">Grade 6</option>
-                            <option value="3">Grade 7</option>
-                            <option value="3">Grade 8</option>
-                            <option value="3">Grade 9</option>
-                            <option value="3">Grade 10</option>
-                            <option value="3">Grade 11</option>
-                            <option value="3">Grade 12</option>
+                          <label for="groupFrom">From class</label>
+                          <select class="custom-select" id="groupFrom" name="from">
+                            <option value="">Any</option>
+                            <?php foreach ($classNames as $c): ?><option value="<?= $h($c) ?>"><?= $h($c) ?></option><?php endforeach; ?>
                           </select>
                         </div>
                         <div class="form-group col-md-6">
-                          <select class="custom-select" id="custom-select" required>
-                            <option selected disabled>To</option>
-                            <option value="1">Grade 1</option>
-                            <option value="2">Grade 2</option>
-                            <option value="3">Grade 3</option>
-                            <option value="3">Grade 4</option>
-                            <option value="3">Grade 5</option>
-                            <option value="3">Grade 6</option>
-                            <option value="3">Grade 7</option>
-                            <option value="3">Grade 8</option>
-                            <option value="3">Grade 9</option>
-                            <option value="3">Grade 10</option>
-                            <option value="3">Grade 11</option>
-                            <option value="3">Grade 12</option>
+                          <label for="groupTo">To class</label>
+                          <select class="custom-select" id="groupTo" name="to">
+                            <option value="">Any</option>
+                            <?php foreach ($classNames as $c): ?><option value="<?= $h($c) ?>"><?= $h($c) ?></option><?php endforeach; ?>
                           </select>
                         </div>
                       </div>
-
-                      <button type="submit" class="btn mb-2 btn-success">Success<span
-                          class="fe fe-chevron-right fe-16 ml-2"></span></button>
+                      <div class="form-group">
+                        <label for="groupFees">Fee (optional)</label>
+                        <input class="form-control" type="text" id="groupFees" name="fees" maxlength="22">
+                      </div>
+                      <button type="submit" class="btn mb-2 btn-success w-100" id="groupSave">Add Group</button>
+                      <button type="button" class="btn mb-2 btn-outline-secondary w-100 d-none" id="groupCancel">Cancel edit</button>
                     </form>
                   </div>
                 </div>
               </div>
             </div>
-
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
@@ -229,15 +220,6 @@
   <script src="../js/tinycolor-min.js"></script>
   <script src="../js/config.js"></script>
   <script src="../js/apps.js"></script>
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src='../js/jquery.mask.min.js'></script>
   <script src='../js/select2.min.js'></script>
   <script src='../js/jquery.steps.min.js'></script>
@@ -246,6 +228,49 @@
   <script src='../js/dropzone.min.js'></script>
   <script src='../js/uppy.min.js'></script>
   <script src='../js/quill.min.js'></script>
+  <script>
+    $(function () {
+      function notify(msg, ok) {
+        var d = $('<div class="alert" style="position:fixed;top:20px;right:20px;z-index:9999"></div>')
+          .addClass(ok ? 'alert-success' : 'alert-danger').text(msg).appendTo('body');
+        setTimeout(function () { d.remove(); }, 4000);
+      }
+      function resetForm() {
+        $('#groupForm')[0].reset(); $('#groupForm [name=id]').val('');
+        $('#groupFormTitle').text('Add New Group'); $('#groupSave').text('Add Group'); $('#groupCancel').addClass('d-none');
+      }
+      $('#groupCancel').on('click', resetForm);
+      $(document).on('click', '.edit-group', function (e) {
+        e.preventDefault();
+        var d = $(this).data();
+        $('#groupForm [name=id]').val(d.id); $('#groupName').val(d.name);
+        $.each({ '#groupFrom': d.from, '#groupTo': d.to }, function (sel, v) {
+          v = v ? String(v) : '';
+          if (v && !$(sel + ' option').filter(function () { return this.value === v; }).length) {
+            $(sel).append($('<option>').val(v).text(v)); // keep an older class name
+          }
+          $(sel).val(v);
+        });
+        $('#groupFees').val(d.fees);
+        $('#groupFormTitle').text('Edit Group'); $('#groupSave').text('Save Changes'); $('#groupCancel').removeClass('d-none');
+        $('#groupName').focus();
+      });
+      $(document).on('click', '.delete-group', function (e) {
+        e.preventDefault();
+        var d = $(this).data();
+        if (!confirm('Delete the "' + d.name + '" group?')) return;
+        $.post('group-actions.php', { action: 'delete', id: d.id }, null, 'json')
+          .done(function (r) { notify(r.message, r.success); if (r.success) setTimeout(function () { location.reload(); }, 900); })
+          .fail(function () { notify('Could not delete the group.', false); });
+      });
+      $('#groupForm').on('submit', function (e) {
+        e.preventDefault();
+        $.post('group-actions.php', $(this).serialize() + '&action=save', null, 'json')
+          .done(function (r) { notify(r.message, r.success); if (r.success) setTimeout(function () { location.reload(); }, 900); })
+          .fail(function () { notify('Could not save the group.', false); });
+      });
+    });
+  </script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
 
   <script>

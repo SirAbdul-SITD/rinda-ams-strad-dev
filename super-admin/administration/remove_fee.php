@@ -1,5 +1,6 @@
 <?php
 require('../settings.php');
+header('Content-Type: application/json');
 
 $user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
 

@@ -36,7 +36,18 @@ if (!$dt || $dt->format('Y-m-d') !== $date) {
 // If you don’t have one, it will insert NULL (still fine unless you made it NOT NULL).
 $updated_by = $updated_by ?? ($staff_id ?? ($user_id ?? null));
 
+$id = (int) ($_POST['id'] ?? 0);
+
 try {
+    if ($id > 0) {
+        $stmt = $pdo->prepare('UPDATE expenses SET description = ?, amount = ?, session = ?, term = ?, date = ?, note = ?, updated_by = ? WHERE id = ?');
+        $stmt->execute([$description, $amount, $session, $term, $date, $note, $updated_by, $id]);
+        if ($stmt->rowCount() === 0 && !$pdo->query('SELECT 1 FROM expenses WHERE id = ' . $id)->fetchColumn()) {
+            respond(['success' => false, 'message' => 'Expense not found.'], 404);
+        }
+        respond(['success' => true, 'message' => 'Expense updated successfully.']);
+    }
+
     $stmt = $pdo->prepare("
     INSERT INTO expenses (description, amount, session, term, date, note, updated_by)
     VALUES (:description, :amount, :session, :term, :date, :note, :updated_by)

@@ -290,6 +290,41 @@ CALL rinda_modify_column('islamiyyah_members', 'paid_amount', 'DOUBLE NOT NULL D
 CALL rinda_modify_column('islamiyyah_members', 'payment_date', 'DATE DEFAULT NULL');
 CALL rinda_modify_column('islamiyyah_members', 'parent_id', 'INT(11) DEFAULT NULL');
 
+-- ---------------------------------------------------------------------------
+-- Tables whose `id` was exported without AUTO_INCREMENT (and sometimes without
+-- a primary key), so adding a row fails. Only runs when the id is not
+-- auto-incrementing yet; existing ids are kept.
+-- ---------------------------------------------------------------------------
+DROP PROCEDURE IF EXISTS rinda_auto_increment_id;
+DELIMITER //
+CREATE PROCEDURE rinda_auto_increment_id(IN tbl VARCHAR(64))
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.COLUMNS
+             WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = tbl AND COLUMN_NAME = 'id'
+               AND EXTRA NOT LIKE '%auto_increment%') THEN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.TABLE_CONSTRAINTS
+                   WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = tbl AND CONSTRAINT_TYPE = 'PRIMARY KEY') THEN
+      SET @rinda_sql = CONCAT('ALTER TABLE `', tbl, '` ADD PRIMARY KEY (`id`)');
+      PREPARE rinda_stmt FROM @rinda_sql;
+      EXECUTE rinda_stmt;
+      DEALLOCATE PREPARE rinda_stmt;
+    END IF;
+    SET @rinda_sql = CONCAT('ALTER TABLE `', tbl, '` MODIFY COLUMN `id` INT(11) NOT NULL AUTO_INCREMENT');
+    PREPARE rinda_stmt FROM @rinda_sql;
+    EXECUTE rinda_stmt;
+    DEALLOCATE PREPARE rinda_stmt;
+  END IF;
+END //
+DELIMITER ;
+
+-- Administration > Fees: Add Fee inserts without an id.
+CALL rinda_auto_increment_id('compulsory_fees');
+-- Academics > Student Groups: add, edit and delete groups.
+CALL rinda_auto_increment_id('groups');
+CALL rinda_modify_column('groups', 'create_datetime', 'DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP');
+CALL rinda_auto_increment_id('invoices');
+
+DROP PROCEDURE IF EXISTS rinda_auto_increment_id;
 DROP PROCEDURE IF EXISTS rinda_add_column;
 DROP PROCEDURE IF EXISTS rinda_modify_column;
 

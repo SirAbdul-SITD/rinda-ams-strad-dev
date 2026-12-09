@@ -173,7 +173,7 @@
                             <div class="row align-items-center my-3">
                               <div class="col">
                                 <strong>
-                                  <?= $section['section']; ?> Section
+                                  <?= htmlspecialchars($section['section']); ?> Section
                                 </strong>
                                 <div class="my-0 text-muted small">
                                   <?php
@@ -216,6 +216,16 @@
                                 }
                                 ?> </strong>
                               </div>
+                              <div class="col-auto">
+                                <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown"
+                                  aria-haspopup="true" aria-expanded="false"><span class="text-muted sr-only">Action</span></button>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                  <a class="dropdown-item section-action" href="#" data-action="rename" data-id="<?= (int) $section['id'] ?>"
+                                    data-name="<?= htmlspecialchars($section['section'], ENT_QUOTES) ?>">Rename</a>
+                                  <a class="dropdown-item text-danger section-action" href="#" data-action="delete" data-id="<?= (int) $section['id'] ?>"
+                                    data-name="<?= htmlspecialchars($section['section'], ENT_QUOTES) ?>">Delete</a>
+                                </div>
+                              </div>
                             </div>
                           <?php endforeach; ?>
                         </div> <!-- .col-md-12 -->
@@ -235,7 +245,7 @@
                         <div class="valid-feedback"> Please provide a valid section name. </div>
                       </div>
 
-                      <button type="submit" class="btn mb-2 btn-success w-100">Success<span
+                      <button type="submit" class="btn mb-2 btn-success w-100">Add Section<span
                           class="fe fe-chevron-right fe-16 ml-2"></span></button>
                     </form>
                   </div>
@@ -290,15 +300,6 @@
   <script src="../js/tinycolor-min.js"></script>
   <script src="../js/config.js"></script>
   <script src="../js/apps.js"></script>
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src='../js/jquery.mask.min.js'></script>
   <script src='../js/select2.min.js'></script>
   <script src='../js/jquery.steps.min.js'></script>
@@ -333,6 +334,22 @@
 
 
 
+
+    // Rename / delete a section
+    $(document).on('click', '.section-action', function (ev) {
+      ev.preventDefault();
+      var d = $(this).data(), data = { action: d.action, id: d.id };
+      if (d.action === 'rename') {
+        var name = prompt('New name for the "' + d.name + '" section:', d.name);
+        if (name === null || $.trim(name) === '' || $.trim(name) === d.name) return;
+        data.section = $.trim(name);
+      } else if (!confirm('Delete the "' + d.name + '" section?')) {
+        return;
+      }
+      $.post('add_section.php', data, null, 'json')
+        .done(function (r) { displayPopup(r.message, r.success); if (r.success) setTimeout(function () { location.reload(); }, 1000); })
+        .fail(function () { displayPopup('Error occurred during request. Contact Admin', false); });
+    });
 
     document.querySelectorAll(".add_section_form").forEach(function (form) {
       form.addEventListener("submit", function (event) {

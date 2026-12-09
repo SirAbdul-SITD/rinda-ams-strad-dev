@@ -205,6 +205,7 @@
                                 <input type="hidden" value="<?= $fees['first_term']; ?>" class="edit-fee-first_term" ?>
                                 <input type="hidden" value="<?= $fees['second_term']; ?>" class="edit-fee-second_term" ?>
                                 <input type="hidden" value="<?= $fees['third_term']; ?>" class="edit-fee-third_term" ?>
+                                <input type="hidden" value="<?= $fees['annual']; ?>" class="edit-fee-annual">
 
                                 <?= $index + 1 ?>
                               </td>
@@ -306,6 +307,12 @@
                   <input type="number" class="form-control" name="edit-fee-third_term" id="edit-fee-third_term">
                 </div>
 
+                <div class="form-group">
+                  <label for="edit-fee-annual" class="col-form-label">Annual Amount:</label>
+                  <input type="number" class="form-control" name="edit-fee-annual" id="edit-fee-annual" min="0">
+                  <small class="text-muted">Price when paid for the whole year. Leave blank to use the three terms added up.</small>
+                </div>
+
                 <input type="hidden" name="edit-fee-id" id="edit-fee-id" value="">
               </form>
             </div>
@@ -377,6 +384,12 @@
                 <div class="form-group">
                   <label for="third_term" class="col-form-label">Third Term Amount:</label>
                   <input type="number" class="form-control" name="third_term" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="annual" class="col-form-label">Annual Amount:</label>
+                  <input type="number" class="form-control" name="annual" id="annual" min="0">
+                  <small class="text-muted">Price when paid for the whole year. Leave blank to use the three terms added up.</small>
                 </div>
 
               </form>
@@ -507,6 +520,7 @@
         $('#edit-fee-first_term').val(first_term);
         $('#edit-fee-second_term').val(second_term);
         $('#edit-fee-third_term').val(third_term);
+        $('#edit-fee-annual').val(row.find('.edit-fee-annual').val());
 
         // Show the edit modal
         $('#editModal').modal('show');
@@ -524,10 +538,10 @@
         url: 'update-fee.php',
         type: 'POST',
         data: form.serialize(),
+        dataType: 'json',
         success: function (response) {
-          // Handle success
-          console.log(response);
-          displayPopup('Information updated successfully.', true);
+          if (!response.success) { displayPopup(response.message || 'Could not update the fee.', false); return; }
+          displayPopup(response.message, true);
           // Optionally update the UI to reflect the changes
           // For example, update the title of the fee row
           $('#editModal').modal('hide');
@@ -535,9 +549,8 @@
             location.reload();
           }, 1000);
         },
-        error: function (xhr, status, error) {
-          // Handle error
-          // console.error(xhr.responseText);
+        error: function () {
+          displayPopup('Could not update the fee. Please try again.', false);
         }
       });
     });
@@ -583,7 +596,7 @@
     // Event delegation for remove action
     $(document).ready(function () {
       // Event listener for the edit option
-      $('.dropdown-item.remove').on('click', function () {
+      $('.table').on('click', '.dropdown-item.remove', function () {
 
         var row = $(this).closest('tr');
         var feesId = row.find('.edit-fee-id').val();

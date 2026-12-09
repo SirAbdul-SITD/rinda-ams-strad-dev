@@ -375,6 +375,7 @@ try {
                           <th>Term</th>
                           <th>Date</th>
                           <th>Additional Note</th>
+                          <th>Action</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -394,6 +395,22 @@ try {
                             </td>
                             <td class="text-muted"><?= e($expense['date'] ?? '') ?></td>
                             <td class="text-muted"><?= e($expense['note'] ?? '') ?></td>
+                            <td>
+                              <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown"
+                                aria-haspopup="true" aria-expanded="false"><span class="text-muted sr-only">Action</span></button>
+                              <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item edit-expense" href="#"
+                                  data-id="<?= (int) $expense['id'] ?>"
+                                  data-description="<?= e($expense['description'] ?? '') ?>"
+                                  data-amount="<?= e($expense['amount'] ?? '') ?>"
+                                  data-date="<?= e($expense['date'] ?? '') ?>"
+                                  data-session="<?= e($expense['session'] ?? '') ?>"
+                                  data-term="<?= (int) ($expense['term'] ?? 0) ?>"
+                                  data-note="<?= e($expense['note'] ?? '') ?>">Edit</a>
+                                <a class="dropdown-item text-danger delete-expense" href="#" data-id="<?= (int) $expense['id'] ?>"
+                                  data-description="<?= e($expense['description'] ?? '') ?>">Delete</a>
+                              </div>
+                            </td>
                           </tr>
                         <?php endforeach; ?>
                       </tbody>
@@ -417,6 +434,7 @@ try {
 
                   <div class="modal-body">
                     <form id="newForm" class="need-validation">
+                      <input type="hidden" name="id" value="">
                       <div class="form-group">
                         <label class="col-form-label">Description:*</label>
                         <input type="text" class="form-control" name="description" required>
@@ -647,6 +665,37 @@ try {
         }
 
       });
+    });
+
+    // New expense: empty form
+    $('[data-target="#newModal"]').on('click', function () {
+      var f = $('#newForm')[0]; f.reset(); $(f).find('[name=id]').val('');
+      $('#newModalLabel').text('Add New Expense'); $('#saveBtn').text('Add Expense');
+    });
+
+    // Edit expense: same form, filled in
+    $(document).on('click', '.edit-expense', function (ev) {
+      ev.preventDefault();
+      var d = $(this).data(), f = $('#newForm');
+      f.find('[name=id]').val(d.id);
+      f.find('[name=description]').val(d.description);
+      f.find('[name=amount]').val(d.amount);
+      f.find('[name=date]').val(d.date);
+      f.find('[name=session]').val(String(d.session));
+      f.find('[name=term]').val(String(d.term));
+      f.find('[name=note]').val(d.note);
+      $('#newModalLabel').text('Edit Expense'); $('#saveBtn').text('Save Changes');
+      $('#newModal').modal('show');
+    });
+
+    // Delete expense
+    $(document).on('click', '.delete-expense', function (ev) {
+      ev.preventDefault();
+      var d = $(this).data();
+      if (!confirm('Delete the expense "' + d.description + '"? This cannot be undone.')) return;
+      $.post('delete-expense.php', { id: d.id }, null, 'json')
+        .done(function (r) { displayPopup(r.message, r.success); if (r.success) setTimeout(function () { location.reload(); }, 900); })
+        .fail(function (xhr) { displayPopup((xhr.responseJSON && xhr.responseJSON.message) || 'Server error. Please try again.', false); });
     });
 
     $('#filterModal').on('hidden.bs.modal', function () {
