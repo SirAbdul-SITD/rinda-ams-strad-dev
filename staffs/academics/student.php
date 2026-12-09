@@ -318,11 +318,11 @@ if (!isset($_POST['admission_no'])) {
                               <img src="../../uploads/student-profiles/2.jpeg" alt="Profile picture"
                                 class="avatar-img rounded-circle">
                             <?php } else { ?>
-                              <img src="https://strad.africa/uploads/student-profiles/1.jpeg" alt="Profile picture"
+                              <img src="../../uploads/student-profiles/1.jpeg" alt="Profile picture"
                                 class="avatar-img rounded-circle">
                             <?php }
                           } else { ?>
-                            <img src="https://strad.africa/uploads/student-profiles/<?= $student['photo'] ?>"
+                            <img src="../../uploads/student-profiles/<?= $student['photo'] ?>"
                               alt="Profile picture" class="avatar-img rounded-circle">
                           <?php } ?>
                         </span>

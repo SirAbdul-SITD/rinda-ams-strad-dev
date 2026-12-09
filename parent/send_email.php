@@ -75,13 +75,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_SERVER['HTTP_X_REQUESTED_W
                             <p>Dear User,</p>
                             <p>We received a request to reset your password for your account associated with this email address. If you did not make this request, please ignore this email. No changes have been made to your account.</p>
                             <p>To reset your password, please click the link below or copy and paste it into your web browser:</p>
-                            <p><a href='https://parent.grithallacademy.com.ng/reset_password.php?$resetToken'>Reset Password</a></p>
+                            <p><a href='{$SCH['parent_portal_url']}/reset_password.php?$resetToken'>Reset Password</a></p>
                             <p>This link will expire in 24 hours. If you do not reset your password within this time frame, you will need to submit a new password reset request.</p>
                             <p>For security reasons, do not share this link with anyone. If you have any questions, please contact our support team.</p>
                         </div>
                         <div class='footer'>
                             <p>Thank you,<br>
-                            The GHA Rinda AMS Team</p>
+                            The {$SCH['name']} Team</p>
                             <p>This is an automated message. Please do not reply to this email.</p>
                         </div>
                     </div>
@@ -89,7 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_SERVER['HTTP_X_REQUESTED_W
                 </html>";
 
             // Additional headers
-            $headers .= 'From: Grithall Academy <noreply@grithallacademy.com.ng>' . "\r\n";
+            $headers .= 'From: ' . $SCH['mail_from'] . "\r\n";
             $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
             // Send the email

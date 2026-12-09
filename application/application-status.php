@@ -52,7 +52,7 @@ if ($application_info['status'] == 'Initiated') {
 } elseif ($application_info['status'] == 'Submitted') {
   $progress = 40;
   $color = 'black';
-  $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of $amount to Grithall Academy Ltd, Account Number: 0003166996 at Jaiz Bank. Thank you for choosing us.";
+  $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of $amount to {$SCH['bank_sentence']}. Thank you for choosing us.";
 } elseif ($application_info['status'] == 'Paid') {
   $progress = 60;
   $color = 'blue';
@@ -64,7 +64,7 @@ if ($application_info['status'] == 'Initiated') {
 } elseif ($application_info['status'] == 'Admitted') {
   $progress = 100;
   $color = 'green';
-  $comment = "Congratulations! We are thrilled to inform you that your application has been successful, and you have been admitted to our institution. Welcome to the Grithall Academy family! Please await further details on your admission status and instructions for class payment. We look forward to having you with us.";
+  $comment = "Congratulations! We are thrilled to inform you that your application has been successful, and you have been admitted to our institution. Welcome to the {$SCH['name']} family! Please await further details on your admission status and instructions for class payment. We look forward to having you with us.";
 } elseif ($application_info['status'] == 'Rejected') {
   $progress = 100;
   $color = 'red';
@@ -203,7 +203,7 @@ if ($application_info['status'] == 'Initiated') {
                           <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>No. 1 JD Abubakar Close, Harmony Estate, Off Panaf Drive, Dawaki Abuja</p>
                           <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+234 809 907 2019</p>
                           <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+234 905 140 9256</p>
-                          <p class="mb-2"><i class="fa fa-envelope me-3"></i>grithallacademy@gmail.com</p>
+                          <p class="mb-2"><i class="fa fa-envelope me-3"></i><?= htmlspecialchars($SCH['email']) ?></p>
                         </div>
                       </div>
 

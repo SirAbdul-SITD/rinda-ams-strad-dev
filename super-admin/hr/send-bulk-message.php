@@ -55,7 +55,7 @@ try {
             if ($send_email && $recipient['email']) {
                 // Configure email settings
                 $mail->clearAddresses();
-                $mail->setFrom('noreply@rindaams.com', 'Rinda AMS');
+                $mail->setFrom($SCH['mail_from_email'], $SCH['name']);
                 $mail->addAddress($recipient['email']);
                 $mail->Subject = $subject;
                 $mail->Body = $message;

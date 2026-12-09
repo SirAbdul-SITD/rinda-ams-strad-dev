@@ -59,7 +59,7 @@ try {
 }
 
 function handleSendMessage() {
-    global $pdo;
+    global $pdo, $SCH;
     
     // Validate required fields
     $staff_id = $_POST['recipient'] ?? null;
@@ -92,8 +92,8 @@ function handleSendMessage() {
         // Send email if requested
         if ($send_email && $staff['email']) {
             $to = $staff['email'];
-            $headers = "From: noreply@rindaams.com\r\n";
-            $headers .= "Reply-To: noreply@rindaams.com\r\n";
+            $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
+            $headers .= 'Reply-To: ' . $SCH['email'] . "\r\n";
             $headers .= "MIME-Version: 1.0\r\n";
             $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
@@ -127,7 +127,7 @@ function handleSendMessage() {
 }
 
 function handleBulkMessage() {
-    global $pdo;
+    global $pdo, $SCH;
     
     // Validate required fields
     $group_type = $_POST['recipientGroup'] ?? null;
@@ -187,8 +187,8 @@ function handleBulkMessage() {
             // Send email if requested
             if ($send_email && $staff['email']) {
                 $to = $staff['email'];
-                $headers = "From: noreply@rindaams.com\r\n";
-                $headers .= "Reply-To: noreply@rindaams.com\r\n";
+                $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
+                $headers .= 'Reply-To: ' . $SCH['email'] . "\r\n";
                 $headers .= "MIME-Version: 1.0\r\n";
                 $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 

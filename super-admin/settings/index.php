@@ -13,6 +13,18 @@ $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
 const TERM_NAMES = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
 
+// Payments & links: column => [label, max length, kind, help]
+const LINK_FIELDS = [
+    'bank_name' => ['Bank', 100, 'text', ''],
+    'bank_account_name' => ['Account name', 200, 'text', ''],
+    'bank_account_number' => ['Account number', 30, 'text', 'Shown to parents in payment instructions and emails.'],
+    'site_url' => ['Main website address', 255, 'url', 'Where the uploads folder is served, e.g. https://grithallacademy.com.ng. The parent portal loads photos from here.'],
+    'parent_portal_url' => ['Parent portal address', 255, 'url', 'Used for links in emails to parents, e.g. https://parent.strad.africa.'],
+    'application_portal_url' => ['Application portal address', 255, 'url', 'Used for links in admission emails.'],
+    'mail_from_email' => ['Send emails from', 255, 'email', 'The "from" address on emails the system sends.'],
+    'notify_emails' => ['Notify about new applications', 1000, 'emails', 'One or more addresses, separated by commas.'],
+];
+
 $flash = $_SESSION['school_settings_flash'] ?? null;
 unset($_SESSION['school_settings_flash']);
 $errors = [];
@@ -23,6 +35,7 @@ $row = $pdo->query('SELECT * FROM general_settings ORDER BY id LIMIT 1')->fetch(
 // the page still saves everything else.
 $hasDaysClosed = (bool) $pdo->query("SHOW COLUMNS FROM general_settings LIKE 'days_closed'")->fetch();
 $hasTerms = (bool) $pdo->query("SHOW TABLES LIKE 'academic_terms'")->fetch();
+$hasLinks = (bool) $pdo->query("SHOW COLUMNS FROM general_settings LIKE 'notify_emails'")->fetch();
 $sessionRows = $pdo->query('SELECT session, status FROM sessions ORDER BY session DESC')->fetchAll(PDO::FETCH_ASSOC);
 $sessionNames = array_column($sessionRows, 'session');
 
@@ -35,6 +48,9 @@ $in = [
     'days_opened' => $row['days_opened'] ?? '',
     'days_closed' => $row['days_closed'] ?? '',
 ];
+foreach (array_keys(LINK_FIELDS) as $k) {
+    $in[$k] = (string) ($row[$k] ?? '');
+}
 
 $dateOk = function (string $d): bool {
     $dt = DateTime::createFromFormat('Y-m-d', $d);
@@ -55,6 +71,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = 'Days opened and days closed must be whole numbers between 0 and 366.';
         }
         $in[$k] = $v;
+    }
+    if ($hasLinks) {
+        foreach (LINK_FIELDS as $k => [$label, $max, $kind]) {
+            $v = mb_substr(trim((string) ($_POST[$k] ?? '')), 0, $max);
+            $in[$k] = $v;
+            if ($v === '') {
+                continue;
+            }
+            if ($kind === 'url' && (!filter_var($v, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $v))) {
+                $errors[] = "$label must be a full web address starting with https://";
+            } elseif ($kind === 'email' && !filter_var($v, FILTER_VALIDATE_EMAIL)) {
+                $errors[] = "$label must be a valid email address.";
+            } elseif ($kind === 'emails') {
+                foreach (preg_split('/[,;\s]+/', $v, -1, PREG_SPLIT_NO_EMPTY) as $addr) {
+                    if (!filter_var($addr, FILTER_VALIDATE_EMAIL)) {
+                        $errors[] = "$label: \"$addr\" is not a valid email address.";
+                    }
+                }
+            }
+        }
     }
     if ($in['school_name'] === '') {
         $errors[] = 'School name is required.';
@@ -103,6 +139,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'term_id' => $in['term_id'],
                 'days_opened' => $in['days_opened'] === '' ? null : (int) $in['days_opened'],
             ];
+            if ($hasLinks) {
+                foreach (array_keys(LINK_FIELDS) as $k) {
+                    $fields[$k] = $in[$k] === '' ? null : $in[$k];
+                }
+            }
             if ($hasDaysClosed) {
                 $fields['days_closed'] = $in['days_closed'] === '' ? null : (int) $in['days_closed'];
             }
@@ -277,8 +318,26 @@ require_once __DIR__ . '/sidebar.php';
             </div>
           </div>
 
-          <?php if (!$hasDaysClosed || !$hasTerms): ?>
-            <p class="text-muted small">Term dates and days closed appear here once the latest database migration has been run.</p>
+          <?php if ($hasLinks): ?>
+          <div class="card shadow mb-4">
+            <div class="card-header"><strong>Payments &amp; links</strong> <span class="text-muted small">used in emails and the parent portal</span></div>
+            <div class="card-body">
+              <div class="form-row">
+                <?php foreach (LINK_FIELDS as $k => [$label, $max, $kind, $help]): ?>
+                  <div class="form-group <?= in_array($k, ['bank_name', 'bank_account_name', 'bank_account_number'], true) ? 'col-md-4' : 'col-md-6' ?>">
+                    <label for="<?= $k ?>"><?= $h($label) ?></label>
+                    <input type="<?= $kind === 'url' ? 'url' : ($kind === 'email' ? 'email' : 'text') ?>" class="form-control"
+                      id="<?= $k ?>" name="<?= $k ?>" maxlength="<?= $max ?>" value="<?= $h($in[$k]) ?>">
+                    <?php if ($help !== ''): ?><small class="form-text text-muted"><?= $h($help) ?></small><?php endif; ?>
+                  </div>
+                <?php endforeach; ?>
+              </div>
+            </div>
+          </div>
+          <?php endif; ?>
+
+          <?php if (!$hasDaysClosed || !$hasTerms || !$hasLinks): ?>
+            <p class="text-muted small">Term dates, days closed and payment details appear here once the latest database migration has been run.</p>
           <?php endif; ?>
           <button type="submit" class="btn btn-primary mb-5" id="saveSettings">Save settings</button>
         </form>

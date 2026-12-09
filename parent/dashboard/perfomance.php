@@ -103,9 +103,9 @@
               <span class="avatar avatar-sm mt-2">
                 <?php
                 if ($gender == 'Female') { ?>
-                  <img src="https://grithallacademy.com.ng/uploads/2.jpeg" alt="..." class="avatar-img rounded-circle">
+                  <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
                 <?php } else { ?>
-                  <img src="https://grithallacademy.com.ng/uploads/1.jpeg" alt="..." class="avatar-img rounded-circle">
+                  <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
                 <?php } ?>
               </span>
             </a>

@@ -231,9 +231,9 @@ require '../settings.php';
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($photo != null) { ?>
-                <img src="https://grithallacademy.com.ng/uploads/parent-profiles/<?= $photo ?>" alt="..." class="avatar-img rounded-circle">
+                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/<?= $photo ?>" alt="..." class="avatar-img rounded-circle">
               <?php } else { ?>
-                <img src="https://grithallacademy.com.ng/uploads/parent-profiles/placeholder.png" alt="..." class="avatar-img rounded-circle">
+                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/placeholder.png" alt="..." class="avatar-img rounded-circle">
               <?php } ?>
             </span>
           </a>
@@ -533,14 +533,14 @@ require '../settings.php';
                   <div class="col-md-6">
                     <div class="form-group mb-3">
                       <label for="bank_name">Bank Name:</label>
-                      <input type="text" name="bank_name" disabled class="form-control" required value="Jaiz Bank">
+                      <input type="text" name="bank_name" disabled class="form-control" required value="<?= htmlspecialchars($SCH['bank_name']) ?>">
                     </div>
 
                   </div> <!-- /.col -->
                   <div class="col-md-6">
                     <div class="form-group mb-3">
                       <label for="account_name">Account Name:</label>
-                      <input type="text" name="account_name" disabled class="form-control" required value="Grithall Academy ltd">
+                      <input type="text" name="account_name" disabled class="form-control" required value="<?= htmlspecialchars($SCH['bank_account_name']) ?>">
                     </div>
                   </div> <!-- /.col -->
                 </div>
@@ -548,7 +548,7 @@ require '../settings.php';
                   <div class="col-md-6">
                     <div class="form-group mb-3">
                       <label for="account_number">Account Number:</label>
-                      <input type="text" name="account_number" disabled class="form-control" required value="0003166996">
+                      <input type="text" name="account_number" disabled class="form-control" required value="<?= htmlspecialchars($SCH['bank_account_number']) ?>">
                     </div>
 
                   </div> <!-- /.col -->

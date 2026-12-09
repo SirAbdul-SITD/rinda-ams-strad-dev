@@ -108,15 +108,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
                         <p><strong>Item Quantity:</strong> ₦$productQuantity</p>
                         <p><strong>Total Amount:</strong> ₦$total</p>
                         <p>Please make your payment to the following account:</p>
-                        <p><strong>Account Name:</strong> Grithall Academy Ltd</p>
-                        <p><strong>Account Number:</strong> 0003166996</p>
-                        <p><strong>Bank:</strong> Jaiz Bank</p>
+                        <p><strong>Account Name:</strong> {$SCH['bank_account_name']}</p>
+                        <p><strong>Account Number:</strong> {$SCH['bank_account_number']}</p>
+                        <p><strong>Bank:</strong> {$SCH['bank_name']}</p>
                         <p>Once your payment is confirmed, we will process your order and notify you accordingly.</p>
                         <p>If you have any questions or need further assistance, feel free to contact us.</p>
                         </div>
                         <div class='footer'>
                             <p>Thank you for choosing Grithal Academy,</p>
-                            <p>The GHA Rinda AMS Team</p>
+                            <p>The {$SCH['name']} Team</p>
                             <p>This is an automated message. Please do not reply to this email.</p>
                         </div>
                         </div>
@@ -125,7 +125,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
                     ";
 
                 // Additional headers
-                $headers .= 'From: Grithall Academy <noreply@grithallacademy.com.ng>' . "\r\n";
+                $headers .= 'From: ' . $SCH['mail_from'] . "\r\n";
                 $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 
@@ -195,7 +195,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
                             </div>
                         <div class='footer'>
                             <p>Thank you for choosing Grithal Academy,</p>
-                            <p>The GHA Rinda AMS Team</p>
+                            <p>The {$SCH['name']} Team</p>
                             <p>This is an automated message. Please do not reply to this email.</p>
                         </div>
                         </div>
@@ -204,7 +204,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
                     ";
 
                 // Additional headers
-                $headers .= 'From: Grithall Academy <noreply@grithallacademy.com.ng>' . "\r\n";
+                $headers .= 'From: ' . $SCH['mail_from'] . "\r\n";
                 $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 
@@ -215,7 +215,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
 
 
                 // Success response
-                echo 'Your order has been placed successfully. Please make the payment to Grithall Academy Ltd, Account Number: 0003166996 at Jaiz Bank.';
+                echo 'Your order has been placed successfully. Please make the payment to ' . $SCH['bank_sentence'] . '.';
             } else {
                 // Error response for order items
                 echo 'Error occurred while placing your order items';

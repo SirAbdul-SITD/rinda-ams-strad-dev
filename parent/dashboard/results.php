@@ -131,9 +131,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($photo != null) { ?>
-                <img src="https://grithallacademy.com.ng/uploads/parent-profiles/<?= $photo ?>" alt="..." class="avatar-img rounded-circle">
+                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/<?= $photo ?>" alt="..." class="avatar-img rounded-circle">
               <?php } else { ?>
-                <img src="https://grithallacademy.com.ng/uploads/parent-profiles/placeholder.png" alt="..." class="avatar-img rounded-circle">
+                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/placeholder.png" alt="..." class="avatar-img rounded-circle">
               <?php } ?>
             </span>
           </a>
@@ -421,12 +421,12 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                             <?php
                             if ($student['photo'] == null) {
                               if ($student['gender'] == 'female') { ?>
-                                <img src="https://grithallacademy.com.ng/uploads/profile-pictures/2.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
+                                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/2.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
                               <?php } else { ?>
-                                <img src="https://grithallacademy.com.ng/uploads/profile-pictures/1.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
+                                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/1.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
                               <?php }
                             } else { ?>
-                              <img src="https://grithallacademy.com.ng/uploads/profile-pictures/<?= $student['photo'] ?>" alt="Profile picture" class="avatar-img rounded-circle">
+                              <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/<?= $student['photo'] ?>" alt="Profile picture" class="avatar-img rounded-circle">
                             <?php } ?>
                           </span>
                           <div class="col-12">

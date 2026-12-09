@@ -86,27 +86,27 @@ if ($studentId > 0) {
         $emails = array_filter(array_column($stmt->fetchAll(PDO::FETCH_ASSOC), 'email'),
             fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL));
 
-        $school = $school_name !== '' ? $school_name : 'the school';
+        $school = $SCH['name'];
         $safeRef = htmlspecialchars($ref, ENT_QUOTES, 'UTF-8');
         $comments = [
             'Unpaid' => "Your invoice (Ref: $safeRef) is currently unpaid. Please make the payment in good time to avoid a payment default.",
             'Part Payment' => "Thank you for making a part payment towards your invoice (Ref: $safeRef). To complete it, please pay the remaining balance of ₦"
-                . number_format($balance, 2) . ' to Grithall Academy Ltd, Account Number: 0003166996 at Jaiz Bank.',
+                . number_format($balance, 2) . ' to ' . $SCH['bank_sentence'] . '.',
             'Paid (Discounted)' => "We have received your payment for invoice (Ref: $safeRef) with an approved discount. The invoice is now cleared.",
             'Paid' => "We have received the full payment for your invoice (Ref: $safeRef). Your invoice has been cleared and its status updated to paid.",
             'Additional Payment Required' => "An additional amount is required to fully cover the invoice (Ref: $safeRef). Please pay ₦"
-                . number_format($additional, 2) . ' to Grithall Academy Ltd, Account Number: 0003166996 at Jaiz Bank as soon as possible.',
+                . number_format($additional, 2) . ' to ' . $SCH['bank_sentence'] . ' as soon as possible.',
         ];
         $safeStatus = htmlspecialchars($status, ENT_QUOTES, 'UTF-8');
         $safeSchool = htmlspecialchars($school, ENT_QUOTES, 'UTF-8');
         $message = "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'></head><body>
             <h2>Invoice Status: $safeStatus</h2>
             <p>{$comments[$status]}</p>
-            <p>You can follow <a href='https://parent.strad.africa/dashboard/invoices.php'>this link</a> to log in and view all invoices.</p>
+            <p>You can follow <a href='{$SCH['parent_portal_url']}/dashboard/invoices.php'>this link</a> to log in and view all invoices.</p>
             <p>Thank you,<br>$safeSchool</p>
             <p style='color:#888'>This is an automated message. Please do not reply to this email.</p>
             </body></html>";
-        $headers = 'From: ' . str_replace(["\r", "\n"], '', $school) . " <noreply@strad.africa>\r\n"
+        $headers = 'From: ' . $SCH['mail_from'] . "\r\n"
             . "Content-Type: text/html; charset=UTF-8\r\n";
         foreach ($emails as $email) {
             @mail($email, "Student Invoice Status: $status", $message, $headers);

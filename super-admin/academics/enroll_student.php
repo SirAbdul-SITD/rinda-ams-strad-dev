@@ -269,7 +269,7 @@ require '../settings.php';
                   <div class="col-md-6">
                     <div class="form-group mb-3">
                       <label for="bank_name">Bank Name:</label>
-                      <input type="text" name="bank_name" disabled class="form-control" required value="Jaiz Bank">
+                      <input type="text" name="bank_name" disabled class="form-control" required value="<?= htmlspecialchars($SCH['bank_name']) ?>">
                     </div>
 
                   </div> <!-- /.col -->
@@ -277,7 +277,7 @@ require '../settings.php';
                     <div class="form-group mb-3">
                       <label for="account_name">Account Name:</label>
                       <input type="text" name="account_name" disabled class="form-control" required
-                        value="Grithall Academy ltd">
+                        value="<?= htmlspecialchars($SCH['bank_account_name']) ?>">
                     </div>
                   </div> <!-- /.col -->
                 </div>
@@ -286,7 +286,7 @@ require '../settings.php';
                     <div class="form-group mb-3">
                       <label for="account_number">Account Number:</label>
                       <input type="text" name="account_number" disabled class="form-control" required
-                        value="0003166996">
+                        value="<?= htmlspecialchars($SCH['bank_account_number']) ?>">
                     </div>
 
                   </div> <!-- /.col -->

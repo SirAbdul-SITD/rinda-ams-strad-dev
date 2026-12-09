@@ -37,7 +37,7 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
                 } elseif ($status == 'Submitted') {
                     $progress = 40;
                     $color = 'black';
-                    $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of $amount to Grithall Academy Ltd, Account Number: 0003166996 at Jaiz Bank. Thank you for choosing us.";
+                    $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of $amount to {$SCH['bank_sentence']}. Thank you for choosing us.";
                 } elseif ($status == 'Paid') {
                     $progress = 60;
                     $color = 'blue';
@@ -49,7 +49,7 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
                 } elseif ($status == 'Admitted') {
                     $progress = 100;
                     $color = 'green';
-                    $comment = "Congratulations! We are thrilled to inform you that your application has been successful, and you have been admitted to our institution. Welcome to the Grithall Academy family! Please await further details on your admission status and instructions for class payment. We look forward to having you with us.";
+                    $comment = "Congratulations! We are thrilled to inform you that your application has been successful, and you have been admitted to our institution. Welcome to the {$SCH['name']} family! Please await further details on your admission status and instructions for class payment. We look forward to having you with us.";
                 } elseif ($status == 'Rejected') {
                     $progress = 100;
                     $color = 'red';
@@ -119,12 +119,12 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
         
                                     
                                     <p>
-                                    You can follow <a a href='https://parent.strad.africa/dashboard/application-status.php?ref=$ref'>this link</a> to view the progress of your application
+                                    You can follow <a a href='{$SCH['parent_portal_url']}/dashboard/application-status.php?ref=$ref'>this link</a> to view the progress of your application
                                     </p>
                                 </div>
                                 <div class='footer'>
                                     <p>Thank you,</p>
-                                    <p>The GHA Rinda AMS Team</p>
+                                    <p>The {$SCH['name']} Team</p>
                                     <p>This is an automated message. Please do not reply to this email.</p>
                                 </div>
                                 </div>
@@ -133,7 +133,7 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
                             ";
 
                     // Additional headers
-                    $headers = 'From: Grithall Academy <noreply@strad.africa>' . "\r\n";
+                    $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
                     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 

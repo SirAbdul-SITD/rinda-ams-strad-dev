@@ -15,6 +15,8 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 
 // Create database connection
 $pdo = create_pdo();
+require_once __DIR__ . '/../../includes/school-info.php';
+$SCH = school_info($pdo);
 
 $school_name = 'Rinda Academy';
 $school_address = '9022 Suspendisse Rd. High Wycombe 9022 Suspendisse Rd. High Wycombe';

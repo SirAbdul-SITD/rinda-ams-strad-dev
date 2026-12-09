@@ -199,7 +199,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                   </div>
                   <div class='content'>
                     <p>
-                        A new student application has just been submitted through the Grithall Academy Portal.
+                        A new student application has just been submitted through the {$SCH['name']} Portal.
                     </p>
                     <p>Application reference number: <b>$ref</b></p>
                     <p>Student's Name: <b>$student_fullName</b></p>
@@ -211,7 +211,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                   </div>
                   <div class='footer'>
                     <p>Thank you,</p>
-                    <p>The GHA Rinda AMS Team</p>
+                    <p>The {$SCH['name']} Team</p>
                     <p>This is an automated message. Please do not reply to this email.</p>
                   </div>
                 </div>
@@ -219,12 +219,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </html>";
 
       // Additional headers
-      $headers .= 'From: Grithall Academy <noreply@grithallacademy.com.ng>' . "\r\n";
+      $headers .= 'From: ' . $SCH['mail_from'] . "\r\n";
       $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
-      $admin_emails = 'admin@grithallacademy.com.ng, grithallacademy@gmail.com, abdulkarimhussain7gmail.com, noreply@grithallacademy.com.ng';
+      $admin_emails = implode(', ', $SCH['notify_list']);
       // Send email
-      mail($admin_emails, $subject, $message, $headers);
+      if ($admin_emails !== '') { mail($admin_emails, $subject, $message, $headers); }
 
 
 
@@ -274,13 +274,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           <body>
             <div class='container'>
               <div class='header'>
-                <h2>Grithall Academy Student Application</h2>
+                <h2>{$SCH['name']} Student Application</h2>
               </div>
               <div class='content'>
                 <p>
                   We are delighted to confirm the successful submission of your
-                  child's application into Grithall Academy. 
-                  To proceed further, kindly make a payment of $amount to Grithall Academy Ltd, Account Number: 0003166996 at Jaiz Bank. 
+                  child's application into {$SCH['name']}. 
+                  To proceed further, kindly make a payment of $amount to {$SCH['bank_sentence']}. 
                   Thank you for choosing us.
                 </p>
                 <p>Your application reference number is: <b>$ref</b></p>
@@ -292,7 +292,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
               </div>
               <div class='footer'>
                 <p>Thank you for choosing Grithal Academy,</p>
-                <p>The GHA Rinda AMS Team</p>
+                <p>The {$SCH['name']} Team</p>
                 <p>This is an automated message. Please do not reply to this email.</p>
               </div>
             </div>
@@ -301,7 +301,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         ";
 
       // Additional headers
-      $headers .= 'From: Grithall Academy <noreply@grithallacademy.com.ng>' . "\r\n";
+      $headers .= 'From: ' . $SCH['mail_from'] . "\r\n";
       $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 

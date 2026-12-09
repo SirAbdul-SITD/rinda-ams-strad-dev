@@ -32,6 +32,8 @@ if ($admin_rights !== 1) {
 
 // ---------- DB Connection ----------
 $pdo = create_pdo();
+require_once __DIR__ . '/../includes/school-info.php';
+$SCH = school_info($pdo);
 
 // ---------- General Settings ----------
 $curr_session = '';

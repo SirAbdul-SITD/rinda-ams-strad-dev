@@ -24,6 +24,8 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 
 // Create database connection
 $pdo = create_pdo();
+require_once __DIR__ . '/../includes/school-info.php';
+$SCH = school_info($pdo);
 
 // General Settings
 $curr_session = '';

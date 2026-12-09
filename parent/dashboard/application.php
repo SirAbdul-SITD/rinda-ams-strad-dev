@@ -243,9 +243,9 @@
                         <span class="avatar avatar-sm mt-2">
                             <?php
                             if ($photo != null) { ?>
-                                <img src="https://grithallacademy.com.ng/uploads/parent-profiles/<?= $photo ?>" alt="..." class="avatar-img rounded-circle">
+                                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/<?= $photo ?>" alt="..." class="avatar-img rounded-circle">
                             <?php } else { ?>
-                                <img src="https://grithallacademy.com.ng/uploads/parent-profiles/placeholder.png" alt="..." class="avatar-img rounded-circle">
+                                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/placeholder.png" alt="..." class="avatar-img rounded-circle">
                             <?php } ?>
                         </span>
                     </a>
@@ -595,7 +595,7 @@
                             <h5 class="modal-title text-center" id="startModalTitle">Start Application</h5>
                         </div>
                         <div class="modal-body">
-                            <p>You are about to start a new application for your child into Grithall Academy. Please fill all form field with correct information and submit. You are to pay a fee after successfully submitting the form to validate your application</p>
+                            <p>You are about to start a new application for your child into <?= htmlspecialchars($SCH['name']) ?>. Please fill all form field with correct information and submit. You are to pay a fee after successfully submitting the form to validate your application</p>
                         </div>
                         <div class="modal-footer">
                             <a href="apply.php" class="col-12">

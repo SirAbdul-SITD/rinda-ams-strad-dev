@@ -104,9 +104,9 @@
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($photo != null) { ?>
-                <img src="https://grithallacademy.com.ng/uploads/parent-profiles/<?= $photo ?>" alt="..." class="avatar-img rounded-circle">
+                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/<?= $photo ?>" alt="..." class="avatar-img rounded-circle">
               <?php } else { ?>
-                <img src="https://grithallacademy.com.ng/uploads/parent-profiles/placeholder.png" alt="..." class="avatar-img rounded-circle">
+                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/placeholder.png" alt="..." class="avatar-img rounded-circle">
               <?php } ?>
             </span>
           </a>
@@ -542,7 +542,7 @@
                     <p>Submitted: Completed filling sand submitted the form. This is also handled by the system</p>
                     <p>Paid: Paid the application fees and will?has been called in for interview. This is usually handled manually by the management</p>
                     <p>Interviewed: Interview had been conducted successfully. All handled by the management</p>
-                    <p>Admitted: Admitted into te school, now a student of Grithall Academy. Handled by the managemnt also</p>
+                    <p>Admitted: Admitted into te school, now a student of <?= htmlspecialchars($SCH['name']) ?>. Handled by the managemnt also</p>
                     <p>Rejected: Admission was not successful, can contact school for furtherenquiry, handled by the management</p>
                   </div>
                 </div>

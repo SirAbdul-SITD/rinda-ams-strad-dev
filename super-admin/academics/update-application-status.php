@@ -169,7 +169,7 @@ if (isset($_GET['ref'])) {
                       interview. This status is usually handled manually by the management.</p>
                     <p><strong>Interviewed:</strong> The interview has been conducted successfully. This status is
                       handled by the management.</p>
-                    <p><strong>Admitted:</strong> Admitted into the school and is now a student of Grithall Academy.
+                    <p><strong>Admitted:</strong> Admitted into the school and is now a student of <?= htmlspecialchars($SCH['name']) ?>.
                       This status is handled by the management as well.</p>
                     <p><strong>Rejected:</strong> Admission was not successful. You can contact the school for further
                       inquiry. This status is handled by the management.</p>

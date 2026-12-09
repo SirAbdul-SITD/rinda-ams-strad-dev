@@ -118,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     </p>
                                 </div>
                                 <div class='footer'>
-                                    <p>The GHA Rinda AMS Team</p>
+                                    <p>The {$SCH['name']} Team</p>
                                     <p>You can always reply to this mail incase of any complaints or inquiry.</p>
                                 </div>
                                 </div>
@@ -128,8 +128,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $headers = ''; // make sure this is declared first
 
-                $headers .= 'From: RINDA AMS <support@strad.africa>' . "\r\n";
-                $headers .= 'Reply-To: support@strad.africa' . "\r\n";
+                $headers .= 'From: ' . $SCH['mail_from'] . "\r\n";
+                $headers .= 'Reply-To: ' . $SCH['email'] . "\r\n";
                 $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 

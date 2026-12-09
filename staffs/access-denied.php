@@ -60,7 +60,7 @@ session_destroy();
         <h1 class="mb-1 text-muted font-weight-bold">You're Not Welcomed Here!</h1>
         <h6 class="mb-3 text-muted">Your account has no privilege to access this dashboard, Please check the link if
           you made a mistake.</h6>
-        <a href="https://gha.riidalms.com.ng/home" class="btn btn-lg btn-primary px-5">Back to Home</a>
+        <a href="index.php" class="btn btn-lg btn-primary px-5">Back to Home</a>
       </div>
     </div>
   </div>

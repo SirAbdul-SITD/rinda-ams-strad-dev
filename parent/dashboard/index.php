@@ -162,12 +162,12 @@ $page_title = "Dashboard | Grithal Academy";
                                   <?php
                                   if ($student['photo'] == null) {
                                     if ($student['gender'] == 'female') { ?>
-                                      <img src="https://grithallacademy.com.ng/uploads/student-profiles/2.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
+                                      <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/2.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
                                     <?php } else { ?>
-                                      <img src="https://grithallacademy.com.ng/uploads/student-profiles/1.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
+                                      <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/1.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
                                     <?php }
                                   } else { ?>
-                                    <img src="https://grithallacademy.com.ng/uploads/student-profiles/<?= $student['photo'] ?>" alt="Profile picture" class="avatar-img rounded-circle">
+                                    <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/<?= $student['photo'] ?>" alt="Profile picture" class="avatar-img rounded-circle">
                                   <?php } ?>
                                 </span>
                               </td>

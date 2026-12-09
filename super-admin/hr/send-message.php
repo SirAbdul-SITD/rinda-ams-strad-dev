@@ -33,7 +33,7 @@ try {
     // Send email if requested
     if ($send_email && $recipient_email) {
         // Configure email settings
-        $mail->setFrom('noreply@rindaams.com', 'Rinda AMS');
+        $mail->setFrom($SCH['mail_from_email'], $SCH['name']);
         $mail->addAddress($recipient_email);
         $mail->Subject = $subject;
         $mail->Body = $message;

@@ -49,9 +49,9 @@ if (isset($_POST['id']) && isset($_POST['status'])) {
                     $email = $parent['email'];
                     $comment = '';
                     if ($status == 'Unpaid') {
-                        $comment = "We appreciate your trust in Grithall Academy's student shadow services. An invoice for your child/ward's shadow subscription is currently unpaid. Kindly login to your dashboard to view the status of your subscriptions and ensure to complete payments in due time to avoid payment default.";
+                        $comment = "We appreciate your trust in {$SCH['name']}'s student shadow services. An invoice for your child/ward's shadow subscription is currently unpaid. Kindly login to your dashboard to view the status of your subscriptions and ensure to complete payments in due time to avoid payment default.";
                     } else {
-                        $comment = "We appreciate your trust in Grithall Academy's student shadow services. We have received payment for your child's shadow subscription. Kindly login to your dashboard to view the status of your subscriptions.";
+                        $comment = "We appreciate your trust in {$SCH['name']}'s student shadow services. We have received payment for your child's shadow subscription. Kindly login to your dashboard to view the status of your subscriptions.";
                     }
 
                     $subject = "Student Lunch Payment Update";
@@ -105,12 +105,12 @@ if (isset($_POST['id']) && isset($_POST['status'])) {
                                 $comment
                                 </p>
                                 <p>
-                                You can follow <a href='https://parent.strad.africa/dashboard/shadow.php'>this link</a> and login to your dashboard to view all invoices.
+                                You can follow <a href='{$SCH['parent_portal_url']}/dashboard/shadow.php'>this link</a> and login to your dashboard to view all invoices.
                                 </p>
                             </div>
                             <div class='footer'>
                                 <p>Thank you,</p>
-                                <p>The GHA Rinda AMS Team</p>
+                                <p>The {$SCH['name']} Team</p>
                                 <p>This is an automated message. Please do not reply to this email.</p>
                             </div>
                         </div>
@@ -118,7 +118,7 @@ if (isset($_POST['id']) && isset($_POST['status'])) {
                         </html>";
 
                     // Set headers for the email
-                    $headers = 'From: Grithall Academy <noreply@strad.africa>' . "\r\n";
+                    $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
                     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
                     // Send the email

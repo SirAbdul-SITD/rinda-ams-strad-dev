@@ -375,6 +375,27 @@ CALL rinda_add_column('staffs', 'privilege', 'INT(11) NOT NULL DEFAULT 3');
 -- Settings > School: days the school was closed this term (report cards).
 CALL rinda_add_column('general_settings', 'days_closed', 'INT(11) DEFAULT NULL');
 
+-- Settings > Payments & links: details that used to be typed into emails
+-- and pages. Filled with the values in use before, so nothing changes until
+-- the school edits them.
+CALL rinda_add_column('general_settings', 'bank_name', 'VARCHAR(100) DEFAULT NULL');
+CALL rinda_add_column('general_settings', 'bank_account_name', 'VARCHAR(200) DEFAULT NULL');
+CALL rinda_add_column('general_settings', 'bank_account_number', 'VARCHAR(30) DEFAULT NULL');
+CALL rinda_add_column('general_settings', 'site_url', 'VARCHAR(255) DEFAULT NULL');
+CALL rinda_add_column('general_settings', 'parent_portal_url', 'VARCHAR(255) DEFAULT NULL');
+CALL rinda_add_column('general_settings', 'application_portal_url', 'VARCHAR(255) DEFAULT NULL');
+CALL rinda_add_column('general_settings', 'mail_from_email', 'VARCHAR(255) DEFAULT NULL');
+CALL rinda_add_column('general_settings', 'notify_emails', 'VARCHAR(1000) DEFAULT NULL');
+UPDATE general_settings SET
+  bank_name = COALESCE(NULLIF(bank_name, ''), 'Jaiz Bank'),
+  bank_account_name = COALESCE(NULLIF(bank_account_name, ''), 'Grithall Academy Ltd'),
+  bank_account_number = COALESCE(NULLIF(bank_account_number, ''), '0003166996'),
+  site_url = COALESCE(NULLIF(site_url, ''), 'https://grithallacademy.com.ng'),
+  parent_portal_url = COALESCE(NULLIF(parent_portal_url, ''), 'https://parent.strad.africa'),
+  application_portal_url = COALESCE(NULLIF(application_portal_url, ''), 'https://application.strad.africa'),
+  mail_from_email = COALESCE(NULLIF(mail_from_email, ''), 'noreply@strad.africa'),
+  notify_emails = COALESCE(NULLIF(notify_emails, ''), email);
+
 -- Academics > Parents: links whose parent row no longer exists. A new parent
 -- that reuses such an id would otherwise inherit the old parent's children.
 DELETE ps FROM parent_student ps

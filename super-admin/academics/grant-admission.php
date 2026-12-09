@@ -130,7 +130,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class='content'>
                             <p>Assalamu Alaikum</p>
                             <p>
-                            On behalf of Grit Hall Academy, I am pleased to inform you that your ward, $name, has been given a space as a pupil at our school ON PROBATION, PROVIDED THAT $pronounB FULFILLS ALL REQUIREMENTS FOR THE CLASS AT THE END OF THE SESSION.
+                            On behalf of {$SCH['name']}, I am pleased to inform you that your ward, $name, has been given a space as a pupil at our school ON PROBATION, PROVIDED THAT $pronounB FULFILLS ALL REQUIREMENTS FOR THE CLASS AT THE END OF THE SESSION.
                             </p>
                             <p>
                             Based on $pronoun age and the assessment done, your ward is considered for placement into the $class class for the $curr_session $term_name of the $curr_session academic session, BI'ITHNILLAH.
@@ -139,7 +139,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             Kindly meet the Administrative Officer for other necessary procedures before the school's resumption on the 16th of September, 2024.
                             </p>
                             <p>
-                            We look forward to your ward having a beneficial and successful stay with us at GRIT HALL ACADEMY.
+                            We look forward to your ward having a beneficial and successful stay with us at {$SCH['name_upper']}.
                             </p>
                             <p>
                             Bismillah, to great heights together, In Shaa Allah.
@@ -158,7 +158,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </html>";
 
           // Additional headers
-          $headers = 'From: Grithall Academy <noreply@strad.africa>' . "\r\n";
+          $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
           $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
           // Send email

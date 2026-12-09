@@ -17,7 +17,7 @@ if (isset($_POST['send_message'])) {
 
     if ($parent && $channel == 'email') {
       $to = $parent['email'];
-      $headers = "From: RINDA AMS <support@strad.africa>\r\n";
+      $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
       $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
       if (mail($to, $subject, $message, $headers)) {
