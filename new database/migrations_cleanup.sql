@@ -588,7 +588,19 @@ CALL rinda_add_column('files', 'week', 'TINYINT NULL');
 CALL rinda_add_column('files', 'legacy_src', 'VARCHAR(20) NULL');
 CALL rinda_add_column('files', 'legacy_id', 'INT NULL');
 ALTER TABLE files MODIFY type ENUM('image','video','audio','document','link','note','other') DEFAULT 'other';
-ALTER TABLE files ADD UNIQUE KEY IF NOT EXISTS uq_legacy (legacy_src, legacy_id);
+-- Unique key added only when missing (MySQL has no ADD UNIQUE KEY IF NOT EXISTS).
+DROP PROCEDURE IF EXISTS rinda_add_files_uq_legacy;
+DELIMITER //
+CREATE PROCEDURE rinda_add_files_uq_legacy()
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.STATISTICS
+                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'files' AND INDEX_NAME = 'uq_legacy') THEN
+    ALTER TABLE files ADD UNIQUE KEY uq_legacy (legacy_src, legacy_id);
+  END IF;
+END //
+DELIMITER ;
+CALL rinda_add_files_uq_legacy();
+DROP PROCEDURE rinda_add_files_uq_legacy;
 INSERT IGNORE INTO files (title, file_name, file_path, type, size, folder, uploader_type, permission, subject, topic, audience,
     for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
 SELECT a.title, SUBSTRING_INDEX(a.file_path, '/', -1), a.file_path, 'audio', a.size, a.folder_id, 'super-admin',
