@@ -84,7 +84,7 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
 }
 
 // Validate required fields
-$required_fields = ['course_id', 'course_name', 'subject', 'class_level', 'curriculum_type_id', 'course_code', 'level'];
+$required_fields = ['course_id', 'course_name', 'subject', 'class_level', 'curriculum_type_id', 'course_code'];
 foreach ($required_fields as $field) {
     if (!isset($_POST[$field]) || empty($_POST[$field])) {
         sendResponse(false, "Missing required field: $field", [
@@ -155,7 +155,7 @@ try {
         'course_code' => $_POST['course_code'],
         'subject' => $_POST['subject'],
         'class_level' => $_POST['class_level'],
-        'level' => $_POST['level'],
+        'level' => $_POST['level'] ?? '',
         'description' => $_POST['description'] ?? null,
         'thumbnail' => $thumbnail_path,
         'curriculum_type_id' => $_POST['curriculum_type_id'],

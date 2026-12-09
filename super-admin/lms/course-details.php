@@ -315,7 +315,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     </div>
                   </div>
                   <div class="mt-3">
-                    <a href="edit-course.php?id=<?= $courseId ?>" class="btn btn-primary mr-2">
+                    <a href="courses.php?edit=<?= (int) $courseId ?>" class="btn btn-primary mr-2">
                       <i class="fe fe-edit fe-12 mr-2"></i>Edit Course
                     </a>
                     <button class="btn btn-danger" data-toggle="modal" data-target="#deleteCourseModal">

@@ -383,7 +383,7 @@ require '../settings.php';
       document.cookie = name + "=" + value + "; path=/";
 
       setTimeout(function () {
-        window.location.href = 'choose-templates.php';
+        window.location.href = '../messages/choose-templates.php';
       }, 1);
     }
   </script>

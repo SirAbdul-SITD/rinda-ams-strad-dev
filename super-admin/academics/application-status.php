@@ -245,9 +245,9 @@ if ($application_info['status'] == 'Initiated') {
                           <p class="text-muted h5 mb-2"> <?= $comment; ?> </p>
                           <div class="col">
                             <?php if ($application_info['status'] == 'Initiated') { ?>
-                              <a href="application.php" class=" w-100">
-                                <button type="button" class="btn mb-2 btn-primary w-100">Fill Application Form</button>
-                              </a> <?php } else { ?>
+                              <div class="alert alert-info mb-2">Waiting for the applicant to fill the application form
+                                on the admissions portal with reference <strong><?= htmlspecialchars((string) $application_info['ref']) ?></strong>.</div>
+                              <?php } else { ?>
                               <button type="button" class="btn btn-primary w-100" id="reveal">Reveal Application
                                 Form</button>
                             <?php } ?>

@@ -488,7 +488,7 @@ $content = isset($_COOKIE['content']) ? $_COOKIE['content'] : '';
         <div class="modal-header justify-content-center">
           <h5 class="modal-title text-center" id="successModalTitle">Message Sent</h5>
         </div>
-        <form id="proceed-new" action="application.php">
+        <form id="proceed-new" action="notification-select.php">
           <div class="modal-body">
             <p class="text-center">Your message has been sent to selected receipiants successfully.</p>
           </div>

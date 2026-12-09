@@ -412,8 +412,21 @@
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label for="editLevel">Level *</label>
-                  <input type="text" class="form-control" id="editLevel" name="level" required>
+                  <label for="editSubject">Subject *</label>
+                  <input type="text" class="form-control" id="editSubject" name="subject" required>
+                </div>
+                <div class="form-group">
+                  <label for="editClassLevel">Class Level *</label>
+                  <select class="form-control" id="editClassLevel" name="class_level" required>
+                    <option value="">Select Class</option>
+                    <?php foreach (($classes ?? []) as $class): ?>
+                      <option value="<?= htmlspecialchars($class['class']) ?>"><?= htmlspecialchars($class['class']) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="editLevel">Level</label>
+                  <input type="text" class="form-control" id="editLevel" name="level">
                 </div>
                 <div class="form-group">
                   <label for="editThumbnail">Course Thumbnail</label>
@@ -430,17 +443,11 @@
               <label for="editDescription">Description</label>
               <textarea class="form-control" id="editDescription" name="description" rows="3"></textarea>
             </div>
-            <div class="form-group">
-              <label for="editThumbnail">Course Thumbnail</label>
-              <input type="file" class="form-control-file" id="editThumbnail" name="thumbnail" accept="image/*">
-              <small class="form-text text-muted">Leave blank to keep current thumbnail</small>
-              <div id="editThumbnailPreview" class="mt-2"></div>
-            </div>
           </form>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-primary" id="updateCourseBtn">Update Course</button>
+          <button type="submit" form="editCourseForm" class="btn btn-primary" id="updateCourseBtn">Update Course</button>
         </div>
       </div>
     </div>
@@ -513,7 +520,7 @@ $(document).ready(function() {
     });
     
     // Edit Course Button Click
-    $('.edit-course').click(function() {
+    $(document).on('click', '.edit-course', function() {
         var courseId = $(this).data('id');
         var courseName = $(this).data('name');
         var courseCode = $(this).data('code');
@@ -531,6 +538,9 @@ $(document).ready(function() {
         $('#editLevel').val(level);
         $('#editClassLevel').val(classLevel);
         $('#editDescription').val(description);
+        if ($(this).data('curriculum-type')) {
+            $('#editCurriculumType').val(String($(this).data('curriculum-type')));
+        }
         
         // Set thumbnail preview if exists
         if (thumbnail) {
@@ -542,6 +552,12 @@ $(document).ready(function() {
         $('#editCourseModal').modal('show');
     });
     
+    // Opened from a course page's "Edit Course" button (courses.php?edit=ID)
+    var editId = new URLSearchParams(window.location.search).get('edit');
+    if (editId) {
+        $('.edit-course').filter(function () { return String($(this).data('id')) === editId; }).first().trigger('click');
+    }
+
     // Delete Course Button Click
     $('.delete-course').click(function() {
         var courseId = $(this).data('id');
@@ -555,7 +571,7 @@ $(document).ready(function() {
         var form = $(this);
         var url = form.attr('action');
         var formData = new FormData(form[0]); // Use FormData to handle file uploads
-        var submitBtn = form.find('button[type="submit"]');
+        var submitBtn = form.find('button[type="submit"]').add('button[form="' + form.attr('id') + '"]');
         
         // Disable submit button to prevent multiple submissions
         submitBtn.prop('disabled', true);
@@ -574,7 +590,7 @@ $(document).ready(function() {
                     showToast('success', response.message);
                     // Reload the page after 1.5 seconds to see changes
                     setTimeout(function() {
-                        location.reload();
+                        location.href = location.pathname; // drop ?edit= so the dialog does not reopen
                     }, 1500);
                 } else {
                     // Show error message
@@ -593,7 +609,7 @@ $(document).ready(function() {
             },
             complete: function() {
                 submitBtn.prop('disabled', false);
-                submitBtn.html(form.attr('id') === 'deleteCourseForm' ? 'Delete Course' : 'Save Course');
+                submitBtn.html(form.attr('id') === 'deleteCourseForm' ? 'Delete Course' : (form.attr('id') === 'editCourseForm' ? 'Update Course' : 'Save Course'));
             }
         });
     });
