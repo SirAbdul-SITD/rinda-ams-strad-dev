@@ -44,6 +44,12 @@
           <span class="ml-3 item-text">My Classes</span>
         </a>
       </li>
+      <li class="nav-item <?php if($current_page == 'timetable.php') echo 'active'; ?>">
+        <a class="nav-link <?php if($current_page == 'timetable.php') echo 'text-primary'; ?>" href="timetable.php">
+          <i class="fe fe-clock fe-16"></i>
+          <span class="ml-3 item-text">My Timetable</span>
+        </a>
+      </li>
       <li class="nav-item <?php if($current_page == 'mark_attendance.php') echo 'active'; ?>">
         <a class="nav-link <?php if($current_page == 'mark_attendance.php') echo 'text-primary'; ?>" href="mark_attendance.php">
           <i class="fe fe-calendar fe-16"></i>

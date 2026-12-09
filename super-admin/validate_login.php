@@ -2,6 +2,8 @@
 declare(strict_types=1);
 
 require('db.php');
+require_once __DIR__ . '/../includes/activity-log.php';
+activity_log_watch_login('super-admin');
 
 // ---- Security headers ----
 header('Content-Type: application/json; charset=utf-8');

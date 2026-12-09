@@ -24,6 +24,8 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 
 // Create database connection
 $pdo = create_pdo();
+require_once __DIR__ . '/../includes/activity-log.php';
+activity_log_watch_posts('admin', $pdo);
 require_once __DIR__ . '/../includes/school-info.php';
 $SCH = school_info($pdo);
 

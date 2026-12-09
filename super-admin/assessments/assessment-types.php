@@ -3,7 +3,7 @@
 //
 // Each class has its own list of assessment types (C.A 1, C.A 2, ... and
 // Exams). They become the mark columns on "Mark by Subject" / "Mark by
-// Student", in the order they were added. Report cards count the best four
+// Student", in the order they were added. Report cards count the best N (Settings > Grading)
 // C.A. scores plus the type named exactly "Exams", so the exam keeps that
 // name here. A type that already has marks can be edited but not deleted.
 declare(strict_types=1);
@@ -12,6 +12,8 @@ $pageTitle  = 'Assessment Types';
 $activePage = 'assessment-types';
 
 require_once __DIR__ . '/../settings.php';
+require_once __DIR__ . '/../../includes/grading.php';
+$bestCa = grading_best_ca($pdo);
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -214,11 +216,11 @@ foreach ($pdo->query("SELECT class_id, assessment_type, marks FROM assessment_ty
     }
     $summary[$cid]['names'][] = strtolower($name);
 }
-/** Report card total: best four C.A. maximums plus the exam. */
-$reportTotal = function (array $s): float {
+/** Report card total: best N C.A. maximums plus the exam. */
+$reportTotal = function (array $s) use ($bestCa): float {
     $ca = $s['ca'];
     rsort($ca);
-    return array_sum(array_slice($ca, 0, 4)) + (float) ($s['exam'] ?? 0);
+    return array_sum(array_slice($ca, 0, $bestCa)) + (float) ($s['exam'] ?? 0);
 };
 $hasDupes = fn(array $s) => count($s['names']) !== count(array_unique($s['names']));
 $fmt = fn($n) => rtrim(rtrim(number_format((float) $n, 2, '.', ''), '0'), '.');
@@ -265,7 +267,8 @@ require_once __DIR__ . '/sidebar.php';
           <div class="col">
             <h2 class="page-title mb-1">Assessment Types</h2>
             <p class="text-muted mb-0">The C.A.s and exam each class is marked on. They appear as columns when marking, in the order shown here.
-              Report cards count the <strong>best four C.A. scores plus the exam</strong>.</p>
+              Report cards count the <strong>best <?= (int) $bestCa ?> C.A. score<?= $bestCa === 1 ? '' : 's' ?> plus the exam</strong>
+              (<a href="../settings/grading.php">change in Settings &rsaquo; Grading</a>).</p>
           </div>
           <div class="col-auto mt-2 mt-md-0">
             <form method="get" class="form-inline">
@@ -299,7 +302,7 @@ require_once __DIR__ . '/sidebar.php';
               <?php if ($s): ?>
                 <p class="mb-3">Report card total for this class:
                   <strong><?= $h($fmt($reportTotal($s))) ?></strong>
-                  <span class="text-muted small">(best 4 C.A.s + exam)</span>
+                  <span class="text-muted small">(best <?= (int) $bestCa ?> C.A.s + exam)</span>
                   <?php if (!$hasExam): ?><span class="badge badge-warning ml-1">No exam yet</span><?php endif; ?>
                   <?php if ($hasDupes($s)): ?><span class="badge badge-danger ml-1">Same name used twice</span><?php endif; ?>
                 </p>

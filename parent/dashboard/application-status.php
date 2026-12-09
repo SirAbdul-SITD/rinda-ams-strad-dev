@@ -1,20 +1,22 @@
 <?php require('../settings.php');
 
 if (isset($_GET['ref'])) {
-  $ref = $_GET['ref'];
+  $ref = (string) $_GET['ref'];
 } else {
   header('Location: applications.php');
+  exit;
 }
 
 
-$query = "SELECT * FROM applications WHERE ref = ?";
+// Only the parent who applied (same email) can see an application.
+$query = "SELECT * FROM applications WHERE ref = ? AND email = ?";
 $stmt = $pdo->prepare($query);
-$stmt->execute([$ref]);
+$stmt->execute([$ref, $user_email]);
 $application_info = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$application_info) {
-  // throw new Exception("Invalid Application Reference Number");
   header('Location: applications.php');
+  exit;
 }
 
 $c_id = $application_info['class_id'];
@@ -333,6 +335,12 @@ if ($application_info['status'] == 'Initiated') {
                 <i class="fe fe-file-text  fe-16"></i>
                 <span class="ml-3 item-text">Results</span>
                 </i>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="timetable.php">
+                <i class="fe fe-clock fe-16"></i>
+                <span class="ml-3 item-text">Timetable</span>
               </a>
             </li>
             <li class="nav-item">

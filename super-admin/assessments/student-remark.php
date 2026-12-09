@@ -1,5 +1,8 @@
 <?php
 require_once('../settings.php');
+require_once __DIR__ . '/../../includes/grading.php';
+$GRADING = grading_scale($pdo);
+$GRADE_BEST_CA = grading_best_ca($pdo);
 
 
 if (!isset($_POST['student'])) {
@@ -249,7 +252,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <div class="row">
                                 <p class="text-muted">Class </p>
                                 <p class="student-class">
-                                  <?= displayIfEmpty($student['class']); ?>
+                                  <?= displayIfEmpty($student['class'] ?? ''); ?>
                                 </p>
                               </div>
                               <div class="row">
@@ -267,13 +270,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <div class="row">
                                 <p class="text-muted">Height At The Begining Of Term </p>
                                 <p class="student-religion">
-                                  <?= displayIfEmpty($result_info['start_height']); ?>
+                                  <?= displayIfEmpty($result_info['start_height'] ?? ''); ?>
                                 </p>
                               </div>
                               <div class="row">
                                 <p class="text-muted">Weight At The Begining Of Term </p>
                                 <p class="student-blood-group">
-                                  <?= displayIfEmpty($result_info['start_weight']); ?>
+                                  <?= displayIfEmpty($result_info['start_weight'] ?? ''); ?>
                                 </p>
                               </div>
                               <div class="row">
@@ -288,7 +291,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                   $stmt->bindParam(':pos', $pos);
                                   $stmt->execute();
                                   $class_teacher = $stmt->fetch(PDO::FETCH_ASSOC);
-                                  echo displayIfEmpty($class_teacher['full_name']);
+                                  echo displayIfEmpty($class_teacher['full_name'] ?? '');
 
                                   ?>
                                 </p>
@@ -296,13 +299,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <div class="row">
                                 <p class="text-muted">Award </p>
                                 <p class="student-weight">
-                                  <?= displayIfEmpty($result_info['award']); ?>
+                                  <?= displayIfEmpty($result_info['award'] ?? ''); ?>
                                 </p>
                               </div>
                               <div class="row">
                                 <p class="text-muted">Significant Contribution </p>
                                 <p class="student-disorder">
-                                  <?= displayIfEmpty($result_info['contributions']); ?>
+                                  <?= displayIfEmpty($result_info['contributions'] ?? ''); ?>
                                 </p>
                               </div>
                             </div>
@@ -331,20 +334,20 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <div class="row">
                                 <p class="text-muted">Total Days Present </p>
                                 <p class="student-admitted-term">
-                                  <?= displayIfEmpty($result_info['days_present']); ?>
+                                  <?= displayIfEmpty($result_info['days_present'] ?? ''); ?>
                                 </p>
                               </div>
                               <div class="row">
                                 <p class="text-muted">Height At The End Of Term </p>
                                 <p class="student-admitted-session">
-                                  <?= displayIfEmpty($result_info['end_height']); ?>
+                                  <?= displayIfEmpty($result_info['end_height'] ?? ''); ?>
                                 </p>
                               </div>
 
                               <div class="row">
                                 <p class="text-muted">Weight At The End Of Term </p>
                                 <p class="student-address">
-                                  <?= displayIfEmpty($result_info['end_weight']); ?>
+                                  <?= displayIfEmpty($result_info['end_weight'] ?? ''); ?>
                                 </p>
                               </div>
                               <div class="row">
@@ -359,7 +362,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                   $stmt->bindParam(':pos', $pos);
                                   $stmt->execute();
                                   $class_teacher = $stmt->fetch(PDO::FETCH_ASSOC);
-                                  echo displayIfEmpty($class_teacher['full_name']);
+                                  echo displayIfEmpty($class_teacher['full_name'] ?? '');
 
                                   ?>
                                 </p>
@@ -367,7 +370,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <div class="row">
                                 <p class="text-muted">Office Held </p>
                                 <p class="student-state">
-                                  <?= displayIfEmpty($result_info['office_held']); ?>
+                                  <?= displayIfEmpty($result_info['office_held'] ?? ''); ?>
                                 </p>
                               </div>
 
@@ -425,10 +428,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     <tr>
                       <th style='color: black'>SUBJECTS</th>
 
-                      <th style='color: black'>CA 1</th>
-                      <th style='color: black'>CA 2</th>
-                      <th style='color: black'>CA 3</th>
-                      <th style='color: black'>CA 4</th>
+                      <?php for ($ci = 1; $ci <= $GRADE_BEST_CA; $ci++): ?><th style='color: black'>CA <?= $ci ?></th><?php endfor; ?>
                       <?php
                       $exams = 'Exams';
                       $query_check_assessment_type = "SELECT * FROM assessment_types WHERE class_id = :class_id AND assessment_type = :exams";
@@ -469,7 +469,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                                AND m.session = :session
                                                AND m.term = :term
                                                AND t.assessment_type != :exams
-                                               ORDER BY m.mark DESC LIMIT 4";
+                                               ORDER BY m.mark DESC LIMIT " . (int) $GRADE_BEST_CA;
                       $stmt_ca_marks = $pdo->prepare($query_ca_marks);
                       $stmt_ca_marks->bindParam(':student_id', $id);
                       $stmt_ca_marks->bindParam(':subject_id', $subject_id);
@@ -487,7 +487,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       }
 
                       // Fill in empty cells if there are less than 4 CA marks
-                      for ($i = count($ca_marks); $i < 4; $i++) {
+                      for ($i = count($ca_marks); $i < $GRADE_BEST_CA; $i++) {
                         echo "<td></td>";
                       }
 
@@ -517,23 +517,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
                       // 			// Determine and display subject grade based on total marks
                       echo "<td class='text-left'>";
-                      if ($total_marks <= 40) {
-                        echo "'E'(Retake)";
-                      } elseif ($total_marks >= 41 && $total_marks <= 49) {
-                        echo "'D' FAIR";
-                      } elseif ($total_marks >= 50 && $total_marks <= 59) {
-                        echo "'C' (PASS)";
-                      } elseif ($total_marks >= 60 && $total_marks <= 69) {
-                        echo "'B-' (GOOD)";
-                      } elseif ($total_marks >= 70 && $total_marks <= 79) {
-                        echo "'B+' (GOOD SHOW)";
-                      } elseif ($total_marks >= 80 && $total_marks <= 89) {
-                        echo "'A-' (VERY GOOD)";
-                      } elseif ($total_marks >= 90 && $total_marks <= 100) {
-                        echo "'A+' (EXCELLENT)";
-                      } else {
-                        echo "Invalid Total Marks"; // or any default message
-                      }
+                      echo grade_label($total_marks, $GRADING);
                       echo "</td>";
 
 
@@ -562,7 +546,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                AND m.session = :session
                                AND m.term = :term
                                AND t.assessment_type != :exams
-                               ORDER BY m.mark DESC LIMIT 4";
+                               ORDER BY m.mark DESC LIMIT " . (int) $GRADE_BEST_CA;
                         $stmt_ca_marks = $pdo->prepare($query_ca_marks);
                         $stmt_ca_marks->bindParam(':student_id', $student_id);
                         $stmt_ca_marks->bindParam(':subject_id', $subject_id);
@@ -619,7 +603,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
           <?php
           if ($student['multiClass'] == 1) {
-            $islamiyyaClass_id = $student['`2ndClass_id`'];
+            $islamiyyaClass_id = $student['2ndClass_id'];
             ?>
 
             <!--<div class="row">-->
@@ -634,10 +618,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       <tr>
                         <th style='color: black'>SUBJECTS</th>
 
-                        <th style='color: black'>CA 1</th>
-                        <th style='color: black'>CA 2</th>
-                        <th style='color: black'>CA 3</th>
-                        <th style='color: black'>CA 4</th>
+                        <?php for ($ci = 1; $ci <= $GRADE_BEST_CA; $ci++): ?><th style='color: black'>CA <?= $ci ?></th><?php endfor; ?>
                         <?php
                         $exams = 'Exams';
                         $query_check_assessment_type = "SELECT * FROM assessment_types WHERE class_id = :class_id AND assessment_type = :exams";
@@ -678,7 +659,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                                AND m.session = :session
                                                AND m.term = :term
                                                AND t.assessment_type != :exams
-                                               ORDER BY m.mark DESC LIMIT 4";
+                                               ORDER BY m.mark DESC LIMIT " . (int) $GRADE_BEST_CA;
                         $stmt_ca_marks = $pdo->prepare($query_ca_marks);
                         $stmt_ca_marks->bindParam(':student_id', $id);
                         $stmt_ca_marks->bindParam(':subject_id', $subject_id);
@@ -696,7 +677,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         }
 
                         // Fill in empty cells if there are less than 4 CA marks
-                        for ($i = count($ca_marks); $i < 4; $i++) {
+                        for ($i = count($ca_marks); $i < $GRADE_BEST_CA; $i++) {
                           echo "<td></td>";
                         }
 
@@ -726,23 +707,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
                         // 			// Determine and display subject grade based on total marks
                         echo "<td class='text-left'>";
-                        if ($total_marks <= 40) {
-                          echo "'E'(Retake)";
-                        } elseif ($total_marks >= 41 && $total_marks <= 49) {
-                          echo "'D' FAIR";
-                        } elseif ($total_marks >= 50 && $total_marks <= 59) {
-                          echo "'C' (PASS)";
-                        } elseif ($total_marks >= 60 && $total_marks <= 69) {
-                          echo "'B-' (GOOD)";
-                        } elseif ($total_marks >= 70 && $total_marks <= 79) {
-                          echo "'B+' (GOOD SHOW)";
-                        } elseif ($total_marks >= 80 && $total_marks <= 89) {
-                          echo "'A-' (VERY GOOD)";
-                        } elseif ($total_marks >= 90 && $total_marks <= 100) {
-                          echo "'A+' (EXCELLENT)";
-                        } else {
-                          echo "Invalid Total Marks"; // or any default message
-                        }
+                        echo grade_label($total_marks, $GRADING);
                         echo "</td>";
 
 
@@ -754,9 +719,10 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         $top_student_id = null;
 
                         // Query to fetch all students in the class
-                        $query_student = "SELECT id FROM students WHERE class_id = :class_id OR `2ndClass_id` = :class_id";
+                        $query_student = "SELECT id FROM students WHERE class_id = :class_id OR `2ndClass_id` = :class_id2";
                         $stmt_student = $pdo->prepare($query_student);
                         $stmt_student->bindParam(':class_id', $islamiyyaClass_id, PDO::PARAM_INT);
+                        $stmt_student->bindParam(':class_id2', $islamiyyaClass_id, PDO::PARAM_INT);
                         $stmt_student->execute();
                         $studentss = $stmt_student->fetchAll(PDO::FETCH_ASSOC);
 
@@ -772,7 +738,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                AND m.session = :session
                                AND m.term = :term
                                AND t.assessment_type != :exams
-                               ORDER BY m.mark DESC LIMIT 4";
+                               ORDER BY m.mark DESC LIMIT " . (int) $GRADE_BEST_CA;
                           $stmt_ca_marks = $pdo->prepare($query_ca_marks);
                           $stmt_ca_marks->bindParam(':student_id', $student_id);
                           $stmt_ca_marks->bindParam(':subject_id', $subject_id);
@@ -850,34 +816,14 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
         <div class="modal-body m2">
           <div class="row">
 
-            <span class="col-4 text-center text-left" action="manage_parents.php" method="post">
-              <p>100 - 90</p>
-              <p>89 - 80</p>
-              <p>79 - 70</p>
-              <p>69 - 60</p>
-              <p>59 - 50</p>
-              <p>49 - 41</p>
-              <p>40 below</p>
+            <span class="col-4 text-center">
+              <?php foreach ($GRADING as $gb): ?><p><?= htmlspecialchars(grade_range_label($gb)) ?></p><?php endforeach; ?>
             </span>
-
-            <span class="col-4 text-center" action="manage_parents.php" method="post">
-              <p>--------------------</p>
-              <p>--------------------</p>
-              <p>--------------------</p>
-              <p>--------------------</p>
-              <p>--------------------</p>
-              <p>--------------------</p>
-              <p>--------------------</p>
+            <span class="col-4 text-center">
+              <?php foreach ($GRADING as $gb): ?><p>--------------------</p><?php endforeach; ?>
             </span>
-
-            <span class="col-4 text-left" action="manage_parents.php" method="post">
-              <p>'A+' (Excellent)</p>
-              <p>'A-' (Very Good) </p>
-              <p>'B+' (Good Show)</p>
-              <p>'B-' (Good)</p>
-              <p>'C' (Pass)</p>
-              <p>'D' (Fair)</p>
-              <p>'E' (Retake)</p>
+            <span class="col-4 text-left">
+              <?php foreach ($GRADING as $gb): ?><p>'<?= htmlspecialchars($gb['grade']) ?>'<?= trim((string) $gb['remark']) !== '' ? ' (' . htmlspecialchars($gb['remark']) . ')' : '' ?></p><?php endforeach; ?>
             </span>
 
 
@@ -1101,7 +1047,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                 </div>
                 <div class="form-group mb-3">
                   <label for="contributions">Significant Contribution</label>
-                  <input type="text" id="contributions" name="contributions" value="<?= $result_info['contribution'] ?>"
+                  <input type="text" id="contributions" name="contributions" value="<?= htmlspecialchars((string) ($result_info['contributions'] ?? ''), ENT_QUOTES) ?>"
                     class="form-control" placeholder="Contributions">
                 </div>
                 <input type="hidden" name="student_id" value="<?= $id ?>">

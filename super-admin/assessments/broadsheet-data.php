@@ -1,0 +1,109 @@
+<?php
+// Class results broadsheet: every student in a class against every subject for
+// one term, using the same rule as the report cards (best N C.A.s + exam,
+// Settings > Grading). Used by broadsheet.php and ../export.php?type=results.
+declare(strict_types=1);
+
+require_once __DIR__ . '/../../includes/grading.php';
+
+/**
+ * @return array{subjects: array<int,string>, students: list<array>, class: ?string}
+ *   students[i] = [id, admission_no, name, scores => [subject_id => total|null], total, average, position, grades => [...]]
+ */
+function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): array
+{
+    $scale = grading_scale($pdo);
+    $best = grading_best_ca($pdo);
+
+    $cls = $pdo->prepare('SELECT class FROM classes WHERE id = ?');
+    $cls->execute([$classId]);
+    $className = $cls->fetchColumn();
+
+    $st = $pdo->prepare('SELECT id, subject FROM subjects WHERE class_id = ? ORDER BY subject');
+    $st->execute([(string) $classId]);
+    $subjects = [];
+    foreach ($st as $r) {
+        $subjects[(int) $r['id']] = trim($r['subject']);
+    }
+
+    // Students: those marked in this class that term, plus those in the class now (current session only).
+    $st = $pdo->prepare("SELECT DISTINCT s.id, s.admission_no, TRIM(CONCAT(s.firstName, ' ', s.lastName)) AS name
+        FROM students s
+        WHERE s.id IN (SELECT m.student_id FROM assessment_marks m WHERE m.class_id = ? AND m.session = ? AND m.term = ?)
+           OR (s.status = 1 AND (s.class_id = ? OR (s.multiClass = 1 AND s.`2ndClass_id` = ?))
+               AND ? = (SELECT curr_session FROM general_settings LIMIT 1))
+        ORDER BY name");
+    $st->execute([$classId, $session, $term, $classId, $classId, $session]);
+    $students = $st->fetchAll(PDO::FETCH_ASSOC);
+
+    // All marks for those students in this class's subjects, that term.
+    $marks = [];
+    if ($students && $subjects) {
+        $ids = array_map(fn($s) => (int) $s['id'], $students);
+        $in = implode(',', array_fill(0, count($ids), '?'));
+        $sin = implode(',', array_fill(0, count($subjects), '?'));
+        $q = $pdo->prepare("SELECT m.student_id, m.subject_id, m.mark, t.assessment_type
+            FROM assessment_marks m INNER JOIN assessment_types t ON t.assessment_id = m.assessment_id
+            WHERE m.session = ? AND m.term = ? AND m.student_id IN ($in) AND m.subject_id IN ($sin)");
+        $q->execute(array_merge([$session, $term], $ids, array_keys($subjects)));
+        foreach ($q as $m) {
+            $k = $m['assessment_type'] === 'Exams' ? 'exam' : 'ca';
+            $marks[(int) $m['student_id']][(int) $m['subject_id']][$k][] = (float) $m['mark'];
+        }
+    }
+
+    $out = [];
+    foreach ($students as $s) {
+        $sid = (int) $s['id'];
+        $scores = [];
+        $grades = [];
+        $sum = 0.0;
+        $taken = 0;
+        foreach ($subjects as $subId => $_) {
+            $m = $marks[$sid][$subId] ?? null;
+            if ($m === null) {
+                $scores[$subId] = null;
+                $grades[$subId] = '';
+                continue;
+            }
+            $ca = $m['ca'] ?? [];
+            rsort($ca);
+            $total = array_sum(array_slice($ca, 0, $best)) + (float) ($m['exam'][0] ?? 0);
+            $scores[$subId] = $total;
+            $band = grade_for($total, $scale);
+            $grades[$subId] = $band ? $band['grade'] : '';
+            $sum += $total;
+            $taken++;
+        }
+        $out[] = ['id' => $sid, 'admission_no' => (string) $s['admission_no'], 'name' => $s['name'],
+            'scores' => $scores, 'grades' => $grades, 'total' => $sum, 'subjects_taken' => $taken,
+            'average' => $taken ? $sum / $taken : null, 'position' => null];
+    }
+
+    // Position by average (students with no marks are not ranked); ties share a position.
+    $ranked = array_filter($out, fn($r) => $r['average'] !== null);
+    uasort($ranked, fn($a, $b) => $b['average'] <=> $a['average']);
+    $pos = 0;
+    $prev = null;
+    $i = 0;
+    foreach ($ranked as $k => $r) {
+        $i++;
+        if ($prev === null || abs($r['average'] - $prev) > 0.0001) {
+            $pos = $i;
+            $prev = $r['average'];
+        }
+        $out[$k]['position'] = $pos;
+    }
+
+    return ['subjects' => $subjects, 'students' => $out, 'class' => $className === false ? null : (string) $className];
+}
+
+function broadsheet_ordinal(?int $n): string
+{
+    if ($n === null) {
+        return '';
+    }
+    $s = ['th', 'st', 'nd', 'rd'];
+    $v = $n % 100;
+    return $n . ($s[($v - 20) % 10] ?? $s[$v] ?? $s[0]);
+}

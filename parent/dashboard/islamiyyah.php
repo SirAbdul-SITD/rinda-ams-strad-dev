@@ -224,6 +224,12 @@ require_once('../settings.php');
               </a>
             </li>
             <li class="nav-item">
+              <a class="nav-link" href="timetable.php">
+                <i class="fe fe-clock fe-16"></i>
+                <span class="ml-3 item-text">Timetable</span>
+              </a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="timeline.php">
                 <i class="fe fe-mail fe-16"></i>
                 <span class="ml-3 item-text">Events</span>

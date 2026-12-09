@@ -6,6 +6,10 @@ render_module_sidebar([
     ['heading' => 'School'],
     ['label' => 'School & Term', 'href' => 'index.php', 'icon' => 'settings'],
     ['label' => 'Academic Years', 'href' => 'sessions.php', 'icon' => 'calendar'],
+    ['label' => 'Grading', 'href' => 'grading.php', 'icon' => 'award'],
     ['heading' => 'Access'],
     ['label' => 'Permissions', 'href' => 'permissions.php', 'icon' => 'shield'],
+    ['label' => 'Activity Log', 'href' => 'activity-log.php', 'icon' => 'activity'],
+    ['heading' => 'Data'],
+    ['label' => 'Backup', 'href' => 'backup.php', 'icon' => 'database'],
 ]);

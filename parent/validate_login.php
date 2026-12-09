@@ -1,6 +1,8 @@
 <?php
 // Include your database connection file (e.g., settings.php)
 require('db.php');
+require_once __DIR__ . '/../includes/activity-log.php';
+activity_log_watch_login('parent');
 
 // Check if form data is submitted via POST
 if ($_SERVER["REQUEST_METHOD"] == "POST") {

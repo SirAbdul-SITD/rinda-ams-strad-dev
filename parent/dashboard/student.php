@@ -173,6 +173,12 @@ if (!isset($_POST['admission_no'])) {
             </a>
           </li>
           <li class="nav-item">
+            <a class="nav-link" href="timetable.php">
+              <i class="fe fe-clock fe-16"></i>
+              <span class="ml-3 item-text">Timetable</span>
+            </a>
+          </li>
+          <li class="nav-item">
             <a class="nav-link" href="invoices.php">
               <i class="fe fe-dollar-sign  fe-16"></i>
               <span class="ml-3 item-text">Invoices</span>

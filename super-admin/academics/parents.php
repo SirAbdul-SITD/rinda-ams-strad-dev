@@ -143,6 +143,7 @@
                 <h2 class="mb-2 page-title">Parents List</h2>
               </div>
               <div class="col-auto">
+                <a class="btn btn-outline-success mr-2" href="../export.php?type=parents"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
                 <a href="add_parent.php">
                   <button type="button" class="btn btn-primary">
                     <span class="fe fe-plus fe-16 mr-3"></span>Add Parent

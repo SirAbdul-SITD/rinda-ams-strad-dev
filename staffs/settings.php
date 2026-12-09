@@ -32,6 +32,8 @@ if ($admin_rights !== 3) {
 
 // ---------- DB Connection ----------
 $pdo = create_pdo();
+require_once __DIR__ . '/../includes/activity-log.php';
+activity_log_watch_posts('staffs', $pdo);
 require_once __DIR__ . '/../includes/school-info.php';
 $SCH = school_info($pdo);
 

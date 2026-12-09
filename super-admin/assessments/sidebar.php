@@ -19,6 +19,7 @@ render_module_sidebar([
      'match' => ['student-remark.php']],
     ['label' => 'Compile Results', 'href' => 'compile.php', 'icon' => 'printer',
      'match' => ['print.php']],
+    ['label' => 'Broadsheet', 'href' => 'broadsheet.php', 'icon' => 'grid'],
     ['label' => 'Edit Past Results', 'href' => 'past-results.php', 'icon' => 'tool',
      'match' => ['past-students.php', 'past-subjects.php', 'past-student-assessment.php', 'past-subject-assessment.php']],
 ]);

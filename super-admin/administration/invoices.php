@@ -72,6 +72,7 @@ $sql = "
     s.id,
     CONCAT(s.firstName, ' ', s.lastName) AS full_name,
     c.class,
+    i.id AS invoice_id,
     i.invoice_ref,
     i.type,
     i.amount,
@@ -246,6 +247,7 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                 </div>
               </div>
               <div class="col-auto">
+                <a class="btn btn-outline-success mr-2" href="../export.php?<?= e(http_build_query(['type' => 'invoices', 'session' => $selectedSession, 'term' => $selectedTerm])) ?>"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
                 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#filterModal">
                   <span class="fe fe-filter fe-16 mr-2"></span>Filter
                 </button>
@@ -365,6 +367,9 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                               <input type="hidden" name="student_id" value="<?= (int) $inv['id'] ?>">
                               <button type="submit" class="dropdown-item">Change status</button>
                             </form>
+                            <?php if ($paid > 0 || $status === 'Paid'): ?>
+                              <a class="dropdown-item" href="receipt.php?id=<?= (int) $inv['invoice_id'] ?>" target="_blank" rel="noopener">Print receipt</a>
+                            <?php endif; ?>
 
                             <?php if (!empty($inv['parent_id'])): ?>
                               <form action="invoice-reminder.php" method="POST">

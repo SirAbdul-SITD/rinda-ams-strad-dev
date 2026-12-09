@@ -182,6 +182,10 @@ try {
               <div class="col">
                 <h2 class="mb-2 page-title">Active Students</h2>
               </div>
+              <div class="col-auto">
+                <a class="btn btn-outline-primary mr-2" href="import-students.php"><span class="fe fe-upload fe-16 mr-2"></span>Import</a>
+                <a class="btn btn-outline-success mr-2" href="../export.php?type=students"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
+              </div>
             </div>
 
             <div class="row my-4">

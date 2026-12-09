@@ -446,6 +446,75 @@ CREATE TABLE IF NOT EXISTS support_ticket_replies (
   KEY idx_ticket (ticket_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Settings > Grading: report-card grade bands and how many of the best C.A.
+-- scores count. Seeded with the bands the report cards always used.
+CREATE TABLE IF NOT EXISTS grading_scale (
+  id INT NOT NULL AUTO_INCREMENT,
+  min_score DECIMAL(6,2) NOT NULL,
+  max_score DECIMAL(6,2) NOT NULL,
+  grade VARCHAR(10) NOT NULL,
+  remark VARCHAR(60) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO grading_scale (min_score, max_score, grade, remark)
+SELECT * FROM (
+  SELECT 90 AS a, 100 AS b, 'A+' AS c, 'Excellent' AS d UNION ALL
+  SELECT 80, 89, 'A-', 'Very Good' UNION ALL
+  SELECT 70, 79, 'B+', 'Good Show' UNION ALL
+  SELECT 60, 69, 'B-', 'Good' UNION ALL
+  SELECT 50, 59, 'C', 'Pass' UNION ALL
+  SELECT 41, 49, 'D', 'Fair' UNION ALL
+  SELECT 0, 40, 'E', 'Retake'
+) defaults
+WHERE NOT EXISTS (SELECT 1 FROM grading_scale);
+
+CALL rinda_add_column('general_settings', 'ca_best_count', 'TINYINT UNSIGNED NOT NULL DEFAULT 4');
+
+-- Academics > Timetable: the school day's periods and each class's week.
+CREATE TABLE IF NOT EXISTS timetable_periods (
+  id INT NOT NULL AUTO_INCREMENT,
+  label VARCHAR(40) NOT NULL,
+  start_time TIME NOT NULL,
+  end_time TIME NOT NULL,
+  is_break TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS timetable_entries (
+  id INT NOT NULL AUTO_INCREMENT,
+  class_id INT NOT NULL,
+  day TINYINT NOT NULL,
+  period_id INT NOT NULL,
+  subject_id INT NULL,
+  teacher_id INT NULL,
+  note VARCHAR(60) NULL,
+  updated_by INT NULL,
+  updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_slot (class_id, day, period_id),
+  KEY idx_teacher (teacher_id, day, period_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Settings > Activity Log: sign-ins and changes in every portal (kept a year).
+CREATE TABLE IF NOT EXISTS activity_log (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  portal VARCHAR(20) NOT NULL,
+  user_id INT NULL,
+  user_name VARCHAR(160) NULL,
+  action VARCHAR(40) NOT NULL,
+  page VARCHAR(255) NOT NULL DEFAULT '',
+  summary VARCHAR(1000) NULL,
+  status SMALLINT NULL,
+  ip VARCHAR(45) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_created (created_at),
+  KEY idx_user (portal, user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- Academics > Parents: links whose parent row no longer exists. A new parent
 -- that reuses such an id would otherwise inherit the old parent's children.
 DELETE ps FROM parent_student ps

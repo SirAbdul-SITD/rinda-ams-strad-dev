@@ -268,6 +268,12 @@ if (isset($_POST['student_id'])) {
               </a>
             </li>
             <li class="nav-item">
+              <a class="nav-link" href="timetable.php">
+                <i class="fe fe-clock fe-16"></i>
+                <span class="ml-3 item-text">Timetable</span>
+              </a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="timeline.php">
                 <i class="fe fe-mail fe-16"></i>
                 <span class="ml-3 item-text">Events</span>
@@ -335,7 +341,7 @@ if (isset($_POST['student_id'])) {
                           <th>Type</th>
                           <th>Amount</th>
                           <th>Status</th>
-
+                          <th>Receipt</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -345,7 +351,7 @@ if (isset($_POST['student_id'])) {
                           $status = 'Paid';
 
                           $sql = "SELECT
-                          s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, 
+                          s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, i.id AS invoice_id, i.paid_amount,
                           c.class, 
                           i.invoice_ref, 
                           i.type, 
@@ -401,7 +407,14 @@ if (isset($_POST['student_id'])) {
                             </td>
 
                             <td>
-                              <?= $invoice['status'] ?>
+                              <?= htmlspecialchars((string) $invoice['status']) ?>
+                            </td>
+                            <td>
+                              <?php if ((float) $invoice['paid_amount'] > 0 || $invoice['status'] === 'Paid'): ?>
+                                <a class="btn btn-sm btn-outline-primary" href="receipt.php?id=<?= (int) $invoice['invoice_id'] ?>" target="_blank" rel="noopener"><span class="fe fe-printer mr-1"></span>Receipt</a>
+                              <?php else: ?>
+                                <span class="text-muted">&mdash;</span>
+                              <?php endif; ?>
                             </td>
                           </tr>
                         <?php endforeach; ?>
