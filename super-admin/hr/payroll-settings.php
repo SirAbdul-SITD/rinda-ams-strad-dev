@@ -199,16 +199,14 @@ try {
               <div class="custom-control custom-switch mb-2"><input type="checkbox" class="custom-control-input" id="abs" name="absence_deduction_on" value="1" <?= $check('absence_deduction_on') ?>><label class="custom-control-label" for="abs">Deduct pay for unexplained absence</label></div>
               <p class="small text-muted">Days marked absent in staff attendance that are not covered by approved leave are deducted at basic salary ÷ working days in the month.</p>
               <div class="border rounded p-3 small bg-light">
-                <strong>Using both?</strong> Each absent day is charged only once:
+                <strong>Using both?</strong> They are separate and both apply:
                 <ul class="mb-2 pl-3 mt-1">
-                  <li>If a penalty was given on that day, the penalty is charged and the automatic deduction skips the day.</li>
-                  <li>Otherwise the automatic deduction takes one day's pay.</li>
-                  <li>Days on approved leave are never charged.</li>
+                  <li><strong>Absence deduction</strong> = not paying for a day that wasn't worked (one day's pay per absent day without approved leave).</li>
+                  <li><strong>Penalties</strong> = fines you record yourself. Every one is charged.</li>
                 </ul>
-                For this to work, give the penalty the <em>same date</em> as the absence. The simplest setup is to pick one:
-                <strong>automatic deduction</strong> for every absence, or <strong>penalties</strong> if you prefer to decide case by case.
+                So if absence deduction is on, don't also record an "absent" penalty for the same day unless you mean the person to lose both the day's pay and the fine.
                 <?php if ($check('absence_deduction_on') && $absenceTypes): ?>
-                  <div class="text-warning mt-2"><span class="fe fe-alert-triangle mr-1"></span>You also have a penalty type for absence (<?= $h(implode(', ', $absenceTypes)) ?>). Use it only when you want a fixed fine <em>instead of</em> the day's pay.</div>
+                  <div class="text-warning mt-2"><span class="fe fe-alert-triangle mr-1"></span>You also have a penalty type for absence (<?= $h(implode(', ', $absenceTypes)) ?>). With absence deduction on, using it as well charges the day's pay <em>and</em> the fine.</div>
                 <?php endif; ?>
               </div>
             </div>
