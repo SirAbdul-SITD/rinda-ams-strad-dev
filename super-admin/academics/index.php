@@ -1,324 +1,238 @@
 <?php
+// Academics dashboard: students and classes at a glance, today's attendance,
+// admissions, gaps to fix (no class teacher, no subject teacher, no parent
+// linked), recent students and upcoming birthdays.
 declare(strict_types=1);
 
-require('../settings.php');
+$pageTitle  = 'Academics Dashboard';
+$activePage = 'dashboard';
 
-// ---- helpers ----
-function e(string $v): string
-{
-  return htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+require_once __DIR__ . '/../settings.php';
+require_once __DIR__ . '/../includes/dash.php';
+
+$h = 'dash_h';
+
+// ---- Students
+$genderRows = dash_rows($pdo, "SELECT LOWER(COALESCE(gender, '')) AS g, COUNT(*) AS n FROM students WHERE status = 1 GROUP BY LOWER(COALESCE(gender, ''))");
+$students = (int) array_sum(array_column($genderRows, 'n'));
+$boys = $girls = 0;
+foreach ($genderRows as $r) {
+    if ($r['g'] === 'male') $boys = (int) $r['n'];
+    if ($r['g'] === 'female') $girls = (int) $r['n'];
+}
+$unset = $students - $boys - $girls;
+$genderNote = $boys + $girls > 0
+    ? number_format($boys) . ' boys · ' . number_format($girls) . ' girls' . ($unset > 0 ? ' · ' . number_format($unset) . ' not set' : '')
+    : 'Active students';
+
+// ---- Classes, with their size and class teacher
+$classRows = dash_rows($pdo,
+    "SELECT c.id, c.class,
+            (SELECT COUNT(*) FROM students s WHERE s.class_id = c.id AND s.status = 1) AS students,
+            (SELECT COUNT(*) FROM students s WHERE s.class_id = c.id AND s.status = 1 AND LOWER(s.gender) = 'male') AS boys,
+            (SELECT COUNT(*) FROM students s WHERE s.class_id = c.id AND s.status = 1 AND LOWER(s.gender) = 'female') AS girls,
+            (SELECT GROUP_CONCAT(CONCAT(st.first_name, ' ', st.last_name) ORDER BY a.pos SEPARATOR ', ')
+               FROM assigned_classes a JOIN staffs st ON st.id = a.teacher_id WHERE a.class_id = c.id) AS teachers
+       FROM classes c WHERE c.status = 1");
+usort($classRows, fn($a, $b) => strnatcasecmp((string) $a['class'], (string) $b['class']));
+$classes = count($classRows);
+$noTeacher = count(array_filter($classRows, fn($c) => !$c['teachers']));
+
+// ---- Subjects (the teacher is subjects.assigned)
+$subjects = dash_int($pdo, 'SELECT COUNT(*) FROM subjects WHERE status = 1');
+$subjectsNoTeacher = dash_int($pdo,
+    'SELECT COUNT(*) FROM subjects sb LEFT JOIN staffs st ON st.id = sb.assigned WHERE sb.status = 1 AND st.id IS NULL');
+
+// ---- Parents
+$parents = dash_int($pdo, 'SELECT COUNT(*) FROM parents WHERE status = 1');
+$noParent = dash_int($pdo,
+    'SELECT COUNT(*) FROM students s WHERE s.status = 1 AND NOT EXISTS (SELECT 1 FROM parent_student ps WHERE ps.student_id = s.id)');
+$noClass = dash_int($pdo, 'SELECT COUNT(*) FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.status = 1 AND c.id IS NULL');
+
+// ---- Attendance today (marked by class teachers in the staff portal)
+$today = dash_rows($pdo, 'SELECT status, COUNT(*) AS n, COUNT(DISTINCT class_id) AS classes FROM attendance WHERE date = CURDATE() GROUP BY status');
+$present = $absent = 0;
+foreach ($today as $r) {
+    if ($r['status'] === 'Present') $present = (int) $r['n'];
+    if ($r['status'] === 'Absent') $absent = (int) $r['n'];
+}
+$classesMarked = dash_int($pdo, 'SELECT COUNT(DISTINCT class_id) FROM attendance WHERE date = CURDATE()');
+$lastMarked = dash_val($pdo, 'SELECT MAX(date) FROM attendance');
+$markedPct = $present + $absent > 0 ? round($present / ($present + $absent) * 100, 1) : null;
+
+// ---- Admissions ("Initiated" = form started but not sent, "Submitted" = waiting for review)
+$apps = ['Initiated' => 0, 'Submitted' => 0, 'Admitted' => 0];
+foreach (dash_rows($pdo, 'SELECT status, COUNT(*) AS n FROM applications GROUP BY status') as $r) {
+    if (isset($apps[$r['status']])) $apps[$r['status']] = (int) $r['n'];
+}
+$waiting = dash_rows($pdo,
+    "SELECT a.ref, a.student_firstName, a.student_lastName, a.apply_datetime, a.created_at, c.class
+       FROM applications a LEFT JOIN classes c ON c.id = a.class_id
+      WHERE a.status = 'Submitted' ORDER BY a.id DESC LIMIT 5");
+
+// ---- Recent students and birthdays
+$recent = dash_rows($pdo,
+    "SELECT s.admission_no, s.firstName, s.lastName, s.join_date, c.class
+       FROM students s LEFT JOIN classes c ON c.id = s.class_id
+      WHERE s.status = 1 ORDER BY s.id DESC LIMIT 6");
+$birthdays = dash_rows($pdo,
+    "SELECT s.admission_no, s.firstName, s.lastName, s.dob, c.class,
+            DATEDIFF(DATE_ADD(s.dob, INTERVAL (YEAR(CURDATE()) - YEAR(s.dob) + (DATE_FORMAT(s.dob, '%m%d') < DATE_FORMAT(CURDATE(), '%m%d'))) YEAR), CURDATE()) AS days
+       FROM students s LEFT JOIN classes c ON c.id = s.class_id
+      WHERE s.status = 1 AND s.dob IS NOT NULL AND s.dob > '1900-01-01'
+     HAVING days BETWEEN 0 AND 13 ORDER BY days LIMIT 6");
+
+// ---- Needs attention
+$attention = [];
+if ($apps['Submitted'] > 0) {
+    $attention[] = ['level' => 'warning', 'icon' => 'file-plus', 'href' => 'applications.php',
+        'text' => dash_plural($apps['Submitted'], 'application') . ' waiting for review'];
+}
+if ($noClass > 0) {
+    $attention[] = ['level' => 'warning', 'icon' => 'users', 'href' => 'class_management.php',
+        'text' => dash_plural($noClass, 'active student') . ' with no class'];
+}
+if ($noTeacher > 0) {
+    $attention[] = ['level' => 'info', 'icon' => 'user-x', 'href' => 'classes.php',
+        'text' => dash_plural($noTeacher, 'class', 'classes') . ' without a class teacher'];
+}
+if ($subjectsNoTeacher > 0) {
+    $attention[] = ['level' => 'info', 'icon' => 'book', 'href' => 'subjects.php',
+        'text' => dash_plural($subjectsNoTeacher, 'subject') . ' without a teacher'];
+}
+if ($noParent > 0) {
+    $attention[] = ['level' => 'info', 'icon' => 'link', 'href' => 'parents.php',
+        'text' => dash_plural($noParent, 'student') . ' with no parent linked (they can\'t use the parent portal)'];
+}
+$periods = dash_val($pdo, 'SELECT COUNT(*) FROM timetable_periods');
+if ($periods !== null && (int) $periods === 0) {
+    $attention[] = ['level' => 'info', 'icon' => 'clock', 'href' => 'timetable.php?view=periods', 'text' => 'Timetable periods are not set up'];
 }
 
-function safeCount(PDO $pdo, string $sql, array $params = []): int
-{
-  try {
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute($params);
-    return (int) $stmt->fetchColumn();
-  } catch (Throwable $ex) {
-    error_log('[Dashboard] Count query failed: ' . $ex->getMessage() . ' | SQL: ' . $sql);
-    return 0;
-  }
-}
-
-// ---- dashboard counts ----
-$total_students = safeCount($pdo, "SELECT COUNT(*) FROM students WHERE status = ?", [1]);
-$total_teachers = safeCount($pdo, "SELECT COUNT(*) FROM staffs WHERE status = ?", [1]);
-$total_classes = safeCount($pdo, "SELECT COUNT(*) FROM classes WHERE status = ?", [1]);
-$total_parents = safeCount($pdo, "SELECT COUNT(*) FROM parents WHERE status = ?", [1]);
-
-// Pending Admissions: correct logic if your workflow stores pending as a string status
-$pending_admissions = safeCount($pdo, "SELECT COUNT(*) FROM applications WHERE status != ?", ['Admitted']);
-
-// ---- safe defaults for navbar vars (in case something is missing somewhere) ----
-$unread_notifications = isset($unread_notifications) ? (int) $unread_notifications : 0;
-$gender = isset($gender) ? (string) $gender : 'Male';
-$full_name = isset($full_name) && $full_name !== '' ? (string) $full_name : 'Super Admin';
-$account_type = isset($account_type) && $account_type !== '' ? (string) $account_type : 'Super Admin';
+$extraHead = dash_css();
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/sidebar.php';
 ?>
-<!doctype html>
-<html lang="en">
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <?= dash_header('Academics', date('l, j F Y') . ' · ' . dash_term_label((int) ($term ?? 1), (string) ($curr_session ?? ''))) ?>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Dashboard - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <link href="../overpass-font.css" rel="stylesheet">
-  <link rel="stylesheet" href="../css/feather.css">
-  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .card {
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    }
-
-    .stat-card {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-    }
-
-    .stat-card.success {
-      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-    }
-
-    .stat-card.warning {
-      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    }
-
-    .stat-card.info {
-      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-    }
-
-    .quick-action-card {
-      transition: transform 0.2s, box-shadow 0.2s;
-      cursor: pointer;
-    }
-
-    .quick-action-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-    }
-  </style>
-</head>
-
-<body class="vertical light">
-  <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2 position-relative" href="./#" data-toggle="modal"
-            data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span><?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
-            <?php if ($unread_notifications > 0): ?>
-              <span class="notification-badge"><?= (int) $unread_notifications ?></span>
-            <?php endif; ?>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php if ($gender === 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class="col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= e($full_name); ?></p>
-              <strong><?= e($account_type); ?></strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item" href="../profile/index.php">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-
-    <?php require_once __DIR__ . '/sidebar.php'; ?>
-
-    <main role="main" class="main-content">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="row align-items-center mb-4">
-              <div class="col">
-                <h2 class="h4 page-title text-primary">Welcome, Super Admin! 👋</h2>
-                <p class="text-muted mb-0">Here's an overview of your institution today</p>
-              </div>
-              <div class="col-auto">
-                <span class="text-muted mr-2"><?php echo date('l, F j, Y'); ?></span>
-              </div>
-            </div>
-
-            <!-- Statistics Cards -->
-            <div class="row mb-4">
-              <div class="col-md-6 col-xl-3 mb-4">
-                <div class="card shadow stat-card">
-                  <div class="card-body">
-                    <div class="row align-items-center">
-                      <div class="col-3 text-center">
-                        <span class="circle circle-sm bg-white bg-opacity-25">
-                          <i class="fe fe-smile fe-16 text-primary"></i>
-                        </span>
-                      </div>
-                      <div class="col pr-0">
-                        <p class="small text-white-50 mb-0">Students</p>
-                        <span class="h3 mb-0 text-white"><?= (int) $total_students; ?></span>
-                        <span class="small text-white-50">Active</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-6 col-xl-3 mb-4">
-                <div class="card shadow stat-card success">
-                  <div class="card-body">
-                    <div class="row align-items-center">
-                      <div class="col-3 text-center">
-                        <span class="circle circle-sm bg-white bg-opacity-25">
-                          <i class="fe fe-user fe-16 text-success"></i>
-                        </span>
-                      </div>
-                      <div class="col pr-0">
-                        <p class="small text-white-50 mb-0">Teachers</p>
-                        <span class="h3 mb-0 text-white"><?= (int) $total_teachers; ?></span>
-                        <span class="small text-white-50">Active</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-6 col-xl-3 mb-4">
-                <div class="card shadow stat-card info">
-                  <div class="card-body">
-                    <div class="row align-items-center">
-                      <div class="col-3 text-center">
-                        <span class="circle circle-sm bg-white bg-opacity-25">
-                          <i class="fe fe-home fe-16 text-info"></i>
-                        </span>
-                      </div>
-                      <div class="col pr-0">
-                        <p class="small text-white-50 mb-0">Classes</p>
-                        <span class="h3 mb-0 text-white"><?= (int) $total_classes; ?></span>
-                        <span class="small text-white-50">Active</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-6 col-xl-3 mb-4">
-                <div class="card shadow stat-card warning">
-                  <div class="card-body">
-                    <div class="row align-items-center">
-                      <div class="col-3 text-center">
-                        <span class="circle circle-sm bg-white bg-opacity-25">
-                          <i class="fe fe-users fe-16 text-warning"></i>
-                        </span>
-                      </div>
-                      <div class="col pr-0">
-                        <p class="small text-white-50 mb-0">Parents</p>
-                        <span class="h3 mb-0 text-white"><?= (int) $total_parents; ?></span>
-                        <span class="small text-white-50">Active</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Quick Actions -->
-            <div class="row mb-4">
-              <div class="col-12">
-                <div class="card shadow">
-                  <div class="card-header">
-                    <h5 class="card-title mb-0">Quick Actions</h5>
-                  </div>
-                  <div class="card-body">
-                    <div class="row">
-                      <div class="col-md-3 col-sm-6 mb-3">
-                        <div class="quick-action-card card border-0 bg-light text-center p-3"
-                          onclick="window.location.href='students.php'">
-                          <i class="fe fe-smile fe-32 text-primary mb-2"></i>
-                          <h6>Manage Students</h6>
-                          <small class="text-muted">View and edit students</small>
-                        </div>
-                      </div>
-                      <div class="col-md-3 col-sm-6 mb-3">
-                        <div class="quick-action-card card border-0 bg-light text-center p-3"
-                          onclick="window.location.href='subjects.php'">
-                          <i class="fe fe-server fe-32 text-success mb-2"></i>
-                          <h6>Manage Subjects</h6>
-                          <small class="text-muted">View and edit subjects</small>
-                        </div>
-                      </div>
-                      <div class="col-md-3 col-sm-6 mb-3">
-                        <div class="quick-action-card card border-0 bg-light text-center p-3"
-                          onclick="window.location.href='classes.php'">
-                          <i class="fe fe-home fe-32 text-info mb-2"></i>
-                          <h6>Manage Classes</h6>
-                          <small class="text-muted">View and edit classes</small>
-                        </div>
-                      </div>
-                      <div class="col-md-3 col-sm-6 mb-3">
-                        <div class="quick-action-card card border-0 bg-light text-center p-3"
-                          onclick="window.location.href='parents.php'">
-                          <i class="fe fe-users fe-32 text-warning mb-2"></i>
-                          <h6>Manage Parents</h6>
-                          <small class="text-muted">View and edit parents</small>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Pending Admissions -->
-            <div class="row mb-4">
-              <div class="col-12">
-                <div class="card shadow">
-                  <div class="card-header">
-                    <h5 class="card-title mb-0">Pending Admissions</h5>
-                  </div>
-                  <div class="card-body">
-                    <span class="h4 text-primary"><?= (int) $pending_admissions; ?></span>
-                    pending student admission(s).
-                    <a href="applications.php" class="btn btn-sm btn-outline-primary ml-3">Review Applications</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
+        <div class="row">
+          <?= dash_kpi('Students', number_format($students), $genderNote, 'users', 'info', 'students.php') ?>
+          <?= dash_kpi('Classes', number_format($classes), $noTeacher ? dash_plural($noTeacher, 'class', 'classes') . ' without a teacher' : 'All have a class teacher', 'layers', 'success', 'classes.php') ?>
+          <?= dash_kpi('Subjects', number_format($subjects), $subjectsNoTeacher ? dash_plural($subjectsNoTeacher, 'subject') . ' without a teacher' : 'All have a teacher', 'book', 'primary', 'subjects.php') ?>
+          <?= dash_kpi('Parents', number_format($parents), $noParent ? dash_plural($noParent, 'student') . ' not linked' : 'Every student is linked', 'user-check', 'warning', 'parents.php') ?>
         </div>
+
+        <div class="row">
+          <?= dash_kpi('Present today', $markedPct === null ? '—' : $markedPct . '%',
+              $present + $absent > 0 ? "$present present · $absent absent · " . dash_plural($classesMarked, 'class', 'classes') . ' marked'
+                  : ($lastMarked ? 'Not marked today · last ' . date('j M Y', strtotime((string) $lastMarked)) : 'No attendance marked yet'),
+              'check-square', 'success', '', $markedPct) ?>
+          <?= dash_kpi('Applications to review', number_format($apps['Submitted']), number_format($apps['Initiated']) . ' started but not sent', 'file-plus', $apps['Submitted'] ? 'warning' : 'success', 'applications.php') ?>
+          <?= dash_kpi('Admitted', number_format($apps['Admitted']), 'From online applications', 'award', 'primary', 'admissions.php') ?>
+          <?= dash_kpi('No class', number_format($noClass), 'Active students without a class', 'alert-circle', $noClass ? 'danger' : 'success', 'class_management.php') ?>
+        </div>
+
+        <div class="row">
+          <?= dash_attention($attention) ?>
+          <?= dash_quick([
+              ['admit_student.php', 'user-plus', 'Admit student', 'text-success'],
+              ['import-students.php', 'upload', 'Import students', 'text-info'],
+              ['promotion.php', 'trending-up', 'Promote', 'text-primary'],
+              ['timetable.php', 'clock', 'Timetable', 'text-warning'],
+              ['id-cards.php', 'credit-card', 'ID cards', 'text-primary'],
+              ['class_management.php', 'shuffle', 'Class management', 'text-secondary'],
+              ['parents.php', 'user-check', 'Parents', 'text-success'],
+              ['applications.php', 'inbox', 'Applications', 'text-danger'],
+          ]) ?>
+        </div>
+
+        <div class="row">
+          <?= dash_card_open('Students per class', 'col-lg-7', 'classes.php', 'All classes') ?>
+            <div class="card-body">
+              <?php if ($classRows): ?>
+                <div class="chart-box" style="height: <?= max(220, 26 * count($classRows) + 60) ?>px"><canvas id="classChart"></canvas></div>
+              <?php else: ?>
+                <p class="text-muted mb-0">No classes yet.</p>
+              <?php endif; ?>
+            </div>
+          <?= dash_card_close() ?>
+
+          <?= dash_card_open('Class teachers', 'col-lg-5', 'classes.php', 'Assign') ?>
+            <div class="table-responsive">
+              <table class="table table-sm table-hover mb-0">
+                <thead><tr><th>Class</th><th class="text-right">Students</th><th>Class teacher</th></tr></thead>
+                <tbody>
+                  <?php if (!$classRows): ?><tr><td colspan="3" class="text-center text-muted py-3">No classes yet.</td></tr><?php endif; ?>
+                  <?php foreach ($classRows as $c): ?>
+                    <tr>
+                      <td><?= $h($c['class']) ?></td>
+                      <td class="text-right"><?= (int) $c['students'] ?></td>
+                      <td class="text-truncate" style="max-width: 200px"><?= $c['teachers'] ? $h($c['teachers']) : '<span class="text-warning">Not assigned</span>' ?></td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            </div>
+          <?= dash_card_close() ?>
+        </div>
+
+        <div class="row">
+          <?= dash_card_open('Applications waiting', 'col-lg-4', 'applications.php', 'All applications') ?>
+            <div class="list-group list-group-flush">
+              <?php if (!$waiting) echo dash_empty('No applications waiting for review.'); ?>
+              <?php foreach ($waiting as $a):
+                  $when = $a['apply_datetime'] ?: $a['created_at'];
+                  echo dash_row(trim($a['student_firstName'] . ' ' . $a['student_lastName']) ?: 'Unnamed applicant',
+                      ($a['class'] ? 'For ' . $a['class'] : 'Class not chosen') . ($when ? ' · ' . date('j M', strtotime((string) $when)) : ''),
+                      '<span class="fe fe-chevron-right text-muted"></span>', 'application-status.php?ref=' . rawurlencode((string) $a['ref']));
+              endforeach; ?>
+            </div>
+          <?= dash_card_close() ?>
+
+          <?= dash_card_open('Recently added students', 'col-lg-4', 'students.php', 'All students') ?>
+            <div class="list-group list-group-flush">
+              <?php if (!$recent) echo dash_empty('No students yet.'); ?>
+              <?php foreach ($recent as $s):
+                  echo dash_row($s['firstName'] . ' ' . $s['lastName'], trim(($s['class'] ?? 'No class') . ' · ' . $s['admission_no'], ' ·'),
+                      $s['join_date'] ? '<small class="text-muted">' . $h(date('j M Y', strtotime((string) $s['join_date']))) . '</small>' : '',
+                      'student.php?admission_no=' . rawurlencode((string) $s['admission_no']));
+              endforeach; ?>
+            </div>
+          <?= dash_card_close() ?>
+
+          <?= dash_card_open('Birthdays in the next two weeks', 'col-lg-4') ?>
+            <div class="list-group list-group-flush">
+              <?php if (!$birthdays) echo dash_empty('No birthdays in the next two weeks.'); ?>
+              <?php foreach ($birthdays as $b):
+                  $d = (int) $b['days'];
+                  $next = date('Y-m-d', strtotime("+$d days"));
+                  echo dash_row($b['firstName'] . ' ' . $b['lastName'], (string) ($b['class'] ?? ''),
+                      '<small class="' . ($d === 0 ? 'text-success font-weight-bold' : 'text-muted') . '">' . ($d === 0 ? 'Today' : ($d === 1 ? 'Tomorrow' : 'In ' . $d . ' days')) . '</small>',
+                      'student.php?admission_no=' . rawurlencode((string) $b['admission_no']), dash_date_badge($next));
+              endforeach; ?>
+            </div>
+          <?= dash_card_close() ?>
+        </div>
+
       </div>
-
-      <!-- Notifications modal -->
-      <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
-
-      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
-
-    </main>
+    </div>
   </div>
-
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src="../js/apps.js"></script>
-</body>
-
-</html>
+</main>
+<?php
+$chart = [
+    'labels' => array_column($classRows, 'class'),
+    'boys' => array_map('intval', array_column($classRows, 'boys')),
+    'girls' => array_map('intval', array_column($classRows, 'girls')),
+    'other' => array_map(fn($c) => (int) $c['students'] - (int) $c['boys'] - (int) $c['girls'], $classRows),
+];
+$extraScripts = dash_chart_js() . '<script>(function(){var d=' . dash_json($chart) . ';'
+    . "DashChart.bar('classChart', d.labels, ["
+    . "{label:'Boys', data:d.boys, backgroundColor:'#1b68ff'},"
+    . "{label:'Girls', data:d.girls, backgroundColor:'#f06292'},"
+    . "{label:'Not set', data:d.other, backgroundColor:'#ced4da'}], {horizontal:true, stacked:true});})();</script>";
+require_once __DIR__ . '/../includes/foot.php';

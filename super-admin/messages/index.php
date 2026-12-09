@@ -5,6 +5,31 @@ $pageTitle  = 'Messages';
 $activePage = 'messages-dashboard';
 
 require_once __DIR__ . '/../settings.php';
+require_once __DIR__ . '/../includes/dash.php';
+require_once __DIR__ . '/../../includes/support-tickets.php';
+try {
+    tickets_ensure_tables($pdo);
+} catch (Throwable $e) {
+    error_log('messages dashboard: ' . $e->getMessage());
+}
+
+// ---- Summary: help requests, reach, and what has been sent recently
+$ticketRows = dash_rows($pdo,
+    "SELECT t.id, t.subject, t.requester_type, t.status, t.last_reply_by, t.updated_at,
+            CASE WHEN t.requester_type = 'parent' THEN (SELECT CONCAT(p.firstName, ' ', p.lastName) FROM parents p WHERE p.id = t.requester_id)
+                 ELSE (SELECT CONCAT(s.first_name, ' ', s.last_name) FROM staffs s WHERE s.id = t.requester_id) END AS who
+       FROM support_tickets t WHERE t.status IN ('open', 'in_progress') ORDER BY t.last_reply_by = 'requester' DESC, t.updated_at DESC");
+$awaiting = count(array_filter($ticketRows, fn($t) => $t['last_reply_by'] === 'requester'));
+$parentsTotal = dash_int($pdo, 'SELECT COUNT(*) FROM parents WHERE status = 1');
+$parentsEmail = dash_int($pdo, "SELECT COUNT(*) FROM parents WHERE status = 1 AND email LIKE '%@%'");
+$parentsPhone = dash_int($pdo, "SELECT COUNT(*) FROM parents WHERE status = 1 AND COALESCE(phoneNumber, '') <> ''");
+$staffMsgs = dash_int($pdo, 'SELECT COUNT(*) FROM staff_messages WHERE created_at >= CURDATE() - INTERVAL 30 DAY');
+$notices = dash_rows($pdo,
+    'SELECT title, start_date, end_date, date_posted FROM notices
+      WHERE start_date <= CURDATE() + INTERVAL 30 DAY AND (end_date IS NULL OR end_date >= CURDATE())
+      ORDER BY start_date DESC LIMIT 5');
+$noticesLive = count(array_filter($notices, fn($n) => strtotime((string) $n['start_date']) <= time()));
+$extraHead = dash_css();
 require_once __DIR__ . '/../includes/head.php';
 require_once __DIR__ . '/../includes/topbar.php';
 require_once __DIR__ . '/sidebar.php';
@@ -13,7 +38,41 @@ require_once __DIR__ . '/sidebar.php';
   <div class="container-fluid">
     <div class="row justify-content-center">
       <div class="col-12">
-        <div class="w-75 mx-auto text-center py-5 my-4">
+        <?= dash_header('Messages', 'Help requests, notices and messages to parents and staff') ?>
+
+        <div class="row">
+          <?= dash_kpi('Help requests', number_format($awaiting), $awaiting ? 'Waiting for your reply · ' . count($ticketRows) . ' open' : count($ticketRows) . ' open, all answered', 'life-buoy', $awaiting ? 'warning' : 'success', 'support-tickets.php') ?>
+          <?= dash_kpi('Parents by email', $parentsTotal ? round($parentsEmail / $parentsTotal * 100) . '%' : '—', "$parentsEmail of $parentsTotal have an email address", 'mail', 'primary', 'parent-contacts.php', $parentsTotal ? round($parentsEmail / $parentsTotal * 100) : null) ?>
+          <?= dash_kpi('Parents by phone', $parentsTotal ? round($parentsPhone / $parentsTotal * 100) . '%' : '—', "$parentsPhone of $parentsTotal have a phone number", 'phone', 'info', 'parent-contacts.php', $parentsTotal ? round($parentsPhone / $parentsTotal * 100) : null) ?>
+          <?= dash_kpi('Staff messages', number_format($staffMsgs), 'Sent in the last 30 days', 'send', 'success', 'staff-contacts.php') ?>
+        </div>
+
+        <div class="row">
+          <?= dash_card_open('Open help requests', 'col-lg-7', 'support-tickets.php', 'All requests') ?>
+            <div class="list-group list-group-flush">
+              <?php if (!$ticketRows) echo dash_empty('No open help requests.'); ?>
+              <?php foreach (array_slice($ticketRows, 0, 5) as $t):
+                  $waiting = $t['last_reply_by'] === 'requester';
+                  echo dash_row((string) $t['subject'], ucfirst((string) $t['requester_type']) . ($t['who'] ? ' · ' . $t['who'] : '') . ' · ' . date('j M', strtotime((string) $t['updated_at'])),
+                      '<span class="badge badge-pill badge-' . ($waiting ? 'warning">Needs reply' : 'light">Answered') . '</span>',
+                      'support-tickets.php?id=' . (int) $t['id']);
+              endforeach; ?>
+            </div>
+          <?= dash_card_close() ?>
+          <?= dash_card_open('Notices', 'col-lg-5', '../administration/notice-board.php', 'Notice board', $noticesLive ? $noticesLive . ' showing now' : '') ?>
+            <div class="list-group list-group-flush">
+              <?php if (!$notices) echo dash_empty('No current or upcoming notices.'); ?>
+              <?php foreach ($notices as $n):
+                  $live = strtotime((string) $n['start_date']) <= time();
+                  echo dash_row((string) $n['title'], $n['end_date'] ? 'Until ' . date('j M Y', strtotime((string) $n['end_date'])) : 'No end date',
+                      '<small class="' . ($live ? 'text-success' : 'text-muted') . '">' . ($live ? 'Showing' : 'Starts ' . date('j M', strtotime((string) $n['start_date']))) . '</small>',
+                      '../administration/notice-board.php', dash_date_badge((string) $n['start_date']));
+              endforeach; ?>
+            </div>
+          <?= dash_card_close() ?>
+        </div>
+
+        <div class="w-75 mx-auto text-center py-4 my-2">
           <h2 class="page-title mb-0">Get in touch</h2>
           <p class="lead text-muted mb-0">
             Select an audience below to compose a notification, or start a live chat.

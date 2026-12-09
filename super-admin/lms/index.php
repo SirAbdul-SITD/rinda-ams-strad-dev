@@ -1,635 +1,169 @@
 <?php
-ini_set('display_errors', 0);
-ini_set('display_startup_errors', 0);
-error_reporting(E_ALL);
+// LMS dashboard: what learning content exists (lessons, videos, audio,
+// documents), how much it is being used, and what is unfinished.
+declare(strict_types=1);
 
-// Set PDO to throw exceptions
-// $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$pageTitle  = 'LMS Dashboard';
+$activePage = 'lms-dashboard';
 
+require_once __DIR__ . '/../settings.php';
+require_once __DIR__ . '/../includes/dash.php';
 
-require_once('../settings.php'); ?>
-<!doctype html>
-<html lang="en">
+$h = 'dash_h';
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="../assets/images/logo.jpg">
-  <title>LMS Dashboard - Admin | <?= $school_name ?></title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="../css/feather.css">
-  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <!-- Chart CSS -->
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .card {
-      border-radius: 8px;
-      transition: transform 0.3s ease;
-    }
-    
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-    }
-    
-    .progress-sm {
-      height: 0.5rem;
-    }
-    
-    .stat-card-icon {
-      font-size: 2rem;
-      opacity: 0.3;
-    }
-    
-    .recent-activity-item {
-      border-left: 3px solid;
-      position: relative;
-      padding-left: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    
-    .recent-activity-item:before {
-      content: '';
-      position: absolute;
-      left: -8px;
-      top: 0;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-    }
-    
-    .chart-container {
-      position: relative;
-      height: 250px;
-    }
-    
-    .video-thumbnail {
-      width: 60px;
-      height: 60px;
-      object-fit: cover;
-      border-radius: 4px;
-    }
-    
-    .audio-icon {
-      font-size: 1.5rem;
-      color: #6c757d;
-    }
-    
-    @media (max-width: 768px) {
-      .chart-container {
-        height: 200px;
-      }
-    }
-  </style>
-</head>
+// ---- Content
+$courses = dash_rows($pdo,
+    'SELECT c.course_id, c.course_name, c.level, c.class_level, c.created_at,
+            (SELECT COUNT(*) FROM course_topics t WHERE t.course_id = c.course_id) AS topics,
+            (SELECT COUNT(*) FROM lms_audio a WHERE a.course_id = c.course_id) AS audio
+       FROM courses c ORDER BY c.created_at DESC');
+$video = dash_rows($pdo, "SELECT COUNT(*) AS n, SUM(status = 'published') AS pub, COALESCE(SUM(views), 0) AS views FROM videos")[0] ?? ['n' => 0, 'pub' => 0, 'views' => 0];
+$audio = dash_rows($pdo, "SELECT COUNT(*) AS n, SUM(status = 'published') AS pub FROM lms_audio")[0] ?? ['n' => 0, 'pub' => 0];
+$docs = dash_int($pdo, 'SELECT COUNT(*) FROM lms_documents');
+$notes = dash_int($pdo, 'SELECT COUNT(*) FROM lms_notes');
 
-<body class="vertical light">
-  <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
-          placeholder="Type something..." aria-label="Search">
-      </form>
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-            <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php if ($gender == 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class="col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
-              <strong><?= $account_type; ?></strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item" href="../profile/index.php">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    
-    <?php require_once __DIR__ . '/sidebar.php'; ?>
-    
-    <main role="main" class="main-content">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="row align-items-center mb-4">
-              <div class="col">
-                <h2 class="h5 page-title">Learning Management Dashboard</h2>
-              </div>
-              <div class="col-auto">
-                <button class="btn btn-primary">Export Report</button>
-              </div>
-            </div>
-            
-            <!-- Stats Cards Row -->
-            <div class="row">
-             
-            <?php
-// Get statistics data
-try {
-  // Total published videos
-  $stmt = $pdo->query("SELECT COUNT(*) as total FROM videos WHERE status = 'published'");
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  $total_videos = $row['total'] ?? 0;
-
-  // Total video views (assuming there's a 'views' column in `videos`)
-  $stmt = $pdo->query("SELECT SUM(views) as total_views FROM videos WHERE status = 'published'");
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  $video_views = $row['total_views'] ?? 0;
-
-  // Total Audio Uploaded
-  $stmt = $pdo->query("SELECT COUNT(*) as total_audio FROM lms_audio WHERE status = 'published'");
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  $total_audio = $row['total_audio'] ?? 0;
-
-  // Total Audio Plays (last 30 days from `audio_stats`)
-  $stmt = $pdo->query("SELECT SUM(plays) as audio_plays FROM audio_stats WHERE date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)");
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  $audio_plays = $row['audio_plays'] ?? 0;
-
-  // Total Courses
-  $stmt = $pdo->query("SELECT COUNT(*) as total_courses FROM courses");
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  $total_courses = $row['total_courses'] ?? 0;
-
-  // Total Curriculum
-  $stmt = $pdo->query("SELECT COUNT(*) as total_curriculum FROM curriculums");
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  $total_curriculum = $row['total_curriculum'] ?? 0;
-
-  $stmt = $pdo->query("SELECT SUM(views) as video_views_30 FROM video_stats WHERE date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)");
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  $video_views_30 = $row['video_views_30'] ?? 0;
-
-} catch (PDOException $e) {
-
-  $total_videos = 0;
-  $video_views = 0;
-  $total_audio = 0;
-  $audio_plays = 0;
-  $total_courses = 0;
-  $total_curriculum = 0;
-  $video_views_30 = 0;
-
-  echo "Error: " . $e->getMessage();
+// ---- Use over the last 30 days (students watching / listening)
+$watch30 = dash_int($pdo, 'SELECT COUNT(*) FROM lms_video_stats WHERE watched_at >= CURDATE() - INTERVAL 30 DAY');
+$listen30 = dash_int($pdo, 'SELECT COUNT(*) FROM lms_audio_stats WHERE listened_at >= CURDATE() - INTERVAL 30 DAY');
+$learners30 = dash_int($pdo,
+    'SELECT COUNT(DISTINCT user_id) FROM (
+        SELECT user_id FROM lms_video_stats WHERE watched_at >= CURDATE() - INTERVAL 30 DAY
+        UNION ALL SELECT user_id FROM lms_audio_stats WHERE listened_at >= CURDATE() - INTERVAL 30 DAY) x');
+$days = [];
+for ($i = 29; $i >= 0; $i--) {
+    $days[date('Y-m-d', strtotime("-$i days"))] = ['v' => 0, 'a' => 0];
 }
+foreach (dash_rows($pdo, 'SELECT DATE(watched_at) AS d, COUNT(*) AS n FROM lms_video_stats WHERE watched_at >= CURDATE() - INTERVAL 29 DAY GROUP BY DATE(watched_at)') as $r) {
+    if (isset($days[$r['d']])) $days[$r['d']]['v'] = (int) $r['n'];
+}
+foreach (dash_rows($pdo, 'SELECT DATE(listened_at) AS d, COUNT(*) AS n FROM lms_audio_stats WHERE listened_at >= CURDATE() - INTERVAL 29 DAY GROUP BY DATE(listened_at)') as $r) {
+    if (isset($days[$r['d']])) $days[$r['d']]['a'] = (int) $r['n'];
+}
+
+// ---- Most watched / listened (all time)
+$topVideos = dash_rows($pdo,
+    'SELECT v.title, v.subject, v.class, COUNT(s.id) + COALESCE(v.views, 0) AS plays
+       FROM videos v LEFT JOIN lms_video_stats s ON s.video_id = v.id
+      GROUP BY v.id ORDER BY plays DESC, v.id DESC LIMIT 5');
+$topAudio = dash_rows($pdo,
+    'SELECT a.title, a.subject, COUNT(s.id) AS plays
+       FROM lms_audio a LEFT JOIN lms_audio_stats s ON s.audio_id = a.id
+      GROUP BY a.id ORDER BY plays DESC, a.id DESC LIMIT 5');
+
+// ---- Latest uploads across every kind of content
+$recent = dash_rows($pdo,
+    "SELECT * FROM (
+        SELECT 'Video' AS kind, title, subject, class, COALESCE(created_at, date) AS added, 'videos.php' AS href FROM videos
+        UNION ALL SELECT 'Audio', title, subject, NULL, created_at, 'audio.php' FROM lms_audio
+        UNION ALL SELECT 'Document', title, subject, class, date, 'documents.php' FROM lms_documents
+        UNION ALL SELECT 'Lesson', course_name, subject, class_level, created_at, CONCAT('course-details.php?id=', course_id) FROM courses
+     ) x ORDER BY added DESC LIMIT 8");
+
+$drafts = (int) $video['n'] - (int) $video['pub'] + (int) $audio['n'] - (int) $audio['pub'];
+$emptyCourses = count(array_filter($courses, fn($c) => (int) $c['topics'] === 0));
+
+$attention = [];
+if ($drafts > 0) {
+    $attention[] = ['level' => 'info', 'icon' => 'eye-off', 'href' => 'videos.php', 'text' => dash_plural($drafts, 'video or audio item', 'video and audio items') . ' still in draft (students can\'t see them)'];
+}
+if ($emptyCourses > 0) {
+    $attention[] = ['level' => 'info', 'icon' => 'book-open', 'href' => 'courses.php', 'text' => dash_plural($emptyCourses, 'lesson') . ' with no topics yet'];
+}
+if (($video['n'] + $audio['n'] + $docs) > 0 && $watch30 + $listen30 === 0) {
+    $attention[] = ['level' => 'warning', 'icon' => 'activity', 'href' => 'videos.php', 'text' => 'No video or audio has been played in the last 30 days'];
+}
+
+$kindIcon = ['Video' => 'video', 'Audio' => 'headphones', 'Document' => 'file-text', 'Lesson' => 'book-open'];
+
+$extraHead = dash_css();
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/sidebar.php';
 ?>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <?= dash_header('Learning (LMS)', date('l, j F Y')) ?>
 
-              
-              <!-- Video Tutorials Card -->
-              <div class="col-md-6 col-xl-3 mb-4">
-                <div class="card shadow">
-                  <div class="card-body">
-                    <div class="row align-items-center">
-                      <div class="col-8">
-                        <p class="mb-0 text-muted">Video Tutorials</p>
-                        <h3 class="mb-0"><?= number_format($total_videos) ?></h3>
-<p class="mb-0 text-success">
-  <span class="text-muted"><?= number_format($video_views) ?> views</span>
-</p>
-                      </div>
-                      <div class="col-4 text-right">
-                        <span class="fe fe-film fe-32 text-primary stat-card-icon"></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- Audio Uploads Card -->
-              <div class="col-md-6 col-xl-3 mb-4">
-                <div class="card shadow">
-                  <div class="card-body">
-                    <div class="row align-items-center">
-                      <div class="col-8">
-                        <p class="mb-0 text-muted">Audio Uploads</p>
-                        <h3 class="mb-0"><?= number_format($total_audio) ?></h3>
-                        <p class="mb-0 text-success">
-                          <span class="text-muted"><?= number_format($audio_plays) ?> plays</span>
-                        </p>
-                      </div>
-                      <div class="col-4 text-right">
-                        <span class="fe fe-music fe-32 text-warning stat-card-icon"></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- Courses Card -->
-              <div class="col-md-6 col-xl-3 mb-4">
-                <div class="card shadow">
-                  <div class="card-body">
-                    <div class="row align-items-center">
-                      <div class="col-8">
-                        <p class="mb-0 text-muted">Courses</p>
-                        <h3 class="mb-0"><?= number_format($total_courses) ?></h3>
-                        <p class="mb-0 text-success">
-                          <span class="text-muted">Available courses</span>
-                        </p>
-                      </div>
-                      <div class="col-4 text-right">
-                        <span class="fe fe-layers fe-32 text-info stat-card-icon"></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- Curriculum Card -->
-              <div class="col-md-6 col-xl-3 mb-4">
-                <div class="card shadow">
-                  <div class="card-body">
-                    <div class="row align-items-center">
-                      <div class="col-8">
-                        <p class="mb-0 text-muted">Curriculum</p>
-                        <h3 class="mb-0"><?= number_format($total_curriculum) ?></h3>
-                        <p class="mb-0 text-success">
-                          <span class="text-muted">Learning materials</span>
-                        </p>
-                      </div>
-                      <div class="col-4 text-right">
-                        <span class="fe fe-file-text fe-32 text-danger stat-card-icon"></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-
-<div class="row">
-
-  <div class="col-md-8 mb-4">
-    <div class="card shadow">
-      <div class="card-header">
-        <strong class="card-title">Content Activity Analysis</strong>
-      </div>
-      <div class="card-body">
-        <div class="chart-container">
-          <canvas id="activityChart"></canvas>
+        <div class="row">
+          <?= dash_kpi('Lessons', number_format(count($courses)), dash_plural((int) array_sum(array_column($courses, 'topics')), 'topic'), 'book-open', 'primary', 'courses.php') ?>
+          <?= dash_kpi('Videos', number_format((int) $video['n']), number_format((int) $video['pub']) . ' published · ' . dash_plural($watch30, 'view') . ' in 30 days', 'video', 'danger', 'videos.php') ?>
+          <?= dash_kpi('Audio', number_format((int) $audio['n']), number_format((int) $audio['pub']) . ' published · ' . dash_plural($listen30, 'play') . ' in 30 days', 'headphones', 'success', 'audio.php') ?>
+          <?= dash_kpi('Documents', number_format($docs), dash_plural($notes, 'note') . ' as well', 'file-text', 'info', 'documents.php') ?>
         </div>
+
+        <div class="row">
+          <?= dash_attention($attention) ?>
+          <?= dash_quick([
+              ['courses.php', 'book-open', 'Lessons', 'text-primary'],
+              ['nigerian-curriculum.php', 'map', 'Curriculum', 'text-success'],
+              ['chat.php', 'cpu', 'Generate', 'text-info'],
+              ['videos.php', 'video', 'Videos', 'text-danger'],
+              ['audio.php', 'headphones', 'Audio', 'text-success'],
+              ['documents.php', 'file-text', 'Documents', 'text-warning'],
+              ['upload.php', 'upload', 'Upload', 'text-primary'],
+              ['file-manager.php', 'folder', 'File manager', 'text-secondary'],
+          ]) ?>
+        </div>
+
+        <div class="row">
+          <?= dash_card_open('Plays in the last 30 days', 'col-lg-8', '', '', dash_plural($learners30, 'learner')) ?>
+            <div class="card-body"><div class="chart-box"><canvas id="useChart"></canvas></div></div>
+          <?= dash_card_close() ?>
+          <?= dash_card_open('Latest uploads', 'col-lg-4') ?>
+            <div class="list-group list-group-flush">
+              <?php if (!$recent) echo dash_empty('Nothing uploaded yet.'); ?>
+              <?php foreach ($recent as $r):
+                  $sub = implode(' · ', array_filter([$r['kind'], $r['subject'], $r['class']], fn($x) => (string) $x !== ''));
+                  echo dash_row((string) $r['title'], $sub,
+                      $r['added'] ? '<small class="text-muted">' . $h(date('j M Y', strtotime((string) $r['added']))) . '</small>' : '',
+                      (string) $r['href'],
+                      '<span class="fe fe-' . $h($kindIcon[$r['kind']] ?? 'file') . ' text-muted mr-3"></span>');
+              endforeach; ?>
+            </div>
+          <?= dash_card_close() ?>
+        </div>
+
+        <div class="row">
+          <?= dash_card_open('Lessons', 'col-lg-6', 'courses.php', 'All lessons') ?>
+            <div class="list-group list-group-flush">
+              <?php if (!$courses) echo dash_empty('No lessons yet.'); ?>
+              <?php foreach (array_slice($courses, 0, 6) as $c):
+                  echo dash_row((string) $c['course_name'], implode(' · ', array_filter([(string) $c['class_level'], (string) $c['level']])),
+                      '<small class="' . ((int) $c['topics'] ? 'text-muted' : 'text-warning') . '">' . $h(dash_plural((int) $c['topics'], 'topic')) . '</small>',
+                      'course-details.php?id=' . (int) $c['course_id']);
+              endforeach; ?>
+            </div>
+          <?= dash_card_close() ?>
+          <?= dash_card_open('Most played', 'col-lg-6') ?>
+            <div class="list-group list-group-flush">
+              <?php if (!$topVideos && !$topAudio) echo dash_empty('No videos or audio yet.'); ?>
+              <?php foreach ($topVideos as $v):
+                  echo dash_row((string) $v['title'], implode(' · ', array_filter(['Video', (string) $v['subject'], (string) $v['class']])),
+                      '<small class="text-muted">' . $h(dash_plural((int) $v['plays'], 'view')) . '</small>', 'videos.php',
+                      '<span class="fe fe-video text-danger mr-3"></span>');
+              endforeach; ?>
+              <?php foreach ($topAudio as $a):
+                  echo dash_row((string) $a['title'], implode(' · ', array_filter(['Audio', (string) $a['subject']])),
+                      '<small class="text-muted">' . $h(dash_plural((int) $a['plays'], 'play')) . '</small>', 'audio.php',
+                      '<span class="fe fe-headphones text-success mr-3"></span>');
+              endforeach; ?>
+            </div>
+          <?= dash_card_close() ?>
+        </div>
+
       </div>
     </div>
   </div>
-
+</main>
 <?php
-$stmt_videos = $pdo->query("SELECT DATE(watched_at) as date, COUNT(*) as total_views FROM lms_video_stats WHERE watched_at >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) GROUP BY DATE(watched_at)");
-$video_data = [];
-while ($row = $stmt_videos->fetch(PDO::FETCH_ASSOC)) {
-    $video_data[] = $row;
-}
-
-
-$stmt_audio = $pdo->query("SELECT DATE(listened_at) as date, COUNT(*) as total_plays 
-                           FROM lms_audio_stats 
-                           WHERE listened_at >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) 
-                           GROUP BY DATE(listened_at)");
-$audio_data = [];
-while ($row = $stmt_audio->fetch(PDO::FETCH_ASSOC)) {
-    $audio_data[] = $row;
-}
-
-
-
-?>
-
-
-              
-             <!-- Recent Video Uploads -->
-             <div class="col-md-4 mb-4">
-                <div class="card shadow">
-                  <div class="card-header">
-                    <strong class="card-title">Recent Video Uploads</strong>
-                  </div>
-                  <div class="card-body">
-                    <?php
-                   
-                    try {
-                      $stmt = $pdo->query("
-                        SELECT id, title, extension, subject, class, date as created_at
-                        FROM videos
-                        ORDER BY date DESC
-                        LIMIT 2
-                      ");
-                      $videos = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                      
-                      if (empty($videos)) {
-                        echo '<p class="text-muted">No recent videos found.</p>';
-                      } else {
-                        foreach ($videos as $video) {
-                          $time_ago = time_elapsed_string($video['created_at']);
-                          $thumbnail = '../assets/images/video-thumbnail.jpg'; // Default thumbnail
-                          
-                          echo '
-                          <div class="recent-activity-item" style="border-left-color: var(--primary);">
-                            <div class="row align-items-center">
-                              <div class="col-auto">
-                                <img src="' . $thumbnail . '" class="video-thumbnail" alt="Thumbnail">
-                              </div>
-                              <div class="col">
-                                <div class="d-flex justify-content-between">
-                                  <strong>' . htmlspecialchars($video['title']) . '</strong>
-                                  <small class="text-muted">' . $time_ago . '</small>
-                                </div>
-                                <p class="small text-muted mb-0">
-                                  <i class="fe fe-film mr-1 text-primary"></i>
-                                  ' . htmlspecialchars($video['subject']) . ' - ' . htmlspecialchars($video['class']) . '
-                                </p>
-                              </div>
-                            </div>
-                          </div>';
-                        }
-                      }
-                    } catch (PDOException $e) {
-                      echo '<p class="text-muted">Unable to load recent videos.</p>';
-                    }
-                    
-                    // Function to format time ago
-                    function time_elapsed_string($datetime, $full = false) {
-                      $now = new DateTime;
-                      $ago = new DateTime($datetime);
-                      $diff = $now->diff($ago);
-                    
-                      $weeks = floor($diff->d / 7);
-                      $diff->d -= $weeks * 7;
-                    
-                      $string = array(
-                        'y' => 'year',
-                        'm' => 'month',
-                        'w' => $weeks,
-                        'd' => $diff->d,
-                        'h' => $diff->h,
-                        'i' => $diff->i,
-                        's' => $diff->s,
-                      );
-                    
-                      foreach ($string as $k => &$v) {
-                        if ($v) {
-                          $v = $v . ' ' . $k . ($v > 1 ? 's' : '');
-                        } else {
-                          unset($string[$k]);
-                        }
-                      }
-                    
-                      if (!$full) $string = array_slice($string, 0, 1);
-                      return $string ? implode(', ', $string) . ' ago' : 'just now';
-                    }
-                    
-                    ?>
-                  </div>
-                </div>
-              </div>
-            </div>
-         
-             <!-- Top Audio Uploads Row -->
-            <!-- Top Audio Uploads Row -->
-<div class="row">
-  <div class="col-md-12 mb-4">
-    <div class="card shadow">
-      <div class="card-header">
-        <strong class="card-title">Top Audio Uploads</strong>
-      </div>
-      <div class="card-body">
-        <?php
-        // Get top audio uploads
-        try {
-          $stmt = $pdo->query("
-            SELECT id, title, subject, topic, course_id, status, created_at
-            FROM lms_audio
-            ORDER BY created_at DESC
-            LIMIT 2
-          ");
-          $audio_uploads = $stmt->fetchAll(PDO::FETCH_ASSOC);
-          
-          if (empty($audio_uploads)) {
-            echo '<p class="text-muted">No audio uploads found.</p>';
-          } else {
-            foreach ($audio_uploads as $audio) {
-              $time_ago = time_elapsed_string($audio['created_at']);
-              echo '
-              <div class="row align-items-center mb-4">
-                <div class="col-auto">
-                  <div class="avatar avatar-md">
-                    <span class="avatar-title rounded-circle bg-primary text-white">
-                      <i class="fe fe-music"></i>
-                    </span>
-                  </div>
-                </div>
-                <div class="col">
-                 <strong>' . htmlspecialchars($audio['title'] ?? '') . '</strong>
-<p class="small text-muted mb-0">Subject: ' . htmlspecialchars($audio['subject'] ?? '') . '</p>
-<p class="small text-muted mb-0">Topic: ' . htmlspecialchars($audio['topic'] ?? '') . '</p>
-<p class="small text-muted mb-0">' 
-  . 'Course ID: ' . htmlspecialchars($audio['course_id'] ?? '') . ' - '
-  . htmlspecialchars($audio['status'] ?? '') . '</p>
-
-                </div>
-                <div class="col-md-4">
-                  <small class="text-muted">Uploaded ' . $time_ago . '</small>
-                </div>
-              </div>';
-            }
-          }
-        } catch (PDOException $e) {
-          echo '<p class="text-muted">Unable to load audio uploads.</p>';
-        }
-        ?>
-      </div>
-    </div>
-  </div>
-</div>
-
-            
-            <!-- Recent Courses Created Row -->
-            <div class="row">
-              <div class="col-md-12 mb-4">
-                <div class="card shadow">
-                  <div class="card-header">
-                    <div class="row align-items-center">
-                      <div class="col">
-                        <strong class="card-title">Recent Courses Created</strong>
-                      </div>
-                      <div class="col-auto">
-                        <a href="courses.php" class="btn btn-sm btn-primary">View All</a>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="card-body">
-                    <div class="table-responsive">
-                      <table class="table table-hover">
-                        <thead>
-                          <tr>
-                            <th>Course Name</th>
-                            <th>Course Code</th>
-                            <th>Curriculum Type</th>
-                            <th>Level</th>
-                            <th>Created At</th>
-                            <th>Action</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <?php
-                          // Get recent courses
-                          try {
-                            $stmt = $pdo->query("
-                              SELECT course_id, course_name, course_code, curriculum_type_id, level, created_at
-                              FROM courses
-                              ORDER BY created_at DESC
-                              LIMIT 4
-                            ");
-                            $courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                            
-                            if (empty($courses)) {
-                              echo '<tr><td colspan="6" class="text-center text-muted">No courses found.</td></tr>';
-                            } else {
-                              foreach ($courses as $course) {
-                                $created_at = date('M j, Y', strtotime($course['created_at']));
-                                echo '
-                                <tr>
-                                  <td>' . htmlspecialchars($course['course_name']) . '</td>
-                                  <td>' . htmlspecialchars($course['course_code']) . '</td>
-                                  <td>' . htmlspecialchars($course['curriculum_type']?? 'N/A') . '</td>
-                                  <td>' . htmlspecialchars($course['level']) . '</td>
-                                  <td>' . $created_at . '</td>
-                                  <td>
-                                    <a href="course-details.php?id=' . $course['course_id'] . '" class="btn btn-sm btn-outline-primary">
-                                      View
-                                    </a>
-                                  </td>
-                                </tr>';
-                              }
-                            }
-                          } catch (PDOException $e) {
-                            echo '<tr><td colspan="6" class="text-center text-muted">Unable to load courses.</td></tr>';
-                          }
-                          ?>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <!-- Modal Notifications -->
-  <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
-
-  <!-- Modal Shortcut -->
-  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
-
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src="../js/daterangepicker.js"></script>
-  <script src="../js/jquery.stickOnScroll.js"></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src="../js/jquery.dataTables.min.js"></script>
-  <script src="../js/dataTables.bootstrap4.min.js"></script>
-  <script src="../js/apps.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-
-  <script>
-// Get the video and audio data from PHP
-const videoData = <?php echo json_encode($video_data); ?>;
-const audioData = <?php echo json_encode($audio_data); ?>;
-
-// Extract the dates, views, and plays for the chart
-const labels = videoData.map(item => item.date);
-const videoViews = videoData.map(item => item.total_views);
-const audioPlays = audioData.map(item => item.total_plays);
-
-// Create the chart
-const ctx = document.getElementById('activityChart').getContext('2d');
-const activityChart = new Chart(ctx, {
-  type: 'line', // You can change this to 'bar', 'pie', etc.
-  data: {
-    labels: labels, // Dates
-    datasets: [{
-        label: 'Video Views',
-        data: videoViews, // Video views data
-        borderColor: 'rgba(75, 192, 192, 1)',
-        backgroundColor: 'rgba(75, 192, 192, 0.2)',
-        fill: true,
-        tension: 0.4
-      },
-      {
-        label: 'Audio Plays',
-        data: audioPlays, // Audio plays data
-        borderColor: 'rgba(153, 102, 255, 1)',
-        backgroundColor: 'rgba(153, 102, 255, 0.2)',
-        fill: true,
-        tension: 0.4
-      }
-    ]
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    scales: {
-      y: {
-        beginAtZero: true
-      }
-    },
-    plugins: {
-      legend: {
-        position: 'top',
-      },
-      tooltip: {
-        mode: 'index',
-        intersect: false,
-      }
-    }
-  }
-});
-</script>
-
-</body>
-</html>
+$chart = [
+    'labels' => array_map(fn($d) => date('j M', strtotime($d)), array_keys($days)),
+    'video' => array_column(array_values($days), 'v'),
+    'audio' => array_column(array_values($days), 'a'),
+];
+$extraScripts = dash_chart_js() . '<script>(function(){var d=' . dash_json($chart) . ';'
+    . "DashChart.bar('useChart', d.labels, [{label:'Video views', data:d.video, backgroundColor:'#dc3545'},{label:'Audio plays', data:d.audio, backgroundColor:'#3ad29f'}], {stacked:true});"
+    . '})();</script>';
+require_once __DIR__ . '/../includes/foot.php';
