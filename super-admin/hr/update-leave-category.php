@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 return;
             }
 
-            $sql = "UPDATE leave_categories SET category = :name, duration_in_days = :days WHERE id = :id";
+            $sql = "UPDATE leave_categories SET category = :name, days = :days WHERE id = :id";
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam(':name', $name);
             $stmt->bindParam(':days', $days);
@@ -27,7 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute();
             echo json_encode(['success' => true, 'message' => 'Category updated successfully.']);
         } catch (PDOException $e) {
-            echo json_encode(['success' => false, 'message' => 'Database error: ' . $e->getMessage()]);
+            error_log('update-leave-category: ' . $e->getMessage());
+            echo json_encode(['success' => false, 'message' => 'Could not update the category. Please try again.']);
         }
     } else {
         echo json_encode(['success' => false, 'message' => 'Invalid input.']);

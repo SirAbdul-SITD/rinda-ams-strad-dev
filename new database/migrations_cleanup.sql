@@ -137,4 +137,137 @@ CREATE TABLE IF NOT EXISTS `shuttle_members` (
   KEY `route_id` (`route_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+
+-- ---------------------------------------------------------------------------
+-- Columns the application code writes to but older databases lack.
+-- Each ALTER only runs when the column is missing, so this is safe to re-run
+-- on MySQL 5.7/8 and MariaDB (neither needs ADD COLUMN IF NOT EXISTS).
+-- ---------------------------------------------------------------------------
+DROP PROCEDURE IF EXISTS rinda_add_column;
+DELIMITER //
+CREATE PROCEDURE rinda_add_column(IN tbl VARCHAR(64), IN col VARCHAR(64), IN def TEXT)
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.TABLES
+             WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = tbl)
+     AND NOT EXISTS (SELECT 1 FROM information_schema.COLUMNS
+             WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = tbl AND COLUMN_NAME = col) THEN
+    SET @rinda_sql = CONCAT('ALTER TABLE `', tbl, '` ADD COLUMN `', col, '` ', def);
+    PREPARE rinda_stmt FROM @rinda_sql;
+    EXECUTE rinda_stmt;
+    DEALLOCATE PREPARE rinda_stmt;
+  END IF;
+END //
+DELIMITER ;
+
+-- Academics > Parents: Add Parent collects a city.
+CALL rinda_add_column('parents', 'city', 'VARCHAR(255) DEFAULT NULL AFTER `state`');
+
+-- Administration > Expenses: listed and filtered by session and term.
+CALL rinda_add_column('expenses', 'session', 'VARCHAR(30) DEFAULT NULL AFTER `amount`');
+CALL rinda_add_column('expenses', 'term', 'TINYINT(1) DEFAULT NULL AFTER `session`');
+
+-- Administration > Notice Board: which groups to notify and on which channels.
+CALL rinda_add_column('notices', 'notify_parents', 'TINYINT(1) NOT NULL DEFAULT 0');
+CALL rinda_add_column('notices', 'notify_parents_email', 'TINYINT(1) NOT NULL DEFAULT 0');
+CALL rinda_add_column('notices', 'notify_parents_whatsapp', 'TINYINT(1) NOT NULL DEFAULT 0');
+CALL rinda_add_column('notices', 'notify_parents_sms', 'TINYINT(1) NOT NULL DEFAULT 0');
+CALL rinda_add_column('notices', 'notify_staff', 'TINYINT(1) NOT NULL DEFAULT 0');
+CALL rinda_add_column('notices', 'notify_staff_email', 'TINYINT(1) NOT NULL DEFAULT 0');
+CALL rinda_add_column('notices', 'notify_staff_whatsapp', 'TINYINT(1) NOT NULL DEFAULT 0');
+CALL rinda_add_column('notices', 'notify_staff_sms', 'TINYINT(1) NOT NULL DEFAULT 0');
+
+-- Administration > Lunch: record when a payment was made (breakfast already has this).
+CALL rinda_add_column('lunch_members', 'payment_date', 'DATE DEFAULT NULL AFTER `paid_amount`');
+
+-- HR > Message Center: messages from the school to staff. Kept apart from
+-- `messages`, which is the parent/staff live-chat table with other columns.
+CREATE TABLE IF NOT EXISTS `staff_messages` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `staff_id` INT(11) NOT NULL,
+  `subject` VARCHAR(255) NOT NULL,
+  `message` TEXT NOT NULL,
+  `is_read` TINYINT(1) NOT NULL DEFAULT 0,
+  `email_sent` TINYINT(1) NOT NULL DEFAULT 0,
+  `email_attempted` TINYINT(1) NOT NULL DEFAULT 0,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `staff_id` (`staff_id`),
+  KEY `created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- HR > Attendance: hours worked, shown in the attendance table.
+CALL rinda_add_column('staffs_attendance', 'working_hours', 'DECIMAL(5,2) DEFAULT NULL AFTER `check_out`');
+
+-- HR > Payroll: recurring allowances/deductions per staff member, summed by
+-- Generate Payroll and itemised on the payslip.
+CREATE TABLE IF NOT EXISTS `allowances` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(100) NOT NULL,
+  `status` ENUM('active','inactive') NOT NULL DEFAULT 'active',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `deductions` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(100) NOT NULL,
+  `status` ENUM('active','inactive') NOT NULL DEFAULT 'active',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `staff_allowances` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `staff_id` INT(11) NOT NULL,
+  `allowance_id` INT(11) NOT NULL,
+  `amount` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `status` ENUM('active','inactive') NOT NULL DEFAULT 'active',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `staff_id` (`staff_id`),
+  KEY `allowance_id` (`allowance_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `staff_deductions` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `staff_id` INT(11) NOT NULL,
+  `deduction_id` INT(11) NOT NULL,
+  `amount` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `status` ENUM('active','inactive') NOT NULL DEFAULT 'active',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `staff_id` (`staff_id`),
+  KEY `deduction_id` (`deduction_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- ---------------------------------------------------------------------------
+-- Columns a form treats as optional but the table requires.
+-- ---------------------------------------------------------------------------
+DROP PROCEDURE IF EXISTS rinda_modify_column;
+DELIMITER //
+CREATE PROCEDURE rinda_modify_column(IN tbl VARCHAR(64), IN col VARCHAR(64), IN def TEXT)
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.COLUMNS
+             WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = tbl AND COLUMN_NAME = col) THEN
+    SET @rinda_sql = CONCAT('ALTER TABLE `', tbl, '` MODIFY COLUMN `', col, '` ', def);
+    PREPARE rinda_stmt FROM @rinda_sql;
+    EXECUTE rinda_stmt;
+    DEALLOCATE PREPARE rinda_stmt;
+  END IF;
+END //
+DELIMITER ;
+
+-- E-Learning > Audio: Course is optional on the upload form.
+CALL rinda_modify_column('lms_audio', 'course_id', 'INT(11) DEFAULT NULL');
+
+-- E-Learning > Upload: which class/subject a file is for, and who may see it.
+CALL rinda_add_column('files', 'class', 'VARCHAR(100) DEFAULT NULL');
+CALL rinda_add_column('files', 'subject', 'VARCHAR(255) DEFAULT NULL');
+CALL rinda_add_column('files', 'for_teachers', 'TINYINT(1) NOT NULL DEFAULT 0');
+CALL rinda_add_column('files', 'for_parents', 'TINYINT(1) NOT NULL DEFAULT 0');
+CALL rinda_add_column('files', 'for_students', 'TINYINT(1) NOT NULL DEFAULT 0');
+
+DROP PROCEDURE IF EXISTS rinda_add_column;
+DROP PROCEDURE IF EXISTS rinda_modify_column;
+
 SET FOREIGN_KEY_CHECKS = 1;

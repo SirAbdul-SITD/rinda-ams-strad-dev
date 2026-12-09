@@ -11,13 +11,10 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Set the upload directory
-$upload_dir = '/opt/lampp/htdocs/strad/super-admin/lms/uploads/documents/';
+require_once __DIR__ . '/upload-paths.php';
 
-// Create upload directory if it doesn't exist
-if (!file_exists($upload_dir)) {
-    mkdir($upload_dir, 0755, true);
-}
+// Documents live in lms/uploads/documents/<folder name>/; the database keeps the path relative to lms/uploads/
+$upload_dir = LMS_UPLOAD_DIR . 'documents/';
 
 // Debug logging
 
@@ -41,19 +38,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     throw new Exception("Invalid folder selected");
                 }
 
-                $folder_path = $upload_dir . $folder . '/';
-                if (!file_exists($folder_path)) {
-                    mkdir($folder_path, 0755, true);
-                }
+                $sub_dir = 'documents/' . lms_clean_folder_name($folder);
+                $folder_path = lms_ensure_dir($sub_dir);
 
                 $file_name = $_FILES['document_file']['name'];
                 $file_tmp = $_FILES['document_file']['tmp_name'];
-                $file_ext = pathinfo($file_name, PATHINFO_EXTENSION);
+                $file_ext = lms_check_upload_name($file_name);
                 $unique_name = uniqid('doc_') . '.' . $file_ext;
-                $file_path = $folder_path . $unique_name;
+                $file_path = $sub_dir . '/' . $unique_name;
 
-                if (!move_uploaded_file($file_tmp, $file_path)) {
-                    throw new Exception("Failed to move uploaded file");
+                if (!move_uploaded_file($file_tmp, $folder_path . $unique_name)) {
+                    throw new Exception("Failed to save the uploaded file on the server");
                 }
 
                 // Insert into database
@@ -95,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $old_folder_id = $document['folder_id'];
                 $new_folder_id = (int)$_POST['folder_id'];
 
-                if ($old_folder_id !== $new_folder_id) {
+                if ((int) $old_folder_id !== $new_folder_id) {
                     // Get folder names
                     $stmt = $pdo->prepare("SELECT name FROM folders WHERE id = ?");
                     $stmt->execute([$old_folder_id]);
@@ -108,18 +103,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         throw new Exception("Invalid folder selected");
                     }
 
-                    $old_path = $document['file_path'];
-                    $new_folder_path = $upload_dir . $new_folder . '/';
+                    $old_abs = lms_abs_path($document['file_path']);
+                    $sub_dir = 'documents/' . lms_clean_folder_name($new_folder);
 
-                    if (!file_exists($new_folder_path)) {
-                        mkdir($new_folder_path, 0755, true);
-                    }
-
-                    $new_path = $new_folder_path . basename($old_path);
-
-                    // Move the file if the folder is updated
-                    if (!rename($old_path, $new_path)) {
-                        throw new Exception("Failed to move document to the new folder");
+                    // Move the file if it is on this server; otherwise just record the new folder
+                    if ($old_abs !== '' && is_file($old_abs)) {
+                        $new_folder_path = lms_ensure_dir($sub_dir);
+                        if (!rename($old_abs, $new_folder_path . basename($old_abs))) {
+                            throw new Exception("Failed to move document to the new folder");
+                        }
+                        $new_path = $sub_dir . '/' . basename($old_abs);
+                    } else {
+                        $new_path = $document['file_path'];
                     }
                 } else {
                     $new_path = $document['file_path'];
@@ -157,10 +152,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->execute([$_POST['id']]);
                 $document = $stmt->fetch(PDO::FETCH_ASSOC);
                 
-                if ($document && file_exists($document['file_path'])) {
-                    if (!unlink($document['file_path'])) {
-                        throw new Exception("Failed to delete document file from server");
-                    }
+                $abs = $document ? lms_abs_path($document['file_path']) : '';
+                if ($abs !== '' && is_file($abs) && !unlink($abs)) {
+                    throw new Exception("Failed to delete document file from server");
                 }
                 
                 // Then delete from database
@@ -573,7 +567,7 @@ function formatSize($bytes) {
                                       <button class="btn btn-sm btn-outline-primary view-document" 
                                         data-id="<?= $doc['id'] ?>"
                                         data-title="<?= htmlspecialchars($doc['title']) ?>"
-                                        data-path="<?= htmlspecialchars($doc['file_path']) ?>"
+                                        data-path="<?= htmlspecialchars(lms_url($doc['file_path'])) ?>"
                                         data-type="<?= htmlspecialchars($doc['file_type']) ?>">
                                         <i class="fe fe-eye"></i>
                                       </button>

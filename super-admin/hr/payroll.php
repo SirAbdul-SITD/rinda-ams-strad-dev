@@ -200,7 +200,7 @@
                 <div class="row align-items-center">
                   <div class="col">
                     <h6 class="text-uppercase text-muted mb-2">Total Salary Paid</h6>
-                    <span class="h2 mb-0">$<?= number_format($total_salary, 2) ?></span>
+                    <span class="h2 mb-0">&#8358;<?= number_format((float) $total_salary, 2) ?></span>
                   </div>
                   <div class="col-auto">
                     <div class="activity-icon">
@@ -234,7 +234,7 @@
                 <div class="row align-items-center">
                   <div class="col">
                     <h6 class="text-uppercase text-muted mb-2">Total Deductions</h6>
-                    <span class="h2 mb-0">$<?= number_format($total_deductions, 2) ?></span>
+                    <span class="h2 mb-0">&#8358;<?= number_format((float) $total_deductions, 2) ?></span>
                   </div>
                   <div class="col-auto">
                     <div class="activity-icon">
@@ -251,7 +251,7 @@
                 <div class="row align-items-center">
                   <div class="col">
                     <h6 class="text-uppercase text-muted mb-2">Total Allowances</h6>
-                    <span class="h2 mb-0">$<?= number_format($total_allowances, 2) ?></span>
+                    <span class="h2 mb-0">&#8358;<?= number_format((float) $total_allowances, 2) ?></span>
                   </div>
                   <div class="col-auto">
                     <div class="activity-icon">
@@ -314,10 +314,10 @@
                           <tr>
                             <td><?= $row['first_name'] . ' ' . $row['last_name'] ?></td>
                             <td><?= $row['department'] ?></td>
-                            <td>$<?= number_format($row['basic_salary'], 2) ?></td>
-                            <td>$<?= number_format($row['total_allowances'], 2) ?></td>
-                            <td>$<?= number_format($row['total_deductions'], 2) ?></td>
-                            <td>$<?= number_format($row['net_salary'], 2) ?></td>
+                            <td>&#8358;<?= number_format((float) $row['basic_salary'], 2) ?></td>
+                            <td>&#8358;<?= number_format((float) $row['total_allowances'], 2) ?></td>
+                            <td>&#8358;<?= number_format((float) $row['total_deductions'], 2) ?></td>
+                            <td>&#8358;<?= number_format((float) $row['net_salary'], 2) ?></td>
                             <td><?= date('M d, Y', strtotime($row['payment_date'])) ?></td>
                             <td>
                               <span class="status-badge <?= $status_class ?>">

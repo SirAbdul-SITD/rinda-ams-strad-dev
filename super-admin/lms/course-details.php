@@ -5,6 +5,7 @@ error_reporting(E_ALL);
 ?>
 <?php 
 require_once('../settings.php');
+require_once __DIR__ . '/upload-paths.php';
 
 
 // Check if course ID is provided
@@ -101,14 +102,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 }
                 
                 // Create subfolder by material type if it doesn't exist
-                $typeFolder = $courseFolder . '/' . $_POST['material_type'] . 's';
+                $typeFolder = $courseFolder . '/' . preg_replace('/[^a-z]/', '', strtolower($_POST['material_type'])) . 's';
                 if (!file_exists($typeFolder)) {
                     if (!mkdir($typeFolder, 0755, true)) {
                         throw new Exception("Failed to create material type folder: " . $typeFolder);
                     }
                 }
                 
-                $fileExt = pathinfo($_FILES['material_file']['name'], PATHINFO_EXTENSION);
+                $fileExt = lms_check_upload_name($_FILES['material_file']['name']);
                 $fileName = 'material_' . time() . '_' . uniqid() . '.' . $fileExt;
                 $targetPath = $typeFolder . '/' . $fileName;
                 

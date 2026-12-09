@@ -313,14 +313,14 @@ try {
   </div>
 
 <?php
-$stmt_videos = $pdo->query("SELECT DATE(watched_at) as date, SUM(watched_duration) as total_views FROM lms_video_stats WHERE watched_at >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) GROUP BY DATE(watched_at)");
+$stmt_videos = $pdo->query("SELECT DATE(watched_at) as date, COUNT(*) as total_views FROM lms_video_stats WHERE watched_at >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) GROUP BY DATE(watched_at)");
 $video_data = [];
 while ($row = $stmt_videos->fetch(PDO::FETCH_ASSOC)) {
     $video_data[] = $row;
 }
 
 
-$stmt_audio = $pdo->query("SELECT DATE(listened_at) as date, SUM(listened_duration) as total_plays 
+$stmt_audio = $pdo->query("SELECT DATE(listened_at) as date, COUNT(*) as total_plays 
                            FROM lms_audio_stats 
                            WHERE listened_at >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) 
                            GROUP BY DATE(listened_at)");

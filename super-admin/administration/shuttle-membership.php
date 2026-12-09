@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
                     $stmt = $pdo->prepare(
                         'INSERT INTO shuttle_members
-                             (route_id, parent_id, student_id, fee, session, term, status)
+                             (route_id, parent_id, student_id, fare, session, term, status)
                          VALUES (:route_id, :parent_id, :student_id, :fee, :session, :term, "Unpaid")'
                     );
                     $stmt->execute([
@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $subscribers = [];
 try {
     $stmt = $pdo->prepare(
-        "SELECT m.id, m.status, m.paid_amount, m.payment_date, m.fee,
+        "SELECT m.id, m.status, m.paid_amount, m.payment_date, m.fare AS fee,
                 s.admission_no,
                 CONCAT(s.firstName, ' ', s.lastName) AS full_name,
                 r.route, r.type, r.category, r.fare

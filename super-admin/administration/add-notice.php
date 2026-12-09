@@ -8,7 +8,7 @@ try {
     $subject = trim($_POST['subject'] ?? '');
     $content = trim($_POST['content'] ?? '');
     $startDate = $_POST['start_date'] ?? null;
-    $endDate = $_POST['end_date'] ?? null;
+    $endDate = ($_POST['end_date'] ?? '') !== '' ? $_POST['end_date'] : null;
 
     if (empty($subject) || empty($content) || empty($startDate)) {
         throw new Exception("Subject, content, and start date are required.");
@@ -28,18 +28,22 @@ try {
     // Prepare SQL insert
     $stmt = $pdo->prepare("
         INSERT INTO notices (
-            subject, content, start_date, end_date,
+            title, subject, content, start_date, end_date, posted_by, parents, staffs,
             notify_parents, notify_parents_email, notify_parents_whatsapp, notify_parents_sms,
             notify_staff, notify_staff_email, notify_staff_whatsapp, notify_staff_sms
         ) VALUES (
-            :subject, :content, :start_date, :end_date,
+            :title, :subject, :content, :start_date, :end_date, :posted_by, :audience_parents, :audience_staffs,
             :notify_parents, :notify_parents_email, :notify_parents_whatsapp, :notify_parents_sms,
             :notify_staff, :notify_staff_email, :notify_staff_whatsapp, :notify_staff_sms
         )
     ");
 
     $stmt->execute([
+        'title' => $subject,
         'subject' => $subject,
+        'posted_by' => $full_name ?: 'Admin',
+        'audience_parents' => $notifyParents,
+        'audience_staffs' => $notifyStaff,
         'content' => $content,
         'start_date' => $startDate,
         'end_date' => $endDate ?: null,

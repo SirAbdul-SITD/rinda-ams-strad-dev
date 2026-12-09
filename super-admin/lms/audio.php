@@ -11,7 +11,31 @@ if (session_status() === PHP_SESSION_NONE) {
 
 // Debug logging
 
-define('AUDIO_BASE_PATH', '/opt/lampp/htdocs/strad/super-admin/lms/uploads/audio/');
+require_once __DIR__ . '/upload-paths.php';
+
+// Audio lives in lms/uploads/audio/<folder name>/; the database keeps the path relative to lms/uploads/
+function audio_folder_dir($pdo, $folder_id): string
+{
+    if ($folder_id === null || $folder_id === '') {
+        return 'audio';
+    }
+    $stmt = $pdo->prepare("SELECT name FROM folders WHERE id = ?");
+    $stmt->execute([$folder_id]);
+    $name = $stmt->fetchColumn();
+    if ($name === false) {
+        throw new Exception("The selected folder no longer exists.");
+    }
+    return 'audio/' . lms_clean_folder_name($name);
+}
+
+function audio_remove_empty_dir(string $abs_file): void
+{
+    $dir = dirname($abs_file);
+    if (strpos($dir . '/', LMS_UPLOAD_DIR . 'audio/') === 0 && rtrim($dir, '/') !== rtrim(LMS_UPLOAD_DIR . 'audio', '/')
+        && is_dir($dir) && count(scandir($dir)) == 2) {
+        @rmdir($dir);
+    }
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -23,53 +47,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (empty($_POST['title'])) throw new Exception("Title is required.");
                 if (!isset($_FILES['audio_file']) || $_FILES['audio_file']['error'] !== UPLOAD_ERR_OK) {
                     $errorCode = $_FILES['audio_file']['error'] ?? 'No file';
-                    throw new Exception("File upload error. Code: $errorCode");
+                    throw new Exception($errorCode === UPLOAD_ERR_INI_SIZE || $errorCode === UPLOAD_ERR_FORM_SIZE
+                        ? "The audio file is too large for the server's upload limit."
+                        : "Please choose an audio file to upload.");
                 }
 
-                $title = $_POST['title'];
+                $title = trim($_POST['title']);
                 $subject = $_POST['subject'] ?? NULL;
                 $topic = $_POST['topic'] ?? NULL;
-                $course_id = $_POST['course_id'] ?? NULL;
-                $folder_id = $_POST['folder_id'] ?? NULL;
+                $course_id = ($_POST['course_id'] ?? '') !== '' ? $_POST['course_id'] : NULL;
+                $folder_id = ($_POST['folder_id'] ?? '') !== '' ? $_POST['folder_id'] : NULL;
                 $status = $_POST['status'] ?? 'draft';
 
-                $allowed_types = ['audio/mpeg', 'audio/wav', 'audio/ogg', 'audio/mp3', 'audio/x-m4a'];
+                $file_ext = strtolower(pathinfo($_FILES['audio_file']['name'], PATHINFO_EXTENSION));
+                $allowed_ext = ['mp3', 'wav', 'ogg', 'm4a', 'aac', 'oga', 'webm', 'mp4'];
                 $file_type = $_FILES['audio_file']['type'];
-                if (!in_array($file_type, $allowed_types)) {
-                    throw new Exception("Invalid file type: $file_type");
+                if (!in_array($file_ext, $allowed_ext, true) || ($file_type !== '' && strpos($file_type, 'audio/') !== 0 && $file_type !== 'video/mp4' && $file_type !== 'video/webm' && $file_type !== 'application/octet-stream')) {
+                    throw new Exception("Only audio files (MP3, WAV, OGG, M4A, AAC) can be uploaded.");
                 }
 
-                // Ensure folder info
-                $stmt = $pdo->prepare("SELECT name FROM folders WHERE id = ?");
-                $stmt->execute([$folder_id]);
-                $folder = $stmt->fetch(PDO::FETCH_ASSOC);
-                if (!$folder) throw new Exception("Invalid folder ID.");
-
-                $folder_name = $folder['name'];
-                $folder_path = AUDIO_BASE_PATH . $folder_name . '/';
-
-                // Create folder if needed
-                if (!file_exists($folder_path)) {
-                    if (!mkdir($folder_path, 0755, true)) {
-                        throw new Exception("Failed to create folder: $folder_path");
-                    }
-                }
-
-                // File path
-                $file_ext = pathinfo($_FILES['audio_file']['name'], PATHINFO_EXTENSION);
+                $sub_dir = audio_folder_dir($pdo, $folder_id);
+                $dir = lms_ensure_dir($sub_dir);
                 $filename = uniqid('audio_') . '.' . $file_ext;
-                $file_path = $folder_path . $filename;
 
-
-                if (!move_uploaded_file($_FILES['audio_file']['tmp_name'], $file_path)) {
-                    throw new Exception("Failed to move uploaded file.");
+                if (!move_uploaded_file($_FILES['audio_file']['tmp_name'], $dir . $filename)) {
+                    throw new Exception("Failed to save the uploaded file on the server.");
                 }
 
-                $file_size = filesize($file_path);
+                $file_path = $sub_dir . '/' . $filename;
+                $file_size = filesize($dir . $filename);
 
                 // Insert into DB
                 $stmt = $pdo->prepare("INSERT INTO lms_audio (title, subject, topic, course_id, folder_id, file_path, status, size, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())");
-                $stmt->execute([$title, $subject, $topic, $course_id, $folder_id, $file_path, $status, $file_size]);
+                try {
+                    $stmt->execute([$title, $subject, $topic, $course_id, $folder_id, $file_path, $status, $file_size]);
+                } catch (PDOException $e) {
+                    lms_delete_file($file_path); // don't leave an orphan file behind
+                    throw $e;
+                }
 
                 $_SESSION['toast'] = ['type' => 'success', 'message' => 'Audio file uploaded successfully!'];
             }
@@ -79,8 +94,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $title = $_POST['title'] ?? '';
                 $subject = $_POST['subject'] ?? NULL;
                 $topic = $_POST['topic'] ?? NULL;
-                $course_id = $_POST['course_id'] ?? NULL;
-                $new_folder_id = $_POST['folder_id'] ?? NULL;
+                $course_id = ($_POST['course_id'] ?? '') !== '' ? $_POST['course_id'] : NULL;
+                $new_folder_id = ($_POST['folder_id'] ?? '') !== '' ? $_POST['folder_id'] : NULL;
                 $status = $_POST['status'] ?? 'draft';
 
                 $stmt = $pdo->prepare("SELECT file_path, folder_id FROM lms_audio WHERE id = ?");
@@ -88,38 +103,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $audio = $stmt->fetch(PDO::FETCH_ASSOC);
                 if (!$audio) throw new Exception("Audio file not found.");
 
-                $current_file_path = $audio['file_path'];
-                $current_folder_id = $audio['folder_id'];
+                if ((string) $new_folder_id !== (string) $audio['folder_id']) {
+                    $sub_dir = audio_folder_dir($pdo, $new_folder_id);
+                    $new_file_path = $sub_dir . '/' . basename(lms_rel_path($audio['file_path']));
+                    $old_abs = lms_abs_path($audio['file_path']);
 
-                if ($new_folder_id != $current_folder_id) {
-                    $stmt = $pdo->prepare("SELECT name FROM folders WHERE id = ?");
-                    $stmt->execute([$new_folder_id]);
-                    $new_folder = $stmt->fetch(PDO::FETCH_ASSOC);
-                    if (!$new_folder) throw new Exception("New folder not found.");
-
-                    $new_folder_path = AUDIO_BASE_PATH . $new_folder['name'] . '/';
-                    if (!file_exists($new_folder_path)) {
-                        if (!mkdir($new_folder_path, 0755, true)) {
-                            throw new Exception("Failed to create new folder path.");
+                    // Move the file if it is on this server; otherwise just record the new folder
+                    if ($old_abs !== '' && is_file($old_abs)) {
+                        $dir = lms_ensure_dir($sub_dir);
+                        if (!rename($old_abs, $dir . basename($old_abs))) {
+                            throw new Exception("Failed to move file to new folder.");
                         }
+                        audio_remove_empty_dir($old_abs);
+                    } else {
+                        $new_file_path = $audio['file_path'];
                     }
 
-                    $current_filename = basename($current_file_path);
-                    $new_file_path = $new_folder_path . $current_filename;
-
-                    if (!rename($current_file_path, $new_file_path)) {
-                        throw new Exception("Failed to move file to new folder.");
-                    }
-
-                    // Update DB
                     $stmt = $pdo->prepare("UPDATE lms_audio SET title = ?, subject = ?, topic = ?, course_id = ?, folder_id = ?, file_path = ?, status = ? WHERE id = ?");
                     $stmt->execute([$title, $subject, $topic, $course_id, $new_folder_id, $new_file_path, $status, $id]);
-
-                    // Clean up old folder
-                    $old_folder_path = dirname($current_file_path);
-                    if (is_dir($old_folder_path) && count(scandir($old_folder_path)) == 2) {
-                        rmdir($old_folder_path);
-                    }
                 } else {
                     $stmt = $pdo->prepare("UPDATE lms_audio SET title = ?, subject = ?, topic = ?, course_id = ?, status = ? WHERE id = ?");
                     $stmt->execute([$title, $subject, $topic, $course_id, $status, $id]);
@@ -135,13 +136,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->execute([$id]);
                 $audio = $stmt->fetch(PDO::FETCH_ASSOC);
 
-                if ($audio && file_exists($audio['file_path'])) {
-                    unlink($audio['file_path']);
-
-                    $folder_path = dirname($audio['file_path']);
-                    if (is_dir($folder_path) && count(scandir($folder_path)) == 2) {
-                        rmdir($folder_path);
-                    }
+                $abs = $audio ? lms_abs_path($audio['file_path']) : '';
+                if ($abs !== '' && is_file($abs)) {
+                    @unlink($abs);
+                    audio_remove_empty_dir($abs);
                 }
 
                 $stmt = $pdo->prepare("DELETE FROM lms_audio WHERE id = ?");
@@ -154,7 +152,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit();
 
         } catch (Exception $e) {
-            $_SESSION['toast'] = ['type' => 'danger', 'message' => 'An error occurred. Please try again.'];
+            error_log('audio.php: ' . $e->getMessage());
+            $msg = $e instanceof PDOException ? 'A database error occurred. Please try again.' : $e->getMessage();
+            $_SESSION['toast'] = ['type' => 'danger', 'message' => $msg];
             header("Location: audio.php");
             exit();
         }
@@ -531,7 +531,7 @@ try {
                                     </div>
                                     <div>
                                       <strong><?= htmlspecialchars($audio['title']) ?></strong><br>
-                                      <small class="text-muted"><?= pathinfo($audio['file_path'], PATHINFO_EXTENSION) ?></small>
+                                      <small class="text-muted"><?= htmlspecialchars(pathinfo($audio['file_path'], PATHINFO_EXTENSION)) ?></small>
                                     </div>
                                   </div>
                                 </td>
@@ -547,7 +547,7 @@ try {
                                 <td><?= $uploaded_time ?></td>
                                 <td>
                                   <button class="btn btn-sm btn-outline-primary play-audio" 
-                                          data-audio="<?= htmlspecialchars($audio['file_path']) ?>"
+                                          data-audio="<?= htmlspecialchars(lms_url($audio['file_path'])) ?>"
                                           data-title="<?= htmlspecialchars($audio['title']) ?>"
                                           data-id="<?= $audio['id'] ?>">
                                     <i class="fe fe-play"></i>
@@ -921,7 +921,8 @@ try {
     $(document).on('click', '.play-audio', function() {
       const audioPath = $(this).data('audio'); 
       const audioTitle = $(this).data('title');
-      const audioUrl = audioPath.startsWith('/') ? 
+      const audioId = $(this).data('id');
+      const audioUrl = audioPath.startsWith('/') ?
           window.location.origin + audioPath : 
           audioPath;
       
@@ -937,6 +938,8 @@ try {
               $('#audioPlayerModal').modal('show');
               
               player.play().catch(e => console.error("Play failed:", e));
+              // Count the play (audio_stats daily total + dashboard log).
+              $.post('update_audio_stats.php', { audio_id: audioId, action: 'play' });
           },
           error: function() {
               alert("Audio file not found at:\n" + audioUrl);

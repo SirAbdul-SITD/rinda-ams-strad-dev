@@ -6,14 +6,13 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Set base upload directory - make sure this path is correct
-$base_upload_dir = '/opt/lampp/htdocs/strad/super-admin/lms/uploads/';
+require_once __DIR__ . '/upload-paths.php';
 
-// Ensure base upload directory exists and is writable
-if (!file_exists($base_upload_dir)) {
-    if (!mkdir($base_upload_dir, 0755, true)) {
-        die("Failed to create upload directory. Please create it manually at: $base_upload_dir");
-    }
+// Uploads live in lms/uploads/ on whatever server this runs on
+$base_upload_dir = LMS_UPLOAD_DIR;
+
+if (!file_exists($base_upload_dir) && !mkdir($base_upload_dir, 0755, true)) {
+    die("Failed to create the upload folder (super-admin/lms/uploads). Please create it and make it writable.");
 }
 
 // Debug logging
@@ -28,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     throw new Exception("Folder name is required");
                 }
                 
-                $folder_name = trim($_POST['folder_name']);
+                $folder_name = lms_clean_folder_name($_POST['folder_name']);
                 $parent_folder = isset($_POST['parent_folder']) && $_POST['parent_folder'] !== '' ? (int)$_POST['parent_folder'] : null;
                 $permission = $_POST['permission'] ?? 'private';
                 
@@ -129,35 +128,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 // Generate unique filename
-                $file_ext = pathinfo($file_name, PATHINFO_EXTENSION);
+                $file_ext = lms_check_upload_name($file_name);
                 $unique_name = uniqid('file_') . '.' . $file_ext;
                 $target_folder = isset($_POST['target_folder']) && $_POST['target_folder'] !== '' ? (int)$_POST['target_folder'] : null;
                 
-                // Determine upload path
-                $upload_path = $base_upload_dir;
-                
-                // If target folder specified, get folder name to build path
+                // Files go in lms/uploads/<folder name>/; the database keeps the path relative to lms/uploads/
+                $sub_dir = '';
                 if ($target_folder) {
                     $stmt = $pdo->prepare("SELECT name FROM folders WHERE id = ?");
                     $stmt->execute([$target_folder]);
                     $folder = $stmt->fetch(PDO::FETCH_ASSOC);
-                    
-                    if ($folder) {
-                        $upload_path .= $folder['name'] . '/';
-                        // Ensure target directory exists
-                        if (!file_exists($upload_path)) {
-                            if (!mkdir($upload_path, 0755, true)) {
-                                throw new Exception("Target directory doesn't exist and couldn't be created");
-                            }
-                        }
+                    if (!$folder) {
+                        throw new Exception("The selected folder no longer exists");
                     }
+                    $sub_dir = lms_clean_folder_name($folder['name']);
                 }
-                
-                $file_path = $upload_path . $unique_name;
+                $upload_path = lms_ensure_dir($sub_dir);
+                $file_path = ($sub_dir === '' ? '' : $sub_dir . '/') . $unique_name;
 
                 // Move uploaded file
-                if (!move_uploaded_file($file_tmp, $file_path)) {
-                    throw new Exception("Failed to move uploaded file to " . $file_path);
+                if (!move_uploaded_file($file_tmp, $upload_path . $unique_name)) {
+                    throw new Exception("Failed to save the uploaded file on the server");
                 }
 
                 // Insert into database
@@ -178,9 +169,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 
                 if (!$success) {
                     // Delete the uploaded file if database insert failed
-                    if (file_exists($file_path)) {
-                        unlink($file_path);
-                    }
+                    lms_delete_file($file_path);
                     throw new Exception("Database error: " . implode(" ", $stmt->errorInfo()));
                 }
                 
@@ -200,10 +189,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->execute([$_POST['file_id']]);
                 $file = $stmt->fetch(PDO::FETCH_ASSOC);
                 
-                if ($file && file_exists($file['file_path'])) {
-                    if (!unlink($file['file_path'])) {
-                        throw new Exception("Failed to delete file from server");
-                    }
+                $abs = $file ? lms_abs_path($file['file_path']) : '';
+                if ($abs !== '' && is_file($abs) && !unlink($abs)) {
+                    throw new Exception("Failed to delete file from server");
                 }
                 
                 // Then delete from database
@@ -250,9 +238,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $files = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     
                     foreach ($files as $file) {
-                        if (file_exists($file['file_path'])) {
-                            unlink($file['file_path']);
-                        }
+                        lms_delete_file($file['file_path']);
                     }
                     
                     // Delete files from database
@@ -269,8 +255,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 
                 // Delete physical folder if empty
-                $folder_path = $base_upload_dir . $folder['name'];
-                if (file_exists($folder_path)) {
+                $folder_path = $base_upload_dir . basename(str_replace('\\', '/', $folder['name']));
+                if ($folder['name'] !== '' && is_dir($folder_path)) {
                     if (count(scandir($folder_path)) == 2) { // Empty folder has 2 entries (. and ..)
                         rmdir($folder_path);
                     }
@@ -287,7 +273,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     throw new Exception("Folder ID and new name are required");
                 }
                 
-                $new_name = trim($_POST['new_name']);
+                $new_name = lms_clean_folder_name($_POST['new_name']);
                 
                 // Check if new name already exists
                 $stmt = $pdo->prepare("SELECT id FROM folders WHERE name = ? AND parent_id = (SELECT parent_id FROM folders WHERE id = ?) AND id != ?");
@@ -315,21 +301,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 
                 // Rename physical folder if exists
-                $old_path = $base_upload_dir . $folder['name'];
+                $old_path = $base_upload_dir . basename(str_replace('\\', '/', $folder['name']));
                 $new_path = $base_upload_dir . $new_name;
-                
-                if (file_exists($old_path)) {
-                    if (!rename($old_path, $new_path)) {
+
+                if ($folder['name'] !== '' && is_dir($old_path) && $old_path !== $new_path) {
+                    if (file_exists($new_path) || !rename($old_path, $new_path)) {
                         // Revert database change if physical rename fails
                         $stmt = $pdo->prepare("UPDATE folders SET name = ? WHERE id = ?");
                         $stmt->execute([$folder['name'], $_POST['folder_id']]);
                         throw new Exception("Failed to rename folder directory");
                     }
+
+                    // Point the folder's files at the renamed directory (stored relative to lms/uploads/)
+                    $stmt = $pdo->prepare("SELECT id, file_path FROM files WHERE folder = ?");
+                    $stmt->execute([$_POST['folder_id']]);
+                    $upd = $pdo->prepare("UPDATE files SET file_path = ? WHERE id = ?");
+                    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $f) {
+                        $rel = lms_rel_path($f['file_path']);
+                        $prefix = basename(str_replace('\\', '/', $folder['name'])) . '/';
+                        if (strpos($rel, $prefix) === 0) {
+                            $upd->execute([$new_name . '/' . substr($rel, strlen($prefix)), $f['id']]);
+                        }
+                    }
                 }
-                
-                // Update file paths in database
-                $stmt = $pdo->prepare("UPDATE files SET file_path = REPLACE(file_path, ?, ?) WHERE folder = ?");
-                $stmt->execute([$old_path . '/', $new_path . '/', $_POST['folder_id']]);
                 
                 $_SESSION['toast'] = [
                     'type' => 'success',
@@ -364,9 +358,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             JOIN folder_tree ft ON f.parent_id = ft.id
                         ) SELECT id FROM folder_tree WHERE id = ?");
                         
-                        $check_stmt->execute([$target_folder, $_POST['item_id']]);
-                        
-                        if ($check_stmt->rowCount() > 0) {
+                        // Walk down from the folder being moved; the target must not be it or below it
+                        $check_stmt->execute([$_POST['item_id'], $target_folder]);
+
+                        if ($check_stmt->fetchColumn() !== false) {
                             throw new Exception("Cannot move folder to one of its own subfolders");
                         }
                     }
@@ -603,8 +598,9 @@ function formatSize($bytes) {
 
 // Function to get actual file size (for physical files)
 function getActualFileSize($file) {
-    if (!empty($file['file_path']) && file_exists($file['file_path'])) {
-        return filesize($file['file_path']);
+    $abs = empty($file['file_path']) || preg_match('#^https?://#i', $file['file_path']) ? '' : lms_abs_path($file['file_path']);
+    if ($abs !== '' && is_file($abs)) {
+        return filesize($abs);
     }
     return $file['size'] ?? 0;
 }
@@ -867,7 +863,7 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
                           <div class="card shadow-sm">
                             <div class="card-body text-center">
                               <?php if ($file['type'] == 'image'): ?>
-                                <div class="file-thumbnail" style="background-image: url('<?= htmlspecialchars($file['file_path']) ?>')"></div>
+                                <div class="file-thumbnail" style="background-image: url('<?= htmlspecialchars(lms_url($file['file_path'])) ?>')"></div>
                               <?php else: ?>
                                 <div class="file-thumbnail d-flex align-items-center justify-content-center">
                                   <i class="<?= getFileIcon($file['type']) ?> file-icon"></i>
@@ -884,10 +880,10 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
                                   <span class="text-muted sr-only">Action</span>
                                 </button>
                                 <div class="dropdown-menu dropdown-menu-right">
-                                  <a class="dropdown-item file-view" href="<?= htmlspecialchars($file['file_path']) ?>" target="_blank">
+                                  <a class="dropdown-item file-view" href="<?= htmlspecialchars(lms_url($file['file_path'])) ?>" target="_blank">
                                     <i class="fe fe-eye fe-12 mr-2"></i>View
                                   </a>
-                                  <a class="dropdown-item file-download" href="<?= htmlspecialchars($file['file_path']) ?>" download>
+                                  <a class="dropdown-item file-download" href="<?= htmlspecialchars(lms_url($file['file_path'])) ?>" download>
                                     <i class="fe fe-download fe-12 mr-2"></i>Download
                                   </a>
                                   <a class="dropdown-item file-move" href="#" data-id="<?= $file['id'] ?>" data-type="file">
@@ -1023,10 +1019,10 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
                                       <span class="text-muted sr-only">Action</span>
                                     </button>
                                     <div class="dropdown-menu dropdown-menu-right">
-                                      <a class="dropdown-item file-view" href="<?= htmlspecialchars($file['file_path']) ?>" target="_blank">
+                                      <a class="dropdown-item file-view" href="<?= htmlspecialchars(lms_url($file['file_path'])) ?>" target="_blank">
                                         <i class="fe fe-eye fe-12 mr-2"></i>View
                                       </a>
-                                      <a class="dropdown-item file-download" href="<?= htmlspecialchars($file['file_path']) ?>" download>
+                                      <a class="dropdown-item file-download" href="<?= htmlspecialchars(lms_url($file['file_path'])) ?>" download>
                                         <i class="fe fe-download fe-12 mr-2"></i>Download
                                       </a>
                                       <a class="dropdown-item file-move" href="#" data-id="<?= $file['id'] ?>" data-type="file">

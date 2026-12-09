@@ -85,7 +85,7 @@ function handleSendMessage() {
 
     try {
         // Insert message into database
-        $stmt = $pdo->prepare("INSERT INTO messages (staff_id, subject, message, created_at) VALUES (?, ?, ?, NOW())");
+        $stmt = $pdo->prepare("INSERT INTO staff_messages (staff_id, subject, message, created_at) VALUES (?, ?, ?, NOW())");
         $stmt->execute([$staff_id, $subject, $message]);
         $message_id = $pdo->lastInsertId();
 
@@ -111,7 +111,7 @@ function handleSendMessage() {
             $email_sent = mail($to, $subject, $email_body, $headers);
             
             // Update message status
-            $stmt = $pdo->prepare("UPDATE messages SET email_sent = ?, email_attempted = 1 WHERE id = ?");
+            $stmt = $pdo->prepare("UPDATE staff_messages SET email_sent = ?, email_attempted = 1 WHERE id = ?");
             $stmt->execute([$email_sent ? 1 : 0, $message_id]);
         }
 
@@ -179,7 +179,7 @@ function handleBulkMessage() {
 
         foreach ($staff_list as $staff) {
             // Insert message
-            $stmt = $pdo->prepare("INSERT INTO messages (staff_id, subject, message, created_at) VALUES (?, ?, ?, NOW())");
+            $stmt = $pdo->prepare("INSERT INTO staff_messages (staff_id, subject, message, created_at) VALUES (?, ?, ?, NOW())");
             $stmt->execute([$staff['id'], $subject, $message]);
             $message_id = $pdo->lastInsertId();
             $success_count++;
@@ -204,7 +204,7 @@ function handleBulkMessage() {
                 ";
 
                 if (mail($to, $subject, $email_body, $headers)) {
-                    $stmt = $pdo->prepare("UPDATE messages SET email_sent = 1 WHERE id = ?");
+                    $stmt = $pdo->prepare("UPDATE staff_messages SET email_sent = 1 WHERE id = ?");
                     $stmt->execute([$message_id]);
                     $email_success_count++;
                 }
@@ -227,19 +227,19 @@ function getMessageStats() {
     global $pdo;
     
     // Get total messages
-    $stmt = $pdo->query("SELECT COUNT(*) as total FROM messages");
+    $stmt = $pdo->query("SELECT COUNT(*) as total FROM staff_messages");
     $total = $stmt->fetch(PDO::FETCH_ASSOC)['total'];
 
     // Get unread messages
-    $stmt = $pdo->query("SELECT COUNT(*) as unread FROM messages WHERE is_read = 0");
+    $stmt = $pdo->query("SELECT COUNT(*) as unread FROM staff_messages WHERE is_read = 0");
     $unread = $stmt->fetch(PDO::FETCH_ASSOC)['unread'];
 
     // Get messages sent today
-    $stmt = $pdo->query("SELECT COUNT(*) as sent_today FROM messages WHERE DATE(created_at) = CURDATE()");
+    $stmt = $pdo->query("SELECT COUNT(*) as sent_today FROM staff_messages WHERE DATE(created_at) = CURDATE()");
     $sent_today = $stmt->fetch(PDO::FETCH_ASSOC)['sent_today'];
 
     // Get failed messages
-    $stmt = $pdo->query("SELECT COUNT(*) as failed FROM messages WHERE email_sent = 0 AND email_attempted = 1");
+    $stmt = $pdo->query("SELECT COUNT(*) as failed FROM staff_messages WHERE email_sent = 0 AND email_attempted = 1");
     $failed = $stmt->fetch(PDO::FETCH_ASSOC)['failed'];
 
     // Get messages by status
@@ -252,7 +252,7 @@ function getMessageStats() {
                 ELSE 'read'
             END as status,
             COUNT(*) as count
-        FROM messages
+        FROM staff_messages
         GROUP BY status
     ");
     $by_status = [];
@@ -265,7 +265,7 @@ function getMessageStats() {
         SELECT 
             DATE_FORMAT(created_at, '%Y-%m') as month,
             COUNT(*) as count
-        FROM messages
+        FROM staff_messages
         WHERE created_at >= DATE_SUB(NOW(), INTERVAL 12 MONTH)
         GROUP BY month
         ORDER BY month
@@ -298,7 +298,7 @@ function getMessageHistory() {
         SELECT m.*, 
                CONCAT(s.first_name, ' ', s.last_name) as recipient_name,
                d.department as recipient_department
-        FROM messages m
+        FROM staff_messages m
         JOIN staffs s ON m.staff_id = s.id
         LEFT JOIN departments d ON s.department_id = d.id
         WHERE 1=1
@@ -358,7 +358,7 @@ function viewMessage() {
         SELECT m.*, 
                CONCAT(s.first_name, ' ', s.last_name) as recipient_name,
                d.department as recipient_department
-        FROM messages m
+        FROM staff_messages m
         JOIN staffs s ON m.staff_id = s.id
         LEFT JOIN departments d ON s.department_id = d.id
         WHERE m.id = ?
@@ -371,7 +371,7 @@ function viewMessage() {
     }
 
     // Mark as read
-    $stmt = $pdo->prepare("UPDATE messages SET is_read = 1 WHERE id = ?");
+    $stmt = $pdo->prepare("UPDATE staff_messages SET is_read = 1 WHERE id = ?");
     $stmt->execute([$message_id]);
 
     echo json_encode([
@@ -388,7 +388,7 @@ function deleteMessage() {
         throw new Exception('Message ID is required');
     }
 
-    $stmt = $pdo->prepare("DELETE FROM messages WHERE id = ?");
+    $stmt = $pdo->prepare("DELETE FROM staff_messages WHERE id = ?");
     $stmt->execute([$message_id]);
 
     echo json_encode([
@@ -408,7 +408,7 @@ function updateMessage() {
         throw new Exception('All fields are required');
     }
 
-    $stmt = $pdo->prepare("UPDATE messages SET subject = ?, message = ? WHERE id = ?");
+    $stmt = $pdo->prepare("UPDATE staff_messages SET subject = ?, message = ? WHERE id = ?");
     $stmt->execute([$subject, $message, $message_id]);
 
     echo json_encode([

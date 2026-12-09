@@ -27,8 +27,8 @@ try {
     }
 
     // Insert message into database
-    $stmt = $pdo->prepare("INSERT INTO messages (sender_id, recipient_id, subject, message, status, created_at) VALUES (?, ?, ?, ?, 'unread', NOW())");
-    $stmt->execute([$sender_id, $recipient_id, $subject, $message]);
+    $stmt = $pdo->prepare("INSERT INTO staff_messages (staff_id, subject, message, created_at) VALUES (?, ?, ?, NOW())");
+    $stmt->execute([$recipient_id, $subject, $message]);
 
     // Send email if requested
     if ($send_email && $recipient_email) {
@@ -42,12 +42,12 @@ try {
         if ($mail->send()) {
             // Update message status to sent
             $message_id = $pdo->lastInsertId();
-            $stmt = $pdo->prepare("UPDATE messages SET status = 'sent' WHERE id = ?");
+            $stmt = $pdo->prepare("UPDATE staff_messages SET email_sent = 1, email_attempted = 1 WHERE id = ?");
             $stmt->execute([$message_id]);
         } else {
             // Update message status to failed
             $message_id = $pdo->lastInsertId();
-            $stmt = $pdo->prepare("UPDATE messages SET status = 'failed' WHERE id = ?");
+            $stmt = $pdo->prepare("UPDATE staff_messages SET email_sent = 0, email_attempted = 1 WHERE id = ?");
             $stmt->execute([$message_id]);
             throw new Exception('Failed to send email');
         }

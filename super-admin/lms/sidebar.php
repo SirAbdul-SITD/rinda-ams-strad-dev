@@ -17,5 +17,6 @@ render_module_sidebar([
     ['label' => 'Audio', 'href' => 'audio.php', 'icon' => 'music'],
     ['label' => 'Video', 'href' => 'videos.php', 'icon' => 'film'],
     ['label' => 'Documents', 'href' => 'documents.php', 'icon' => 'file-text'],
+    ['label' => 'Upload', 'href' => 'upload.php', 'icon' => 'upload'],
     ['label' => 'File Manager', 'href' => 'file-manager.php', 'icon' => 'folder'],
 ]);

@@ -32,13 +32,13 @@ try {
     // Update payroll status
     $update_query = "UPDATE payroll SET 
                     status = 'paid',
-                    payment_processed_at = NOW()
+                    payment_date = CURDATE()
                     WHERE id = ?";
     $update_stmt = $pdo->prepare($update_query);
     $update_stmt->execute([$payroll_id]);
     
     // Insert payment record
-    $payment_query = "INSERT INTO payments (
+    $payment_query = "INSERT INTO payroll_payments (
         payroll_id,
         amount,
         payment_date,
@@ -63,9 +63,12 @@ try {
     
 } catch (Exception $e) {
     // Rollback transaction on error
-    $pdo->rollBack();
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+    error_log('process-payment: ' . $e->getMessage());
     echo json_encode([
         'success' => false,
-        'message' => 'Error processing payment: ' . $e->getMessage()
+        'message' => $e instanceof PDOException ? 'Could not process the payment. Please try again.' : $e->getMessage()
     ]);
 } 

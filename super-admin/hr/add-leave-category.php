@@ -2,7 +2,7 @@
 
 require('../settings.php');
 
-$user = 1;
+$user = (int) ($_SESSION['user_id'] ?? 0);
 
 // Check if designation name and department ID are set in the POST data
 try {

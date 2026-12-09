@@ -90,7 +90,7 @@ try {
                             </div>
                             <div class="col-md-6">
                                 <h6 class="text-muted">Amount</h6>
-                                <p class="mb-0">$<?= number_format($penalty['amount'], 2) ?></p>
+                                <p class="mb-0">&#8358;<?= number_format((float) $penalty['amount'], 2) ?></p>
                             </div>
                         </div>
                         <div class="row mb-3">

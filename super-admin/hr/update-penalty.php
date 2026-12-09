@@ -42,7 +42,7 @@ try {
     }
 
     // Update penalty
-    $stmt = $pdo->prepare("UPDATE penalties SET staff_id = ?, penalty_type_id = ?, date = ?, price = ?, description = ? WHERE id = ?");
+    $stmt = $pdo->prepare("UPDATE penalties SET staff_id = ?, penalty_type_id = ?, date = ?, amount = ?, description = ? WHERE id = ?");
     $stmt->execute([$staff_id, $penalty_type_id, $date, $price, $description, $penalty_id]);
 
     echo json_encode([

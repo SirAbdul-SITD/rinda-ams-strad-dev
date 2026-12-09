@@ -9,12 +9,12 @@ if (empty($payroll_id)) {
 
 try {
     // Get payroll details with staff information
-    $query = "SELECT p.*, s.first_name, s.last_name, s.employee_id, 
-                     d.department, ds.designation
+    $query = "SELECT p.*, s.first_name, s.last_name, s.id AS employee_id,
+                     COALESCE(d.department, '') AS department, COALESCE(ds.designation, '') AS designation
               FROM payroll p
               JOIN staffs s ON p.staff_id = s.id
-              JOIN departments d ON s.department_id = d.id
-              JOIN designations ds ON s.designation_id = ds.id
+              LEFT JOIN designations ds ON s.designation_id = ds.id
+              LEFT JOIN departments d ON d.id = COALESCE(s.department_id, ds.department_id)
               WHERE p.id = ?";
     
     $stmt = $pdo->prepare($query);
@@ -44,7 +44,8 @@ try {
     $deductions = $deductions_stmt->fetchAll(PDO::FETCH_ASSOC);
     
 } catch (PDOException $e) {
-    die('Error: ' . $e->getMessage());
+    error_log('view-payslip: ' . $e->getMessage());
+    die('Could not load the payslip. Please try again.');
 }
 ?>
 <!DOCTYPE html>
@@ -144,7 +145,7 @@ try {
                 <tbody>
                     <tr>
                         <td>Basic Salary</td>
-                        <td class="text-right">$<?= number_format($payroll['basic_salary'], 2) ?></td>
+                        <td class="text-right">&#8358;<?= number_format((float) $payroll['basic_salary'], 2) ?></td>
                     </tr>
                     
                     <?php if (!empty($allowances)): ?>
@@ -154,7 +155,7 @@ try {
                         <?php foreach ($allowances as $allowance): ?>
                             <tr>
                                 <td><?= $allowance['allowance_name'] ?></td>
-                                <td class="text-right">$<?= number_format($allowance['amount'], 2) ?></td>
+                                <td class="text-right">&#8358;<?= number_format((float) $allowance['amount'], 2) ?></td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>
@@ -166,22 +167,22 @@ try {
                         <?php foreach ($deductions as $deduction): ?>
                             <tr>
                                 <td><?= $deduction['deduction_name'] ?></td>
-                                <td class="text-right">$<?= number_format($deduction['amount'], 2) ?></td>
+                                <td class="text-right">&#8358;<?= number_format((float) $deduction['amount'], 2) ?></td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>
                     
                     <tr class="total-row">
                         <td>Total Allowances</td>
-                        <td class="text-right">$<?= number_format($payroll['total_allowances'], 2) ?></td>
+                        <td class="text-right">&#8358;<?= number_format((float) $payroll['total_allowances'], 2) ?></td>
                     </tr>
                     <tr class="total-row">
                         <td>Total Deductions</td>
-                        <td class="text-right">$<?= number_format($payroll['total_deductions'], 2) ?></td>
+                        <td class="text-right">&#8358;<?= number_format((float) $payroll['total_deductions'], 2) ?></td>
                     </tr>
                     <tr class="total-row">
                         <td>Net Salary</td>
-                        <td class="text-right">$<?= number_format($payroll['net_salary'], 2) ?></td>
+                        <td class="text-right">&#8358;<?= number_format((float) $payroll['net_salary'], 2) ?></td>
                     </tr>
                 </tbody>
             </table>

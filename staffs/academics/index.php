@@ -160,8 +160,8 @@ try {
 
 // Notifications Count - Simplified
 try {
-  $notifications_query = "SELECT COUNT(*) as count FROM messages 
-                           WHERE recipient_id = :user_id AND read_status = 0";
+  $notifications_query = "SELECT COUNT(*) as count FROM staff_messages
+                           WHERE staff_id = :user_id AND is_read = 0";
   $stmt = $pdo->prepare($notifications_query);
   $stmt->bindParam(':user_id', $user_id);
   $stmt->execute();

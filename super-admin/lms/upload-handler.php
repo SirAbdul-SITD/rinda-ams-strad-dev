@@ -1,5 +1,6 @@
 <?php
 require_once '../settings.php';
+require_once __DIR__ . '/upload-paths.php';
 
 // Auth check
 if (!isset($_SESSION['user_id'])) {
@@ -35,6 +36,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Validate file size (50MB max for LMS)
         if ($_FILES['file']['size'] > 50 * 1024 * 1024) {
             exit("<script>alert('File too large. Maximum size is 50MB.'); window.history.back();</script>");
+        }
+
+        try {
+            lms_check_upload_name($_FILES['file']['name']);
+        } catch (Exception $e) {
+            exit("<script>alert('This type of file cannot be uploaded.'); window.history.back();</script>");
         }
 
         $fileName   = basename($_FILES['file']['name']);
