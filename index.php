@@ -42,11 +42,11 @@ $portals = [
     ],
     [
         'title' => 'Parents',
-        'tag'   => 'Coming soon',
-        'desc'  => 'Fees, results and notices for parents and guardians. This portal is not part of the demo yet.',
-        'href'  => null,
+        'tag'   => 'Families',
+        'desc'  => 'Follow your children\'s results, pay invoices, and subscribe to meals, shuttle and special programmes.',
+        'href'  => 'parent/login.php',
         'icon'  => '<circle cx="9" cy="7" r="3"/><path d="M3 21v-1a6 6 0 0 1 12 0v1"/><circle cx="17" cy="9" r="2.5"/><path d="M16 21v-1a5 5 0 0 1 5-5"/>',
-        'accent'=> 'gray',
+        'accent'=> 'rose',
     ],
 ];
 ?>
@@ -73,6 +73,7 @@ $portals = [
       --green: #16a34a;  --green-soft: #e7f6ec;
       --amber: #d97706;  --amber-soft: #fdf2e2;
       --gray: #6b7280;   --gray-soft: #f0f1f3;
+      --rose: #e11d48;   --rose-soft: #fde8ec;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -88,6 +89,7 @@ $portals = [
         --green: #4ade80;  --green-soft: #15291d;
         --amber: #fbbf24;  --amber-soft: #2d2412;
         --gray: #9aa3b2;   --gray-soft: #222a38;
+        --rose: #fb7185;   --rose-soft: #2f1820;
       }
     }
 
@@ -147,6 +149,7 @@ $portals = [
     .accent-indigo { --accent: var(--indigo); --accent-soft: var(--indigo-soft); }
     .accent-green  { --accent: var(--green);  --accent-soft: var(--green-soft); }
     .accent-amber  { --accent: var(--amber);  --accent-soft: var(--amber-soft); }
+    .accent-rose   { --accent: var(--rose);   --accent-soft: var(--rose-soft); }
     .accent-gray   { --accent: var(--gray);   --accent-soft: var(--gray-soft); }
 
     .note {

@@ -1,0 +1,138 @@
+<script>
+  .loader {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      width: 140px;
+      height: 160px
+  }
+
+  .logo {
+      width: 90px;
+      /* Adjust the size of the logo as needed */
+      height: 90px;
+      /* Adjust the size of the logo as needed */
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+  }
+
+  .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+  }
+
+  .clock {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+  }
+
+  .hand {
+      width: 2px;
+      /* Adjust the width of the clock hands as needed */
+      height: 40px;
+      /* Adjust the height of the clock hands as needed */
+      background-color: whitesmoke;
+      /* Blue color */
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: top;
+  }
+
+  .hour {
+      animation: rotateHour 12s infinite linear;
+  }
+
+  .minute {
+      height: 30px;
+      /* Adjust the height of the minute hand */
+      animation: rotateMinute 70s infinite linear;
+  }
+
+  @keyframes rotateHour {
+      0% {
+          transform: rotate(0deg);
+      }
+
+      100% {
+          transform: rotate(360deg);
+      }
+  }
+
+  @keyframes rotateMinute {
+      0% {
+          transform: rotate(0deg);
+      }
+
+      100% {
+          transform: rotate(360deg);
+      }
+  }
+
+  .dot-flashing {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background-color: green;
+      /* Blue color */
+      border-radius: 50%;
+      animation: dot-flashing 1s infinite;
+  }
+
+
+
+  @keyframes dot-flashing {
+
+      0%,
+      10% {
+          opacity: 0;
+      }
+
+      20% {
+          opacity: 1;
+      }
+
+      30% {
+          opacity: 0;
+      }
+
+      40% {
+          opacity: 1;
+      }
+
+      50% {
+          opacity: 0;
+      }
+
+      60% {
+          opacity: 1;
+      }
+
+      70% {
+          opacity: 0;
+      }
+
+      100% {
+          opacity: 1;
+      }
+  }
+</script>
+
+<div class="card col-12 loader">
+  <div class="mt-4" style="align-self: center">
+    <div class="logo mb-3">
+      <img src="../assets/images/logo.jpg" alt="Grit Hall Academy Logo" />
+      <div class="clock">
+        <div class="hand hour"></div>
+        <div class="hand minute"></div>
+      </div>
+    </div>
+    <strong>Proccessing <span class="dot-flashing"></span></strong>
+  </div>
+</div>
