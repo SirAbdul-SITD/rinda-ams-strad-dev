@@ -7,6 +7,7 @@ $pageTitle  = 'School & Term';
 $activePage = 'settings';
 
 require_once __DIR__ . '/../settings.php';
+require_once __DIR__ . '/../../includes/school-logo.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -221,6 +222,37 @@ require_once __DIR__ . '/sidebar.php';
         <?php foreach ($errors as $err): ?>
           <div class="alert alert-danger"><?= $h($err) ?></div>
         <?php endforeach; ?>
+
+        <div class="card shadow mb-4" id="logo">
+          <div class="card-header"><strong>School logo</strong> <span class="text-muted small">sidebars, login pages, report cards and the browser tab, in every portal</span></div>
+          <div class="card-body">
+            <div class="d-flex flex-wrap align-items-center">
+              <img src="../assets/images/logo.jpg?v=<?= $h(school_logo_version()) ?>" alt="Current logo"
+                class="rounded-circle border mr-4 mb-3" style="width:96px;height:96px;object-fit:cover">
+              <form method="post" action="logo.php" enctype="multipart/form-data" class="flex-fill mb-3" id="logoForm">
+                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                <div class="form-row align-items-end">
+                  <div class="form-group col-md-8 mb-2">
+                    <label for="logoFile">New logo</label>
+                    <input type="file" class="form-control-file" id="logoFile" name="logo" accept="image/jpeg,image/png,image/gif,image/webp" required>
+                    <small class="form-text text-muted">JPG, PNG, GIF or WebP, under 5 MB. A square image of 512 &times; 512 pixels or more looks best, because the sidebar shows it in a circle.</small>
+                  </div>
+                  <div class="form-group col-md-4 mb-2">
+                    <button type="submit" class="btn btn-primary btn-block" id="uploadLogo">Upload logo</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+            <?php if (is_file(school_logo_root() . '/uploads/school/logo-original.jpg')): ?>
+              <form method="post" action="logo.php" class="mb-0"
+                onsubmit="return confirm('Put the original logo back in every portal?');">
+                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                <input type="hidden" name="action" value="restore">
+                <button type="submit" class="btn btn-link p-0" id="restoreLogo">Restore the original logo</button>
+              </form>
+            <?php endif; ?>
+          </div>
+        </div>
 
         <form method="post" id="schoolSettingsForm" data-session="<?= $h($savedSession) ?>" data-term="<?= $savedTerm ?>">
           <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">

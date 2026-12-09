@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../includes/school-logo.php';
 /**
  * Renders a super-admin module sidebar.
  *
@@ -35,7 +36,7 @@ if (!function_exists('render_module_sidebar')) {
         echo '  <nav class="vertnav navbar navbar-light">' . "\n";
         echo '    <div class="w-100 mb-4 d-flex">'
             . '<a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="index.php">'
-            . '<span class="avatar avatar-sm mt-2"><img src="../assets/images/logo.jpg" alt="logo" class="avatar-img rounded-circle"></span>'
+            . '<span class="avatar avatar-sm mt-2"><img src="../assets/images/logo.jpg?v=' . school_logo_version() . '" alt="logo" class="avatar-img rounded-circle"></span>'
             . '</a></div>' . "\n";
 
         $listOpen = false;

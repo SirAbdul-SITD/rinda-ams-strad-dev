@@ -185,7 +185,7 @@ if (!$invoiceCheck->fetchColumn()) {
               <div class="card-body p-5" id="invoice">
                 <div class="row mb-4">
                   <div class="col-12 text-center mb-4">
-                    <img src="../assets/images/logo.svg" class="navbar-brand-img brand-sm mx-auto mb-4" alt="...">
+                    <img src="../assets/images/logo.jpg" class="navbar-brand-img brand-sm mx-auto mb-4" alt="...">
                     <h2 class="mb-0 text-uppercase">Invoice</h2>
                     <p class="text-muted">
                       <?= $school_name ?>

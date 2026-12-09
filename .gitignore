@@ -22,3 +22,6 @@ test_*.php
 debug_*.php
 temp.php
 testground.php
+
+# School logo uploaded from Settings (original kept for "Restore")
+uploads/school/

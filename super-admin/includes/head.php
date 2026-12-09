@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../includes/school-logo.php';
 /**
  * Shared super-admin <head> block. Loads settings, auth, and renders
  * the HTML document head plus the opening <body><div class="wrapper">.
@@ -29,7 +30,7 @@ $__schoolName = !empty($school_name) ? $school_name : 'Rinda AMS';
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="<?= htmlspecialchars($__schoolName, ENT_QUOTES, 'UTF-8') ?> Super Admin">
   <meta name="author" content="">
-  <link rel="icon" href="<?= $hdPrefix ?>assets/images/logo.jpg">
+  <link rel="icon" href="<?= $hdPrefix ?>assets/images/logo.jpg?v=<?= school_logo_version() ?>">
   <title><?= htmlspecialchars($__pageTitle, ENT_QUOTES, 'UTF-8') ?> | <?= htmlspecialchars($__schoolName, ENT_QUOTES, 'UTF-8') ?></title>
 
   <link rel="stylesheet" href="<?= $hdPrefix ?>css/simplebar.css">
