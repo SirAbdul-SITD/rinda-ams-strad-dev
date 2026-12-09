@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Select Group | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <link rel="icon" href="../assets/images/logo.jpg">
     <style>
         body {
             height: 100vh;

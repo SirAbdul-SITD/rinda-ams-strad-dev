@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" href="../assets/images/logo.jpg">
   <title>Materials - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <link rel="stylesheet" href="../css/simplebar.css">
   <link href="../overpass-font.css" rel="stylesheet">

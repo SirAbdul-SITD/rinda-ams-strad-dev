@@ -44,6 +44,7 @@ for ($i = 29; $i >= 0; $i--) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>My Attendance - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <link rel="icon" href="../assets/images/logo.jpg">
   <link rel="stylesheet" href="../css/simplebar.css">
   <link href="../overpass-font.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/feather.css">

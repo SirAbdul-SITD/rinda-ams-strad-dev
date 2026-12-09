@@ -132,6 +132,7 @@ try {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Lesson Plan - <?= htmlspecialchars("$subject: $topic") ?></title>
+  <link rel="icon" href="../assets/images/logo.jpg">
   <!-- CSS Files -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <link href="../overpass-font.css" rel="stylesheet">
