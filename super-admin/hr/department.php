@@ -423,7 +423,7 @@
           type: 'POST',
           url: 'remove-department.php',
           data: {
-            id: id
+            id: id, csrf_token: <?= json_encode((string) ($_SESSION['csrf_token'] ?? '')) ?>
           }, // Pass the department ID
           dataType: 'json',
           success: function (response) {

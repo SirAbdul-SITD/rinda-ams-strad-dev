@@ -133,6 +133,18 @@
               <div class="row align-items-center my-3">
                 <div class="col">
                   <h2 class="page-title">Designations</h2>
+                  <?php
+                  // Staff left pointing at a designation or department that was deleted earlier.
+                  $orphans = $pdo->query("SELECT s.id, TRIM(CONCAT(s.first_name, ' ', s.last_name)) AS name FROM staffs s
+                      LEFT JOIN designations g ON g.id = s.designation_id LEFT JOIN departments d ON d.id = g.department_id
+                      WHERE s.status = 1 AND (g.id IS NULL OR d.id IS NULL) ORDER BY s.first_name")->fetchAll(PDO::FETCH_ASSOC);
+                  if ($orphans): ?>
+                    <div class="alert alert-warning mt-3 mb-0">
+                      <strong><?= count($orphans) ?> staff member<?= count($orphans) === 1 ? ' has' : 's have' ?> no valid designation or department</strong>
+                      (it was deleted earlier). Open each one and choose a designation under Edit:
+                      <?php foreach ($orphans as $i => $o): ?><?= $i ? ', ' : ' ' ?><a href="staff.php?id=<?= (int) $o['id'] ?>"><?= htmlspecialchars($o['name'] ?: 'Staff #' . $o['id']) ?></a><?php endforeach; ?>
+                    </div>
+                  <?php endif; ?>
                 </div>
                 <div class="col-auto">
                   <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModel"><span
@@ -549,7 +561,7 @@
             type: 'POST',
             url: 'remove-designation.php',
             data: {
-              id: id
+              id: id, csrf_token: <?= json_encode((string) ($_SESSION['csrf_token'] ?? '')) ?>
             }, // Pass the designation ID
             dataType: 'json',
             success: function (response) {

@@ -1,33 +1,52 @@
 <?php
+// HR > Departments: delete a department, but only when nothing uses it.
+declare(strict_types=1);
 
 require('../settings.php');
+header('Content-Type: application/json; charset=utf-8');
 
-$user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
+$out = function (bool $ok, string $msg): void {
+    echo json_encode(['success' => $ok, 'message' => $msg]);
+    exit;
+};
 
-// Check if department ID and name are set in the POST data
-if (isset($_POST['id'])) {
-    $id = $_POST['id'];
-
-    // Remove the department
-    $query = "DELETE FROM departments WHERE `id` = :id";
-    $stmt = $pdo->prepare($query);
-    $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-    $stmt->execute();
-
-    // Check if any rows were affected (i.e., if the department was successfully removed)
-    $rowCount = $stmt->rowCount();
-    if ($rowCount > 0) {
-        // Success message
-        $response = ['success' => true, 'message' => 'Department removed successfully.'];
-    } else {
-        // No department found with the provided ID
-        $response = ['success' => false, 'message' => 'Department not found.'];
-    }
-} else {
-    // Invalid request: Department ID is not provided
-    $response = ['success' => false, 'message' => 'Invalid request. Please provide department ID.'];
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+    $out(false, 'Your session expired. Please reload the page and try again.');
 }
+$id = (int) ($_POST['id'] ?? 0);
 
-// Output the JSON response
-echo json_encode($response);
-?>
+try {
+    $st = $pdo->prepare('SELECT department FROM departments WHERE id = ?');
+    $st->execute([$id]);
+    $name = $st->fetchColumn();
+    if ($name === false) {
+        $out(false, 'Department not found.');
+    }
+
+    $st = $pdo->prepare('SELECT designation FROM designations WHERE department_id = ? ORDER BY designation');
+    $st->execute([$id]);
+    $designations = $st->fetchAll(PDO::FETCH_COLUMN);
+    $st = $pdo->prepare('SELECT COUNT(*) FROM staffs s LEFT JOIN designations g ON g.id = s.designation_id
+        WHERE s.department_id = ? OR g.department_id = ?');
+    $st->execute([$id, $id]);
+    $staff = (int) $st->fetchColumn();
+
+    if ($designations || $staff) {
+        $parts = [];
+        if ($staff) {
+            $parts[] = $staff . ' staff member' . ($staff === 1 ? '' : 's');
+        }
+        if ($designations) {
+            $parts[] = count($designations) . ' designation' . (count($designations) === 1 ? '' : 's') . ' (' . implode(', ', array_slice($designations, 0, 5)) . (count($designations) > 5 ? ', …' : '') . ')';
+        }
+        $out(false, '"' . trim((string) $name) . '" cannot be deleted: it still has ' . implode(' and ', $parts)
+            . '. Move them to another department first, or rename this one instead.');
+    }
+
+    $pdo->prepare('DELETE FROM departments WHERE id = ?')->execute([$id]);
+    activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Delete department', 'hr/department.php', 'Deleted department "' . trim((string) $name) . '"');
+    $out(true, 'Department removed.');
+} catch (PDOException $e) {
+    error_log('remove-department: ' . $e->getMessage());
+    $out(false, 'Could not remove the department. Please try again.');
+}

@@ -1,33 +1,41 @@
 <?php
+// HR > Designations: delete a designation, but only when no staff hold it.
+declare(strict_types=1);
 
 require('../settings.php');
+header('Content-Type: application/json; charset=utf-8');
 
-$user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
+$out = function (bool $ok, string $msg): void {
+    echo json_encode(['success' => $ok, 'message' => $msg]);
+    exit;
+};
 
-// Check if Designation ID and name are set in the POST data
-if (isset($_POST['id'])) {
-    $id = $_POST['id'];
-
-    // Remove the Designation
-    $query = "DELETE FROM designations WHERE `id` = :id";
-    $stmt = $pdo->prepare($query);
-    $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-    $stmt->execute();
-
-    // Check if any rows were affected (i.e., if the Designation was successfully removed)
-    $rowCount = $stmt->rowCount();
-    if ($rowCount > 0) {
-        // Success message
-        $response = ['success' => true, 'message' => 'Designation removed successfully.'];
-    } else {
-        // No Designation found with the provided ID
-        $response = ['success' => false, 'message' => 'Designation not found.'];
-    }
-} else {
-    // Invalid request: Designation ID is not provided
-    $response = ['success' => false, 'message' => 'Invalid request. Please provide Designation ID.'];
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+    $out(false, 'Your session expired. Please reload the page and try again.');
 }
+$id = (int) ($_POST['id'] ?? 0);
 
-// Output the JSON response
-echo json_encode($response);
-?>
+try {
+    $st = $pdo->prepare('SELECT designation FROM designations WHERE id = ?');
+    $st->execute([$id]);
+    $name = $st->fetchColumn();
+    if ($name === false) {
+        $out(false, 'Designation not found.');
+    }
+
+    $st = $pdo->prepare("SELECT TRIM(CONCAT(first_name, ' ', last_name)) FROM staffs WHERE designation_id = ? ORDER BY first_name");
+    $st->execute([$id]);
+    $staff = $st->fetchAll(PDO::FETCH_COLUMN);
+    if ($staff) {
+        $n = count($staff);
+        $out(false, '"' . trim((string) $name) . '" cannot be deleted: ' . $n . ' staff member' . ($n === 1 ? ' holds' : 's hold') . ' it ('
+            . implode(', ', array_slice($staff, 0, 5)) . ($n > 5 ? ', …' : '') . '). Give them another designation first (HR > Staff > Edit), or rename this one instead.');
+    }
+
+    $pdo->prepare('DELETE FROM designations WHERE id = ?')->execute([$id]);
+    activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Delete designation', 'hr/designation.php', 'Deleted designation "' . trim((string) $name) . '"');
+    $out(true, 'Designation removed.');
+} catch (PDOException $e) {
+    error_log('remove-designation: ' . $e->getMessage());
+    $out(false, 'Could not remove the designation. Please try again.');
+}
