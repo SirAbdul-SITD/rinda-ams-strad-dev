@@ -135,7 +135,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>

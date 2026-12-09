@@ -5,7 +5,7 @@
  */
 
 $__currentDir = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? __FILE__));
-$__knownModules = ['academics', 'assessments', 'administration', 'hr', 'lms', 'messages', 'shop'];
+$__knownModules = ['academics', 'assessments', 'administration', 'hr', 'lms', 'messages', 'shop', 'profile'];
 $ftPrefix = in_array($__currentDir, $__knownModules, true) ? '../' : '';
 ?>
   </div> <!-- /.wrapper -->
