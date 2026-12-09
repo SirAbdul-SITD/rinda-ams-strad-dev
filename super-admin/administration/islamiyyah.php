@@ -154,7 +154,7 @@
               <div class="col-md-12 my-4">
                 <div class="row align-items-center my-3">
                   <div class="col">
-                    <h3 class="page-title">Islmaiyyah Invoices</h3>
+                    <h3 class="page-title">Islamiyyah Invoices</h3>
                   </div>
                   <!-- <div class="col-auto">
                     <a href="new.php">

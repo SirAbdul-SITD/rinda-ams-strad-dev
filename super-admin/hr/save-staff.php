@@ -1,6 +1,7 @@
 <?php
 /*
- * Saves a new staff member from add-staff.php (AJAX, returns JSON).
+ * Saves a staff member from add-staff.php (AJAX, returns JSON).
+ * With staff_id (sent by edit_staff.php) it updates that staff instead of adding one.
  */
 declare(strict_types=1);
 
@@ -52,13 +53,16 @@ function post_date(string $k): ?string
     return $v;
 }
 
+$staff_id = (int) ($_POST['staff_id'] ?? 0);
+
 // Required
 $designation_id = (int) ($_POST['designation_id'] ?? 0);
 $first_name = post_str('first_name');
 $last_name = post_str('last_name');
 $gender = post_str('gender', 10);
 $email = post_str('email');
-$mobile_number = post_str('mobile_number', 20);
+// Accept common phone formats (spaces, dashes, brackets, leading +) and store the digits
+$mobile_number = preg_replace('/(?!^\+)[^\d]/', '', post_str('mobile_number', 30));
 
 if ($designation_id <= 0)
     respond(['success' => false, 'message' => 'Please select designation.'], 422);
@@ -71,8 +75,8 @@ if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     respond(['success' => false, 'message' => 'A valid email is required.'], 422);
 }
 
-if ($mobile_number === '' || !preg_match('/^\d{10,15}$/', $mobile_number)) {
-    respond(['success' => false, 'message' => 'Enter a valid mobile number (digits only).'], 422);
+if ($mobile_number === '' || !preg_match('/^\+?\d{10,15}$/', $mobile_number)) {
+    respond(['success' => false, 'message' => 'Enter a valid mobile number (10 to 15 digits).'], 422);
 }
 
 // Optional
@@ -83,7 +87,7 @@ $marital_status = post_str('marital_status', 20);
 if ($marital_status !== '' && !in_array($marital_status, ['Single', 'Married', 'Divorced'], true))
     $marital_status = null;
 
-$emergency_contact = post_str('emergency_contact', 20);
+$emergency_contact = preg_replace('/(?!^\+)[^\d]/', '', post_str('emergency_contact', 30));
 $current_address = post_str('current_address', 5000);
 $permanent_address = post_str('permanent_address', 5000);
 $qualifications = post_str('qualifications', 5000);
@@ -99,6 +103,7 @@ if ($contract_type !== '' && !in_array($contract_type, ['Permanent', 'Contract']
 $bank_name = post_str('bank_name');
 $account_name = post_str('account_name');
 $account_number = post_str('account_number', 50);
+$status = (($_POST['status'] ?? '1') === '0') ? 0 : 1;
 
 // Uniqueness checks (recommended)
 try {
@@ -109,30 +114,27 @@ try {
         respond(['success' => false, 'message' => 'Selected designation not found.'], 422);
     }
 
-    $chkEmail = $pdo->prepare("SELECT id FROM staffs WHERE email = ? LIMIT 1");
-    $chkEmail->execute([$email]);
+    if ($staff_id > 0) {
+        $exists = $pdo->prepare("SELECT id FROM staffs WHERE id = ?");
+        $exists->execute([$staff_id]);
+        if (!$exists->fetchColumn()) {
+            respond(['success' => false, 'message' => 'That staff record no longer exists.'], 404);
+        }
+    }
+
+    $chkEmail = $pdo->prepare("SELECT id FROM staffs WHERE email = ? AND id <> ? LIMIT 1");
+    $chkEmail->execute([$email, $staff_id]);
     if ($chkEmail->fetchColumn()) {
         respond(['success' => false, 'message' => 'This email already exists for another staff.'], 422);
     }
 
-    $chkPhone = $pdo->prepare("SELECT id FROM staffs WHERE mobile_number = ? LIMIT 1");
-    $chkPhone->execute([$mobile_number]);
+    $chkPhone = $pdo->prepare("SELECT id FROM staffs WHERE mobile_number = ? AND id <> ? LIMIT 1");
+    $chkPhone->execute([$mobile_number, $staff_id]);
     if ($chkPhone->fetchColumn()) {
         respond(['success' => false, 'message' => 'This mobile number already exists for another staff.'], 422);
     }
 
-    // Insert
-    $sql = "INSERT INTO staffs
-    (designation_id, employment_date, first_name, last_name, gender, dob, marital_status, email, mobile_number,
-     emergency_contact, current_address, permanent_address, qualifications, experience, salary, contract_type,
-     bank_name, account_name, account_number, status)
-    VALUES
-    (:designation_id, :employment_date, :first_name, :last_name, :gender, :dob, :marital_status, :email, :mobile_number,
-     :emergency_contact, :current_address, :permanent_address, :qualifications, :experience, :salary, :contract_type,
-     :bank_name, :account_name, :account_number, 1)";
-
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([
+    $values = [
         ':designation_id' => $designation_id,
         ':employment_date' => $employment_date,
         ':first_name' => $first_name,
@@ -152,7 +154,32 @@ try {
         ':bank_name' => $bank_name ?: null,
         ':account_name' => $account_name ?: null,
         ':account_number' => $account_number ?: null,
-    ]);
+    ];
+
+    if ($staff_id > 0) {
+        $sql = "UPDATE staffs SET
+            designation_id = :designation_id, employment_date = :employment_date, first_name = :first_name,
+            last_name = :last_name, gender = :gender, dob = :dob, marital_status = :marital_status, email = :email,
+            mobile_number = :mobile_number, emergency_contact = :emergency_contact, current_address = :current_address,
+            permanent_address = :permanent_address, qualifications = :qualifications, experience = :experience,
+            salary = :salary, contract_type = :contract_type, bank_name = :bank_name, account_name = :account_name,
+            account_number = :account_number, status = :status
+            WHERE id = :id";
+        $pdo->prepare($sql)->execute($values + [':status' => $status, ':id' => $staff_id]);
+        respond(['success' => true, 'message' => 'Staff details updated.'], 200);
+    }
+
+    // Insert
+    $sql = "INSERT INTO staffs
+    (designation_id, employment_date, first_name, last_name, gender, dob, marital_status, email, mobile_number,
+     emergency_contact, current_address, permanent_address, qualifications, experience, salary, contract_type,
+     bank_name, account_name, account_number, status)
+    VALUES
+    (:designation_id, :employment_date, :first_name, :last_name, :gender, :dob, :marital_status, :email, :mobile_number,
+     :emergency_contact, :current_address, :permanent_address, :qualifications, :experience, :salary, :contract_type,
+     :bank_name, :account_name, :account_number, 1)";
+
+    $pdo->prepare($sql)->execute($values);
 
     respond(['success' => true, 'message' => 'Staff added successfully.'], 200);
 

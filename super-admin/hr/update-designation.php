@@ -2,7 +2,7 @@
 
 require('../settings.php');
 
-$user = 1;
+$user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
 
 // Check if designation ID, name, salary, and department ID are set in the POST data
 if (isset($_POST['id'], $_POST['name'], $_POST['salary'], $_POST['department_id'])) {

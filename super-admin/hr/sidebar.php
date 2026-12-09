@@ -8,7 +8,7 @@ render_module_sidebar([
 
     ['heading' => 'Staff'],
     ['label' => 'Staff Directory', 'href' => 'staffs.php', 'icon' => 'users',
-     'match' => ['add-staff.php']],
+     'match' => ['add-staff.php', 'staff.php', 'edit_staff.php', 'staffs-input.php']],
     ['label' => 'Departments', 'href' => 'department.php', 'icon' => 'briefcase'],
     ['label' => 'Designations', 'href' => 'designation.php', 'icon' => 'book'],
 

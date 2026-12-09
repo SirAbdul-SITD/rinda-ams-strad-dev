@@ -1,8 +1,16 @@
 <?php
-require('../settings.php');
+require_once('../settings.php');
 if (empty($_SESSION['csrf_token'])) {
   $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
+// Edit mode: edit_staff.php loads a staff row into $edit_staff and includes this page.
+$edit = isset($edit_staff) && is_array($edit_staff) ? $edit_staff : null;
+$fv = function (string $k) use ($edit): string {
+  return htmlspecialchars((string) ($edit[$k] ?? ''), ENT_QUOTES, 'UTF-8');
+};
+$fsel = function (string $k, string $value) use ($edit): string {
+  return $edit !== null && (string) ($edit[$k] ?? '') === $value ? ' selected' : '';
+};
 ?>
 <!doctype html>
 <html lang="en">
@@ -13,7 +21,7 @@ if (empty($_SESSION['csrf_token'])) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="favicon.ico">
-  <title>Add - Staffs | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title><?= $edit ? 'Edit' : 'Add' ?> - Staffs | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -140,11 +148,11 @@ if (empty($_SESSION['csrf_token'])) {
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12 col-lg-10">
-            <h3 class="page-title">Add Staff</h3>
-            <p>Use the form below to add a new staff. All fields marked by asterisk (*) must be filled</p>
+            <h3 class="page-title"><?= $edit ? 'Edit Staff: ' . $fv('first_name') . ' ' . $fv('last_name') : 'Add Staff' ?></h3>
+            <p><?= $edit ? 'Update the details below and select Finish to save.' : 'Use the form below to add a new staff.' ?> All fields marked by asterisk (*) must be filled</p>
             <div class="card my-4">
               <div class="card-header">
-                <strong>Admission Form</strong>
+                <strong><?= $edit ? 'Staff Details' : 'Admission Form' ?></strong>
               </div>
               <div class="card-body">
                 <form id="example-form" action="save-staff.php" method="POST">
@@ -152,6 +160,9 @@ if (empty($_SESSION['csrf_token'])) {
                     <!-- ====== SECURITY: CSRF field ====== -->
                     <input type="hidden" name="csrf_token"
                       value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                    <?php if ($edit): ?>
+                      <input type="hidden" name="staff_id" value="<?= (int) $edit['id'] ?>">
+                    <?php endif; ?>
 
                     <h3>BASIC INFO</h3>
                     <section>
@@ -161,9 +172,9 @@ if (empty($_SESSION['csrf_token'])) {
                         <div class="form-group col-md-6">
                           <label for="select-designation">Designation *</label>
                           <select class="custom-select required" id="select-designation" name="designation_id" required>
-                            <option value="" selected disabled>Select</option>
+                            <option value="" <?= $edit ? '' : 'selected' ?> disabled>Select</option>
                             <?php
-                            $query = "SELECT d.*, dp.department FROM designations d INNER JOIN departments dp ON d.department_id = dp.id";
+                            $query = "SELECT d.*, dp.department FROM designations d INNER JOIN departments dp ON d.department_id = dp.id ORDER BY dp.department, d.designation";
                             $stmt = $pdo->prepare($query);
                             $stmt->execute();
                             $designations = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -174,9 +185,9 @@ if (empty($_SESSION['csrf_token'])) {
                             }
 
                             foreach ($groupedDesignations as $department => $designations) {
-                              echo '<optgroup label="Department: ' . $department . '">';
+                              echo '<optgroup label="Department: ' . htmlspecialchars((string) $department) . '">';
                               foreach ($designations as $designation) {
-                                echo '<option value="' . $designation['id'] . '">' . $designation['designation'] . '</option>';
+                                echo '<option value="' . (int) $designation['id'] . '"' . $fsel('designation_id', (string) $designation['id']) . '>' . htmlspecialchars((string) $designation['designation']) . '</option>';
                               }
                               echo '</optgroup>';
                             }
@@ -186,7 +197,7 @@ if (empty($_SESSION['csrf_token'])) {
 
                         <div class="form-group col-md-6">
                           <label for="employment_date">Employment Date</label>
-                          <input class="form-control" id="employment_date" type="date" name="employment_date">
+                          <input class="form-control" id="employment_date" type="date" name="employment_date" value="<?= $fv('employment_date') ?>">
                         </div>
                       </div>
 
@@ -194,11 +205,11 @@ if (empty($_SESSION['csrf_token'])) {
                       <div class="form-row">
                         <div class="form-group col-md-6">
                           <label for="name">First name *</label>
-                          <input id="name" name="first_name" type="text" class="form-control required" required>
+                          <input id="name" name="first_name" type="text" class="form-control required" required value="<?= $fv('first_name') ?>">
                         </div>
                         <div class="form-group col-md-6">
                           <label for="surname">Last name *</label>
-                          <input id="surname" name="last_name" type="text" class="form-control required" required>
+                          <input id="surname" name="last_name" type="text" class="form-control required" required value="<?= $fv('last_name') ?>">
                         </div>
                       </div>
 
@@ -207,14 +218,14 @@ if (empty($_SESSION['csrf_token'])) {
                         <div class="form-group col-md-6">
                           <label for="custom-select">Gender *</label>
                           <select class="custom-select required" id="custom-select" name="gender" required>
-                            <option value="Male">Male</option>
-                            <option value="Female">Female</option>
+                            <option value="Male"<?= $fsel('gender', 'Male') ?>>Male</option>
+                            <option value="Female"<?= $fsel('gender', 'Female') ?>>Female</option>
                           </select>
                         </div>
 
                         <div class="form-group col-md-6">
                           <label for="example-date">Date Of Birth </label>
-                          <input class="form-control" id="example-date" type="date" name="dob">
+                          <input class="form-control" id="example-date" type="date" name="dob" value="<?= $fv('dob') ?>">
                         </div>
                       </div>
 
@@ -223,15 +234,15 @@ if (empty($_SESSION['csrf_token'])) {
                         <div class="form-group col-md-6">
                           <label for="custom-select">Marital Status</label>
                           <select class="custom-select" id="custom-select" name="marital_status">
-                            <option value="Single">Single</option>
-                            <option value="Married">Married</option>
-                            <option value="Divorced">Divorced</option>
+                            <option value="Single"<?= $fsel('marital_status', 'Single') ?>>Single</option>
+                            <option value="Married"<?= $fsel('marital_status', 'Married') ?>>Married</option>
+                            <option value="Divorced"<?= $fsel('marital_status', 'Divorced') ?>>Divorced</option>
                           </select>
                         </div>
 
                         <div class="form-group col-md-6">
                           <label for="email">Email *</label>
-                          <input id="email" name="email" type="text" class="form-control required email" required>
+                          <input id="email" name="email" type="text" class="form-control required email" required value="<?= $fv('email') ?>">
                         </div>
                       </div>
 
@@ -240,13 +251,13 @@ if (empty($_SESSION['csrf_token'])) {
                         <div class="form-group col-md-6">
                           <label for="custom-phone">Mobile Number *</label>
                           <input class="form-control required input-phoneus" id="custom-phone" placeholder="09012345678"
-                            name="mobile_number" required>
+                            name="mobile_number" required value="<?= $fv('mobile_number') ?>">
                         </div>
 
                         <div class="form-group col-md-6">
                           <label for="custom-phone">Emergency Contact</label>
                           <input class="form-control input-phoneus" id="custom-phone" placeholder="09012345678"
-                            name="emergency_contact">
+                            name="emergency_contact" value="<?= $fv('emergency_contact') ?>">
                         </div>
                       </div>
 
@@ -255,13 +266,13 @@ if (empty($_SESSION['csrf_token'])) {
                         <div class="form-group col-md-6">
                           <label for="form-control">Current Address</label>
                           <textarea class="form-control" name="current_address" id="example-textarea"
-                            rows="3"></textarea>
+                            rows="3"><?= $fv('current_address') ?></textarea>
                         </div>
 
                         <div class="form-group col-md-6">
                           <label for="form-control">Permanent Address</label>
                           <textarea class="form-control" name="permanent_address" id="example-textarea"
-                            rows="3"></textarea>
+                            rows="3"><?= $fv('permanent_address') ?></textarea>
                         </div>
                       </div>
 
@@ -270,12 +281,12 @@ if (empty($_SESSION['csrf_token'])) {
                         <div class="form-group col-md-6">
                           <label for="form-control">Qualifications</label>
                           <textarea class="form-control" name="qualifications" id="example-textarea"
-                            rows="4"></textarea>
+                            rows="4"><?= $fv('qualifications') ?></textarea>
                         </div>
 
                         <div class="form-group col-md-6">
                           <label for="form-control">Experience</label>
-                          <textarea class="form-control" name="experience" id="example-textarea" rows="4"></textarea>
+                          <textarea class="form-control" name="experience" id="example-textarea" rows="4"><?= $fv('experience') ?></textarea>
                         </div>
                       </div>
                     </section>
@@ -286,18 +297,30 @@ if (empty($_SESSION['csrf_token'])) {
                       <div class="form-row">
                         <div class="form-group col-md-6">
                           <label for="number">Salary Amount</label>
-                          <input id="number" name="salary" type="number" class="form-control required number">
+                          <input id="number" name="salary" type="number" class="form-control required number" value="<?= $fv('salary') ?>">
                         </div>
 
                         <div class="form-group col-md-6">
                           <label for="custom-select">Contract Type</label>
                           <select class="custom-select required" id="custom-select" name="contract_type">
-                            <option value="" selected disabled>Select</option>
-                            <option value="Permanent">Permanent</option>
-                            <option value="Contract">Contract</option>
+                            <option value="" <?= $edit && $edit['contract_type'] ? '' : 'selected' ?> disabled>Select</option>
+                            <option value="Permanent"<?= $fsel('contract_type', 'Permanent') ?>>Permanent</option>
+                            <option value="Contract"<?= $fsel('contract_type', 'Contract') ?>>Contract</option>
                           </select>
                         </div>
                       </div>
+                      <?php if ($edit): ?>
+                        <div class="form-row">
+                          <div class="form-group col-md-6">
+                            <label for="staff-status">Employment Status</label>
+                            <select class="custom-select" id="staff-status" name="status">
+                              <option value="1"<?= (int) $edit['status'] === 1 ? ' selected' : '' ?>>Active</option>
+                              <option value="0"<?= (int) $edit['status'] !== 1 ? ' selected' : '' ?>>Inactive (left the school)</option>
+                            </select>
+                            <small class="form-text text-muted">Inactive staff are kept for records but excluded from payroll and attendance.</small>
+                          </div>
+                        </div>
+                      <?php endif; ?>
                     </section>
 
 
@@ -307,18 +330,18 @@ if (empty($_SESSION['csrf_token'])) {
                     <section>
                       <div class="form-group">
                         <label for="text">Bank Name</label>
-                        <input id="text" name="bank_name" type="text" class="form-control required text">
+                        <input id="text" name="bank_name" type="text" class="form-control required text" value="<?= $fv('bank_name') ?>">
                       </div>
 
                       <div class="form-row">
                         <div class="form-group col-md-6">
                           <label for="text">Account Name</label>
-                          <input id="text" name="account_name" type="text" class="form-control required text">
+                          <input id="text" name="account_name" type="text" class="form-control required text" value="<?= $fv('account_name') ?>">
                         </div>
 
                         <div class="form-group col-md-6">
                           <label for="number">Account Number</label>
-                          <input id="number" name="account_number" type="number" class="form-control required number">
+                          <input id="account_number" name="account_number" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="20" class="form-control required" value="<?= $fv('account_number') ?>">
                         </div>
                       </div>
                     </section>
@@ -351,7 +374,7 @@ if (empty($_SESSION['csrf_token'])) {
 
 
                       <p>Kindly review and confirm the accuracy of the provided information, ensuring it is free from
-                        errors. Select "Finish" to proceed with adding a new staff or "Previous" to review your input.
+                        errors. Select "Finish" to <?= $edit ? 'save your changes' : 'proceed with adding a new staff' ?> or "Previous" to review your input.
                       </p>
 
                     </section>
@@ -722,7 +745,11 @@ if (empty($_SESSION['csrf_token'])) {
               displayPopup(response.message, response.success);
               if (response.success) {
                 setTimeout(function () {
+                  <?php if ($edit): ?>
+                  window.location.href = 'staff.php?id=<?= (int) $edit['id'] ?>';
+                  <?php else: ?>
                   location.reload();
+                  <?php endif; ?>
                 }, 1000);
               }
             },

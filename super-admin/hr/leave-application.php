@@ -141,6 +141,20 @@
                     <form>
                       <div class="form-row">
                         <div class="form-group col-md-12">
+                          <label for="staff">Staff Member</label>
+                          <select id="staff" class="form-control select2" required name="staff">
+                            <option value="">Select Staff</option>
+                            <?php
+                            $leave_staff = $pdo->query("SELECT id, CONCAT(first_name, ' ', last_name) AS name FROM staffs WHERE status = 1 ORDER BY first_name, last_name")->fetchAll(PDO::FETCH_ASSOC);
+                            foreach ($leave_staff as $ls) {
+                              echo '<option value="' . (int) $ls['id'] . '">' . htmlspecialchars($ls['name']) . '</option>';
+                            }
+                            ?>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-row">
+                        <div class="form-group col-md-12">
                           <label for="inputState">Leave Category</label>
                           <select id="type" class="form-control select2 required" required name="type" required>
                             <?php
@@ -151,7 +165,7 @@
                             if (count($categories) === 0) {
                               echo '<option value="" selected disabled>None added Yet!</option>';
                             } else {
-                              echo "<option value=''>Select Department</option>";
+                              echo "<option value=''>Select Category</option>";
                               foreach ($categories as $category):
                                 $x = $category['id'];
                                 $y = $category['category'];
@@ -282,6 +296,7 @@
           url: 'apply-leave.php',
           type: 'POST',
           data: {
+            staff: $('#staff').val(),
             type: Type,
             begin: Begin,
             exp: Explanation,

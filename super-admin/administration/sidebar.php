@@ -40,7 +40,8 @@ render_module_sidebar([
         ['label' => 'IEP Members', 'href' => 'iep-membership.php'],
         ['label' => 'Shadow Plans', 'href' => 'shadow.php'],
         ['label' => 'Shadow Members', 'href' => 'shadow-membership.php'],
-        ['label' => 'Islamiyyah Plans', 'href' => 'islamiyyah.php'],
+        ['label' => 'Islamiyyah Fees', 'href' => 'islamiyyah-fees.php'],
+        ['label' => 'Islamiyyah Invoices', 'href' => 'islamiyyah.php'],
         ['label' => 'Islamiyyah Members', 'href' => 'islamiyyah-membership.php'],
     ]],
 ]);

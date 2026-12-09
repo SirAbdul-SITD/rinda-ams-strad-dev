@@ -447,7 +447,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
         $.ajax({
           type: 'POST',
-          url: 'add_subject.php',
+          url: '../academics/add_subject.php',
           data: $(this).serialize(),
           dataType: 'json',
           success: function (response) {
@@ -568,7 +568,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
             $.ajax({
               type: 'POST',
-              url: 'edit_subject.php',
+              url: '../academics/edit_subject.php',
               data: {
                 id: subjectId,
                 newName: newName
@@ -618,7 +618,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             // Send AJAX request to remove the subject
             $.ajax({
               type: 'POST',
-              url: 'remove_subject.php',
+              url: '../academics/remove_subject.php',
               data: {
                 id: subjectId
               },

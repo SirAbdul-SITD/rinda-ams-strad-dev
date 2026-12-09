@@ -131,14 +131,15 @@ if (!isset($csrf) || !is_string($csrf) || $csrf === '') {
                         // Query to fetch staff data along with their designation and department
                         $query = "SELECT s.*, d.designation, dp.department
                                   FROM staffs s
-                                  INNER JOIN designations d ON s.designation_id = d.id
-                                  INNER JOIN departments dp ON d.department_id = dp.id
-                                  ORDER BY s.id DESC";
+                                  LEFT JOIN designations d ON s.designation_id = d.id
+                                  LEFT JOIN departments dp ON dp.id = COALESCE(s.department_id, d.department_id)
+                                  ORDER BY (s.status = 1) DESC, s.id DESC";
                         $stmt = $pdo->prepare($query);
                         $stmt->execute();
                         $staffs = $stmt->fetchAll(PDO::FETCH_ASSOC);
                       } catch (PDOException $e) {
-                        echo "Error: " . e($e->getMessage());
+                        error_log('staffs.php: ' . $e->getMessage());
+                        echo '<div class="alert alert-danger">Could not load staff. Please try again.</div>';
                         $staffs = [];
                       }
                       ?>
@@ -165,7 +166,7 @@ if (!isset($csrf) || !is_string($csrf) || $csrf === '') {
                               <tr>
                                 <td></td>
                                 <td><?= (int) $key + 1; ?></td>
-                                <td><?= e(($staff['first_name'] ?? '') . ' ' . ($staff['last_name'] ?? '')); ?></td>
+                                <td><?= e(($staff['first_name'] ?? '') . ' ' . ($staff['last_name'] ?? '')); ?><?php if ((int) ($staff['status'] ?? 1) !== 1): ?> <span class="badge badge-secondary">Inactive</span><?php endif; ?></td>
                                 <td><?= e($staff['gender'] ?? ''); ?></td>
                                 <td><?= e($staff['mobile_number'] ?? ''); ?></td>
                                 <td><?= e($staff['email'] ?? ''); ?></td>

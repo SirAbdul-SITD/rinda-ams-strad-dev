@@ -2,12 +2,16 @@
 
 require('../settings.php');
 
-$user = 1;
+// The staff member the leave is for (HR files it on their behalf)
+$user = (int) ($_POST['staff'] ?? 0);
 
 // Check if designation name and department ID are set in the POST data
 try {
     if (!isset($_POST['type']) || !isset($_POST['exp']) || !isset($_POST['begin']) || empty($_POST['type']) || empty($_POST['exp']) || empty($_POST['begin'])) {
         throw new Exception('Please Fill The Request Form Properly');
+    }
+    if ($user <= 0) {
+        throw new Exception('Please select the staff member.');
     }
 
     $type = $_POST['type'];
