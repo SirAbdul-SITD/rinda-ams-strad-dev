@@ -40,7 +40,8 @@ function message_recipients(PDO $pdo, string $audience, ?array $ids = null): arr
         case 'teachers':
         case 'staff':
             $where = $audience === 'teachers' ? ' AND ' . message_teacher_condition() : '';
-            $sql = "SELECT s.id, CONCAT(s.first_name, ' ', s.last_name) AS name, s.email, s.mobile_number AS phone
+            $sql = "SELECT s.id, CONCAT(s.first_name, ' ', s.last_name) AS name, s.email, s.mobile_number AS phone,
+                           COALESCE(s.department_id, d.department_id) AS department_id, s.designation_id
                     FROM staffs s LEFT JOIN designations d ON d.id = s.designation_id
                     WHERE s.status = 1$where" . str_replace('x.id', 's.id', $in) . " ORDER BY s.first_name, s.last_name";
             break;

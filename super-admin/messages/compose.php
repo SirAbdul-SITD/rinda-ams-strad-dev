@@ -31,6 +31,17 @@ try {
     $loadError = 'Could not load the ' . strtolower($aud['label']) . '.';
 }
 
+// Staff and teachers can be picked by department or designation (used by HR).
+$departments = $designations = [];
+if (in_array($audience, ['teachers', 'staff'], true)) {
+    try {
+        $departments = $pdo->query('SELECT id, department AS name FROM departments ORDER BY department')->fetchAll(PDO::FETCH_ASSOC);
+        $designations = $pdo->query('SELECT id, designation AS name FROM designations ORDER BY designation')->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        error_log('compose.php groups: ' . $e->getMessage());
+    }
+}
+
 $pageTitle  = 'Message ' . $aud['label'];
 $activePage = 'compose';
 $extraHead  = '<link rel="stylesheet" href="../css/select2.css">';
@@ -76,10 +87,30 @@ require_once __DIR__ . '/sidebar.php';
             </div>
 
             <div class="form-group d-none" id="recipientsGroup">
-              <label for="recipients">Recipients <small class="text-muted" id="recipientCount"></small></label>
+              <?php if ($departments || $designations): ?>
+                <div class="form-row mb-2">
+                  <?php if ($departments): ?>
+                    <div class="col-sm-6 mb-2 mb-sm-0">
+                      <select class="custom-select custom-select-sm js-pick" data-field="dept" aria-label="Add a whole department">
+                        <option value="">+ Add everyone in a department…</option>
+                        <?php foreach ($departments as $d): ?><option value="<?= (int) $d['id'] ?>"><?= $h($d['name']) ?></option><?php endforeach; ?>
+                      </select>
+                    </div>
+                  <?php endif; ?>
+                  <?php if ($designations): ?>
+                    <div class="col-sm-6">
+                      <select class="custom-select custom-select-sm js-pick" data-field="desig" aria-label="Add everyone with a designation">
+                        <option value="">+ Add everyone with a designation…</option>
+                        <?php foreach ($designations as $d): ?><option value="<?= (int) $d['id'] ?>"><?= $h($d['name']) ?></option><?php endforeach; ?>
+                      </select>
+                    </div>
+                  <?php endif; ?>
+                </div>
+              <?php endif; ?>
+              <label for="recipients">Recipients <small class="text-muted" id="recipientCount"></small> <a href="#" class="small ml-2" id="clearRecipients">Clear</a></label>
               <select id="recipients" name="recipients[]" class="form-control" multiple style="width:100%">
                 <?php foreach ($people as $p): ?>
-                  <option value="<?= (int) $p['id'] ?>"><?= $h($p['name']) ?><?= $p['email'] ? ' — ' . $h($p['email']) : '' ?></option>
+                  <option value="<?= (int) $p['id'] ?>" data-dept="<?= (int) ($p['department_id'] ?? 0) ?>" data-desig="<?= (int) ($p['designation_id'] ?? 0) ?>"><?= $h($p['name']) ?><?= $p['email'] ? ' — ' . $h($p['email']) : '' ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
@@ -133,6 +164,20 @@ $(function () {
   if ($.fn.select2) { $sel.select2({ theme: 'bootstrap4', placeholder: 'Search by name' }); }
   function count() { $('#recipientCount').text(($sel.val() || []).length + ' selected'); }
   $sel.on('change', count); count();
+  // Add everyone in the chosen department / designation to the recipients.
+  $('.js-pick').on('change', function () {
+    var field = $(this).data('field'), id = this.value;
+    if (!id) return;
+    var vals = $sel.val() || [], added = 0;
+    $sel.find('option').each(function () {
+      if (String($(this).data(field)) === id && vals.indexOf(this.value) < 0) { vals.push(this.value); added++; }
+    });
+    $sel.val(vals).trigger('change');
+    var name = $(this).find('option:selected').text();
+    $('#recipientCount').text((vals.length) + ' selected (' + added + ' added from ' + name + ')');
+    this.value = '';
+  });
+  $('#clearRecipients').on('click', function (e) { e.preventDefault(); $sel.val([]).trigger('change'); });
   $('input[name=whom]').on('change', function () {
     $('#recipientsGroup').toggleClass('d-none', this.value !== 'selected');
   });

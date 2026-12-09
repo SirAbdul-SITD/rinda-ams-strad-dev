@@ -36,5 +36,5 @@ render_module_sidebar([
     ['label' => 'Penalty Types', 'href' => 'penalties-types.php', 'icon' => 'list'],
 
     ['heading' => 'Communication'],
-    ['label' => 'Message Center', 'href' => 'message.php', 'icon' => 'mail'],
+    ['label' => 'Message Staff', 'href' => 'message.php', 'icon' => 'mail'],
 ]);

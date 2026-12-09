@@ -11,6 +11,21 @@ if (basename($_SERVER['PHP_SELF'] ?? '') === 'config.php') {
     exit('Forbidden');
 }
 
+/*
+ * Some hosts disable PHP's mail(). In PHP 8 a disabled function counts as not
+ * existing, so every page that sends an email would crash with a fatal error
+ * (after saving its data), and the user would see "could not save". This
+ * stand-in logs the email instead and reports it as not sent, so pages carry on
+ * and say "email could not be sent".
+ */
+if (!function_exists('mail')) {
+    function mail($to, $subject, $message, $additional_headers = [], $additional_params = ''): bool
+    {
+        error_log('mail() is disabled on this server; email "' . (is_string($subject) ? $subject : '') . '" not sent.');
+        return false;
+    }
+}
+
 /**
  * Load .env file and return values as associative array.
  */
