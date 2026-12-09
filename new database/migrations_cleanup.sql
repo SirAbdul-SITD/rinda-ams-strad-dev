@@ -324,6 +324,13 @@ CALL rinda_auto_increment_id('groups');
 CALL rinda_modify_column('groups', 'create_datetime', 'DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP');
 CALL rinda_auto_increment_id('invoices');
 
+-- HR > Departments / Designations: an unused `name` column was required, so
+-- adding a department or designation failed.
+CALL rinda_modify_column('departments', 'name', "VARCHAR(255) NOT NULL DEFAULT ''");
+CALL rinda_modify_column('designations', 'name', "VARCHAR(255) NOT NULL DEFAULT ''");
+-- Parent shop orders: only `total` is used; `total_amount` was required too.
+CALL rinda_modify_column('orders', 'total_amount', 'DECIMAL(10,2) NOT NULL DEFAULT 0');
+
 DROP PROCEDURE IF EXISTS rinda_auto_increment_id;
 DROP PROCEDURE IF EXISTS rinda_add_column;
 DROP PROCEDURE IF EXISTS rinda_modify_column;

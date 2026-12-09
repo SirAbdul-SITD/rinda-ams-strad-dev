@@ -70,9 +70,24 @@ if (!move_uploaded_file($fileTmpName, $uploadPath)) {
     exit('Failed to save file.');
 }
 
-$sql  = "INSERT INTO files (title, extension, subject, class, added_by, type, folder, permission, students, date) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())";
+// Store a row that matches the files table (title = the name the teacher typed)
+$kind = str_starts_with($mimeType, 'image/') ? 'image' : 'document';
+$sql  = "INSERT INTO files (title, file_name, file_path, type, size, folder, uploaded_by, permission, class, subject, for_teachers, for_students)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)";
 $stmt = $pdo->prepare($sql);
-$stmt->execute([$newFileName, $fileExt, $subject, $class, $name, $mimeType, $folder, $permission, "on"]);
+$stmt->execute([
+    $name,
+    $newFileName,
+    'upload/' . $newFileName,
+    $kind,
+    (int) $_FILES["file"]["size"],
+    ctype_digit($folder) ? (int) $folder : null,
+    (int) $_SESSION['user_id'],
+    $permission === 'public' ? 'public' : 'private',
+    $class,
+    $subject,
+    $permission === 'public' ? 1 : 0,
+]);
 
 $pdo = null;
 

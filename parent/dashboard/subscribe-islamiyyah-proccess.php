@@ -84,8 +84,8 @@ try {
                     $amounts += $amount;
 
                     if ($amount != 0) {
-                         $insertQuery = "INSERT INTO fees_invoices (invoice_ref, student_id, class_id, type, amount, validity, session, term) 
-                    VALUES (:invoice_ref, :student_id, :class_id, :type, :amount, :validity, :session, :term)";
+                         $insertQuery = "INSERT INTO fees_invoices (invoice_ref, student_id, class_id, fee_id, type, amount, validity, session, term) 
+                    VALUES (:invoice_ref, :student_id, :class_id, :fee_id, :type, :amount, :validity, :session, :term)";
                     $insertQ = $pdo->prepare($insertQuery);
                     if (!$insertQ) {
                         throw new Exception("Failed to prepare insert statement: " . implode(", ", $pdo->errorInfo()));
@@ -93,6 +93,7 @@ try {
                     $insertQ->bindParam(':invoice_ref', $invoice_ref, PDO::PARAM_STR);
                     $insertQ->bindParam(':student_id', $student_id, PDO::PARAM_INT);
                     $insertQ->bindParam(':class_id', $class_id, PDO::PARAM_INT); // Use the original class_id
+                    $insertQ->bindParam(':fee_id', $fee_id, PDO::PARAM_INT);
                     $insertQ->bindParam(':type', $fee_type, PDO::PARAM_STR);
                     $insertQ->bindParam(':amount', $amount, PDO::PARAM_INT);
                     $insertQ->bindParam(':validity', $validity, PDO::PARAM_STR);

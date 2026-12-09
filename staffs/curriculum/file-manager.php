@@ -237,7 +237,7 @@
             <div class="file-container border-top">
               <div class="file-panel mt-4">
                 <?php
-                $query = "SELECT * FROM files WHERE folder IS NULL ORDER BY `date` ASC";
+                $query = "SELECT * FROM files WHERE folder IS NULL ORDER BY `uploaded_at` ASC";
                 $stmt = $pdo->prepare($query);
                 $stmt->execute();
                 $files = $stmt->fetchAll(PDO::FETCH_ASSOC);

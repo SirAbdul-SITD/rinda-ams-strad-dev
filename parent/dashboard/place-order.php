@@ -19,14 +19,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
 
     try {
         // Prepare and execute SQL statement to insert a new order
-        $sql = "INSERT INTO orders (name, phone, email, total, order_ref, parent_id, status, payment) 
-                VALUES (:name, :phone, :email, :total, :order_ref, :parent_id, :status, :payment)";
+        $sql = "INSERT INTO orders (name, phone, email, total, total_amount, order_ref, parent_id, status, payment) 
+                VALUES (:name, :phone, :email, :total, :total_amount, :order_ref, :parent_id, :status, :payment)";
 
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':name', $full_name);
         $stmt->bindParam(':phone', $user_phone);
         $stmt->bindParam(':email', $user_email);
         $stmt->bindParam(':total', $total);
+        $stmt->bindParam(':total_amount', $total);
         $stmt->bindParam(':order_ref', $ref);
         $stmt->bindParam(':parent_id', $user_id);
         $stmt->bindParam(':status', $status);

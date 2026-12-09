@@ -213,6 +213,7 @@
             </div>
             <div class="modal-body">
               <form id="newForm">
+                <input type="hidden" id="category-id" value="">
                 <div class="form-group">
                   <label for="category-name text-center" class="col-form-label">Category Name: *</label>
                   <input type="text" class="form-control required" id="category-name" required name="category-name">
@@ -319,77 +320,43 @@
 
     $(document).ready(function () {
 
-      // Event listener for saving changes
+      // Add and Edit share one dialog; a category id means Edit
       $('#categorySaveBtn').on('click', function () {
-        console.log('clicked');
-        var Title = $('#category-name').val();
-        var leaveDays = $('#days').val();
-
-        // Perform AJAX request to update category information in the database
-        $.ajax({
-          url: 'add-leave-category.php',
-          type: 'POST',
-          data: {
-            name: Title,
-            days: leaveDays,
-          },
-          success: function (response) {
-            // Parse the JSON response
-            var responseData = JSON.parse(response);
-            displayPopup(responseData.message, responseData.success);
-            if (responseData.success == true) {
-              $('#newModal').modal('hide');
-              setTimeout(function () {
-                location.reload();
-              }, 2000);
-            }
-          },
-          error: function (xhr, status, error) {
-            // Display error message
-            displayPopup(xhr.responseText, false);
-            console.error(xhr.responseText);
-          }
-        });
-      });
-
-      // Open Add Modal
-      $('.btn-primary[data-target="#addModal"]').on('click', function () {
-        $('#categoryModalLabel').text('Add Leave Category');
-        $('#categoryForm')[0].reset();
-        $('#category-id').val('');
-        $('#categoryModal').modal('show');
-      });
-
-      // Open Edit Modal
-      $(document).on('click', '.edit-btn', function () {
-        $('#addModalLabel').text('Edit Leave Category');
-        $('#category-name').val($(this).data('name'));
-        $('#days').val($(this).data('days'));
-        $('#addModal').modal('show');
-      });
-
-      // Save (Add/Edit)
-      $('#saveCategoryBtn').on('click', function (e) {
-        e.preventDefault();
         var id = $('#category-id').val();
-        var name = $('#category-name-input').val();
-        var days = $('#category-days-input').val();
-        var url = id ? 'update-leave-category.php' : 'add-leave-category.php';
         $.ajax({
-          url: url,
+          url: id ? 'update-leave-category.php' : 'add-leave-category.php',
           type: 'POST',
-          data: { id: id, name: name, days: days },
+          data: { id: id, name: $('#category-name').val(), days: $('#days').val() },
           dataType: 'json',
           success: function (response) {
             displayPopup(response.message, response.success);
             if (response.success) {
+              $('#addModal').modal('hide');
               setTimeout(function () { location.reload(); }, 1200);
             }
           },
-          error: function (xhr) {
+          error: function () {
             displayPopup('Server error. Try again.', false);
           }
         });
+      });
+
+      // Open Add
+      $('.btn-primary[data-target="#addModal"]').on('click', function () {
+        $('#addModalLabel').text('Add Leave Category');
+        $('#newForm')[0].reset();
+        $('#category-id').val('');
+        $('#categorySaveBtn').text('Add New Category');
+      });
+
+      // Open Edit
+      $(document).on('click', '.edit-btn', function () {
+        $('#addModalLabel').text('Edit Leave Category');
+        $('#category-id').val($(this).data('id'));
+        $('#category-name').val($(this).data('name'));
+        $('#days').val($(this).data('days'));
+        $('#categorySaveBtn').text('Save Changes');
+        $('#addModal').modal('show');
       });
 
       // Delete
