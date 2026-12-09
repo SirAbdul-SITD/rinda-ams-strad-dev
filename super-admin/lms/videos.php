@@ -279,7 +279,7 @@ try {
                                                         <tr>
                                                             <td>
                                                                 <div class="d-flex align-items-center">
-                                                                    <div class="video-thumbnail mr-3" style="background-image: url('<?= htmlspecialchars($video['thumbnail']) ?>'); width: 120px;">
+                                                                    <div class="video-thumbnail mr-3" style="background-image: url('<?= htmlspecialchars($video['thumbnail'] ?? '') ?>'); width: 120px;">
                                                                         <i class="fe fe-play text-white" style="font-size: 2rem; display: flex; height: 100%; align-items: center; justify-content: center; background: rgba(0,0,0,0.3);"></i>
                                                                     </div>
                                                                     <div>

@@ -1,9 +1,5 @@
 <?php require_once '../settings.php';
 
-if (isset($_COOKIE['template']) && !empty($_COOKIE['template'])) {
-
-  $template = $_COOKIE['template'];
-}
 
 $subject = isset($_COOKIE['subject']) ? $_COOKIE['subject'] : '';
 $content = isset($_COOKIE['content']) ? $_COOKIE['content'] : '';
@@ -172,13 +168,13 @@ $content = isset($_COOKIE['content']) ? $_COOKIE['content'] : '';
                     <div class="card-header">
                       <strong class="card-title">Configure Notification</strong>
                       <span class="float-right"><i class="fe fe-flag mr-2"></i><span
-                          class="badge badge-pill badge-success text-white"><?= $template ?></span></span>
+                          class="badge badge-pill badge-success text-white"><?= htmlspecialchars($subject !== '' ? $subject : 'Custom message') ?></span></span>
                     </div>
                     <div class="card-body">
                       <div class="form-group col-md-12">
                         <label for="subject">Header Subject</label>
                         <input type="text" name="subject" id="subject" class="form-control required" required
-                          value="<?= $subject ?>">
+                          value="<?= htmlspecialchars($subject) ?>">
                       </div>
 
                       <div class=" col-md-12">
@@ -237,7 +233,7 @@ $content = isset($_COOKIE['content']) ? $_COOKIE['content'] : '';
                       <div class="form-group">
                         <label for="content" class="sr-only">Your Message</label>
                         <textarea required class="form-control bg-light required" id="content" name="content"
-                          rows="5"><?= $content ?></textarea>
+                          rows="5"><?= htmlspecialchars($content) ?></textarea>
                       </div>
                       <button type="submit" class="w-100 btn btn-primary">Send Notification <i
                           class="fe fe-send text-white"></i></button>

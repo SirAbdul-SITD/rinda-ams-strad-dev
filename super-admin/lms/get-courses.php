@@ -1,16 +1,8 @@
 <?php
-require_once '../includes/config.php';
-require_once '../includes/functions.php';
-
-// Check if user is logged in
-session_start();
-if (!isset($_SESSION['user_id'])) {
-    die(json_encode(['error' => 'Unauthorized access']));
-}
+// DataTables server-side source for courses (settings.php handles login + $pdo).
+require_once '../settings.php';
 
 try {
-    $pdo = getDBConnection();
-    
     // Get total records
     $stmt = $pdo->query("SELECT COUNT(*) FROM courses");
     $total_records = $stmt->fetchColumn();

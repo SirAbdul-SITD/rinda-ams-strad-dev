@@ -361,7 +361,7 @@ $content = isset($_COOKIE['content']) ? $_COOKIE['content'] : '';
                     <div class="card-header">
                       <strong class="card-title">Configure Notification</strong>
                       <span class="float-right"><i class="fe fe-flag mr-2"></i><span
-                          class="badge badge-pill badge-success text-white"><?= $template ?></span></span>
+                          class="badge badge-pill badge-success text-white"><?= htmlspecialchars($subject !== '' ? $subject : 'Custom message') ?></span></span>
                     </div>
 
                     <div class="card-body">

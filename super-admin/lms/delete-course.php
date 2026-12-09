@@ -1,48 +1,60 @@
 <?php
-require_once '../includes/config.php';
-require_once '../includes/functions.php';
+/*
+ * Deletes a course. Called by AJAX from courses.php (expects JSON) and by a
+ * plain form post from course-details.php (redirected back to courses.php).
+ * Topics, lessons and enrolments are removed by ON DELETE CASCADE; File
+ * Manager folders are not (RESTRICT), so those must be removed first.
+ */
+require_once '../settings.php';
 
-// Check if user is logged in and has admin privileges
-session_start();
-if (!isset($_SESSION['user_id']) || !isAdmin($_SESSION['user_id'])) {
-    die(json_encode(['success' => false, 'message' => 'Unauthorized access']));
+$isAjax = strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'xmlhttprequest';
+
+function finish(bool $success, string $message, bool $isAjax): void
+{
+    if ($isAjax) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => $success, 'message' => $message]);
+    } else {
+        $_SESSION['flash'] = ['success' => $success, 'message' => $message];
+        header('Location: courses.php');
+    }
+    exit;
 }
 
-// Validate input
-if (empty($_POST['id'])) {
-    die(json_encode(['success' => false, 'message' => 'Course ID is required']));
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    finish(false, 'Invalid request method.', $isAjax);
+}
+
+$courseId = filter_input(INPUT_POST, 'course_id', FILTER_VALIDATE_INT);
+if (!$courseId) {
+    finish(false, 'Course ID is required.', $isAjax);
 }
 
 try {
-    $pdo = getDBConnection();
-    
-    // Get course thumbnail path before deletion
-    $stmt = $pdo->prepare("SELECT thumbnail FROM courses WHERE id = ?");
-    $stmt->execute([$_POST['id']]);
+    $stmt = $pdo->prepare('SELECT thumbnail FROM courses WHERE course_id = ?');
+    $stmt->execute([$courseId]);
     $course = $stmt->fetch(PDO::FETCH_ASSOC);
-    
-    // Delete the course
-    $stmt = $pdo->prepare("DELETE FROM courses WHERE id = ?");
-    $stmt->execute([$_POST['id']]);
-    
-    if ($stmt->rowCount() > 0) {
-        // Delete thumbnail file if exists
-        if ($course && $course['thumbnail']) {
-            $thumbnail_path = '../' . $course['thumbnail'];
-            if (file_exists($thumbnail_path)) {
-                unlink($thumbnail_path);
-            }
-        }
-        
-        echo json_encode(['success' => true, 'message' => 'Course deleted successfully']);
-    } else {
-        echo json_encode(['success' => false, 'message' => 'Course not found']);
+    if (!$course) {
+        finish(false, 'Course not found.', $isAjax);
     }
-    
+
+    $stmt = $pdo->prepare('DELETE FROM courses WHERE course_id = ?');
+    $stmt->execute([$courseId]);
+
+    // Remove the thumbnail, but only if it really lives under our uploads folder.
+    if (!empty($course['thumbnail'])) {
+        $uploads = realpath(__DIR__ . '/../uploads');
+        $file = realpath(__DIR__ . '/../' . ltrim($course['thumbnail'], '/'));
+        if ($uploads && $file && strpos($file, $uploads . DIRECTORY_SEPARATOR) === 0 && is_file($file)) {
+            @unlink($file);
+        }
+    }
+
+    finish(true, 'Course deleted successfully.', $isAjax);
 } catch (PDOException $e) {
-    error_log("Database error: " . $e->getMessage());
-    echo json_encode(['success' => false, 'message' => 'Database error occurred']);
-} catch (Exception $e) {
-    error_log("General error: " . $e->getMessage());
-    echo json_encode(['success' => false, 'message' => 'An error occurred']);
+    if ($e->getCode() === '23000') {
+        finish(false, 'This course still has folders in the File Manager. Remove them first, then delete the course.', $isAjax);
+    }
+    error_log('delete-course: ' . $e->getMessage());
+    finish(false, 'Could not delete the course. Please try again.', $isAjax);
 }

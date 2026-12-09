@@ -1,4 +1,5 @@
 <?php
+require_once '../settings.php';
 setcookie('type', '', time() - 3600, '/'); // set path to root
 setcookie('content', '', time() - 3600, '/');
 setcookie('subject', '', time() - 3600, '/');

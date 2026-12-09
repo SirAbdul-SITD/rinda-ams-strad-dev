@@ -108,6 +108,12 @@
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
+            <?php if (!empty($_SESSION['flash'])): $flash = $_SESSION['flash']; unset($_SESSION['flash']); ?>
+              <div class="alert alert-<?= $flash['success'] ? 'success' : 'danger' ?> alert-dismissible fade show" role="alert">
+                <?= htmlspecialchars($flash['message']) ?>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+              </div>
+            <?php endif; ?>
             <div class="row align-items-center mb-4">
               <div class="col">
                 <h2 class="h5 page-title">Lessons Management</h2>

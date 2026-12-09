@@ -2,6 +2,9 @@
 
 require('../settings.php');
 
+header('Content-Type: application/json');
+$response = ['success' => false, 'message' => 'Invalid request.'];
+
 
 
 

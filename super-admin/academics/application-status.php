@@ -7,6 +7,7 @@ if (isset($_GET['ref'])) {
   $ref = $_SESSION['ref'];
 } else {
   header('Location: index.php');
+  exit;
 }
 
 
@@ -16,8 +17,10 @@ $stmt->execute([$ref]);
 $application_info = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$application_info) {
-  // throw new Exception("Invalid Application Reference Number");
+  // Unknown reference (e.g. a stale one left in the session): back to the list.
+  unset($_SESSION['ref']);
   header('Location: index.php');
+  exit;
 }
 
 

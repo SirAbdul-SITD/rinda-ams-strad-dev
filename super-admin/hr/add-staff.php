@@ -1,4 +1,9 @@
-<?php require('../settings.php'); ?>
+<?php
+require('../settings.php');
+if (empty($_SESSION['csrf_token'])) {
+  $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+?>
 <!doctype html>
 <html lang="en">
 
@@ -142,7 +147,7 @@
                 <strong>Admission Form</strong>
               </div>
               <div class="card-body">
-                <form id="example-form" action="dump-staff.php" method="POST">
+                <form id="example-form" action="save-staff.php" method="POST">
                   <div id="wizard">
                     <!-- ====== SECURITY: CSRF field ====== -->
                     <input type="hidden" name="csrf_token"
@@ -453,18 +458,6 @@
       }
     }
 
-    // Dropzone (add CSRF + admission_no to upload requests)
-    Dropzone.autoDiscover = false;
-    $("#my-dropzone").dropzone({
-      url: "upload_staff_docs.php",
-      paramName: "file",
-      maxFilesize: 5, // reduce from 50MB unless you truly need 50
-      acceptedFiles: "image/jpeg,image/png,image/webp",
-      params: {
-        csrf_token: <?= json_encode($csrf) ?>,
-        admission_no: <?= json_encode($admission_no) ?>
-      }
-    });
 
   </script>
   <script>

@@ -105,8 +105,8 @@
                     <h3 class="page-title">Routes</h3>
                   </div>
                   <div class="col-auto">
-                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#eventModal"><span
-                        class="fe fe-plus fe-16 mr-3"></span>Add New Route</button>
+                    <a href="shuttle.php" class="btn btn-primary"><span
+                        class="fe fe-edit fe-16 mr-2"></span>Edit fares</a>
                   </div>
                 </div>
                 <div class="card shadow">
@@ -121,7 +121,6 @@
                           <th>Type</th>
                           <th>Category</th>
                           <th>Fare</th>
-                          <th>Action</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -137,23 +136,12 @@
                           foreach ($routes as $index => $route) {
                             echo "<tr>";
                             echo "<td>" . ($index + 1) . "</td>";
-                            echo "<td>" . $route['route'] . "</td>";
-                            echo "<td>" . $route['Type'] . "</td>";
-                            echo "<td>" . $route['Category'] . "</td>";
-                            echo "<td>" . $route['Fare'] . "</td>";
-                            echo " <td>
-        <button class='btn btn-sm btn-primary edit-button' type='button'>
-          <i class='fe fe-edit'></i> Edit
-        </button>
-        <button class='btn btn-sm btn-danger remove-button' type='button'>
-          <i class='fe fe-trash'></i> Remove
-        </button>
-      </td>";
+                            echo "<td>" . htmlspecialchars($route['route']) . "</td>";
+                            echo "<td>" . htmlspecialchars($route['type']) . "</td>";
+                            echo "<td>" . htmlspecialchars($route['category']) . "</td>";
+                            echo "<td>&#8358;" . number_format((float) $route['fare'], 2) . "</td>";
                             echo "</tr>";
                           }
-                        } else {
-                          // If no routes are found, display a message
-                          echo "<tr><td colspan='6'>No routes found.</td></tr>";
                         }
                         ?>
 
@@ -207,6 +195,7 @@
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
     $('#dataTable-1').DataTable({
+      language: { emptyTable: 'No routes found.' },
       autoWidth: true,
       "lengthMenu": [
         [16, 32, 64, -1],

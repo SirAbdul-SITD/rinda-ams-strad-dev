@@ -1001,7 +1001,7 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
                                     </div>
                                     <div class="file-details">
                                       <strong><?= htmlspecialchars($file['title']) ?></strong>
-                                      <small class="d-block text-muted"><?= htmlspecialchars($file['file_name']) ?></small>
+                                      <small class="d-block text-muted"><?= htmlspecialchars($file['file_name'] ?? '') ?></small>
                                     </div>
                                   </div>
                                 </td>

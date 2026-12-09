@@ -220,7 +220,7 @@ require_once('../settings.php');
                           $inserted[] = $invoice['student_id']; // Add student ID to the array
                         
                           // Extract 'Weekdays & Weekends' or 'Weekends' from the type
-                          $displayType = str_replace(['School Fees ', '(', ')'], '', $invoice['type']);
+                          $displayType = str_replace(['School Fees ', '(', ')'], '', $invoice['type'] ?? '');
                           ?>
                           <tr>
                             <td>

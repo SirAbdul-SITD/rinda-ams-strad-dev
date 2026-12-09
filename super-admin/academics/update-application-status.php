@@ -4,6 +4,7 @@ if (isset($_GET['ref'])) {
   $ref = $_GET['ref'];
 } else {
   header('Location: applications.php');
+  exit;
 }
 
 ?>

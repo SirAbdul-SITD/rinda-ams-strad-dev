@@ -1,9 +1,10 @@
 <?php
 require('../settings.php');
-if (isset($_GET['class'])) {
-  $class = isset($_GET['class']) ? trim($_GET['class']) : '';
-} else {
-  throw new Exception("Error: No class selected", 1);
+$class = trim($_GET['class'] ?? '');
+if ($class === '') {
+  // Opened without a class: go back to the class list.
+  header('Location: nigerian-curriculum.php');
+  exit;
 }
 ?>
 <!doctype html>

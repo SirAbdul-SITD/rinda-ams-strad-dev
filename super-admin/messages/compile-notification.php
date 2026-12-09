@@ -1,6 +1,6 @@
 <?php require_once '../settings.php';
 
-$type = isset($_COOKIE['type']) ? $_COOKIE['type'] : $_POST['type'];
+$type = $_COOKIE['type'] ?? ($_POST['type'] ?? '');
 $x_id = $_POST['x_id'] ?? '';
 $subject = isset($_COOKIE['subject']) ? $_COOKIE['subject'] : '';
 $content = isset($_COOKIE['content']) ? $_COOKIE['content'] : '';

@@ -5,6 +5,7 @@ if (isset($_POST['ref']) && isset($_POST['student_id'])) {
   $student_id = $_POST['student_id'];
 } else {
   header('Location: invoices.php');
+  exit;
 }
 
 ?>

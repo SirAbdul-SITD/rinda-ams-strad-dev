@@ -93,7 +93,7 @@
                     <div class="mx-4">
                       <strong class="mb-0 text-uppercase text-muted">All time Sales</strong><br />
                       <h3>
-                        <?php echo '₦' . number_format($allTimeSales['all_time_sales'], 2); ?>
+                        <?php echo '₦' . number_format((float) $allTimeSales['all_time_sales'], 2); ?>
                       </h3>
                       <p class="text-muted">This is the sales amount since the beginning of sales on this platform</p>
                     </div>
@@ -102,7 +102,7 @@
                         <div class="p-4">
                           <p class="small text-uppercase text-muted mb-0">Sales</p>
                           <span class="h4 mb-0">
-                            <?php echo '₦' . number_format($currentMonthSales['current_month_sales'], 2); ?>
+                            <?php echo '₦' . number_format((float) $currentMonthSales['current_month_sales'], 2); ?>
                           </span>
                           <p class="small mb-0"><span class="text-muted ml-1">
                               <?= $currentMonth ?>
@@ -290,7 +290,7 @@
                   echo '<div class="card-body">
                     <div class="card-title">
                         <strong>Summarize</strong>
-                        <a class="float-right small text-muted" href="oders.php">View all</a>
+                        <a class="float-right small text-muted" href="orders.php">View all</a>
                     </div>
                     <div class="row mt-b">
                         <div class="col-6 text-center mb-3 border-right">

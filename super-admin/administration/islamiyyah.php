@@ -243,14 +243,14 @@
                                 </td>
                                 <td>
                                   <?php
-                                  $formatted_amount = '₦' . number_format($invoice['amount'], 2);
+                                  $formatted_amount = '₦' . number_format((float) $invoice['amount'], 2);
                                   echo
                                     $formatted_amount;
                                   ?>
                                 </td>
                                 <td>
                                   <?php
-                                  $formatted_amount = '₦' . number_format($invoice['paid_amount'], 2);
+                                  $formatted_amount = '₦' . number_format((float) $invoice['paid_amount'], 2);
                                   echo
                                     $formatted_amount;
                                   ?>

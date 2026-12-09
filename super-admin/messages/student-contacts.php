@@ -227,7 +227,7 @@ $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                           <div class="col-auto">
                             <small>
                               <?php
-                              $maritalStatus = htmlspecialchars($student['second_class']);
+                              $maritalStatus = htmlspecialchars($student['second_class'] ?? '');
 
                               // Determine the background class and text based on marital status
                               if ($maritalStatus === 'Married') {

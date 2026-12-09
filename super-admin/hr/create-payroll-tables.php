@@ -1,8 +1,7 @@
 <?php
-// Load centralized config
-require_once __DIR__ . '/../../includes/config.php';
-
-$pdo = create_pdo();
+// One-off setup script: only a logged-in super admin may run it.
+// settings.php loads the config, checks the login and creates $pdo.
+require_once __DIR__ . '/../settings.php';
 
 try {
     // Create payroll table

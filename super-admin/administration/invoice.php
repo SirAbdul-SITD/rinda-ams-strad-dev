@@ -1,4 +1,14 @@
-<?php require '../settings.php'; ?>
+<?php
+require '../settings.php';
+
+// Needs a valid invoice id; otherwise go back to the invoice list.
+$invoiceCheck = $pdo->prepare('SELECT id FROM invoice WHERE id = ?');
+$invoiceCheck->execute([filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: 0]);
+if (!$invoiceCheck->fetchColumn()) {
+  header('Location: invoices.php');
+  exit;
+}
+?>
 <!doctype html>
 <html lang="en">
 
@@ -108,7 +118,7 @@
         <div class="row justify-content-center">
           <?php
           // Retrieve invoice data from the database
-          $invoiceId = $_GET['id']; // Assuming you pass the invoice ID via GET parameter
+          $invoiceId = (int) $_GET['id']; // validated at the top of the page
           $query = "SELECT * FROM invoice WHERE id = :id";
           $stmt = $pdo->prepare($query);
           $stmt->bindParam(':id', $invoiceId, PDO::PARAM_INT);

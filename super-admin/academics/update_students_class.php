@@ -161,112 +161,56 @@
                           die();
                         }
 
-                        foreach ($students as $index => $student): ?>
+                        // Class lists are loaded once, not per student.
+                        $allClasses = $pdo->query("SELECT id, class FROM classes WHERE status = 1 ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
+                        $islamiyyahClasses = $pdo->query("SELECT id, class FROM classes WHERE status = 1 AND section_id = 3 ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
+
+                        // <option> list with the student's current class pre-selected.
+                        function class_options(array $classes, $currentId): string
+                        {
+                          if (!$classes) {
+                            return '<option value="" selected disabled>No class added yet!</option>';
+                          }
+                          $html = $currentId ? '' : '<option value="" selected disabled>Select class</option>';
+                          foreach ($classes as $c) {
+                            $sel = ((string) $c['id'] === (string) $currentId) ? ' selected' : '';
+                            $html .= '<option value="' . (int) $c['id'] . '"' . $sel . '>' . htmlspecialchars($c['class']) . '</option>';
+                          }
+                          return $html;
+                        }
+
+                        foreach ($students as $index => $student):
+                          $sid = (int) $student['id'];
+                          $mainForm = "class-form-$sid";
+                          $islForm = "isl-form-$sid"; ?>
                           <tr>
+                            <td><?= $index + 1 ?></td>
+                            <td><?= htmlspecialchars($student['admission_no']) ?></td>
+                            <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName']) ?></td>
                             <td>
-                              <?= $index + 1 ?>
+                              <select class="form-control" required name="class_id" form="<?= $mainForm ?>">
+                                <?= class_options($allClasses, $student['class_id']) ?>
+                              </select>
                             </td>
                             <td>
-                              <?= $student['admission_no'] ?>
+                              <form id="<?= $mainForm ?>" action="class_update.php" class="update_form" method="POST">
+                                <input type="hidden" name="id" value="<?= $sid ?>">
+                                <input type="hidden" name="section" value="1">
+                                <button type="submit" class="btn btn-sm w-100 btn-success">Save</button>
+                              </form>
                             </td>
                             <td>
-                              <?= $student['firstName'] . ' ' . $student['lastName'] ?>
+                              <select class="form-control" required name="class_id" form="<?= $islForm ?>">
+                                <?= class_options($islamiyyahClasses, $student['2ndClass_id'] ?? null) ?>
+                              </select>
                             </td>
-
-
-
-                            <form action='class_update.php' class='update_form' method='POST'>
-                              <td>
-
-                                <select id="class" class="form-control select1" required name="`2ndClass_id`">
-                                  <?php
-
-                                  $Class = $student['class_id'];
-
-                                  $sql = "SELECT class FROM classes WHERE status = 1 AND id = :Class";
-                                  $stmt = $pdo->prepare($sql);
-                                  $stmt->bindParam(':Class', $Class);
-                                  $stmt->execute();
-                                  $stmtClasses = $stmt->fetch(PDO::FETCH_ASSOC);
-                                  $firstClass = $stmtClasses['class'];
-
-
-                                  $query = "SELECT DISTINCT * FROM classes WHERE status = 1 ORDER BY class DESC";
-                                  $stmt = $pdo->prepare($query);
-                                  $stmt->execute();
-                                  $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-
-                                  if (count($classes) === 0) {
-                                    echo '<option value="" selected disabled>No class added Yet!</option>';
-                                  } else {
-                                    echo "<option disabled selected value=''>$firstClass</option>";
-
-                                    foreach ($classes as $class):
-                                      $w = $class['section'];
-                                      $x = $class['id'];
-                                      $y = $class['class'];
-                                      $z = $class['section_id'];
-                                      echo "<option value='$x'>$y</option>";
-                                    endforeach;
-                                  }
-                                  ?>
-                                </select>
-                              </td>
-
-                              <input type='hidden' name='id' value='<?= $student['id'] ?>'>
-                              <input type='hidden' name='section' value='1'>
-
-                              <td><button type='submit' class='btn btn-sm w-100 btn-success'>Save</button></td>
-                            </form>
-
-
-
-
-                            <form action='class_update.php' class='update_form' method='POST'>
-                              <td>
-
-                                <select id="class" class="form-control select1" required name="`2ndClass_id`">
-                                  <?php
-
-                                  $secondClass = $student['`2ndClass_id`'];
-
-                                  $sql = "SELECT class FROM classes WHERE status = 1 AND id = :secondClass";
-                                  $stmt = $pdo->prepare($sql);
-                                  $stmt->bindParam(':secondClass', $secondClass);
-                                  $stmt->execute();
-                                  $studentsSecondClass = $stmt->fetch(PDO::FETCH_ASSOC);
-                                  $twoClass = $studentsSecondClass['class'];
-
-
-                                  $query = "SELECT DISTINCT * FROM classes WHERE status = 1  AND section_id = 3 ORDER BY class DESC";
-                                  $stmt = $pdo->prepare($query);
-                                  $stmt->execute();
-                                  $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-
-                                  if (count($classes) === 0) {
-                                    echo '<option value="" selected disabled>No class added Yet!</option>';
-                                  } else {
-                                    echo "<option disabled selected value=''>$twoClass</option>";
-
-                                    foreach ($classes as $class):
-                                      $w = $class['section'];
-                                      $x = $class['id'];
-                                      $y = $class['class'];
-                                      $z = $class['section_id'];
-                                      echo "<option value='$x'>$y</option>";
-                                    endforeach;
-                                  }
-                                  ?>
-                                </select>
-                              </td>
-
-                              <input type='hidden' name='id' value='<?= $student['id'] ?>'>
-                              <input type='hidden' name='section' value='2'>
-
-                              <td><button type='submit' class='btn btn-sm w-100 btn-success'>Save</button></td>
-                            </form>
+                            <td>
+                              <form id="<?= $islForm ?>" action="class_update.php" class="update_form" method="POST">
+                                <input type="hidden" name="id" value="<?= $sid ?>">
+                                <input type="hidden" name="section" value="2">
+                                <button type="submit" class="btn btn-sm w-100 btn-success">Save</button>
+                              </form>
+                            </td>
                           </tr>
                         <?php endforeach; ?>
 
