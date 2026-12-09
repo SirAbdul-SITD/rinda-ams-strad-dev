@@ -606,6 +606,23 @@ PREPARE rinda_stmt FROM @rinda_sql;
 EXECUTE rinda_stmt;
 DEALLOCATE PREPARE rinda_stmt;
 
+-- HR > Payroll: fines can be taken over several payslips. Each row says how
+-- much of a fine one payslip took. Fines already linked to a payslip count as
+-- taken in full by it.
+CREATE TABLE IF NOT EXISTS penalty_deductions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  penalty_id INT NOT NULL,
+  payroll_id INT NOT NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_penalty (penalty_id),
+  KEY idx_payroll (payroll_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+INSERT INTO penalty_deductions (penalty_id, payroll_id, amount)
+  SELECT p.id, p.payroll_id, p.amount FROM penalties p
+   WHERE p.payroll_id IS NOT NULL
+     AND NOT EXISTS (SELECT 1 FROM penalty_deductions d WHERE d.penalty_id = p.id);
+
 -- Academics > Parents: links whose parent row no longer exists. A new parent
 -- that reuses such an id would otherwise inherit the old parent's children.
 DELETE ps FROM parent_student ps

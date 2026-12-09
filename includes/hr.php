@@ -66,7 +66,7 @@ if (!function_exists('hr_ensure')) {
     function hr_ensure(PDO $pdo): void
     {
         static $done = false;
-        if ($done || (isset($_SESSION['hr_schema_v']) && $_SESSION['hr_schema_v'] === 4)) {
+        if ($done || (isset($_SESSION['hr_schema_v']) && $_SESSION['hr_schema_v'] === 5)) {
             $done = true;
             return;
         }
@@ -159,8 +159,23 @@ if (!function_exists('hr_ensure')) {
             $pdo->exec('ALTER TABLE staffs_attendance ADD UNIQUE KEY uq_staff_date (staff_id, date)');
         }
 
+        // How much of each fine each payslip took, so a fine bigger than one month's
+        // net pay can be taken over several months. Fines already linked to a
+        // payslip before this existed count as taken in full by that payslip.
+        $pdo->exec("CREATE TABLE IF NOT EXISTS penalty_deductions (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            penalty_id INT NOT NULL,
+            payroll_id INT NOT NULL,
+            amount DECIMAL(12,2) NOT NULL,
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            KEY idx_penalty (penalty_id), KEY idx_payroll (payroll_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        $pdo->exec("INSERT INTO penalty_deductions (penalty_id, payroll_id, amount)
+            SELECT p.id, p.payroll_id, p.amount FROM penalties p
+             WHERE p.payroll_id IS NOT NULL
+               AND NOT EXISTS (SELECT 1 FROM penalty_deductions d WHERE d.penalty_id = p.id)");
+
         $done = true;
-        $_SESSION['hr_schema_v'] = 4;
+        $_SESSION['hr_schema_v'] = 5;
     }
 
     function hr_settings(PDO $pdo): array
@@ -365,7 +380,20 @@ if (!function_exists('hr_ensure')) {
             $st->execute([$staffId, $first, $last]);
             $absent = array_column($st->fetchAll(PDO::FETCH_ASSOC), 'date');
             $onLeave = hr_leave_dates($pdo, $staffId, $first, $last);
-            $unpaid = count(array_filter($absent, fn($d) => !isset($onLeave[$d])));
+            // A day that already has a fine is not docked again: the fine is the
+            // charge for that day. This stops an absence costing the person twice.
+            $fined = [];
+            if ($settings['penalties_to_payroll'] === '1') {
+                $pf = $pdo->prepare("SELECT DISTINCT date FROM penalties WHERE staff_id = ? AND date BETWEEN ? AND ? AND amount > 0");
+                $pf->execute([$staffId, $first, $last]);
+                $fined = array_flip(array_column($pf->fetchAll(PDO::FETCH_ASSOC), 'date'));
+            }
+            $unpaidDays = array_filter($absent, fn($d) => !isset($onLeave[$d]));
+            $skipped = count(array_filter($unpaidDays, fn($d) => isset($fined[$d])));
+            $unpaid = count($unpaidDays) - $skipped;
+            if ($skipped > 0) {
+                $notes[] = "Absence: $skipped day" . ($skipped === 1 ? '' : 's') . ' not docked because a penalty was already given for ' . ($skipped === 1 ? 'that day' : 'those days');
+            }
             $workDays = max(1, hr_working_days($first, $last));
             if ($unpaid > 0) {
                 $ded[] = ['type' => 'absence', 'label' => "Unpaid absence ($unpaid day" . ($unpaid === 1 ? '' : 's') . ')',
@@ -376,18 +404,34 @@ if (!function_exists('hr_ensure')) {
         // Fixed items first; penalties and loans only while net pay stays above zero.
         $room = $gross - array_sum(array_column($ded, 'amount'));
         if ($settings['penalties_to_payroll'] === '1') {
-            $st = $pdo->prepare("SELECT p.id, p.amount, COALESCE(pt.type_name, p.type) AS name, p.date
+            // Outstanding = the fine minus what payslips (paid or not yet paid) have already taken.
+            $st = $pdo->prepare("SELECT p.id, p.amount, COALESCE(pt.type_name, p.type) AS name, p.date,
+                       p.amount - COALESCE((SELECT SUM(d.amount) FROM penalty_deductions d WHERE d.penalty_id = p.id), 0) AS due
                 FROM penalties p LEFT JOIN penalty_types pt ON pt.id = p.penalty_type_id
-                WHERE p.staff_id = ? AND p.status IN ('active', 'pending') AND p.amount > 0 AND p.payroll_id IS NULL AND p.date <= ?
+                WHERE p.staff_id = ? AND p.status IN ('active', 'pending') AND p.amount > 0 AND p.date <= ?
                 ORDER BY p.date, p.id");
             $st->execute([$staffId, $last]);
             foreach ($st as $r) {
-                $amt = round((float) $r['amount'], 2);
-                if ($amt > $room) {
-                    $notes[] = 'Penalty "' . $r['name'] . '" carried to next month';
+                $due = round((float) $r['due'], 2);
+                if ($due <= 0) {
                     continue;
                 }
-                $ded[] = ['type' => 'penalty', 'label' => 'Penalty: ' . $r['name'] . ' (' . date('j M', strtotime((string) $r['date'])) . ')', 'amount' => $amt, 'ref' => (int) $r['id']];
+                $label = 'Penalty: ' . $r['name'] . ' (' . date('j M', strtotime((string) $r['date'])) . ')';
+                $amt = $due;
+                if ($amt > $room) {
+                    // Take what fits; the rest waits for the next payslip.
+                    $amt = round(max(0.0, $room), 2);
+                    if ($amt <= 0) {
+                        $notes[] = 'Penalty "' . $r['name'] . '": no net pay left this month, ₦' . number_format($due, 2) . ' carried to next month';
+                        continue;
+                    }
+                    $notes[] = 'Penalty "' . $r['name'] . '": only ₦' . number_format($amt, 2) . ' of ₦' . number_format($due, 2)
+                        . ' fitted in net pay; ₦' . number_format($due - $amt, 2) . ' carried to next month';
+                    $label .= ' – part, ₦' . number_format($due - $amt, 2) . ' left';
+                } elseif ($due < (float) $r['amount']) {
+                    $label .= ' – balance';
+                }
+                $ded[] = ['type' => 'penalty', 'label' => $label, 'amount' => $amt, 'ref' => (int) $r['id']];
                 $room -= $amt;
             }
         }
@@ -448,7 +492,10 @@ if (!function_exists('hr_ensure')) {
             return 0;
         }
         $in = implode(',', $ids);
-        $pdo->exec("UPDATE penalties SET payroll_id = NULL WHERE payroll_id IN ($in)");
+        $pdo->exec("DELETE FROM penalty_deductions WHERE payroll_id IN ($in)");
+        // Point each fine back at the latest payslip that still holds part of it (or none).
+        $pdo->exec("UPDATE penalties p SET payroll_id = (SELECT MAX(d.payroll_id) FROM penalty_deductions d WHERE d.penalty_id = p.id)
+                    WHERE p.payroll_id IN ($in)");
         $pdo->exec("DELETE FROM staff_loan_repayments WHERE payroll_id IN ($in)");
         $pdo->exec("UPDATE staff_loans l SET status = 'active' WHERE status = 'closed'
                     AND amount > (SELECT COALESCE(SUM(r.amount), 0) FROM staff_loan_repayments r WHERE r.loan_id = l.id)");
@@ -489,7 +536,8 @@ if (!function_exists('hr_ensure')) {
                 payment_date, status, employer_pension, notes) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)");
             $insA = $pdo->prepare('INSERT INTO payroll_allowances (payroll_id, allowance_type, amount, description) VALUES (?, ?, ?, ?)');
             $insD = $pdo->prepare('INSERT INTO payroll_deductions (payroll_id, deduction_type, amount, description) VALUES (?, ?, ?, ?)');
-            $linkPen = $pdo->prepare('UPDATE penalties SET payroll_id = ? WHERE id = ? AND payroll_id IS NULL');
+            $linkPen = $pdo->prepare('UPDATE penalties SET payroll_id = ? WHERE id = ?');
+            $penPart = $pdo->prepare('INSERT INTO penalty_deductions (penalty_id, payroll_id, amount) VALUES (?, ?, ?)');
             $repay = $pdo->prepare('INSERT INTO staff_loan_repayments (loan_id, payroll_id, amount, paid_on, note) VALUES (?, ?, ?, ?, ?)');
 
             $created = 0;
@@ -509,6 +557,7 @@ if (!function_exists('hr_ensure')) {
                 foreach ($c['deductions'] as $d) {
                     $insD->execute([$pid, $d['type'], $d['amount'], $d['label']]);
                     if ($d['type'] === 'penalty' && $d['ref']) {
+                        $penPart->execute([$d['ref'], $pid, $d['amount']]);
                         $linkPen->execute([$pid, $d['ref']]);
                     }
                     if ($d['type'] === 'loan' && $d['ref']) {
@@ -544,7 +593,13 @@ if (!function_exists('hr_ensure')) {
             $upd = $pdo->prepare("UPDATE payroll SET status = 'paid', payment_date = ? WHERE id = ?");
             $pay = $pdo->prepare("INSERT INTO payroll_payments (payroll_id, amount, payment_date, payment_method, reference_number, status)
                                   VALUES (?, ?, ?, ?, ?, 'completed')");
-            $pen = $pdo->prepare("UPDATE penalties SET status = 'resolved', resolved_at = NOW() WHERE payroll_id = ?");
+            // A fine is settled once paid payslips have taken all of it.
+            $pen = $pdo->prepare("UPDATE penalties p SET p.status = 'resolved', p.resolved_at = NOW()
+                WHERE p.status <> 'resolved'
+                  AND p.id IN (SELECT d.penalty_id FROM penalty_deductions d WHERE d.payroll_id = ?)
+                  AND p.amount <= (SELECT COALESCE(SUM(d2.amount), 0) FROM penalty_deductions d2
+                                     JOIN payroll pr ON pr.id = d2.payroll_id AND pr.status = 'paid'
+                                    WHERE d2.penalty_id = p.id)");
             foreach ($ids as $id) {
                 $get->execute([$id]);
                 $row = $get->fetch(PDO::FETCH_ASSOC);

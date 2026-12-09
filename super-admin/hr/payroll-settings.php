@@ -123,6 +123,13 @@ require_once __DIR__ . '/../includes/head.php';
 require_once __DIR__ . '/../includes/topbar.php';
 require_once __DIR__ . '/sidebar.php';
 $check = fn(string $k) => $s[$k] === '1' ? 'checked' : '';
+// Penalty types that look like they are for absence, to warn about charging twice.
+$absenceTypes = [];
+try {
+    $absenceTypes = $pdo->query("SELECT type_name FROM penalty_types WHERE type_name LIKE '%absen%' OR type_name LIKE '%absc%' ORDER BY type_name")->fetchAll(PDO::FETCH_COLUMN);
+} catch (Throwable $e) {
+    // No penalty types table yet.
+}
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
@@ -187,9 +194,22 @@ $check = fn(string $k) => $s[$k] === '1' ? 'checked' : '';
             <div class="card-header"><strong class="card-title mb-0">Penalties &amp; absences</strong></div>
             <div class="card-body">
               <div class="custom-control custom-switch mb-2"><input type="checkbox" class="custom-control-input" id="pen" name="penalties_to_payroll" value="1" <?= $check('penalties_to_payroll') ?>><label class="custom-control-label" for="pen">Take unpaid staff penalties (fines) from the next payroll</label></div>
-              <p class="small text-muted">Each penalty is deducted once and marked resolved when that payroll is paid. If it does not fit in the staff member's net pay it waits for the next month.</p>
+              <p class="small text-muted">Each penalty is deducted once and marked resolved when the payroll that takes it is paid. If it is more than the staff member's net pay, payroll takes what fits and the rest comes off the next month.</p>
               <div class="custom-control custom-switch mb-2"><input type="checkbox" class="custom-control-input" id="abs" name="absence_deduction_on" value="1" <?= $check('absence_deduction_on') ?>><label class="custom-control-label" for="abs">Deduct pay for unexplained absence</label></div>
-              <p class="small text-muted mb-0">Days marked absent in staff attendance that are not covered by approved leave are deducted at basic salary ÷ working days in the month.</p>
+              <p class="small text-muted">Days marked absent in staff attendance that are not covered by approved leave are deducted at basic salary ÷ working days in the month.</p>
+              <div class="border rounded p-3 small bg-light">
+                <strong>Using both?</strong> Each absent day is charged only once:
+                <ul class="mb-2 pl-3 mt-1">
+                  <li>If a penalty was given on that day, the penalty is charged and the automatic deduction skips the day.</li>
+                  <li>Otherwise the automatic deduction takes one day's pay.</li>
+                  <li>Days on approved leave are never charged.</li>
+                </ul>
+                For this to work, give the penalty the <em>same date</em> as the absence. The simplest setup is to pick one:
+                <strong>automatic deduction</strong> for every absence, or <strong>penalties</strong> if you prefer to decide case by case.
+                <?php if ($check('absence_deduction_on') && $check('penalties_to_payroll') && $absenceTypes): ?>
+                  <div class="text-warning mt-2"><span class="fe fe-alert-triangle mr-1"></span>You also have a penalty type for absence (<?= $h(implode(', ', $absenceTypes)) ?>). Use it only when you want a fixed fine <em>instead of</em> the day's pay.</div>
+                <?php endif; ?>
+              </div>
             </div>
           </div>
 

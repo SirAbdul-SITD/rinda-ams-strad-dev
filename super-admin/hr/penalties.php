@@ -410,6 +410,7 @@
             <div class="form-group">
               <label for="date">Date</label>
               <input type="date" class="form-control" id="date" required>
+              <small class="form-text text-muted">The day it happened. For an absence, use the day of the absence: if payroll also docks pay for absence, a penalty on that day replaces the day's pay deduction, so it is never charged twice.</small>
             </div>
           </form>
         </div>
