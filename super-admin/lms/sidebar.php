@@ -7,11 +7,11 @@ render_module_sidebar([
     ['label' => 'Dashboard', 'href' => 'index.php', 'icon' => 'grid'],
 
     ['heading' => 'Teaching'],
-    ['label' => 'Lessons', 'href' => 'courses.php', 'icon' => 'book',
-     'match' => ['course-details.php', 'view-content.php']],
+    ['label' => 'Lesson notes', 'href' => 'lesson-notes.php', 'icon' => 'book',
+     'match' => ['courses.php', 'course-details.php', 'chat.php']],
+    ['label' => 'Scheme of work', 'href' => 'scheme.php', 'icon' => 'calendar'],
     ['label' => 'Curriculum', 'href' => 'nigerian-curriculum.php', 'icon' => 'layers',
-     'match' => ['curriculum.php', 'view-plan.php']],
-    ['label' => 'Generate', 'href' => 'chat.php', 'icon' => 'refresh-cw'],
+     'match' => ['curriculum.php', 'view-plan.php', 'view-content.php']],
 
     ['heading' => 'Materials'],
     ['label' => 'All materials', 'href' => 'materials.php', 'icon' => 'folder',

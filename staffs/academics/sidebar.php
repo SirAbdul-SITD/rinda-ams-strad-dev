@@ -62,10 +62,16 @@
       <span>Learning</span>
     </p>
     <ul class="navbar-nav flex-fill w-100 mb-2">
-      <li class="nav-item <?php if($current_page == 'courses.php') echo 'active'; ?>">
-        <a class="nav-link <?php if($current_page == 'courses.php') echo 'text-primary'; ?>" href="courses.php">
+      <li class="nav-item <?php if($current_page == 'scheme.php') echo 'active'; ?>">
+        <a class="nav-link <?php if($current_page == 'scheme.php') echo 'text-primary'; ?>" href="<?= basename(dirname($_SERVER['PHP_SELF'])) === 'academics' ? '' : '../academics/' ?>scheme.php">
+          <i class="fe fe-calendar fe-16"></i>
+          <span class="ml-3 item-text">Scheme of work</span>
+        </a>
+      </li>
+      <li class="nav-item <?php if($current_page == 'lesson-notes.php') echo 'active'; ?>">
+        <a class="nav-link <?php if($current_page == 'lesson-notes.php') echo 'text-primary'; ?>" href="<?= basename(dirname($_SERVER['PHP_SELF'])) === 'academics' ? '' : '../academics/' ?>lesson-notes.php">
           <i class="fe fe-book fe-16"></i>
-          <span class="ml-3 item-text">Lesson</span>
+          <span class="ml-3 item-text">Lesson notes</span>
         </a>
       </li>
     </ul>

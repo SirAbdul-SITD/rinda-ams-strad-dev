@@ -639,6 +639,53 @@ CREATE TABLE IF NOT EXISTS assignment_scores (
   KEY idx_student (student_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- E-Learning > Scheme of work and Lesson notes (with approval). Courses and the
+-- chatbot pages were removed; their tables are left as they are.
+CREATE TABLE IF NOT EXISTS scheme_of_work (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    class_id INT NOT NULL,
+    subject_id INT NOT NULL,
+    term TINYINT NOT NULL,
+    week TINYINT NOT NULL,
+    topic VARCHAR(255) NOT NULL,
+    details TEXT NULL,
+    updated_by INT NULL,
+    updated_by_type VARCHAR(20) NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_scheme_week (class_id, subject_id, term, week)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE IF NOT EXISTS lesson_notes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    class_id INT NOT NULL,
+    subject_id INT NOT NULL,
+    teacher_id INT NOT NULL,
+    session VARCHAR(16) NULL,
+    term TINYINT NOT NULL,
+    week TINYINT NOT NULL,
+    topic VARCHAR(255) NOT NULL,
+    subtopic VARCHAR(255) NULL,
+    duration VARCHAR(50) NULL,
+    objectives TEXT NULL, materials TEXT NULL, previous_knowledge TEXT NULL, introduction TEXT NULL,
+    presentation MEDIUMTEXT NULL, evaluation TEXT NULL, conclusion TEXT NULL, assignment TEXT NULL,
+    status ENUM('draft','submitted','approved','returned') NOT NULL DEFAULT 'draft',
+    submitted_at DATETIME NULL,
+    reviewed_by INT NULL,
+    reviewer_type VARCHAR(20) NULL,
+    reviewer_name VARCHAR(120) NULL,
+    reviewed_at DATETIME NULL,
+    review_comment TEXT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    KEY idx_teacher (teacher_id),
+    KEY idx_status (status),
+    KEY idx_class_subject (class_id, subject_id, term, week)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE IF NOT EXISTS lesson_note_reviewers (
+    staff_id INT NOT NULL PRIMARY KEY,
+    added_by INT NULL,
+    added_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- Sign-in: staff temporary passwords and one-hour "forgot password" links for every portal.
 CALL rinda_add_column('staffs', 'must_change_password', 'TINYINT(1) NOT NULL DEFAULT 0');
 CREATE TABLE IF NOT EXISTS account_password_resets (
