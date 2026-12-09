@@ -59,6 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         }
                         $flash = ['type' => 'success', 'message' => "Deduction \"$name\" saved."];
                     }
+                    activity_log($pdo, 'super-admin', (int) $user_id, $full_name, $action === 'add_item' ? 'Pay item added' : 'Pay item changed', 'hr/salary-structure.php', rtrim($kind, 's') . ": $name ($status)");
                 }
             } elseif ($action === 'save_staff') {
                 $sid = (int) ($_POST['staff_id'] ?? 0);
@@ -84,10 +85,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $basic, mb_substr(trim((string) ($_POST['pension_pfa'] ?? '')), 0, 120) ?: null,
                         mb_substr(trim((string) ($_POST['pension_pin'] ?? '')), 0, 40) ?: null,
                         mb_substr(trim((string) ($_POST['tax_id'] ?? '')), 0, 40) ?: null, $rent, $sid]);
-                    foreach (['allow' => ['staff_allowances', 'allowance_id'], 'deduct' => ['staff_deductions', 'deduction_id']] as $grp => [$table, $col]) {
-                        $pdo->prepare("DELETE FROM $table WHERE staff_id = ?")->execute([$sid]);
+                    foreach (['allow' => ['staff_allowances', 'allowance_id', 'allowances'], 'deduct' => ['staff_deductions', 'deduction_id', 'deductions']] as $grp => [$table, $col, $types]) {
+                        // Only replace amounts for types shown on the form (those "In use").
+                        // Amounts for types set to "Not used" are kept, so switching a type
+                        // back on later restores what each person had.
+                        $pdo->prepare("DELETE FROM $table WHERE staff_id = ? AND $col NOT IN (SELECT id FROM $types WHERE status <> 'active')")->execute([$sid]);
                         $ins = $pdo->prepare("INSERT INTO $table (staff_id, $col, amount, status) VALUES (?, ?, ?, 'active')");
+                        $activeIds = array_map('intval', $pdo->query("SELECT id FROM $types WHERE status = 'active'")->fetchAll(PDO::FETCH_COLUMN));
                         foreach ((array) ($_POST[$grp] ?? []) as $itemId => $v) {
+                            if (!in_array((int) $itemId, $activeIds, true)) {
+                                continue;
+                            }
                             $a = $amount($v);
                             if ($a !== null && $a > 0) {
                                 $ins->execute([$sid, (int) $itemId, $a]);
