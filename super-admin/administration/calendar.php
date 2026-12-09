@@ -236,13 +236,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     $end_date = ($data['end_date'] ?? '') !== '' ? $data['end_date'] : $start_date;
 
     try {
-        if ($start_date === '')
+        // Dates only matter when adding or editing; delete posts just the id.
+        $isDelete = ($data['action'] ?? '') === 'delete_event';
+        if (!$isDelete && $start_date === '')
             throw new Exception('Start date is required');
         // Basic date validation
         $dt = DateTime::createFromFormat('Y-m-d', $start_date);
-        if (!$dt || $dt->format('Y-m-d') !== $start_date)
+        if (!$isDelete && (!$dt || $dt->format('Y-m-d') !== $start_date))
             throw new Exception('Invalid start date');
-        if ($end_date !== '') {
+        if (!$isDelete && $end_date !== '') {
             $dt2 = DateTime::createFromFormat('Y-m-d', $end_date);
             if (!$dt2 || $dt2->format('Y-m-d') !== $end_date)
                 throw new Exception('Invalid end date');
