@@ -26,9 +26,7 @@
   <!-- App CSS -->
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
-  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
   <script src="../js/apexcharts.min.js"></script>
-  <script src="../js/apexcharts.custom.js"></script>
   <style>
     .card {
       border-radius: 8px;
@@ -136,11 +134,12 @@
                     
                     // Fetch total sales amount and number of orders for each month
                     $sql = "SELECT 
-            DATE_FORMAT(, '%Y-%m') AS order_month, 
+            DATE_FORMAT(order_date, '%Y-%m') AS order_month, 
             SUM(total) AS total_sales,
             COUNT(*) AS order_count 
         FROM orders 
-        GROUP BY DATE_FORMAT(order_date, '%Y-%m')";
+        GROUP BY order_month
+        ORDER BY order_month";
                     $stmt = $pdo->query($sql);
                     $chartData = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -188,6 +187,7 @@
                           },
                           background: "transparent"
                         },
+                        noData: { text: "No sales yet" },
                         xaxis: {
                           categories: <?php echo $chartLabelsJSON; ?> // Dynamic categories (chart labels)
                         },
@@ -379,6 +379,7 @@ GROUP BY MONTH(order_date)";
                       dataLabels: {
                         enabled: false
                       },
+                      noData: { text: "No orders yet" },
                       toolbar: {
                         show: false
                       },
@@ -481,7 +482,6 @@ GROUP BY MONTH(order_date)";
                   <div class="chart-widget" style="border-radius: 10px;">
                     <div id="orderProductsChart" style="width: 100%;"></div>
                   </div>
-                  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
                   <script>
                     // Parse PHP arrays into JavaScript arrays
                     var chartSeries = <?php echo json_encode($chartSeries); ?>;
@@ -516,8 +516,14 @@ GROUP BY MONTH(order_date)";
                       }
                     };
 
-                    var chart = new ApexCharts(document.querySelector("#orderProductsChart"), options);
-                    chart.render();
+                    // ApexCharts treemaps crash on an empty series, so show a message instead.
+                    if (chartData.length) {
+                      var chart = new ApexCharts(document.querySelector("#orderProductsChart"), options);
+                      chart.render();
+                    } else {
+                      document.querySelector("#orderProductsChart").innerHTML =
+                        '<p class="text-muted text-center my-5">No completed or processing orders this year yet.</p>';
+                    }
                   </script>
 
                 </div> <!-- .card-body -->
@@ -621,8 +627,6 @@ GROUP BY MONTH(order_date)";
   </script>
   <script src="../js/gauge.min.js"></script>
   <script src="../js/jquery.sparkline.min.js"></script>
-  <script src="../js/apexcharts.min.js"></script>
-  <script src="../js/apexcharts.custom.js"></script>
   <script src='../js/jquery.mask.min.js'></script>
   <script src='../js/select2.min.js'></script>
   <script src='../js/jquery.steps.min.js'></script>

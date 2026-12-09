@@ -18,7 +18,6 @@
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <!-- jquery -->
-  <script src="jquery-3.6.0.min.js"></script>
 
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
@@ -422,6 +421,30 @@
   </div>
 
 
+
+  <!-- end new -->
+
+  <script src="../js/jquery.min.js"></script>
+  <script src="../js/popper.min.js"></script>
+  <script src="../js/moment.min.js"></script>
+  <script src="../js/bootstrap.min.js"></script>
+  <script src="../js/simplebar.min.js"></script>
+  <script src='../js/daterangepicker.js'></script>
+  <script src='../js/jquery.stickOnScroll.js'></script>
+  <script src="../js/tinycolor-min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src='../js/jquery.dataTables.min.js'></script>
+  <script src='../js/dataTables.bootstrap4.min.js'></script>
+  <script>
+    $('#dataTable-1').DataTable({
+      autoWidth: true,
+      "lengthMenu": [
+        [16, 32, 64, -1],
+        [16, 32, 64, "All"]
+      ]
+    });
+  </script>
+  <script src="../js/apps.js"></script>
   <script>
     $(document).ready(function () {
 
@@ -457,30 +480,6 @@
       });
     });
   </script>
-
-  <!-- end new -->
-
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src='../js/jquery.dataTables.min.js'></script>
-  <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
-  </script>
-  <script src="../js/apps.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
 
   <script>

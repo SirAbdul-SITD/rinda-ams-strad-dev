@@ -160,7 +160,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
+  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
@@ -250,14 +250,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <span class="avatar avatar-sm mt-2">
               <?php if ($gender == 'Female') { ?>
                 <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?><!-- Load jQuery -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-<!-- Load the stickOnScroll plugin -->
-<script src="path/to/jquery.stickOnScroll.js"></script>
-
-<!-- Then your app code -->
-
+              <?php } else { ?>
                 <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
               <?php } ?>
             </span>
@@ -700,13 +693,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
   <!-- Toast Container -->
   <div id="toastContainer" style="position: fixed; bottom: 20px; right: 20px; z-index: 1100;"></div>
-<!-- Load jQuery -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-<!-- Load the stickOnScroll plugin -->
-<script src="path/to/jquery.stickOnScroll.js"></script>
-
-<!-- Then your app code -->
 
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
@@ -876,12 +862,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
           var toast = $('<div class="toast align-items-center text-white bg-' + type + ' border-0" role="alert" aria-live="assertive" aria-atomic="true">' +
                        '<div class="d-flex">' +
                        '<div class="toast-body">' + message + '</div>' +
-                       '<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>' +
+                       '<button type="button" class="close text-white ml-2 mr-2" data-dismiss="toast" aria-label="Close"><span aria-hidden="true">&times;</span></button>' +
                        '</div></div>');
           
           $('#toastContainer').append(toast);
-          var bsToast = new bootstrap.Toast(toast[0]);
-          bsToast.show();
+          toast.toast({ delay: 4000 }).toast('show');
           
           // Remove toast after it hides
           toast.on('hidden.bs.toast', function() {
@@ -889,7 +874,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
           });
       }
     });
-    console.log("Setting topic_id:", topicId);
 
   </script>
   <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>

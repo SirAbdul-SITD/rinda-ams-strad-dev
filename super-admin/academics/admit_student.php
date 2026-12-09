@@ -716,6 +716,7 @@
   <script src='../js/jquery.stickOnScroll.js'></script>
   <script src="../js/tinycolor-min.js"></script>
   <script src="../js/config.js"></script>
+  <script src="../js/ng-cities.js"></script>
   <script src="../js/d3.min.js"></script>
   <script src="../js/topojson.min.js"></script>
   <script src="../js/datamaps.all.min.js"></script>
@@ -956,8 +957,7 @@
     gtag('config', 'UA-56159088-1');
   </script>
 
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
+  <script src="../js/jquery.steps.min.js"></script>
   <script>
     $(document).ready(function () {
 
@@ -1021,28 +1021,11 @@
         }
       });
 
-      // Event listener for student state dropdown change
+      // State / City dropdowns (data + helpers in ../js/ng-cities.js)
+      populateStates(document.getElementById("student_state"));
       $('#student_state').on('change', function () {
         populateCities(this, document.getElementById("student_city"));
       });
-
-      // Event listener for father state dropdown change
-      $('#father_state').on('change', function () {
-        populateCities(this, document.getElementById("father_city"));
-      });
-
-      // Event listener for mother state dropdown change
-      $('#mother_state').on('change', function () {
-        populateCities(this, document.getElementById("mother_city"));
-      });
-
-      // Event listener for guardian state dropdown change
-      $('#guardian_state').on('change', function () {
-        populateCities(this, document.getElementById("guardian_city"));
-      });
-
-      // Initially populate cities based on default state selection
-      populateCities(document.getElementById("student_state"), document.getElementById("student_city"));
     });
   </script>
   <!-- <script>

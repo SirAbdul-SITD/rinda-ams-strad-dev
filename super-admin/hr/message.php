@@ -614,7 +614,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
             message: message
           },
           success: function (response) {
-            const data = JSON.parse(response);
+            const data = typeof response === "string" ? JSON.parse(response) : response;
             displayPopup(data.message, data.success);
             if (data.success) {
               $('#editMessageModal').modal('hide');
@@ -633,7 +633,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
           type: 'POST',
           data: { action: 'get_stats' },
           success: function (response) {
-            const data = JSON.parse(response);
+            const data = typeof response === "string" ? JSON.parse(response) : response;
             if (data.success) {
               updateStats(data.stats);
               updateCharts(data.stats);
@@ -652,7 +652,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
             status: currentStatus === 'all' ? '' : currentStatus
           },
           success: function (response) {
-            const data = JSON.parse(response);
+            const data = typeof response === "string" ? JSON.parse(response) : response;
             if (data.success) {
               updateMessageTable(data);
               updatePagination(data);
@@ -670,7 +670,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
             message_id: messageId
           },
           success: function (response) {
-            const data = JSON.parse(response);
+            const data = typeof response === "string" ? JSON.parse(response) : response;
             if (data.success) {
               displayMessage(data.message, data.attachments);
             }
@@ -687,7 +687,7 @@ $staff_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
             message_id: messageId
           },
           success: function (response) {
-            const data = JSON.parse(response);
+            const data = typeof response === "string" ? JSON.parse(response) : response;
             displayPopup(data.message, data.success);
             if (data.success) {
               $('#viewMessageModal').modal('hide');

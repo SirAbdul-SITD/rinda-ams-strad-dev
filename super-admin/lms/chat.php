@@ -225,7 +225,7 @@ $chatHistory = $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
 </style>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<?php require_once('./lms-footer.php'); ?>
 <script>
   $(function() {
     const $chatBox = $('#chat-box');
@@ -296,4 +296,5 @@ $chatHistory = $stmt->fetchAll(PDO::FETCH_ASSOC);
     });
   });
 </script>
-<?php require_once('./lms-footer.php'); ?>
+</body>
+</html>

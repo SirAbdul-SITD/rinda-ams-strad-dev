@@ -21,12 +21,11 @@ require_once('../settings.php'); ?>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
+  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Chart CSS -->
-  <link rel="stylesheet" href="../css/chart.min.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
@@ -599,11 +598,10 @@ while ($row = $stmt_audio->fetch(PDO::FETCH_ASSOC)) {
   <script src="../js/jquery.stickOnScroll.js"></script>
   <script src="../js/tinycolor-min.js"></script>
   <script src="../js/config.js"></script>
-  <script src="../js/chart.min.js"></script>
   <script src="../js/jquery.dataTables.min.js"></script>
   <script src="../js/dataTables.bootstrap4.min.js"></script>
   <script src="../js/apps.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <script>
 // Get the video and audio data from PHP
@@ -660,130 +658,5 @@ const activityChart = new Chart(ctx, {
 });
 </script>
 
-  <script>
-    // Video/Audio Activity Chart
-    document.addEventListener("DOMContentLoaded", function() {
-      var ctx = document.getElementById('activityChart').getContext('2d');
-      
-      // Fetch data via AJAX
-      $.ajax({
-        url: 'get-content-stats.php',
-        method: 'GET',
-        dataType: 'json',
-        success: function(data) {
-          var activityChart = new Chart(ctx, {
-            type: 'bar',
-            data: {
-              labels: data.labels,
-              datasets: [
-                {
-                  label: 'Video Views',
-                  data: data.video_views,
-                  backgroundColor: 'rgba(54, 162, 235, 0.7)',
-                  borderColor: 'rgba(54, 162, 235, 1)',
-                  borderWidth: 1
-                },
-                {
-                  label: 'Audio Plays',
-                  data: data.audio_plays,
-                  backgroundColor: 'rgba(255, 159, 64, 0.7)',
-                  borderColor: 'rgba(255, 159, 64, 1)',
-                  borderWidth: 1
-                }
-              ]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              scales: {
-                y: {
-                  beginAtZero: true,
-                  ticks: {
-                    callback: function(value) {
-                      return value;
-                    }
-                  }
-                }
-              },
-              plugins: {
-                legend: {
-                  position: 'top',
-                },
-                tooltip: {
-                  mode: 'index',
-                  intersect: false,
-                }
-              },
-              interaction: {
-                mode: 'nearest',
-                axis: 'x',
-                intersect: false
-              }
-            }
-          });
-        },
-        error: function() {
-          // Fallback data if AJAX fails
-          var fallbackData = {
-            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-            video_views: [120, 190, 150, 220],
-            audio_plays: [80, 110, 95, 130]
-          };
-          
-          var activityChart = new Chart(ctx, {
-            type: 'bar',
-            data: {
-              labels: fallbackData.labels,
-              datasets: [
-                {
-                  label: 'Video Views',
-                  data: fallbackData.video_views,
-                  backgroundColor: 'rgba(54, 162, 235, 0.7)',
-                  borderColor: 'rgba(54, 162, 235, 1)',
-                  borderWidth: 1
-                },
-                {
-                  label: 'Audio Plays',
-                  data: fallbackData.audio_plays,
-                  backgroundColor: 'rgba(255, 159, 64, 0.7)',
-                  borderColor: 'rgba(255, 159, 64, 1)',
-                  borderWidth: 1
-                }
-              ]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              scales: {
-                y: {
-                  beginAtZero: true,
-                  ticks: {
-                    callback: function(value) {
-                     
-                  return value;
-                }
-              }
-            }
-          },
-          plugins: {
-            legend: {
-              position: 'top',
-            },
-            tooltip: {
-              mode: 'index',
-              intersect: false,
-            }
-          },
-          interaction: {
-            mode: 'nearest',
-            axis: 'x',
-            intersect: false
-          }
-        }
-      });
-      
-   
-    });
-  </script>
 </body>
 </html>

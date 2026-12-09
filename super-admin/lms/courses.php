@@ -12,7 +12,7 @@
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
+  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
@@ -468,19 +468,7 @@
   </div>
   <?php include('./lms-footer.php'); ?>
   <!-- Scripts -->
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src='../js/jquery.dataTables.min.js'></script>
-  <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script src="../js/select2.min.js"></script>
-  <script src="../js/apps.js"></script>
 
   <script>
 $(document).ready(function() {
@@ -609,12 +597,11 @@ $(document).ready(function() {
         var toast = $('<div class="toast align-items-center text-white bg-' + type + ' border-0" role="alert" aria-live="assertive" aria-atomic="true">' +
                      '<div class="d-flex">' +
                      '<div class="toast-body">' + message + '</div>' +
-                     '<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>' +
+                     '<button type="button" class="close text-white ml-2 mr-2" data-dismiss="toast" aria-label="Close"><span aria-hidden="true">&times;</span></button>' +
                      '</div></div>');
         
         $('#toastContainer').append(toast);
-        var bsToast = new bootstrap.Toast(toast[0]);
-        bsToast.show();
+        toast.toast({ delay: 4000 }).toast('show');
         
         // Remove toast after it hides
         toast.on('hidden.bs.toast', function() {
@@ -628,7 +615,5 @@ $(document).ready(function() {
     }
 });
 </script>
-<?php require_once('./lms-footer.php'); ?>
-<!--   <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 </body>
-</html> -->
+</html>

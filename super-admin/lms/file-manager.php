@@ -1284,12 +1284,7 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
   </div>
 
   <!-- JavaScript -->
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src="../js/jquery.dataTables.min.js"></script>
-  <script src="../js/dataTables.bootstrap4.min.js"></script>
+<?php require_once('./lms-footer.php'); ?>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/noty/3.1.4/noty.min.js"></script>
   
   <script>
@@ -1572,5 +1567,5 @@ function renderFolderOptions($folders, $current_folder = null, $prefix = '') {
     });
   });
   </script>
-
- <?php include('./lms-footer.php'); ?>
+</body>
+</html>
