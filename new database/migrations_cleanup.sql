@@ -396,6 +396,21 @@ UPDATE general_settings SET
   mail_from_email = COALESCE(NULLIF(mail_from_email, ''), 'noreply@strad.africa'),
   notify_emails = COALESCE(NULLIF(notify_emails, ''), email);
 
+-- Administration > Academic Calendar: the event form offers an "Online
+-- Event" type and can post an event to the notice board. Older databases
+-- lack the columns for these, and the type list never included 'online',
+-- so saving such an event failed.
+CALL rinda_add_column('academic_calendar', 'subject', 'VARCHAR(255) DEFAULT NULL');
+CALL rinda_add_column('academic_calendar', 'is_online', 'TINYINT(1) DEFAULT 0');
+CALL rinda_add_column('academic_calendar', 'meeting_link', 'VARCHAR(255) DEFAULT NULL');
+CALL rinda_add_column('academic_calendar', 'is_notice', 'TINYINT(1) DEFAULT 0');
+CALL rinda_modify_column('academic_calendar', 'event_type', "ENUM('class','exam','holiday','meeting','online','other') NOT NULL DEFAULT 'other'");
+CALL rinda_add_column('notices', 'subject', 'VARCHAR(255) DEFAULT NULL');
+CALL rinda_add_column('notices', 'event_id', 'INT(11) DEFAULT NULL');
+CALL rinda_add_column('notices', 'students', 'TINYINT(1) DEFAULT 0');
+CALL rinda_add_column('notices', 'staffs', 'TINYINT(1) DEFAULT 0');
+CALL rinda_add_column('notices', 'parents', 'TINYINT(1) DEFAULT 0');
+
 -- Academics > Parents: links whose parent row no longer exists. A new parent
 -- that reuses such an id would otherwise inherit the old parent's children.
 DELETE ps FROM parent_student ps

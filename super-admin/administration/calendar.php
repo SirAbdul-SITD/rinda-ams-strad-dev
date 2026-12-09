@@ -222,6 +222,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
     $validEventTypes = ['class', 'exam', 'holiday', 'meeting', 'online', 'other'];
     $eventType = in_array(($data['event_type'] ?? ''), $validEventTypes, true) ? $data['event_type'] : 'other';
+    if ($eventType === 'online') {
+        // An online event is always online. Databases that have not had the
+        // latest migration cannot store the 'online' type yet: keep it as a
+        // meeting flagged online instead of failing.
+        $_POST['is_online'] = '1';
+        $typeCol = $pdo->query("SHOW COLUMNS FROM academic_calendar LIKE 'event_type'")->fetch(PDO::FETCH_ASSOC);
+        if ($typeCol && stripos((string) $typeCol['Type'], "'online'") === false) {
+            $eventType = 'meeting';
+        }
+    }
 
     $allDay = isset($_POST['all_day']) ? 1 : 0;
     $isOnline = isset($_POST['is_online']) ? 1 : 0;
@@ -765,7 +775,7 @@ foreach ($allEvents as $ev) {
             <div class="container-fluid">
 
                 <?php if (isset($_SESSION['message'])): ?>
-                    <div class="alert alert-<?= e($_SESSION['message']['type']) ?> alert-dismissible fade show"
+                    <div class="alert alert-<?= e($_SESSION['message']['type'] === 'error' ? 'danger' : $_SESSION['message']['type']) ?> alert-dismissible fade show"
                         role="alert">
                         <?= e($_SESSION['message']['text']) ?>
                         <button type="button" class="close" data-dismiss="alert" aria-label="Close">
