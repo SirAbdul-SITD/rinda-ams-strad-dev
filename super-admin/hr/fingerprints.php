@@ -78,11 +78,11 @@
         <div class="row justify-content-between align-items-center mb-4">
           <div class="col-12 col-md-auto">
             <h1 class="h2 mb-2">Staff Fingerprints</h1>
-            <p class="text-muted">Manage staff fingerprint registrations</p>
+            <p class="text-muted mb-0">Link each person's <strong>device user ID</strong> (the number the clock-in machine gave them) to their staff record, so imported punches land on the right person.</p>
           </div>
           <div class="col-12 col-md-auto">
             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#registerFingerprintModal">
-              <i class="fe fe-plus"></i> Register New Fingerprint
+              <i class="fe fe-plus"></i> Link staff to device
             </button>
           </div>
         </div>
@@ -98,7 +98,7 @@
                       <tr>
                         <th>Staff Name</th>
                         <th>Department</th>
-                        <th>Fingerprint ID</th>
+                        <th>Device user ID</th>
                         <th>Registered On</th>
                         <th>Last Updated</th>
                         <th>Actions</th>
@@ -144,7 +144,7 @@
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">Register New Fingerprint</h5>
+          <h5 class="modal-title">Link staff to the clock-in device</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
@@ -172,18 +172,17 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Fingerprint ID</label>
-              <input type="text" class="form-control" id="fingerprint_id" name="fingerprint_id" required>
+              <label for="fingerprint_id">Device user ID</label>
+              <input type="text" class="form-control" id="fingerprint_id" name="fingerprint_id" maxlength="50" placeholder="e.g. 105" required>
               <small class="form-text text-muted">
-                <strong>How to get the Fingerprint ID:</strong>
-                <ol class="mt-2">
-                  <li>Connect the Tomprint device to your computer via USB</li>
-                  <li>Open the Tomprint device management software</li>
-                  <li>Log in with your admin credentials</li>
-                  <li>Go to "User Management" or "Fingerprint Management"</li>
-                  <li>Select the staff member and register their fingerprint</li>
-                  <li>Note down the generated ID number from the device</li>
-                  <li>Enter that ID number here</li>
+                The number this person has on the fingerprint clock. Depending on the brand it is called
+                <strong>User ID</strong>, <strong>AC-No</strong>, <strong>Enroll No</strong> or <strong>PIN</strong>, and it is the number
+                that appears next to each punch in the exported log.
+                <strong class="d-block mt-2">Where to find it:</strong>
+                <ol class="mt-1 mb-0 pl-3">
+                  <li>On the device: Menu &rsaquo; User Management (or User List), and find the person.</li>
+                  <li>Or in the device's PC software (e.g. ZKTeco Attendance Management): the user list.</li>
+                  <li>Not enrolled yet? Enrol their finger on the device first; it gives them the next free number.</li>
                 </ol>
               </small>
             </div>
@@ -232,7 +231,7 @@
             if (response.success) {
               location.reload();
             } else {
-              alert(response.message || 'Error saving fingerprint');
+              alert(response.message || 'Could not save the device user ID');
               $btn.prop('disabled', false);
             }
           },

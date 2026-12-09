@@ -134,7 +134,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $punches[] = [(int) $sid, $ts];
                 }
                 if (!$punches) {
-                    throw new RuntimeException('No punches could be matched to staff. ' . ($unknown ? 'Device numbers found: ' . implode(', ', array_slice(array_keys($unknown), 0, 15)) . '. Register them on the Fingerprints page.' : 'Check that the file has a user number and a date-time on each row.'));
+                    throw new RuntimeException('No punches could be matched to staff. ' . ($unknown ? 'Device user IDs found: ' . implode(', ', array_slice(array_keys($unknown), 0, 15)) . '. Register them on the Fingerprints page.' : 'Check that the file has a user number and a date-time on each row.'));
                 }
                 $dates = array_map(fn($p) => substr($p[1], 0, 10), $punches);
                 $_SESSION['attimp_preview'] = [
@@ -272,7 +272,7 @@ require_once __DIR__ . '/sidebar.php';
                 <div class="form-group">
                   <label for="file">Log file from the device</label>
                   <input type="file" class="form-control-file" id="file" name="file" accept=".csv,.xlsx,.txt,.dat" required>
-                  <small class="form-text text-muted">.csv, .xlsx, .txt or .dat. Each row needs the person's device number (AC-No / User ID) and the punch date and time.</small>
+                  <small class="form-text text-muted">.csv, .xlsx, .txt or .dat. Each row needs the person's device user ID (User ID / AC-No on the clock) and the punch date and time.</small>
                 </div>
                 <div class="form-row">
                   <div class="form-group col-md-6">
@@ -285,13 +285,13 @@ require_once __DIR__ . '/sidebar.php';
                 </div>
                 <div class="custom-control custom-checkbox mb-3">
                   <input type="checkbox" class="custom-control-input" id="sid" name="staff_ids" value="1">
-                  <label class="custom-control-label" for="sid">If a device number is not registered on the Fingerprints page, treat it as the staff ID</label>
+                  <label class="custom-control-label" for="sid">If a device user ID is not linked on the Fingerprints page, treat it as the staff ID (only if staff were enrolled on the clock using their platform staff ID)</label>
                 </div>
                 <button class="btn btn-primary"><span class="fe fe-upload mr-1"></span>Read file</button>
               </form>
             </div>
             <div class="card-footer small text-muted">
-              <?= $registered ?> staff fingerprint<?= $registered === 1 ? ' is' : 's are' ?> registered. Device numbers are matched on the <a href="fingerprints.php">Fingerprints</a> page.
+              <?= $registered ?> staff <?= $registered === 1 ? 'is' : 'are' ?> linked to a device user ID. Links are managed on the <a href="fingerprints.php">Fingerprints</a> page.
               Check-ins after <?= $h($settings['late_after']) ?> are marked late (<a href="payroll-settings.php">change</a>).
             </div>
           </div>
@@ -304,7 +304,7 @@ require_once __DIR__ . '/sidebar.php';
             </div>
             <?php if ($preview['unknown'] || $preview['bad']): ?>
               <div class="alert alert-warning m-3 mb-0 small">
-                <?php if ($preview['unknown']): ?>Not matched to staff (register them on <a href="fingerprints.php">Fingerprints</a>): device number<?= count($preview['unknown']) === 1 ? '' : 's' ?> <?= $h(implode(', ', array_slice(array_keys($preview['unknown']), 0, 20))) ?><?= count($preview['unknown']) > 20 ? '…' : '' ?>.<?php endif; ?>
+                <?php if ($preview['unknown']): ?>Not matched to staff (register them on <a href="fingerprints.php">Fingerprints</a>): device user ID<?= count($preview['unknown']) === 1 ? '' : 's' ?> <?= $h(implode(', ', array_slice(array_keys($preview['unknown']), 0, 20))) ?><?= count($preview['unknown']) > 20 ? '…' : '' ?>.<?php endif; ?>
                 <?php if ($preview['bad']): ?> <?= (int) $preview['bad'] ?> row<?= $preview['bad'] === 1 ? ' has' : 's have' ?> no readable date-time and <?= $preview['bad'] === 1 ? 'was' : 'were' ?> skipped.<?php endif; ?>
               </div>
             <?php endif; ?>
