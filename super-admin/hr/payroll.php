@@ -1,554 +1,318 @@
-<?php require '../settings.php'; ?>
-<!doctype html>
-<html lang="en">
+<?php
+// HR > Payroll: prepare a month's payslips from each staff member's salary
+// structure (with pension, NHF, PAYE, penalties, loans and unpaid absence as
+// set up), check them, mark them paid, and download the bank, pension and
+// PAYE schedules.
+declare(strict_types=1);
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Payroll Management | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="../css/feather.css">
-  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .card {
-      border-radius: 8px;
-    }
+$pageTitle  = 'Payroll';
+$activePage = 'payroll';
 
-    .popup {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      padding: 10px 20px;
-      border-radius: 5px;
-      font-size: 14px;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      background-color: rgba(0, 10, 5, 0.8);
-      color: #fff;
-    }
+require_once __DIR__ . '/../settings.php';
+require_once __DIR__ . '/../../includes/hr.php';
+require_once __DIR__ . '/../includes/dash.php';
 
-    .popup.success {
-      background-color: #4CAF50;
-      color: #fff;
-    }
+hr_ensure($pdo);
+$h = 'dash_h';
+$money = fn($v) => '₦' . number_format((float) $v, 2);
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrf = $_SESSION['csrf_token'];
 
-    .popup.error {
-      background-color: #F44336;
-      color: white;
-    }
+$month = (string) ($_GET['m'] ?? $_POST['m'] ?? date('Y-m'));
+if (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $month)) {
+    $month = date('Y-m');
+}
+$first = $month . '-01';
+$monthName = date('F Y', strtotime($first));
 
-    .popup i {
-      margin-right: 5px;
-    }
-
-    .salary-card {
-      transition: transform 0.2s;
-    }
-
-    .salary-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .status-badge {
-      padding: 5px 10px;
-      border-radius: 15px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .status-paid {
-      background-color: #e8f5e9;
-      color: #2e7d32;
-    }
-
-    .status-pending {
-      background-color: #fff3e0;
-      color: #ef6c00;
-    }
-
-    .status-processing {
-      background-color: #e3f2fd;
-      color: #1565c0;
-    }
-  </style>
-</head>
-
-<body class="vertical light">
-  <div class="wrapper">
-    <!-- Top Navigation -->
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
-          placeholder="Type something..." aria-label="Search">
-      </form>
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-            <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class="col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
-              <strong><?= $account_type; ?></strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item text-muted" href="../profile/index.php">Profile</a>
-            <a class="dropdown-item text-muted" href="../profile/settings.php">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-
-    <!-- Sidebar -->
-    <?php require_once __DIR__ . '/sidebar.php'; ?>
-
-    <!-- Main Content -->
-    <main role="main" class="main-content">
-      <div class="container-fluid">
-        <!-- Page Header -->
-        <div class="row justify-content-between align-items-center mb-4">
-          <div class="col-12 col-md-auto">
-            <h1 class="h2 mb-2">Payroll Management</h1>
-            <p class="text-muted">Manage staff salaries and payments</p>
-          </div>
-          <div class="col-12 col-md-auto">
-            <div class="btn-group">
-              <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#generatePayrollModal">
-                <i class="fe fe-plus fe-16 mr-2"></i>Generate Payroll
-              </button>
-              <button type="button" class="btn btn-outline-primary" data-toggle="modal"
-                data-target="#payrollReportModal">
-                <i class="fe fe-download fe-16 mr-2"></i>Download Report
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <?php
-        // Fetch payroll summary
+// ---------------------------------------------------------------- Actions
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $flash = ['type' => 'danger', 'message' => 'Your session expired. Please try again.'];
+    if (hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+        $action = (string) ($_POST['action'] ?? '');
+        $dept = (int) ($_POST['department'] ?? 0) ?: null;
         try {
-          // Total salary paid this month
-          $current_month = date('Y-m');
-          $query_total_salary = "SELECT SUM(net_salary) as total FROM payroll WHERE DATE_FORMAT(payment_date, '%Y-%m') = ?";
-          $stmt_total_salary = $pdo->prepare($query_total_salary);
-          $stmt_total_salary->execute([$current_month]);
-          $total_salary = $stmt_total_salary->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
-
-          // Pending payments
-          $query_pending = "SELECT COUNT(*) as pending FROM payroll WHERE status = 'pending'";
-          $stmt_pending = $pdo->query($query_pending);
-          $pending_payments = $stmt_pending->fetch(PDO::FETCH_ASSOC)['pending'];
-
-          // Total deductions this month
-          $query_deductions = "SELECT SUM(total_deductions) as total FROM payroll WHERE DATE_FORMAT(payment_date, '%Y-%m') = ?";
-          $stmt_deductions = $pdo->prepare($query_deductions);
-          $stmt_deductions->execute([$current_month]);
-          $total_deductions = $stmt_deductions->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
-
-          // Total allowances this month
-          $query_allowances = "SELECT SUM(total_allowances) as total FROM payroll WHERE DATE_FORMAT(payment_date, '%Y-%m') = ?";
-          $stmt_allowances = $pdo->prepare($query_allowances);
-          $stmt_allowances->execute([$current_month]);
-          $total_allowances = $stmt_allowances->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
-
-        } catch (PDOException $e) {
-          echo "Error: " . $e->getMessage();
+            if ($action === 'generate') {
+                $r = hr_generate($pdo, $month, $dept, ($_POST['recalculate'] ?? '') === '1');
+                $msg = $r['created'] ? 'Prepared ' . dash_plural($r['created'], 'payslip') . " for $monthName." : "No new payslips were needed for $monthName.";
+                if ($r['zero']) {
+                    $msg .= ' No salary set for: ' . implode(', ', array_slice($r['zero'], 0, 8)) . (count($r['zero']) > 8 ? '…' : '') . ' (set it in Salary Structure).';
+                }
+                $flash = ['type' => $r['zero'] ? 'warning' : 'success', 'message' => $msg];
+                activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Payroll prepared', 'hr/payroll.php', "$month: {$r['created']} payslips");
+            } elseif ($action === 'discard') {
+                $pdo->beginTransaction();
+                $n = hr_discard_pending($pdo, $month, $dept);
+                $pdo->commit();
+                $flash = ['type' => 'success', 'message' => 'Removed ' . dash_plural($n, 'unpaid payslip') . " for $monthName. Paid payslips were kept."];
+                activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Payroll discarded', 'hr/payroll.php', "$month: $n payslips");
+            } elseif ($action === 'pay') {
+                $ids = array_map('intval', (array) ($_POST['ids'] ?? []));
+                $date = (string) ($_POST['paid_on'] ?? date('Y-m-d'));
+                if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+                    $date = date('Y-m-d');
+                }
+                $method = in_array($_POST['method'] ?? '', ['bank_transfer', 'cash', 'cheque'], true) ? (string) $_POST['method'] : 'bank_transfer';
+                $ref = mb_substr(trim((string) ($_POST['reference'] ?? '')), 0, 100);
+                $n = hr_mark_paid($pdo, $ids, $date, $method, $ref);
+                $flash = $n ? ['type' => 'success', 'message' => 'Marked ' . dash_plural($n, 'payslip') . ' as paid.']
+                            : ['type' => 'warning', 'message' => 'Select at least one unpaid payslip.'];
+                activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Payroll paid', 'hr/payroll.php', "$month: $n payslips ref=$ref");
+            }
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            error_log('payroll action: ' . $e->getMessage());
+            $flash = ['type' => 'danger', 'message' => 'Something went wrong. Nothing was changed. Please try again.'];
         }
-        ?>
+    }
+    $_SESSION['payroll_flash'] = $flash;
+    header('Location: payroll.php?m=' . $month);
+    exit;
+}
+$flash = $_SESSION['payroll_flash'] ?? null;
+unset($_SESSION['payroll_flash']);
 
-        <!-- Summary Cards -->
-        <div class="row">
-          <div class="col-md-3">
-            <div class="card shadow mb-4 salary-card">
-              <div class="card-body">
-                <div class="row align-items-center">
-                  <div class="col">
-                    <h6 class="text-uppercase text-muted mb-2">Total Salary Paid</h6>
-                    <span class="h2 mb-0">&#8358;<?= number_format((float) $total_salary, 2) ?></span>
-                  </div>
-                  <div class="col-auto">
-                    <div class="activity-icon">
-                      <span class="fe fe-dollar-sign fe-24 text-primary"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+// ---------------------------------------------------------------- Data
+$rows = dash_rows($pdo,
+    "SELECT p.*, CONCAT(s.first_name, ' ', s.last_name) AS name, d.department,
+            (s.account_number IS NULL OR s.account_number = '' OR s.bank_name IS NULL OR s.bank_name = '') AS no_bank
+       FROM payroll p JOIN staffs s ON s.id = p.staff_id
+       LEFT JOIN designations ds ON ds.id = s.designation_id
+       LEFT JOIN departments d ON d.id = COALESCE(s.department_id, ds.department_id)
+      WHERE p.month = ? ORDER BY s.first_name, s.last_name", [$first]);
+$tot = ['gross' => 0.0, 'ded' => 0.0, 'net' => 0.0, 'employer' => 0.0, 'paid' => 0, 'pending' => 0, 'net_pending' => 0.0];
+foreach ($rows as $r) {
+    $tot['gross'] += (float) $r['basic_salary'] + (float) $r['total_allowances'];
+    $tot['ded'] += (float) $r['total_deductions'];
+    $tot['net'] += (float) $r['net_salary'];
+    $tot['employer'] += (float) $r['employer_pension'];
+    if ($r['status'] === 'paid') {
+        $tot['paid']++;
+    } else {
+        $tot['pending']++;
+        $tot['net_pending'] += (float) $r['net_salary'];
+    }
+}
+$activeStaff = dash_int($pdo, 'SELECT COUNT(*) FROM staffs WHERE status = 1');
+$withoutSlip = dash_int($pdo, 'SELECT COUNT(*) FROM staffs s WHERE s.status = 1 AND NOT EXISTS (SELECT 1 FROM payroll p WHERE p.staff_id = s.id AND p.month = ?)', [$first]);
+$noBank = count(array_filter($rows, fn($r) => (int) $r['no_bank'] === 1));
+$departments = dash_rows($pdo, 'SELECT id, department FROM departments ORDER BY department');
+$history = dash_rows($pdo,
+    "SELECT DATE_FORMAT(month, '%Y-%m') AS ym, COUNT(*) AS n, SUM(status = 'paid') AS paid, SUM(net_salary) AS net
+       FROM payroll GROUP BY ym ORDER BY ym DESC LIMIT 12");
+$settings = hr_settings($pdo);
+$statutory = array_filter([
+    $settings['pension_on'] === '1' ? 'Pension' : null,
+    $settings['nhf_on'] === '1' ? 'NHF' : null,
+    $settings['paye_on'] === '1' ? 'PAYE' : null,
+    $settings['penalties_to_payroll'] === '1' ? 'penalties' : null,
+    $settings['absence_deduction_on'] === '1' ? 'unpaid absence' : null,
+]);
+
+$extraHead = dash_css();
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/sidebar.php';
+$prev = date('Y-m', strtotime("$first -1 month"));
+$next = date('Y-m', strtotime("$first +1 month"));
+?>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="row align-items-center mb-3">
+          <div class="col-12 col-md mb-2 mb-md-0">
+            <h2 class="h4 page-title mb-1">Payroll</h2>
+            <p class="text-muted mb-0">Deducting: <?= $statutory ? $h(implode(', ', $statutory)) . ', recurring deductions and loans' : 'recurring deductions and loans only' ?> ·
+              <a href="payroll-settings.php">HR settings</a></p>
           </div>
-          <div class="col-md-3">
-            <div class="card shadow mb-4 salary-card">
-              <div class="card-body">
-                <div class="row align-items-center">
-                  <div class="col">
-                    <h6 class="text-uppercase text-muted mb-2">Pending Payments</h6>
-                    <span class="h2 mb-0"><?= $pending_payments ?></span>
-                  </div>
-                  <div class="col-auto">
-                    <div class="activity-icon">
-                      <span class="fe fe-clock fe-24 text-warning"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="card shadow mb-4 salary-card">
-              <div class="card-body">
-                <div class="row align-items-center">
-                  <div class="col">
-                    <h6 class="text-uppercase text-muted mb-2">Total Deductions</h6>
-                    <span class="h2 mb-0">&#8358;<?= number_format((float) $total_deductions, 2) ?></span>
-                  </div>
-                  <div class="col-auto">
-                    <div class="activity-icon">
-                      <span class="fe fe-minus-circle fe-24 text-danger"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="card shadow mb-4 salary-card">
-              <div class="card-body">
-                <div class="row align-items-center">
-                  <div class="col">
-                    <h6 class="text-uppercase text-muted mb-2">Total Allowances</h6>
-                    <span class="h2 mb-0">&#8358;<?= number_format((float) $total_allowances, 2) ?></span>
-                  </div>
-                  <div class="col-auto">
-                    <div class="activity-icon">
-                      <span class="fe fe-plus-circle fe-24 text-success"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div class="col-12 col-md-auto">
+            <form method="get" class="form-inline">
+              <a class="btn btn-sm btn-light mr-1" href="?m=<?= $h($prev) ?>" title="Previous month"><span class="fe fe-chevron-left"></span></a>
+              <input type="month" name="m" value="<?= $h($month) ?>" class="form-control form-control-sm" onchange="this.form.submit()" aria-label="Month">
+              <a class="btn btn-sm btn-light ml-1" href="?m=<?= $h($next) ?>" title="Next month"><span class="fe fe-chevron-right"></span></a>
+            </form>
           </div>
         </div>
 
-        <!-- Payroll Table -->
+        <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
+
         <div class="row">
-          <div class="col-md-12">
-            <div class="card shadow mb-4">
-              <div class="card-header">
-                <h4 class="card-title">Recent Payroll Records</h4>
+          <?= dash_kpi('Payslips · ' . $monthName, count($rows) . ' of ' . $activeStaff, $withoutSlip ? dash_plural($withoutSlip, 'active staff member') . ' without one' : 'All active staff included', 'file-text', 'primary', '', $activeStaff ? round(count($rows) / $activeStaff * 100) : null) ?>
+          <?= dash_kpi('Gross pay', $money($tot['gross']), 'Deductions ' . $money($tot['ded']), 'trending-up', 'info') ?>
+          <?= dash_kpi('Net pay', $money($tot['net']), $tot['employer'] > 0 ? 'Employer pension ' . $money($tot['employer']) : 'To be paid to staff', 'dollar-sign', 'success') ?>
+          <?= dash_kpi('Still to pay', $money($tot['net_pending']), $tot['paid'] . ' of ' . count($rows) . ' paid', 'clock', $tot['pending'] ? 'warning' : 'success', '', count($rows) ? round($tot['paid'] / count($rows) * 100) : null) ?>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+          <div class="card-body d-flex flex-wrap align-items-center" style="gap:8px">
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#generateModal">
+              <span class="fe fe-play mr-1"></span><?= $rows ? 'Prepare / recalculate' : 'Prepare payslips' ?>
+            </button>
+            <button type="button" class="btn btn-success" id="payBtn" <?= $tot['pending'] ? '' : 'disabled' ?>>
+              <span class="fe fe-check mr-1"></span>Mark selected paid
+            </button>
+            <div class="dropdown">
+              <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-toggle="dropdown" <?= $rows ? '' : 'disabled' ?>>
+                <span class="fe fe-download mr-1"></span>Downloads
+              </button>
+              <div class="dropdown-menu">
+                <a class="dropdown-item" href="payroll-export.php?type=bank&pending=1&month=<?= $h($month) ?>">Bank transfer schedule (unpaid)</a>
+                <a class="dropdown-item" href="payroll-export.php?type=bank&month=<?= $h($month) ?>">Bank transfer schedule (all)</a>
+                <a class="dropdown-item" href="payroll-export.php?type=pension&month=<?= $h($month) ?>">Pension schedule</a>
+                <a class="dropdown-item" href="payroll-export.php?type=paye&month=<?= $h($month) ?>">PAYE schedule</a>
+                <a class="dropdown-item" href="payroll-export.php?type=register&month=<?= $h($month) ?>">Payroll register</a>
               </div>
-              <div class="card-body">
+            </div>
+            <div class="ml-auto d-flex flex-wrap" style="gap:8px">
+              <a class="btn btn-outline-primary" href="salary-structure.php"><span class="fe fe-sliders mr-1"></span>Salary structure</a>
+              <a class="btn btn-outline-primary" href="loans.php"><span class="fe fe-credit-card mr-1"></span>Loans &amp; advances</a>
+              <?php if ($tot['pending']): ?>
+                <form method="post" onsubmit="return confirm('Remove all unpaid payslips for <?= $h($monthName) ?>? Paid payslips are kept, and penalties and loan instalments go back to waiting.');">
+                  <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="action" value="discard"><input type="hidden" name="m" value="<?= $h($month) ?>">
+                  <button class="btn btn-outline-danger"><span class="fe fe-trash-2 mr-1"></span>Discard unpaid</button>
+                </form>
+              <?php endif; ?>
+            </div>
+          </div>
+          <?php if ($noBank): ?>
+            <div class="card-footer small text-warning"><span class="fe fe-alert-triangle mr-1"></span><?= dash_plural($noBank, 'staff member') ?> on this payroll <?= $noBank === 1 ? 'has' : 'have' ?> no bank details, so the bank schedule will be incomplete. Add them in Staff Directory.</div>
+          <?php endif; ?>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <?php if (!$rows): ?>
+              <div class="text-center text-muted py-5">
+                <span class="fe fe-file-text fe-32 d-block mb-2"></span>
+                No payslips for <?= $h($monthName) ?> yet. Set salaries in <a href="salary-structure.php">Salary structure</a>, then press <strong>Prepare payslips</strong>.
+              </div>
+            <?php else: ?>
+              <form method="post" id="payForm">
+                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="action" value="pay"><input type="hidden" name="m" value="<?= $h($month) ?>">
+                <input type="hidden" name="paid_on" id="f_paid_on"><input type="hidden" name="method" id="f_method"><input type="hidden" name="reference" id="f_reference">
                 <div class="table-responsive">
-                  <table class="table table-hover" id="payrollTable">
+                  <table class="table table-hover table-sm mb-0" id="payrollTable">
                     <thead>
                       <tr>
-                        <th>Employee</th>
-                        <th>Department</th>
-                        <th>Basic Salary</th>
-                        <th>Allowances</th>
-                        <th>Deductions</th>
-                        <th>Net Salary</th>
-                        <th>Payment Date</th>
-                        <th>Status</th>
-                        <th>Action</th>
+                        <th style="width:30px"><input type="checkbox" id="checkAll" aria-label="Select all unpaid"></th>
+                        <th>Staff</th><th>Department</th>
+                        <th class="text-right">Gross</th><th class="text-right">Deductions</th><th class="text-right">Net pay</th>
+                        <th>Status</th><th class="text-right">Payslip</th>
                       </tr>
                     </thead>
                     <tbody>
-                      <?php
-                      try {
-                        $query = "SELECT p.*, s.first_name, s.last_name, d.department 
-                                  FROM payroll p 
-                                  JOIN staffs s ON p.staff_id = s.id 
-                                  JOIN departments d ON s.department_id = d.id 
-                                  ORDER BY p.payment_date DESC 
-                                  LIMIT 10";
-                        $stmt = $pdo->query($query);
-                        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                          $status_class = '';
-                          switch ($row['status']) {
-                            case 'paid':
-                              $status_class = 'status-paid';
-                              break;
-                            case 'pending':
-                              $status_class = 'status-pending';
-                              break;
-                            case 'processing':
-                              $status_class = 'status-processing';
-                              break;
-                          }
-                          ?>
-                          <tr>
-                            <td><?= $row['first_name'] . ' ' . $row['last_name'] ?></td>
-                            <td><?= $row['department'] ?></td>
-                            <td>&#8358;<?= number_format((float) $row['basic_salary'], 2) ?></td>
-                            <td>&#8358;<?= number_format((float) $row['total_allowances'], 2) ?></td>
-                            <td>&#8358;<?= number_format((float) $row['total_deductions'], 2) ?></td>
-                            <td>&#8358;<?= number_format((float) $row['net_salary'], 2) ?></td>
-                            <td><?= date('M d, Y', strtotime($row['payment_date'])) ?></td>
-                            <td>
-                              <span class="status-badge <?= $status_class ?>">
-                                <?= ucfirst($row['status']) ?>
-                              </span>
-                            </td>
-                            <td>
-                              <button class="btn btn-sm btn-primary view-payslip" data-id="<?= $row['id'] ?>">
-                                <i class="fe fe-eye"></i>
-                              </button>
-                              <?php if ($row['status'] == 'pending') { ?>
-                                <button class="btn btn-sm btn-success process-payment" data-id="<?= $row['id'] ?>">
-                                  <i class="fe fe-check"></i>
-                                </button>
-                              <?php } ?>
-                            </td>
-                          </tr>
-                          <?php
-                        }
-                      } catch (PDOException $e) {
-                        echo "Error: " . $e->getMessage();
-                      }
-                      ?>
+                      <?php foreach ($rows as $r): $gross = (float) $r['basic_salary'] + (float) $r['total_allowances']; ?>
+                        <tr>
+                          <td><?php if ($r['status'] === 'pending'): ?><input type="checkbox" name="ids[]" value="<?= (int) $r['id'] ?>" class="pick" aria-label="Select"><?php endif; ?></td>
+                          <td><?= $h($r['name']) ?><?php if ((int) $r['no_bank']): ?> <span class="fe fe-alert-triangle text-warning" title="No bank details"></span><?php endif; ?>
+                            <?php if ($r['notes']): ?><div class="small text-muted"><?= $h($r['notes']) ?></div><?php endif; ?></td>
+                          <td><?= $h($r['department'] ?? '') ?></td>
+                          <td class="text-right"><?= $h($money($gross)) ?></td>
+                          <td class="text-right"><?= $h($money($r['total_deductions'])) ?></td>
+                          <td class="text-right"><strong><?= $h($money($r['net_salary'])) ?></strong></td>
+                          <td><?= $r['status'] === 'paid'
+                              ? '<span class="badge badge-pill badge-success">Paid</span><div class="small text-muted">' . $h($r['payment_date'] ? date('j M', strtotime((string) $r['payment_date'])) : '') . '</div>'
+                              : '<span class="badge badge-pill badge-warning">Unpaid</span>' ?></td>
+                          <td class="text-right"><a class="btn btn-sm btn-outline-primary" href="view-payslip.php?id=<?= (int) $r['id'] ?>" target="_blank" rel="noopener">View</a></td>
+                        </tr>
+                      <?php endforeach; ?>
                     </tbody>
                   </table>
                 </div>
-              </div>
-            </div>
+              </form>
+            <?php endif; ?>
           </div>
         </div>
-      </div>
-    </main>
-  </div>
 
-  <!-- Generate Payroll Modal -->
-  <div class="modal fade" id="generatePayrollModal" tabindex="-1" role="dialog"
-    aria-labelledby="generatePayrollModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="generatePayrollModalLabel">Generate Payroll</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body">
-          <form id="generatePayrollForm">
-            <div class="form-row">
-              <div class="form-group col-md-6">
-                <label for="payrollMonth">Payroll Month</label>
-                <input type="month" class="form-control" id="payrollMonth" required>
+        <?php if ($history): ?>
+          <div class="row">
+            <?= dash_card_open('Past months', 'col-lg-8') ?>
+              <div class="table-responsive">
+                <table class="table table-sm table-hover mb-0">
+                  <thead><tr><th>Month</th><th class="text-right">Payslips</th><th class="text-right">Paid</th><th class="text-right">Net pay</th></tr></thead>
+                  <tbody>
+                    <?php foreach ($history as $hr): ?>
+                      <tr<?= $hr['ym'] === $month ? ' class="table-active"' : '' ?>>
+                        <td><a href="?m=<?= $h($hr['ym']) ?>"><?= $h(date('F Y', strtotime($hr['ym'] . '-01'))) ?></a></td>
+                        <td class="text-right"><?= (int) $hr['n'] ?></td>
+                        <td class="text-right"><?= (int) $hr['paid'] === (int) $hr['n'] ? '<span class="text-success">All</span>' : (int) $hr['paid'] ?></td>
+                        <td class="text-right"><?= $h($money($hr['net'])) ?></td>
+                      </tr>
+                    <?php endforeach; ?>
+                  </tbody>
+                </table>
               </div>
-              <div class="form-group col-md-6">
-                <label for="paymentDate">Payment Date</label>
-                <input type="date" class="form-control" id="paymentDate" required>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="department">Department</label>
-              <select class="form-control" id="department">
-                <option value="">All Departments</option>
-                <?php
-                try {
-                  $query = "SELECT * FROM departments ORDER BY department";
-                  $stmt = $pdo->query($query);
-                  while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                    echo "<option value='{$row['id']}'>{$row['department']}</option>";
-                  }
-                } catch (PDOException $e) {
-                  echo "Error: " . $e->getMessage();
-                }
-                ?>
-              </select>
-            </div>
-          </form>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary" id="generatePayrollBtn">Generate Payroll</button>
-        </div>
+            <?= dash_card_close() ?>
+          </div>
+        <?php endif; ?>
       </div>
     </div>
   </div>
 
-  <!-- Payroll Report Modal -->
-  <div class="modal fade" id="payrollReportModal" tabindex="-1" role="dialog" aria-labelledby="payrollReportModalLabel"
-    aria-hidden="true">
+  <div class="modal fade" id="generateModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <form method="post" class="modal-content">
+        <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="action" value="generate"><input type="hidden" name="m" value="<?= $h($month) ?>">
+        <div class="modal-header"><h5 class="modal-title">Prepare payslips · <?= $h($monthName) ?></h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button></div>
+        <div class="modal-body">
+          <p class="small text-muted">Works out each active staff member's pay from their salary structure. Staff who already have a payslip this month are skipped.</p>
+          <div class="form-group">
+            <label for="g_dept">Department</label>
+            <select class="custom-select" id="g_dept" name="department">
+              <option value="">All departments</option>
+              <?php foreach ($departments as $d): ?><option value="<?= (int) $d['id'] ?>"><?= $h($d['department']) ?></option><?php endforeach; ?>
+            </select>
+          </div>
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" id="g_recalc" name="recalculate" value="1" <?= $tot['pending'] ? 'checked' : '' ?>>
+            <label class="custom-control-label" for="g_recalc">Recalculate unpaid payslips (use after changing salaries, penalties or settings). Paid payslips never change.</label>
+          </div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button><button class="btn btn-primary">Prepare</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal fade" id="payModal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="payrollReportModalLabel">Download Payroll Report</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
+        <div class="modal-header"><h5 class="modal-title">Mark as paid</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button></div>
         <div class="modal-body">
-          <form id="payrollReportForm">
-            <div class="form-group">
-              <label for="reportMonth">Select Month</label>
-              <input type="month" class="form-control" id="reportMonth" required>
-            </div>
-            <div class="form-group">
-              <label for="reportType">Report Type</label>
-              <select class="form-control" id="reportType" required>
-                <option value="summary">Summary Report</option>
-                <option value="detailed">Detailed Report</option>
-                <option value="department">Department-wise Report</option>
-              </select>
-            </div>
-          </form>
+          <p id="payCount" class="mb-3"></p>
+          <div class="form-group"><label for="p_date">Date paid</label><input type="date" class="form-control" id="p_date" value="<?= date('Y-m-d') ?>"></div>
+          <div class="form-group"><label for="p_method">Method</label>
+            <select class="custom-select" id="p_method"><option value="bank_transfer">Bank transfer</option><option value="cash">Cash</option><option value="cheque">Cheque</option></select></div>
+          <div class="form-group mb-0"><label for="p_ref">Reference (optional)</label><input type="text" class="form-control" id="p_ref" maxlength="100" placeholder="e.g. bank batch number"></div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary" id="downloadReportBtn">Download</button>
-        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button><button type="button" class="btn btn-success" id="payConfirm">Mark paid</button></div>
       </div>
     </div>
   </div>
-  <!-- .container-fluid -->
-  <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
-
-  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
-  <!-- Scripts -->
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src='../js/jquery.dataTables.min.js'></script>
-  <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script src="../js/apps.js"></script>
-
-  <script>
-    $(document).ready(function () {
-      // Initialize DataTable
-      $('#payrollTable').DataTable({
-        autoWidth: true,
-        "lengthMenu": [
-          [10, 25, 50, -1],
-          [10, 25, 50, "All"]
-        ]
-      });
-
-      // Generate Payroll
-      $('#generatePayrollBtn').click(function () {
-        const month = $('#payrollMonth').val();
-        const paymentDate = $('#paymentDate').val();
-        const department = $('#department').val();
-
-        $.ajax({
-          url: 'generate-payroll.php',
-          type: 'POST',
-          data: {
-            month: month,
-            payment_date: paymentDate,
-            department: department
-          },
-          success: function (response) {
-            const data = JSON.parse(response);
-            if (data.success) {
-              displayPopup(data.message, true);
-              $('#generatePayrollModal').modal('hide');
-              setTimeout(() => location.reload(), 2000);
-            } else {
-              displayPopup(data.message, false);
-            }
-          },
-          error: function () {
-            displayPopup('Error generating payroll', false);
-          }
-        });
-      });
-
-      // Process Payment
-      $('.process-payment').click(function () {
-        const payrollId = $(this).data('id');
-        $.ajax({
-          url: 'process-payment.php',
-          type: 'POST',
-          data: { id: payrollId },
-          success: function (response) {
-            const data = JSON.parse(response);
-            if (data.success) {
-              displayPopup(data.message, true);
-              setTimeout(() => location.reload(), 2000);
-            } else {
-              displayPopup(data.message, false);
-            }
-          },
-          error: function () {
-            displayPopup('Error processing payment', false);
-          }
-        });
-      });
-
-      // View Payslip
-      $('.view-payslip').click(function () {
-        const payrollId = $(this).data('id');
-        window.open(`view-payslip.php?id=${payrollId}`, '_blank');
-      });
-
-      // Download Report
-      $('#downloadReportBtn').click(function () {
-        const month = $('#reportMonth').val();
-        const type = $('#reportType').val();
-        window.location.href = `download-payroll-report.php?month=${month}&type=${type}`;
-      });
-    });
-
-    // Display popup message
-    function displayPopup(message, success) {
-      const popup = document.createElement('div');
-      popup.className = `popup ${success ? 'success' : 'error'}`;
-
-      const icon = document.createElement('i');
-      icon.className = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
-      popup.appendChild(icon);
-
-      const text = document.createElement('span');
-      text.textContent = message;
-      popup.appendChild(text);
-
-      document.body.appendChild(popup);
-
-      setTimeout(() => popup.remove(), 5000);
-    }
-  </script>
-</body>
-
-</html>
+</main>
+<?php
+$extraScripts = <<<'JS'
+<script>
+$(function () {
+  $('#checkAll').on('change', function () { $('.pick').prop('checked', this.checked); });
+  $('#payBtn').on('click', function () {
+    var n = $('.pick:checked').length;
+    if (!n) { $('.pick').prop('checked', true); $('#checkAll').prop('checked', true); n = $('.pick:checked').length; }
+    if (!n) return;
+    $('#payCount').text(n + ' payslip' + (n === 1 ? '' : 's') + ' will be marked as paid.');
+    $('#payModal').modal('show');
+  });
+  $('#payConfirm').on('click', function () {
+    $('#f_paid_on').val($('#p_date').val()); $('#f_method').val($('#p_method').val()); $('#f_reference').val($('#p_ref').val());
+    $('#payForm').submit();
+  });
+});
+</script>
+JS;
+require_once __DIR__ . '/../includes/foot.php';

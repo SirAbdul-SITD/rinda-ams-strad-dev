@@ -148,13 +148,9 @@ class TomprintAPI {
 
     // Determine attendance status based on check-in time
     private function determineStatus($time) {
-        if ($time <= WORK_START_TIME) {
-            return 'present';
-        } elseif ($time <= LATE_THRESHOLD) {
-            return 'late';
-        } else {
-            return 'absent';
-        }
+        // Checked in after the "late after" time = late. (Before, anyone after
+        // the threshold was wrongly marked absent.)
+        return $time <= LATE_THRESHOLD ? 'present' : 'late';
     }
 
     // Make HTTP request to Tomprint API

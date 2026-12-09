@@ -17,6 +17,12 @@ $date = trim((string) ($_POST['date'] ?? ''));
 $amountRaw = $_POST['price'] ?? $_POST['amount'] ?? '';
 $description = trim((string) ($_POST['description'] ?? ''));
 $status = (string) ($_POST['status'] ?? 'active');
+$linked = $pdo->prepare('SELECT payroll_id FROM penalties WHERE id = ?');
+$linked->execute([$penaltyId]);
+if ($linked->fetchColumn()) {
+    echo json_encode(['success' => false, 'message' => 'This penalty is already on a payroll, so it cannot be edited. Delete or recalculate that unpaid payroll first.']);
+    exit;
+}
 
 if ($penaltyId <= 0 || $staffId <= 0 || $typeId <= 0 || $date === '' || $amountRaw === '') {
     penalty_fail('Staff, penalty type, date and amount are required.');

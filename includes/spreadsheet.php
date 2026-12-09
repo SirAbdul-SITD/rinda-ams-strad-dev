@@ -14,7 +14,7 @@ if (!function_exists('sheet_read')) {
         $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
         if ($ext === 'xlsx') {
             $rows = sheet_read_xlsx($path);
-        } elseif ($ext === 'csv' || $ext === 'txt') {
+        } elseif ($ext === 'csv' || $ext === 'txt' || $ext === 'dat') {
             $rows = sheet_read_csv($path);
         } else {
             throw new RuntimeException('Upload a .csv or .xlsx file. (In Excel: File > Save As > CSV or Excel Workbook.)');
@@ -39,7 +39,9 @@ if (!function_exists('sheet_read')) {
             $raw = mb_convert_encoding($raw, 'UTF-8', 'Windows-1252');
         }
         $first = strtok($raw, "\n") ?: '';
-        $delim = substr_count($first, ';') > substr_count($first, ',') ? ';' : ',';
+        $counts = [',' => substr_count($first, ','), ';' => substr_count($first, ';'), "\t" => substr_count($first, "\t")];
+        arsort($counts);
+        $delim = (string) array_key_first($counts);   // comma, semicolon or tab (fingerprint device logs)
         $fh = fopen('php://temp', 'r+');
         fwrite($fh, $raw);
         rewind($fh);

@@ -151,6 +151,8 @@ function e($v): string
             <div class="btn-group">
               <button type="button" class="btn btn-primary" id="markAttendanceBtn">Mark Attendance</button>
               <button type="button" class="btn btn-outline-primary" id="generateReportBtn">Generate Report</button>
+              <a class="btn btn-outline-primary" href="attendance-summary.php">Monthly Summary</a>
+              <a class="btn btn-outline-primary" href="attendance-import.php">Import Fingerprint Log</a>
             </div>
           </div>
         </div>

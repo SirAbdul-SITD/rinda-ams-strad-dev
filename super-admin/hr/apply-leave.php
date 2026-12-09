@@ -1,41 +1,31 @@
 <?php
+// JSON endpoint kept for older screens: HR files a leave request for a staff
+// member. Same checks as the Leave page (dates, overlap, yearly entitlement).
+declare(strict_types=1);
+require_once __DIR__ . '/../settings.php';
+require_once __DIR__ . '/../../includes/hr.php';
+header('Content-Type: application/json');
+hr_ensure($pdo);
 
-require('../settings.php');
-
-// The staff member the leave is for (HR files it on their behalf)
-$user = (int) ($_POST['staff'] ?? 0);
-
-// Check if designation name and department ID are set in the POST data
-try {
-    if (!isset($_POST['type']) || !isset($_POST['exp']) || !isset($_POST['begin']) || empty($_POST['type']) || empty($_POST['exp']) || empty($_POST['begin'])) {
-        throw new Exception('Please Fill The Request Form Properly');
-    }
-    if ($user <= 0) {
-        throw new Exception('Please select the staff member.');
-    }
-
-    $type = $_POST['type'];
-    $explanatory_note = $_POST['exp'];
-    $start = $_POST['begin'];
-
-    $begin =  date($start);
-
-    // Add the new designation
-    $insertQuery = "INSERT INTO `leave_applications` (`staff_id`, `category_id`, `start_date`, `explanatory_note`) VALUES (:user, :type, :begin, :note)";
-    $insertStmt = $pdo->prepare($insertQuery);
-    $insertStmt->bindParam(':type', $type, PDO::PARAM_STR);
-    $insertStmt->bindParam(':begin', $begin, PDO::PARAM_STR);
-    $insertStmt->bindParam(':note', $explanatory_note, PDO::PARAM_STR);
-    $insertStmt->bindParam(':user', $user, PDO::PARAM_INT);
-    $insertStmt->execute();
-
-    // Success message
-    $response = ['success' => true, 'message' => 'New Leave Request Submitted Successfully.'];
-} catch (Exception $e) {
-    // Error message
-    $response = ['success' => false, 'message' => $e->getMessage()];
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+    echo json_encode(['success' => false, 'message' => 'Your session expired. Reload the page and try again.']);
+    exit;
 }
-
-// Output the JSON response
-echo json_encode($response);
-?>
+$sid = (int) ($_POST['staff'] ?? 0);
+$cat = (int) ($_POST['type'] ?? 0);
+$start = (string) ($_POST['begin'] ?? '');
+$end = (string) ($_POST['end'] ?? '') ?: $start;
+$note = mb_substr(trim((string) ($_POST['exp'] ?? '')), 0, 2500);
+$chk = hr_leave_check($pdo, $sid, $cat, $start, $end);
+if ($note === '') {
+    $chk['errors'][] = 'Add a short reason.';
+}
+if ($chk['over']) {
+    $chk['errors'][] = 'Only ' . max(0, (int) $chk['remaining']) . ' ' . $chk['category'] . ' days are left this year.';
+}
+if ($chk['errors']) {
+    echo json_encode(['success' => false, 'message' => implode(' ', $chk['errors'])]);
+    exit;
+}
+hr_leave_save($pdo, $sid, $cat, $start, $end, $chk['days'], $note);
+echo json_encode(['success' => true, 'message' => 'Leave request recorded.']);

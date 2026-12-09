@@ -515,6 +515,62 @@ CREATE TABLE IF NOT EXISTS activity_log (
   KEY idx_user (portal, user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- HR > Payroll (rebuilt): settings for pension / NHF / PAYE / penalties /
+-- working hours / fingerprint device, staff loans and salary advances repaid
+-- through payroll, and the extra columns payslips, remittance schedules and
+-- leave decisions use. The app also creates these on first use.
+CREATE TABLE IF NOT EXISTS `hr_settings` (
+  `name` VARCHAR(60) NOT NULL,
+  `value` TEXT NULL,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `staff_loans` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `staff_id` INT(11) NOT NULL,
+  `kind` ENUM('loan','advance') NOT NULL DEFAULT 'loan',
+  `amount` DECIMAL(12,2) NOT NULL,
+  `monthly` DECIMAL(12,2) NOT NULL,
+  `start_month` DATE NOT NULL,
+  `note` VARCHAR(255) NULL,
+  `status` ENUM('active','closed') NOT NULL DEFAULT 'active',
+  `created_by` INT(11) NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_staff` (`staff_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `staff_loan_repayments` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `loan_id` INT(11) NOT NULL,
+  `payroll_id` INT(11) NULL,
+  `amount` DECIMAL(12,2) NOT NULL,
+  `paid_on` DATE NOT NULL,
+  `note` VARCHAR(255) NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_loan` (`loan_id`),
+  KEY `idx_payroll` (`payroll_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CALL rinda_add_column('allowances', 'pensionable', 'TINYINT(1) NOT NULL DEFAULT 0');
+CALL rinda_add_column('allowances', 'taxable', 'TINYINT(1) NOT NULL DEFAULT 1');
+CALL rinda_add_column('payroll', 'employer_pension', 'DECIMAL(12,2) NOT NULL DEFAULT 0');
+CALL rinda_add_column('payroll', 'notes', 'VARCHAR(500) NULL');
+CALL rinda_add_column('penalties', 'payroll_id', 'INT(11) NULL');
+CALL rinda_add_column('staffs', 'pension_pfa', 'VARCHAR(120) NULL');
+CALL rinda_add_column('staffs', 'pension_pin', 'VARCHAR(40) NULL');
+CALL rinda_add_column('staffs', 'tax_id', 'VARCHAR(40) NULL');
+CALL rinda_add_column('staffs', 'annual_rent', 'DECIMAL(12,2) NULL');
+
+-- HR > Leave: requests have a first and last day and a count of working days;
+-- approve / reject records who decided, when and why.
+CALL rinda_add_column('leave_applications', 'days', 'INT(11) NULL');
+CALL rinda_add_column('leave_applications', 'decided_by', 'INT(11) NULL');
+CALL rinda_add_column('leave_applications', 'decided_at', 'DATETIME NULL');
+CALL rinda_add_column('leave_applications', 'decision_note', 'VARCHAR(500) NULL');
+
 -- Academics > Parents: links whose parent row no longer exists. A new parent
 -- that reuses such an id would otherwise inherit the old parent's children.
 DELETE ps FROM parent_student ps

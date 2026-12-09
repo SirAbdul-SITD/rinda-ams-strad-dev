@@ -47,7 +47,8 @@ try {
     // Base query
     $query = "FROM penalties p 
               JOIN staffs s ON p.staff_id = s.id 
-              LEFT JOIN departments d ON s.department_id = d.id";
+              LEFT JOIN departments d ON s.department_id = d.id
+              LEFT JOIN payroll pr ON pr.id = p.payroll_id";
 
     // Add search condition if search term exists
     $where = [];
@@ -95,7 +96,9 @@ try {
                           p.description,
                           p.amount,
                           p.date,
-                          p.status " . $query;
+                          p.status,
+                          DATE_FORMAT(pr.month, '%b %Y') AS payroll_month,
+                          pr.status AS payroll_status " . $query;
 
     logError("Data query", ['query' => $data_query, 'params' => $params]);
 

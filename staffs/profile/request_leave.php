@@ -1,4 +1,11 @@
-<?php require('../settings.php'); ?>
+<?php
+require('../settings.php');
+require_once __DIR__ . '/../../includes/hr.php';
+hr_ensure($pdo);
+$leaveYear = (int) date('Y');
+$myBalances = hr_leave_balances($pdo, $leaveYear, (int) $user_id);
+$leftByCat = array_column($myBalances, 'remaining', 'category_id');
+?>
 <!doctype html>
 <html lang="en">
 
@@ -240,13 +247,19 @@
 
         <!-- Penalties -->
         <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Disciplinary</span>
+          <span>Pay &amp; Discipline</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
           <li class="nav-item">
             <a class="nav-link" href="penalties.php">
               <i class="fe fe-alert-triangle fe-16"></i>
               <span class="ml-3 item-text">Penalties</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="payslips.php">
+              <i class="fe fe-dollar-sign fe-16"></i>
+              <span class="ml-3 item-text">My Payslips</span>
             </a>
           </li>
         </ul>
@@ -293,6 +306,7 @@
                   </div>
                   <div class="card-body">
                     <form id="requestLeaveForm" method="post" action="submit_leave.php">
+                      <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                       <div class="row">
                         <div class="col-md-6">
                           <div class="form-group">
@@ -301,7 +315,7 @@
                               <option value="">Select Leave Category</option>
                               <?php
                               try {
-                                $query = "SELECT * FROM leave_categories ORDER BY `leave_categories`.`category` ASC";
+                                $query = "SELECT * FROM leave_categories WHERE status = 1 ORDER BY `leave_categories`.`category` ASC";
                                 $stmt = $pdo->prepare($query);
                                 $stmt->execute();
                                 $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -310,9 +324,10 @@
                                   echo '<option value="" selected disabled>No categories available</option>';
                                 } else {
                                   foreach ($categories as $category):
-                                    $x = $category['id'];
-                                    $y = $category['category'];
-                                    echo "<option value='$x'>$y</option>";
+                                    $x = (int) $category['id'];
+                                    $y = htmlspecialchars($category['category']);
+                                    $left = $leftByCat[$x] ?? (int) $category['days'];
+                                    echo "<option value='$x'>$y ($left of " . (int) $category['days'] . " days left)</option>";
                                   endforeach;
                                 }
                               } catch (Exception $e) {
@@ -322,10 +337,17 @@
                             </select>
                           </div>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-3">
                           <div class="form-group">
-                            <label for="start_date">Start Date <span class="text-danger">*</span></label>
-                            <input type="date" class="form-control" id="start_date" name="start_date" required>
+                            <label for="start_date">First day <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="start_date" name="start_date" min="<?= date('Y-m-d') ?>" required>
+                          </div>
+                        </div>
+                        <div class="col-md-3">
+                          <div class="form-group">
+                            <label for="end_date">Last day <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="end_date" name="end_date" min="<?= date('Y-m-d') ?>" required>
+                            <small class="form-text text-muted" id="leaveDays"></small>
                           </div>
                         </div>
                       </div>
@@ -372,7 +394,8 @@
                         <tr>
                           <th>#</th>
                           <th>Leave Category</th>
-                          <th>Start Date</th>
+                          <th>Dates</th>
+                          <th>Days</th>
                           <th>Explanatory Note</th>
                           <th>Status</th>
                           <th>Applied On</th>
@@ -383,7 +406,7 @@
                         <?php
                         // Fetch leave requests for the logged-in staff - match super-admin structure
                         try {
-                          $sql = "SELECT la.*, lc.category as category_name 
+                          $sql = "SELECT la.*, LOWER(la.status) AS status, lc.category as category_name, lc.days AS cat_days
                                    FROM leave_applications la 
                                    LEFT JOIN leave_categories lc ON la.category_id = lc.id 
                                    WHERE la.staff_id = :user_id 
@@ -398,7 +421,7 @@
 
                         if (empty($leave_requests)): ?>
                           <tr>
-                            <td colspan="7" class="text-center text-muted py-4">
+                            <td colspan="8" class="text-center text-muted py-4">
                               <i class="fe fe-inbox fe-48 mb-3"></i>
                               <p>No leave requests found</p>
                             </td>
@@ -407,16 +430,19 @@
                           foreach ($leave_requests as $index => $leave):
                             $statusClass = $leave['status'] === 'pending' ? 'status-pending' :
                               ($leave['status'] === 'approved' ? 'status-approved' : 'status-rejected');
+                            $validStart = (bool) preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $leave['start_date']);
+                            $leaveEnd = $validStart ? hr_leave_end($leave['start_date'], $leave['end_date'] ?: null, $leave['days'] !== null ? (int) $leave['days'] : null, $leave['cat_days'] !== null ? (int) $leave['cat_days'] : null) : null;
                             ?>
                             <tr>
                               <td><?= $index + 1 ?></td>
                               <td><?= htmlspecialchars($leave['category_name'] ?? 'Unknown') ?></td>
-                              <td><?= date('M d, Y', strtotime($leave['start_date'])) ?></td>
-                              <td><?= htmlspecialchars($leave['explanatory_note']) ?></td>
+                              <td class="text-nowrap"><?= $leaveEnd ? date('j M', strtotime($leave['start_date'])) . ' – ' . date('j M Y', strtotime($leaveEnd)) : htmlspecialchars($leave['start_date']) ?></td>
+                              <td><?= $validStart ? hr_leave_row_days($leave) : '' ?></td>
+                              <td><?= htmlspecialchars($leave['explanatory_note']) ?><?php if (!empty($leave['decision_note'])): ?><div class="small text-muted">School's note: <?= htmlspecialchars($leave['decision_note']) ?></div><?php endif; ?></td>
                               <td><span
                                   class="leave-status <?= $statusClass ?>"><?= ucfirst($leave['status'] ?? 'pending') ?></span>
                               </td>
-                              <td><?= date('M d, Y', strtotime($leave['created_at'] ?? 'now')) ?></td>
+                              <td><?= date('M d, Y', strtotime($leave['create_datetime'] ?? 'now')) ?></td>
                               <td>
                                 <?php if (($leave['status'] ?? 'pending') === 'pending'): ?>
                                   <button class="btn btn-sm btn-danger" onclick="cancelLeave(<?= $leave['id'] ?>)">
@@ -487,14 +513,16 @@
         success: function (response) {
           if (response.success) {
             const leave = response.leave;
+            const esc = function (v) { return $('<div>').text(v == null ? '' : String(v)).html(); };
+            const fmt = function (d) { return d ? new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' }) : ''; };
             const statusClass = leave.status === 'pending' ? 'status-pending' :
               (leave.status === 'approved' ? 'status-approved' : 'status-rejected');
 
             const content = `
               <div class="row">
                 <div class="col-md-6">
-                  <p><strong>Leave Category:</strong> ${leave.category_name || 'Unknown'}</p>
-                  <p><strong>Start Date:</strong> ${new Date(leave.start_date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</p>
+                  <p><strong>Leave Category:</strong> ${esc(leave.category_name || 'Unknown')}</p>
+                  <p><strong>Dates:</strong> ${fmt(leave.start_date)}${leave.end_date ? ' – ' + fmt(leave.end_date) : ''}${leave.days ? ' (' + esc(leave.days) + ' working days)' : ''}</p>
                   <p><strong>Status:</strong> <span class="leave-status ${statusClass}">${(leave.status || 'pending').charAt(0).toUpperCase() + (leave.status || 'pending').slice(1)}</span></p>
                 </div>
                 <div class="col-md-6">
@@ -504,7 +532,8 @@
               <div class="row mt-3">
                 <div class="col-12">
                   <p><strong>Explanatory Note:</strong></p>
-                  <div class="border p-3 rounded">${leave.explanatory_note}</div>
+                  <div class="border p-3 rounded">${esc(leave.explanatory_note)}</div>
+                  ${leave.decision_note ? '<p class="mt-3"><strong>Note from the school:</strong></p><div class="border p-3 rounded">' + esc(leave.decision_note) + '</div>' : ''}
                 </div>
               </div>
             `;
@@ -527,7 +556,7 @@
         $.ajax({
           url: 'cancel_leave.php',
           type: 'POST',
-          data: { id: id },
+          data: { id: id, csrf_token: $('#requestLeaveForm [name=csrf_token]').val() },
           dataType: 'json',
           success: function (response) {
             if (response.success) {
@@ -548,7 +577,8 @@
     }
 
     function displayPopup(message, success) {
-      var popup = $('<div class="popup ' + (success ? 'success' : 'error') + '"><i class="fe ' + (success ? 'fe-check-circle' : 'fe-alert-circle') + '"></i><span>' + message + '</span></div>');
+      var popup = $('<div class="popup ' + (success ? 'success' : 'error') + '"><i class="fe ' + (success ? 'fe-check-circle' : 'fe-alert-circle') + '"></i><span></span></div>');
+      popup.find('span').text(message);
       $('body').append(popup);
       setTimeout(function () {
         popup.fadeOut(500, function () {
@@ -567,6 +597,20 @@
         ]
       });
 
+      // Working days between the chosen dates (weekends are not counted)
+      function leaveDays() {
+        var s = $('#start_date').val(), e = $('#end_date').val();
+        if (!s || !e || e < s) { $('#leaveDays').text(''); return; }
+        var d = new Date(s + 'T00:00:00'), end = new Date(e + 'T00:00:00'), n = 0;
+        while (d <= end) { if (d.getDay() % 6) n++; d.setDate(d.getDate() + 1); }
+        $('#leaveDays').text(n + ' working day' + (n === 1 ? '' : 's'));
+      }
+      $('#start_date').on('change', function () {
+        if (!$('#end_date').val() || $('#end_date').val() < this.value) $('#end_date').val(this.value);
+        $('#end_date').attr('min', this.value); leaveDays();
+      });
+      $('#end_date').on('change', leaveDays);
+
       // Request Leave Form Submission
       $('#requestLeaveForm').on('submit', function (e) {
         e.preventDefault();
@@ -574,8 +618,6 @@
         // Get form data
         var formData = $(this).serialize();
 
-        // Add user_id to form data
-        formData += '&user_id=<?= $user_id ?>';
 
         $.ajax({
           url: 'submit_leave.php',

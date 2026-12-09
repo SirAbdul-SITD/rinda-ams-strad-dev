@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 require_once '../settings.php';
+require_once __DIR__ . '/../../includes/hr.php';
+hr_ensure($pdo);
+$hrSettings = hr_settings($pdo);
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -96,6 +99,8 @@ try {
 
         $check_in = ($status === 'absent') ? null : (isset($check_ins[$edit_staff_id]) ? trim((string) $check_ins[$edit_staff_id]) : null);
         $check_out = ($status === 'absent') ? null : (isset($check_outs[$edit_staff_id]) ? trim((string) $check_outs[$edit_staff_id]) : null);
+        // Present but checked in after the "late after" time (HR Settings) counts as late.
+        $status = hr_attendance_status($check_in ?: null, $hrSettings, $status);
 
         if (!is_valid_time($check_in) || !is_valid_time($check_out)) {
             $pdo->rollBack();
@@ -155,6 +160,8 @@ try {
 
         $check_in = ($status === 'absent') ? null : (isset($check_ins[$staff_id]) ? trim((string) $check_ins[$staff_id]) : null);
         $check_out = ($status === 'absent') ? null : (isset($check_outs[$staff_id]) ? trim((string) $check_outs[$staff_id]) : null);
+        // Present but checked in after the "late after" time (HR Settings) counts as late.
+        $status = hr_attendance_status($check_in ?: null, $hrSettings, $status);
 
         if (!is_valid_time($check_in) || !is_valid_time($check_out)) {
             $pdo->rollBack();

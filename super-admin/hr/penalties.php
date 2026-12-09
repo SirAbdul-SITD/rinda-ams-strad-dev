@@ -699,7 +699,7 @@
           {
             data: 'status',
             name: 'status',
-            render: function (data) {
+            render: function (data, type, row) {
               if (!data) return '';
               let badgeClass = '';
               switch (data) {
@@ -713,7 +713,8 @@
                   badgeClass = 'status-resolved';
                   break;
               }
-              return `<span class="status-badge ${badgeClass}">${data.charAt(0).toUpperCase() + data.slice(1)}</span>`;
+              var pay = row.payroll_month ? '<div class="small text-muted">' + (row.payroll_status === 'paid' ? 'Deducted from ' : 'On unpaid payroll ') + $('<div>').text(row.payroll_month).html() + '</div>' : '';
+              return `<span class="status-badge ${badgeClass}">${data.charAt(0).toUpperCase() + data.slice(1)}</span>` + pay;
             }
           },
           {

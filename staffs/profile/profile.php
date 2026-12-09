@@ -262,13 +262,19 @@ $gender = $staff['gender'];
 
         <!-- Penalties -->
         <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Disciplinary</span>
+          <span>Pay &amp; Discipline</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
           <li class="nav-item">
             <a class="nav-link" href="penalties.php">
               <i class="fe fe-alert-triangle fe-16"></i>
               <span class="ml-3 item-text">Penalties</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="payslips.php">
+              <i class="fe fe-dollar-sign fe-16"></i>
+              <span class="ml-3 item-text">My Payslips</span>
             </a>
           </li>
         </ul>

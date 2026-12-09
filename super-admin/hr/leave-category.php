@@ -152,7 +152,7 @@
                           <tr>
                             <th>#</th>
                             <th>Category</th>
-                            <th>Days</th>
+                            <th>Days a year</th>
                             <th>Action</th>
                           </tr>
                         </thead>
@@ -219,8 +219,8 @@
                   <input type="text" class="form-control required" id="category-name" required name="category-name">
                 </div>
                 <div class="form-group">
-                  <label for="days" class="col-form-label">Expected Off Days</label>
-                  <input type="number" class="form-control required" id="days" name="days" required>
+                  <label for="days" class="col-form-label">Working days allowed per staff member each year</label>
+                  <input type="number" class="form-control required" id="days" name="days" min="0" required>
                 </div>
               </form>
             </div>
