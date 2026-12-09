@@ -109,7 +109,8 @@ if (in_array('email', $channels, true)) {
     }
 }
 foreach (array_intersect($channels, ['whatsapp', 'sms']) as $ch) {
-    $parts[] = ($ch === 'sms' ? 'SMS' : 'WhatsApp') . ' queued for ' . count($people);
+    // No SMS / WhatsApp provider is connected yet, so say so instead of claiming it was sent.
+    $parts[] = ($ch === 'sms' ? 'SMS' : 'WhatsApp') . ' not sent (no provider connected)';
 }
-$ok = $inbox > 0 || $emailed > 0 || array_intersect($channels, ['whatsapp', 'sms']);
+$ok = $inbox > 0 || $emailed > 0;
 send_json((bool) $ok, ($ok ? 'Message sent: ' : 'Message not sent: ') . implode(', ', $parts) . '.');

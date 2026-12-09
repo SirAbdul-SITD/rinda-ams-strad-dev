@@ -105,13 +105,14 @@ require_once __DIR__ . '/sidebar.php';
                   <label class="custom-control-label" for="chEmail">Email</label>
                 </div>
                 <div class="custom-control custom-checkbox custom-control-inline">
-                  <input type="checkbox" class="custom-control-input" id="chWhatsapp" name="channels[]" value="whatsapp">
+                  <input type="checkbox" class="custom-control-input" id="chWhatsapp" name="channels[]" value="whatsapp" disabled>
                   <label class="custom-control-label" for="chWhatsapp">WhatsApp</label>
                 </div>
                 <div class="custom-control custom-checkbox custom-control-inline">
-                  <input type="checkbox" class="custom-control-input" id="chSms" name="channels[]" value="sms">
+                  <input type="checkbox" class="custom-control-input" id="chSms" name="channels[]" value="sms" disabled>
                   <label class="custom-control-label" for="chSms">SMS</label>
                 </div>
+                <small class="d-block text-muted mt-1">WhatsApp and SMS need a messaging provider to be connected first.</small>
               </div>
             </div>
           </div>
