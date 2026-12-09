@@ -322,6 +322,9 @@
                               <button class="btn btn-sm btn-primary view-penalty" data-id="<?= $row['id'] ?>">
                                 <i class="fe fe-eye"></i>
                               </button>
+                              <button class="btn btn-sm btn-primary edit-penalty" data-id="<?= $row['id'] ?>">
+                                <i class="fe fe-edit-2"></i>
+                              </button>
                               <?php if ($row['status'] == 'pending') { ?>
                                 <button class="btn btn-sm btn-success resolve-penalty" data-id="<?= $row['id'] ?>">
                                   <i class="fe fe-check"></i>
@@ -466,11 +469,11 @@
         </div>
         <div class="modal-body">
           <form id="editPenaltyForm">
-            <input type="hidden" id="edit_penalty_id">
+            <input type="hidden" id="edit_penalty_id" name="penalty_id">
             <div class="form-row">
               <div class="form-group col-md-6">
                 <label for="edit_staff_id">Staff Member</label>
-                <select class="form-control select2" id="edit_staff_id" required>
+                <select class="form-control select2" id="edit_staff_id" name="staff_id" required>
                   <option value="">Select Staff Member</option>
                   <?php
                   try {
@@ -492,7 +495,7 @@
               </div>
               <div class="form-group col-md-6">
                 <label for="edit_type">Penalty Type</label>
-                <select class="form-control" id="edit_type" required>
+                <select class="form-control" id="edit_type" name="penalty_type_id" required>
                   <option value="">Select Type</option>
                   <?php
                   try {
@@ -510,21 +513,21 @@
             </div>
             <div class="form-group">
               <label for="edit_description">Description</label>
-              <textarea class="form-control" id="edit_description" rows="3" required></textarea>
+              <textarea class="form-control" id="edit_description" name="description" rows="3"></textarea>
             </div>
             <div class="form-row">
               <div class="form-group col-md-6">
                 <label for="edit_amount">Amount</label>
-                <input type="number" class="form-control" id="edit_amount" step="0.01" required>
+                <input type="number" class="form-control" id="edit_amount" name="price" step="0.01" min="0" required>
               </div>
               <div class="form-group col-md-6">
                 <label for="edit_date">Date</label>
-                <input type="date" class="form-control" id="edit_date" required>
+                <input type="date" class="form-control" id="edit_date" name="date" required>
               </div>
             </div>
             <div class="form-group">
               <label for="edit_status">Status</label>
-              <select class="form-control" id="edit_status" required>
+              <select class="form-control" id="edit_status" name="status" required>
                 <option value="pending">Pending</option>
                 <option value="active">Active</option>
                 <option value="resolved">Resolved</option>
@@ -534,7 +537,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary" id="updatePenaltyBtn">Update Penalty</button>
+          <button type="submit" class="btn btn-primary" id="updatePenaltyBtn" form="editPenaltyForm">Update Penalty</button>
         </div>
       </div>
     </div>
@@ -790,6 +793,9 @@
               let buttons = `
                 <button class="btn btn-sm btn-info view-penalty" data-id="${row.id}" title="View Details">
                   <i class="fe fe-eye"></i>
+                </button>
+                <button class="btn btn-sm btn-primary edit-penalty" data-id="${row.id}" title="Edit Penalty">
+                  <i class="fe fe-edit-2"></i>
                 </button>`;
 
               if (row.status === 'pending') {

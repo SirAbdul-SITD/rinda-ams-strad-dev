@@ -381,7 +381,7 @@
       });
 
       // Edit Penalty Type
-      $('.edit-type').click(function () {
+      $(document).on('click', '.edit-type', function () {
         const id = $(this).data('id');
         const name = $(this).data('name');
         const description = $(this).data('description');
@@ -398,7 +398,7 @@
 
       // Delete Penalty Type
       let deleteTypeId = null;
-      $('.delete-type').click(function () {
+      $(document).on('click', '.delete-type', function () {
         deleteTypeId = $(this).data('id');
         const typeName = $(this).data('name');
         $('#deleteConfirmModal .modal-body').html(`Are you sure you want to delete the penalty type "${typeName}"? This action cannot be undone.`);
