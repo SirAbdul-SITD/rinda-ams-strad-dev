@@ -18,6 +18,11 @@ unset($_SESSION['school_settings_flash']);
 $errors = [];
 
 $row = $pdo->query('SELECT * FROM general_settings ORDER BY id LIMIT 1')->fetch(PDO::FETCH_ASSOC) ?: [];
+
+// days_closed and academic_terms come from the migration; until it has run,
+// the page still saves everything else.
+$hasDaysClosed = (bool) $pdo->query("SHOW COLUMNS FROM general_settings LIKE 'days_closed'")->fetch();
+$hasTerms = (bool) $pdo->query("SHOW TABLES LIKE 'academic_terms'")->fetch();
 $sessionRows = $pdo->query('SELECT session, status FROM sessions ORDER BY session DESC')->fetchAll(PDO::FETCH_ASSOC);
 $sessionNames = array_column($sessionRows, 'session');
 
@@ -92,23 +97,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors) {
         try {
             $pdo->beginTransaction();
-            $values = [$in['school_name'], $in['email'], $in['address'], $in['curr_session'], TERM_NAMES[$in['term_id']],
-                $in['term_id'], $in['days_opened'] === '' ? null : (int) $in['days_opened'],
-                $in['days_closed'] === '' ? null : (int) $in['days_closed']];
-            if ($row) {
-                $pdo->prepare('UPDATE general_settings SET school_name = ?, email = ?, address = ?, curr_session = ?,
-                    curr_term = ?, term_id = ?, days_opened = ?, days_closed = ? WHERE id = ?')
-                    ->execute(array_merge($values, [(int) $row['id']]));
-            } else {
-                $pdo->prepare('INSERT INTO general_settings (school_name, email, address, curr_session, curr_term,
-                    term_id, days_opened, days_closed) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')->execute($values);
+            $fields = [
+                'school_name' => $in['school_name'], 'email' => $in['email'], 'address' => $in['address'],
+                'curr_session' => $in['curr_session'], 'curr_term' => TERM_NAMES[$in['term_id']],
+                'term_id' => $in['term_id'],
+                'days_opened' => $in['days_opened'] === '' ? null : (int) $in['days_opened'],
+            ];
+            if ($hasDaysClosed) {
+                $fields['days_closed'] = $in['days_closed'] === '' ? null : (int) $in['days_closed'];
             }
-            $save = $pdo->prepare('INSERT INTO academic_terms (session, term_id, start_date, end_date) VALUES (?, ?, ?, ?)
-                ON DUPLICATE KEY UPDATE start_date = VALUES(start_date), end_date = VALUES(end_date)');
-            $clear = $pdo->prepare('DELETE FROM academic_terms WHERE session = ? AND term_id = ?');
-            foreach ($terms as $t => $range) {
-                $range ? $save->execute([$in['curr_session'], $t, $range[0], $range[1]])
-                       : $clear->execute([$in['curr_session'], $t]);
+            $cols = array_keys($fields);
+            if ($row) {
+                // Updates the existing settings row in place; other columns are untouched.
+                $pdo->prepare('UPDATE general_settings SET ' . implode(' = ?, ', $cols) . ' = ? WHERE id = ?')
+                    ->execute(array_merge(array_values($fields), [(int) $row['id']]));
+            } else {
+                $pdo->prepare('INSERT INTO general_settings (' . implode(', ', $cols) . ') VALUES ('
+                    . implode(', ', array_fill(0, count($cols), '?')) . ')')->execute(array_values($fields));
+            }
+            if ($hasTerms) {
+                $save = $pdo->prepare('INSERT INTO academic_terms (session, term_id, start_date, end_date) VALUES (?, ?, ?, ?)
+                    ON DUPLICATE KEY UPDATE start_date = VALUES(start_date), end_date = VALUES(end_date)');
+                $clear = $pdo->prepare('DELETE FROM academic_terms WHERE session = ? AND term_id = ?');
+                foreach ($terms as $t => $range) {
+                    $range ? $save->execute([$in['curr_session'], $t, $range[0], $range[1]])
+                           : $clear->execute([$in['curr_session'], $t]);
+                }
             }
             $pdo->commit();
             $_SESSION['school_settings_flash'] = ['type' => 'success', 'message' => 'Settings saved.'];
@@ -220,6 +234,7 @@ require_once __DIR__ . '/sidebar.php';
             </div>
           </div>
 
+          <?php if ($hasTerms): ?>
           <div class="card shadow mb-4">
             <div class="card-header"><strong>Term dates</strong> <span class="text-muted small">for the academic year above</span></div>
             <div class="card-body">
@@ -242,6 +257,7 @@ require_once __DIR__ . '/sidebar.php';
             </div>
           </div>
 
+          <?php endif; ?>
           <div class="card shadow mb-4">
             <div class="card-header"><strong>Days this term</strong> <span class="text-muted small">printed on report cards</span></div>
             <div class="card-body">
@@ -250,15 +266,20 @@ require_once __DIR__ . '/sidebar.php';
                   <label for="days_opened">Days school opened</label>
                   <input type="number" class="form-control" id="days_opened" name="days_opened" min="0" max="366" value="<?= $h($in['days_opened']) ?>">
                 </div>
+                <?php if ($hasDaysClosed): ?>
                 <div class="form-group col-md-6">
                   <label for="days_closed">Days school closed</label>
                   <input type="number" class="form-control" id="days_closed" name="days_closed" min="0" max="366" value="<?= $h($in['days_closed']) ?>">
                   <small class="form-text text-muted">Holidays and other closures during the term.</small>
                 </div>
+                <?php endif; ?>
               </div>
             </div>
           </div>
 
+          <?php if (!$hasDaysClosed || !$hasTerms): ?>
+            <p class="text-muted small">Term dates and days closed appear here once the latest database migration has been run.</p>
+          <?php endif; ?>
           <button type="submit" class="btn btn-primary mb-5" id="saveSettings">Save settings</button>
         </form>
       </div>
