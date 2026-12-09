@@ -88,10 +88,24 @@ if (!function_exists('acct_ensure')) {
     {
         acct_ensure($pdo);
         $plain = acct_temp_password();
-        $pdo->prepare('UPDATE staffs SET password = ?, must_change_password = 1 WHERE id = ?')
-            ->execute([password_hash($plain, PASSWORD_DEFAULT), $staffId]);
-        $pdo->prepare("UPDATE account_password_resets SET used_at = NOW() WHERE account_type = 'staff' AND account_id = ? AND used_at IS NULL")
-            ->execute([$staffId]);
+        $own = !$pdo->inTransaction(); // all or nothing: the old password stays if this fails
+        if ($own) {
+            $pdo->beginTransaction();
+        }
+        try {
+            $pdo->prepare('UPDATE staffs SET password = ?, must_change_password = 1 WHERE id = ?')
+                ->execute([password_hash($plain, PASSWORD_DEFAULT), $staffId]);
+            $pdo->prepare("UPDATE account_password_resets SET used_at = NOW() WHERE account_type = 'staff' AND account_id = ? AND used_at IS NULL")
+                ->execute([$staffId]);
+            if ($own) {
+                $pdo->commit();
+            }
+        } catch (Throwable $e) {
+            if ($own && $pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
         return $plain;
     }
 
