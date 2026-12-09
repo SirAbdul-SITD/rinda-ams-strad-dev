@@ -735,7 +735,7 @@ foreach ($allEvents as $ev) {
                 <li class="nav-item nav-notif">
                     <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
                         <span class="fe fe-bell fe-16"></span>
-                        <span class="dot dot-md bg-success"></span>
+                        <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
                     </a>
                 </li>
                 <li class="nav-item dropdown">

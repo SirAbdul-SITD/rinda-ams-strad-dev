@@ -14,6 +14,8 @@ $__gender = $gender ?? 'Male';
 $__avatar = $__gender === 'Female'
     ? $tbPrefix . 'uploads/staff-profiles/2.jpeg'
     : $tbPrefix . 'uploads/staff-profiles/1.jpeg';
+
+require_once __DIR__ . '/attention.php';
 ?>
 <nav class="topnav navbar navbar-light">
   <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
@@ -37,7 +39,7 @@ $__avatar = $__gender === 'Female'
     <li class="nav-item nav-notif">
       <a class="nav-link text-muted my-2" href="#" data-toggle="modal" data-target=".modal-notif">
         <span class="fe fe-bell fe-16"></span>
-        <span class="dot dot-md bg-success"></span>
+        <?= attention_dot_html($pdo ?? null) ?>
       </a>
     </li>
     <li class="nav-item dropdown">
@@ -63,33 +65,6 @@ $__avatar = $__gender === 'Female'
 </nav>
 
 <!-- Notifications modal -->
-<div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="notifModalLabel"
-  aria-hidden="true">
-  <div class="modal-dialog modal-sm" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="notifModalLabel">Notifications</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="list-group list-group-flush my-n3">
-          <div class="list-group-item bg-transparent">
-            <div class="row align-items-center">
-              <div class="col text-center">
-                <small><strong>You're all up to date</strong></small>
-                <div class="my-0 text-muted small">No notifications available</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button>
-      </div>
-    </div>
-  </div>
-</div>
+<?= attention_modal_html($pdo ?? null) ?>
 
 <?php require_once __DIR__ . '/control-panel.php'; ?>
