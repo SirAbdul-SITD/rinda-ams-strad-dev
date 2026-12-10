@@ -159,7 +159,6 @@ require_once __DIR__ . '/sidebar.php';
               ['subjects.php', 'book-open', 'Mark by subject', 'text-primary'],
               ['students.php', 'user', 'Mark by student', 'text-info'],
               ['add-remarks.php', 'message-square', 'Process results', 'text-success'],
-              ['compile.php', 'layers', 'Compile results', 'text-warning'],
               ['broadsheet.php', 'grid', 'Broadsheet', 'text-success'],
               ['assessment-types.php', 'sliders', 'Assessment types', 'text-secondary'],
               ['../settings/grading.php', 'award', 'Grading scale', 'text-danger'],

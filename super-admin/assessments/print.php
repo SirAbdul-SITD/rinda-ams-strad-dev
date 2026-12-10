@@ -1,3 +1,9 @@
+<?php
+// Compile Results was a duplicate of the remarks form in Process Results
+// (student-remark.php); old links and bookmarks go there instead.
+header('Location: add-remarks.php');
+exit;
+?>
 <?php require('../settings.php');
 
 if (!isset($_POST['student'])) {
