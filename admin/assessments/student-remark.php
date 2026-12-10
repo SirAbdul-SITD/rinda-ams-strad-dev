@@ -916,13 +916,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     $stmt->execute();
                     $db_sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                    if (count($db_sessions) != 1) {
+                    if (count($db_sessions) < 1) {
                       echo '<option value="" selected disabled>No Previous Session Exist</option>';
                     } else {
                       echo "<option value='' selected>Select Session</option>";
                       foreach ($db_sessions as $db_session):
                         $past_sessions = $db_session['session'];
-                        echo "<option value='$past_sessions'>$past_sessions Session</option>";
+                        echo "<option value='" . htmlspecialchars((string) $past_sessions, ENT_QUOTES) . "'>" . htmlspecialchars((string) $past_sessions) . " Session</option>";
                       endforeach;
                     }
                     ?>
@@ -946,7 +946,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             </div>
           </div>
           <div class="modal-footer">
-            <button type="submit" class="btn mb-2 btn-primary w-100">Save Changes</button>
+            <button type="submit" class="btn mb-2 btn-primary w-100">View results</button>
           </div>
         </form>
       </div>
@@ -1205,6 +1205,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script src='../js/jquery.validate.min.js'></script>
+  <script src='../js/jquery.timepicker.js'></script>
+  <script src='../js/jquery.mask.min.js'></script>
+  <script src='../js/select2.min.js'></script>
 
 
 

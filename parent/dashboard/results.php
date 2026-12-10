@@ -1097,13 +1097,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     $stmt->execute();
                     $db_sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                    if (count($db_sessions) != 1) {
+                    if (count($db_sessions) < 1) {
                       echo '<option value="" selected disabled>No Previous Session Exist</option>';
                     } else {
                       echo "<option value='' selected>Select Session</option>";
                       foreach ($db_sessions as $db_session) :
                         $past_sessions = $db_session['session'];
-                        echo "<option value='$past_sessions'>$past_sessions Session</option>";
+                        echo "<option value='" . htmlspecialchars((string) $past_sessions, ENT_QUOTES) . "'>" . htmlspecialchars((string) $past_sessions) . " Session</option>";
                       endforeach;
                     }
                     ?>
@@ -1121,13 +1121,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     <option value="3">Third Term</option>
                   </select>
                 </div>
-                <input type="hidden" name="student" value="<?= $id ?>">
+                <input type="hidden" name="id" value="<?= htmlspecialchars((string) $id, ENT_QUOTES) ?>">
 
               </div> <!-- /.col -->
             </div>
           </div>
           <div class="modal-footer">
-            <button type="submit" class="btn mb-2 btn-primary w-100">Save Changes</button>
+            <button type="submit" class="btn mb-2 btn-primary w-100">View results</button>
           </div>
         </form>
       </div>
@@ -1149,31 +1149,31 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             <div class="col-md-12">
               <div class="form-group">
                 <label for="class_teacher">Class Teacher's Comment</label>
-                <textarea id="class_teacher" name="class_teacher" class="form-control" disabled required><?= $result_info['class_teacher'] ?></textarea>
+                <textarea id="class_teacher" name="class_teacher" class="form-control" disabled required><?= htmlspecialchars((string) ($result_info['class_teacher'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
               </div>
             </div>
             <div class="col-md-12">
               <div class="form-group">
                 <label for="islamiyya_teacher">Islamiyya Teacher's Comment</label>
-                <textarea id="islamiyya_teacher" name="islamiyya_teacher" class="form-control" disabled required><?= $result_info['islamiyya_teacher'] ?></textarea>
+                <textarea id="islamiyya_teacher" name="islamiyya_teacher" class="form-control" disabled required><?= htmlspecialchars((string) ($result_info['islamiyya_teacher'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
               </div>
             </div>
             <div class="col-md-12">
               <div class="form-group">
                 <label for="primary_head">Head Of Primary's Comment</label>
-                <textarea id="primary_head" name="primary_head" class="form-control" disabled required><?= $result_info['primary_head'] ?></textarea>
+                <textarea id="primary_head" name="primary_head" class="form-control" disabled required><?= htmlspecialchars((string) ($result_info['primary_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
               </div>
             </div>
             <div class="col-md-12">
               <div class="form-group">
                 <label for="islamiyya_head">Head Of Islamiyya's Comment</label>
-                <textarea id="islamiyya_head" name="islamiyya_head" class="form-control" disabled required><?= $result_info['islamiyya_head'] ?></textarea>
+                <textarea id="islamiyya_head" name="islamiyya_head" class="form-control" disabled required><?= htmlspecialchars((string) ($result_info['islamiyya_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
               </div>
             </div>
             <div class="col-md-12">
               <div class="form-group">
                 <label for="school_head">Head Of School Comment</label>
-                <textarea id="school_head" name="school_head" class="form-control" disabled required><?= $result_info['school_head'] ?></textarea>
+                <textarea id="school_head" name="school_head" class="form-control" disabled required><?= htmlspecialchars((string) ($result_info['school_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
               </div>
             </div>
           </div>
@@ -1277,33 +1277,33 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               <div class="col-md-6">
                 <div class="form-group mb-3">
                   <label for="daysOpened">Days Present</label>
-                  <input type="number" id="daysPresent" name="daysPresent" value="<?= $result_info['days_present'] ?>" class="form-control" placeholder="Days present in school">
+                  <input type="number" id="daysPresent" name="daysPresent" value="<?= htmlspecialchars((string) ($result_info['days_present'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="Days present in school">
                 </div>
                 <div class="form-group mb-3">
                   <label for="startHeight">Begining Of Term Height:</label>
-                  <input type="number" id="startHeight" name="startHeight" value="<?= $result_info['start_height'] ?>" class="form-control" placeholder="cm">
+                  <input type="number" id="startHeight" name="startHeight" value="<?= htmlspecialchars((string) ($result_info['start_height'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="cm">
                 </div>
                 <div class="form-group mb-3">
                   <label for="startWeight">Begining Of Term Weight:</label>
-                  <input type="number" id="startWeight" name="startWeight" value="<?= $result_info['start_weight'] ?>" class="form-control" placeholder="lb">
+                  <input type="number" id="startWeight" name="startWeight" value="<?= htmlspecialchars((string) ($result_info['start_weight'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="lb">
                 </div>
                 <div class="form-group mb-3">
                   <label for="officeHeld">Office Held</label>
-                  <input type="text" id="officeHeld" name="officeHeld" value="<?= $result_info['office_held'] ?>" class="form-control" placeholder="Office Held">
+                  <input type="text" id="officeHeld" name="officeHeld" value="<?= htmlspecialchars((string) ($result_info['office_held'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="Office Held">
                 </div>
               </div> <!-- /.col -->
               <div class="col-md-6">
                 <div class="form-group mb-3">
                   <label for="award">Award</label>
-                  <input type="text" id="award" name="award" value="<?= $result_info['award'] ?>" class="form-control" placeholder="Merit award collected">
+                  <input type="text" id="award" name="award" value="<?= htmlspecialchars((string) ($result_info['award'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="Merit award collected">
                 </div>
                 <div class="form-group mb-3">
                   <label for="endHeight">Height At The End Of Term:</label>
-                  <input type="number" id="endHeight" name="endHeight" value="<?= $result_info['end_height'] ?>" class="form-control" placeholder="cm">
+                  <input type="number" id="endHeight" name="endHeight" value="<?= htmlspecialchars((string) ($result_info['end_height'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="cm">
                 </div>
                 <div class="form-group mb-3">
                   <label for="endWeight">Weight At The End Of Term:</label>
-                  <input type="number" id="endWeight" name="endWeight" value="<?= $result_info['end_weight'] ?>" class="form-control" placeholder="lb">
+                  <input type="number" id="endWeight" name="endWeight" value="<?= htmlspecialchars((string) ($result_info['end_weight'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="lb">
                 </div>
                 <div class="form-group mb-3">
                   <label for="contributions">Significant Contribution</label>
@@ -1339,6 +1339,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script src='../js/jquery.validate.min.js'></script>
+  <script src='../js/select2.min.js'></script>
+  <script src='../js/jquery.timepicker.js'></script>
+  <script src='../js/jquery.mask.min.js'></script>
 
 
 
