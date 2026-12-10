@@ -252,15 +252,20 @@
                 <div class="card shadow">
                   <div class="card-body">
                     <?php
-                    $query = "SELECT s.*, c.class, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name
+                    $query = "SELECT s.*, c.class, COALESCE(NULLIF(TRIM(CONCAT(u.first_name, ' ', u.last_name)), ''),
+                           (SELECT TRIM(CONCAT(t.first_name, ' ', t.last_name)) FROM assigned_subjects x INNER JOIN staffs t ON t.id = x.teacher_id
+                             WHERE x.subject_id = s.id ORDER BY x.id LIMIT 1)) AS teacher_name
                      FROM subjects s
                      INNER JOIN classes c ON s.class_id = c.id
-                     LEFT JOIN staffs u ON u.id = :me
-                     WHERE s.status = 1 AND c.status = 1 AND (s.assigned = :me2 OR s.id IN (SELECT asub.subject_id FROM assigned_subjects asub WHERE asub.teacher_id = :me3))
+                     LEFT JOIN staffs u ON u.id = s.assigned
+                     WHERE s.status = 1 AND c.status = 1 AND (s.class_id IN (SELECT ac.class_id FROM assigned_classes ac WHERE ac.teacher_id = :me)
+                           OR s.assigned = :me2
+                           OR s.id IN (SELECT asub.subject_id FROM assigned_subjects asub WHERE asub.teacher_id = :me3))
                      ORDER BY s.class_id ASC";
 
                     $stmt = $pdo->prepare($query);
-                    // Subjects this teacher teaches: set on the subject (super-admin/admin) or in assigned_subjects.
+                    // Class teachers see every subject of their class; other teachers only the
+                    // subjects assigned to them (on the subject, or in assigned_subjects).
                     $stmt->bindValue(':me', (int) $user_id, PDO::PARAM_INT);
                     $stmt->bindValue(':me2', (int) $user_id, PDO::PARAM_INT);
                     $stmt->bindValue(':me3', (int) $user_id, PDO::PARAM_INT);

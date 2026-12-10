@@ -301,6 +301,17 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     $class_name = $subjects_class['class'];
                     $subject_name = $subjects_class['subject'];
 
+                    // Same rule as Mark by Subject: the class teacher, or this subject's teacher.
+                    $sAssigned = $pdo->prepare("SELECT 1 FROM assigned_classes WHERE teacher_id = :tid AND class_id = :cid
+                                                UNION SELECT 1 FROM subjects WHERE id = :sid AND assigned = :tid2
+                                                UNION SELECT 1 FROM assigned_subjects WHERE subject_id = :sid2 AND teacher_id = :tid3 LIMIT 1");
+                    $sAssigned->execute([':tid' => (int) $user_id, ':cid' => (int) $class, ':sid' => (int) $subject, ':tid2' => (int) $user_id, ':sid2' => (int) $subject, ':tid3' => (int) $user_id]);
+                    if (!$sAssigned->fetchColumn()) {
+                      echo "<div class='alert alert-danger'>You are not the teacher of this subject or class.</div>";
+                      $refused = true;
+                      $class = 0;
+                    }
+
                     // Fetch students
                     $query_students = "SELECT * FROM students WHERE (class_id = :class OR `2ndClass_id` = :class2) AND status = 1 ORDER BY firstName ASC";
                     $stmt_students = $pdo->prepare($query_students);
@@ -312,6 +323,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     $students = past_term_class_students($pdo, $class, $session, $term) ?? $students;
 
 
+                    if (empty($refused)) {
                     ?>
                     <h4 class="card-title">Marks Entry for
                       <?= $subject_name ?> - <?= $class_name ?>, <?= $term_name ?> - <?= $session ?> Session
@@ -377,6 +389,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     </table>
 </div>
 
+                  <?php } ?>
                   <?php } else { ?>
                     <div class="alert alert-danger alert-dismissible fade show" role="alert">
                       <strong>Nothing Selected! Redirecting...</strong>
