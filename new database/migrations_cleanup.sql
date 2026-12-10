@@ -725,6 +725,23 @@ CALL rinda_add_column('message_log', 'sms_cost', 'DECIMAL(12,2) NOT NULL DEFAULT
 CALL rinda_add_column('message_log', 'wa_sent', 'INT NOT NULL DEFAULT 0');
 CALL rinda_add_column('message_log', 'wa_failed', 'INT NOT NULL DEFAULT 0');
 
+-- Messages: SMS / WhatsApp delivery report per person (filled by the provider webhooks).
+CREATE TABLE IF NOT EXISTS message_deliveries (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  log_id INT NOT NULL,
+  channel VARCHAR(10) NOT NULL,
+  recipient_id INT NULL,
+  name VARCHAR(150) NULL,
+  phone VARCHAR(20) NOT NULL,
+  provider_id VARCHAR(128) NULL,
+  status VARCHAR(12) NOT NULL DEFAULT 'accepted',
+  error VARCHAR(255) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NULL,
+  KEY idx_log (log_id, channel),
+  KEY idx_provider (provider_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- E-Learning > Scheme of work and Lesson notes (with approval). Courses and the
 -- chatbot pages were removed; their tables are left as they are.
 CREATE TABLE IF NOT EXISTS scheme_of_work (

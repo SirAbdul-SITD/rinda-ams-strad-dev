@@ -61,6 +61,10 @@ $wa = wa_config();
 $smsOn = sms_configured();
 $waOn = wa_configured();
 $myPhone = '';
+$hookBase = chan_webhook_base();
+$smsHook = sms_callback_url();
+$waHook = $hookBase !== '' ? $hookBase . '/whatsapp.php' : '';
+$waSecretOn = wa_app_secret() !== '';
 
 require_once __DIR__ . '/../includes/head.php';
 require_once __DIR__ . '/../includes/topbar.php';
@@ -99,6 +103,15 @@ $ok = fn(bool $on) => $on ? '<span class="badge badge-success">Set up</span>' : 
               <li>Create an API token in the BulkSMSNigeria dashboard.</li>
               <li>Add to the <code>.env</code> file on the server: <code>BULKSMSNG_API_TOKEN=</code>your token and <code>SMS_SENDER_ID=</code>your sender ID. Optional: <code>SMS_GATEWAY=direct-corporate</code> for the corporate route (needs the sender ID approved for it), <code>SMS_SANDBOX=1</code> to test without sending.</li>
             </ol>
+            <?php if ($smsOn): ?>
+              <p class="small mb-2"><strong>Delivery reports:</strong>
+                <?php if ($smsHook !== ''): ?>
+                  sent automatically with each SMS; BulkSMSNigeria reports back to this site<?= str_starts_with($smsHook, 'https://') ? '' : ' (<span class="text-warning">use https on the live site</span>)' ?>.
+                <?php else: ?>
+                  this address can't be worked out from here, so use <em>Check SMS delivery now</em> on each sent message, or set <code>WEBHOOK_BASE_URL</code> in <code>.env</code> to the management portal address followed by <code>/super-admin/webhooks</code> (or <code>/webhooks</code> if the portal's address opens the super-admin folder directly).
+                <?php endif; ?>
+                You can always check a message by hand under Messages &gt; Sent messages.</p>
+            <?php endif; ?>
             <p class="small text-muted mb-0">Cost is per 160-character page per person. The compose page shows how many pages a message uses; the <strong>short notice</strong> option (subject and where to read it) keeps it to one page.</p>
           </div>
         </div>
@@ -123,6 +136,14 @@ $ok = fn(bool $on) => $on ? '<span class="badge badge-success">Set up</span>' : 
               <li>Create a message template, category <strong>Utility</strong>, for example named <code>school_notice</code> with the body:<br>
                 <code>Message from {{1}}: {{2}}</code><br><code>{{3}}</code><br>and wait for Meta to approve it.</li>
               <li>Add to the <code>.env</code> file: <code>WHATSAPP_TOKEN=</code>, <code>WHATSAPP_PHONE_NUMBER_ID=</code>, <code>WHATSAPP_TEMPLATE=school_notice</code>, <code>WHATSAPP_TEMPLATE_LANG=en</code> (the template's language code). If your template uses different variables, set <code>WHATSAPP_TEMPLATE_VARS</code> to their order, from <code>school, subject, message, name, link</code> (default <code>school,subject,message</code>).</li>
+            </ol>
+            <p class="small mb-1 mt-3"><strong>Delivery reports (sent, delivered, read, failed)</strong> <?= $waSecretOn ? '<span class="badge badge-success">App secret set</span>' : '<span class="badge badge-warning">App secret missing</span>' ?></p>
+            <ol class="small text-muted pl-3">
+              <li>In the app dashboard, open <strong>WhatsApp &gt; Configuration</strong> and under Webhook enter:<br>
+                Callback URL: <?= $waHook !== '' ? '<code>' . $h($waHook) . '</code>' : 'the management portal address followed by <code>/super-admin/webhooks/whatsapp.php</code> (it must be https)' ?><br>
+                Verify token: <?= $waOn ? '<code>' . $h(wa_verify_token()) . '</code>' : '<em>shown here once WhatsApp is set up</em>' ?></li>
+              <li>Press <strong>Verify and save</strong>, then subscribe to the <code>messages</code> field.</li>
+              <li>Copy the <strong>App secret</strong> (App settings &gt; Basic) into <code>.env</code> as <code>WHATSAPP_APP_SECRET=</code>. Reports that aren't signed with it are refused.</li>
             </ol>
             <p class="small text-muted mb-0">WhatsApp only lets a school start a conversation with an approved template, so each message goes out as that template with the subject and text filled in (line breaks become spaces). Meta charges per message; Utility messages cost much less than Marketing ones. Parents who reply on WhatsApp reach the WhatsApp Business account, not this system; ask them to use Help &amp; Support in the parent portal.</p>
           </div>

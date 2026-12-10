@@ -17,6 +17,11 @@
  *   WHATSAPP_TEMPLATE_LANG=en       # language code of that template
  *   WHATSAPP_TEMPLATE_VARS=school,subject,message   # what fills {{1}}, {{2}}, ...
  *   WHATSAPP_API_VERSION=v27.0      # optional
+ *   WHATSAPP_APP_SECRET=...         # App secret: needed to accept delivery reports (webhook)
+ *   WHATSAPP_VERIFY_TOKEN=...       # optional; shown in Settings > SMS & WhatsApp
+ *
+ *   # Delivery reports come back to super-admin/webhooks/ (sms.php, whatsapp.php).
+ *   WEBHOOK_BASE_URL=https://admin.example.com/super-admin/webhooks   # optional, if not worked out right
  *
  * WhatsApp only allows pre-approved templates for messages the school starts,
  * so every WhatsApp message goes out through WHATSAPP_TEMPLATE. Suggested
@@ -149,12 +154,14 @@ if (!function_exists('chan_env')) {
 
     /**
      * Send one SMS text to many numbers (already normalised). Returns
-     * ['sent' => int, 'failed' => int, 'cost' => float, 'error' => string].
+     * ['sent' => int, 'failed' => int, 'cost' => float, 'error' => string,
+     *  'items' => [phone => ['provider_id' => ..., 'status' => 'accepted'|'failed', 'error' => ...]]].
+     * $callback: delivery-report URL BulkSMSNigeria calls for each number ('' = none).
      */
-    function sms_send(array $numbers, string $text): array
+    function sms_send(array $numbers, string $text, string $callback = ''): array
     {
         $c = sms_config();
-        $out = ['sent' => 0, 'failed' => 0, 'cost' => 0.0, 'error' => ''];
+        $out = ['sent' => 0, 'failed' => 0, 'cost' => 0.0, 'error' => '', 'items' => []];
         $numbers = array_values(array_unique(array_filter($numbers)));
         if (!$numbers || trim($text) === '') {
             return $out;
@@ -162,30 +169,102 @@ if (!function_exists('chan_env')) {
         if (!sms_configured()) {
             $out['failed'] = count($numbers);
             $out['error'] = 'SMS is not set up.';
+            foreach ($numbers as $n) {
+                $out['items'][$n] = ['provider_id' => '', 'status' => 'failed', 'error' => $out['error']];
+            }
             return $out;
         }
         $unicode = (bool) preg_match('/[^\x00-\x7F]/', $text);
         foreach (array_chunk($numbers, 100) as $chunk) {
+            $req = ['from' => $c['sender'], 'to' => implode(',', $chunk), 'body' => $text, 'gateway' => $c['gateway'], 'unicode' => $unicode];
+            if ($callback !== '') {
+                $req['callback_url'] = $callback;
+            }
             $r = chan_http('POST', $c['base'] . '/sms', [
                 'Authorization: Bearer ' . $c['token'], 'Content-Type: application/json', 'Accept: application/json',
-            ], json_encode(['from' => $c['sender'], 'to' => implode(',', $chunk), 'body' => $text,
-                            'gateway' => $c['gateway'], 'unicode' => $unicode]));
+            ], json_encode($req));
             $j = $r['json'];
             if ($j && ($j['status'] ?? '') === 'success') {
                 $d = $j['data'] ?? [];
-                $skipped = is_array($d['skipped_recipients'] ?? null) ? count($d['skipped_recipients']) : 0;
-                $n = isset($d['recipients_count']) ? (int) $d['recipients_count'] : count($chunk) - $skipped;
-                $out['sent'] += $n;
-                $out['failed'] += max(0, count($chunk) - $n);
+                $mid = (string) ($d['message_id'] ?? $d['id'] ?? '');
+                $skipped = [];
+                foreach ((array) ($d['skipped_recipients'] ?? []) as $sk) {
+                    $num = chan_phone('+' . ltrim((string) (is_array($sk) ? ($sk['recipient'] ?? $sk['number'] ?? $sk['phone'] ?? '') : $sk), '+'));
+                    if ($num !== '') {
+                        $skipped[$num] = is_array($sk) ? (string) ($sk['reason'] ?? 'not sent on this route') : 'not sent on this route';
+                    }
+                }
+                foreach ($chunk as $num) {
+                    if (isset($skipped[$num])) {
+                        $out['failed']++;
+                        $out['items'][$num] = ['provider_id' => $mid, 'status' => 'failed', 'error' => $skipped[$num]];
+                    } else {
+                        $out['sent']++;
+                        $out['items'][$num] = ['provider_id' => $mid, 'status' => 'accepted', 'error' => ''];
+                    }
+                }
                 $out['cost'] += (float) ($d['cost'] ?? 0);
             } else {
-                $out['failed'] += count($chunk);
                 $msg = (string) ($j['error']['message'] ?? $j['message'] ?? ($r['error'] ?: 'HTTP ' . $r['code']));
+                $out['failed'] += count($chunk);
                 $out['error'] = $msg;
+                foreach ($chunk as $num) {
+                    $out['items'][$num] = ['provider_id' => '', 'status' => 'failed', 'error' => $msg];
+                }
                 error_log('sms_send: ' . $msg);
             }
         }
         return $out;
+    }
+
+    /** Delivery reports for one SMS send: [phone => raw status] (all pages), or null with $err set. */
+    function sms_reports(string $messageId, ?string &$err = null): ?array
+    {
+        $c = sms_config();
+        if (!sms_configured() || $messageId === '') {
+            $err = 'SMS is not set up.';
+            return null;
+        }
+        $out = [];
+        for ($page = 1; $page <= 50; $page++) {
+            $r = chan_http('GET', $c['base'] . '/delivery-reports?' . http_build_query(['message_id' => $messageId, 'page' => $page, 'per_page' => 1000]),
+                ['Authorization: Bearer ' . $c['token'], 'Accept: application/json'], null, 20);
+            $d = $r['json']['data'] ?? null;
+            if (!is_array($d)) {
+                $err = (string) ($r['json']['error']['message'] ?? $r['json']['message'] ?? ($r['error'] ?: 'HTTP ' . $r['code']));
+                return $page === 1 ? null : $out;
+            }
+            foreach ((array) ($d['reports'] ?? []) as $rep) {
+                $num = chan_phone('+' . ltrim((string) ($rep['recipient'] ?? ''), '+'));
+                if ($num !== '') {
+                    $out[$num] = (string) ($rep['delivery_status'] ?? '');
+                }
+            }
+            if ((int) ($d['pagination']['last_page'] ?? 1) <= $page) {
+                break;
+            }
+        }
+        return $out;
+    }
+
+    /** BulkSMSNigeria delivery_status -> accepted | delivered | failed. */
+    function sms_status_map(string $raw): string
+    {
+        $r = strtolower(trim($raw));
+        if (in_array($r, ['delivrd', 'delivered', 'success'], true)) {
+            return 'delivered';
+        }
+        if ($r === '' || str_contains($r, 'awaiting') || str_contains($r, 'pending') || str_contains($r, 'queued') || $r === 'sent' || $r === 'submitted') {
+            return 'accepted';
+        }
+        return 'failed';
+    }
+
+    /** Secret for the SMS delivery-report URL (BulkSMSNigeria webhooks are not signed). */
+    function sms_webhook_secret(): string
+    {
+        $t = sms_config()['token'];
+        return $t === '' ? '' : substr(hash_hmac('sha256', 'rinda-sms-delivery-reports', $t), 0, 40);
     }
 
     /** Account balance (₦) from BulkSMSNigeria, or null with $err set. */
@@ -216,12 +295,13 @@ if (!function_exists('chan_env')) {
      * Send the WhatsApp template to many people at once (10 requests in parallel).
      * $people: list of ['phone' => normalised digits, 'name' => string].
      * $values: ['school' =>, 'subject' =>, 'message' =>, 'link' =>] ('name' comes from each person).
-     * Returns ['sent' => int, 'failed' => int, 'error' => string].
+     * Returns ['sent' => int, 'failed' => int, 'error' => string,
+     *          'items' => [phone => ['provider_id' => wamid, 'status' => 'accepted'|'failed', 'error' => ...]]].
      */
     function wa_send(array $people, array $values): array
     {
         $c = wa_config();
-        $out = ['sent' => 0, 'failed' => 0, 'error' => ''];
+        $out = ['sent' => 0, 'failed' => 0, 'error' => '', 'items' => []];
         $people = array_values(array_filter($people, fn($p) => !empty($p['phone'])));
         if (!$people) {
             return $out;
@@ -229,6 +309,9 @@ if (!function_exists('chan_env')) {
         if (!wa_configured()) {
             $out['failed'] = count($people);
             $out['error'] = 'WhatsApp is not set up.';
+            foreach ($people as $p) {
+                $out['items'][$p['phone']] = ['provider_id' => '', 'status' => 'failed', 'error' => $out['error']];
+            }
             return $out;
         }
         $url = $c['base'] . '/' . rawurlencode($c['phone_id']) . '/messages';
@@ -253,7 +336,7 @@ if (!function_exists('chan_env')) {
                         'to' => '+' . $p['phone'], 'type' => 'template', 'template' => $tpl]),
                 ]);
                 curl_multi_add_handle($mh, $ch);
-                $handles[] = $ch;
+                $handles[] = [$ch, $p['phone']];
             }
             do {
                 $st = curl_multi_exec($mh, $running);
@@ -261,14 +344,16 @@ if (!function_exists('chan_env')) {
                     curl_multi_select($mh, 1.0);
                 }
             } while ($running && $st === CURLM_OK);
-            foreach ($handles as $ch) {
+            foreach ($handles as [$ch, $phone]) {
                 $j = json_decode((string) curl_multi_getcontent($ch), true);
                 if (is_array($j) && !empty($j['messages'][0]['id'])) {
                     $out['sent']++;
+                    $out['items'][$phone] = ['provider_id' => (string) $j['messages'][0]['id'], 'status' => 'accepted', 'error' => ''];
                 } else {
                     $out['failed']++;
                     $msg = is_array($j) ? (string) ($j['error']['message'] ?? 'unknown error') : (curl_error($ch) ?: 'HTTP ' . curl_getinfo($ch, CURLINFO_HTTP_CODE));
                     $out['error'] = $msg;
+                    $out['items'][$phone] = ['provider_id' => '', 'status' => 'failed', 'error' => $msg];
                     error_log('wa_send: ' . $msg);
                 }
                 curl_multi_remove_handle($mh, $ch);
@@ -279,27 +364,73 @@ if (!function_exists('chan_env')) {
         return $out;
     }
 
+    /** Token Meta must send when it checks the webhook URL (WHATSAPP_VERIFY_TOKEN, or one made from the access token). */
+    function wa_verify_token(): string
+    {
+        $e = chan_env();
+        $v = trim((string) ($e['WHATSAPP_VERIFY_TOKEN'] ?? ''));
+        $t = wa_config()['token'];
+        return $v !== '' ? $v : ($t === '' ? '' : substr(hash_hmac('sha256', 'rinda-whatsapp-webhook', $t), 0, 32));
+    }
+
+    function wa_app_secret(): string
+    {
+        return trim((string) (chan_env()['WHATSAPP_APP_SECRET'] ?? ''));
+    }
+
+    /**
+     * Base URL of the delivery-report webhooks (super-admin/webhooks/).
+     * WEBHOOK_BASE_URL in .env, or worked out from the management portal address being used.
+     */
+    function chan_webhook_base(): string
+    {
+        $e = chan_env();
+        $base = trim((string) ($e['WEBHOOK_BASE_URL'] ?? ''));
+        if ($base !== '') {
+            return rtrim($base, '/');
+        }
+        // The webhooks folder must be inside the web root of the site being used now.
+        $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
+        $root = realpath((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''));
+        $dir = realpath(__DIR__ . '/../super-admin/webhooks');
+        if ($host === '' || !$root || !$dir || !preg_match('/^[A-Za-z0-9.\-]+(:\d+)?$/', $host)
+            || !str_starts_with($dir . '/', rtrim($root, '/') . '/')) {
+            return '';
+        }
+        $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+        return ($https ? 'https' : 'http') . '://' . $host . str_replace(DIRECTORY_SEPARATOR, '/', substr($dir, strlen(rtrim($root, '/'))));
+    }
+
+    function sms_callback_url(): string
+    {
+        $base = chan_webhook_base();
+        $sec = sms_webhook_secret();
+        return ($base === '' || $sec === '') ? '' : $base . '/sms.php?secret=' . $sec;
+    }
+
     /**
      * Send one school message by SMS and/or WhatsApp.
      * $people: rows with 'name' and 'phone'. $opt: ['sms' => bool, 'whatsapp' => bool,
      * 'sms_style' => 'short'|'full', 'school', 'subject', 'body', 'read_at' (where to read it), 'link'].
-     * Returns ['sms' => result|null, 'whatsapp' => result|null, 'no_phone' => int].
+     * Returns ['sms' => result|null, 'whatsapp' => result|null, 'no_phone' => int,
+     *          'people' => [['phone', 'name', 'id'], ...] (those with a valid number)].
      */
     function chan_send(array $people, array $opt): array
     {
-        $res = ['sms' => null, 'whatsapp' => null, 'no_phone' => 0];
+        $res = ['sms' => null, 'whatsapp' => null, 'no_phone' => 0, 'people' => []];
         $list = [];
         foreach ($people as $p) {
             $ph = chan_phone((string) ($p['phone'] ?? ''));
             if ($ph === '') {
                 $res['no_phone']++;
             } else {
-                $list[] = ['phone' => $ph, 'name' => (string) ($p['name'] ?? '')];
+                $list[] = ['phone' => $ph, 'name' => (string) ($p['name'] ?? ''), 'id' => (int) ($p['id'] ?? 0)];
             }
         }
+        $res['people'] = $list;
         if (!empty($opt['sms'])) {
             $text = sms_text((string) ($opt['sms_style'] ?? 'short'), (string) $opt['school'], (string) $opt['subject'], (string) $opt['body'], (string) ($opt['read_at'] ?? ''));
-            $res['sms'] = sms_send(array_column($list, 'phone'), $text);
+            $res['sms'] = sms_send(array_column($list, 'phone'), $text, sms_callback_url());
         }
         if (!empty($opt['whatsapp'])) {
             $res['whatsapp'] = wa_send($list, ['school' => $opt['school'], 'subject' => $opt['subject'], 'message' => $opt['body'], 'link' => (string) ($opt['link'] ?? '')]);

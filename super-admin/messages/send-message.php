@@ -114,6 +114,7 @@ $chanRes = chan_send($people, [
     'read_at' => $readAt, 'link' => $audience === 'parents' ? $portalUrl : '',
 ]);
 msg_log_channels($pdo, $logId, $chanRes);
+msg_deliveries_save($pdo, $logId, $chanRes);
 
 $parts = [];
 if ($inbox) {

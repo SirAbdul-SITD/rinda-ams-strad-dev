@@ -16,7 +16,7 @@ if (!function_exists('msg_ensure')) {
     function msg_ensure(PDO $pdo): void
     {
         static $done = false;
-        if ($done || (($_SESSION['msg_schema_v'] ?? 0) === 2)) {
+        if ($done || (($_SESSION['msg_schema_v'] ?? 0) === 3)) {
             return;
         }
         $pdo->exec("CREATE TABLE IF NOT EXISTS message_log (
@@ -53,8 +53,24 @@ if (!function_exists('msg_ensure')) {
                 $pdo->exec("ALTER TABLE message_log ADD COLUMN $col $def");
             }
         }
+        // v3: delivery report per person per channel (SMS / WhatsApp)
+        $pdo->exec("CREATE TABLE IF NOT EXISTS message_deliveries (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            log_id INT NOT NULL,
+            channel VARCHAR(10) NOT NULL,
+            recipient_id INT NULL,
+            name VARCHAR(150) NULL,
+            phone VARCHAR(20) NOT NULL,
+            provider_id VARCHAR(128) NULL,
+            status VARCHAR(12) NOT NULL DEFAULT 'accepted',
+            error VARCHAR(255) NULL,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME NULL,
+            KEY idx_log (log_id, channel),
+            KEY idx_provider (provider_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
         $done = true;
-        $_SESSION['msg_schema_v'] = 2;
+        $_SESSION['msg_schema_v'] = 3;
     }
 
     /** Record one sent message; returns its id (0 if it could not be saved). */
@@ -93,6 +109,105 @@ if (!function_exists('msg_ensure')) {
         } catch (PDOException $e) {
             error_log('msg_log_channels: ' . $e->getMessage());
         }
+    }
+
+    /** One row per person per channel from chan_send(), so delivery reports can be matched later. */
+    function msg_deliveries_save(PDO $pdo, int $logId, array $res): void
+    {
+        if (!$logId || (!($res['sms'] ?? null) && !($res['whatsapp'] ?? null))) {
+            return;
+        }
+        try {
+            msg_ensure($pdo);
+            $ins = $pdo->prepare('INSERT INTO message_deliveries (log_id, channel, recipient_id, name, phone, provider_id, status, error) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+            foreach (['sms' => 'sms', 'whatsapp' => 'whatsapp'] as $k => $ch) {
+                if (!($res[$k] ?? null)) {
+                    continue;
+                }
+                foreach ($res['people'] ?? [] as $p) {
+                    $it = $res[$k]['items'][$p['phone']] ?? null;
+                    if (!$it) {
+                        continue;
+                    }
+                    $ins->execute([$logId, $ch, $p['id'] ?: null, mb_substr((string) $p['name'], 0, 150) ?: null, $p['phone'],
+                                   $it['provider_id'] !== '' ? $it['provider_id'] : null, $it['status'], $it['error'] !== '' ? mb_substr($it['error'], 0, 255) : null]);
+                }
+            }
+        } catch (PDOException $e) {
+            error_log('msg_deliveries_save: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Apply a delivery report. Never moves a status backwards (read > delivered > sent > accepted);
+     * "failed" replaces accepted/sent only. $phone null = every row with that provider id (WhatsApp).
+     * Returns rows changed.
+     */
+    function msg_delivery_update(PDO $pdo, string $channel, string $providerId, ?string $phone, string $status, string $error = ''): int
+    {
+        $rank = ['accepted' => 0, 'sent' => 1, 'delivered' => 2, 'read' => 3];
+        if ($providerId === '' || ($status !== 'failed' && !isset($rank[$status]))) {
+            return 0;
+        }
+        msg_ensure($pdo);
+        $sql = 'UPDATE message_deliveries SET status = ?, error = ?, updated_at = NOW() WHERE channel = ? AND provider_id = ?';
+        $args = [$status, $error !== '' ? mb_substr($error, 0, 255) : null, $channel, $providerId];
+        if ($phone !== null) {
+            $sql .= ' AND phone = ?';
+            $args[] = $phone;
+        }
+        if ($status === 'failed') {
+            $sql .= " AND status IN ('accepted', 'sent')";
+        } else {
+            $lower = array_keys(array_filter($rank, fn($r) => $r < $rank[$status]));
+            $sql .= " AND status IN ('" . implode("', '", $lower) . "', 'failed')";
+            if ($status === 'sent') {
+                $sql = str_replace(", 'failed')", ')', $sql); // a late "sent" must not undo a failure
+            }
+        }
+        $st = $pdo->prepare($sql);
+        $st->execute($args);
+        return $st->rowCount();
+    }
+
+    /** Ask BulkSMSNigeria for the SMS delivery reports of one message still waiting. Returns rows updated, or -1 on error. */
+    function msg_sms_refresh(PDO $pdo, int $logId, ?string &$err = null): int
+    {
+        require_once __DIR__ . '/channels.php';
+        msg_ensure($pdo);
+        $st = $pdo->prepare("SELECT DISTINCT provider_id FROM message_deliveries WHERE log_id = ? AND channel = 'sms' AND status = 'accepted' AND provider_id IS NOT NULL");
+        $st->execute([$logId]);
+        $n = 0;
+        foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $mid) {
+            $reports = sms_reports((string) $mid, $err);
+            if ($reports === null) {
+                return -1;
+            }
+            foreach ($reports as $phone => $raw) {
+                $status = sms_status_map($raw);
+                if ($status !== 'accepted') {
+                    $n += msg_delivery_update($pdo, 'sms', (string) $mid, (string) $phone, $status, $status === 'failed' ? $raw : '');
+                }
+            }
+        }
+        return $n;
+    }
+
+    /** [channel => [status => count]] for one message. */
+    function msg_delivery_counts(PDO $pdo, array $logIds): array
+    {
+        $logIds = array_values(array_filter(array_map('intval', $logIds)));
+        if (!$logIds) {
+            return [];
+        }
+        msg_ensure($pdo);
+        $st = $pdo->prepare('SELECT log_id, channel, status, COUNT(*) n FROM message_deliveries WHERE log_id IN (' . implode(',', array_fill(0, count($logIds), '?')) . ') GROUP BY log_id, channel, status');
+        $st->execute($logIds);
+        $out = [];
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            $out[(int) $r['log_id']][$r['channel']][$r['status']] = (int) $r['n'];
+        }
+        return $out;
     }
 
     /** "SMS to 40 (₦259.60)", "WhatsApp to 38, 2 failed", ... for result messages. */
@@ -257,6 +372,7 @@ if (!function_exists('msg_ensure')) {
                 'school' => $school, 'subject' => $subject, 'body' => $body, 'link' => '',
             ]);
             msg_log_channels($pdo, $logId, $res);
+            msg_deliveries_save($pdo, $logId, $res);
             if ($res['no_phone']) {
                 $note .= '; no SMS/WhatsApp sent (no valid phone number on file)';
             } else {

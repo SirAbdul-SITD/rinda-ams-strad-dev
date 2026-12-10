@@ -1,6 +1,7 @@
 <?php
 // Messages > Sent messages: everything sent from compose.php and the
-// Message Parent pages, newest first. ?id=N shows one message.
+// Message Parent pages, newest first. ?id=N shows one message with the SMS /
+// WhatsApp delivery report for each person (&show=failed for failures only).
 declare(strict_types=1);
 
 require_once __DIR__ . '/../settings.php';
@@ -19,6 +20,47 @@ $q = trim((string) ($_GET['q'] ?? ''));
 $page = max(1, (int) ($_GET['page'] ?? 1));
 $per = 25;
 
+$show = ($_GET['show'] ?? '') === 'failed' ? 'failed' : '';
+$flash = $_SESSION['sent_flash'] ?? null;
+unset($_SESSION['sent_flash']);
+if ($id && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'refresh') {
+    if (!hash_equals((string) $_SESSION['csrf_token'], (string) ($_POST['csrf_token'] ?? ''))) {
+        $_SESSION['sent_flash'] = ['type' => 'danger', 'message' => 'Your session expired. Please try again.'];
+    } else {
+        $err = '';
+        try {
+            $n = msg_sms_refresh($pdo, $id, $err);
+            $_SESSION['sent_flash'] = $n < 0 ? ['type' => 'danger', 'message' => 'Could not get the SMS delivery reports: ' . $err]
+                : ['type' => 'success', 'message' => $n ? "Updated the delivery status of $n SMS." : 'No new SMS delivery reports yet. Networks can take a few minutes.'];
+        } catch (PDOException $e) {
+            error_log('sent.php refresh: ' . $e->getMessage());
+            $_SESSION['sent_flash'] = ['type' => 'danger', 'message' => 'Could not update the delivery status.'];
+        }
+    }
+    header('Location: sent.php?id=' . $id, true, 303);
+    exit;
+}
+$statusLabel = ['accepted' => ['Waiting for report', 'secondary'], 'sent' => ['Sent', 'info'], 'delivered' => ['Delivered', 'success'],
+                'read' => ['Read', 'primary'], 'failed' => ['Failed', 'danger']];
+/** "38 delivered · 2 waiting · 1 failed" for one channel. */
+$delText = function (array $c) {
+    $parts = [];
+    $done = ($c['delivered'] ?? 0) + ($c['read'] ?? 0);
+    if ($done) {
+        $parts[] = $done . ' delivered' . (($c['read'] ?? 0) ? ' (' . $c['read'] . ' read)' : '');
+    }
+    $wait = ($c['accepted'] ?? 0) + ($c['sent'] ?? 0);
+    if ($wait) {
+        $parts[] = $wait . ' waiting';
+    }
+    if ($c['failed'] ?? 0) {
+        $parts[] = '<span class="text-danger">' . $c['failed'] . ' failed</span>';
+    }
+    return implode(' · ', $parts);
+};
+$deliv = [];
+$dCounts = [];
+
 $msg = null;
 $rows = [];
 $total = 0;
@@ -31,6 +73,13 @@ try {
                              FROM message_log l WHERE l.id = ?');
         $st->execute([$id]);
         $msg = $st->fetch(PDO::FETCH_ASSOC) ?: null;
+        if ($msg) {
+            $dCounts = msg_delivery_counts($pdo, [$id])[$id] ?? [];
+            $st = $pdo->prepare('SELECT channel, name, phone, status, error, COALESCE(updated_at, created_at) AS at FROM message_deliveries
+                                 WHERE log_id = ?' . ($show ? " AND status = 'failed'" : '') . ' ORDER BY channel, FIELD(status, \'failed\', \'accepted\', \'sent\', \'delivered\', \'read\'), name');
+            $st->execute([$id]);
+            $deliv = $st->fetchAll(PDO::FETCH_ASSOC);
+        }
     } else {
         $where = [];
         $args = [];
@@ -52,6 +101,7 @@ try {
                              FROM message_log l$w ORDER BY l.id DESC LIMIT $per OFFSET $off");
         $st->execute($args);
         $rows = $st->fetchAll(PDO::FETCH_ASSOC);
+        $dCounts = msg_delivery_counts($pdo, array_column($rows, 'id'));
     }
 } catch (PDOException $e) {
     error_log('sent.php: ' . $e->getMessage());
@@ -72,6 +122,9 @@ require_once __DIR__ . '/sidebar.php';
           <div class="alert alert-danger"><?= $h($error) ?></div>
         <?php endif; ?>
 
+        <?php if ($flash): ?>
+          <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
+        <?php endif; ?>
         <?php if ($id): ?>
           <a href="sent.php" class="btn btn-sm btn-outline-secondary mb-3"><span class="fe fe-arrow-left"></span> Sent messages</a>
           <?php if (!$msg): ?>
@@ -107,6 +160,46 @@ require_once __DIR__ . '/sidebar.php';
                 <?php endif; ?>
               </div>
             </div>
+            <?php if ($dCounts): ?>
+              <div class="card shadow mb-4">
+                <div class="card-header d-flex flex-wrap justify-content-between align-items-center">
+                  <strong class="mr-3">Delivery report</strong>
+                  <div>
+                    <?php if (!empty($dCounts['sms']['accepted'])): ?>
+                      <form method="post" class="d-inline">
+                        <input type="hidden" name="csrf_token" value="<?= $h($_SESSION['csrf_token']) ?>">
+                        <input type="hidden" name="action" value="refresh">
+                        <button class="btn btn-sm btn-outline-primary"><span class="fe fe-refresh-cw mr-1"></span>Check SMS delivery now</button>
+                      </form>
+                    <?php endif; ?>
+                    <a class="btn btn-sm btn-outline-secondary" href="sent.php?id=<?= (int) $id ?><?= $show ? '' : '&amp;show=failed' ?>"><?= $show ? 'Show everyone' : 'Failed only' ?></a>
+                  </div>
+                </div>
+                <div class="card-body pb-2">
+                  <?php foreach (['sms' => 'SMS', 'whatsapp' => 'WhatsApp'] as $ck => $cl): if (empty($dCounts[$ck])) continue; ?>
+                    <p class="mb-2"><strong><?= $cl ?>:</strong> <?= $delText($dCounts[$ck]) ?></p>
+                  <?php endforeach; ?>
+                  <p class="small text-muted mb-0">Reports come back from the networks, usually within minutes. "Waiting" means the provider accepted the message but the phone network hasn't reported yet (for example the phone is off).</p>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-sm mb-0">
+                    <thead><tr><th>Name</th><th>Phone</th><th>Channel</th><th>Status</th><th>Updated</th></tr></thead>
+                    <tbody>
+                      <?php if (!$deliv): ?><tr><td colspan="5" class="text-center text-muted py-3">Nothing to show.</td></tr><?php endif; ?>
+                      <?php foreach ($deliv as $d): $lab = $statusLabel[$d['status']] ?? [$d['status'], 'light']; ?>
+                        <tr>
+                          <td><?= $h($d['name'] ?: '—') ?></td>
+                          <td class="text-nowrap">+<?= $h($d['phone']) ?></td>
+                          <td><?= $d['channel'] === 'sms' ? 'SMS' : 'WhatsApp' ?></td>
+                          <td><span class="badge badge-<?= $lab[1] ?>"><?= $h($lab[0]) ?></span><?php if ($d['error']): ?> <small class="text-muted d-block"><?= $h($d['error']) ?></small><?php endif; ?></td>
+                          <td class="small text-nowrap"><?= $h(date('j M, g:i a', strtotime((string) $d['at']))) ?></td>
+                        </tr>
+                      <?php endforeach; ?>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            <?php endif; ?>
           <?php endif; ?>
         <?php else: ?>
           <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
@@ -147,10 +240,10 @@ require_once __DIR__ . '/sidebar.php';
                           <?= (int) $r['emailed'] ?> emailed<?= (int) $r['email_failed'] ? ', <span class="text-danger">' . (int) $r['email_failed'] . ' failed</span>' : '' ?>
                         <?php endif; ?>
                         <?php if (strpos((string) $r['channels'], 'sms') !== false): ?>
-                          <span class="d-block"><?= (int) $r['sms_sent'] ?> SMS<?= (int) $r['sms_failed'] ? ', <span class="text-danger">' . (int) $r['sms_failed'] . ' failed</span>' : '' ?></span>
+                          <span class="d-block">SMS: <?= ($t = $delText($dCounts[(int) $r['id']]['sms'] ?? [])) !== '' ? $t : (int) $r['sms_sent'] . ' sent' . ((int) $r['sms_failed'] ? ', <span class="text-danger">' . (int) $r['sms_failed'] . ' failed</span>' : '') ?></span>
                         <?php endif; ?>
                         <?php if (strpos((string) $r['channels'], 'whatsapp') !== false): ?>
-                          <span class="d-block"><?= (int) $r['wa_sent'] ?> WhatsApp<?= (int) $r['wa_failed'] ? ', <span class="text-danger">' . (int) $r['wa_failed'] . ' failed</span>' : '' ?></span>
+                          <span class="d-block">WhatsApp: <?= ($t = $delText($dCounts[(int) $r['id']]['whatsapp'] ?? [])) !== '' ? $t : (int) $r['wa_sent'] . ' sent' . ((int) $r['wa_failed'] ? ', <span class="text-danger">' . (int) $r['wa_failed'] . ' failed</span>' : '') ?></span>
                         <?php endif; ?>
                         <?php if ($r['audience'] === 'parents'): ?>
                           <span class="d-block text-muted"><?= (int) $r['opened'] ?> opened in portal</span>
