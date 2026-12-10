@@ -273,7 +273,8 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
                               <span class="text-muted">by <?= $hv($p['recorded_by_name']) ?></span>
                               <?php if ($void): ?><br><span class="text-danger">Voided by <?= $hv($p['voided_by_name']) ?>: <?= $hv($p['void_reason']) ?></span><?php endif; ?>
                             </td>
-                            <td class="text-right"><?php if (!$void): ?><button type="button" class="btn btn-sm btn-link text-danger p-0 pay-void" data-id="<?= (int) $p['id'] ?>">Void</button><?php endif; ?></td>
+                            <td class="text-right"><?php if (!$void): ?><button type="button" class="btn btn-sm btn-outline-danger text-nowrap pay-void" data-id="<?= (int) $p['id'] ?>" data-amount="₦<?= number_format((float) $p['amount'], 2) ?>" data-date="<?= $hv(date('j M Y', strtotime((string) $p['paid_on']))) ?>"
+                              title="Entered by mistake? Cancel this payment. The invoice balance goes back up and the entry stays in the history, marked void." data-toggle="tooltip"><span class="fe fe-x-circle fe-12 mr-1"></span>Cancel payment</button><?php endif; ?></td>
                           </tr>
                         <?php endforeach; ?>
                         <?php if (!$payments && $earlierPaid <= 0.004): ?>
@@ -376,6 +377,33 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
 
 
 
+      <div class="modal fade" id="voidModal" tabindex="-1" role="dialog" aria-labelledby="voidModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <form class="modal-content" id="voidForm" autocomplete="off">
+            <div class="modal-header">
+              <h5 class="modal-title" id="voidModalLabel">Cancel this payment?</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+              <p class="mb-2">You are cancelling the payment of <strong id="voidWhat"></strong>.</p>
+              <ul class="small text-muted pl-3 mb-3">
+                <li>Use this only when a payment was recorded by mistake (wrong amount, wrong invoice, entered twice).</li>
+                <li>The invoice's paid amount goes down by this amount and its status is updated.</li>
+                <li>Nothing is deleted: the payment stays in the history, marked void, with your name and reason.</li>
+              </ul>
+              <input type="hidden" name="payment_id" id="voidId">
+              <div class="form-group mb-0">
+                <label for="voidReason">Reason</label>
+                <textarea class="form-control" id="voidReason" name="reason" rows="2" maxlength="255" required placeholder="e.g. Entered twice by mistake"></textarea>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Keep payment</button>
+              <button type="submit" class="btn btn-danger" id="voidSubmit">Yes, cancel this payment</button>
+            </div>
+          </form>
+        </div>
+      </div>
       <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
       <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
     </main> <!-- main -->
@@ -433,13 +461,26 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
         if (r.success) { setTimeout(function () { location.href = <?= json_encode($selfUrl) ?>; }, 1200); } else { btn.prop('disabled', false); }
       }).fail(function () { displayPopup('Could not save the payment. Try again.', false); btn.prop('disabled', false); });
     });
+    $('.pay-void').tooltip({ placement: 'left', boundary: 'window' });
     $(document).on('click', '.pay-void', function () {
-      var reason = prompt('Why is this payment being voided? (It stays in the history, marked void.)');
-      if (!reason || !reason.trim()) { return; }
-      $.post('fee-payment.php', { action: 'void', payment_id: $(this).data('id'), reason: reason, csrf_token: <?= json_encode((string) ($_SESSION['csrf_token'] ?? '')) ?> }, null, 'json').done(function (r) {
+      $(this).tooltip('hide');
+      var b = $(this);
+      $('#voidId').val(b.data('id'));
+      $('#voidWhat').text(b.data('amount') + ' paid on ' + b.data('date'));
+      $('#voidReason').val('');
+      $('#voidModal').modal('show');
+    });
+    $('#voidModal').on('shown.bs.modal', function () { $('#voidReason').trigger('focus'); });
+    $('#voidForm').on('submit', function (e) {
+      e.preventDefault();
+      var reason = $.trim($('#voidReason').val());
+      if (!reason) { $('#voidReason').trigger('focus'); return; }
+      var btn = $('#voidSubmit').prop('disabled', true);
+      $.post('fee-payment.php', { action: 'void', payment_id: $('#voidId').val(), reason: reason, csrf_token: <?= json_encode((string) ($_SESSION['csrf_token'] ?? '')) ?> }, null, 'json').done(function (r) {
+        $('#voidModal').modal('hide');
         displayPopup(r.message, r.success);
-        if (r.success) { setTimeout(function () { location.href = <?= json_encode($selfUrl) ?>; }, 1200); }
-      }).fail(function () { displayPopup('Could not void the payment. Try again.', false); });
+        if (r.success) { setTimeout(function () { location.href = <?= json_encode($selfUrl) ?>; }, 1200); } else { btn.prop('disabled', false); }
+      }).fail(function () { displayPopup('Could not void the payment. Try again.', false); btn.prop('disabled', false); });
     });
 
     // Assign Class Teacher js
