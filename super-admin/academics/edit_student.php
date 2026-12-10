@@ -555,6 +555,7 @@ $pickup_number3 = (string) $student['pickup_number3'];
   <script src="../js/jquery.validate.min.js"></script>
   <script src='../js/select2.min.js'></script>
   <script src='../js/dropzone.min.js'></script>
+  <script src='../../includes/js/photo-dropzone.js'></script>
   <script>Dropzone.autoDiscover = false;</script>
 
   <script>
@@ -608,13 +609,8 @@ $pickup_number3 = (string) $student['pickup_number3'];
         }
       });
 
-      // Dropzone (add CSRF + admission_no to upload requests)
-      Dropzone.autoDiscover = false;
-      $("#my-dropzone").dropzone({
-        url: "upload.php",
-        paramName: "file",
-        maxFilesize: 5, // reduce from 50MB unless you truly need 50
-        acceptedFiles: "image/jpeg,image/png,image/webp",
+      // Photo upload (iPhone HEIC photos are converted to JPG)
+      rindaPhotoDropzone('#my-dropzone', {
         params: {
           csrf_token: <?= json_encode($csrf) ?>,
           admission_no: <?= json_encode($admission_no) ?>

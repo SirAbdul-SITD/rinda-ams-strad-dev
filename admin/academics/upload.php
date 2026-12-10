@@ -1,55 +1,39 @@
 <?php
+declare(strict_types=1);
+
 require_once '../settings.php';
-$ds = DIRECTORY_SEPARATOR;
-$storeFolder = '../../uploads/student-profiles';
+require_once __DIR__ . '/../../includes/student-photo.php';
 
-if (!empty($_FILES)) {
-    $tempFile = $_FILES['file']['tmp_name'];
-    $originalFilename = $_FILES['file']['name'];
-    $Filename = $_SESSION['photo_id'];
+header('Content-Type: application/json; charset=utf-8');
 
-    // Validate MIME type
-    $allowedMimes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-    $mimeType = finfo_file($finfo, $tempFile);
-    finfo_close($finfo);
-
-    if (!in_array($mimeType, $allowedMimes)) {
-        echo json_encode(['success' => false, 'message' => 'Invalid file type. Only JPEG, PNG, GIF, and WebP are allowed.']);
-        exit;
-    }
-
-    // Validate file size (5MB max)
-    if ($_FILES['file']['size'] > 5 * 1024 * 1024) {
-        echo json_encode(['success' => false, 'message' => 'File too large. Maximum size is 5MB.']);
-        exit;
-    }
-
-    // Rename the file
-    $extension = pathinfo($originalFilename, PATHINFO_EXTENSION);
-    $newFilename = $Filename . '.' . $extension;
-
-    // Set the target directory
-    $targetPath = dirname(__FILE__) . $ds . $storeFolder . $ds;
-    $targetFile = $targetPath . $newFilename;
-
-    // Delete old photo if exists
-    $stmt = $pdo->prepare("SELECT photo FROM students WHERE id = :id");
-    $stmt->bindParam(':id', $Filename, PDO::PARAM_INT);
-    $stmt->execute();
-    $oldPhoto = $stmt->fetchColumn();
-    if ($oldPhoto && file_exists($targetPath . $oldPhoto) && $oldPhoto !== $newFilename) {
-        unlink($targetPath . $oldPhoto);
-    }
-
-    // Move the uploaded file
-    move_uploaded_file($tempFile, $targetFile);
-
-    // Update DB
-    $updateQuery = "UPDATE `students` SET `photo` = :photo WHERE id = :id";
-    $stmt = $pdo->prepare($updateQuery);
-    $stmt->bindParam(':id', $Filename, PDO::PARAM_INT);
-    $stmt->bindParam(':photo', $newFilename, PDO::PARAM_STR);
-    $stmt->execute();
+function respond(array $payload, int $statusCode = 200): void
+{
+    http_response_code($statusCode);
+    echo json_encode($payload);
+    exit();
 }
-?>
+
+if (empty($_SESSION['user_id'])) {
+    respond(['success' => false, 'message' => 'Please sign in again.'], 401);
+}
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    respond(['success' => false, 'message' => 'Invalid request method'], 405);
+}
+$csrf = $_POST['csrf_token'] ?? '';
+if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    respond(['success' => false, 'message' => 'Invalid session. Please refresh and try again.'], 419);
+}
+
+// The page sends the student's id; it must be the student the page was opened for.
+$studentId = (int) ($_POST['student_id'] ?? 0);
+if ($studentId < 1 || $studentId !== (int) ($_SESSION['photo_id'] ?? 0)) {
+    respond(['success' => false, 'message' => 'Invalid target student. Reload the page and try again.'], 422);
+}
+
+try {
+    $r = student_photo_save($pdo, $studentId, $_FILES['file'] ?? null);
+} catch (Throwable $e) {
+    error_log('[upload.php] Photo upload failed: ' . $e->getMessage());
+    respond(['success' => false, 'message' => 'Upload failed. Please try again.'], 500);
+}
+respond(['success' => $r['ok'], 'message' => $r['message'], 'filename' => $r['filename']], $r['status']);

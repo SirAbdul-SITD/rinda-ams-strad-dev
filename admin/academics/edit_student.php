@@ -551,10 +551,10 @@ if (!isset($_POST['admission_no'])) {
   <script src="../js/apexcharts.custom.js"></script>
   <script src='../js/jquery.mask.min.js'></script>
   <script src='../js/select2.min.js'></script>
-  <!-- <script src='../js/jquery.step.min.js'></script> -->
   <script src='../js/jquery.validate.min.js'></script>
   <script src='../js/jquery.timepicker.js'></script>
   <script src='../js/dropzone.min.js'></script>
+  <script src='../../includes/js/photo-dropzone.js'></script>
   <script src='../js/uppy.min.js'></script>
   <script src='../js/quill.min.js'></script>
 
@@ -1342,6 +1342,7 @@ if (!isset($_POST['admission_no'])) {
 
       // Function to populate city dropdown based on selected state
       function populateCities(stateSelect, citySelect) {
+        if (!stateSelect || !citySelect) return;
         const selectedState = stateSelect.value;
         // Clear previous options
         citySelect.innerHTML = "<option value=''>Select City</option>";
@@ -1425,11 +1426,12 @@ if (!isset($_POST['admission_no'])) {
 
     $(document).ready(function() {
       // Initialize Dropzone on the specific element
-      $("#my-dropzone").dropzone({
-        url: "upload.php",
-        paramName: "file", // Name of the file parameter to be sent to the server
-        maxFilesize: 50, // Maximum file size in MB
-        // Add more Dropzone options as needed
+      // Photo upload (iPhone HEIC photos are converted to JPG)
+      rindaPhotoDropzone('#my-dropzone', {
+        params: {
+          csrf_token: <?= json_encode($_SESSION['csrf_token'] ?? '') ?>,
+          student_id: <?= json_encode((int) $id) ?>
+        }
       });
     });
   </script>
