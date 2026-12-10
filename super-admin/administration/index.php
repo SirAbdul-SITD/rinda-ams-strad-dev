@@ -40,12 +40,34 @@ $one = function (string $sql, array $args = []) use ($q) {
 // ---------------------------------------------------------------- Term picker
 $currSession = (string) ($curr_session ?? '');
 $currTerm = (int) ($term ?? 1);
-$terms = $q('SELECT DISTINCT session, term FROM fees_invoices WHERE amount != 0 ORDER BY session DESC, term DESC');
-$termKeys = array_map(fn($r) => $r['session'] . '|' . (int) $r['term'], $terms);
-if (!in_array("$currSession|$currTerm", $termKeys, true)) {
-    array_unshift($terms, ['session' => $currSession, 'term' => $currTerm]);
-    array_unshift($termKeys, "$currSession|$currTerm");
+// Every term of every academic year (up to the current term), plus any term that
+// has invoices; terms without invoices are marked so an empty year is easy to spot.
+$withInvoices = [];
+foreach ($q('SELECT DISTINCT session, term FROM fees_invoices WHERE amount != 0') as $r) {
+    $withInvoices[$r['session'] . '|' . (int) $r['term']] = true;
 }
+$all = $withInvoices;
+foreach (array_unique(array_merge(array_map('strval', $sessions ?? []), [$currSession])) as $yr) {
+    if ($yr === '') {
+        continue;
+    }
+    foreach ([1, 2, 3] as $tn) {
+        if ($yr === $currSession && $tn > $currTerm) {
+            continue; // terms not reached yet
+        }
+        $all["$yr|$tn"] = true;
+    }
+}
+$termKeys = array_keys($all);
+usort($termKeys, function ($a, $b) {
+    [$sa, $ta] = explode('|', $a);
+    [$sb, $tb] = explode('|', $b);
+    return [$sb, (int) $tb] <=> [$sa, (int) $ta];
+});
+$terms = array_map(function ($k) {
+    [$se, $tn] = explode('|', $k);
+    return ['session' => $se, 'term' => (int) $tn];
+}, $termKeys);
 $pick = (string) ($_GET['t'] ?? '');
 if (!in_array($pick, $termKeys, true)) {
     $pick = "$currSession|$currTerm";
@@ -200,7 +222,7 @@ require_once __DIR__ . '/sidebar.php';
               <label class="small text-muted mr-2" for="t">Fees for</label>
               <select name="t" id="t" class="custom-select custom-select-sm" onchange="this.form.submit()">
                 <?php foreach ($terms as $t): $k = $t['session'] . '|' . (int) $t['term']; ?>
-                  <option value="<?= $h($k) ?>" <?= $k === $pick ? 'selected' : '' ?>><?= $h($termLabel((string) $t['session'], (int) $t['term'])) ?><?= $k === "$currSession|$currTerm" ? ' (current)' : '' ?></option>
+                  <option value="<?= $h($k) ?>" <?= $k === $pick ? 'selected' : '' ?>><?= $h($termLabel((string) $t['session'], (int) $t['term'])) ?><?= $k === "$currSession|$currTerm" ? ' (current)' : '' ?><?= isset($withInvoices[$k]) ? '' : ' — no invoices yet' ?></option>
                 <?php endforeach; ?>
               </select>
               <noscript><button class="btn btn-sm btn-primary ml-2">Show</button></noscript>
@@ -212,6 +234,7 @@ require_once __DIR__ . '/sidebar.php';
           <div class="alert alert-light border d-flex align-items-center">
             <span class="fe fe-info mr-2 text-primary"></span>
             <span class="mr-auto">No invoices have been raised for <?= $h($termLabel($viewSession, $viewTerm)) ?> yet.</span>
+            <a class="btn btn-sm btn-primary ml-2" href="create-invoices.php?<?= $h(http_build_query(['session' => $viewSession, 'term' => $viewTerm])) ?>">Create invoices</a>
             <a class="btn btn-sm btn-outline-primary ml-2" href="fees.php">Set up fees</a>
           </div>
         <?php endif; ?>
