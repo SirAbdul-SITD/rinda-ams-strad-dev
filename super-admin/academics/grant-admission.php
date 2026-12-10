@@ -206,7 +206,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 $payment_term = $index + 1;
 
-                $invoice_ref = 'GHA_inv' . time();
+                $invoice_ref = 'GHA_inv' . time() . bin2hex(random_bytes(3));
 
                 $insertQuery = "INSERT INTO fees_invoices (fee_id, invoice_ref, student_id, class_id, type, amount, validity, session, term) 
             VALUES (:fee_id, :invoice_ref, :student_id, :class_id, :type, :amount, :validity, :session, :term)";

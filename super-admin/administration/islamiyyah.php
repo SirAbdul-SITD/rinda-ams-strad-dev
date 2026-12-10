@@ -191,6 +191,7 @@
 
                               $sql = "SELECT
             s.id, 
+            i.id AS invoice_id,
             CONCAT(s.firstName, ' ', s.lastName) AS full_name, 
             c.class, 
             i.invoice_ref, 
@@ -297,7 +298,7 @@
                                   </button>
                                   <div class="dropdown-menu dropdown-menu-right">
                                     <a class="dropdown-item"
-                                      href="update-invoice-status.php?ref=<?= $invoice['invoice_ref'] ?>">Change
+                                      href="update-invoice-status.php?id=<?= (int) $invoice['invoice_id'] ?>">Change
                                       status</a>
 
                                     <a class="dropdown-item <?php if (empty($invoice['parent_id'])) {

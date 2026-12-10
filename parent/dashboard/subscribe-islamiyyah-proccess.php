@@ -65,7 +65,7 @@ try {
             $third_term = $student['third_term'];
             $annual = $student['annual'];
 
-            $invoice_ref = 'GHA_inv' . time();
+            $invoice_ref = 'GHA_inv' . time() . bin2hex(random_bytes(3));
 
             $terms = [
                 1 => $first_term,

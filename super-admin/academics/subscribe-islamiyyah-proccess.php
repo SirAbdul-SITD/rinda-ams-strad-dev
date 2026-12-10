@@ -49,7 +49,7 @@ try {
     }
 
     $current_term = max(1, min(3, (int) $term));
-    $invoice_ref = 'GHA_inv' . time() . random_int(10, 99);
+    $invoice_ref = 'GHA_inv' . time() . bin2hex(random_bytes(3));
 
     $pdo->beginTransaction();
 

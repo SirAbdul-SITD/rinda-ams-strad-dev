@@ -19,13 +19,17 @@ $termNames = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
  */
 if (!isset($sessions) || !is_array($sessions)) {
   $sessions = [];
-  try {
-    $stmt = $pdo->query("SELECT session FROM session ORDER BY session DESC");
-    $sessions = $stmt->fetchAll(PDO::FETCH_COLUMN) ?: [];
-  } catch (Throwable $e) {
-    error_log("Invoices: failed to load sessions: " . $e->getMessage());
-  }
 }
+// Older years can have invoices without a row in the sessions table, so the
+// year list also includes every year that already has invoices (read only).
+$invoiceYears = [];
+try {
+  $invoiceYears = $pdo->query("SELECT session FROM fees_invoices WHERE session <> '' GROUP BY session ORDER BY session DESC")->fetchAll(PDO::FETCH_COLUMN) ?: [];
+} catch (Throwable $e) {
+  error_log("Invoices: failed to load invoice years: " . $e->getMessage());
+}
+$sessions = array_values(array_unique(array_merge(array_map('strval', $sessions), array_map('strval', $invoiceYears))));
+rsort($sessions);
 
 // --------------------------
 // Handle filter submission
@@ -232,6 +236,13 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
             <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span>&times;</span></button>
           </div>
         <?php endif; ?>
+        <?php if (!$invoices && $invoiceYears && !in_array($selectedSession, $invoiceYears, true)): ?>
+          <div class="alert alert-info mt-3">
+            There are no invoices for <?= htmlspecialchars((string) $selectedSession, ENT_QUOTES, 'UTF-8') ?> yet.
+            The latest year with invoices is <strong><?= htmlspecialchars((string) $invoiceYears[0], ENT_QUOTES, 'UTF-8') ?></strong>.
+            Use <em>Filter</em> to change the academic year.
+          </div>
+        <?php endif; ?>
         <div class="row justify-content-center">
           <div class="col-12">
 
@@ -363,8 +374,7 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                           <div class="dropdown-menu dropdown-menu-right">
 
                             <form action="update-invoice-status.php" method="POST">
-                              <input type="hidden" name="ref" value="<?= e($inv['invoice_ref'] ?? '') ?>">
-                              <input type="hidden" name="student_id" value="<?= (int) $inv['id'] ?>">
+                              <input type="hidden" name="invoice_id" value="<?= (int) $inv['invoice_id'] ?>">
                               <button type="submit" class="dropdown-item">Change status</button>
                             </form>
                             <?php if ($paid > 0 || $status === 'Paid'): ?>

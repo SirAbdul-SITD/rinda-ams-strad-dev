@@ -1,12 +1,33 @@
 <?php require_once '../settings.php';
 
-if (isset($_POST['ref']) && isset($_POST['student_id'])) {
-  $ref = $_POST['ref'];
-  $student_id = $_POST['student_id'];
-} else {
+// Opened from Student Invoices (POST invoice_id) or Islamiyyah Invoices (GET id, or an old ?ref= link).
+$invoiceId = (int) ($_POST['invoice_id'] ?? $_GET['id'] ?? 0);
+$back = basename((string) parse_url((string) ($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_PATH)) === 'islamiyyah.php' ? 'islamiyyah.php' : 'invoices.php';
+if ($invoiceId <= 0 && ($ref = trim((string) ($_POST['ref'] ?? $_GET['ref'] ?? ''))) !== '') {
+  // A reference only identifies one invoice when no other invoice shares it.
+  $st = $pdo->prepare('SELECT id FROM fees_invoices WHERE invoice_ref = ? LIMIT 2');
+  $st->execute([$ref]);
+  $ids = $st->fetchAll(PDO::FETCH_COLUMN);
+  if (count($ids) === 1) {
+    $invoiceId = (int) $ids[0];
+  }
+}
+$inv = null;
+if ($invoiceId > 0) {
+  $st = $pdo->prepare("SELECT i.*, CONCAT(s.firstName, ' ', s.lastName) AS student, c.class
+      FROM fees_invoices i LEFT JOIN students s ON s.id = i.student_id LEFT JOIN classes c ON c.id = i.class_id WHERE i.id = ?");
+  $st->execute([$invoiceId]);
+  $inv = $st->fetch(PDO::FETCH_ASSOC) ?: null;
+}
+if (!$inv) {
+  $_SESSION['invoice_flash'] = ['type' => 'error', 'message' => 'That invoice could not be found. Use Change status on the invoice row.'];
   header('Location: invoices.php');
   exit;
 }
+$termNames = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
+$invAmount = (float) $inv['amount'];
+$invPaid = (float) ($inv['paid_amount'] ?? 0);
+$hv = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
 ?>
 <!doctype html>
@@ -18,7 +39,7 @@ if (isset($_POST['ref']) && isset($_POST['student_id'])) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Update Invoice Status - Administration | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Change Invoice Status - Administration | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -152,7 +173,20 @@ if (isset($_POST['ref']) && isset($_POST['student_id'])) {
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <h1 class="page-title">Update Application Status</h1>
+            <h1 class="page-title">Change Invoice Status</h1>
+            <div class="card shadow-sm mb-3">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-4 mb-2"><small class="text-muted d-block">Student</small><strong><?= $hv($inv['student'] ?? '') ?></strong> <span class="text-muted"><?= $hv($inv['class'] ?? '') ?></span></div>
+                  <div class="col-md-4 mb-2"><small class="text-muted d-block">Fee</small><strong><?= $hv($inv['type']) ?></strong>, <?= $hv($termNames[(int) $inv['term']] ?? '') ?> <?= $hv($inv['session']) ?></div>
+                  <div class="col-md-4 mb-2"><small class="text-muted d-block">Reference</small><?= $hv($inv['invoice_ref']) ?></div>
+                  <div class="col-md-3 col-6"><small class="text-muted d-block">Amount</small><strong>₦<?= number_format($invAmount, 2) ?></strong></div>
+                  <div class="col-md-3 col-6"><small class="text-muted d-block">Paid so far</small><strong>₦<?= number_format($invPaid, 2) ?></strong></div>
+                  <div class="col-md-3 col-6"><small class="text-muted d-block">Balance</small><strong class="<?= $invAmount - $invPaid > 0 ? 'text-danger' : 'text-success' ?>">₦<?= number_format(max(0, $invAmount - $invPaid), 2) ?></strong></div>
+                  <div class="col-md-3 col-6"><small class="text-muted d-block">Current status</small><strong><?= $hv($inv['status']) ?></strong></div>
+                </div>
+              </div>
+            </div>
             <form class="needs-validation change_status">
               <div class="modal-body p-4">
 
@@ -186,9 +220,10 @@ if (isset($_POST['ref']) && isset($_POST['student_id'])) {
 
                 <div class="form-row" id="paid-amount-row" style="display: none;">
                   <div class="form-group col-12">
-                    <label for="paid-amount">Enter Paid Amount</label>
-                    <input type="number" id="paid-amount" class="form-control" name="paid_amount"
-                      placeholder="Enter amount paid">
+                    <label for="paid-amount">Total paid so far (₦)</label>
+                    <input type="number" id="paid-amount" class="form-control" name="paid_amount" min="0" step="0.01"
+                      value="<?= $invPaid > 0 ? $hv(round($invPaid, 2)) : '' ?>" placeholder="Enter the total paid so far">
+                    <small class="form-text text-muted">The total of all payments for this invoice, not just today's. For a second instalment, add it to the ₦<?= number_format($invPaid, 2) ?> already paid.</small>
                   </div>
                 </div>
 
@@ -221,8 +256,8 @@ if (isset($_POST['ref']) && isset($_POST['student_id'])) {
                   });
                 </script>
 
-                <input type="hidden" value="<?= htmlspecialchars((string) $ref, ENT_QUOTES, 'UTF-8') ?>" name="ref">
-                <input type="hidden" value="<?= (int) $student_id ?>" name="student_id">
+                <input type="hidden" value="<?= (int) $inv['id'] ?>" name="invoice_id">
+                <input type="hidden" value="<?= $hv($_SESSION['csrf_token'] ?? '') ?>" name="csrf_token">
               </div>
               <div class="modal-footer d-flex justify-content-between">
                 <button type="submit" class="btn mb-2 btn-primary w-100">Update Status</button>
@@ -298,7 +333,7 @@ if (isset($_POST['ref']) && isset($_POST['student_id'])) {
               displayPopup(response.message, true);
               // Refresh the page after 2 seconds
               setTimeout(function () {
-                location.href = 'invoices.php';
+                location.href = <?= json_encode($back) ?>;
               }, 2000);
             } else {
               displayPopup(response.message || 'Could not update the invoice.', false);
