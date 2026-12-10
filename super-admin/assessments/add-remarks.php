@@ -91,9 +91,8 @@
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">Result Remarks</h2>
-                <p class="mb-3">The following students are from classes assigned to you, Please select a student to add
-                  or update their result remarks</p>
+                <h2 class="mb-2 page-title">Process Results</h2>
+                <p class="mb-3">Choose a student to add or update their result remarks and result details</p>
               </div>
             </div>
             <div class="row my-4">

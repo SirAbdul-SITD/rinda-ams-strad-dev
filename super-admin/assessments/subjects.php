@@ -136,8 +136,8 @@
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="page-title">Assigned Subjects</h2>
-                <p class="mb-3">Please select a subject to add or update their assessment marks</p>
+                <h2 class="page-title">Mark by Subject</h2>
+                <p class="mb-3">Choose a subject to enter or update its assessment marks for the current term.</p>
               </div>
             </div>
 

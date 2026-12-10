@@ -11,7 +11,6 @@ render_module_sidebar([
      'match' => ['subject-assessment.php']],
     ['label' => 'Mark by Student', 'href' => 'students.php', 'icon' => 'user-check',
      'match' => ['student-assessment.php']],
-    ['label' => 'Question Bank', 'href' => 'question-bank.php', 'icon' => 'help-circle'],
     ['label' => 'Assessment Types', 'href' => 'assessment-types.php', 'icon' => 'sliders'],
 
     ['heading' => 'Results'],

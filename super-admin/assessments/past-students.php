@@ -104,8 +104,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">Assigned Students</h2>
-                <p class="mb-3">Please select a students to update assessment marks for for <?= $term_name ?> -
+                <h2 class="mb-2 page-title">Edit Past Results: by Student</h2>
+                <p class="mb-3">Choose a student to update their assessment marks for <?= $term_name ?> -
                   <?= $session ?> Session</p>
               </div>
             </div>

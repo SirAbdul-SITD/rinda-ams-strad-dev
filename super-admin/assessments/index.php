@@ -163,7 +163,6 @@ require_once __DIR__ . '/sidebar.php';
               ['broadsheet.php', 'grid', 'Broadsheet', 'text-success'],
               ['assessment-types.php', 'sliders', 'Assessment types', 'text-secondary'],
               ['../settings/grading.php', 'award', 'Grading scale', 'text-danger'],
-              ['question-bank.php', 'help-circle', 'Question bank', 'text-primary'],
           ]) ?>
         </div>
 

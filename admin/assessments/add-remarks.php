@@ -119,28 +119,6 @@
             </a>
           </li>
         </ul>
-        <!-- Questions -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Questions</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="question-bank.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Bank</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="generate.php">
-              <i class="fe fe-sliders fe-16"></i>
-              <span class="ml-3 item-text">Generate</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-
         <!-- Results -->
         <p class="text-muted nav-heading mt-4 mb-1">
           <span>Results</span>
@@ -170,9 +148,8 @@
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">Result Remarks</h2>
-                <p class="mb-3">The following students are from classes assigned to you, Please select a student to add
-                  or update their result remarks</p>
+                <h2 class="mb-2 page-title">Process Results</h2>
+                <p class="mb-3">Choose a student to add or update their result remarks and result details</p>
               </div>
             </div>
             <div class="row my-4">

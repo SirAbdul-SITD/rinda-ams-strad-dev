@@ -134,28 +134,6 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
         </ul>
 
 
-        <!-- Questions -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Questions</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="question-bank.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Bank</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="generate.php">
-              <i class="fe fe-sliders fe-16"></i>
-              <span class="ml-3 item-text">Generate</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-
         <!-- Remarks -->
         <p class="text-muted nav-heading mt-4 mb-1">
           <span>Results</span>
@@ -185,8 +163,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">Assigned Students</h2>
-                <p class="mb-3">Please select a students to update assessment marks for for <?= $term_name ?> -
+                <h2 class="mb-2 page-title">Edit Past Results: by Student</h2>
+                <p class="mb-3">Choose a student to update their assessment marks for <?= $term_name ?> -
                   <?= $session ?> Session</p>
               </div>
             </div>
