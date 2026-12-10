@@ -210,6 +210,56 @@ foreach (array_merge($chatLive, array_map(fn($t) => 'archived_' . $t, $chatArchi
     }
 }
 
+// Optional lookup index on assessment_marks. Only added or removed when someone
+// clicks the button below; the normal update never touches it. An index is a
+// lookup aid: no column, mark or row changes, and removing it puts the table back.
+const DBU_MARKS_INDEX = 'idx_marks_lookup';
+$marksIndex = null; // true = present, false = absent, null = could not check
+try {
+    $st = $pdo->prepare('SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?');
+    $st->execute(['assessment_marks', DBU_MARKS_INDEX]);
+    $marksIndex = (int) $st->fetchColumn() > 0;
+    $marksRows = (int) $pdo->query('SELECT COUNT(*) FROM assessment_marks')->fetchColumn();
+} catch (PDOException $e) {
+    $marksIndex = null;
+    $marksRows = null;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array($_POST['dbu_action'] ?? '', ['marks_index_add', 'marks_index_drop'], true)) {
+    $add = $_POST['dbu_action'] === 'marks_index_add';
+    if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+        $_SESSION['dbu_result'] = ['error' => 'Your session expired. Please try again.'];
+    } elseif ($marksIndex === null) {
+        $_SESSION['dbu_result'] = ['error' => 'Could not read the assessment_marks table, so nothing was changed.'];
+    } elseif ($add === $marksIndex) {
+        $_SESSION['dbu_result'] = ['notice' => $add ? 'The speed-up index is already there. Nothing was changed.' : 'The speed-up index is not there. Nothing was changed.'];
+    } else {
+        $t0 = microtime(true);
+        $sql = $add
+            ? 'ALTER TABLE `assessment_marks` ADD INDEX `' . DBU_MARKS_INDEX . '` (`session`, `term`, `student_id`, `subject_id`)'
+            : 'ALTER TABLE `assessment_marks` DROP INDEX `' . DBU_MARKS_INDEX . '`';
+        try {
+            try {
+                // Lets marks be entered while the index is built (MySQL 5.6+ / MariaDB 10.0+).
+                $pdo->exec($sql . ', ALGORITHM=INPLACE, LOCK=NONE');
+            } catch (PDOException $e) {
+                $pdo->exec($sql);
+            }
+            $secs = round(microtime(true) - $t0, 1);
+            $_SESSION['dbu_result'] = ['notice' => $add
+                ? "Speed-up index added ($secs seconds). No marks were changed."
+                : "Speed-up index removed ($secs seconds). No marks were changed."];
+            activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'update', 'settings/db-update.php',
+                ($add ? 'Added' : 'Removed') . ' the optional ' . DBU_MARKS_INDEX . ' index on assessment_marks');
+        } catch (Throwable $e) {
+            error_log('db-update marks index: ' . $e->getMessage());
+            $_SESSION['dbu_result'] = ['error' => 'The database refused: ' . $e->getMessage() . ' Nothing was changed.'];
+        }
+    }
+    header('Location: db-update.php#dbuIndex');
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array($_POST['dbu_action'] ?? '', ['chat_archive', 'chat_restore', 'chat_delete'], true)) {
     $act = $_POST['dbu_action'];
     $done = [];
@@ -362,6 +412,28 @@ require_once __DIR__ . '/sidebar.php';
               <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
               <button class="btn btn-primary"<?= is_readable($file) ? '' : ' disabled' ?>><span class="fe fe-database mr-1"></span>Run database update</button>
             </form>
+          </div>
+        </div>
+
+        <div class="card shadow-sm mb-4" id="dbuIndex">
+          <div class="card-header"><strong>Optional: speed up results and marks pages</strong></div>
+          <div class="card-body">
+            <p class="small text-muted">Adds a lookup index to the marks table (<code>assessment_marks</code>) so result sheets, Process Results and marks pages find a class's marks faster as your records grow. It is like the index at the back of a book: <strong>no marks, columns or rows are changed</strong>, and Remove puts the table back exactly as it was. The normal database update never adds it; it only happens when you click the button. On a large table it can take a minute. Take a <a href="backup.php">backup</a> first.</p>
+            <?php if ($marksIndex === null): ?>
+              <p class="small mb-0"><span class="fe fe-alert-triangle text-warning mr-1"></span>Could not read the marks table on this database.</p>
+            <?php elseif ($marksIndex): ?>
+              <p class="small mb-2"><span class="fe fe-check-circle text-success mr-1"></span>Speed-up index is on (<?= number_format((int) $marksRows) ?> marks).</p>
+              <form method="post" class="d-inline" onsubmit="if (!confirm('Remove the speed-up index? No marks are changed; pages may load more slowly.')) return false; this.querySelector('button').disabled = true;">
+                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="dbu_action" value="marks_index_drop">
+                <button class="btn btn-outline-secondary btn-sm"><span class="fe fe-x-circle mr-1"></span>Remove index</button>
+              </form>
+            <?php else: ?>
+              <p class="small mb-2">Not added (<?= number_format((int) $marksRows) ?> marks).</p>
+              <form method="post" class="d-inline" onsubmit="if (!confirm('Add the speed-up index to the marks table? No marks are changed and you can remove it later.')) return false; this.querySelector('button').disabled = true; this.querySelector('button').textContent = 'Adding… please wait';">
+                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="dbu_action" value="marks_index_add">
+                <button class="btn btn-outline-primary"><span class="fe fe-zap mr-1"></span>Add speed-up index</button>
+              </form>
+            <?php endif; ?>
           </div>
         </div>
 
