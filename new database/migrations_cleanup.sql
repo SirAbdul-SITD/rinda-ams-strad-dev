@@ -601,35 +601,8 @@ END //
 DELIMITER ;
 CALL rinda_add_files_uq_legacy();
 DROP PROCEDURE rinda_add_files_uq_legacy;
-INSERT IGNORE INTO files (title, file_name, file_path, type, size, folder, uploader_type, permission, subject, topic, audience,
-    for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
-SELECT a.title, SUBSTRING_INDEX(a.file_path, '/', -1), a.file_path, 'audio', a.size, a.folder_id, 'super-admin',
-    IF(a.status = 'published', 'public', 'private'), NULLIF(a.subject, ''), NULLIF(a.topic, ''),
-    IF(a.status = 'published', 'teachers', 'management'), IF(a.status = 'published', 1, 0), 0, 0,
-    COALESCE(a.created_at, NOW()), 'lms_audio', a.id
-FROM lms_audio a;
-INSERT IGNORE INTO files (title, file_name, file_path, type, size, folder, uploaded_by, uploader_type, permission, class, subject,
-    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
-SELECT d.title, d.file_name, d.file_path,
-    IF(LOWER(SUBSTRING_INDEX(d.file_name, '.', -1)) IN ('jpg','jpeg','png','gif','webp','bmp'), 'image', 'document'),
-    d.file_size, d.folder_id, d.added_by, 'super-admin', 'public', NULLIF(d.class, ''), NULLIF(d.subject, ''),
-    'teachers', 1, 0, 0, COALESCE(d.date, NOW()), 'lms_documents', d.id
-FROM lms_documents d;
-INSERT IGNORE INTO files (title, file_name, file_path, type, folder, uploader_type, permission, class, subject, description,
-    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
-SELECT v.title, v.title, v.youtube_url, IF(v.youtube_url REGEXP '^https?://', 'link', 'video'), v.folder_id, 'super-admin',
-    IF(v.status = 'published', 'public', 'private'), NULLIF(v.class, ''), NULLIF(v.subject, ''), NULLIF(v.description, ''),
-    IF(v.status = 'published', 'teachers', 'management'), IF(v.status = 'published', 1, 0), 0, 0,
-    COALESCE(v.created_at, NOW()), 'videos', v.id
-FROM videos v
-WHERE v.youtube_url <> '' AND NOT EXISTS (SELECT 1 FROM files f WHERE f.file_path = v.youtube_url AND f.legacy_src IS NULL);
-INSERT IGNORE INTO files (title, file_name, file_path, type, uploaded_by, uploader_type, permission, topic, content,
-    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
-SELECT n.title, n.title, '', 'note', n.created_by, 'super-admin', 'public', NULLIF(NULLIF(n.folder, ''), 'General'), n.content,
-    'teachers', 1, 0, 0, COALESCE(n.created_at, NOW()), 'lms_notes', n.id
-FROM lms_notes n;
--- Staff portal Assessments > Materials kept its own table (teachers only); copied once.
--- Runs only where that table exists (rinda_run_if_table, defined here).
+-- Copy the old E-learning tables into the library once. Each copy runs only where
+-- its table still exists (schools may have archived them in Settings > Database update).
 DROP PROCEDURE IF EXISTS rinda_run_if_table;
 DELIMITER //
 CREATE PROCEDURE rinda_run_if_table(IN tbl VARCHAR(64), IN q MEDIUMTEXT)
@@ -642,6 +615,34 @@ BEGIN
   END IF;
 END //
 DELIMITER ;
+CALL rinda_run_if_table('lms_audio', 'INSERT IGNORE INTO files (title, file_name, file_path, type, size, folder, uploader_type, permission, subject, topic, audience,
+    for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+SELECT a.title, SUBSTRING_INDEX(a.file_path, ''/'', -1), a.file_path, ''audio'', a.size, a.folder_id, ''super-admin'',
+    IF(a.status = ''published'', ''public'', ''private''), NULLIF(a.subject, ''''), NULLIF(a.topic, ''''),
+    IF(a.status = ''published'', ''teachers'', ''management''), IF(a.status = ''published'', 1, 0), 0, 0,
+    COALESCE(a.created_at, NOW()), ''lms_audio'', a.id
+FROM lms_audio a');
+CALL rinda_run_if_table('lms_documents', 'INSERT IGNORE INTO files (title, file_name, file_path, type, size, folder, uploaded_by, uploader_type, permission, class, subject,
+    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+SELECT d.title, d.file_name, d.file_path,
+    IF(LOWER(SUBSTRING_INDEX(d.file_name, ''.'', -1)) IN (''jpg'',''jpeg'',''png'',''gif'',''webp'',''bmp''), ''image'', ''document''),
+    d.file_size, d.folder_id, d.added_by, ''super-admin'', ''public'', NULLIF(d.class, ''''), NULLIF(d.subject, ''''),
+    ''teachers'', 1, 0, 0, COALESCE(d.date, NOW()), ''lms_documents'', d.id
+FROM lms_documents d');
+CALL rinda_run_if_table('videos', 'INSERT IGNORE INTO files (title, file_name, file_path, type, folder, uploader_type, permission, class, subject, description,
+    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+SELECT v.title, v.title, v.youtube_url, IF(v.youtube_url REGEXP ''^https?://'', ''link'', ''video''), v.folder_id, ''super-admin'',
+    IF(v.status = ''published'', ''public'', ''private''), NULLIF(v.class, ''''), NULLIF(v.subject, ''''), NULLIF(v.description, ''''),
+    IF(v.status = ''published'', ''teachers'', ''management''), IF(v.status = ''published'', 1, 0), 0, 0,
+    COALESCE(v.created_at, NOW()), ''videos'', v.id
+FROM videos v
+WHERE v.youtube_url <> '''' AND NOT EXISTS (SELECT 1 FROM files f WHERE f.file_path = v.youtube_url AND f.legacy_src IS NULL)');
+CALL rinda_run_if_table('lms_notes', 'INSERT IGNORE INTO files (title, file_name, file_path, type, uploaded_by, uploader_type, permission, topic, content,
+    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+SELECT n.title, n.title, '''', ''note'', n.created_by, ''super-admin'', ''public'', NULLIF(NULLIF(n.folder, ''''), ''General''), n.content,
+    ''teachers'', 1, 0, 0, COALESCE(n.created_at, NOW()), ''lms_notes'', n.id
+FROM lms_notes n');
+-- Staff portal Assessments > Materials kept its own table (teachers only); copied once.
 CALL rinda_run_if_table('materials', 'INSERT IGNORE INTO files (title, file_name, file_path, type, uploaded_by, uploader_type, permission, class, subject, description,
     audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
 SELECT m.title, m.file_path, m.file_path,
@@ -674,6 +675,19 @@ CREATE TABLE IF NOT EXISTS assignment_scores (
   marked_at DATETIME NULL,
   UNIQUE KEY uq_asg_student (assignment_id, student_id),
   KEY idx_student (student_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Homework a parent handed in online: one file (and note) per pupil.
+CREATE TABLE IF NOT EXISTS assignment_submissions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  assignment_id INT NOT NULL,
+  student_id INT NOT NULL,
+  parent_id INT NULL,
+  file_path VARCHAR(255) NOT NULL,
+  file_name VARCHAR(255) NULL,
+  note VARCHAR(500) NULL,
+  submitted_at DATETIME NOT NULL,
+  UNIQUE KEY uq_asg_sub (assignment_id, student_id),
+  KEY idx_sub_student (student_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- E-Learning > Scheme of work and Lesson notes (with approval). Courses and the

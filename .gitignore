@@ -25,3 +25,10 @@ testground.php
 
 # School logo uploaded from Settings (original kept for "Restore")
 uploads/school/
+
+# E-learning uploads (materials, assignment attachments, homework handed in).
+# Only NEW files are ignored; files already in git stay tracked so a
+# `git pull` on a live server never deletes them.
+super-admin/lms/uploads/**
+!super-admin/lms/uploads/**/
+!super-admin/lms/uploads/.htaccess

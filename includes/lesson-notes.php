@@ -139,6 +139,38 @@ if (!function_exists('ln_ensure')) {
         return $kept;
     }
 
+    /**
+     * Copy one term's scheme into another subject (and/or term). By default only
+     * weeks that are empty in the target are filled; with $replace the target
+     * term is made identical. Returns the number of weeks written.
+     */
+    function ln_scheme_copy(PDO $pdo, array $from, int $fromTerm, array $to, int $toTerm, bool $replace, int $by, string $byType): int
+    {
+        $src = ln_scheme($pdo, (int) $from['class_id'], (int) $from['id'], $fromTerm);
+        if (!$src) {
+            throw new RuntimeException('There is nothing in this scheme to copy yet.');
+        }
+        $dst = ln_scheme($pdo, (int) $to['class_id'], (int) $to['id'], $toTerm);
+        $topics = $details = [];
+        $written = 0;
+        for ($w = 1; $w <= LN_WEEKS; $w++) {
+            $keep = $dst[$w] ?? null;
+            $new = $src[$w] ?? null;
+            if ($replace || !$keep) {
+                $pick = $replace ? $new : ($new ?? $keep);
+                if ($new && ($replace || !$keep)) {
+                    $written++;
+                }
+            } else {
+                $pick = $keep;
+            }
+            $topics[$w] = $pick['topic'] ?? '';
+            $details[$w] = $pick['details'] ?? '';
+        }
+        ln_scheme_save($pdo, (int) $to['class_id'], (int) $to['id'], $toTerm, $topics, $details, $by, $byType);
+        return $written;
+    }
+
     /** Topics from the NERDC list: levels, or [subject => [[topic, items[]], ...]] for one level. */
     function ln_nerdc(?string $level = null): array
     {
@@ -338,5 +370,74 @@ if (!function_exists('ln_ensure')) {
             throw new RuntimeException($note['status'] === 'approved' ? 'An approved note cannot be deleted.' : 'Withdraw the note from approval before deleting it.');
         }
         $pdo->prepare('DELETE FROM lesson_notes WHERE id = ?')->execute([(int) $note['id']]);
+    }
+    // ---------------------------------------------------------------- weekly check
+
+    /** The week of the term today falls in (from Settings > Academic years), or 1. */
+    function ln_current_week(PDO $pdo, string $session, int $term): int
+    {
+        try {
+            $st = $pdo->prepare('SELECT start_date FROM academic_terms WHERE session = ? AND term_id = ?');
+            $st->execute([$session, $term]);
+            $start = $st->fetchColumn();
+        } catch (PDOException $e) {
+            $start = false;
+        }
+        if (!$start || ($t = strtotime((string) $start)) === false || $t > time()) {
+            return 1;
+        }
+        return max(1, min(LN_WEEKS, intdiv((int) floor((time() - $t) / 86400), 7) + 1));
+    }
+
+    /**
+     * Every active subject with its teacher and the lesson note (if any) for one
+     * term and week of a session: status is 'missing' when nothing was written.
+     */
+    function ln_week_check(PDO $pdo, string $session, int $term, int $week): array
+    {
+        $subs = $pdo->query("SELECT s.id AS subject_id, s.subject, c.class,
+                    COALESCE((SELECT a.teacher_id FROM assigned_subjects a JOIN staffs t ON t.id = a.teacher_id WHERE a.subject_id = s.id ORDER BY a.id LIMIT 1),
+                             (SELECT t.id FROM staffs t WHERE t.id = s.assigned)) AS teacher_id
+               FROM subjects s JOIN classes c ON c.id = s.class_id WHERE s.status = 1 ORDER BY c.class, s.subject")->fetchAll(PDO::FETCH_ASSOC);
+        $names = [];
+        foreach ($pdo->query("SELECT id, CONCAT(first_name, ' ', last_name) FROM staffs")->fetchAll(PDO::FETCH_NUM) as [$i, $n]) {
+            $names[(int) $i] = $n;
+        }
+        $st = $pdo->prepare("SELECT id, subject_id, status, topic FROM lesson_notes
+                              WHERE term = ? AND week = ? AND (session = ? OR session IS NULL OR session = '')
+                              ORDER BY FIELD(status, 'approved', 'submitted', 'returned', 'draft'), id DESC");
+        $st->execute([$term, $week, $session]);
+        $notes = [];
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $n) {
+            $notes[(int) $n['subject_id']] ??= $n;
+        }
+        foreach ($subs as &$r) {
+            $r['subject'] = trim((string) $r['subject']);
+            $r['class'] = trim((string) $r['class']);
+            $n = $notes[(int) $r['subject_id']] ?? null;
+            $r['teacher_id'] = $r['teacher_id'] ? (int) $r['teacher_id'] : null;
+            $r['teacher'] = $r['teacher_id'] ? ($names[$r['teacher_id']] ?? '') : '';
+            $r['note_id'] = $n ? (int) $n['id'] : null;
+            $r['status'] = $n ? $n['status'] : ($r['teacher_id'] ? 'missing' : 'no_teacher');
+            $r['topic'] = $n['topic'] ?? '';
+        }
+        return $subs;
+    }
+
+    /** Inbox reminder to each teacher whose note for the week is missing, a draft or returned. Returns teachers reminded. */
+    function ln_remind_week(PDO $pdo, string $session, int $term, int $week, string $from): int
+    {
+        $by = [];
+        foreach (ln_week_check($pdo, $session, $term, $week) as $r) {
+            if ($r['teacher_id'] && in_array($r['status'], ['missing', 'draft', 'returned'], true)) {
+                $by[$r['teacher_id']][] = $r['subject'] . ' (' . $r['class'] . ')' . ($r['status'] === 'missing' ? '' : ' – ' . strtolower(LN_STATUSES[$r['status']]));
+            }
+        }
+        $ins = $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)');
+        foreach ($by as $tid => $list) {
+            $ins->execute([$tid, "Lesson notes for term $term, week $week",
+                "Please write and submit your lesson notes for term $term, week $week:\n\n- " . implode("\n- ", $list) . "\n\n" . ($from !== '' ? "– $from" : '')]);
+        }
+        return count($by);
     }
 }

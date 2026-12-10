@@ -101,6 +101,21 @@ if (!function_exists('ln_ui_post')) {
                 ln_ui_flash($a === 'reviewer_add' ? 'Reviewer added.' : 'Reviewer removed.');
                 ln_ui_go($back);
             }
+            if ($a === 'remind') {
+                if (!ln_ui_admin($v)) {
+                    throw new RuntimeException('Only management can send reminders.');
+                }
+                $term = (int) ($_POST['term'] ?? 0);
+                $week = (int) ($_POST['week'] ?? 0);
+                if ($term < 1 || $term > 3 || $week < 1 || $week > LN_WEEKS) {
+                    throw new RuntimeException('Choose the term and week.');
+                }
+                [$session] = asg_current_term($pdo);
+                $n = ln_remind_week($pdo, $session, $term, $week, (string) ($v['name'] ?? ''));
+                ln_ui_log($pdo, $v, 'update', "Reminded $n teacher(s) about lesson notes for term $term, week $week");
+                ln_ui_flash($n ? "Reminder sent to $n teacher" . ($n === 1 ? '' : 's') . ' (in their staff inbox).' : 'Every teacher has submitted for that week; no reminders needed.');
+                ln_ui_go($self . "?tab=week&term=$term&week=$week");
+            }
             if ($a === 'save' || $a === 'save_submit') {
                 if ($v['kind'] !== 'staff') {
                     throw new RuntimeException('Lesson notes are written by teachers in the staff portal.');
@@ -241,10 +256,85 @@ if (!function_exists('ln_ui_post')) {
             $n = ln_get($pdo, (int) $_GET['id']);
             return $n && ln_ui_can_see($v, $n) ? ln_ui_view_html($pdo, $v, $n) : ln_ui_missing($v);
         }
+        if (($_GET['tab'] ?? '') === 'week' && ln_ui_admin($v)) {
+            return ln_ui_week_html($pdo, $v);
+        }
         if (($_GET['tab'] ?? '') === 'reviewers' && ln_ui_admin($v)) {
             return ln_ui_reviewers_html($pdo, $v);
         }
         return ln_ui_list_html($pdo, $v);
+    }
+
+    /** Management: who has (and has not) written the lesson note for a week. */
+    function ln_ui_week_html(PDO $pdo, array $v): string
+    {
+        [$session, $curTerm] = asg_current_term($pdo);
+        $term = (int) ($_GET['term'] ?? 0) ?: ($curTerm ?: 1);
+        $term = max(1, min(3, $term));
+        $week = (int) ($_GET['week'] ?? 0) ?: ln_current_week($pdo, $session, $term);
+        $week = max(1, min(LN_WEEKS, $week));
+        $only = ($_GET['only'] ?? '') === '1';
+        $cls = trim((string) ($_GET['class'] ?? ''));
+        $rows = ln_week_check($pdo, $session, $term, $week);
+        $classes = array_values(array_unique(array_column($rows, 'class')));
+        if ($cls !== '') {
+            $rows = array_values(array_filter($rows, fn($r) => $r['class'] === $cls));
+        }
+        $count = array_count_values(array_column($rows, 'status'));
+        $todo = count(array_filter($rows, fn($r) => $r['teacher_id'] && in_array($r['status'], ['missing', 'draft', 'returned'], true)));
+        if ($only) {
+            $rows = array_values(array_filter($rows, fn($r) => in_array($r['status'], ['missing', 'draft', 'returned'], true)));
+        }
+        $label = ['no_teacher' => ['No teacher assigned', 'light'], 'missing' => ['Not written', 'danger'], 'draft' => ['Draft, not submitted', 'secondary'], 'submitted' => [LN_STATUSES['submitted'], LN_STATUS_BADGE['submitted'] ?? 'warning'],
+                  'approved' => [LN_STATUSES['approved'], LN_STATUS_BADGE['approved'] ?? 'success'], 'returned' => [LN_STATUSES['returned'], LN_STATUS_BADGE['returned'] ?? 'danger']];
+        $csrf = ln_ui_csrf();
+        ob_start(); ?>
+<div class="container-fluid">
+  <div class="row justify-content-center"><div class="col-12">
+    <div class="my-3"><h2 class="page-title mb-0">Lesson notes</h2>
+      <p class="text-muted small mb-0">Which subjects have their lesson note for the week<?= $session !== '' ? ' (' . asg_h($session) . ')' : '' ?>.</p></div>
+    <?= ln_ui_flash() ?>
+    <?= ln_ui_tabs($v, 'week', count(ln_list($pdo, ['status' => 'submitted'] + ($v['kind'] !== 'super-admin' ? ['not_teacher' => (int) $v['id']] : [])))) ?>
+    <form method="get" class="form-row mb-3" id="lnWeekForm">
+      <input type="hidden" name="tab" value="week">
+      <div class="col-6 col-md-2 mb-2"><select name="term" class="custom-select custom-select-sm" aria-label="Term"><?php for ($t = 1; $t <= 3; $t++): ?><option value="<?= $t ?>"<?= $term === $t ? ' selected' : '' ?>>Term <?= $t ?></option><?php endfor; ?></select></div>
+      <div class="col-6 col-md-2 mb-2"><select name="week" class="custom-select custom-select-sm" aria-label="Week"><?php for ($w = 1; $w <= LN_WEEKS; $w++): ?><option value="<?= $w ?>"<?= $week === $w ? ' selected' : '' ?>>Week <?= $w ?></option><?php endfor; ?></select></div>
+      <div class="col-12 col-md-3 mb-2"><select name="class" class="custom-select custom-select-sm" aria-label="Class"><option value="">All classes</option><?php foreach ($classes as $c): ?><option<?= $c === $cls ? ' selected' : '' ?>><?= asg_h($c) ?></option><?php endforeach; ?></select></div>
+      <div class="col-8 col-md-3 mb-2 d-flex align-items-center"><div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="lnOnly" name="only" value="1"<?= $only ? ' checked' : '' ?>><label class="custom-control-label small" for="lnOnly">Only those still to do</label></div></div>
+      <div class="col-4 col-md-2 mb-2"><button class="btn btn-sm btn-outline-primary btn-block">Show</button></div>
+    </form>
+    <div class="row mb-3">
+      <?php foreach (['missing', 'draft', 'returned', 'submitted', 'approved'] + (!empty($count['no_teacher']) ? [5 => 'no_teacher'] : []) as $k): ?>
+        <div class="col-6 col-md mb-2"><div class="card shadow-sm"><div class="card-body py-2 px-3">
+          <div class="h4 mb-0"><?= (int) ($count[$k] ?? 0) ?></div><div class="small text-muted"><?= asg_h($label[$k][0]) ?></div></div></div></div>
+      <?php endforeach; ?>
+    </div>
+    <?php if ($todo): ?>
+      <form method="post" class="mb-3" onsubmit="return confirm('Send a reminder to the teachers who still have a lesson note to write or submit for term <?= $term ?>, week <?= $week ?>?')">
+        <input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="ln_action" value="remind">
+        <input type="hidden" name="term" value="<?= $term ?>"><input type="hidden" name="week" value="<?= $week ?>">
+        <button class="btn btn-sm btn-outline-primary"><span class="fe fe-bell mr-1"></span>Remind teachers still to do (<?= $todo ?> subject<?= $todo === 1 ? '' : 's' ?>)</button>
+      </form>
+    <?php endif; ?>
+    <div class="card shadow-sm mb-4"><div class="table-responsive"><table class="table table-sm mb-0" id="lnWeekTable">
+      <thead><tr><th>Class</th><th>Subject</th><th>Teacher</th><th>Lesson note</th></tr></thead>
+      <tbody>
+        <?php foreach ($rows as $r): [$txt, $cls] = $label[$r['status']]; ?>
+          <tr>
+            <td><?= asg_h($r['class']) ?></td>
+            <td><?= asg_h($r['subject']) ?></td>
+            <td><?= $r['teacher_id'] ? asg_h($r['teacher'] ?: 'Staff #' . $r['teacher_id']) : '<span class="text-muted">No teacher assigned</span>' ?></td>
+            <td><span class="badge badge-<?= asg_h($cls) ?>"><?= asg_h($txt) ?></span>
+              <?php if ($r['note_id']): ?> <a class="small ml-1" href="<?= asg_h($v['self'] . '?id=' . $r['note_id']) ?>"><?= asg_h($r['topic']) ?></a><?php endif; ?></td>
+          </tr>
+        <?php endforeach; ?>
+        <?php if (!$rows): ?><tr><td colspan="4" class="text-center text-muted py-4"><?= $only ? 'Every subject has its note for this week.' : 'No active subjects.' ?></td></tr><?php endif; ?>
+      </tbody>
+    </table></div></div>
+  </div></div>
+</div>
+<?php
+        return (string) ob_get_clean();
     }
 
     function ln_ui_missing(array $v): string
@@ -263,6 +353,7 @@ if (!function_exists('ln_ui_post')) {
             $tabs['all'] = ln_ui_admin($v) ? 'All notes' : 'Reviewed by anyone';
         }
         if (ln_ui_admin($v)) {
+            $tabs['week'] = 'Weekly check';
             $tabs['reviewers'] = 'Who can approve';
         }
         if (count($tabs) < 2) {
@@ -579,8 +670,11 @@ if (!function_exists('ln_ui_post')) {
             echo json_encode(ln_nerdc((string) $_GET['nerdc']), JSON_UNESCAPED_UNICODE);
             exit;
         }
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || ($_POST['ln_action'] ?? '') !== 'scheme_save') {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !in_array($_POST['ln_action'] ?? '', ['scheme_save', 'scheme_copy'], true)) {
             return;
+        }
+        if ($_POST['ln_action'] === 'scheme_copy') {
+            ln_scheme_copy_post($pdo, $v);
         }
         $subjectId = (int) ($_POST['subject_id'] ?? 0);
         $term = (int) ($_POST['term'] ?? 0);
@@ -595,6 +689,50 @@ if (!function_exists('ln_ui_post')) {
             ln_ui_flash('Scheme of work saved (' . $kept . ' week' . ($kept === 1 ? '' : 's') . ').');
         } catch (PDOException $e) {
             error_log('scheme of work: ' . $e->getMessage());
+            ln_ui_flash('Something went wrong. Please try again.', 'danger');
+        } catch (RuntimeException $e) {
+            ln_ui_flash($e->getMessage(), 'danger');
+        }
+        ln_ui_go($back);
+    }
+
+    /** Copy the scheme on screen into the ticked subjects (fill empty weeks, or replace). */
+    function ln_scheme_copy_post(PDO $pdo, array $v): void
+    {
+        $subjectId = (int) ($_POST['subject_id'] ?? 0);
+        $term = (int) ($_POST['term'] ?? 0);
+        $toTerm = (int) ($_POST['to_term'] ?? $term);
+        $back = $v['self'] . '?subject_id=' . $subjectId . '&term=' . $term;
+        try {
+            if (!hash_equals(ln_ui_csrf(), (string) ($_POST['csrf_token'] ?? ''))) {
+                throw new RuntimeException('Your session expired. Please try again.');
+            }
+            if ($term < 1 || $term > 3 || $toTerm < 1 || $toTerm > 3) {
+                throw new RuntimeException('Choose a term.');
+            }
+            $from = ln_scheme_subject($pdo, $v, $subjectId, false);
+            $targets = array_unique(array_map('intval', (array) ($_POST['targets'] ?? [])));
+            if (!$targets) {
+                throw new RuntimeException('Tick at least one class to copy to.');
+            }
+            $replace = ($_POST['mode'] ?? '') === 'replace';
+            $done = [];
+            $weeks = 0;
+            foreach ($targets as $tid) {
+                if ($tid === $subjectId && $toTerm === $term) {
+                    continue;
+                }
+                $to = ln_scheme_subject($pdo, $v, $tid, true);
+                $weeks += ln_scheme_copy($pdo, $from, $term, $to, $toTerm, $replace, (int) $v['id'], $v['kind']);
+                $done[] = $to['subject'] . ' (' . $to['class'] . ')';
+            }
+            if (!$done) {
+                throw new RuntimeException('Choose another class or term to copy to.');
+            }
+            ln_ui_log($pdo, $v, 'update', "Copied scheme of work {$from['subject']} ({$from['class']}) term $term to term $toTerm of " . implode(', ', $done) . ($replace ? ' (replaced)' : ' (empty weeks)'));
+            ln_ui_flash('Copied to ' . implode(', ', $done) . ', term ' . $toTerm . ': ' . $weeks . ' week' . ($weeks === 1 ? '' : 's') . ' written' . ($replace ? '.' : '; weeks that already had a topic were kept.'));
+        } catch (PDOException $e) {
+            error_log('scheme copy: ' . $e->getMessage());
             ln_ui_flash('Something went wrong. Please try again.', 'danger');
         } catch (RuntimeException $e) {
             ln_ui_flash($e->getMessage(), 'danger');
@@ -621,7 +759,7 @@ if (!function_exists('ln_ui_post')) {
     {
         $all = asg_subjects($pdo, null);
         $mine = $v['kind'] === 'staff' ? array_map(fn($x) => (int) $x['id'], asg_subjects($pdo, (int) $v['id'])) : null;
-        [, $curTerm] = asg_current_term($pdo);
+        [$session, $curTerm] = asg_current_term($pdo);
         $subjectId = (int) ($_GET['subject_id'] ?? 0);
         $term = (int) ($_GET['term'] ?? ($curTerm ?: 1));
         $term = $term >= 1 && $term <= 3 ? $term : 1;
@@ -637,9 +775,21 @@ if (!function_exists('ln_ui_post')) {
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12">
-    <div class="my-3"><h2 class="page-title mb-0">Scheme of work</h2>
+<style>@media print{.sidebar-left,.topnav,.ln-noprint,.alert{display:none!important}.main-content{margin:0!important;padding:0!important}.card{box-shadow:none!important;border:0!important}}</style>
+    <div class="d-flex flex-wrap align-items-center my-3 ln-noprint"><div class="mr-auto"><h2 class="page-title mb-0">Scheme of work</h2>
       <p class="text-muted small mb-0">What is taught each week, per class, subject and term. Lesson notes take their topic from here. <a href="<?= asg_h($v['notes']) ?>">Lesson notes</a></p></div>
+      <?php if ($subject && $weeks): ?><button type="button" class="btn btn-sm btn-outline-secondary mt-2 mt-md-0" onclick="window.print()"><span class="fe fe-printer mr-1"></span>Print</button><?php endif; ?></div>
     <?= ln_ui_flash() ?>
+    <?php if ($subject): ?>
+      <div class="d-none d-print-block">
+        <h3 class="mb-1"><?= asg_h((string) ($GLOBALS['SCH']['name'] ?? $GLOBALS['school_name'] ?? '')) ?></h3>
+        <h4 class="mb-3">Scheme of work: <?= asg_h($subject['subject'] . ' – ' . $subject['class'] . ', term ' . $term) ?><?= $session !== '' ? ' (' . asg_h($session) . ')' : '' ?></h4>
+        <table class="table table-sm table-bordered"><thead><tr><th style="width:70px">Week</th><th>Topic</th><th>Details</th></tr></thead><tbody>
+          <?php for ($w = 1; $w <= LN_WEEKS; $w++): $r = $weeks[$w] ?? null; ?><tr><td>Week <?= $w ?></td><td><?= asg_h($r['topic'] ?? '–') ?></td><td style="white-space:pre-wrap"><?= asg_h($r['details'] ?? '') ?></td></tr><?php endfor; ?>
+        </tbody></table>
+      </div>
+    <?php endif; ?>
+    <div class="ln-noprint">
     <form method="get" class="form-row mb-3">
       <div class="col-md-6 mb-2"><select name="subject_id" class="custom-select" aria-label="Subject and class" onchange="this.form.submit()"><option value="">Choose a subject and class…</option>
         <?php if ($mine !== null): ?><optgroup label="My subjects"><?php foreach ($all as $s): if (!in_array((int) $s['id'], $mine, true)) continue; ?><option value="<?= (int) $s['id'] ?>"<?= (int) $s['id'] === $subjectId ? ' selected' : '' ?>><?= asg_h($s['subject'] . ' – ' . $s['class']) ?></option><?php endforeach; ?></optgroup><optgroup label="Other subjects (read only)"><?php endif; ?>
@@ -691,9 +841,42 @@ if (!function_exists('ln_ui_post')) {
           </div>
         <?php endif; ?>
       </div>
+      <?php
+        $targets = array_values(array_filter($all, fn($s) => $mine === null || in_array((int) $s['id'], $mine, true)));
+        $same = array_values(array_filter($targets, fn($s) => strcasecmp(trim($s['subject']), trim($subject['subject'])) === 0));
+        $other = array_values(array_filter($targets, fn($s) => strcasecmp(trim($s['subject']), trim($subject['subject'])) !== 0));
+      ?>
+      <?php if ($weeks && $targets): ?>
+        <form method="post" class="card shadow-sm mb-4" id="schemeCopy" onsubmit="if (!this.querySelector('input[name=&quot;targets[]&quot;]:checked')) { alert('Tick at least one class to copy to.'); return false; } return this.mode.value !== 'replace' || confirm('Replace the whole term in the ticked classes with this scheme?');">
+          <input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="ln_action" value="scheme_copy">
+          <input type="hidden" name="subject_id" value="<?= $subjectId ?>"><input type="hidden" name="term" value="<?= $term ?>">
+          <div class="card-header"><strong>Copy this scheme</strong> <span class="small text-muted">to other classes taking <?= asg_h($subject['subject']) ?>, or to another term</span></div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-7 mb-2" style="max-height:220px;overflow:auto">
+                <?php foreach ([[$same, ''], [$other, 'Other subjects']] as [$group, $title]): if (!$group) continue; ?>
+                  <?php if ($title): ?><div class="small text-muted mt-2 mb-1"><?= asg_h($title) ?></div><?php endif; ?>
+                  <?php foreach ($group as $s): ?>
+                    <div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="cp<?= (int) $s['id'] ?>" name="targets[]" value="<?= (int) $s['id'] ?>">
+                      <label class="custom-control-label small" for="cp<?= (int) $s['id'] ?>"><?= asg_h(trim($s['subject']) . ' – ' . trim($s['class'])) ?><?= (int) $s['id'] === $subjectId ? ' (this one, another term)' : '' ?></label></div>
+                  <?php endforeach; ?>
+                <?php endforeach; ?>
+              </div>
+              <div class="col-md-5 mb-2">
+                <label class="small mb-1" for="cpTerm">Into term</label>
+                <select class="custom-select custom-select-sm mb-2" id="cpTerm" name="to_term"><?php for ($t = 1; $t <= 3; $t++): ?><option value="<?= $t ?>"<?= $term === $t ? ' selected' : '' ?>>Term <?= $t ?></option><?php endfor; ?></select>
+                <div class="custom-control custom-radio"><input type="radio" class="custom-control-input" id="cpFill" name="mode" value="fill" checked><label class="custom-control-label small" for="cpFill">Only fill weeks that are empty there</label></div>
+                <div class="custom-control custom-radio mb-2"><input type="radio" class="custom-control-input" id="cpReplace" name="mode" value="replace"><label class="custom-control-label small" for="cpReplace">Replace the whole term there</label></div>
+                <button class="btn btn-sm btn-outline-primary"><span class="fe fe-copy mr-1"></span>Copy</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      <?php endif; ?>
     <?php elseif (!$all): ?>
       <div class="alert alert-info">There are no active subjects yet.</div>
     <?php endif; ?>
+    </div>
   </div></div>
 </div>
 <?php if ($subject && $canEdit): ?>

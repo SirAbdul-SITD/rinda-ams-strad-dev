@@ -13,6 +13,8 @@
  *                      optional C.A. column (assessment_types.assessment_id)
  *   assignment_scores  one row per pupil: status (done/late/missing/excused),
  *                      score, comment
+ *   assignment_submissions  work a parent handed in online for a pupil: one
+ *                      file (and note) per pupil, replaceable until it is marked
  *
  * Attachments are stored under super-admin/lms/uploads/assignments/ and are
  * only served through pages that check who is asking (asg_stream).
@@ -26,7 +28,7 @@ if (!function_exists('asg_ensure')) {
     function asg_ensure(PDO $pdo): void
     {
         static $done = false;
-        if ($done || (($_SESSION['asg_schema_v'] ?? 0) === 1)) {
+        if ($done || (($_SESSION['asg_schema_v'] ?? 0) === 2)) {
             return;
         }
         $has = function (string $col) use ($pdo): bool {
@@ -54,8 +56,20 @@ if (!function_exists('asg_ensure')) {
             UNIQUE KEY uq_asg_student (assignment_id, student_id),
             KEY idx_student (student_id)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        $pdo->exec("CREATE TABLE IF NOT EXISTS assignment_submissions (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            assignment_id INT NOT NULL,
+            student_id INT NOT NULL,
+            parent_id INT NULL,
+            file_path VARCHAR(255) NOT NULL,
+            file_name VARCHAR(255) NULL,
+            note VARCHAR(500) NULL,
+            submitted_at DATETIME NOT NULL,
+            UNIQUE KEY uq_asg_sub (assignment_id, student_id),
+            KEY idx_sub_student (student_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
         $done = true;
-        $_SESSION['asg_schema_v'] = 1;
+        $_SESSION['asg_schema_v'] = 2;
     }
 
     function asg_h($v): string
@@ -143,7 +157,8 @@ if (!function_exists('asg_ensure')) {
         }
         $st = $pdo->prepare("SELECT a.*, s.subject, c.class, CONCAT(t.first_name, ' ', t.last_name) AS teacher,
                     (SELECT COUNT(*) FROM students st WHERE st.class_id = a.class_id AND st.status = 1) AS pupils,
-                    (SELECT COUNT(*) FROM assignment_scores x WHERE x.assignment_id = a.id AND (x.status IS NOT NULL OR x.score IS NOT NULL)) AS marked
+                    (SELECT COUNT(*) FROM assignment_scores x WHERE x.assignment_id = a.id AND (x.marked_at IS NOT NULL OR x.score IS NOT NULL)) AS marked,
+                    (SELECT COUNT(*) FROM assignment_submissions u WHERE u.assignment_id = a.id) AS handed_in
                FROM assignments a JOIN subjects s ON s.id = a.subject_id JOIN classes c ON c.id = a.class_id
                LEFT JOIN staffs t ON t.id = a.teacher_id
               WHERE " . implode(' AND ', $where) . ' ORDER BY a.due_date IS NULL, a.due_date DESC, a.id DESC');
@@ -273,6 +288,10 @@ if (!function_exists('asg_ensure')) {
 
     function asg_delete(PDO $pdo, array $row): void
     {
+        foreach (asg_submissions($pdo, (int) $row['id']) as $sub) {
+            lms_delete_file($sub['file_path']);
+        }
+        $pdo->prepare('DELETE FROM assignment_submissions WHERE assignment_id = ?')->execute([(int) $row['id']]);
         $pdo->prepare('DELETE FROM assignment_scores WHERE assignment_id = ?')->execute([(int) $row['id']]);
         $pdo->prepare('DELETE FROM assignments WHERE id = ?')->execute([(int) $row['id']]);
         if (!empty($row['file_path'])) {
@@ -480,12 +499,14 @@ if (!function_exists('asg_ensure')) {
               WHERE ps.parent_id = ? AND ps.status = 1 AND s.status = 1 ORDER BY s.firstName");
         $st->execute([$parentId]);
         $kids = $st->fetchAll(PDO::FETCH_ASSOC);
-        $q = $pdo->prepare("SELECT a.*, sb.subject, CONCAT(t.first_name, ' ', t.last_name) AS teacher, x.status AS my_status, x.score AS my_score, x.comment AS my_comment
+        $q = $pdo->prepare("SELECT a.*, sb.subject, CONCAT(t.first_name, ' ', t.last_name) AS teacher, x.status AS my_status, x.score AS my_score, x.comment AS my_comment,
+                    u.id AS sub_id, u.file_name AS sub_name, u.note AS sub_note, u.submitted_at AS sub_at
                FROM assignments a JOIN subjects sb ON sb.id = a.subject_id LEFT JOIN staffs t ON t.id = a.teacher_id
                LEFT JOIN assignment_scores x ON x.assignment_id = a.id AND x.student_id = ?
+               LEFT JOIN assignment_submissions u ON u.assignment_id = a.id AND u.student_id = ?
               WHERE a.class_id = ? ORDER BY a.due_date < CURDATE(), CASE WHEN a.due_date < CURDATE() THEN NULL ELSE a.due_date END, a.due_date DESC, a.id DESC");
         foreach ($kids as &$k) {
-            $q->execute([(int) $k['id'], (int) $k['class_id']]);
+            $q->execute([(int) $k['id'], (int) $k['id'], (int) $k['class_id']]);
             $k['assignments'] = $q->fetchAll(PDO::FETCH_ASSOC);
         }
         return $kids;
@@ -510,5 +531,149 @@ if (!function_exists('asg_ensure')) {
         }
         lms_stream(['file_path' => $row['file_path'], 'file_name' => $row['attachment_name'] ?: basename((string) $row['file_path']),
             'title' => $row['title'], 'type' => 'document'], $download);
+    }
+    // ------------------------------------------------------------ handed in online
+
+    /** [student_id => submission row] for an assignment. */
+    function asg_submissions(PDO $pdo, int $assignmentId): array
+    {
+        $st = $pdo->prepare('SELECT * FROM assignment_submissions WHERE assignment_id = ?');
+        $st->execute([$assignmentId]);
+        $out = [];
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            $out[(int) $r['student_id']] = $r;
+        }
+        return $out;
+    }
+
+    function asg_submission(PDO $pdo, int $assignmentId, int $studentId): ?array
+    {
+        $st = $pdo->prepare('SELECT * FROM assignment_submissions WHERE assignment_id = ? AND student_id = ?');
+        $st->execute([$assignmentId, $studentId]);
+        return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
+
+    /** The parent's active child, if that child is in the assignment's class. */
+    function asg_parent_child(PDO $pdo, int $parentId, int $studentId, array $row): ?array
+    {
+        $st = $pdo->prepare('SELECT s.id, s.firstName, s.lastName FROM parent_student ps JOIN students s ON s.id = ps.student_id
+                              WHERE ps.parent_id = ? AND ps.status = 1 AND s.status = 1 AND s.id = ? AND s.class_id = ?');
+        $st->execute([$parentId, $studentId, (int) $row['class_id']]);
+        return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
+
+    /** True once the teacher has given a score; the parent can no longer change what was handed in. */
+    function asg_is_marked(PDO $pdo, int $assignmentId, int $studentId): bool
+    {
+        $st = $pdo->prepare('SELECT score FROM assignment_scores WHERE assignment_id = ? AND student_id = ?');
+        $st->execute([$assignmentId, $studentId]);
+        $v = $st->fetchColumn();
+        return $v !== false && $v !== null;
+    }
+
+    /**
+     * A parent hands in (or replaces) a pupil's work. Ticks "Handed in" (or "late")
+     * on the marking sheet when the teacher has not set a status yet.
+     */
+    function asg_submit(PDO $pdo, array $row, int $studentId, int $parentId, ?array $file, string $note): void
+    {
+        if (asg_is_marked($pdo, (int) $row['id'], $studentId)) {
+            throw new RuntimeException('This has already been marked, so it can no longer be changed.');
+        }
+        if (!$file || $file['error'] === UPLOAD_ERR_NO_FILE) {
+            throw new RuntimeException('Choose the file to hand in (a photo of the work, a PDF or a document).');
+        }
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            throw new RuntimeException($file['error'] === UPLOAD_ERR_INI_SIZE ? "The file is larger than the server's upload limit." : 'The file could not be uploaded. Please try again.');
+        }
+        if ($file['size'] > 20 * 1024 * 1024) {
+            throw new RuntimeException('The file is too large (20MB at most).');
+        }
+        try {
+            $ext = lms_check_upload_name((string) $file['name']);
+            $dir = lms_ensure_dir('assignments/handed-in');
+            // Pupils' work is only served through pages that check who is asking.
+            if (!is_file($dir . '.htaccess')) {
+                @file_put_contents($dir . '.htaccess', "# Handed-in homework: no direct web access.\n<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Deny from all\n</IfModule>\n");
+            }
+        } catch (Exception $e) {
+            throw new RuntimeException($e->getMessage());
+        }
+        $path = 'assignments/handed-in/' . uniqid('hw_', true) . '.' . $ext;
+        if (!move_uploaded_file($file['tmp_name'], $dir . basename($path))) {
+            throw new RuntimeException('Failed to save the file on the server.');
+        }
+        $name = mb_substr(basename(str_replace('\\', '/', (string) $file['name'])), 0, 255);
+        $note = mb_substr(trim($note), 0, 500);
+        $old = asg_submission($pdo, (int) $row['id'], $studentId);
+        if ($note === '' && $old) {
+            $note = (string) ($old['note'] ?? ''); // replacing only the file keeps the earlier note
+        }
+        try {
+            if ($old) {
+                $pdo->prepare('UPDATE assignment_submissions SET parent_id = ?, file_path = ?, file_name = ?, note = ?, submitted_at = NOW() WHERE id = ?')
+                    ->execute([$parentId, $path, $name, $note !== '' ? $note : null, (int) $old['id']]);
+            } else {
+                $pdo->prepare('INSERT INTO assignment_submissions (assignment_id, student_id, parent_id, file_path, file_name, note, submitted_at)
+                               VALUES (?, ?, ?, ?, ?, ?, NOW())')
+                    ->execute([(int) $row['id'], $studentId, $parentId, $path, $name, $note !== '' ? $note : null]);
+            }
+        } catch (Throwable $e) {
+            lms_delete_file($path);
+            throw $e;
+        }
+        if ($old) {
+            lms_delete_file($old['file_path']);
+        }
+        $late = $row['due_date'] && date('Y-m-d') > $row['due_date'];
+        $st = $pdo->prepare('SELECT id, status FROM assignment_scores WHERE assignment_id = ? AND student_id = ?');
+        $st->execute([(int) $row['id'], $studentId]);
+        $sc = $st->fetch(PDO::FETCH_ASSOC);
+        if (!$sc) {
+            $pdo->prepare('INSERT INTO assignment_scores (assignment_id, student_id, status) VALUES (?, ?, ?)')
+                ->execute([(int) $row['id'], $studentId, $late ? 'late' : 'done']);
+        } elseif ($sc['status'] === null || $sc['status'] === 'missing') {
+            $pdo->prepare('UPDATE assignment_scores SET status = ? WHERE id = ?')->execute([$late ? 'late' : 'done', (int) $sc['id']]);
+        }
+    }
+
+    /** A parent takes back what they handed in (only before it is marked). */
+    function asg_unsubmit(PDO $pdo, array $row, int $studentId): void
+    {
+        if (asg_is_marked($pdo, (int) $row['id'], $studentId)) {
+            throw new RuntimeException('This has already been marked, so it can no longer be removed.');
+        }
+        $old = asg_submission($pdo, (int) $row['id'], $studentId);
+        if (!$old) {
+            return;
+        }
+        $pdo->prepare('DELETE FROM assignment_submissions WHERE id = ?')->execute([(int) $old['id']]);
+        lms_delete_file($old['file_path']);
+        // Undo the automatic tick only if nothing else was recorded.
+        $pdo->prepare("UPDATE assignment_scores SET status = NULL WHERE assignment_id = ? AND student_id = ? AND status IN ('done','late')
+                         AND score IS NULL AND (comment IS NULL OR comment = '') AND marked_by IS NULL")
+            ->execute([(int) $row['id'], $studentId]);
+    }
+
+    /**
+     * Send the assignment's attachment, or with ?student=ID the work handed in for that
+     * pupil. The caller has already checked that the viewer may see this assignment.
+     */
+    function asg_stream_request(PDO $pdo, array $row): void
+    {
+        $sid = (int) ($_GET['student'] ?? 0);
+        $download = ($_GET['download'] ?? '') === '1';
+        if ($sid) {
+            $sub = asg_submission($pdo, (int) $row['id'], $sid);
+            if (!$sub) {
+                http_response_code(404);
+                echo 'Nothing was handed in for this pupil.';
+                exit;
+            }
+            lms_stream(['file_path' => $sub['file_path'], 'file_name' => $sub['file_name'] ?: basename((string) $sub['file_path']),
+                'title' => $row['title'], 'type' => 'document'], $download);
+            return;
+        }
+        asg_stream($row, $download);
     }
 }

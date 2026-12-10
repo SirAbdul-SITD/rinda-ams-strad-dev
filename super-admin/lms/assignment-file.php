@@ -9,4 +9,4 @@ if (!$row) {
     echo 'Not found.';
     exit;
 }
-asg_stream($row, ($_GET['download'] ?? '') === '1');
+asg_stream_request($pdo, $row);

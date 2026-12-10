@@ -153,6 +153,51 @@ function dbu_helper(PDO $pdo, string $stmt): bool
 $result = $_SESSION['dbu_result'] ?? null;
 unset($_SESSION['dbu_result']);
 
+// Old E-learning tables that nothing reads any more (their files were copied into the
+// library). Archiving renames them to archived_<name>; nothing is deleted, and Restore
+// puts the names back.
+const DBU_OLD_TABLES = [
+    'lms_audio', 'lms_documents', 'videos', 'lms_notes', 'materials',
+    'lms_video_stats', 'lms_audio_stats', 'video_stats', 'audio_stats',
+    'curriculums', 'curriculums_classes', 'curriculum_types', 'curriculum', 'curriculum_plans', 'curriculum_contents',
+    'courses', 'course_topics', 'course_materials', 'learning_materials', 'lesson_materials', 'lesson_assessments',
+    'ai_chat_history',
+];
+$dbuTables = array_map('strtolower', $pdo->query('SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()')->fetchAll(PDO::FETCH_COLUMN));
+$dbuLive = array_values(array_filter(DBU_OLD_TABLES, fn($t) => in_array($t, $dbuTables, true) && !in_array('archived_' . $t, $dbuTables, true)));
+$dbuArchived = array_values(array_filter(DBU_OLD_TABLES, fn($t) => in_array('archived_' . $t, $dbuTables, true) && !in_array($t, $dbuTables, true)));
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array($_POST['dbu_action'] ?? '', ['archive', 'restore'], true)) {
+    if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+        $_SESSION['dbu_result'] = ['error' => 'Your session expired. Please try again.'];
+    } else {
+        $archive = $_POST['dbu_action'] === 'archive';
+        $done = [];
+        try {
+            if ($archive) {
+                // Make sure every old file is in the library before its table is put away.
+                require_once __DIR__ . '/../../includes/lms-materials.php';
+                lms_ensure($pdo);
+                lms_migrate_legacy($pdo);
+            }
+            foreach ($archive ? $dbuLive : $dbuArchived as $t) {
+                $pdo->exec($archive ? "RENAME TABLE `$t` TO `archived_$t`" : "RENAME TABLE `archived_$t` TO `$t`");
+                $done[] = $t;
+            }
+            $msg = $archive ? 'Archived ' . count($done) . ' old table' . (count($done) === 1 ? '' : 's') . '. Nothing was deleted; use Restore to bring them back.'
+                            : 'Restored ' . count($done) . ' old table' . (count($done) === 1 ? '' : 's') . '.';
+            $_SESSION['dbu_result'] = ['notice' => $msg];
+            activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'update', 'settings/db-update.php',
+                ($archive ? 'Archived' : 'Restored') . ' old E-learning tables: ' . implode(', ', $done));
+        } catch (Throwable $e) {
+            error_log('db-update archive: ' . $e->getMessage());
+            $_SESSION['dbu_result'] = ['error' => 'Stopped after ' . count($done) . ' table(s): ' . $e->getMessage()];
+        }
+    }
+    header('Location: db-update.php');
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
         $_SESSION['dbu_result'] = ['error' => 'Your session expired. Please try again.'];
@@ -208,6 +253,8 @@ require_once __DIR__ . '/sidebar.php';
 
         <?php if (!empty($result['error'])): ?>
           <div class="alert alert-danger"><?= $h($result['error']) ?></div>
+        <?php elseif (!empty($result['notice'])): ?>
+          <div class="alert alert-success"><?= $h($result['notice']) ?></div>
         <?php elseif ($result): ?>
           <?php if (!$result['fails']): ?>
             <div class="alert alert-success">Done. All <?= (int) $result['ok'] ?> steps ran without problems (<?= $h($result['secs']) ?> seconds).</div>
@@ -238,6 +285,29 @@ require_once __DIR__ . '/sidebar.php';
               <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
               <button class="btn btn-primary"<?= is_readable($file) ? '' : ' disabled' ?>><span class="fe fe-database mr-1"></span>Run database update</button>
             </form>
+          </div>
+        </div>
+
+        <div class="card shadow-sm mb-4" id="dbuOld">
+          <div class="card-header"><strong>Old E-learning tables</strong></div>
+          <div class="card-body">
+            <p class="small text-muted">The previous E-learning pages kept materials, curriculum plans and courses in their own tables. Their files are now in the Materials library and nothing reads these tables. Archiving renames them (to <code>archived_…</code>) so they are out of the way; <strong>nothing is deleted</strong> and Restore puts them back. Take a <a href="backup.php">backup</a> first.</p>
+            <?php if ($dbuLive): ?>
+              <p class="small mb-2">Not archived yet: <?= $h(implode(', ', $dbuLive)) ?></p>
+              <form method="post" class="d-inline" onsubmit="return confirm('Archive <?= count($dbuLive) ?> old table(s)? Nothing is deleted and you can restore them.')">
+                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="dbu_action" value="archive">
+                <button class="btn btn-outline-primary mb-1"><span class="fe fe-archive mr-1"></span>Archive old tables</button>
+              </form>
+            <?php else: ?>
+              <p class="small mb-2"><span class="fe fe-check-circle text-success mr-1"></span>No old E-learning tables in use.</p>
+            <?php endif; ?>
+            <?php if ($dbuArchived): ?>
+              <p class="small mb-2 mt-2">Archived: <?= $h(implode(', ', $dbuArchived)) ?></p>
+              <form method="post" class="d-inline" onsubmit="return confirm('Restore the archived tables to their old names?')">
+                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="dbu_action" value="restore">
+                <button class="btn btn-outline-secondary btn-sm"><span class="fe fe-rotate-ccw mr-1"></span>Restore</button>
+              </form>
+            <?php endif; ?>
           </div>
         </div>
       </div>

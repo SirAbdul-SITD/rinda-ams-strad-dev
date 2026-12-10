@@ -9,4 +9,4 @@ if (!$row || (int) $row['teacher_id'] !== (int) $user_id) {
     echo 'Not found.';
     exit;
 }
-asg_stream($row, ($_GET['download'] ?? '') === '1');
+asg_stream_request($pdo, $row);

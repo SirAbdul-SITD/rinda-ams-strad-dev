@@ -250,6 +250,7 @@ if (!function_exists('asg_ui_post')) {
             </div>
             <div class="text-nowrap mt-2 mt-md-0">
               <span class="badge badge-<?= $dueClass ?>"><?= asg_h($dueText) ?></span>
+              <?php if ((int) ($r['handed_in'] ?? 0)): ?><span class="small text-primary ml-2"><span class="fe fe-upload"></span> <?= (int) $r['handed_in'] ?> handed in</span><?php endif; ?>
               <span class="small text-muted ml-2"><?= $marked ?>/<?= $pupils ?> marked</span>
             </div>
           </div>
@@ -343,22 +344,25 @@ if (!function_exists('asg_ui_post')) {
     {
         $id = (int) $row['id'];
         $sheet = asg_sheet($pdo, $row);
+        $subs = asg_submissions($pdo, $id);
         $caCols = asg_ca_columns($pdo, (int) $row['class_id']);
         $ca = $caCols[(int) ($row['ca_assessment_id'] ?? 0)] ?? null;
         [$dueText, $dueClass] = asg_due($row['due_date']);
         $max = (float) $row['max_score'];
         $fmt = fn($n) => rtrim(rtrim(number_format((float) $n, 2, '.', ''), '0'), '.');
         $scores = array_filter(array_column($sheet, 'score'), fn($s) => $s !== null);
-        $marked = count(array_filter($sheet, fn($p) => $p['status'] !== null || $p['score'] !== null));
+        $marked = count(array_filter($sheet, fn($p) => $p['marked_at'] !== null || $p['score'] !== null));
         $csrf = asg_ui_csrf();
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12">
-    <div class="d-flex flex-wrap align-items-center my-3">
+<style>@media print{.sidebar-left,.topnav,.asg-noprint,.alert{display:none!important}.main-content{margin:0!important;padding:0!important}}</style>
+    <div class="d-flex flex-wrap align-items-center my-3 asg-noprint">
       <div class="mr-auto"><a class="small" href="<?= asg_h($viewer['self']) ?>"><span class="fe fe-arrow-left"></span> All assignments</a>
         <h2 class="page-title mb-0"><?= asg_h($row['title']) ?></h2>
         <div class="text-muted small"><?= asg_h($row['subject'] . ' · ' . $row['class'] . ' · ' . ($row['teacher'] ?: 'No teacher')) ?><?= $row['session'] ? ' · ' . asg_h($row['session']) . ($row['term'] ? ', term ' . (int) $row['term'] : '') : '' ?></div></div>
       <div class="mt-2 mt-md-0">
+        <button type="button" class="btn btn-outline-secondary" onclick="window.print()"><span class="fe fe-printer mr-1"></span>Print</button>
         <a class="btn btn-outline-primary" href="<?= asg_h(asg_ui_url($viewer, 'edit=' . $id)) ?>"><span class="fe fe-edit-2 mr-1"></span>Edit</a>
         <form method="post" class="d-inline" onsubmit="return confirm('Delete this assignment and its marking? Scores already copied into C.A. stay on the result sheet.')">
           <input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="id" value="<?= $id ?>">
@@ -366,7 +370,16 @@ if (!function_exists('asg_ui_post')) {
       </div>
     </div>
     <?= asg_ui_flash() ?>
-    <div class="row">
+    <div class="d-none d-print-block">
+      <h3 class="mb-1"><?= asg_h((string) ($GLOBALS['SCH']['name'] ?? $GLOBALS['school_name'] ?? '')) ?></h3>
+      <h4 class="mb-1"><?= asg_h($row['title']) ?></h4>
+      <p class="mb-2"><?= asg_h($row['subject'] . ' · ' . $row['class'] . ' · ' . ($row['teacher'] ?: '')) ?> · Due <?= asg_h($row['due_date'] ? date('j M Y', strtotime((string) $row['due_date'])) : '–') ?> · Out of <?= $fmt($max) ?></p>
+      <p style="white-space:pre-wrap"><?= asg_h($row['description']) ?></p>
+      <table class="table table-sm table-bordered"><thead><tr><th style="width:36px">#</th><th>Pupil</th><th style="width:140px">Status</th><th style="width:90px">Score</th><th>Comment</th></tr></thead><tbody>
+        <?php foreach ($sheet as $i => $p): ?><tr><td><?= $i + 1 ?></td><td><?= asg_h($p['name']) ?></td><td><?= asg_h($p['status'] ? (ASG_STATUSES[$p['status']] ?? '') : '') ?><?= isset($subs[(int) $p['id']]) ? ' (online)' : '' ?></td><td><?= $p['score'] !== null ? $fmt($p['score']) : '' ?></td><td><?= asg_h($p['comment'] ?? '') ?></td></tr><?php endforeach; ?>
+      </tbody></table>
+    </div>
+    <div class="row asg-noprint">
       <div class="col-lg-4 mb-4"><div class="card shadow-sm h-100"><div class="card-body">
         <span class="badge badge-<?= $dueClass ?>"><?= asg_h($dueText) ?></span>
         <span class="small text-muted ml-2">Out of <?= $fmt($max) ?></span>
@@ -379,6 +392,7 @@ if (!function_exists('asg_ui_post')) {
         <form method="post"><input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="id" value="<?= $id ?>">
           <button class="btn btn-sm btn-outline-primary" name="asg_action" value="email" onclick="return confirm('Email the parents of <?= asg_h(addslashes((string) $row['class'])) ?> about this assignment?')"><span class="fe fe-mail mr-1"></span><?= $row['notified_at'] ? 'Email parents again' : 'Email parents' ?></button></form>
         <hr>
+        <div class="small text-muted">Handed in online: <?= count($subs) ?></div>
         <div class="small text-muted">Marked: <?= $marked ?> of <?= count($sheet) ?><?= $scores ? ' · average ' . $fmt(array_sum($scores) / count($scores)) . ' / ' . $fmt($max) : '' ?></div>
       </div></div></div>
       <div class="col-lg-8 mb-4">
@@ -391,7 +405,12 @@ if (!function_exists('asg_ui_post')) {
             <tbody>
               <?php foreach ($sheet as $p): $sid = (int) $p['id']; ?>
                 <tr>
-                  <td class="align-middle"><?= asg_h($p['name']) ?><div class="small text-muted"><?= asg_h($p['admission_no']) ?></div></td>
+                  <td class="align-middle"><?= asg_h($p['name']) ?><div class="small text-muted"><?= asg_h($p['admission_no']) ?></div>
+                    <?php if (isset($subs[$sid])): $u = $subs[$sid]; ?>
+                      <div class="small mt-1"><a href="<?= asg_h($viewer['file'] . '?id=' . $id . '&student=' . $sid) ?>" target="_blank" rel="noopener"><span class="fe fe-paperclip mr-1"></span>Handed in online</a>
+                        <span class="text-muted"><?= asg_h(date('j M, H:i', strtotime((string) $u['submitted_at']))) ?></span>
+                        <?= $u['note'] ? '<div class="text-muted" style="white-space:pre-wrap">"' . asg_h($u['note']) . '"</div>' : '' ?></div>
+                    <?php endif; ?></td>
                   <td><select class="custom-select custom-select-sm asg-status" name="status[<?= $sid ?>]" aria-label="Status for <?= asg_h($p['name']) ?>"><option value="">–</option>
                     <?php foreach (ASG_STATUSES as $k => $label): ?><option value="<?= $k ?>"<?= $p['status'] === $k ? ' selected' : '' ?>><?= asg_h($label) ?></option><?php endforeach; ?></select></td>
                   <td><input class="form-control form-control-sm" name="score[<?= $sid ?>]" inputmode="decimal" value="<?= $p['score'] !== null ? $fmt($p['score']) : '' ?>" aria-label="Score for <?= asg_h($p['name']) ?>"></td>
