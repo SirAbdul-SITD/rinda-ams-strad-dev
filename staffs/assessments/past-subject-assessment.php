@@ -25,7 +25,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
+  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
@@ -81,6 +81,17 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
         display: none;
         min-width: 720px;
       }
+    }
+
+    /* Marks table: scroll sideways when there are many C.A columns; subject stays visible. */
+    .card-body { background: inherit; }
+    .marks-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: inherit; }
+    .marks-wrap table, .marks-wrap thead, .marks-wrap tbody, .marks-wrap tr { background: inherit; }
+    .marks-wrap table { min-width: max-content; margin-bottom: 0; }
+    .marks-wrap th, .marks-wrap td { white-space: nowrap; vertical-align: middle; }
+    .marks-wrap th:first-child, .marks-wrap td:first-child {
+      position: sticky; left: 0; z-index: 2; background: inherit;
+      white-space: normal; min-width: 150px; max-width: 220px; box-shadow: 2px 0 4px rgba(0, 0, 0, .06);
     }
   </style>
 </head>
@@ -300,7 +311,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     <h4 class="card-title">Marks Entry for
                       <?= $subject_name ?> - <?= $class_name ?>, <?= $term_name ?> - <?= $session ?> Session
                     </h4>
-                    <table class="table table-hover">
+                    <div class="marks-wrap">
+<table class="table table-hover">
                       <thead>
                         <tr>
                           <th>Student Name</th>
@@ -348,7 +360,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                             echo "<input type='hidden' name='assessment_id' value='{$assessment_id}'>";
                             echo "<input type='hidden' name='session' value='{$session}'>";
                             echo "<input type='hidden' name='term' value='{$term}'>";
-                            echo "<input type='number' class='form-control' name='marks' value='{$marks['mark']}' style='width: 70px; margin-bottom: 3px;'>";
+                            echo "<input type='number' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "' style='width: 70px; margin-bottom: 3px;'>";
                             echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px' onclick='toggleButtonClass(this)'>Save</button>";
                             echo "</form>";
                             echo "</td>";
@@ -358,6 +370,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         ?>
                       </tbody>
                     </table>
+</div>
 
                   <?php } else { ?>
                     <div class="alert alert-danger alert-dismissible fade show" role="alert">

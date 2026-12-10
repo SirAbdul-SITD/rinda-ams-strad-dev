@@ -20,7 +20,7 @@ if (!isset($_POST['admission_no'])) {
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
+  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/select2.css">

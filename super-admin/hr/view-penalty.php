@@ -36,7 +36,7 @@ try {
     <title>View Penalty | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <link rel="icon" href="../assets/images/logo.jpg">
     <link rel="stylesheet" href="../css/simplebar.css">
-    <link href="overpass-font.css" rel="stylesheet">
+    <link href="../overpass-font.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/feather.css">
     <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
     <style>

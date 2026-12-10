@@ -21,7 +21,7 @@ function e($v): string
   <title>Attendance | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
 
   <link rel="stylesheet" href="../css/simplebar.css">
-  <link href="overpass-font.css" rel="stylesheet">
+  <link href="../overpass-font.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <link rel="stylesheet" href="../css/daterangepicker.css">
