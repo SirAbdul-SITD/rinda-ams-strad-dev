@@ -16,13 +16,11 @@ require_once('../settings.php');
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <!-- jquery -->
-  <script src="jquery-3.6.0.min.js"></script>
 
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
@@ -173,35 +171,27 @@ require_once('../settings.php');
                           <th>Class</th>
                           <th>Type</th>
                           <th>Total Fees</th>
+                          <th>Paid</th>
+                          <th>Balance</th>
 
                         </tr>
                       </thead>
                       <tbody>
                         <?php
                         try {
-                          $status = 'Paid';
-                          $type1 = 'School Fees (Weekdays & Weekends)';
-                          $type2 = 'School Fees (Weekends)';
-
-                          $sql = "SELECT DISTINCT s.id AS student_id, 
-                               CONCAT(s.firstName, ' ', s.lastName) AS full_name, 
-                               c.class, p.parent_id, 
-                               i.type, SUM(i.amount) AS total_amount
-                                FROM students s 
-                                INNER JOIN fees_invoices i ON i.student_id = s.id 
-                                INNER JOIN classes c ON c.id = i.class_id 
-                                LEFT JOIN parent_student p ON p.student_id = s.id 
-                                WHERE s.status = 1 
-                                  AND (i.type = :type1 OR i.type = :type2)
-                                  AND i.amount != 0 
-                                  AND (i.session = :session OR i.status != :status) 
-                                ORDER BY s.id ASC";
-
+                          // Students in an Islamiyyah class this session (from their Islamiyyah invoices).
+                          $sql = "SELECT s.id AS student_id, CONCAT(s.firstName, ' ', s.lastName) AS full_name,
+                                c.class, MAX(CASE WHEN i.type LIKE 'School Fees%' THEN i.type END) AS type,
+                                SUM(i.amount) AS total_amount, SUM(COALESCE(i.paid_amount, 0)) AS paid_amount
+                              FROM fees_invoices i
+                              INNER JOIN students s ON s.id = i.student_id
+                              INNER JOIN classes c ON c.id = i.class_id
+                              WHERE s.status = 1 AND i.session = :session AND i.amount != 0
+                                AND c.section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3)
+                              GROUP BY s.id, s.firstName, s.lastName, c.class
+                              ORDER BY s.firstName, s.lastName";
                           $stmt = $pdo->prepare($sql);
                           $stmt->bindParam(':session', $curr_session, PDO::PARAM_STR);
-                          $stmt->bindParam(':status', $status, PDO::PARAM_STR);
-                          $stmt->bindParam(':type1', $type1, PDO::PARAM_STR);
-                          $stmt->bindParam(':type2', $type2, PDO::PARAM_STR);
                           $stmt->execute();
                           $invoices = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (PDOException $e) {
@@ -227,17 +217,19 @@ require_once('../settings.php');
                               <?= $index + 1 ?>
                             </td>
                             <td>
-                              <?= $invoice['full_name'] ?>
+                              <?= htmlspecialchars((string) $invoice['full_name'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
                               <?= $invoice['class'] ?>
                             </td>
                             <td>
-                              <?= $displayType ?>
+                              <?= htmlspecialchars($displayType !== '' ? $displayType : '-', ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
                               <?= '₦' . number_format((float) $invoice['total_amount'], 2) ?>
                             </td>
+                            <td><?= '₦' . number_format((float) $invoice['paid_amount'], 2) ?></td>
+                            <td><?= '₦' . number_format(max(0, (float) $invoice['total_amount'] - (float) $invoice['paid_amount']), 2) ?></td>
                           </tr>
                         <?php endforeach; ?>
                       </tbody>

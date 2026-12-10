@@ -12,45 +12,94 @@ if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
 }
 $csrf = $_SESSION['csrf_token'];
 
-// ---- Handle POST: add member ----
-$flash = null;
+// ---- Handle POST: assign or check out ----
+// Rooms' "occupied" and each hostel's current student count follow the
+// students actually assigned this term. Checking out keeps the record.
+$flash = $_SESSION['hostel_member_flash'] ?? null;
+unset($_SESSION['hostel_member_flash']);
+$hostelRecount = function (array $hostelIds) use ($pdo, $curr_session, $term): void {
+    $pdo->prepare("UPDATE hostel_rooms r SET occupied = (SELECT COUNT(*) FROM hostel_members m
+        WHERE m.room_id = r.id AND m.status = 'active' AND m.session = ? AND m.term = ?)")->execute([$curr_session, $term]);
+    $st = $pdo->prepare("UPDATE hostels h SET current_students = (SELECT COUNT(*) FROM hostel_members m
+        WHERE m.hostel_id = h.id AND m.status = 'active' AND m.session = ? AND m.term = ?),
+        occupancy_percentage = IF(h.capacity > 0, 100 * (SELECT COUNT(*) FROM hostel_members m2
+        WHERE m2.hostel_id = h.id AND m2.status = 'active' AND m2.session = ? AND m2.term = ?) / h.capacity, 0) WHERE h.id = ?");
+    foreach (array_unique(array_filter($hostelIds)) as $hid) {
+        $st->execute([$curr_session, $term, $curr_session, $term, (int) $hid]);
+    }
+};
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $posted = $_POST['csrf_token'] ?? '';
+    $action = (string) ($_POST['action'] ?? 'assign');
     if (!is_string($posted) || !hash_equals($_SESSION['csrf_token'], $posted)) {
         $flash = ['type' => 'error', 'message' => 'Invalid session. Please refresh and try again.'];
+    } elseif ($action === 'checkout') {
+        $id = (int) ($_POST['id'] ?? 0);
+        try {
+            $st = $pdo->prepare("SELECT m.hostel_id, CONCAT(s.firstName, ' ', s.lastName) AS full_name FROM hostel_members m
+                INNER JOIN students s ON s.id = m.student_id WHERE m.id = ? AND m.status = 'active'");
+            $st->execute([$id]);
+            $row = $st->fetch(PDO::FETCH_ASSOC);
+            if (!$row) {
+                $flash = ['type' => 'error', 'message' => 'That student is not checked in.'];
+            } else {
+                $pdo->prepare("UPDATE hostel_members SET status = 'checked_out', check_out = CURDATE() WHERE id = ?")->execute([$id]);
+                $hostelRecount([(int) $row['hostel_id']]);
+                $flash = ['type' => 'success', 'message' => $row['full_name'] . ' checked out of the hostel.'];
+            }
+        } catch (PDOException $e) {
+            error_log('hostel-membership checkout failed: ' . $e->getMessage());
+            $flash = ['type' => 'error', 'message' => 'Unable to check the student out. Please try again.'];
+        }
     } else {
         $studentId = (int) ($_POST['student_id'] ?? 0);
         $hostelId  = (int) ($_POST['hostel_id'] ?? 0);
         $roomId    = !empty($_POST['room_id']) ? (int) $_POST['room_id'] : null;
-        $checkIn   = $_POST['check_in'] ?? null;
+        $checkIn   = (string) ($_POST['check_in'] ?? '');
+        $checkIn   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $checkIn) ? $checkIn : date('Y-m-d');
 
         if ($studentId <= 0 || $hostelId <= 0) {
             $flash = ['type' => 'error', 'message' => 'Please select both a student and a hostel.'];
         } else {
             try {
-                $stmt = $pdo->prepare(
-                    'INSERT INTO hostel_members (student_id, hostel_id, room_id, session, term, check_in, status)
-                     VALUES (:student_id, :hostel_id, :room_id, :session, :term, :check_in, "active")'
-                );
-                $stmt->execute([
-                    ':student_id' => $studentId,
-                    ':hostel_id'  => $hostelId,
-                    ':room_id'    => $roomId,
-                    ':session'    => $curr_session,
-                    ':term'       => $term,
-                    ':check_in'   => $checkIn ?: date('Y-m-d'),
-                ]);
-                $flash = ['type' => 'success', 'message' => 'Student assigned to hostel.'];
+                $room = null;
+                if ($roomId) {
+                    $st = $pdo->prepare("SELECT r.id, r.hostel_id, r.capacity, r.room_number, (SELECT COUNT(*) FROM hostel_members m
+                        WHERE m.room_id = r.id AND m.status = 'active' AND m.session = ? AND m.term = ?) AS used FROM hostel_rooms r WHERE r.id = ?");
+                    $st->execute([$curr_session, $term, $roomId]);
+                    $room = $st->fetch(PDO::FETCH_ASSOC) ?: null;
+                }
+                $st = $pdo->prepare('SELECT id, status, hostel_id FROM hostel_members WHERE student_id = ? AND session = ? AND term = ?');
+                $st->execute([$studentId, $curr_session, $term]);
+                $existing = $st->fetch(PDO::FETCH_ASSOC) ?: null;
+                if ($roomId && (!$room || (int) $room['hostel_id'] !== $hostelId)) {
+                    $flash = ['type' => 'error', 'message' => 'That room is not in the chosen hostel.'];
+                } elseif ($room && (int) $room['capacity'] > 0 && (int) $room['used'] >= (int) $room['capacity']) {
+                    $flash = ['type' => 'error', 'message' => 'Room ' . $room['room_number'] . ' is full.'];
+                } elseif ($existing && $existing['status'] === 'active') {
+                    $flash = ['type' => 'error', 'message' => 'This student is already assigned to a hostel for the current term. Check them out first to move them.'];
+                } elseif ($existing) {
+                    // Checked out earlier this term: check them back in (the record is reused).
+                    $pdo->prepare("UPDATE hostel_members SET hostel_id = ?, room_id = ?, check_in = ?, check_out = NULL, status = 'active' WHERE id = ?")
+                        ->execute([$hostelId, $roomId, $checkIn, (int) $existing['id']]);
+                    $hostelRecount([$hostelId, (int) $existing['hostel_id']]);
+                    $flash = ['type' => 'success', 'message' => 'Student assigned to hostel.'];
+                } else {
+                    $pdo->prepare('INSERT INTO hostel_members (student_id, hostel_id, room_id, session, term, check_in, status)
+                         VALUES (?, ?, ?, ?, ?, ?, "active")')
+                        ->execute([$studentId, $hostelId, $roomId, $curr_session, $term, $checkIn]);
+                    $hostelRecount([$hostelId]);
+                    $flash = ['type' => 'success', 'message' => 'Student assigned to hostel.'];
+                }
             } catch (PDOException $e) {
                 error_log('hostel-membership add failed: ' . $e->getMessage());
-                if ((int) $e->getCode() === 23000) {
-                    $flash = ['type' => 'error', 'message' => 'This student is already assigned to a hostel for the current term.'];
-                } else {
-                    $flash = ['type' => 'error', 'message' => 'Unable to assign student. Please try again.'];
-                }
+                $flash = ['type' => 'error', 'message' => 'Unable to assign student. Please try again.'];
             }
         }
     }
+    $_SESSION['hostel_member_flash'] = $flash;
+    header('Location: hostel-membership.php');
+    exit;
 }
 
 // ---- Load data ----
@@ -98,7 +147,7 @@ try {
 }
 
 try {
-    $rooms = $pdo->query('SELECT id, hostel_id, room_number, capacity, occupied FROM hostel_rooms ORDER BY room_number')
+    $rooms = $pdo->query('SELECT id, hostel_id, room_number, capacity, occupied FROM hostel_rooms WHERE status = 1 ORDER BY room_number')
                  ->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     // hostel_rooms may not yet exist; degrade gracefully
@@ -150,6 +199,7 @@ require_once __DIR__ . '/sidebar.php';
                   <th>Room</th>
                   <th>Check-in</th>
                   <th>Status</th>
+                  <th></th>
                 </tr>
               </thead>
               <tbody>
@@ -168,6 +218,14 @@ require_once __DIR__ . '/sidebar.php';
                       <td>
                         <span class="badge badge-success"><?= htmlspecialchars((string) $m['status'], ENT_QUOTES, 'UTF-8') ?></span>
                       </td>
+                      <td class="text-right">
+                        <form method="post" class="m-0" onsubmit="return confirm('Check this student out of the hostel?')">
+                          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
+                          <input type="hidden" name="action" value="checkout">
+                          <input type="hidden" name="id" value="<?= (int) $m['id'] ?>">
+                          <button type="submit" class="btn btn-sm btn-outline-secondary">Check out</button>
+                        </form>
+                      </td>
                     </tr>
                   <?php endforeach; ?>
               </tbody>
@@ -184,6 +242,7 @@ require_once __DIR__ . '/sidebar.php';
     <div class="modal-dialog" role="document">
       <form method="post" action="">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
+        <input type="hidden" name="action" value="assign">
         <div class="modal-content">
           <div class="modal-header">
             <h5 class="modal-title" id="addMemberModalLabel">Assign Student to Hostel</h5>
@@ -249,6 +308,11 @@ require_once __DIR__ . '/sidebar.php';
 <?php
 $extraScripts = <<<'HTML'
 <script>
+  // Only show the rooms of the chosen hostel.
+  $('#hostel_id').on('change', function () {
+    var h = $(this).val();
+    $('#room_id').val('').find('option[data-hostel]').each(function () { $(this).prop('hidden', $(this).data('hostel') + '' !== h); });
+  }).trigger('change');
   if ($.fn && $.fn.DataTable) {
     $('#hostelMembersTable').DataTable({
       language: { emptyTable: 'No students allocated to a hostel for this term yet.' },

@@ -22,7 +22,6 @@ if (!$invoiceCheck->fetchColumn()) {
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <!-- Date Range Picker CSS -->

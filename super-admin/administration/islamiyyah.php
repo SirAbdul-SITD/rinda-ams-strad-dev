@@ -8,11 +8,10 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Islamiyyah Members | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Islamiyyah Invoices | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
@@ -214,6 +213,7 @@
         INNER JOIN classes c ON i.class_id = c.id
         LEFT JOIN parent_student ps ON ps.student_id = s.id
         WHERE s.status = 1 
+        AND c.section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3)
         AND i.amount != 0 
         AND (i.session = :session OR i.status != :status) 
         ORDER BY i.term ASC, full_name ASC";
@@ -340,74 +340,6 @@
   </div> <!-- .wrapper -->
 
 
-  <!-- new Modal-->
-  <div class="modal fade" id="newModal" tabindex="-1" role="dialog" aria-labelledby="newModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="newModalLabel">Add New Fee Type</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body">
-          <form id="newForm">
-            <div class="form-group">
-              <label for="fee-name" class="col-form-label">Fees Type:</label>
-              <input type="text" class="form-control" id="fee-name" required>
-            </div>
-            <div class="form-group">
-              <label for="fee-amount" class="col-form-label">Amount:</label>
-              <input type="number" class="form-control" id="fee-amount" required>
-            </div>
-            <div class="form-row">
-              <div class="form-group col-md-6">
-                <label for="custom-subject">Duration</label>
-                <select class="custom-select" id="custom-subject" name="subject" required>
-                  <!-- Options for subject -->
-                  <option selected disabled>Select</option>
-                  <option value="1">One-time Payment</option>
-                  <option value="2">Weekly</option>
-                  <option value="3">Monthly</option>
-                  <option value="4">Per Term</option>
-                  <option value="5">Per session</option>
-                </select>
-              </div>
-
-              <div class="form-group col-md-6">
-                <label for="custom-class">Class <span><small>optional</small></span></label>
-                <select class="custom-select" id="custom-class" name="class" required>
-                  <!-- Options for class -->
-                  <option selected disabled>Select</option>
-                  <option value="Grade 1">Grade 1</option>
-                  <option value="Grade 2">Grade 2</option>
-                  <option value="Grade 3">Grade 3</option>
-                  <option value="Grade 4">Grade 4</option>
-                  <option value="Grade 5">Grade 5</option>
-                  <option value="Grade 6">Grade 6</option>
-                  <option value="Grade 7">Grade 7</option>
-                  <option value="Grade 8">Grade 8</option>
-                  <option value="Grade 9">Grade 9</option>
-                  <option value="Grade 10">Grade 10</option>
-                  <option value="Grade 11">Grade 11</option>
-                  <option value="Grade 12">Grade 12</option>
-                </select>
-              </div>
-            </div>
-          </form>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn mb-2 btn-primary w-100" id="saveBtn">Save
-            Changes</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-
-  <!-- end new -->
-
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
@@ -429,41 +361,6 @@
     });
   </script>
   <script src="../js/apps.js"></script>
-  <script>
-    $(document).ready(function () {
-
-      // Event listener for saving changes
-      $('#saveBtn').on('click', function () {
-
-        var newTitle = $('#fee-name').val();
-        var newAmount = $('#fee-amount').val();
-        var newClass = $('#custom-class').val();
-        var newSubject = $('#custom-subject').val();
-
-        // Perform AJAX request to update fee information in the database
-        $.ajax({
-          url: 'add-fee.php',
-          type: 'POST',
-          data: {
-            title: newTitle,
-            class: newClass,
-            subject: newSubject
-          },
-          success: function (response) {
-            // Handle success
-            console.log(response);
-            // Optionally update the UI to reflect the changes
-            // For example, update the title of the fee row
-            $('#newModal').modal('hide');
-          },
-          error: function (xhr, status, error) {
-            // Handle error
-            console.error(xhr.responseText);
-          }
-        });
-      });
-    });
-  </script>
 </body>
 
 </html>

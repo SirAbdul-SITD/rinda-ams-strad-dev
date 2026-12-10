@@ -14,13 +14,11 @@
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <!-- jquery -->
-  <script src="jquery-3.6.0.min.js"></script>
 
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
@@ -356,7 +354,7 @@
                   </button>
                 </div>
                 <div class="modal-body">
-                  Are you sure you want to delete this fee?
+                  Delete this plan? Plans that students are or were subscribed to cannot be deleted.
                 </div>
                 <div class="modal-footer">
                   <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
@@ -448,10 +446,10 @@
         url: 'update-breakfast.php',
         type: 'POST',
         data: form.serialize(),
+        dataType: 'json',
         success: function (response) {
-          // Handle success
-          console.log(response);
-          displayPopup('Information updated successfully.', true);
+          if (!response.success) { displayPopup(response.message || 'Could not save the changes.', false); return; }
+          displayPopup(response.message || 'Information updated successfully.', true);
           // Optionally update the UI to reflect the changes
           // For example, update the title of the fee row
           $('#editModal').modal('hide');
@@ -498,6 +496,24 @@
             console.error(xhr.responseText);
           }
         });
+      });
+    });
+  </script>
+  <script>
+    // Delete a plan (refused when students are or were subscribed to it).
+    $(function () {
+      var removeId = null;
+      $('.table').on('click', '.dropdown-item.remove', function () {
+        removeId = $(this).closest('tr').find('.edit-breakfast-id').val();
+        $('#confirmationModal').modal('show');
+      });
+      $('#confirmationModal .confirm-remove').off('click').on('click', function () {
+        var btn = $(this).prop('disabled', true);
+        $.post('remove-plan.php', { kind: 'breakfast', id: removeId, csrf_token: <?= json_encode((string) ($_SESSION['csrf_token'] ?? '')) ?> }, null, 'json').done(function (r) {
+          $('#confirmationModal').modal('hide');
+          displayPopup(r.message, r.success);
+          if (r.success) { setTimeout(function () { location.reload(); }, 1000); }
+        }).fail(function () { displayPopup('Could not delete the plan. Try again.', false); }).always(function () { btn.prop('disabled', false); });
       });
     });
   </script>

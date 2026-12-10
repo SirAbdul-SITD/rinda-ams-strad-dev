@@ -72,14 +72,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Handle delete action
-if (isset($_GET['delete_id'])) {
-  $id = (int) $_GET['delete_id'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
+  $id = (int) $_POST['delete_id'];
 
   try {
-    $inUse = $pdo->prepare("SELECT COUNT(*) FROM hostel_members WHERE hostel_id = ? AND status = 'active'");
+    $inUse = $pdo->prepare("SELECT COUNT(*) FROM hostel_members WHERE hostel_id = ?");
     $inUse->execute([$id]);
-    if ($inUse->fetchColumn() > 0) {
-      $_SESSION['hostel_flash'] = ['error', 'Students are still checked in to this hostel. Check them out first.'];
+    if (!hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+      $_SESSION['hostel_flash'] = ['error', 'Your session expired. Reload the page and try again.'];
+    } elseif ($inUse->fetchColumn() > 0) {
+      $_SESSION['hostel_flash'] = ['error', 'This hostel has student records (current or past), so it cannot be deleted. Edit it instead.'];
     } else {
       $pdo->prepare('DELETE FROM hostel_rooms WHERE hostel_id = ?')->execute([$id]);
       $stmt = $pdo->prepare("DELETE FROM hostels WHERE id = :id");
@@ -161,11 +163,10 @@ if (isset($_GET['edit_id'])) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Rinda AMS | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Hostels | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
@@ -403,8 +404,11 @@ if (isset($_GET['edit_id'])) {
                               </button>
                               <div class="dropdown-menu dropdown-menu-right">
                                 <a class="dropdown-item" href="?edit_id=<?= $hostel['id'] ?>">Edit</a>
-                                <a class="dropdown-item delete-hostel" href="?delete_id=<?= $hostel['id'] ?>"
-                                  onclick="return confirm('Are you sure you want to delete this hostel?')">Remove</a>
+                                <form method="post" class="m-0" onsubmit="return confirm('Are you sure you want to delete this hostel?')">
+                                  <input type="hidden" name="delete_id" value="<?= (int) $hostel['id'] ?>">
+                                  <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                                  <button type="submit" class="dropdown-item delete-hostel">Remove</button>
+                                </form>
                               </div>
                             </td>
                           </tr>

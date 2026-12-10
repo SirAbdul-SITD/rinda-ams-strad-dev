@@ -49,7 +49,6 @@ try {
     }
 
     $current_term = max(1, min(3, (int) $term));
-    $invoice_ref = 'GHA_inv' . time() . bin2hex(random_bytes(3));
 
     $pdo->beginTransaction();
 
@@ -70,7 +69,7 @@ try {
         if (array_sum($per_term) == 0) {
             // Annual-only fee: invoice it once, in the current term
             if ((float) $fee['annual'] > 0) {
-                $insert->execute([$fee['id'], $invoice_ref, $student_id, $class_id, $fee['type'], (float) $fee['annual'], 'Annual', $curr_session, $current_term]);
+                $insert->execute([$fee['id'], 'GHA_inv' . time() . bin2hex(random_bytes(3)), $student_id, $class_id, $fee['type'], (float) $fee['annual'], 'Annual', $curr_session, $current_term]);
                 $grand_total += (float) $fee['annual'];
             }
             continue;
@@ -78,7 +77,7 @@ try {
 
         for ($t = $current_term; $t <= 3; $t++) {
             if ($per_term[$t] > 0) {
-                $insert->execute([$fee['id'], $invoice_ref, $student_id, $class_id, $fee['type'], $per_term[$t], 'Per Term', $curr_session, $t]);
+                $insert->execute([$fee['id'], 'GHA_inv' . time() . bin2hex(random_bytes(3)), $student_id, $class_id, $fee['type'], $per_term[$t], 'Per Term', $curr_session, $t]);
                 $grand_total += $per_term[$t];
             }
         }
