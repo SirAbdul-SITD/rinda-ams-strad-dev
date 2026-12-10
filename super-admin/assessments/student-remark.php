@@ -3,6 +3,7 @@ require_once('../settings.php');
 require_once __DIR__ . '/../../includes/grading.php';
 require_once __DIR__ . '/../../includes/result-highest.php';
 require_once __DIR__ . '/../../includes/result-class.php';
+require_once __DIR__ . '/../../includes/result-teacher.php';
 $GRADING = grading_scale($pdo);
 $GRADE_BEST_CA = grading_best_ca($pdo);
 
@@ -293,15 +294,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                 <p class="text-muted">Class Teacher </p>
                                 <p class="student-height">
                                   <?php
-                                  $pos = 1;
                                   $class_id = $student['class_id'];
-                                  $count = "SELECT a.teacher_id, CONCAT(s.first_name, ' ', s.last_name) AS full_name FROM assigned_classes a INNER JOIN staffs s ON a.teacher_id = s.id WHERE a.class_id = :class_id AND a.pos = :pos";
-                                  $stmt = $pdo->prepare($count);
-                                  $stmt->bindParam(':class_id', $class_id);
-                                  $stmt->bindParam(':pos', $pos);
-                                  $stmt->execute();
-                                  $class_teacher = $stmt->fetch(PDO::FETCH_ASSOC);
-                                  echo displayIfEmpty($class_teacher['full_name'] ?? '');
+                                  echo displayIfEmpty(result_class_teacher_name($pdo, $class_id, 1, $session, $term, $RESULT_PAST));
 
                                   ?>
                                 </p>
@@ -359,15 +353,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                 <p class="text-muted">Class Teacher Assisstant </p>
                                 <p class="student-city">
                                   <?php
-                                  $pos = 2;
                                   $class_id = $student['class_id'];
-                                  $count = "SELECT a.teacher_id, CONCAT(s.first_name, ' ', s.last_name) AS full_name FROM assigned_classes a INNER JOIN staffs s ON a.teacher_id = s.id WHERE a.class_id = :class_id AND a.pos = :pos";
-                                  $stmt = $pdo->prepare($count);
-                                  $stmt->bindParam(':class_id', $class_id);
-                                  $stmt->bindParam(':pos', $pos);
-                                  $stmt->execute();
-                                  $class_teacher = $stmt->fetch(PDO::FETCH_ASSOC);
-                                  echo displayIfEmpty($class_teacher['full_name'] ?? '');
+                                  echo displayIfEmpty(result_class_teacher_name($pdo, $class_id, 2, $session, $term, $RESULT_PAST));
 
                                   ?>
                                 </p>

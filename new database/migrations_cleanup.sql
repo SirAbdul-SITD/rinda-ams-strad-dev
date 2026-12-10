@@ -1086,6 +1086,20 @@ CREATE TABLE IF NOT EXISTS parent_fee_notices (
   KEY idx_parent_fee_notices_student (student_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Class teacher and assistant recorded per class per term, so past results
+-- show who taught the class that term (assigned_classes only holds today's).
+CREATE TABLE IF NOT EXISTS class_teacher_terms (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  session VARCHAR(50) NOT NULL,
+  term VARCHAR(50) NOT NULL,
+  class_id INT NOT NULL,
+  pos TINYINT NOT NULL,
+  teacher_id INT NULL,
+  teacher_name VARCHAR(255) NOT NULL DEFAULT '',
+  updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_class_teacher_terms (session, term, class_id, pos)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 DROP PROCEDURE IF EXISTS rinda_auto_increment_id;
 DROP PROCEDURE IF EXISTS rinda_add_column;
 DROP PROCEDURE IF EXISTS rinda_modify_column;
