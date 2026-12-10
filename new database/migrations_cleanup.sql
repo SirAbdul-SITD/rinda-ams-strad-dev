@@ -927,6 +927,35 @@ DELETE ps FROM parent_student ps
 -- Parent shop orders: only `total` is used; `total_amount` was required too.
 CALL rinda_modify_column('orders', 'total_amount', 'DECIMAL(10,2) NOT NULL DEFAULT 0');
 
+-- Fee invoices: payment history (instalments) and extra charges. fees_invoices itself is unchanged.
+CREATE TABLE IF NOT EXISTS fee_payments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  invoice_id INT NOT NULL,
+  amount DECIMAL(14,2) NOT NULL,
+  method VARCHAR(30) NOT NULL DEFAULT '',
+  paid_on DATE NOT NULL,
+  reference VARCHAR(100) NOT NULL DEFAULT '',
+  note VARCHAR(255) NOT NULL DEFAULT '',
+  recorded_by INT NULL,
+  recorded_by_name VARCHAR(150) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  voided_at DATETIME NULL,
+  voided_by_name VARCHAR(150) NULL,
+  void_reason VARCHAR(255) NULL,
+  KEY idx_fee_payments_invoice (invoice_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE IF NOT EXISTS fee_invoice_charges (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  invoice_id INT NOT NULL,
+  amount_before DECIMAL(14,2) NOT NULL,
+  added_amount DECIMAL(14,2) NOT NULL,
+  reason VARCHAR(255) NOT NULL DEFAULT '',
+  added_by INT NULL,
+  added_by_name VARCHAR(150) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_fee_invoice_charges_invoice (invoice_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 DROP PROCEDURE IF EXISTS rinda_auto_increment_id;
 DROP PROCEDURE IF EXISTS rinda_add_column;
 DROP PROCEDURE IF EXISTS rinda_modify_column;

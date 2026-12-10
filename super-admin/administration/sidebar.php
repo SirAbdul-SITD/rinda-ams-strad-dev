@@ -10,6 +10,7 @@ render_module_sidebar([
     ['label' => 'General Fees', 'href' => 'fees.php', 'icon' => 'layers'],
     ['label' => 'Student Invoices', 'href' => 'invoices.php', 'icon' => 'file-text',
      'match' => ['invoice.php', 'update-invoice-status.php']],
+    ['label' => 'Create Invoices', 'href' => 'create-invoices.php', 'icon' => 'plus-square'],
     ['label' => 'School Expenses', 'href' => 'expenses.php', 'icon' => 'credit-card'],
 
     ['heading' => 'School'],

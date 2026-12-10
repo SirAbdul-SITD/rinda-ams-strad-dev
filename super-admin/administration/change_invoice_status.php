@@ -9,6 +9,7 @@
 declare(strict_types=1);
 
 require '../settings.php';
+require_once __DIR__ . '/../../includes/fee-ledger.php';
 header('Content-Type: application/json');
 
 function invoice_respond(bool $ok, string $message): void
@@ -93,9 +94,26 @@ try {
         invoice_respond(true, 'Nothing changed: the invoice is already ' . $status . '.');
     }
 
+    $chargeReason = mb_substr(trim((string) ($_POST['charge_reason'] ?? '')), 0, 255);
+    fee_ledger_ensure($pdo);
+    $pdo->beginTransaction();
     $pdo->prepare('UPDATE fees_invoices SET status = ?, amount = ?, paid_amount = ?, updated_by = ? WHERE id = ?')
         ->execute([$status, $amount, $paid, (int) $user_id, $invoiceId]);
+    if ($additional > 0) {
+        // Keep the amount the invoice had before this extra charge.
+        $pdo->prepare('INSERT INTO fee_invoice_charges (invoice_id, amount_before, added_amount, reason, added_by, added_by_name) VALUES (?, ?, ?, ?, ?, ?)')
+            ->execute([$invoiceId, $oldAmount, $additional, $chargeReason, (int) $user_id, (string) $full_name]);
+    }
+    if ($paid - $oldPaid > 0.004) {
+        // Money marked as received here also goes into the payment history.
+        $pdo->prepare("INSERT INTO fee_payments (invoice_id, amount, method, paid_on, note, recorded_by, recorded_by_name) VALUES (?, ?, '', CURDATE(), ?, ?, ?)")
+            ->execute([$invoiceId, round($paid - $oldPaid, 2), 'Recorded with Change status (' . $status . ')', (int) $user_id, (string) $full_name]);
+    }
+    $pdo->commit();
 } catch (PDOException $e) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
     error_log('change_invoice_status: ' . $e->getMessage());
     invoice_respond(false, 'Could not update the invoice.');
 }
@@ -106,7 +124,8 @@ activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'Invoice 
     sprintf('Invoice #%d (%s) %s, %s %s, %s: %s, paid %s of %s -> %s, paid %s of %s',
         $invoiceId, (string) $invoice['invoice_ref'], (string) ($invoice['student'] ?? 'student ' . $invoice['student_id']), (string) $invoice['type'],
         $terms[(int) $invoice['term']] ?? 'Term ' . $invoice['term'], (string) $invoice['session'],
-        (string) $invoice['status'], $n($oldPaid), $n($oldAmount), $status, $n((float) $paid), $n($amount)));
+        (string) $invoice['status'], $n($oldPaid), $n($oldAmount), $status, $n((float) $paid), $n($amount))
+    . ($additional > 0 ? ' (extra charge ' . $n($additional) . ($chargeReason !== '' ? ': ' . $chargeReason : '') . ')' : ''));
 
 // Email the student's parents (best effort; the update is already saved).
 $studentId = (int) $invoice['student_id'];
@@ -133,7 +152,7 @@ if ($studentId > 0) {
             <h2>Invoice Status: " . $h($status) . "</h2>
             <p>{$comments[$status]}</p>
             <p>Invoice reference: " . $h($invoice['invoice_ref']) . "</p>
-            <p>You can follow <a href='" . $h($SCH['parent_portal_url']) . "/dashboard/invoices.php'>this link</a> to log in and view all invoices.</p>
+            <p>You can follow <a href='" . $h($SCH['parent_portal_url']) . "/dashboard/invoice.php'>this link</a> to log in and view all invoices.</p>
             </body></html>";
         $headers = 'From: ' . $SCH['mail_from'] . "\r\n"
             . "Content-Type: text/html; charset=UTF-8\r\n";

@@ -19,7 +19,17 @@ if (!function_exists('fee_receipt_load')) {
             WHERE i.id = ?");
         $stmt->execute([$id]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $row ?: null;
+        if (!$row) {
+            return null;
+        }
+        // Payment history (instalments), when the school has recorded any.
+        require_once __DIR__ . '/fee-ledger.php';
+        try {
+            $row['_payments'] = array_values(array_filter(fee_payments_for($pdo, (int) $row['id']), fn($p) => empty($p['voided_at'])));
+        } catch (Throwable $e) {
+            $row['_payments'] = [];
+        }
+        return $row;
     }
 
     /** True when the invoice has a payment recorded, so a receipt makes sense. */
@@ -137,6 +147,16 @@ if (!function_exists('fee_receipt_load')) {
           <td class="n"><?= $naira($amount) ?></td></tr>
         <?php if ($discount > 0): ?>
           <tr><td>Discount approved</td><td class="n">&minus;<?= $naira($discount) ?></td></tr>
+        <?php endif; ?>
+        <?php if (!empty($inv['_payments'])):
+            $earlier = round((float) ($inv['paid_amount'] ?? 0) - array_sum(array_map(fn($p) => (float) $p['amount'], $inv['_payments'])), 2); ?>
+          <?php if ($earlier > 0.004): ?>
+            <tr><td style="color:#6b7280">Paid earlier</td><td class="n"><?= $naira($earlier) ?></td></tr>
+          <?php endif; ?>
+          <?php foreach ($inv['_payments'] as $p): ?>
+            <tr><td style="color:#6b7280">Payment <?= $h(date('j M Y', strtotime((string) $p['paid_on']))) ?><?= $p['method'] !== '' ? ' &middot; ' . $h($p['method']) : '' ?><?= $p['reference'] !== '' ? ' &middot; ref ' . $h($p['reference']) : '' ?></td>
+              <td class="n"><?= $naira($p['amount']) ?></td></tr>
+          <?php endforeach; ?>
         <?php endif; ?>
         <tr class="total"><td>Amount paid</td><td class="n"><?= $naira($paid) ?></td></tr>
         <tr><td>Balance outstanding</td><td class="n"><?= $naira($balance) ?></td></tr>

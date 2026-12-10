@@ -1,8 +1,9 @@
 <?php require_once '../settings.php';
+require_once __DIR__ . '/../../includes/fee-ledger.php';
 
 // Opened from Student Invoices (POST invoice_id) or Islamiyyah Invoices (GET id, or an old ?ref= link).
 $invoiceId = (int) ($_POST['invoice_id'] ?? $_GET['id'] ?? 0);
-$back = basename((string) parse_url((string) ($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_PATH)) === 'islamiyyah.php' ? 'islamiyyah.php' : 'invoices.php';
+$back = (($_GET['from'] ?? '') === 'islamiyyah' || basename((string) parse_url((string) ($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_PATH)) === 'islamiyyah.php') ? 'islamiyyah.php' : 'invoices.php';
 if ($invoiceId <= 0 && ($ref = trim((string) ($_POST['ref'] ?? $_GET['ref'] ?? ''))) !== '') {
   // A reference only identifies one invoice when no other invoice shares it.
   $st = $pdo->prepare('SELECT id FROM fees_invoices WHERE invoice_ref = ? LIMIT 2');
@@ -28,6 +29,12 @@ $termNames = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
 $invAmount = (float) $inv['amount'];
 $invPaid = (float) ($inv['paid_amount'] ?? 0);
 $hv = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+$payments = fee_payments_for($pdo, (int) $inv['id']);
+$charges = fee_charges_for($pdo, (int) $inv['id']);
+$paymentsTotal = fee_payments_total($payments);
+$earlierPaid = round($invPaid - $paymentsTotal, 2); // paid before history was kept, or corrected with Change status
+$invBalance = max(0, round($invAmount - $invPaid, 2));
+$selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'islamiyyah.php' ? '&from=islamiyyah' : '');
 
 ?>
 <!doctype html>
@@ -185,8 +192,105 @@ $hv = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                   <div class="col-md-3 col-6"><small class="text-muted d-block">Balance</small><strong class="<?= $invAmount - $invPaid > 0 ? 'text-danger' : 'text-success' ?>">₦<?= number_format(max(0, $invAmount - $invPaid), 2) ?></strong></div>
                   <div class="col-md-3 col-6"><small class="text-muted d-block">Current status</small><strong><?= $hv($inv['status']) ?></strong></div>
                 </div>
+                <?php if ($charges): ?>
+                  <div class="mt-3 small" id="invCharges">
+                    <strong>Original amount ₦<?= number_format(fee_original_amount($inv, $charges), 2) ?></strong>, then:
+                    <ul class="mb-0 pl-3">
+                      <?php foreach ($charges as $c): ?>
+                        <li>+₦<?= number_format((float) $c['added_amount'], 2) ?> on <?= $hv(date('j M Y', strtotime((string) $c['created_at']))) ?>
+                          <?= $c['reason'] !== '' ? '(' . $hv($c['reason']) . ')' : '' ?> by <?= $hv($c['added_by_name']) ?></li>
+                      <?php endforeach; ?>
+                    </ul>
+                  </div>
+                <?php endif; ?>
               </div>
             </div>
+
+            <div class="row">
+              <div class="col-lg-5 mb-3">
+                <div class="card shadow-sm h-100">
+                  <div class="card-header"><strong>Record a payment</strong></div>
+                  <div class="card-body">
+                    <?php if ($invBalance <= 0): ?>
+                      <p class="text-success mb-0">This invoice is fully paid.</p>
+                    <?php else: ?>
+                      <form id="payForm" autocomplete="off">
+                        <input type="hidden" name="action" value="record">
+                        <input type="hidden" name="invoice_id" value="<?= (int) $inv['id'] ?>">
+                        <input type="hidden" name="csrf_token" value="<?= $hv($_SESSION['csrf_token'] ?? '') ?>">
+                        <div class="form-row">
+                          <div class="form-group col-sm-6">
+                            <label for="payAmount">Amount received (₦)</label>
+                            <input type="number" class="form-control" id="payAmount" name="amount" min="0.01" max="<?= $hv($invBalance) ?>" step="0.01" required placeholder="Balance ₦<?= number_format($invBalance, 2) ?>">
+                          </div>
+                          <div class="form-group col-sm-6">
+                            <label for="payDate">Date paid</label>
+                            <input type="date" class="form-control" id="payDate" name="paid_on" value="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d') ?>" required>
+                          </div>
+                          <div class="form-group col-sm-6">
+                            <label for="payMethod">How it was paid</label>
+                            <select class="form-control" id="payMethod" name="method" required>
+                              <?php foreach (fee_payment_methods() as $m): ?><option><?= $hv($m) ?></option><?php endforeach; ?>
+                            </select>
+                          </div>
+                          <div class="form-group col-sm-6">
+                            <label for="payRef">Teller / transaction no. <span class="text-muted">(optional)</span></label>
+                            <input type="text" class="form-control" id="payRef" name="reference" maxlength="100">
+                          </div>
+                          <div class="form-group col-12">
+                            <label for="payNote">Note <span class="text-muted">(optional)</span></label>
+                            <input type="text" class="form-control" id="payNote" name="note" maxlength="255">
+                          </div>
+                        </div>
+                        <div class="custom-control custom-checkbox mb-3">
+                          <input type="checkbox" class="custom-control-input" id="payNotify" name="notify" value="1" checked>
+                          <label class="custom-control-label" for="payNotify">Email the parents a payment confirmation</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Record payment</button>
+                      </form>
+                    <?php endif; ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-7 mb-3">
+                <div class="card shadow-sm h-100">
+                  <div class="card-header"><strong>Payment history</strong></div>
+                  <div class="card-body p-0">
+                    <table class="table table-sm mb-0" id="payHistory">
+                      <thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Details</th><th></th></tr></thead>
+                      <tbody>
+                        <?php if ($earlierPaid > 0.004): ?>
+                          <tr class="text-muted"><td>Earlier</td><td>₦<?= number_format($earlierPaid, 2) ?></td><td colspan="3">Paid before payment history was kept</td></tr>
+                        <?php endif; ?>
+                        <?php foreach ($payments as $p): $void = !empty($p['voided_at']); ?>
+                          <tr class="<?= $void ? 'text-muted' : '' ?>" data-payment="<?= (int) $p['id'] ?>">
+                            <td><?= $hv(date('j M Y', strtotime((string) $p['paid_on']))) ?></td>
+                            <td><?= $void ? '<s>' : '' ?>₦<?= number_format((float) $p['amount'], 2) ?><?= $void ? '</s>' : '' ?></td>
+                            <td><?= $hv($p['method'] !== '' ? $p['method'] : '-') ?></td>
+                            <td class="small">
+                              <?= $p['reference'] !== '' ? 'Ref ' . $hv($p['reference']) . '<br>' : '' ?>
+                              <?= $p['note'] !== '' ? $hv($p['note']) . '<br>' : '' ?>
+                              <span class="text-muted">by <?= $hv($p['recorded_by_name']) ?></span>
+                              <?php if ($void): ?><br><span class="text-danger">Voided by <?= $hv($p['voided_by_name']) ?>: <?= $hv($p['void_reason']) ?></span><?php endif; ?>
+                            </td>
+                            <td class="text-right"><?php if (!$void): ?><button type="button" class="btn btn-sm btn-link text-danger p-0 pay-void" data-id="<?= (int) $p['id'] ?>">Void</button><?php endif; ?></td>
+                          </tr>
+                        <?php endforeach; ?>
+                        <?php if (!$payments && $earlierPaid <= 0.004): ?>
+                          <tr><td colspan="5" class="text-muted">No payments recorded yet.</td></tr>
+                        <?php endif; ?>
+                        <?php if ($earlierPaid < -0.004): ?>
+                          <tr class="text-muted"><td colspan="5">The paid amount was later corrected to ₦<?= number_format($invPaid, 2) ?> with Change status.</td></tr>
+                        <?php endif; ?>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h5 class="mt-2">Change status</h5>
+            <p class="text-muted small">Use this for corrections, discounts and extra charges. To add money received, use <em>Record a payment</em> above.</p>
             <form class="needs-validation change_status">
               <div class="modal-body p-4">
 
@@ -233,6 +337,9 @@ $hv = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                     <label for="additional_payment_amount">Additional Payment Amount</label>
                     <input type="number" class="form-control" id="additional_payment_amount"
                       name="additional_payment_amount" placeholder="Enter additional payment amount">
+                    <label for="charge_reason" class="mt-2">Reason <span class="text-muted">(optional)</span></label>
+                    <input type="text" class="form-control" id="charge_reason" name="charge_reason" maxlength="255" placeholder="e.g. Fee increase approved by the board">
+                    <small class="form-text text-muted">The invoice goes up by this amount. The original amount ₦<?= number_format(fee_original_amount($inv, $charges), 2) ?> is kept in the history.</small>
                   </div>
                 </div>
 
@@ -317,6 +424,24 @@ $hv = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
       }, 5000);
     }
 
+    // Record / void a payment, then reload this invoice to show the history.
+    $('#payForm').on('submit', function (e) {
+      e.preventDefault();
+      var btn = $(this).find('button[type=submit]').prop('disabled', true);
+      $.post('fee-payment.php', $(this).serialize(), null, 'json').done(function (r) {
+        displayPopup(r.message, r.success);
+        if (r.success) { setTimeout(function () { location.href = <?= json_encode($selfUrl) ?>; }, 1200); } else { btn.prop('disabled', false); }
+      }).fail(function () { displayPopup('Could not save the payment. Try again.', false); btn.prop('disabled', false); });
+    });
+    $(document).on('click', '.pay-void', function () {
+      var reason = prompt('Why is this payment being voided? (It stays in the history, marked void.)');
+      if (!reason || !reason.trim()) { return; }
+      $.post('fee-payment.php', { action: 'void', payment_id: $(this).data('id'), reason: reason, csrf_token: <?= json_encode((string) ($_SESSION['csrf_token'] ?? '')) ?> }, null, 'json').done(function (r) {
+        displayPopup(r.message, r.success);
+        if (r.success) { setTimeout(function () { location.href = <?= json_encode($selfUrl) ?>; }, 1200); }
+      }).fail(function () { displayPopup('Could not void the payment. Try again.', false); });
+    });
+
     // Assign Class Teacher js
     document.querySelectorAll(".change_status").forEach(function (form) {
       form.addEventListener("submit", function (event) {
@@ -333,7 +458,7 @@ $hv = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
               displayPopup(response.message, true);
               // Refresh the page after 2 seconds
               setTimeout(function () {
-                location.href = <?= json_encode($back) ?>;
+                location.href = <?= json_encode($selfUrl) ?>;
               }, 2000);
             } else {
               displayPopup(response.message || 'Could not update the invoice.', false);

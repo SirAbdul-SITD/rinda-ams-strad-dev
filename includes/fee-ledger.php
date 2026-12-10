@@ -1,0 +1,122 @@
+<?php
+/**
+ * Fee invoice ledger: payment history and extra charges for fees_invoices.
+ *
+ * fees_invoices is the school's live history and its columns are never changed
+ * here. These two tables sit beside it:
+ *   fee_payments         one row per payment (instalment) towards an invoice.
+ *                        A wrong entry is voided (kept, marked void), never deleted.
+ *   fee_invoice_charges  one row each time "Additional Payment Required" raises an
+ *                        invoice, keeping the amount it had before.
+ * fees_invoices.paid_amount / amount stay the totals every other page reads.
+ */
+
+if (!function_exists('fee_ledger_ensure')) {
+
+    function fee_ledger_ensure(PDO $pdo): void
+    {
+        static $done = false;
+        if ($done) {
+            return;
+        }
+        $pdo->exec("CREATE TABLE IF NOT EXISTS fee_payments (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            invoice_id INT NOT NULL,
+            amount DECIMAL(14,2) NOT NULL,
+            method VARCHAR(30) NOT NULL DEFAULT '',
+            paid_on DATE NOT NULL,
+            reference VARCHAR(100) NOT NULL DEFAULT '',
+            note VARCHAR(255) NOT NULL DEFAULT '',
+            recorded_by INT NULL,
+            recorded_by_name VARCHAR(150) NOT NULL DEFAULT '',
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            voided_at DATETIME NULL,
+            voided_by_name VARCHAR(150) NULL,
+            void_reason VARCHAR(255) NULL,
+            KEY idx_fee_payments_invoice (invoice_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        $pdo->exec("CREATE TABLE IF NOT EXISTS fee_invoice_charges (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            invoice_id INT NOT NULL,
+            amount_before DECIMAL(14,2) NOT NULL,
+            added_amount DECIMAL(14,2) NOT NULL,
+            reason VARCHAR(255) NOT NULL DEFAULT '',
+            added_by INT NULL,
+            added_by_name VARCHAR(150) NOT NULL DEFAULT '',
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            KEY idx_fee_invoice_charges_invoice (invoice_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        $done = true;
+    }
+
+    function fee_payment_methods(): array
+    {
+        return ['Bank transfer', 'Cash', 'POS', 'Cheque', 'Online', 'Other'];
+    }
+
+    function fee_term_name(int $term): string
+    {
+        return [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'][$term] ?? ('Term ' . $term);
+    }
+
+    /** Payments for one invoice, oldest first (voided ones included, flagged). */
+    function fee_payments_for(PDO $pdo, int $invoiceId): array
+    {
+        fee_ledger_ensure($pdo);
+        $st = $pdo->prepare('SELECT * FROM fee_payments WHERE invoice_id = ? ORDER BY paid_on, id');
+        $st->execute([$invoiceId]);
+        return $st->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    function fee_charges_for(PDO $pdo, int $invoiceId): array
+    {
+        fee_ledger_ensure($pdo);
+        $st = $pdo->prepare('SELECT * FROM fee_invoice_charges WHERE invoice_id = ? ORDER BY id');
+        $st->execute([$invoiceId]);
+        return $st->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /** Amount the invoice had before any extra charge was added. */
+    function fee_original_amount(array $invoice, array $charges): float
+    {
+        return $charges ? (float) $charges[0]['amount_before'] : (float) $invoice['amount'];
+    }
+
+    /**
+     * Total of payments that are not voided. The invoice's paid_amount can be
+     * higher when money was recorded before payment history was kept (or set
+     * with Change status); that part is shown as an earlier payment.
+     */
+    function fee_payments_total(array $payments): float
+    {
+        $t = 0.0;
+        foreach ($payments as $p) {
+            if (empty($p['voided_at'])) {
+                $t += (float) $p['amount'];
+            }
+        }
+        return round($t, 2);
+    }
+
+    /** Status that follows from the totals, keeping a discounted status as it is. */
+    function fee_status_for(float $amount, float $paid, string $current): string
+    {
+        if ($paid <= 0.004) {
+            return 'Unpaid';
+        }
+        if ($paid + 0.004 >= $amount) {
+            return 'Paid';
+        }
+        return $current === 'Paid (Discounted)' ? $current : 'Part Payment';
+    }
+
+    /** Emails of a student's active parents. */
+    function fee_parent_emails(PDO $pdo, int $studentId): array
+    {
+        $st = $pdo->prepare('SELECT p.email FROM parent_student ps INNER JOIN parents p ON p.id = ps.parent_id
+            WHERE ps.student_id = ? AND ps.status = 1 AND p.status = 1');
+        $st->execute([$studentId]);
+        return array_values(array_unique(array_filter(array_column($st->fetchAll(PDO::FETCH_ASSOC), 'email'),
+            fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL))));
+    }
+}

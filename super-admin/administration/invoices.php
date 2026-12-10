@@ -258,6 +258,7 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                 </div>
               </div>
               <div class="col-auto">
+                <a class="btn btn-outline-primary mr-2" href="create-invoices.php?<?= e(http_build_query(['session' => $selectedSession, 'term' => in_array($selectedTerm, [1, 2, 3], true) ? $selectedTerm : 1])) ?>"><span class="fe fe-plus fe-16 mr-2"></span>Create invoices</a>
                 <a class="btn btn-outline-success mr-2" href="../export.php?<?= e(http_build_query(['type' => 'invoices', 'session' => $selectedSession, 'term' => $selectedTerm])) ?>"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
                 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#filterModal">
                   <span class="fe fe-filter fe-16 mr-2"></span>Filter

@@ -1,0 +1,157 @@
+<?php
+// Administration > Invoices > Change status page: record a payment, or void a
+// payment recorded by mistake. Payments are never deleted; a voided payment
+// stays in the history with who voided it and why.
+// Each change also updates the invoice's paid amount and status (one invoice, by id).
+declare(strict_types=1);
+
+require '../settings.php';
+require_once __DIR__ . '/../../includes/fee-ledger.php';
+header('Content-Type: application/json');
+
+function pay_respond(bool $ok, string $message): void
+{
+    echo json_encode(['success' => $ok, 'message' => $message]);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+    pay_respond(false, 'Your session expired. Reload the page and try again.');
+}
+
+$action = (string) ($_POST['action'] ?? '');
+$n = fn(float $v) => '₦' . number_format($v, 2);
+fee_ledger_ensure($pdo);
+
+$loadInvoice = function (int $id) use ($pdo): ?array {
+    $st = $pdo->prepare("SELECT i.id, i.invoice_ref, i.student_id, i.type, i.amount, i.paid_amount, i.status, i.session, i.term,
+            CONCAT(s.firstName, ' ', s.lastName) AS student
+        FROM fees_invoices i LEFT JOIN students s ON s.id = i.student_id WHERE i.id = ? FOR UPDATE");
+    $st->execute([$id]);
+    return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+};
+
+if ($action === 'record') {
+    $invoiceId = (int) ($_POST['invoice_id'] ?? 0);
+    $raw = trim(str_replace(',', '', (string) ($_POST['amount'] ?? '')));
+    if ($raw === '' || !is_numeric($raw) || (float) $raw <= 0) {
+        pay_respond(false, 'Enter the amount received.');
+    }
+    $amount = round((float) $raw, 2);
+    $method = (string) ($_POST['method'] ?? '');
+    if (!in_array($method, fee_payment_methods(), true)) {
+        pay_respond(false, 'Choose how it was paid.');
+    }
+    $paidOn = (string) ($_POST['paid_on'] ?? '');
+    $d = DateTime::createFromFormat('!Y-m-d', $paidOn);
+    if (!$d || $d->format('Y-m-d') !== $paidOn || $paidOn > date('Y-m-d')) {
+        pay_respond(false, 'Enter the date it was paid (not in the future).');
+    }
+    $reference = mb_substr(trim((string) ($_POST['reference'] ?? '')), 0, 100);
+    $note = mb_substr(trim((string) ($_POST['note'] ?? '')), 0, 255);
+
+    try {
+        $pdo->beginTransaction();
+        $inv = $loadInvoice($invoiceId);
+        if (!$inv) {
+            $pdo->rollBack();
+            pay_respond(false, 'Invoice not found.');
+        }
+        $total = (float) $inv['amount'];
+        $oldPaid = (float) ($inv['paid_amount'] ?? 0);
+        $balance = round($total - $oldPaid, 2);
+        if ($balance <= 0) {
+            $pdo->rollBack();
+            pay_respond(false, 'This invoice has no balance left to pay.');
+        }
+        if ($amount > $balance + 0.004) {
+            $pdo->rollBack();
+            pay_respond(false, 'That is more than the balance of ' . $n($balance) . '.');
+        }
+        $newPaid = round($oldPaid + $amount, 2);
+        $newStatus = fee_status_for($total, $newPaid, (string) $inv['status']);
+        $pdo->prepare('INSERT INTO fee_payments (invoice_id, amount, method, paid_on, reference, note, recorded_by, recorded_by_name) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+            ->execute([$invoiceId, $amount, $method, $paidOn, $reference, $note, (int) $user_id, (string) $full_name]);
+        $pdo->prepare('UPDATE fees_invoices SET paid_amount = ?, status = ?, updated_by = ? WHERE id = ?')
+            ->execute([$newPaid, $newStatus, (int) $user_id, $invoiceId]);
+        $pdo->commit();
+    } catch (PDOException $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        error_log('fee-payment record: ' . $e->getMessage());
+        pay_respond(false, 'Could not save the payment.');
+    }
+
+    activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'Fee payment recorded', 'administration/invoices.php',
+        sprintf('%s %s on %s for invoice #%d (%s) %s, %s %s, %s. Paid now %s of %s, status %s -> %s',
+            $n($amount), $method, $paidOn, $invoiceId, (string) $inv['invoice_ref'], (string) ($inv['student'] ?? ''), (string) $inv['type'],
+            fee_term_name((int) $inv['term']), (string) $inv['session'], $n($newPaid), $n($total), (string) $inv['status'], $newStatus));
+
+    if (!empty($_POST['notify'])) {
+        try {
+            $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+            $left = max(0, $total - $newPaid);
+            $what = $h($inv['type']) . ' for ' . $h($inv['student'] ?? 'your child') . ', ' . $h(fee_term_name((int) $inv['term'])) . ' ' . $h($inv['session']);
+            $body = "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'></head><body>
+                <h2>Payment received</h2>
+                <p>Thank you. We have received " . $n($amount) . " towards $what on " . $h(date('j M Y', strtotime($paidOn))) . ".</p>
+                <p>" . ($left > 0 ? 'The balance still to pay is <strong>' . $n($left) . '</strong>.' : 'This invoice is now fully paid.') . "</p>
+                <p>Invoice reference: " . $h($inv['invoice_ref']) . "</p>
+                <p>You can follow <a href='" . $h($SCH['parent_portal_url']) . "/dashboard/invoice.php'>this link</a> to log in and view all invoices.</p>
+                </body></html>";
+            $headers = 'From: ' . $SCH['mail_from'] . "\r\nContent-Type: text/html; charset=UTF-8\r\n";
+            foreach (fee_parent_emails($pdo, (int) $inv['student_id']) as $email) {
+                app_mail($email, 'Payment received: ' . $inv['type'], $body, $headers);
+            }
+        } catch (Throwable $e) {
+            error_log('fee-payment email: ' . $e->getMessage());
+        }
+    }
+    pay_respond(true, 'Payment of ' . $n($amount) . ' recorded. Status: ' . $newStatus . '.');
+}
+
+if ($action === 'void') {
+    $paymentId = (int) ($_POST['payment_id'] ?? 0);
+    $reason = mb_substr(trim((string) ($_POST['reason'] ?? '')), 0, 255);
+    if ($reason === '') {
+        pay_respond(false, 'Say why this payment is being voided.');
+    }
+    try {
+        $pdo->beginTransaction();
+        $st = $pdo->prepare('SELECT * FROM fee_payments WHERE id = ? FOR UPDATE');
+        $st->execute([$paymentId]);
+        $pay = $st->fetch(PDO::FETCH_ASSOC);
+        if (!$pay || !empty($pay['voided_at'])) {
+            $pdo->rollBack();
+            pay_respond(false, $pay ? 'That payment is already voided.' : 'Payment not found.');
+        }
+        $inv = $loadInvoice((int) $pay['invoice_id']);
+        if (!$inv) {
+            $pdo->rollBack();
+            pay_respond(false, 'Invoice not found.');
+        }
+        $total = (float) $inv['amount'];
+        $oldPaid = (float) ($inv['paid_amount'] ?? 0);
+        $newPaid = max(0, round($oldPaid - (float) $pay['amount'], 2));
+        $newStatus = fee_status_for($total, $newPaid, (string) $inv['status']);
+        $pdo->prepare('UPDATE fee_payments SET voided_at = NOW(), voided_by_name = ?, void_reason = ? WHERE id = ?')
+            ->execute([(string) $full_name, $reason, $paymentId]);
+        $pdo->prepare('UPDATE fees_invoices SET paid_amount = ?, status = ?, updated_by = ? WHERE id = ?')
+            ->execute([$newPaid, $newStatus, (int) $user_id, (int) $inv['id']]);
+        $pdo->commit();
+    } catch (PDOException $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        error_log('fee-payment void: ' . $e->getMessage());
+        pay_respond(false, 'Could not void the payment.');
+    }
+    activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'Fee payment voided', 'administration/invoices.php',
+        sprintf('Voided %s paid on %s for invoice #%d (%s) %s, %s: %s. Paid now %s of %s, status %s -> %s',
+            $n((float) $pay['amount']), (string) $pay['paid_on'], (int) $inv['id'], (string) $inv['invoice_ref'], (string) ($inv['student'] ?? ''),
+            (string) $inv['type'], $reason, $n($newPaid), $n($total), (string) $inv['status'], $newStatus));
+    pay_respond(true, 'Payment voided. Status: ' . $newStatus . '.');
+}
+
+pay_respond(false, 'Unknown action.');
