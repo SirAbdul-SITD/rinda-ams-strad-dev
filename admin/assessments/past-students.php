@@ -211,10 +211,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         <?php
                         try {
                           // Prepare SQL statement to fetch student data
-                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, a.teacher_id, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name, a.class_id
+                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, c.id AS class_id,
+              (SELECT GROUP_CONCAT(DISTINCT CONCAT(u.first_name, ' ', u.last_name) ORDER BY u.first_name SEPARATOR ', ') FROM assigned_classes a INNER JOIN staffs u ON u.id = a.teacher_id WHERE a.class_id = c.id) AS teacher_name
             FROM students s INNER JOIN classes c ON s.class_id = c.id OR s.`2ndClass_id` = c.id
-            LEFT JOIN assigned_classes a ON c.id = a.class_id
-            LEFT JOIN staffs u ON a.teacher_id = u.id 
             WHERE s.status = 1";
                           $stmt = $pdo->prepare($sql);
                           // $stmt->bindParam(':user', $user_id);
@@ -241,7 +240,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <?= $student['class'] ?>
                             </td>
                             <td>
-                              <?= $student['teacher_name'] ?>
+                              <?= htmlspecialchars((string) ($student['teacher_name'] ?? '') !== '' ? (string) $student['teacher_name'] : 'No teacher', ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
                               <form action="past-student-assessment.php" method="POST">

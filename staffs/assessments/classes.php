@@ -249,7 +249,7 @@
                   <div class="card-body">
 
                     <?php
-                    $sql = "SELECT c.*, s.section, a.teacher_id, a.class_id
+                    $sql = "SELECT DISTINCT c.*, s.section, a.teacher_id, c.id AS class_id
                     FROM classes c
                     INNER JOIN sections s ON c.section_id = s.id LEFT JOIN assigned_classes a ON c.id = a.class_id
                     WHERE c.status = 1 AND a.teacher_id = :user

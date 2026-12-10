@@ -311,11 +311,9 @@
                   <div class="card-body">
 
                     <?php
-                    $sql = "SELECT c.*, s.section, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name
+                    $sql = "SELECT c.*, s.section, (SELECT GROUP_CONCAT(DISTINCT CONCAT(u.first_name, ' ', u.last_name) ORDER BY u.first_name SEPARATOR ', ') FROM assigned_classes a INNER JOIN staffs u ON u.id = a.teacher_id WHERE a.class_id = c.id) AS teacher_name
                     FROM classes c
                     INNER JOIN sections s ON c.section_id = s.id
-                    LEFT JOIN assigned_classes a ON c.id = a.class_id
-                    LEFT JOIN staffs u ON a.teacher_id = u.id 
                     WHERE c.status = 1
                     ORDER BY c.class ASC";
 
