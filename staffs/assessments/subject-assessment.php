@@ -328,16 +328,24 @@
                       $class_name = $subjects_class['class'];
                       $subject_name = $subjects_class['subject'];
 
-                      // Optional: ensure teacher is assigned to this class (prevents spoofing)
-                      $qAssigned = "SELECT 1 FROM assigned_classes WHERE teacher_id = :tid AND class_id = :cid LIMIT 1";
+                      // Only the class teacher or this subject's teacher (set on the subject,
+                      // or in assigned_subjects) may enter its marks.
+                      $qAssigned = "SELECT 1 FROM assigned_classes WHERE teacher_id = :tid AND class_id = :cid
+                                    UNION SELECT 1 FROM subjects WHERE id = :sid AND assigned = :tid2
+                                    UNION SELECT 1 FROM assigned_subjects WHERE subject_id = :sid2 AND teacher_id = :tid3
+                                    LIMIT 1";
                       $sAssigned = $pdo->prepare($qAssigned);
                       $sAssigned->bindValue(':tid', (int) $user_id, PDO::PARAM_INT);
                       $sAssigned->bindValue(':cid', $class, PDO::PARAM_INT);
+                      $sAssigned->bindValue(':sid', $subject, PDO::PARAM_INT);
+                      $sAssigned->bindValue(':tid2', (int) $user_id, PDO::PARAM_INT);
+                      $sAssigned->bindValue(':sid2', $subject, PDO::PARAM_INT);
+                      $sAssigned->bindValue(':tid3', (int) $user_id, PDO::PARAM_INT);
                       $sAssigned->execute();
                       $isAssigned = (bool) $sAssigned->fetchColumn();
 
                       if (!$isAssigned) {
-                        echo "<div class='alert alert-danger'>You are not assigned to this class.</div>";
+                        echo "<div class='alert alert-danger'>You are not the teacher of this subject or class.</div>";
                       } else {
 
                         // Fetch assessment types
@@ -375,7 +383,8 @@
                                           FROM assessment_marks
                                           WHERE subject_id = :sub
                                             AND session = :sess
-                                            AND term = :trm";
+                                            AND term = :trm
+                                          ORDER BY id ASC";
                             $stAllMarks = $pdo->prepare($qAllMarks);
                             $stAllMarks->bindValue(':sub', $subject, PDO::PARAM_INT);
                             $stAllMarks->bindValue(':sess', $session, PDO::PARAM_STR);
@@ -387,7 +396,8 @@
                             foreach ($allMarksRows as $mr) {
                               $sid = (int) $mr['student_id'];
                               $aid = (int) $mr['assessment_id'];
-                              $marksMap[$sid][$aid] = $mr['mark'];
+                              // First (oldest) row, the same one Save updates.
+                              $marksMap[$sid][$aid] ??= $mr['mark'];
                             }
                             ?>
 
@@ -428,7 +438,7 @@
                                       echo "<input type='hidden' name='term' value='{$term}'>";
 
                                       echo "<div class='marks-cell'>";
-                                      echo "<input type='number' class='form-control marks-input' name='marks' value='" . htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8') . "'>";
+                                      echo "<input type='number' step='any' min='0' class='form-control marks-input' name='marks' value='" . htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8') . "'>";
                                       echo "<button type='submit' class='btn btn-sm btn-secondary marks-btn' onclick='toggleButtonClass(this)'>Save</button>";
                                       echo "</div>";
 

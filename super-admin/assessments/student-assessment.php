@@ -243,7 +243,7 @@
                                 echo "<input type='hidden' name='assessment_id' value='{$assessment_id}'>";
                                 echo "<input type='hidden' name='session' value='{$session}'>";
                                 echo "<input type='hidden' name='term' value='{$term}'>";
-                                echo "<input type='number' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "' style='width: 70px; margin-bottom: 3px;'>";
+                                echo "<input type='number' step='any' min='0' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "' style='width: 70px; margin-bottom: 3px;'>";
                                 echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px' onclick='toggleButtonClass(this)'>Save</button>";
                                 echo "</form>";
                                 echo "</td>";

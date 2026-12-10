@@ -262,17 +262,19 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                 <div class="card shadow">
                   <div class="card-body">
                     <?php
-                    $query = "SELECT s.*, c.class, CONCAT(u.first_name, u.last_name) AS teacher_name 
+                    $query = "SELECT s.*, c.class, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name 
                     FROM subjects s 
                     INNER JOIN classes c ON s.class_id = c.id 
-                    INNER JOIN assigned_subjects asub ON s.id = asub.subject_id
-                    LEFT JOIN staffs u ON asub.teacher_id = u.id
+                    LEFT JOIN staffs u ON u.id = :me
                     WHERE c.status = 1
-                      AND (s.status = 1 OR s.id IN (SELECT m.subject_id FROM assessment_marks m WHERE m.session = :psession AND m.term = :pterm)) AND asub.teacher_id = :user
+                      AND (s.status = 1 OR s.id IN (SELECT m.subject_id FROM assessment_marks m WHERE m.session = :psession AND m.term = :pterm)) AND (s.assigned = :me2 OR s.id IN (SELECT asub.subject_id FROM assigned_subjects asub WHERE asub.teacher_id = :me3))
                     ORDER BY s.class_id ASC";
 
                     $stmt = $pdo->prepare($query);
-                    $stmt->bindParam(':user', $user_id);
+                    // Subjects this teacher teaches: set on the subject (super-admin/admin) or in assigned_subjects.
+                    $stmt->bindValue(':me', (int) $user_id, PDO::PARAM_INT);
+                    $stmt->bindValue(':me2', (int) $user_id, PDO::PARAM_INT);
+                    $stmt->bindValue(':me3', (int) $user_id, PDO::PARAM_INT);
                     // Subjects switched off since still show when they have marks that term.
                     $stmt->bindValue(':psession', (string) $session);
                     $stmt->bindValue(':pterm', (string) $term);
@@ -573,6 +575,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   <script src="../js/tinycolor-min.js"></script>
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
+  <script src='../js/select2.min.js'></script>
+  <script src='../js/jquery.timepicker.js'></script>
+  <script src='../js/jquery.mask.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script src='../js/jquery.validate.min.js'></script>
 
@@ -806,10 +811,10 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
     });
   </script>
   <script>
-    $('.select2').select2({
+    if ($.fn.select2) $('.select2').select2({
       theme: 'bootstrap4',
     });
-    $('.select2-multi').select2({
+    if ($.fn.select2) $('.select2-multi').select2({
       multiple: true,
       theme: 'bootstrap4',
     });

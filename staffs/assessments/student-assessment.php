@@ -461,7 +461,7 @@
                                         echo "<input type='hidden' name='term' value='{$term}'>";
 
                                         echo "<div class='marks-cell'>";
-                                        echo "<input type='number' class='form-control marks-input' name='marks' value='" . htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8') . "'>";
+                                        echo "<input type='number' step='any' min='0' class='form-control marks-input' name='marks' value='" . htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8') . "'>";
                                         echo "<button type='submit' class='btn btn-sm btn-secondary marks-btn' onclick='toggleButtonClass(this)'>Save</button>";
                                         echo "</div>";
 
