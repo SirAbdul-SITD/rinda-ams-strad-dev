@@ -21,6 +21,7 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
 
 $pdo = create_pdo();
 require_once __DIR__ . '/../includes/school-info.php';
+require_once __DIR__ . '/../includes/parent-notify.php';
 $SCH = school_info($pdo);
 
 $session = $curr_session = '';

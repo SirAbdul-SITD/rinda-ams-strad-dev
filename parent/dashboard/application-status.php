@@ -172,7 +172,7 @@ if ($application_info['status'] == 'Initiated') {
         </li> -->
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
+            <span class="fe fe-bell fe-16"></span><?= parent_notif_dot_html($pdo ?? null, $user_id ?? 0) ?>
 
           </a>
         </li>
@@ -872,6 +872,7 @@ if ($application_info['status'] == 'Initiated') {
       }
     });
   </script>
+<?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
 </body>
 
 </html>

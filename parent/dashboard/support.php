@@ -121,6 +121,11 @@ if ($viewId && !$ticket && !$dbError && !$flash) {
     $flash = ['type' => 'warning', 'message' => 'That request could not be found.'];
 }
 $replies = $ticket ? ticket_replies($pdo, $viewId) : [];
+if ($ticket) {
+    // Seen: drop it from the bell until the school replies again.
+    $_SESSION['parent_seen_tickets'][(int) $ticket['id']] = (string) $ticket['updated_at'];
+    unset($_SESSION['parent_notif_cache']);
+}
 $mine = [];
 if (!$dbError && !$ticket) {
     $st = $pdo->prepare("SELECT t.*, (SELECT COUNT(*) FROM support_ticket_replies r WHERE r.ticket_id = t.id) AS n

@@ -120,27 +120,7 @@ if (isset($_POST['lunch_id'], $_POST['student_id'], $_POST['amount_fare'])) {
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
+      <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
       <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
@@ -231,13 +211,13 @@ if (isset($_POST['lunch_id'], $_POST['student_id'], $_POST['amount_fare'])) {
   </div> <!-- .wrapper -->
   <!-- Page-specific scripts -->
   <script>
-    $('#dataTable-1').DataTable({
+    document.addEventListener('DOMContentLoaded', function () { $('#dataTable-1').DataTable({
       autoWidth: true,
       "lengthMenu": [
         [16, 32, 64, -1],
         [16, 32, 64, "All"]
       ]
-    });
+    }); });
   </script>
   
   <?php include('../includes/footer.php'); ?>

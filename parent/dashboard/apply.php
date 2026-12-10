@@ -94,7 +94,7 @@
 
                 <li class="nav-item nav-notif">
                     <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-                        <span class="fe fe-bell fe-16"></span>
+                        <span class="fe fe-bell fe-16"></span><?= parent_notif_dot_html($pdo ?? null, $user_id ?? 0) ?>
 
                     </a>
                 </li>
@@ -808,27 +808,7 @@
             </div> <!-- .container-fluid -->
 
             <!-- Notifications modal -->
-            <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-                <div class="modal-dialog modal-sm" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-                        </div>
-                        <div class="modal-body">
-                            <div class="list-group list-group-flush my-n3">
-                                <div class="list-group-item bg-transparent">
-                                    <div class="row align-items-center">
-                                        <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                                            <div class="my-0 text-muted small">No notifications available</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div> <!-- / .list-group -->
-                        </div>
-                        <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
-                    </div>
-                </div>
-            </div>
+            <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
 
             <!-- Application Form Submimitted -->
             <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalTitle" aria-hidden="true">
@@ -894,7 +874,7 @@
     <script src="../js/apexcharts.custom.js"></script>
     <script src='../js/jquery.mask.min.js'></script>
     <script src='../js/select2.min.js'></script>
-    <!-- <script src='../js/jquery.step.min.js'></script> -->
+    <script src='../js/jquery.steps.min.js'></script>
     <script src='../js/jquery.validate.min.js'></script>
     <script src='../js/jquery.timepicker.js'></script>
     <script src='../js/dropzone.min.js'></script>
@@ -1685,6 +1665,7 @@
 
             // Function to populate city dropdown based on selected state
             function populateCities(stateSelect, citySelect) {
+                if (!stateSelect || !citySelect) return; // this form has no city list for that person
                 const selectedState = stateSelect.value;
                 // Clear previous options
                 citySelect.innerHTML = "<option value=''>Select City</option>";
@@ -1698,7 +1679,11 @@
                     });
                 }
             }
-            // Initialize wizard after event listener
+            // Initialize wizard after event listener.
+            // The theme script (apps.js) already made a demo wizard from #example-form; undo that first.
+            if ($("#wizard").hasClass("wizard") && $.fn.steps && $.fn.steps.destroy) {
+                $("#wizard").steps("destroy");
+            }
             $("#wizard").steps({
                 headerTag: "h3",
                 bodyTag: "section",

@@ -260,6 +260,13 @@ if (!function_exists('smtp_configured')) {
         if ($to === '') {
             return false;
         }
+        // Every email gets the school's design (Settings > Email design); designed ones pass through.
+        try {
+            require_once __DIR__ . '/email-layout.php';
+            [$message, $headers] = email_auto_wrap($subject, $message, $headers);
+        } catch (Throwable $e) {
+            error_log('email design: ' . $e->getMessage());
+        }
         if (smtp_configured()) {
             try {
                 return smtp_send($to, $subject, $message, $headers);

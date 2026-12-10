@@ -9,6 +9,7 @@ render_module_sidebar([
     ['label' => 'Grading', 'href' => 'grading.php', 'icon' => 'award'],
     ['label' => 'AI drafting', 'href' => 'ai.php', 'icon' => 'zap'],
     ['label' => 'SMS & WhatsApp', 'href' => 'messaging.php', 'icon' => 'message-square'],
+    ['label' => 'Email design', 'href' => 'email-design.php', 'icon' => 'mail'],
     ['heading' => 'Access'],
     ['label' => 'Permissions', 'href' => 'permissions.php', 'icon' => 'shield'],
     ['label' => 'Activity Log', 'href' => 'activity-log.php', 'icon' => 'activity'],

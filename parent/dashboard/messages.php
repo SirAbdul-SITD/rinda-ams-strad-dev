@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 require('../settings.php');
 require_once __DIR__ . '/../../includes/message-send.php';
+// Opening the inbox refreshes the bell.
+unset($_SESSION['parent_notif_cache']);
 $page_title = 'Messages | ' . ($SCH['name'] ?? 'Rinda');
 
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');

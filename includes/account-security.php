@@ -166,12 +166,20 @@ if (!function_exists('acct_ensure')) {
         return ($https ? 'https' : 'http') . '://' . $host . $dir . '/' . $page;
     }
 
-    function acct_mail(array $school, string $to, string $subject, string $body): bool
+    /** $body: plain text, or email parts (see includes/email-layout.php) for the school's email design. */
+    function acct_mail(array $school, string $to, string $subject, string|array $body): bool
     {
         if (!filter_var($to, FILTER_VALIDATE_EMAIL) || empty($school['mail_from'])) {
             return false;
         }
-        $headers = 'From: ' . $school['mail_from'] . "\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+        $headers = 'From: ' . $school['mail_from'] . "\r\n";
+        if (is_array($body)) {
+            require_once __DIR__ . '/email-layout.php';
+            [$mh, $body] = email_build($body);
+            $headers .= $mh;
+        } else {
+            $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+        }
         try {
             return (bool) app_mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
         } catch (Throwable $e) {
@@ -184,23 +192,18 @@ if (!function_exists('acct_ensure')) {
     function staff_send_login_email(array $school, array $staff, string $plain, bool $isReset): bool
     {
         $name = trim(($staff['first_name'] ?? '') . ' ' . ($staff['last_name'] ?? '')) ?: 'there';
-        $lines = [
-            'Dear ' . $name . ',',
-            '',
-            $isReset
-                ? 'Your password for the ' . $school['name'] . ' staff portal has been reset.'
-                : 'An account has been created for you on the ' . $school['name'] . ' staff portal.',
-            '',
-            'Sign in at: ' . acct_app_url('staffs') . 'login.php',
-            'Email:      ' . $staff['email'],
-            'Password:   ' . $plain . '   (temporary)',
-            '',
-            'You will be asked to choose your own password when you sign in.',
-            'If you did not expect this email, please contact the school office.',
-            '',
-            $school['name'],
+        $parts = [
+            'title' => $isReset ? 'Your staff portal password was reset' : 'Welcome to the staff portal',
+            'preheader' => $isReset ? 'Here is your new temporary password.' : 'Your sign-in details for the ' . $school['name'] . ' staff portal.',
+            'greeting' => 'Dear ' . $name . ',',
+            'text' => $isReset
+                ? 'Your password for the ' . $school['name'] . ' staff portal has been reset. Use the details below to sign in.'
+                : 'An account has been created for you on the ' . $school['name'] . ' staff portal. Use the details below to sign in.',
+            'rows' => [['Email', (string) $staff['email']], ['Temporary password', $plain]],
+            'button' => ['label' => 'Sign in to the staff portal', 'url' => acct_app_url('staffs') . 'login.php'],
+            'note' => "You will be asked to choose your own password when you sign in.\nIf you did not expect this email, please contact the school office.",
         ];
-        return acct_mail($school, (string) $staff['email'], $school['name'] . ': your staff portal sign-in', implode("\n", $lines));
+        return acct_mail($school, (string) $staff['email'], $school['name'] . ': your staff portal sign-in', $parts);
     }
 
     /**
@@ -294,18 +297,14 @@ if (!function_exists('acct_ensure')) {
             VALUES (?, ?, ?, NOW() + INTERVAL ' . ACCT_RESET_MINUTES . ' MINUTE)')
             ->execute([$type, (int) $acct['id'], hash('sha256', $token)]);
         $first = trim((string) ($acct['first_name'] ?? $acct['firstName'] ?? ''));
-        $body = implode("\n", [
-            'Dear ' . ($first !== '' ? $first : 'user') . ',',
-            '',
-            'Someone asked to reset the password for your ' . $school['name'] . ' account.',
-            'To choose a new password, open this link within the next hour:',
-            '',
-            $resetPageUrl . '?token=' . $token,
-            '',
-            'If you did not ask for this, ignore this email. Your password has not changed.',
-            '',
-            $school['name'],
-        ]);
+        $body = [
+            'title' => 'Reset your password',
+            'preheader' => 'Use this link within the next hour to choose a new password.',
+            'greeting' => 'Dear ' . ($first !== '' ? $first : 'user') . ',',
+            'text' => 'Someone asked to reset the password for your ' . $school['name'] . " account.\n\nTo choose a new password, use the button below within the next hour.",
+            'button' => ['label' => 'Choose a new password', 'url' => $resetPageUrl . '?token=' . $token],
+            'note' => 'If you did not ask for this, you can ignore this email. Your password has not changed.',
+        ];
         acct_mail($school, (string) $acct['email'], $school['name'] . ': reset your password', $body);
     }
 

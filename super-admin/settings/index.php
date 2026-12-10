@@ -397,6 +397,7 @@ require_once __DIR__ . '/sidebar.php';
               <input type="email" class="form-control mr-2 mb-2" id="testTo" name="to" required value="<?= $h((string) ($_SESSION['email'] ?? '')) ?>" placeholder="you@example.com">
               <button class="btn btn-outline-primary mb-2"><span class="fe fe-send mr-1"></span>Send test</button>
             </form>
+            <p class="small mb-0"><span class="fe fe-mail mr-1"></span>To change how emails look (design, colour, footer line), open <a href="email-design.php">Email design</a>.</p>
           </div>
         </div>
       </div>

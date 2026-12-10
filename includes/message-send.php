@@ -163,6 +163,29 @@ if (!function_exists('msg_dispatch')) {
         return ["MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$b\"\r\n", $body];
     }
 
+    /**
+     * A message as a designed email (Settings > Email design): greeting, the
+     * text, and a button to the portal where the reply / inbox lives.
+     * Returns [headers, body] like msg_email_mime().
+     */
+    function msg_email_designed(array $SCH, string $audience, string $subject, string $body, string $name, array $files = []): array
+    {
+        require_once __DIR__ . '/email-layout.php';
+        $parts = ['title' => $subject, 'greeting' => $name !== '' ? 'Dear ' . $name . ',' : '', 'text' => $body];
+        $site = rtrim((string) ($SCH['site_url'] ?? ''), '/');
+        if ($audience === 'parents' && !empty($SCH['parent_portal_url'])) {
+            $parts['button'] = ['label' => 'Open the parent portal', 'url' => (string) $SCH['parent_portal_url']];
+            $parts['note'] = 'You can read this message again, and reply, in the parent portal.';
+        } elseif ($audience === 'staff' && $site !== '') {
+            $parts['button'] = ['label' => 'Open the staff portal', 'url' => $site . '/staffs/'];
+        }
+        $list = [];
+        foreach ($files as $f) {
+            $list[] = ['path' => msg_attachment_abs($f), 'name' => (string) $f['file_name'], 'mime' => (string) $f['mime']];
+        }
+        return email_build($parts, $list);
+    }
+
     /** [parent_id => ['email' => 1, 'sms' => 1, 'whatsapp' => 1]] for those who changed anything. */
     function msg_prefs(PDO $pdo, array $parentIds): array
     {
@@ -428,7 +451,7 @@ if (!function_exists('msg_dispatch')) {
                     continue;
                 }
                 $subj = $mine($p, $subject);
-                [$headers, $mailBody] = msg_email_mime(msg_email_html($subj, $mine($p, $body), (string) $p['name'], $school), $files);
+                [$headers, $mailBody] = msg_email_designed($SCH, $audience, $subj, $mine($p, $body), (string) $p['name'], $files);
                 // X-Rinda-Log lets a bounce report be matched back to this message
                 $headers = ($from !== '' ? 'From: ' . $from . "\r\n" : '') . ($logId ? 'X-Rinda-Log: ' . $logId . "\r\n" : '') . $headers;
                 $GLOBALS['smtp_last_error'] = null;

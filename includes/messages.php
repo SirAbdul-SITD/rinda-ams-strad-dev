@@ -470,9 +470,10 @@ if (!function_exists('msg_ensure')) {
             if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $note .= '; no email sent (no valid email address on file)';
             } else {
-                $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n"
-                    . ($mailFrom !== '' ? 'From: ' . $mailFrom . "\r\n" : '');
-                $ok = app_mail($email, $subject, msg_email_html($subject, $body, $name, $school), $headers);
+                require_once __DIR__ . '/message-send.php';
+                [$mh, $mailBody] = msg_email_designed(is_array($GLOBALS['SCH'] ?? null) ? $GLOBALS['SCH'] : (function () use ($pdo) { require_once __DIR__ . '/school-info.php'; return school_info($pdo); })(), 'parents', $subject, $body, $name);
+                $headers = ($mailFrom !== '' ? 'From: ' . $mailFrom . "\r\n" : '') . $mh;
+                $ok = app_mail($email, $subject, $mailBody, $headers);
                 msg_log_update($pdo, $logId, $ok ? 1 : 0, $ok ? 0 : 1);
                 $note .= $ok ? ' and emailed' : '; the email could not be sent';
             }

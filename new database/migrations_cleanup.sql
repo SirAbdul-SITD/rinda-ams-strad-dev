@@ -386,6 +386,10 @@ CALL rinda_add_column('general_settings', 'parent_portal_url', 'VARCHAR(255) DEF
 CALL rinda_add_column('general_settings', 'application_portal_url', 'VARCHAR(255) DEFAULT NULL');
 CALL rinda_add_column('general_settings', 'mail_from_email', 'VARCHAR(255) DEFAULT NULL');
 CALL rinda_add_column('general_settings', 'notify_emails', 'VARCHAR(1000) DEFAULT NULL');
+-- Settings > Email design
+CALL rinda_add_column('general_settings', 'email_design', 'VARCHAR(20) DEFAULT NULL');
+CALL rinda_add_column('general_settings', 'email_accent', 'VARCHAR(7) DEFAULT NULL');
+CALL rinda_add_column('general_settings', 'email_footer', 'VARCHAR(300) DEFAULT NULL');
 UPDATE general_settings SET
   bank_name = COALESCE(NULLIF(bank_name, ''), 'Jaiz Bank'),
   bank_account_name = COALESCE(NULLIF(bank_account_name, ''), 'Grithall Academy Ltd'),

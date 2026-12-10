@@ -29,6 +29,10 @@ if (!function_exists('school_info')) {
         'application_portal_url' => 'https://application.strad.africa',
         'mail_from_email' => 'noreply@strad.africa',
         'notify_emails' => 'grithallacademy@gmail.com',
+        // Settings > Email design
+        'email_design' => 'classic',
+        'email_accent' => '#1b68ff',
+        'email_footer' => '',
         ];
     }
 
