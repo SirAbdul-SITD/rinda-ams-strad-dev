@@ -304,7 +304,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       $stmt_subjects->execute();
                       $subjects = $stmt_subjects->fetchAll(PDO::FETCH_ASSOC);
 
-                      if ($subjects) {
+                      // Same rule as Mark by Student: only the class teacher (or assistant).
+                      $sAssigned = $pdo->prepare("SELECT 1 FROM assigned_classes WHERE teacher_id = :tid AND class_id = :cid LIMIT 1");
+                      $sAssigned->execute([':tid' => (int) $user_id, ':cid' => (int) $class_id]);
+                      if (!$sAssigned->fetchColumn()) {
+                        echo "<div class='alert alert-danger'>You are not a class teacher of this student's class.</div>";
+                        $subjects = null;
+                      } elseif ($subjects) {
                         ?>
                         <h4 class="card-title">Marks Entry for
                           <?= $student['firstName'] ?>
