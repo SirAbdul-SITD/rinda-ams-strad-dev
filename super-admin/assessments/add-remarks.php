@@ -116,11 +116,16 @@
                         <?php
                         try {
                           // Prepare SQL statement to fetch student data
-                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, c.id AS class_id,
-              (SELECT GROUP_CONCAT(DISTINCT CONCAT(u.first_name, ' ', u.last_name) ORDER BY u.first_name SEPARATOR ', ') FROM assigned_classes a INNER JOIN staffs u ON u.id = a.teacher_id WHERE a.class_id = c.id) AS teacher_name
+                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name,
+              CONCAT_WS(' / ', c1.class, IF(c2.id <> c1.id, c2.class, NULL)) AS class,
+              (SELECT GROUP_CONCAT(DISTINCT TRIM(CONCAT(TRIM(u.first_name), ' ', TRIM(u.last_name))) ORDER BY u.first_name SEPARATOR ', ')
+                 FROM assigned_classes a INNER JOIN staffs u ON u.id = a.teacher_id
+                WHERE a.class_id IN (s.class_id, s.`2ndClass_id`)) AS teacher_name
             FROM students s
-            INNER JOIN classes c ON s.class_id = c.id OR s.`2ndClass_id` = c.id
-            WHERE s.status = 1";
+            INNER JOIN classes c1 ON c1.id = s.class_id
+            LEFT JOIN classes c2 ON c2.id = s.`2ndClass_id`
+            WHERE s.status = 1
+            ORDER BY s.admission_no";
                           $stmt = $pdo->prepare($sql);
                           // $stmt->bindParam(':user', $user_id);
                           $stmt->execute();

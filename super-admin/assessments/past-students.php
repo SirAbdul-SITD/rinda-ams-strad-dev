@@ -131,7 +131,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         try {
                           // Prepare SQL statement to fetch student data
                           $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, c.id AS class_id,
-              (SELECT GROUP_CONCAT(DISTINCT CONCAT(u.first_name, ' ', u.last_name) ORDER BY u.first_name SEPARATOR ', ') FROM assigned_classes a INNER JOIN staffs u ON u.id = a.teacher_id WHERE a.class_id = c.id) AS teacher_name
+              (SELECT GROUP_CONCAT(DISTINCT TRIM(CONCAT(TRIM(u.first_name), ' ', TRIM(u.last_name))) ORDER BY u.first_name SEPARATOR ', ') FROM assigned_classes a INNER JOIN staffs u ON u.id = a.teacher_id WHERE a.class_id = c.id) AS teacher_name
             FROM students s INNER JOIN classes c ON s.class_id = c.id OR s.`2ndClass_id` = c.id
             WHERE s.status = 1";
                           $stmt = $pdo->prepare($sql);
