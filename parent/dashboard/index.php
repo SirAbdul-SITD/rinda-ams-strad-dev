@@ -17,12 +17,13 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
             <div class="row align-items-center mb-2">
               <div class="col">
                 <h2 class="h5 page-title">Good day <?php
+                                                    $gender = $gender ?? '';
                                                     if ($gender == 'Male') {
                                                       echo 'Mr';
                                                     } elseif ($gender == 'Female') {
                                                       echo 'Mrs';
                                                     } ?>
-                  <?= $full_name; ?>
+                  <?= htmlspecialchars((string) $full_name) ?>
                 </h2>
               </div>
             </div>
@@ -199,7 +200,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
                 trs.forEach(tr => {
                   tr.addEventListener('click', () => {
                     const form = tr.querySelector('form');
-                    form.submit();
+                    if (form) form.submit();
                   })
                 })
               </script>
@@ -242,24 +243,9 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
                       </div>
                     </div> -->
 
-                    <script>
-                      const text1 = "Join us for an inspiring event, where we delve into the remarkable lives of the companions of the Prophet Muhammad (peace be upon him). Discover their unwavering faith, courage, and dedication as we share captivating tales that highlight their contributions to Islam and humanity. This event promises to be a journey of reflection and inspiration, perfect for all ages. Don’t miss the chance to learn from the exemplary lives of these noble figures and strengthen your connection to our rich Islamic heritage. Mark your calendars and be part of this enlightening experience!";
-                      const visibleText1 = text1.split(" ").slice(0, 15).join(" ");
-                      const hiddenText1 = text1.split(" ").slice(15).join(" ");
-
-                      document.querySelector(".visible-text1").innerText = visibleText1;
-                      document.querySelector(".hidden-text1").innerText = hiddenText1;
-
-                      const text2 = "Get ready for an enriching experience with our Summer Lesson series! This summer, we invite you to engage in a variety of interactive and educational sessions designed to inspire and empower. Whether you're looking to deepen your knowledge, develop new skills, or simply enjoy a fun learning environment, our summer lessons cater to all interests and age groups. Join us for a season of growth, creativity, and connection as we explore exciting topics and foster a love for learning. Don’t miss out on this opportunity to make the most of your summer—enroll today!";
-                      const visibleText2 = text2.split(" ").slice(0, 15).join(" ");
-                      const hiddenText2 = text2.split(" ").slice(15).join(" ");
-
-                      document.querySelector(".visible-text2").innerText = visibleText2;
-                      document.querySelector(".hidden-text2").innerText = hiddenText2;
-                    </script>
 
                     <script>
-                      $(document).ready(function() {
+                      document.addEventListener('DOMContentLoaded', function() {
                         $('.read-more').on('click', function(event) {
                           event.preventDefault();
                           var $this = $(this);
@@ -360,7 +346,9 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   
-  <!-- Dashboard-specific scripts -->
+  <?php include('../includes/footer.php'); ?>
+
+  <!-- Dashboard-specific scripts (after jQuery and config.js from the footer) -->
   <script src="../js/d3.min.js"></script>
   <script src="../js/topojson.min.js"></script>
   <script src="../js/datamaps.all.min.js"></script>
@@ -446,7 +434,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
     <?php endif; ?>
   </script>
 
-  <?php include('../includes/footer.php'); ?>
+
 </body>
 
 </html>

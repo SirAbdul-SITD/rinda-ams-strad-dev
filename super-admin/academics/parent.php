@@ -247,11 +247,7 @@ function displayIfEmpty($value)
 
                           <div class="col mb-2">
                             <!-- Keep buttons working without undefined vars -->
-                            <form action="../messages/compile-notification.php" method="post" class="d-inline">
-                              <input type="hidden" name="x_id" value="<?= (int) $parent_id ?>">
-                              <input type="hidden" name="type" value="parent">
-                              <button type="submit" class="btn ml-2 btn-outline-primary">Send Message</button>
-                            </form>
+                            <a href="../messages/compose.php?to=parents&amp;ids=<?= (int) $parent_id ?>" class="btn ml-2 btn-outline-primary">Send Message</a>
 
                             <form action="link-student.php" method="post" class="d-inline">
                               <input type="hidden" name="parent_name"

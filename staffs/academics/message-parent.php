@@ -1,67 +1,14 @@
-<?php require('../settings.php');
+<?php
+// Message one parent (Academics > Manage Parents > Message). The message is saved
+// to the parent's portal inbox (parent portal > Messages) and, if ticked, emailed.
+// Teachers can only message parents of pupils in their own classes or subjects.
+require('../settings.php');
+require_once __DIR__ . '/../../includes/messages.php';
 
-// Handle form submission - send message
-if (isset($_POST['send_message'])) {
-  $parent_id = $_POST['parent_id'];
-  $subject = trim($_POST['subject']);
-  $message = trim($_POST['message']);
-  $channel = $_POST['channel'];
-
-  // Fetch parent email
-  try {
-    $sql = "SELECT email, firstName, lastName FROM parents WHERE id = :parent_id";
-    $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':parent_id', $parent_id);
-    $stmt->execute();
-    $parent = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if ($parent && $channel == 'email') {
-      $to = $parent['email'];
-      $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
-      $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-
-      if (app_mail($to, $subject, $message, $headers)) {
-        $_SESSION['toast'] = ['type' => 'success', 'message' => 'Message sent successfully to ' . $parent['firstName'] . " " . $parent['lastName']];
-      } else {
-        $_SESSION['toast'] = ['type' => 'danger', 'message' => 'Failed to send message. Please try again.'];
-      }
-    } else {
-      $_SESSION['toast'] = ['type' => 'danger', 'message' => 'Parent not found or invalid channel.'];
-    }
-  } catch (PDOException $e) {
-    error_log($e->getMessage());
-    $_SESSION['toast'] = ['type' => 'danger', 'message' => 'An error occurred. Please try again.'];
-  }
-
-  header("Location: manage_parents.php");
-  exit;
-}
-
-// Fetch parent details for the form
-if (isset($_POST['parent_id'])) {
-  $parent_id = $_POST['parent_id'];
-
-  try {
-    $sql = "SELECT id, firstName, lastName, email, phoneNumber FROM parents WHERE id = :parent_id";
-    $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':parent_id', $parent_id);
-    $stmt->execute();
-    $parent = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if (!$parent) {
-      echo '<script>alert("Parent not found.");</script>';
-      header("Location: manage_parents.php");
-      exit;
-    }
-  } catch (PDOException $e) {
-    error_log($e->getMessage());
-    die();
-  }
-} else {
-  echo '<script>alert("Please select a parent.");</script>';
-  header("Location: manage_parents.php");
-  exit;
-}
+$mp = msg_parent_page($pdo, ['type' => 'staff', 'id' => (int) $user_id, 'name' => (string) $full_name], true, (string) (($SCH['name'] ?? '') ?: ($school_name ?: 'the school')), (string) ($SCH['mail_from'] ?? ''));
+$parent = $mp['parent'];
+$mpFlash = $mp['flash'];
+$mpH = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 ?>
 <!doctype html>
 <html lang="en">
@@ -308,37 +255,46 @@ if (isset($_POST['parent_id'])) {
             </div>
             <div class="row my-4">
               <div class="col-md-8">
+                <?php if ($mpFlash): ?>
+                  <div class="alert alert-<?= $mpH($mpFlash['type']) ?>"><?= $mpH($mpFlash['message']) ?></div>
+                <?php endif; ?>
+                <?php if ($parent): ?>
                 <div class="card shadow">
                   <div class="card-body">
                     <div class="mb-4">
                       <h5 class="card-title">Parent Details</h5>
-                      <p class="mb-1"><strong>Name:</strong> <?= htmlspecialchars($parent['firstName'] . ' ' . $parent['lastName']) ?></p>
-                      <p class="mb-1"><strong>Email:</strong> <?= htmlspecialchars($parent['email']) ?></p>
-                      <p class="mb-1"><strong>Phone:</strong> <?= htmlspecialchars($parent['phoneNumber']) ?></p>
+                      <p class="mb-1"><strong>Name:</strong> <?= $mpH($parent['firstName'] . ' ' . $parent['lastName']) ?></p>
+                      <p class="mb-1"><strong>Email:</strong> <?= $mpH($parent['email'] ?: '—') ?></p>
+                      <p class="mb-1"><strong>Phone:</strong> <?= $mpH($parent['phoneNumber'] ?: '—') ?></p>
                     </div>
                     <hr>
                     <form action="message-parent.php" method="post">
-                      <input type="hidden" name="parent_id" value="<?= $parent['id'] ?>">
+                      <input type="hidden" name="csrf_token" value="<?= $mpH($mp['csrf']) ?>">
+                      <input type="hidden" name="parent_id" value="<?= (int) $parent['id'] ?>">
                       <input type="hidden" name="send_message" value="1">
                       <div class="form-group">
                         <label for="subject">Subject</label>
-                        <input type="text" class="form-control" id="subject" name="subject" placeholder="Enter message subject" required>
+                        <input type="text" class="form-control" id="subject" name="subject" maxlength="255" placeholder="Enter message subject" required>
                       </div>
                       <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea class="form-control" id="message" name="message" rows="6" placeholder="Type your message here..." required></textarea>
+                        <textarea class="form-control" id="message" name="message" rows="6" maxlength="10000" placeholder="Type your message here..." required></textarea>
                       </div>
                       <div class="form-group">
-                        <label>Channel</label>
-                        <div class="custom-control custom-radio">
-                          <input type="radio" id="channelEmail" name="channel" value="email" class="custom-control-input" checked>
-                          <label class="custom-control-label" for="channelEmail">Email</label>
+                        <label>Delivery</label>
+                        <p class="small text-muted mb-1">Always saved in the parent portal under Messages. The parent can reply through Help &amp; Support.</p>
+                        <div class="custom-control custom-checkbox">
+                          <input type="checkbox" id="channelEmail" name="email" value="1" class="custom-control-input"<?= $parent['email'] ? ' checked' : ' disabled' ?>>
+                          <label class="custom-control-label" for="channelEmail">Also email it<?= $parent['email'] ? '' : ' (no email address on file)' ?></label>
                         </div>
                       </div>
                       <button type="submit" class="btn btn-primary">Send Message</button>
                     </form>
                   </div>
                 </div>
+                <?php else: ?>
+                  <a href="manage_parents.php" class="btn btn-outline-secondary">Back to Manage Parents</a>
+                <?php endif; ?>
               </div> <!-- /col -->
 
             </div>

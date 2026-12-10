@@ -247,14 +247,7 @@ $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                 <!-- <a class="dropdown-item" href="#"></a> -->
                                 <!-- <a class="dropdown-item" href="#"></a> -->
-                                <a class="dropdown-item" href="#"><i class="fe fe-message-circle fe-12 mr-4"></i>Chats</a>
-                                <form action="compile-notification.php" method="post" target="_blank">
-                                  <input type="hidden" name="x_id" value="<?= $parent['id'] ?>">
-                                  <input type="hidden" name="type" value="parent">
-                                  <button type="submit" class="dropdown-item">
-                                    <i class="fe fe-mail fe-12 mr-4"></i>Notifications
-                                  </button>
-                                </form>
+                                <a class="dropdown-item" href="compose.php?to=parents&amp;ids=<?= (int) $parent['id'] ?>"><i class="fe fe-mail fe-12 mr-4"></i>Send message</a>
 
                               </div>
                             </div>

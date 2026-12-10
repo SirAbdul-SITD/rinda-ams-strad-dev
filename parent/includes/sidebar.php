@@ -4,6 +4,10 @@ if (!isset($full_name)) {
     require_once('../settings.php');
 }
 
+// Unread school messages (parent portal inbox)
+require_once __DIR__ . '/../../includes/messages.php';
+$msgUnread = (isset($pdo, $user_id) && $pdo instanceof PDO) ? msg_parent_unread($pdo, (int) $user_id) : 0;
+
 // Get current page name for active state detection
 $current_page = basename($_SERVER['PHP_SELF']);
 
@@ -158,6 +162,14 @@ function getLinkClass($page_name) {
         <a class="<?= getLinkClass('timeline.php') ?>" href="timeline.php">
           <i class="fe fe-mail fe-16"></i>
           <span class="ml-3 item-text">Events</span>
+        </a>
+      </li>
+
+      <li class="nav-item <?= isActive('messages.php') ?>">
+        <a class="<?= getLinkClass('messages.php') ?>" href="messages.php">
+          <i class="fe fe-inbox fe-16"></i>
+          <span class="ml-3 item-text">Messages</span>
+          <?php if ($msgUnread): ?><span class="badge badge-pill badge-primary ml-auto"><?= (int) $msgUnread ?></span><?php endif; ?>
         </a>
       </li>
 

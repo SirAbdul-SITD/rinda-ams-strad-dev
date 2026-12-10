@@ -1,6 +1,7 @@
 <?php
 // Messages > compose a message to parents, teachers, staff or students.
-// Used by the *-notification.php and *-message.php pages; sends through send-message.php.
+// Every "send message" button in Messages ends up here; sends through send-message.php.
+// ?to=parents|teachers|staff|students  ?ids=1,2  pre-selects people (from the contacts lists).
 declare(strict_types=1);
 
 require_once __DIR__ . '/../settings.php';
@@ -21,6 +22,8 @@ $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 // Template picked in choose-templates.php (stored in cookies)
 $prefSubject = trim((string) ($_COOKIE['subject'] ?? ''));
 $prefContent = trim(strip_tags(str_replace(['<br>', '<br/>', '<br />', '</p>'], "\n", (string) ($_COOKIE['content'] ?? ''))));
+
+$preIds = array_values(array_filter(array_map('intval', explode(',', (string) ($_GET['ids'] ?? '')))));
 
 $people = [];
 $loadError = '';
@@ -76,17 +79,17 @@ require_once __DIR__ . '/sidebar.php';
               <label>Send to</label>
               <div>
                 <div class="custom-control custom-radio custom-control-inline">
-                  <input type="radio" id="whomAll" name="whom" value="all" class="custom-control-input" checked>
+                  <input type="radio" id="whomAll" name="whom" value="all" class="custom-control-input"<?= $preIds ? '' : ' checked' ?>>
                   <label class="custom-control-label" for="whomAll">All active <?= $h(strtolower($aud['label'])) ?> (<?= count($people) ?>)</label>
                 </div>
                 <div class="custom-control custom-radio custom-control-inline">
-                  <input type="radio" id="whomSome" name="whom" value="selected" class="custom-control-input">
+                  <input type="radio" id="whomSome" name="whom" value="selected" class="custom-control-input"<?= $preIds ? ' checked' : '' ?>>
                   <label class="custom-control-label" for="whomSome">Selected <?= $h(strtolower($aud['label'])) ?> only</label>
                 </div>
               </div>
             </div>
 
-            <div class="form-group d-none" id="recipientsGroup">
+            <div class="form-group<?= $preIds ? '' : ' d-none' ?>" id="recipientsGroup">
               <?php if ($departments || $designations): ?>
                 <div class="form-row mb-2">
                   <?php if ($departments): ?>
@@ -110,7 +113,7 @@ require_once __DIR__ . '/sidebar.php';
               <label for="recipients">Recipients <small class="text-muted" id="recipientCount"></small> <a href="#" class="small ml-2" id="clearRecipients">Clear</a></label>
               <select id="recipients" name="recipients[]" class="form-control" multiple style="width:100%">
                 <?php foreach ($people as $p): ?>
-                  <option value="<?= (int) $p['id'] ?>" data-dept="<?= (int) ($p['department_id'] ?? 0) ?>" data-desig="<?= (int) ($p['designation_id'] ?? 0) ?>"><?= $h($p['name']) ?><?= $p['email'] ? ' — ' . $h($p['email']) : '' ?></option>
+                  <option value="<?= (int) $p['id'] ?>"<?= in_array((int) $p['id'], $preIds, true) ? ' selected' : '' ?> data-dept="<?= (int) ($p['department_id'] ?? 0) ?>" data-desig="<?= (int) ($p['designation_id'] ?? 0) ?>"><?= $h($p['name']) ?><?= $p['email'] ? ' — ' . $h($p['email']) : '' ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
@@ -122,7 +125,7 @@ require_once __DIR__ . '/sidebar.php';
             <div class="form-group">
               <label for="content">Message</label>
               <textarea id="content" name="content" class="form-control" rows="8" required><?= $h($prefContent) ?></textarea>
-              <small class="text-muted">Choose a ready-made message from <a href="choose-templates.php">Templates</a>.</small>
+              <small class="text-muted">Choose a ready-made message from <a href="choose-templates.php?to=<?= $h($audience) ?>">Templates</a>.</small>
             </div>
 
             <div class="form-group">
@@ -130,6 +133,8 @@ require_once __DIR__ . '/sidebar.php';
               <div>
                 <?php if (in_array($audience, ['teachers', 'staff'], true)): ?>
                   <span class="badge badge-light mr-2">Always delivered to the staff portal inbox</span>
+                <?php elseif ($audience === 'parents'): ?>
+                  <span class="badge badge-light mr-2">Always saved in the parent portal under Messages</span>
                 <?php endif; ?>
                 <div class="custom-control custom-checkbox custom-control-inline">
                   <input type="checkbox" class="custom-control-input" id="chEmail" name="channels[]" value="email" checked>

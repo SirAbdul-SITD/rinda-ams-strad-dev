@@ -690,6 +690,35 @@ CREATE TABLE IF NOT EXISTS assignment_submissions (
   KEY idx_sub_student (student_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Messages: every message sent (management compose page and Message Parent),
+-- and the parent portal inbox (one row per parent per message).
+CREATE TABLE IF NOT EXISTS message_log (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  sender_type VARCHAR(20) NOT NULL,
+  sender_id INT NULL,
+  sender_name VARCHAR(150) NULL,
+  audience VARCHAR(20) NOT NULL,
+  subject VARCHAR(255) NOT NULL,
+  body TEXT NOT NULL,
+  channels VARCHAR(60) NULL,
+  recipients INT NOT NULL DEFAULT 0,
+  emailed INT NOT NULL DEFAULT 0,
+  email_failed INT NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE IF NOT EXISTS parent_messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  parent_id INT NOT NULL,
+  log_id INT NULL,
+  subject VARCHAR(255) NOT NULL,
+  body TEXT NOT NULL,
+  sender_name VARCHAR(150) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  read_at DATETIME NULL,
+  KEY idx_parent (parent_id, read_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- E-Learning > Scheme of work and Lesson notes (with approval). Courses and the
 -- chatbot pages were removed; their tables are left as they are.
 CREATE TABLE IF NOT EXISTS scheme_of_work (

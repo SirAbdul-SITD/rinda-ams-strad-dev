@@ -1,12 +1,10 @@
 <?php
-
-if (isset($_COOKIE['type']) && !empty($_COOKIE['type'])) {
-
-  $type = $_COOKIE['type'];
-} else {
-  header('Location: index.php');
-  exit;
-}
+// Ready-made messages. ?to=parents|teachers|staff|students (or the old `type`
+// cookie) picks the set; choosing one opens compose.php with it filled in.
+$tplMap = ['parents' => 'parent', 'parent' => 'parent', 'teachers' => 'teacher', 'teacher' => 'teacher',
+           'staff' => 'staff', 'staffs' => 'staff', 'students' => 'student', 'student' => 'student'];
+$type = $tplMap[(string) ($_GET['to'] ?? $_COOKIE['type'] ?? '')] ?? 'parent';
+$tplTo = ['parent' => 'parents', 'teacher' => 'teachers', 'staff' => 'staff', 'student' => 'students'][$type];
 
 require_once "../settings.php"
   ?>
@@ -1917,21 +1915,15 @@ require_once "../settings.php"
   <script src="../js/config.js"></script>
   <script src="../js/apps.js"></script>
   <script>
-    // Function to set cookies
+    // Store the chosen template for compose.php (cleared there after sending)
     function setCookie(name, value) {
-      document.cookie = name + "=" + value + "; path=/";
+      document.cookie = name + "=" + encodeURIComponent(value) + "; path=/; max-age=3600; SameSite=Lax";
     }
 
-    // Function to handle "Choose" link click
     function handleChooseClick(templateName, content) {
-      // Set cookies for template name and content
       setCookie('subject', templateName);
       setCookie('content', content);
-      console.log(templateName);
-      console.log(content);
-
-      // Redirect to compile-message.php
-      window.location.href = 'compile-notification.php';
+      window.location.href = 'compose.php?to=<?= $tplTo ?>';
     }
   </script>
 </body>

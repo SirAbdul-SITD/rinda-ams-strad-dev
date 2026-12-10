@@ -4,15 +4,14 @@ require_once __DIR__ . '/../includes/module-sidebar.php';
 
 render_module_sidebar([
     ['heading' => 'Dashboard'],
-    ['label' => 'Dashboard', 'href' => 'index.php', 'icon' => 'grid',
-     'match' => ['choose-templates.php', 'compile-message.php', 'compile-notification.php',
-                 'parent-message.php', 'parent-notification.php', 'teacher-notification.php',
-                 'staff-notification.php', 'student-notification.php',
-                 'compose.php', 'teacher-message.php', 'staff-message.php', 'student-message.php']],
+    ['label' => 'Dashboard', 'href' => 'index.php', 'icon' => 'grid'],
 
     ['heading' => 'Send'],
-    ['label' => 'Send Notification', 'href' => 'notification-select.php', 'icon' => 'navigation'],
-    ['label' => 'Live Chat', 'href' => 'chat-select.php', 'icon' => 'message-circle'],
+    ['label' => 'Send a message', 'href' => 'compose.php', 'icon' => 'send',
+     'match' => ['teacher-message.php', 'staff-message.php', 'student-message.php',
+                 'teacher-notification.php', 'staff-notification.php', 'student-notification.php']],
+    ['label' => 'Templates', 'href' => 'choose-templates.php', 'icon' => 'file-text'],
+    ['label' => 'Sent messages', 'href' => 'sent.php', 'icon' => 'inbox'],
 
     ['heading' => 'Contacts'],
     ['label' => 'Parents', 'href' => 'parent-contacts.php', 'icon' => 'users'],

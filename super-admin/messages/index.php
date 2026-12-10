@@ -75,13 +75,13 @@ require_once __DIR__ . '/sidebar.php';
         <div class="w-75 mx-auto text-center py-4 my-2">
           <h2 class="page-title mb-0">Get in touch</h2>
           <p class="lead text-muted mb-0">
-            Select an audience below to compose a notification, or start a live chat.
+            Pick who to message. Messages to parents are also saved in the parent portal.
           </p>
         </div>
 
         <div class="row my-4">
           <div class="col-6 col-lg-3">
-            <a href="#" onclick="setType('parent');return false;" style="text-decoration:none;">
+            <a href="compose.php?to=parents" style="text-decoration:none;">
               <div class="card shadow mb-4">
                 <div class="card-body">
                   <i class="fe fe-users fe-32 text-primary"></i>
@@ -92,7 +92,7 @@ require_once __DIR__ . '/sidebar.php';
             </a>
           </div>
           <div class="col-6 col-lg-3">
-            <a href="#" onclick="setType('teacher');return false;" style="text-decoration:none;">
+            <a href="compose.php?to=teachers" style="text-decoration:none;">
               <div class="card shadow mb-4">
                 <div class="card-body">
                   <i class="fe fe-book fe-32 text-success"></i>
@@ -103,7 +103,7 @@ require_once __DIR__ . '/sidebar.php';
             </a>
           </div>
           <div class="col-6 col-lg-3">
-            <a href="#" onclick="setType('staff');return false;" style="text-decoration:none;">
+            <a href="compose.php?to=staff" style="text-decoration:none;">
               <div class="card shadow mb-4">
                 <div class="card-body">
                   <i class="fe fe-user-check fe-32 text-warning"></i>
@@ -114,7 +114,7 @@ require_once __DIR__ . '/sidebar.php';
             </a>
           </div>
           <div class="col-6 col-lg-3">
-            <a href="#" onclick="setType('student');return false;" style="text-decoration:none;">
+            <a href="compose.php?to=students" style="text-decoration:none;">
               <div class="card shadow mb-4">
                 <div class="card-body">
                   <i class="fe fe-smile fe-32 text-primary"></i>
@@ -129,7 +129,7 @@ require_once __DIR__ . '/sidebar.php';
         <div class="my-5 text-center">
           <h2 class="mb-0">Send custom messages</h2>
           <p class="lead text-muted mb-5">
-            Pick a channel below to send custom notifications or start a conversation.
+            Write your own message, or start from a ready-made template.
           </p>
         </div>
 
@@ -140,13 +140,13 @@ require_once __DIR__ . '/sidebar.php';
                 <span class="circle circle-md bg-primary-light">
                   <i class="fe fe-navigation fe-24 text-white"></i>
                 </span>
-                <h3 class="h4 mt-4 mb-1 text-white">Send notifications</h3>
+                <h3 class="h4 mt-4 mb-1 text-white">Send a message</h3>
                 <p class="text-white mb-4">
-                  Notifications are used for announcements and one-way updates.
-                  Recipients cannot reply.
+                  Announcements and updates by email and portal inbox.
+                  See everything sent under Sent messages.
                 </p>
-                <a href="notification-select.php" class="btn btn-lg bg-primary-light text-white">
-                  New notification <i class="fe fe-arrow-right fe-16 ml-2"></i>
+                <a href="compose.php" class="btn btn-lg bg-primary-light text-white">
+                  New message <i class="fe fe-arrow-right fe-16 ml-2"></i>
                 </a>
               </div>
             </div>
@@ -155,14 +155,14 @@ require_once __DIR__ . '/sidebar.php';
             <div class="card shadow bg-success text-center mb-4">
               <div class="card-body p-5">
                 <span class="circle circle-md bg-success-light">
-                  <i class="fe fe-message-circle fe-24 text-white"></i>
+                  <i class="fe fe-life-buoy fe-24 text-white"></i>
                 </span>
-                <h3 class="h4 mt-4 mb-1 text-white">Start a live chat</h3>
+                <h3 class="h4 mt-4 mb-1 text-white">Parent replies</h3>
                 <p class="text-white mb-4">
-                  Chats are used when recipients need to reply or ask further questions.
+                  Parents reply and ask questions through Help requests in their portal.
                 </p>
-                <a href="chat-select.php" class="btn btn-lg bg-success-light text-white">
-                  New chat <i class="fe fe-arrow-right fe-16 ml-2"></i>
+                <a href="support-tickets.php" class="btn btn-lg bg-success-light text-white">
+                  Open support tickets <i class="fe fe-arrow-right fe-16 ml-2"></i>
                 </a>
               </div>
             </div>
@@ -173,12 +173,4 @@ require_once __DIR__ . '/sidebar.php';
   </div>
 </main>
 <?php
-$extraScripts = <<<'HTML'
-<script>
-  function setType(type) {
-    document.cookie = "type=" + encodeURIComponent(type) + "; path=/";
-    window.location.href = 'choose-templates.php';
-  }
-</script>
-HTML;
 require_once __DIR__ . '/../includes/foot.php';

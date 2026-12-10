@@ -128,7 +128,7 @@ if (!$dbError && !$ticket) {
     $st->execute([$parentId]);
     $mine = $st->fetchAll(PDO::FETCH_ASSOC);
 }
-$draft = $_SESSION['support_draft'] ?? ['subject' => '', 'body' => '', 'category' => (string) ($_GET['category'] ?? 'general'), 'priority' => 'normal'];
+$draft = $_SESSION['support_draft'] ?? ['subject' => mb_substr(trim((string) ($_GET['subject'] ?? '')), 0, 160), 'body' => '', 'category' => (string) ($_GET['category'] ?? 'general'), 'priority' => 'normal'];
 $fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
 ?>
 <!doctype html>

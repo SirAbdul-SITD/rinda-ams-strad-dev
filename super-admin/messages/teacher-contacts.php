@@ -265,14 +265,7 @@ $staffs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                 <!-- <a class="dropdown-item" href="#"></a> -->
                                 <!-- <a class="dropdown-item" href="#"></a> -->
-                                <a class="dropdown-item" href="#"><i class="fe fe-message-circle fe-12 mr-4"></i>Chats</a>
-                                <form action="compile-notification.php" method="post" target="_blank">
-                                  <input type="hidden" name="x_id" value="<?= $staff['id'] ?>">
-                                  <input type="hidden" name="type" value="teacher">
-                                  <button type="submit" class="dropdown-item">
-                                    <i class="fe fe-mail fe-12 mr-4"></i>Notifications
-                                  </button>
-                                </form>
+                                <a class="dropdown-item" href="compose.php?to=teachers&amp;ids=<?= (int) $staff['id'] ?>"><i class="fe fe-mail fe-12 mr-4"></i>Send message</a>
 
                               </div>
                             </div>

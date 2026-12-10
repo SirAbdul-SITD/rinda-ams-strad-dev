@@ -1,0 +1,220 @@
+<?php
+/**
+ * Messages sent by the school, and the parent portal inbox.
+ *
+ * Tables
+ *   message_log      one row per message sent (who sent it, to which group,
+ *                    subject, text, channels, how many received / emailed)
+ *   parent_messages  one row per parent per message: what the parent sees
+ *                    under Messages in the parent portal (read_at = opened)
+ *
+ * Teachers and staff keep their own inbox (staff_messages). Parents reply
+ * through Help requests (support tickets), not here.
+ */
+
+if (!function_exists('msg_ensure')) {
+    function msg_ensure(PDO $pdo): void
+    {
+        static $done = false;
+        if ($done || (($_SESSION['msg_schema_v'] ?? 0) === 1)) {
+            return;
+        }
+        $pdo->exec("CREATE TABLE IF NOT EXISTS message_log (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            sender_type VARCHAR(20) NOT NULL,
+            sender_id INT NULL,
+            sender_name VARCHAR(150) NULL,
+            audience VARCHAR(20) NOT NULL,
+            subject VARCHAR(255) NOT NULL,
+            body TEXT NOT NULL,
+            channels VARCHAR(60) NULL,
+            recipients INT NOT NULL DEFAULT 0,
+            emailed INT NOT NULL DEFAULT 0,
+            email_failed INT NOT NULL DEFAULT 0,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            KEY idx_created (created_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        $pdo->exec("CREATE TABLE IF NOT EXISTS parent_messages (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            parent_id INT NOT NULL,
+            log_id INT NULL,
+            subject VARCHAR(255) NOT NULL,
+            body TEXT NOT NULL,
+            sender_name VARCHAR(150) NULL,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            read_at DATETIME NULL,
+            KEY idx_parent (parent_id, read_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        $done = true;
+        $_SESSION['msg_schema_v'] = 1;
+    }
+
+    /** Record one sent message; returns its id (0 if it could not be saved). */
+    function msg_log(PDO $pdo, array $sender, string $audience, string $subject, string $body, array $channels, int $recipients, int $emailed = 0, int $failed = 0): int
+    {
+        try {
+            msg_ensure($pdo);
+            $pdo->prepare('INSERT INTO message_log (sender_type, sender_id, sender_name, audience, subject, body, channels, recipients, emailed, email_failed)
+                           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+                ->execute([(string) ($sender['type'] ?? ''), $sender['id'] ?? null, mb_substr((string) ($sender['name'] ?? ''), 0, 150) ?: null,
+                    $audience, mb_substr($subject, 0, 255), $body, implode(',', $channels) ?: null, $recipients, $emailed, $failed]);
+            return (int) $pdo->lastInsertId();
+        } catch (PDOException $e) {
+            error_log('message_log: ' . $e->getMessage());
+            return 0;
+        }
+    }
+
+    function msg_log_update(PDO $pdo, int $logId, int $emailed, int $failed): void
+    {
+        if ($logId) {
+            $pdo->prepare('UPDATE message_log SET emailed = ?, email_failed = ? WHERE id = ?')->execute([$emailed, $failed, $logId]);
+        }
+    }
+
+    /** Put a message in each parent's portal inbox. Returns how many were saved. */
+    function msg_to_parent_inbox(PDO $pdo, array $parentIds, string $subject, string $body, string $senderName, int $logId = 0): int
+    {
+        msg_ensure($pdo);
+        $ins = $pdo->prepare('INSERT INTO parent_messages (parent_id, log_id, subject, body, sender_name) VALUES (?, ?, ?, ?, ?)');
+        $n = 0;
+        foreach (array_unique(array_map('intval', $parentIds)) as $pid) {
+            if ($pid > 0) {
+                $ins->execute([$pid, $logId ?: null, mb_substr($subject, 0, 255), $body, mb_substr($senderName, 0, 150) ?: null]);
+                $n++;
+            }
+        }
+        return $n;
+    }
+
+    function msg_parent_list(PDO $pdo, int $parentId, int $limit = 200): array
+    {
+        msg_ensure($pdo);
+        $st = $pdo->prepare('SELECT id, subject, body, sender_name, created_at, read_at FROM parent_messages WHERE parent_id = ? ORDER BY id DESC LIMIT ' . max(1, $limit));
+        $st->execute([$parentId]);
+        return $st->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    function msg_parent_unread(PDO $pdo, int $parentId): int
+    {
+        try {
+            msg_ensure($pdo);
+            $st = $pdo->prepare('SELECT COUNT(*) FROM parent_messages WHERE parent_id = ? AND read_at IS NULL');
+            $st->execute([$parentId]);
+            return (int) $st->fetchColumn();
+        } catch (PDOException $e) {
+            return 0;
+        }
+    }
+
+    /** Mark one (or, with $id = 0, every) message of this parent as read. */
+    function msg_parent_mark_read(PDO $pdo, int $parentId, int $id = 0): void
+    {
+        msg_ensure($pdo);
+        if ($id) {
+            $pdo->prepare('UPDATE parent_messages SET read_at = NOW() WHERE id = ? AND parent_id = ? AND read_at IS NULL')->execute([$id, $parentId]);
+        } else {
+            $pdo->prepare('UPDATE parent_messages SET read_at = NOW() WHERE parent_id = ? AND read_at IS NULL')->execute([$parentId]);
+        }
+    }
+
+    /** Is this parent linked to a pupil in a class the teacher teaches (class teacher or subject teacher)? */
+    function msg_teacher_has_parent(PDO $pdo, int $staffId, int $parentId): bool
+    {
+        $st = $pdo->prepare('SELECT 1 FROM parent_student ps JOIN students st ON st.id = ps.student_id
+            WHERE ps.parent_id = ? AND ps.status = 1 AND st.status = 1 AND (
+                st.class_id IN (SELECT ac.class_id FROM assigned_classes ac WHERE ac.teacher_id = ?)
+                OR st.class_id IN (SELECT CAST(s.class_id AS UNSIGNED) FROM subjects s WHERE s.status = 1
+                    AND (s.assigned = ? OR EXISTS (SELECT 1 FROM assigned_subjects a WHERE a.subject_id = s.id AND a.teacher_id = ?))))
+            LIMIT 1');
+        $st->execute([$parentId, $staffId, $staffId, $staffId]);
+        return (bool) $st->fetchColumn();
+    }
+
+    /**
+     * The "Message Parent" page (academics in the staff, admin and management portals).
+     * Reads parent_id (POST or GET), checks the sender may message them and, on
+     * send_message, saves the message to the parent's portal inbox, emails it if
+     * asked, logs it and redirects back (POST/redirect/GET).
+     * $sender: ['type' => 'staff'|'admin'|'super-admin', 'id' => int, 'name' => string]
+     * $teacherOnly: limit to parents of the sender's own pupils.
+     * Returns ['parent' => row|null, 'flash' => ['type','message']|null, 'csrf' => token].
+     */
+    function msg_parent_page(PDO $pdo, array $sender, bool $teacherOnly, string $school, string $mailFrom = ''): array
+    {
+        $csrf = (string) ($_SESSION['csrf_token'] ?? '');
+        $flash = $_SESSION['mp_flash'] ?? null;
+        unset($_SESSION['mp_flash']);
+        $pid = (int) ($_POST['parent_id'] ?? $_GET['parent_id'] ?? 0);
+        $parent = null;
+        if ($pid > 0) {
+            $st = $pdo->prepare('SELECT id, firstName, lastName, email, phoneNumber FROM parents WHERE id = ?');
+            $st->execute([$pid]);
+            $parent = $st->fetch(PDO::FETCH_ASSOC) ?: null;
+        }
+        if ($parent && $teacherOnly && !msg_teacher_has_parent($pdo, (int) $sender['id'], $pid)) {
+            $parent = null;
+            $flash = ['type' => 'danger', 'message' => 'You can only message parents of pupils in your classes or subjects.'];
+        } elseif (!$parent && !$flash) {
+            $flash = ['type' => 'warning', 'message' => 'Parent not found. Open a pupil from Manage Parents and choose Message.'];
+        }
+        if (!$parent || !isset($_POST['send_message'])) {
+            return ['parent' => $parent, 'flash' => $flash, 'csrf' => $csrf];
+        }
+
+        $back = function (string $type, string $msg) use ($pid) {
+            $_SESSION['mp_flash'] = ['type' => $type, 'message' => $msg];
+            header('Location: message-parent.php?parent_id=' . $pid, true, 303);
+            exit;
+        };
+        if ($csrf === '' || !hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+            $back('danger', 'Your session expired. Please try again.');
+        }
+        $subject = trim(preg_replace('/[\r\n]+/', ' ', (string) ($_POST['subject'] ?? '')));
+        $body = trim((string) ($_POST['message'] ?? ''));
+        if ($subject === '' || $body === '') {
+            $back('danger', 'Please add a subject and a message.');
+        }
+        $subject = mb_substr($subject, 0, 255);
+        $body = mb_substr($body, 0, 10000);
+        $wantEmail = !empty($_POST['email']);
+        $name = trim($parent['firstName'] . ' ' . $parent['lastName']);
+        $from = trim((string) ($sender['name'] ?? '')) ?: $school;
+
+        $logId = msg_log($pdo, $sender, 'parents', $subject, $body, $wantEmail ? ['email'] : [], 1);
+        try {
+            msg_to_parent_inbox($pdo, [$pid], $subject, $body, $from, $logId);
+        } catch (PDOException $e) {
+            error_log('message-parent inbox: ' . $e->getMessage());
+            $back('danger', 'The message could not be saved. Please try again.');
+        }
+        $note = 'Message saved to ' . $name . "'s parent portal";
+        if ($wantEmail) {
+            $email = (string) $parent['email'];
+            if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $note .= '; no email sent (no valid email address on file)';
+            } else {
+                $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n"
+                    . ($mailFrom !== '' ? 'From: ' . $mailFrom . "\r\n" : '');
+                $ok = app_mail($email, $subject, msg_email_html($subject, $body, $name, $school), $headers);
+                msg_log_update($pdo, $logId, $ok ? 1 : 0, $ok ? 0 : 1);
+                $note .= $ok ? ' and emailed' : '; the email could not be sent';
+            }
+        }
+        $back('success', $note . '.');
+        return [];
+    }
+
+    /** The HTML email every school message uses (all text escaped). */
+    function msg_email_html(string $subject, string $content, string $name, string $school): string
+    {
+        $e = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+        return "<!DOCTYPE html><html><body style='font-family:Arial,sans-serif;background:#f4f4f4;color:#333'>"
+            . "<div style='background:#fff;padding:20px;margin:20px auto;border-radius:8px;max-width:600px'>"
+            . "<h2 style='text-align:center'>" . $e($subject) . '</h2>'
+            . ($name !== '' ? '<p>Dear ' . $e($name) . ',</p>' : '')
+            . '<p>' . nl2br($e($content)) . '</p>'
+            . "<p style='margin-top:30px;border-top:1px solid #ddd;padding-top:15px;color:#666;text-align:center'>" . $e($school) . '</p>'
+            . '</div></body></html>';
+    }
+}
