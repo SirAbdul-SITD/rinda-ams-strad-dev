@@ -16,7 +16,7 @@ if (!function_exists('msg_ensure')) {
     function msg_ensure(PDO $pdo): void
     {
         static $done = false;
-        if ($done || (($_SESSION['msg_schema_v'] ?? 0) === 5)) {
+        if ($done || (($_SESSION['msg_schema_v'] ?? 0) === 6)) {
             return;
         }
         $pdo->exec("CREATE TABLE IF NOT EXISTS message_log (
@@ -147,8 +147,24 @@ if (!function_exists('msg_ensure')) {
             UNIQUE KEY uq_provider (provider_id),
             KEY idx_phone (phone, received_at)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        // v6: email delivery per person, WhatsApp media from parents, repeating messages
+        $cols = function (string $t) use ($pdo): array {
+            $st = $pdo->prepare('SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?');
+            $st->execute([$t]);
+            return $st->fetchAll(PDO::FETCH_COLUMN);
+        };
+        foreach (['message_deliveries' => ['address' => 'VARCHAR(190) NULL'], 'message_files' => ['inbound_id' => 'INT NULL'],
+                  'message_inbound' => ['reply_id' => 'INT NULL', 'sent_by' => 'VARCHAR(150) NULL'],
+                  'message_schedule' => ['repeat_every' => 'VARCHAR(10) NULL', 'repeat_until' => 'DATE NULL']] as $t => $add) {
+            $have6 = $cols($t);
+            foreach ($add as $col => $def) {
+                if (!in_array($col, $have6, true)) {
+                    $pdo->exec("ALTER TABLE $t ADD COLUMN $col $def");
+                }
+            }
+        }
         $done = true;
-        $_SESSION['msg_schema_v'] = 5;
+        $_SESSION['msg_schema_v'] = 6;
     }
 
     /** Record one sent message; returns its id (0 if it could not be saved). */

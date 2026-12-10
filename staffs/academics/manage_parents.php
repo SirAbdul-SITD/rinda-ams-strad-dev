@@ -366,8 +366,7 @@ if (isset($_POST['id'])) {
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
+            <div class="modal-footer"> <a href="messages.php" class="btn btn-secondary btn-block">See all messages</a> </div>
           </div>
         </div>
       </div>

@@ -807,6 +807,13 @@ CREATE TABLE IF NOT EXISTS message_inbound (
   UNIQUE KEY uq_provider (provider_id),
   KEY idx_phone (phone, received_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Messages: email delivery per person, WhatsApp files from parents, repeating messages.
+CALL rinda_add_column('message_deliveries', 'address', 'VARCHAR(190) NULL');
+CALL rinda_add_column('message_files', 'inbound_id', 'INT NULL');
+CALL rinda_add_column('message_inbound', 'reply_id', 'INT NULL');
+CALL rinda_add_column('message_inbound', 'sent_by', 'VARCHAR(150) NULL');
+CALL rinda_add_column('message_schedule', 'repeat_every', 'VARCHAR(10) NULL');
+CALL rinda_add_column('message_schedule', 'repeat_until', 'DATE NULL');
 
 -- E-Learning > Scheme of work and Lesson notes (with approval). Courses and the
 -- chatbot pages were removed; their tables are left as they are.

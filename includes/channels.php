@@ -321,8 +321,9 @@ if (!function_exists('chan_env')) {
             $handles = [];
             foreach ($batch as $p) {
                 $params = [];
+                $pv = $p['values'] ?? $values; // personalised text, if any
                 foreach ($c['vars'] as $v) {
-                    $params[] = ['type' => 'text', 'text' => wa_param((string) ($v === 'name' ? ($p['name'] ?? '') : ($values[$v] ?? '')))];
+                    $params[] = ['type' => 'text', 'text' => wa_param((string) ($v === 'name' ? ($p['name'] ?? '') : ($pv[$v] ?? '')))];
                 }
                 $tpl = ['name' => $c['template'], 'language' => ['code' => $c['lang']]];
                 if ($params) {
@@ -387,6 +388,58 @@ if (!function_exists('chan_env')) {
         return ['ok' => false, 'provider_id' => '', 'error' => $err];
     }
 
+    /**
+     * Download a photo / document / voice note someone sent on WhatsApp (by its media id).
+     * Returns ['ok' => bool, 'bytes' => string, 'mime' => string, 'error' => string]. At most $max bytes.
+     */
+    function wa_media_fetch(string $mediaId, int $max = 16777216): array
+    {
+        $c = wa_config();
+        $fail = fn(string $e) => ['ok' => false, 'bytes' => '', 'mime' => '', 'error' => $e];
+        if (!wa_configured() || !preg_match('/^[A-Za-z0-9_.-]{1,128}$/', $mediaId)) {
+            return $fail('WhatsApp is not set up.');
+        }
+        $auth = 'Authorization: Bearer ' . $c['token'];
+        $r = chan_http('GET', $c['base'] . '/' . rawurlencode($mediaId), [$auth], null, 20);
+        $url = (string) ($r['json']['url'] ?? '');
+        if ($url === '') {
+            return $fail((string) ($r['json']['error']['message'] ?? ($r['error'] ?: 'HTTP ' . $r['code'])));
+        }
+        if ((int) ($r['json']['file_size'] ?? 0) > $max) {
+            return $fail('File too large');
+        }
+        // The token only goes to Meta's own download host (or the configured API host)
+        $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+        $apiHost = strtolower((string) parse_url($c['base'], PHP_URL_HOST));
+        $metaHost = (bool) preg_match('/(^|\.)(fbsbx\.com|facebook\.com|whatsapp\.net|fbcdn\.net)$/', $host);
+        if (!($host === $apiHost || ($metaHost && parse_url($url, PHP_URL_SCHEME) === 'https'))) {
+            return $fail('Unexpected download address');
+        }
+        $ch = curl_init($url);
+        $buf = '';
+        curl_setopt_array($ch, [
+            CURLOPT_HTTPHEADER => [$auth],
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_CONNECTTIMEOUT => 10,
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_WRITEFUNCTION => function ($ch, $chunk) use (&$buf, $max) {
+                $buf .= $chunk;
+                return strlen($buf) > $max ? 0 : strlen($chunk); // 0 stops the download
+            },
+        ]);
+        $ok = curl_exec($ch);
+        $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $err = curl_error($ch);
+        curl_close($ch);
+        if (strlen($buf) > $max) {
+            return $fail('File too large');
+        }
+        if (!$ok || $code !== 200 || $buf === '') {
+            return $fail($err ?: 'HTTP ' . $code);
+        }
+        return ['ok' => true, 'bytes' => $buf, 'mime' => strtolower(trim(explode(';', (string) ($r['json']['mime_type'] ?? ''))[0])), 'error' => ''];
+    }
+
     /** Token Meta must send when it checks the webhook URL (WHATSAPP_VERIFY_TOKEN, or one made from the access token). */
     function wa_verify_token(): string
     {
@@ -447,13 +500,30 @@ if (!function_exists('chan_env')) {
             if ($ph === '') {
                 $res['no_phone']++;
             } else {
-                $list[] = ['phone' => $ph, 'name' => (string) ($p['name'] ?? ''), 'id' => (int) ($p['id'] ?? 0)];
+                $list[] = ['phone' => $ph, 'name' => (string) ($p['name'] ?? ''), 'id' => (int) ($p['id'] ?? 0)]
+                    + array_intersect_key($p, ['sms_text' => 1, 'values' => 1]);
             }
         }
         $res['people'] = $list;
         if (!empty($opt['sms'])) {
             $text = sms_text((string) ($opt['sms_style'] ?? 'short'), (string) $opt['school'], (string) $opt['subject'], (string) $opt['body'], (string) ($opt['read_at'] ?? ''));
-            $res['sms'] = sms_send(array_column($list, 'phone'), $text, sms_callback_url());
+            // Personalised messages: one request per different text
+            $groups = [];
+            foreach ($list as $p) {
+                $groups[$p['sms_text'] ?? $text][] = $p['phone'];
+            }
+            foreach ($groups as $t => $phones) {
+                $one = sms_send($phones, (string) $t, sms_callback_url());
+                if ($res['sms'] === null) {
+                    $res['sms'] = $one;
+                } else {
+                    $res['sms']['sent'] += $one['sent'];
+                    $res['sms']['failed'] += $one['failed'];
+                    $res['sms']['cost'] += $one['cost'];
+                    $res['sms']['error'] = $one['error'] !== '' ? $one['error'] : $res['sms']['error'];
+                    $res['sms']['items'] = $one['items'] + $res['sms']['items'];
+                }
+            }
         }
         if (!empty($opt['whatsapp'])) {
             $res['whatsapp'] = wa_send($list, ['school' => $opt['school'], 'subject' => $opt['subject'], 'message' => $opt['body'], 'link' => (string) ($opt['link'] ?? '')]);

@@ -10,6 +10,7 @@ $activePage = 'messaging';
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/channels.php';
 require_once __DIR__ . '/../../includes/message-send.php';
+require_once __DIR__ . '/../../includes/mail-bounce.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -25,7 +26,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
             throw new RuntimeException('Your session expired. Please try again.');
         }
-        if ($action === 'balance') {
+        if ($action === 'bounces') {
+            $b = bounce_check($pdo);
+            $b['ok'] ? $set('success', 'Looked at ' . $b['checked'] . ' unread email' . ($b['checked'] === 1 ? '' : 's') . ': ' . ($b['bounced'] ? $b['bounced'] . ' bounced email' . ($b['bounced'] === 1 ? ' is' : 's are') . ' now marked failed in Sent messages.' : 'no new bounces.'))
+                     : $set('danger', 'Could not check for bounces: ' . $b['error']);
+        } elseif ($action === 'balance') {
             $err = '';
             $bal = sms_balance($err);
             $bal === null ? $set('danger', 'Could not get the SMS balance: ' . $err)
@@ -150,6 +155,21 @@ $ok = fn(bool $on) => $on ? '<span class="badge badge-success">Set up</span>' : 
           </div>
         </div>
       </div>
+        <div class="card shadow mb-4" id="bounces">
+          <div class="card-header d-flex justify-content-between align-items-center"><strong>Email bounces</strong> <?= $ok(bounce_configured()) ?></div>
+          <div class="card-body small">
+            <p class="mb-2">Each email a message sends is listed in its delivery report under <a href="../messages/sent.php">Sent messages</a>. "Accepted" means the school's mail server took it. When an address doesn't exist, a "delivery failed" notice comes back to the school mailbox later; the system can read the mailbox and mark those emails failed.</p>
+            <?php if (bounce_configured()): $bc = bounce_config(); ?>
+              <p class="mb-2">Reading <strong><?= $h($bc['host']) ?></strong> (port <?= (int) $bc['port'] ?>) about twice an hour from the cron job below. Only bounce notices are marked as read; other email is left alone.</p>
+              <form method="post" class="mb-0">
+                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="action" value="bounces">
+                <button class="btn btn-sm btn-outline-primary"><span class="fe fe-inbox mr-1"></span>Check for bounced emails now</button>
+              </form>
+            <?php else: ?>
+              <p class="mb-0">To turn it on, add to <code>.env</code>: <code>BOUNCE_IMAP_HOST</code> (your mail server, often the same as <code>SMTP_HOST</code>), and <code>BOUNCE_IMAP_SECURE=ssl</code> with port 993. It logs in with the SMTP mailbox unless you set <code>BOUNCE_IMAP_USER</code> and <code>BOUNCE_IMAP_PASSWORD</code>.</p>
+            <?php endif; ?>
+          </div>
+        </div>
         <div class="card shadow mb-4">
           <div class="card-header"><strong>Scheduled messages and SMS cost estimates</strong></div>
           <div class="card-body small">

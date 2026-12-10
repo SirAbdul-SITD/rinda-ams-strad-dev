@@ -129,6 +129,7 @@ if ($viewId && !$ticket && !$dbError) {
     $flash = ['type' => 'warning', 'message' => 'That ticket no longer exists.'];
 }
 $replies = $ticket ? ticket_replies($pdo, $viewId) : [];
+$waFiles = $ticket && $ticket['category'] === 'whatsapp' ? msg_ticket_files($pdo, $viewId) : []; // photos / documents sent on WhatsApp
 
 $filter = (string) ($_GET['status'] ?? 'active');
 $counts = ['active' => 0, 'all' => 0] + array_fill_keys(array_keys(TICKET_STATUSES), 0);
@@ -204,8 +205,10 @@ require_once __DIR__ . '/sidebar.php';
                       <div class="meta"><strong><?= $h($r['author_name'] ?: ($school ? 'School' : 'Parent')) ?></strong>
                         <?= $school ? '<span class="badge badge-primary ml-1">School</span>' : '' ?> · <?= $h($fmtDate($r['created_at'])) ?></div>
                       <div class="body"><?= $h($r['body']) ?></div>
+                      <?= msg_attachments_html($waFiles[(int) $r['id']] ?? [], 'attachment.php?id=') ?>
                     </div>
                   <?php endforeach; ?>
+                  <?= msg_attachments_html($waFiles[0] ?? [], 'attachment.php?id=') ?>
                   <?php if (!$replies): ?><p class="text-muted mb-0">No messages yet.</p><?php endif; ?>
                 </div>
               </div>

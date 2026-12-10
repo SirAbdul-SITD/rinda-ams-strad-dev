@@ -57,6 +57,9 @@ if ($sched) {
 }
 
 $preIds = $sched ? array_map('intval', (array) ($sched['p']['ids'] ?? [])) : array_values(array_filter(array_map('intval', explode(',', (string) ($_GET['ids'] ?? '')))));
+// A scheduled class message (from Message a class) keeps its classes; parents are worked out when it is sent
+$schedClasses = $sched && $audience === 'parents' ? array_map('intval', (array) ($sched['p']['class_ids'] ?? [])) : [];
+$fields = msg_fields($audience);
 $preChannels = $sched ? (array) ($sched['p']['channels'] ?? []) : ['email'];
 $preStyle = $sched ? (string) ($sched['p']['sms_style'] ?? 'short') : 'short';
 
@@ -139,17 +142,24 @@ require_once __DIR__ . '/sidebar.php';
               <label>Send to</label>
               <div>
                 <div class="custom-control custom-radio custom-control-inline">
-                  <input type="radio" id="whomAll" name="whom" value="all" class="custom-control-input"<?= $preIds ? '' : ' checked' ?>>
+                  <input type="radio" id="whomAll" name="whom" value="all" class="custom-control-input"<?= $preIds || $schedClasses ? '' : ' checked' ?>>
                   <label class="custom-control-label" for="whomAll">All active <?= $h(strtolower($aud['label'])) ?> (<?= count($people) ?>)</label>
                 </div>
                 <div class="custom-control custom-radio custom-control-inline">
-                  <input type="radio" id="whomSome" name="whom" value="selected" class="custom-control-input"<?= $preIds ? ' checked' : '' ?>>
+                  <input type="radio" id="whomSome" name="whom" value="selected" class="custom-control-input"<?= $preIds || $schedClasses ? ' checked' : '' ?>>
                   <label class="custom-control-label" for="whomSome">Selected <?= $h(strtolower($aud['label'])) ?> only</label>
                 </div>
               </div>
             </div>
 
-            <div class="form-group<?= $preIds ? '' : ' d-none' ?>" id="recipientsGroup">
+            <div class="form-group<?= $preIds || $schedClasses ? '' : ' d-none' ?>" id="recipientsGroup">
+              <?php if ($schedClasses): ?>
+                <div class="alert alert-light border py-2 mb-2" id="schedClasses">
+                  Parents of: <strong><?= $h(implode(', ', array_map(fn($c) => $classes[$c] ?? ('class #' . $c), $schedClasses))) ?></strong>
+                  <small class="text-muted d-block">Worked out when it is sent, so new pupils' parents are included. Add more people below if needed.</small>
+                  <?php foreach ($schedClasses as $c): ?><input type="hidden" name="class_ids[]" value="<?= (int) $c ?>"><?php endforeach; ?>
+                </div>
+              <?php endif; ?>
               <?php if ($departments || $designations): ?>
                 <div class="form-row mb-2">
                   <?php if ($departments): ?>
@@ -193,7 +203,13 @@ require_once __DIR__ . '/sidebar.php';
             <div class="form-group">
               <label for="content">Message</label>
               <textarea id="content" name="content" class="form-control" rows="8" required><?= $h($prefContent) ?></textarea>
-              <small class="text-muted">Choose a ready-made message from <a href="templates.php?to=<?= $h($audience) ?>">Templates</a>.</small>
+              <div class="mt-1 small" id="fieldButtons">
+                <span class="text-muted mr-1">Insert for each person:</span>
+                <?php foreach ($fields as $fk => $fl): ?>
+                  <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 mb-1 js-field" data-field="{<?= $h($fk) ?>}" title="Replaced with each person's <?= $h(strtolower($fl)) ?>"><?= $h($fl) ?></button>
+                <?php endforeach; ?>
+              </div>
+              <small class="text-muted d-block">Words in braces, like {first_name}, are filled in for each person. Choose a ready-made message from <a href="templates.php?to=<?= $h($audience) ?>">Templates</a>.</small>
             </div>
 
             <div class="form-group">
@@ -271,6 +287,13 @@ require_once __DIR__ . '/sidebar.php';
               </div>
               <div id="laterGroup" class="mt-2<?= $sched ? '' : ' d-none' ?>" style="max-width:280px">
                 <input type="datetime-local" class="form-control" name="send_at" id="sendAt" aria-label="Date and time to send" value="<?= $sched ? $h(date('Y-m-d\TH:i', strtotime($sched['run_at']))) : '' ?>">
+                <select class="custom-select mt-2" name="repeat_every" id="repeatEvery" aria-label="Repeat">
+                  <?php foreach (MSG_REPEATS as $rk => $rl): ?><option value="<?= $h($rk) ?>"<?= (string) ($sched['repeat_every'] ?? '') === $rk ? ' selected' : '' ?>><?= $h($rl) ?></option><?php endforeach; ?>
+                </select>
+                <div id="untilGroup" class="mt-2<?= empty($sched['repeat_every']) ? ' d-none' : '' ?>">
+                  <label for="repeatUntil" class="small mb-0">Until (optional)</label>
+                  <input type="date" class="form-control" name="repeat_until" id="repeatUntil" value="<?= $h((string) ($sched['repeat_until'] ?? '')) ?>">
+                </div>
               </div>
             </div>
           </div>
@@ -343,9 +366,24 @@ $(function () {
   $('input[name=whom]').on('change', function () {
     $('#recipientsGroup').toggleClass('d-none', this.value !== 'selected');
   });
+  // Insert a personal field where the cursor is (subject or message, whichever was last used)
+  var $last = $('#content');
+  $('#subject, #content').on('focus', function () { $last = $(this); });
+  $('.js-field').on('click', function () {
+    var el = $last[0], f = $(this).data('field'), a = el.selectionStart || 0, b = el.selectionEnd || 0;
+    el.value = el.value.slice(0, a) + f + el.value.slice(b);
+    el.focus(); el.selectionStart = el.selectionEnd = a + f.length;
+    $(el).trigger('input');
+  });
+  $('#repeatEvery').on('change', function () { $('#untilGroup').toggleClass('d-none', !this.value); });
   $('#composeForm').on('submit', function (e) {
     e.preventDefault();
     var form = this;
+    // Template blanks like [Date] or [Time] left in the text
+    if ($('#force').val() !== '1') {
+      var blanks = ($('#subject').val() + ' ' + $('#content').val()).match(/\[[A-Za-z][^\]\n]{0,40}\]/g);
+      if (blanks && !window.confirm('The message still has blanks to fill in: ' + blanks.filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ') + '\n\nSend it as it is?')) return;
+    }
     var $btn = $('#sendBtn').prop('disabled', true);
     var $res = $('#result').removeClass('d-none alert-success alert-danger alert-warning').addClass('alert-info').text($('#timeLater').is(':checked') ? 'Saving…' : 'Sending…');
     $.ajax({ url: 'send-message.php', method: 'POST', data: new FormData(form), processData: false, contentType: false, dataType: 'json' })

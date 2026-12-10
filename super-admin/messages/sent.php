@@ -52,12 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'cance
         $st = $pdo->prepare("UPDATE message_schedule SET status = 'cancelled', updated_at = NOW() WHERE id = ? AND status = 'pending'");
         $st->execute([$sid]);
         if ($st->rowCount()) {
-            $att = $pdo->prepare('SELECT id, file_path FROM message_files WHERE schedule_id = ? AND log_id IS NULL');
-            $att->execute([$sid]);
-            foreach ($att->fetchAll(PDO::FETCH_ASSOC) as $a) {
-                @unlink(msg_attachment_abs($a));
-            }
-            $pdo->prepare('DELETE FROM message_files WHERE schedule_id = ? AND log_id IS NULL')->execute([$sid]);
+            msg_schedule_drop_files($pdo, $sid);
             activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'delete', 'messages/sent', 'Cancelled scheduled message #' . $sid);
             $_SESSION['sent_flash'] = ['type' => 'success', 'message' => 'Scheduled message cancelled.'];
         } else {
@@ -78,7 +73,7 @@ if ($id && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') ===
         $st = $pdo->prepare('SELECT * FROM message_log WHERE id = ?');
         $st->execute([$id]);
         $orig = $st->fetch(PDO::FETCH_ASSOC);
-        $st = $pdo->prepare("SELECT MAX(recipient_id) AS id, MAX(name) AS name, phone FROM message_deliveries WHERE log_id = ? AND status = 'failed' GROUP BY phone");
+        $st = $pdo->prepare("SELECT MAX(recipient_id) AS id, MAX(name) AS name, phone FROM message_deliveries WHERE log_id = ? AND status = 'failed' AND channel IN ('sms', 'whatsapp') GROUP BY phone");
         $st->execute([$id]);
         $people = $st->fetchAll(PDO::FETCH_ASSOC);
         if (!$orig || !$people) {
@@ -142,12 +137,12 @@ try {
         $msg = $st->fetch(PDO::FETCH_ASSOC) ?: null;
         if ($msg) {
             $dCounts = msg_delivery_counts($pdo, [$id])[$id] ?? [];
-            $st = $pdo->prepare('SELECT channel, name, phone, status, error, COALESCE(updated_at, created_at) AS at FROM message_deliveries
+            $st = $pdo->prepare('SELECT channel, name, phone, address, status, error, COALESCE(updated_at, created_at) AS at FROM message_deliveries
                                  WHERE log_id = ?' . ($show ? " AND status = 'failed'" : '') . ' ORDER BY channel, FIELD(status, \'failed\', \'accepted\', \'sent\', \'delivered\', \'read\'), name');
             $st->execute([$id]);
             $deliv = $st->fetchAll(PDO::FETCH_ASSOC);
             $atts = msg_attachments_for($pdo, $id);
-            $st = $pdo->prepare("SELECT COUNT(DISTINCT phone) FROM message_deliveries WHERE log_id = ? AND status = 'failed'");
+            $st = $pdo->prepare("SELECT COUNT(DISTINCT phone) FROM message_deliveries WHERE log_id = ? AND status = 'failed' AND channel IN ('sms', 'whatsapp')");
             $st->execute([$id]);
             $failedPeople = (int) $st->fetchColumn();
             $st = $pdo->prepare('SELECT id, channels, created_at FROM message_log WHERE resend_of = ? ORDER BY id');
@@ -227,6 +222,9 @@ require_once __DIR__ . '/sidebar.php';
                 </small>
               </div>
               <div class="card-body">
+                <?php if (msg_has_fields($msg['subject'] . ' ' . $msg['body'])): ?>
+                  <p class="small text-muted mb-2"><span class="fe fe-user mr-1"></span>Personalised: the words in braces were filled in for each person.</p>
+                <?php endif; ?>
                 <div style="white-space:pre-wrap;word-wrap:break-word"><?= $h($msg['body']) ?></div>
                 <?= msg_attachments_html($atts, 'attachment.php?id=') ?>
                 <?php if (!empty($msg['resend_of'])): ?>
@@ -281,21 +279,25 @@ require_once __DIR__ . '/sidebar.php';
                   </div>
                 </div>
                 <div class="card-body pb-2">
+                  <?php if (!empty($dCounts['email'])): $ec = $dCounts['email']; ?>
+                    <p class="mb-2"><strong>Email:</strong> <?= (int) ($ec['sent'] ?? 0) ?> accepted by the mail server<?= (int) ($ec['failed'] ?? 0) ? ' · <span class="text-danger">' . (int) $ec['failed'] . ' failed or bounced</span>' : '' ?></p>
+                  <?php endif; ?>
                   <?php foreach (['sms' => 'SMS', 'whatsapp' => 'WhatsApp'] as $ck => $cl): if (empty($dCounts[$ck])) continue; ?>
                     <p class="mb-2"><strong><?= $cl ?>:</strong> <?= $delText($dCounts[$ck]) ?></p>
                   <?php endforeach; ?>
-                  <p class="small text-muted mb-0">Reports come back from the networks, usually within minutes. "Waiting" means the provider accepted the message but the phone network hasn't reported yet (for example the phone is off).</p>
+                  <p class="small text-muted mb-0">Email "accepted" means the school's mail server took it; an email that bounces later is marked failed when bounces are checked (Settings &gt; SMS &amp; WhatsApp). Reports come back from the networks, usually within minutes. "Waiting" means the provider accepted the message but the phone network hasn't reported yet (for example the phone is off).</p>
                 </div>
                 <div class="table-responsive">
                   <table class="table table-sm mb-0">
-                    <thead><tr><th>Name</th><th>Phone</th><th>Channel</th><th>Status</th><th>Updated</th></tr></thead>
+                    <thead><tr><th>Name</th><th>Phone / email</th><th>Channel</th><th>Status</th><th>Updated</th></tr></thead>
                     <tbody>
                       <?php if (!$deliv): ?><tr><td colspan="5" class="text-center text-muted py-3">Nothing to show.</td></tr><?php endif; ?>
-                      <?php foreach ($deliv as $d): $lab = $statusLabel[$d['status']] ?? [$d['status'], 'light']; ?>
+                      <?php foreach ($deliv as $d): $isMail = $d['channel'] === 'email';
+                        $lab = $isMail ? ($d['status'] === 'failed' ? ['Failed', 'danger'] : ['Accepted', 'info']) : ($statusLabel[$d['status']] ?? [$d['status'], 'light']); ?>
                         <tr>
                           <td><?= $h($d['name'] ?: '—') ?></td>
-                          <td class="text-nowrap">+<?= $h($d['phone']) ?></td>
-                          <td><?= $d['channel'] === 'sms' ? 'SMS' : 'WhatsApp' ?></td>
+                          <td class="text-nowrap"><?= $isMail ? $h($d['address']) : '+' . $h($d['phone']) ?></td>
+                          <td><?= $isMail ? 'Email' : ($d['channel'] === 'sms' ? 'SMS' : 'WhatsApp') ?></td>
                           <td><span class="badge badge-<?= $lab[1] ?>"><?= $h($lab[0]) ?></span><?php if ($d['error']): ?> <small class="text-muted d-block"><?= $h($d['error']) ?></small><?php endif; ?></td>
                           <td class="small text-nowrap"><?= $h(date('j M, g:i a', strtotime((string) $d['at']))) ?></td>
                         </tr>
@@ -320,9 +322,11 @@ require_once __DIR__ . '/sidebar.php';
                   <tbody>
                   <?php foreach ($scheduled as $sc): $p = (array) json_decode((string) $sc['payload'], true); ?>
                     <tr>
-                      <td class="text-nowrap small"><?= $h(date('D j M Y, g:i a', strtotime((string) $sc['run_at']))) ?></td>
+                      <td class="text-nowrap small"><?= $h(date('D j M Y, g:i a', strtotime((string) $sc['run_at']))) ?>
+                        <?php if (!empty($sc['repeat_every'])): ?><span class="d-block text-muted"><span class="fe fe-repeat"></span> <?= $h(MSG_REPEATS[$sc['repeat_every']] ?? $sc['repeat_every']) ?><?= $sc['repeat_until'] ? ' until ' . $h(date('j M Y', strtotime((string) $sc['repeat_until']))) : '' ?></span><?php endif; ?>
+                        <?php if ($sc['sender_type'] !== 'super-admin' && $sc['sender_name']): ?><span class="d-block text-muted">by <?= $h($sc['sender_name']) ?></span><?php endif; ?></td>
                       <td><?= $h($sc['subject']) ?><?= (int) $sc['files'] ? ' <span class="fe fe-paperclip text-muted" title="Has attachments"></span>' : '' ?></td>
-                      <td class="small"><?= $h($audLabel[$sc['audience']] ?? $sc['audience']) ?><?= isset($p['ids']) && is_array($p['ids']) ? ' (' . count($p['ids']) . ' selected)' : ' (everyone)' ?></td>
+                      <td class="small"><?= $h($audLabel[$sc['audience']] ?? $sc['audience']) ?><?= !empty($p['class_ids']) ? ' (parents of ' . count((array) $p['class_ids']) . ' class' . (count((array) $p['class_ids']) === 1 ? '' : 'es') . ')' : (isset($p['ids']) && is_array($p['ids']) ? ' (' . count($p['ids']) . ' selected)' : ' (everyone)') ?></td>
                       <td class="small"><?= $sc['status'] === 'failed' ? '<span class="text-danger">Not sent: ' . $h($sc['result']) . '</span>' : ($sc['status'] === 'sending' ? 'Sending…' : 'Waiting') ?></td>
                       <td class="text-right text-nowrap">
                         <?php if ($sc['status'] === 'pending'): ?>

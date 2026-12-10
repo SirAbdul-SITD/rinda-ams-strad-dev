@@ -24,11 +24,21 @@ if (!hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csr
 $audience = (string) ($_POST['audience'] ?? '');
 $to_all = ($_POST['whom'] ?? 'all') === 'all';
 $ids = $to_all ? null : (array) ($_POST['recipients'] ?? []);
-// "+ Add parents of a class": parents of every pupil in those classes
-if (!$to_all && $audience === 'parents' && !empty($_POST['class_ids'])) {
-    $ids = array_values(array_unique(array_merge(array_map('intval', $ids), msg_class_parent_ids($pdo, (array) $_POST['class_ids']))));
+$later = ($_POST['timing'] ?? 'now') === 'later';
+$classIds = $audience === 'parents' && !$to_all ? array_values(array_filter(array_map('intval', (array) ($_POST['class_ids'] ?? [])))) : [];
+// "+ Add parents of a class": parents of every pupil in those classes.
+// A scheduled message to whole classes only keeps the classes, so pupils who join before it goes out are included.
+if ($classIds) {
+    $classParents = msg_class_parent_ids($pdo, $classIds);
+    if (!$classParents && !$ids) {
+        send_json(false, 'No active parents are linked to pupils in that class.');
+    }
+    if (!$later || $ids) {
+        $ids = array_values(array_unique(array_merge(array_map('intval', $ids), $classParents)));
+        $classIds = [];
+    }
 }
-if (!$to_all && !$ids) {
+if (!$to_all && !$ids && !$classIds) {
     send_json(false, 'Select at least one recipient, or choose "Everyone".');
 }
 
@@ -41,7 +51,21 @@ $req = [
     'sms_style' => (string) ($_POST['sms_style'] ?? 'short'),
     'force' => !empty($_POST['force']),
 ];
+if ($classIds) {
+    $req['class_ids'] = $classIds; // parents worked out when it is sent
+    unset($req['ids']);
+}
 $sender = ['type' => 'super-admin', 'id' => (int) $user_id, 'name' => (string) $full_name];
+if ((int) ($_POST['schedule_id'] ?? 0)) {
+    // Editing a teacher's scheduled class message keeps who it is from in the parents' inbox
+    msg_ensure($pdo);
+    $st = $pdo->prepare('SELECT payload FROM message_schedule WHERE id = ?');
+    $st->execute([(int) $_POST['schedule_id']]);
+    $old = (array) json_decode((string) $st->fetchColumn(), true);
+    if (!empty($old['inbox_from'])) {
+        $req['inbox_from'] = (string) $old['inbox_from'];
+    }
+}
 $SCH['name'] = ($SCH['name'] ?? '') ?: ($school_name ?: 'the school');
 
 // Quick checks before files are saved
@@ -61,7 +85,7 @@ $keep = array_map('intval', (array) ($_POST['keep_attachments'] ?? []));
 // Send later
 $scheduleId = (int) ($_POST['schedule_id'] ?? 0);
 $when = trim((string) ($_POST['send_at'] ?? ''));
-if (($_POST['timing'] ?? 'now') === 'later') {
+if ($later) {
     $ts = $when !== '' ? strtotime($when) : false;
     if ($ts === false) {
         send_json(false, 'Choose the date and time to send it.');
@@ -76,19 +100,16 @@ if (($_POST['timing'] ?? 'now') === 'later') {
         if (!$st->fetchColumn()) {
             send_json(false, 'That scheduled message has already been sent or cancelled.');
         }
-        // Attachments the editor removed
-        $del = $pdo->prepare('SELECT id, file_path FROM message_files WHERE schedule_id = ? AND log_id IS NULL');
-        $del->execute([$scheduleId]);
-        foreach ($del->fetchAll(PDO::FETCH_ASSOC) as $a) {
-            if (!in_array((int) $a['id'], $keep, true)) {
-                @unlink(msg_attachment_abs($a));
-                $pdo->prepare('DELETE FROM message_files WHERE id = ?')->execute([$a['id']]);
-            }
-        }
+        msg_schedule_drop_files($pdo, $scheduleId, $keep); // attachments the editor removed
     }
-    $id = msg_schedule_save($pdo, $req + ['attachments' => $files], $sender, date('Y-m-d H:i:00', $ts), $scheduleId);
+    $repeat = ['repeat_every' => (string) ($_POST['repeat_every'] ?? ''), 'repeat_until' => (string) ($_POST['repeat_until'] ?? '')];
+    if ($repeat['repeat_every'] !== '' && $repeat['repeat_until'] !== '' && strtotime($repeat['repeat_until']) !== false && date('Y-m-d', strtotime($repeat['repeat_until'])) < date('Y-m-d', $ts)) {
+        send_json(false, 'The "repeat until" date is before the first send.');
+    }
+    $id = msg_schedule_save($pdo, $req + $repeat + ['attachments' => $files], $sender, date('Y-m-d H:i:00', $ts), $scheduleId);
     activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, $scheduleId ? 'update' : 'create', 'messages/compose', 'Scheduled message "' . mb_substr(trim($req['subject']), 0, 80) . '" for ' . date('j M Y H:i', $ts));
-    send_json(true, 'Message scheduled for ' . date('D j M Y, g:ia', $ts) . '. You can change or cancel it under Sent messages.', ['scheduled' => $id]);
+    $rep = MSG_REPEATS[$repeat['repeat_every']] ?? '';
+    send_json(true, 'Message scheduled for ' . date('D j M Y, g:ia', $ts) . ($repeat['repeat_every'] !== '' && $rep ? ', then ' . strtolower($rep) . ($repeat['repeat_until'] !== '' ? ' until ' . date('j M Y', strtotime($repeat['repeat_until'])) : '') : '') . '. You can change or cancel it under Sent messages.', ['scheduled' => $id]);
 }
 
 // Sending now an edited scheduled message: take its kept attachments with it

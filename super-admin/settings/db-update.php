@@ -167,6 +167,56 @@ $dbuTables = array_map('strtolower', $pdo->query('SELECT TABLE_NAME FROM informa
 $dbuLive = array_values(array_filter(DBU_OLD_TABLES, fn($t) => in_array($t, $dbuTables, true) && !in_array('archived_' . $t, $dbuTables, true)));
 $dbuArchived = array_values(array_filter(DBU_OLD_TABLES, fn($t) => in_array('archived_' . $t, $dbuTables, true) && !in_array($t, $dbuTables, true)));
 
+// The old Live Chat's tables (messages, message_labels, message_attachments). Live Chat was replaced
+// by Messages and Support Tickets, and no page reads them. Same choice as above: archive (rename,
+// reversible), and only after that, if the school wants, delete the archived copies for good
+// (typed confirmation). Nothing here runs by itself.
+const DBU_CHAT_TABLES = ['message_attachments', 'message_labels', 'messages'];
+$chatLive = array_values(array_filter(DBU_CHAT_TABLES, fn($t) => in_array($t, $dbuTables, true) && !in_array('archived_' . $t, $dbuTables, true)));
+$chatArchived = array_values(array_filter(DBU_CHAT_TABLES, fn($t) => in_array('archived_' . $t, $dbuTables, true) && !in_array($t, $dbuTables, true)));
+$chatRows = [];
+foreach (array_merge($chatLive, array_map(fn($t) => 'archived_' . $t, $chatArchived)) as $t) {
+    try {
+        $chatRows[$t] = (int) $pdo->query("SELECT COUNT(*) FROM `$t`")->fetchColumn();
+    } catch (PDOException $e) {
+        $chatRows[$t] = null;
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array($_POST['dbu_action'] ?? '', ['chat_archive', 'chat_restore', 'chat_delete'], true)) {
+    $act = $_POST['dbu_action'];
+    $done = [];
+    if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+        $_SESSION['dbu_result'] = ['error' => 'Your session expired. Please try again.'];
+    } elseif ($act === 'chat_delete' && trim((string) ($_POST['confirm_text'] ?? '')) !== 'DELETE') {
+        $_SESSION['dbu_result'] = ['error' => 'Nothing was deleted: type DELETE in capitals to confirm.'];
+    } else {
+        try {
+            foreach ($act === 'chat_archive' ? $chatLive : $chatArchived as $t) {
+                $pdo->exec(match ($act) {
+                    'chat_archive' => "RENAME TABLE `$t` TO `archived_$t`",
+                    'chat_restore' => "RENAME TABLE `archived_$t` TO `$t`",
+                    'chat_delete' => "DROP TABLE `archived_$t`",
+                });
+                $done[] = $t;
+            }
+            $n = count($done) . ' old Live Chat table' . (count($done) === 1 ? '' : 's');
+            $_SESSION['dbu_result'] = ['notice' => match ($act) {
+                'chat_archive' => "Archived $n. Nothing was deleted; use Restore to bring them back.",
+                'chat_restore' => "Restored $n.",
+                'chat_delete' => "Deleted $n for good.",
+            }];
+            activity_log($pdo, 'super-admin', (int) $user_id, $full_name, $act === 'chat_delete' ? 'delete' : 'update', 'settings/db-update.php',
+                ['chat_archive' => 'Archived', 'chat_restore' => 'Restored', 'chat_delete' => 'Permanently deleted archived'][$act] . ' old Live Chat tables: ' . implode(', ', $done));
+        } catch (Throwable $e) {
+            error_log('db-update chat tables: ' . $e->getMessage());
+            $_SESSION['dbu_result'] = ['error' => 'Stopped after ' . count($done) . ' table(s): ' . $e->getMessage()];
+        }
+    }
+    header('Location: db-update.php');
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array($_POST['dbu_action'] ?? '', ['archive', 'restore'], true)) {
     if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
         $_SESSION['dbu_result'] = ['error' => 'Your session expired. Please try again.'];
@@ -306,6 +356,41 @@ require_once __DIR__ . '/sidebar.php';
               <form method="post" class="d-inline" onsubmit="return confirm('Restore the archived tables to their old names?')">
                 <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="dbu_action" value="restore">
                 <button class="btn btn-outline-secondary btn-sm"><span class="fe fe-rotate-ccw mr-1"></span>Restore</button>
+              </form>
+            <?php endif; ?>
+          </div>
+        </div>
+
+        <div class="card shadow-sm mb-4" id="dbuChat">
+          <div class="card-header"><strong>Old Live Chat tables</strong></div>
+          <div class="card-body">
+            <p class="small text-muted">The old Live Chat kept its conversations in <code>messages</code>, <code>message_labels</code> and <code>message_attachments</code>. It was replaced by Messages and Support Tickets, and no page reads these tables now. You can leave them as they are. Archiving renames them (to <code>archived_…</code>); <strong>nothing is deleted</strong> and Restore puts them back. Only archived tables can be deleted, and only after you type DELETE. Take a <a href="backup.php">backup</a> first.</p>
+            <?php if (!$chatLive && !$chatArchived): ?>
+              <p class="small mb-0"><span class="fe fe-check-circle text-success mr-1"></span>No old Live Chat tables in this database.</p>
+            <?php endif; ?>
+            <?php if ($chatLive): ?>
+              <ul class="small mb-2">
+                <?php foreach ($chatLive as $t): ?><li><code><?= $h($t) ?></code>: <?= $chatRows[$t] === null ? 'could not count' : number_format($chatRows[$t]) . ' row' . ($chatRows[$t] === 1 ? '' : 's') ?></li><?php endforeach; ?>
+              </ul>
+              <form method="post" class="d-inline" onsubmit="return confirm('Archive the old Live Chat tables? Nothing is deleted and you can restore them.')">
+                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="dbu_action" value="chat_archive">
+                <button class="btn btn-outline-primary mb-1"><span class="fe fe-archive mr-1"></span>Archive Live Chat tables</button>
+              </form>
+            <?php endif; ?>
+            <?php if ($chatArchived): ?>
+              <p class="small mb-1 mt-2">Archived:</p>
+              <ul class="small mb-2">
+                <?php foreach ($chatArchived as $t): $a = 'archived_' . $t; ?><li><code><?= $h($a) ?></code>: <?= $chatRows[$a] === null ? 'could not count' : number_format($chatRows[$a]) . ' row' . ($chatRows[$a] === 1 ? '' : 's') ?></li><?php endforeach; ?>
+              </ul>
+              <form method="post" class="d-inline mr-2" onsubmit="return confirm('Restore the archived Live Chat tables to their old names?')">
+                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="dbu_action" value="chat_restore">
+                <button class="btn btn-outline-secondary btn-sm mb-2"><span class="fe fe-rotate-ccw mr-1"></span>Restore</button>
+              </form>
+              <form method="post" class="form-inline mt-2" onsubmit="return confirm('Delete the archived Live Chat tables for good? This cannot be undone without a backup.')">
+                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="dbu_action" value="chat_delete">
+                <label class="small mr-2" for="chatConfirm">Type DELETE to remove them for good:</label>
+                <input type="text" class="form-control form-control-sm mr-2" id="chatConfirm" name="confirm_text" autocomplete="off" style="width:120px" required>
+                <button class="btn btn-outline-danger btn-sm"><span class="fe fe-trash-2 mr-1"></span>Delete permanently</button>
               </form>
             <?php endif; ?>
           </div>

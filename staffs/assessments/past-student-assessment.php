@@ -394,8 +394,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                   </div>
                 </div> <!-- / .list-group -->
               </div>
-              <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                  disabled>Clear All</button> </div>
+              <div class="modal-footer"> <a href="../academics/messages.php" class="btn btn-secondary btn-block">See all messages</a> </div>
             </div>
           </div>
         </div>
