@@ -2,12 +2,13 @@
 // Messages > compose: send a message to parents, teachers, staff or students (JSON).
 // Email is sent now; teachers and staff also get it in their portal inbox, and
 // parents in theirs (parent portal > Messages). Every send is kept in message_log.
-// WhatsApp and SMS are recorded for the gateway, as for parent messages.
+// SMS (BulkSMSNigeria) and WhatsApp (official Cloud API) go out when set up in .env.
 declare(strict_types=1);
 
 require_once '../settings.php';
 require_once __DIR__ . '/messaging.php';
 require_once __DIR__ . '/../../includes/messages.php';
+require_once __DIR__ . '/../../includes/channels.php';
 
 header('Content-Type: application/json');
 
@@ -41,6 +42,13 @@ if ($subject === '' || $content === '') {
 if (!$channels && $audience === 'students') {
     send_json(false, 'Choose at least one channel.');
 }
+if (in_array('sms', $channels, true) && !sms_configured()) {
+    send_json(false, 'SMS is not set up yet (Settings > SMS & WhatsApp).');
+}
+if (in_array('whatsapp', $channels, true) && !wa_configured()) {
+    send_json(false, 'WhatsApp is not set up yet (Settings > SMS & WhatsApp).');
+}
+$smsStyle = ($_POST['sms_style'] ?? 'short') === 'full' || $audience === 'students' ? 'full' : 'short';
 if (!$to_all && !$ids) {
     send_json(false, 'Select at least one recipient, or choose "Everyone".');
 }
@@ -97,9 +105,15 @@ if (in_array('email', $channels, true)) {
     }
 }
 msg_log_update($pdo, $logId, $emailed, $email_failed);
-foreach (array_intersect($channels, ['whatsapp', 'sms']) as $ch) {
-    error_log(strtoupper($ch) . ' message pending for ' . count($people) . " $audience. Subject: $subject");
-}
+@set_time_limit(0); // large SMS / WhatsApp sends
+$portalUrl = (string) ($SCH['parent_portal_url'] ?? '');
+$readAt = $audience === 'parents' ? ($portalUrl !== '' ? preg_replace('#^https?://#', '', rtrim($portalUrl, '/')) : 'the parent portal') : 'the staff portal';
+$chanRes = chan_send($people, [
+    'sms' => in_array('sms', $channels, true), 'whatsapp' => in_array('whatsapp', $channels, true),
+    'sms_style' => $smsStyle, 'school' => $school, 'subject' => $subject, 'body' => $content,
+    'read_at' => $readAt, 'link' => $audience === 'parents' ? $portalUrl : '',
+]);
+msg_log_channels($pdo, $logId, $chanRes);
 
 $parts = [];
 if ($inbox) {
@@ -114,9 +128,6 @@ if (in_array('email', $channels, true)) {
         $parts[] = "$email_failed email(s) failed";
     }
 }
-foreach (array_intersect($channels, ['whatsapp', 'sms']) as $ch) {
-    // No SMS / WhatsApp provider is connected yet, so say so instead of claiming it was sent.
-    $parts[] = ($ch === 'sms' ? 'SMS' : 'WhatsApp') . ' not sent (no provider connected)';
-}
-$ok = $inbox > 0 || $emailed > 0;
+$parts = array_merge($parts, msg_channel_summary($chanRes));
+$ok = $inbox > 0 || $emailed > 0 || ($chanRes['sms']['sent'] ?? 0) > 0 || ($chanRes['whatsapp']['sent'] ?? 0) > 0;
 send_json((bool) $ok, ($ok ? 'Message sent: ' : 'Message not sent: ') . implode(', ', $parts) . '.');

@@ -16,7 +16,7 @@ if (!function_exists('msg_ensure')) {
     function msg_ensure(PDO $pdo): void
     {
         static $done = false;
-        if ($done || (($_SESSION['msg_schema_v'] ?? 0) === 1)) {
+        if ($done || (($_SESSION['msg_schema_v'] ?? 0) === 2)) {
             return;
         }
         $pdo->exec("CREATE TABLE IF NOT EXISTS message_log (
@@ -45,8 +45,16 @@ if (!function_exists('msg_ensure')) {
             read_at DATETIME NULL,
             KEY idx_parent (parent_id, read_at)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        // v2: SMS and WhatsApp delivery counts
+        $have = $pdo->query("SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'message_log'")->fetchAll(PDO::FETCH_COLUMN);
+        foreach (['sms_sent' => 'INT NOT NULL DEFAULT 0', 'sms_failed' => 'INT NOT NULL DEFAULT 0', 'sms_cost' => 'DECIMAL(12,2) NOT NULL DEFAULT 0',
+                  'wa_sent' => 'INT NOT NULL DEFAULT 0', 'wa_failed' => 'INT NOT NULL DEFAULT 0'] as $col => $def) {
+            if (!in_array($col, $have, true)) {
+                $pdo->exec("ALTER TABLE message_log ADD COLUMN $col $def");
+            }
+        }
         $done = true;
-        $_SESSION['msg_schema_v'] = 1;
+        $_SESSION['msg_schema_v'] = 2;
     }
 
     /** Record one sent message; returns its id (0 if it could not be saved). */
@@ -70,6 +78,42 @@ if (!function_exists('msg_ensure')) {
         if ($logId) {
             $pdo->prepare('UPDATE message_log SET emailed = ?, email_failed = ? WHERE id = ?')->execute([$emailed, $failed, $logId]);
         }
+    }
+
+    /** Store SMS / WhatsApp results from chan_send() on the log row. */
+    function msg_log_channels(PDO $pdo, int $logId, array $res): void
+    {
+        if (!$logId) {
+            return;
+        }
+        try {
+            $pdo->prepare('UPDATE message_log SET sms_sent = ?, sms_failed = ?, sms_cost = ?, wa_sent = ?, wa_failed = ? WHERE id = ?')
+                ->execute([(int) ($res['sms']['sent'] ?? 0), (int) ($res['sms']['failed'] ?? 0), (float) ($res['sms']['cost'] ?? 0),
+                           (int) ($res['whatsapp']['sent'] ?? 0), (int) ($res['whatsapp']['failed'] ?? 0), $logId]);
+        } catch (PDOException $e) {
+            error_log('msg_log_channels: ' . $e->getMessage());
+        }
+    }
+
+    /** "SMS to 40 (₦259.60)", "WhatsApp to 38, 2 failed", ... for result messages. */
+    function msg_channel_summary(array $res): array
+    {
+        $parts = [];
+        if ($res['sms'] ?? null) {
+            $r = $res['sms'];
+            $parts[] = 'SMS to ' . $r['sent'] . ($r['cost'] > 0 ? ' (₦' . number_format($r['cost'], 2) . ')' : '')
+                . ($r['failed'] ? ', ' . $r['failed'] . ' SMS failed' . ($r['error'] !== '' ? ': ' . $r['error'] : '') : '');
+        }
+        if ($res['whatsapp'] ?? null) {
+            $r = $res['whatsapp'];
+            $parts[] = 'WhatsApp to ' . $r['sent'] . ($r['failed'] ? ', ' . $r['failed'] . ' WhatsApp failed' . ($r['error'] !== '' ? ': ' . $r['error'] : '') : '');
+        }
+        if (($res['sms'] ?? null) || ($res['whatsapp'] ?? null)) {
+            if (!empty($res['no_phone'])) {
+                $parts[] = $res['no_phone'] . ' without a valid phone number';
+            }
+        }
+        return $parts;
     }
 
     /** Put a message in each parent's portal inbox. Returns how many were saved. */
@@ -134,8 +178,8 @@ if (!function_exists('msg_ensure')) {
     /**
      * The "Message Parent" page (academics in the staff, admin and management portals).
      * Reads parent_id (POST or GET), checks the sender may message them and, on
-     * send_message, saves the message to the parent's portal inbox, emails it if
-     * asked, logs it and redirects back (POST/redirect/GET).
+     * send_message, saves the message to the parent's portal inbox, emails / SMSes /
+     * WhatsApps it if asked, logs it and redirects back (POST/redirect/GET).
      * $sender: ['type' => 'staff'|'admin'|'super-admin', 'id' => int, 'name' => string]
      * $teacherOnly: limit to parents of the sender's own pupils.
      * Returns ['parent' => row|null, 'flash' => ['type','message']|null, 'csrf' => token].
@@ -159,7 +203,9 @@ if (!function_exists('msg_ensure')) {
             $flash = ['type' => 'warning', 'message' => 'Parent not found. Open a pupil from Manage Parents and choose Message.'];
         }
         if (!$parent || !isset($_POST['send_message'])) {
-            return ['parent' => $parent, 'flash' => $flash, 'csrf' => $csrf];
+            require_once __DIR__ . '/channels.php';
+            return ['parent' => $parent, 'flash' => $flash, 'csrf' => $csrf, 'sms' => sms_configured(), 'whatsapp' => wa_configured(),
+                    'phone' => $parent ? chan_phone((string) $parent['phoneNumber']) !== '' : false];
         }
 
         $back = function (string $type, string $msg) use ($pid) {
@@ -199,6 +245,26 @@ if (!function_exists('msg_ensure')) {
                 $ok = app_mail($email, $subject, msg_email_html($subject, $body, $name, $school), $headers);
                 msg_log_update($pdo, $logId, $ok ? 1 : 0, $ok ? 0 : 1);
                 $note .= $ok ? ' and emailed' : '; the email could not be sent';
+            }
+        }
+        $wantSms = !empty($_POST['sms']);
+        $wantWa = !empty($_POST['whatsapp']);
+        if ($wantSms || $wantWa) {
+            require_once __DIR__ . '/channels.php';
+            @set_time_limit(120);
+            $res = chan_send([['name' => $name, 'phone' => (string) $parent['phoneNumber']]], [
+                'sms' => $wantSms && sms_configured(), 'whatsapp' => $wantWa && wa_configured(), 'sms_style' => 'full',
+                'school' => $school, 'subject' => $subject, 'body' => $body, 'link' => '',
+            ]);
+            msg_log_channels($pdo, $logId, $res);
+            if ($res['no_phone']) {
+                $note .= '; no SMS/WhatsApp sent (no valid phone number on file)';
+            } else {
+                foreach (['sms' => 'SMS', 'whatsapp' => 'WhatsApp'] as $k => $label) {
+                    if ($res[$k]) {
+                        $note .= $res[$k]['sent'] ? "; $label sent" : "; the $label could not be sent" . ($res[$k]['error'] !== '' ? ': ' . $res[$k]['error'] : '');
+                    }
+                }
             }
         }
         $back('success', $note . '.');

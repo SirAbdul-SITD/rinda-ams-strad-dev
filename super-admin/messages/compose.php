@@ -6,6 +6,9 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/messaging.php';
+require_once __DIR__ . '/../../includes/channels.php';
+$smsOn = sms_configured();
+$waOn = wa_configured();
 
 $audience = $composeAudience ?? (string) ($_GET['to'] ?? 'parents');
 if (!isset(MESSAGE_AUDIENCES[$audience])) {
@@ -70,7 +73,7 @@ require_once __DIR__ . '/sidebar.php';
           <div class="alert alert-danger"><?= $h($loadError) ?></div>
         <?php endif; ?>
 
-        <form id="composeForm" class="card shadow mb-4">
+        <form id="composeForm" class="card shadow mb-4" data-school="<?= $h(($SCH['name'] ?? '') ?: 'School') ?>" data-read-at="<?= $h($audience === 'parents' ? (preg_replace('#^https?://#', '', rtrim((string) ($SCH['parent_portal_url'] ?? ''), '/')) ?: 'the parent portal') : 'the staff portal') ?>">
           <div class="card-body">
             <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
             <input type="hidden" name="audience" value="<?= $h($audience) ?>">
@@ -141,16 +144,37 @@ require_once __DIR__ . '/sidebar.php';
                   <label class="custom-control-label" for="chEmail">Email</label>
                 </div>
                 <div class="custom-control custom-checkbox custom-control-inline">
-                  <input type="checkbox" class="custom-control-input" id="chWhatsapp" name="channels[]" value="whatsapp" disabled>
+                  <input type="checkbox" class="custom-control-input" id="chWhatsapp" name="channels[]" value="whatsapp"<?= $waOn ? '' : ' disabled' ?>>
                   <label class="custom-control-label" for="chWhatsapp">WhatsApp</label>
                 </div>
                 <div class="custom-control custom-checkbox custom-control-inline">
-                  <input type="checkbox" class="custom-control-input" id="chSms" name="channels[]" value="sms" disabled>
+                  <input type="checkbox" class="custom-control-input" id="chSms" name="channels[]" value="sms"<?= $smsOn ? '' : ' disabled' ?>>
                   <label class="custom-control-label" for="chSms">SMS</label>
                 </div>
-                <small class="d-block text-muted mt-1">WhatsApp and SMS need a messaging provider to be connected first.</small>
+                <?php if (!$smsOn || !$waOn): ?>
+                  <small class="d-block text-muted mt-1"><?= !$smsOn && !$waOn ? 'WhatsApp and SMS are' : (!$smsOn ? 'SMS is' : 'WhatsApp is') ?> not set up yet. See <a href="../settings/messaging.php">Settings &gt; SMS &amp; WhatsApp</a>.</small>
+                <?php endif; ?>
+                <?php if ($waOn): ?>
+                  <small class="d-block text-muted mt-1 d-none" id="waNote">WhatsApp sends your approved message template with the subject and text filled in.</small>
+                <?php endif; ?>
               </div>
             </div>
+            <?php if ($smsOn): ?>
+            <div class="form-group d-none" id="smsOptions">
+              <label>SMS text</label>
+              <?php if ($audience !== 'students'): ?>
+              <div class="custom-control custom-radio">
+                <input type="radio" id="smsShort" name="sms_style" value="short" class="custom-control-input" checked>
+                <label class="custom-control-label" for="smsShort">Short notice: subject and where to read the full message (cheapest)</label>
+              </div>
+              <?php endif; ?>
+              <div class="custom-control custom-radio">
+                <input type="radio" id="smsFull" name="sms_style" value="full" class="custom-control-input"<?= $audience === 'students' ? ' checked' : '' ?>>
+                <label class="custom-control-label" for="smsFull">Full message</label>
+              </div>
+              <small class="d-block text-muted mt-1" id="smsPages"></small>
+            </div>
+            <?php endif; ?>
           </div>
           <div class="card-footer text-right">
             <button type="submit" class="btn btn-primary" id="sendBtn"><span class="fe fe-send mr-1"></span> Send</button>
@@ -183,6 +207,26 @@ $(function () {
     this.value = '';
   });
   $('#clearRecipients').on('click', function (e) { e.preventDefault(); $sel.val([]).trigger('change'); });
+  // SMS: show the text options and how many pages (160 characters each) one SMS will use.
+  var $f = $('#composeForm');
+  function smsText() {
+    var plain = function (t) { return t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...'); };
+    var subj = plain($('#subject').val().replace(/\s+/g, ' ').trim()), school = plain(String($f.data('school')));
+    if ($('#smsFull').is(':checked')) return (school + ': ' + subj + '\n' + plain($('#content').val().trim())).slice(0, 1530);
+    return (school + ': ' + subj + '. Read it in ' + $f.data('readAt')).slice(0, 300);
+  }
+  function smsInfo() {
+    var on = $('#chSms').is(':checked');
+    $('#smsOptions').toggleClass('d-none', !on);
+    $('#waNote').toggleClass('d-none', !$('#chWhatsapp').is(':checked'));
+    if (!on) return;
+    var t = smsText(), uni = /[^\x00-\x7F]/.test(t), n = t.length;
+    var pages = uni ? (n <= 70 ? 1 : Math.ceil(n / 67)) : (n <= 160 ? 1 : Math.ceil(n / 153));
+    $('#smsPages').text(n + ' characters = ' + pages + ' SMS page' + (pages === 1 ? '' : 's') + ' per person' + (uni ? ' (special characters use more pages)' : '') + '.');
+  }
+  $('#chSms, #chWhatsapp, input[name=sms_style]').on('change', smsInfo);
+  $('#subject, #content').on('input', smsInfo);
+  smsInfo();
   $('input[name=whom]').on('change', function () {
     $('#recipientsGroup').toggleClass('d-none', this.value !== 'selected');
   });

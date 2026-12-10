@@ -719,6 +719,12 @@ CREATE TABLE IF NOT EXISTS parent_messages (
   KEY idx_parent (parent_id, read_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CALL rinda_add_column('message_log', 'sms_sent', 'INT NOT NULL DEFAULT 0');
+CALL rinda_add_column('message_log', 'sms_failed', 'INT NOT NULL DEFAULT 0');
+CALL rinda_add_column('message_log', 'sms_cost', 'DECIMAL(12,2) NOT NULL DEFAULT 0');
+CALL rinda_add_column('message_log', 'wa_sent', 'INT NOT NULL DEFAULT 0');
+CALL rinda_add_column('message_log', 'wa_failed', 'INT NOT NULL DEFAULT 0');
+
 -- E-Learning > Scheme of work and Lesson notes (with approval). Courses and the
 -- chatbot pages were removed; their tables are left as they are.
 CREATE TABLE IF NOT EXISTS scheme_of_work (

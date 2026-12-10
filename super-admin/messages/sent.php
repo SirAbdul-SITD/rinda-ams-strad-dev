@@ -47,7 +47,7 @@ try {
         $st->execute($args);
         $total = (int) $st->fetchColumn();
         $off = ($page - 1) * $per;
-        $st = $pdo->prepare("SELECT l.id, l.sender_type, l.sender_name, l.audience, l.subject, l.channels, l.recipients, l.emailed, l.email_failed, l.created_at,
+        $st = $pdo->prepare("SELECT l.id, l.sender_type, l.sender_name, l.audience, l.subject, l.channels, l.recipients, l.emailed, l.email_failed, l.sms_sent, l.sms_failed, l.sms_cost, l.wa_sent, l.wa_failed, l.created_at,
                                     (SELECT COUNT(*) FROM parent_messages pm WHERE pm.log_id = l.id AND pm.read_at IS NOT NULL) AS opened
                              FROM message_log l$w ORDER BY l.id DESC LIMIT $per OFFSET $off");
         $st->execute($args);
@@ -99,6 +99,12 @@ require_once __DIR__ . '/sidebar.php';
                 <?php else: ?>
                   · not emailed
                 <?php endif; ?>
+                <?php if (strpos((string) $msg['channels'], 'sms') !== false): ?>
+                  · <?= (int) $msg['sms_sent'] ?> SMS<?= (int) $msg['sms_failed'] ? ', ' . (int) $msg['sms_failed'] . ' failed' : '' ?><?= (float) $msg['sms_cost'] > 0 ? ' (₦' . number_format((float) $msg['sms_cost'], 2) . ')' : '' ?>
+                <?php endif; ?>
+                <?php if (strpos((string) $msg['channels'], 'whatsapp') !== false): ?>
+                  · <?= (int) $msg['wa_sent'] ?> WhatsApp<?= (int) $msg['wa_failed'] ? ', ' . (int) $msg['wa_failed'] . ' failed' : '' ?>
+                <?php endif; ?>
               </div>
             </div>
           <?php endif; ?>
@@ -139,6 +145,12 @@ require_once __DIR__ . '/sidebar.php';
                       <td class="text-right small text-nowrap">
                         <?php if (strpos((string) $r['channels'], 'email') !== false): ?>
                           <?= (int) $r['emailed'] ?> emailed<?= (int) $r['email_failed'] ? ', <span class="text-danger">' . (int) $r['email_failed'] . ' failed</span>' : '' ?>
+                        <?php endif; ?>
+                        <?php if (strpos((string) $r['channels'], 'sms') !== false): ?>
+                          <span class="d-block"><?= (int) $r['sms_sent'] ?> SMS<?= (int) $r['sms_failed'] ? ', <span class="text-danger">' . (int) $r['sms_failed'] . ' failed</span>' : '' ?></span>
+                        <?php endif; ?>
+                        <?php if (strpos((string) $r['channels'], 'whatsapp') !== false): ?>
+                          <span class="d-block"><?= (int) $r['wa_sent'] ?> WhatsApp<?= (int) $r['wa_failed'] ? ', <span class="text-danger">' . (int) $r['wa_failed'] . ' failed</span>' : '' ?></span>
                         <?php endif; ?>
                         <?php if ($r['audience'] === 'parents'): ?>
                           <span class="d-block text-muted"><?= (int) $r['opened'] ?> opened in portal</span>

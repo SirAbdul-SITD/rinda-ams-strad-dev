@@ -300,6 +300,12 @@ $mpH = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                           <input type="checkbox" id="channelEmail" name="email" value="1" class="custom-control-input"<?= $parent['email'] ? ' checked' : ' disabled' ?>>
                           <label class="custom-control-label" for="channelEmail">Also email it<?= $parent['email'] ? '' : ' (no email address on file)' ?></label>
                         </div>
+                        <?php foreach (['sms' => 'Also send it by SMS', 'whatsapp' => 'Also send it on WhatsApp'] as $ck => $cl): ?>
+                          <div class="custom-control custom-checkbox">
+                            <input type="checkbox" id="channel_<?= $ck ?>" name="<?= $ck ?>" value="1" class="custom-control-input"<?= $mp[$ck] && $mp['phone'] ? '' : ' disabled' ?>>
+                            <label class="custom-control-label" for="channel_<?= $ck ?>"><?= $cl ?><?= !$mp[$ck] ? ' (not set up yet)' : (!$mp['phone'] ? ' (no valid phone number on file)' : '') ?></label>
+                          </div>
+                        <?php endforeach; ?>
                       </div>
                       <button type="submit" class="btn btn-primary">Send Message</button>
                     </form>
