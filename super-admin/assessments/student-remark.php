@@ -1,6 +1,7 @@
 <?php
 require_once('../settings.php');
 require_once __DIR__ . '/../../includes/grading.php';
+require_once __DIR__ . '/../../includes/result-highest.php';
 $GRADING = grading_scale($pdo);
 $GRADE_BEST_CA = grading_best_ca($pdo);
 
@@ -524,73 +525,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
 
-                      $max_total_marks = 0;
-                      $top_student_id = null;
-
-                      // Query to fetch all students in the class
-                      $query_student = "SELECT id FROM students WHERE class_id = :class_id";
-                      $stmt_student = $pdo->prepare($query_student);
-                      $stmt_student->bindParam(':class_id', $class_id, PDO::PARAM_INT);
-                      $stmt_student->execute();
-                      $studentss = $stmt_student->fetchAll(PDO::FETCH_ASSOC);
-
-                      // Loop through each student to calculate their total marks
-                      foreach ($studentss as $students) {
-                        $student_id = $students['id'];
-
-                        // Query to fetch the best 4 CA marks for the student and subject
-                        $query_ca_marks = "SELECT m.mark FROM assessment_marks m
-                               INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
-                               WHERE m.student_id = :student_id 
-                               AND m.subject_id = :subject_id 
-                               AND m.session = :session
-                               AND m.term = :term
-                               AND t.assessment_type != :exams
-                               ORDER BY m.mark DESC LIMIT " . (int) $GRADE_BEST_CA;
-                        $stmt_ca_marks = $pdo->prepare($query_ca_marks);
-                        $stmt_ca_marks->bindParam(':student_id', $student_id);
-                        $stmt_ca_marks->bindParam(':subject_id', $subject_id);
-                        $stmt_ca_marks->bindParam(':session', $session);
-                        $stmt_ca_marks->bindParam(':term', $term);
-                        $stmt_ca_marks->bindParam(':exams', $exams);
-                        $stmt_ca_marks->execute();
-                        $ca_marks = $stmt_ca_marks->fetchAll(PDO::FETCH_ASSOC);
-
-                        // Calculate total CA marks for the student
-                        $total_ca_marks = 0;
-                        foreach ($ca_marks as $ca_mark) {
-                          $total_ca_marks += $ca_mark['mark'];
-                        }
-
-                        // Query to fetch the exam mark for the student and subject
-                        $query_exam_mark = "SELECT m.mark FROM assessment_marks m
-                                INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
-                                WHERE m.student_id = :student_id 
-                                AND m.subject_id = :subject_id 
-                                AND m.session = :session
-                                AND m.term = :term
-                                AND t.assessment_type = :exams";
-                        $stmt_exam_mark = $pdo->prepare($query_exam_mark);
-                        $stmt_exam_mark->bindParam(':student_id', $student_id);
-                        $stmt_exam_mark->bindParam(':subject_id', $subject_id);
-                        $stmt_exam_mark->bindParam(':session', $session);
-                        $stmt_exam_mark->bindParam(':term', $term);
-                        $stmt_exam_mark->bindParam(':exams', $exams);
-                        $stmt_exam_mark->execute();
-                        $exam_mark = $stmt_exam_mark->fetch(PDO::FETCH_ASSOC);
-
-                        // Calculate total marks for the student
-                        $exam_mark_value = $exam_mark ? $exam_mark['mark'] : 0;
-                        $total_marks = $total_ca_marks + $exam_mark_value;
-
-                        // Update the maximum total marks and the corresponding student ID if the current student's total marks are higher
-                        if ($total_marks > $max_total_marks) {
-                          $max_total_marks = $total_marks;
-                          $top_student_id = $student_id;
-                        }
-                      }
-
-                      // Display the maximum total marks and the corresponding student ID
+                      // Highest total in the class for this subject (one query per class, see includes/result-highest.php).
+                      $max_total_marks = result_highest_score($pdo, 'main', $class_id, $subject_id, $session, $term, $exams, (int) $GRADE_BEST_CA);
                       echo "<td>" . $max_total_marks . "</td>";
                     }
                     ?>
@@ -715,75 +651,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
                         // Initialize variables for tracking the highest total marks and the student with those marks
-                        $max_total_marks = 0;
-                        $top_student_id = null;
-
-                        // Query to fetch all students in the class
-                        $query_student = "SELECT id FROM students WHERE class_id = :class_id OR `2ndClass_id` = :class_id2";
-                        $stmt_student = $pdo->prepare($query_student);
-                        $stmt_student->bindParam(':class_id', $islamiyyaClass_id, PDO::PARAM_INT);
-                        $stmt_student->bindParam(':class_id2', $islamiyyaClass_id, PDO::PARAM_INT);
-                        $stmt_student->execute();
-                        $studentss = $stmt_student->fetchAll(PDO::FETCH_ASSOC);
-
-                        // Loop through each student to calculate their total marks
-                        foreach ($studentss as $students) {
-                          $student_id = $students['id'];
-
-                          // Query to fetch the best 4 CA marks for the student and subject
-                          $query_ca_marks = "SELECT m.mark FROM assessment_marks m
-                               INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
-                               WHERE m.student_id = :student_id 
-                               AND m.subject_id = :subject_id 
-                               AND m.session = :session
-                               AND m.term = :term
-                               AND t.assessment_type != :exams
-                               ORDER BY m.mark DESC LIMIT " . (int) $GRADE_BEST_CA;
-                          $stmt_ca_marks = $pdo->prepare($query_ca_marks);
-                          $stmt_ca_marks->bindParam(':student_id', $student_id);
-                          $stmt_ca_marks->bindParam(':subject_id', $subject_id);
-                          $stmt_ca_marks->bindParam(':session', $session);
-                          $stmt_ca_marks->bindParam(':term', $term);
-                          $stmt_ca_marks->bindParam(':exams', $exams);
-                          $stmt_ca_marks->execute();
-                          $ca_marks = $stmt_ca_marks->fetchAll(PDO::FETCH_ASSOC);
-
-                          // Calculate total CA marks for the student
-                          $total_ca_marks = 0;
-                          foreach ($ca_marks as $ca_mark) {
-                            $total_ca_marks += $ca_mark['mark'];
-                          }
-
-                          // Query to fetch the exam mark for the student and subject
-                          $query_exam_mark = "SELECT m.mark FROM assessment_marks m
-                                INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
-                                WHERE m.student_id = :student_id 
-                                AND m.subject_id = :subject_id 
-                                AND m.session = :session
-                                AND m.term = :term
-                                AND t.assessment_type = :exams";
-                          $stmt_exam_mark = $pdo->prepare($query_exam_mark);
-                          $stmt_exam_mark->bindParam(':student_id', $student_id);
-                          $stmt_exam_mark->bindParam(':subject_id', $subject_id);
-                          $stmt_exam_mark->bindParam(':session', $session);
-                          $stmt_exam_mark->bindParam(':term', $term);
-                          $stmt_exam_mark->bindParam(':exams', $exams);
-                          $stmt_exam_mark->execute();
-                          $exam_mark = $stmt_exam_mark->fetch(PDO::FETCH_ASSOC);
-
-                          // Calculate total marks for the student
-                          $exam_mark_value = $exam_mark ? $exam_mark['mark'] : 0;
-                          $total_marks = $total_ca_marks + $exam_mark_value;
-
-                          // Update the maximum total marks and the corresponding student ID if the current student's total marks are higher
-                          if ($total_marks > $max_total_marks) {
-                            $max_total_marks = $total_marks;
-                            $top_student_id = $student_id;
-                          }
-                        }
-
-                        // Display the maximum total marks and the corresponding student ID
-                        echo "<td>" . $max_total_marks . "</td>";
+                        // Highest total in the class for this subject (one query per class, see includes/result-highest.php).
+                      $max_total_marks = result_highest_score($pdo, 'second', $islamiyyaClass_id, $subject_id, $session, $term, $exams, (int) $GRADE_BEST_CA);
+                      echo "<td>" . $max_total_marks . "</td>";
                       }
                       ?>
                     </tbody>
