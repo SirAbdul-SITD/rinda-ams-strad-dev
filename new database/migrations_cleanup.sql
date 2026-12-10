@@ -260,6 +260,54 @@ DELIMITER ;
 -- E-Learning > Audio: Course is optional on the upload form.
 CALL rinda_modify_column('lms_audio', 'course_id', 'INT(11) DEFAULT NULL');
 
+-- E-Learning: schools on the first version have the original `files` table
+-- (title = stored file name, extension, added_by name, permission 1 = private /
+-- 2 = public, type = the upload's MIME type, file saved in .../upload/). Bring it
+-- up to the current layout. Nothing is dropped: the old columns stay, they just get
+-- defaults so new uploads (which don't fill them) are accepted.
+DROP PROCEDURE IF EXISTS rinda_upgrade_old_files;
+DELIMITER //
+CREATE PROCEDURE rinda_upgrade_old_files()
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'files' AND COLUMN_NAME = 'extension')
+     AND NOT EXISTS (SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'files' AND COLUMN_NAME = 'file_name') THEN
+    ALTER TABLE files
+      MODIFY `extension` VARCHAR(10) NOT NULL DEFAULT '',
+      MODIFY `students` VARCHAR(22) NOT NULL DEFAULT '',
+      MODIFY `file` VARCHAR(225) NOT NULL DEFAULT '',
+      MODIFY `permission` VARCHAR(10) NOT NULL DEFAULT 'private',
+      MODIFY `type` VARCHAR(50) NOT NULL DEFAULT 'other',
+      MODIFY `class` VARCHAR(100) DEFAULT NULL,
+      MODIFY `subject` VARCHAR(255) DEFAULT NULL,
+      ADD COLUMN `file_name` VARCHAR(255) NOT NULL DEFAULT '',
+      ADD COLUMN `file_path` TEXT NULL,
+      ADD COLUMN `size` BIGINT NULL,
+      ADD COLUMN `uploaded_by` INT NULL,
+      ADD COLUMN `uploaded_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+      ADD COLUMN `audience` ENUM('management','teachers','parents') NULL DEFAULT NULL;
+    UPDATE files SET
+      file_name = title,
+      file_path = IF(`file` <> '', `file`, title),
+      uploaded_at = COALESCE(`date`, uploaded_at),
+      audience = IF(permission = '2', 'teachers', 'management'),
+      permission = IF(permission = '2', 'public', 'private');
+  END IF;
+END //
+DELIMITER ;
+CALL rinda_upgrade_old_files();
+DROP PROCEDURE rinda_upgrade_old_files;
+-- Any `type` that isn't one of the library's kinds (e.g. a MIME type such as
+-- image/png from the first version) is turned into its kind before the column
+-- becomes a list of kinds further down.
+UPDATE files SET type = CASE
+    WHEN type IN ('image','video','audio','document','link','note','other') THEN type
+    WHEN type LIKE 'image/%' THEN 'image'
+    WHEN type LIKE 'video/%' THEN 'video'
+    WHEN type LIKE 'audio/%' THEN 'audio'
+    WHEN type IS NULL OR type = '' THEN 'other'
+    ELSE 'document' END
+  WHERE type IS NULL OR type NOT IN ('image','video','audio','document','link','note','other');
+
 -- E-Learning > Upload: which class/subject a file is for, and who may see it.
 CALL rinda_add_column('files', 'class', 'VARCHAR(100) DEFAULT NULL');
 CALL rinda_add_column('files', 'subject', 'VARCHAR(255) DEFAULT NULL');
@@ -323,6 +371,19 @@ CALL rinda_auto_increment_id('compulsory_fees');
 CALL rinda_auto_increment_id('groups');
 CALL rinda_modify_column('groups', 'create_datetime', 'DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP');
 CALL rinda_auto_increment_id('invoices');
+-- Schools on the first version: these tables were made without an automatic id
+-- (and without a primary key), so adding a row (an expense, a calendar event,
+-- attendance, an assignment...) was refused. Existing ids are kept.
+CALL rinda_auto_increment_id('academic_calendar');
+CALL rinda_auto_increment_id('calendar_events');
+CALL rinda_auto_increment_id('expenses');
+CALL rinda_auto_increment_id('attendance');
+CALL rinda_auto_increment_id('assignments');
+CALL rinda_auto_increment_id('curriculum_plans');
+CALL rinda_auto_increment_id('curriculum_contents');
+CALL rinda_auto_increment_id('ai_chat_history');
+CALL rinda_auto_increment_id('audio');
+CALL rinda_auto_increment_id('audio_stats');
 
 -- HR > Departments / Designations: an unused `name` column was required, so
 -- adding a department or designation failed.
@@ -618,6 +679,16 @@ BEGIN
     DEALLOCATE PREPARE rinda_stmt;
   END IF;
 END //
+DROP PROCEDURE IF EXISTS rinda_run_if_column //
+CREATE PROCEDURE rinda_run_if_column(IN tbl VARCHAR(64), IN col VARCHAR(64), IN q MEDIUMTEXT)
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = tbl AND COLUMN_NAME = col) THEN
+    SET @rinda_sql = q;
+    PREPARE rinda_stmt FROM @rinda_sql;
+    EXECUTE rinda_stmt;
+    DEALLOCATE PREPARE rinda_stmt;
+  END IF;
+END //
 DELIMITER ;
 CALL rinda_run_if_table('lms_audio', 'INSERT IGNORE INTO files (title, file_name, file_path, type, size, folder, uploader_type, permission, subject, topic, audience,
     for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
@@ -633,7 +704,7 @@ SELECT d.title, d.file_name, d.file_path,
     d.file_size, d.folder_id, d.added_by, ''super-admin'', ''public'', NULLIF(d.class, ''''), NULLIF(d.subject, ''''),
     ''teachers'', 1, 0, 0, COALESCE(d.date, NOW()), ''lms_documents'', d.id
 FROM lms_documents d');
-CALL rinda_run_if_table('videos', 'INSERT IGNORE INTO files (title, file_name, file_path, type, folder, uploader_type, permission, class, subject, description,
+CALL rinda_run_if_column('videos', 'youtube_url', 'INSERT IGNORE INTO files (title, file_name, file_path, type, folder, uploader_type, permission, class, subject, description,
     audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
 SELECT v.title, v.title, v.youtube_url, IF(v.youtube_url REGEXP ''^https?://'', ''link'', ''video''), v.folder_id, ''super-admin'',
     IF(v.status = ''published'', ''public'', ''private''), NULLIF(v.class, ''''), NULLIF(v.subject, ''''), NULLIF(v.description, ''''),
@@ -657,7 +728,15 @@ SELECT m.title, m.file_path, m.file_path,
     m.uploaded_by, ''staff'', ''public'', c.class, TRIM(s.subject), NULLIF(m.description, ''''),
     ''teachers'', 1, 0, 0, COALESCE(m.uploaded_at, NOW()), ''materials'', m.id
 FROM materials m LEFT JOIN classes c ON c.id = m.class_id LEFT JOIN subjects s ON s.id = m.subject_id');
+-- First-version videos table (title = stored name, extension, no link): copied by file name.
+CALL rinda_run_if_column('videos', 'extension', 'INSERT IGNORE INTO files (title, file_name, file_path, type, uploader_type, permission, class, subject,
+    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+SELECT v.title, CONCAT(v.title, IF(v.extension <> '''', CONCAT(''.'', v.extension), '''')), CONCAT(''videos/'', v.title, IF(v.extension <> '''', CONCAT(''.'', v.extension), '''')),
+    ''video'', ''super-admin'', ''public'', NULLIF(v.class, ''''), NULLIF(v.subject, ''''),
+    ''teachers'', 1, 0, 0, COALESCE(v.date, NOW()), ''videos'', v.id
+FROM videos v');
 DROP PROCEDURE rinda_run_if_table;
+DROP PROCEDURE rinda_run_if_column;
 UPDATE files f JOIN folders d ON d.id = f.folder SET f.topic = d.name WHERE (f.topic IS NULL OR f.topic = '');
 UPDATE files SET type = 'link' WHERE type IN ('video', 'other') AND file_path REGEXP '^https?://';
 
@@ -955,6 +1034,42 @@ CREATE TABLE IF NOT EXISTS fee_invoice_charges (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_fee_invoice_charges_invoice (invoice_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Schools on the first version: columns the current pages read or write that the
+-- first version's tables didn't have. Add-only; existing rows keep their values and
+-- the new columns are filled from what the school already has where possible.
+CALL rinda_add_column('staffs', 'department_id', 'INT(11) NULL');
+CALL rinda_add_column('staffs', 'profile_image', 'VARCHAR(255) NULL');
+UPDATE staffs s JOIN designations d ON d.id = s.designation_id SET s.department_id = d.department_id, s.updated_at = s.updated_at
+  WHERE s.department_id IS NULL AND d.department_id IS NOT NULL;
+CALL rinda_add_column('departments', 'name', "VARCHAR(255) NOT NULL DEFAULT ''");
+UPDATE departments SET name = department WHERE name = '' AND department IS NOT NULL;
+CALL rinda_add_column('designations', 'name', "VARCHAR(255) NOT NULL DEFAULT ''");
+UPDATE designations SET name = designation WHERE name = '' AND designation IS NOT NULL;
+CALL rinda_add_column('leave_applications', 'end_date', 'VARCHAR(50) NULL');
+CALL rinda_add_column('leave_applications', 'date_created', 'TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP');
+UPDATE leave_applications SET end_date = start_date WHERE end_date IS NULL OR end_date = '';
+CALL rinda_add_column('students', 'created_at', 'TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP');
+CALL rinda_add_column('students', 'date_created', 'TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP');
+CALL rinda_add_column('parents', 'created_at', 'TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP');
+CALL rinda_add_column('parents', 'date_created', 'TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP');
+CALL rinda_add_column('classes', 'created_at', 'TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP');
+CALL rinda_add_column('subjects', 'created_at', 'TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP');
+CALL rinda_add_column('applications', 'created_at', 'TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP');
+CALL rinda_add_column('messages', 'date_created', 'TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP');
+CALL rinda_add_column('folders', 'parent_id', 'INT(11) NULL');
+CALL rinda_add_column('folders', 'course_id', 'INT(11) NULL');
+CALL rinda_add_column('folders', 'created_by', 'INT(11) NULL');
+CALL rinda_add_column('folders', 'path', 'VARCHAR(512) NULL');
+CALL rinda_add_column('folders', 'created_at', 'TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP');
+CALL rinda_add_column('curriculum_plans', 'created_by', 'INT(11) NULL');
+CALL rinda_add_column('curriculum_plans', 'created_at', 'TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP');
+CALL rinda_add_column('curriculum_plans', 'updated_by', 'INT(11) NULL');
+CALL rinda_add_column('curriculum_plans', 'updated_at', 'TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP');
+CALL rinda_add_column('curriculum_contents', 'created_by', 'INT(11) NULL');
+CALL rinda_add_column('curriculum_contents', 'created_at', 'TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP');
+CALL rinda_add_column('curriculum_contents', 'updated_by', 'INT(11) NULL');
+CALL rinda_add_column('curriculum_contents', 'updated_at', 'TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP');
 
 -- Fee notices for the parent portal bell (one row per parent per fee event).
 CREATE TABLE IF NOT EXISTS parent_fee_notices (

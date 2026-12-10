@@ -141,6 +141,33 @@ function dbu_helper(PDO $pdo, string $stmt): bool
                 $pdo->exec((string) ($args[1] ?? ''));
             }
             return true;
+        case 'rinda_run_if_column':
+            if ($colOk((string) ($args[0] ?? ''), (string) ($args[1] ?? ''))) {
+                $pdo->exec((string) ($args[2] ?? ''));
+            }
+            return true;
+        case 'rinda_upgrade_old_files':
+            // Same steps as the procedure in migrations_cleanup.sql: first-version `files` table -> current layout.
+            if ($colOk('files', 'extension') && !$colOk('files', 'file_name')) {
+                $pdo->exec("ALTER TABLE files
+                    MODIFY `extension` VARCHAR(10) NOT NULL DEFAULT '',
+                    MODIFY `students` VARCHAR(22) NOT NULL DEFAULT '',
+                    MODIFY `file` VARCHAR(225) NOT NULL DEFAULT '',
+                    MODIFY `permission` VARCHAR(10) NOT NULL DEFAULT 'private',
+                    MODIFY `type` VARCHAR(50) NOT NULL DEFAULT 'other',
+                    MODIFY `class` VARCHAR(100) DEFAULT NULL,
+                    MODIFY `subject` VARCHAR(255) DEFAULT NULL,
+                    ADD COLUMN `file_name` VARCHAR(255) NOT NULL DEFAULT '',
+                    ADD COLUMN `file_path` TEXT NULL,
+                    ADD COLUMN `size` BIGINT NULL,
+                    ADD COLUMN `uploaded_by` INT NULL,
+                    ADD COLUMN `uploaded_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+                    ADD COLUMN `audience` ENUM('management','teachers','parents') NULL DEFAULT NULL");
+                $pdo->exec("UPDATE files SET file_name = title, file_path = IF(`file` <> '', `file`, title),
+                    uploaded_at = COALESCE(`date`, uploaded_at), audience = IF(permission = '2', 'teachers', 'management'),
+                    permission = IF(permission = '2', 'public', 'private')");
+            }
+            return true;
         case 'rinda_add_files_uq_legacy':
             if (!$has("SELECT 1 FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'files' AND INDEX_NAME = 'uq_legacy'", [])) {
                 $pdo->exec('ALTER TABLE files ADD UNIQUE KEY uq_legacy (legacy_src, legacy_id)');

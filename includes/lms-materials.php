@@ -101,7 +101,18 @@ if (!function_exists('lms_ensure')) {
                     'teachers', 1, 0, 0, COALESCE(d.date, NOW()), 'lms_documents', d.id
                 FROM lms_documents d");
         }
-        if ($exists('videos')) {
+        $hasCol = fn(string $t, string $c) => (bool) $pdo->query("SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = "
+            . $pdo->quote($t) . ' AND COLUMN_NAME = ' . $pdo->quote($c))->fetchColumn();
+        if ($exists('videos') && $hasCol('videos', 'extension') && !$hasCol('videos', 'youtube_url')) {
+            // First-version videos table: the file is videos/<title>.<extension>.
+            $pdo->exec("INSERT IGNORE INTO files (title, file_name, file_path, type, uploader_type, permission, class, subject,
+                    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+                SELECT v.title, CONCAT(v.title, IF(v.extension <> '', CONCAT('.', v.extension), '')), CONCAT('videos/', v.title, IF(v.extension <> '', CONCAT('.', v.extension), '')),
+                    'video', 'super-admin', 'public', NULLIF(v.class, ''), NULLIF(v.subject, ''),
+                    'teachers', 1, 0, 0, COALESCE(v.date, NOW()), 'videos', v.id
+                FROM videos v");
+        }
+        if ($exists('videos') && $hasCol('videos', 'youtube_url')) {
             // The Video page also wrote a copy into files; skip those.
             $pdo->exec("INSERT IGNORE INTO files (title, file_name, file_path, type, folder, uploader_type, permission, class, subject, description,
                     audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
