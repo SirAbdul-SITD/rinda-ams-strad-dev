@@ -53,7 +53,36 @@ try {
     $stmt->bindParam(':term', $term);
     $stmt->execute();
 
-    echo json_encode(['success' => true, 'message' => 'Record saved successfully']);
+    // Class teacher / assistant for this term. Applies to the whole class and
+    // is only saved when changed, so saving other fields doesn't fix the name.
+    $message = 'Record saved successfully';
+    if (isset($_POST['classTeacherName']) || isset($_POST['classAssistantName'])) {
+        require_once __DIR__ . '/../../includes/result-class.php';
+        require_once __DIR__ . '/../../includes/result-teacher.php';
+        try {
+            $st = $pdo->prepare('SELECT s.*, c.class FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.id = ?');
+            $st->execute([$student_id]);
+            $stu = $st->fetch(PDO::FETCH_ASSOC);
+            if ($stu) {
+                $rc = result_term_classes($pdo, $stu, $session, $term);
+                foreach ([1 => 'classTeacherName', 2 => 'classAssistantName'] as $pos => $field) {
+                    if (!isset($_POST[$field]) || empty($rc['class_id'])) {
+                        continue;
+                    }
+                    $new = trim((string) preg_replace('/\s+/', ' ', (string) $_POST[$field]));
+                    $now = trim(result_class_teacher_name($pdo, $rc['class_id'], $pos, $session, $term, !empty($rc['past'])));
+                    if ($new !== $now) {
+                        class_teacher_set_manual($pdo, $session, $term, $rc['class_id'], $pos, $new);
+                    }
+                }
+            }
+        } catch (Throwable $e) {
+            error_log('update-result-info class teacher: ' . $e->getMessage());
+            $message = 'Saved, but the class teacher could not be saved. Run Settings > Database update first.';
+        }
+    }
+
+    echo json_encode(['success' => true, 'message' => $message]);
 } catch (Exception $e) {
     echo json_encode(['success' => false, 'message' => 'An error occurred. Please try again.']);
 }

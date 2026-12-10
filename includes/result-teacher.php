@@ -5,8 +5,9 @@
  * assigned_classes only says who teaches a class today. The names are copied
  * into class_teacher_terms (one row per session, term, class and position)
  * while the term is current: whenever a current-term result is opened, and for
- * every class just before School & Term moves to another term. A past result
- * then shows the teacher saved for that term.
+ * every class just before School & Term moves to another term (that last save
+ * replaces everything, edits included). Names can also be typed in Update
+ * Result Info. A past result shows the name saved for that term.
  *
  * If the table is not there yet (database update not run) everything falls
  * back to today's teacher, as before.
@@ -39,22 +40,57 @@ function class_teacher_live(PDO $pdo, ?array $classIds = null): array
 
 /**
  * Saves today's class teachers as the teachers for $session/$term.
- * $classIds null = every class. Returns rows written, or null if it could not save.
+ * $classIds null = every class.
+ *
+ * $final = false (while the term is current): names typed in Update Result
+ *   Info (manual = 1) are left alone.
+ * $final = true (School & Term is moving to another term): every name is
+ *   replaced with the teachers assigned now, edits included, since that is
+ *   when the term's decisions are final.
+ *
+ * Returns rows written, or null if it could not save (e.g. table missing).
  */
-function class_teacher_record_term(PDO $pdo, $session, $term, ?array $classIds = null): ?int
+function class_teacher_record_term(PDO $pdo, $session, $term, ?array $classIds = null, bool $final = false): ?int
 {
     if ((string) $session === '' || (string) $term === '') {
         return null;
     }
     try {
-        $up = $pdo->prepare('INSERT INTO class_teacher_terms (session, term, class_id, pos, teacher_id, teacher_name)
-                             VALUES (?, ?, ?, ?, ?, ?)
-                             ON DUPLICATE KEY UPDATE teacher_id = VALUES(teacher_id), teacher_name = VALUES(teacher_name)');
+        $live = class_teacher_live($pdo, $classIds);
+        $up = $pdo->prepare($final
+            ? 'INSERT INTO class_teacher_terms (session, term, class_id, pos, teacher_id, teacher_name, manual)
+               VALUES (?, ?, ?, ?, ?, ?, 0)
+               ON DUPLICATE KEY UPDATE teacher_id = VALUES(teacher_id), teacher_name = VALUES(teacher_name), manual = 0'
+            : 'INSERT INTO class_teacher_terms (session, term, class_id, pos, teacher_id, teacher_name, manual)
+               VALUES (?, ?, ?, ?, ?, ?, 0)
+               ON DUPLICATE KEY UPDATE teacher_id = IF(manual = 1, teacher_id, VALUES(teacher_id)),
+                                       teacher_name = IF(manual = 1, teacher_name, VALUES(teacher_name))');
         $n = 0;
-        foreach (class_teacher_live($pdo, $classIds) as $classId => $byPos) {
+        foreach ($live as $classId => $byPos) {
             foreach ($byPos as $pos => $t) {
                 $up->execute([(string) $session, (string) $term, $classId, $pos, $t['id'], $t['name']]);
                 $n++;
+            }
+        }
+
+        // A class (or assistant post) with nobody assigned now: drop its saved
+        // name so the result shows none, as the live page would.
+        $sql = 'SELECT id, class_id, pos FROM class_teacher_terms WHERE session = ? AND term = ?' . ($final ? '' : ' AND manual = 0');
+        $params = [(string) $session, (string) $term];
+        if ($classIds !== null) {
+            $ids = array_values(array_unique(array_map('intval', $classIds)));
+            if (!$ids) {
+                return $n;
+            }
+            $sql .= ' AND class_id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')';
+            $params = array_merge($params, $ids);
+        }
+        $st = $pdo->prepare($sql);
+        $st->execute($params);
+        $del = $pdo->prepare('DELETE FROM class_teacher_terms WHERE id = ?');
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            if (!isset($live[(int) $r['class_id']][(int) $r['pos']])) {
+                $del->execute([$r['id']]);
             }
         }
         return $n;
@@ -64,9 +100,29 @@ function class_teacher_record_term(PDO $pdo, $session, $term, ?array $classIds =
 }
 
 /**
+ * Sets the class teacher (pos 1) or assistant (pos 2) of a class for one term
+ * from Update Result Info. Blank = go back to the assigned teacher.
+ * Applies to every student of that class for that term.
+ */
+function class_teacher_set_manual(PDO $pdo, $session, $term, $classId, int $pos, string $name): void
+{
+    $name = trim(preg_replace('/\s+/', ' ', $name));
+    if ($name === '') {
+        $pdo->prepare('DELETE FROM class_teacher_terms WHERE session = ? AND term = ? AND class_id = ? AND pos = ?')
+            ->execute([(string) $session, (string) $term, (int) $classId, $pos]);
+        return;
+    }
+    $pdo->prepare('INSERT INTO class_teacher_terms (session, term, class_id, pos, teacher_id, teacher_name, manual)
+                   VALUES (?, ?, ?, ?, NULL, ?, 1)
+                   ON DUPLICATE KEY UPDATE teacher_id = NULL, teacher_name = VALUES(teacher_name), manual = 1')
+        ->execute([(string) $session, (string) $term, (int) $classId, $pos, mb_substr($name, 0, 255)]);
+}
+
+/**
  * Name to print for a class's teacher (pos 1) or assistant (pos 2).
- * Current term: today's teacher (and it is saved for this term).
- * Past term: the teacher saved for that term, else today's teacher.
+ * Current term: an edited name if there is one, else today's teacher (which is
+ * saved for this term as it goes). Past term: the name saved for that term,
+ * else today's teacher.
  */
 function result_class_teacher_name(PDO $pdo, $classId, int $pos, $session, $term, bool $past): string
 {
@@ -77,17 +133,16 @@ function result_class_teacher_name(PDO $pdo, $classId, int $pos, $session, $term
             $recorded[$key] = true;
             class_teacher_record_term($pdo, $session, $term, [(int) $classId]);
         }
-    } else {
-        try {
-            $st = $pdo->prepare('SELECT teacher_name FROM class_teacher_terms WHERE session = ? AND term = ? AND class_id = ? AND pos = ?');
-            $st->execute([(string) $session, (string) $term, (int) $classId, $pos]);
-            $saved = $st->fetchColumn();
-            if ($saved !== false && trim((string) $saved) !== '') {
-                return (string) $saved;
-            }
-        } catch (PDOException $e) {
-            // Table not there yet: fall through to today's teacher.
+    }
+    try {
+        $st = $pdo->prepare('SELECT teacher_name FROM class_teacher_terms WHERE session = ? AND term = ? AND class_id = ? AND pos = ?');
+        $st->execute([(string) $session, (string) $term, (int) $classId, $pos]);
+        $saved = $st->fetchColumn();
+        if ($saved !== false && trim((string) $saved) !== '') {
+            return (string) $saved;
         }
+    } catch (PDOException $e) {
+        // Table not there yet: fall through to today's teacher.
     }
     return class_teacher_live($pdo, [(int) $classId])[(int) $classId][$pos]['name'] ?? '';
 }

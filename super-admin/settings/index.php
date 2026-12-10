@@ -134,11 +134,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$errors) {
         // Moving to another term: first save who teaches each class as the
-        // teachers for the term that is ending, so its results keep them.
+        // teachers for the term that is ending, so its results keep them. This
+        // replaces every saved name for that term, including edited ones.
         $oldSession = (string) ($row['curr_session'] ?? '');
         $oldTerm = (int) ($row['term_id'] ?? 0);
         if ($oldSession !== '' && $oldTerm > 0 && ($oldSession !== $in['curr_session'] || $oldTerm !== $in['term_id'])) {
-            class_teacher_record_term($pdo, $oldSession, $oldTerm);
+            class_teacher_record_term($pdo, $oldSession, $oldTerm, null, true);
         }
         try {
             $pdo->beginTransaction();

@@ -1036,6 +1036,28 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                   <input type="text" id="contributions" name="contributions" value="<?= htmlspecialchars((string) ($result_info['contributions'] ?? ''), ENT_QUOTES) ?>"
                     class="form-control" placeholder="Contributions">
                 </div>
+                <?php
+                $ctNames = [];
+                foreach ([1, 2] as $ctPos) {
+                    $ctNames[$ctPos] = $student ? result_class_teacher_name($pdo, $student['class_id'], $ctPos, $session, $term, $RESULT_PAST) : '';
+                }
+                ?>
+                <div class="form-group mb-3">
+                  <label for="classTeacherName">Class Teacher</label>
+                  <input type="text" id="classTeacherName" name="classTeacherName" list="staffNameList" maxlength="255" autocomplete="off"
+                    value="<?= htmlspecialchars($ctNames[1], ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="Assigned class teacher">
+                </div>
+                <div class="form-group mb-3">
+                  <label for="classAssistantName">Class Teacher Assistant</label>
+                  <input type="text" id="classAssistantName" name="classAssistantName" list="staffNameList" maxlength="255" autocomplete="off"
+                    value="<?= htmlspecialchars($ctNames[2], ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="Assigned assistant">
+                  <small class="form-text text-muted">For everyone in <?= htmlspecialchars((string) ($student['class'] ?? 'this class'), ENT_QUOTES, 'UTF-8') ?> this term. Leave blank to use the assigned teacher. <?= $RESULT_PAST ? '' : 'When School &amp; Term moves to the next term, these are replaced by the teachers assigned then.' ?></small>
+                  <datalist id="staffNameList">
+                    <?php foreach ($pdo->query("SELECT TRIM(CONCAT(first_name, ' ', last_name)) AS n FROM staffs WHERE status = 1 ORDER BY first_name, last_name") as $ctRow): ?>
+                      <option value="<?= htmlspecialchars((string) $ctRow['n'], ENT_QUOTES, 'UTF-8') ?>">
+                    <?php endforeach; ?>
+                  </datalist>
+                </div>
                 <input type="hidden" name="student_id" value="<?= $id ?>">
                 <input type="hidden" name="session" value="<?= $session ?>">
                 <input type="hidden" name="term" value="<?= $term ?>">
