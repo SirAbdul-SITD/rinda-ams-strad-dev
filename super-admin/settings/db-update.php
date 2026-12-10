@@ -136,6 +136,11 @@ function dbu_helper(PDO $pdo, string $stmt): bool
                 $pdo->exec('ALTER TABLE ' . $q($t) . ' MODIFY COLUMN `id` INT(11) NOT NULL AUTO_INCREMENT');
             }
             return true;
+        case 'rinda_run_if_table':
+            if ($tableOk((string) ($args[0] ?? ''))) {
+                $pdo->exec((string) ($args[1] ?? ''));
+            }
+            return true;
         case 'rinda_add_files_uq_legacy':
             if (!$has("SELECT 1 FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'files' AND INDEX_NAME = 'uq_legacy'", [])) {
                 $pdo->exec('ALTER TABLE files ADD UNIQUE KEY uq_legacy (legacy_src, legacy_id)');

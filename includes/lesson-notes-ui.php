@@ -31,12 +31,17 @@ if (!function_exists('ln_ui_post')) {
 
     function ln_ui_admin(array $v): bool
     {
-        return $v['kind'] === 'super-admin';
+        // Management: super-admin, and admin-portal users (staff with admin rights).
+        return in_array($v['kind'], ['super-admin', 'admin'], true);
     }
 
     function ln_ui_can_review(array $v, array $n): bool
     {
-        return ln_ui_admin($v) || (!empty($v['reviewer']) && (int) $n['teacher_id'] !== (int) $v['id']);
+        // Nobody approves their own note (admin-portal users are staff too).
+        if ($v['kind'] !== 'super-admin' && (int) $n['teacher_id'] === (int) $v['id']) {
+            return false;
+        }
+        return ln_ui_admin($v) || !empty($v['reviewer']);
     }
 
     function ln_ui_can_see(array $v, array $n): bool
@@ -52,7 +57,7 @@ if (!function_exists('ln_ui_post')) {
     function ln_ui_log(PDO $pdo, array $v, string $action, string $summary): void
     {
         if (ln_ui_admin($v) && function_exists('activity_log')) {
-            activity_log($pdo, 'super-admin', (int) $v['id'], (string) ($v['name'] ?? ''), $action, 'Lesson notes', $summary);
+            activity_log($pdo, $v['kind'], (int) $v['id'], (string) ($v['name'] ?? ''), $action, 'Lesson notes', $summary);
         }
     }
 
@@ -281,7 +286,7 @@ if (!function_exists('ln_ui_post')) {
         $term = (int) ($_GET['term'] ?? 0);
         $status = (string) ($_GET['status'] ?? '');
         $q = trim((string) ($_GET['q'] ?? ''));
-        $waitF = ['status' => 'submitted'] + ($v['kind'] === 'staff' ? ['not_teacher' => (int) $v['id']] : []);
+        $waitF = ['status' => 'submitted'] + ($v['kind'] !== 'super-admin' ? ['not_teacher' => (int) $v['id']] : []);
         $waiting = $canReview ? count(ln_list($pdo, $waitF)) : 0;
         $f = ['term' => $term, 'q' => $q];
         if ($tab === 'mine') {

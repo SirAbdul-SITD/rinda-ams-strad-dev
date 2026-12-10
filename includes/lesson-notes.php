@@ -297,7 +297,7 @@ if (!function_exists('ln_ensure')) {
     /** Reviewer decision: approve, or return with a comment; tells the teacher in their inbox. */
     function ln_review(PDO $pdo, array $note, string $decision, string $comment, int $reviewerId, string $reviewerType, string $reviewerName): void
     {
-        if ($reviewerType === 'staff' && (int) $note['teacher_id'] === $reviewerId) {
+        if ($reviewerType !== 'super-admin' && (int) $note['teacher_id'] === $reviewerId) {
             throw new RuntimeException('You cannot approve your own lesson note.');
         }
         $comment = trim($comment);

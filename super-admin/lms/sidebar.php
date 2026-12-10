@@ -10,8 +10,8 @@ render_module_sidebar([
     ['label' => 'Lesson notes', 'href' => 'lesson-notes.php', 'icon' => 'book',
      'match' => ['courses.php', 'course-details.php', 'chat.php']],
     ['label' => 'Scheme of work', 'href' => 'scheme.php', 'icon' => 'calendar'],
-    ['label' => 'Curriculum', 'href' => 'nigerian-curriculum.php', 'icon' => 'layers',
-     'match' => ['curriculum.php', 'view-plan.php', 'view-content.php']],
+    ['label' => 'Curriculum', 'href' => 'curriculum.php', 'icon' => 'layers',
+     'match' => ['nigerian-curriculum.php', 'view-plan.php', 'view-content.php']],
 
     ['heading' => 'Materials'],
     ['label' => 'All materials', 'href' => 'materials.php', 'icon' => 'folder',

@@ -551,7 +551,7 @@ try {
                       </div>
                       <div class="col-md-3 col-sm-6 mb-3">
                         <div class="quick-action-card card border-0 bg-light text-center p-3"
-                          onclick="window.location.href='../assessments/materials.php'">
+                          onclick="window.location.href='../resources/index.php'">
                           <i class="fe fe-file-text fe-32 text-info mb-2"></i>
                           <h6>Upload Materials</h6>
                           <small class="text-muted">Share learning resources</small>

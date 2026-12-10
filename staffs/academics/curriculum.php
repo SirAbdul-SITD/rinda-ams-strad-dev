@@ -1,5 +1,9 @@
 <?php
+// Curriculum (staff portal): NERDC topics for each class level; "Write lesson
+// note" starts a note with the topic filled in. Shared: includes/curriculum-ui.php.
 require('../settings.php');
+require_once __DIR__ . '/../../includes/curriculum-ui.php';
+$curViewer = ['self' => 'curriculum.php', 'notes' => 'lesson-notes.php', 'scheme' => 'scheme.php'];
 ?>
 <!doctype html>
 <html lang="en">
@@ -10,7 +14,7 @@ require('../settings.php');
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Curriculum - LMS | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Curriculum - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -27,25 +31,69 @@ require('../settings.php');
     .card {
       border-radius: 8px;
     }
-    .class-card {
-      transition: transform 0.2s, box-shadow 0.2s;
-      cursor: pointer;
+
+    .popup {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 14px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      background-color: rgba(0, 10, 5, 0.8);
+      color: #fff;
     }
-    .class-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+    .popup.success {
+      background-color: #4CAF50;
+      color: #fff;
     }
-    .class-card.selected {
-      border: 2px solid #007bff;
-      background-color: #f8f9ff;
+
+    .popup.error {
+      background-color: #F44336;
+      color: white;
     }
-    .main-content {
-      padding-top: 10px !important;
-      margin-top: 0 !important;
+
+    .popup i {
+      margin-right: 5px;
     }
-    .container-fluid {
-      padding-top: 0 !important;
-      margin-top: 0 !important;
+
+    .assignment-status {
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-active {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .status-completed {
+      background-color: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .status-expired {
+      background-color: #ffebee;
+      color: #c62828;
+    }
+
+    @media (max-width: 768px) {
+      .desktop {
+        display: none;
+        min-width: 720px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .mobile {
+        display: none;
+        min-width: 720px;
+      }
     }
   </style>
 </head>
@@ -100,62 +148,102 @@ require('../settings.php');
         </li>
       </ul>
     </nav>
-    <?php include 'sidebar.php'; ?>
+    <?php include __DIR__ . '/sidebar.php'; ?>
+
     <main role="main" class="main-content">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="mb-2 page-title">Select Class for Curriculum</h2>
-                <p class="text-muted">Choose a class to manage its curriculum and course materials</p>
-              </div>
+      <?= cur_html($curViewer) ?>
+    </main>
+  </div>
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
-            
-            <div class="row my-4">
-              <div class="col-md-12">
-                  <div class="card shadow">
-                    <div class="card-body">
-                    <h5 class="card-title mb-4">Available Classes</h5>
-                    <div class="row" id="classesContainer">
-                                <?php
-                      try {
-                        // Fetch only classes that exist in curriculums table
-                        $sql = "SELECT DISTINCT class FROM curriculums ORDER BY FIELD(class, 'Primary 1','Primary 2','Primary 3','Primary 4','Primary 5','Primary 6','Jss 1','Jss 2','Jss 3','SSS 1','SSS 2','SSS 3')";
-                        $stmt = $pdo->prepare($sql);
-                        $stmt->execute();
-                        $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                        
-                        if (empty($classes)) {
-                          echo '<div class="col-12 text-center text-muted">No classes available</div>';
-                        } else {
-                          foreach ($classes as $class) {
-                            $classUrl = urlencode($class['class']);
-                            echo '<div class="col-md-4 col-lg-3 mb-3">';
-                            echo '<div class="card class-card h-100" onclick="selectClass(\'' . $classUrl . '\')">';
-                            echo '<div class="card-body text-center">';
-                            echo '<i class="fe fe-users fe-48 text-primary mb-3"></i>';
-                            echo '<h6 class="card-title">' . htmlspecialchars($class['class']) . '</h6>';
-                            echo '<p class="card-text text-muted small">Click to manage curriculum</p>';
-                            echo '</div>';
-                            echo '</div>';
-                            echo '</div>';
-                          }
-                        }
-                      } catch (PDOException $e) {
-                        error_log($e->getMessage());
-                                }
-                                ?>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+            <div class="modal-body">
+              <div class="list-group list-group-flush my-n3">
+                <div class="list-group-item bg-transparent">
+                  <div class="row align-items-center">
+                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
+                      <div class="my-0 text-muted small">No notifications available</div>
                     </div>
                   </div>
                 </div>
-    </main>
-  </div>
+              </div> <!-- / .list-group -->
+            </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body px-5">
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../academics" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary">Academics</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center">
+                  <a href="#" style="text-decoration: none;">
+                    <div class="squircle bg-success justify-content-center">
+                      <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-success">Assessments</p>
+                  </a>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../curriculum" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary">Curriculum</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center">
+                  <a href="../resources" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-archive fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary">Resources</p>
+                  </a>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../target" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary">Target</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center">
+                  <a href="../profile" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center text-white">
+                      <i class="fe fe-user fe-32 align-self-center"></i>
+                    </div>
+                    <p class="text-secondary">Profile</p>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
 
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
@@ -168,18 +256,7 @@ require('../settings.php');
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script>
-    function selectClass(className) {
-      // Remove previous selection
-      $('.class-card').removeClass('selected');
-      
-      // Add selection to clicked card
-      $(event.target).closest('.class-card').addClass('selected');
-      
-      // Redirect to manage curriculum page with selected class
-      window.location.href = 'manage_curriculum.php?class=' + className;
-    }
-  </script>
   <script src="../js/apps.js"></script>
 </body>
+
 </html>

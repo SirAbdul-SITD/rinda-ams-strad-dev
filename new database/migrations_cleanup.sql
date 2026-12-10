@@ -628,6 +628,31 @@ INSERT IGNORE INTO files (title, file_name, file_path, type, uploaded_by, upload
 SELECT n.title, n.title, '', 'note', n.created_by, 'super-admin', 'public', NULLIF(NULLIF(n.folder, ''), 'General'), n.content,
     'teachers', 1, 0, 0, COALESCE(n.created_at, NOW()), 'lms_notes', n.id
 FROM lms_notes n;
+-- Staff portal Assessments > Materials kept its own table (teachers only); copied once.
+-- Runs only where that table exists (rinda_run_if_table, defined here).
+DROP PROCEDURE IF EXISTS rinda_run_if_table;
+DELIMITER //
+CREATE PROCEDURE rinda_run_if_table(IN tbl VARCHAR(64), IN q MEDIUMTEXT)
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = tbl) THEN
+    SET @rinda_sql = q;
+    PREPARE rinda_stmt FROM @rinda_sql;
+    EXECUTE rinda_stmt;
+    DEALLOCATE PREPARE rinda_stmt;
+  END IF;
+END //
+DELIMITER ;
+CALL rinda_run_if_table('materials', 'INSERT IGNORE INTO files (title, file_name, file_path, type, uploaded_by, uploader_type, permission, class, subject, description,
+    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+SELECT m.title, m.file_path, m.file_path,
+    CASE WHEN LOWER(SUBSTRING_INDEX(m.file_path, ''.'', -1)) IN (''jpg'',''jpeg'',''png'',''gif'',''webp'',''bmp'') THEN ''image''
+         WHEN LOWER(SUBSTRING_INDEX(m.file_path, ''.'', -1)) IN (''mp4'',''avi'',''mov'',''webm'',''mkv'') THEN ''video''
+         WHEN LOWER(SUBSTRING_INDEX(m.file_path, ''.'', -1)) IN (''mp3'',''wav'',''ogg'',''m4a'') THEN ''audio''
+         ELSE ''document'' END,
+    m.uploaded_by, ''staff'', ''public'', c.class, TRIM(s.subject), NULLIF(m.description, ''''),
+    ''teachers'', 1, 0, 0, COALESCE(m.uploaded_at, NOW()), ''materials'', m.id
+FROM materials m LEFT JOIN classes c ON c.id = m.class_id LEFT JOIN subjects s ON s.id = m.subject_id');
+DROP PROCEDURE rinda_run_if_table;
 UPDATE files f JOIN folders d ON d.id = f.folder SET f.topic = d.name WHERE (f.topic IS NULL OR f.topic = '');
 UPDATE files SET type = 'link' WHERE type IN ('video', 'other') AND file_path REGEXP '^https?://';
 

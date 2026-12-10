@@ -35,7 +35,7 @@ if (!function_exists('asg_ui_post')) {
     /** May this viewer change this assignment? */
     function asg_ui_can(array $viewer, array $row): bool
     {
-        return $viewer['kind'] === 'super-admin' || (int) $row['teacher_id'] === (int) $viewer['id'];
+        return in_array($viewer['kind'], ['super-admin', 'admin'], true) || (int) $row['teacher_id'] === (int) $viewer['id'];
     }
 
     /** Load an assignment the viewer may see (teachers: their own only). */
@@ -47,8 +47,8 @@ if (!function_exists('asg_ui_post')) {
 
     function asg_ui_log(PDO $pdo, array $viewer, string $action, string $summary): void
     {
-        if ($viewer['kind'] === 'super-admin' && function_exists('activity_log')) {
-            activity_log($pdo, 'super-admin', (int) $viewer['id'], (string) ($viewer['name'] ?? ''), $action, 'Assignments', $summary);
+        if (in_array($viewer['kind'], ['super-admin', 'admin'], true) && function_exists('activity_log')) {
+            activity_log($pdo, $viewer['kind'], (int) $viewer['id'], (string) ($viewer['name'] ?? ''), $action, 'Assignments', $summary);
         }
     }
 
@@ -201,7 +201,7 @@ if (!function_exists('asg_ui_post')) {
 
     function asg_ui_list_html(PDO $pdo, array $viewer): string
     {
-        $admin = $viewer['kind'] === 'super-admin';
+        $admin = in_array($viewer['kind'], ['super-admin', 'admin'], true);
         $f = ['q' => trim((string) ($_GET['q'] ?? ''))];
         if ($admin) {
             $f['class_id'] = (int) ($_GET['class_id'] ?? 0);

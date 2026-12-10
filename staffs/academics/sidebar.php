@@ -74,6 +74,12 @@
           <span class="ml-3 item-text">Lesson notes</span>
         </a>
       </li>
+      <li class="nav-item <?php if($current_page == 'curriculum.php') echo 'active'; ?>">
+        <a class="nav-link <?php if($current_page == 'curriculum.php') echo 'text-primary'; ?>" href="<?= basename(dirname($_SERVER['PHP_SELF'])) === 'academics' ? '' : '../academics/' ?>curriculum.php">
+          <i class="fe fe-layers fe-16"></i>
+          <span class="ml-3 item-text">Curriculum</span>
+        </a>
+      </li>
     </ul>
     <p class="text-muted nav-heading mt-4 mb-1">
       <span>General</span>

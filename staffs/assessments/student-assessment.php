@@ -302,7 +302,7 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="materials.php">
+            <a class="nav-link" href="../resources/index.php">
               <i class="fe fe-file-text fe-16"></i>
               <span class="ml-3 item-text">Materials</span>
             </a>

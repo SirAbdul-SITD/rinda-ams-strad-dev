@@ -38,7 +38,7 @@ if (!function_exists('lms_ensure')) {
     function lms_ensure(PDO $pdo): void
     {
         static $done = false;
-        if ($done || (($_SESSION['lms_schema_v'] ?? 0) === 2)) {
+        if ($done || (($_SESSION['lms_schema_v'] ?? 0) === 3)) {
             return;
         }
         $has = function (string $col) use ($pdo): bool {
@@ -72,7 +72,7 @@ if (!function_exists('lms_ensure')) {
         }
         lms_migrate_legacy($pdo);
         $done = true;
-        $_SESSION['lms_schema_v'] = 2;
+        $_SESSION['lms_schema_v'] = 3;
     }
 
     /**
@@ -118,6 +118,21 @@ if (!function_exists('lms_ensure')) {
                 SELECT n.title, n.title, '', 'note', n.created_by, 'super-admin', 'public', NULLIF(NULLIF(n.folder, ''), 'General'), n.content,
                     'teachers', 1, 0, 0, COALESCE(n.created_at, NOW()), 'lms_notes', n.id
                 FROM lms_notes n");
+        }
+        // Staff portal Assessments > Materials kept its own table; teachers only.
+        if ($exists('materials')) {
+            $desc = $pdo->query("SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'materials' AND COLUMN_NAME = 'description'")->fetchColumn()
+                ? "NULLIF(m.description, '')" : 'NULL';
+            $pdo->exec("INSERT IGNORE INTO files (title, file_name, file_path, type, uploaded_by, uploader_type, permission, class, subject, description,
+                    audience, for_teachers, for_parents, for_students, uploaded_at, legacy_src, legacy_id)
+                SELECT m.title, m.file_path, m.file_path,
+                    CASE WHEN LOWER(SUBSTRING_INDEX(m.file_path, '.', -1)) IN ($imgs) THEN 'image'
+                         WHEN LOWER(SUBSTRING_INDEX(m.file_path, '.', -1)) IN ('mp4','avi','mov','webm','mkv') THEN 'video'
+                         WHEN LOWER(SUBSTRING_INDEX(m.file_path, '.', -1)) IN ('mp3','wav','ogg','m4a') THEN 'audio'
+                         ELSE 'document' END,
+                    m.uploaded_by, 'staff', 'public', c.class, TRIM(s.subject), $desc,
+                    'teachers', 1, 0, 0, COALESCE(m.uploaded_at, NOW()), 'materials', m.id
+                FROM materials m LEFT JOIN classes c ON c.id = m.class_id LEFT JOIN subjects s ON s.id = m.subject_id");
         }
         // Folders become the topic, so nothing is lost when folders go away.
         if ($exists('folders')) {
@@ -251,9 +266,20 @@ if (!function_exists('lms_ensure')) {
         if ($abs !== '' && is_file($abs)) {
             return $abs;
         }
+        // The old file manager kept each folder beside the code (super-admin/lms/<Folder>/<file>)
+        // while storing "<Folder>/<file>". Look there too, but only inside a sub-folder and
+        // never for anything that could be a script.
+        $rel = lms_rel_path($row['file_path'] ?? '');
+        if ($abs !== '' && strpos($rel, '/') !== false && strpos($rel, 'uploads/') !== 0
+            && !preg_match('#(^|/)\.|\.(php\d?|phtml|pht|phar|inc|cgi|pl|py|sh|htaccess)$#i', $rel)) {
+            $old = dirname(rtrim(LMS_UPLOAD_DIR, '/')) . '/' . $rel;
+            if (is_file($old)) {
+                return $old;
+            }
+        }
         $base = basename(str_replace('\\', '/', (string) ($row['file_path'] ?? '')));
         if ($base !== '' && $base[0] !== '.') {
-            foreach (['staffs/resources/upload', 'staffs/curriculum/upload', 'admin/resources/upload', 'admin/curriculum/upload'] as $dir) {
+            foreach (['staffs/lms/uploads', 'staffs/resources/upload', 'staffs/curriculum/upload', 'admin/resources/upload', 'admin/curriculum/upload'] as $dir) {
                 $p = dirname(__DIR__) . '/' . $dir . '/' . $base;
                 if (is_file($p)) {
                     return $p;

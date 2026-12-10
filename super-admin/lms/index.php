@@ -75,7 +75,7 @@ require_once __DIR__ . '/sidebar.php';
               ['materials.php?type=document', 'file-text', 'Documents', 'text-warning'],
               ['lesson-notes.php', 'book-open', 'Lesson notes', 'text-primary'],
               ['scheme.php', 'calendar', 'Scheme of work', 'text-info'],
-              ['nigerian-curriculum.php', 'map', 'Curriculum', 'text-success'],
+              ['curriculum.php', 'map', 'Curriculum', 'text-success'],
           ]) ?>
         </div>
 
