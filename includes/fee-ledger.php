@@ -9,6 +9,9 @@
  *   fee_invoice_charges  one row per change to what is owed: an extra charge (positive
  *                        added_amount) or a discount (negative), keeping the
  *                        amount the invoice had before, the reason and who did it.
+ *   parent_fee_notices   one row per parent per fee event (payment received or
+ *                        cancelled, discount, extra charge, status corrected, new
+ *                        invoice), shown in the parent portal bell until read.
  * fees_invoices.paid_amount / amount stay the totals every other page reads.
  */
 
@@ -46,6 +49,19 @@ if (!function_exists('fee_ledger_ensure')) {
             added_by_name VARCHAR(150) NOT NULL DEFAULT '',
             created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
             KEY idx_fee_invoice_charges_invoice (invoice_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        $pdo->exec("CREATE TABLE IF NOT EXISTS parent_fee_notices (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            parent_id INT NOT NULL,
+            student_id INT NOT NULL,
+            invoice_id INT NULL,
+            kind VARCHAR(20) NOT NULL DEFAULT '',
+            title VARCHAR(150) NOT NULL DEFAULT '',
+            body VARCHAR(255) NOT NULL DEFAULT '',
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            read_at DATETIME NULL,
+            KEY idx_parent_fee_notices_parent (parent_id, read_at),
+            KEY idx_parent_fee_notices_student (student_id)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
         $done = true;
     }
@@ -131,5 +147,41 @@ if (!function_exists('fee_ledger_ensure')) {
         $st->execute([$studentId]);
         return array_values(array_unique(array_filter(array_column($st->fetchAll(PDO::FETCH_ASSOC), 'email'),
             fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL))));
+    }
+
+    /**
+     * Put a fee notice in the bell of every active parent of the student.
+     * Best effort: a failure here never stops the fee change itself.
+     * $kind: payment | void | discount | charge | status | invoice
+     */
+    function fee_notice_parents(PDO $pdo, int $studentId, ?int $invoiceId, string $kind, string $title, string $body): int
+    {
+        if ($studentId <= 0) {
+            return 0;
+        }
+        try {
+            fee_ledger_ensure($pdo);
+            $st = $pdo->prepare('SELECT DISTINCT ps.parent_id FROM parent_student ps INNER JOIN parents p ON p.id = ps.parent_id
+                WHERE ps.student_id = ? AND ps.status = 1 AND p.status = 1');
+            $st->execute([$studentId]);
+            $ins = $pdo->prepare('INSERT INTO parent_fee_notices (parent_id, student_id, invoice_id, kind, title, body) VALUES (?, ?, ?, ?, ?, ?)');
+            $n = 0;
+            foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $pid) {
+                $ins->execute([(int) $pid, $studentId, $invoiceId, mb_substr($kind, 0, 20), mb_substr($title, 0, 150), mb_substr($body, 0, 255)]);
+                $n++;
+            }
+            return $n;
+        } catch (Throwable $e) {
+            error_log('fee_notice_parents: ' . $e->getMessage());
+            return 0;
+        }
+    }
+
+    /** First name of a student for short notice titles. */
+    function fee_student_first(PDO $pdo, int $studentId): string
+    {
+        $st = $pdo->prepare('SELECT firstName FROM students WHERE id = ?');
+        $st->execute([$studentId]);
+        return trim((string) ($st->fetchColumn() ?: '')) ?: 'Your child';
     }
 }

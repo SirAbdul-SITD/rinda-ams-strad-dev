@@ -376,6 +376,10 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
                     document.getElementById('paid-amount-row').style.display = this.value === 'Part Payment' ? 'block' : 'none';
                   });
                 </script>
+                <div class="custom-control custom-checkbox mb-3">
+                  <input type="checkbox" class="custom-control-input" id="statusNotify" name="notify" value="1">
+                  <label class="custom-control-label" for="statusNotify">Email the parents about the new status</label>
+                </div>
                 <input type="hidden" value="<?= (int) $inv['id'] ?>" name="invoice_id">
                 <input type="hidden" value="<?= $hv($_SESSION['csrf_token'] ?? '') ?>" name="csrf_token">
                 <div><button type="submit" class="btn btn-secondary">Save correction</button></div>
@@ -406,6 +410,11 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
                 <label for="voidReason">Reason</label>
                 <textarea class="form-control" id="voidReason" name="reason" rows="2" maxlength="255" required placeholder="e.g. Entered twice by mistake"></textarea>
               </div>
+              <div class="custom-control custom-checkbox mt-3">
+                <input type="checkbox" class="custom-control-input" id="voidNotify" value="1" checked>
+                <label class="custom-control-label" for="voidNotify">Email the parents that this payment was cancelled, with the reason</label>
+              </div>
+              <p class="small text-muted mb-0 mt-2">Parents also see it in the notifications on their portal.</p>
             </div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-dismiss="modal">Keep payment</button>
@@ -496,7 +505,7 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
       var reason = $.trim($('#voidReason').val());
       if (!reason) { $('#voidReason').trigger('focus'); return; }
       var btn = $('#voidSubmit').prop('disabled', true);
-      $.post('fee-payment.php', { action: 'void', payment_id: $('#voidId').val(), reason: reason, csrf_token: <?= json_encode((string) ($_SESSION['csrf_token'] ?? '')) ?> }, null, 'json').done(function (r) {
+      $.post('fee-payment.php', { action: 'void', payment_id: $('#voidId').val(), reason: reason, notify: $('#voidNotify').is(':checked') ? 1 : '', csrf_token: <?= json_encode((string) ($_SESSION['csrf_token'] ?? '')) ?> }, null, 'json').done(function (r) {
         $('#voidModal').modal('hide');
         displayPopup(r.message, r.success);
         if (r.success) { setTimeout(function () { location.href = <?= json_encode($selfUrl) ?>; }, 1200); } else { btn.prop('disabled', false); }

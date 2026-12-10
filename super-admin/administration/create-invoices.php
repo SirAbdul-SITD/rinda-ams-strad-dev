@@ -100,6 +100,64 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'creat
                     ? sprintf('%d invoices created for %s, %s (₦%s). %d students already had theirs and were skipped.', $made, fee_term_name($term), $year, number_format($total, 2), $p['existing'])
                     : 'No new invoices were needed: every student already has these invoices.'];
                 $pdo->query("SELECT RELEASE_LOCK('rinda_create_invoices')");
+
+                // Tell the parents: one notice (and email) per student, listing that student's new fees.
+                $byStudent = [];
+                foreach ($p['create'] as $r) {
+                    $sid = (int) $r['student_id'];
+                    $byStudent[$sid]['name'] = (string) $r['student'];
+                    $byStudent[$sid]['fees'][] = [(string) $r['type'], (float) $r['amount']];
+                }
+                $what = fee_term_name($term) . ' ' . $year;
+                $nf = fn(float $v) => '₦' . number_format($v, 2);
+                $bell = !empty($_POST['notify_bell']);
+                $mail = !empty($_POST['notify_email']);
+                if ($bell) {
+                    foreach ($byStudent as $sid => $b) {
+                        $sum = array_sum(array_column($b['fees'], 1));
+                        fee_notice_parents($pdo, $sid, null, 'invoice', 'New invoice: ' . $what,
+                            fee_student_first($pdo, $sid) . ': ' . implode(', ', array_column($b['fees'], 0)) . '. Total ' . $nf($sum) . '.');
+                    }
+                }
+                if ($mail && $byStudent) {
+                    $_SESSION['invoice_flash']['message'] .= ' Parents are being emailed now.';
+                    $schM = $SCH;
+                    // Send after the page has gone back to the browser, so a big batch doesn't hold it up.
+                    register_shutdown_function(function () use ($pdo, $schM, $byStudent, $what, $nf) {
+                        if (function_exists('fastcgi_finish_request')) {
+                            @fastcgi_finish_request();
+                        }
+                        @ignore_user_abort(true);
+                        @set_time_limit(0);
+                        $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+                        $headers = 'From: ' . $schM['mail_from'] . "\r\nContent-Type: text/html; charset=UTF-8\r\n";
+                        foreach ($byStudent as $sid => $b) {
+                            try {
+                                $emails = fee_parent_emails($pdo, $sid);
+                                if (!$emails) {
+                                    continue;
+                                }
+                                $rows = '';
+                                foreach ($b['fees'] as [$type, $amt]) {
+                                    $rows .= '<tr><td style="padding:4px 12px 4px 0">' . $h($type) . '</td><td style="padding:4px 0;text-align:right">' . $nf($amt) . '</td></tr>';
+                                }
+                                $sum = array_sum(array_column($b['fees'], 1));
+                                $body = "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'></head><body>
+                                    <h2>New invoice: " . $h($what) . "</h2>
+                                    <p>The school fees for " . $h($b['name']) . " for " . $h($what) . " are now ready.</p>
+                                    <table>$rows<tr><td style='padding:4px 12px 4px 0'><strong>Total</strong></td><td style='padding:4px 0;text-align:right'><strong>" . $nf($sum) . "</strong></td></tr></table>
+                                    <p>Please pay to " . $h($schM['bank_sentence']) . ".</p>
+                                    <p>You can follow <a href='" . $h($schM['parent_portal_url']) . "/dashboard/invoices.php'>this link</a> to log in and view all invoices.</p>
+                                    </body></html>";
+                                foreach ($emails as $email) {
+                                    app_mail($email, 'New invoice: ' . $what, $body, $headers);
+                                }
+                            } catch (Throwable $e) {
+                                error_log('create-invoices email: ' . $e->getMessage());
+                            }
+                        }
+                    });
+                }
                 header('Location: invoices.php');
                 exit;
             } catch (Throwable $e) {
@@ -198,13 +256,21 @@ require_once __DIR__ . '/sidebar.php';
                     <?php endforeach; ?>
                   </tbody>
                 </table>
-                <form method="post" onsubmit="this.querySelector('button').disabled = true; return true;">
+                <form method="post" onsubmit="this.querySelector('button[type=submit]').disabled = true; return true;">
                   <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
                   <input type="hidden" name="action" value="create">
                   <input type="hidden" name="session" value="<?= $h($year) ?>">
                   <input type="hidden" name="term" value="<?= (int) $term ?>">
                   <input type="hidden" name="class_id" value="<?= (int) $classId ?>">
                   <?php foreach ($types as $t): ?><input type="hidden" name="types[]" value="<?= $h($t) ?>"><?php endforeach; ?>
+                  <div class="custom-control custom-checkbox mb-1">
+                    <input type="checkbox" class="custom-control-input" id="ciBell" name="notify_bell" value="1" checked>
+                    <label class="custom-control-label" for="ciBell">Show it in the parents' notifications on their portal</label>
+                  </div>
+                  <div class="custom-control custom-checkbox mb-3">
+                    <input type="checkbox" class="custom-control-input" id="ciEmail" name="notify_email" value="1">
+                    <label class="custom-control-label" for="ciEmail">Also email the parents (one email per child, listing the fees and total)</label>
+                  </div>
                   <button type="submit" class="btn btn-success" id="ciCreate">Create <?= number_format($count) ?> invoices</button>
                 </form>
               <?php else: ?>

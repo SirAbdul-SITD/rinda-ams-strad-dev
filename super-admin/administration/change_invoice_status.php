@@ -1,7 +1,8 @@
 <?php
 // Administration > Invoices > Change status (update-invoice-status.php form).
 // Updates ONE fee invoice's status and paid amount, records the change in the
-// activity log (old and new values), then emails the parents.
+// activity log (old and new values), tells the parents in the portal bell
+// and, when the box is ticked, emails them.
 //
 // The invoice is found by its id. Older invoices made at admission share one
 // reference across all of a pupil's fees and terms, so updating "by reference"
@@ -127,9 +128,13 @@ activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'Invoice 
         (string) $invoice['status'], $n($oldPaid), $n($oldAmount), $status, $n((float) $paid), $n($amount))
     . ($additional > 0 ? ' (extra charge ' . $n($additional) . ($chargeReason !== '' ? ': ' . $chargeReason : '') . ')' : ''));
 
-// Email the student's parents (best effort; the update is already saved).
+// Bell notice for the parents, and an email when the box was ticked
+// (best effort; the update is already saved).
 $studentId = (int) $invoice['student_id'];
-if ($studentId > 0) {
+fee_notice_parents($pdo, $studentId, $invoiceId, 'status', 'Invoice status: ' . $status,
+    fee_student_first($pdo, $studentId) . ', ' . $invoice['type'] . ' (' . ($terms[(int) $invoice['term']] ?? '') . ' ' . $invoice['session'] . '). '
+        . ($balance > 0 ? 'Balance ₦' . number_format($balance, 2) . '.' : 'Nothing more owed.'));
+if ($studentId > 0 && !empty($_POST['notify'])) {
     try {
         $stmt = $pdo->prepare('SELECT p.email FROM parent_student ps INNER JOIN parents p ON p.id = ps.parent_id
             WHERE ps.student_id = ? AND ps.status = 1 AND p.status = 1');

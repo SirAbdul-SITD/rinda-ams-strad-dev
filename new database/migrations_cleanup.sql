@@ -956,6 +956,21 @@ CREATE TABLE IF NOT EXISTS fee_invoice_charges (
   KEY idx_fee_invoice_charges_invoice (invoice_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Fee notices for the parent portal bell (one row per parent per fee event).
+CREATE TABLE IF NOT EXISTS parent_fee_notices (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  parent_id INT NOT NULL,
+  student_id INT NOT NULL,
+  invoice_id INT NULL,
+  kind VARCHAR(20) NOT NULL DEFAULT '',
+  title VARCHAR(150) NOT NULL DEFAULT '',
+  body VARCHAR(255) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  read_at DATETIME NULL,
+  KEY idx_parent_fee_notices_parent (parent_id, read_at),
+  KEY idx_parent_fee_notices_student (student_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 DROP PROCEDURE IF EXISTS rinda_auto_increment_id;
 DROP PROCEDURE IF EXISTS rinda_add_column;
 DROP PROCEDURE IF EXISTS rinda_modify_column;

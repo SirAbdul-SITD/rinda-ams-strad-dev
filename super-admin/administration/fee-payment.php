@@ -88,10 +88,14 @@ if ($action === 'record') {
             $n($amount), $method, $paidOn, $invoiceId, (string) $inv['invoice_ref'], (string) ($inv['student'] ?? ''), (string) $inv['type'],
             fee_term_name((int) $inv['term']), (string) $inv['session'], $n($newPaid), $n($total), (string) $inv['status'], $newStatus));
 
+    $left = max(0, $total - $newPaid);
+    fee_notice_parents($pdo, (int) $inv['student_id'], $invoiceId, 'payment',
+        'Payment of ' . $n($amount) . ' received',
+        fee_student_first($pdo, (int) $inv['student_id']) . ', ' . $inv['type'] . ' (' . fee_term_name((int) $inv['term']) . ' ' . $inv['session'] . '). '
+            . ($left > 0 ? 'Balance ' . $n($left) . '.' : 'Fully paid.'));
     if (!empty($_POST['notify'])) {
         try {
             $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
-            $left = max(0, $total - $newPaid);
             $what = $h($inv['type']) . ' for ' . $h($inv['student'] ?? 'your child') . ', ' . $h(fee_term_name((int) $inv['term'])) . ' ' . $h($inv['session']);
             $body = "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'></head><body>
                 <h2>Payment received</h2>
@@ -151,6 +155,31 @@ if ($action === 'void') {
         sprintf('Voided %s paid on %s for invoice #%d (%s) %s, %s: %s. Paid now %s of %s, status %s -> %s',
             $n((float) $pay['amount']), (string) $pay['paid_on'], (int) $inv['id'], (string) $inv['invoice_ref'], (string) ($inv['student'] ?? ''),
             (string) $inv['type'], $reason, $n($newPaid), $n($total), (string) $inv['status'], $newStatus));
+    $left = max(0, $total - $newPaid);
+    $first = fee_student_first($pdo, (int) $inv['student_id']);
+    fee_notice_parents($pdo, (int) $inv['student_id'], (int) $inv['id'], 'void',
+        'Payment of ' . $n((float) $pay['amount']) . ' cancelled',
+        $first . ', ' . $inv['type'] . ': ' . $reason . '. Balance now ' . $n($left) . '.');
+    if (!empty($_POST['notify'])) {
+        try {
+            $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+            $what = $h($inv['type']) . ' for ' . $h($inv['student'] ?? 'your child') . ', ' . $h(fee_term_name((int) $inv['term'])) . ' ' . $h($inv['session']);
+            $body = "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'></head><body>
+                <h2>Payment entry cancelled</h2>
+                <p>The payment of " . $n((float) $pay['amount']) . " recorded on " . $h(date('j M Y', strtotime((string) $pay['paid_on']))) . " towards $what has been cancelled by the school.</p>
+                <p>Reason: " . $h($reason) . "</p>
+                <p>" . ($left > 0 ? 'The balance to pay is now <strong>' . $n($left) . '</strong>. If you believe you have paid, please contact the school with your payment proof.' : 'Nothing more is owed on this invoice.') . "</p>
+                <p>Invoice reference: " . $h($inv['invoice_ref']) . "</p>
+                <p>You can follow <a href='" . $h($SCH['parent_portal_url']) . "/dashboard/invoice.php'>this link</a> to log in and view all invoices.</p>
+                </body></html>";
+            $headers = 'From: ' . $SCH['mail_from'] . "\r\nContent-Type: text/html; charset=UTF-8\r\n";
+            foreach (fee_parent_emails($pdo, (int) $inv['student_id']) as $email) {
+                app_mail($email, 'Payment cancelled: ' . $inv['type'], $body, $headers);
+            }
+        } catch (Throwable $e) {
+            error_log('fee-payment email: ' . $e->getMessage());
+        }
+    }
     pay_respond(true, 'Payment voided. Status: ' . $newStatus . '.');
 }
 
@@ -208,10 +237,14 @@ if ($action === 'discount' || $action === 'charge') {
             $isDiscount ? 'Discount' : 'Extra charge', $n($change), $invoiceId, (string) $inv['invoice_ref'], (string) ($inv['student'] ?? ''), (string) $inv['type'],
             fee_term_name((int) $inv['term']), (string) $inv['session'], $reason, $n($total), $n($newTotal), $n($paid), (string) $inv['status'], $newStatus));
 
+    $left = max(0, $newTotal - $paid);
+    fee_notice_parents($pdo, (int) $inv['student_id'], $invoiceId, $action,
+        ($isDiscount ? 'Discount of ' : 'Extra charge of ') . $n($change) . ($isDiscount ? ' applied' : ' added'),
+        fee_student_first($pdo, (int) $inv['student_id']) . ', ' . $inv['type'] . ': ' . $reason . '. '
+            . ($left > 0 ? 'Balance ' . $n($left) . '.' : 'Nothing more owed.'));
     if (!empty($_POST['notify'])) {
         try {
             $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
-            $left = max(0, $newTotal - $paid);
             $what = $h($inv['type']) . ' for ' . $h($inv['student'] ?? 'your child') . ', ' . $h(fee_term_name((int) $inv['term'])) . ' ' . $h($inv['session']);
             $line = $isDiscount
                 ? 'A discount of ' . $n($change) . ' has been applied to ' . $what . ' (' . $h($reason) . ').'

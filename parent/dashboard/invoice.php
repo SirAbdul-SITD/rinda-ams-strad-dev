@@ -1,11 +1,40 @@
 <?php require('../settings.php');
+require_once __DIR__ . '/../../includes/fee-ledger.php';
 
+// Opened from the list of children (POST student_id) or from a fee notice in the bell (GET notice).
+$student_id = 0;
+$noticeInvoice = 0;
 if (isset($_POST['student_id'])) {
-  $student_id = $_POST['student_id'];
-  $name = $_POST['name'];
-} else {
+  $student_id = (int) $_POST['student_id'];
+} elseif (isset($_GET['notice'])) {
+  try {
+    fee_ledger_ensure($pdo);
+    $st = $pdo->prepare('SELECT student_id, invoice_id FROM parent_fee_notices WHERE id = ? AND parent_id = ?');
+    $st->execute([(int) $_GET['notice'], (int) $user_id]);
+    if ($nt = $st->fetch(PDO::FETCH_ASSOC)) {
+      $student_id = (int) $nt['student_id'];
+      $noticeInvoice = (int) $nt['invoice_id'];
+    }
+  } catch (Throwable $e) {
+  }
+}
+// Only this parent's own children (same rule as the list on invoices.php).
+$st = $pdo->prepare("SELECT CONCAT(s.firstName, ' ', s.lastName) FROM parent_student ps INNER JOIN students s ON s.id = ps.student_id
+  WHERE ps.parent_id = ? AND ps.student_id = ? AND s.status = 1 LIMIT 1");
+$st->execute([(int) $user_id, $student_id]);
+$name = $st->fetchColumn();
+if ($student_id <= 0 || $name === false) {
   header('Location: invoices.php');
   exit();
+}
+$name = htmlspecialchars((string) $name, ENT_QUOTES, 'UTF-8');
+// Seeing this child's invoices clears their fee notices from the bell.
+try {
+  fee_ledger_ensure($pdo);
+  $pdo->prepare('UPDATE parent_fee_notices SET read_at = NOW() WHERE parent_id = ? AND student_id = ? AND read_at IS NULL')
+    ->execute([(int) $user_id, $student_id]);
+  unset($_SESSION['parent_notif_cache']);
+} catch (Throwable $e) {
 }
 ?>
 <!doctype html>
@@ -384,7 +413,7 @@ if (isset($_POST['student_id'])) {
                         }
 
                         foreach ($invoices as $index => $invoice) : ?>
-                          <tr>
+                          <tr id="inv-<?= (int) $invoice['invoice_id'] ?>"<?= (int) $invoice['invoice_id'] === $noticeInvoice ? ' class="table-warning"' : '' ?>>
                             <td>
                               <?= $index + 1 ?>
                             </td>

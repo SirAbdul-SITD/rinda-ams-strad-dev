@@ -1,7 +1,8 @@
 <?php
 /**
  * The bell on every parent page: unread school messages, help requests the
- * school has answered, and homework due in the next few days that hasn't been
+ * school has answered, fee news (payments, discounts, extra charges, new
+ * invoices; cleared when the parent opens that child's invoices), and homework due in the next few days that hasn't been
  * handed in. Each check fails quietly (a missing table just skips it) and the
  * result is cached in the session for a minute.
  *
@@ -41,6 +42,8 @@ if (!function_exists('parent_notif_items')) {
                 'title' => $cut(trim((string) $m['subject']) ?: 'Message from the school', 70),
                 'text' => ($from !== '' ? $from . ': ' : '') . $cut($body, 90)];
         }
+        $feeMore = $rows('SELECT COUNT(*) AS n FROM parent_fee_notices WHERE parent_id = ? AND read_at IS NULL', [$parentId]);
+        $feeUnread = (int) ($feeMore[0]['n'] ?? 0);
         $more = $rows('SELECT COUNT(*) AS n FROM parent_messages WHERE parent_id = ? AND read_at IS NULL', [$parentId]);
         $unread = (int) ($more[0]['n'] ?? 0);
 
@@ -53,6 +56,16 @@ if (!function_exists('parent_notif_items')) {
             }
             $items[] = ['level' => 'warning', 'icon' => 'life-buoy', 'href' => 'support.php?id=' . (int) $t['id'], 'when' => $t['updated_at'],
                 'title' => 'The school replied to your help request', 'text' => $cut((string) $t['subject'], 90)];
+        }
+
+        // Fee news: payment received or cancelled, discount, extra charge, status, new invoice.
+        $feeIcon = ['payment' => 'check-circle', 'void' => 'alert-triangle', 'discount' => 'percent', 'charge' => 'plus-circle',
+            'status' => 'file-text', 'invoice' => 'file-plus'];
+        foreach ($rows('SELECT id, kind, title, body, created_at FROM parent_fee_notices
+                         WHERE parent_id = ? AND read_at IS NULL ORDER BY created_at DESC, id DESC LIMIT 8', [$parentId]) as $f) {
+            $items[] = ['level' => in_array($f['kind'], ['void', 'charge'], true) ? 'danger' : 'info',
+                'icon' => $feeIcon[$f['kind']] ?? 'credit-card', 'href' => 'invoice.php?notice=' . (int) $f['id'], 'when' => $f['created_at'],
+                'title' => $cut((string) $f['title'], 70), 'text' => $cut((string) $f['body'], 120)];
         }
 
         // Homework due today to 3 days ahead, not yet handed in or marked.
@@ -78,7 +91,7 @@ if (!function_exists('parent_notif_items')) {
         $order = ['danger' => 0, 'warning' => 1, 'info' => 2];
         usort($items, fn($a, $b) => [$order[$a['level']], -strtotime((string) ($a['when'] ?? '1970-01-01'))]
             <=> [$order[$b['level']], -strtotime((string) ($b['when'] ?? '1970-01-01'))]);
-        $result = ['items' => $items, 'unread' => $unread];
+        $result = ['items' => $items, 'unread' => $unread, 'fee_unread' => $feeUnread];
         $_SESSION['parent_notif_cache'] = ['at' => time(), 'pid' => $parentId, 'items' => $result];
         return $result;
     }
@@ -118,11 +131,16 @@ if (!function_exists('parent_notif_items')) {
             $list .= '<a class="list-group-item list-group-item-action bg-transparent text-center" href="messages.php"><small>'
                 . $extra . ' more unread message' . ($extra === 1 ? '' : 's') . '</small></a>';
         }
+        $feeExtra = ($data['fee_unread'] ?? 0) - count(array_filter($data['items'], fn($i) => strpos($i['href'], 'invoice.php?notice=') === 0));
+        if ($feeExtra > 0) {
+            $list .= '<a class="list-group-item list-group-item-action bg-transparent text-center" href="invoices.php"><small>'
+                . $feeExtra . ' more fee update' . ($feeExtra === 1 ? '' : 's') . '</small></a>';
+        }
         if ($list === '') {
             $list = '<div class="list-group-item bg-transparent"><div class="row align-items-center"><div class="col text-center">'
                 . '<span class="fe fe-check-circle fe-24 text-success d-block mb-2"></span>'
                 . '<small><strong>You\'re all caught up</strong></small>'
-                . '<div class="my-0 text-muted small">No new messages or replies from the school</div></div></div></div>';
+                . '<div class="my-0 text-muted small">No new messages, fee updates or replies from the school</div></div></div></div>';
         }
         return '<div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="parentNotifLabel" aria-hidden="true">'
             . '<div class="modal-dialog modal-sm" role="document"><div class="modal-content">'
