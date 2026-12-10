@@ -183,9 +183,10 @@
                     $subject_name = $subjects_class['subject'];
 
                     // Fetch students
-                    $query_students = "SELECT * FROM students WHERE (class_id = :class OR `2ndClass_id` = :class) AND status = 1 ORDER BY firstName ASC";
+                    $query_students = "SELECT * FROM students WHERE (class_id = :class OR `2ndClass_id` = :class2) AND status = 1 ORDER BY firstName ASC";
                     $stmt_students = $pdo->prepare($query_students);
                     $stmt_students->bindParam(':class', $class, PDO::PARAM_INT);
+                    $stmt_students->bindParam(':class2', $class, PDO::PARAM_INT);
                     $stmt_students->execute();
                     $students = $stmt_students->fetchAll(PDO::FETCH_ASSOC);
 

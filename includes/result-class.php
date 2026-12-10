@@ -11,6 +11,20 @@
  * For the current session and term nothing changes: the student's own class is used.
  */
 
+/** True unless $session/$term is the current one in School & Term. */
+function result_is_past_term(PDO $pdo, $session, $term): bool
+{
+    static $cur = null;
+    if ($cur === null) {
+        try {
+            $cur = $pdo->query('SELECT curr_session, term_id FROM general_settings LIMIT 1')->fetch(PDO::FETCH_ASSOC) ?: [];
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+    return !((string) ($cur['curr_session'] ?? '') === (string) $session && (string) ($cur['term_id'] ?? '') === (string) $term);
+}
+
 /**
  * @return array{past: bool, class_id: mixed, class: mixed, second_id: mixed, from_marks: bool}
  */
@@ -24,12 +38,7 @@ function result_term_classes(PDO $pdo, array $student, $session, $term): array
         'from_marks' => false,
     ];
 
-    try {
-        $cur = $pdo->query('SELECT curr_session, term_id FROM general_settings LIMIT 1')->fetch(PDO::FETCH_ASSOC) ?: [];
-    } catch (PDOException $e) {
-        return $out;
-    }
-    if ((string) ($cur['curr_session'] ?? '') === (string) $session && (string) ($cur['term_id'] ?? '') === (string) $term) {
+    if (!result_is_past_term($pdo, $session, $term)) {
         return $out;
     }
     $out['past'] = true;
@@ -106,4 +115,79 @@ function result_class_size(PDO $pdo, $classId, $session, $term, bool $past): int
     $st = $pdo->prepare('SELECT COUNT(*) FROM students WHERE class_id = ?');
     $st->execute([$classId]);
     return (int) $st->fetchColumn();
+}
+
+/**
+ * Edit Past Results, by subject: the students who were in $classId in a past
+ * term (they have marks in that class's subjects then), whatever class they
+ * are in now and including students who have since left. Null for the
+ * current term or when nobody has marks yet, so the page uses today's list.
+ */
+function past_term_class_students(PDO $pdo, $classId, $session, $term): ?array
+{
+    if (!result_is_past_term($pdo, $session, $term)) {
+        return null;
+    }
+    $st = $pdo->prepare('SELECT s.* FROM students s
+                          WHERE s.id IN (SELECT DISTINCT m.student_id FROM assessment_marks m
+                                          WHERE m.session = ? AND m.term = ?
+                                            AND m.subject_id IN (SELECT sb.id FROM subjects sb WHERE sb.class_id = ?))
+                          ORDER BY s.firstName ASC, s.lastName ASC');
+    $st->execute([$session, $term, $classId]);
+    $rows = $st->fetchAll(PDO::FETCH_ASSOC);
+    return $rows ?: null;
+}
+
+/**
+ * Edit Past Results, by student: one row per student per class they had marks
+ * in that term (main and Islamiyya), with the class they were in then.
+ * $teacherId limits it to classes that teacher is assigned to (staff portal).
+ * Null for the current term or when the term has no marks.
+ */
+function past_term_student_rows(PDO $pdo, $session, $term, $teacherId = null): ?array
+{
+    if (!result_is_past_term($pdo, $session, $term)) {
+        return null;
+    }
+    $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, c.id AS class_id,
+                   (SELECT GROUP_CONCAT(DISTINCT TRIM(CONCAT(TRIM(u.first_name), ' ', TRIM(u.last_name))) ORDER BY u.first_name SEPARATOR ', ')
+                      FROM assigned_classes a INNER JOIN staffs u ON u.id = a.teacher_id WHERE a.class_id = c.id) AS teacher_name
+              FROM (SELECT DISTINCT m.student_id, sb.class_id
+                      FROM assessment_marks m INNER JOIN subjects sb ON sb.id = m.subject_id
+                     WHERE m.session = ? AND m.term = ?) x
+             INNER JOIN students s ON s.id = x.student_id
+             INNER JOIN classes c ON c.id = x.class_id";
+    $params = [$session, $term];
+    if ($teacherId !== null) {
+        $sql .= ' WHERE c.id IN (SELECT a2.class_id FROM assigned_classes a2 WHERE a2.teacher_id = ?)';
+        $params[] = $teacherId;
+    }
+    $st = $pdo->prepare($sql . ' ORDER BY s.firstName ASC, s.lastName ASC, c.class ASC');
+    $st->execute($params);
+    $rows = $st->fetchAll(PDO::FETCH_ASSOC);
+    return $rows ?: null;
+}
+
+/**
+ * Edit Past Results, by student: which class's subjects to show. The class
+ * picked in the list if the student belongs to it (now, or by their marks that
+ * term); otherwise, for a past term, the class they were in then; otherwise
+ * their class today.
+ */
+function past_term_student_class(PDO $pdo, array $student, $session, $term, $picked)
+{
+    $picked = (int) $picked;
+    if ($picked > 0) {
+        if (in_array($picked, [(int) ($student['class_id'] ?? 0), (int) ($student['2ndClass_id'] ?? 0)], true)) {
+            return $picked;
+        }
+        $st = $pdo->prepare('SELECT 1 FROM assessment_marks m INNER JOIN subjects sb ON sb.id = m.subject_id
+                              WHERE m.student_id = ? AND m.session = ? AND m.term = ? AND sb.class_id = ? LIMIT 1');
+        $st->execute([$student['id'], $session, $term, $picked]);
+        if ($st->fetchColumn()) {
+            return $picked;
+        }
+    }
+    $rc = result_term_classes($pdo, $student, $session, $term);
+    return $rc['class_id'];
 }

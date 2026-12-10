@@ -1,4 +1,6 @@
 <?php require '../settings.php';
+require_once __DIR__ . '/../../includes/result-class.php';
+
 if (isset($_POST['session']) && isset($_POST['term'])) {
   $session = $_POST['session'];
   $term = $_POST['term'];
@@ -300,11 +302,14 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     $subject_name = $subjects_class['subject'];
 
                     // Fetch students
-                    $query_students = "SELECT * FROM students WHERE (class_id = :class OR `2ndClass_id` = :class) AND status = 1 ORDER BY firstName ASC";
+                    $query_students = "SELECT * FROM students WHERE (class_id = :class OR `2ndClass_id` = :class2) AND status = 1 ORDER BY firstName ASC";
                     $stmt_students = $pdo->prepare($query_students);
                     $stmt_students->bindParam(':class', $class, PDO::PARAM_INT);
+                    $stmt_students->bindParam(':class2', $class, PDO::PARAM_INT);
                     $stmt_students->execute();
                     $students = $stmt_students->fetchAll(PDO::FETCH_ASSOC);
+                    // Past term: the students who were in this class then (includes/result-class.php).
+                    $students = past_term_class_students($pdo, $class, $session, $term) ?? $students;
 
 
                     ?>

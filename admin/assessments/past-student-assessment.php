@@ -1,4 +1,6 @@
 <?php require '../settings.php';
+require_once __DIR__ . '/../../includes/result-class.php';
+
 if (isset($_POST['session']) && isset($_POST['term'])) {
   $session = $_POST['session'];
   $term = $_POST['term'];
@@ -254,7 +256,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
                     if ($student) {
                       // Fetch subjects for the student's class
-                      $class_id = $student['class_id'];
+                      // The class picked in the list, or the class the student was in that term.
+                      $class_id = past_term_student_class($pdo, $student, $session, $term, $_POST['class_id'] ?? 0);
                       $query_subjects = "SELECT s.id AS subject_id, s.subject, c.class FROM subjects s INNER JOIN classes c ON s.class_id = c.id WHERE s.class_id = :class_id";
                       $stmt_subjects = $pdo->prepare($query_subjects);
                       $stmt_subjects->bindParam(':class_id', $class_id, PDO::PARAM_INT);
@@ -266,7 +269,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         <h4 class="card-title">Marks Entry for
                           <?= $student['firstName'] ?>
                           <?= $student['lastName'] ?>
-                          <?= $student['class'] ?>,
+                          <?= htmlspecialchars((string) ($subjects[0]['class'] ?? ''), ENT_QUOTES, 'UTF-8') ?>,
                           <?= $term_name ?> - <?= $session ?> Session
                         </h4>
                         <div class="marks-wrap">

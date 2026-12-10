@@ -267,11 +267,15 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     INNER JOIN classes c ON s.class_id = c.id 
                     INNER JOIN assigned_subjects asub ON s.id = asub.subject_id
                     LEFT JOIN staffs u ON asub.teacher_id = u.id
-                    WHERE s.status = 1 AND c.status = 1 AND asub.teacher_id = :user
+                    WHERE c.status = 1
+                      AND (s.status = 1 OR s.id IN (SELECT m.subject_id FROM assessment_marks m WHERE m.session = :psession AND m.term = :pterm)) AND asub.teacher_id = :user
                     ORDER BY s.class_id ASC";
 
                     $stmt = $pdo->prepare($query);
                     $stmt->bindParam(':user', $user_id);
+                    // Subjects switched off since still show when they have marks that term.
+                    $stmt->bindValue(':psession', (string) $session);
+                    $stmt->bindValue(':pterm', (string) $term);
                     $stmt->execute();
                     $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
 

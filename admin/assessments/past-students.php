@@ -1,4 +1,6 @@
 <?php require('../settings.php');
+require_once __DIR__ . '/../../includes/result-class.php';
+
 if (isset($_POST['session']) && isset($_POST['term'])) {
   $session = $_POST['session'];
   $term = $_POST['term'];
@@ -197,6 +199,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                           // $stmt->bindParam(':user', $user_id);
                           $stmt->execute();
                           $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          // Past term: students and the classes they were in then.
+                          $students = past_term_student_rows($pdo, $session, $term, null) ?? $students;
                         } catch (PDOException $e) {
                           // Handle database error
                           error_log($e->getMessage());
@@ -223,6 +227,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                             <td>
                               <form action="past-student-assessment.php" method="POST">
                                 <input type="hidden" name="student" value="<?= $student['id']; ?>">
+                                <input type="hidden" name="class_id" value="<?= (int) $student['class_id'] ?>">
                                 <input type="hidden" name="session" value="<?= $session; ?>">
                                 <input type="hidden" name="term" value="<?= $term; ?>">
                                 <button type="submit" class="btn  w-100 btn-primary"><i
