@@ -252,6 +252,9 @@
               <div class="col">
                 <h2 class="mb-2 page-title">Active Students</h2>
               </div>
+              <div class="col-auto">
+                <a href="message-class.php" class="btn btn-primary btn-sm"><span class="fe fe-send mr-1"></span> Message a class</a>
+              </div>
             </div>
             <div class="row my-4">
               <!-- Small table -->

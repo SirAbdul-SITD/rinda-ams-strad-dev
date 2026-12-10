@@ -23,6 +23,7 @@ const TICKET_CATEGORIES = [
     'services'  => 'Transport, meals & services',
     'portal'    => 'Problem with this portal',
     'other'     => 'Something else',
+    'whatsapp'  => 'WhatsApp message',   // made by the WhatsApp webhook, not offered to parents
 ];
 const TICKET_PRIORITIES = ['low' => 'Low', 'normal' => 'Normal', 'high' => 'Urgent'];
 

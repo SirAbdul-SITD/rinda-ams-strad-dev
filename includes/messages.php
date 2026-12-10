@@ -16,7 +16,7 @@ if (!function_exists('msg_ensure')) {
     function msg_ensure(PDO $pdo): void
     {
         static $done = false;
-        if ($done || (($_SESSION['msg_schema_v'] ?? 0) === 3)) {
+        if ($done || (($_SESSION['msg_schema_v'] ?? 0) === 5)) {
             return;
         }
         $pdo->exec("CREATE TABLE IF NOT EXISTS message_log (
@@ -69,8 +69,86 @@ if (!function_exists('msg_ensure')) {
             KEY idx_log (log_id, channel),
             KEY idx_provider (provider_id)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        // v4: templates, attachments, scheduled messages, parent preferences, WhatsApp replies
+        foreach (['sms_style' => 'VARCHAR(5) NULL', 'resend_of' => 'INT NULL', 'opted_out' => 'INT NOT NULL DEFAULT 0'] as $col => $def) {
+            if (!in_array($col, $have, true)) {
+                $pdo->exec("ALTER TABLE message_log ADD COLUMN $col $def");
+            }
+        }
+        $sm = $pdo->query("SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'staff_messages'")->fetchAll(PDO::FETCH_COLUMN);
+        if ($sm && !in_array('log_id', $sm, true)) {
+            $pdo->exec('ALTER TABLE staff_messages ADD COLUMN log_id INT NULL');
+        }
+        $pdo->exec("CREATE TABLE IF NOT EXISTS message_templates (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            audience VARCHAR(20) NOT NULL,
+            category VARCHAR(100) NOT NULL DEFAULT 'General',
+            title VARCHAR(255) NOT NULL,
+            body TEXT NOT NULL,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME NULL,
+            KEY idx_aud (audience, category)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        // Starter templates, only into a table nothing was ever added to (so deleted ones don't come back).
+        $tplNew = !$pdo->query('SELECT 1 FROM message_templates LIMIT 1')->fetchColumn()
+            && (int) $pdo->query("SELECT COALESCE(AUTO_INCREMENT, 1) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'message_templates'")->fetchColumn() <= 1;
+        if ($tplNew) {
+            $ins = $pdo->prepare('INSERT INTO message_templates (audience, category, title, body) VALUES (?, ?, ?, ?)');
+            foreach ((array) require __DIR__ . '/message-templates-seed.php' as $t) {
+                $ins->execute($t);
+            }
+        }
+        $pdo->exec("CREATE TABLE IF NOT EXISTS message_files (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            log_id INT NULL,
+            schedule_id INT NULL,
+            file_path VARCHAR(255) NOT NULL,
+            file_name VARCHAR(255) NOT NULL,
+            mime VARCHAR(100) NOT NULL,
+            size INT NOT NULL DEFAULT 0,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            KEY idx_log (log_id),
+            KEY idx_schedule (schedule_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        $pdo->exec("CREATE TABLE IF NOT EXISTS message_schedule (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            run_at DATETIME NOT NULL,
+            status VARCHAR(12) NOT NULL DEFAULT 'pending',
+            audience VARCHAR(20) NOT NULL,
+            subject VARCHAR(255) NOT NULL,
+            payload MEDIUMTEXT NOT NULL,
+            sender_type VARCHAR(20) NOT NULL,
+            sender_id INT NULL,
+            sender_name VARCHAR(150) NULL,
+            log_id INT NULL,
+            result VARCHAR(500) NULL,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME NULL,
+            KEY idx_due (status, run_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        $pdo->exec("CREATE TABLE IF NOT EXISTS parent_message_prefs (
+            parent_id INT NOT NULL PRIMARY KEY,
+            email TINYINT(1) NOT NULL DEFAULT 1,
+            sms TINYINT(1) NOT NULL DEFAULT 1,
+            whatsapp TINYINT(1) NOT NULL DEFAULT 1,
+            updated_at DATETIME NULL
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        $pdo->exec("CREATE TABLE IF NOT EXISTS message_inbound (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            channel VARCHAR(10) NOT NULL DEFAULT 'whatsapp',
+            provider_id VARCHAR(128) NOT NULL,
+            phone VARCHAR(20) NOT NULL,
+            profile_name VARCHAR(150) NULL,
+            parent_id INT NULL,
+            msg_type VARCHAR(20) NOT NULL DEFAULT 'text',
+            body TEXT NULL,
+            ticket_id INT NULL,
+            received_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE KEY uq_provider (provider_id),
+            KEY idx_phone (phone, received_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
         $done = true;
-        $_SESSION['msg_schema_v'] = 3;
+        $_SESSION['msg_schema_v'] = 5;
     }
 
     /** Record one sent message; returns its id (0 if it could not be saved). */
@@ -339,6 +417,27 @@ if (!function_exists('msg_ensure')) {
         $subject = mb_substr($subject, 0, 255);
         $body = mb_substr($body, 0, 10000);
         $wantEmail = !empty($_POST['email']);
+        $wantSms = !empty($_POST['sms']);
+        $wantWa = !empty($_POST['whatsapp']);
+        // The parent's own Message settings (parent portal > Messages)
+        $off = [];
+        try {
+            msg_ensure($pdo);
+            $pf = $pdo->prepare('SELECT email, sms, whatsapp FROM parent_message_prefs WHERE parent_id = ?');
+            $pf->execute([$pid]);
+            if ($pr = $pf->fetch(PDO::FETCH_ASSOC)) {
+                foreach (['email' => 'email', 'sms' => 'SMS', 'whatsapp' => 'WhatsApp'] as $k => $label) {
+                    if (!(int) $pr[$k] && (($k === 'email' && $wantEmail) || ($k === 'sms' && $wantSms) || ($k === 'whatsapp' && $wantWa))) {
+                        $off[] = $label;
+                    }
+                }
+                $wantEmail = $wantEmail && (int) $pr['email'];
+                $wantSms = $wantSms && (int) $pr['sms'];
+                $wantWa = $wantWa && (int) $pr['whatsapp'];
+            }
+        } catch (PDOException $e) {
+            error_log('message-parent prefs: ' . $e->getMessage());
+        }
         $name = trim($parent['firstName'] . ' ' . $parent['lastName']);
         $from = trim((string) ($sender['name'] ?? '')) ?: $school;
 
@@ -362,12 +461,10 @@ if (!function_exists('msg_ensure')) {
                 $note .= $ok ? ' and emailed' : '; the email could not be sent';
             }
         }
-        $wantSms = !empty($_POST['sms']);
-        $wantWa = !empty($_POST['whatsapp']);
         if ($wantSms || $wantWa) {
             require_once __DIR__ . '/channels.php';
             @set_time_limit(120);
-            $res = chan_send([['name' => $name, 'phone' => (string) $parent['phoneNumber']]], [
+            $res = chan_send([['id' => $pid, 'name' => $name, 'phone' => (string) $parent['phoneNumber']]], [
                 'sms' => $wantSms && sms_configured(), 'whatsapp' => $wantWa && wa_configured(), 'sms_style' => 'full',
                 'school' => $school, 'subject' => $subject, 'body' => $body, 'link' => '',
             ]);
@@ -382,6 +479,9 @@ if (!function_exists('msg_ensure')) {
                     }
                 }
             }
+        }
+        if ($off) {
+            $note .= '; not sent by ' . implode(' or ', $off) . ' because the parent turned ' . (count($off) === 1 ? 'it' : 'them') . ' off';
         }
         $back('success', $note . '.');
         return [];

@@ -9,6 +9,7 @@ $activePage = 'messaging';
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/channels.php';
+require_once __DIR__ . '/../../includes/message-send.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -145,10 +146,19 @@ $ok = fn(bool $on) => $on ? '<span class="badge badge-success">Set up</span>' : 
               <li>Press <strong>Verify and save</strong>, then subscribe to the <code>messages</code> field.</li>
               <li>Copy the <strong>App secret</strong> (App settings &gt; Basic) into <code>.env</code> as <code>WHATSAPP_APP_SECRET=</code>. Reports that aren't signed with it are refused.</li>
             </ol>
-            <p class="small text-muted mb-0">WhatsApp only lets a school start a conversation with an approved template, so each message goes out as that template with the subject and text filled in (line breaks become spaces). Meta charges per message; Utility messages cost much less than Marketing ones. Parents who reply on WhatsApp reach the WhatsApp Business account, not this system; ask them to use Help &amp; Support in the parent portal.</p>
+            <p class="small text-muted mb-0">WhatsApp only lets a school start a conversation with an approved template, so each message goes out as that template with the subject and text filled in (line breaks become spaces). Meta charges per message; Utility messages cost much less than Marketing ones. When parents write back on WhatsApp, their messages arrive in <a href="../messages/support-tickets.php">Support Tickets</a> (numbers not on a parent's record: <a href="../messages/whatsapp-replies.php">WhatsApp replies</a>). Your ticket reply goes back on WhatsApp if it is within 24 hours of their last message. Parents can reply STOP to turn school WhatsApp messages off and START to turn them on again.</p>
           </div>
         </div>
       </div>
+        <div class="card shadow mb-4">
+          <div class="card-header"><strong>Scheduled messages and SMS cost estimates</strong></div>
+          <div class="card-body small">
+            <p class="mb-2">Messages set to "Send later" go out from the server's cron job. Add this line to the server's crontab (cPanel: <em>Cron Jobs</em>), every 5 minutes:</p>
+            <p><code><?= $h('*/5 * * * * php ' . realpath(__DIR__ . '/../../cron/send-scheduled-messages.php') . ' >/dev/null 2>&1') ?></code></p>
+            <p class="text-muted">Without it, due messages are still sent when someone next opens a page in Messages.</p>
+            <p class="mb-0">SMS cost estimates use ₦<?= $h(number_format(sms_page_price(), 2)) ?> per SMS page. Set <code>SMS_PAGE_PRICE</code> in <code>.env</code> to your BulkSMSNigeria price. Before a send, the system checks the SMS balance and warns if it looks too low.</p>
+          </div>
+        </div>
     </div>
   </div>
 </main>

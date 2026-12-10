@@ -1,12 +1,14 @@
 <?php
-// WhatsApp delivery reports from Meta (App Dashboard > WhatsApp > Configuration,
-// field "messages"). GET = Meta checking the URL with the verify token;
-// POST = status updates (sent, delivered, read, failed), signed with the app secret.
+// WhatsApp webhook from Meta (App Dashboard > WhatsApp > Configuration, field "messages").
+// GET = Meta checking the URL with the verify token. POST (signed with the app secret) =
+// delivery reports (sent, delivered, read, failed) and messages people send to the school,
+// which go into Help & Support tickets (includes/message-send.php, msg_wa_inbound).
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/config.php';
 require_once __DIR__ . '/../../includes/channels.php';
 require_once __DIR__ . '/../../includes/messages.php';
+require_once __DIR__ . '/../../includes/school-info.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $token = wa_verify_token();
@@ -37,6 +39,20 @@ try {
     $pdo = create_pdo();
     foreach ((array) ($in['entry'] ?? []) as $entry) {
         foreach ((array) ($entry['changes'] ?? []) as $change) {
+            if (!empty($change['value']['messages'])) {
+                require_once __DIR__ . '/../../includes/message-send.php';
+                $SCH = $SCH ?? school_info($pdo);
+                foreach ((array) $change['value']['messages'] as $m) {
+                    try {
+                        msg_wa_inbound($pdo, $SCH, (array) $m, (array) ($change['value']['contacts'] ?? []));
+                    } catch (Throwable $e) {
+                        error_log('webhooks/whatsapp inbound: ' . $e->getMessage());
+                        if ($pdo->inTransaction()) {
+                            $pdo->rollBack();
+                        }
+                    }
+                }
+            }
             foreach ((array) ($change['value']['statuses'] ?? []) as $s) {
                 $status = (string) ($s['status'] ?? '');
                 $err = '';

@@ -12,6 +12,7 @@ $activePage = 'support-tickets';
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/support-tickets.php';
+require_once __DIR__ . '/../../includes/message-send.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -69,7 +70,18 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
             . 'Status: ' . TICKET_STATUSES[$status][0] . "\n"
             . ($portal ? "\nView or reply: $portal\n" : '')
             . "\nThe " . $SCH['name'] . " Team\n");
-        $back('success', 'Reply sent' . ($ticket['requester_email'] ? ' and the parent was emailed.' : '.'), $id);
+        // Tickets that came from WhatsApp: answer on WhatsApp too while Meta allows free text (24 hours)
+        $waNote = '';
+        $wa = $ticket['category'] === 'whatsapp' ? msg_ticket_wa_last($pdo, $id) : null;
+        if ($wa) {
+            if (time() - $wa['at'] < 86400) {
+                $r = wa_send_text($wa['phone'], $body . "\n\n- " . $SCH['name']);
+                $waNote = $r['ok'] ? ' Sent on WhatsApp too.' : ' WhatsApp could not send it: ' . $r['error'];
+            } else {
+                $waNote = ' Not sent on WhatsApp: more than 24 hours have passed since their last WhatsApp message, so only email and the parent portal carry it.';
+            }
+        }
+        $back('success', 'Reply sent' . ($ticket['requester_email'] ? ' and the parent was emailed.' : '.') . $waNote, $id);
     }
 
     if ($action === 'status') {
@@ -208,6 +220,9 @@ require_once __DIR__ . '/sidebar.php';
                     <label for="replyBody" class="sr-only">Your reply</label>
                     <textarea class="form-control" id="replyBody" name="body" rows="5" maxlength="5000" required
                       placeholder="Write your reply to <?= $h($ticket['requester_name'] ?: 'the parent') ?>…"></textarea>
+                    <?php if ($ticket['category'] === 'whatsapp'): $waLast = msg_ticket_wa_last($pdo, (int) $ticket['id']); ?>
+                      <small class="text-muted d-block mt-1"><span class="fe fe-message-circle"></span> This came in on WhatsApp. <?= $waLast && time() - $waLast['at'] < 86400 ? 'Your reply also goes back on WhatsApp (allowed until ' . $h(date('D g:ia', $waLast['at'] + 86400)) . ').' : 'More than 24 hours have passed since their last WhatsApp message, so WhatsApp will not carry your reply; email and the parent portal will.' ?></small>
+                    <?php endif; ?>
                   </div>
                   <div class="form-row align-items-end">
                     <div class="form-group col-sm-6 mb-sm-0">

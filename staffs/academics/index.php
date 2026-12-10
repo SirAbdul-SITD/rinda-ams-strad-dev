@@ -172,7 +172,9 @@ try {
 
 // Latest messages from the school (Super Admin > Messages / HR) for the bell panel
 try {
-  $stmt = $pdo->prepare("SELECT id, subject, message, is_read, created_at FROM staff_messages
+  require_once __DIR__ . '/../../includes/message-send.php';
+  msg_ensure($pdo);
+  $stmt = $pdo->prepare("SELECT id, subject, message, is_read, created_at, log_id FROM staff_messages
                          WHERE staff_id = ? ORDER BY created_at DESC, id DESC LIMIT 15");
   $stmt->execute([$user_id]);
   $staff_messages = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -775,6 +777,7 @@ try {
                 <div class="col">
                   <small><strong><?= htmlspecialchars($msg['subject']) ?></strong></small>
                   <div class="my-0 small" style="white-space:pre-line"><?= htmlspecialchars($msg['message']) ?></div>
+                  <?= !empty($msg['log_id']) ? msg_attachments_html(msg_attachments_for($pdo, (int) $msg['log_id']), 'message-file.php?id=') : '' ?>
                   <small class="badge badge-pill badge-light text-muted"><?= htmlspecialchars(date('j M Y, g:ia', strtotime($msg['created_at']))) ?></small>
                 </div>
               </div>

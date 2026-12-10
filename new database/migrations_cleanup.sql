@@ -742,6 +742,72 @@ CREATE TABLE IF NOT EXISTS message_deliveries (
   KEY idx_provider (provider_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Messages: templates (starter set added by the app on first use), attachments,
+-- "send later", parents' channel choices and WhatsApp messages from parents.
+CALL rinda_add_column('message_log', 'sms_style', 'VARCHAR(5) NULL');
+CALL rinda_add_column('message_log', 'resend_of', 'INT NULL');
+CALL rinda_add_column('message_log', 'opted_out', 'INT NOT NULL DEFAULT 0');
+CALL rinda_add_column('staff_messages', 'log_id', 'INT NULL');
+CREATE TABLE IF NOT EXISTS message_templates (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  audience VARCHAR(20) NOT NULL,
+  category VARCHAR(100) NOT NULL DEFAULT 'General',
+  title VARCHAR(255) NOT NULL,
+  body TEXT NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NULL,
+  KEY idx_aud (audience, category)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE IF NOT EXISTS message_files (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  log_id INT NULL,
+  schedule_id INT NULL,
+  file_path VARCHAR(255) NOT NULL,
+  file_name VARCHAR(255) NOT NULL,
+  mime VARCHAR(100) NOT NULL,
+  size INT NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_log (log_id),
+  KEY idx_schedule (schedule_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE IF NOT EXISTS message_schedule (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  run_at DATETIME NOT NULL,
+  status VARCHAR(12) NOT NULL DEFAULT 'pending',
+  audience VARCHAR(20) NOT NULL,
+  subject VARCHAR(255) NOT NULL,
+  payload MEDIUMTEXT NOT NULL,
+  sender_type VARCHAR(20) NOT NULL,
+  sender_id INT NULL,
+  sender_name VARCHAR(150) NULL,
+  log_id INT NULL,
+  result VARCHAR(500) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NULL,
+  KEY idx_due (status, run_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE IF NOT EXISTS parent_message_prefs (
+  parent_id INT NOT NULL PRIMARY KEY,
+  email TINYINT(1) NOT NULL DEFAULT 1,
+  sms TINYINT(1) NOT NULL DEFAULT 1,
+  whatsapp TINYINT(1) NOT NULL DEFAULT 1,
+  updated_at DATETIME NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE IF NOT EXISTS message_inbound (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  channel VARCHAR(10) NOT NULL DEFAULT 'whatsapp',
+  provider_id VARCHAR(128) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  profile_name VARCHAR(150) NULL,
+  parent_id INT NULL,
+  msg_type VARCHAR(20) NOT NULL DEFAULT 'text',
+  body TEXT NULL,
+  ticket_id INT NULL,
+  received_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_provider (provider_id),
+  KEY idx_phone (phone, received_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- E-Learning > Scheme of work and Lesson notes (with approval). Courses and the
 -- chatbot pages were removed; their tables are left as they are.
 CREATE TABLE IF NOT EXISTS scheme_of_work (

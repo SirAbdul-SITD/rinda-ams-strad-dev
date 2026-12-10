@@ -2,10 +2,12 @@
 // Parent portal > Messages: what the school has sent this parent
 // (from Messages in the management portal and teachers' "Message Parent").
 // ?id=N opens one message and marks it read. Replies go through Help & Support.
+// "Message settings": the parent chooses whether school messages also come by
+// email, SMS or WhatsApp (they always stay here).
 declare(strict_types=1);
 
 require('../settings.php');
-require_once __DIR__ . '/../../includes/messages.php';
+require_once __DIR__ . '/../../includes/message-send.php';
 $page_title = 'Messages | ' . ($SCH['name'] ?? 'Rinda');
 
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -15,27 +17,38 @@ $fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
 
 $error = '';
 $open = null;
+$openFiles = [];
 $list = [];
+$prefs = [];
+$pmFlash = $_SESSION['pm_flash'] ?? '';
+unset($_SESSION['pm_flash']);
 try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        if (hash_equals($csrf, (string) ($_POST['csrf_token'] ?? '')) && ($_POST['action'] ?? '') === 'read_all') {
+        $okCsrf = hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''));
+        if ($okCsrf && ($_POST['action'] ?? '') === 'read_all') {
             msg_parent_mark_read($pdo, $parentId);
+        }
+        if ($okCsrf && ($_POST['action'] ?? '') === 'prefs') {
+            msg_pref_set($pdo, $parentId, ['email' => !empty($_POST['email']), 'sms' => !empty($_POST['sms']), 'whatsapp' => !empty($_POST['whatsapp'])]);
+            $_SESSION['pm_flash'] = 'Your message settings were saved.';
         }
         header('Location: messages.php', true, 303);
         exit;
     }
     $id = (int) ($_GET['id'] ?? 0);
     if ($id) {
-        $st = $pdo->prepare('SELECT id, subject, body, sender_name, created_at, read_at FROM parent_messages WHERE id = ? AND parent_id = ?');
+        $st = $pdo->prepare('SELECT id, log_id, subject, body, sender_name, created_at, read_at FROM parent_messages WHERE id = ? AND parent_id = ?');
         msg_ensure($pdo);
         $st->execute([$id, $parentId]);
         $open = $st->fetch(PDO::FETCH_ASSOC) ?: null;
         if ($open && !$open['read_at']) {
             msg_parent_mark_read($pdo, $parentId, $id);
         }
+        $openFiles = $open && $open['log_id'] ? msg_attachments_for($pdo, (int) $open['log_id']) : [];
     }
     if (!$open) {
         $list = msg_parent_list($pdo, $parentId);
+        $prefs = msg_prefs($pdo, [$parentId])[$parentId] ?? ['email' => 1, 'sms' => 1, 'whatsapp' => 1];
     }
 } catch (PDOException $e) {
     error_log('parent messages: ' . $e->getMessage());
@@ -78,6 +91,7 @@ $unread = count(array_filter($list, fn($m) => !$m['read_at']));
                 </div>
                 <div class="card-body">
                   <div class="msg-body"><?= $h($open['body']) ?></div>
+                  <?= msg_attachments_html($openFiles, 'message-file.php?id=') ?>
                 </div>
                 <div class="card-footer small text-muted">
                   Need to reply or ask a question?
@@ -106,6 +120,7 @@ $unread = count(array_filter($list, fn($m) => !$m['read_at']));
                   <?php if (!$list): ?>
                     <p class="text-center text-muted my-4">No messages from the school yet.</p>
                   <?php endif; ?>
+                  <?php if ($pmFlash): ?><div class="alert alert-success mt-2"><?= $h($pmFlash) ?></div><?php endif; ?>
                   <?php foreach ($list as $m): ?>
                     <a class="msg-item<?= $m['read_at'] ? '' : ' unread' ?>" href="messages.php?id=<?= (int) $m['id'] ?>">
                       <div class="d-flex justify-content-between">
@@ -116,6 +131,22 @@ $unread = count(array_filter($list, fn($m) => !$m['read_at']));
                     </a>
                   <?php endforeach; ?>
                 </div>
+              </div>
+              <div class="card shadow mb-4" id="settings">
+                <div class="card-header"><strong>Message settings</strong></div>
+                <form method="post" class="card-body">
+                  <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                  <input type="hidden" name="action" value="prefs">
+                  <p class="small text-muted">School messages always appear here. Choose how else you want to get them:</p>
+                  <?php foreach (['email' => 'By email', 'sms' => 'By SMS', 'whatsapp' => 'On WhatsApp'] as $k => $label): ?>
+                    <div class="custom-control custom-switch mb-1">
+                      <input type="checkbox" class="custom-control-input" id="pref_<?= $k ?>" name="<?= $k ?>" value="1"<?= !empty($prefs[$k]) ? ' checked' : '' ?>>
+                      <label class="custom-control-label" for="pref_<?= $k ?>"><?= $label ?></label>
+                    </div>
+                  <?php endforeach; ?>
+                  <p class="small text-muted mt-2 mb-2">Help &amp; Support replies and payment receipts are not affected.</p>
+                  <button class="btn btn-sm btn-primary">Save settings</button>
+                </form>
               </div>
             <?php endif; ?>
           </div>

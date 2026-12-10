@@ -44,7 +44,7 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $body     = ticket_clean((string) ($_POST['body'] ?? ''), 5000, true);
         $category = (string) ($_POST['category'] ?? 'general');
         $priority = (string) ($_POST['priority'] ?? 'normal');
-        if (!isset(TICKET_CATEGORIES[$category])) {
+        if (!isset(TICKET_CATEGORIES[$category]) || $category === 'whatsapp') {
             $category = 'general';
         }
         if (!isset(TICKET_PRIORITIES[$priority])) {
@@ -223,7 +223,7 @@ $fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
                         <div class="form-group col-sm-7">
                           <label for="category">Topic</label>
                           <select id="category" name="category" class="form-control">
-                            <?php foreach (TICKET_CATEGORIES as $k => $label): ?>
+                            <?php foreach (TICKET_CATEGORIES as $k => $label): if ($k === 'whatsapp') { continue; } ?>
                               <option value="<?= $k ?>"<?= $k === $draft['category'] ? ' selected' : '' ?>><?= $h($label) ?></option>
                             <?php endforeach; ?>
                           </select>

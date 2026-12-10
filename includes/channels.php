@@ -364,6 +364,29 @@ if (!function_exists('chan_env')) {
         return $out;
     }
 
+    /**
+     * Free-form WhatsApp text. Only allowed within 24 hours of the person's last message to you
+     * (Meta's customer service window). Returns ['ok' => bool, 'provider_id' => wamid, 'error' => string].
+     */
+    function wa_send_text(string $phone, string $text): array
+    {
+        $c = wa_config();
+        if (!wa_configured() || $phone === '') {
+            return ['ok' => false, 'provider_id' => '', 'error' => 'WhatsApp is not set up.'];
+        }
+        $r = chan_http('POST', $c['base'] . '/' . rawurlencode($c['phone_id']) . '/messages',
+            ['Authorization: Bearer ' . $c['token'], 'Content-Type: application/json'],
+            json_encode(['messaging_product' => 'whatsapp', 'recipient_type' => 'individual', 'to' => '+' . $phone,
+                         'type' => 'text', 'text' => ['preview_url' => false, 'body' => mb_substr($text, 0, 4096)]]));
+        $id = (string) ($r['json']['messages'][0]['id'] ?? '');
+        if ($id !== '') {
+            return ['ok' => true, 'provider_id' => $id, 'error' => ''];
+        }
+        $err = (string) ($r['json']['error']['message'] ?? ($r['error'] ?: 'HTTP ' . $r['code']));
+        error_log('wa_send_text: ' . $err);
+        return ['ok' => false, 'provider_id' => '', 'error' => $err];
+    }
+
     /** Token Meta must send when it checks the webhook URL (WHATSAPP_VERIFY_TOKEN, or one made from the access token). */
     function wa_verify_token(): string
     {
