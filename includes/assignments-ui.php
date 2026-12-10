@@ -101,8 +101,12 @@ if (!function_exists('asg_ui_post')) {
                 exit;
             }
             if ($action === 'scores') {
-                [$saved, $copied, $skipped] = asg_save_scores($pdo, $row, $_POST, (int) $viewer['id'], !empty($_POST['to_ca']));
+                [$saved, $copied, $skipped, $changed] = asg_save_scores($pdo, $row, $_POST, (int) $viewer['id'], !empty($_POST['to_ca']));
                 $msg = 'Saved marking for ' . $saved . ' pupil' . ($saved === 1 ? '' : 's') . '.';
+                if (!empty($_POST['email_marks']) && $changed) {
+                    $msg .= ' New scores for ' . count($changed) . ' pupil' . (count($changed) === 1 ? '' : 's') . ': '
+                        . asg_ui_email_summary(asg_email_marks($pdo, $row, $changed, (string) ($GLOBALS['school_name'] ?? '') ?: 'The school'));
+                }
                 if (!empty($_POST['to_ca'])) {
                     $caName = asg_ca_columns($pdo, (int) $row['class_id'])[(int) $row['ca_assessment_id']]['name'] ?? 'C.A.';
                     $msg .= ' ' . $copied . ' score' . ($copied === 1 ? '' : 's') . ' copied into empty ' . $caName . ' marks.';
@@ -425,6 +429,8 @@ if (!function_exists('asg_ui_post')) {
               <div class="custom-control custom-checkbox mr-auto mb-2 mb-md-0"><input type="checkbox" class="custom-control-input" id="asgToCa" name="to_ca" value="1">
                 <label class="custom-control-label" for="asgToCa">Also copy scores into <?= asg_h($ca['name']) ?> (scaled to <?= $fmt($ca['marks']) ?> marks), only for pupils with no <?= asg_h($ca['name']) ?> mark yet. Existing marks are never changed here.</label></div>
             <?php else: ?><span class="small text-muted mr-auto">Link a C.A. column (Edit) to copy scores into the result sheet.</span><?php endif; ?>
+            <div class="custom-control custom-checkbox mr-3 mb-2 mb-md-0"><input type="checkbox" class="custom-control-input" id="asgEmailMarks" name="email_marks" value="1" checked>
+              <label class="custom-control-label small" for="asgEmailMarks">Email parents new or changed scores</label></div>
             <button class="btn btn-primary"<?= $sheet ? '' : ' disabled' ?>><span class="fe fe-check mr-1"></span>Save marking</button>
           </div>
         </form>
