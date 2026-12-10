@@ -130,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
 
 
                 // Send email
-                mail($email, $subject, $message, $headers);
+                app_mail($email, $subject, $message, $headers);
 
 
 
@@ -209,7 +209,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
 
 
                 // Send email
-                mail($email, $subject, $message, $headers);
+                app_mail($email, $subject, $message, $headers);
 
 
 

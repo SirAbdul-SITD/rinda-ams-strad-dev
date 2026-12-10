@@ -1,8 +1,10 @@
 <?php
 /**
- * Sends one email through an authenticated SMTP server (for hosts where PHP's
- * mail() is disabled). Used by the mail() stand-in in includes/config.php, so
- * every page that calls mail() sends through SMTP without any change.
+ * Sends one email through an authenticated SMTP server. Every page sends email
+ * with app_mail(): when SMTP_HOST is set in .env the email always goes through
+ * SMTP, even on hosts where PHP's own mail() works; without SMTP settings it
+ * falls back to mail() (or the stand-in in includes/config.php when the host
+ * has mail() switched off).
  *
  * Settings come from the project .env (never from the code):
  *   SMTP_HOST=mail.example.com
@@ -246,5 +248,31 @@ if (!function_exists('smtp_configured')) {
         @fwrite($fp, "QUIT\r\n");
         fclose($fp);
         return $ok;
+    }
+    /** Send one email: through SMTP when it is set up in .env, otherwise with mail(). Same arguments as mail(). */
+    function app_mail($to, $subject, $message, $headers = []): bool
+    {
+        // Loose types on purpose: older pages pass a missing address as null, which mail() tolerated.
+        $to = trim((string) $to);
+        $subject = (string) $subject;
+        $message = (string) $message;
+        $headers = $headers ?? [];
+        if ($to === '') {
+            return false;
+        }
+        if (smtp_configured()) {
+            try {
+                return smtp_send($to, $subject, $message, $headers);
+            } catch (Throwable $e) {
+                error_log('smtp: ' . $e->getMessage());
+                return false;
+            }
+        }
+        try {
+            return (bool) @mail($to, $subject, $message, $headers);
+        } catch (Throwable $e) {
+            error_log('mail failed: ' . $e->getMessage());
+            return false;
+        }
     }
 }

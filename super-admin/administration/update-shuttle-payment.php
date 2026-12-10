@@ -122,7 +122,7 @@ if (isset($_POST['student-id']) && isset($_POST['shuttle-id']) && isset($_POST['
                     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
                     // Send the email
-                    mail($email, $subject, $message, $headers);
+                    app_mail($email, $subject, $message, $headers);
                 }
             }
 

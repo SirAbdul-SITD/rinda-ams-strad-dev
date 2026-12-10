@@ -115,7 +115,7 @@ try {
             $headers .= 'Reply-To: ' . $SCH['email'] . "\r\n";
             $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
-            if (mail($parent['email'], $subject, $message, $headers)) {
+            if (app_mail($parent['email'], $subject, $message, $headers)) {
                 $sent++;
             } else {
                 $failed++;

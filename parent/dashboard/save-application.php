@@ -224,7 +224,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
       $admin_emails = implode(', ', $SCH['notify_list']);
       // Send email
-      if ($admin_emails !== '') { mail($admin_emails, $subject, $message, $headers); }
+      if ($admin_emails !== '') { app_mail($admin_emails, $subject, $message, $headers); }
 
 
 
@@ -306,7 +306,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
       // Send email
-      mail(
+      app_mail(
         $email,
         $subject,
         $message,

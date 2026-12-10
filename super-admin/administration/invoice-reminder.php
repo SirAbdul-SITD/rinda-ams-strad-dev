@@ -76,7 +76,7 @@ $body = "Dear {$parent['name']},\n\n"
     . "\n\nPlease log in to your parent dashboard to view the invoices and make payment.\n\n$school";
 $headers = "MIME-Version: 1.0\r\nContent-type: text/plain; charset=UTF-8\r\n";
 
-if (@mail($parent['email'], "Fee reminder for $student", $body, $headers)) {
+if (app_mail($parent['email'], "Fee reminder for $student", $body, $headers)) {
     reminder_done('success', "Reminder sent to {$parent['name']} ({$parent['email']}).", $back);
 }
 error_log('invoice-reminder.php: mail() failed for parent ' . $parent_id);

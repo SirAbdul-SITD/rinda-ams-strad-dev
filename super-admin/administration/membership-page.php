@@ -52,7 +52,7 @@ function membership_notify_parent(PDO $pdo, ?int $parent_id, string $service, st
         ? "We have received payment for $student's $service subscription. Thank you. You can view your subscriptions on your dashboard."
         : "The $service subscription for $student is currently unpaid. Please log in to your dashboard to view it and complete payment in good time.";
     $headers = "MIME-Version: 1.0\r\nContent-type: text/plain; charset=UTF-8\r\n";
-    @mail($email, "$service payment update", "Dear Parent,\n\n$body\n\n$school", $headers);
+    app_mail($email, "$service payment update", "Dear Parent,\n\n$body\n\n$school", $headers);
 }
 
 $flash = $_SESSION['membership_flash'] ?? null;

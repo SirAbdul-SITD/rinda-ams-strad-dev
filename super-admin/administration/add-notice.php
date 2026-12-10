@@ -118,7 +118,7 @@ try {
         if ($email) {
             foreach ($people as $p) {
                 if (!empty($p['email']) && filter_var($p['email'], FILTER_VALIDATE_EMAIL)
-                    && @mail((string) $p['email'], $subject, $body($p['name']), $headers)) {
+                    && app_mail((string) $p['email'], $subject, $body($p['name']), $headers)) {
                     $emailed++;
                 }
             }

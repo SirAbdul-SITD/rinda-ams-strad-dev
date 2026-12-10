@@ -162,7 +162,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
           // Send email
-          mail($email, $subject, $message, $headers);
+          app_mail($email, $subject, $message, $headers);
 
 
 

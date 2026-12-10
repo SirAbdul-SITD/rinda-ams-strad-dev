@@ -96,7 +96,7 @@ if ($insertQuery) {
 
 
   // Send email
-  mail($email, $subject, $message, $headers);
+  app_mail($email, $subject, $message, $headers);
 
   $response = array(
     'success' => true,

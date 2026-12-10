@@ -172,12 +172,8 @@ if (!function_exists('acct_ensure')) {
             return false;
         }
         $headers = 'From: ' . $school['mail_from'] . "\r\nContent-Type: text/plain; charset=UTF-8\r\n";
-        if (!function_exists('mail')) {
-            error_log('mail() is disabled on this server; email "' . $subject . '" not sent.');
-            return false;
-        }
         try {
-            return (bool) @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
+            return (bool) app_mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
         } catch (Throwable $e) {
             error_log('mail failed: ' . $e->getMessage());
             return false;

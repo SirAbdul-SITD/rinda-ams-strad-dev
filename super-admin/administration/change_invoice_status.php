@@ -109,7 +109,7 @@ if ($studentId > 0) {
         $headers = 'From: ' . $SCH['mail_from'] . "\r\n"
             . "Content-Type: text/html; charset=UTF-8\r\n";
         foreach ($emails as $email) {
-            @mail($email, "Student Invoice Status: $status", $message, $headers);
+            app_mail($email, "Student Invoice Status: $status", $message, $headers);
         }
     } catch (PDOException $e) {
         error_log('change_invoice_status email: ' . $e->getMessage());

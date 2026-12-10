@@ -122,7 +122,7 @@ if (isset($_POST['id']) && isset($_POST['status'])) {
                     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
                     // Send the email
-                    mail($email, $subject, $message, $headers);
+                    app_mail($email, $subject, $message, $headers);
                 }
             }
 

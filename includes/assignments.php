@@ -496,7 +496,7 @@ if (!function_exists('asg_ensure')) {
                 . '<p>' . nl2br(asg_h($row['description'])) . '</p>'
                 . '<p>You can see it, and the score once it is marked, under <b>Homework</b> in the parent portal.</p>'
                 . "<p style='color:#888;border-top:1px solid #eee;padding-top:10px'>" . asg_h($school) . '</p></div></body></html>';
-            if (@mail((string) $p['email'], $subject, $html, $headers)) {
+            if (app_mail((string) $p['email'], $subject, $html, $headers)) {
                 $ok++;
             } else {
                 $fail++;
@@ -548,7 +548,7 @@ if (!function_exists('asg_ensure')) {
                 . $lines
                 . '<p>You can see it under <b>Homework</b> in the parent portal.</p>'
                 . "<p style='color:#888;border-top:1px solid #eee;padding-top:10px'>" . asg_h($school) . '</p></div></body></html>';
-            if (@mail((string) $p['email'], $subject, $html, $headers)) {
+            if (app_mail((string) $p['email'], $subject, $html, $headers)) {
                 $ok++;
             } else {
                 $fail++;

@@ -84,7 +84,7 @@ if (in_array('email', $channels, true)) {
             . "<h2 style='text-align:center'>$safeSubject</h2><p>Dear $name,</p><p>$safeContent</p>"
             . "<p style='margin-top:30px;border-top:1px solid #ddd;padding-top:15px;color:#666;text-align:center'>$safeSchool</p>"
             . "</div></body></html>";
-        if (@mail((string) $p['email'], $subject, $html, $headers)) {
+        if (app_mail((string) $p['email'], $subject, $html, $headers)) {
             $emailed++;
         } else {
             $email_failed++;

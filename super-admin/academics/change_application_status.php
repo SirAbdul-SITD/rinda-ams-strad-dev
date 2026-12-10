@@ -139,7 +139,7 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
 
 
                     // Send email
-                    mail($email, $subject, $message, $headers);
+                    app_mail($email, $subject, $message, $headers);
                 }
 
 

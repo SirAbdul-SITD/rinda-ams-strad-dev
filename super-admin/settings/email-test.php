@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals((string) ($_SESSION['c
     $GLOBALS['smtp_last_error'] = null;
     $ok = false;
     try {
-        $ok = (bool) @mail($to, "Test email from $school",
+        $ok = (bool) app_mail($to, "Test email from $school",
             "This is a test email from $school.\n\nIf you can read this, emails from the system are working.\n\nSent " . date('j M Y, g:ia') . '.',
             'From: ' . ($SCH['mail_from'] ?? $school) . "\r\nContent-Type: text/plain; charset=UTF-8\r\n");
     } catch (Throwable $e) {

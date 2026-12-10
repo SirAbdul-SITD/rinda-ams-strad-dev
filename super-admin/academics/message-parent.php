@@ -20,7 +20,7 @@ if (isset($_POST['send_message'])) {
       $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
       $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
-      if (mail($to, $subject, $message, $headers)) {
+      if (app_mail($to, $subject, $message, $headers)) {
         $_SESSION['toast'] = "Message sent successfully to " . $parent['firstName'] . " " . $parent['lastName'];
       } else {
         $_SESSION['toast'] = "Failed to send message. Please try again.";

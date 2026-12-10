@@ -78,7 +78,7 @@ $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 // Loop through each parent email and send the email
 foreach ($parentEmails as $email) {
-    if (mail($email, $subject, $message, $headers)) {
+    if (app_mail($email, $subject, $message, $headers)) {
         echo "Email sent successfully to $email<br>";
     } else {
         echo "Failed to send email to $email<br>";
