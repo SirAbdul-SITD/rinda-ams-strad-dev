@@ -15,5 +15,6 @@ render_module_sidebar([
     ['label' => 'Activity Log', 'href' => 'activity-log.php', 'icon' => 'activity'],
     ['heading' => 'Data'],
     ['label' => 'Backup', 'href' => 'backup.php', 'icon' => 'database'],
+    ['label' => 'Student photos', 'href' => 'photos.php', 'icon' => 'image'],
     ['label' => 'Database update', 'href' => 'db-update.php', 'icon' => 'refresh-cw'],
 ]);

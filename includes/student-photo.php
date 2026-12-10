@@ -12,11 +12,20 @@
  * - The student's old photo file is removed when the name changes, and
  *   students.photo is updated.
  *
+ * Options: 'from_disk' => true when $file['tmp_name'] is a file already on the
+ * server (Settings > Student photos converting old HEIC photos), and
+ * 'keep_old_in' => a folder to move the old photo into instead of deleting it.
+ *
  * Returns ['ok' => bool, 'message' => string, 'filename' => ?string, 'status' => int].
  */
 
 const STUDENT_PHOTO_MAX_BYTES = 10 * 1024 * 1024;
 const STUDENT_PHOTO_MAX_SIDE = 1200;
+
+function student_photo_dir(): string
+{
+    return __DIR__ . '/../uploads/student-profiles';
+}
 
 function student_photo_fail(string $message, int $status = 422): array
 {
@@ -125,8 +134,9 @@ function student_photo_orient($img, string $path)
     return $img;
 }
 
-function student_photo_save(PDO $pdo, int $studentId, $file): array
+function student_photo_save(PDO $pdo, int $studentId, $file, array $opt = []): array
 {
+    $fromDisk = !empty($opt['from_disk']);
     if ($studentId < 1) {
         return student_photo_fail('Invalid target student. Reload the page and try again.');
     }
@@ -145,7 +155,7 @@ function student_photo_save(PDO $pdo, int $studentId, $file): array
     if ($size <= 0 || $size > STUDENT_PHOTO_MAX_BYTES) {
         return student_photo_fail('File too large. Max 10MB.', 413);
     }
-    if (!is_uploaded_file($tmp) && PHP_SAPI !== 'cli') {
+    if (!$fromDisk && !is_uploaded_file($tmp) && PHP_SAPI !== 'cli') {
         return student_photo_fail('No file uploaded.', 400);
     }
 
@@ -188,7 +198,7 @@ function student_photo_save(PDO $pdo, int $studentId, $file): array
     }
     $ext = $allowed[$mime];
 
-    $dir = __DIR__ . '/../uploads/student-profiles';
+    $dir = student_photo_dir();
     if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
         return student_photo_fail('Server storage not available.', 500);
     }
@@ -248,7 +258,7 @@ function student_photo_save(PDO $pdo, int $studentId, $file): array
     } else {
         $newName = $studentId . '.' . $ext;
         $dest = $dir . DIRECTORY_SEPARATOR . $newName;
-        $saved = $work === $tmp ? @move_uploaded_file($tmp, $dest) : @copy($work, $dest);
+        $saved = ($work === $tmp && !$fromDisk) ? @move_uploaded_file($tmp, $dest) : @copy($work, $dest);
     }
     foreach ($cleanup as $c) {
         @unlink($c);
@@ -268,7 +278,12 @@ function student_photo_save(PDO $pdo, int $studentId, $file): array
         && preg_match('/^' . $studentId . '\.[A-Za-z0-9]{2,5}$/', $oldPhoto)) {
         $oldPath = $dir . DIRECTORY_SEPARATOR . $oldPhoto;
         if (is_file($oldPath)) {
-            @unlink($oldPath);
+            $keep = (string) ($opt['keep_old_in'] ?? '');
+            if ($keep !== '' && (is_dir($keep) || @mkdir($keep, 0755, true))) {
+                @rename($oldPath, rtrim($keep, '/\\') . DIRECTORY_SEPARATOR . $oldPhoto);
+            } else {
+                @unlink($oldPath);
+            }
         }
     }
 
