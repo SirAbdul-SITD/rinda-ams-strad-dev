@@ -375,7 +375,7 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
 
                             <form action="update-invoice-status.php" method="POST">
                               <input type="hidden" name="invoice_id" value="<?= (int) $inv['invoice_id'] ?>">
-                              <button type="submit" class="dropdown-item">Change status</button>
+                              <button type="submit" class="dropdown-item">Payments &amp; discounts</button>
                             </form>
                             <?php if ($paid > 0 || $status === 'Paid'): ?>
                               <a class="dropdown-item" href="receipt.php?id=<?= (int) $inv['invoice_id'] ?>" target="_blank" rel="noopener">Print receipt</a>

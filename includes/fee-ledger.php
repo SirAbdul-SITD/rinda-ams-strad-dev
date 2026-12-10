@@ -6,8 +6,9 @@
  * here. These two tables sit beside it:
  *   fee_payments         one row per payment (instalment) towards an invoice.
  *                        A wrong entry is voided (kept, marked void), never deleted.
- *   fee_invoice_charges  one row each time "Additional Payment Required" raises an
- *                        invoice, keeping the amount it had before.
+ *   fee_invoice_charges  one row per change to what is owed: an extra charge (positive
+ *                        added_amount) or a discount (negative), keeping the
+ *                        amount the invoice had before, the reason and who did it.
  * fees_invoices.paid_amount / amount stay the totals every other page reads.
  */
 
@@ -98,16 +99,28 @@ if (!function_exists('fee_ledger_ensure')) {
         return round($t, 2);
     }
 
-    /** Status that follows from the totals, keeping a discounted status as it is. */
-    function fee_status_for(float $amount, float $paid, string $current): string
+    /**
+     * Status that follows from the totals. An invoice that had a discount and
+     * is now fully paid is "Paid (Discounted)".
+     */
+    function fee_status_for(float $amount, float $paid, string $current, bool $discounted = false): string
     {
+        if ($paid + 0.004 >= $amount && ($paid > 0.004 || $discounted)) {
+            return ($discounted || $current === 'Paid (Discounted)') ? 'Paid (Discounted)' : 'Paid';
+        }
         if ($paid <= 0.004) {
             return 'Unpaid';
         }
-        if ($paid + 0.004 >= $amount) {
-            return 'Paid';
-        }
         return $current === 'Paid (Discounted)' ? $current : 'Part Payment';
+    }
+
+    /** True when a discount (a negative adjustment) has been given on the invoice. */
+    function fee_invoice_discounted(PDO $pdo, int $invoiceId): bool
+    {
+        fee_ledger_ensure($pdo);
+        $st = $pdo->prepare('SELECT 1 FROM fee_invoice_charges WHERE invoice_id = ? AND added_amount < 0 LIMIT 1');
+        $st->execute([$invoiceId]);
+        return (bool) $st->fetchColumn();
     }
 
     /** Emails of a student's active parents. */

@@ -298,8 +298,8 @@
                                   </button>
                                   <div class="dropdown-menu dropdown-menu-right">
                                     <a class="dropdown-item"
-                                      href="update-invoice-status.php?id=<?= (int) $invoice['invoice_id'] ?>">Change
-                                      status</a>
+                                      href="update-invoice-status.php?id=<?= (int) $invoice['invoice_id'] ?>">Payments &amp;
+                                      discounts</a>
 
                                     <a class="dropdown-item <?php if (empty($invoice['parent_id'])) {
                                       echo 'disabled';

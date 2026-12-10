@@ -46,7 +46,7 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Change Invoice Status - Administration | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Invoice - Administration | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -180,7 +180,7 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <h1 class="page-title">Change Invoice Status</h1>
+            <h1 class="page-title">Invoice payments &amp; adjustments</h1>
             <div class="card shadow-sm mb-3">
               <div class="card-body">
                 <div class="row">
@@ -196,9 +196,11 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
                   <div class="mt-3 small" id="invCharges">
                     <strong>Original amount ₦<?= number_format(fee_original_amount($inv, $charges), 2) ?></strong>, then:
                     <ul class="mb-0 pl-3">
-                      <?php foreach ($charges as $c): ?>
-                        <li>+₦<?= number_format((float) $c['added_amount'], 2) ?> on <?= $hv(date('j M Y', strtotime((string) $c['created_at']))) ?>
-                          <?= $c['reason'] !== '' ? '(' . $hv($c['reason']) . ')' : '' ?> by <?= $hv($c['added_by_name']) ?></li>
+                      <?php foreach ($charges as $c): $amt = (float) $c['added_amount']; ?>
+                        <li class="<?= $amt < 0 ? 'text-success' : '' ?>">
+                          <?= $amt < 0 ? 'Discount −₦' . number_format(-$amt, 2) : 'Extra charge +₦' . number_format($amt, 2) ?>
+                          on <?= $hv(date('j M Y', strtotime((string) $c['created_at']))) ?>
+                          <?= $c['reason'] !== '' ? '(' . $hv($c['reason']) . ')' : '' ?> <span class="text-muted">by <?= $hv($c['added_by_name']) ?></span></li>
                       <?php endforeach; ?>
                     </ul>
                   </div>
@@ -290,87 +292,95 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
               </div>
             </div>
 
-            <h5 class="mt-2">Change status</h5>
-            <p class="text-muted small">Use this for corrections, discounts and extra charges. To add money received, use <em>Record a payment</em> above.</p>
-            <form class="needs-validation change_status">
-              <div class="modal-body p-4">
-
-                <div class="form-row">
-                  <div class="form-group col-12">
-                    <p>Invoice Status Descriptions:</p>
-
-                    <p>Unpaid: Payment has not been made yet.</p>
-                    <p>Part Payment: A portion of the amount has been paid, but not in full.</p>
-                    <p>Paid (Discounted): The full amount has been paid with an approved discount applied.</p>
-                    <p>Paid: The full amount has been completely paid.</p>
-                    <p>Additional Payment Required: The full amount was paid previously, but the required amount has
-                      increased, and additional payment is needed.</p>
+            <div class="row">
+              <div class="col-lg-6 mb-3">
+                <div class="card shadow-sm h-100">
+                  <div class="card-header"><strong><span class="fe fe-percent fe-14 mr-1 text-success"></span>Give a discount</strong></div>
+                  <div class="card-body">
+                    <p class="small text-muted">Lowers what is owed on this invoice, e.g. a sibling or staff-child discount approved by the school. Once the rest is paid the invoice shows <em>Paid (Discounted)</em>.</p>
+                    <?php if ($invBalance <= 0): ?>
+                      <p class="mb-0 text-muted">Nothing is left to pay on this invoice, so there is nothing to discount.</p>
+                    <?php else: ?>
+                      <form class="adjust-form" data-action="discount" autocomplete="off">
+                        <div class="form-row">
+                          <div class="form-group col-sm-5">
+                            <label for="discAmount">Discount (₦)</label>
+                            <input type="number" class="form-control" id="discAmount" name="amount" min="0.01" max="<?= $hv($invBalance) ?>" step="0.01" required placeholder="Up to ₦<?= number_format($invBalance, 2) ?>">
+                            <button type="button" class="btn btn-link btn-sm p-0 mt-1 disc-all" data-balance="<?= $hv($invBalance) ?>">Waive the whole balance</button>
+                          </div>
+                          <div class="form-group col-sm-7">
+                            <label for="discReason">Reason</label>
+                            <input type="text" class="form-control" id="discReason" name="reason" maxlength="255" required placeholder="e.g. Sibling discount, approved by the head">
+                          </div>
+                        </div>
+                        <div class="custom-control custom-checkbox mb-3">
+                          <input type="checkbox" class="custom-control-input" id="discNotify" name="notify" value="1" checked>
+                          <label class="custom-control-label" for="discNotify">Email the parents about the discount</label>
+                        </div>
+                        <button type="submit" class="btn btn-outline-success w-100">Apply discount</button>
+                      </form>
+                    <?php endif; ?>
                   </div>
                 </div>
+              </div>
+              <div class="col-lg-6 mb-3">
+                <div class="card shadow-sm h-100">
+                  <div class="card-header"><strong><span class="fe fe-plus-circle fe-14 mr-1 text-warning"></span>Add an extra charge</strong></div>
+                  <div class="card-body">
+                    <p class="small text-muted">Raises what is owed, e.g. an approved fee increase or a missed item. If the invoice was already paid it shows <em>Additional Payment Required</em> until the extra is paid.</p>
+                    <form class="adjust-form" data-action="charge" autocomplete="off">
+                      <div class="form-row">
+                        <div class="form-group col-sm-5">
+                          <label for="chargeAmount">Extra amount (₦)</label>
+                          <input type="number" class="form-control" id="chargeAmount" name="amount" min="0.01" step="0.01" required>
+                        </div>
+                        <div class="form-group col-sm-7">
+                          <label for="chargeReason">What it is for</label>
+                          <input type="text" class="form-control" id="chargeReason" name="reason" maxlength="255" required placeholder="e.g. Fee increase approved by the board">
+                        </div>
+                      </div>
+                      <div class="custom-control custom-checkbox mb-3">
+                        <input type="checkbox" class="custom-control-input" id="chargeNotify" name="notify" value="1" checked>
+                        <label class="custom-control-label" for="chargeNotify">Email the parents about the new balance</label>
+                      </div>
+                      <button type="submit" class="btn btn-outline-warning w-100">Add extra charge</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="small text-muted mb-2">The original amount and every discount or extra charge are kept in the list at the top of this page.</p>
 
-
+            <a class="small" data-toggle="collapse" href="#manualStatus" role="button" aria-expanded="false" aria-controls="manualStatus">Correct the status by hand (rarely needed)</a>
+            <div class="collapse" id="manualStatus">
+              <form class="needs-validation change_status card card-body shadow-sm mt-2">
+                <p class="small text-muted">Only for fixing an old record, for example an invoice marked paid before payments were recorded here. For money received, use <em>Record a payment</em>; for a mistake, use <em>Cancel payment</em> in the history.</p>
                 <div class="form-row">
-                  <div class="form-group col-12">
-                    <label for="status">Select Status</label>
-                    <select id="status" class="form-control select2" required name="status">
-                      <option value=''> </option>
-                      <option value='Unpaid'>Unpaid</option>
-                      <option value='Part Payment'>Part Payment</option>
-                      <option value='Paid (Discounted)'>Paid (Discounted)</option>
-                      <option value='Paid'>Paid</option>
-                      <option value='Additional Payment Required'>Additional Payment Required</option>
+                  <div class="form-group col-sm-6">
+                    <label for="status">Set status to</label>
+                    <select id="status" class="form-control" required name="status">
+                      <option value=''>Choose…</option>
+                      <option value='Unpaid'>Unpaid (nothing paid)</option>
+                      <option value='Part Payment'>Part Payment (enter the total paid)</option>
+                      <option value='Paid'>Paid in full</option>
                     </select>
                   </div>
-                </div>
-
-                <div class="form-row" id="paid-amount-row" style="display: none;">
-                  <div class="form-group col-12">
+                  <div class="form-group col-sm-6" id="paid-amount-row" style="display: none;">
                     <label for="paid-amount">Total paid so far (₦)</label>
                     <input type="number" id="paid-amount" class="form-control" name="paid_amount" min="0" step="0.01"
-                      value="<?= $invPaid > 0 ? $hv(round($invPaid, 2)) : '' ?>" placeholder="Enter the total paid so far">
-                    <small class="form-text text-muted">The total of all payments for this invoice, not just today's. For a second instalment, add it to the ₦<?= number_format($invPaid, 2) ?> already paid.</small>
+                      value="<?= $invPaid > 0 ? $hv(round($invPaid, 2)) : '' ?>">
                   </div>
                 </div>
-
-                <!-- Additional Payment Amount Input -->
-                <div class="form-row" id="additionalPaymentRow" style="display: none;">
-                  <div class="form-group col-12">
-                    <label for="additional_payment_amount">Additional Payment Amount</label>
-                    <input type="number" class="form-control" id="additional_payment_amount"
-                      name="additional_payment_amount" placeholder="Enter additional payment amount">
-                    <label for="charge_reason" class="mt-2">Reason <span class="text-muted">(optional)</span></label>
-                    <input type="text" class="form-control" id="charge_reason" name="charge_reason" maxlength="255" placeholder="e.g. Fee increase approved by the board">
-                    <small class="form-text text-muted">The invoice goes up by this amount. The original amount ₦<?= number_format(fee_original_amount($inv, $charges), 2) ?> is kept in the history.</small>
-                  </div>
-                </div>
-
                 <script>
                   document.getElementById('status').addEventListener('change', function () {
-                    var paidAmountRow = document.getElementById('paid-amount-row');
-                    var additionalPaymentRow = document.getElementById('additionalPaymentRow');
-
-
-                    if (this.value === 'Part Payment' || this.value === 'Paid (Discounted)') {
-                      paidAmountRow.style.display = 'block';
-                    } else {
-                      paidAmountRow.style.display = 'none';
-                    }
-
-                    if (this.value === 'Additional Payment Required') {
-                      additionalPaymentRow.style.display = 'block';
-                    } else {
-                      additionalPaymentRow.style.display = 'none';
-                    }
+                    document.getElementById('paid-amount-row').style.display = this.value === 'Part Payment' ? 'block' : 'none';
                   });
                 </script>
-
                 <input type="hidden" value="<?= (int) $inv['id'] ?>" name="invoice_id">
                 <input type="hidden" value="<?= $hv($_SESSION['csrf_token'] ?? '') ?>" name="csrf_token">
-              </div>
-              <div class="modal-footer d-flex justify-content-between">
-                <button type="submit" class="btn mb-2 btn-primary w-100">Update Status</button>
-              </div>
-            </form>
+                <div><button type="submit" class="btn btn-secondary">Save correction</button></div>
+              </form>
+            </div>
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
@@ -462,6 +472,16 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
       }).fail(function () { displayPopup('Could not save the payment. Try again.', false); btn.prop('disabled', false); });
     });
     $('.pay-void').tooltip({ placement: 'left', boundary: 'window' });
+    $('.disc-all').on('click', function () { $('#discAmount').val($(this).data('balance')); $('#discReason').trigger('focus'); });
+    $('.adjust-form').on('submit', function (e) {
+      e.preventDefault();
+      var f = $(this), btn = f.find('button[type=submit]').prop('disabled', true);
+      var data = f.serialize() + '&action=' + f.data('action') + '&invoice_id=<?= (int) $inv['id'] ?>&csrf_token=' + encodeURIComponent(<?= json_encode((string) ($_SESSION['csrf_token'] ?? '')) ?>);
+      $.post('fee-payment.php', data, null, 'json').done(function (r) {
+        displayPopup(r.message, r.success);
+        if (r.success) { setTimeout(function () { location.href = <?= json_encode($selfUrl) ?>; }, 1200); } else { btn.prop('disabled', false); }
+      }).fail(function () { displayPopup('Could not save. Try again.', false); btn.prop('disabled', false); });
+    });
     $(document).on('click', '.pay-void', function () {
       $(this).tooltip('hide');
       var b = $(this);

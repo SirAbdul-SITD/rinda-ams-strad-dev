@@ -26,8 +26,10 @@ if (!function_exists('fee_receipt_load')) {
         require_once __DIR__ . '/fee-ledger.php';
         try {
             $row['_payments'] = array_values(array_filter(fee_payments_for($pdo, (int) $row['id']), fn($p) => empty($p['voided_at'])));
+            $row['_charges'] = fee_charges_for($pdo, (int) $row['id']);
         } catch (Throwable $e) {
             $row['_payments'] = [];
+            $row['_charges'] = [];
         }
         return $row;
     }
@@ -144,7 +146,14 @@ if (!function_exists('fee_receipt_load')) {
       <thead><tr><th>Description</th><th class="n">Amount</th></tr></thead>
       <tbody>
         <tr><td><?= $h($inv['type']) ?><?= trim((string) $inv['validity']) !== '' ? ' <span style="color:#6b7280">(' . $h($inv['validity']) . ')</span>' : '' ?></td>
-          <td class="n"><?= $naira($amount) ?></td></tr>
+          <td class="n"><?= $naira(!empty($inv['_charges']) ? $inv['_charges'][0]['amount_before'] : $amount) ?></td></tr>
+        <?php foreach ($inv['_charges'] ?? [] as $c): $ca = (float) $c['added_amount']; ?>
+          <tr><td style="color:#6b7280"><?= $ca < 0 ? 'Discount' : 'Extra charge' ?><?= $c['reason'] !== '' ? ': ' . $h($c['reason']) : '' ?></td>
+            <td class="n"><?= $ca < 0 ? '&minus;' . $naira(-$ca) : '+' . $naira($ca) ?></td></tr>
+        <?php endforeach; ?>
+        <?php if (!empty($inv['_charges'])): ?>
+          <tr><td><strong>Total due</strong></td><td class="n"><strong><?= $naira($amount) ?></strong></td></tr>
+        <?php endif; ?>
         <?php if ($discount > 0): ?>
           <tr><td>Discount approved</td><td class="n">&minus;<?= $naira($discount) ?></td></tr>
         <?php endif; ?>
