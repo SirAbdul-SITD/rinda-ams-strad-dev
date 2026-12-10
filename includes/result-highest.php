@@ -13,6 +13,8 @@
 /**
  * @param string $who 'main'   = students whose class_id is $classId
  *                    'second' = students whose class_id or 2ndClass_id is $classId
+ *                    'subjects' = everyone with marks in $classId's subjects that
+ *                                 term (past terms: classmates then, not today)
  */
 function result_highest_score(PDO $pdo, string $who, $classId, $subjectId, $session, $term, string $exams, int $bestCa)
 {
@@ -27,12 +29,14 @@ function result_highest_score(PDO $pdo, string $who, $classId, $subjectId, $sess
 /** @return array<string, float|int> subject_id => highest total */
 function result_highest_scores_for_class(PDO $pdo, string $who, $classId, $session, $term, string $exams, int $bestCa): array
 {
-    $studentWhere = $who === 'second'
-        ? 's.class_id = ? OR s.`2ndClass_id` = ?'
-        : 's.class_id = ?';
     $params = [$exams, $session, $term, $classId];
-    if ($who === 'second') {
+    if ($who === 'subjects') {
+        $filter = 'm.subject_id IN (SELECT sb.id FROM subjects sb WHERE sb.class_id = ?)';
+    } elseif ($who === 'second') {
+        $filter = 'm.student_id IN (SELECT s.id FROM students s WHERE s.class_id = ? OR s.`2ndClass_id` = ?)';
         $params[] = $classId;
+    } else {
+        $filter = 'm.student_id IN (SELECT s.id FROM students s WHERE s.class_id = ?)';
     }
     // Same join and filters as the old per-student queries. is_exam is NULL
     // when the type has no name; such rows were ignored by both old queries.
@@ -40,7 +44,7 @@ function result_highest_scores_for_class(PDO $pdo, string $who, $classId, $sessi
               FROM assessment_marks m
              INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
              WHERE m.session = ? AND m.term = ?
-               AND m.student_id IN (SELECT s.id FROM students s WHERE $studentWhere)
+               AND $filter
              ORDER BY m.id";
     $st = $pdo->prepare($sql);
     $st->execute($params);

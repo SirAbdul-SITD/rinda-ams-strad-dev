@@ -2,6 +2,7 @@
 require_once('../settings.php');
 require_once __DIR__ . '/../../includes/grading.php';
 require_once __DIR__ . '/../../includes/result-highest.php';
+require_once __DIR__ . '/../../includes/result-class.php';
 $GRADING = grading_scale($pdo);
 $GRADE_BEST_CA = grading_best_ca($pdo);
 
@@ -293,6 +294,14 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             $stmt->execute();
             $student = $stmt->fetch(PDO::FETCH_ASSOC);
 
+            // Past session/term: use the class(es) the student was in then (includes/result-class.php).
+            $RC = $student ? result_term_classes($pdo, $student, $session, $term) : ['past' => false, 'from_marks' => false];
+            if ($student) {
+              $student = result_apply_term_classes($student, $RC);
+            }
+            $RESULT_PAST = !empty($RC['past']);
+
+
 
 
 
@@ -416,7 +425,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                   $stmt->bindParam(':class_id', $class_id);
                                   $stmt->execute();
                                   $row_count = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                                  echo displayIfEmpty(count($row_count));
+                                  echo displayIfEmpty($RESULT_PAST ? result_class_size($pdo, $class_id, $session, $term, true) : count($row_count));
 
                                   ?>
                                 </p>
@@ -545,7 +554,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     <?php
                     $class_id = $student['class_id'];
                     // Query to fetch subjects for the class
-                    $query_subjects = "SELECT * FROM subjects WHERE class_id = :class_id AND status = 1 ORDER BY subject ASC";
+                    // Past terms also list subjects switched off since, so their marks still show.
+                    $query_subjects = "SELECT * FROM subjects WHERE class_id = :class_id" . ($RESULT_PAST ? "" : " AND status = 1") . " ORDER BY subject ASC";
                     $stmt_subjects = $pdo->prepare($query_subjects);
                     $stmt_subjects->bindParam(':class_id', $class_id, PDO::PARAM_INT);
                     $stmt_subjects->execute();
@@ -621,7 +631,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
                       // Highest total in the class for this subject (one query per class, see includes/result-highest.php).
-                      $max_total_marks = result_highest_score($pdo, 'main', $class_id, $subject_id, $session, $term, $exams, (int) $GRADE_BEST_CA);
+                      $max_total_marks = result_highest_score($pdo, $RESULT_PAST ? 'subjects' : 'main', $class_id, $subject_id, $session, $term, $exams, (int) $GRADE_BEST_CA);
                       echo "<td>" . $max_total_marks . "</td>";
                     }
                     ?>
@@ -747,7 +757,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
                         // Initialize variables for tracking the highest total marks and the student with those marks
                         // Highest total in the class for this subject (one query per class, see includes/result-highest.php).
-                      $max_total_marks = result_highest_score($pdo, 'second', $islamiyyaClass_id, $subject_id, $session, $term, $exams, (int) $GRADE_BEST_CA);
+                      $max_total_marks = result_highest_score($pdo, $RESULT_PAST ? 'subjects' : 'second', $islamiyyaClass_id, $subject_id, $session, $term, $exams, (int) $GRADE_BEST_CA);
                       echo "<td>" . $max_total_marks . "</td>";
                       }
                       ?>

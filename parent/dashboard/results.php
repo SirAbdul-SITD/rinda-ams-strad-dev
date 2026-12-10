@@ -2,6 +2,7 @@
 require_once('../settings.php');
 require_once __DIR__ . '/../../includes/grading.php';
 require_once __DIR__ . '/../../includes/result-highest.php';
+require_once __DIR__ . '/../../includes/result-class.php';
 $GRADING = grading_scale($pdo);
 $GRADE_BEST_CA = grading_best_ca($pdo);
 
@@ -379,7 +380,15 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             $stmt->execute();
             $student = $stmt->fetch(PDO::FETCH_ASSOC);
 
-            if ($session === '2023/2024') {
+            // Past session/term: use the class(es) the student was in then (includes/result-class.php).
+            $RC = $student ? result_term_classes($pdo, $student, $session, $term) : ['past' => false, 'from_marks' => false];
+            if ($student) {
+              $student = result_apply_term_classes($student, $RC);
+            }
+            $RESULT_PAST = !empty($RC['past']);
+
+
+            if ($session === '2023/2024' && empty($RC['from_marks'])) {
               $currentClassId = $student['class_id'];
               $currentClass = $student['class'];
               $currentSectionId = $student['section_id'];
@@ -532,7 +541,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                   $stmt->bindParam(':class_id', $class_id);
                                   $stmt->execute();
                                   $row_count = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                                  echo displayIfEmpty(count($row_count));
+                                  echo displayIfEmpty($RESULT_PAST ? result_class_size($pdo, $class_id, $session, $term, true) : count($row_count));
 
                                   ?>
                                 </p>
@@ -731,7 +740,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
                       // Highest total in the class for this subject (one query per class, see includes/result-highest.php).
-                      $max_total_marks = result_highest_score($pdo, 'main', $class_id, $subject_id, $session, $term, $exams, (int) $GRADE_BEST_CA);
+                      $max_total_marks = result_highest_score($pdo, $RESULT_PAST ? 'subjects' : 'main', $class_id, $subject_id, $session, $term, $exams, (int) $GRADE_BEST_CA);
                       echo "<td>" . $max_total_marks . "</td>";
                     }
                     ?>
@@ -745,7 +754,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           <?php
           if ($student['multiClass'] == 1) {
 
-            if ($session === '2023/2024') {
+            if ($session === '2023/2024' && empty($RC['from_marks'])) {
               $currentClassId = $student['2ndClass_id'];
               // $currentClass = $student['class'];
               $currentSectionId = 3;
@@ -891,7 +900,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
                         // Initialize variables for tracking the highest total marks and the student with those marks
                         // Highest total in the class for this subject (one query per class, see includes/result-highest.php).
-                      $max_total_marks = result_highest_score($pdo, 'second', $islamiyyaClass_id, $subject_id, $session, $term, $exams, (int) $GRADE_BEST_CA);
+                      $max_total_marks = result_highest_score($pdo, $RESULT_PAST ? 'subjects' : 'second', $islamiyyaClass_id, $subject_id, $session, $term, $exams, (int) $GRADE_BEST_CA);
                       echo "<td>" . $max_total_marks . "</td>";
                       }
                       ?>
