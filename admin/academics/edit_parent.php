@@ -1,4 +1,99 @@
-<?php require('../settings.php');
+<?php
+// Admin > Parents > Edit: only when the super admin allows it (Settings > Permissions).
+require_once '../settings.php';
+require_once __DIR__ . '/../../includes/admin-permissions.php';
+
+if (!admin_can($pdo, 'edit_parents')) {
+    $_SESSION['parent_flash'] = 'Editing parent details is not allowed for admins. Ask the super admin to allow it in Settings > Permissions.';
+    $pid = (int) ($_POST['parent_id'] ?? $_GET['parent_id'] ?? 0);
+    header('Location: ' . ($pid > 0 ? 'parent.php?parent_id=' . $pid : 'parents.php'));
+    exit;
+}
+
+$h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+
+if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrf = $_SESSION['csrf_token'];
+
+$states = ['FCT', 'Abia', 'Adamawa', 'Akwa Ibom', 'Anambra', 'Bauchi', 'Bayelsa', 'Benue', 'Borno', 'Cross River',
+    'Delta', 'Ebonyi', 'Edo', 'Ekiti', 'Enugu', 'Gombe', 'Imo', 'Jigawa', 'Kaduna', 'Kano', 'Katsina', 'Kebbi', 'Kogi',
+    'Kwara', 'Lagos', 'Nasarawa', 'Niger', 'Ogun', 'Ondo', 'Osun', 'Oyo', 'Plateau', 'Rivers', 'Sokoto', 'Taraba',
+    'Yobe', 'Zamfara'];
+$roles = ['Father', 'Mother', 'Guardian', 'Parent'];
+
+$parent_id = (int) ($_POST['parent_id'] ?? $_GET['parent_id'] ?? 0);
+$errors = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save'])) {
+    if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+        $errors[] = 'Invalid session. Please refresh and try again.';
+    }
+    $in = [];
+    foreach (['firstName' => 100, 'lastName' => 100, 'email' => 255, 'phoneNumber' => 200, 'address' => 5000, 'state' => 100,
+              'city' => 255, 'state_of_origin' => 100, 'occupation' => 255, 'office_address' => 2500, 'ps' => 5000, 'role' => 50] as $k => $max) {
+        $in[$k] = mb_substr(trim((string) ($_POST[$k] ?? '')), 0, $max);
+    }
+    $in['status'] = ($_POST['status'] ?? '1') === '0' ? 0 : 1;
+
+    if ($in['firstName'] === '' || $in['lastName'] === '') {
+        $errors[] = 'First name and last name are required.';
+    }
+    if ($in['email'] !== '' && !filter_var($in['email'], FILTER_VALIDATE_EMAIL)) {
+        $errors[] = 'Enter a valid email address.';
+    }
+    if ($in['phoneNumber'] === '') {
+        $errors[] = 'Phone number is required.';
+    }
+    if ($in['role'] !== '' && !in_array($in['role'], $roles, true)) {
+        $in['role'] = 'Parent';
+    }
+
+    if (!$errors) {
+        try {
+            if ($in['email'] !== '') {
+                $dup = $pdo->prepare('SELECT id FROM parents WHERE email = ? AND id <> ? LIMIT 1');
+                $dup->execute([$in['email'], $parent_id]);
+                if ($dup->fetchColumn()) {
+                    $errors[] = 'Another parent already uses this email address.';
+                }
+            }
+            if (!$errors) {
+                $stmt = $pdo->prepare('UPDATE parents SET firstName = ?, lastName = ?, email = ?, phoneNumber = ?, address = ?,
+                    state = ?, city = ?, state_of_origin = ?, occupation = ?, office_address = ?, ps = ?, role = ?, status = ?
+                    WHERE id = ?');
+                $stmt->execute([$in['firstName'], $in['lastName'], $in['email'] ?: null, $in['phoneNumber'], $in['address'] ?: null,
+                    $in['state'] ?: null, $in['city'] ?: null, $in['state_of_origin'] ?: null, $in['occupation'] ?: null,
+                    $in['office_address'] ?: null, $in['ps'] ?: null, $in['role'] ?: null, $in['status'], $parent_id]);
+                $_SESSION['parent_flash'] = $in['status'] === 1
+                    ? 'Parent details updated.'
+                    : 'Parent marked inactive. They no longer appear in the parents list.';
+                header('Location: ' . ($in['status'] === 1 ? 'parent.php?parent_id=' . $parent_id : 'parents.php'));
+                exit;
+            }
+        } catch (PDOException $e) {
+            error_log('edit_parent.php: ' . $e->getMessage());
+            $errors[] = 'Could not save the changes. Please try again.';
+        }
+    }
+}
+
+$parent = null;
+if ($parent_id > 0) {
+    $stmt = $pdo->prepare('SELECT * FROM parents WHERE id = ?');
+    $stmt->execute([$parent_id]);
+    $parent = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+}
+if (!$parent) {
+    header('Location: parents.php');
+    exit;
+}
+// After a failed save, show what was typed
+if ($errors && isset($in)) {
+    $parent = array_merge($parent, $in);
+}
+$v = fn($k) => $h($parent[$k] ?? '');
 
 ?>
 <!doctype html>
@@ -22,7 +117,6 @@
   <link rel="stylesheet" href="../css/select2.css">
   <link rel="stylesheet" href="../css/dropzone.css">
   <link rel="stylesheet" href="../css/uppy.min.css">
-  <link rel="stylesheet" href="../css/jquery.steps.css">
   <link rel="stylesheet" href="../css/jquery.timepicker.css">
   <link rel="stylesheet" href="../css/quill.snow.css">
   <!-- Date Range Picker CSS -->
@@ -140,202 +234,113 @@
     <?php require __DIR__ . '/sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12 col-lg-10">
-            <h3 class="page-title">Edit Parent</h3>
-            <div class="card my-4">
-              <div class="card-header">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10">
+        <a href="parent.php?parent_id=<?= (int) $parent_id ?>" class="text-muted small"><span class="fe fe-arrow-left mr-1"></span>Back to parent</a>
+        <h3 class="page-title mt-1">Edit Parent: <?= $h(($parent['firstName'] ?? '') . ' ' . ($parent['lastName'] ?? '')) ?></h3>
 
+        <?php if ($errors): ?>
+          <div class="alert alert-danger"><?= implode('<br>', array_map($h, $errors)) ?></div>
+        <?php endif; ?>
+
+        <form method="post" class="card shadow my-3">
+          <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+          <input type="hidden" name="parent_id" value="<?= (int) $parent_id ?>">
+          <input type="hidden" name="save" value="1">
+          <div class="card-body">
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="firstName">First Name *</label>
+                <input class="form-control" id="firstName" name="firstName" required maxlength="100" value="<?= $v('firstName') ?>">
               </div>
-              <div class="card-body">
-                <form id="example-form" action="parent-dump.php" method="POST">
-                  <div id="wizard">
-
-
-                    <h3>Personal Info</h3>
-                    <section>
-
-                      <div id="fatherInfo" class="parent-info" style="display: block;">
-                        <div class="row">
-                          <!-- Personal Information -->
-                          <div class="col-md-6">
-                            <div class="form-group">
-                              <label for="firstName">First Name *</label>
-                              <input id="firstName" name="firstName" type="text" class="form-control required">
-                            </div>
-                          </div>
-                          <div class="col-md-6">
-                            <div class="form-group">
-                              <label for="lastName">Last Name *</label>
-                              <input id="lastName" name="lastName" type="text" class="form-control required">
-                            </div>
-                          </div>
-                        </div>
-                        <div class="row">
-                          <!-- Email and Phone Number -->
-                          <div class="col-md-6">
-                            <div class="form-group">
-                              <label for="email">Email</label>
-                              <input id="email" name="email" type="email" class="form-control">
-                            </div>
-                          </div>
-                          <div class="col-md-6">
-                            <div class="form-group">
-                              <label for="phoneNumber">Phone Number *</label>
-                              <input id="phoneNumber" name="phoneNumber" type="tel" class="form-control required">
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-
-
-
-                      <div class="help-text text-muted">(*) Mandatory</div>
-                    </section>
-
-
-                    <h3>Address</h3>
-                    <section>
-
-                      <div id="motherInfo" class="parent-info">
-                        <h5>Mother's Info</h5>
-
-
-                        <div class="row">
-                          <!-- Address and City -->
-                          <div class="col-md-6">
-                            <div class="form-group">
-                              <label for="address">Address *</label>
-                              <input id="address" name="address" type="text" class="form-control" required>
-                            </div>
-                          </div>
-                          <div class="col-md-6">
-                            <div class="form-group">
-                              <label for="country">Country *</label>
-                              <select id="country" name="country" class="form-control required">
-                                <option value="nigeria" selected>Nigerian</option>
-                                <!-- <option value="other">Other</option> -->
-                              </select>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div class="row">
-                          <!-- State and Country -->
-                          <div class="col-md-6">
-                            <div class="form-group">
-                              <label for="state">State *</label>
-                              <select id="state" name="state" class="form-control required">
-                                <option value="">Select State</option>
-                                <option value="FCT">FCT</option>
-                                <option value="Abia">Abia</option>
-                                <option value="Adamawa">Adamawa</option>
-                                <option value="Akwa Ibom">Akwa Ibom</option>
-                                <option value="Anambra">Anambra</option>
-                                <option value="Bauchi">Bauchi</option>
-                                <option value="Bayelsa">Bayelsa</option>
-                                <option value="Benue">Benue</option>
-                                <option value="Borno">Borno</option>
-                                <option value="Cross River">Cross River</option>
-                                <option value="Delta">Delta</option>
-                                <option value="Ebonyi">Ebonyi</option>
-                                <option value="Edo">Edo</option>
-                                <option value="Ekiti">Ekiti</option>
-                                <option value="Enugu">Enugu</option>
-                                <option value="Gombe">Gombe</option>
-                                <option value="Imo">Imo</option>
-                                <option value="Jigawa">Jigawa</option>
-                                <option value="Kaduna">Kaduna</option>
-                                <option value="Kano">Kano</option>
-                                <option value="Katsina">Katsina</option>
-                                <option value="Kebbi">Kebbi</option>
-                                <option value="Kogi">Kogi</option>
-                                <option value="Kwara">Kwara</option>
-                                <option value="Lagos">Lagos</option>
-                                <option value="Nasarawa">Nasarawa</option>
-                                <option value="Niger">Niger</option>
-                                <option value="Ogun">Ogun</option>
-                                <option value="Ondo">Ondo</option>
-                                <option value="Osun">Osun</option>
-                                <option value="Oyo">Oyo</option>
-                                <option value="Plateau">Plateau</option>
-                                <option value="Rivers">Rivers</option>
-                                <option value="Sokoto">Sokoto</option>
-                                <option value="Taraba">Taraba</option>
-                                <option value="Yobe">Yobe</option>
-                                <option value="Zamfara">Zamfara</option>
-                              </select>
-
-                            </div>
-                          </div>
-                          <div class="col-md-6">
-                            <div class="form-group">
-                              <label for="city">City *</label>
-                              <select id="city" name="city" class="form-control required">
-                                <option value="">Select City</option>
-                              </select>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="help-text text-muted">(*) Mandatory</div>
-                    </section>
-
-
-
-
-                    <h3>Extras</h3>
-                    <section>
-
-                      <div id="guardianInfo" class="parent-info">
-
-                        <div class="row">
-                          <!-- Occupation and Photo -->
-                          <div class="col-md-6">
-                            <div class="form-group">
-                              <label for="occupation">Occupation</label>
-                              <input id="occupation" name="occupation" type="text" class="form-control">
-                            </div>
-                          </div>
-                          <div class="col-md-6">
-                            <div class="form-group">
-                              <label for="photo">Photo</label>
-                              <div class="custom-file mb-3">
-                                <label class="custom-file-label" for="photo">Choose Photo...</label>
-                                <input type="file" class="custom-file-input" id="photo" name="photo">
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="help-text text-muted">(*) Mandatory</div>
-                    </section>
-
-
-
-
-                    <h3>Finish</h3>
-                    <section>
-
-                      <p>Kindly review and confirm the accuracy of the provided information, ensuring it is free from
-                        errors. Select "Finish" to proceed with adding a new student or "Previous" to review the input.
-                      </p>
-
-                      <!-- <input id="acceptTerms" name="acceptTerms" type="checkbox" class="required"> <label
-                        for="acceptTerms">Information is accurate.</label> -->
-                    </section>
-
-
-
-
-                  </div>
-                </form>
-              </div> <!-- .card-body -->
-            </div> <!-- .card -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
+              <div class="form-group col-md-6">
+                <label for="lastName">Last Name *</label>
+                <input class="form-control" id="lastName" name="lastName" required maxlength="100" value="<?= $v('lastName') ?>">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="email">Email</label>
+                <input type="email" class="form-control" id="email" name="email" maxlength="255" value="<?= $v('email') ?>">
+                <small class="form-text text-muted">Used for the parent portal login and fee reminders.</small>
+              </div>
+              <div class="form-group col-md-6">
+                <label for="phoneNumber">Phone Number *</label>
+                <input class="form-control" id="phoneNumber" name="phoneNumber" required maxlength="200" value="<?= $v('phoneNumber') ?>">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-4">
+                <label for="role">Relationship</label>
+                <select class="custom-select" id="role" name="role">
+                  <option value="">—</option>
+                  <?php foreach ($roles as $r): ?>
+                    <option value="<?= $h($r) ?>"<?= ($parent['role'] ?? '') === $r ? ' selected' : '' ?>><?= $h($r) ?></option>
+                  <?php endforeach; ?>
+                </select>
+              </div>
+              <div class="form-group col-md-4">
+                <label for="occupation">Occupation</label>
+                <input class="form-control" id="occupation" name="occupation" maxlength="255" value="<?= $v('occupation') ?>">
+              </div>
+              <div class="form-group col-md-4">
+                <label for="status">Status</label>
+                <select class="custom-select" id="status" name="status">
+                  <option value="1"<?= (int) ($parent['status'] ?? 1) === 1 ? ' selected' : '' ?>>Active</option>
+                  <option value="0"<?= (int) ($parent['status'] ?? 1) !== 1 ? ' selected' : '' ?>>Inactive (hide from parents list)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="address">Home Address</label>
+              <textarea class="form-control" id="address" name="address" rows="2"><?= $v('address') ?></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-4">
+                <label for="state">State of Residence</label>
+                <select class="custom-select" id="state" name="state">
+                  <option value="">Select State</option>
+                  <?php foreach ($states as $st): ?>
+                    <option value="<?= $h($st) ?>"<?= ($parent['state'] ?? '') === $st ? ' selected' : '' ?>><?= $h($st) ?></option>
+                  <?php endforeach; ?>
+                  <?php if (!empty($parent['state']) && !in_array($parent['state'], $states, true)): ?>
+                    <option value="<?= $v('state') ?>" selected><?= $v('state') ?></option>
+                  <?php endif; ?>
+                </select>
+              </div>
+              <div class="form-group col-md-4">
+                <label for="city">City</label>
+                <input class="form-control" id="city" name="city" maxlength="255" value="<?= $v('city') ?>">
+              </div>
+              <div class="form-group col-md-4">
+                <label for="state_of_origin">State of Origin</label>
+                <select class="custom-select" id="state_of_origin" name="state_of_origin">
+                  <option value="">Select State</option>
+                  <?php foreach ($states as $st): ?>
+                    <option value="<?= $h($st) ?>"<?= ($parent['state_of_origin'] ?? '') === $st ? ' selected' : '' ?>><?= $h($st) ?></option>
+                  <?php endforeach; ?>
+                  <?php if (!empty($parent['state_of_origin']) && !in_array($parent['state_of_origin'], $states, true)): ?>
+                    <option value="<?= $v('state_of_origin') ?>" selected><?= $v('state_of_origin') ?></option>
+                  <?php endif; ?>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="office_address">Office Address</label>
+              <textarea class="form-control" id="office_address" name="office_address" rows="2"><?= $v('office_address') ?></textarea>
+            </div>
+            <div class="form-group">
+              <label for="ps">Parenting style adopted at home</label>
+              <textarea class="form-control" id="ps" name="ps" rows="2"><?= $v('ps') ?></textarea>
+            </div>
+          </div>
+          <div class="card-footer text-right">
+            <a href="parent.php?parent_id=<?= (int) $parent_id ?>" class="btn btn-secondary mr-2">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
       </div> <!-- .container-fluid -->
 
       <!-- Notifications modal -->
@@ -667,682 +672,6 @@
     }
   </script>
   <script src="../js/apps.js"></script>
-
-
-
-
-  <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
-  <script>
-    $(document).ready(function () {
-      // Define citiesByState object
-      const citiesByState = {
-        "FCT": [
-          "Abuja",
-          "Gwagwalada",
-          "Kuje",
-          "Abaji",
-          "Bwari",
-          "Kwali"
-        ],
-        "Abia": [
-          "Aba",
-          "Umuahia",
-          "Arochukwu",
-          "Ohafia",
-          "Bende",
-          "Isuikwuato",
-          "Umunneochi",
-          "Ikwuano",
-          "Ukwa West",
-          "Ukwa East",
-          "Obingwa",
-          "Osisioma",
-          "Isiala Ngwa North",
-          "Isiala Ngwa South",
-          "Ugwunagbo",
-          "Ukwa East"
-        ],
-        "Adamawa": [
-          "Yola",
-          "Jimeta",
-          "Mubi",
-          "Ganye",
-          "Hong",
-          "Gombi",
-          "Numan",
-          "Michika",
-          "Madagali",
-          "Song",
-          "Toungo",
-          "Mayo-Belwa",
-          "Fufure",
-          "Demsa",
-          "Jada",
-          "Guyuk",
-          "Fufore"
-        ],
-        "Akwa Ibom": [
-          "Uyo",
-          "Eket",
-          "Ikot Ekpene",
-          "Oron",
-          "Ikot Abasi",
-          "Etinan",
-          "Abak",
-          "Ibiono Ibom",
-          "Itu",
-          "Ika",
-          "Uruan",
-          "Ibesikpo Asutan",
-          "Obot Akara",
-          "Ikono",
-          "Essien Udim",
-          "Nsit Atai",
-          "Nsit Ubium",
-          "Ini",
-          "Ukanafun",
-          "Ikot Okpora"
-        ],
-        "Anambra": [
-          "Awka",
-          "Onitsha",
-          "Nnewi",
-          "Aguata",
-          "Njikoka",
-          "Idemili North",
-          "Anaocha",
-          "Dunukofia",
-          "Idemili South",
-          "Oyi",
-          "Orumba North",
-          "Orumba South",
-          "Ekwusigo",
-          "Ogbaru",
-          "Anambra East",
-          "Anambra West",
-          "Ayamelum"
-        ],
-        "Bauchi": [
-          "Bauchi",
-          "Azare",
-          "Misau",
-          "Jama'are",
-          "Katagum",
-          "Tafawa Balewa",
-          "Dass",
-          "Ganjuwa",
-          "Ningi",
-          "Zaki",
-          "Itas/Gadau",
-          "Toro",
-          "Alkaleri",
-          "Darazo",
-          "Giade",
-          "Warji",
-          "Damban",
-          "Kirfi",
-          "Bogoro",
-          "Shira"
-        ],
-        "Bayelsa": [
-          "Yenagoa",
-          "Brass",
-          "Sagbama",
-          "Ogbia",
-          "Nembe",
-          "Ekeremor",
-          "Kolokuma/Opokuma",
-          "Southern Ijaw",
-          "Brass",
-          "Yenagoa",
-          "Ekeremor",
-          "Sagbama"
-        ],
-        "Benue": [
-          "Makurdi",
-          "Gboko",
-          "Otukpo",
-          "Katsina-Ala",
-          "Ukum",
-          "Vandeikya",
-          "Gwer East",
-          "Buruku",
-          "Logo",
-          "Kwande",
-          "Agatu",
-          "Guma",
-          "Gwer West",
-          "Tarka",
-          "Oju",
-          "Oturkpo",
-          "Obi",
-          "Konshisha",
-          "Ado"
-        ],
-        "Borno": [
-          "Maiduguri",
-          "Jere",
-          "Marte",
-          "Gwoza",
-          "Monguno",
-          "Damboa",
-          "Konduga",
-          "Askira/Uba",
-          "Bama",
-          "Ngala",
-          "Kaga",
-          "Abadam",
-          "Nganzai",
-          "Magumeri",
-          "Kukawa",
-          "Guzamala",
-          "Mobbar"
-        ],
-        "Cross River": [
-          "Calabar",
-          "Akamkpa",
-          "Ikom",
-          "Obudu",
-          "Ogoja",
-          "Obanliku",
-          "Bekwarra",
-          "Yala",
-          "Boki",
-          "Biase",
-          "Abi",
-          "Etung",
-          "Bakassi",
-          "Yakurr",
-          "Ugep",
-          "Okpoma"
-        ],
-        "Delta": [
-          "Asaba",
-          "Warri",
-          "Ughelli",
-          "Sapele",
-          "Ozoro",
-          "Agbor",
-          "Effurun",
-          "Koko",
-          "Issele-Uku",
-          "Abraka",
-          "Ogwashi-Uku",
-          "Uvwie",
-          "Orerokpe",
-          "Oleh",
-          "Owa-Oyibu",
-          "Otor-Owhe",
-          "Patani",
-          "Ughoton"
-        ],
-        "Ebonyi": [
-          "Abakaliki",
-          "Afikpo",
-          "Onueke",
-          "Izzi",
-          "Ezza",
-          "Ishielu",
-          "Ohaukwu",
-          "Onicha",
-          "Ikwo",
-          "Afikpo",
-          "Ezzamgbo",
-          "Ezza",
-          "Onicha"
-        ],
-        "Edo": [
-          "Benin City",
-          "Auchi",
-          "Uromi",
-          "Ikpoba-Okha",
-          "Igarra",
-          "Ekpoma",
-          "Sabongida-Ora",
-          "Igueben",
-          "Ubiaja",
-          "Auchi",
-          "Igueben",
-          "Ekpoma",
-          "Uromi",
-          "Auchi"
-        ],
-        "Ekiti": [
-          "Ado Ekiti",
-          "Ikere Ekiti",
-          "Ikole Ekiti",
-          "Araromi Oke",
-          "Omuo Ekiti",
-          "Ijero Ekiti",
-          "Ode Ekiti",
-          "Ipoti Ekiti",
-          "Igede Ekiti",
-          "Emure Ekiti",
-          "Oye Ekiti",
-          "Ido Ekiti",
-          "Ilawe Ekiti",
-          "Ise Ekiti",
-          "Ikun Ekiti",
-          "Iloro Ekiti"
-        ],
-        "Enugu": [
-          "Enugu",
-          "Nsukka",
-          "Agbani",
-          "Awgu",
-          "Udi",
-          "Oji River",
-          "Nsukka",
-          "Enugu Ezike",
-          "Nsukka",
-          "Enugu Ngwo",
-          "Ozalla"
-        ],
-        "Gombe": [
-          "Gombe",
-          "Kaltungo",
-          "Billiri",
-          "Dukku",
-          "Balanga",
-          "Nafada",
-          "Deba",
-          "Bajoga",
-          "Dadin Kowa",
-          "Duku",
-          "Tumu",
-          "Bogoro"
-        ],
-        "Imo": [
-          "Owerri",
-          "Okigwe",
-          "Orlu",
-          "Mbaise",
-          "Oguta",
-          "Orlu",
-          "Nkwerre",
-          "Aboh Mbaise",
-          "Owerri West",
-          "Isu",
-          "Ngor Okpala",
-          "Obowo",
-          "Owerri North",
-          "Ikeduru",
-          "Ohaji/Egbema"
-        ],
-        "Jigawa": [
-          "Dutse",
-          "Birnin Kudu",
-          "Hadejia",
-          "Kazaure",
-          "Gumel",
-          "Kiyawa",
-          "Gwaram",
-          "Ringim",
-          "Babura",
-          "Kaugama",
-          "Maigatari",
-          "Gagarawa"
-        ],
-        "Kaduna": [
-          "Kaduna",
-          "Zaria",
-          "Kafanchan",
-          "Soba",
-          "Jere",
-          "Kaura",
-          "Zangon Kataf",
-          "Kagarko",
-          "Sabon Gari",
-          "Ikara",
-          "Makarfi",
-          "Kudan",
-          "Giwa"
-        ],
-        "Kano": [
-          "Kano",
-          "Gwale",
-          "Fagge",
-          "Dala",
-          "Nassarawa",
-          "Tarauni",
-          "Kumbotso",
-          "Ungogo",
-          "Dawakin Kudu",
-          "Kura",
-          "Madobi",
-          "Garko",
-          "Rano"
-        ],
-        "Katsina": [
-          "Katsina",
-          "Daura",
-          "Funtua",
-          "Malumfashi",
-          "Kankia",
-          "Mani",
-          "Dutsin Ma",
-          "Batsari",
-          "Safana",
-          "Danja",
-          "Kafur",
-          "Charanchi"
-        ],
-        "Kebbi": [
-          "Birnin Kebbi",
-          "Yauri",
-          "Argungu",
-          "Zuru",
-          "Jega",
-          "Dandi",
-          "Aleiro",
-          "Bunza",
-          "Wasagu",
-          "Augie",
-          "Maiyama",
-          "Bagudo"
-        ],
-        "Kogi": [
-          "Lokoja",
-          "Okene",
-          "Anyigba",
-          "Idah",
-          "Ankpa",
-          "Ogaminana",
-          "Kabba",
-          "Ejule",
-          "Ochadamu",
-          "Isanlu",
-          "Idah",
-          "Ajaokuta",
-          "Ibaji",
-          "Igalamela-Odolu",
-          "Dekina",
-          "Ankpa",
-          "Olamaboro"
-        ],
-        "Kwara": [
-          "Ilorin",
-          "Offa",
-          "Omu Aran",
-          "Lafiagi",
-          "Kaiama",
-          "Jebba",
-          "Pategi",
-          "Ilorin",
-          "Eruwa",
-          "Bode Saadu",
-          "Oke-Onigbin",
-          "Owode"
-        ],
-        "Lagos": [
-          "Lagos",
-          "Ikeja",
-          "Lekki",
-          "Victoria Island",
-          "Epe",
-          "Badagry",
-          "Ikorodu",
-          "Ajah",
-          "Surulere",
-          "Apapa",
-          "Mushin",
-          "Yaba",
-          "Ketu",
-          "Agege",
-          "Iyana Ipaja",
-          "Maryland"
-        ],
-        "Nasarawa": [
-          "Lafia",
-          "Keffi",
-          "Akwanga",
-          "Nasarawa",
-          "Karu",
-          "Toto",
-          "Wamba",
-          "Nasarawa Eggon",
-          "Obi",
-          "Kokona",
-          "Awe"
-        ],
-        "Niger": [
-          "Minna",
-          "Bida",
-          "Suleja",
-          "Kontagora",
-          "Lapai",
-          "New Bussa",
-          "Wushishi",
-          "Agwara",
-          "Kagara",
-          "Rijau",
-          "Mokwa"
-        ],
-        "Ogun": [
-          "Abeokuta",
-          "Sagamu",
-          "Ijebu Ode",
-          "Ilaro",
-          "Ota",
-          "Ijebu Igbo",
-          "Ifo",
-          "Shagamu",
-          "Ipokia",
-          "Owode",
-          "Odeda",
-          "Idiroko"
-        ],
-        "Ondo": [
-          "Akure",
-          "Ondo",
-          "Owo",
-          "Ile-Oluji",
-          "Igbara-Oke",
-          "Irele",
-          "Okitipupa",
-          "Igbokoda",
-          "Idanre",
-          "Ikare",
-          "Igbara-Oke",
-          "Odigbo"
-        ],
-        "Osun": [
-          "Osogbo",
-          "Ilesa",
-          "Ife",
-          "Iwo",
-          "Ejigbo",
-          "Ikirun",
-          "Ila Orangun",
-          "Ijebu Jesa",
-          "Ede",
-          "Ilobu",
-          "Oke Ila",
-          "Igbona"
-        ],
-        "Oyo": [
-          "Ibadan",
-          "Ogbomoso",
-          "Iseyin",
-          "Saki",
-          "Oyo",
-          "Okeho",
-          "Igboho",
-          "Igbo-Ora",
-          "Igboora",
-          "Eruwa",
-          "Ago-Are",
-          "Oyo",
-          "Ibarapa"
-        ],
-        "Plateau": [
-          "Jos",
-          "Bukuru",
-          "Pankshin",
-          "Shendam",
-          "Langtang",
-          "Mangu",
-          "Barkin Ladi",
-          "Riyom",
-          "Wase",
-          "Bassa",
-          "Qua'an Pan"
-        ],
-        "Rivers": [
-          "Port Harcourt",
-          "Obio-Akpor",
-          "Bonny",
-          "Degema",
-          "Eleme",
-          "Opobo",
-          "Okrika",
-          "Oyigbo",
-          "Ahoada",
-          "Ogu-Bolo",
-          "Andoni",
-          "Ikwerre",
-          "Emuoha"
-        ],
-        "Sokoto": [
-          "Sokoto",
-          "Tambuwal",
-          "Goronyo",
-          "Kware",
-          "Wurno",
-          "Isa",
-          "Gada",
-          "Bodinga",
-          "Gwadabawa",
-          "Dange-Shuni",
-          "Rabah"
-        ],
-        "Taraba": [
-          "Jalingo",
-          "Wukari",
-          "Bali",
-          "Takum",
-          "Zing",
-          "Gashaka",
-          "Kurmi",
-          "Gassol",
-          "Ibi",
-          "Donga"
-        ],
-        "Yobe": [
-          "Damaturu",
-          "Nguru",
-          "Potiskum",
-          "Gashua",
-          "Buni Yadi",
-          "Geidam",
-          "Yusufari",
-          "Fika",
-          "Nangere",
-          "Bade",
-          "Bursari"
-        ],
-        "Zamfara": [
-          "Gusau",
-          "Tsafe",
-          "Talata Mafara",
-          "Anka",
-          "Kaura Namoda",
-          "Maru",
-          "Bakura",
-          "Gummi",
-          "Shinkafi",
-          "Bungudu",
-          "Maradun",
-          "Zurmi"
-        ],
-        // Add cities for other states here
-      };
-
-      //Function to display a popup message
-      function displayPopup(message, success) {
-        var popup = document.createElement('div');
-        popup.className = 'popup ' + (success ? 'success' : 'error');
-
-        var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
-        var icon = document.createElement('i');
-        icon.className = iconClass;
-        popup.appendChild(icon);
-
-        var text = document.createElement('span');
-        text.textContent = message;
-        popup.appendChild(text);
-
-        document.body.appendChild(popup);
-
-        setTimeout(function () {
-          popup.remove();
-        }, 5000);
-      }
-
-
-
-      // Function to populate city dropdown based on selected state
-      function populateCities(stateSelect, citySelect) {
-        const selectedState = stateSelect.value;
-        console.log('Selected State:', selectedState);
-        // Clear previous options
-        citySelect.innerHTML = "<option value=''>Select City</option>";
-        // Populate with cities based on selected state
-        if (selectedState && citiesByState[selectedState]) {
-          citiesByState[selectedState].forEach(city => {
-            const option = document.createElement("option");
-            option.text = city;
-            option.value = city;
-            citySelect.appendChild(option);
-          });
-        }
-      }
-      // Initialize wizard after event listener
-      $("#wizard").steps({
-        headerTag: "h3",
-        bodyTag: "section",
-        transitionEffect: "slideLeft",
-        onStepChanging: function (event, currentIndex, newIndex) {
-          form.validate().settings.ignore = ":disabled,:hidden";
-          return form.valid();
-        },
-        onFinishing: function (event, currentIndex) {
-          form.validate().ignore;
-          return form.valid();
-        },
-        onFinished: function (event, currentIndex) {
-          console.log('printed');
-          // Submit the form via AJAX
-          $.ajax({
-            type: form.attr('method'),
-            url: form.attr('action'),
-            data: form.serialize(),
-            // beforeSend: function () {
-            // $('#warningModel').modal('hide');
-            // },
-            success: function (response) {
-              // Handle success response
-              displayPopup(response.message, response.success);
-              console.log(response);
-            },
-            error: function (xhr, status, error) {
-              // Handle error
-              console.error(xhr.responseText);
-            }
-          });
-        }
-      });
-
-      // Event listener for student state dropdown change
-      $('#state').on('change', function () {
-        populateCities(this, document.getElementById("city"));
-      });
-
-      // Initially populate cities based on default state selection
-      populateCities(document.getElementById("state"), document.getElementById("city"));
-    });
-  </script>
 </body>
 
 </html>

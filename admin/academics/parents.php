@@ -1,4 +1,8 @@
-<?php require('../settings.php'); ?>
+<?php require('../settings.php');
+require_once __DIR__ . '/../../includes/admin-permissions.php';
+$canEditParent = admin_can($pdo, 'edit_parents');
+$parentFlash = $_SESSION['parent_flash'] ?? null;
+unset($_SESSION['parent_flash']); ?>
 <!doctype html>
 <html lang="en">
 
@@ -207,6 +211,9 @@
 
     <main role="main" class="main-content">
       <div class="container-fluid">
+        <?php if (!empty($parentFlash)): ?>
+          <div class="alert alert-info mt-3"><?= htmlspecialchars((string) $parentFlash, ENT_QUOTES, 'UTF-8') ?></div>
+        <?php endif; ?>
         <div class="row justify-content-center">
           <div class="col-12">
             <div class="row align-items-center my-3">
@@ -281,10 +288,9 @@
                                   <input type="hidden" name="parent_id" value="<?= $parent['id'] ?>">
                                   <button type="submit" class="dropdown-item">View</button>
                                 </form>
-                                <!-- <form action="edit_parent.php" method="post">
-                                  <input type="hidden" name="parent_id" value="<?= $parent['id'] ?>">
-                                  <button type="submit" class="dropdown-item">Edit</button>
-                                </form> -->
+                                <?php if ($canEditParent): ?>
+                                  <a class="dropdown-item" href="edit_parent.php?parent_id=<?= (int) $parent['id'] ?>">Edit</a>
+                                <?php endif; ?>
                               </div>
                             </td>
                           </tr>

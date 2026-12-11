@@ -3,6 +3,7 @@
 //  - Staff portal access  (staffs.privilege = 3)
 //  - Admin portal access  (staffs.admin = 1)
 //  - Super admin accounts (super_admin table)
+//  - What admins may do in the admin portal (includes/admin-permissions.php)
 declare(strict_types=1);
 
 $pageTitle  = 'Permissions';
@@ -10,6 +11,7 @@ $activePage = 'permissions';
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/account-security.php';
+require_once __DIR__ . '/../../includes/admin-permissions.php';
 acct_ensure($pdo);
 
 $csrf = $_SESSION['csrf_token'];
@@ -34,6 +36,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $name = $pdo->prepare("SELECT CONCAT(first_name, ' ', last_name) FROM staffs WHERE id = ?");
             $name->execute([$id]);
             $result = ['type' => 'success', 'message' => 'Access updated for ' . ($name->fetchColumn() ?: 'staff') . '.'];
+        } elseif ($action === 'admin_portal_perms') {
+            foreach (array_keys(admin_permissions()) as $key) {
+                admin_perm_set($pdo, $key, !empty($_POST['perm'][$key]));
+            }
+            $result = ['type' => 'success', 'message' => 'Admin portal permissions saved.'];
         } elseif ($action === 'add_admin') {
             $first = trim((string) ($_POST['first_name'] ?? ''));
             $last = trim((string) ($_POST['last_name'] ?? ''));
@@ -85,7 +92,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = ['type' => 'danger', 'message' => 'Could not save. Has the latest database migration been run?'];
     }
     $_SESSION['permissions_flash'] = $result;
-    header('Location: permissions.php' . (str_starts_with($action, 'admin') || $action === 'add_admin' ? '#admins' : ''));
+    $anchor = $action === 'admin_portal_perms' ? '#admin-portal' : (str_starts_with($action, 'admin') || $action === 'add_admin' ? '#admins' : '');
+    header('Location: permissions.php' . $anchor);
     exit;
 }
 
@@ -158,6 +166,25 @@ require_once __DIR__ . '/sidebar.php';
           </div>
         </div>
 
+        <div class="card shadow mb-4" id="admin-portal">
+          <div class="card-header"><strong>What admins can do</strong></div>
+          <div class="card-body">
+            <p class="text-muted small">Applies to everyone with Admin portal access above. Anything switched off here stays
+              super admin only.</p>
+            <form method="post">
+              <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+              <input type="hidden" name="action" value="admin_portal_perms">
+              <?php foreach (admin_permissions() as $key => [$label, $help]): ?>
+                <div class="custom-control custom-switch mb-3">
+                  <input type="checkbox" class="custom-control-input" id="perm_<?= $h($key) ?>" name="perm[<?= $h($key) ?>]" value="1" <?= admin_can($pdo, $key) ? 'checked' : '' ?>>
+                  <label class="custom-control-label" for="perm_<?= $h($key) ?>"><strong><?= $h($label) ?></strong>
+                    <span class="d-block small text-muted"><?= $h($help) ?></span></label>
+                </div>
+              <?php endforeach; ?>
+              <button type="submit" class="btn btn-sm btn-primary">Save</button>
+            </form>
+          </div>
+        </div>
         <div class="card shadow mb-4" id="admins">
           <div class="card-header d-flex align-items-center">
             <strong class="mr-auto">Super admins</strong>

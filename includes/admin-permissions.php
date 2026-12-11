@@ -1,0 +1,57 @@
+<?php
+/**
+ * What the admin portal may do beyond its defaults. Switched on/off by the super admin
+ * in Settings > Permissions and stored in app_settings as admin_perm_<key> = '1' | '0'.
+ * Every permission is off until a super admin turns it on.
+ */
+declare(strict_types=1);
+
+if (!function_exists('admin_permissions')) {
+    /** key => [label, help] */
+    function admin_permissions(): array
+    {
+        return [
+            'edit_parents' => ['Edit parent details', "Admins can change a parent's name, phone, email, address and status, or mark them inactive."],
+        ];
+    }
+
+    function admin_perm_ensure(PDO $pdo): void
+    {
+        static $done = false;
+        if ($done) {
+            return;
+        }
+        $pdo->exec("CREATE TABLE IF NOT EXISTS app_settings (
+            name VARCHAR(64) NOT NULL PRIMARY KEY,
+            value TEXT NULL,
+            updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        $done = true;
+    }
+
+    function admin_can(PDO $pdo, string $key): bool
+    {
+        if (!isset(admin_permissions()[$key])) {
+            return false;
+        }
+        try {
+            admin_perm_ensure($pdo);
+            $st = $pdo->prepare('SELECT value FROM app_settings WHERE name = ?');
+            $st->execute(['admin_perm_' . $key]);
+            return $st->fetchColumn() === '1';
+        } catch (PDOException $e) {
+            error_log('admin_can: ' . $e->getMessage());
+            return false;
+        }
+    }
+
+    function admin_perm_set(PDO $pdo, string $key, bool $on): void
+    {
+        if (!isset(admin_permissions()[$key])) {
+            return;
+        }
+        admin_perm_ensure($pdo);
+        $pdo->prepare('INSERT INTO app_settings (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)')
+            ->execute(['admin_perm_' . $key, $on ? '1' : '0']);
+    }
+}

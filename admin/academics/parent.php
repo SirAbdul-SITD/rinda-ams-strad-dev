@@ -1,5 +1,10 @@
 <?php require('../settings.php');
-if (!isset($_POST['parent_id'])) { header('Location: parents.php'); exit; } ?>
+require_once __DIR__ . '/../../includes/admin-permissions.php';
+if (!isset($_POST['parent_id']) && isset($_GET['parent_id'])) { $_POST['parent_id'] = (int) $_GET['parent_id']; }
+if (!isset($_POST['parent_id'])) { header('Location: parents.php'); exit; }
+$parentFlash = $_SESSION['parent_flash'] ?? null;
+unset($_SESSION['parent_flash']);
+$canEditParent = admin_can($pdo, 'edit_parents'); ?>
 <!doctype html>
 <html lang="en">
 
@@ -252,6 +257,9 @@ if (!isset($_POST['parent_id'])) { header('Location: parents.php'); exit; } ?>
             <div class="row align-items-center my-3">
               <div class="col">
                 <h2 class="page-title">Parent Profile</h2>
+                <?php if (!empty($parentFlash)): ?>
+                  <div class="alert alert-info"><?= htmlspecialchars((string) $parentFlash, ENT_QUOTES, 'UTF-8') ?></div>
+                <?php endif; ?>
               </div>
             </div>
             <div class="col-md-12 mb-12 my-3 " id="studentInfoWindow">
@@ -369,6 +377,10 @@ if (!isset($_POST['parent_id'])) { header('Location: parents.php'); exit; } ?>
                               <input type="hidden" name="parent_id" value="<?= (int) $parent_id ?>">
                               <button type="submit" class="btn ml-2 btn-outline-primary">Send Message</button>
                             </form>
+
+                            <?php if ($canEditParent): ?>
+                              <a href="edit_parent.php?parent_id=<?= (int) $parent_id ?>" class="btn ml-2 btn-outline-secondary">Edit Details</a>
+                            <?php endif; ?>
 
                             <form action="link-student.php" method="post">
                               <input type="hidden" name="parent_name"
