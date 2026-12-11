@@ -12,8 +12,8 @@ $__full_name = $full_name ?? 'Super Admin';
 $__account_type = $account_type ?? 'Super Admin';
 $__gender = $gender ?? 'Male';
 $__avatar = $__gender === 'Female'
-    ? $tbPrefix . 'uploads/staff-profiles/2.jpeg'
-    : $tbPrefix . 'uploads/staff-profiles/1.jpeg';
+    ? $tbPrefix . '../uploads/staff-profiles/2.jpeg'
+    : $tbPrefix . '../uploads/staff-profiles/1.jpeg';
 
 require_once __DIR__ . '/attention.php';
 ?>
