@@ -133,7 +133,6 @@
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -241,7 +240,12 @@
 
                     if ($student) {
                       // Fetch subjects for the student's class
-                      $class_id = $student['class_id'];
+                      // Use the class the list was opened from (main or Islamiyya), if it is one of this student's classes.
+                      $class_id = (int) $student['class_id'];
+                      $askedClass = (int) ($_REQUEST['class_id'] ?? 0);
+                      if ($askedClass > 0 && in_array($askedClass, [(int) $student['class_id'], (int) $student['2ndClass_id']], true)) {
+                        $class_id = $askedClass;
+                      }
                       $query_subjects = "SELECT s.id AS subject_id, s.subject, c.class FROM subjects s INNER JOIN classes c ON s.class_id = c.id WHERE s.class_id = :class_id";
                       $stmt_subjects = $pdo->prepare($query_subjects);
                       $stmt_subjects->bindParam(':class_id', $class_id, PDO::PARAM_INT);
@@ -253,7 +257,7 @@
                         <h4 class="card-title">Marks Entry for
                           <?= $student['firstName'] ?>
                           <?= $student['lastName'] ?>
-                          <?= $student['class'] ?>
+                          <?= htmlspecialchars((string) ($subjects[0]['class'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                         </h4>
                         <div class="marks-wrap">
 <table class="table table-hover">
@@ -407,14 +411,6 @@
                 </div>
                 <div class="row align-items-center">
                   <div class="col-6 text-center">
-                    <a href="../target" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-secondary">Target</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
                     <a href="../profile" style="text-decoration: none;">
                       <div class="squircle bg-secondary justify-content-center text-white">
                         <i class="fe fe-user fe-32 align-self-center"></i>
@@ -434,6 +430,7 @@
 
 
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>

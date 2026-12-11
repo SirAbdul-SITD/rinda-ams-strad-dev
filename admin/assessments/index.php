@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
+  <link rel="stylesheet" href="../css/select2.css">
   <!-- App CSS -->
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
@@ -122,7 +123,6 @@
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -464,14 +464,6 @@
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Target</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
                   <a href="../profile" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center text-white">
                       <i class="fe fe-user fe-32 align-self-center"></i>
@@ -507,6 +499,7 @@
 
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
@@ -517,6 +510,9 @@
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
+  <script src='../js/select2.min.js'></script>
+  <script src='../js/jquery.timepicker.js'></script>
+  <script src='../js/jquery.mask.min.js'></script>
   <script src='../js/jquery.validate.min.js'></script>
 
   <script>
@@ -604,7 +600,7 @@
     });
 
 
-    document.getElementById("force_assign").addEventListener("click", function () {
+    document.getElementById("force_assign")?.addEventListener("click", function () {
       $.ajax({
         type: 'POST',
         url: 'force_assign_subject_teacher.php',

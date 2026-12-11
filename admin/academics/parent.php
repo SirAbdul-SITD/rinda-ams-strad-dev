@@ -1,4 +1,5 @@
-<?php require('../settings.php'); ?>
+<?php require('../settings.php');
+if (!isset($_POST['parent_id'])) { header('Location: parents.php'); exit; } ?>
 <!doctype html>
 <html lang="en">
 
@@ -18,6 +19,7 @@
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
+  <link rel="stylesheet" href="../css/select2.css">
   <!-- App CSS -->
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
@@ -122,7 +124,6 @@
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -364,9 +365,8 @@
 
                           </div>
                           <div class="row mb-2">
-                            <form action="link-student.php" method="post">
-                              <input type="hidden" name="id" value="<?= $dependent['id'] ?>">
-                              <input type="hidden" name="parent_id" value="<?= $dependent['parent_id'] ?>">
+                            <form action="message-parent.php" method="post">
+                              <input type="hidden" name="parent_id" value="<?= (int) $parent_id ?>">
                               <button type="submit" class="btn ml-2 btn-outline-primary">Send Message</button>
                             </form>
 
@@ -396,10 +396,10 @@
 
               try {
                 // Prepare SQL statement to fetch parent-student relationships and dependent data with class names
-                $sql = "SELECT ps.student_id, s.firstName AS student_first_name, s.lastName AS student_last_name, s.id, ps.parent_id, s.admission_no, c.class
+                $sql = "SELECT ps.student_id, s.firstName AS student_first_name, s.lastName AS student_last_name, s.id, ps.parent_id, s.admission_no, c.class, s.photo, s.gender
             FROM parent_student ps
             INNER JOIN students s ON ps.student_id = s.id
-            INNER JOIN classes c ON s.class_id = c.id
+            LEFT JOIN classes c ON s.class_id = c.id
             WHERE ps.parent_id = :parent_id AND ps.status = 1";
 
                 $stmt = $pdo->prepare($sql);
@@ -426,8 +426,8 @@
                           <div class="col-auto pr-1">
                             <span class="avatar avatar-sm mt-2">
                               <?php
-                              if ($student['photo'] == null) {
-                                if ($student['gender'] == 'female') { ?>
+                              if (empty($dependent['photo'])) {
+                                if (strtolower((string) $dependent['gender']) == 'female') { ?>
                                   <img src="../../uploads/student-profiles/2.jpeg" alt="Profile picture"
                                     class="avatar-img rounded-circle">
                                 <?php } else { ?>
@@ -435,15 +435,15 @@
                                     class="avatar-img rounded-circle">
                                 <?php }
                               } else { ?>
-                                <img src="../../uploads/student-profiles/<?= $student['photo'] ?>" alt="Profile picture"
+                                <img src="../../uploads/student-profiles/<?= htmlspecialchars((string) $dependent['photo'], ENT_QUOTES, 'UTF-8') ?>" alt="Profile picture"
                                   class="avatar-img rounded-circle">
                               <?php } ?>
                             </span>
                             </span>
                           </div>
                           <div class="col pr-0">
-                            <strong><?= $dependent['student_first_name'] . ' ' . $dependent['student_last_name'] ?></strong>
-                            <p class="small text-muted mb-0"><?= $dependent['class'] ?></p>
+                            <strong><?= htmlspecialchars($dependent['student_first_name'] . ' ' . $dependent['student_last_name'], ENT_QUOTES, 'UTF-8') ?></strong>
+                            <p class="small text-muted mb-0"><?= htmlspecialchars((string) ($dependent['class'] ?? 'No class'), ENT_QUOTES, 'UTF-8') ?></p>
                           </div>
 
                           <div class="col-auto">
@@ -456,7 +456,7 @@
                                 <input type="hidden" name="admission_no" value="<?= $dependent['admission_no'] ?>">
                                 <button type="submit" class="dropdown-item">View Student Profile</button>
                               </form>
-                              <form id="unlink-form" action="student.php" method="post">
+                              <form class="unlink-form" action="student.php" method="post">
                                 <input type="hidden" name="id" value="<?= $dependent['id'] ?>">
                                 <input type="hidden" name="parent_id" value="<?= $dependent['parent_id'] ?>">
                                 <button type="submit" class="dropdown-item unlink">Unlink Student</button>
@@ -581,14 +581,6 @@
           </div>
           <div class="row align-items-center">
             <div class="col-6 text-center">
-              <a href="../target" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Target</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
               <a href="../profile" style="text-decoration: none;">
                 <div class="squircle bg-secondary justify-content-center text-white">
                   <i class="fe fe-user fe-32 align-self-center"></i>
@@ -624,6 +616,9 @@
 
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
+  <script src='../js/jquery.timepicker.js'></script>
+  <script src='../js/jquery.mask.min.js'></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
@@ -634,10 +629,11 @@
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
+  <script src='../js/select2.min.js'></script>
   <script src='../js/jquery.validate.min.js'></script>
 
   <script>
-    document.getElementById('sectionSelect').addEventListener('change', function () {
+    document.getElementById('sectionSelect')?.addEventListener('change', function () {
       var sectionSelect = this.value;
       var classSelect = document.getElementById('classSelect');
       var studentSelect = document.getElementById('studentSelect');
@@ -682,7 +678,7 @@
       }
     });
 
-    document.getElementById('classSelect').addEventListener('change', function () {
+    document.getElementById('classSelect')?.addEventListener('change', function () {
       var classSelect = this.value;
       var studentSelect = document.getElementById('studentSelect');
 
@@ -735,6 +731,7 @@
           console.log('clicked');
           event.preventDefault();
           const parentCard = event.target.closest('.card');
+          const unlinkData = $(event.target.closest('form')).serialize();
 
           // Show confirmation modal
           $('#confirmationModal').modal('show');
@@ -745,7 +742,7 @@
             $.ajax({
               type: 'POST',
               url: 'unlink-student.php',
-              data: $('#unlink-form').serialize(),
+              data: unlinkData,
               dataType: 'json',
               success: function (response) {
                 if (response.success) {
@@ -854,7 +851,7 @@
     });
 
 
-    document.getElementById("force_assign").addEventListener("click", function () {
+    document.getElementById("force_assign")?.addEventListener("click", function () {
       $.ajax({
         type: 'POST',
         url: 'force_assign_subject_teacher.php',

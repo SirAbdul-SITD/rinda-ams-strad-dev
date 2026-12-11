@@ -28,7 +28,6 @@ lms_portal_post($pdo, $lmsViewer, 'index.php' . (($_SERVER['QUERY_STRING'] ?? ''
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
 
-  <script src="jquery-3.6.0.min.js"></script>
   <!-- Bootstrap CSS (if not already included) -->
   <style>
     /* Additional CSS styling for the video player */
@@ -105,7 +104,6 @@ lms_portal_post($pdo, $lmsViewer, 'index.php' . (($_SERVER['QUERY_STRING'] ?? ''
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -147,9 +145,73 @@ lms_portal_post($pdo, $lmsViewer, 'index.php' . (($_SERVER['QUERY_STRING'] ?? ''
     </aside>
     <main role="main" class="main-content">
       <?= lms_portal_list_html($pdo, $lmsViewer) ?>
+          <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body px-5">
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../academics" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary">Academics</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center">
+                  <a href="../assessments" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary">Assessments</p>
+                  </a>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../curriculum" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary">Curriculum</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center">
+                  <a href="index.php" style="text-decoration: none;">
+                    <div class="squircle bg-success justify-content-center">
+                      <i class="fe fe-archive fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-success">Resources</p>
+                  </a>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../profile" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center text-white">
+                      <i class="fe fe-user fe-32 align-self-center"></i>
+                    </div>
+                    <p class="text-secondary">Profile</p>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>

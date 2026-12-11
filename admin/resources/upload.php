@@ -46,10 +46,10 @@ lms_portal_post($pdo, $lmsViewer, 'upload.php');
       <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
-      <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
-          placeholder="Type something..." aria-label="Search">
-      </form>
+      <!--<form class="form-inline mr-auto searchform text-muted">-->
+      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
+      <!--    placeholder="Type something..." aria-label="Search">-->
+      <!--</form>-->
       <ul class="nav">
         <li class="nav-item">
           <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
@@ -64,14 +64,19 @@ lms_portal_post($pdo, $lmsViewer, 'upload.php');
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
+
           </a>
         </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
+              <?php
+              if ($gender == 'Female') { ?>
+                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
+              <?php } else { ?>
+                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
+              <?php } ?>
             </span>
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
@@ -84,8 +89,7 @@ lms_portal_post($pdo, $lmsViewer, 'upload.php');
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../settings/profile.php">Profile</a>
-            <a class="dropdown-item" href="../settings">Settings</a>
+            <a class="dropdown-item" href="../profile">Profile</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -100,33 +104,24 @@ lms_portal_post($pdo, $lmsViewer, 'upload.php');
         <!-- nav bar -->
         <div class="w-100 mb-4 d-flex">
           <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
-              <g>
-                <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
-                <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
-                <polygon class="st0" points="78,33 15,33 24,15 87,15 	" />
-              </g>
-            </svg>
+            <span class="avatar avatar-sm mt-2">
+              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
+            </span>
           </a>
         </div>
-        <!-- <div class="btn-box w-100 mt-4 mb-1">
-      <a href="../" class="btn mb-2 btn-primary btn-lg btn-block">
-        <i class="fe fe-arrow-left fe-12 mx-2"></i><span class="small">Back To Dashboard</span>
-      </a>
-    </div> -->
+
         <p class="text-muted nav-heading mt-4 mb-1">
           <span>Learning materials</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
+          <li class="nav-item active">
+            <a class="nav-link text-primary" href="index.php">
               <i class="fe fe-folder fe-16"></i>
               <span class="ml-3 item-text">All materials</span>
             </a>
           </li>
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="upload.php">
+          <li class="nav-item">
+            <a class="nav-link" href="upload.php">
               <i class="fe fe-plus fe-16"></i>
               <span class="ml-3 item-text">Add material</span>
             </a>
@@ -136,10 +131,74 @@ lms_portal_post($pdo, $lmsViewer, 'upload.php');
     </aside>
     <main role="main" class="main-content">
       <?= lms_portal_upload_html($pdo, $lmsViewer) ?>
+          <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body px-5">
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../academics" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary">Academics</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center">
+                  <a href="../assessments" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary">Assessments</p>
+                  </a>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../curriculum" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary">Curriculum</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center">
+                  <a href="index.php" style="text-decoration: none;">
+                    <div class="squircle bg-success justify-content-center">
+                      <i class="fe fe-archive fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-success">Resources</p>
+                  </a>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../profile" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center text-white">
+                      <i class="fe fe-user fe-32 align-self-center"></i>
+                    </div>
+                    <p class="text-secondary">Profile</p>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
     </main> <!-- main -->
 
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>

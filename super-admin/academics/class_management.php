@@ -165,7 +165,7 @@
 
                             $sql = "SELECT s.*, c.class
                               FROM students s
-                              INNER JOIN classes c ON s.class_id = c.id
+                              LEFT JOIN classes c ON s.class_id = c.id
                               WHERE s.status = 1 AND s.id = :id";
 
                             $stmt = $pdo->prepare($sql);
@@ -175,7 +175,7 @@
                           } else {
                             $sql = "SELECT s.*, c.class
                               FROM students s
-                              INNER JOIN classes c ON s.class_id = c.id
+                              LEFT JOIN classes c ON s.class_id = c.id
                               WHERE s.status = 1";
 
                             $stmt = $pdo->prepare($sql);
@@ -190,13 +190,13 @@
                         foreach ($students as $index => $student): ?>
                           <tr>
                             <td><?= $index + 1 ?></td>
-                            <td><?= $student['admission_no'] ?></td>
-                            <td><?= $student['firstName'] . ' ' . $student['lastName'] ?></td>
+                            <td><?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8') ?></td>
 
                             <!-- Conventional -->
                             <form action="class_update.php" class="update_form" method="POST">
                               <td>
-                                <select class="form-control select1" required name="`2ndClass_id`">
+                                <select class="form-control select1" required name="class_id">
                                   <?php
                                   $Class = (int) ($student['class_id'] ?? 0);
 
@@ -220,11 +220,11 @@
                                   if (count($classes) === 0) {
                                     echo '<option value="" selected disabled>No class added Yet!</option>';
                                   } else {
-                                    echo "<option disabled selected value=''>" . $firstClass . "</option>";
+                                    echo "<option disabled selected value=''>" . htmlspecialchars((string) $firstClass, ENT_QUOTES, 'UTF-8') . "</option>";
                                     foreach ($classes as $class) {
                                       $x = (int) $class['id'];
                                       $y = $class['class'];
-                                      echo "<option value='{$x}'>{$y}</option>";
+                                      echo "<option value='{$x}'>" . htmlspecialchars((string) $y, ENT_QUOTES, 'UTF-8') . "</option>";
                                     }
                                   }
                                   ?>
@@ -239,9 +239,9 @@
                             <!-- Islamiyyah -->
                             <form action="class_update.php" class="update_form" method="POST">
                               <td>
-                                <select class="form-control select1" required name="`2ndClass_id`">
+                                <select class="form-control select1" required name="class_id">
                                   <?php
-                                  $secondClass = (int) ($student['`2ndClass_id`'] ?? 0);
+                                  $secondClass = (int) ($student['2ndClass_id'] ?? 0);
 
                                   $twoClass = 'Select Class';
                                   if ($secondClass > 0) {
@@ -263,11 +263,11 @@
                                   if (count($classes) === 0) {
                                     echo '<option value="" selected disabled>No class added Yet!</option>';
                                   } else {
-                                    echo "<option disabled selected value=''>" . $twoClass . "</option>";
+                                    echo "<option disabled selected value=''>" . htmlspecialchars((string) $twoClass, ENT_QUOTES, 'UTF-8') . "</option>";
                                     foreach ($classes as $class) {
                                       $x = (int) $class['id'];
                                       $y = $class['class'];
-                                      echo "<option value='{$x}'>{$y}</option>";
+                                      echo "<option value='{$x}'>" . htmlspecialchars((string) $y, ENT_QUOTES, 'UTF-8') . "</option>";
                                     }
                                   }
                                   ?>

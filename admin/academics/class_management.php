@@ -109,7 +109,6 @@
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -263,143 +262,125 @@
                         <?php
                         try {
                           if (isset($_POST['id'])) {
-                            $sent_student_id = $_POST['id'];
-                            // Prepare SQL statement to fetch student data
+                            $sent_student_id = (int) $_POST['id'];
+
                             $sql = "SELECT s.*, c.class
-                            FROM students s
-                            INNER JOIN classes c ON s.class_id = c.id
-                            WHERE s.status = 1 AND s.id = :id";
+                              FROM students s
+                              LEFT JOIN classes c ON s.class_id = c.id
+                              WHERE s.status = 1 AND s.id = :id";
 
                             $stmt = $pdo->prepare($sql);
                             $stmt->bindParam(':id', $sent_student_id, PDO::PARAM_INT);
                             $stmt->execute();
                             $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                           } else {
-                            // Prepare SQL statement to fetch student data
                             $sql = "SELECT s.*, c.class
-                            FROM students s
-                            INNER JOIN classes c ON s.class_id = c.id
-                            WHERE s.status = 1";
+                              FROM students s
+                              LEFT JOIN classes c ON s.class_id = c.id
+                              WHERE s.status = 1";
 
                             $stmt = $pdo->prepare($sql);
                             $stmt->execute();
                             $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                           }
                         } catch (PDOException $e) {
-                          // Handle database error
                           error_log($e->getMessage());
                           die();
                         }
 
                         foreach ($students as $index => $student): ?>
                           <tr>
-                            <td>
-                              <?= $index + 1 ?>
-                            </td>
-                            <td>
-                              <?= $student['admission_no'] ?>
-                            </td>
-                            <td>
-                              <?= $student['firstName'] . ' ' . $student['lastName'] ?>
-                            </td>
+                            <td><?= $index + 1 ?></td>
+                            <td><?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8') ?></td>
 
-
-
-                            <form action='class_update.php' class='update_form' method='POST'>
+                            <!-- Conventional -->
+                            <form action="class_update.php" class="update_form" method="POST">
                               <td>
-
-                                <select id="class" class="form-control select1" required name="`2ndClass_id`">
+                                <select class="form-control select1" required name="class_id">
                                   <?php
+                                  $Class = (int) ($student['class_id'] ?? 0);
 
-                                  $Class = $student['class_id'];
+                                  $firstClass = 'Select Class';
+                                  if ($Class > 0) {
+                                    $sql = "SELECT class FROM classes WHERE status = 1 AND id = :Class";
+                                    $stmt = $pdo->prepare($sql);
+                                    $stmt->bindParam(':Class', $Class, PDO::PARAM_INT);
+                                    $stmt->execute();
+                                    $stmtClasses = $stmt->fetch(PDO::FETCH_ASSOC);
+                                    if ($stmtClasses && isset($stmtClasses['class'])) {
+                                      $firstClass = $stmtClasses['class'];
+                                    }
+                                  }
 
-                                  $sql = "SELECT class FROM classes WHERE status = 1 AND id = :Class";
-                                  $stmt = $pdo->prepare($sql);
-                                  $stmt->bindParam(':Class', $Class);
-                                  $stmt->execute();
-                                  $stmtClasses = $stmt->fetch(PDO::FETCH_ASSOC);
-                                  $firstClass = $stmtClasses['class'];
-
-
-                                  $query = "SELECT DISTINCT * FROM classes WHERE status = 1 ORDER BY class DESC";
+                                  $query = "SELECT * FROM classes WHERE status = 1 ORDER BY class DESC";
                                   $stmt = $pdo->prepare($query);
                                   $stmt->execute();
                                   $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-
                                   if (count($classes) === 0) {
                                     echo '<option value="" selected disabled>No class added Yet!</option>';
                                   } else {
-                                    echo "<option disabled selected value=''>$firstClass</option>";
-
-                                    foreach ($classes as $class):
-                                      $w = $class['section'];
-                                      $x = $class['id'];
+                                    echo "<option disabled selected value=''>" . htmlspecialchars((string) $firstClass, ENT_QUOTES, 'UTF-8') . "</option>";
+                                    foreach ($classes as $class) {
+                                      $x = (int) $class['id'];
                                       $y = $class['class'];
-                                      $z = $class['section_id'];
-                                      echo "<option value='$x'>$y</option>";
-                                    endforeach;
+                                      echo "<option value='{$x}'>" . htmlspecialchars((string) $y, ENT_QUOTES, 'UTF-8') . "</option>";
+                                    }
                                   }
                                   ?>
                                 </select>
                               </td>
 
-                              <input type='hidden' name='id' value='<?= $student['id'] ?>'>
-                              <input type='hidden' name='section' value='1'>
-
-                              <td><button type='submit' class='btn btn-sm w-100 btn-success'>Save</button></td>
+                              <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
+                              <input type="hidden" name="section" value="1">
+                              <td><button type="submit" class="btn btn-sm w-100 btn-success">Save</button></td>
                             </form>
 
-
-
-
-                            <form action='class_update.php' class='update_form' method='POST'>
+                            <!-- Islamiyyah -->
+                            <form action="class_update.php" class="update_form" method="POST">
                               <td>
-
-                                <select id="class" class="form-control select1" required name="`2ndClass_id`">
+                                <select class="form-control select1" required name="class_id">
                                   <?php
+                                  $secondClass = (int) ($student['2ndClass_id'] ?? 0);
 
-                                  $secondClass = $student['`2ndClass_id`'];
+                                  $twoClass = 'Select Class';
+                                  if ($secondClass > 0) {
+                                    $sql = "SELECT class FROM classes WHERE status = 1 AND id = :secondClass";
+                                    $stmt = $pdo->prepare($sql);
+                                    $stmt->bindParam(':secondClass', $secondClass, PDO::PARAM_INT);
+                                    $stmt->execute();
+                                    $studentsSecondClass = $stmt->fetch(PDO::FETCH_ASSOC);
+                                    if ($studentsSecondClass && isset($studentsSecondClass['class'])) {
+                                      $twoClass = $studentsSecondClass['class'];
+                                    }
+                                  }
 
-                                  $sql = "SELECT class FROM classes WHERE status = 1 AND id = :secondClass";
-                                  $stmt = $pdo->prepare($sql);
-                                  $stmt->bindParam(':secondClass', $secondClass);
-                                  $stmt->execute();
-                                  $studentsSecondClass = $stmt->fetch(PDO::FETCH_ASSOC);
-                                  $twoClass = $studentsSecondClass['class'];
-
-
-                                  $query = "SELECT DISTINCT * FROM classes WHERE status = 1  AND section_id = 3 ORDER BY class DESC";
+                                  $query = "SELECT * FROM classes WHERE status = 1 AND section_id = 3 ORDER BY class DESC";
                                   $stmt = $pdo->prepare($query);
                                   $stmt->execute();
                                   $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-
                                   if (count($classes) === 0) {
                                     echo '<option value="" selected disabled>No class added Yet!</option>';
                                   } else {
-                                    echo "<option disabled selected value=''>$twoClass</option>";
-
-                                    foreach ($classes as $class):
-                                      $w = $class['section'];
-                                      $x = $class['id'];
+                                    echo "<option disabled selected value=''>" . htmlspecialchars((string) $twoClass, ENT_QUOTES, 'UTF-8') . "</option>";
+                                    foreach ($classes as $class) {
+                                      $x = (int) $class['id'];
                                       $y = $class['class'];
-                                      $z = $class['section_id'];
-                                      echo "<option value='$x'>$y</option>";
-                                    endforeach;
+                                      echo "<option value='{$x}'>" . htmlspecialchars((string) $y, ENT_QUOTES, 'UTF-8') . "</option>";
+                                    }
                                   }
                                   ?>
                                 </select>
                               </td>
 
-                              <input type='hidden' name='id' value='<?= $student['id'] ?>'>
-                              <input type='hidden' name='section' value='2'>
-
-                              <td><button type='submit' class='btn btn-sm w-100 btn-success'>Save</button></td>
+                              <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
+                              <input type="hidden" name="section" value="2">
+                              <td><button type="submit" class="btn btn-sm w-100 btn-success">Save</button></td>
                             </form>
                           </tr>
                         <?php endforeach; ?>
-
                       </tbody>
                     </table>
                   </div>
@@ -489,14 +470,6 @@
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Target</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
                   <a href="../profile" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center text-white">
                       <i class="fe fe-user fe-32 align-self-center"></i>
@@ -514,6 +487,7 @@
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>

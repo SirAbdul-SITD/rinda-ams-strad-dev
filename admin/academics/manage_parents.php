@@ -131,7 +131,6 @@ if (isset($_POST['id'])) {
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -343,10 +342,6 @@ if (isset($_POST['id'])) {
                               </td>
                             </tr>
                           <?php endforeach; ?>
-                        <?php else: ?>
-                          <tr>
-                            <td colspan="6" class="text-center">No parents found for this student.</td>
-                          </tr>
                         <?php endif; ?>
                       </tbody>
                     </table>
@@ -437,14 +432,6 @@ if (isset($_POST['id'])) {
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Target</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
                   <a href="../profile" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center text-white">
                       <i class="fe fe-user fe-32 align-self-center"></i>
@@ -462,6 +449,7 @@ if (isset($_POST['id'])) {
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
@@ -474,6 +462,7 @@ if (isset($_POST['id'])) {
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
     $('#dataTable-1').DataTable({
+      language: { emptyTable: 'No parents found for this student.' },
       autoWidth: true,
       "lengthMenu": [
         [16, 32, 64, -1],

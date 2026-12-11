@@ -107,7 +107,6 @@
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -206,21 +205,18 @@
                         $query = "SELECT * FROM question_bank";
                         $stmt = $pdo->query($query);
 
-                        if ($stmt->rowCount() > 0) {
-                          while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                            // Output each row as a table row
-                            echo "<tr>";
-                            echo "<td>{$row['id']}</td>";
-                            echo "<td>{$row['source']}</td>";
-                            echo "<td>{$row['question']}</td>";
-                            echo "<td>{$row['answer']}</td>";
-                            echo "<td>{$row['subject']}</td>";
-                            echo "<td>{$row['class']}</td>";
-                            echo "<td><button class='btn btn-sm copy-icon' data-question='{$row['question']}' title='Copy Question'><i class='fe fe-copy fe-24'></i></button></td>";
-                            echo "</tr>";
-                          }
-                        } else {
-                          echo "<tr class='text-center'><td colspan='7'>No data available</td></tr>";
+                        $qe = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+                        // DataTables shows its own "no data" message, so an empty table has no rows here.
+                        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                          echo "<tr>";
+                          echo "<td>" . $qe($row['id']) . "</td>";
+                          echo "<td>" . $qe($row['source']) . "</td>";
+                          echo "<td>" . $qe($row['question']) . "</td>";
+                          echo "<td>" . $qe($row['answer']) . "</td>";
+                          echo "<td>" . $qe($row['subject']) . "</td>";
+                          echo "<td>" . $qe($row['class']) . "</td>";
+                          echo "<td><button class='btn btn-sm copy-icon' data-question='" . $qe($row['question']) . "' title='Copy Question'><i class='fe fe-copy fe-24'></i></button></td>";
+                          echo "</tr>";
                         }
                         ?>
 
@@ -310,14 +306,6 @@
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Target</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
                   <a href="../profile" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center text-white">
                       <i class="fe fe-user fe-32 align-self-center"></i>
@@ -334,6 +322,7 @@
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
