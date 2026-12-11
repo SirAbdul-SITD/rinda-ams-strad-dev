@@ -1,5 +1,6 @@
 <?php
 require '../settings.php';
+require_once __DIR__ . '/../../includes/hr.php';
 
 header('Content-Type: application/json');
 
@@ -16,6 +17,9 @@ try {
 
     if ($amount < 0) {
         throw new Exception('Amount cannot be negative');
+    }
+    if (hr_is_attendance_penalty_name($type_name)) {
+        throw new Exception('Lateness and absence are already taken from staff attendance automatically (see the Penalties page and Payroll settings), so a penalty type for them would charge staff twice.');
     }
 
     // Check if type name already exists for other types

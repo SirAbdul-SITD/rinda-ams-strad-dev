@@ -86,7 +86,7 @@
           <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
+              <img src="../../uploads/staff-profiles/<?= (($gender ?? '') === 'Female') ? 2 : 1 ?>.jpeg" alt="" class="avatar-img rounded-circle">
             </span>
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
@@ -114,6 +114,7 @@
           <div class="col-12 col-md-auto">
             <h1 class="h2 mb-2">Penalty Types</h1>
             <p class="text-muted">Manage penalty types and their associated costs</p>
+            <p class="small text-muted mb-0"><span class="fe fe-info mr-1"></span>Lateness and absence don't need a type: they are taken from staff attendance automatically and charged by the rules in <a href="payroll-settings.php">Payroll settings</a>.</p>
           </div>
           <div class="col-12 col-md-auto">
             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addPenaltyTypeModal">
@@ -140,6 +141,7 @@
                     </thead>
                     <tbody>
                       <?php
+                      require_once __DIR__ . '/../../includes/hr.php';
                       $query = "SELECT * FROM penalty_types ORDER BY type_name";
                       $stmt = $pdo->query($query);
                       $types = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -147,7 +149,9 @@
                       foreach ($types as $index => $type) {
                         echo "<tr>";
                         echo "<td>" . ($index + 1) . "</td>";
-                        echo "<td>" . htmlspecialchars($type['type_name']) . "</td>";
+                        echo "<td>" . htmlspecialchars($type['type_name'])
+                          . (hr_is_attendance_penalty_name((string) $type['type_name']) ? " <span class='badge badge-warning' title='Lateness and absence are now taken from attendance. Delete this type so staff are not charged twice.'>Not needed – from attendance</span>" : '')
+                          . "</td>";
                         echo "<td>" . htmlspecialchars($type['description']) . "</td>";
                         echo "<td>₦" . number_format($type['amount'], 2) . "</td>";
                         echo "<td>

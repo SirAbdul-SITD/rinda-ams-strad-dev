@@ -903,6 +903,178 @@ if (!function_exists('hr_ensure')) {
     }
     // ------------------------------------------------------------- Attendance
 
+    /**
+     * Lateness and absence taken from attendance, one row per staff member per day,
+     * shaped like rows of the penalties table so the Penalties page can list them.
+     * Amounts follow the same rules as hr_compute(): late days after the month's free
+     * days, absent days at basic ÷ working days, approved leave never charged.
+     * Where a payroll already exists for the month, its late/absence line decides
+     * whether (and how much) was deducted, so the list matches the payslips.
+     */
+    function hr_attendance_penalties(PDO $pdo, array $settings, int $months = 12): array
+    {
+        $from = date('Y-m-01', strtotime('-' . max(0, $months - 1) . ' months'));
+        try {
+            $st = $pdo->prepare("SELECT a.staff_id, a.date, a.status, MIN(a.check_in) AS check_in,
+                       CONCAT(s.first_name, ' ', s.last_name) AS staff_name, d.department
+                FROM staffs_attendance a
+                JOIN staffs s ON s.id = a.staff_id
+                LEFT JOIN departments d ON d.id = s.department_id
+                WHERE a.status IN ('late', 'absent') AND a.date >= ?
+                GROUP BY a.staff_id, a.date, a.status
+                ORDER BY a.staff_id, a.date");
+            $st->execute([$from]);
+            $days = $st->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable $e) {
+            return [];
+        }
+        if (!$days) {
+            return [];
+        }
+
+        // Payroll already generated for these months: what it took for lateness / absence.
+        $pay = [];
+        try {
+            $st = $pdo->prepare("SELECT p.id, p.staff_id, DATE_FORMAT(p.month, '%Y-%m') AS ym, p.status,
+                       SUM(CASE WHEN d.deduction_type = 'late' THEN d.amount ELSE 0 END) AS late_amt,
+                       SUM(CASE WHEN d.deduction_type = 'absence' THEN d.amount ELSE 0 END) AS absent_amt
+                FROM payroll p LEFT JOIN payroll_deductions d ON d.payroll_id = p.id
+                WHERE p.month >= ? GROUP BY p.id, p.staff_id, ym, p.status");
+            $st->execute([$from]);
+            foreach ($st as $r) {
+                $pay[(int) $r['staff_id']][$r['ym']] = $r;
+            }
+        } catch (Throwable $e) {
+            // no payroll tables yet
+        }
+
+        $lateFine = (float) ($settings['late_fine'] ?? 0);
+        $free = max(0, (int) ($settings['late_free_days'] ?? 0));
+        $absenceOn = ($settings['absence_deduction_on'] ?? '0') === '1';
+        $lateAfter = substr((string) ($settings['late_after'] ?? '08:15'), 0, 5);
+
+        // Group by staff and month, leaving out days on approved leave.
+        $groups = [];
+        foreach ($days as $r) {
+            $groups[(int) $r['staff_id'] . '|' . substr((string) $r['date'], 0, 7)][] = $r;
+        }
+        $rows = [];
+        foreach ($groups as $key => $list) {
+            [$staffId, $ym] = explode('|', $key);
+            $staffId = (int) $staffId;
+            $first = $ym . '-01';
+            $last = date('Y-m-t', strtotime($first));
+            $onLeave = hr_leave_dates($pdo, $staffId, $first, $last);
+            $list = array_values(array_filter($list, fn($r) => !isset($onLeave[$r['date']])));
+            $late = array_values(array_filter($list, fn($r) => $r['status'] === 'late'));
+            $absent = array_values(array_filter($list, fn($r) => $r['status'] === 'absent'));
+            $p = $pay[$staffId][$ym] ?? null;
+            $monthName = date('M Y', strtotime($first));
+
+            $chargedLate = max(0, count($late) - $free);
+            $absentDay = $absenceOn ? round(hr_basic_salary($pdo, $staffId) / max(1, hr_working_days($first, $last)), 2) : 0.0;
+
+            foreach ([['late', $late, $chargedLate], ['absent', $absent, count($absent)]] as [$kind, $set, $charged]) {
+                foreach ($set as $i => $r) {
+                    $isFree = $kind === 'late' && $i < $free;
+                    if ($p) {
+                        $lineAmt = (float) ($kind === 'late' ? $p['late_amt'] : $p['absent_amt']);
+                        $amount = (!$isFree && $lineAmt > 0 && $charged > 0) ? round($lineAmt / $charged, 2) : 0.0;
+                    } else {
+                        $amount = $isFree ? 0.0 : ($kind === 'late' ? $lateFine : $absentDay);
+                    }
+                    if ($kind === 'late') {
+                        $desc = $r['check_in'] ? 'Checked in ' . substr((string) $r['check_in'], 0, 5) . " (late after $lateAfter)" : 'Marked late';
+                        if ($isFree) {
+                            $desc .= ' – free late day ' . ($i + 1) . " of $free this month";
+                        } elseif (!$p && $lateFine <= 0) {
+                            $desc .= ' – late deduction is off';
+                        }
+                    } else {
+                        $desc = 'Absent, no approved leave';
+                        if (!$p && !$absenceOn) {
+                            $desc .= ' – absence deduction is off';
+                        }
+                    }
+                    if ($amount <= 0) {
+                        $status = 'not charged';
+                    } elseif ($p) {
+                        $status = $p['status'] === 'paid' ? 'resolved' : 'pending';
+                    } else {
+                        $status = 'active';
+                    }
+                    $rows[] = [
+                        'id' => null,
+                        'source' => 'attendance',
+                        'staff_id' => $staffId,
+                        'staff_name' => (string) $r['staff_name'],
+                        'department' => $r['department'],
+                        'type' => $kind === 'late' ? 'Late (from attendance)' : 'Absent (from attendance)',
+                        'description' => $desc,
+                        'amount' => $amount,
+                        'date' => (string) $r['date'],
+                        'status' => $status,
+                        'payroll_month' => $p ? $monthName : null,
+                        'payroll_status' => $p ? (string) $p['status'] : null,
+                    ];
+                }
+            }
+        }
+        return $rows;
+    }
+
+    /**
+     * Every penalty for the Penalties page: the ones recorded by hand (penalties table)
+     * plus lateness/absence taken from attendance. Attendance rows are display-only;
+     * payroll charges them through its own late/absence lines, never through penalties.
+     */
+    function hr_all_penalties(PDO $pdo): array
+    {
+        hr_ensure($pdo);
+        $rows = $pdo->query("SELECT p.id, 'manual' AS source, p.staff_id,
+                   CONCAT(s.first_name, ' ', s.last_name) AS staff_name, d.department,
+                   p.type, p.description, p.amount, p.date, p.status,
+                   DATE_FORMAT(pr.month, '%b %Y') AS payroll_month, pr.status AS payroll_status
+            FROM penalties p
+            JOIN staffs s ON p.staff_id = s.id
+            LEFT JOIN departments d ON s.department_id = d.id
+            LEFT JOIN payroll pr ON pr.id = p.payroll_id")->fetchAll(PDO::FETCH_ASSOC);
+        return array_merge($rows, hr_attendance_penalties($pdo, hr_settings($pdo)));
+    }
+
+    /**
+     * True for a penalty type name that means lateness or absence ("Late", "Late coming",
+     * "Absent", "Absenteeism" ...). Those come from attendance automatically, so a type
+     * for them would charge staff twice. Other "late" penalties (e.g. "Late submission
+     * of lesson notes") are allowed.
+     */
+    function hr_is_attendance_penalty_name(string $name): bool
+    {
+        $n = strtolower(trim(preg_replace('/[^a-z ]+/i', ' ', $name)));
+        if (preg_match('/absen|absc|awol/', $n)) {
+            return true;
+        }
+        $n = trim(preg_replace('/\b(penalty|penalties|fine|fines|staff|for|the|a|of|day|days|deduction|charge)\b/', ' ', $n));
+        $n = trim(preg_replace('/\s+/', ' ', preg_replace('/\b(to|at|in) (work|school|office|duty)\b/', ' ', $n)));
+        return (bool) preg_match('/^(late|lateness|latecoming|late ?com(ing|er|ers)|late arrival|arriving late|coming late|late resumption|resuming late|tardiness|tardy)$/', $n);
+    }
+
+    /** Counts for the Penalties page cards, over hr_all_penalties(). */
+    function hr_penalty_stats(array $rows): array
+    {
+        $s = ['active_count' => 0, 'pending_count' => 0, 'resolved_count' => 0, 'active_amount' => 0.0, 'resolved_amount' => 0.0];
+        foreach ($rows as $r) {
+            $st = (string) $r['status'];
+            if (isset($s[$st . '_count'])) {
+                $s[$st . '_count']++;
+            }
+            if ($st === 'active' || $st === 'resolved') {
+                $s[$st . '_amount'] += (float) $r['amount'];
+            }
+        }
+        return $s;
+    }
+
     /** 'present' or 'late' for a check-in time (HH:MM[:SS]) using the late_after setting. */
     function hr_attendance_status(?string $checkIn, array $settings, string $default = 'present'): string
     {

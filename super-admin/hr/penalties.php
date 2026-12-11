@@ -118,7 +118,7 @@
           <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
+              <img src="../../uploads/staff-profiles/<?= (($gender ?? '') === 'Female') ? 2 : 1 ?>.jpeg" alt="" class="avatar-img rounded-circle">
             </span>
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
@@ -161,30 +161,18 @@
         </div>
 
         <?php
-        // Fetch penalties summary
+        // Penalties summary: recorded penalties plus lateness/absence from attendance
+        require_once __DIR__ . '/../../includes/hr.php';
+        $active_penalties = $pending_penalties = $resolved_penalties = 0;
+        $total_amount = 0;
         try {
-          // Total active penalties
-          $query_active = "SELECT COUNT(*) as active FROM penalties WHERE status = 'active'";
-          $stmt_active = $pdo->query($query_active);
-          $active_penalties = $stmt_active->fetch(PDO::FETCH_ASSOC)['active'];
-
-          // Total pending penalties
-          $query_pending = "SELECT COUNT(*) as pending FROM penalties WHERE status = 'pending'";
-          $stmt_pending = $pdo->query($query_pending);
-          $pending_penalties = $stmt_pending->fetch(PDO::FETCH_ASSOC)['pending'];
-
-          // Total resolved penalties
-          $query_resolved = "SELECT COUNT(*) as resolved FROM penalties WHERE status = 'resolved'";
-          $stmt_resolved = $pdo->query($query_resolved);
-          $resolved_penalties = $stmt_resolved->fetch(PDO::FETCH_ASSOC)['resolved'];
-
-          // Total penalty amount for resolved penalties only
-          $query_amount = "SELECT SUM(amount) as total FROM penalties WHERE status = 'resolved'";
-          $stmt_amount = $pdo->query($query_amount);
-          $total_amount = $stmt_amount->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
-
-        } catch (PDOException $e) {
-          echo "Error: " . $e->getMessage();
+          $penStats = hr_penalty_stats(hr_all_penalties($pdo));
+          $active_penalties = $penStats['active_count'];
+          $pending_penalties = $penStats['pending_count'];
+          $resolved_penalties = $penStats['resolved_count'];
+          $total_amount = $penStats['resolved_amount'];
+        } catch (Throwable $e) {
+          error_log('penalties summary: ' . $e->getMessage());
         }
         ?>
 
@@ -266,6 +254,9 @@
             <div class="card shadow mb-4">
               <div class="card-header">
                 <h4 class="card-title">Recent Penalties</h4>
+                <p class="small text-muted mb-0">Lateness and absence are listed here automatically from staff attendance
+                  (marked <span class="badge badge-light border">From attendance</span>) and charged through payroll using the
+                  rules in <a href="payroll-settings.php">Payroll settings</a>. There is no need to add a Late or Absent penalty type.</p>
               </div>
               <div class="card-body">
                 <div class="table-responsive">
@@ -282,63 +273,7 @@
                         <th>Action</th>
                       </tr>
                     </thead>
-                    <tbody>
-                      <?php
-                      try {
-                        $query = "SELECT p.*, s.first_name, s.last_name, d.department 
-                                  FROM penalties p 
-                                  JOIN staffs s ON p.staff_id = s.id 
-                                  JOIN departments d ON s.department_id = d.id 
-                                  ORDER BY p.id DESC 
-                                  LIMIT 10";
-                        $stmt = $pdo->query($query);
-                        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                          $status_class = '';
-                          switch ($row['status']) {
-                            case 'active':
-                              $status_class = 'status-active';
-                              break;
-                            case 'pending':
-                              $status_class = 'status-pending';
-                              break;
-                            case 'resolved':
-                              $status_class = 'status-resolved';
-                              break;
-                          }
-                          ?>
-                          <tr>
-                            <td><?= $row['first_name'] . ' ' . $row['last_name'] ?></td>
-                            <td><?= $row['department'] ?></td>
-                            <td><?= ucfirst($row['type']) ?></td>
-                            <td><?= $row['description'] ?></td>
-                            <td>₦<?= number_format($row['amount'], 2) ?></td>
-                            <td><?= date('M d, Y', strtotime($row['date'])) ?></td>
-                            <td>
-                              <span class="status-badge <?= $status_class ?>">
-                                <?= ucfirst($row['status']) ?>
-                              </span>
-                            </td>
-                            <td>
-                              <button class="btn btn-sm btn-primary view-penalty" data-id="<?= $row['id'] ?>">
-                                <i class="fe fe-eye"></i>
-                              </button>
-                              <button class="btn btn-sm btn-primary edit-penalty" data-id="<?= $row['id'] ?>">
-                                <i class="fe fe-edit-2"></i>
-                              </button>
-                              <?php if ($row['status'] == 'pending') { ?>
-                                <button class="btn btn-sm btn-success resolve-penalty" data-id="<?= $row['id'] ?>">
-                                  <i class="fe fe-check"></i>
-                                </button>
-                              <?php } ?>
-                            </td>
-                          </tr>
-                          <?php
-                        }
-                      } catch (PDOException $e) {
-                        echo "Error: " . $e->getMessage();
-                      }
-                      ?>
-                    </tbody>
+                    <tbody></tbody>
                   </table>
                 </div>
               </div>
@@ -394,7 +329,10 @@
                     $query = "SELECT * FROM penalty_types ORDER BY type_name";
                     $stmt = $pdo->query($query);
                     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                      echo "<option value='{$row['id']}' data-amount='{$row['amount']}'>{$row['type_name']}</option>";
+                      if (hr_is_attendance_penalty_name((string) $row['type_name'])) {
+                        continue; // lateness/absence come from attendance
+                      }
+                      echo "<option value='" . (int) $row['id'] . "' data-amount='" . htmlspecialchars((string) $row['amount'], ENT_QUOTES) . "'>" . htmlspecialchars((string) $row['type_name']) . "</option>";
                     }
                   } catch (PDOException $e) {
                     echo "Error: " . $e->getMessage();
@@ -410,7 +348,7 @@
             <div class="form-group">
               <label for="date">Date</label>
               <input type="date" class="form-control" id="date" required>
-              <small class="form-text text-muted">The day it happened. If HR settings dock pay for absence, a penalty for an absence is charged on top of the day's pay.</small>
+              <small class="form-text text-muted">The day it happened. Lateness and absence don't need adding here: they are taken from attendance automatically.</small>
             </div>
           </form>
         </div>
@@ -503,7 +441,7 @@
                     $query = "SELECT * FROM penalty_types ORDER BY type_name";
                     $stmt = $pdo->query($query);
                     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                      echo "<option value='{$row['id']}' data-amount='{$row['amount']}'>{$row['type_name']}</option>";
+                      echo "<option value='" . (int) $row['id'] . "' data-amount='" . htmlspecialchars((string) $row['amount'], ENT_QUOTES) . "'>" . htmlspecialchars((string) $row['type_name']) . "</option>";
                     }
                   } catch (PDOException $e) {
                     echo "Error: " . $e->getMessage();
@@ -637,6 +575,8 @@
         console.log('Staff dropdown options in modal:', $('#staff option').length);
       });
 
+      function penEsc(v) { return $('<div>').text(v == null ? '' : String(v)).html(); }
+
       // Initialize DataTable
       const penaltiesTable = $('#penaltiesTable').DataTable({
         processing: true,
@@ -666,22 +606,25 @@
         columns: [
           {
             data: 'staff_name',
-            name: 'staff_name'
+            name: 'staff_name',
+            render: function (data) { return penEsc(data); }
           },
           {
             data: 'department',
-            name: 'department'
+            name: 'department',
+            render: function (data) { return penEsc(data); }
           },
           {
             data: 'type',
             name: 'type',
             render: function (data) {
-              return data ? data.charAt(0).toUpperCase() + data.slice(1) : '';
+              return data ? penEsc(data.charAt(0).toUpperCase() + data.slice(1)) : '';
             }
           },
           {
             data: 'description',
-            name: 'description'
+            name: 'description',
+            render: function (data) { return penEsc(data); }
           },
           {
             data: 'amount',
@@ -713,9 +656,18 @@
                 case 'resolved':
                   badgeClass = 'status-resolved';
                   break;
+                default:
+                  badgeClass = 'badge-light border text-muted';
               }
-              var pay = row.payroll_month ? '<div class="small text-muted">' + (row.payroll_status === 'paid' ? 'Deducted from ' : 'On unpaid payroll ') + $('<div>').text(row.payroll_month).html() + '</div>' : '';
-              return `<span class="status-badge ${badgeClass}">${data.charAt(0).toUpperCase() + data.slice(1)}</span>` + pay;
+              var pay = '';
+              if (data === 'not charged') {
+                pay = '';
+              } else if (row.payroll_month) {
+                pay = '<div class="small text-muted">' + (row.payroll_status === 'paid' ? 'Deducted from ' : 'On unpaid payroll ') + penEsc(row.payroll_month) + '</div>';
+              } else if (row.source === 'attendance' && data === 'active') {
+                pay = '<div class="small text-muted">Comes off ' + penEsc(moment(row.date).format('MMM YYYY')) + ' payroll</div>';
+              }
+              return `<span class="status-badge ${badgeClass}">${penEsc(data.charAt(0).toUpperCase() + data.slice(1))}</span>` + pay;
             }
           },
           {
@@ -724,6 +676,9 @@
             orderable: false,
             searchable: false,
             render: function (data, type, row) {
+              if (row.source === 'attendance') {
+                return '<a href="attendance.php" class="badge badge-light border" title="Taken from staff attendance. Correct the attendance record to change it.">From attendance</a>';
+              }
               if (!row.id) return '';
               let buttons = `
                 <button class="btn btn-sm btn-info view-penalty" data-id="${row.id}" title="View Details">
@@ -749,7 +704,7 @@
             }
           }
         ],
-        order: [[0, 'desc']], // Order by first column (ID) in descending order
+        order: [[5, 'desc']], // newest first
         pageLength: 10,
         language: {
           search: "",
