@@ -41,6 +41,8 @@ if (!function_exists('hr_ensure')) {
         'paye_bands' => '',              // JSON; empty = HR_DEFAULT_PAYE_BANDS
         'penalties_to_payroll' => '1',
         'absence_deduction_on' => '0',
+        'late_fine' => '0',              // naira per late day from attendance; 0 = off
+        'late_free_days' => '0',         // late days each month that are not charged
         'work_start' => '08:00',
         'late_after' => '08:15',
         'tomprint_url' => '',            // fingerprint device server (optional)
@@ -320,7 +322,7 @@ if (!function_exists('hr_ensure')) {
     /**
      * Works out one payslip without saving it.
      * $month is 'Y-m'. Returns basic, earnings[], deductions[], gross, deductions_total, net, employer_pension, notes[].
-     * Each deduction: ['type' => pension|nhf|paye|recurring|absence|penalty|loan, 'label' => ..., 'amount' => ..., 'ref' => id|null]
+     * Each deduction: ['type' => pension|nhf|paye|recurring|absence|late|penalty|loan, 'label' => ..., 'amount' => ..., 'ref' => id|null]
      */
     function hr_compute(PDO $pdo, int $staffId, string $month, array $settings): array
     {
@@ -387,6 +389,26 @@ if (!function_exists('hr_ensure')) {
             if ($unpaid > 0) {
                 $ded[] = ['type' => 'absence', 'label' => "Unpaid absence ($unpaid day" . ($unpaid === 1 ? '' : 's') . ')',
                     'amount' => round($basic / $workDays * $unpaid, 2), 'ref' => null];
+            }
+        }
+
+        // Late arrivals, straight from attendance: a fixed amount per late day,
+        // after the month's free late days. Days on approved leave are never charged.
+        $lateFine = (float) ($settings['late_fine'] ?? 0);
+        if ($lateFine > 0) {
+            $st = $pdo->prepare("SELECT DISTINCT date FROM staffs_attendance WHERE staff_id = ? AND status = 'late' AND date BETWEEN ? AND ?");
+            $st->execute([$staffId, $first, $last]);
+            $lateDays = array_column($st->fetchAll(PDO::FETCH_ASSOC), 'date');
+            $onLeave = $onLeave ?? hr_leave_dates($pdo, $staffId, $first, $last);
+            $late = count(array_filter($lateDays, fn($d) => !isset($onLeave[$d])));
+            $free = max(0, (int) ($settings['late_free_days'] ?? 0));
+            $charged = max(0, $late - $free);
+            if ($charged > 0) {
+                $label = "Late arrival ($charged day" . ($charged === 1 ? '' : 's') . ' × ₦' . number_format($lateFine) . ')';
+                if ($free > 0) {
+                    $label .= " – $late late, first $free free";
+                }
+                $ded[] = ['type' => 'late', 'label' => $label, 'amount' => round($lateFine * $charged, 2), 'ref' => null];
             }
         }
 

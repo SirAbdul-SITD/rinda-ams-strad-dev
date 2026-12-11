@@ -46,6 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'paye_on' => ($_POST['paye_on'] ?? '') === '1' ? '1' : '0',
             'penalties_to_payroll' => ($_POST['penalties_to_payroll'] ?? '') === '1' ? '1' : '0',
             'absence_deduction_on' => ($_POST['absence_deduction_on'] ?? '') === '1' ? '1' : '0',
+            'late_fine' => (string) round(max(0.0, (float) ($_POST['late_fine'] ?? 0)), 2),
+            'late_free_days' => (string) min(31, max(0, (int) ($_POST['late_free_days'] ?? 0))),
             'work_start' => $time('work_start', '08:00'),
             'late_after' => $time('late_after', '08:15'),
             'tomprint_url' => mb_substr(trim((string) ($_POST['tomprint_url'] ?? '')), 0, 255),
@@ -123,10 +125,10 @@ require_once __DIR__ . '/../includes/head.php';
 require_once __DIR__ . '/../includes/topbar.php';
 require_once __DIR__ . '/sidebar.php';
 $check = fn(string $k) => $s[$k] === '1' ? 'checked' : '';
-// Penalty types that look like they are for absence, to warn about charging twice.
+// Penalty types that look like they are for lateness or absence, to warn about charging twice.
 $absenceTypes = [];
 try {
-    $absenceTypes = $pdo->query("SELECT type_name FROM penalty_types WHERE type_name LIKE '%absen%' OR type_name LIKE '%absc%' ORDER BY type_name")->fetchAll(PDO::FETCH_COLUMN);
+    $absenceTypes = $pdo->query("SELECT type_name FROM penalty_types WHERE type_name LIKE '%absen%' OR type_name LIKE '%absc%' OR type_name LIKE '%late%' ORDER BY type_name")->fetchAll(PDO::FETCH_COLUMN);
 } catch (Throwable $e) {
     // No penalty types table yet.
 }
@@ -191,24 +193,34 @@ try {
           </div>
 
           <div class="card shadow-sm mb-4">
-            <div class="card-header"><strong class="card-title mb-0">Penalties &amp; absences</strong></div>
+            <div class="card-header"><strong class="card-title mb-0">Lateness &amp; absence (automatic, from attendance)</strong></div>
+            <div class="card-body">
+              <p class="small text-muted">Payroll reads staff attendance for the month by itself. Nobody has to record a penalty for these.</p>
+              <div class="form-row align-items-end">
+                <div class="form-group col-sm-5">
+                  <label for="lf">Deduct for each late day (₦)</label>
+                  <input type="number" class="form-control" id="lf" name="late_fine" min="0" step="any" value="<?= $h((float) $s['late_fine'] ?: '') ?>" placeholder="0 = don't deduct">
+                </div>
+                <div class="form-group col-sm-5">
+                  <label for="lfree">Late days allowed free each month</label>
+                  <input type="number" class="form-control" id="lfree" name="late_free_days" min="0" max="31" step="1" value="<?= $h((int) $s['late_free_days']) ?>">
+                </div>
+              </div>
+              <p class="small text-muted">A day counts as late when attendance says Late (check-in after the "Late after" time below). Example: ₦500 with 2 free days, and someone late 5 times in the month, loses ₦1,500. Days on approved leave are never charged.</p>
+              <div class="custom-control custom-switch mb-2"><input type="checkbox" class="custom-control-input" id="abs" name="absence_deduction_on" value="1" <?= $check('absence_deduction_on') ?>><label class="custom-control-label" for="abs">Deduct a day's pay for each absent day</label></div>
+              <p class="small text-muted mb-0">Days marked Absent in attendance that are not covered by approved leave are deducted at basic salary ÷ working days in the month.</p>
+            </div>
+          </div>
+
+          <div class="card shadow-sm mb-4">
+            <div class="card-header"><strong class="card-title mb-0">Other penalties (fines you record)</strong></div>
             <div class="card-body">
               <div class="custom-control custom-switch mb-2"><input type="checkbox" class="custom-control-input" id="pen" name="penalties_to_payroll" value="1" <?= $check('penalties_to_payroll') ?>><label class="custom-control-label" for="pen">Take unpaid staff penalties (fines) from the next payroll</label></div>
-              <p class="small text-muted">Each penalty is deducted once and marked resolved when the payroll that takes it is paid. If it is more than the staff member's net pay, payroll takes what fits and the rest comes off the next month.
-                When this is off, penalties are only recorded: payroll ignores them, and you mark them resolved yourself on the Penalties page once collected. If you turn it on later, every penalty still unresolved is taken from the next payroll.</p>
-              <div class="custom-control custom-switch mb-2"><input type="checkbox" class="custom-control-input" id="abs" name="absence_deduction_on" value="1" <?= $check('absence_deduction_on') ?>><label class="custom-control-label" for="abs">Deduct pay for unexplained absence</label></div>
-              <p class="small text-muted">Days marked absent in staff attendance that are not covered by approved leave are deducted at basic salary ÷ working days in the month.</p>
-              <div class="border rounded p-3 small bg-light">
-                <strong>Using both?</strong> They are separate and both apply:
-                <ul class="mb-2 pl-3 mt-1">
-                  <li><strong>Absence deduction</strong> = not paying for a day that wasn't worked (one day's pay per absent day without approved leave).</li>
-                  <li><strong>Penalties</strong> = fines you record yourself. Every one is charged.</li>
-                </ul>
-                So if absence deduction is on, don't also record an "absent" penalty for the same day unless you mean the person to lose both the day's pay and the fine.
-                <?php if ($check('absence_deduction_on') && $absenceTypes): ?>
-                  <div class="text-warning mt-2"><span class="fe fe-alert-triangle mr-1"></span>You also have a penalty type for absence (<?= $h(implode(', ', $absenceTypes)) ?>). With absence deduction on, using it as well charges the day's pay <em>and</em> the fine.</div>
-                <?php endif; ?>
-              </div>
+              <p class="small text-muted">For fines that are not lateness or absence, recorded on the Penalties page. Each one is deducted once and marked resolved when the payroll that takes it is paid. If it is more than the staff member's net pay, payroll takes what fits and the rest comes off the next month.
+                When this is off, penalties are only recorded: payroll ignores them, and you mark them resolved yourself once collected.</p>
+              <?php if ($absenceTypes): ?>
+                <div class="text-warning small"><span class="fe fe-alert-triangle mr-1"></span>You still have a penalty type for lateness or absence (<?= $h(implode(', ', $absenceTypes)) ?>). Lateness and absence are now taken from attendance above, so using that type as well would charge the same day twice.</div>
+              <?php endif; ?>
             </div>
           </div>
 

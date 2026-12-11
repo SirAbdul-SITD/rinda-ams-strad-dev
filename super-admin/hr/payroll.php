@@ -111,6 +111,7 @@ $statutory = array_filter([
     $settings['paye_on'] === '1' ? 'PAYE' : null,
     $settings['penalties_to_payroll'] === '1' ? 'penalties' : null,
     $settings['absence_deduction_on'] === '1' ? 'unpaid absence' : null,
+    (float) ($settings['late_fine'] ?? 0) > 0 ? 'late arrivals' : null,
 ]);
 
 $extraHead = dash_css();
