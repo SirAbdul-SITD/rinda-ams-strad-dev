@@ -1098,7 +1098,7 @@ CREATE TABLE IF NOT EXISTS class_teacher_terms (
   pos TINYINT NOT NULL,
   teacher_id INT NULL,
   teacher_name VARCHAR(255) NOT NULL DEFAULT '',
-  manual TINYINT(1) NOT NULL DEFAULT 0,
+  `manual` TINYINT(1) NOT NULL DEFAULT 0,
   updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   UNIQUE KEY uq_class_teacher_terms (session, term, class_id, pos)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

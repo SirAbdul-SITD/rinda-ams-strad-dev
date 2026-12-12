@@ -1231,7 +1231,7 @@ if (!function_exists('hr_ensure')) {
         $to = date('Y-m-t', strtotime($from));
         $lastCounted = min($to, date('Y-m-d'));
         $working = $lastCounted >= $from ? hr_working_days($from, $lastCounted) : 0;
-        $st = $pdo->prepare("SELECT s.id, CONCAT(s.first_name, ' ', s.last_name) AS name, dp.department,
+        $st = $pdo->prepare("SELECT s.id, CONCAT(s.first_name, ' ', s.last_name) AS name, MAX(dp.department) AS department,
                 SUM(a.status = 'present') AS present, SUM(a.status = 'late') AS late, SUM(a.status = 'half-day') AS half,
                 SUM(a.status = 'absent') AS absent, COUNT(a.id) AS marked, SUM(a.working_hours) AS hours,
                 SEC_TO_TIME(AVG(TIME_TO_SEC(a.check_in))) AS avg_in

@@ -43,7 +43,7 @@ function class_teacher_live(PDO $pdo, ?array $classIds = null): array
  * $classIds null = every class.
  *
  * $final = false (while the term is current): names typed in Update Result
- *   Info (manual = 1) are left alone.
+ *   Info (`manual` = 1) are left alone.
  * $final = true (School & Term is moving to another term): every name is
  *   replaced with the teachers assigned now, edits included, since that is
  *   when the term's decisions are final.
@@ -58,13 +58,13 @@ function class_teacher_record_term(PDO $pdo, $session, $term, ?array $classIds =
     try {
         $live = class_teacher_live($pdo, $classIds);
         $up = $pdo->prepare($final
-            ? 'INSERT INTO class_teacher_terms (session, term, class_id, pos, teacher_id, teacher_name, manual)
+            ? 'INSERT INTO class_teacher_terms (session, term, class_id, pos, teacher_id, teacher_name, `manual`)
                VALUES (?, ?, ?, ?, ?, ?, 0)
-               ON DUPLICATE KEY UPDATE teacher_id = VALUES(teacher_id), teacher_name = VALUES(teacher_name), manual = 0'
-            : 'INSERT INTO class_teacher_terms (session, term, class_id, pos, teacher_id, teacher_name, manual)
+               ON DUPLICATE KEY UPDATE teacher_id = VALUES(teacher_id), teacher_name = VALUES(teacher_name), `manual` = 0'
+            : 'INSERT INTO class_teacher_terms (session, term, class_id, pos, teacher_id, teacher_name, `manual`)
                VALUES (?, ?, ?, ?, ?, ?, 0)
-               ON DUPLICATE KEY UPDATE teacher_id = IF(manual = 1, teacher_id, VALUES(teacher_id)),
-                                       teacher_name = IF(manual = 1, teacher_name, VALUES(teacher_name))');
+               ON DUPLICATE KEY UPDATE teacher_id = IF(`manual` = 1, teacher_id, VALUES(teacher_id)),
+                                       teacher_name = IF(`manual` = 1, teacher_name, VALUES(teacher_name))');
         $n = 0;
         foreach ($live as $classId => $byPos) {
             foreach ($byPos as $pos => $t) {
@@ -75,7 +75,7 @@ function class_teacher_record_term(PDO $pdo, $session, $term, ?array $classIds =
 
         // A class (or assistant post) with nobody assigned now: drop its saved
         // name so the result shows none, as the live page would.
-        $sql = 'SELECT id, class_id, pos FROM class_teacher_terms WHERE session = ? AND term = ?' . ($final ? '' : ' AND manual = 0');
+        $sql = 'SELECT id, class_id, pos FROM class_teacher_terms WHERE session = ? AND term = ?' . ($final ? '' : ' AND `manual` = 0');
         $params = [(string) $session, (string) $term];
         if ($classIds !== null) {
             $ids = array_values(array_unique(array_map('intval', $classIds)));
@@ -112,9 +112,9 @@ function class_teacher_set_manual(PDO $pdo, $session, $term, $classId, int $pos,
             ->execute([(string) $session, (string) $term, (int) $classId, $pos]);
         return;
     }
-    $pdo->prepare('INSERT INTO class_teacher_terms (session, term, class_id, pos, teacher_id, teacher_name, manual)
+    $pdo->prepare('INSERT INTO class_teacher_terms (session, term, class_id, pos, teacher_id, teacher_name, `manual`)
                    VALUES (?, ?, ?, ?, NULL, ?, 1)
-                   ON DUPLICATE KEY UPDATE teacher_id = NULL, teacher_name = VALUES(teacher_name), manual = 1')
+                   ON DUPLICATE KEY UPDATE teacher_id = NULL, teacher_name = VALUES(teacher_name), `manual` = 1')
         ->execute([(string) $session, (string) $term, (int) $classId, $pos, mb_substr($name, 0, 255)]);
 }
 

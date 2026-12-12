@@ -158,7 +158,7 @@ if ($class_id) {
     $student_ids = array_column($students, 'id');
     if ($student_ids) {
         $in = str_repeat('?,', count($student_ids) - 1) . '?';
-        $stmt = $pdo->prepare("SELECT * FROM attendance WHERE student_id IN ($in) GROUP BY student_id, date, status ORDER BY date DESC, student_id ASC");
+        $stmt = $pdo->prepare("SELECT student_id, date, status FROM attendance WHERE student_id IN ($in) GROUP BY student_id, date, status ORDER BY date DESC, student_id ASC");
         $stmt->execute($student_ids);
         $attendance_records = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }

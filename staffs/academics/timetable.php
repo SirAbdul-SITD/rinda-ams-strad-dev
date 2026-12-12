@@ -11,7 +11,7 @@ $periods = timetable_periods($pdo);
 $mine = timetable_grid($pdo, 'teacher', (int) $user_id);
 
 $st = $pdo->prepare('SELECT DISTINCT c.id, TRIM(c.class) AS class FROM assigned_classes a
-    INNER JOIN classes c ON c.id = a.class_id WHERE a.teacher_id = ? AND c.status = 1 ORDER BY c.class');
+    INNER JOIN classes c ON c.id = a.class_id WHERE a.teacher_id = ? AND c.status = 1 ORDER BY 2');
 $st->execute([(int) $user_id]);
 $myClasses = $st->fetchAll(PDO::FETCH_KEY_PAIR);
 $classId = (int) ($_GET['class_id'] ?? 0);

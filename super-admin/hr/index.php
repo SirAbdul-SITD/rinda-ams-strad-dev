@@ -18,7 +18,7 @@ $genderRows = dash_rows($pdo, "SELECT COALESCE(NULLIF(gender, ''), 'Not set') AS
 $departments = dash_rows($pdo,
     "SELECT COALESCE(d.department, 'No department') AS name, COUNT(*) AS n
        FROM staffs s LEFT JOIN departments d ON d.id = s.department_id
-      WHERE s.status = 1 GROUP BY name ORDER BY n DESC");
+      WHERE s.status = 1 GROUP BY 1 ORDER BY n DESC");
 $ageRows = dash_rows($pdo,
     "SELECT CASE WHEN TIMESTAMPDIFF(YEAR, dob, CURDATE()) < 26 THEN 'Under 26'
                  WHEN TIMESTAMPDIFF(YEAR, dob, CURDATE()) <= 35 THEN '26-35'

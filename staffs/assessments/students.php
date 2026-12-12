@@ -220,7 +220,7 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
           s.class_id = :class_id1
           OR s.`2ndClass_id` = :class_id2
         )
-      ORDER BY c.class ASC, s.firstName ASC
+      ORDER BY c.class ASC, full_name ASC
     ";
 
                             $stmt = $pdo->prepare($sql);
@@ -248,7 +248,7 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
                                       WHERE
                                         s.status = 1
                                         AND a.teacher_id = :user
-                                      ORDER BY c.class ASC, s.firstName ASC
+                                      ORDER BY c.class ASC, full_name ASC
                                     ";
 
                             $stmt = $pdo->prepare($sql);
