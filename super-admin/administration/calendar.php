@@ -237,7 +237,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     $isOnline = isset($_POST['is_online']) ? 1 : 0;
     $isNotice = isset($_POST['is_notice']) ? 1 : 0;
 
-    // Notice readers
+    // Notice readers. There is no student portal, so the form offers Staff and Parents only;
+    // editing an event leaves an existing notice's students value as it was.
     $students = (isset($_POST['readers']) && is_array($_POST['readers']) && in_array('students', $_POST['readers'], true)) ? 1 : 0;
     $staffs = (isset($_POST['readers']) && is_array($_POST['readers']) && in_array('staffs', $_POST['readers'], true)) ? 1 : 0;
     $parents = (isset($_POST['readers']) && is_array($_POST['readers']) && in_array('parents', $_POST['readers'], true)) ? 1 : 0;
@@ -378,14 +379,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 $noticeId = (int) $stmt->fetchColumn();
 
                 if ($noticeId > 0) {
-                    $nSet = "title = ?, subject = ?, content = ?, start_date = ?, end_date = ?, students = ?, staffs = ?, parents = ?";
+                    $nSet = "title = ?, subject = ?, content = ?, start_date = ?, end_date = ?, staffs = ?, parents = ?";
                     $nArgs = [
                         $data['title'] ?? '',
                         ($data['subject'] ?? '') !== '' ? $data['subject'] : null,
                         $data['description'] ?? '',
                         $start_date,
                         $end_date,
-                        $students,
                         $staffs,
                         $parents
                     ];
@@ -1094,11 +1094,6 @@ foreach ($allEvents as $ev) {
                                     <div class="d-flex align-items-center">
                                         <div class="form-check mr-4">
                                             <input type="checkbox" class="form-check-input" name="readers[]"
-                                                value="students" id="studentsCheck">
-                                            <label class="form-check-label" for="studentsCheck">Students</label>
-                                        </div>
-                                        <div class="form-check mr-4">
-                                            <input type="checkbox" class="form-check-input" name="readers[]"
                                                 value="staffs" id="staffsCheck">
                                             <label class="form-check-label" for="staffsCheck">Staffs</label>
                                         </div>
@@ -1337,13 +1332,12 @@ foreach ($allEvents as $ev) {
                         if (parseInt(event.is_notice) === 1) {
                             $('#isNotice').prop('checked', true);
                             $('#noticeReadersGroup').show();
-                            $('#studentsCheck').prop('checked', parseInt(event.students) === 1);
                             $('#staffsCheck').prop('checked', parseInt(event.staffs) === 1);
                             $('#parentsCheck').prop('checked', parseInt(event.parents) === 1);
                         } else {
                             $('#isNotice').prop('checked', false);
                             $('#noticeReadersGroup').hide();
-                            $('#studentsCheck,#staffsCheck,#parentsCheck').prop('checked', false);
+                            $('#staffsCheck,#parentsCheck').prop('checked', false);
                         }
 
                         $('#formAction').val('update_event');
