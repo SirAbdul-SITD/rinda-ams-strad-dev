@@ -354,25 +354,20 @@ $fsel = function (string $k, string $value) use ($edit): string {
                     </section>
 
 
-                    <!-- <h3>DOCUMENTS</h3>
+                    <h3>PHOTO &amp; DOCUMENTS</h3>
                     <section>
-                      <div class="row">
-                        <div class="col-md-12">
-                          <div class="form-group">
-                            <label for="staff_docs">Upload all supporting documents (resume, application letter
-                              etc...)</label>
-                            <div id="my-dropzone" class="dropzone">
-                              <div class="dz-message needsclick">
-                                <div class="circle circle-lg bg-primary">
-                                  <i class="fe fe-upload fe-24 text-white"></i>
-                                </div>
-                                <h5 class="text-muted mt-4">Drop file here or click to upload</h5>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
+                      <p class="text-muted">Optional. <?= $edit ? 'New files are added to what is already on file; to remove or replace one, use the staff page.' : 'You can also add or change these later on the staff page.' ?></p>
+                      <div class="form-group">
+                        <label for="staff_photo">Passport photo</label>
+                        <input type="file" id="staff_photo" name="photo" accept="image/jpeg,image/png,image/webp,image/gif" class="form-control-file">
+                        <small class="text-muted">JPG, PNG, WEBP or GIF, up to 10MB.<?= $edit && !empty($edit['profile_image']) ? ' Choosing one replaces the current photo.' : '' ?></small>
                       </div>
-                    </section> -->
+                      <div class="form-group">
+                        <label for="staff_docs">Supporting documents (CV, application letter, certificates, ID...)</label>
+                        <input type="file" id="staff_docs" name="documents[]" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp" class="form-control-file">
+                        <small class="text-muted">PDF, Word, Excel or pictures, up to 10MB each. Each is named after its file.</small>
+                      </div>
+                    </section>
 
 
 
@@ -709,7 +704,9 @@ $fsel = function (string $k, string $value) use ($edit): string {
           $.ajax({
             type: form.attr('method'),
             url: form.attr('action'),
-            data: form.serialize(),
+            data: new FormData(document.getElementById('example-form')), // includes the photo and documents
+            processData: false,
+            contentType: false,
             // beforeSend: function () {
             // $('#warningModel').modal('hide');
             // },

@@ -1103,6 +1103,22 @@ CREATE TABLE IF NOT EXISTS class_teacher_terms (
 -- manual = 1: typed in Update Result Info; the automatic saves never overwrite it.
 CALL rinda_add_column('class_teacher_terms', 'manual', 'TINYINT(1) NOT NULL DEFAULT 0');
 
+-- HR: documents kept on file for each staff member (CV, letters, certificates).
+-- Files live in uploads/staff-documents/<staff id>/ and are only given out
+-- through super-admin/hr/staff-files.php.
+CREATE TABLE IF NOT EXISTS staff_documents (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  staff_id INT NOT NULL,
+  title VARCHAR(150) NOT NULL DEFAULT '',
+  original_name VARCHAR(255) NOT NULL DEFAULT '',
+  filename VARCHAR(100) NOT NULL,
+  mime VARCHAR(120) NOT NULL DEFAULT '',
+  size INT NOT NULL DEFAULT 0,
+  uploaded_by INT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_staff_documents_staff (staff_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 DROP PROCEDURE IF EXISTS rinda_auto_increment_id;
 DROP PROCEDURE IF EXISTS rinda_add_column;
 DROP PROCEDURE IF EXISTS rinda_modify_column;

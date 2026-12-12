@@ -32,3 +32,15 @@ uploads/school/
 super-admin/lms/uploads/**
 !super-admin/lms/uploads/**/
 !super-admin/lms/uploads/.htaccess
+
+# Private uploads: HR staff documents and parent application documents stay on
+# the server, never in git. Only the folder guards are tracked.
+uploads/staff-documents/*
+!uploads/staff-documents/.htaccess
+uploads/application-documents/*
+!uploads/application-documents/.htaccess
+# Staff photos uploaded in HR or the staff portal (the two default pictures stay tracked).
+uploads/staff-profiles/*
+!uploads/staff-profiles/1.jpeg
+!uploads/staff-profiles/2.jpeg
+!uploads/staff-profiles/.htaccess

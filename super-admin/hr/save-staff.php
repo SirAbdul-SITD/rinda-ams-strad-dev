@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 require('../settings.php');
 require_once __DIR__ . '/../../includes/account-security.php';
+require_once __DIR__ . '/../../includes/staff-files.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -52,6 +53,33 @@ function post_date(string $k): ?string
     if (!$dt || $dt->format('Y-m-d') !== $v)
         return null;
     return $v;
+}
+
+/**
+ * Photo and documents from the wizard's last step, saved once the staff row exists.
+ * A bad file never undoes the staff save: the problem is added to the message instead.
+ */
+function save_staff_files(PDO $pdo, int $staffId): string
+{
+    $notes = [];
+    $photo = $_FILES['photo'] ?? null;
+    if (is_array($photo) && ($photo['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+        $r = staff_photo_save($pdo, $staffId, $photo);
+        $notes[] = $r['ok'] ? 'Photo saved.' : 'Photo not saved: ' . $r['message'];
+    }
+    $ok = 0;
+    $failed = [];
+    foreach (staff_files_list($_FILES['documents'] ?? null) as $f) {
+        $r = staff_doc_save($pdo, $staffId, $f, '', isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null);
+        $r['ok'] ? $ok++ : $failed[] = $r['message'];
+    }
+    if ($ok) {
+        $notes[] = $ok . ' document' . ($ok === 1 ? '' : 's') . ' uploaded.';
+    }
+    if ($failed) {
+        $notes[] = 'Not uploaded: ' . implode(' ', $failed);
+    }
+    return $notes ? ' ' . implode(' ', $notes) : '';
 }
 
 $staff_id = (int) ($_POST['staff_id'] ?? 0);
@@ -167,7 +195,7 @@ try {
             account_number = :account_number, status = :status
             WHERE id = :id";
         $pdo->prepare($sql)->execute($values + [':status' => $status, ':id' => $staff_id]);
-        respond(['success' => true, 'message' => 'Staff details updated.'], 200);
+        respond(['success' => true, 'message' => 'Staff details updated.' . save_staff_files($pdo, $staff_id)], 200);
     }
 
     // Insert
@@ -208,7 +236,8 @@ try {
         $_SESSION['staff_login_flash'] = $f;
     }
 
-    respond(['success' => true, 'message' => 'Staff added successfully.' . ($f['sent'] === true ? ' Sign-in details emailed.' : ''),
+    $fileNotes = save_staff_files($pdo, $newId);
+    respond(['success' => true, 'message' => 'Staff added successfully.' . ($f['sent'] === true ? ' Sign-in details emailed.' : '') . $fileNotes,
         'redirect_url' => 'staff.php?id=' . $newId . '&login=' . $f['key']], 200);
 
 } catch (Throwable $e) {
