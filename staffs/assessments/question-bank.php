@@ -1,4 +1,38 @@
-<?php require('../settings.php') ?>
+<?php
+// Assessments > Question Bank: past questions and answers by subject and class.
+// Teachers can add questions and copy them. Changing or removing a question is
+// for the school admin (the table does not record who added each question).
+require '../settings.php';
+$h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+$flash = $_SESSION['qbank_flash'] ?? null;
+unset($_SESSION['qbank_flash']);
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $f = [];
+  foreach (['source', 'question', 'answer', 'subject', 'class'] as $k) {
+    $f[$k] = trim((string) ($_POST[$k] ?? ''));
+  }
+  if (!hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+    $flash = ['type' => 'danger', 'message' => 'Your session expired. Reload the page and try again.'];
+  } elseif ($f['question'] === '' || $f['subject'] === '' || $f['class'] === '') {
+    $flash = ['type' => 'danger', 'message' => 'Question, subject and class are required.'];
+  } else {
+    try {
+      $pdo->prepare('INSERT INTO question_bank (source, question, answer, subject, class) VALUES (?, ?, ?, ?, ?)')
+        ->execute([mb_substr($f['source'], 0, 255), $f['question'], $f['answer'], mb_substr($f['subject'], 0, 255), mb_substr($f['class'], 0, 255)]);
+      $flash = ['type' => 'success', 'message' => 'Question added.'];
+    } catch (PDOException $e) {
+      error_log('staff question-bank: ' . $e->getMessage());
+      $flash = ['type' => 'danger', 'message' => 'Could not save the question.'];
+    }
+  }
+  $_SESSION['qbank_flash'] = $flash;
+  header('Location: question-bank.php');
+  exit;
+}
+$questions = $pdo->query('SELECT * FROM question_bank ORDER BY subject, class, id DESC')->fetchAll(PDO::FETCH_ASSOC);
+$subjects = $pdo->query('SELECT DISTINCT subject FROM subjects WHERE subject IS NOT NULL AND subject <> "" ORDER BY subject')->fetchAll(PDO::FETCH_COLUMN);
+$classes = $pdo->query('SELECT class FROM classes ORDER BY section_id, class')->fetchAll(PDO::FETCH_COLUMN);
+?>
 <!doctype html>
 <html lang="en">
 
@@ -160,13 +194,6 @@
               </i>
             </a>
           </li>
-          <li class="nav-item">
-            <a class="nav-link" href="generate.php">
-              <i class="fe fe-sliders fe-16"></i>
-              <span class="ml-3 item-text">Generate</span>
-              </i>
-            </a>
-          </li>
         </ul>
 
 
@@ -217,52 +244,34 @@
             <div class="row">
               <!-- Small table -->
               <div class="col-md-12 my-4">
-                <h2 class="h4 mb-1">Question Bank</h2>
-                <p class="mb-3">Welcome to our Question Bank – a hub of knowledge and exploration. Dive in and discover
-                  a world of learning across various subjects. Let your curiosity guide you through our rich collection
-                  of past questions, each a gateway to new insights and understanding.</p>
+                <div class="d-flex align-items-center mb-3">
+                  <div class="flex-fill">
+                    <h2 class="h4 mb-1">Question Bank</h2>
+                    <p class="text-muted mb-0">Past questions and answers by subject and class. Add yours so other teachers can use them.</p>
+                  </div>
+                  <button type="button" class="btn btn-primary" id="newQuestionBtn"><span class="fe fe-plus fe-16 mr-2"></span>New Question</button>
+                </div>
+                <?php if ($flash): ?>
+                  <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
+                <?php endif; ?>
                 <div class="card shadow">
                   <div class="card-body">
-
-                    <!-- table -->
-                    <table class="table datatables" id="dataTable-1">
+                    <table class="table datatables" id="questionsTable">
                       <thead>
-                        <tr>
-                          <th>#</th>
-                          <th>From</th>
-                          <th>Question</th>
-                          <th>Answer</th>
-                          <th>Subject</th>
-                          <th>Class</th>
-                          <th>Copy</th>
-                        </tr>
+                        <tr><th>#</th><th>From</th><th>Question</th><th>Answer</th><th>Subject</th><th>Class</th><th></th></tr>
                       </thead>
                       <tbody>
-                        <!-- Row 1 -->
-                        <?php
-                        // Assuming you have already established a database connection
-                        
-                        $query = "SELECT * FROM question_bank";
-                        $stmt = $pdo->query($query);
-                        $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
-
-                        // Questions are typed in by staff: escape them so markup in a question
-                        // can't run on this page. An empty table is left empty (DataTables
-                        // shows its own "No data" row; a colspan row made it raise an error).
-                        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                          echo "<tr>";
-                          echo "<td>" . $h($row['id']) . "</td>";
-                          echo "<td>" . $h($row['source']) . "</td>";
-                          echo "<td>" . $h($row['question']) . "</td>";
-                          echo "<td>" . $h($row['answer']) . "</td>";
-                          echo "<td>" . $h($row['subject']) . "</td>";
-                          echo "<td>" . $h($row['class']) . "</td>";
-                          echo "<td><button class='btn btn-sm copy-icon' title='Copy Question'><i class='fe fe-copy fe-24'></i></button></td>";
-                          echo "</tr>";
-                        }
-                        ?>
-
-
+                        <?php foreach ($questions as $i => $q): ?>
+                          <tr>
+                            <td><?= $i + 1 ?></td>
+                            <td class="text-muted"><?= $h($q['source']) ?></td>
+                            <td style="white-space:pre-line"><?= $h($q['question']) ?></td>
+                            <td class="text-muted" style="white-space:pre-line"><?= $h($q['answer']) ?></td>
+                            <td><?= $h($q['subject']) ?></td>
+                            <td><?= $h($q['class']) ?></td>
+                            <td><button type="button" class="btn btn-sm copy-question" title="Copy question" data-question="<?= $h($q['question']) ?>"><i class="fe fe-copy"></i></button></td>
+                          </tr>
+                        <?php endforeach; ?>
                       </tbody>
                     </table>
 
@@ -275,99 +284,52 @@
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
+      <div class="modal fade" id="questionModal" tabindex="-1" role="dialog" aria-labelledby="questionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+          <form method="post" class="modal-content" id="questionForm">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="questionModalLabel">New Question</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
             </div>
             <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
+              <input type="hidden" name="csrf_token" value="<?= $h($_SESSION['csrf_token'] ?? '') ?>">
+              <div class="form-row">
+                <div class="form-group col-md-4">
+                  <label for="qSubject">Subject</label>
+                  <select class="custom-select" id="qSubject" name="subject" required>
+                    <option value="">Select subject</option>
+                    <?php foreach ($subjects as $sj): ?><option value="<?= $h($sj) ?>"><?= $h($sj) ?></option><?php endforeach; ?>
+                  </select>
                 </div>
-              </div> <!-- / .list-group -->
+                <div class="form-group col-md-4">
+                  <label for="qClass">Class</label>
+                  <select class="custom-select" id="qClass" name="class" required>
+                    <option value="">Select class</option>
+                    <?php foreach ($classes as $c): ?><option value="<?= $h($c) ?>"><?= $h($c) ?></option><?php endforeach; ?>
+                  </select>
+                </div>
+                <div class="form-group col-md-4">
+                  <label for="qSource">From (exam / year)</label>
+                  <input type="text" class="form-control" id="qSource" name="source" maxlength="255" placeholder="e.g. 2024 Third Term Exam">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="qQuestion">Question</label>
+                <textarea class="form-control" id="qQuestion" name="question" rows="4" required></textarea>
+              </div>
+              <div class="form-group mb-0">
+                <label for="qAnswer">Answer</label>
+                <textarea class="form-control" id="qAnswer" name="answer" rows="3"></textarea>
+              </div>
             </div>
-            <div class="modal-footer"> <a href="../academics/messages.php" class="btn btn-secondary btn-block">See all messages</a> </div>
-          </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary">Add Question</button>
+            </div>
+          </form>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../academics/index.php" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Academics</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Assessments</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../curriculum/index.php" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Curriculum</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../resources/index.php" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Resources</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../academics/messages.php" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Messages</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../profile/index.php" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-user fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary">Profile</p>
-                  </a>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
+<?php include_once __DIR__ . '/../panels.php'; ?>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
@@ -382,12 +344,15 @@
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
+    $(function () {
+      $('#questionsTable').DataTable({ pageLength: 25, order: [], language: { emptyTable: 'No questions yet. Use New Question to add one.' } });
+      $('#newQuestionBtn').on('click', function () { $('#questionForm')[0].reset(); $('#questionModal').modal('show'); });
+      $(document).on('click', '.copy-question', function () {
+        var btn = $(this), text = String(btn.data('question'));
+        var done = function () { btn.attr('title', 'Copied').find('i').removeClass('fe-copy').addClass('fe-check'); };
+        if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () {}); }
+        else { var t = $('<textarea>').val(text).appendTo('body').select(); document.execCommand('copy'); t.remove(); done(); }
+      });
     });
   </script>
   <script src="../js/apps.js"></script>
@@ -415,19 +380,6 @@
     }
 
 
-    document.querySelectorAll('.copy-icon').forEach(function (button) {
-      button.addEventListener('click', function () {
-        var row = this.closest('tr');
-        var question = row.querySelector('td:nth-child(3)').textContent;
-        navigator.clipboard.writeText(question)
-          .then(function () {
-            displayPopup("Copied! Question: " + question, true);
-          })
-          .catch(function (error) {
-            console.error('Error copying to clipboard: ', error);
-          });
-      });
-    });
   </script>
 
 </body>

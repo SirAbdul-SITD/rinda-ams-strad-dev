@@ -1,6 +1,8 @@
 <?php
 // Staff dashboard: mark the signed-in staff member's messages as read.
 require('../settings.php');
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 header('Content-Type: application/json');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);

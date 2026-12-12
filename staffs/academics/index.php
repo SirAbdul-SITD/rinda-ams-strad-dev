@@ -147,9 +147,10 @@ try {
 
 // Recent Leave Requests - Simplified
 try {
-  $leave_requests_query = "SELECT * FROM leave_applications 
-                            WHERE staff_id = :user_id 
-                            ORDER BY id DESC LIMIT 5";
+  $leave_requests_query = "SELECT la.*, lc.category AS leave_type FROM leave_applications la
+                            LEFT JOIN leave_categories lc ON lc.id = la.category_id
+                            WHERE la.staff_id = :user_id
+                            ORDER BY la.id DESC LIMIT 5";
   $stmt = $pdo->prepare($leave_requests_query);
   $stmt->bindParam(':user_id', $user_id);
   $stmt->execute();
@@ -526,6 +527,7 @@ try {
               </div>
             </div>
 
+            <?php require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'staffs'); ?>
             <!-- Quick Actions -->
             <div class="row mb-4">
               <div class="col-12">
@@ -700,14 +702,14 @@ try {
                       <?php foreach ($recent_leaves as $leave): ?>
                         <div class="d-flex align-items-center mb-3">
                           <div class="flex-grow-1">
-                            <h6 class="mb-1"><?= ucfirst($leave['leave_type']) ?> Leave</h6>
+                            <h6 class="mb-1"><?= htmlspecialchars(ucfirst((string) ($leave['leave_type'] ?? 'Leave'))) ?><?= stripos((string) ($leave['leave_type'] ?? ''), 'leave') === false ? ' Leave' : '' ?></h6>
                             <small class="text-muted">
                               <?= date('M j', strtotime($leave['start_date'])) ?> -
                               <?= date('M j', strtotime($leave['end_date'])) ?>
                             </small>
                           </div>
                           <span
-                            class="badge badge-<?= $leave['status'] == 'approved' ? 'success' : ($leave['status'] == 'pending' ? 'warning' : 'danger') ?>">
+                            class="badge badge-<?= strtolower((string) $leave['status']) === 'approved' ? 'success' : (strtolower((string) $leave['status']) === 'pending' ? 'warning' : 'danger') ?>">
                             <?= ucfirst($leave['status']) ?>
                           </span>
                         </div>
@@ -752,115 +754,9 @@ try {
 
   <!-- Notifications modal -->
   <!-- Notifications modal -->
-  <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-sm" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-            data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-        </div>
-        <div class="modal-body">
-          <div class="list-group list-group-flush my-n3">
-            <?php if (empty($staff_messages)): ?>
-            <div class="list-group-item bg-transparent">
-              <div class="row align-items-center">
-                <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                  <div class="my-0 text-muted small">No notifications available</div>
-                </div>
-              </div>
-            </div>
-            <?php else: foreach ($staff_messages as $msg): ?>
-            <div class="list-group-item bg-transparent">
-              <div class="row align-items-center">
-                <div class="col-auto"><span class="fe fe-mail fe-24 <?= $msg['is_read'] ? 'text-muted' : 'text-primary' ?>"></span></div>
-                <div class="col">
-                  <small><strong><?= htmlspecialchars($msg['subject']) ?></strong></small>
-                  <div class="my-0 small" style="white-space:pre-line"><?= htmlspecialchars($msg['message']) ?></div>
-                  <?= !empty($msg['log_id']) ? msg_attachments_html(msg_attachments_for($pdo, (int) $msg['log_id']), 'message-file.php?id=') : '' ?>
-                  <small class="badge badge-pill badge-light text-muted"><?= htmlspecialchars(date('j M Y, g:ia', strtotime($msg['created_at']))) ?></small>
-                </div>
-              </div>
-            </div>
-            <?php endforeach; endif; ?>
-          </div> <!-- / .list-group -->
-        </div>
-        <div class="modal-footer"> <a href="messages.php" class="btn btn-secondary btn-block">See all messages</a> </div>
-      </div>
-    </div>
-  </div>
+<?php include_once __DIR__ . '/../panels.php'; ?>
 
 
-  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body px-5">
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="#" style="text-decoration: none;">
-                <div class="squircle bg-success justify-content-center">
-                  <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-success">Academics</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../assessments/index.php" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Assessments</p>
-              </a>
-            </div>
-          </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="../curriculum/index.php" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Curriculum</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../resources/index.php" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Resources</p>
-              </a>
-            </div>
-          </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="../academics/messages.php" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Messages</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../profile/index.php" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center text-white">
-                  <i class="fe fe-user fe-32 align-self-center"></i>
-                </div>
-                <p class="text-secondary">Profile</p>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
 
 
   <script src="../js/jquery.min.js"></script>
@@ -904,11 +800,7 @@ try {
         }, 5000);
       };
 
-      // Opening the bell marks the messages as read
-      $('.modal-notif').on('shown.bs.modal', function () {
-        if (!$('.notification-badge').length) return;
-        $.post('mark-messages-read.php', function () { $('.notification-badge').hide(); });
-      });
+      // Opening the bell marks the messages as read (staffs/panels.php)
 
       // Refresh dashboard data via AJAX
       function refreshDashboardData() {

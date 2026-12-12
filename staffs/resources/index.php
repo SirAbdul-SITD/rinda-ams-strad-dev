@@ -28,6 +28,7 @@ lms_portal_post($pdo, $lmsViewer, 'index.php' . (($_SERVER['QUERY_STRING'] ?? ''
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
 
+  <?php include_once __DIR__ . '/../panels.php'; ?>
   <script src="../js/jquery.min.js"></script>
   <!-- Bootstrap CSS (if not already included) -->
   <style>

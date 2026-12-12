@@ -139,6 +139,7 @@ lms_portal_post($pdo, $lmsViewer, 'upload.php');
     </main> <!-- main -->
 
   </div> <!-- .wrapper -->
+  <?php include_once __DIR__ . '/../panels.php'; ?>
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>

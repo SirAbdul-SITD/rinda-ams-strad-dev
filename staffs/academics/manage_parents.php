@@ -286,19 +286,19 @@ if (isset($_POST['id'])) {
                           <?php foreach ($parents as $index => $parent): ?>
                             <tr>
                               <td>
-                                <?= $index ?>
+                                <?= $index + 1 ?>
                               </td>
                               <td>
-                                <?= $parent['firstName'] . ' ' . $parent['lastName'] ?>
+                                <?= htmlspecialchars($parent['firstName'] . ' ' . $parent['lastName'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $parent['relationship_type'] ?>
+                                <?= htmlspecialchars((string) $parent['relationship_type'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $parent['email'] ?>
+                                <?= htmlspecialchars((string) $parent['email'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $parent['phoneNumber'] ?>
+                                <?= htmlspecialchars((string) $parent['phoneNumber'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
                                 <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
@@ -307,7 +307,7 @@ if (isset($_POST['id'])) {
                                 </button>
                                 <div class="dropdown-menu dropdown-menu-right">
                                   <form action="message-parent.php" method="post">
-                                    <input type="hidden" name="parent_id" value="<?= $parent['id'] ?>">
+                                    <input type="hidden" name="parent_id" value="<?= (int) $parent['id'] ?>">
                                     <button type="submit" class="dropdown-item">Send Message</button>
                                   </form>
 
@@ -315,10 +315,6 @@ if (isset($_POST['id'])) {
                               </td>
                             </tr>
                           <?php endforeach; ?>
-                        <?php else: ?>
-                          <tr>
-                            <td colspan="6" class="text-center">No parents found for this student.</td>
-                          </tr>
                         <?php endif; ?>
                       </tbody>
                     </table>
@@ -333,102 +329,10 @@ if (isset($_POST['id'])) {
       </div>
 
       <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <a href="messages.php" class="btn btn-secondary btn-block">See all messages</a> </div>
-          </div>
-        </div>
-      </div>
+<?php include_once __DIR__ . '/../panels.php'; ?>
 
 
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Academics</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../assessments/index.php" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Assessments</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../curriculum/index.php" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Curriculum</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../resources/index.php" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Resources</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../academics/messages.php" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Messages</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../profile/index.php" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-user fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary">Profile</p>
-                  </a>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
 
     </main> <!-- main -->
   </div> <!-- .wrapper -->
@@ -446,6 +350,7 @@ if (isset($_POST['id'])) {
   <script>
     $('#dataTable-1').DataTable({
       autoWidth: true,
+      language: { emptyTable: 'No parent is linked to this student yet. Ask the school admin to link one.' },
       "lengthMenu": [
         [16, 32, 64, -1],
         [16, 32, 64, "All"]

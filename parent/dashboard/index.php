@@ -27,6 +27,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
                 </h2>
               </div>
             </div>
+            <?php require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'parents'); ?>
             <div class="row">
               <div class="col-md-6 col-xl-6 mb-4">
                 <div class="card shadow bg-primary text-white border-0">

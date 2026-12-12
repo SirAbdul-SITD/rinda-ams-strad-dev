@@ -235,6 +235,7 @@
               </div>
             </div>
 
+            <?php require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'staffs'); ?>
             <!-- Stats Cards -->
             <div class="row my-4">
               <div class="col-md-3 col-sm-6 mb-3">
@@ -422,7 +423,7 @@
               html += '<strong>' + record.date + '</strong><br>';
               html += '<small class="text-muted">' + record.status + '</small>';
               html += '</div>';
-              html += '<span class="badge badge-' + (record.status === 'present' ? 'success' : 'danger') + '">' + record.status + '</span>';
+              html += '<span class="badge badge-' + (record.status === 'present' ? 'success' : (record.status === 'late' || record.status === 'half-day' ? 'warning' : 'danger')) + '">' + record.status + '</span>';
               html += '</div>';
             });
             $('#recentAttendance').html(html);
