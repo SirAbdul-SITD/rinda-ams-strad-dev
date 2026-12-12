@@ -929,6 +929,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/select2.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>

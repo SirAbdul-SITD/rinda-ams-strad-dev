@@ -1,5 +1,7 @@
 <?php
 require_once '../settings.php'; // Include your settings file with database connection
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 // Initialize response array
 $response = ['success' => false, 'message' => ''];

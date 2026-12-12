@@ -1,6 +1,8 @@
 <?php
 // Academics > Sections: add, rename or delete a section (JSON).
 require('../settings.php');
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 header('Content-Type: application/json');
 
 function section_reply(bool $ok, string $message): void

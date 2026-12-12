@@ -2,6 +2,8 @@
 // Academics > Enroll into Islamiyyah: put an existing student in an Islamiyyah
 // class and invoice the Islamiyyah fees for the rest of this session.
 require '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 header('Content-Type: application/json');
 

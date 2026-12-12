@@ -1,6 +1,8 @@
 <?php
 // Academics > Student Groups: save (add/edit) or delete a group (JSON).
 require('../settings.php');
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 header('Content-Type: application/json');
 
 function group_reply(bool $ok, string $message): void
