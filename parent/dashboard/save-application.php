@@ -129,15 +129,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $stmtStudent->execute($updateValues);
 
 
-      $class_id = $_POST['class_id'];
+      $class_id = (int) $_POST['class_id'];
 
       $secQuery = "SELECT section_id, class FROM classes WHERE id = ?";
       $sec = $pdo->prepare($secQuery);
       $sec->execute([$class_id]);
       $section = $sec->fetch(PDO::FETCH_ASSOC);
-      $section_id = $section['section_id'];
-      $class_name = $section['class'];
+      if (!$section) {
+        throw new Exception('Please choose a class.');
+      }
+      $section_id = (int) $section['section_id'];
+      $class_name = htmlspecialchars((string) $section['class'], ENT_QUOTES, 'UTF-8');
 
+      // Same rule as the application status page and the Apply page (section 3 = 5,000).
       if ($section_id === 3) {
         $amount = '₦ 5,000';
       } else {
@@ -147,8 +151,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $pdo->commit();
 
 
-      $student_fullName = $_POST['student_firstName'] . ' ' . $_POST['student_lastName'];
-      $parent_fullName = $full_name;
+      // Typed by the parent: escape before it goes into the HTML emails.
+      $student_fullName = htmlspecialchars($_POST['student_firstName'] . ' ' . $_POST['student_lastName'], ENT_QUOTES, 'UTF-8');
+      $parent_fullName = htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8');
 
       //Send email to admin
       $subject = "New Student Application";
@@ -219,10 +224,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </html>";
 
       // Additional headers
-      $headers .= 'From: ' . $SCH['mail_from'] . "\r\n";
+      $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
       $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
-      $admin_emails = implode(', ', $SCH['notify_list']);
+      $admin_emails = implode(', ', (array) ($SCH['notify_list'] ?? []));
       // Send email
       if ($admin_emails !== '') { app_mail($admin_emails, $subject, $message, $headers); }
 
@@ -301,13 +306,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         ";
 
       // Additional headers
-      $headers .= 'From: ' . $SCH['mail_from'] . "\r\n";
+      $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
       $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 
       // Send email
       app_mail(
-        $email,
+        $user_email,
         $subject,
         $message,
         $headers
@@ -324,8 +329,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       echo json_encode($response);
     }
   } catch (Exception $e) {
-    // Rollback the transaction on error
-    $pdo->rollBack();
+    // Rollback the transaction on error (only while it is still open)
+    if ($pdo->inTransaction()) {
+      $pdo->rollBack();
+    }
 
     // Set error message
     $response = ['success' => false, 'message' => 'Error: ' . $e->getMessage()];

@@ -1,8 +1,11 @@
 <?php
 require_once('../settings.php');
+require_once __DIR__ . '/../includes/own-child.php';
 
 
-if (isset($_POST['route_id'], $_POST['student_id'], $_POST['amount_fare'])) {
+// Subscribe only this parent's own children (the student id comes from the form).
+if (isset($_POST['route_id'], $_POST['student_id'], $_POST['amount_fare']) && parent_owns_student($pdo, $user_id, $_POST['student_id'])
+  && hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
 
   $route_id = $_POST['route_id'];
   $student_id = $_POST['student_id'];
@@ -91,21 +94,21 @@ if (isset($_POST['route_id'], $_POST['student_id'], $_POST['amount_fare'])) {
                           foreach ($routes as $index => $route) {
                             echo "<tr>";
                             echo "<td>" . ($index + 1) . "</td>";
-                            echo "<td>" . $route['full_name'] . "</td>";
-                            echo "<td>" . $route['route'] . "</td>";
-                            echo "<td>" . $route['type'] . "</td>";
-                            echo "<td>" . $route['category'] . "</td>";
+                            echo "<td>" . htmlspecialchars((string) $route['full_name'], ENT_QUOTES, 'UTF-8') . "</td>";
+                            echo "<td>" . htmlspecialchars((string) $route['route'], ENT_QUOTES, 'UTF-8') . "</td>";
+                            echo "<td>" . htmlspecialchars((string) $route['type'], ENT_QUOTES, 'UTF-8') . "</td>";
+                            echo "<td>" . htmlspecialchars((string) $route['category'], ENT_QUOTES, 'UTF-8') . "</td>";
 
                             $formatted_amount = '₦ ' . number_format($route['fare'], 2);
 
 
                             echo "<td>" . $formatted_amount . "</td>";
                             if ($route['status'] == 'Unpaid') {
-                              echo "<td class='text-danger'>" . $route['status'] . "</td>";
+                              echo "<td class='text-danger'>" . htmlspecialchars((string) $route['status'], ENT_QUOTES, 'UTF-8') . "</td>";
                             } elseif ($route['status'] == 'Paid') {
-                              echo "<td class='text-success'>" . $route['status'] . "</td>";
+                              echo "<td class='text-success'>" . htmlspecialchars((string) $route['status'], ENT_QUOTES, 'UTF-8') . "</td>";
                             } else {
-                              echo "<td class='text-muted'>" . $route['status'] . "</td>";
+                              echo "<td class='text-muted'>" . htmlspecialchars((string) $route['status'], ENT_QUOTES, 'UTF-8') . "</td>";
                             }
 
 
@@ -128,92 +131,7 @@ if (isset($_POST['route_id'], $_POST['student_id'], $_POST['amount_fare'])) {
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p>Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-primary">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../settings" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <!-- Page-specific scripts -->

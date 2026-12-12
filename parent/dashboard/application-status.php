@@ -24,16 +24,16 @@ $c_id = $application_info['class_id'];
 $query = "SELECT class From classes WHERE id = ?";
 $stmt = $pdo->prepare($query);
 $stmt->execute([$application_info['class_id']]);
-$class = $stmt->fetch(PDO::FETCH_ASSOC);
+$class = $stmt->fetch(PDO::FETCH_ASSOC) ?: ['class' => '']; // no class chosen yet on a started application
 
-$ap_class = $class['class'];
+$ap_class = $class['class'] ?? '';
 
 
 $secQuery = "SELECT section_id FROM classes WHERE id = ?";
 $sec = $pdo->prepare($secQuery);
 $sec->execute([$application_info['class_id']]);
 $section = $sec->fetch(PDO::FETCH_ASSOC);
-$section_id = $section['section_id'];
+$section_id = $section['section_id'] ?? null;
 
 
 if ($section_id == 3) {
@@ -151,241 +151,8 @@ if ($application_info['status'] == 'Initiated') {
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <!-- <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li> -->
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span><?= parent_notif_dot_html($pdo ?? null, $user_id ?? 0) ?>
-
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($photo != null) { ?>
-                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/<?= $photo ?>" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/placeholder.png" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <!-- <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a> -->
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-        </div>
-
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-              </i>
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="invoices.php">
-              <i class="fe fe-dollar-sign  fe-16"></i>
-              <span class="ml-3 item-text">Invoices</span>
-              </i>
-            </a>
-          </li>
-
-          <!-- Admission -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extras</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-
-
-
-            <li class="nav-item">
-              <a class="nav-link" href="breakfast.php">
-                <i class="fe fe-coffee  fe-16"></i>
-                <span class="ml-3 item-text">Breakfast</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="lunch.php">
-                <i class="fe fe-slack  fe-16"></i>
-                <span class="ml-3 item-text">Lunch</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="shuttle.php">
-                <i class="fe fe-truck  fe-16"></i>
-                <span class="ml-3 item-text">Shuttle</span>
-                </i>
-              </a>
-            </li>
-
-
-
-            <li class="nav-item">
-              <a class="nav-link" href="iep.php">
-                <i class="fe fe-briefcase  fe-16"></i>
-                <span class="ml-3 item-text">IEP</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="shadow.php">
-                <i class="fe fe-award  fe-16"></i>
-                <span class="ml-3 item-text">Shadow</span>
-                </i>
-              </a>
-            </li>
-
-
-          </ul>
-
-          <!-- Store -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Store</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="store.php">
-                <i class="fe fe-shopping-cart fe-16"></i>
-                <span class="ml-3 item-text">Store</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="orders.php">
-                <i class="fe fe-shopping-bag  fe-16"></i>
-                <span class="ml-3 item-text">Orders</span>
-                </i>
-              </a>
-            </li>
-
-
-          </ul>
-
-
-          <!-- Extra -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Infomation</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item active">
-              <a class="nav-link text-primary" href="application.php">
-                <i class="fe fe-mail fe-16"></i>
-                <span class="ml-3 item-text">Application</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="past-results.php">
-                <i class="fe fe-file-text  fe-16"></i>
-                <span class="ml-3 item-text">Results</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="timetable.php">
-                <i class="fe fe-clock fe-16"></i>
-                <span class="ml-3 item-text">Timetable</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="timeline.php">
-                <i class="fe fe-mail fe-16"></i>
-                <span class="ml-3 item-text">Events</span>
-                </i>
-              </a>
-            </li>
-
-            <!-- <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-mail fe-16"></i>
-                <span class="ml-3 item-text">Messages</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-help-circle  fe-16"></i>
-                <span class="ml-3 item-text">Make Enquiry</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-frown fe-16"></i>
-                <span class="ml-3 item-text">Send Complaints</span>
-                </i>
-              </a>
-            </li>  -->
-
-            <li class="nav-item">
-              <a class="nav-link" href="support.php">
-                <i class="fe fe-life-buoy fe-16"></i>
-                <span class="ml-3 item-text">Help &amp; Support</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-      </nav>
-    </aside>
+    <?php include('../includes/header.php'); ?>
+    <?php include('../includes/sidebar.php'); ?>
 
     <main role="main" class="main-content mt-5">
       <div class="container-fluid">
@@ -400,7 +167,7 @@ if ($application_info['status'] == 'Initiated') {
                   <div class="row align-items-center">
                     <div class="col-md-3 text-center mb-5">
                       <strong>
-                        <h1><?= $application_info['status'] ?></h1>
+                        <h1><?= htmlspecialchars((string) $application_info['status'], ENT_QUOTES, 'UTF-8') ?></h1>
                       </strong>
                       <div class="col">
                         <div class="small mb-2 d-flex">
@@ -415,8 +182,8 @@ if ($application_info['status'] == 'Initiated') {
                     <div class="col">
                       <div class="row align-items-center">
                         <div class="col-md-7">
-                          <h4 class="mb-1"><?= $application_info['student_firstName'] . ' ' . $application_info['student_lastName']; ?></h4>
-                          <p class=" mb-3"><span class="badge badge-dark"><?= $class['class'] ?></span></p>
+                          <h4 class="mb-1"><?= htmlspecialchars($application_info['student_firstName'] . ' ' . $application_info['student_lastName'], ENT_QUOTES, 'UTF-8') ?></h4>
+                          <p class=" mb-3"><span class="badge badge-dark"><?= htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8') ?></span></p>
                         </div>
                         <div class="col">
                         </div>
@@ -449,7 +216,7 @@ if ($application_info['status'] == 'Initiated') {
 
             <div class="card my-4" id="revealDetails" style="display: none;">
               <div class="card-header">
-                <strong><?= $ap_class ?> Invoices</strong>
+                <strong><?= htmlspecialchars((string) $ap_class, ENT_QUOTES, 'UTF-8') ?> Invoices</strong>
               </div>
               <div class="card-body">
 
@@ -873,6 +640,7 @@ if ($application_info['status'] == 'Initiated') {
     });
   </script>
 <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
+<?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 </body>
 
 </html>

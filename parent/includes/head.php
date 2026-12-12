@@ -10,7 +10,7 @@ if (!isset($page_title)) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title><?= $page_title ?></title>
+  <title><?= htmlspecialchars((string) $page_title, ENT_QUOTES, 'UTF-8') ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->

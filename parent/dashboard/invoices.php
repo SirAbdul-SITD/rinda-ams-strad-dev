@@ -43,7 +43,7 @@ $page_title = "Invoices | " . ($SCH['name'] ?? 'Rinda');
                           FROM students s
                           INNER JOIN classes c ON s.class_id = c.id
                           INNER JOIN parent_student p ON p.student_id = s.id
-                          WHERE s.status = 1 AND p.parent_id = :user";
+                          WHERE s.status = 1 AND p.parent_id = :user AND p.status = 1";
 
                           $stmt = $pdo->prepare($sql);
                           $stmt->bindParam(':user', $user_id);
@@ -61,13 +61,13 @@ $page_title = "Invoices | " . ($SCH['name'] ?? 'Rinda');
                               <?= $index + 1 ?>
                             </td>
                             <td>
-                              <?= $student['admission_no'] ?>
+                              <?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['full_name'] ?>
+                              <?= htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['class'] ?>
+                              <?= htmlspecialchars((string) $student['class'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
 
                             <td>
@@ -76,8 +76,8 @@ $page_title = "Invoices | " . ($SCH['name'] ?? 'Rinda');
                               </button>
                               <div class="dropdown-menu dropdown-menu-right">
                                 <form action="invoice.php" method="post">
-                                  <input type="hidden" name="student_id" value="<?= $student['id'] ?>">
-                                  <input type="hidden" name="name" value="<?= $student['full_name'] ?>">
+                                  <input type="hidden" name="student_id" value="<?= (int) $student['id'] ?>">
+                                  <input type="hidden" name="name" value="<?= htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8') ?>">
                                   <button type="submit" class="dropdown-item">View Invoices</button>
                                 </form>
 
@@ -103,75 +103,7 @@ $page_title = "Invoices | " . ($SCH['name'] ?? 'Rinda');
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
 
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Academics</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Assessments</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Curriculum</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../resources" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Resources</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Target</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../profile" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-user fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary">Profile</p>
-                  </a>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 
     </main> <!-- main -->
   </div> <!-- .wrapper -->

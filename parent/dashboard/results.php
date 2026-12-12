@@ -12,7 +12,7 @@ if (!isset($_POST['id'])) {
   header("Location: past-results.php");
   exit;
 } else {
-  $id = $_POST['id'];
+  $id = (int) $_POST['id'];
 }
 // A parent may only see the results of their own children.
 $own = $pdo->prepare("SELECT COUNT(*) FROM parent_student WHERE parent_id = ? AND student_id = ? AND status = 1");
@@ -23,8 +23,8 @@ if (!$own->fetchColumn()) {
 }
 
 if (isset($_POST['session']) && isset($_POST['term'])) {
-  $session = $_POST['session'];
-  $term = $_POST['term'];
+  $session = (string) $_POST['session'];
+  $term = (int) $_POST['term'];
 
   if ($term == 1) {
     $term_name = 'First Term';
@@ -114,241 +114,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <!-- <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li> -->
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span><?= parent_notif_dot_html($pdo ?? null, $user_id ?? 0) ?>
-
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($photo != null) { ?>
-                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/<?= $photo ?>" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/placeholder.png" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <!-- <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a> -->
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-        </div>
-
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-              </i>
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="invoices.php">
-              <i class="fe fe-dollar-sign  fe-16"></i>
-              <span class="ml-3 item-text">Invoices</span>
-              </i>
-            </a>
-          </li>
-
-          <!-- Admission -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extras</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-
-
-
-            <li class="nav-item">
-              <a class="nav-link" href="breakfast.php">
-                <i class="fe fe-coffee  fe-16"></i>
-                <span class="ml-3 item-text">Breakfast</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="lunch.php">
-                <i class="fe fe-slack  fe-16"></i>
-                <span class="ml-3 item-text">Lunch</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="shuttle.php">
-                <i class="fe fe-truck  fe-16"></i>
-                <span class="ml-3 item-text">Shuttle</span>
-                </i>
-              </a>
-            </li>
-
-
-
-            <li class="nav-item">
-              <a class="nav-link" href="iep.php">
-                <i class="fe fe-briefcase  fe-16"></i>
-                <span class="ml-3 item-text">IEP</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="shadow.php">
-                <i class="fe fe-award  fe-16"></i>
-                <span class="ml-3 item-text">Shadow</span>
-                </i>
-              </a>
-            </li>
-
-
-          </ul>
-
-          <!-- Store -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Store</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="store.php">
-                <i class="fe fe-shopping-cart fe-16"></i>
-                <span class="ml-3 item-text">Store</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="orders.php">
-                <i class="fe fe-shopping-bag  fe-16"></i>
-                <span class="ml-3 item-text">Orders</span>
-                </i>
-              </a>
-            </li>
-
-
-          </ul>
-
-          <!-- Extra -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Infomation</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="application.php">
-                <i class="fe fe-mail fe-16"></i>
-                <span class="ml-3 item-text">Application</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item active">
-              <a class="nav-link text-primary" href="past-results.php">
-                <i class="fe fe-file-text  fe-16"></i>
-                <span class="ml-3 item-text">Results</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="timetable.php">
-                <i class="fe fe-clock fe-16"></i>
-                <span class="ml-3 item-text">Timetable</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="timeline.php">
-                <i class="fe fe-mail fe-16"></i>
-                <span class="ml-3 item-text">Events</span>
-                </i>
-              </a>
-            </li>
-
-
-            <!-- <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-mail fe-16"></i>
-                <span class="ml-3 item-text">Messages</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-help-circle  fe-16"></i>
-                <span class="ml-3 item-text">Make Enquiry</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-frown fe-16"></i>
-                <span class="ml-3 item-text">Send Complaints</span>
-                </i>
-              </a>
-            </li>  -->
-
-            <li class="nav-item">
-              <a class="nav-link" href="support.php">
-                <i class="fe fe-life-buoy fe-16"></i>
-                <span class="ml-3 item-text">Help &amp; Support</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-      </nav>
-    </aside>
+    <?php include('../includes/header.php'); ?>
+    <?php include('../includes/sidebar.php'); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -430,7 +197,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
             function displayIfEmpty($value)
             {
-              return empty($value) ? ": Nill" : ': ' . $value;
+              return empty($value) ? ": Nill" : ': ' . htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
             }
 
             // Check if student data exists
@@ -453,15 +220,15 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                 <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/1.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
                               <?php }
                             } else { ?>
-                              <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/<?= $student['photo'] ?>" alt="Profile picture" class="avatar-img rounded-circle">
+                              <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/<?= htmlspecialchars(rawurlencode((string) $student['photo']), ENT_QUOTES, 'UTF-8') ?>" alt="Profile picture" class="avatar-img rounded-circle">
                             <?php } ?>
                           </span>
                           <div class="col-12">
                             <h5 class="mt-3 student-name">
-                              <?= $student['firstName'] . ' ' . $student['lastName']; ?>
+                              <?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8') ?>
                             </h5>
                             <p class="mt-3"><span class="badge badge-dark student-grade">
-                                <?= $student['admission_no']; ?>
+                                <?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>
                               </span></p>
 
                           </div>
@@ -661,7 +428,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     foreach ($subjects as $subject) {
                       $subject_id = $subject['id'];
                       echo "<tr class='text-center'>";
-                      echo "<td class='text-left'>" . $subject['subject'] . "</td>";
+                      echo "<td class='text-left'>" . htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') . "</td>";
 
                       // Query to fetch the best 4 CA marks for the subject and student
                       $query_ca_marks = "SELECT m.mark FROM assessment_marks m
@@ -820,7 +587,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       foreach ($subjects as $subject) {
                         $subject_id = $subject['id'];
                         echo "<tr class='text-center'>";
-                        echo "<td class='text-left'>" . $subject['subject'] . "</td>";
+                        echo "<td class='text-left'>" . htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') . "</td>";
 
                         // Query to fetch the best 4 CA marks for the subject and student
                         $query_ca_marks = "SELECT m.mark FROM assessment_marks m
@@ -1057,138 +824,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
 
   <!-- Menu Modal -->
-  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body px-5">
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="../academics" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Academics</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="#" style="text-decoration: none;">
-                <div class="squircle bg-success justify-content-center">
-                  <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-success">Assessments</p>
-              </a>
-            </div>
-          </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="../curriculum" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Curriculum</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../resources" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Resources</p>
-              </a>
-            </div>
-          </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="../target" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Target</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../profile" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center text-white">
-                  <i class="fe fe-user fe-32 align-self-center"></i>
-                </div>
-                <p class="text-secondary">Profile</p>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Update Result Info -->
-  <div class="modal fade resultInfo w-80" id="resultInfo" tabindex="-1" role="dialog" aria-labelledby="Result Infol" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-      <div class="modal-content">
-        <div class="modal-header justify-content-center">
-          <h5 class="modal-title text-center" id="warningModelTitle">Update Result Info</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <form id="update-result-info">
-          <div class="modal-body">
-            <div class="row col-12">
-              <div class="col-md-6">
-                <div class="form-group mb-3">
-                  <label for="daysOpened">Days Present</label>
-                  <input type="number" id="daysPresent" name="daysPresent" value="<?= htmlspecialchars((string) ($result_info['days_present'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="Days present in school">
-                </div>
-                <div class="form-group mb-3">
-                  <label for="startHeight">Begining Of Term Height:</label>
-                  <input type="number" id="startHeight" name="startHeight" value="<?= htmlspecialchars((string) ($result_info['start_height'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="cm">
-                </div>
-                <div class="form-group mb-3">
-                  <label for="startWeight">Begining Of Term Weight:</label>
-                  <input type="number" id="startWeight" name="startWeight" value="<?= htmlspecialchars((string) ($result_info['start_weight'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="lb">
-                </div>
-                <div class="form-group mb-3">
-                  <label for="officeHeld">Office Held</label>
-                  <input type="text" id="officeHeld" name="officeHeld" value="<?= htmlspecialchars((string) ($result_info['office_held'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="Office Held">
-                </div>
-              </div> <!-- /.col -->
-              <div class="col-md-6">
-                <div class="form-group mb-3">
-                  <label for="award">Award</label>
-                  <input type="text" id="award" name="award" value="<?= htmlspecialchars((string) ($result_info['award'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="Merit award collected">
-                </div>
-                <div class="form-group mb-3">
-                  <label for="endHeight">Height At The End Of Term:</label>
-                  <input type="number" id="endHeight" name="endHeight" value="<?= htmlspecialchars((string) ($result_info['end_height'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="cm">
-                </div>
-                <div class="form-group mb-3">
-                  <label for="endWeight">Weight At The End Of Term:</label>
-                  <input type="number" id="endWeight" name="endWeight" value="<?= htmlspecialchars((string) ($result_info['end_weight'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="lb">
-                </div>
-                <div class="form-group mb-3">
-                  <label for="contributions">Significant Contribution</label>
-                  <input type="text" id="contributions" name="contributions" value="<?= htmlspecialchars((string) ($result_info['contributions'] ?? ''), ENT_QUOTES) ?>" class="form-control" placeholder="Contributions">
-                </div>
-                <input type="hidden" name="student_id" value="<?= $id ?>">
-                <input type="hidden" name="session" value="<?= $session ?>">
-                <input type="hidden" name="term" value="<?= $term ?>">
-              </div> <!-- /.col -->
-            </div>
-
-            <div class="modal-footer">
-              <!--<button type="button" class="btn mb-2 btn-secondary col-md-6" data-dismiss="modal">Cancel</button>-->
-              <button type="submit" class="btn mb-2 btn-primary w-100" id="force_assign">Save Changes</button>
-            </div>
-        </form>
-      </div>
-    </div>
-  </div>
+  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 
   </main> <!-- main -->
 
@@ -1236,67 +872,6 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
 
-    document.addEventListener("DOMContentLoaded", function() {
-      const form = document.querySelector("#update-result-info");
-      if (form) {
-        form.addEventListener("submit", function(event) {
-          event.preventDefault();
-
-          $.ajax({
-            type: 'POST',
-            url: 'update-result-info.php',
-            data: $(this).serialize(),
-            dataType: 'json',
-            success: function(response) {
-              if (response.success) {
-                displayPopup(response.message, true);
-                // Refresh the page after 2 seconds
-                setTimeout(function() {
-                  location.reload();
-                }, 2000);
-              } else {
-                displayPopup(response.message, false);
-              }
-            },
-            error: function(xhr, status, error) {
-              console.log(xhr, status, error);
-              displayPopup(error);
-            }
-          });
-        });
-      }
-    });
-
-    document.addEventListener("DOMContentLoaded", function() {
-      const form = document.querySelector("#update-result-remarks");
-      if (form) {
-        form.addEventListener("submit", function(event) {
-          event.preventDefault();
-
-          $.ajax({
-            type: 'POST',
-            url: 'update-result-remarks.php',
-            data: $(this).serialize(),
-            dataType: 'json',
-            success: function(response) {
-              if (response.success) {
-                displayPopup(response.message, true);
-                // Refresh the page after 2 seconds
-                setTimeout(function() {
-                  location.reload();
-                }, 2000);
-              } else {
-                displayPopup(response.message, false);
-              }
-            },
-            error: function(xhr, status, error) {
-              console.log(xhr, status, error);
-              displayPopup(error);
-            }
-          });
-        });
-      }
-    });
   </script>
   <script>
     $('.select2').select2({

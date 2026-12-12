@@ -168,22 +168,22 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
                                       <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/1.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
                                     <?php }
                                   } else { ?>
-                                    <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/<?= $student['photo'] ?>" alt="Profile picture" class="avatar-img rounded-circle">
+                                    <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/<?= htmlspecialchars(rawurlencode((string) $student['photo']), ENT_QUOTES, 'UTF-8') ?>" alt="Profile picture" class="avatar-img rounded-circle">
                                   <?php } ?>
                                 </span>
                               </td>
                               <td>
-                                <?= $student['admission_no'] ?>
+                                <?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $student['full_name'] ?>
+                                <?= htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $student['class'] ?>
+                                <?= htmlspecialchars((string) $student['class'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
 
 
-                              <input type="hidden" name="admission_no" value="<?= $student['admission_no'] ?>">
+                              <input type="hidden" name="admission_no" value="<?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>">
                             </form>
                           </tr>
                         <?php endforeach; ?>
@@ -272,57 +272,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
       </div> <!-- .container-fluid -->
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag  fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Shop</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-user-plus  fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Application</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../resources" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-unlock  fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">My Profile</p>
-                  </a>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   

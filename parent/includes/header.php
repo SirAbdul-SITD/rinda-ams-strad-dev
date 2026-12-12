@@ -33,7 +33,7 @@ if (!isset($full_name)) {
         <span class="avatar avatar-sm mt-2">
           <?php
           if ($photo != null) { ?>
-            <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/<?= $photo ?>" alt="..." class="avatar-img rounded-circle">
+            <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/<?= htmlspecialchars(rawurlencode((string) $photo)) ?>" alt="..." class="avatar-img rounded-circle">
           <?php } else { ?>
             <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/placeholder.png" alt="..." class="avatar-img rounded-circle">
           <?php } ?>
@@ -42,10 +42,10 @@ if (!isset($full_name)) {
       <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
         <div class=" col-12 text-left">
           <p style="padding: 0%; margin: 0%;">
-            <?= $full_name; ?>
+            <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
           </p>
           <strong>
-            <?= $account_type; ?>
+            <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
           </strong>
         </div>
         <hr width="80%">

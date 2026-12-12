@@ -1,9 +1,12 @@
 <?php
 // Include your database connection code or any necessary dependencies
 require('../settings.php');
+require_once __DIR__ . '/../includes/own-child.php';
+header('Content-Type: application/json; charset=utf-8');
 
 // Check if the student ID is provided and is a valid integer
-if (isset($_POST['student']) && is_numeric($_POST['student'])) {
+// Only this parent's own children.
+if (isset($_POST['student']) && is_numeric($_POST['student']) && parent_owns_student($pdo, $user_id, $_POST['student'])) {
     // Sanitize the input to prevent SQL injection
     $student_id = $_POST['student'];
 

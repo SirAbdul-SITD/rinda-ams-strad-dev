@@ -1,14 +1,21 @@
 <?php
 require '../settings.php';
+require_once __DIR__ . '/../includes/own-child.php';
 
 try {
-    if (isset($_POST['class']) || isset($_POST['days']) || isset($_POST['id'])) {
+    if (isset($_POST['class'], $_POST['days'], $_POST['id']) && hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
 
 
         $term_id = $term;
         $id = $_POST['id'];
         $days = $_POST['days'];
         $class_id = $_POST['class'];
+
+        // Only this parent's own children (parent_student link).
+        if (!parent_owns_student($pdo, $user_id, $id)) {
+            echo json_encode(['success' => false, 'message' => 'Student not found']);
+            exit();
+        }
 
         
 
@@ -115,11 +122,13 @@ try {
         echo json_encode(['success' => false, 'message' => 'Invalid Request']);
     }
 } catch (Exception $e) {
-    // Rollback the transaction on error
-    $pdo->rollBack();
+    // Rollback the transaction on error (only if one was started)
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
 
-    // Set error message
-    $response = ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
+    // Tell the page what went wrong (was built but never sent)
+    echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
 }
 
 

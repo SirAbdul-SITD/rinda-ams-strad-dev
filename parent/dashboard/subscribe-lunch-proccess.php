@@ -1,10 +1,17 @@
 <?php
 require '../settings.php';
+require_once __DIR__ . '/../includes/own-child.php';
 
 try {
     if (isset($_POST['id']) && isset($_POST['duration'])) {
         $id = $_POST['id'];
         $duration = $_POST['duration'];
+
+        // Only this parent's own children (parent_student link).
+        if (!parent_owns_student($pdo, $user_id, $id)) {
+            echo json_encode(['success' => false, 'message' => 'Student not found']);
+            exit();
+        }
 
         // Fetch the student details
         $query = "SELECT s.id, s.class_id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.section_id, t.section 

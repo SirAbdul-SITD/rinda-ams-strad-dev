@@ -201,240 +201,8 @@ require '../settings.php';
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <!-- <li class="nav-item">
-                <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-                    <span class="fe fe-grid fe-16"></span>
-                </a>
-                </li> -->
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span><?= parent_notif_dot_html($pdo ?? null, $user_id ?? 0) ?>
-
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($photo != null) { ?>
-                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/<?= $photo ?>" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/placeholder.png" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <!-- <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a> -->
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-        </div>
-
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="invoices.php">
-              <i class="fe fe-dollar-sign  fe-16"></i>
-              <span class="ml-3 item-text">Invoices</span>
-              </i>
-            </a>
-          </li>
-
-          <!-- Admission -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extras</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-
-
-
-            <li class="nav-item">
-              <a class="nav-link" href="breakfast.php">
-                <i class="fe fe-coffee  fe-16"></i>
-                <span class="ml-3 item-text">Breakfast</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item active">
-              <a class="nav-link text-primary" href="lunch.php">
-                <i class="fe fe-slack  fe-16"></i>
-                <span class="ml-3 item-text">Lunch</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="shuttle.php">
-                <i class="fe fe-truck  fe-16"></i>
-                <span class="ml-3 item-text">Shuttle</span>
-                </i>
-              </a>
-            </li>
-
-
-
-            <li class="nav-item">
-              <a class="nav-link" href="iep.php">
-                <i class="fe fe-briefcase  fe-16"></i>
-                <span class="ml-3 item-text">IEP</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="shadow.php">
-                <i class="fe fe-award  fe-16"></i>
-                <span class="ml-3 item-text">Shadow</span>
-                </i>
-              </a>
-            </li>
-
-
-          </ul>
-
-          <!-- Store -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Store</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="store.php">
-                <i class="fe fe-shopping-cart fe-16"></i>
-                <span class="ml-3 item-text">Store</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="orders.php">
-                <i class="fe fe-shopping-bag  fe-16"></i>
-                <span class="ml-3 item-text">Orders</span>
-                </i>
-              </a>
-            </li>
-
-
-          </ul>
-
-          <!-- Extra -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Infomation</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="application.php">
-                <i class="fe fe-mail fe-16"></i>
-                <span class="ml-3 item-text">Application</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="past-results.php">
-                <i class="fe fe-file-text  fe-16"></i>
-                <span class="ml-3 item-text">Results</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="timetable.php">
-                <i class="fe fe-clock fe-16"></i>
-                <span class="ml-3 item-text">Timetable</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="timeline.php">
-                <i class="fe fe-mail fe-16"></i>
-                <span class="ml-3 item-text">Events</span>
-                </i>
-              </a>
-            </li>
-
-
-            <!-- <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-mail fe-16"></i>
-                <span class="ml-3 item-text">Messages</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-help-circle  fe-16"></i>
-                <span class="ml-3 item-text">Make Enquiry</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-frown fe-16"></i>
-                <span class="ml-3 item-text">Send Complaints</span>
-                </i>
-              </a>
-            </li>  -->
-
-            <li class="nav-item">
-              <a class="nav-link" href="support.php">
-                <i class="fe fe-life-buoy fe-16"></i>
-                <span class="ml-3 item-text">Help &amp; Support</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-      </nav>
-    </aside>
+    <?php include('../includes/header.php'); ?>
+    <?php include('../includes/sidebar.php'); ?>
     <script>
       function toggleButtonClass(button) {
         if (button.classList.contains('btn-secondary')) {
@@ -457,7 +225,7 @@ require '../settings.php';
                 <div class="card shadow mb-4">
                   <div class="card-body">
 
-                    <form id="results" method="POST">
+                    <form id="results" method="POST"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                       <div class="modal-body">
 
 
@@ -471,7 +239,7 @@ require '../settings.php';
                                   FROM students s
                                   INNER JOIN classes c ON s.class_id = c.id
                                   INNER JOIN parent_student p ON p.student_id = s.id
-                                  WHERE s.status = 1 AND p.parent_id = :user";
+                                  WHERE s.status = 1 AND p.parent_id = :user AND p.status = 1";
 
                                 $stmt = $pdo->prepare($sql);
                                 $stmt->bindParam(':user', $user_id);
@@ -483,8 +251,8 @@ require '../settings.php';
                                 } else {
                                   echo "<option value='' selected disabled>Select Dependant</option>";
                                   foreach ($students as $student) :
-                                    $dependant = $student['full_name'];
-                                    $dependant_id = $student['id'];
+                                    $dependant = htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8');
+                                    $dependant_id = (int) $student['id'];
                                     if (in_array($student['section_id'], [2, 4, 5])) {
                                       echo "<option value='$dependant_id'>$dependant</option>";
                                     } else {
@@ -533,7 +301,7 @@ require '../settings.php';
             <div class="modal-header justify-content-center">
               <h5 class="modal-title text-center" id="successModalTitle">Lunch Fee</h5>
             </div>
-            <form id="proceed-new" method="POST" action="lunch.php">
+            <form id="proceed-new" method="POST" action="lunch.php"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
               <div class="modal-body">
                 <p class="text-center">Below is the amount for the selected lunch options, please make this payment to the below account to enroll <span id="student_name"></span> on school lunch</p>
 
@@ -605,75 +373,7 @@ require '../settings.php';
 
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
       <!-- Menu Modal -->
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../academics" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Academics</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Assessments</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Curriculum</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../resources" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Resources</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Target</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../profile" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-user fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary">Profile</p>
-                  </a>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
@@ -753,7 +453,7 @@ require '../settings.php';
                 document.getElementById("amount").value = amount_fare;
                 document.getElementById("student_id").value = student_id;
                 document.getElementById("lunch_id").value = lunch_id;
-                document.getElementById("student_name").innerHTML = student_name;
+                document.getElementById("student_name").textContent = student_name;
 
                 $('#successModal').modal({
 

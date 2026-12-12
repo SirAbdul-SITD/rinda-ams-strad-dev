@@ -1,12 +1,19 @@
 <?php
 require '../settings.php';
+require_once __DIR__ . '/../includes/own-child.php';
 
 try {
-    if (isset($_POST['route']) || isset($_POST['type']) || isset($_POST['category']) || isset($_POST['id'])) {
+    if (isset($_POST['route'], $_POST['type'], $_POST['category'], $_POST['id'])) {
         $id = $_POST['id'];
         $route = $_POST['route'];
         $type = $_POST['type'];
         $category = $_POST['category'];
+
+        // Only this parent's own children (parent_student link).
+        if (!parent_owns_student($pdo, $user_id, $id)) {
+            echo json_encode(['success' => false, 'message' => 'Student not found']);
+            exit();
+        }
 
 
 
@@ -17,6 +24,10 @@ try {
         $stmt->bindParam(':category', $category, PDO::PARAM_STR);
         $stmt->execute();
         $routes = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!$routes) {
+            echo json_encode(['success' => false, 'message' => 'No match found']);
+            exit();
+        }
 
 
 
@@ -57,9 +68,5 @@ try {
         echo json_encode(['success' => false, 'message' => 'Invalid Request']);
     }
 } catch (Exception $e) {
-    // Rollback the transaction on error
-    $pdo->rollBack();
-
-    // Set error message
-    $response = ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
+    echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
 }

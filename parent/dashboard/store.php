@@ -208,241 +208,8 @@
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <!-- <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li> -->
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span><?= parent_notif_dot_html($pdo ?? null, $user_id ?? 0) ?>
-
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($photo != null) { ?>
-                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/<?= $photo ?>" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/parent-profiles/placeholder.png" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <!-- <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a> -->
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-        </div>
-
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-              </i>
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="invoices.php">
-              <i class="fe fe-dollar-sign  fe-16"></i>
-              <span class="ml-3 item-text">Invoices</span>
-              </i>
-            </a>
-          </li>
-
-          <!-- Admission -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extras</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-
-
-
-            <li class="nav-item">
-              <a class="nav-link" href="breakfast.php">
-                <i class="fe fe-coffee  fe-16"></i>
-                <span class="ml-3 item-text">Breakfast</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="lunch.php">
-                <i class="fe fe-slack  fe-16"></i>
-                <span class="ml-3 item-text">Lunch</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="shuttle.php">
-                <i class="fe fe-truck  fe-16"></i>
-                <span class="ml-3 item-text">Shuttle</span>
-                </i>
-              </a>
-            </li>
-
-
-
-            <li class="nav-item">
-              <a class="nav-link" href="iep.php">
-                <i class="fe fe-briefcase  fe-16"></i>
-                <span class="ml-3 item-text">IEP</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="shadow.php">
-                <i class="fe fe-award  fe-16"></i>
-                <span class="ml-3 item-text">Shadow</span>
-                </i>
-              </a>
-            </li>
-
-
-          </ul>
-
-          <!-- Store -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Store</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item active">
-              <a class="nav-link text-primary" href="#">
-                <i class="fe fe-shopping-cart fe-16"></i>
-                <span class="ml-3 item-text">Store</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="orders.php">
-                <i class="fe fe-shopping-bag  fe-16"></i>
-                <span class="ml-3 item-text">Orders</span>
-                </i>
-              </a>
-            </li>
-
-
-          </ul>
-
-          <!-- Extra -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Infomation</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="application.php">
-                <i class="fe fe-mail fe-16"></i>
-                <span class="ml-3 item-text">Application</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="past-results.php">
-                <i class="fe fe-file-text  fe-16"></i>
-                <span class="ml-3 item-text">Results</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="timetable.php">
-                <i class="fe fe-clock fe-16"></i>
-                <span class="ml-3 item-text">Timetable</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="timeline.php">
-                <i class="fe fe-mail fe-16"></i>
-                <span class="ml-3 item-text">Events</span>
-                </i>
-              </a>
-            </li>
-
-
-            <!-- <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-mail fe-16"></i>
-                <span class="ml-3 item-text">Messages</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-help-circle  fe-16"></i>
-                <span class="ml-3 item-text">Make Enquiry</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-frown fe-16"></i>
-                <span class="ml-3 item-text">Send Complaints</span>
-                </i>
-              </a>
-            </li>  -->
-
-            <li class="nav-item">
-              <a class="nav-link" href="support.php">
-                <i class="fe fe-life-buoy fe-16"></i>
-                <span class="ml-3 item-text">Help &amp; Support</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-      </nav>
-    </aside>
+    <?php include('../includes/header.php'); ?>
+    <?php include('../includes/sidebar.php'); ?>
     <main role="main" class="main-content">
       <?php
       // Fetch products from the database
@@ -480,15 +247,15 @@
                         <div class="card h-100">
                           <!-- Category Overlay -->
                           <span class="badge badge-primary position-absolute p-1" style="top: 10px; left: 0;   border-top-left-radius: 0px; border-bottom-left-radius: 0px;">
-                            <?php echo $product['category_name']; ?>
+                            <?= htmlspecialchars((string) $product['category_name'], ENT_QUOTES, 'UTF-8') ?>
                           </span>
                           <img src="<?= htmlspecialchars(school_upload_url($SCH, 'shop/')) ?><?= rawurlencode(basename((string) $product['image_url'])) ?>" class="card-img-top h-60" alt="Product Image">
                           <div class="card-body d-flex flex-column">
                             <h5 class="card-title">
-                              <?php echo $product['name']; ?>
+                              <?= htmlspecialchars((string) $product['name'], ENT_QUOTES, 'UTF-8') ?>
                             </h5>
                             <p class="card-text">
-                              <?php echo $product['description']; ?>
+                              <?= htmlspecialchars((string) $product['description'], ENT_QUOTES, 'UTF-8') ?>
                             </p>
                             <div class="row">
                               <p class="col-6 h5 mb-2 card-text">
@@ -497,7 +264,7 @@
                               </p>
 
                             </div>
-                            <button class="btn btn-primary mt-auto w-100 edit-product-btn" data-product-id="<?php echo $product['id']; ?>" data-product-name="<?php echo htmlspecialchars($product['name']); ?>" data-product-description="<?php echo htmlspecialchars($product['description']); ?>" data-product-category-id="<?php echo $product['category_id']; ?>" data-category-name="<?php echo $product['category_name']; ?>" data-available-quantity="<?php echo $product['quantity_available']; ?>" data-product-price="<?php echo $product['price']; ?>" data-product-image="<?php echo $product['image_url']; ?>">
+                            <button class="btn btn-primary mt-auto w-100 edit-product-btn" data-product-id="<?= (int) $product['id'] ?>" data-product-name="<?= htmlspecialchars((string) $product['name'], ENT_QUOTES, 'UTF-8') ?>" data-product-description="<?= htmlspecialchars((string) $product['description'], ENT_QUOTES, 'UTF-8') ?>" data-product-category-id="<?= htmlspecialchars((string) $product['category_id'], ENT_QUOTES, 'UTF-8') ?>" data-category-name="<?= htmlspecialchars((string) $product['category_name'], ENT_QUOTES, 'UTF-8') ?>" data-available-quantity="<?php echo $product['quantity_available']; ?>" data-product-price="<?php echo $product['price']; ?>" data-product-image="<?= htmlspecialchars((string) $product['image_url'], ENT_QUOTES, 'UTF-8') ?>">
                               Purchase
                             </button>
                           </div>
@@ -556,7 +323,7 @@
                         foreach ($product_categories as $category) :
                           $x = $category['category_id'];
                           $y = $category['category_name'];
-                          echo "<option value=$x>$y</option>";
+                          echo "<option value='" . htmlspecialchars((string) $x, ENT_QUOTES, 'UTF-8') . "'>" . htmlspecialchars((string) $y, ENT_QUOTES, 'UTF-8') . "</option>";
                         endforeach;
                       }
                       ?>
@@ -613,7 +380,7 @@
               </button>
             </div>
             <div class="modal-body">
-              <form id="editProductForm">
+              <form id="editProductForm"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                 <div class="form-group col-12 align-self-center">
                   <img src="" class="img-thumbnail mt-2 col-12" id="edit-product-thumbnail" alt="Product Image" style="align-self: center;">
                 </div>
@@ -682,92 +449,7 @@
 
 
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../administration/" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../academics/" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-primary">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
     </main> <!-- main -->
 
   </div> <!-- .wrapper -->
@@ -1016,30 +698,7 @@
 
 
 
-    document.getElementById('addProductBtn').addEventListener('click', function() {
-      var form = document.getElementById('addProductForm');
-      var formData = new FormData(form);
 
-      // AJAX request to send form data
-      var xhr = new XMLHttpRequest();
-      xhr.open('POST', 'add_product.php', true);
-      xhr.onload = function() {
-        if (xhr.status === 200) {
-          // Success
-          console.log(xhr.responseText);
-          // Optionally, close the modal or display a success message
-          $('#addModel').modal('hide');
-          // Refresh the product list or perform any other necessary action
-        } else {
-          // Error
-          console.error('Error occurred while adding product');
-        }
-      };
-      xhr.onerror = function() {
-        console.error('AJAX request failed');
-      };
-      xhr.send(formData);
-    });
 
 
 
@@ -1060,7 +719,7 @@
         // Set the modal input values with the product details
         $('#product-id').val(productId);
         $('#edit-product-name').text(productName);
-        $('#p-name').text(productName);
+        $('#p-name').val(productName); // hidden input: needs a value, not text
         $('#edit-product-description').val(productDescription);
         $('#edit-product-price').text(productPrice);
         $('#p-price').val(productPrice);

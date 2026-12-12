@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/control-panel.php'; ?>
 <!-- Common JavaScript files -->
 <script src="../js/jquery.min.js"></script>
 <script src="../js/popper.min.js"></script>

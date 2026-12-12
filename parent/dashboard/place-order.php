@@ -1,8 +1,9 @@
 <?php
+// Signed-in parents only (settings.php redirects to the login otherwise).
+require_once '../settings.php';
+
 // Check if the form is submitted via AJAX
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
-    // Include your database connection file
-    require_once '../settings.php';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
 
     // Get the product ID and other data from the form
     $productId = $_POST['product_id'];
@@ -10,8 +11,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
     $productPrice = $_POST['p-price'];
 
     // Assuming these variables are set somewhere in your code
-    $phone = $_POST['phone'];
-    $product_name = $_POST['p-name']; // Make sure to get this from the form
+    $phone = $_POST['phone'] ?? '';
+    $product_name = $_POST['p-name'] ?? ''; // Make sure to get this from the form
+    // Text from the form goes into HTML emails: escape it.
+    $e = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
     $total = $productPrice * $productQuantity;
     $ref = '#' . time();
     $payment = 'Cash';
@@ -101,12 +104,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
                             <h2>Order Confirmation</h2>
                         </div>
                         <div class='content'>
-                        <p>Dear $full_name,</p>
+                        <p>Dear {$e($full_name)},</p>
                              <p>Thank you for your order! We are pleased to confirm that your order has been successfully placed.</p>
                         <p><strong>Order Reference:</strong> $ref</p>
-                        <p><strong>Item Name:</strong> ₦$product_name</p>
-                        <p><strong>Item Quantity:</strong> ₦$productQuantity</p>
-                        <p><strong>Total Amount:</strong> ₦$total</p>
+                        <p><strong>Item Name:</strong> {$e($product_name)}</p>
+                        <p><strong>Item Quantity:</strong> {$e($productQuantity)}</p>
+                        <p><strong>Total Amount:</strong> ₦{$e($total)}</p>
                         <p>Please make your payment to the following account:</p>
                         <p><strong>Account Name:</strong> {$SCH['bank_account_name']}</p>
                         <p><strong>Account Number:</strong> {$SCH['bank_account_number']}</p>
@@ -125,12 +128,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
                     ";
 
                 // Additional headers
-                $headers .= 'From: ' . $SCH['mail_from'] . "\r\n";
+                $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
                 $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 
                 // Send email
-                app_mail($email, $subject, $message, $headers);
+                app_mail($user_email, $subject, $message, $headers);
 
 
 
@@ -186,12 +189,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
                             <p>A new order has been placed on the school store. Below are the details:</p>
                             
                             <p><strong>Order Reference:</strong> $ref</p>
-                            <p><strong>Parent's Name:</strong> $full_name</p>
-                            <p><strong>Parent's Phone:</strong> $user_phone</p>
-                            <p><strong>Parent's Email:</strong> $user_email</p>
-                            <p><strong>Item Name:</strong> ₦$product_name</p>
-                            <p><strong>Item Quantity:</strong> ₦$productQuantity</p>
-                            <p><strong>Total Amount:</strong> ₦$total</p>
+                            <p><strong>Parent's Name:</strong> {$e($full_name)}</p>
+                            <p><strong>Parent's Phone:</strong> {$e($user_phone)}</p>
+                            <p><strong>Parent's Email:</strong> {$e($user_email)}</p>
+                            <p><strong>Item Name:</strong> {$e($product_name)}</p>
+                            <p><strong>Item Quantity:</strong> {$e($productQuantity)}</p>
+                            <p><strong>Total Amount:</strong> ₦{$e($total)}</p>
                             </div>
                         <div class='footer'>
                             <p>Thank you for choosing {$SCH['name']},</p>
@@ -204,12 +207,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
                     ";
 
                 // Additional headers
-                $headers .= 'From: ' . $SCH['mail_from'] . "\r\n";
+                $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
                 $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 
                 // Send email
-                app_mail($email, $subject, $message, $headers);
+                $admin_emails = implode(', ', (array) ($SCH['notify_list'] ?? []));
+                if ($admin_emails !== '') {
+                    app_mail($admin_emails, $subject, $message, $headers);
+                }
 
 
 
