@@ -88,6 +88,8 @@ try {
         $formatted_amount = '₦ ' . number_format($amount, 2);
 
 
+        // Keep the server's price; the save step uses it, not the browser's.
+        sub_quote_set('lunch', $student['id'], ['id' => (int) $lunch_id, 'amount' => $amount]);
         echo json_encode([
             'success' => true,
             'amount_fare' => $formatted_amount,

@@ -62,6 +62,8 @@ try {
             echo json_encode(['success' => false, 'message' => 'No match found']);
         } else {
             $formatted_amount = '₦ ' . number_format($routes['fare'], 2);
+            // Keep the server's price; the save step uses it, not the browser's.
+            sub_quote_set('shuttle', $student['id'], ['id' => (int) $routes['id'], 'amount' => $routes['fare']]);
             echo json_encode(['success' => true, 'amount' => $formatted_amount,  'route_id' => $routes['id'],  'student_id' => $student['id'], 'student_name' => $student['full_name'],]);
         }
     } else {

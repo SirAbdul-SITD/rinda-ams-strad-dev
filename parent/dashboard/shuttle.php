@@ -7,9 +7,12 @@ require_once __DIR__ . '/../includes/own-child.php';
 if (isset($_POST['route_id'], $_POST['student_id'], $_POST['amount_fare']) && parent_owns_student($pdo, $user_id, $_POST['student_id'])
   && hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
 
-  $route_id = $_POST['route_id'];
   $student_id = $_POST['student_id'];
-  $fare = $_POST['amount_fare'];
+  // Price and option come from the server's quote (subscribe-shuttle-proccess.php),
+  // not from the browser, so the amount can't be edited.
+  $quote = sub_quote_get('shuttle', $student_id);
+  $route_id = $quote ? $quote['id'] : null;
+  $fare = $quote ? $quote['amount'] : null;
 
   $query = "SELECT status FROM shuttle_members WHERE route_id = :route_id AND student_id = :student_id AND session = :session AND term = :term";
   $stmt = $pdo->prepare($query);
@@ -22,7 +25,7 @@ if (isset($_POST['route_id'], $_POST['student_id'], $_POST['amount_fare']) && pa
 
 
 
-  if (count($routes_available) > 0) {
+  if (!$quote || count($routes_available) > 0) {
   } else {
     $insertQuery = "INSERT INTO `shuttle_members` (`route_id`, `parent_id`, `student_id`, `fare`, session, term) VALUES (:route_id, :parent_id, :student_id, :fare, :session, :term)";
     $insertQ = $pdo->prepare($insertQuery);

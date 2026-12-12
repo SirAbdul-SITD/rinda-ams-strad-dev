@@ -85,6 +85,8 @@ try {
         // Format the amount with the Naira sign
         $formatted_amount = '₦ ' . number_format($amount, 2);
 
+        // Keep the server's price; the save step uses it, not the browser's.
+        sub_quote_set('iep', $student['id'], ['id' => (int) $iep, 'amount' => $amount, 'duration' => (string) $duration]);
         echo json_encode([
             'success' => true,
             'formatted_amount' => $formatted_amount,

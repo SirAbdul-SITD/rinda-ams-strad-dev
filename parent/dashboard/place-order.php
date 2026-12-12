@@ -6,13 +6,22 @@ require_once '../settings.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
 
     // Get the product ID and other data from the form
-    $productId = $_POST['product_id'];
-    $productQuantity = $_POST['product-quantity'];
-    $productPrice = $_POST['p-price'];
+    $productId = (int) $_POST['product_id'];
+    $productQuantity = max(1, (int) ($_POST['product-quantity'] ?? 1));
 
-    // Assuming these variables are set somewhere in your code
+    // Price and name come from the products table, not the browser, so a
+    // parent can't change what they pay.
+    $prod = $pdo->prepare('SELECT name, price FROM products WHERE id = ?');
+    $prod->execute([$productId]);
+    $product = $prod->fetch(PDO::FETCH_ASSOC);
+    if (!$product) {
+        echo 'That item is no longer available. Please refresh the store and try again.';
+        exit;
+    }
+    $productPrice = (float) $product['price'];
+    $product_name = (string) $product['name'];
+
     $phone = $_POST['phone'] ?? '';
-    $product_name = $_POST['p-name'] ?? ''; // Make sure to get this from the form
     // Text from the form goes into HTML emails: escape it.
     $e = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
     $total = $productPrice * $productQuantity;

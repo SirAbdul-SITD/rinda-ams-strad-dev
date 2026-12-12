@@ -7,9 +7,12 @@ $page_title = "Breakfast | " . ($SCH['name'] ?? 'Rinda');
 if (isset($_POST['breakfast_id'], $_POST['student_id'], $_POST['amount_fare']) && parent_owns_student($pdo, $user_id, $_POST['student_id'])
   && hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
 
-    $breakfast_id = $_POST['breakfast_id'];
     $student_id = $_POST['student_id'];
-    $fee = $_POST['amount_fare'];
+    // Price and option come from the server's quote (subscribe-breakfast-proccess.php),
+    // not from the browser, so the amount can't be edited.
+    $quote = sub_quote_get('breakfast', $student_id);
+    $breakfast_id = $quote ? $quote['id'] : null;
+    $fee = $quote ? $quote['amount'] : null;
 
     // Check if the subscription already exists
     $query = "SELECT status 
@@ -23,7 +26,7 @@ if (isset($_POST['breakfast_id'], $_POST['student_id'], $_POST['amount_fare']) &
     $stmt->execute();
     $member_available = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    if (count($member_available) > 0) {
+    if (!$quote || count($member_available) > 0) {
     } else {
 
         $insertQuery = "INSERT INTO `breakfast_members` (`breakfast_id`, `parent_id`, `student_id`, `fee`, session, term) VALUES (:breakfast_id, :parent_id, :student_id, :fee, :session, :term)";

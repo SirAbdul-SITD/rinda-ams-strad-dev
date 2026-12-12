@@ -6,10 +6,13 @@ require_once __DIR__ . '/../includes/own-child.php';
 if (isset($_POST['iep_id'], $_POST['student_id'], $_POST['amount_fare'], $_POST['duration']) && parent_owns_student($pdo, $user_id, $_POST['student_id'])
   && hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
 
-  $iep_id = $_POST['iep_id'];
   $student_id = $_POST['student_id'];
-  $fee = $_POST['amount_fare'];
-  $duration = $_POST['duration'];
+  // Price and option come from the server's quote (subscribe-iep-proccess.php),
+  // not from the browser, so the amount can't be edited.
+  $quote = sub_quote_get('iep', $student_id);
+  $iep_id = $quote ? $quote['id'] : null;
+  $fee = $quote ? $quote['amount'] : null;
+  $duration = $quote ? $quote['duration'] : null;
 
   // Check if the subscription already exists
   $query = "SELECT status 
@@ -24,7 +27,7 @@ if (isset($_POST['iep_id'], $_POST['student_id'], $_POST['amount_fare'], $_POST[
   $stmt->execute();
   $member_available = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-  if (count($member_available) > 0) {
+  if (!$quote || count($member_available) > 0) {
   } else {
 
     $insertQuery = "INSERT INTO `iep_members` (`iep_id`, `parent_id`, `student_id`, `fee`, session, term, duration) VALUES (:iep_id, :parent_id, :student_id, :fee, :session, :term, :duration)";

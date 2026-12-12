@@ -30,3 +30,22 @@ if (!function_exists('parent_child_by_admission')) {
         return (int) $st->fetchColumn();
     }
 }
+
+if (!function_exists('sub_quote_set')) {
+    /**
+     * Subscription price quotes. The subscribe-*-proccess.php handlers work
+     * out the fee option and amount on the server; they keep that quote in
+     * the session so the save step uses it instead of whatever amount the
+     * browser sends back (a parent could otherwise edit it to pay less).
+     */
+    function sub_quote_set(string $type, $studentId, array $quote): void
+    {
+        $_SESSION['sub_quote'][$type][(int) $studentId] = $quote;
+    }
+
+    function sub_quote_get(string $type, $studentId): ?array
+    {
+        $q = $_SESSION['sub_quote'][$type][(int) $studentId] ?? null;
+        return is_array($q) ? $q : null;
+    }
+}
