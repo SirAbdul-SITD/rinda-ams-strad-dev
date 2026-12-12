@@ -3,7 +3,7 @@
 require('../settings.php');
 
 
-$user = 1;
+$user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
 
 
 if (isset($_POST['teacher']) && isset($_POST['class']) && isset($_POST['position'])) {
