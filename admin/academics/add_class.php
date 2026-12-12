@@ -25,7 +25,13 @@ if (isset($_POST['class']) && isset($_POST['section_id'])) {
     }
 
     // Check if the class with the same name and section already exists
-    $query = "SELECT c.*, s.section, s.id FROM classes c INNER JOIN sections s ON c.section_id = s.id WHERE c.class = :class AND s.section = :section_id";
+    if ($section_id <= 0) {
+        echo json_encode(['success' => false, 'message' => 'Invalid section selected.']);
+        exit;
+    }
+
+    // Duplicate check against classes.section_id (the old query compared the section NAME to the id, so it never matched)
+    $query = "SELECT id FROM classes WHERE section_id = :section_id AND LOWER(TRIM(class)) = LOWER(TRIM(:class)) LIMIT 1";
     $stmt = $pdo->prepare($query);
     $stmt->bindParam(':class', $class, PDO::PARAM_STR);
     $stmt->bindParam(':section_id', $section_id, PDO::PARAM_INT);
@@ -34,7 +40,7 @@ if (isset($_POST['class']) && isset($_POST['section_id'])) {
 
     if ($existingClass) {
         // Class with the same name and section already exists
-        $response = ['success' => false, 'message' => 'Class with the same already exist in this section.'];
+        $response = ['success' => false, 'message' => 'Class with the same name already exists in this section.'];
     } else {
         // Add the new class
         $insertQuery = "INSERT INTO `classes` (`class`, `section_id`, `modified_by`) VALUES (:class, :section_id, :user)";

@@ -177,7 +177,7 @@ if ($admission_no === '') {
                     // Function to display "Nill" if value is empty
                     function displayIfEmpty($value)
                     {
-                      return empty($value) ? 'Nill' : $value;
+                      return empty($value) ? 'Nill' : htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
                     }
 
                     // Check if student data exists
@@ -357,18 +357,18 @@ if ($admission_no === '') {
                               <button type="submit" class="btn mb-2 btn-outline-primary">Edit Profile</button>
                             </form>
                             <form class="m-1" action="manage_parents.php" method="post">
-                              <input type="hidden" name="id" value="<?php echo $student['id']; ?>">
+                              <input type="hidden" name="id" value="<?= (int) $student['id']; ?>">
                               <button type="submit" class="btn mb-2 btn-outline-primary">Manage Parents</button>
                             </form>
                             <form class="m-1" action="class_management.php" method="post">
-                              <input type="hidden" name="id" value="<?= $student['id'] ?>">
+                              <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
                               <button type="submit" class="btn mb-2 btn-outline-primary">Manage Class</button>
                             </form>
                             <a class="btn mb-2 btn-outline-primary m-1" href="attendance.php?id=<?= (int) $student['id'] ?>">Attendance</a>
 
                             <?php if ($student['status'] == 1) { ?>
                               <form class="m-1" id="change-student-status" method="post">
-                                <input type="hidden" name="studentId" value="<?= $student['id']; ?>">
+                                <input type="hidden" name="studentId" value="<?= (int) $student['id']; ?>">
                                 <input type="hidden" name="status" value="0">
                                 <button type="submit"
                                   class="change-status btn mb-2 btn-outline-danger change-status">Disable Student</button>
@@ -376,7 +376,7 @@ if ($admission_no === '') {
 
                             <?php } else { ?>
                               <form class="m-1" id="change-student-status" method="post">
-                                <input type="hidden" name="studentId" value="<?= $student['id']; ?>">
+                                <input type="hidden" name="studentId" value="<?= (int) $student['id']; ?>">
                                 <input type="hidden" name="status" value="1">
                                 <button type="submit" class="change-status btn mb-2 btn-outline-success">Enable
                                   Student</button>

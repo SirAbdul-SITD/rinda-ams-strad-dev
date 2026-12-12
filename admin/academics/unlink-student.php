@@ -1,14 +1,15 @@
 <?php
 require('../settings.php');
+header('Content-Type: application/json; charset=utf-8');
 
-
-if (isset($_POST['id']) && is_numeric($_POST['parent_id'])) {
-    $id = $_POST['id'];
-    $parent_id = $_POST['parent_id'];
+// Admin keeps the link row and marks it inactive (status 0) instead of deleting it.
+if (isset($_POST['id'], $_POST['parent_id']) && is_numeric($_POST['id']) && is_numeric($_POST['parent_id'])) {
+    $id = (int) $_POST['id'];
+    $parent_id = (int) $_POST['parent_id'];
     $status = 0;
 
     try {
-        $updateQuery = "UPDATE `parent_student` SET `status` = :status, `modified_by` = :user_id WHERE parent_id = :parent_id AND student_id = :id";
+        $updateQuery = "UPDATE `parent_student` SET `status` = :status, `modified_by` = :user_id WHERE parent_id = :parent_id AND student_id = :id AND `status` = 1";
         $stmt = $pdo->prepare($updateQuery);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->bindParam(':parent_id', $parent_id, PDO::PARAM_INT);

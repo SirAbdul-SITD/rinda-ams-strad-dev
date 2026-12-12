@@ -34,10 +34,12 @@ if (isset($_POST['id']) && isset($_POST['newName'])) {
         $classSection = $result['section_id'];
 
         // Check if a class with the new name exists in the same section
-        $query = "SELECT id FROM classes WHERE class = :newName AND section_id = :classSection";
+        // (excluding this class itself, so a case/spacing correction of its own name is allowed)
+        $query = "SELECT id FROM classes WHERE section_id = :classSection AND id <> :classId AND LOWER(TRIM(class)) = LOWER(TRIM(:newName)) LIMIT 1";
         $stmt = $pdo->prepare($query);
         $stmt->bindParam(':newName', $newName, PDO::PARAM_STR);
         $stmt->bindParam(':classSection', $classSection, PDO::PARAM_INT);
+        $stmt->bindParam(':classId', $classId, PDO::PARAM_INT);
         $stmt->execute();
         $existingClass = $stmt->fetch(PDO::FETCH_ASSOC);
 

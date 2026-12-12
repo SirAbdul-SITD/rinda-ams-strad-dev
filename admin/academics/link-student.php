@@ -1,6 +1,6 @@
 <?php require('../settings.php');
 if (!isset($_POST['parent_id'])) { header('Location: parents.php'); exit; }
-$parent_id = $_POST['parent_id'];
+$parent_id = (int) $_POST['parent_id'];
 ?>
 <!doctype html>
 <html lang="en">
@@ -168,10 +168,10 @@ $parent_id = $_POST['parent_id'];
                               <?= $index + 1 ?>
                             </td>
                             <td>
-                              <?= $student['admission_no'] ?>
+                              <?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['firstName'] . ' ' . $student['lastName'] ?>
+                              <?= htmlspecialchars((string) ($student['firstName'] . ' ' . $student['lastName']), ENT_QUOTES, 'UTF-8') ?>
                             </td>
 
 
@@ -184,8 +184,8 @@ $parent_id = $_POST['parent_id'];
                                   <option value="Guardian">Guardian</option>
                                 </select>
                               </td>
-                              <input type='hidden' name='id' value='<?= $student['id'] ?>'>
-                              <input type='hidden' name='parent_id' value='<?= $parent_id ?>'>
+                              <input type='hidden' name='id' value='<?= (int) $student['id'] ?>'>
+                              <input type='hidden' name='parent_id' value='<?= (int) $parent_id ?>'>
                               <td><button type='submit' class='btn btn-sm w-100 btn-success'>Link As Dependant</button>
                               </td>
                             </form>

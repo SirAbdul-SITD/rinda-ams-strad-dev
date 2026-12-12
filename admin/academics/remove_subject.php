@@ -1,7 +1,7 @@
 <?php
 require('../settings.php');
 
-$user = 1;
+$user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
 
 if (isset($_POST['id']) && is_numeric($_POST['id'])) {
     $subjectId = $_POST['id'];

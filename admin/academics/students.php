@@ -173,8 +173,9 @@
                           $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (PDOException $e) {
                           // Handle database error
-                          error_log($e->getMessage());
-                          die();
+                          error_log('[admin students.php] ' . $e->getMessage());
+                          $students = [];
+                          echo '<tr><td colspan="8" class="text-danger">Could not load students right now. Please refresh or try again later.</td></tr>';
                         }
 
                         foreach ($students as $index => $student): ?>
@@ -183,22 +184,22 @@
                               <?= $index + 1 ?>
                             </td>
                             <td>
-                              <?= $student['admission_no'] ?>
+                              <?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['firstName'] . ' ' . $student['lastName'] ?>
+                              <?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['class'] ?>
+                              <?= htmlspecialchars((string) $student['class'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['gender'] ?>
+                              <?= htmlspecialchars((string) $student['gender'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['religion'] ?>
+                              <?= htmlspecialchars((string) $student['religion'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['address'] ?>
+                              <?= htmlspecialchars((string) $student['address'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
                               <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
@@ -207,11 +208,11 @@
                               </button>
                               <div class="dropdown-menu dropdown-menu-right">
                                 <form action="student.php" method="post">
-                                  <input type="hidden" name="admission_no" value="<?= $student['admission_no'] ?>">
+                                  <input type="hidden" name="admission_no" value="<?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>">
                                   <button type="submit" class="dropdown-item">View</button>
                                 </form>
                                 <form action="edit_student.php" method="post">
-                                  <input type="hidden" name="admission_no" value="<?= $student['admission_no'] ?>">
+                                  <input type="hidden" name="admission_no" value="<?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>">
                                   <button type="submit" class="dropdown-item">Edit</button>
                                 </form>
                               </div>

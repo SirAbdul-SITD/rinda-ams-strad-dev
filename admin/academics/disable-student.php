@@ -177,23 +177,23 @@
                               <?= $index + 1; ?>
                             </td>
                             <td>
-                              <?= $student['admission_no']; ?>
+                              <?= htmlspecialchars((string) $student['admission_no']); ?>
                             </td>
                             <td>
-                              <?= $student['firstName'] . ' ' . $student['lastName']; ?>
+                              <?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName']); ?>
                             </td>
                             <td>
-                              <?= $student['class'] ?>
+                              <?= htmlspecialchars((string) $student['class']); ?>
                             </td>
                             <td>
-                              <?= $student['gender']; ?>
+                              <?= htmlspecialchars((string) $student['gender']); ?>
                             </td>
                             <td>
                               <div class="custom-control custom-switch">
                                 <input type="checkbox" <?= $student['status'] == 1 ? 'checked' : ''; ?>
-                                  class="custom-control-input student-status-toggle" id="student-<?= $student['id']; ?>"
-                                  data-student-id="<?= $student['id']; ?>">
-                                <label class="custom-control-label" for="student-<?= $student['id']; ?>"></label>
+                                  class="custom-control-input student-status-toggle" id="student-<?= (int) $student['id']; ?>"
+                                  data-student-id="<?= (int) $student['id']; ?>">
+                                <label class="custom-control-label" for="student-<?= (int) $student['id']; ?>"></label>
                               </div>
                             </td>
                           </tr>
@@ -261,7 +261,7 @@
       var popup = document.createElement('div');
       popup.className = 'popup ' + (success ? 'success' : 'error');
 
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
+      var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
       var icon = document.createElement('i');
       icon.className = iconClass;
       popup.appendChild(icon);
@@ -308,7 +308,7 @@
             error: function () {
               // If an error occurs, revert the checkbox to its previous state
               checkbox.checked = !checkbox.checked;
-              alert('Error occurred during request. Please try again.');
+              displayPopup('Error occurred during request. Please try again.', false);
             }
           });
         }

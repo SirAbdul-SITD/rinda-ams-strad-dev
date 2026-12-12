@@ -111,8 +111,7 @@
               <strong><?= $account_type; ?></strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../settings/profile.php">Profile</a>
-            <a class="dropdown-item" href="../settings">Settings</a>
+            <a class="dropdown-item" href="../profile">Profile</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -154,7 +153,7 @@
                             <div class="row align-items-center my-3">
                               <div class="col">
                                 <strong>
-                                  <?= $section['section']; ?> Section
+                                  <?= htmlspecialchars($section['section']); ?> Section
                                 </strong>
                                 <div class="my-0 text-muted small">
                                   <?php
@@ -216,7 +215,7 @@
                         <div class="valid-feedback"> Please provide a valid section name. </div>
                       </div>
 
-                      <button type="submit" class="btn mb-2 btn-success w-100">Success<span
+                      <button type="submit" class="btn mb-2 btn-success w-100">Add Section<span
                           class="fe fe-chevron-right fe-16 ml-2"></span></button>
                     </form>
                   </div>

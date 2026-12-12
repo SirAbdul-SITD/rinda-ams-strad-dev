@@ -1275,7 +1275,7 @@
       var popup = document.createElement('div');
       popup.className = 'popup ' + (success ? 'success' : 'error');
 
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
+      var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
       var icon = document.createElement('i');
       icon.className = iconClass;
       popup.appendChild(icon);
@@ -1317,12 +1317,12 @@
               displayPopup(response.message, true);
               window.location.href = 'parents.php';
             } else {
-              displayPopup(response.message, false); // Show error message
+              displayPopup(response.message || 'Failed to add parent', false); // Show error message
             }
           })
           .catch(error => {
             console.error('Error:', error);
-            displayPopup(response.message, false);
+            displayPopup('Network/server error. Try again.', false);
           });
       });
     });

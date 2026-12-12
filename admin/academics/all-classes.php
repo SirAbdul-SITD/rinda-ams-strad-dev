@@ -172,10 +172,10 @@
                       } else {
                         foreach ($sections as $section): ?>
                           <div class="custom-control custom-radio">
-                            <input type="radio" id="<?= $section['section']; ?>" name="section_id"
-                              value="<?= $section['id']; ?>" class="custom-control-input" required>
+                            <input type="radio" id="section_<?= (int) $section['id']; ?>" name="section_id"
+                              value="<?= (int) $section['id']; ?>" class="custom-control-input" required>
                             <label class="custom-control-label"
-                              for="<?= $section['section']; ?>"><?= $section['section']; ?>
+                              for="section_<?= (int) $section['id']; ?>"><?= htmlspecialchars((string) $section['section'], ENT_QUOTES, 'UTF-8'); ?>
                               Section</label>
                           </div>
                         <?php endforeach;
@@ -230,11 +230,9 @@
                                 <?= $index + 1; ?>
                               </td>
                               <td class="editable-field" data-field="class" data-id="<?= $class['id']; ?>">
-                                <span>
-                                  <?= $class['class']; ?>
-                                </span>
+                                <span><?= htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8'); ?></span>
                                 <div class="input-group" style="display: none;">
-                                  <input type="text" class="form-control" value="<?= $class['class']; ?>">
+                                  <input type="text" class="form-control" value="<?= htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8'); ?>">
                                   <div class="input-group-append">
                                     <button class="btn btn-danger cancel-button" type="button"><span
                                         class="fe fe-x-circle "></span></button>
@@ -244,25 +242,21 @@
                                 </div>
                               </td>
                               <td>
-                                <?= $class['teacher_name'] ? $class['teacher_name'] : "No teacher"; ?>
+                                <?= $class['teacher_name'] ? htmlspecialchars((string) $class['teacher_name'], ENT_QUOTES, 'UTF-8') : "No teacher"; ?>
                               </td>
                               <td>
-                                <?= $class['section']; ?> Section
+                                <?= htmlspecialchars((string) $class['section'], ENT_QUOTES, 'UTF-8'); ?> Section
                               </td>
                               <td>
                                 <?php
                                 $class_id = $class['id'];
-                                $query = "SELECT * FROM students where `class_id` = :class";
+                                $query = "SELECT COUNT(*) FROM students WHERE `class_id` = :class";
                                 $stmt = $pdo->prepare($query);
-                                $stmt->bindParam(':class', $class_id, PDO::PARAM_STR);
+                                $stmt->bindParam(':class', $class_id, PDO::PARAM_INT);
                                 $stmt->execute();
-                                $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                                $studentCount = (int) $stmt->fetchColumn();
 
-                                if (count($classes) < 1) {
-                                  echo 'Empty';
-                                } else {
-                                  echo count($classes);
-                                }
+                                echo $studentCount < 1 ? 'Empty' : $studentCount;
                                 ?>
                               </td>
                               <td>
@@ -322,9 +316,9 @@
                       } else {
                         echo "<option value=''>Select Class</option>";
                         foreach ($classes as $class):
-                          $w = $class['section'];
-                          $x = $class['id'];
-                          $y = $class['class'];
+                          $w = htmlspecialchars((string) $class['section'], ENT_QUOTES, 'UTF-8');
+                          $x = (int) $class['id'];
+                          $y = htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8');
                           echo "<option value='$x'>$y - $w Section</option>";
                         endforeach;
                       }
@@ -346,10 +340,10 @@
                       } else {
                         echo "<option value=''>Select Teacher</option>";
                         foreach ($teachers as $teacher):
-                          $x = $teacher['id'];
-                          $y = $teacher['first_name'] . ' ' . $teacher['last_name'];
-                          $z = $teacher['email'];
-                          echo "<option value=$x>$y - $z</option>";
+                          $x = (int) $teacher['id'];
+                          $y = htmlspecialchars($teacher['first_name'] . ' ' . $teacher['last_name'], ENT_QUOTES, 'UTF-8');
+                          $z = htmlspecialchars((string) $teacher['email'], ENT_QUOTES, 'UTF-8');
+                          echo "<option value='$x'>$y - $z</option>";
                         endforeach;
                       }
                       ?>
@@ -377,7 +371,7 @@
                 </div>
               </div>
               <div class="modal-footer d-flex justify-content-between">
-                <button type="submit" class="btn mb-2 btn-primary w-100">Assign Subject To Teacher</button>
+                <button type="submit" class="btn mb-2 btn-primary w-100">Assign Class To Teacher</button>
               </div>
             </form>
           </div>
@@ -480,9 +474,10 @@
     document.addEventListener("DOMContentLoaded", function () {
       // Event delegation for edit action
       document.body.addEventListener('click', function (event) {
-        if (event.target.classList.contains('edit-action')) {
+        const editLink = event.target.closest('.edit-action');
+        if (editLink) {
           event.preventDefault();
-          const parentTr = event.target.closest('tr');
+          const parentTr = editLink.closest('tr');
           const editableField = parentTr.querySelector('.editable-field');
           const spanElement = editableField.querySelector('span');
           const inputGroup = editableField.querySelector('.input-group');
@@ -496,7 +491,8 @@
 
           // Save button
           const saveButton = inputGroup.querySelector('.save-button');
-          saveButton.addEventListener('click', function () {
+          // onclick (not addEventListener) so repeated Edit clicks don't stack duplicate saves
+          saveButton.onclick = function () {
             const newName = inputElement.value;
 
             $.ajax({
@@ -525,23 +521,24 @@
               }
             });
 
-          });
+          };
 
           // Cancel button
           const cancelButton = inputGroup.querySelector('.cancel-button');
-          cancelButton.addEventListener('click', function () {
+          cancelButton.onclick = function () {
             // Hide input field and show span without changing the text
             inputGroup.style.display = 'none';
             spanElement.style.display = 'inline-block';
-          });
+          };
         }
       });
 
       // Event delegation for remove action
       document.body.addEventListener('click', function (event) {
-        if (event.target.classList.contains('remove-action')) {
+        const removeLink = event.target.closest('.remove-action');
+        if (removeLink) {
           event.preventDefault();
-          const parentTr = event.target.closest('tr');
+          const parentTr = removeLink.closest('tr');
           const classId = parentTr.dataset.id;
 
           // Show confirmation modal
@@ -566,8 +563,9 @@
                   displayPopup(response.message, false);
                 }
               },
-              error: function (error, xhr) {
-                displayPopup('Error occurred during request. Contact Admin', false);
+              error: function (xhr) {
+                const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Error occurred during request. Contact Admin';
+                displayPopup(msg, false);
               },
             });
 
@@ -643,8 +641,9 @@
             }
 
           },
-          error: function (error, xhr) {
-            displayPopup('Error occurred during request. Contact Admin', false);
+          error: function (xhr) {
+            const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Error occurred during request. Contact Admin';
+            displayPopup(msg, false);
           },
         });
       });
@@ -668,12 +667,15 @@
               setTimeout(function () {
                 location.reload();
               }, 2000);
+            } else if (response.invalid) {
+              displayPopup(response.message, false);
             } else {
               $('#warningModel').modal('show');
             }
           },
-          error: function (error, xhr) {
-            displayPopup('Error occurred during request. Contact Admin', false);
+          error: function (xhr) {
+            const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Error occurred during request. Contact Admin';
+            displayPopup(msg, false);
           },
         });
       });

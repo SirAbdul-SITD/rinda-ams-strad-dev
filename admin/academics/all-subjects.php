@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>My Subjects - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>All Subjects - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -588,9 +588,10 @@
 
       // Event delegation for edit action
       document.body.addEventListener('click', function (event) {
-        if (event.target.classList.contains('edit-action')) {
+        const editLink = event.target.closest('.edit-action');
+        if (editLink) {
           event.preventDefault();
-          const parentTr = event.target.closest('tr');
+          const parentTr = editLink.closest('tr');
           const editableField = parentTr.querySelector('.editable-field');
           const spanElement = editableField.querySelector('span');
           const inputGroup = editableField.querySelector('.input-group');
@@ -604,7 +605,8 @@
 
           // Save button
           const saveButton = inputGroup.querySelector('.save-button');
-          saveButton.addEventListener('click', function () {
+          // onclick (not addEventListener) so repeated Edit clicks don't stack duplicate saves
+          saveButton.onclick = function () {
             const newName = inputElement.value;
 
             $.ajax({
@@ -632,23 +634,24 @@
                 displayPopup('Error occurred during request. Contact Admin', false);
               },
             });
-          });
+          };
 
           // Cancel button
           const cancelButton = inputGroup.querySelector('.cancel-button');
-          cancelButton.addEventListener('click', function () {
+          cancelButton.onclick = function () {
             // Hide input field and show span without changing the text
             inputGroup.style.display = 'none';
             spanElement.style.display = 'inline-block';
-          });
+          };
         }
       });
 
       // Event delegation for remove action
       document.body.addEventListener('click', function (event) {
-        if (event.target.classList.contains('remove-action')) {
+        const removeLink = event.target.closest('.remove-action');
+        if (removeLink) {
           event.preventDefault();
-          const parentTr = event.target.closest('tr');
+          const parentTr = removeLink.closest('tr');
           const subjectId = parentTr.dataset.id;
 
           // Show confirmation modal

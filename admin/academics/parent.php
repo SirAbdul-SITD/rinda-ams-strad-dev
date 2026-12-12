@@ -157,13 +157,13 @@ $canEditParent = admin_can($pdo, 'edit_parents'); ?>
                     // Assuming you have already established a PDO connection named $pdo
                     
                     // Get the admission number from the URL parameter
-                    $parent_id = $_POST['parent_id'];
+                    $parent_id = (int) $_POST['parent_id'];
 
                     // SQL query to fetch student data based on admission number
                     $sql = "SELECT p.*,
-                          (SELECT COUNT(*) FROM parent_student WHERE parent_id = p.id) AS num_dependents
+                          (SELECT COUNT(*) FROM parent_student WHERE parent_id = p.id AND status = 1) AS num_dependents
                     FROM parents p
-                    WHERE p.id = :parent_id AND status = 1";
+                    WHERE p.id = :parent_id AND p.status = 1";
 
                     $stmt = $pdo->prepare($sql);
                     $stmt->bindParam(':parent_id', $parent_id);
@@ -174,7 +174,7 @@ $canEditParent = admin_can($pdo, 'edit_parents'); ?>
                     // Function to display "Nill" if value is empty
                     function displayIfEmpty($value)
                     {
-                      return empty($value) ? 'Nill' : $value;
+                      return empty($value) ? 'Nill' : htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
                     }
 
                     // Check if student data exists
@@ -270,8 +270,8 @@ $canEditParent = admin_can($pdo, 'edit_parents'); ?>
 
                             <form action="link-student.php" method="post">
                               <input type="hidden" name="parent_name"
-                                value="<?= $parent['firstName'] . ' ' . $parent['lastName'] ?>">
-                              <input type="hidden" name="parent_id" value="<?= $parent_id ?>">
+                                value="<?= htmlspecialchars($parent['firstName'] . ' ' . $parent['lastName'], ENT_QUOTES, 'UTF-8') ?>">
+                              <input type="hidden" name="parent_id" value="<?= (int) $parent_id ?>">
                               <button type="submit" class="btn ml-2 btn-outline-success">Manage Dependents</button>
                             </form>
 
@@ -351,12 +351,12 @@ $canEditParent = admin_can($pdo, 'edit_parents'); ?>
                             </button>
                             <div class="dropdown-menu dropdown-menu-right">
                               <form action="student.php" method="post">
-                                <input type="hidden" name="admission_no" value="<?= $dependent['admission_no'] ?>">
+                                <input type="hidden" name="admission_no" value="<?= htmlspecialchars((string) $dependent['admission_no'], ENT_QUOTES, 'UTF-8') ?>">
                                 <button type="submit" class="dropdown-item">View Student Profile</button>
                               </form>
                               <form class="unlink-form" action="student.php" method="post">
-                                <input type="hidden" name="id" value="<?= $dependent['id'] ?>">
-                                <input type="hidden" name="parent_id" value="<?= $dependent['parent_id'] ?>">
+                                <input type="hidden" name="id" value="<?= (int) $dependent['id'] ?>">
+                                <input type="hidden" name="parent_id" value="<?= (int) $dependent['parent_id'] ?>">
                                 <button type="submit" class="dropdown-item unlink">Unlink Student</button>
                               </form>
                             </div>

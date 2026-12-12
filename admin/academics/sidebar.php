@@ -14,7 +14,7 @@ render_module_sidebar([
 
     ['heading' => 'General'],
     ['label' => 'All Students', 'href' => 'all-students.php', 'icon' => 'users',
-     'match' => ['student.php', 'edit_student.php', 'delete-student.php', 'select-student.php', 'attendance.php']],
+     'match' => ['student.php', 'edit_student.php', 'select-student.php', 'attendance.php']],
     ['label' => 'All Subjects', 'href' => 'all-subjects.php', 'icon' => 'server'],
     ['label' => 'All Classes', 'href' => 'all-classes.php', 'icon' => 'home', 'match' => ['section.php', 'groups.php']],
     ['label' => 'Class Management', 'href' => 'class_management.php', 'icon' => 'fast-forward'],

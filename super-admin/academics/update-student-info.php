@@ -70,8 +70,8 @@ $lastName = $norm($_POST['lastName'] ?? '');
 $state = $norm($_POST['state'] ?? '');
 $address = $norm($_POST['address'] ?? '');
 
-if ($firstName === '' || $lastName === '' || $state === '' || $address === '') {
-    respond(['success' => false, 'message' => 'Please fill all required fields: first name, last name, state and address.'], 422);
+if ($firstName === '' || $lastName === '') {
+    respond(['success' => false, 'message' => 'Please enter the first name and last name.'], 422);
 }
 
 $emailIn = $norm($_POST['email'] ?? '');
@@ -85,11 +85,6 @@ if ($class_id === false) {
     respond(['success' => false, 'message' => 'Invalid class selected.'], 422);
 }
 
-// Optional basic phone validation (Nigeria-friendly, but permissive)
-$pickup_number1 = $norm($_POST['pickup_number1'] ?? '');
-if ($pickup_number1 === '') {
-    respond(['success' => false, 'message' => 'Pickup Person 1 contact number is required.'], 422);
-}
 
 // Build update values with safe defaults
 $updateValues = [
@@ -98,6 +93,11 @@ $updateValues = [
 
 $setParts = [];
 foreach ($fields as $f) {
+    // Only update what the form sent, so fields it doesn't show (e.g. pickup
+    // contacts) keep their saved values instead of being blanked.
+    if (!array_key_exists($f, $_POST)) {
+        continue;
+    }
     if ($f === 'class_id') {
         $setParts[] = "class_id = :class_id";
         $updateValues[':class_id'] = $class_id;

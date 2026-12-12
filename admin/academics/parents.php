@@ -149,19 +149,19 @@ unset($_SESSION['parent_flash']); ?>
                         foreach ($parents as $index => $parent): ?>
                           <tr>
                             <td>
-                              <?= empty($parent['id']) ? 'Nill' : $parent['id'] ?>
+                              <?= empty($parent['id']) ? 'Nill' : (int) $parent['id'] ?>
                             </td>
                             <td>
-                              <?= empty($parent['firstName']) && empty($parent['lastName']) ? 'Nill' : $parent['firstName'] . ' ' . $parent['lastName'] ?>
+                              <?= empty($parent['firstName']) && empty($parent['lastName']) ? 'Nill' : htmlspecialchars((string) ($parent['firstName'] . ' ' . $parent['lastName']), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= empty($parent['occupation']) ? 'Nill' : $parent['occupation'] ?>
+                              <?= empty($parent['occupation']) ? 'Nill' : htmlspecialchars((string) $parent['occupation'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= empty($parent['email']) ? 'Nill' : $parent['email'] ?>
+                              <?= empty($parent['email']) ? 'Nill' : htmlspecialchars((string) $parent['email'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= empty($parent['phoneNumber']) ? 'Nill' : $parent['phoneNumber'] ?>
+                              <?= empty($parent['phoneNumber']) ? 'Nill' : htmlspecialchars((string) $parent['phoneNumber'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
 
                             <td>
@@ -171,7 +171,7 @@ unset($_SESSION['parent_flash']); ?>
                               </button>
                               <div class="dropdown-menu dropdown-menu-right">
                                 <form action="parent.php" method="post">
-                                  <input type="hidden" name="parent_id" value="<?= $parent['id'] ?>">
+                                  <input type="hidden" name="parent_id" value="<?= (int) $parent['id'] ?>">
                                   <button type="submit" class="dropdown-item">View</button>
                                 </form>
                                 <?php if ($canEditParent): ?>

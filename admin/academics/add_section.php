@@ -22,6 +22,13 @@ if (isset($_POST['section'])) {
         exit;
     }
 
+    // Refuse a duplicate section name
+    $dup = $pdo->prepare('SELECT COUNT(*) FROM sections WHERE section = ?');
+    $dup->execute([$section]);
+    if ($dup->fetchColumn() > 0) {
+        echo json_encode(['success' => false, 'message' => 'A section with that name already exists.']);
+        exit;
+    }
 
        // Add section
        $insertQuery = "INSERT INTO `sections` (`section`, `added_by`) VALUES (:section, :user)";
@@ -34,5 +41,7 @@ if (isset($_POST['section'])) {
 // $response = ['success' => false, 'message' => 'Failed to update student data. Fatal Error'];
     // Output the JSON response
     echo json_encode($response);
+} else {
+    echo json_encode(['success' => false, 'message' => 'Enter a section name.']);
 }
 ?>

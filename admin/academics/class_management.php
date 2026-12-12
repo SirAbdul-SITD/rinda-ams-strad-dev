@@ -359,7 +359,7 @@
           },
           error: function (xhr, status, error) {
             console.error(xhr.responseText);
-            // Handle errors if any
+            displayPopup('Error occurred during request. Contact Admin', false);
           }
         });
       });
