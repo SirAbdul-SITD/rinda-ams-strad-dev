@@ -78,8 +78,8 @@ exit;
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile/settings.php">Profile</a>
-            <a class="dropdown-item" href="../settings">Settings</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item" href="../settings/index.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>

@@ -192,8 +192,8 @@
                       if ($subjects) {
                         ?>
                         <h4 class="card-title">Marks Entry for
-                          <?= $student['firstName'] ?>
-                          <?= $student['lastName'] ?>
+                          <?= htmlspecialchars((string) $student['firstName'], ENT_QUOTES, 'UTF-8') ?>
+                          <?= htmlspecialchars((string) $student['lastName'], ENT_QUOTES, 'UTF-8') ?>
                           <?= htmlspecialchars((string) ($subjects[0]['class'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                         </h4>
                         <div class="marks-wrap">
@@ -210,7 +210,7 @@
                               $assessment_types = $stmt_assessment_types->fetchAll(PDO::FETCH_ASSOC);
 
                               foreach ($assessment_types as $assessment_type) {
-                                echo "<th>{$assessment_type['assessment_type']}</th>";
+                                echo "<th>" . htmlspecialchars((string) $assessment_type['assessment_type'], ENT_QUOTES, 'UTF-8') . "</th>";
                               }
                               ?>
                             </tr>
@@ -219,7 +219,7 @@
                             <?php
                             foreach ($subjects as $subject) {
                               echo "<tr>";
-                              echo "<td>{$subject['subject']}</td>";
+                              echo "<td>" . htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') . "</td>";
 
                               foreach ($assessment_types as $assessment_type) {
                                 $assessment_id = $assessment_type['assessment_id'];
@@ -230,12 +230,12 @@
                                 // Display input field to enter marks
                                 echo "<td>";
                                 echo "<form class='add_marks_form'>";
-                                echo "<input type='hidden' name='student_id' value='{$student_id}'>";
-                                echo "<input type='hidden' name='class_id' value='{$class_id}'>";
-                                echo "<input type='hidden' name='subject_id' value='{$subject['subject_id']}'>";
-                                echo "<input type='hidden' name='assessment_id' value='{$assessment_id}'>";
-                                echo "<input type='hidden' name='session' value='{$session}'>";
-                                echo "<input type='hidden' name='term' value='{$term}'>";
+                                echo "<input type='hidden' name='student_id' value='" . htmlspecialchars((string) $student_id, ENT_QUOTES, 'UTF-8') . "'>";
+                                echo "<input type='hidden' name='class_id' value='" . htmlspecialchars((string) $class_id, ENT_QUOTES, 'UTF-8') . "'>";
+                                echo "<input type='hidden' name='subject_id' value='" . htmlspecialchars((string) $subject['subject_id'], ENT_QUOTES, 'UTF-8') . "'>";
+                                echo "<input type='hidden' name='assessment_id' value='" . htmlspecialchars((string) $assessment_id, ENT_QUOTES, 'UTF-8') . "'>";
+                                echo "<input type='hidden' name='session' value='" . htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') . "'>";
+                                echo "<input type='hidden' name='term' value='" . htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') . "'>";
                                 echo "<input type='number' step='any' min='0' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "' style='width: 70px; margin-bottom: 3px;'>";
                                 echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px' onclick='toggleButtonClass(this)'>Save</button>";
                                 echo "</form>";

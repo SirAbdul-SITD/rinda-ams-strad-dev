@@ -184,16 +184,16 @@
                         <tbody>
                           <?php
                           foreach ($subjects as $index => $subject): ?>
-                            <tr data-id="<?= $subject['id']; ?>">
+                            <tr data-id="<?= htmlspecialchars((string) $subject['id'], ENT_QUOTES, 'UTF-8') ?>">
                               <td>
                                 <?= $index + 1; ?>
                               </td>
-                              <td class="editable-field" data-field="subject" data-id="<?= $subject['id']; ?>">
+                              <td class="editable-field" data-field="subject" data-id="<?= htmlspecialchars((string) $subject['id'], ENT_QUOTES, 'UTF-8') ?>">
                                 <span>
-                                  <?= $subject['subject']; ?>
+                                  <?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') ?>
                                 </span>
                                 <div class="input-group" style="display: none;">
-                                  <input type="text" class="form-control" value="<?= $subject['subject']; ?>">
+                                  <input type="text" class="form-control" value="<?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') ?>">
                                   <div class="input-group-append">
                                     <button class="btn btn-danger cancel-button" type="button"><span
                                         class="fe fe-x-circle "></span></button>
@@ -203,14 +203,14 @@
                                 </div>
                               </td>
                               <td>
-                                <?= $subject['teacher_name']; ?>
+                                <?= htmlspecialchars((string) $subject['teacher_name'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $subject['class']; ?>
+                                <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
                                 <form action="subject-assessment.php" method="POST">
-                                  <input type="hidden" name="subject" value="<?= $subject['id']; ?>">
+                                  <input type="hidden" name="subject" value="<?= htmlspecialchars((string) $subject['id'], ENT_QUOTES, 'UTF-8') ?>">
                                   <button type="submit" class="btn  w-100 btn-primary"><i
                                       class="fe fe-check-circle fe-16"></i> Process subject assessment</button>
                                 </form>

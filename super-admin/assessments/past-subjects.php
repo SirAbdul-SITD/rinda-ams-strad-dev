@@ -150,8 +150,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             <div class="row align-items-center my-3">
               <div class="col">
                 <h2 class="page-title">Edit Past Results: by Subject</h2>
-                <p class="mb-3">Choose a subject to update its assessment marks for <?= $term_name ?> -
-                  <?= $session ?> Session</p>
+                <p class="mb-3">Choose a subject to update its assessment marks for <?= htmlspecialchars((string) $term_name, ENT_QUOTES, 'UTF-8') ?> -
+                  <?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?> Session</p>
               </div>
             </div>
 
@@ -202,16 +202,16 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         <tbody>
                           <?php
                           foreach ($subjects as $index => $subject): ?>
-                            <tr data-id="<?= $subject['id']; ?>">
+                            <tr data-id="<?= htmlspecialchars((string) $subject['id'], ENT_QUOTES, 'UTF-8') ?>">
                               <td>
                                 <?= $index + 1; ?>
                               </td>
-                              <td class="editable-field" data-field="subject" data-id="<?= $subject['id']; ?>">
+                              <td class="editable-field" data-field="subject" data-id="<?= htmlspecialchars((string) $subject['id'], ENT_QUOTES, 'UTF-8') ?>">
                                 <span>
-                                  <?= $subject['subject']; ?>
+                                  <?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') ?>
                                 </span>
                                 <div class="input-group" style="display: none;">
-                                  <input type="text" class="form-control" value="<?= $subject['subject']; ?>">
+                                  <input type="text" class="form-control" value="<?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') ?>">
                                   <div class="input-group-append">
                                     <button class="btn btn-danger cancel-button" type="button"><span
                                         class="fe fe-x-circle "></span></button>
@@ -221,16 +221,16 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                 </div>
                               </td>
                               <td>
-                                <?= $subject['teacher_name']; ?>
+                                <?= htmlspecialchars((string) $subject['teacher_name'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $subject['class']; ?>
+                                <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
                                 <form action="past-subject-assessment.php" method="POST">
-                                  <input type="hidden" name="subject" value="<?= $subject['id']; ?>">
-                                  <input type="hidden" name="session" value="<?= $session; ?>">
-                                  <input type="hidden" name="term" value="<?= $term; ?>">
+                                  <input type="hidden" name="subject" value="<?= htmlspecialchars((string) $subject['id'], ENT_QUOTES, 'UTF-8') ?>">
+                                  <input type="hidden" name="session" value="<?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?>">
+                                  <input type="hidden" name="term" value="<?= htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') ?>">
                                   <button type="submit" class="btn  w-100 btn-primary"><i
                                       class="fe fe-check-circle fe-16"></i> Process subject assessment</button>
                                 </form>
