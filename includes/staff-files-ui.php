@@ -45,14 +45,14 @@ function staff_docs_card(PDO $pdo, array $staff, bool $manage): string
     <?php if ($docs): ?>
       <div class="table-responsive">
         <table class="table table-sm table-hover mb-3">
-          <thead><tr><th>Document</th><th class="d-none d-md-table-cell">File</th><th class="text-nowrap">Added</th><th></th></tr></thead>
+          <thead><tr><th>Document</th><th class="d-none d-xl-table-cell">File</th><th class="text-nowrap">Added</th><th></th></tr></thead>
           <tbody>
             <?php foreach ($docs as $d): $canView = in_array($d['mime'], ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'], true); ?>
               <tr>
-                <td><span class="fe fe-file-text text-muted mr-1"></span><?= $h($d['title']) ?></td>
-                <td class="d-none d-md-table-cell small text-muted text-break"><?= $h($d['original_name']) ?> &middot; <?= $h(staff_doc_size((int) $d['size'])) ?></td>
+                <td style="overflow-wrap:anywhere;min-width:7rem"><span class="fe fe-file-text text-muted mr-1"></span><?= $h($d['title']) ?><div class="small text-muted d-xl-none"><?= $h(staff_doc_size((int) $d['size'])) ?></div></td>
+                <td class="d-none d-xl-table-cell small text-muted" style="overflow-wrap:anywhere;min-width:6rem"><?= $h($d['original_name']) ?> &middot; <?= $h(staff_doc_size((int) $d['size'])) ?></td>
                 <td class="small text-nowrap"><?= $h(date('j M Y', strtotime((string) $d['created_at']))) ?></td>
-                <td class="text-right text-nowrap">
+                <td class="text-right" style="min-width:4.5rem">
                   <?php if ($canView): ?><a class="btn btn-sm btn-link px-1" href="staff-files.php?doc=<?= (int) $d['id'] ?>&amp;view=1" target="_blank" rel="noopener">View</a><?php endif; ?>
                   <a class="btn btn-sm btn-link px-1" href="staff-files.php?doc=<?= (int) $d['id'] ?>">Download</a>
                   <?php if ($manage): ?>
@@ -78,17 +78,17 @@ function staff_docs_card(PDO $pdo, array $staff, bool $manage): string
       <input type="hidden" name="staff_id" value="<?= (int) $staff['id'] ?>">
       <input type="hidden" name="action" value="docs">
       <div class="form-row align-items-end">
-        <div class="form-group col-md-5 mb-2">
+        <div class="form-group col-sm-6 mb-2">
           <label for="doc-title" class="small mb-1">Name (optional)</label>
           <input type="text" id="doc-title" name="title" maxlength="150" class="form-control form-control-sm" placeholder="e.g. CV, NYSC certificate">
         </div>
-        <div class="form-group col-md-5 mb-2">
+        <div class="form-group col-sm-6 mb-2">
           <label for="doc-files" class="small mb-1">Files</label>
           <input type="file" id="doc-files" name="documents[]" multiple required class="form-control-file form-control-sm"
             accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp">
         </div>
-        <div class="form-group col-md-2 mb-2">
-          <button type="submit" class="btn btn-sm btn-primary btn-block"><span class="fe fe-upload mr-1"></span>Upload</button>
+        <div class="form-group col-12 mb-2">
+          <button type="submit" class="btn btn-sm btn-primary text-nowrap"><span class="fe fe-upload mr-1"></span>Upload</button>
         </div>
       </div>
       <small class="text-muted">PDF, Word, Excel or pictures, up to 10MB each. When several files are chosen, each is named after its file.</small>
