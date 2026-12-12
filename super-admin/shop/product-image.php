@@ -41,5 +41,9 @@ function shop_delete_image(?string $name): void
 function shop_image_url(?string $name): string
 {
     $name = basename((string) $name);
-    return $name === '' ? '../assets/images/logo.jpg' : '../../uploads/shop/' . rawurlencode($name);
+    // Missing file (deleted or never uploaded): show the logo, not a broken image.
+    if ($name === '' || !is_file(SHOP_IMAGE_DIR . $name)) {
+        return '../assets/images/logo.jpg';
+    }
+    return '../../uploads/shop/' . rawurlencode($name);
 }
