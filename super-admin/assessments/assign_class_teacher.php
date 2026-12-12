@@ -6,6 +6,7 @@ csrf_require_json();
 
 
 $user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
+$response = ['success' => false, 'message' => 'Please choose a teacher and a position.'];
 
 
 if (isset($_POST['teacher']) && isset($_POST['class']) && isset($_POST['position'])) {

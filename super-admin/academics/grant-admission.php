@@ -9,6 +9,10 @@ $response = ['success' => false, 'message' => ''];
 
 // Check if the request method is POST
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  if (!isset($_POST['ref']) || !isset($_POST['name']) || !isset($_POST['class']) || !isset($_POST['gender']) || !isset($_POST['email'])) {
+      echo json_encode(['success' => false, 'message' => 'Some details are missing. Reload the page and try again.']);
+      exit;
+  }
   try {
     // Start transaction
     $pdo->beginTransaction();

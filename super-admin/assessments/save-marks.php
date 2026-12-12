@@ -8,6 +8,10 @@ $response = ['success' => false, 'message' => ''];
 
 // Check if the form is submitted
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_POST['student_id']) || !isset($_POST['assessment_id']) || !isset($_POST['subject_id']) || !isset($_POST['class_id']) || !isset($_POST['marks']) || !isset($_POST['session']) || !isset($_POST['term'])) {
+        echo json_encode(['success' => false, 'message' => 'Some details are missing. Reload the page and try again.']);
+        exit;
+    }
     // Get form data
     $student_id = $_POST['student_id'];
     $assessment_id = $_POST['assessment_id'];
