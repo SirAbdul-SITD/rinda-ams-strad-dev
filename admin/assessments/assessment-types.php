@@ -385,7 +385,7 @@ $classOptions = function (int $selected = 0, int $exclude = 0) use ($classes, $h
             <h2 class="page-title mb-1">Assessment Types</h2>
             <p class="text-muted mb-0">The C.A.s and exam each class is marked on. They appear as columns when marking, in the order shown here.
               Report cards count the <strong>best <?= (int) $bestCa ?> C.A. score<?= $bestCa === 1 ? '' : 's' ?> plus the exam</strong>
-              (set by the super admin in Settings &rsaquo; Grading).</p>
+              (<a href="grading.php">change in Grading</a>).</p>
           </div>
           <div class="col-auto mt-2 mt-md-0">
             <form method="get" class="form-inline">
