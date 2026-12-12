@@ -1,0 +1,83 @@
+<?php
+// Administration > Invoices / Islamiyyah: "Send Reminder" emails the parent a list of
+// the student's unpaid invoices, then returns to the page the button was on.
+declare(strict_types=1);
+
+require_once '../settings.php';
+
+$parent_id = (int) ($_POST['parent'] ?? $_GET['parent'] ?? 0);
+$student_id = (int) ($_POST['student'] ?? $_GET['student'] ?? 0);
+
+$back = 'invoices.php';
+// Go back to the page the button was on (only these pages, never an outside URL)
+$ref_page = basename((string) parse_url((string) ($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_PATH));
+if (in_array($ref_page, ['invoices.php', 'islamiyyah.php', 'islamiyyah-membership.php'], true)) {
+    $back = $ref_page;
+}
+
+function reminder_done(string $type, string $message, string $back): void
+{
+    $_SESSION['invoice_flash'] = ['type' => $type, 'message' => $message];
+    header('Location: ' . $back);
+    exit;
+}
+
+if ($parent_id <= 0 || $student_id <= 0) {
+    reminder_done('error', 'This student is not linked to a parent, so no reminder can be sent.', $back);
+}
+
+try {
+    $stmt = $pdo->prepare('SELECT ps.parent_id FROM parent_student ps WHERE ps.parent_id = ? AND ps.student_id = ?');
+    $stmt->execute([$parent_id, $student_id]);
+    if (!$stmt->fetchColumn()) {
+        reminder_done('error', 'That parent is not linked to this student.', $back);
+    }
+
+    $stmt = $pdo->prepare("SELECT CONCAT(firstName, ' ', lastName) AS name, email FROM parents WHERE id = ?");
+    $stmt->execute([$parent_id]);
+    $parent = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    $stmt = $pdo->prepare("SELECT CONCAT(firstName, ' ', lastName) FROM students WHERE id = ?");
+    $stmt->execute([$student_id]);
+    $student = (string) $stmt->fetchColumn();
+
+    $stmt = $pdo->prepare("SELECT type, amount, IFNULL(paid_amount, 0) AS paid_amount, session, term
+        FROM fees_invoices
+        WHERE student_id = ? AND status NOT LIKE 'Paid%'
+        ORDER BY session, term, id");
+    $stmt->execute([$student_id]);
+    $unpaid = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    error_log('invoice-reminder.php: ' . $e->getMessage());
+    reminder_done('error', 'Could not load the invoices. Please try again.', $back);
+}
+
+if (!$parent || empty($parent['email']) || !filter_var($parent['email'], FILTER_VALIDATE_EMAIL)) {
+    reminder_done('error', 'The parent has no valid email address on file. Update it under Academics > Parents.', $back);
+}
+if (!$unpaid) {
+    reminder_done('success', "$student has no unpaid invoices, so no reminder was needed.", $back);
+}
+
+$terms = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
+$lines = [];
+$total = 0.0;
+foreach ($unpaid as $inv) {
+    $balance = max(0, (float) $inv['amount'] - (float) $inv['paid_amount']);
+    $total += $balance;
+    $lines[] = sprintf('- %s (%s, %s): NGN %s', $inv['type'], $inv['session'], $terms[(int) $inv['term']] ?? 'Term ' . $inv['term'], number_format($balance, 2));
+}
+
+$school = $school_name ?: 'the school';
+$body = "Dear {$parent['name']},\n\n"
+    . "This is a friendly reminder that the following fees for $student are still outstanding:\n\n"
+    . implode("\n", $lines)
+    . "\n\nTotal outstanding: NGN " . number_format($total, 2)
+    . "\n\nPlease log in to your parent dashboard to view the invoices and make payment.\n\n$school";
+$headers = "MIME-Version: 1.0\r\nContent-type: text/plain; charset=UTF-8\r\n";
+
+if (app_mail($parent['email'], "Fee reminder for $student", $body, $headers)) {
+    reminder_done('success', "Reminder sent to {$parent['name']} ({$parent['email']}).", $back);
+}
+error_log('invoice-reminder.php: mail() failed for parent ' . $parent_id);
+reminder_done('error', 'The reminder could not be sent. Please check the server email settings and try again.', $back);

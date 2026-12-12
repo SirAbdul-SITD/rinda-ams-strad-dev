@@ -49,5 +49,5 @@ try {
 
     echo json_encode(['success' => true, 'message' => 'Record saved successfully']);
 } catch (Exception $e) {
-    echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
+    echo json_encode(['success' => false, 'message' => 'An error occurred. Please try again.']);
 }

@@ -1,13 +1,13 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
 error_reporting(E_ALL);
 require('../settings.php');
 $user_id = $_SESSION['user_id'];
 
-set_exception_handler(function($e) {
-    echo '<pre>' . $e->getMessage() . '</pre>';
-    exit;
+set_exception_handler(function ($e) {
+  error_log($e->getMessage());
+  exit;
 });
 
 // --- Enhanced Dashboard Data Queries ---
@@ -15,90 +15,90 @@ $staff_id = $_SESSION['user_id'];
 
 // My Students Count - Simplified query
 try {
-    $my_students_query = "SELECT COUNT(DISTINCT s.id) as count 
+  $my_students_query = "SELECT COUNT(DISTINCT s.id) as count 
                          FROM students s
                          INNER JOIN classes c ON s.class_id = c.id
                          LEFT JOIN assigned_classes a ON c.id = a.class_id
                          WHERE s.status = 1 AND a.teacher_id = :user_id";
-    $stmt = $pdo->prepare($my_students_query);
-    $stmt->bindParam(':user_id', $user_id);
-    $stmt->execute();
-    $my_students_count = $stmt->fetchColumn();
+  $stmt = $pdo->prepare($my_students_query);
+  $stmt->bindParam(':user_id', $user_id);
+  $stmt->execute();
+  $my_students_count = $stmt->fetchColumn();
 } catch (Exception $e) {
-    $my_students_count = 0;
+  $my_students_count = 0;
 }
 
 // My Subjects Count - Simplified query
 try {
-    $my_subjects_query = "SELECT COUNT(*) as count
+  $my_subjects_query = "SELECT COUNT(*) as count
                          FROM subjects s
                          INNER JOIN classes c ON s.class_id = c.id
                          INNER JOIN assigned_subjects asub ON s.id = asub.subject_id
                          WHERE s.status = 1 AND c.status = 1 AND asub.teacher_id = :user_id";
-    $stmt = $pdo->prepare($my_subjects_query);
-    $stmt->bindParam(':user_id', $user_id);
-    $stmt->execute();
-    $my_subjects_count = $stmt->fetchColumn();
+  $stmt = $pdo->prepare($my_subjects_query);
+  $stmt->bindParam(':user_id', $user_id);
+  $stmt->execute();
+  $my_subjects_count = $stmt->fetchColumn();
 } catch (Exception $e) {
-    $my_subjects_count = 0;
+  $my_subjects_count = 0;
 }
 
 // My Classes Count
 try {
-    $my_classes_query = "SELECT COUNT(*) as count FROM assigned_classes WHERE teacher_id = :user_id";
-    $stmt = $pdo->prepare($my_classes_query);
-    $stmt->bindParam(':user_id', $user_id);
-    $stmt->execute();
-    $my_classes_count = $stmt->fetchColumn();
+  $my_classes_query = "SELECT COUNT(*) as count FROM assigned_classes WHERE teacher_id = :user_id";
+  $stmt = $pdo->prepare($my_classes_query);
+  $stmt->bindParam(':user_id', $user_id);
+  $stmt->execute();
+  $my_classes_count = $stmt->fetchColumn();
 } catch (Exception $e) {
-    $my_classes_count = 0;
+  $my_classes_count = 0;
 }
 
 // Today's Attendance - Simplified
 try {
-    $today = date('Y-m-d');
-    $today_attendance_query = "SELECT COUNT(*) as count FROM staffs_attendance WHERE staff_id = :user_id AND date = :today";
-    $stmt = $pdo->prepare($today_attendance_query);
-    $stmt->bindParam(':user_id', $user_id);
-    $stmt->bindParam(':today', $today);
-    $stmt->execute();
-    $today_attendance = $stmt->fetchColumn();
+  $today = date('Y-m-d');
+  $today_attendance_query = "SELECT COUNT(*) as count FROM staffs_attendance WHERE staff_id = :user_id AND date = :today";
+  $stmt = $pdo->prepare($today_attendance_query);
+  $stmt->bindParam(':user_id', $user_id);
+  $stmt->bindParam(':today', $today);
+  $stmt->execute();
+  $today_attendance = $stmt->fetchColumn();
 } catch (Exception $e) {
-    $today_attendance = 0;
+  $today_attendance = 0;
 }
 
 // This Month's Attendance - Simplified
 try {
-    $current_month = date('Y-m');
-    $month_attendance_query = "SELECT COUNT(*) as total, 
+  $current_month = date('Y-m');
+  $month_attendance_query = "SELECT COUNT(*) as total, 
                               SUM(CASE WHEN status = 'Present' THEN 1 ELSE 0 END) as present,
                               SUM(CASE WHEN status = 'Absent' THEN 1 ELSE 0 END) as absent
                               FROM staffs_attendance 
                               WHERE staff_id = :user_id AND date LIKE :month";
-    $stmt = $pdo->prepare($month_attendance_query);
-    $stmt->bindParam(':user_id', $user_id);
-    $month_param = $current_month . '%';
-    $stmt->bindParam(':month', $month_param);
-    $stmt->execute();
-    $month_attendance = $stmt->fetch(PDO::FETCH_ASSOC);
+  $stmt = $pdo->prepare($month_attendance_query);
+  $stmt->bindParam(':user_id', $user_id);
+  $month_param = $current_month . '%';
+  $stmt->bindParam(':month', $month_param);
+  $stmt->execute();
+  $month_attendance = $stmt->fetch(PDO::FETCH_ASSOC);
 } catch (Exception $e) {
-    $month_attendance = ['total' => 0, 'present' => 0, 'absent' => 0];
+  $month_attendance = ['total' => 0, 'present' => 0, 'absent' => 0];
 }
 
 // Pending Assignments - Simplified
 try {
-    $pending_assignments_query = "SELECT COUNT(*) as count FROM assignments WHERE teacher_id = :user_id AND due_date >= CURDATE()";
-    $stmt = $pdo->prepare($pending_assignments_query);
-    $stmt->bindParam(':user_id', $user_id);
-    $stmt->execute();
-    $pending_assignments = $stmt->fetchColumn();
+  $pending_assignments_query = "SELECT COUNT(*) as count FROM assignments WHERE teacher_id = :user_id AND due_date >= CURDATE()";
+  $stmt = $pdo->prepare($pending_assignments_query);
+  $stmt->bindParam(':user_id', $user_id);
+  $stmt->execute();
+  $pending_assignments = $stmt->fetchColumn();
 } catch (Exception $e) {
-    $pending_assignments = 0;
+  $pending_assignments = 0;
 }
 
 // Recent Activities - Simplified (removed problematic date queries)
 try {
-    $recent_activities_query = "SELECT 'student' as type, firstName, lastName, 'Recent' as activity_date 
+  $recent_activities_query = "SELECT 'student' as type, firstName, lastName, 'Recent' as activity_date 
                                FROM students 
                                WHERE status = 1
                                ORDER BY id DESC LIMIT 5
@@ -107,14 +107,14 @@ try {
                                FROM parents 
                                WHERE status = 1
                                ORDER BY id DESC LIMIT 5";
-    $recent_activities = $pdo->query($recent_activities_query)->fetchAll(PDO::FETCH_ASSOC);
+  $recent_activities = $pdo->query($recent_activities_query)->fetchAll(PDO::FETCH_ASSOC);
 } catch (Exception $e) {
-    $recent_activities = [];
+  $recent_activities = [];
 }
 
 // Student Performance - Simplified
 try {
-    $performance_query = "SELECT s.firstName, s.lastName, c.class, '85' as avg_marks
+  $performance_query = "SELECT s.firstName, s.lastName, c.class, '85' as avg_marks
                          FROM students s
                          INNER JOIN classes c ON s.class_id = c.id
                          LEFT JOIN assigned_classes ac ON c.id = ac.class_id
@@ -122,52 +122,64 @@ try {
                          GROUP BY s.id
                          ORDER BY s.firstName ASC
                          LIMIT 5";
-    $stmt = $pdo->prepare($performance_query);
-    $stmt->bindParam(':user_id', $user_id);
-    $stmt->execute();
-    $top_performers = $stmt->fetchAll(PDO::FETCH_ASSOC);
+  $stmt = $pdo->prepare($performance_query);
+  $stmt->bindParam(':user_id', $user_id);
+  $stmt->execute();
+  $top_performers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (Exception $e) {
-    $top_performers = [];
+  $top_performers = [];
 }
 
 // Attendance Trend - Simplified
 try {
-    $attendance_trend_query = "SELECT date, status 
+  $attendance_trend_query = "SELECT date, status 
                               FROM staffs_attendance 
                               WHERE staff_id = :user_id 
                               AND date >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
                               ORDER BY date";
-    $stmt = $pdo->prepare($attendance_trend_query);
-    $stmt->bindParam(':user_id', $user_id);
-    $stmt->execute();
-    $attendance_trend = $stmt->fetchAll(PDO::FETCH_ASSOC);
+  $stmt = $pdo->prepare($attendance_trend_query);
+  $stmt->bindParam(':user_id', $user_id);
+  $stmt->execute();
+  $attendance_trend = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (Exception $e) {
-    $attendance_trend = [];
+  $attendance_trend = [];
 }
 
 // Recent Leave Requests - Simplified
 try {
-    $leave_requests_query = "SELECT * FROM leave_applications 
+  $leave_requests_query = "SELECT * FROM leave_applications 
                             WHERE staff_id = :user_id 
                             ORDER BY id DESC LIMIT 5";
-    $stmt = $pdo->prepare($leave_requests_query);
-    $stmt->bindParam(':user_id', $user_id);
-    $stmt->execute();
-    $recent_leaves = $stmt->fetchAll(PDO::FETCH_ASSOC);
+  $stmt = $pdo->prepare($leave_requests_query);
+  $stmt->bindParam(':user_id', $user_id);
+  $stmt->execute();
+  $recent_leaves = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (Exception $e) {
-    $recent_leaves = [];
+  $recent_leaves = [];
 }
 
 // Notifications Count - Simplified
 try {
-    $notifications_query = "SELECT COUNT(*) as count FROM messages 
-                           WHERE recipient_id = :user_id AND read_status = 0";
-    $stmt = $pdo->prepare($notifications_query);
-    $stmt->bindParam(':user_id', $user_id);
-    $stmt->execute();
-    $unread_notifications = $stmt->fetchColumn();
+  $notifications_query = "SELECT COUNT(*) as count FROM staff_messages
+                           WHERE staff_id = :user_id AND is_read = 0";
+  $stmt = $pdo->prepare($notifications_query);
+  $stmt->bindParam(':user_id', $user_id);
+  $stmt->execute();
+  $unread_notifications = $stmt->fetchColumn();
 } catch (Exception $e) {
-    $unread_notifications = 0;
+  $unread_notifications = 0;
+}
+
+// Latest messages from the school (Super Admin > Messages / HR) for the bell panel
+try {
+  require_once __DIR__ . '/../../includes/message-send.php';
+  msg_ensure($pdo);
+  $stmt = $pdo->prepare("SELECT id, subject, message, is_read, created_at, log_id FROM staff_messages
+                         WHERE staff_id = ? ORDER BY created_at DESC, id DESC LIMIT 15");
+  $stmt->execute([$user_id]);
+  $staff_messages = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (Exception $e) {
+  $staff_messages = [];
 }
 
 // --- End Enhanced Dashboard Data Queries ---
@@ -181,8 +193,8 @@ try {
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Professional Teacher Dashboard - Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Professional Teacher Dashboard - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -198,34 +210,162 @@ try {
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    .card { border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-    .card-header { border-radius: 12px 12px 0 0 !important; }
-    .quick-action-card { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
-    .quick-action-card:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
-    .stat-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
-    .stat-card.success { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
-    .stat-card.warning { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
-    .stat-card.info { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
-    .notification-badge { position: absolute; top: -5px; right: -5px; background: #dc3545; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; display: flex; align-items: center; justify-content: center; }
-    .activity-item { padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
-    .activity-item:last-child { border-bottom: none; }
-    .activity-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; }
-    .activity-icon.student { background: #007bff; }
-    .activity-icon.parent { background: #28a745; }
-    .activity-icon.assignment { background: #ffc107; }
-    .activity-icon.attendance { background: #17a2b8; }
-    .progress-ring { transform: rotate(-90deg); }
-    .progress-ring-circle { stroke-dasharray: 283; stroke-dashoffset: 283; transition: stroke-dashoffset 0.35s; }
-    .attendance-status { padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; }
-    .status-present { background: #d4edda; color: #155724; }
-    .status-absent { background: #f8d7da; color: #721c24; }
-    .status-late { background: #fff3cd; color: #856404; }
-    .popup { position: fixed; top: 20px; right: 20px; padding: 15px 25px; border-radius: 8px; font-size: 14px; z-index: 9999; display: flex; align-items: center; background-color: rgba(0, 10, 5, 0.9); color: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-    .popup.success { background-color: #28a745; }
-    .popup.error { background-color: #dc3545; }
-    .popup i { margin-right: 8px; }
-    @media (max-width: 768px) { .desktop { display: none; } }
-    @media (min-width: 768px) { .mobile { display: none; } }
+    .card {
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+      border-radius: 12px 12px 0 0 !important;
+    }
+
+    .quick-action-card {
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .quick-action-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .stat-card.success {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+
+    .stat-card.warning {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .stat-card.info {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #dc3545;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .activity-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+
+    .activity-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .activity-icon.student {
+      background: #007bff;
+    }
+
+    .activity-icon.parent {
+      background: #28a745;
+    }
+
+    .activity-icon.assignment {
+      background: #ffc107;
+    }
+
+    .activity-icon.attendance {
+      background: #17a2b8;
+    }
+
+    .progress-ring {
+      transform: rotate(-90deg);
+    }
+
+    .progress-ring-circle {
+      stroke-dasharray: 283;
+      stroke-dashoffset: 283;
+      transition: stroke-dashoffset 0.35s;
+    }
+
+    .attendance-status {
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .status-present {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status-absent {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .status-late {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .popup {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 15px 25px;
+      border-radius: 8px;
+      font-size: 14px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      background-color: rgba(0, 10, 5, 0.9);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .popup.success {
+      background-color: #28a745;
+    }
+
+    .popup.error {
+      background-color: #dc3545;
+    }
+
+    .popup i {
+      margin-right: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .desktop {
+        display: none;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .mobile {
+        display: none;
+      }
+    }
   </style>
 </head>
 
@@ -247,7 +387,8 @@ try {
           </a>
         </li>
         <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2 position-relative" href="./#" data-toggle="modal" data-target=".modal-notif">
+          <a class="nav-link text-muted my-2 position-relative" href="./#" data-toggle="modal"
+            data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
             <?php if ($unread_notifications > 0): ?>
               <span class="notification-badge"><?= $unread_notifications ?></span>
@@ -255,7 +396,8 @@ try {
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php if ($gender == 'Female') { ?>
                 <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
@@ -272,6 +414,7 @@ try {
             <hr width="80%">
             <a class="dropdown-item" href="profile.php">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
@@ -287,11 +430,11 @@ try {
               <div class="col">
                 <h2 class="h4 page-title text-primary">
                   Welcome back, <?php
-                    if ($gender == 'Male') {
-                      echo 'Ustadhz';
-                    } elseif ($gender == 'Female') {
-                      echo 'Mrs';
-                    }
+                  if ($gender == 'Male') {
+                    echo 'Ustadhz';
+                  } elseif ($gender == 'Female') {
+                    echo 'Mrs';
+                  }
                   ?> <?= $full_name; ?>! 👋
                 </h2>
                 <p class="text-muted mb-0">Here's what's happening in your classes today</p>
@@ -324,7 +467,7 @@ try {
                   </div>
                 </div>
               </div>
-              
+
               <div class="col-md-6 col-xl-3 mb-4">
                 <div class="card shadow stat-card success">
                   <div class="card-body">
@@ -343,7 +486,7 @@ try {
                   </div>
                 </div>
               </div>
-              
+
               <div class="col-md-6 col-xl-3 mb-4">
                 <div class="card shadow stat-card info">
                   <div class="card-body">
@@ -362,7 +505,7 @@ try {
                   </div>
                 </div>
               </div>
-              
+
               <div class="col-md-6 col-xl-3 mb-4">
                 <div class="card shadow stat-card warning">
                   <div class="card-body">
@@ -393,28 +536,32 @@ try {
                   <div class="card-body">
                     <div class="row">
                       <div class="col-md-3 col-sm-6 mb-3">
-                        <div class="quick-action-card card border-0 bg-light text-center p-3" onclick="window.location.href='attendance.php'">
+                        <div class="quick-action-card card border-0 bg-light text-center p-3"
+                          onclick="window.location.href='attendance.php'">
                           <i class="fe fe-calendar fe-32 text-primary mb-2"></i>
                           <h6>Mark Attendance</h6>
                           <small class="text-muted">Record student attendance</small>
                         </div>
                       </div>
                       <div class="col-md-3 col-sm-6 mb-3">
-                        <div class="quick-action-card card border-0 bg-light text-center p-3" onclick="window.location.href='../assessments/assignments.php'">
+                        <div class="quick-action-card card border-0 bg-light text-center p-3"
+                          onclick="window.location.href='../assessments/assignments.php'">
                           <i class="fe fe-edit fe-32 text-success mb-2"></i>
                           <h6>Create Assignment</h6>
                           <small class="text-muted">Add new assignments</small>
                         </div>
                       </div>
                       <div class="col-md-3 col-sm-6 mb-3">
-                        <div class="quick-action-card card border-0 bg-light text-center p-3" onclick="window.location.href='../assessments/materials.php'">
+                        <div class="quick-action-card card border-0 bg-light text-center p-3"
+                          onclick="window.location.href='../resources/index.php'">
                           <i class="fe fe-file-text fe-32 text-info mb-2"></i>
                           <h6>Upload Materials</h6>
                           <small class="text-muted">Share learning resources</small>
                         </div>
                       </div>
                       <div class="col-md-3 col-sm-6 mb-3">
-                        <div class="quick-action-card card border-0 bg-light text-center p-3" onclick="window.location.href='../profile/request_leave.php'">
+                        <div class="quick-action-card card border-0 bg-light text-center p-3"
+                          onclick="window.location.href='../profile/request_leave.php'">
                           <i class="fe fe-clock fe-32 text-warning mb-2"></i>
                           <h6>Request Leave</h6>
                           <small class="text-muted">Submit leave application</small>
@@ -442,13 +589,16 @@ try {
                           <div class="col-md-4 text-center">
                             <div class="position-relative d-inline-block">
                               <svg width="120" height="120" class="progress-ring">
-                                <circle cx="60" cy="60" r="45" stroke="#e9ecef" stroke-width="8" fill="transparent"/>
-                                <circle cx="60" cy="60" r="45" stroke="#007bff" stroke-width="8" fill="transparent" 
-                                        class="progress-ring-circle" 
-                                        stroke-dashoffset="<?= 283 - (283 * ($month_attendance['present'] / max($month_attendance['total'], 1))) ?>"/>
+                                <circle cx="60" cy="60" r="45" stroke="#e9ecef" stroke-width="8" fill="transparent" />
+                                <circle cx="60" cy="60" r="45" stroke="#007bff" stroke-width="8" fill="transparent"
+                                  class="progress-ring-circle"
+                                  stroke-dashoffset="<?= 283 - (283 * ($month_attendance['present'] / max($month_attendance['total'], 1))) ?>" />
                               </svg>
-                              <div class="position-absolute" style="top: 50%; left: 50%; transform: translate(-50%, -50%);">
-                                <h4 class="mb-0"><?= round(($month_attendance['present'] / max($month_attendance['total'], 1)) * 100) ?>%</h4>
+                              <div class="position-absolute"
+                                style="top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                                <h4 class="mb-0">
+                                  <?= round(($month_attendance['present'] / max($month_attendance['total'], 1)) * 100) ?>%
+                                </h4>
                                 <small class="text-muted">Present</small>
                               </div>
                             </div>
@@ -494,7 +644,8 @@ try {
                                   <i class="fe fe-<?= $activity['type'] == 'student' ? 'user' : 'users' ?>"></i>
                                 </div>
                                 <div class="flex-grow-1">
-                                  <h6 class="mb-1"><?= htmlspecialchars($activity['firstName'] . ' ' . $activity['lastName']) ?></h6>
+                                  <h6 class="mb-1">
+                                    <?= htmlspecialchars($activity['firstName'] . ' ' . $activity['lastName']) ?></h6>
                                   <small class="text-muted">Active <?= $activity['type'] ?></small>
                                 </div>
                                 <small class="text-muted"><?= $activity['activity_date'] ?></small>
@@ -512,55 +663,57 @@ try {
               <div class="col-lg-4">
                 <!-- Top Performers -->
                 <?php if (!empty($top_performers)): ?>
-                <div class="card shadow mb-4">
-                  <div class="card-header">
-                    <h5 class="card-title mb-0">Top Performers</h5>
+                  <div class="card shadow mb-4">
+                    <div class="card-header">
+                      <h5 class="card-title mb-0">Top Performers</h5>
+                    </div>
+                    <div class="card-body">
+                      <?php foreach ($top_performers as $index => $student): ?>
+                        <div class="d-flex align-items-center mb-3">
+                          <div class="avatar avatar-sm mr-3">
+                            <span class="avatar-title bg-primary rounded-circle">
+                              <?= strtoupper(substr($student['firstName'], 0, 1)) ?>
+                            </span>
+                          </div>
+                          <div class="flex-grow-1">
+                            <h6 class="mb-1"><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName']) ?>
+                            </h6>
+                            <small class="text-muted"><?= htmlspecialchars($student['class']) ?></small>
+                          </div>
+                          <div class="text-right">
+                            <h6 class="mb-1 text-success"><?= number_format($student['avg_marks'], 1) ?>%</h6>
+                            <small class="text-muted">Average</small>
+                          </div>
+                        </div>
+                      <?php endforeach; ?>
+                    </div>
                   </div>
-                  <div class="card-body">
-                    <?php foreach ($top_performers as $index => $student): ?>
-                      <div class="d-flex align-items-center mb-3">
-                        <div class="avatar avatar-sm mr-3">
-                          <span class="avatar-title bg-primary rounded-circle">
-                            <?= strtoupper(substr($student['firstName'], 0, 1)) ?>
-                          </span>
-                        </div>
-                        <div class="flex-grow-1">
-                          <h6 class="mb-1"><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName']) ?></h6>
-                          <small class="text-muted"><?= htmlspecialchars($student['class']) ?></small>
-                        </div>
-                        <div class="text-right">
-                          <h6 class="mb-1 text-success"><?= number_format($student['avg_marks'], 1) ?>%</h6>
-                          <small class="text-muted">Average</small>
-                        </div>
-                      </div>
-                    <?php endforeach; ?>
-                  </div>
-                </div>
                 <?php endif; ?>
 
                 <!-- Recent Leave Requests -->
                 <?php if (!empty($recent_leaves)): ?>
-                <div class="card shadow mb-4">
-                  <div class="card-header">
-                    <h5 class="card-title mb-0">Recent Leave Requests</h5>
-                  </div>
-                  <div class="card-body">
-                    <?php foreach ($recent_leaves as $leave): ?>
-                      <div class="d-flex align-items-center mb-3">
-                        <div class="flex-grow-1">
-                          <h6 class="mb-1"><?= ucfirst($leave['leave_type']) ?> Leave</h6>
-                          <small class="text-muted">
-                            <?= date('M j', strtotime($leave['start_date'])) ?> - 
-                            <?= date('M j', strtotime($leave['end_date'])) ?>
-                          </small>
+                  <div class="card shadow mb-4">
+                    <div class="card-header">
+                      <h5 class="card-title mb-0">Recent Leave Requests</h5>
+                    </div>
+                    <div class="card-body">
+                      <?php foreach ($recent_leaves as $leave): ?>
+                        <div class="d-flex align-items-center mb-3">
+                          <div class="flex-grow-1">
+                            <h6 class="mb-1"><?= ucfirst($leave['leave_type']) ?> Leave</h6>
+                            <small class="text-muted">
+                              <?= date('M j', strtotime($leave['start_date'])) ?> -
+                              <?= date('M j', strtotime($leave['end_date'])) ?>
+                            </small>
+                          </div>
+                          <span
+                            class="badge badge-<?= $leave['status'] == 'approved' ? 'success' : ($leave['status'] == 'pending' ? 'warning' : 'danger') ?>">
+                            <?= ucfirst($leave['status']) ?>
+                          </span>
                         </div>
-                        <span class="badge badge-<?= $leave['status'] == 'approved' ? 'success' : ($leave['status'] == 'pending' ? 'warning' : 'danger') ?>">
-                          <?= ucfirst($leave['status']) ?>
-                        </span>
-                      </div>
-                    <?php endforeach; ?>
+                      <?php endforeach; ?>
+                    </div>
                   </div>
-                </div>
                 <?php endif; ?>
 
                 <!-- Quick Stats -->
@@ -599,90 +752,107 @@ try {
 
   <!-- Notifications modal -->
   <!-- Notifications modal -->
-  <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+  <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-sm" role="document">
       <div class="modal-content">
         <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+          <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+            data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
         </div>
         <div class="modal-body">
           <div class="list-group list-group-flush my-n3">
+            <?php if (empty($staff_messages)): ?>
             <div class="list-group-item bg-transparent">
               <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
+                <div class="col text-center"> <small><strong>You're well up to date</strong></small>
+                  <div class="my-0 text-muted small">No notifications available</div>
                 </div>
               </div>
             </div>
-              </div> <!-- / .list-group -->
-          </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <?php else: foreach ($staff_messages as $msg): ?>
+            <div class="list-group-item bg-transparent">
+              <div class="row align-items-center">
+                <div class="col-auto"><span class="fe fe-mail fe-24 <?= $msg['is_read'] ? 'text-muted' : 'text-primary' ?>"></span></div>
+                <div class="col">
+                  <small><strong><?= htmlspecialchars($msg['subject']) ?></strong></small>
+                  <div class="my-0 small" style="white-space:pre-line"><?= htmlspecialchars($msg['message']) ?></div>
+                  <?= !empty($msg['log_id']) ? msg_attachments_html(msg_attachments_for($pdo, (int) $msg['log_id']), 'message-file.php?id=') : '' ?>
+                  <small class="badge badge-pill badge-light text-muted"><?= htmlspecialchars(date('j M Y, g:ia', strtotime($msg['created_at']))) ?></small>
+                </div>
+              </div>
+            </div>
+            <?php endforeach; endif; ?>
+          </div> <!-- / .list-group -->
+        </div>
+        <div class="modal-footer"> <a href="messages.php" class="btn btn-secondary btn-block">See all messages</a> </div>
       </div>
     </div>
   </div>
 
 
-  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
+          <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
         <div class="modal-body px-5">
           <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
+            <div class="col-6 text-center">
+              <a href="#" style="text-decoration: none;">
+                <div class="squircle bg-success justify-content-center">
+                  <i class="fe fe-award fe-32 align-self-center text-white"></i>
                 </div>
-                    <p class="text-success">Academics</p>
+                <p class="text-success">Academics</p>
               </a>
             </div>
-                <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                </div>
-                    <p class="text-secondary">Assessments</p>
-              </a>
-            </div>
-                </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Curriculum</p>
-              </a>
-            </div>
-                <div class="col-6 text-center">
-                  <a href="../resources" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                </div>
-                    <p class="text-secondary">Resources</p>
-              </a>
-            </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
+            <div class="col-6 text-center">
+              <a href="../assessments" style="text-decoration: none;">
                 <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
+                  <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
                 </div>
-                    <p class="text-secondary">Target</p>
+                <p class="text-secondary">Assessments</p>
               </a>
             </div>
-                <div class="col-6 text-center">
-                  <a href="../profile" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-user fe-32 align-self-center"></i>
+          </div>
+          <div class="row align-items-center">
+            <div class="col-6 text-center">
+              <a href="../curriculum" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
                 </div>
-                    <p class="text-secondary">Profile</p>
+                <p class="text-secondary">Curriculum</p>
+              </a>
+            </div>
+            <div class="col-6 text-center">
+              <a href="../resources" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-archive fe-32 align-self-center text-white"></i>
+                </div>
+                <p class="text-secondary">Resources</p>
+              </a>
+            </div>
+          </div>
+          <div class="row align-items-center">
+            <div class="col-6 text-center">
+              <a href="../target" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center">
+                  <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
+                </div>
+                <p class="text-secondary">Target</p>
+              </a>
+            </div>
+            <div class="col-6 text-center">
+              <a href="../profile" style="text-decoration: none;">
+                <div class="squircle bg-secondary justify-content-center text-white">
+                  <i class="fe fe-user fe-32 align-self-center"></i>
+                </div>
+                <p class="text-secondary">Profile</p>
               </a>
             </div>
           </div>
@@ -704,11 +874,11 @@ try {
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
-  
+
   <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
       // Auto-refresh dashboard data every 5 minutes
-      setInterval(function() {
+      setInterval(function () {
         refreshDashboardData();
       }, 300000);
 
@@ -716,7 +886,7 @@ try {
       $('[data-toggle="tooltip"]').tooltip();
 
       // Smooth scrolling for quick action cards
-      $('.quick-action-card').on('click', function() {
+      $('.quick-action-card').on('click', function () {
         $(this).addClass('active');
         setTimeout(() => {
           $(this).removeClass('active');
@@ -724,15 +894,21 @@ try {
       });
 
       // Display popup notification function
-      window.displayPopup = function(message, success) {
+      window.displayPopup = function (message, success) {
         var popup = $('<div class="popup ' + (success ? 'success' : 'error') + '"><i class="fe ' + (success ? 'fe-check-circle' : 'fe-alert-circle') + '"></i><span>' + message + '</span></div>');
         $('body').append(popup);
-        setTimeout(function() {
-          popup.fadeOut(500, function() {
+        setTimeout(function () {
+          popup.fadeOut(500, function () {
             $(this).remove();
           });
         }, 5000);
       };
+
+      // Opening the bell marks the messages as read
+      $('.modal-notif').on('shown.bs.modal', function () {
+        if (!$('.notification-badge').length) return;
+        $.post('mark-messages-read.php', function () { $('.notification-badge').hide(); });
+      });
 
       // Refresh dashboard data via AJAX
       function refreshDashboardData() {
@@ -740,9 +916,9 @@ try {
           url: 'get_dashboard_data.php',
           type: 'GET',
           dataType: 'json',
-          success: function(data) {
+          success: function (data) {
             // Update statistics
-            $('.stat-card .h3').each(function(index) {
+            $('.stat-card .h3').each(function (index) {
               var values = [data.my_students, data.my_subjects, data.my_classes, data.pending_assignments];
               if (values[index] !== undefined) {
                 $(this).text(values[index]);
@@ -756,7 +932,7 @@ try {
               $('.notification-badge').hide();
             }
           },
-          error: function() {
+          error: function () {
             console.log('Failed to refresh dashboard data');
           }
         });
@@ -768,16 +944,9 @@ try {
       }
     });
   </script>
-  
+
   <script src="../js/apps.js"></script>
-  
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
+
 </body>
-</html> 
+
+</html>

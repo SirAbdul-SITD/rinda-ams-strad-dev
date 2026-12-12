@@ -24,7 +24,7 @@ try {
 
     echo json_encode([
         'success' => true,
-        'message' => 'Fingerprint deleted successfully'
+        'message' => 'Device user ID removed.'
     ]);
 
 } catch (Exception $e) {

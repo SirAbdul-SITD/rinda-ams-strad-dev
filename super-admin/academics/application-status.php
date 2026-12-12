@@ -7,6 +7,7 @@ if (isset($_GET['ref'])) {
   $ref = $_SESSION['ref'];
 } else {
   header('Location: index.php');
+  exit;
 }
 
 
@@ -16,8 +17,10 @@ $stmt->execute([$ref]);
 $application_info = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$application_info) {
-  // throw new Exception("Invalid Application Reference Number");
+  // Unknown reference (e.g. a stale one left in the session): back to the list.
+  unset($_SESSION['ref']);
   header('Location: index.php');
+  exit;
 }
 
 
@@ -49,7 +52,7 @@ if ($application_info['status'] == 'Initiated') {
 } elseif ($application_info['status'] == 'Submitted') {
   $progress = 40;
   $color = 'black';
-  $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of $amount to Grithall Academy Ltd, Account Number: 0003166996 at Jaiz Bank. Thank you for choosing us.";
+  $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of $amount to {$SCH['bank_sentence']}. Thank you for choosing us.";
 } elseif ($application_info['status'] == 'Paid') {
   $progress = 60;
   $color = 'blue';
@@ -61,7 +64,7 @@ if ($application_info['status'] == 'Initiated') {
 } elseif ($application_info['status'] == 'Admitted') {
   $progress = 100;
   $color = 'green';
-  $comment = "Congratulations! We are thrilled to inform you that your application has been successful, and you have been admitted to our institution. Welcome to the Grithall Academy family! Please await further details on your admission status and instructions for class payment. We look forward to having you with us.";
+  $comment = "Congratulations! We are thrilled to inform you that your application has been successful, and you have been admitted to our institution. Welcome to the {$SCH['name']} family! Please await further details on your admission status and instructions for class payment. We look forward to having you with us.";
 } elseif ($application_info['status'] == 'Rejected') {
   $progress = 100;
   $color = 'red';
@@ -78,7 +81,7 @@ if ($application_info['status'] == 'Initiated') {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Student Applications | Rinda AMS</title>
+  <title>Student Applications | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -174,14 +177,14 @@ if ($application_info['status'] == 'Initiated') {
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
+            <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
           </a>
         </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
+              <img src="../../uploads/staff-profiles/<?= (($gender ?? '') === 'Female') ? 2 : 1 ?>.jpeg" alt="" class="avatar-img rounded-circle">
             </span>
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
@@ -190,159 +193,14 @@ if ($application_info['status'] == 'Initiated') {
               <strong><?= $account_type; ?></strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item text-muted" href="#">Profile</a>
-            <a class="dropdown-item text-muted" href="#">Settings</a>
+            <a class="dropdown-item text-muted" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item text-muted" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
-              <g>
-                <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
-                <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
-                <polygon class="st0" points="78,33 15,33 24,15 87,15 	" />
-              </g>
-            </svg>
-          </a>
-        </div>
-        <!-- <div class="btn-box w-100 mt-4 mb-1">
-          <a href="../" class="btn mb-2 btn-primary btn-lg btn-block">
-            <i class="fe fe-arrow-left fe-12 mx-2"></i><span class="small">Back To Dashboard</span>
-          </a>
-        </div> -->
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="students.php">
-              <i class="fe fe-users fe-16"></i>
-              <span class="ml-3 item-text">Students</span>
-              </i>
-            </a>
-          </li>
-
-
-
-
-          <!-- Acadmics -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Academics</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="classes.php">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">Class</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="section.php">
-                <i class="fe fe-copy fe-16"></i>
-                <span class="ml-3 item-text">Section</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="subjects.php">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">Subject</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="class_management.php">
-                <i class="fe fe-fast-forward fe-16"></i>
-                <span class="ml-3 item-text">Class Management</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-          <!-- Admission -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Admission</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="admit_student.php">
-                <i class="fe fe-user-plus fe-16"></i>
-                <span class="ml-3 item-text">Admit New Student</span>
-                </i>
-              </a>
-            </li>
-            <!-- <li class="nav-item">
-              <a class="nav-link" href="enroll_student.php">
-                <i class="fe fe-user-plus fe-16"></i>
-                <span class="ml-3 item-text">Enroll into Islamiyyah</span>
-                </i>
-              </a>
-            </li> -->
-            <li class="nav-item active">
-              <a class="nav-link text-primary" href="applications.php">
-                <i class="fe fe-file-plus fe-16"></i>
-                <span class="ml-3 item-text">Student Applications</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="admissions.php">
-                <i class="fe fe-file-text fe-16"></i>
-                <span class="ml-3 item-text">Admitted Students</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="parents.php">
-                <i class="fe fe-zoom-in fe-16"></i>
-                <span class="ml-3 item-text">Manage Student Parents</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-
-          <!-- Extra -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extra</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-slash fe-16"></i>
-                <span class="ml-3 item-text">Disable Students</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="export-data.php">
-                <i class="fe fe-printer fe-16"></i>
-                <span class="ml-3 item-text">Students Export</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-      </nav>
-    </aside>
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
 
     <main role="main" class="main-content">
       <div class="container-fluid">
@@ -387,9 +245,9 @@ if ($application_info['status'] == 'Initiated') {
                           <p class="text-muted h5 mb-2"> <?= $comment; ?> </p>
                           <div class="col">
                             <?php if ($application_info['status'] == 'Initiated') { ?>
-                              <a href="application.php" class=" w-100">
-                                <button type="button" class="btn mb-2 btn-primary w-100">Fill Application Form</button>
-                              </a> <?php } else { ?>
+                              <div class="alert alert-info mb-2">Waiting for the applicant to fill the application form
+                                on the admissions portal with reference <strong><?= htmlspecialchars((string) $application_info['ref']) ?></strong>.</div>
+                              <?php } else { ?>
                               <button type="button" class="btn btn-primary w-100" id="reveal">Reveal Application
                                 Form</button>
                             <?php } ?>
@@ -400,7 +258,7 @@ if ($application_info['status'] == 'Initiated') {
                             Estate, Off Panaf Drive, Dawaki Abuja</p>
                           <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+234 809 907 2019</p>
                           <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+234 905 140 9256</p>
-                          <p class="mb-2"><i class="fa fa-envelope me-3"></i>grithallacademy@gmail.com</p>
+                          <p class="mb-2"><i class="fa fa-envelope me-3"></i><?= htmlspecialchars($SCH['email']) ?></p>
                         </div>
                       </div>
 
@@ -1213,15 +1071,6 @@ if ($application_info['status'] == 'Initiated') {
   </script>
 
   <script src="../js/apps.js"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 
   <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
@@ -1336,6 +1185,7 @@ if ($application_info['status'] == 'Initiated') {
       }
     });
   </script>
+  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 </body>
 
 </html>

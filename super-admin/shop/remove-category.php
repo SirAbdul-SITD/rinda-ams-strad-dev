@@ -7,6 +7,15 @@ if (isset($_POST["id"])) {
     $id = $_POST["id"];
 
     try {
+        // Products in this category would disappear from the shop lists
+        $used = $pdo->prepare('SELECT COUNT(*) FROM products WHERE category_id = ?');
+        $used->execute([$id]);
+        if ($used->fetchColumn() > 0) {
+            header('Content-Type: application/json');
+            echo json_encode(['success' => false, 'message' => 'This category still has products. Move them to another category first.']);
+            exit();
+        }
+
         // Prepare SQL statement to delete the category
         $sql = "DELETE FROM product_categories WHERE category_id=?";
         $stmt = $pdo->prepare($sql);

@@ -1,6 +1,4 @@
-<?php require('../settings.php');
-
-?>
+<?php require('../settings.php'); ?>
 <!doctype html>
 <html lang="en">
 
@@ -10,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Class Management - Academics | Rinda AMS</title>
+  <title>Class Management - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -47,7 +45,6 @@
       display: flex;
       align-items: center;
       background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
       color: #fff;
     }
 
@@ -72,7 +69,6 @@
       }
     }
 
-
     @media (min-width: 768px) {
       .mobile {
         display: none;
@@ -88,10 +84,6 @@
       <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
       <ul class="nav">
         <li class="nav-item">
           <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
@@ -105,8 +97,7 @@
         </li>
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-
+            <span class="fe fe-bell fe-16"></span><?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
           </a>
         </li>
         <li class="nav-item dropdown">
@@ -131,14 +122,14 @@
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <?php include 'sidebar.php'; ?>
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
 
     <main role="main" class="main-content">
       <div class="container-fluid">
@@ -149,12 +140,11 @@
                 <h2 class="mb-2 page-title">Edit Student Class</h2>
               </div>
             </div>
+
             <div class="row my-4">
-              <!-- Small table -->
               <div class="col-md-12">
                 <div class="card shadow">
                   <div class="card-body">
-                    <!-- table -->
                     <table class="table datatables" id="dataTable-1">
                       <thead>
                         <tr>
@@ -171,273 +161,144 @@
                         <?php
                         try {
                           if (isset($_POST['id'])) {
-                            $sent_student_id = $_POST['id'];
-                            // Prepare SQL statement to fetch student data
+                            $sent_student_id = (int) $_POST['id'];
+
                             $sql = "SELECT s.*, c.class
-                            FROM students s
-                            INNER JOIN classes c ON s.class_id = c.id
-                            WHERE s.status = 1 AND s.id = :id";
+                              FROM students s
+                              LEFT JOIN classes c ON s.class_id = c.id
+                              WHERE s.status = 1 AND s.id = :id";
 
                             $stmt = $pdo->prepare($sql);
                             $stmt->bindParam(':id', $sent_student_id, PDO::PARAM_INT);
                             $stmt->execute();
                             $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                           } else {
-                            // Prepare SQL statement to fetch student data
                             $sql = "SELECT s.*, c.class
-                            FROM students s
-                            INNER JOIN classes c ON s.class_id = c.id
-                            WHERE s.status = 1";
+                              FROM students s
+                              LEFT JOIN classes c ON s.class_id = c.id
+                              WHERE s.status = 1";
 
                             $stmt = $pdo->prepare($sql);
                             $stmt->execute();
                             $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                           }
                         } catch (PDOException $e) {
-                          // Handle database error
-                          echo 'Error: ' . $e->getMessage();
+                          error_log($e->getMessage());
                           die();
                         }
 
                         foreach ($students as $index => $student): ?>
                           <tr>
-                            <td>
-                              <?= $index + 1 ?>
-                            </td>
-                            <td>
-                              <?= $student['admission_no'] ?>
-                            </td>
-                            <td>
-                              <?= $student['firstName'] . ' ' . $student['lastName'] ?>
-                            </td>
+                            <td><?= $index + 1 ?></td>
+                            <td><?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8') ?></td>
 
-
-
-                            <form action='class_update.php' class='update_form' method='POST'>
+                            <!-- Conventional -->
+                            <form action="class_update.php" class="update_form" method="POST">
                               <td>
-
-                                <select id="class" class="form-control select1" required name="2ndClass_id">
+                                <select class="form-control select1" required name="class_id">
                                   <?php
+                                  $Class = (int) ($student['class_id'] ?? 0);
 
-                                  $Class = $student['class_id'];
+                                  $firstClass = 'Select Class';
+                                  if ($Class > 0) {
+                                    $sql = "SELECT class FROM classes WHERE status = 1 AND id = :Class";
+                                    $stmt = $pdo->prepare($sql);
+                                    $stmt->bindParam(':Class', $Class, PDO::PARAM_INT);
+                                    $stmt->execute();
+                                    $stmtClasses = $stmt->fetch(PDO::FETCH_ASSOC);
+                                    if ($stmtClasses && isset($stmtClasses['class'])) {
+                                      $firstClass = $stmtClasses['class'];
+                                    }
+                                  }
 
-                                  $sql = "SELECT class FROM classes WHERE status = 1 AND id = :Class";
-                                  $stmt = $pdo->prepare($sql);
-                                  $stmt->bindParam(':Class', $Class);
-                                  $stmt->execute();
-                                  $stmtClasses = $stmt->fetch(PDO::FETCH_ASSOC);
-                                  $firstClass = $stmtClasses['class'];
-
-
-                                  $query = "SELECT DISTINCT * FROM classes WHERE status = 1 ORDER BY class DESC";
+                                  $query = "SELECT * FROM classes WHERE status = 1 ORDER BY class DESC";
                                   $stmt = $pdo->prepare($query);
                                   $stmt->execute();
                                   $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-
                                   if (count($classes) === 0) {
                                     echo '<option value="" selected disabled>No class added Yet!</option>';
                                   } else {
-                                    echo "<option disabled selected value=''>$firstClass</option>";
-
-                                    foreach ($classes as $class):
-                                      $w = $class['section'];
-                                      $x = $class['id'];
+                                    echo "<option disabled selected value=''>" . htmlspecialchars((string) $firstClass, ENT_QUOTES, 'UTF-8') . "</option>";
+                                    foreach ($classes as $class) {
+                                      $x = (int) $class['id'];
                                       $y = $class['class'];
-                                      $z = $class['section_id'];
-                                      echo "<option value='$x'>$y</option>";
-                                    endforeach;
+                                      echo "<option value='{$x}'>" . htmlspecialchars((string) $y, ENT_QUOTES, 'UTF-8') . "</option>";
+                                    }
                                   }
                                   ?>
                                 </select>
                               </td>
 
-                              <input type='hidden' name='id' value='<?= $student['id'] ?>'>
-                              <input type='hidden' name='section' value='1'>
-
-                              <td><button type='submit' class='btn btn-sm w-100 btn-success'>Save</button></td>
+                              <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
+                              <input type="hidden" name="section" value="1">
+                              <td><button type="submit" class="btn btn-sm w-100 btn-success">Save</button></td>
                             </form>
 
-
-
-
-                            <form action='class_update.php' class='update_form' method='POST'>
+                            <!-- Islamiyyah -->
+                            <form action="class_update.php" class="update_form" method="POST">
                               <td>
-
-                                <select id="class" class="form-control select1" required name="2ndClass_id">
+                                <select class="form-control select1" required name="class_id">
                                   <?php
+                                  $secondClass = (int) ($student['2ndClass_id'] ?? 0);
 
-                                  $secondClass = $student['2ndClass_id'];
+                                  $twoClass = 'Select Class';
+                                  if ($secondClass > 0) {
+                                    $sql = "SELECT class FROM classes WHERE status = 1 AND id = :secondClass";
+                                    $stmt = $pdo->prepare($sql);
+                                    $stmt->bindParam(':secondClass', $secondClass, PDO::PARAM_INT);
+                                    $stmt->execute();
+                                    $studentsSecondClass = $stmt->fetch(PDO::FETCH_ASSOC);
+                                    if ($studentsSecondClass && isset($studentsSecondClass['class'])) {
+                                      $twoClass = $studentsSecondClass['class'];
+                                    }
+                                  }
 
-                                  $sql = "SELECT class FROM classes WHERE status = 1 AND id = :secondClass";
-                                  $stmt = $pdo->prepare($sql);
-                                  $stmt->bindParam(':secondClass', $secondClass);
-                                  $stmt->execute();
-                                  $studentsSecondClass = $stmt->fetch(PDO::FETCH_ASSOC);
-                                  $twoClass = $studentsSecondClass['class'];
-
-
-                                  $query = "SELECT DISTINCT * FROM classes WHERE status = 1  AND section_id = 3 ORDER BY class DESC";
+                                  $query = "SELECT * FROM classes WHERE status = 1 AND section_id = 3 ORDER BY class DESC";
                                   $stmt = $pdo->prepare($query);
                                   $stmt->execute();
                                   $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-
                                   if (count($classes) === 0) {
                                     echo '<option value="" selected disabled>No class added Yet!</option>';
                                   } else {
-                                    echo "<option disabled selected value=''>$twoClass</option>";
-
-                                    foreach ($classes as $class):
-                                      $w = $class['section'];
-                                      $x = $class['id'];
+                                    echo "<option disabled selected value=''>" . htmlspecialchars((string) $twoClass, ENT_QUOTES, 'UTF-8') . "</option>";
+                                    foreach ($classes as $class) {
+                                      $x = (int) $class['id'];
                                       $y = $class['class'];
-                                      $z = $class['section_id'];
-                                      echo "<option value='$x'>$y</option>";
-                                    endforeach;
+                                      echo "<option value='{$x}'>" . htmlspecialchars((string) $y, ENT_QUOTES, 'UTF-8') . "</option>";
+                                    }
                                   }
                                   ?>
                                 </select>
                               </td>
 
-                              <input type='hidden' name='id' value='<?= $student['id'] ?>'>
-                              <input type='hidden' name='section' value='2'>
-
-                              <td><button type='submit' class='btn btn-sm w-100 btn-success'>Save</button></td>
+                              <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
+                              <input type="hidden" name="section" value="2">
+                              <td><button type="submit" class="btn btn-sm w-100 btn-success">Save</button></td>
                             </form>
                           </tr>
                         <?php endforeach; ?>
-
                       </tbody>
                     </table>
                   </div>
                 </div>
-              </div> <!-- simple table -->
+              </div>
+            </div>
 
-
-            </div> <!-- end section -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
-
+          </div>
+        </div>
+      </div>
 
       <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
 
+      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../administration/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    </main>
+  </div>
 
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
@@ -450,9 +311,7 @@
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
 
-
   <script>
-    // Function to display a popup message
     function displayPopup(message, success) {
       var popup = document.createElement('div');
       popup.className = 'popup ' + (success ? 'success' : 'error');
@@ -473,39 +332,33 @@
       }, 1000);
     }
 
-
     $(document).ready(function () {
       $('.update_form').submit(function (event) {
-        event.preventDefault(); // Prevent the default form submission
-
-        // Serialize form data
+        event.preventDefault();
         var formData = $(this).serialize();
 
-        // Submit form data via AJAX
         $.ajax({
           url: 'class_update.php',
           type: 'POST',
           data: formData,
           dataType: 'json',
           success: function (response) {
-            // Handle the response
             if (response.success) {
               displayPopup(response.message, true);
-              setTimeout(function () {
-                location.reload();
-              }, 1000);
+              setTimeout(function () { location.reload(); }, 1000);
             } else {
               displayPopup(response.message, false);
             }
           },
-          error: function (xhr, status, error) {
+          error: function (xhr) {
             console.error(xhr.responseText);
-            // Handle errors if any
+            displayPopup('Error occurred during request. Contact Admin', false);
           }
         });
       });
     });
   </script>
+
   <script>
     $('#dataTable-1').DataTable({
       autoWidth: true,
@@ -515,18 +368,8 @@
       ]
     });
   </script>
-  <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
 
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
+  <script src="../js/apps.js"></script>
 </body>
 
 </html>

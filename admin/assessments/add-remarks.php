@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Remarks - Assessments | Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Remarks - Assessments | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -56,7 +56,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -77,99 +78,21 @@
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-        </div>
-
-        <!-- Assessments -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Assessment</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="subjects.php">
-              <i class="fe fe-check-circle fe-16"></i>
-              <span class="ml-3 item-text">Mark by subject</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="students.php">
-              <i class="fe fe-user-check fe-16"></i>
-              <span class="ml-3 item-text">Mark by student</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-        <!-- Questions -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Questions</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="question-bank.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Bank</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="generate.php">
-              <i class="fe fe-sliders fe-16"></i>
-              <span class="ml-3 item-text">Generate</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-
-        <!-- Results -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Results</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="#">
-              <i class="fe fe-edit-3 fe-16"></i>
-              <span class="ml-3 item-text">Process result</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="past-results.php">
-              <i class="fe fe-tool fe-16"></i>
-              <span class="ml-3 item-text">Edit past results</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-      </nav>
-    </aside>
+    <?php require __DIR__ . '/sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">Result Remarks</h2>
-                <p class="mb-3">The following students are from classes assigned to you, Please select a student to add or update their result remarks</p>
+                <h2 class="mb-2 page-title">Process Results</h2>
+                <p class="mb-3">Choose a student to add or update their result remarks and result details</p>
               </div>
             </div>
             <div class="row my-4">
@@ -193,23 +116,27 @@
                         <?php
                         try {
                           // Prepare SQL statement to fetch student data
-                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name, c.class, a.teacher_id, a.class_id
+                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name,
+              CONCAT_WS(' / ', c1.class, IF(c2.id <> c1.id, c2.class, NULL)) AS class,
+              (SELECT GROUP_CONCAT(DISTINCT TRIM(CONCAT(TRIM(u.first_name), ' ', TRIM(u.last_name))) ORDER BY u.first_name SEPARATOR ', ')
+                 FROM assigned_classes a INNER JOIN staffs u ON u.id = a.teacher_id
+                WHERE a.class_id IN (s.class_id, s.`2ndClass_id`)) AS teacher_name
             FROM students s
-            INNER JOIN classes c ON s.class_id = c.id OR s.2ndClass_id = c.id
-            LEFT JOIN assigned_classes a ON c.id = a.class_id
-            LEFT JOIN staffs u ON a.teacher_id = u.id 
-            WHERE s.status = 1";
+            INNER JOIN classes c1 ON c1.id = s.class_id
+            LEFT JOIN classes c2 ON c2.id = s.`2ndClass_id`
+            WHERE s.status = 1
+            ORDER BY s.admission_no";
                           $stmt = $pdo->prepare($sql);
                           // $stmt->bindParam(':user', $user_id);
                           $stmt->execute();
                           $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (PDOException $e) {
                           // Handle database error
-                          echo 'Error: ' . $e->getMessage();
+                          error_log($e->getMessage());
                           die();
                         }
 
-                        foreach ($students as $index => $student) : ?>
+                        foreach ($students as $index => $student): ?>
                           <tr>
                             <td>
                               <?= $index + 1 ?>
@@ -224,7 +151,7 @@
                               <?= $student['class'] ?>
                             </td>
                             <td>
-                              <?= $student['teacher_name'] ?>
+                              <?= htmlspecialchars((string) ($student['teacher_name'] ?? '') !== '' ? (string) $student['teacher_name'] : 'No teacher', ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
                               <form action="student-remark.php" method="POST">
@@ -249,11 +176,13 @@
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -266,11 +195,13 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -312,19 +243,11 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-secondary">Resources</p>
+                    <p class="text-secondary">E-learning</p>
                   </a>
                 </div>
               </div>
               <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Target</p>
-                  </a>
-                </div>
                 <div class="col-6 text-center">
                   <a href="../profile" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center text-white">
@@ -342,6 +265,7 @@
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
@@ -362,17 +286,6 @@
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

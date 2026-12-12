@@ -1,32 +1,44 @@
 <?php
+declare(strict_types=1);
+
 require_once '../settings.php';
-$ds = DIRECTORY_SEPARATOR;
-$storeFolder = '../../uploads/student-profiles';
+require_once __DIR__ . '/../../includes/student-photo.php';
 
-if (!empty($_FILES)) {
-    $tempFile = $_FILES['file']['tmp_name'];
-    $originalFilename = $_FILES['file']['name'];
-    $Filename = $_SESSION['photo_id'];
-    
-    // Rename the file
-    $extension = pathinfo($originalFilename, PATHINFO_EXTENSION); // Get the file extension
-    $newFilename = $Filename . '.' . $extension; // Generate a unique filename
-    
-    // Set the target directory
-    $targetPath = dirname(__FILE__) . $ds . $storeFolder . $ds;
-    
-    // Set the target file path with the new filename
-    $targetFile = $targetPath . $newFilename;
-    
-    // Move the uploaded file to the target directory with the new filename
-    move_uploaded_file($tempFile, $targetFile);
+header('Content-Type: application/json; charset=utf-8');
 
-
-    // Construct the SQL query
-    $updateQuery = "UPDATE `students` SET `photo` = :photo WHERE id = :id";
-    $stmt = $pdo->prepare($updateQuery);
-    $stmt->bindParam(':id', $Filename, PDO::PARAM_INT);
-    $stmt->bindParam(':photo', $newFilename, PDO::PARAM_STR);
-    $stmt->execute();
+function respond(array $payload, int $statusCode = 200): void
+{
+    http_response_code($statusCode);
+    echo json_encode($payload);
+    exit();
 }
-?>
+
+// Only POST
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    respond(['success' => false, 'message' => 'Invalid request method'], 405);
+}
+
+// CSRF
+$csrf = $_POST['csrf_token'] ?? '';
+if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    respond(['success' => false, 'message' => 'Invalid session. Please refresh and try again.'], 419);
+}
+
+// Which student: the edit page sends its own admission number, so a second
+// open edit tab can't redirect the photo to another student.
+$studentId = $_SESSION['photo_id'] ?? null;
+$postedNo = trim((string) ($_POST['admission_no'] ?? ''));
+if ($postedNo !== '') {
+    $byNo = $pdo->prepare('SELECT id FROM students WHERE admission_no = ? LIMIT 1');
+    $byNo->execute([$postedNo]);
+    $studentId = $byNo->fetchColumn() ?: null;
+}
+$studentId = (int) filter_var($studentId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+try {
+    $r = student_photo_save($pdo, $studentId, $_FILES['file'] ?? null);
+} catch (Throwable $e) {
+    error_log('[upload.php] Photo upload failed: ' . $e->getMessage());
+    respond(['success' => false, 'message' => 'Upload failed. Please try again.'], 500);
+}
+respond(['success' => $r['ok'], 'message' => $r['message'], 'filename' => $r['filename']], $r['status']);

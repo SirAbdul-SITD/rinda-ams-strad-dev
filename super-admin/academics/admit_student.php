@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Admit New Studnets - Academics | Rinda AMS</title>
+  <title>Admit New Studnets - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -103,7 +103,7 @@
         </li>
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
+            <span class="fe fe-bell fe-16"></span><?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
 
           </a>
         </li>
@@ -129,21 +129,21 @@
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <?php include 'sidebar.php'; ?>
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
 
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12 col-lg-10">
             <h3 class="page-title">New Student Admission</h3>
-            <p>Use the form below to admit a new student. all field marked by astrix (*) most be filled</p>
+            <p>Use the form below to admit a new student. All fields marked by asterisk (*) must be filled</p>
             <div class="card my-4">
               <div class="card-header">
                 <strong>Admission Form</strong>
@@ -574,22 +574,8 @@
                         </div>
 
                         <?php
-                        $sqlCheckAdmission = "SELECT admission_no FROM `students` ORDER BY `students`.`id` DESC LIMIT 1";
-                        $stmtCheckAdmission = $pdo->prepare($sqlCheckAdmission);
-                        $stmtCheckAdmission->execute();
-                        $existingAdmissions = $stmtCheckAdmission->fetch(PDO::FETCH_ASSOC);
-
-                        if ($existingAdmissions) {
-                          $last_admission_no = $existingAdmissions['admission_no'];
-                        } else {
-                          $last_admission_no = "GHA/2017/0000";
-                        }
-
-                        $prefix = "GHA/2017/";
-                        $numeric_part = substr($last_admission_no, strlen($prefix)); // Get the numeric part
-                        $numeric_part = (int) $numeric_part + 1; // Increment
-                        $numeric_part = str_pad($numeric_part, 4, '0', STR_PAD_LEFT); // Pad with leading zeros
-                        $new_admission_no = $prefix . $numeric_part;
+                        require_once __DIR__ . '/admission-number.php';
+                        $new_admission_no = next_admission_no($pdo);
                         ?>
                       </div>
                     </section>
@@ -668,7 +654,8 @@
 
                   </div>
 
-                  <input type="hidden" value="<?= $new_admission_no ?>" name="admission_no">
+                  <input type="hidden" value="<?= htmlspecialchars($new_admission_no) ?>" name="admission_no">
+                  <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                 </form>
               </div> <!-- .card-body -->
             </div> <!-- .card -->
@@ -677,119 +664,10 @@
       </div> <!-- .container-fluid -->
 
       <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
 
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../administration/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 
     </main> <!-- main -->
   </div> <!-- .wrapper -->
@@ -802,6 +680,7 @@
   <script src='../js/jquery.stickOnScroll.js'></script>
   <script src="../js/tinycolor-min.js"></script>
   <script src="../js/config.js"></script>
+  <script src="../js/ng-cities.js"></script>
   <script src="../js/d3.min.js"></script>
   <script src="../js/topojson.min.js"></script>
   <script src="../js/datamaps.all.min.js"></script>
@@ -1030,20 +909,8 @@
     }
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
 
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
-
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
+  <script src="../js/jquery.steps.min.js"></script>
   <script>
     $(document).ready(function () {
 
@@ -1094,41 +961,27 @@
             // beforeSend: function () {
             // $('#warningModel').modal('hide');
             // },
+            dataType: 'json',
             success: function (response) {
-              // Handle success response
               displayPopup(response.message, response.success);
-              console.log(response);
+              if (response.success) {
+                // Reload for a clean form and the next admission number.
+                setTimeout(function () { window.location.reload(); }, 2500);
+              }
             },
-            error: function (xhr, status, error) {
-              // Handle error
-              console.error(xhr.responseText);
+            error: function (xhr) {
+              var msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Could not admit the student. Please try again.';
+              displayPopup(msg, false);
             }
           });
         }
       });
 
-      // Event listener for student state dropdown change
+      // State / City dropdowns (data + helpers in ../js/ng-cities.js)
+      populateStates(document.getElementById("student_state"));
       $('#student_state').on('change', function () {
         populateCities(this, document.getElementById("student_city"));
       });
-
-      // Event listener for father state dropdown change
-      $('#father_state').on('change', function () {
-        populateCities(this, document.getElementById("father_city"));
-      });
-
-      // Event listener for mother state dropdown change
-      $('#mother_state').on('change', function () {
-        populateCities(this, document.getElementById("mother_city"));
-      });
-
-      // Event listener for guardian state dropdown change
-      $('#guardian_state').on('change', function () {
-        populateCities(this, document.getElementById("guardian_city"));
-      });
-
-      // Initially populate cities based on default state selection
-      populateCities(document.getElementById("student_state"), document.getElementById("student_city"));
     });
   </script>
   <!-- <script>

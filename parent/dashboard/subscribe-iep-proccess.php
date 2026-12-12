@@ -1,0 +1,95 @@
+<?php
+require '../settings.php';
+
+try {
+    if (isset($_POST['id']) && isset($_POST['duration'])) {
+        $id = $_POST['id'];
+        $duration = $_POST['duration'];
+
+        // Fetch the student details
+        $query = "SELECT s.id, s.class_id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.section_id, t.section 
+                  FROM students s 
+                  INNER JOIN classes c ON s.class_id = c.id 
+                  INNER JOIN sections t ON c.section_id = t.id 
+                  WHERE s.id = :id";
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+        $student = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$student) {
+            echo json_encode(['success' => false, 'message' => 'Student not found']);
+            exit();
+        }
+
+        // Determine iep based on the class_id and section_id
+        $iep = null;
+
+        if ($student['class_id'] == 1) {
+            echo json_encode(['success' => false, 'message' => 'Not applicable to student class']);
+            exit();
+        } elseif (in_array($student['class_id'], [2, 19, 20])) {
+            $iep = 1;
+        } elseif ($student['section_id'] == 4) {
+            $iep = 2;
+        } elseif ($student['section_id'] == 5) {
+            $iep = 3;
+        }
+
+        if (!$iep) {
+            echo json_encode(['success' => false, 'message' => 'Invalid duration or class/section: ']);
+            exit();
+        }
+
+        // Fetch the iep amount
+        $query = "SELECT amount FROM iep_fees WHERE id = :iep";
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':iep', $iep, PDO::PARAM_INT);
+        $stmt->execute();
+        $iepes = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$iepes) {
+            echo json_encode(['success' => false, 'message' => 'IEP amount not found']);
+            exit();
+        }
+
+        $amount = ($duration == '1') ? $iepes['amount'] : $iepes['amount'] * 3;
+
+        // Check if the subscription already exists
+        $query = "
+            SELECT status 
+            FROM iep_members 
+            WHERE iep_id = :iep AND student_id = :student_id AND session = :session AND term = :term AND duration = :duration";
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':iep', $iep, PDO::PARAM_INT);
+        $stmt->bindParam(':student_id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':session', $curr_session, PDO::PARAM_STR);
+        $stmt->bindParam(':term', $term, PDO::PARAM_INT);
+        $stmt->bindParam(':duration', $duration, PDO::PARAM_STR);
+        $stmt->execute();
+        $member_available = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        if (count($member_available) > 0) {
+            echo json_encode(['success' => false, 'message' => 'A subscription like this already exists']);
+            exit();
+        }
+
+
+        // Format the amount with the Naira sign
+        $formatted_amount = '₦ ' . number_format($amount, 2);
+
+        echo json_encode([
+            'success' => true,
+            'formatted_amount' => $formatted_amount,
+            'duration' => $duration,
+            'amount' => $amount,
+            'iep_id' => $iep,
+            'student_id' => $student['id'],
+            'student_name' => $student['full_name']
+        ]);
+    } else {
+        echo json_encode(['success' => false, 'message' => 'Invalid Request']);
+    }
+} catch (Exception $e) {
+    echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
+}

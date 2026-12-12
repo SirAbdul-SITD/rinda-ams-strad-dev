@@ -7,8 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="">
-    <link rel="icon" href="favicon.ico">
-    <title>Rinda AMS - Rinda AMS</title>
+    <link rel="icon" href="logo.jpg">
+    <title>Rinda AMS - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
     <!-- Simple bar CSS -->
     <link rel="stylesheet" href="css/simplebar.css">
     <!-- Fonts CSS -->
@@ -403,7 +403,7 @@
                         </div>
                         <form id="start-new">
                             <div class="modal-body">
-                                <p>Enter your email to receive your application reference number and subsiquent update on your update application.</p>
+                                <p>Enter your email to receive your application reference number and subsequent updates on your application.</p>
                                 <input type="email" name="email" id="email" class="form-control w-100" required placeholder="example@email.com">
                             </div>
                             <div class="modal-footer">
@@ -446,7 +446,7 @@
                                     <div class="hand minute"></div>
                                 </div>
                             </div>
-                            <strong>Proccessing <span class="dot-flashing"></span></strong>
+                            <strong>Processing <span class="dot-flashing"></span></strong>
                         </div>
                     </div>
                 </div>
@@ -675,15 +675,6 @@
         }
     </script>
     <script src="js/apps.js"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        gtag('js', new Date());
-        gtag('config', 'UA-56159088-1');
-    </script>
 
     <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>

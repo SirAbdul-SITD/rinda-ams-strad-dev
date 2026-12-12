@@ -1,4 +1,10 @@
 <?php
+// One-off maintenance script that inserts invoices in bulk. It must never run from a
+// browser visit, because each visit would add duplicate invoices for every student.
+if (PHP_SAPI !== 'cli') {
+  http_response_code(403);
+  exit('This script is disabled.');
+}
 require_once 'settings.php';
 
 $curr_session = '2023/2024';

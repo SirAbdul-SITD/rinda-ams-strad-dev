@@ -17,6 +17,11 @@ $stmt->execute([
 
 ]);
 $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Every notice, for the manage table (edit / delete)
+$allNotices = $pdo->query("SELECT * FROM notices ORDER BY start_date DESC, id DESC")->fetchAll(PDO::FETCH_ASSOC);
+$latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' => date('Y-m-d'),
+    'content' => 'Use the New button to post the first notice.'];
 ?>
 <!doctype html>
 <html lang="en">
@@ -27,11 +32,10 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Notice Board - Admin | Rinda AMS</title>
+  <title>Notice Board - Admin | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <!-- Date Range Picker CSS -->
@@ -129,7 +133,7 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
+            <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
           </a>
         </li>
         <li class="nav-item dropdown">
@@ -154,14 +158,15 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <?php $activePage = 'notice-board'; include 'sidebar.php'; ?>
+    <?php $activePage = 'notice-board';
+    require_once __DIR__ . '/sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -182,7 +187,7 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <div class="card-body">
                       <div class="" role="alert">
                         <div class="d-flex w-100 justify-content-between mb-3">
-                          <h4 class="alert-heading"><?= htmlspecialchars($latestNotice['subject']) ?></h4>
+                          <h4 class="alert-heading"><?= htmlspecialchars((string) ($latestNotice['subject'] ?: $latestNotice['title'])) ?></h4>
                           <span><?= date('D d/m/Y', strtotime($latestNotice['start_date'])) ?></span>
                         </div>
                         <div style="max-height: 53vh; overflow-y: auto;">
@@ -205,104 +210,70 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     </div>
                   </div>
                   <div class="card-body">
-                  <div style="max-height: 54vh; overflow-y: auto;">
-  <?php foreach ($otherNotices as $notice): ?>
-    <?php 
-      $subject = $notice['subject'] ?? 'Event';
-      $content = $notice['content'] ?? '';
-      $startDate = $notice['start_date'] ?? '';
-      $formattedDate = $startDate ? date('D d/m/Y', strtotime($startDate)) : 'N/A';
-    ?>
-    <div class="mr-1 alert alert-secondary other-notice-item"
-      data-subject="<?= htmlspecialchars($subject) ?>"
-      data-content="<?= htmlspecialchars($content) ?>"
-      data-date="<?= $formattedDate ?>">
-      
-      <div class="d-flex w-100 justify-content-between">
-        <span class="fe fe-bell fe-16 mr-2"></span>
-        <small><?= $formattedDate ?></small>
-      </div>
-      
-      <?= htmlspecialchars($subject) ?>
-    </div>
-  <?php endforeach; ?>
-</div>
+                    <div style="max-height: 54vh; overflow-y: auto;">
+                      <?php foreach ($otherNotices as $notice): ?>
+                        <?php
+                        $subject = $notice['subject'] ?? 'Event';
+                        $content = $notice['content'] ?? '';
+                        $startDate = $notice['start_date'] ?? '';
+                        $formattedDate = $startDate ? date('D d/m/Y', strtotime($startDate)) : 'N/A';
+                        ?>
+                        <div class="mr-1 alert alert-secondary other-notice-item"
+                          data-subject="<?= htmlspecialchars($subject) ?>"
+                          data-content="<?= htmlspecialchars($content) ?>" data-date="<?= $formattedDate ?>">
+
+                          <div class="d-flex w-100 justify-content-between">
+                            <span class="fe fe-bell fe-16 mr-2"></span>
+                            <small><?= $formattedDate ?></small>
+                          </div>
+
+                          <?= htmlspecialchars($subject) ?>
+                        </div>
+                      <?php endforeach; ?>
+                    </div>
 
                   </div>
                 </div>
               </div>
             </div> <!-- end section -->
 
-          </div> <!-- .row -->
-        </div> <!-- .container-fluid -->
-        <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-          aria-hidden="true">
-          <div class="modal-dialog modal-sm" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">&times;</span>
-                </button>
-              </div>
-              <div class="modal-body">
-                <div class="list-group list-group-flush my-n3">
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-box fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Package has uploaded successfull</strong></small>
-                        <div class="my-0 text-muted small">Package is zipped and uploaded</div>
-                        <small class="badge badge-pill badge-light text-muted">1m ago</small>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-download fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Widgets are updated successfull</strong></small>
-                        <div class="my-0 text-muted small">Just create new layout Index, form, table</div>
-                        <small class="badge badge-pill badge-light text-muted">2m ago</small>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-inbox fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Notifications have been sent</strong></small>
-                        <div class="my-0 text-muted small">Fusce dapibus, tellus ac cursus commodo</div>
-                        <small class="badge badge-pill badge-light text-muted">30m ago</small>
-                      </div>
-                    </div> <!-- / .row -->
-                  </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-link fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Link was attached to menu</strong></small>
-                        <div class="my-0 text-muted small">New layout has been attached to the menu</div>
-                        <small class="badge badge-pill badge-light text-muted">1h ago</small>
-                      </div>
-                    </div>
-                  </div> <!-- / .row -->
-                </div> <!-- / .list-group -->
-              </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal">Clear All</button>
+            <div class="card shadow mb-4">
+              <div class="card-header"><strong class="card-title mb-0">All Notices</strong></div>
+              <div class="card-body">
+                <?php if (!$allNotices): ?>
+                  <p class="text-muted mb-0">No notices yet.</p>
+                <?php else: ?>
+                  <table class="table table-hover mb-0">
+                    <thead><tr><th>Subject</th><th>From</th><th>To</th><th>Notify</th><th>Posted by</th><th></th></tr></thead>
+                    <tbody>
+                      <?php foreach ($allNotices as $n):
+                        $notify = array_filter([$n['notify_parents'] ? 'Parents' : '', $n['notify_staff'] ? 'Staff' : '']); ?>
+                        <tr>
+                          <td><?= htmlspecialchars((string) ($n['subject'] ?: $n['title'])) ?></td>
+                          <td class="text-muted"><?= $n['start_date'] ? date('d/m/Y', strtotime($n['start_date'])) : '' ?></td>
+                          <td class="text-muted"><?= $n['end_date'] ? date('d/m/Y', strtotime($n['end_date'])) : '—' ?></td>
+                          <td class="text-muted"><?= htmlspecialchars($notify ? implode(', ', $notify) : '—') ?></td>
+                          <td class="text-muted"><?= htmlspecialchars((string) $n['posted_by']) ?></td>
+                          <td class="text-right">
+                            <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown"
+                              aria-haspopup="true" aria-expanded="false"><span class="text-muted sr-only">Action</span></button>
+                            <div class="dropdown-menu dropdown-menu-right">
+                              <a class="dropdown-item edit-notice" href="#" data-notice="<?= htmlspecialchars(json_encode($n), ENT_QUOTES) ?>">Edit</a>
+                              <a class="dropdown-item text-danger delete-notice" href="#" data-id="<?= (int) $n['id'] ?>"
+                                data-subject="<?= htmlspecialchars((string) ($n['subject'] ?: $n['title'])) ?>">Delete</a>
+                            </div>
+                          </td>
+                        </tr>
+                      <?php endforeach; ?>
+                    </tbody>
+                  </table>
+                <?php endif; ?>
               </div>
             </div>
-          </div>
-        </div>
+
+          </div> <!-- .row -->
+        </div> <!-- .container-fluid -->
+        <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
 
         <!-- New Notice Modal -->
         <div class="modal fade" id="newModal" tabindex="-1" role="dialog" aria-labelledby="newModalLabel"
@@ -317,6 +288,7 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
               </div>
               <div class="modal-body">
                 <form id="newForm" class="needs-validation" novalidate>
+                  <input type="hidden" name="id" value="">
                   <div class="form-group">
                     <label for="subject">Subject:*</label>
                     <input type="text" class="form-control" name="subject" id="subject" required>
@@ -354,20 +326,20 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <!-- Parents Group -->
                     <div class="form-group col-6">
                       <div class="custom-control custom-switch mb-2">
-                        <input type="checkbox" class="custom-control-input" id="toggleParents">
+                        <input type="checkbox" class="custom-control-input" id="toggleParents" name="toggleParents" value="1">
                         <label class="custom-control-label" for="toggleParents">Parents</label>
                       </div>
                       <div>
                         <div class="custom-control custom-checkbox">
-                          <input type="checkbox" class="custom-control-input" id="parentEmail" disabled>
+                          <input type="checkbox" class="custom-control-input" id="parentEmail" name="parentEmail" value="1" disabled>
                           <label class="custom-control-label" for="parentEmail">Send Email</label>
                         </div>
                         <div class="custom-control custom-checkbox">
-                          <input type="checkbox" class="custom-control-input" id="parentWhatsApp" disabled>
+                          <input type="checkbox" class="custom-control-input" id="parentWhatsApp" name="parentWhatsApp" value="1" disabled>
                           <label class="custom-control-label" for="parentWhatsApp">Send to WhatsApp</label>
                         </div>
                         <div class="custom-control custom-checkbox">
-                          <input type="checkbox" class="custom-control-input" id="parentSMS" disabled>
+                          <input type="checkbox" class="custom-control-input" id="parentSMS" name="parentSMS" value="1" disabled>
                           <label class="custom-control-label" for="parentSMS">Send to SMS</label>
                         </div>
                       </div>
@@ -376,20 +348,20 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <!-- Staffs Group -->
                     <div class="form-group col-6">
                       <div class="custom-control custom-switch mb-2">
-                        <input type="checkbox" class="custom-control-input" id="toggleStaffs">
+                        <input type="checkbox" class="custom-control-input" id="toggleStaffs" name="toggleStaffs" value="1">
                         <label class="custom-control-label" for="toggleStaffs">Staffs</label>
                       </div>
                       <div>
                         <div class="custom-control custom-checkbox">
-                          <input type="checkbox" class="custom-control-input" id="staffEmail" disabled>
+                          <input type="checkbox" class="custom-control-input" id="staffEmail" name="staffEmail" value="1" disabled>
                           <label class="custom-control-label" for="staffEmail">Send Email</label>
                         </div>
                         <div class="custom-control custom-checkbox">
-                          <input type="checkbox" class="custom-control-input" id="staffWhatsApp" disabled>
+                          <input type="checkbox" class="custom-control-input" id="staffWhatsApp" name="staffWhatsApp" value="1" disabled>
                           <label class="custom-control-label" for="staffWhatsApp">Send to WhatsApp</label>
                         </div>
                         <div class="custom-control custom-checkbox">
-                          <input type="checkbox" class="custom-control-input" id="staffSMS" disabled>
+                          <input type="checkbox" class="custom-control-input" id="staffSMS" name="staffSMS" value="1" disabled>
                           <label class="custom-control-label" for="staffSMS">Send to SMS</label>
                         </div>
                       </div>
@@ -435,93 +407,7 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 
         <!-- Shortcut Modal -->
-        <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog"
-          aria-labelledby="defaultModalLabel" aria-hidden="true">
-          <div class="modal-dialog" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">&times;</span>
-                </button>
-              </div>
-              <div class="modal-body px-5">
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <!-- <a href="#" style="text-decoration: none;"> -->
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Dashboard</p>
-                    <!-- </a> -->
-                  </div>
-                  <div class="col-6 text-center con-item">
-                    <a href="../academics/" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-secondary control-panel-text">Academics</p>
-                    </a>
-                  </div>
-                </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center con-item">
-                    <a href="../lms" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-secondary control-panel-text">E-Learning</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center con-item">
-                    <a href="../messages" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-secondary control-panel-text">Messages</p>
-                    </a>
-                  </div>
-                </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center con-item">
-                    <a href="../shop" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-secondary control-panel-text">Shop</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center con-item">
-                    <a href="../hr/" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center text-white">
-                        <i class="fe fe-users fe-32 align-self-center"></i>
-                      </div>
-                      <p class="text-secondary control-panel-text">HR</p>
-                    </a>
-                  </div>
-                </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center con-item">
-                    <a href="../assessments" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-secondary control-panel-text">Assessments</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="#" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                      </div>
-                      <p class="text-muted">Settings</p>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
@@ -534,16 +420,48 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
   <script src="../js/tinycolor-min.js"></script>
   <script src="../js/config.js"></script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
 
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
+  <script>
+    $(function () {
+      function setToggle(id, on) {
+        var el = document.getElementById(id);
+        el.checked = !!Number(on);
+        el.dispatchEvent(new Event('change')); // the page's toggles listen natively
+      }
+      function popup(msg, ok) {
+        var d = $('<div class="popup"></div>').addClass(ok ? 'success' : 'error').text(msg).appendTo('body');
+        setTimeout(function () { d.remove(); }, 4000);
+      }
+      $('[data-target="#newModal"]').on('click', function () {
+        var f = $('#newForm'); f[0].reset(); f.find('[name=id]').val('');
+        ['toggleEndDate', 'toggleParents', 'toggleStaffs'].forEach(function (id) { setToggle(id, 0); });
+        $('#newModalLabel').text('Add New Notice'); $('#saveBtn').text('Add Notice');
+      });
+      $(document).on('click', '.edit-notice', function (e) {
+        e.preventDefault();
+        var n = $(this).data('notice'), f = $('#newForm');
+        f[0].reset(); f.find('[name=id]').val(n.id);
+        $('#subject').val(n.subject || n.title); $('#content').val(n.content); $('#start_date').val(n.start_date);
+        setToggle('toggleEndDate', n.end_date ? 1 : 0); $('#end_date').val(n.end_date || '');
+        setToggle('toggleParents', n.notify_parents); setToggle('toggleStaffs', n.notify_staff);
+        $('#parentEmail').prop('checked', !!Number(n.notify_parents_email));
+        $('#parentWhatsApp').prop('checked', !!Number(n.notify_parents_whatsapp));
+        $('#parentSMS').prop('checked', !!Number(n.notify_parents_sms));
+        $('#staffEmail').prop('checked', !!Number(n.notify_staff_email));
+        $('#staffWhatsApp').prop('checked', !!Number(n.notify_staff_whatsapp));
+        $('#staffSMS').prop('checked', !!Number(n.notify_staff_sms));
+        $('#newModalLabel').text('Edit Notice'); $('#saveBtn').text('Save Changes');
+        $('#newModal').modal('show');
+      });
+      $(document).on('click', '.delete-notice', function (e) {
+        e.preventDefault();
+        var d = $(this).data();
+        if (!confirm('Delete the notice "' + d.subject + '"?')) return;
+        $.post('delete-notice.php', { id: d.id }, null, 'json')
+          .done(function (r) { popup(r.message, r.success); if (r.success) setTimeout(function () { location.reload(); }, 900); })
+          .fail(function () { popup('Could not delete the notice.', false); });
+      });
+    });
   </script>
 
   <!-- add notice -->
@@ -617,9 +535,8 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
               displayPopup(response.message, false);
             }
           },
-          error: function (xhr, status, error) {
-            // Handle error
-            console.error(xhr.responseText);
+          error: function () {
+            displayPopup('Could not save the notice. Please try again.', false);
           }
         });
       });

@@ -1,749 +1,160 @@
-<?php require '../settings.php';
+<?php
+// Academics > Student > Attendance: the days a student was marked present or absent
+// (marked by class teachers), shown week by week for the chosen term.
+declare(strict_types=1);
 
-if (isset($_GET['reg'])) {
-  $reg = $_GET['reg'];
+require_once '../settings.php';
 
+$pageTitle  = 'Student Attendance';
+$activePage = 'students';
+$h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
-  $query = "SELECT * FROM students WHERE reg = :reg";
-  $stmt = $pdo->prepare($query);
-  $stmt->execute(['reg' => $reg]);
-  $student = $stmt->fetch(PDO::FETCH_ASSOC);
+// ?id= (student profile link); ?admission_no= and the old ?reg= also work
+$student = null;
+try {
+    if (!empty($_GET['id'])) {
+        $stmt = $pdo->prepare("SELECT s.id, s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class
+            FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.id = ?");
+        $stmt->execute([(int) $_GET['id']]);
+    } else {
+        $stmt = $pdo->prepare("SELECT s.id, s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class
+            FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.admission_no = ?");
+        $stmt->execute([(string) ($_GET['admission_no'] ?? $_GET['reg'] ?? '')]);
+    }
+    $student = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+} catch (PDOException $e) {
+    error_log('academics/attendance.php: ' . $e->getMessage());
+}
+if (!$student) {
+    header('Location: students.php');
+    exit;
 }
 
+// Date range: the chosen term from the academic calendar, else the last 14 weeks
+$terms = [];
+try {
+    $stmt = $pdo->prepare('SELECT term_id, start_date, end_date FROM academic_terms WHERE session = ? ORDER BY term_id');
+    $stmt->execute([$curr_session]);
+    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $t) {
+        $terms[(int) $t['term_id']] = $t;
+    }
+} catch (PDOException $e) {
+    // calendar not set up on this database
+}
+$chosen = (int) ($_GET['term'] ?? $term);
+if (isset($terms[$chosen])) {
+    $from = $terms[$chosen]['start_date'];
+    $to = $terms[$chosen]['end_date'];
+} else {
+    $to = date('Y-m-d');
+    $from = date('Y-m-d', strtotime('monday this week -13 weeks'));
+}
+
+$records = [];
+try {
+    $stmt = $pdo->prepare('SELECT date, status FROM attendance WHERE student_id = ? AND date BETWEEN ? AND ? ORDER BY date');
+    $stmt->execute([(int) $student['id'], $from, $to]);
+    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
+        $records[$r['date']] = $r['status'];
+    }
+} catch (PDOException $e) {
+    error_log('academics/attendance.php records: ' . $e->getMessage());
+}
+$present = count(array_filter($records, fn($s) => $s === 'Present'));
+$absent = count($records) - $present;
+$rate = $records ? round($present / count($records) * 100) : null;
+
+// Weeks (Monday to Friday) covering the range
+$weeks = [];
+$monday = strtotime('monday this week', strtotime($from));
+$end = strtotime($to);
+for ($w = $monday, $n = 1; $w <= $end && $n <= 20; $w = strtotime('+1 week', $w), $n++) {
+    $days = [];
+    for ($d = 0; $d < 5; $d++) {
+        $days[] = date('Y-m-d', strtotime("+$d day", $w));
+    }
+    $weeks[$n] = $days;
+}
+$dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+$termNames = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
+
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/sidebar.php';
 ?>
-
-<!doctype html>
-<html lang="en">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Rinda AMS | Rinda AMS</title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="../css/feather.css">
-  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .card {
-      border-radius: 8px;
-    }
-
-    .modal-shortcut .con-item {
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .modal-shortcut .con-item:hover {
-      transform: scale(1.05);
-    }
-  </style>
-</head>
-
-<body class="vertical  light  ">
-  <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
-          placeholder="Type something..." aria-label="Search">
-      </form>
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
-              <strong><?= $account_type; ?></strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item text-muted" href="#">Profile</a>
-            <a class="dropdown-item text-muted" href="#">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="row align-items-center my-3">
+          <div class="col">
+            <a href="student.php?admission_no=<?= rawurlencode((string) $student['admission_no']) ?>" class="text-muted small"><span class="fe fe-arrow-left mr-1"></span>Student profile</a>
+            <h2 class="page-title mb-0 mt-1"><?= $h($student['full_name']) ?>'s Class Attendance</h2>
+            <p class="text-muted mb-0"><?= $h($student['class'] ?? '') ?> &middot; <?= $h(date('j M Y', strtotime($from))) ?> – <?= $h(date('j M Y', strtotime($to))) ?></p>
           </div>
-        </li>
-      </ul>
-    </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
-              <g>
-                <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
-                <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
-                <polygon class="st0" points="78,33 15,33 24,15 87,15 	" />
-              </g>
-            </svg>
-          </a>
+          <?php if ($terms): ?>
+            <div class="col-auto">
+              <form method="get" class="form-inline">
+                <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
+                <select name="term" class="custom-select" onchange="this.form.submit()">
+                  <?php foreach ($terms as $tid => $t): ?>
+                    <option value="<?= $tid ?>"<?= $tid === $chosen ? ' selected' : '' ?>><?= $h($termNames[$tid] ?? "Term $tid") ?> <?= $h($curr_session) ?></option>
+                  <?php endforeach; ?>
+                </select>
+              </form>
+            </div>
+          <?php endif; ?>
         </div>
-        <!-- <div class="btn-box w-100 mt-4 mb-1">
-          <a href="../" class="btn mb-2 btn-primary btn-lg btn-block">
-            <i class="fe fe-arrow-left fe-12 mx-2"></i><span class="small">Back To Dashboard</span>
-          </a>
-        </div> -->
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="students.php">
-              <i class="fe fe-users fe-16"></i>
-              <span class="ml-3 item-text">Students</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="#">
-              <i class="fe fe-users fe-16"></i>
-              <span class="ml-3 item-text">Students</span>
-              </i>
-            </a>
-          </li>
 
+        <div class="row">
+          <div class="col-md-4 mb-3"><div class="card shadow"><div class="card-body"><small class="text-muted">Present</small><h3 class="mb-0 text-success"><?= $present ?></h3></div></div></div>
+          <div class="col-md-4 mb-3"><div class="card shadow"><div class="card-body"><small class="text-muted">Absent</small><h3 class="mb-0 text-danger"><?= $absent ?></h3></div></div></div>
+          <div class="col-md-4 mb-3"><div class="card shadow"><div class="card-body"><small class="text-muted">Attendance rate</small><h3 class="mb-0"><?= $rate === null ? '—' : $rate . '%' ?></h3></div></div></div>
+        </div>
 
-
-          <!-- Acadmics -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Academics</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="classes.php">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">Class</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="section.php">
-                <i class="fe fe-copy fe-16"></i>
-                <span class="ml-3 item-text">Section</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="subjects.php">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">Subject</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="class_management.php">
-                <i class="fe fe-fast-forward fe-16"></i>
-                <span class="ml-3 item-text">Class Management</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-          <!-- Admission -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Admission</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="admit_student.php">
-                <i class="fe fe-user-plus fe-16"></i>
-                <span class="ml-3 item-text">Admit New Student</span>
-                </i>
-              </a>
-            </li>
-            <!-- <li class="nav-item">
-              <a class="nav-link" href="enroll_student.php">
-                <i class="fe fe-user-plus fe-16"></i>
-                <span class="ml-3 item-text">Enroll into Islamiyyah</span>
-                </i>
-              </a>
-            </li> -->
-            <li class="nav-item">
-              <a class="nav-link" href="applications.php">
-                <i class="fe fe-file-plus fe-16"></i>
-                <span class="ml-3 item-text">Student Applications</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="admissions.php">
-                <i class="fe fe-file-text fe-16"></i>
-                <span class="ml-3 item-text">Admitted Students</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="parents.php">
-                <i class="fe fe-zoom-in fe-16"></i>
-                <span class="ml-3 item-text">Manage Student Parents</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-
-          <!-- Extra -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extra</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-slash fe-16"></i>
-                <span class="ml-3 item-text">Disable Students</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="parents.php">
-                <i class="fe fe-zoom-in fe-16"></i>
-                <span class="ml-3 item-text">Manage Parents</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="export-data.php">
-                <i class="fe fe-printer fe-16"></i>
-                <span class="ml-3 item-text">Students Export</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-      </nav>
-    </aside>
-    <main role="main" class="main-content">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="page-title"> <?= $student['fullname'] ?>'s Class Attendance </h2>
-              </div>
-              <div class="col-auto">
-                <a href="students.php">
-                  <button type="button" class="btn btn-primary"><span
-                      class="fe fe-corner-up-left fe-16 mr-3"></span>Students</button></a>
-              </div>
-            </div>
-
-            <!-- <p class="card-text">DataTables is a plug-in for the jQuery Javascript library. It is a highly flexible
-              tool, built upon the foundations of progressive enhancement, that adds all of these advanced features to
-              any HTML table. </p> -->
-            <div class="row my-4">
-
-              <!-- Small table -->
-              <div class="col-md-12">
-                <div class="card shadow">
-                  <div class="card-body">
-                    <!-- table -->
-                    <table class="table table-bordered">
-                      <thead>
-                        <tr>
-                          <th><i class="fe fe-1 fe-arrow-down"></i> Days | Weeks <i class="fe fe-1 fe-arrow-right"></i>
-                          </th>
-                          <td class="text-center">1</td>
-                          <td class="text-center">2</td>
-                          <td class="text-center">3</td>
-                          <td class="text-center">4</td>
-                          <td class="text-center">5</td>
-                          <td class="text-center">6</td>
-                          <td class="text-center">7</td>
-                          <td class="text-center">8</td>
-                          <td class="text-center">9</td>
-                          <td class="text-center">10</td>
-                          <td class="text-center">11</td>
-                          <td class="text-center">12</td>
-                          <td class="text-center">13</td>
-                          <td class="text-center">14</td>
-
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-
-
-
-                        </tr>
-                        <!-- Repeat the same pattern for the remaining months -->
-                        <tr>
-                          <td>Monday</td> <!-- February with 28/29 days, hence rowspan="28" -->
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td class="text-center"> - </td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                        </tr>
-                        <tr>
-                          <td>Tuesday</td> <!-- March with 31 days, hence rowspan="31" -->
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-x-circle" style="color: red"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-
-                        </tr>
-                        <tr>
-                          <td>Wednesday</td> <!-- April with 30 days, hence rowspan="30" -->
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-x-circle" style="color: red"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-x-circle" style="color: red"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-
-                        </tr>
-                        <tr>
-                          <td>Thursday</td> <!-- May with 31 days, hence -->
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td class="text-center"> - </td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-x-circle" style="color: red"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-
-                        </tr>
-                        <tr>
-                          <td>Friday</td> <!-- June with 30 days, hence -->
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-x-circle" style="color: red"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                          <td><i class=" fe fe-3 fe-x-circle" style="color: red"></i></td>
-                          <td><i class=" fe fe-3 fe-check-circle" style="color: greenyellow"></i></td>
-                        </tr>
-                        <tr>
-                          <td>Saturday</td> <!-- July with 31 days, hence -->
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                        </tr>
-                        <tr>
-                          <td>Sunday</td> <!-- August with 31 days, hence -->
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                          <td class="text-center"> - </td>
-                        </tr>
-
-                      </tbody>
-                    </table>
-
-                  </div>
-                </div>
-              </div> <!-- simple table -->
-            </div> <!-- end section -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
-
-      <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
+        <div class="card shadow mb-4">
+          <div class="card-body table-responsive">
+            <?php if (!$records): ?>
+              <p class="text-muted mb-3">No attendance has been marked for this student in this period yet.</p>
+            <?php endif; ?>
+            <table class="table table-bordered text-center mb-0">
+              <thead>
+                <tr>
+                  <th class="text-left">Day \ Week</th>
+                  <?php foreach ($weeks as $n => $days): ?>
+                    <th title="Week of <?= $h(date('j M', strtotime($days[0]))) ?>"><?= $n ?><br><small class="text-muted"><?= $h(date('j M', strtotime($days[0]))) ?></small></th>
+                  <?php endforeach; ?>
+                </tr>
+              </thead>
+              <tbody>
+                <?php foreach ($dayNames as $i => $dayName): ?>
+                  <tr>
+                    <td class="text-left"><?= $dayName ?></td>
+                    <?php foreach ($weeks as $days): ?>
+                      <?php $date = $days[$i]; $st = $records[$date] ?? null; ?>
+                      <td title="<?= $h(date('D j M Y', strtotime($date))) ?><?= $st ? ': ' . $h($st) : '' ?>">
+                        <?php if ($st === 'Present'): ?>
+                          <span class="fe fe-check-circle text-success" aria-label="Present"></span>
+                        <?php elseif ($st === 'Absent'): ?>
+                          <span class="fe fe-x-circle text-danger" aria-label="Absent"></span>
+                        <?php else: ?>
+                          <span class="text-muted">·</span>
+                        <?php endif; ?>
+                      </td>
+                    <?php endforeach; ?>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+            <small class="text-muted d-block mt-2">
+              <span class="fe fe-check-circle text-success"></span> Present &nbsp;
+              <span class="fe fe-x-circle text-danger"></span> Absent &nbsp;
+              <span class="text-muted">·</span> Not marked
+            </small>
           </div>
         </div>
       </div>
-
-
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../administration/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src='../js/jquery.dataTables.min.js'></script>
-  <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script src='../js/jquery.validate.min.js'></script>
-  <script>
-    $('.select2').select2({
-      theme: 'bootstrap4',
-    });
-    $('.select2-multi').select2({
-      multiple: true,
-      theme: 'bootstrap4',
-    });
-    $('.drgpicker').daterangepicker({
-      singleDatePicker: true,
-      timePicker: false,
-      showDropdowns: true,
-      locale: {
-        format: 'MM/DD/YYYY'
-      }
-    });
-    $('.time-input').timepicker({
-      'scrollDefault': 'now',
-      'zindex': '9999' /* fix modal open */
-    });
-    /** date range picker */
-    if ($('.datetimes').length) {
-      $('.datetimes').daterangepicker({
-        timePicker: true,
-        startDate: moment().startOf('hour'),
-        endDate: moment().startOf('hour').add(32, 'hour'),
-        locale: {
-          format: 'M/DD hh:mm A'
-        }
-      });
-    }
-    var start = moment().subtract(29, 'days');
-    var end = moment();
-
-    function cb(start, end) {
-      $('#reportrange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
-    }
-    $('#reportrange').daterangepicker({
-      startDate: start,
-      endDate: end,
-      ranges: {
-        'Today': [moment(), moment()],
-        'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-        'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-        'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-        'This Month': [moment().startOf('month'), moment().endOf('month')],
-        'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
-      }
-    }, cb);
-    cb(start, end);
-    $('.input-placeholder').mask("00/00/0000", {
-      placeholder: "__/__/____"
-    });
-    $('.input-zip').mask('00000-000', {
-      placeholder: "____-___"
-    });
-    $('.input-money').mask("#.##0,00", {
-      reverse: true
-    });
-    $('.input-phoneus').mask('(000) 000-0000');
-    $('.input-mixed').mask('AAA 000-S0S');
-    $('.input-ip').mask('0ZZ.0ZZ.0ZZ.0ZZ', {
-      translation: {
-        'Z': {
-          pattern: /[0-9]/,
-          optional: true
-        }
-      },
-      placeholder: "___.___.___.___"
-    });
-    // editor
-    var editor = document.getElementById('editor');
-    if (editor) {
-      var toolbarOptions = [
-        [{
-          'font': []
-        }],
-        [{
-          'header': [1, 2, 3, 4, 5, 6, false]
-        }],
-        ['bold', 'italic', 'underline', 'strike'],
-        ['blockquote', 'code-block'],
-        [{
-          'header': 1
-        },
-        {
-          'header': 2
-        }
-        ],
-        [{
-          'list': 'ordered'
-        },
-        {
-          'list': 'bullet'
-        }
-        ],
-        [{
-          'script': 'sub'
-        },
-        {
-          'script': 'super'
-        }
-        ],
-        [{
-          'indent': '-1'
-        },
-        {
-          'indent': '+1'
-        }
-        ], // outdent/indent
-        [{
-          'direction': 'rtl'
-        }], // text direction
-        [{
-          'color': []
-        },
-        {
-          'background': []
-        }
-        ], // dropdown with defaults from theme
-        [{
-          'align': []
-        }],
-        ['clean'] // remove formatting button
-      ];
-      var quill = new Quill(editor, {
-        modules: {
-          toolbar: toolbarOptions
-        },
-        theme: 'snow'
-      });
-    }
-    // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function () {
-      'use strict';
-      window.addEventListener('load', function () {
-        // Fetch all the forms we want to apply custom Bootstrap validation styles to
-        var forms = document.getElementsByClassName('needs-validation');
-        // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function (form) {
-          form.addEventListener('submit', function (event) {
-            if (form.checkValidity() === false) {
-              event.preventDefault();
-              event.stopPropagation();
-            }
-            form.classList.add('was-validated');
-          }, false);
-        });
-      }, false);
-    })();
-  </script>
-  <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
-  </script>
-  <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
-</body>
-
-</html>
+    </div>
+  </div>
+</main>
+<?php require_once __DIR__ . '/../includes/foot.php';

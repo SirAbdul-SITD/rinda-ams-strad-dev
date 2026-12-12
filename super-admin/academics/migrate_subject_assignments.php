@@ -52,7 +52,7 @@ try {
                 $clearStmt->execute();
                 
             } catch (PDOException $e) {
-                echo "<p>❌ Error migrating subject ID $subjectId: " . $e->getMessage() . "</p>";
+                error_log($e->getMessage());
                 $errors++;
             }
         }
@@ -104,6 +104,6 @@ try {
     }
     
 } catch (PDOException $e) {
-    echo "<p><strong>Error:</strong> " . $e->getMessage() . "</p>";
+    error_log($e->getMessage());
 }
 ?>

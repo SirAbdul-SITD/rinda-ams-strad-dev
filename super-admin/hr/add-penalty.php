@@ -1,5 +1,6 @@
 <?php
 require '../settings.php';
+require_once __DIR__ . '/../../includes/hr.php';
 
 header('Content-Type: application/json');
 
@@ -22,12 +23,15 @@ try {
     }
 
     // Get penalty type and its amount
-    $stmt = $pdo->prepare("SELECT id, amount FROM penalty_types WHERE id = ?");
+    $stmt = $pdo->prepare("SELECT id, amount, type_name FROM penalty_types WHERE id = ?");
     $stmt->execute([$type_id]);
     if ($stmt->rowCount() === 0) {
         throw new Exception('Penalty type not found');
     }
     $penalty_type = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (hr_is_attendance_penalty_name((string) $penalty_type['type_name'])) {
+        throw new Exception('Lateness and absence are already taken from staff attendance automatically, so this would charge the staff member twice.');
+    }
     $amount = floatval($penalty_type['amount']);
 
     // Check if penalty_type_id column exists

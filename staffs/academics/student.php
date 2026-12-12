@@ -19,8 +19,8 @@ if (!isset($_POST['admission_no'])) {
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Subjects - Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Subjects - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -135,6 +135,7 @@ if (!isset($_POST['admission_no'])) {
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
@@ -318,11 +319,11 @@ if (!isset($_POST['admission_no'])) {
                               <img src="../../uploads/student-profiles/2.jpeg" alt="Profile picture"
                                 class="avatar-img rounded-circle">
                             <?php } else { ?>
-                              <img src="https://strad.africa/uploads/student-profiles/1.jpeg" alt="Profile picture"
+                              <img src="../../uploads/student-profiles/1.jpeg" alt="Profile picture"
                                 class="avatar-img rounded-circle">
                             <?php }
                           } else { ?>
-                            <img src="https://strad.africa/uploads/student-profiles/<?= $student['photo'] ?>"
+                            <img src="../../uploads/student-profiles/<?= $student['photo'] ?>"
                               alt="Profile picture" class="avatar-img rounded-circle">
                           <?php } ?>
                         </span>
@@ -570,8 +571,7 @@ if (!isset($_POST['admission_no'])) {
             </div>
           </div> <!-- / .list-group -->
         </div>
-        <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-            disabled>Clear All</button> </div>
+        <div class="modal-footer"> <a href="messages.php" class="btn btn-secondary btn-block">See all messages</a> </div>
       </div>
     </div>
   </div>
@@ -670,6 +670,7 @@ if (!isset($_POST['admission_no'])) {
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
   <script src='../js/dropzone.min.js'></script>
+  <script src='../../includes/js/photo-dropzone.js'></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
@@ -681,21 +682,26 @@ if (!isset($_POST['admission_no'])) {
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script src='../js/jquery.validate.min.js'></script>
+  <script src='../js/select2.min.js'></script>
+  <script src='../js/jquery.timepicker.js'></script>
+  <script src='../js/jquery.mask.min.js'></script>
   <script>
     Dropzone.autoDiscover = false; // Disable auto initialization
 
     $(document).ready(function () {
       // Initialize Dropzone on the specific element
-      $("#my-dropzone").dropzone({
-        url: "upload.php",
-        paramName: "file", // Name of the file parameter to be sent to the server
-        maxFilesize: 50, // Maximum file size in MB
-        // Add more Dropzone options as needed
+      // Photo upload (iPhone HEIC photos are converted to JPG)
+      rindaPhotoDropzone('#my-dropzone', {
+        photo: '.avatar-xl img',
+        params: {
+          csrf_token: <?= json_encode($_SESSION['csrf_token'] ?? '') ?>,
+          student_id: <?= json_encode((int) ($student['id'] ?? 0)) ?>
+        }
       });
     });
   </script>
   <script>
-    document.getElementById('sectionSelect').addEventListener('change', function () {
+    document.getElementById('sectionSelect')?.addEventListener('change', function () {
       var sectionSelect = this.value;
       var classSelect = document.getElementById('classSelect');
       var studentSelect = document.getElementById('studentSelect');
@@ -740,7 +746,7 @@ if (!isset($_POST['admission_no'])) {
       }
     });
 
-    document.getElementById('classSelect').addEventListener('change', function () {
+    document.getElementById('classSelect')?.addEventListener('change', function () {
       var classSelect = this.value;
       var studentSelect = document.getElementById('studentSelect');
 
@@ -1204,17 +1210,6 @@ if (!isset($_POST['admission_no'])) {
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

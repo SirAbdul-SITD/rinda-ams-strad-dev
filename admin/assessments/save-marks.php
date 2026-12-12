@@ -23,12 +23,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
 
     if ($assessment_type) {
-        // Check if marks already exist for this student and assessment type
-        $query_check_marks = "SELECT * FROM assessment_marks WHERE student_id = :student_id AND assessment_id = :assessment_id AND session = :session AND term = :term AND subject_id = :subject_id AND class_id = :class_id";
+        // Find the existing mark the marks pages show: same student, subject,
+        // assessment, session and term, whatever class is recorded on it. (It
+        // used to match the class too, so a mark recorded under another class
+        // got a second copy instead of being corrected.) Oldest row first, the
+        // one the pages read.
+        $query_check_marks = "SELECT id FROM assessment_marks WHERE student_id = :student_id AND assessment_id = :assessment_id AND session = :session AND term = :term AND subject_id = :subject_id ORDER BY id ASC LIMIT 1";
         $stmt_check_marks = $pdo->prepare($query_check_marks);
         $stmt_check_marks->bindParam(':student_id', $student_id, PDO::PARAM_INT);
         $stmt_check_marks->bindParam(':subject_id', $subject_id, PDO::PARAM_INT);
-        $stmt_check_marks->bindParam(':class_id', $class_id, PDO::PARAM_INT);
         $stmt_check_marks->bindParam(':assessment_id', $assessment_id, PDO::PARAM_INT);
         $stmt_check_marks->bindParam(':session', $session);
         $stmt_check_marks->bindParam(':term', $term, PDO::PARAM_INT);
@@ -36,16 +39,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $existing_marks = $stmt_check_marks->fetch(PDO::FETCH_ASSOC);
 
         if ($existing_marks) {
-            // Update existing marks
-            $query_update_marks = "UPDATE assessment_marks SET mark = :marks WHERE student_id = :student_id AND assessment_id = :assessment_id AND session = :session AND term = :term AND subject_id = :subject_id AND class_id = :class_id";
-            $stmt_update_marks = $pdo->prepare($query_update_marks);
+            // Update that one mark only; its recorded class is left as it is.
+            $stmt_update_marks = $pdo->prepare("UPDATE assessment_marks SET mark = :marks WHERE id = :id");
             $stmt_update_marks->bindParam(':marks', $marks, PDO::PARAM_INT);
-            $stmt_update_marks->bindParam(':student_id', $student_id, PDO::PARAM_INT);
-            $stmt_update_marks->bindParam(':assessment_id', $assessment_id, PDO::PARAM_INT);
-            $stmt_update_marks->bindParam(':subject_id', $subject_id, PDO::PARAM_INT);
-            $stmt_update_marks->bindParam(':class_id', $class_id, PDO::PARAM_INT);
-            $stmt_update_marks->bindParam(':session', $session);
-            $stmt_update_marks->bindParam(':term', $term, PDO::PARAM_INT);
+            $stmt_update_marks->bindValue(':id', (int) $existing_marks['id'], PDO::PARAM_INT);
             $stmt_update_marks->execute();
             $response['success'] = true;
             $response['message'] = 'Marks updated successfully.';

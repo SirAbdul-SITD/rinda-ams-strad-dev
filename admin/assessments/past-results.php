@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Past Results - Assessments | Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Past Results - Assessments | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -99,7 +99,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -120,93 +121,13 @@
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-        </div>
-
-        <!-- Assessments -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Assessment</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="subjects.php">
-              <i class="fe fe-check-circle fe-16"></i>
-              <span class="ml-3 item-text">Mark by subject</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="students.php">
-              <i class="fe fe-user-check fe-16"></i>
-              <span class="ml-3 item-text">Mark by student</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-
-        <!-- Questions -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Questions</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="question-bank.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Bank</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="generate.php">
-              <i class="fe fe-sliders fe-16"></i>
-              <span class="ml-3 item-text">Generate</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-
-        <!-- Remarks -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Results</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="add-remarks.php">
-              <i class="fe fe-edit-3 fe-16"></i>
-              <span class="ml-3 item-text">Process result</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="#">
-              <i class="fe fe-tool fe-16"></i>
-              <span class="ml-3 item-text">Edit past results</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-      </nav>
-    </aside>
+    <?php require __DIR__ . '/sidebar.php'; ?>
     <script>
       function toggleButtonClass(button) {
         if (button.classList.contains('btn-secondary')) {
@@ -245,7 +166,7 @@
                                   echo '<option value="" selected disabled>No Previous Session Exist</option>';
                                 } else {
                                   echo "<option value='' selected>Select Session</option>";
-                                  foreach ($db_sessions as $db_session) :
+                                  foreach ($db_sessions as $db_session):
                                     $past_sessions = $db_session['session'];
                                     echo "<option value='$past_sessions'>$past_sessions Session</option>";
                                   endforeach;
@@ -296,7 +217,7 @@
                                   echo '<option value="" selected disabled>No Previous Session Exist</option>';
                                 } else {
                                   echo "<option value='' selected>Select Session</option>";
-                                  foreach ($db_sessions as $db_session) :
+                                  foreach ($db_sessions as $db_session):
                                     $past_sessions = $db_session['session'];
                                     echo "<option value='$past_sessions'>$past_sessions Session</option>";
                                   endforeach;
@@ -332,7 +253,8 @@
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -361,7 +283,8 @@
         </div>
       </div>
       <!-- Menu Modal -->
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -403,19 +326,11 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-secondary">Resources</p>
+                    <p class="text-secondary">E-learning</p>
                   </a>
                 </div>
               </div>
               <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Target</p>
-                  </a>
-                </div>
                 <div class="col-6 text-center">
                   <a href="../profile" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center text-white">
@@ -433,6 +348,7 @@
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
@@ -447,21 +363,10 @@
     function setCookie(name, value) {
       document.cookie = name + "=" + value + "; path=/";
 
-      setTimeout(function() {
+      setTimeout(function () {
         window.location.href = 'choose-templates.php';
       }, 1);
     }
-  </script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
   </script>
 </body>
 

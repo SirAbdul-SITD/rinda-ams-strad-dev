@@ -8,17 +8,15 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>IEP Categories | Rinda AMS</title>
+  <title>IEP Categories | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <!-- jquery -->
-  <script src="jquery-3.6.0.min.js"></script>
 
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
@@ -107,7 +105,7 @@
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
+            <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
           </a>
         </li>
         <li class="nav-item dropdown">
@@ -132,142 +130,14 @@
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
-              <g>
-                <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
-                <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
-                <polygon class="st0" points="78,33 15,33 24,15 87,15 	" />
-              </g>
-            </svg>
-          </a>
-        </div>
-
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">General Fees</span>
-              </i>
-            </a>
-          </li>
-
-
-
-          <li class="nav-item">
-            <a class="nav-link" href="invoices.php">
-              <i class="fe fe-users fe-16"></i>
-              <span class="ml-3 item-text">Student Invoices</span>
-              </i>
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="expenses.php">
-              <i class="fe fe-users fe-16"></i>
-              <span class="ml-3 item-text">School Expenses</span>
-              </i>
-            </a>
-          </li>
-
-          <!-- Subscriptions Types -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Subscriptions</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-
-            <li class="nav-item">
-              <a class="nav-link" href="breakfast.php">
-                <i class="fe fe-coffee fe-16"></i>
-                <span class="ml-3 item-text">Breakfast</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="lunch.php">
-                <i class="fe fe-slack fe-16"></i>
-                <span class="ml-3 item-text">Lunch</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="shuttle.php">
-                <i class="fe fe-truck fe-16"></i>
-                <span class="ml-3 item-text">Shuttle</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item active">
-              <a class="nav-link text-primary" href="#">
-                <i class="fe fe-briefcase fe-16"></i>
-                <span class="ml-3 item-text">IEP</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="shadow.php">
-                <i class="fe fe-award fe-16"></i>
-                <span class="ml-3 item-text">Shadow</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-
-          <!-- Hostel -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Hostel</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link text-muted" href="#">
-                <i class="fe fe-file-plus fe-16"></i>
-                <span class="ml-3 item-text">Hostels</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-muted" href="#">
-                <i class="fe fe-user-plus fe-16"></i>
-                <span class="ml-3 item-text">Room Types</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-muted" href="#">
-                <i class="fe fe-file-plus fe-16"></i>
-                <span class="ml-3 item-text">Membership</span>
-                </i>
-              </a>
-            </li>
-
-
-          </ul>
-
-          <!-- Extra -->
-
-      </nav>
-    </aside>
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -427,6 +297,7 @@
                   </button>
                 </div>
                 <div class="modal-body">
+                  <form id="newForm">
 
                   <div class="form-group">
                     <label for="category" class="col-form-label">Category</label>
@@ -473,7 +344,7 @@
                   </button>
                 </div>
                 <div class="modal-body">
-                  Are you sure you want to delete this fee?
+                  Delete this plan? Plans that students are or were subscribed to cannot be deleted.
                 </div>
                 <div class="modal-footer">
                   <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
@@ -483,117 +354,8 @@
             </div>
           </div>
 
-          <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog"
-            aria-labelledby="defaultModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-sm" role="document">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                    data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-                </div>
-                <div class="modal-body">
-                  <div class="list-group list-group-flush my-n3">
-                    <div class="list-group-item bg-transparent">
-                      <div class="row align-items-center">
-                        <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                          <div class="my-0 text-muted small">No notifications available</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div> <!-- / .list-group -->
-                </div>
-                <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block"
-                    data-dismiss="modal" disabled>Clear All</button> </div>
-              </div>
-            </div>
-          </div>
-          <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog"
-            aria-labelledby="defaultModalLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                  </button>
-                </div>
-                <div class="modal-body px-5">
-                  <div class="row align-items-center">
-                    <div class="col-6 text-center">
-                      <!-- <a href="#" style="text-decoration: none;"> -->
-                      <div class="squircle bg-success justify-content-center">
-                        <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-success">Dashboard</p>
-                      <!-- </a> -->
-                    </div>
-                    <div class="col-6 text-center con-item">
-                      <a href="../academics/" style="text-decoration: none;">
-                        <div class="squircle bg-secondary justify-content-center">
-                          <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                        </div>
-                        <p class="text-secondary control-panel-text">Academics</p>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="row align-items-center">
-                    <div class="col-6 text-center con-item">
-                      <a href="../lms" style="text-decoration: none;">
-                        <div class="squircle bg-secondary justify-content-center">
-                          <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                        </div>
-                        <p class="text-secondary control-panel-text">E-Learning</p>
-                      </a>
-                    </div>
-                    <div class="col-6 text-center con-item">
-                      <a href="../messages" style="text-decoration: none;">
-                        <div class="squircle bg-secondary justify-content-center">
-                          <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                        </div>
-                        <p class="text-secondary control-panel-text">Messages</p>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="row align-items-center">
-                    <div class="col-6 text-center con-item">
-                      <a href="../shop" style="text-decoration: none;">
-                        <div class="squircle bg-secondary justify-content-center">
-                          <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                        </div>
-                        <p class="text-secondary control-panel-text">Shop</p>
-                      </a>
-                    </div>
-                    <div class="col-6 text-center con-item">
-                      <a href="../hr/" style="text-decoration: none;">
-                        <div class="squircle bg-secondary justify-content-center text-white">
-                          <i class="fe fe-users fe-32 align-self-center"></i>
-                        </div>
-                        <p class="text-secondary control-panel-text">HR</p>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="row align-items-center">
-                    <div class="col-6 text-center con-item">
-                      <a href="../assessments" style="text-decoration: none;">
-                        <div class="squircle bg-secondary justify-content-center">
-                          <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                        </div>
-                        <p class="text-secondary control-panel-text">Assessments</p>
-                      </a>
-                    </div>
-                    <div class="col-6 text-center">
-                      <a href="#" style="text-decoration: none;">
-                        <div class="squircle bg-secondary justify-content-center">
-                          <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                        </div>
-                        <p class="text-muted">Settings</p>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
+          <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
@@ -617,17 +379,6 @@
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 
   <!-- edit fee -->
   <script>
@@ -685,10 +436,10 @@
         url: 'update-iep.php',
         type: 'POST',
         data: form.serialize(),
+        dataType: 'json',
         success: function (response) {
-          // Handle success
-          console.log(response);
-          displayPopup('Information updated successfully.', true);
+          if (!response.success) { displayPopup(response.message || 'Could not save the changes.', false); return; }
+          displayPopup(response.message || 'Information updated successfully.', true);
           // Optionally update the UI to reflect the changes
           // For example, update the title of the fee row
           $('#editModal').modal('hide');
@@ -735,6 +486,24 @@
             console.error(xhr.responseText);
           }
         });
+      });
+    });
+  </script>
+  <script>
+    // Delete a plan (refused when students are or were subscribed to it).
+    $(function () {
+      var removeId = null;
+      $('.table').on('click', '.dropdown-item.remove', function () {
+        removeId = $(this).closest('tr').find('.edit-iep-id').val();
+        $('#confirmationModal').modal('show');
+      });
+      $('#confirmationModal .confirm-remove').off('click').on('click', function () {
+        var btn = $(this).prop('disabled', true);
+        $.post('remove-plan.php', { kind: 'iep', id: removeId, csrf_token: <?= json_encode((string) ($_SESSION['csrf_token'] ?? '')) ?> }, null, 'json').done(function (r) {
+          $('#confirmationModal').modal('hide');
+          displayPopup(r.message, r.success);
+          if (r.success) { setTimeout(function () { location.reload(); }, 1000); }
+        }).fail(function () { displayPopup('Could not delete the plan. Try again.', false); }).always(function () { btn.prop('disabled', false); });
       });
     });
   </script>

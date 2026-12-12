@@ -1,4 +1,9 @@
-<?php require('../settings.php'); ?>
+<?php require('../settings.php');
+$class_id = null;
+if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
+  $class_id = (int) $_POST['class_id'];
+}
+?>
 <!doctype html>
 <html lang="en">
 
@@ -7,8 +12,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Students - Assessment | Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Students - Assessment | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -56,7 +61,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -78,6 +84,7 @@
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
@@ -109,10 +116,10 @@
               </i>
             </a>
           </li>
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="#">
+          <li class="nav-item">
+            <a class="nav-link" href="classes.php">
               <i class="fe fe-user-check fe-16"></i>
-              <span class="ml-3 item-text">Mark by student</span>
+              <span class="ml-3 item-text">Mark by Class</span>
               </i>
             </a>
           </li>
@@ -161,8 +168,8 @@
             </a>
           </li>
         </ul>
-  <!-- Assignments & Materials -->
-  <p class="text-muted nav-heading mt-4 mb-1">
+        <!-- Assignments & Materials -->
+        <p class="text-muted nav-heading mt-4 mb-1">
           <span>Teaching Resources</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
@@ -173,7 +180,7 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="materials.php">
+            <a class="nav-link" href="../resources/index.php">
               <i class="fe fe-file-text fe-16"></i>
               <span class="ml-3 item-text">Materials</span>
             </a>
@@ -188,7 +195,8 @@
             <div class="row align-items-center my-3">
               <div class="col">
                 <h2 class="mb-2 page-title">Assigned Students</h2>
-                <p class="mb-3">The following students are from classes assigned to you, Please select a students to add or update their assessment marks</p>
+                <p class="mb-3">The following students are from classes assigned to you, Please select a students to add
+                  or update their assessment marks</p>
               </div>
             </div>
             <div class="row my-4">
@@ -210,22 +218,70 @@
                       <tbody>
                         <?php
                         try {
-                          // Prepare SQL statement to fetch student data
-                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, a.teacher_id, a.class_id
-            FROM students s INNER JOIN classes c ON s.class_id = c.id OR s.2ndClass_id = c.id
-            LEFT JOIN assigned_classes a ON c.id = a.class_id
-            WHERE s.status = 1 AND a.teacher_id = :user";
-                          $stmt = $pdo->prepare($sql);
-                          $stmt->bindParam(':user', $user_id);
-                          $stmt->execute();
-                          $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          if (!empty($class_id)) {
+
+                            $sql = "
+      SELECT DISTINCT
+        s.admission_no,
+        s.id,
+        CONCAT(s.firstName, ' ', s.lastName) AS full_name,
+        c.class,
+        a.teacher_id,
+        a.class_id
+      FROM students s
+      INNER JOIN classes c
+        ON c.id IN (s.class_id, s.`2ndClass_id`)
+      INNER JOIN assigned_classes a
+        ON a.class_id = c.id
+      WHERE
+        s.status = 1
+        AND a.teacher_id = :user
+        AND (
+          s.class_id = :class_id1
+          OR s.`2ndClass_id` = :class_id2
+        )
+      ORDER BY c.class ASC, s.firstName ASC
+    ";
+
+                            $stmt = $pdo->prepare($sql);
+                            $stmt->bindValue(':user', $user_id, PDO::PARAM_INT);
+                            $stmt->bindValue(':class_id1', (int) $class_id, PDO::PARAM_INT);
+                            $stmt->bindValue(':class_id2', (int) $class_id, PDO::PARAM_INT);
+                            $stmt->execute();
+                            $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+                          } else {
+
+                            $sql = "
+                                      SELECT DISTINCT
+                                        s.admission_no,
+                                        s.id,
+                                        CONCAT(s.firstName, ' ', s.lastName) AS full_name,
+                                        c.class,
+                                        a.teacher_id,
+                                        a.class_id
+                                      FROM students s
+                                      INNER JOIN classes c
+                                        ON c.id IN (s.class_id, s.`2ndClass_id`)
+                                      INNER JOIN assigned_classes a
+                                        ON a.class_id = c.id
+                                      WHERE
+                                        s.status = 1
+                                        AND a.teacher_id = :user
+                                      ORDER BY c.class ASC, s.firstName ASC
+                                    ";
+
+                            $stmt = $pdo->prepare($sql);
+                            $stmt->bindValue(':user', $user_id, PDO::PARAM_INT);
+                            $stmt->execute();
+                            $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          }
                         } catch (PDOException $e) {
-                          // Handle database error
-                          echo 'Error: ' . $e->getMessage();
+                          error_log($e->getMessage());
                           die();
                         }
 
-                        foreach ($students as $index => $student) : ?>
+                        foreach ($students as $index => $student): ?>
                           <tr>
                             <td>
                               <?= $index + 1 ?>
@@ -244,7 +300,8 @@
                               <form action="student-assessment.php" method="POST">
                                 <input type="hidden" name="student" value="<?= $student['id']; ?>">
                                 <input type="hidden" name="class_id" value="<?= $student['class_id']; ?>">
-                                <button type="submit" class="btn  w-100 btn-primary"><i class="fe fe-user-check fe-16"></i> Process student assessment</button>
+                                <button type="submit" class="btn  w-100 btn-primary"><i
+                                    class="fe fe-user-check fe-16"></i> Process student assessment</button>
                               </form>
 
                             </td>
@@ -263,11 +320,13 @@
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -280,11 +339,12 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <a href="../academics/messages.php" class="btn btn-secondary btn-block">See all messages</a> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -375,17 +435,6 @@
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

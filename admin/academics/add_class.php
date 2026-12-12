@@ -2,12 +2,27 @@
 
 require('../settings.php');
 
-$user = 1;
+
+header('Content-Type: application/json; charset=utf-8');
+
+// CSRF validation
+$csrf = $_POST['csrf_token'] ?? '';
+if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    echo json_encode(['success' => false, 'message' => 'Invalid session. Please refresh and try again.']);
+    exit;
+}
+
+$user = (int) ($_SESSION['user_id'] ?? $_SESSION['staff_id'] ?? 1);
 
 // Check if class name and section are set in the POST data
 if (isset($_POST['class']) && isset($_POST['section_id'])) {
-    $class = $_POST['class'];
-    $section_id = $_POST['section_id'];
+    $class = trim($_POST['class']);
+    $section_id = (int) $_POST['section_id'];
+
+    if (strlen($class) > 100 || $class === '') {
+        echo json_encode(['success' => false, 'message' => 'Class name is required (max 100 characters).']);
+        exit;
+    }
 
     // Check if the class with the same name and section already exists
     $query = "SELECT c.*, s.section, s.id FROM classes c INNER JOIN sections s ON c.section_id = s.id WHERE c.class = :class AND s.section = :section_id";

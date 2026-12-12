@@ -1,74 +1,88 @@
 <?php
-// // Start or resume the session
-session_start();
+// Load centralized config
+require_once __DIR__ . '/../includes/config.php';
 
-ini_set('display_errors', 0);
+// Start or resume the session
+if (session_status() === PHP_SESSION_NONE) {
+	session_start();
+}
 
-// ini_set('display_errors', 1);
-// ini_set('display_startup_errors', 1);
-// error_reporting(E_ALL);
-
-
+// One CSRF token per session, used by every form and AJAX handler.
+if (empty($_SESSION['csrf_token'])) {
+	$_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 
 // Check if user ID and email session variables are not set
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
-	$_SESSION['redirect_url'] = $_SERVER['REQUEST_URI'];
-	// Redirect to login page
+	$_SESSION['redirect_url'] = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
 	header("Location: ../login.php");
 	exit();
-} elseif ($_SESSION['admin_rights'] != 1) {
-	// Unset all of the session variables
+} elseif (($_SESSION['admin_rights'] ?? 0) != 1) {
 	header("Location: ../access-denied.php");
 	exit();
 }
 
-
-
-
-// $servername = "localhost";
-// $username = "riidalms_gha_dev";
-// $password = "=%6[qU$}GTD03-I3{N";
-// $database = "riidalms_gha_dev";
-
-
-$servername = "localhost";
- $username = "stradafr_rindaams";
- $password = "e(K(ELs~5l7bRoHzCJ";
- $database = "stradafr_rindaams";
-
-
-// $servername = "localhost";
-// $username = "root";
-// $password = "";
-// $database = "gha";
-
-
-try {
-	$pdo = new PDO("mysql:host=$servername;dbname=$database;charset=utf8", $username, $password);
-
-	$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-	echo "Connection failed: " . $e->getMessage();
+// Must choose a new password first (temporary password or email used as password)
+if (!empty($_SESSION['must_change_password'])) {
+	require_once __DIR__ . '/../includes/account-security.php';
+	header('Location: ' . acct_prefix_to(__DIR__) . 'change-password.php');
+	exit();
 }
 
-$query_session = "SELECT * FROM `general_settings`";
-$stmt_session = $pdo->query($query_session);
-$session_row = $stmt_session->fetch(PDO::FETCH_ASSOC);
-$session = $session_row['curr_session'];
-$curr_session = $session_row['curr_session'];
-$term = $session_row['term_id'];
-$term_name = $session_row['curr_term'];
-$school_name = $session_row['school_name'];
-$school_email = $session_row['email'];
-$school_address = $session_row['address'];
-$days_opened = $session_row['days_opened'];
+// Create database connection
+$pdo = create_pdo();
+require_once __DIR__ . '/../includes/activity-log.php';
+activity_log_watch_posts('admin', $pdo);
+require_once __DIR__ . '/../includes/school-info.php';
+$SCH = school_info($pdo);
 
+// General Settings
+$curr_session = '';
+$session = '';
+$term = 0;
+$term_name = '';
+$school_name = '';
+$school_email = '';
+$school_address = '';
+$days_opened = 0;
 
-$user_id = $_SESSION['user_id'];
-$full_name = $_SESSION['first_name'] . ' ' . $_SESSION['last_name'];
-$account_type = $_SESSION['account_type'];
-$gender = $_SESSION['gender'];
+try {
+	$stmt_session = $pdo->query("SELECT * FROM general_settings LIMIT 1");
+	$session_row = $stmt_session->fetch();
 
+	if ($session_row) {
+		$session = (string) ($session_row['curr_session'] ?? '');
+		$curr_session = (string) ($session_row['curr_session'] ?? '');
+		$term = (int) ($session_row['term_id'] ?? 0);
+		$term_name = (string) ($session_row['curr_term'] ?? '');
+		$school_name = (string) ($session_row['school_name'] ?? '');
+		$school_email = (string) ($session_row['email'] ?? '');
+		$school_address = (string) ($session_row['address'] ?? '');
+		$days_opened = (int) ($session_row['days_opened'] ?? 0);
+	} else {
+		error_log("No general settings found in database");
+	}
+} catch (PDOException $e) {
+	error_log("Error fetching general settings: " . $e->getMessage());
+}
 
+// Sessions List
+$sessions = [];
+try {
+	$stmt = $pdo->query("SELECT session FROM sessions ORDER BY session DESC");
+	while ($row = $stmt->fetch()) {
+		if (isset($row['session'])) {
+			$sessions[] = (string) $row['session'];
+		}
+	}
+} catch (PDOException $e) {
+	error_log('Error loading sessions: ' . $e->getMessage());
+}
 
-$api_key = 'uR7zBKWFD1nyU63AWTvry6wNBFkJfRkCfz8LnuBf';
+// User Vars for UI
+$user_id = $_SESSION['user_id'] ?? 0;
+$full_name = (isset($_SESSION['first_name'], $_SESSION['last_name']))
+	? trim((string) $_SESSION['first_name'] . ' ' . (string) $_SESSION['last_name'])
+	: 'Admin';
+$account_type = (string) ($_SESSION['account_type'] ?? 'Admin');
+$gender = (string) ($_SESSION['gender'] ?? 'Male');

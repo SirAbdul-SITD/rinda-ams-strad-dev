@@ -2,7 +2,7 @@
 require_once 'settings.php';
 
 // Query to get all parent emails
-$query = "SELECT email FROM parents WHERE email IS NOT NULL";
+$query = "SELECT email FROM parents WHERE email IS NOT NULL AND status = 1";
 $stmt = $pdo->prepare($query);
 $stmt->execute();
 $parentEmails = $stmt->fetchAll(PDO::FETCH_COLUMN);
@@ -59,12 +59,12 @@ $message = "
         <div class='content'>
             <p>Dear Parent/Guardian,</p>
             <p>We are pleased to inform you that your child/ward has been successfully promoted to the next class for the upcoming academic session. This is a significant milestone, and we commend your child's/ward's hard work and dedication throughout the school year.</p>
-            <p>To view your child's/ward's new class assignment and the corresponding invoice, please log in to your dashboard by following <a href='https://application.strad.africa/'>this link</a>. We kindly request that you review the invoice and ensure timely payment to secure your child's/ward's place in the new class.</p>
+            <p>To view your child's/ward's new class assignment and the corresponding invoice, please log in to your dashboard by following <a href='{$SCH['application_portal_url']}/'>this link</a>. We kindly request that you review the invoice and ensure timely payment to secure your child's/ward's place in the new class.</p>
             <p>Thank you for your continued support and cooperation. We look forward to another successful academic year together.</p>
         </div>
         <div class='footer'>
             <p>Sincerely,</p>
-            <p>The Grithall Academy</p>
+            <p>The {$SCH['name']}</p>
             <p>This is an automated message. Please do not reply to this email.</p>
         </div>
     </div>
@@ -73,12 +73,12 @@ $message = "
 ";
 
 // Additional headers
-$headers = 'From: Grithall Academy <noreply@strad.africa>' . "\r\n";
+$headers = 'From: ' . $SCH['mail_from'] . "\r\n";
 $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 // Loop through each parent email and send the email
 foreach ($parentEmails as $email) {
-    if (mail($email, $subject, $message, $headers)) {
+    if (app_mail($email, $subject, $message, $headers)) {
         echo "Email sent successfully to $email<br>";
     } else {
         echo "Failed to send email to $email<br>";

@@ -1,88 +1,234 @@
 <?php
-// Start session
-session_start();
+declare(strict_types=1);
 
-// Enable error reporting for debugging
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+require('db.php');
+require_once __DIR__ . '/../includes/account-security.php';
+require_once __DIR__ . '/../includes/activity-log.php';
+activity_log_watch_login('staffs');
 
-// Log the request method and data
-error_log("validate_login.php accessed - Method: " . $_SERVER['REQUEST_METHOD']);
-error_log("POST data: " . print_r($_POST, true));
+// ---- Security headers ----
+header('Content-Type: application/json; charset=utf-8');
+header('X-Frame-Options: DENY');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
 
-// Use db.php for database connection (without session checks)
-require_once __DIR__ . '/db.php';
+// Helper for consistent responses
+function respond(array $payload, int $statusCode = 200): void
+{
+    http_response_code($statusCode);
+    echo json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
-// Check if form data is submitted via POST
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Initialize response array
-    $response = array();
+// Only accept POST
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    respond([
+        'success' => false,
+        'message' => 'Invalid request.'
+    ], 405);
+}
 
-    // Retrieve form data
-    $email = $_POST['email'] ?? null;
-    $password = $_POST['password'] ?? null;
+// ---- Session hardening ----
+$isHttps = secure_session_is_https();
 
-    error_log("Email: " . $email);
-    error_log("Password provided: " . ($password ? 'Yes' : 'No'));
+if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    ini_set('session.cookie_httponly', '1');
+    ini_set('session.cookie_samesite', 'Lax');
+    ini_set('session.cookie_secure', $isHttps ? '1' : '0'); // only secure on HTTPS
 
-    // Validate email and password
-    if (!empty($email) && !empty($password)) {
-        // Check if email exists in database
-        $query = "SELECT * FROM staffs WHERE email = :email";
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':email', $email);
-        $stmt->execute();
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    session_start();
+}
 
-        error_log("User found: " . ($user ? 'Yes' : 'No'));
+// ---- CSRF verification ----
+$csrf = $_POST['csrf_token'] ?? '';
+if (
+    !is_string($csrf) || $csrf === '' ||
+    empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token']) ||
+    !hash_equals($_SESSION['csrf_token'], $csrf)
+) {
+    respond([
+        'success' => false,
+        'message' => 'Invalid session. Please refresh and try again.'
+    ], 419);
+}
 
-        // Verify password if user exists
-        if ($user && password_verify($password, $user['password'])) {
-            error_log("Password verified successfully");
-            // Login successful
-            $response['success'] = true;
-            $response['message'] = 'Login successful.';
-            $response['sessionId'] = session_id(); // You can generate a custom session ID if needed
-            // After confirming the credentials
-            $_SESSION['user_id'] = $user['id']; // Set user ID
-            $_SESSION['email'] = $email; // Set email
+// ---- Basic throttle (session-based) ----
+if (!isset($_SESSION['login_attempts'], $_SESSION['login_attempts_time'])) {
+    $_SESSION['login_attempts'] = 0;
+    $_SESSION['login_attempts_time'] = time();
+} else {
+    if (time() - (int) $_SESSION['login_attempts_time'] > 600) { // 10 minutes
+        $_SESSION['login_attempts'] = 0;
+        $_SESSION['login_attempts_time'] = time();
+    }
+}
 
-            $_SESSION['first_name'] = $user['first_name'];
-            $_SESSION['last_name'] = $user['last_name'];
-            $_SESSION['account_type'] = $user['type'];
-            $_SESSION['gender'] = $user['gender'];
-            
-             if (isset($_SESSION['redirect_url'])) {
-            $redirect_url = $_SESSION['redirect_url'];
-            unset($_SESSION['redirect_url']); // Clear the saved URL from the session
-        } else {
-            $redirect_url = 'academics/index.php'; // Redirect to academics index page
-        }
-        
-       $response['redirect_url'] = $redirect_url;
+if ((int) $_SESSION['login_attempts'] >= 10) {
+    respond([
+        'success' => false,
+        'message' => 'Too many attempts. Please try again later.'
+    ], 429);
+}
 
-        } else {
-            error_log("Password verification failed");
-            // Login failed
-            $response['success'] = false;
-            $response['message'] = 'Incorrect email or password.';
-        }
-    } else {
-        error_log("Empty email or password");
-        // Invalid or missing email/password
-        $response['success'] = false;
-        $response['message'] = 'Please provide both email and password.';
+// ---- Inputs ----
+$email = isset($_POST['email']) ? trim((string) $_POST['email']) : '';
+$password = isset($_POST['password']) ? (string) $_POST['password'] : '';
+$rememberMe = isset($_POST['remember_me']) ? (int) $_POST['remember_me'] : 0;
+
+if ($email === '' || $password === '') {
+    $_SESSION['login_attempts']++;
+    respond([
+        'success' => false,
+        'message' => 'Please provide both email and password.'
+    ], 400);
+}
+
+$emailNormalized = mb_strtolower($email);
+
+if (!filter_var($emailNormalized, FILTER_VALIDATE_EMAIL)) {
+    $_SESSION['login_attempts']++;
+    respond([
+        'success' => false,
+        'message' => 'Incorrect email or password.'
+    ], 401);
+}
+
+// ---- Helper: allow only internal redirects ----
+function sanitize_redirect_url(string $url, string $default = 'administration/'): string
+{
+    $url = trim($url);
+
+    // Allow only relative paths (no scheme, no //, no backslashes)
+    if ($url === '' || str_contains($url, '://') || str_starts_with($url, '//') || str_contains($url, '\\')) {
+        return $default;
     }
 
-    // Output JSON response
-    header('Content-Type: application/json');
-    echo json_encode($response);
-} else {
-    error_log("Invalid request method: " . $_SERVER['REQUEST_METHOD']);
-    // If form data is not submitted via POST, return an error
-    $response['success'] = false;
-    $response['message'] = 'Invalid request.';
-    header('Content-Type: application/json');
-    echo json_encode($response);
+    // Must start with a safe relative prefix (optional rule; adjust if needed)
+    // If you want to allow any relative path, remove this if-block.
+    // if (!str_starts_with($url, 'administration/') && !str_starts_with($url, 'academics/')) {
+    //     return $default;
+    // }
+
+    // Prevent header injection
+    $url = str_replace(["\r", "\n"], '', $url);
+
+    return $url;
 }
-?>
+
+try {
+    // IMPORTANT: include gender since you store it in session
+    $query = "
+        SELECT *
+        FROM staffs
+        WHERE email = :email
+        LIMIT 1
+    ";
+
+    if (!isset($pdo) || !($pdo instanceof PDO)) {
+        respond([
+            'success' => false,
+            'message' => 'Server configuration error.'
+        ], 500);
+    }
+
+    $stmt = $pdo->prepare($query);
+    $stmt->execute([':email' => $emailNormalized]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    // Generic message to avoid account enumeration
+    if (!$user || !isset($user['password']) || !password_verify($password, (string) $user['password'])) {
+        $_SESSION['login_attempts']++;
+        respond([
+            'success' => false,
+            'message' => 'Incorrect email or password.'
+        ], 401);
+    }
+
+    // Disabled staff (HR > Staff status) may not sign in.
+    if ((int) ($user['status'] ?? 0) !== 1) {
+        $_SESSION['login_attempts']++;
+        respond([
+            'success' => false,
+            'message' => 'Your account is disabled. Please contact the school administrator.'
+        ], 403);
+    }
+
+    // Access check before writing session
+    $adminRights = (int) ($user['privilege'] ?? 0);
+    if ($adminRights !== 3) {
+        $_SESSION['login_attempts']++;
+        respond([
+            'success' => false,
+            'message' => 'Access Denied.',
+            'redirect_url' => 'access-denied.php'
+        ], 403);
+    }
+
+    // Successful login: regenerate session ID
+    session_regenerate_id(true);
+
+    // Optional: remember-me (simple approach)
+    // NOTE: "Real" remember-me should be a persistent token stored hashed in DB.
+    // This just extends session cookie lifetime if user checks remember me.
+    if ($rememberMe === 1) {
+        // Extend session cookie to 7 days (adjust)
+        $params = session_get_cookie_params();
+        setcookie(session_name(), session_id(), [
+            'expires' => time() + 60 * 60 * 24 * 7,
+            'path' => $params['path'] ?? '/',
+            'domain' => $params['domain'] ?? '',
+            'secure' => $isHttps,
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+    }
+
+    // Reset throttle on success
+    $_SESSION['login_attempts'] = 0;
+    $_SESSION['login_attempts_time'] = time();
+
+    // Store session data
+    $_SESSION['user_id'] = (int) $user['id'];
+    $_SESSION['email'] = (string) $user['email'];
+    $_SESSION['first_name'] = (string) ($user['first_name'] ?? '');
+    $_SESSION['last_name'] = (string) ($user['last_name'] ?? '');
+    $_SESSION['account_type'] = (string) ($user['type'] ?? '');
+    $_SESSION['gender'] = (string) ($user['gender'] ?? '');
+    $_SESSION['admin_rights'] = $adminRights;
+    // Temporary password, or still signing in with their email address: choose a new one first.
+    if (staff_needs_new_password($user, $password)) {
+        $_SESSION['must_change_password'] = 1;
+    } else {
+        unset($_SESSION['must_change_password']);
+    }
+
+    // Redirect logic (sanitized)
+    if (isset($_SESSION['redirect_url']) && is_string($_SESSION['redirect_url'])) {
+        $redirect_url = sanitize_redirect_url($_SESSION['redirect_url'], 'academics/');
+        unset($_SESSION['redirect_url']);
+    } else {
+        $redirect_url = 'academics/';
+    }
+
+    if (!empty($_SESSION['must_change_password'])) {
+        $_SESSION['after_password_change'] = $redirect_url;
+        $redirect_url = 'change-password.php';
+    }
+
+    respond([
+        'success' => true,
+        'message' => 'Login successful.',
+        'redirect_url' => $redirect_url
+    ], 200);
+
+} catch (Throwable $e) {
+    // Log internally in real deployment (error_log)
+    // error_log($e);
+    respond([
+        'success' => false,
+        'message' => 'An error occurred. Please try again.'
+    ], 500);
+}

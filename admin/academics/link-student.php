@@ -1,6 +1,6 @@
 <?php require('../settings.php');
+if (!isset($_POST['parent_id'])) { header('Location: parents.php'); exit; }
 $parent_id = $_POST['parent_id'];
-$id = $_POST['id'];
 ?>
 <!doctype html>
 <html lang="en">
@@ -10,8 +10,8 @@ $id = $_POST['id'];
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Link Student - Academics | Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Link Student - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -88,7 +88,8 @@ $id = $_POST['id'];
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -109,129 +110,13 @@ $id = $_POST['id'];
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-        </div>
-
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-              </i>
-            </a>
-          </li>
-
-
-          <!-- Acadmics -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Academics</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="students.php">
-                <i class="fe fe-users fe-16"></i>
-                <span class="ml-3 item-text">My Students</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="subjects.php">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">My Subject</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="classes.php">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">My Classes</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-          <!-- Admission -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>General</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="all-students.php">
-                <i class="fe fe-users fe-16"></i>
-                <span class="ml-3 item-text">All Students</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="all-subjects.php">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">All Subject</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="all-classes.php">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">All Classes</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="class_management.php">
-                <i class="fe fe-fast-forward fe-16"></i>
-                <span class="ml-3 item-text">Class Management</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-
-          <!-- Extra -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extra</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-slash fe-16"></i>
-                <span class="ml-3 item-text">Disable Students</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item active">
-              <a class="nav-link text-primary" href="parents.php">
-                <i class="fe fe-zoom-in fe-16"></i>
-                <span class="ml-3 item-text">Manage Parents</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-      </nav>
-    </aside>
+    <?php require __DIR__ . '/sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -272,11 +157,11 @@ $id = $_POST['id'];
                           $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (PDOException $e) {
                           // Handle database error
-                          echo 'Error: ' . $e->getMessage();
+                          error_log($e->getMessage());
                           die();
                         }
 
-                        foreach ($students as $index => $student) : ?>
+                        foreach ($students as $index => $student): ?>
 
                           <tr>
                             <td>
@@ -289,7 +174,7 @@ $id = $_POST['id'];
                               <?= $student['firstName'] . ' ' . $student['lastName'] ?>
                             </td>
 
-                            
+
                             <form class='update_form' method='POST'>
                               <td>
                                 <select class="form-control select1" required name="relationship">
@@ -301,7 +186,8 @@ $id = $_POST['id'];
                               </td>
                               <input type='hidden' name='id' value='<?= $student['id'] ?>'>
                               <input type='hidden' name='parent_id' value='<?= $parent_id ?>'>
-                              <td><button type='submit' class='btn btn-sm w-100 btn-success'>Link As Dependant</button></td>
+                              <td><button type='submit' class='btn btn-sm w-100 btn-success'>Link As Dependant</button>
+                              </td>
                             </form>
                           </tr>
                         <?php endforeach; ?>
@@ -320,11 +206,13 @@ $id = $_POST['id'];
 
 
       <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -337,13 +225,15 @@ $id = $_POST['id'];
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
 
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -385,19 +275,11 @@ $id = $_POST['id'];
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-secondary">Resources</p>
+                    <p class="text-secondary">E-learning</p>
                   </a>
                 </div>
               </div>
               <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Target</p>
-                  </a>
-                </div>
                 <div class="col-6 text-center">
                   <a href="../profile" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center text-white">
@@ -414,13 +296,15 @@ $id = $_POST['id'];
       </div>
 
       <!-- Assign Warning Modal -->
-      <div class="modal fade" id="warningModel" tabindex="-1" role="dialog" aria-labelledby="warningModelTitle" aria-hidden="true">
+      <div class="modal fade" id="warningModel" tabindex="-1" role="dialog" aria-labelledby="warningModelTitle"
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="modal-content">
             <div class="modal-header justify-content-center">
               <h5 class="modal-title text-center" id="warningModelTitle">Confirm Link</h5>
             </div>
-            <div class="modal-body">Are you sure you want to link this student as a dependant? Parents are able to manage all dependant info and manage invoices</div>
+            <div class="modal-body">Are you sure you want to link this student as a dependant? Parents are able to
+              manage all dependant info and manage invoices</div>
             <div class="modal-footer">
               <button type="button" class="btn mb-2 btn-secondary" data-dismiss="modal">Cancel</button>
               <button type="button" class="btn mb-2 btn-primary" id="link_button">Link Dependant</button>
@@ -432,6 +316,7 @@ $id = $_POST['id'];
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
@@ -461,53 +346,53 @@ $id = $_POST['id'];
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 1000);
     }
 
 
-     $(document).ready(function () {
-  // Listen for submission of any form with class 'update_form'
-  $(document).on('submit', '.update_form', function (event) {
-    event.preventDefault(); // Prevent default form submission
+    $(document).ready(function () {
+      // Listen for submission of any form with class 'update_form'
+      $(document).on('submit', '.update_form', function (event) {
+        event.preventDefault(); // Prevent default form submission
 
-    var $form = $(this); // Get the specific form instance
-    var formData = $form.serialize(); // Serialize form data
+        var $form = $(this); // Get the specific form instance
+        var formData = $form.serialize(); // Serialize form data
 
-    // Show confirmation modal
-    $('#warningModel').modal('show');
+        // Show confirmation modal
+        $('#warningModel').modal('show');
 
-    // Handle confirmation click
-    $('#link_button').off('click').on('click', function () {
-      // Send data via AJAX
-      $.ajax({
-        url: 'proccess_link.php', // Update to your actual processing script
-        type: 'POST',
-        data: formData,
-        dataType: 'json',
-        success: function (response) {
-          // Handle the server response
-          if (response.success) {
-            displayPopup(response.message, true);
-            setTimeout(function () {
-              location.reload(); // Reload the page after 1 second
-            }, 1000);
-          } else {
-            displayPopup(response.message, false);
-          }
-        },
-        error: function (xhr, status, error) {
-          console.error('AJAX Error:', xhr.responseText);
-          displayPopup('An error occurred. Please try again.', false);
-        }
+        // Handle confirmation click
+        $('#link_button').off('click').on('click', function () {
+          // Send data via AJAX
+          $.ajax({
+            url: 'proccess_link.php', // Update to your actual processing script
+            type: 'POST',
+            data: formData,
+            dataType: 'json',
+            success: function (response) {
+              // Handle the server response
+              if (response.success) {
+                displayPopup(response.message, true);
+                setTimeout(function () {
+                  location.reload(); // Reload the page after 1 second
+                }, 1000);
+              } else {
+                displayPopup(response.message, false);
+              }
+            },
+            error: function (xhr, status, error) {
+              console.error('AJAX Error:', xhr.responseText);
+              displayPopup('An error occurred. Please try again.', false);
+            }
+          });
+
+          // Close the modal (optional)
+          $('#warningModel').modal('hide');
+        });
       });
-
-      // Close the modal (optional)
-      $('#warningModel').modal('hide');
     });
-  });
-});
 
   </script>
   <script>
@@ -520,17 +405,6 @@ $id = $_POST['id'];
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

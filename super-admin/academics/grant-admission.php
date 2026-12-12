@@ -37,20 +37,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $pronoun = 'her';
     }
 
-    // Get the last admission number
-    $sqlCheckAdmission = "SELECT admission_no FROM `students` ORDER BY `id` DESC LIMIT 1";
-    $stmtCheckAdmission = $pdo->prepare($sqlCheckAdmission);
-    $stmtCheckAdmission->execute();
-    $existingAdmissions = $stmtCheckAdmission->fetch(PDO::FETCH_ASSOC);
-
-    $last_admission_no = $existingAdmissions ? $existingAdmissions['admission_no'] : "GHA/2017/0000";
-
-    // Generate new admission number
-    $prefix = "GHA/2017/";
-    $numeric_part = substr($last_admission_no, strlen($prefix)); // Get the numeric part
-    $numeric_part = (int) $numeric_part + 1; // Increment
-    $numeric_part = str_pad($numeric_part, 4, '0', STR_PAD_LEFT); // Pad with leading zeros
-    $admission_no = $prefix . $numeric_part;
+    require_once __DIR__ . '/admission-number.php';
+    $admission_no = next_admission_no($pdo);
 
     // Prepare the SQL query
     $sql = "
@@ -142,7 +130,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class='content'>
                             <p>Assalamu Alaikum</p>
                             <p>
-                            On behalf of Grit Hall Academy, I am pleased to inform you that your ward, $name, has been given a space as a pupil at our school ON PROBATION, PROVIDED THAT $pronounB FULFILLS ALL REQUIREMENTS FOR THE CLASS AT THE END OF THE SESSION.
+                            On behalf of {$SCH['name']}, I am pleased to inform you that your ward, $name, has been given a space as a pupil at our school ON PROBATION, PROVIDED THAT $pronounB FULFILLS ALL REQUIREMENTS FOR THE CLASS AT THE END OF THE SESSION.
                             </p>
                             <p>
                             Based on $pronoun age and the assessment done, your ward is considered for placement into the $class class for the $curr_session $term_name of the $curr_session academic session, BI'ITHNILLAH.
@@ -151,7 +139,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             Kindly meet the Administrative Officer for other necessary procedures before the school's resumption on the 16th of September, 2024.
                             </p>
                             <p>
-                            We look forward to your ward having a beneficial and successful stay with us at GRIT HALL ACADEMY.
+                            We look forward to your ward having a beneficial and successful stay with us at {$SCH['name_upper']}.
                             </p>
                             <p>
                             Bismillah, to great heights together, In Shaa Allah.
@@ -170,11 +158,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </html>";
 
           // Additional headers
-          $headers = 'From: Grithall Academy <noreply@strad.africa>' . "\r\n";
+          $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
           $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
           // Send email
-          mail($email, $subject, $message, $headers);
+          app_mail($email, $subject, $message, $headers);
 
 
 
@@ -218,7 +206,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 $payment_term = $index + 1;
 
-                $invoice_ref = 'GHA_inv' . time();
+                $invoice_ref = 'GHA_inv' . time() . bin2hex(random_bytes(3));
 
                 $insertQuery = "INSERT INTO fees_invoices (fee_id, invoice_ref, student_id, class_id, type, amount, validity, session, term) 
             VALUES (:fee_id, :invoice_ref, :student_id, :class_id, :type, :amount, :validity, :session, :term)";
@@ -264,7 +252,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   } catch (Exception $e) {
     // Rollback transaction on exception
     $pdo->rollBack();
-    $response = ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
+    $response = ['success' => false, 'message' => 'An error occurred. Please try again.'];
   }
 } else {
   // If the request method is not POST, return an error response

@@ -3,11 +3,24 @@
 require('../settings.php');
 
 
-$user = 1;
+header('Content-Type: application/json; charset=utf-8');
 
+// CSRF validation
+$csrf = $_POST['csrf_token'] ?? '';
+if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    echo json_encode(['success' => false, 'message' => 'Invalid session. Please refresh and try again.']);
+    exit;
+}
+
+$user = (int) ($_SESSION['user_id'] ?? $_SESSION['staff_id'] ?? 1);
 
 if (isset($_POST['section'])) {
-    $section = $_POST['section'];
+    $section = trim($_POST['section']);
+
+    if (strlen($section) > 50 || $section === '') {
+        echo json_encode(['success' => false, 'message' => 'Section name is required (max 50 characters).']);
+        exit;
+    }
 
 
        // Add section

@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Profile Dashboard - Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Profile Dashboard - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -114,6 +114,7 @@
             <hr width="80%">
             <a class="dropdown-item" href="profile.php">Profile</a>
             <a class="dropdown-item" href="edit_profile.php">Edit Profile</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
@@ -186,13 +187,19 @@
 
         <!-- Penalties -->
         <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Disciplinary</span>
+          <span>Pay &amp; Discipline</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
           <li class="nav-item">
             <a class="nav-link" href="penalties.php">
               <i class="fe fe-alert-triangle fe-16"></i>
               <span class="ml-3 item-text">Penalties</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="payslips.php">
+              <i class="fe fe-dollar-sign fe-16"></i>
+              <span class="ml-3 item-text">My Payslips</span>
             </a>
           </li>
         </ul>

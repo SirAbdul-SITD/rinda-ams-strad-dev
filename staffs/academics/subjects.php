@@ -10,7 +10,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>All Subjects - Academics | Rinda AMS</title>
+  <title>All Subjects - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -78,7 +78,7 @@
 
 <body class="vertical  light  ">
   <div class="wrapper">
-   
+
     <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
       <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
         <i class="fe fe-x"><span class="sr-only"></span></i>
@@ -209,13 +209,15 @@
                     $query = "SELECT s.*, c.class, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name 
                     FROM subjects s 
                     INNER JOIN classes c ON s.class_id = c.id 
-                    INNER JOIN assigned_subjects asub ON s.id = asub.subject_id
-                    LEFT JOIN staffs u ON asub.teacher_id = u.id
-                    WHERE s.status = 1 AND c.status = 1 AND asub.teacher_id = :user_id
+                    LEFT JOIN staffs u ON u.id = :me
+                    WHERE s.status = 1 AND c.status = 1 AND (s.assigned = :me2 OR s.id IN (SELECT asub.subject_id FROM assigned_subjects asub WHERE asub.teacher_id = :me3))
                     ORDER BY s.class_id ASC, s.subject ASC";
 
                     $stmt = $pdo->prepare($query);
-                    $stmt->bindParam(':user_id', $user_id);
+                    // Subjects this teacher teaches: set on the subject (super-admin/admin) or in assigned_subjects.
+                    $stmt->bindValue(':me', (int) $user_id, PDO::PARAM_INT);
+                    $stmt->bindValue(':me2', (int) $user_id, PDO::PARAM_INT);
+                    $stmt->bindValue(':me3', (int) $user_id, PDO::PARAM_INT);
                     $stmt->execute();
                     $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -317,8 +319,7 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
+            <div class="modal-footer"> <a href="messages.php" class="btn btn-secondary btn-block">See all messages</a> </div>
           </div>
         </div>
       </div>
@@ -503,31 +504,31 @@
     const forceAssignBtn = document.getElementById("force_assign");
     if (forceAssignBtn) {
       forceAssignBtn.addEventListener("click", function () {
-      $.ajax({
-        type: 'POST',
-        url: 'force_assign_subject_teacher.php',
-        data: $('.assign_subject_form').serialize(),
-        dataType: 'json',
-        beforeSend: function () {
-          $('#warningModel').modal('hide');
-        },
-        success: function (response) {
-          if (response.success) {
-            displayPopup(response.message, true);
-            // Refresh the page after 2 seconds
-            setTimeout(function () {
-              location.reload();
-            }, 2000);
-          } else {
-            displayPopup(response.message, false);
-          }
-        },
-        error: function (xhr, status, error) {
-          displayPopup('Error occurred during request. Contact Admin', false);
-          // console.error('Error:', error); // Log the error to the console for debugging
-        },
+        $.ajax({
+          type: 'POST',
+          url: 'force_assign_subject_teacher.php',
+          data: $('.assign_subject_form').serialize(),
+          dataType: 'json',
+          beforeSend: function () {
+            $('#warningModel').modal('hide');
+          },
+          success: function (response) {
+            if (response.success) {
+              displayPopup(response.message, true);
+              // Refresh the page after 2 seconds
+              setTimeout(function () {
+                location.reload();
+              }, 2000);
+            } else {
+              displayPopup(response.message, false);
+            }
+          },
+          error: function (xhr, status, error) {
+            displayPopup('Error occurred during request. Contact Admin', false);
+            // console.error('Error:', error); // Log the error to the console for debugging
+          },
+        });
       });
-    });
     }
   </script>
   <script>
@@ -809,7 +810,7 @@
     })();
   </script>
   <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
       // Check if table exists and has data before initializing DataTables
       if ($('#dataTable-1').length && $('#dataTable-1 tbody tr').length > 0) {
         try {
@@ -831,17 +832,6 @@
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

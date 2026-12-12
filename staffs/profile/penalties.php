@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>My Penalties - Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>My Penalties - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -137,7 +137,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -159,6 +160,7 @@
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
@@ -231,13 +233,19 @@
 
         <!-- Penalties -->
         <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Disciplinary</span>
+          <span>Pay &amp; Discipline</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
           <li class="nav-item active">
             <a class="nav-link text-primary" href="penalties.php">
               <i class="fe fe-alert-triangle fe-16"></i>
               <span class="ml-3 item-text">Penalties</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="payslips.php">
+              <i class="fe fe-dollar-sign fe-16"></i>
+              <span class="ml-3 item-text">My Payslips</span>
             </a>
           </li>
         </ul>
@@ -289,22 +297,23 @@
                       <tbody>
                         <?php
                         // Show only penalties for the logged-in staff
-                        $sql = "SELECT * FROM penalties WHERE staff_id = :user_id ORDER BY date DESC";
+                        $sql = "SELECT p.*, DATE_FORMAT(pr.month, '%M %Y') AS payroll_month FROM penalties p LEFT JOIN payroll pr ON pr.id = p.payroll_id WHERE p.staff_id = :user_id ORDER BY p.date DESC";
                         $stmt = $pdo->prepare($sql);
                         $stmt->bindParam(':user_id', $user_id);
                         $stmt->execute();
                         $penalties = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         foreach ($penalties as $index => $penalty):
-                          $statusClass = $penalty['status'] === 'active' ? 'status-active' : 'status-resolved';
-                        ?>
-                        <tr>
-                          <td><?= $index + 1 ?></td>
-                          <td><?= htmlspecialchars($penalty['type']) ?></td>
-                          <td><?= htmlspecialchars($penalty['description']) ?></td>
-                          <td><?= number_format($penalty['amount'], 2) ?></td>
-                          <td><?= date('M d, Y', strtotime($penalty['date'])) ?></td>
-                          <td><span class="penalty-status <?= $statusClass ?>"><?= ucfirst($penalty['status']) ?></span></td>
-                        </tr>
+                          $statusClass = $penalty['status'] === 'resolved' ? 'status-resolved' : 'status-active';
+                          ?>
+                          <tr>
+                            <td><?= $index + 1 ?></td>
+                            <td><?= htmlspecialchars($penalty['type']) ?></td>
+                            <td><?= htmlspecialchars($penalty['description']) ?></td>
+                            <td>&#8358;<?= number_format((float) $penalty['amount'], 2) ?><?php if (!empty($penalty['payroll_month'])): ?><div class="small text-muted">From <?= htmlspecialchars($penalty['payroll_month']) ?> pay</div><?php endif; ?></td>
+                            <td><?= date('M d, Y', strtotime($penalty['date'])) ?></td>
+                            <td><span class="penalty-status <?= $statusClass ?>"><?= ucfirst($penalty['status']) ?></span>
+                            </td>
+                          </tr>
                         <?php endforeach; ?>
                       </tbody>
                     </table>
@@ -342,17 +351,6 @@
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
-</html> 
+</html>

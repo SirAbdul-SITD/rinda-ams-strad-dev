@@ -16,8 +16,8 @@ if (isset($_POST['id'])) {
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Manage Parent - Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Manage Parent - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -109,7 +109,8 @@ if (isset($_POST['id'])) {
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -131,6 +132,7 @@ if (isset($_POST['id'])) {
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
@@ -244,32 +246,18 @@ if (isset($_POST['id'])) {
       $student_id = $_POST['id'];
 
       try {
-        // Query the parent_student table to get parent IDs associated with the student ID
-        $sql = "SELECT parent_id FROM parent_student WHERE student_id = :student_id";
+        // Single JOIN query instead of N+1 loop
+        $sql = "SELECT p.id, p.firstName, p.lastName, p.email, p.phoneNumber, p.occupation, ps.relationship_type
+                FROM parents p
+                INNER JOIN parent_student ps ON p.id = ps.parent_id
+                WHERE ps.student_id = :student_id AND ps.status = 1";
         $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':student_id', $student_id);
+        $stmt->bindParam(':student_id', $student_id, PDO::PARAM_INT);
         $stmt->execute();
-        $parent_student_rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        // Fetch parent information from the parents table for each parent ID
-        $parents = [];
-        foreach ($parent_student_rows as $row) {
-          $parent_id = $row['parent_id'];
-          $sql_parent = "SELECT p.id, p.firstName, p.lastName, p.email, p.phoneNumber, p.occupation, ps.relationship_type
-                           FROM parents p
-                           INNER JOIN parent_student ps ON p.id = ps.parent_id
-                           WHERE p.id = :parent_id";
-          $stmt_parent = $pdo->prepare($sql_parent);
-          $stmt_parent->bindParam(':parent_id', $parent_id);
-          $stmt_parent->execute();
-          $parent = $stmt_parent->fetch(PDO::FETCH_ASSOC);
-          if ($parent) {
-            $parents[] = $parent;
-          }
-        }
+        $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);
       } catch (PDOException $e) {
         // Handle database error
-        echo 'Error: ' . $e->getMessage();
+        error_log($e->getMessage());
         die();
       }
     } else {
@@ -285,6 +273,9 @@ if (isset($_POST['id'])) {
             <div class="row align-items-center my-3">
               <div class="col">
                 <h2 class="mb-2 page-title">Parents List</h2>
+              </div>
+              <div class="col-auto">
+                <a href="message-class.php" class="btn btn-primary btn-sm"><span class="fe fe-send mr-1"></span> Message a class</a>
               </div>
 
             </div>
@@ -305,8 +296,8 @@ if (isset($_POST['id'])) {
                         </tr>
                       </thead>
                       <tbody>
-                        <?php if (!empty($parents)) : ?>
-                          <?php foreach ($parents as $index => $parent) : ?>
+                        <?php if (!empty($parents)): ?>
+                          <?php foreach ($parents as $index => $parent): ?>
                             <tr>
                               <td>
                                 <?= $index ?>
@@ -324,7 +315,8 @@ if (isset($_POST['id'])) {
                                 <?= $parent['phoneNumber'] ?>
                               </td>
                               <td>
-                                <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
+                                  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                   <span class="text-muted sr-only">Action</span>
                                 </button>
                                 <div class="dropdown-menu dropdown-menu-right">
@@ -337,7 +329,7 @@ if (isset($_POST['id'])) {
                               </td>
                             </tr>
                           <?php endforeach; ?>
-                        <?php else : ?>
+                        <?php else: ?>
                           <tr>
                             <td colspan="6" class="text-center">No parents found for this student.</td>
                           </tr>
@@ -355,11 +347,13 @@ if (isset($_POST['id'])) {
       </div>
 
       <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -372,14 +366,15 @@ if (isset($_POST['id'])) {
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <a href="messages.php" class="btn btn-secondary btn-block">See all messages</a> </div>
           </div>
         </div>
       </div>
 
 
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -472,17 +467,6 @@ if (isset($_POST['id'])) {
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

@@ -7,12 +7,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Departments - Staffs | Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Departments - Staffs | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
+  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
@@ -79,7 +79,8 @@
         <i class="fe fe-menu navbar-toggler-icon"></i>
       </button>
       <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
+        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
+          placeholder="Type something..." aria-label="Search">
       </form>
       <ul class="nav">
         <li class="nav-item">
@@ -95,13 +96,14 @@
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
+            <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
+              <img src="../../uploads/staff-profiles/<?= (($gender ?? '') === 'Female') ? 2 : 1 ?>.jpeg" alt="" class="avatar-img rounded-circle">
             </span>
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
@@ -110,14 +112,14 @@
               <strong><?= $account_type; ?></strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item text-muted" href="#">Profile</a>
-            <a class="dropdown-item text-muted" href="#">Settings</a>
+            <a class="dropdown-item text-muted" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item text-muted" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <?php include 'sidebar.php'; ?>
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -130,7 +132,8 @@
                     <h2 class="page-title">Departments</h2>
                   </div>
                   <div class="col-auto">
-                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModel"><span class="fe fe-plus fe-16 mr-3"></span>New</button>
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModel"><span
+                        class="fe fe-plus fe-16 mr-3"></span>New</button>
                   </div>
                 </div>
                 <div class="card shadow">
@@ -166,7 +169,7 @@
                     if (count($departments) === 0) {
                       echo '<div class="text-center">None Added Yet!</div>';
                     } else {
-                    ?>
+                      ?>
                       <table class="table table-borderless table-hover">
                         <thead>
                           <tr>
@@ -176,14 +179,15 @@
                           </tr>
                         </thead>
                         <tbody>
-                          <?php foreach ($departments as $index => $department) : ?>
+                          <?php foreach ($departments as $index => $department): ?>
                             <tr>
                               <td>
                                 <?= $index + 1 ?>
                               </td>
                               <td>
                                 <p class="mb-0 text-muted">
-                                  <strong class="mb-0 text-muted department-name" data-department-id="<?= $department['id'] ?>">
+                                  <strong class="mb-0 text-muted department-name"
+                                    data-department-id="<?= $department['id'] ?>">
                                     <?= $department['department'] ?>
                                   </strong>
                                   <input type="hidden" class="department-id" value="<?= $department['id'] ?>">
@@ -192,7 +196,8 @@
                               <td>
                                 <button class="btn btn-sm btn-primary edit-button" type="button"><i class="fe fe-edit"></i>
                                   Edit</button>
-                                <button class="btn btn-sm btn-danger remove-button" type="button"><i class="fe fe-trash"></i>
+                                <button class="btn btn-sm btn-danger remove-button" type="button"><i
+                                    class="fe fe-trash"></i>
                                   Remove</button>
                               </td>
                             </tr>
@@ -212,7 +217,8 @@
 
 
       <!-- new Department-->
-      <div class="modal fade" id="addModel" tabindex="-1" role="dialog" aria-labelledby="addModelLabel" aria-hidden="true">
+      <div class="modal fade" id="addModel" tabindex="-1" role="dialog" aria-labelledby="addModelLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -239,7 +245,8 @@
 
 
       <!-- RemoveConfirmModal -->
-      <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -260,122 +267,8 @@
       </div>
 
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col-auto">
-                      <span class="fe fe-bell-off fe-24"></span>
-                    </div>
-                    <div class="col">
-                      <small><strong>No notifications</strong></small>
-
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal">Close</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../academics/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-success">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
+      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
@@ -399,17 +292,6 @@
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 
 
 
@@ -433,19 +315,19 @@
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 5000);
     }
 
 
 
-    $(document).ready(function() {
+    $(document).ready(function () {
 
 
 
       // Event listener for saving changes
-      $('#DepartmentSaveBtn').on('click', function() {
+      $('#DepartmentSaveBtn').on('click', function () {
         var newTitle = $('#department-name').val();
 
         // Perform AJAX request to update department information in the database
@@ -455,18 +337,18 @@
           data: {
             name: newTitle,
           },
-          success: function(response) {
+          success: function (response) {
             // Parse the JSON response
             var responseData = JSON.parse(response);
             displayPopup(responseData.message, responseData.success);
             if (responseData.success == true) {
               $('#newModal').modal('hide');
-              setTimeout(function() {
+              setTimeout(function () {
                 location.reload();
               }, 2000);
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             // Display error message
             displayPopup(xhr.responseText, false);
             console.error(xhr.responseText);
@@ -495,7 +377,7 @@
             id: departmentId,
             name: newValue
           },
-          success: function(response) {
+          success: function (response) {
             var responseData = JSON.parse(response);
             if (responseData.success) {
               displayPopup(responseData.message, responseData.success);
@@ -505,7 +387,7 @@
               displayPopup(responseData.message, responseData.success);
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             console.error(xhr.responseText);
             displayPopup('An error occurred while updating the department.', false);
           }
@@ -519,7 +401,7 @@
     }
 
     // Event listener for Edit/Save button
-    $(document).on('click', '.edit-button', function() {
+    $(document).on('click', '.edit-button', function () {
       toggleEdit(this);
     });
 
@@ -535,16 +417,16 @@
       $('#confirmationModal').modal('show');
 
       // Add click event listener to the confirmation button
-      $('.confirm-remove').off('click').on('click', function() {
+      $('.confirm-remove').off('click').on('click', function () {
         // Send AJAX request to remove the department
         $.ajax({
           type: 'POST',
           url: 'remove-department.php',
           data: {
-            id: id
+            id: id, csrf_token: <?= json_encode((string) ($_SESSION['csrf_token'] ?? '')) ?>
           }, // Pass the department ID
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             if (response.success) {
               // Remove the row from the table
               departmentRow.remove();
@@ -553,7 +435,7 @@
               displayPopup(response.message, false);
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             displayPopup('Error occurred during request. Contact Admin', false);
           },
         });
@@ -564,7 +446,7 @@
     };
 
     // Event listener for Edit/Save button
-    $(document).on('click', '.remove-button', function() {
+    $(document).on('click', '.remove-button', function () {
       removeDepartment(this);
     });
   </script>

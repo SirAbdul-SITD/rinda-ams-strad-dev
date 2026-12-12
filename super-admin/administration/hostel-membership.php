@@ -1,403 +1,325 @@
-<!doctype html>
-<html lang="en">
+<?php
+declare(strict_types=1);
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Hostel Membership - Admin | Rinda AMS</title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="../css/feather.css">
-  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .card {
-      border-radius: 8px;
+$pageTitle  = 'Hostel Membership';
+$activePage = 'hostel-membership';
+
+require_once __DIR__ . '/../settings.php';
+
+// ---- CSRF ----
+if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrf = $_SESSION['csrf_token'];
+
+// ---- Handle POST: assign or check out ----
+// Rooms' "occupied" and each hostel's current student count follow the
+// students actually assigned this term. Checking out keeps the record.
+$flash = $_SESSION['hostel_member_flash'] ?? null;
+unset($_SESSION['hostel_member_flash']);
+$hostelRecount = function (array $hostelIds) use ($pdo, $curr_session, $term): void {
+    $pdo->prepare("UPDATE hostel_rooms r SET occupied = (SELECT COUNT(*) FROM hostel_members m
+        WHERE m.room_id = r.id AND m.status = 'active' AND m.session = ? AND m.term = ?)")->execute([$curr_session, $term]);
+    $st = $pdo->prepare("UPDATE hostels h SET current_students = (SELECT COUNT(*) FROM hostel_members m
+        WHERE m.hostel_id = h.id AND m.status = 'active' AND m.session = ? AND m.term = ?),
+        occupancy_percentage = IF(h.capacity > 0, 100 * (SELECT COUNT(*) FROM hostel_members m2
+        WHERE m2.hostel_id = h.id AND m2.status = 'active' AND m2.session = ? AND m2.term = ?) / h.capacity, 0) WHERE h.id = ?");
+    foreach (array_unique(array_filter($hostelIds)) as $hid) {
+        $st->execute([$curr_session, $term, $curr_session, $term, (int) $hid]);
     }
+};
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $posted = $_POST['csrf_token'] ?? '';
+    $action = (string) ($_POST['action'] ?? 'assign');
+    if (!is_string($posted) || !hash_equals($_SESSION['csrf_token'], $posted)) {
+        $flash = ['type' => 'error', 'message' => 'Invalid session. Please refresh and try again.'];
+    } elseif ($action === 'checkout') {
+        $id = (int) ($_POST['id'] ?? 0);
+        try {
+            $st = $pdo->prepare("SELECT m.hostel_id, CONCAT(s.firstName, ' ', s.lastName) AS full_name FROM hostel_members m
+                INNER JOIN students s ON s.id = m.student_id WHERE m.id = ? AND m.status = 'active'");
+            $st->execute([$id]);
+            $row = $st->fetch(PDO::FETCH_ASSOC);
+            if (!$row) {
+                $flash = ['type' => 'error', 'message' => 'That student is not checked in.'];
+            } else {
+                $pdo->prepare("UPDATE hostel_members SET status = 'checked_out', check_out = CURDATE() WHERE id = ?")->execute([$id]);
+                $hostelRecount([(int) $row['hostel_id']]);
+                $flash = ['type' => 'success', 'message' => $row['full_name'] . ' checked out of the hostel.'];
+            }
+        } catch (PDOException $e) {
+            error_log('hostel-membership checkout failed: ' . $e->getMessage());
+            $flash = ['type' => 'error', 'message' => 'Unable to check the student out. Please try again.'];
+        }
+    } else {
+        $studentId = (int) ($_POST['student_id'] ?? 0);
+        $hostelId  = (int) ($_POST['hostel_id'] ?? 0);
+        $roomId    = !empty($_POST['room_id']) ? (int) $_POST['room_id'] : null;
+        $checkIn   = (string) ($_POST['check_in'] ?? '');
+        $checkIn   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $checkIn) ? $checkIn : date('Y-m-d');
 
-    .modal-shortcut .con-item {
-      transition: transform 0.2s ease, color 0.2s ease;
+        if ($studentId <= 0 || $hostelId <= 0) {
+            $flash = ['type' => 'error', 'message' => 'Please select both a student and a hostel.'];
+        } else {
+            try {
+                $room = null;
+                if ($roomId) {
+                    $st = $pdo->prepare("SELECT r.id, r.hostel_id, r.capacity, r.room_number, (SELECT COUNT(*) FROM hostel_members m
+                        WHERE m.room_id = r.id AND m.status = 'active' AND m.session = ? AND m.term = ?) AS used FROM hostel_rooms r WHERE r.id = ?");
+                    $st->execute([$curr_session, $term, $roomId]);
+                    $room = $st->fetch(PDO::FETCH_ASSOC) ?: null;
+                }
+                $st = $pdo->prepare('SELECT id, status, hostel_id FROM hostel_members WHERE student_id = ? AND session = ? AND term = ?');
+                $st->execute([$studentId, $curr_session, $term]);
+                $existing = $st->fetch(PDO::FETCH_ASSOC) ?: null;
+                if ($roomId && (!$room || (int) $room['hostel_id'] !== $hostelId)) {
+                    $flash = ['type' => 'error', 'message' => 'That room is not in the chosen hostel.'];
+                } elseif ($room && (int) $room['capacity'] > 0 && (int) $room['used'] >= (int) $room['capacity']) {
+                    $flash = ['type' => 'error', 'message' => 'Room ' . $room['room_number'] . ' is full.'];
+                } elseif ($existing && $existing['status'] === 'active') {
+                    $flash = ['type' => 'error', 'message' => 'This student is already assigned to a hostel for the current term. Check them out first to move them.'];
+                } elseif ($existing) {
+                    // Checked out earlier this term: check them back in (the record is reused).
+                    $pdo->prepare("UPDATE hostel_members SET hostel_id = ?, room_id = ?, check_in = ?, check_out = NULL, status = 'active' WHERE id = ?")
+                        ->execute([$hostelId, $roomId, $checkIn, (int) $existing['id']]);
+                    $hostelRecount([$hostelId, (int) $existing['hostel_id']]);
+                    $flash = ['type' => 'success', 'message' => 'Student assigned to hostel.'];
+                } else {
+                    $pdo->prepare('INSERT INTO hostel_members (student_id, hostel_id, room_id, session, term, check_in, status)
+                         VALUES (?, ?, ?, ?, ?, ?, "active")')
+                        ->execute([$studentId, $hostelId, $roomId, $curr_session, $term, $checkIn]);
+                    $hostelRecount([$hostelId]);
+                    $flash = ['type' => 'success', 'message' => 'Student assigned to hostel.'];
+                }
+            } catch (PDOException $e) {
+                error_log('hostel-membership add failed: ' . $e->getMessage());
+                $flash = ['type' => 'error', 'message' => 'Unable to assign student. Please try again.'];
+            }
+        }
     }
+    $_SESSION['hostel_member_flash'] = $flash;
+    header('Location: hostel-membership.php');
+    exit;
+}
 
-    .modal-shortcut .con-item:hover {
-      transform: scale(1.05);
-    }
-  </style>
-</head>
+// ---- Load data ----
+$members = [];
+$hostels = [];
+$students = [];
+$rooms = [];
 
-<body class="vertical  light  ">
-<nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
-          placeholder="Type something..." aria-label="Search">
-      </form>
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php if ($gender == 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class="col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
-              <strong><?= $account_type; ?></strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
+try {
+    $members = $pdo->prepare(
+        "SELECT m.id, m.student_id, m.hostel_id, m.room_id, m.check_in, m.status,
+                CONCAT(s.firstName, ' ', s.lastName) AS full_name,
+                s.admission_no, c.class AS class_name,
+                h.hostel_name, h.hostel_type,
+                r.room_number
+         FROM hostel_members m
+         INNER JOIN students s ON s.id = m.student_id
+         LEFT JOIN classes c ON c.id = s.class_id
+         INNER JOIN hostels h ON h.id = m.hostel_id
+         LEFT JOIN hostel_rooms r ON r.id = m.room_id
+         WHERE m.session = :session AND m.term = :term AND m.status = 'active'
+         ORDER BY h.hostel_name, r.room_number, s.lastName"
+    );
+    $members->execute([':session' => $curr_session, ':term' => $term]);
+    $members = $members->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    error_log('hostel-membership list failed: ' . $e->getMessage());
+    $members = [];
+}
+
+try {
+    $hostels = $pdo->query('SELECT id, hostel_name, hostel_type FROM hostels ORDER BY hostel_name')
+                   ->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    error_log('hostels load failed: ' . $e->getMessage());
+}
+
+try {
+    $students = $pdo->query(
+        "SELECT id, admission_no, CONCAT(firstName, ' ', lastName) AS full_name
+         FROM students WHERE status = 1 ORDER BY firstName"
+    )->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    error_log('students load failed: ' . $e->getMessage());
+}
+
+try {
+    $rooms = $pdo->query('SELECT id, hostel_id, room_number, capacity, occupied FROM hostel_rooms WHERE status = 1 ORDER BY room_number')
+                 ->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    // hostel_rooms may not yet exist; degrade gracefully
+    $rooms = [];
+}
+
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/sidebar.php';
+?>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <?php if ($flash): ?>
+          <div class="alert alert-<?= $flash['type'] === 'success' ? 'success' : 'danger' ?> alert-dismissible fade show" role="alert">
+            <?= htmlspecialchars($flash['message'], ENT_QUOTES, 'UTF-8') ?>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
           </div>
-        </li>
-      </ul>
-    </nav>
-  <?php $activePage = 'hostel-membership'; include 'sidebar.php'; ?>
-  <main role="main" class="main-content">
-    <div class="container-fluid">
-      <div class="row justify-content-center">
-        <div class="col-12">
-          <div class="row align-items-center my-3">
-            <div class="col">
-              <h3 class="page-title">Hostel Membership</h3>
-            </div>
-            <div class="col-auto">
-              <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#eventModal"><span
-                  class="fe fe-plus fe-16 mr-3"></span>Add Member</button>
-            </div>
+        <?php endif; ?>
+
+        <div class="row align-items-center my-3">
+          <div class="col">
+            <h3 class="page-title">Hostel Membership</h3>
+            <p class="text-muted mb-0">
+              Students currently allocated to hostels for <?= htmlspecialchars((string) $curr_session, ENT_QUOTES, 'UTF-8') ?>
+              &middot; Term <?= (int) $term ?>
+            </p>
           </div>
-          <div class="row my-4">
-            <!-- Small table -->
-            <div class="col-md-12">
-              <div class="card shadow">
-                <div class="card-body">
-                  <!-- table -->
-                  <table class="table datatables" id="dataTable-1">
-                    <thead>
-                      <tr>
-                        <th></th>
-                        <th>#</th>
-                        <th>Name</th>
-                        <th>Class</th>
-                        <th>Parent Contact</th>
-                        <th>Hostel</th>
-                        <th>Room</th>
-                        <th>Action</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>
-                          <div class="custom-control custom-checkbox">
-                            <input type="checkbox" class="custom-control-input">
-                            <label class="custom-control-label"></label>
-                          </div>
-                        </td>
-                        <td>1</td>
-                        <td>Imani Lara</td>
-                        <td>Grade 2</td>
-                        <td>(478) 446-9234</td>
-                        <td>Prof Alkali Hostel</td>
-                        <td>23</td>
-                        <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <span class="text-muted sr-only">Action</span>
-                          </button>
-                          <div class="dropdown-menu dropdown-menu-right">
-                            <a class="dropdown-item" href="#">Edit</a>
-                            <a class="dropdown-item" href="#">Remove</a>
-                          </div>
-                        </td>
-                      </tr>
-                      <!-- Row 2 -->
-                      <tr>
-                        <td>
-                          <div class="custom-control custom-checkbox">
-                            <input type="checkbox" class="custom-control-input">
-                            <label class="custom-control-label"></label>
-                          </div>
-                        </td>
-                        <td>2</td>
-                        <td>Hadiya Ali</td>
-                        <td>Grade 5</td>
-                        <td>(234) 567-8901</td>
-                        <td>Liberty Hostel</td>
-                        <td>15</td>
-                        <td>
-                          <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <span class="text-muted sr-only">Action</span>
-                          </button>
-                          <div class="dropdown-menu dropdown-menu-right">
-                            <a class="dropdown-item" href="#">Edit</a>
-                            <a class="dropdown-item" href="#">Remove</a>
-                          </div>
-                        </td>
-                      </tr>
-
-                      <!-- Row 3 -->
-                      <tr>
-                        <td>
-                          <div class="custom-control custom-checkbox">
-                            <input type="checkbox" class="custom-control-input">
-                            <label class="custom-control-label"></label>
-                          </div>
-                        </td>
-                        <td>3</td>
-                        <td>Abdullah Ibrahim</td>
-                        <td>Grade 8</td>
-                        <td>(345) 678-9012</td>
-                        <td>Liberty Hostel</td>
-                        <td>10</td>
-                        <td>
-                          <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <span class="text-muted sr-only">Action</span>
-                          </button>
-                          <div class="dropdown-menu dropdown-menu-right">
-                            <a class="dropdown-item" href="#">Edit</a>
-                            <a class="dropdown-item" href="#">Remove</a>
-                          </div>
-                        </td>
-                      </tr>
-
-                      <!-- Row 4 -->
-                      <tr>
-                        <td>
-                          <div class="custom-control custom-checkbox">
-                            <input type="checkbox" class="custom-control-input">
-                            <label class="custom-control-label"></label>
-                          </div>
-                        </td>
-                        <td>4</td>
-                        <td>Nurudeen Yusuf</td>
-                        <td>Grade 3</td>
-                        <td>(456) 789-0123</td>
-                        <td>Sunshine Hostel</td>
-                        <td>5</td>
-                        <td>
-                          <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <span class="text-muted sr-only">Action</span>
-                          </button>
-                          <div class="dropdown-menu dropdown-menu-right">
-                            <a class="dropdown-item" href="#">Edit</a>
-                            <a class="dropdown-item" href="#">Remove</a>
-                          </div>
-                        </td>
-                      </tr>
-
-                      <!-- Row 5 -->
-                      <tr>
-                        <td>
-                          <div class="custom-control custom-checkbox">
-                            <input type="checkbox" class="custom-control-input">
-                            <label class="custom-control-label"></label>
-                          </div>
-                        </td>
-                        <td>5</td>
-                        <td>Aisha Mohammed</td>
-                        <td>Grade 6</td>
-                        <td>(567) 890-1234</td>
-                        <td>Liberty Hostel</td>
-                        <td>30</td>
-                        <td>
-                          <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <span class="text-muted sr-only">Action</span>
-                          </button>
-                          <div class="dropdown-menu dropdown-menu-right">
-                            <a class="dropdown-item" href="#">Edit</a>
-                            <a class="dropdown-item" href="#">Remove</a>
-                          </div>
-                        </td>
-                      </tr>
-
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div> <!-- simple table -->
-          </div> <!-- end section -->
-        </div> <!-- .col-12 -->
-      </div> <!-- .row -->
-    </div> <!-- .container-fluid -->
-    <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-      aria-hidden="true">
-      <div class="modal-dialog modal-sm" role="document">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-              data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+          <div class="col-auto">
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addMemberModal">
+              <span class="fe fe-plus fe-16 mr-2"></span>Assign Student
+            </button>
           </div>
-          <div class="modal-body">
-            <div class="list-group list-group-flush my-n3">
-              <div class="list-group-item bg-transparent">
-                <div class="row align-items-center">
-                  <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                    <div class="my-0 text-muted small">No notifications available</div>
-                  </div>
-                </div>
-              </div>
-            </div> <!-- / .list-group -->
+        </div>
+
+        <div class="card shadow">
+          <div class="card-body">
+            <table class="table table-hover" id="hostelMembersTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Student</th>
+                  <th>Admission #</th>
+                  <th>Class</th>
+                  <th>Hostel</th>
+                  <th>Room</th>
+                  <th>Check-in</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                  <?php foreach ($members as $i => $m): ?>
+                    <tr>
+                      <td><?= $i + 1 ?></td>
+                      <td><?= htmlspecialchars((string) $m['full_name'], ENT_QUOTES, 'UTF-8') ?></td>
+                      <td><?= htmlspecialchars((string) ($m['admission_no'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                      <td><?= htmlspecialchars((string) ($m['class_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                      <td>
+                        <?= htmlspecialchars((string) $m['hostel_name'], ENT_QUOTES, 'UTF-8') ?>
+                        <small class="text-muted d-block"><?= htmlspecialchars((string) $m['hostel_type'], ENT_QUOTES, 'UTF-8') ?></small>
+                      </td>
+                      <td><?= htmlspecialchars((string) ($m['room_number'] ?? '—'), ENT_QUOTES, 'UTF-8') ?></td>
+                      <td><?= htmlspecialchars((string) ($m['check_in'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                      <td>
+                        <span class="badge badge-success"><?= htmlspecialchars((string) $m['status'], ENT_QUOTES, 'UTF-8') ?></span>
+                      </td>
+                      <td class="text-right">
+                        <form method="post" class="m-0" onsubmit="return confirm('Check this student out of the hostel?')">
+                          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
+                          <input type="hidden" name="action" value="checkout">
+                          <input type="hidden" name="id" value="<?= (int) $m['id'] ?>">
+                          <button type="submit" class="btn btn-sm btn-outline-secondary">Check out</button>
+                        </form>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+              </tbody>
+            </table>
           </div>
-          <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-              disabled>Clear All</button> </div>
         </div>
       </div>
     </div>
-    <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-      aria-hidden="true">
-      <div class="modal-dialog" role="document">
+  </div>
+
+  <!-- Add member modal -->
+  <div class="modal fade" id="addMemberModal" tabindex="-1" role="dialog" aria-labelledby="addMemberModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <form method="post" action="">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
+        <input type="hidden" name="action" value="assign">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
+            <h5 class="modal-title" id="addMemberModalLabel">Assign Student to Hostel</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
-          <div class="modal-body px-5">
-            <div class="row align-items-center">
-              <div class="col-6 text-center">
-                <!-- <a href="#" style="text-decoration: none;"> -->
-                <div class="squircle bg-success justify-content-center">
-                  <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-success">Dashboard</p>
-                <!-- </a> -->
-              </div>
-              <div class="col-6 text-center con-item">
-                <a href="../academics/" style="text-decoration: none;">
-                  <div class="squircle bg-secondary justify-content-center">
-                    <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                  </div>
-                  <p class="text-secondary control-panel-text">Academics</p>
-                </a>
-              </div>
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="student_id">Student</label>
+              <select class="custom-select" id="student_id" name="student_id" required>
+                <option value="">Select a student…</option>
+                <?php foreach ($students as $s): ?>
+                  <option value="<?= (int) $s['id'] ?>">
+                    <?= htmlspecialchars((string) $s['full_name'], ENT_QUOTES, 'UTF-8') ?>
+                    <?php if (!empty($s['admission_no'])): ?>
+                      (<?= htmlspecialchars((string) $s['admission_no'], ENT_QUOTES, 'UTF-8') ?>)
+                    <?php endif; ?>
+                  </option>
+                <?php endforeach; ?>
+              </select>
             </div>
-            <div class="row align-items-center">
-              <div class="col-6 text-center con-item">
-                <a href="../lms" style="text-decoration: none;">
-                  <div class="squircle bg-secondary justify-content-center">
-                    <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                  </div>
-                  <p class="text-secondary control-panel-text">E-Learning</p>
-                </a>
-              </div>
-              <div class="col-6 text-center con-item">
-                <a href="../messages" style="text-decoration: none;">
-                  <div class="squircle bg-secondary justify-content-center">
-                    <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                  </div>
-                  <p class="text-secondary control-panel-text">Messages</p>
-                </a>
-              </div>
+            <div class="form-group">
+              <label for="hostel_id">Hostel</label>
+              <select class="custom-select" id="hostel_id" name="hostel_id" required>
+                <option value="">Select a hostel…</option>
+                <?php foreach ($hostels as $h): ?>
+                  <option value="<?= (int) $h['id'] ?>">
+                    <?= htmlspecialchars((string) $h['hostel_name'], ENT_QUOTES, 'UTF-8') ?>
+                    — <?= htmlspecialchars((string) $h['hostel_type'], ENT_QUOTES, 'UTF-8') ?>
+                  </option>
+                <?php endforeach; ?>
+              </select>
             </div>
-            <div class="row align-items-center">
-              <div class="col-6 text-center con-item">
-                <a href="../shop" style="text-decoration: none;">
-                  <div class="squircle bg-secondary justify-content-center">
-                    <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                  </div>
-                  <p class="text-secondary control-panel-text">Shop</p>
-                </a>
+            <?php if (!empty($rooms)): ?>
+              <div class="form-group">
+                <label for="room_id">Room (optional)</label>
+                <select class="custom-select" id="room_id" name="room_id">
+                  <option value="">No specific room</option>
+                  <?php foreach ($rooms as $r): ?>
+                    <option value="<?= (int) $r['id'] ?>" data-hostel="<?= (int) $r['hostel_id'] ?>">
+                      <?= htmlspecialchars((string) $r['room_number'], ENT_QUOTES, 'UTF-8') ?>
+                      (<?= (int) $r['occupied'] ?>/<?= (int) $r['capacity'] ?>)
+                    </option>
+                  <?php endforeach; ?>
+                </select>
               </div>
-              <div class="col-6 text-center con-item">
-                <a href="../hr/" style="text-decoration: none;">
-                  <div class="squircle bg-secondary justify-content-center text-white">
-                    <i class="fe fe-users fe-32 align-self-center"></i>
-                  </div>
-                  <p class="text-secondary control-panel-text">HR</p>
-                </a>
-              </div>
-            </div>
-            <div class="row align-items-center">
-              <div class="col-6 text-center con-item">
-                <a href="../assessments" style="text-decoration: none;">
-                  <div class="squircle bg-secondary justify-content-center">
-                    <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                  </div>
-                  <p class="text-secondary control-panel-text">Assessments</p>
-                </a>
-              </div>
-              <div class="col-6 text-center">
-                <a href="#" style="text-decoration: none;">
-                  <div class="squircle bg-secondary justify-content-center">
-                    <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                  </div>
-                  <p class="text-muted">Settings</p>
-                </a>
-              </div>
+            <?php endif; ?>
+            <div class="form-group">
+              <label for="check_in">Check-in date</label>
+              <input type="date" class="form-control" id="check_in" name="check_in" value="<?= date('Y-m-d') ?>">
             </div>
           </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Assign</button>
+          </div>
         </div>
-      </div>
+      </form>
     </div>
-  </main> <!-- main -->
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='js/daterangepicker.js'></script>
-  <script src='js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src='js/jquery.dataTables.min.js'></script>
-  <script src='js/dataTables.bootstrap4.min.js'></script>
-  <script>
-    $('#dataTable-1').DataTable({
+  </div>
+</main>
+<?php
+$extraScripts = <<<'HTML'
+<script>
+  // Only show the rooms of the chosen hostel.
+  $('#hostel_id').on('change', function () {
+    var h = $(this).val();
+    $('#room_id').val('').find('option[data-hostel]').each(function () { $(this).prop('hidden', $(this).data('hostel') + '' !== h); });
+  }).trigger('change');
+  if ($.fn && $.fn.DataTable) {
+    $('#hostelMembersTable').DataTable({
+      language: { emptyTable: 'No students allocated to a hostel for this term yet.' },
       autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
+      lengthMenu: [[16, 32, 64, -1], [16, 32, 64, 'All']]
     });
-  </script>
-  <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
-</body>
-
-</html>
+  }
+</script>
+HTML;
+require_once __DIR__ . '/../includes/foot.php';

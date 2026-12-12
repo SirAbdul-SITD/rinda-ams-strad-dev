@@ -236,7 +236,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       </div>
      <div class='content'>
     <p>
-        A new student application has just been submitted through the Grithall Academy Portal.
+        A new student application has just been submitted through the {$SCH['name']} Portal.
     </p>
     <p>Application reference number: <b>$ref</b></p>
     <p>Student's Name: <b>$student_fullName</b></p>
@@ -250,7 +250,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
       <div class='footer'>
         <p>Thank you,</p>
-        <p>The GHA Rinda AMS Team</p>
+        <p>The {$SCH['name']} Team</p>
         <p>This is an automated message. Please do not reply to this email.</p>
       </div>
     </div>
@@ -259,13 +259,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 ";
 
     // Additional headers
-    $headers .= 'From: Grithall Academy <noreply@strad.africa>' . "\r\n";
+    $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 
-    $amnin_emails = 'admin@strad.africa, grithallacademy@gmail.com, abdulkarimhussain7gmail.com, noreply@strad.africa';
+    $admin_emails = implode(', ', $SCH['notify_list']);
     // Send email
-    mail($amnin_emails, $subject, $message, $headers);
+    if ($admin_emails !== '') { app_mail($admin_emails, $subject, $message, $headers); }
 
 
     // Set success message
@@ -275,7 +275,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $pdo->rollBack();
 
     // Set error message
-    $response = ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
+    $response = ['success' => false, 'message' => 'An error occurred. Please try again.'];
   }
 } else {
   // If the request method is not POST, return an error response

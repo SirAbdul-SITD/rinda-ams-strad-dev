@@ -7,12 +7,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Process - Assessments | Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Process - Assessments | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
+  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
@@ -69,6 +69,17 @@
         min-width: 720px;
       }
     }
+
+    /* Marks table: scroll sideways when there are many C.A columns; subject stays visible. */
+    .card-body { background: inherit; }
+    .marks-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: inherit; }
+    .marks-wrap table, .marks-wrap thead, .marks-wrap tbody, .marks-wrap tr { background: inherit; }
+    .marks-wrap table { min-width: max-content; margin-bottom: 0; }
+    .marks-wrap th, .marks-wrap td { white-space: nowrap; vertical-align: middle; }
+    .marks-wrap th:first-child, .marks-wrap td:first-child {
+      position: sticky; left: 0; z-index: 2; background: inherit;
+      white-space: normal; min-width: 150px; max-width: 220px; box-shadow: 2px 0 4px rgba(0, 0, 0, .06);
+    }
   </style>
 </head>
 
@@ -100,7 +111,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -121,99 +133,13 @@
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto flex-fill text-center" href="index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-            <!--<svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"-->
-            <!--  xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">-->
-            <!--  <g>-->
-            <!--    <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />-->
-            <!--    <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />-->
-            <!--    <polygon class="st0" points="78,33 15,33 24,15 87,15 	" />-->
-            <!--  </g>-->
-            <!--</svg>-->
-          </a>
-        </div>
-
-        <!-- Assessments -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Assessment</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="subjects.php">
-              <i class="fe fe-check-circle fe-16"></i>
-              <span class="ml-3 item-text">Mark by subject</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="students.php">
-              <i class="fe fe-user-check fe-16"></i>
-              <span class="ml-3 item-text">Mark by student</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-        <!-- Questions -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Questions</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="question-bank.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Bank</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="generate.php">
-              <i class="fe fe-sliders fe-16"></i>
-              <span class="ml-3 item-text">Generate</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-
-        <!-- Results -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Results</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="add-remarks.php">
-              <i class="fe fe-edit-3 fe-16"></i>
-              <span class="ml-3 item-text">Process result</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="past-results.php">
-              <i class="fe fe-tool fe-16"></i>
-              <span class="ml-3 item-text">Edit past results</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-      </nav>
-    </aside>
+    <?php require __DIR__ . '/sidebar.php'; ?>
     <script>
       function toggleButtonClass(button) {
         if (button.classList.contains('btn-secondary')) {
@@ -257,18 +183,20 @@
                     $subject_name = $subjects_class['subject'];
 
                     // Fetch students
-                    $query_students = "SELECT * FROM students WHERE class_id = :class OR 2ndClass_id = :class ORDER BY firstName ASC";
+                    $query_students = "SELECT * FROM students WHERE (class_id = :class OR `2ndClass_id` = :class2) AND status = 1 ORDER BY firstName ASC";
                     $stmt_students = $pdo->prepare($query_students);
                     $stmt_students->bindParam(':class', $class, PDO::PARAM_INT);
+                    $stmt_students->bindParam(':class2', $class, PDO::PARAM_INT);
                     $stmt_students->execute();
                     $students = $stmt_students->fetchAll(PDO::FETCH_ASSOC);
 
 
-                  ?>
+                    ?>
                     <h4 class="card-title">Marks Entry for
                       <?= $subject_name ?> - <?= $class_name ?>
                     </h4>
-                    <table class="table table-hover">
+                    <div class="marks-wrap">
+<table class="table table-hover">
                       <thead>
                         <tr>
                           <th>Student Name</th>
@@ -316,7 +244,7 @@
                             echo "<input type='hidden' name='assessment_id' value='{$assessment_id}'>";
                             echo "<input type='hidden' name='session' value='{$session}'>";
                             echo "<input type='hidden' name='term' value='{$term}'>";
-                            echo "<input type='number' class='form-control' name='marks' value='{$marks['mark']}' style='width: 70px; margin-bottom: 3px;'>";
+                            echo "<input type='number' step='any' min='0' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "' style='width: 70px; margin-bottom: 3px;'>";
                             echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px' onclick='toggleButtonClass(this)'>Save</button>";
                             echo "</form>";
                             echo "</td>";
@@ -326,6 +254,7 @@
                         ?>
                       </tbody>
                     </table>
+</div>
 
                   <?php } else { ?>
                     <div class="alert alert-danger alert-dismissible fade show" role="alert">
@@ -334,7 +263,7 @@
                         <span aria-hidden="true">&times;</span>
                       </button>
                     </div>
-                  <?php
+                    <?php
                     //Redirect to assessment.php if no class is selected
                     echo "<script>window.location.href = 'subjects.php'</script>";
                   }
@@ -350,11 +279,13 @@
 
 
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -367,11 +298,13 @@
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -413,19 +346,11 @@
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-secondary">Resources</p>
+                    <p class="text-secondary">E-learning</p>
                   </a>
                 </div>
               </div>
               <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Target</p>
-                  </a>
-                </div>
                 <div class="col-6 text-center">
                   <a href="../profile" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center text-white">
@@ -443,6 +368,7 @@
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
@@ -475,17 +401,6 @@
     }
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 
 
 
@@ -509,13 +424,13 @@
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 1000);
     }
 
-    $(document).ready(function() {
-      $('.add_marks_form').submit(function(event) {
+    $(document).ready(function () {
+      $('.add_marks_form').submit(function (event) {
         event.preventDefault();
 
         // Serialize form data
@@ -527,7 +442,7 @@
           type: 'POST',
           data: formData,
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             // Handle the response
             if (response.success) {
               displayPopup(response.message, true);
@@ -536,7 +451,7 @@
               displayPopup(response.message, false);
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             console.error(xhr.responseText);
             // Handle errors if any
           }

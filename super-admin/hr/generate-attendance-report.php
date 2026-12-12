@@ -3,33 +3,34 @@ require_once '../settings.php';
 
 // Enable error reporting for debugging
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
 
 try {
     // Get filter parameters
-    $start_date = $_GET['start_date'] ?? date('Y-m-d', strtotime('-30 days'));
-    $end_date = $_GET['end_date'] ?? date('Y-m-d');
-    $department_id = $_GET['department_id'] ?? '';
-    $status = $_GET['status'] ?? '';
+    $isDate = static fn($v) => is_string($v) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $v);
+    $start_date = $isDate($_GET['start_date'] ?? null) ? $_GET['start_date'] : date('Y-m-d', strtotime('-30 days'));
+    $end_date = $isDate($_GET['end_date'] ?? null) ? $_GET['end_date'] : date('Y-m-d');
+    $department_id = (int) ($_GET['department_id'] ?? 0);
+    $status = (string) ($_GET['status'] ?? '');
 
     // Build the query
     $query = "SELECT 
                 a.date,
                 s.first_name,
                 s.last_name,
-                d.department,
+                dp.department,
                 a.status,
                 a.check_in,
                 a.check_out,
-                TIMESTAMPDIFF(HOUR, a.check_in, a.check_out) as working_hours
+                a.working_hours
               FROM staffs_attendance a
               JOIN staffs s ON a.staff_id = s.id
-              LEFT JOIN departments d ON s.department_id = d.id
+              LEFT JOIN departments dp ON s.department_id = dp.id
               WHERE a.date BETWEEN ? AND ?";
 
     $params = [$start_date, $end_date];
 
-    if ($department_id) {
+    if ($department_id > 0) {
         $query .= " AND s.department_id = ?";
         $params[] = $department_id;
     }
@@ -61,7 +62,7 @@ try {
     foreach ($attendance_data as $row) {
         echo date('M d, Y', strtotime($row['date'])) . "\t";
         echo $row['first_name'] . ' ' . $row['last_name'] . "\t";
-        echo $row['department'] . "\t";
+        echo ($row['department'] ?? '') . "\t";
         echo ucfirst($row['status']) . "\t";
         echo ($row['check_in'] ? date('h:i A', strtotime($row['check_in'])) : '-') . "\t";
         echo ($row['check_out'] ? date('h:i A', strtotime($row['check_out'])) : '-') . "\t";
@@ -79,4 +80,4 @@ try {
         'success' => false,
         'message' => 'Error generating report: ' . $e->getMessage()
     ]);
-} 
+}

@@ -1,26 +1,14 @@
 <?php
-// // Start or resume the session
-session_start();
-
-// ini_set('display_errors', 1);
-// ini_set('display_startup_errors', 1);
-// error_reporting(E_ALL);
-
-$servername = "localhost";
- $username = "stradafr_rindaams";
- $password = "e(K(ELs~5l7bRoHzCJ";
- $database = "stradafr_rindaams";
-
-
-// $servername = "localhost";
-// $username = "root";
-// $password = "";
-// $database = "gha";
-
-try {
-  $pdo = new PDO("mysql:host=$servername;dbname=$database;charset=utf8", $username, $password);
-
-  $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-  echo "Connection failed: " . $e->getMessage();
+// Start or resume the session
+if (session_status() === PHP_SESSION_NONE) {
+	require_once __DIR__ . '/../includes/session.php';
+	secure_session_start();
 }
+
+// Load centralized config
+require_once __DIR__ . '/../includes/config.php';
+
+// Create database connection
+$pdo = create_pdo();
+require_once __DIR__ . '/../includes/school-info.php';
+$SCH = school_info($pdo);

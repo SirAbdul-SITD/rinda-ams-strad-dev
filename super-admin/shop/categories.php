@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Categories - Shop | Rinda AMS</title>
+  <title>Categories - Shop | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -78,96 +78,10 @@
   </style>
 </head>
 
-<body class="horizontal light  ">
+<body class="vertical light">
   <div class="wrapper">
-    <nav class="navbar navbar-expand-lg navbar-light bg-white flex-row border-bottom shadow">
-      <div class="container-fluid">
-        <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="index.php">
-          <span class="avatar avatar-sm mt-2">
-            <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-          </span>
-        </a>
-        <button class="navbar-toggler mt-2 mr-auto toggle-sidebar text-muted">
-          <i class="fe fe-menu navbar-toggler-icon"></i>
-        </button>
-        <div class="navbar-slide bg-white ml-lg-4" id="navbarSupportedContent">
-          <a href="#" class="btn toggle-sidebar d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-            <i class="fe fe-x"><span class="sr-only"></span></i>
-          </a>
-          <ul class="navbar-nav mr-auto">
-            <li class="nav-item">
-              <a class="nav-link" href="index.php">
-                <span class="ml-lg-2">Dashboard</span>
-              </a>
-            </li>
-            <li class="nav-item active">
-              <a class="nav-link text-primary" href="#">
-                <span class="ml-lg-2">Product Category</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="products.php">
-                <span class="ml-lg-2">Product Management</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="orders.php">
-                <span class="ml-lg-2">Orders</span>
-                <span class="mb-2 badge badge-pill badge-primary pb-0">New</span>
-              </a>
-            </li>
-
-          </ul>
-        </div>
-        <form class="form-inline ml-md-auto d-none d-lg-flex searchform text-muted">
-          <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
-        </form>
-        <ul class="navbar-nav d-flex flex-row">
-          <li class="nav-item">
-            <a class="nav-link text-muted my-2" href="./#" id="modeSwitcher" data-mode="light">
-              <i class="fe fe-sun fe-16"></i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-              <i class="fe fe-grid fe-16"></i>
-            </a>
-          </li>
-          <li class="nav-item nav-notif">
-            <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-              <i class="fe fe-bell fe-16"></i>
-              <span class="dot dot-md bg-success"></span>
-            </a>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              <span class="avatar avatar-sm mt-2">
-                <?php
-                if ($gender == 'Female') { ?>
-                  <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-                <?php } else { ?>
-                  <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-                <?php } ?>
-              </span>
-            </a>
-            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-              <div class=" col-12 text-left">
-                <p style="padding: 0%; margin: 0%;">
-                  <?= $full_name; ?>
-                </p>
-                <strong>
-                  <?= $account_type; ?>
-                </strong>
-              </div>
-              <hr width="80%">
-              <a class="dropdown-item text-muted" href="#">Profile</a>
-              <a class="dropdown-item text-muted" href="#">Settings</a>
-              <a class="dropdown-item" href="../logout.php">Log out</a>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </nav>
+    <?php require __DIR__ . '/../includes/topbar.php'; ?>
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
 
     <main role="main" class="main-content">
       <div class="container-fluid">
@@ -184,7 +98,8 @@
                     products for your requirements.</p>
                 </div>
                 <div class="col-auto">
-                  <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModel"><span class="fe fe-plus fe-16 mr-3"></span>New</button>
+                  <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModel"><span
+                      class="fe fe-plus fe-16 mr-3"></span>New</button>
                 </div>
               </div>
               <div class="card shadow">
@@ -211,7 +126,7 @@
                   if (count($categories) === 0) {
                     echo '<div class="text-center">None Added Yet!</div>';
                   } else {
-                  ?>
+                    ?>
                     <table class="table table-borderless table-hover">
                       <thead>
                         <tr>
@@ -222,14 +137,15 @@
                         </tr>
                       </thead>
                       <tbody>
-                        <?php foreach ($categories as $index => $category) : ?>
+                        <?php foreach ($categories as $index => $category): ?>
                           <tr>
                             <td>
                               <?= $index + 1 ?>
                             </td>
                             <td>
                               <p class="mb-0 text-muted">
-                                <strong class="mb-0 text-muted category-name" data-category-id="<?= $category['category_id'] ?>">
+                                <strong class="mb-0 text-muted category-name"
+                                  data-category-id="<?= $category['category_id'] ?>">
                                   <?= $category['category_name'] ?>
                                 </strong>
                                 <input type="hidden" class="category-id" value="<?= $category['category_id'] ?>">
@@ -266,7 +182,8 @@
 
 
       <!-- new Department-->
-      <div class="modal fade" id="addModel" tabindex="-1" role="dialog" aria-labelledby="addModelLabel" aria-hidden="true">
+      <div class="modal fade" id="addModel" tabindex="-1" role="dialog" aria-labelledby="addModelLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -300,7 +217,8 @@
 
 
       <!-- Edit Department -->
-      <div class="modal fade" id="editModel" tabindex="-1" role="dialog" aria-labelledby="editModelLabel" aria-hidden="true">
+      <div class="modal fade" id="editModel" tabindex="-1" role="dialog" aria-labelledby="editModelLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -331,7 +249,8 @@
 
 
       <!-- RemoveConfirmModal -->
-      <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -353,114 +272,9 @@
 
 
       <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
+      
       <!-- Menu Modal -->
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../administration/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../academics/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-white">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      
     </main> <!-- main -->
 
   </div> <!-- .wrapper -->
@@ -579,42 +393,42 @@
         ['bold', 'italic', 'underline', 'strike'],
         ['blockquote', 'code-block'],
         [{
-            'header': 1
-          },
-          {
-            'header': 2
-          }
+          'header': 1
+        },
+        {
+          'header': 2
+        }
         ],
         [{
-            'list': 'ordered'
-          },
-          {
-            'list': 'bullet'
-          }
+          'list': 'ordered'
+        },
+        {
+          'list': 'bullet'
+        }
         ],
         [{
-            'script': 'sub'
-          },
-          {
-            'script': 'super'
-          }
+          'script': 'sub'
+        },
+        {
+          'script': 'super'
+        }
         ],
         [{
-            'indent': '-1'
-          },
-          {
-            'indent': '+1'
-          }
+          'indent': '-1'
+        },
+        {
+          'indent': '+1'
+        }
         ], // outdent/indent
         [{
           'direction': 'rtl'
         }], // text direction
         [{
-            'color': []
-          },
-          {
-            'background': []
-          }
+          'color': []
+        },
+        {
+          'background': []
+        }
         ], // dropdown with defaults from theme
         [{
           'align': []
@@ -629,14 +443,14 @@
       });
     }
     // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function() {
+    (function () {
       'use strict';
-      window.addEventListener('load', function() {
+      window.addEventListener('load', function () {
         // Fetch all the forms we want to apply custom Bootstrap validation styles to
         var forms = document.getElementsByClassName('needs-validation');
         // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function(form) {
-          form.addEventListener('submit', function(event) {
+        var validation = Array.prototype.filter.call(forms, function (form) {
+          form.addEventListener('submit', function (event) {
             if (form.checkValidity() === false) {
               event.preventDefault();
               event.stopPropagation();
@@ -667,17 +481,6 @@
     }
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 
 
 
@@ -698,18 +501,18 @@
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 5000);
     }
 
 
 
-    $(document).ready(function() {
+    $(document).ready(function () {
 
       // Event listener for Edit button click
       // Event listener for Edit button click
-      $(document).on('click', '.edit-button', function() {
+      $(document).on('click', '.edit-button', function () {
         var categoryRow = $(this).closest('tr');
         var categoryName = categoryRow.find('.category-name').text().trim();
         var description = categoryRow.find('.category-description').text().trim();
@@ -729,7 +532,7 @@
 
 
       // Event listener for saving changes
-      $('#categorySaveBtn').on('click', function() {
+      $('#categorySaveBtn').on('click', function () {
         console.log('clicked');
         var newTitle = $('#category-name').val();
         var newDescription = $('#category-description').val();
@@ -742,18 +545,18 @@
             description: newDescription,
             name: newTitle,
           },
-          success: function(response) {
+          success: function (response) {
             // Parse the JSON response
             var responseData = JSON.parse(response);
             displayPopup(responseData.message, responseData.success);
             if (responseData.success == true) {
               $('#newModal').modal('hide');
-              setTimeout(function() {
+              setTimeout(function () {
                 location.reload();
               }, 2000);
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             // Display error message
             displayPopup(xhr.responseText, false);
             console.error(xhr.responseText);
@@ -762,7 +565,7 @@
       });
 
 
-      $('#editcategoryBtn').on('click', function() {
+      $('#editcategoryBtn').on('click', function () {
         var categoryId = $('#edit-category-id').val();
         var newTitle = $('#edit-category-name').val();
         var description = $('#edit-category-description').val();
@@ -776,18 +579,18 @@
             name: newTitle,
             description: description, // Added salary field
           },
-          success: function(response) {
+          success: function (response) {
             // Parse the JSON response
 
             displayPopup(response.message, response.success);
             if (response.success == true) {
               $('#editModel').modal('hide'); // Corrected modal ID
-              setTimeout(function() {
+              setTimeout(function () {
                 location.reload();
               }, 2000);
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             // Display error message
             displayPopup(xhr.responseText, false);
             console.error(xhr.responseText);
@@ -806,7 +609,7 @@
         $('#confirmationModal').modal('show');
 
         // Add click event listener to the confirmation button
-        $('.confirm-remove').off('click').on('click', function() {
+        $('.confirm-remove').off('click').on('click', function () {
           // Send AJAX request to remove the category
           $.ajax({
             type: 'POST',
@@ -815,7 +618,7 @@
               id: id
             }, // Pass the category ID
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
               if (response.success) {
                 // Remove the row from the table
                 categoryRow.remove();
@@ -824,7 +627,7 @@
                 displayPopup(response.message, false);
               }
             },
-            error: function(xhr, status, error) {
+            error: function (xhr, status, error) {
               displayPopup('Error occurred during request. Contact Admin', false);
             },
           });
@@ -835,7 +638,7 @@
       };
 
       // Event listener for Edit/Save button
-      $(document).on('click', '.remove-button', function() {
+      $(document).on('click', '.remove-button', function () {
         removecategory(this);
       });
 

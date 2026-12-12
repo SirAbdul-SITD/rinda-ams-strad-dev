@@ -1,7 +1,8 @@
 <?php
 require('../settings.php');
+header('Content-Type: application/json');
 
-$user = 1;
+$user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
 
 if (isset($_POST['id']) && is_numeric($_POST['id'])) {
     $id = $_POST['id'];

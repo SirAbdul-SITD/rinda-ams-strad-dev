@@ -1,0 +1,315 @@
+<?php
+// Message one parent (Academics > Manage Parents > Message). The message is saved
+// to the parent's portal inbox (parent portal > Messages) and, if ticked, emailed.
+require('../settings.php');
+require_once __DIR__ . '/../../includes/messages.php';
+
+$mp = msg_parent_page($pdo, ['type' => 'admin', 'id' => (int) $user_id, 'name' => (string) $full_name], false, (string) (($SCH['name'] ?? '') ?: ($school_name ?: 'the school')), (string) ($SCH['mail_from'] ?? ''));
+$parent = $mp['parent'];
+$mpFlash = $mp['flash'];
+$mpH = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+?>
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Message Parent - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <!-- Simple bar CSS -->
+  <link rel="stylesheet" href="../css/simplebar.css">
+  <!-- Fonts CSS -->
+  <link href="../overpass-font.css" rel="stylesheet">
+  <!-- Icons CSS -->
+  <link rel="stylesheet" href="../css/feather.css">
+  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
+  <!-- Date Range Picker CSS -->
+  <link rel="stylesheet" href="../css/daterangepicker.css">
+  <!-- App CSS -->
+  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
+  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <style>
+    .card {
+      border-radius: 8px;
+    }
+
+    .popup {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 14px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      background-color: rgba(0, 10, 5, 0.8);
+      /* Background color with opacity */
+      color: #fff;
+    }
+
+    .popup.success {
+      background-color: #4CAF50;
+      color: #fff;
+    }
+
+    .popup.error {
+      background-color: #F44336;
+      color: white;
+    }
+
+    .popup i {
+      margin-right: 5px;
+    }
+
+    @media (max-width: 768px) {
+      .desktop {
+        display: none;
+        min-width: 720px;
+      }
+    }
+
+
+    @media (min-width: 768px) {
+      .mobile {
+        display: none;
+        min-width: 720px;
+      }
+    }
+  </style>
+</head>
+
+<body class="vertical  light  ">
+  <div class="wrapper">
+    <nav class="topnav navbar navbar-light">
+      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
+        <i class="fe fe-menu navbar-toggler-icon"></i>
+      </button>
+      <!--<form class="form-inline mr-auto searchform text-muted">-->
+      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
+      <!--    placeholder="Type something..." aria-label="Search">-->
+      <!--</form>-->
+      <ul class="nav">
+        <li class="nav-item">
+          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
+            <i class="fe fe-sun fe-16"></i>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
+            <span class="fe fe-grid fe-16"></span>
+          </a>
+        </li>
+        <li class="nav-item nav-notif">
+          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
+            <span class="fe fe-bell fe-16"></span>
+
+          </a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar avatar-sm mt-2">
+              <?php
+              if ($gender == 'Female') { ?>
+                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
+              <?php } else { ?>
+                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
+              <?php } ?>
+            </span>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
+            <div class=" col-12 text-left">
+              <p style="padding: 0%; margin: 0%;">
+                <?= $full_name; ?>
+              </p>
+              <strong>
+                <?= $account_type; ?>
+              </strong>
+            </div>
+            <hr width="80%">
+            <a class="dropdown-item" href="../profile">Profile</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
+            <a class="dropdown-item" href="../logout.php">Log out</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <?php require __DIR__ . '/sidebar.php'; ?>
+
+
+    <main role="main" class="main-content">
+      <div class="container-fluid">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <div class="row align-items-center my-3">
+              <div class="col">
+                <h2 class="mb-2 page-title">Message Parent</h2>
+              </div>
+
+            </div>
+            <div class="row my-4">
+              <div class="col-md-8">
+                <?php if ($mpFlash): ?>
+                  <div class="alert alert-<?= $mpH($mpFlash['type']) ?>"><?= $mpH($mpFlash['message']) ?></div>
+                <?php endif; ?>
+                <?php if ($parent): ?>
+                <div class="card shadow">
+                  <div class="card-body">
+                    <div class="mb-4">
+                      <h5 class="card-title">Parent Details</h5>
+                      <p class="mb-1"><strong>Name:</strong> <?= $mpH($parent['firstName'] . ' ' . $parent['lastName']) ?></p>
+                      <p class="mb-1"><strong>Email:</strong> <?= $mpH($parent['email'] ?: '—') ?></p>
+                      <p class="mb-1"><strong>Phone:</strong> <?= $mpH($parent['phoneNumber'] ?: '—') ?></p>
+                    </div>
+                    <hr>
+                    <form action="message-parent.php" method="post">
+                      <input type="hidden" name="csrf_token" value="<?= $mpH($mp['csrf']) ?>">
+                      <input type="hidden" name="parent_id" value="<?= (int) $parent['id'] ?>">
+                      <input type="hidden" name="send_message" value="1">
+                      <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" class="form-control" id="subject" name="subject" maxlength="255" placeholder="Enter message subject" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="6" maxlength="10000" placeholder="Type your message here..." required></textarea>
+                      </div>
+                      <div class="form-group">
+                        <label>Delivery</label>
+                        <p class="small text-muted mb-1">Always saved in the parent portal under Messages. The parent can reply through Help &amp; Support.</p>
+                        <div class="custom-control custom-checkbox">
+                          <input type="checkbox" id="channelEmail" name="email" value="1" class="custom-control-input"<?= $parent['email'] ? ' checked' : ' disabled' ?>>
+                          <label class="custom-control-label" for="channelEmail">Also email it<?= $parent['email'] ? '' : ' (no email address on file)' ?></label>
+                        </div>
+                        <?php foreach (['sms' => 'Also send it by SMS', 'whatsapp' => 'Also send it on WhatsApp'] as $ck => $cl): ?>
+                          <div class="custom-control custom-checkbox">
+                            <input type="checkbox" id="channel_<?= $ck ?>" name="<?= $ck ?>" value="1" class="custom-control-input"<?= $mp[$ck] && $mp['phone'] ? '' : ' disabled' ?>>
+                            <label class="custom-control-label" for="channel_<?= $ck ?>"><?= $cl ?><?= !$mp[$ck] ? ' (not set up yet)' : (!$mp['phone'] ? ' (no valid phone number on file)' : '') ?></label>
+                          </div>
+                        <?php endforeach; ?>
+                      </div>
+                      <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                  </div>
+                </div>
+                <?php else: ?>
+                  <a href="manage_parents.php" class="btn btn-outline-secondary">Back to Manage Parents</a>
+                <?php endif; ?>
+              </div> <!-- /col -->
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications modal -->
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-sm" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+            </div>
+            <div class="modal-body">
+              <div class="list-group list-group-flush my-n3">
+                <div class="list-group-item bg-transparent">
+                  <div class="row align-items-center">
+                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
+                      <div class="my-0 text-muted small">No notifications available</div>
+                    </div>
+                  </div>
+                </div>
+              </div> <!-- / .list-group -->
+            </div>
+            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
+                disabled>Clear All</button> </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body px-5">
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="#" style="text-decoration: none;">
+                    <div class="squircle bg-success justify-content-center">
+                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-success">Academics</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center">
+                  <a href="../assessments" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary">Assessments</p>
+                  </a>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../curriculum" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary">Curriculum</p>
+                  </a>
+                </div>
+                <div class="col-6 text-center">
+                  <a href="../resources" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center">
+                      <i class="fe fe-archive fe-32 align-self-center text-white"></i>
+                    </div>
+                    <p class="text-secondary">E-learning</p>
+                  </a>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-6 text-center">
+                  <a href="../profile" style="text-decoration: none;">
+                    <div class="squircle bg-secondary justify-content-center text-white">
+                      <i class="fe fe-user fe-32 align-self-center"></i>
+                    </div>
+                    <p class="text-secondary">Profile</p>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main> <!-- main -->
+  </div> <!-- .wrapper -->
+  <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
+  <script src="../js/popper.min.js"></script>
+  <script src="../js/moment.min.js"></script>
+  <script src="../js/bootstrap.min.js"></script>
+  <script src="../js/simplebar.min.js"></script>
+  <script src='../js/daterangepicker.js'></script>
+  <script src='../js/jquery.stickOnScroll.js'></script>
+  <script src="../js/tinycolor-min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/apps.js"></script>
+</body>
+
+</html>

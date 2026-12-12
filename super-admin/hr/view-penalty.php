@@ -33,9 +33,10 @@ try {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>View Penalty | Rinda AMS</title>
+    <title>View Penalty | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <link rel="icon" href="../assets/images/logo.jpg">
     <link rel="stylesheet" href="../css/simplebar.css">
-    <link href="overpass-font.css" rel="stylesheet">
+    <link href="../overpass-font.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/feather.css">
     <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
     <style>
@@ -90,7 +91,7 @@ try {
                             </div>
                             <div class="col-md-6">
                                 <h6 class="text-muted">Amount</h6>
-                                <p class="mb-0">$<?= number_format($penalty['amount'], 2) ?></p>
+                                <p class="mb-0">&#8358;<?= number_format((float) $penalty['amount'], 2) ?></p>
                             </div>
                         </div>
                         <div class="row mb-3">

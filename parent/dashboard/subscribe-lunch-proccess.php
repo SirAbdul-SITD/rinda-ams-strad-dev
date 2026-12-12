@@ -1,0 +1,97 @@
+<?php
+require '../settings.php';
+
+try {
+    if (isset($_POST['id']) && isset($_POST['duration'])) {
+        $id = $_POST['id'];
+        $duration = $_POST['duration'];
+
+        // Fetch the student details
+        $query = "SELECT s.id, s.class_id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.section_id, t.section 
+            FROM students s 
+            INNER JOIN classes c ON s.class_id = c.id 
+            INNER JOIN sections t ON c.section_id = t.id 
+            WHERE s.id = :id";
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+        $student = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$student) {
+            echo json_encode(['success' => false, 'message' => 'Student not found']);
+            exit();
+        }
+
+        // Determine lunch_id based on the class_id and section_id
+        $lunch_id = null;
+        if ($duration == 1) {
+            if ($student['class_id'] == 1) {
+                $lunch_id = 1;
+            } elseif ($student['class_id'] == 2) {
+                $lunch_id = 2;
+            } elseif (in_array($student['class_id'], [19, 20])) {
+                $lunch_id = 3;
+            } elseif ($student['section_id'] == 4) {
+                $lunch_id = 4;
+            } elseif ($student['section_id'] == 5) {
+                $lunch_id = 5;
+            }
+        } elseif (in_array($duration, [6, 7, 8])) {
+            $lunch_id = $duration;
+        }
+
+        if (!$lunch_id) {
+            echo json_encode(['success' => false, 'message' => 'Invalid duration or class/section']);
+            exit();
+        }
+
+        // Fetch the lunch amount
+        $query = "SELECT amount FROM lunch_fees WHERE id = :lunch_id";
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':lunch_id', $lunch_id, PDO::PARAM_INT);
+        $stmt->execute();
+        $lunches = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$lunches) {
+            echo json_encode(['success' => false, 'message' => 'Lunch amount not found']);
+            exit();
+        }
+
+        $amount = $lunches['amount'];
+
+
+        // Check if the subscription already exists
+        $query = "
+            SELECT status 
+            FROM lunch_members 
+            WHERE lunch_id = :lunch_id AND student_id = :student_id AND session = :session AND term = :term";
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':lunch_id', $lunch_id, PDO::PARAM_INT);
+        $stmt->bindParam(':student_id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':session', $curr_session, PDO::PARAM_STR);
+        $stmt->bindParam(':term', $term, PDO::PARAM_INT);
+        $stmt->execute();
+        $member_available = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        if (count($member_available) > 0) {
+            echo json_encode(['success' => false, 'message' => 'A subscription like this already exists']);
+            exit();
+        }
+
+        $formatted_amount = '₦ ' . number_format($amount, 2);
+
+
+        echo json_encode([
+            'success' => true,
+            'amount_fare' => $formatted_amount,
+            'amount' => $amount,
+            'lunch_id' => $lunch_id,
+            'student_id' => $student['id'],
+            'student_name' => $student['full_name']
+        ]);
+    } else {
+        echo json_encode(['success' => false, 'message' => 'Invalid Request']);
+    }
+} catch (Exception $e) {
+    echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
+}

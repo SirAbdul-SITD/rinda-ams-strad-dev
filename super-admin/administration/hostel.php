@@ -1,51 +1,52 @@
 <?php require_once '../settings.php'; ?>
-<?php $activePage = 'hostel'; include 'sidebar.php'; ?>
-<<<<<<< HEAD
+<?php $activePage = 'hostel';
+ ?>
+
 <?php
 
 // Handle form submissions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Add new hostel
-    if (isset($_POST['add_hostel'])) {
-        $hostel_name = $_POST['hostel_name'];
-        $hostel_type = $_POST['hostel_type'];
-        $capacity = (int)$_POST['capacity'];
-        $current_students = (int)$_POST['current_students'];
-        $description = $_POST['description'];
-        $occupancy_percentage = ($capacity > 0) ? ($current_students / $capacity) * 100 : 0;
+  // Add new hostel
+  if (isset($_POST['add_hostel'])) {
+    $hostel_name = $_POST['hostel_name'];
+    $hostel_type = $_POST['hostel_type'];
+    $capacity = (int) $_POST['capacity'];
+    $current_students = (int) $_POST['current_students'];
+    $description = $_POST['description'];
+    $occupancy_percentage = ($capacity > 0) ? ($current_students / $capacity) * 100 : 0;
 
-        try {
-            $sql = "INSERT INTO hostels 
+    try {
+      $sql = "INSERT INTO hostels 
                         (hostel_name, hostel_type, capacity, current_students, occupancy_percentage, description) 
                     VALUES 
                         (:hostel_name, :hostel_type, :capacity, :current_students, :occupancy_percentage, :description)";
-            $stmt = $pdo->prepare($sql);
-            $stmt->execute([
-                ':hostel_name' => $hostel_name,
-                ':hostel_type' => $hostel_type,
-                ':capacity' => $capacity,
-                ':current_students' => $current_students,
-                ':occupancy_percentage' => $occupancy_percentage,
-                ':description' => $description
-            ]);
-            $success_msg = "Hostel added successfully!";
-        } catch (PDOException $e) {
-            $error_msg = "Add Error: " . $e->getMessage();
-        }
+      $stmt = $pdo->prepare($sql);
+      $stmt->execute([
+        ':hostel_name' => $hostel_name,
+        ':hostel_type' => $hostel_type,
+        ':capacity' => $capacity,
+        ':current_students' => $current_students,
+        ':occupancy_percentage' => $occupancy_percentage,
+        ':description' => $description
+      ]);
+      $success_msg = "Hostel added successfully!";
+    } catch (PDOException $e) {
+      $error_msg = "Add Error: " . $e->getMessage();
     }
+  }
 
-    // Update hostel
-    if (isset($_POST['update_hostel'])) {
-        $id = (int)$_POST['hostel_id'];
-        $hostel_name = $_POST['hostel_name'];
-        $hostel_type = $_POST['hostel_type'];
-        $capacity = (int)$_POST['capacity'];
-        $current_students = (int)$_POST['current_students'];
-        $description = $_POST['description'];
-        $occupancy_percentage = ($capacity > 0) ? ($current_students / $capacity) * 100 : 0;
+  // Update hostel
+  if (isset($_POST['update_hostel'])) {
+    $id = (int) $_POST['hostel_id'];
+    $hostel_name = $_POST['hostel_name'];
+    $hostel_type = $_POST['hostel_type'];
+    $capacity = (int) $_POST['capacity'];
+    $current_students = (int) $_POST['current_students'];
+    $description = $_POST['description'];
+    $occupancy_percentage = ($capacity > 0) ? ($current_students / $capacity) * 100 : 0;
 
-        try {
-            $sql = "UPDATE hostels SET 
+    try {
+      $sql = "UPDATE hostels SET 
                         hostel_name = :hostel_name,
                         hostel_type = :hostel_type,
                         capacity = :capacity,
@@ -53,38 +54,53 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         occupancy_percentage = :occupancy_percentage,
                         description = :description
                     WHERE id = :id";
-            $stmt = $pdo->prepare($sql);
-            $stmt->execute([
-                ':hostel_name' => $hostel_name,
-                ':hostel_type' => $hostel_type,
-                ':capacity' => $capacity,
-                ':current_students' => $current_students,
-                ':occupancy_percentage' => $occupancy_percentage,
-                ':description' => $description,
-                ':id' => $id
-            ]);
-            $success_msg = "Hostel updated successfully!";
-        } catch (PDOException $e) {
-            $error_msg = "Update Error: " . $e->getMessage();
-        }
+      $stmt = $pdo->prepare($sql);
+      $stmt->execute([
+        ':hostel_name' => $hostel_name,
+        ':hostel_type' => $hostel_type,
+        ':capacity' => $capacity,
+        ':current_students' => $current_students,
+        ':occupancy_percentage' => $occupancy_percentage,
+        ':description' => $description,
+        ':id' => $id
+      ]);
+      $success_msg = "Hostel updated successfully!";
+    } catch (PDOException $e) {
+      $error_msg = "Update Error: " . $e->getMessage();
     }
+  }
 }
 
 // Handle delete action
-if (isset($_GET['delete_id'])) {
-    $id = (int)$_GET['delete_id'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
+  $id = (int) $_POST['delete_id'];
 
-    try {
-        $sql = "DELETE FROM hostels WHERE id = :id";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([':id' => $id]);
-        $success_msg = "Hostel deleted successfully!";
-    } catch (PDOException $e) {
-        $error_msg = "Delete Error: " . $e->getMessage();
+  try {
+    $inUse = $pdo->prepare("SELECT COUNT(*) FROM hostel_members WHERE hostel_id = ?");
+    $inUse->execute([$id]);
+    if (!hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+      $_SESSION['hostel_flash'] = ['error', 'Your session expired. Reload the page and try again.'];
+    } elseif ($inUse->fetchColumn() > 0) {
+      $_SESSION['hostel_flash'] = ['error', 'This hostel has student records (current or past), so it cannot be deleted. Edit it instead.'];
+    } else {
+      $pdo->prepare('DELETE FROM hostel_rooms WHERE hostel_id = ?')->execute([$id]);
+      $stmt = $pdo->prepare("DELETE FROM hostels WHERE id = :id");
+      $stmt->execute([':id' => $id]);
+      $_SESSION['hostel_flash'] = ['success', 'Hostel deleted successfully!'];
     }
+  } catch (PDOException $e) {
+    error_log('hostel delete: ' . $e->getMessage());
+    $_SESSION['hostel_flash'] = ['error', 'Could not delete the hostel.'];
+  }
 
-    header("Location: " . $_SERVER['PHP_SELF']);
-    exit();
+  header("Location: " . $_SERVER['PHP_SELF']);
+  exit();
+}
+
+if (!empty($_SESSION['hostel_flash'])) {
+  [$__t, $__m] = $_SESSION['hostel_flash'];
+  unset($_SESSION['hostel_flash']);
+  if ($__t === 'success') { $success_msg = $__m; } else { $error_msg = $__m; }
 }
 
 // Get hostel statistics
@@ -93,47 +109,47 @@ $total_boys = 0;
 $total_girls = 0;
 
 try {
-    $sql = "SELECT 
+  $sql = "SELECT 
                 COUNT(*) AS total_hostels,
                 SUM(CASE WHEN hostel_type = 'Boys' THEN current_students ELSE 0 END) AS total_boys,
                 SUM(CASE WHEN hostel_type = 'Girls' THEN current_students ELSE 0 END) AS total_girls
             FROM hostels";
-    $stmt = $pdo->query($sql);
-    $stats = $stmt->fetch(PDO::FETCH_ASSOC);
+  $stmt = $pdo->query($sql);
+  $stats = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($stats) {
-        $total_hostels = $stats['total_hostels'];
-        $total_boys = $stats['total_boys'];
-        $total_girls = $stats['total_girls'];
-    }
+  if ($stats) {
+    $total_hostels = $stats['total_hostels'];
+    $total_boys = $stats['total_boys'];
+    $total_girls = $stats['total_girls'];
+  }
 } catch (PDOException $e) {
-    $error_msg = "Stats Error: " . $e->getMessage();
+  $error_msg = "Stats Error: " . $e->getMessage();
 }
 
 // Get all hostels
 $hostels = [];
 
 try {
-    $sql = "SELECT * FROM hostels ORDER BY hostel_name";
-    $stmt = $pdo->query($sql);
-    $hostels = $stmt->fetchAll(PDO::FETCH_ASSOC);
+  $sql = "SELECT * FROM hostels ORDER BY hostel_name";
+  $stmt = $pdo->query($sql);
+  $hostels = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    $error_msg = "Fetch Error: " . $e->getMessage();
+  $error_msg = "Fetch Error: " . $e->getMessage();
 }
 
 // Get hostel data for editing
 $edit_hostel = null;
 if (isset($_GET['edit_id'])) {
-    $id = (int)$_GET['edit_id'];
+  $id = (int) $_GET['edit_id'];
 
-    try {
-        $sql = "SELECT * FROM hostels WHERE id = :id";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([':id' => $id]);
-        $edit_hostel = $stmt->fetch(PDO::FETCH_ASSOC);
-    } catch (PDOException $e) {
-        $error_msg = "Edit Fetch Error: " . $e->getMessage();
-    }
+  try {
+    $sql = "SELECT * FROM hostels WHERE id = :id";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([':id' => $id]);
+    $edit_hostel = $stmt->fetch(PDO::FETCH_ASSOC);
+  } catch (PDOException $e) {
+    $error_msg = "Edit Fetch Error: " . $e->getMessage();
+  }
 }
 ?>
 
@@ -147,11 +163,10 @@ if (isset($_GET['edit_id'])) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Rinda AMS | Rinda AMS</title>
+  <title>Hostels | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
@@ -172,21 +187,21 @@ if (isset($_GET['edit_id'])) {
     .modal-shortcut .con-item:hover {
       transform: scale(1.05);
     }
-    
+
     .progress {
       height: 10px;
     }
-    
+
     .capacity-info {
       font-size: 0.8rem;
       color: #6c757d;
     }
-    
+
     .badge-boys {
       background-color: #467fd0;
       color: white;
     }
-    
+
     .badge-girls {
       background-color: #d63384;
       color: white;
@@ -218,7 +233,7 @@ if (isset($_GET['edit_id'])) {
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
+            <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
           </a>
         </li>
         <li class="nav-item dropdown">
@@ -243,140 +258,14 @@ if (isset($_GET['edit_id'])) {
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
-              <g>
-                <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
-                <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
-                <polygon class="st0" points="78,33 15,33 24,15 87,15 	" />
-              </g>
-            </svg>
-          </a>
-        </div>
-
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">General Fees</span>
-              </i>
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="invoices.php">
-              <i class="fe fe-users fe-16"></i>
-              <span class="ml-3 item-text">Student Invoices</span>
-              </i>
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="expenses.php">
-              <i class="fe fe-users fe-16"></i>
-              <span class="ml-3 item-text">School Expenses</span>
-              </i>
-            </a>
-          </li>
-
-          <!-- Subscriptions Types -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Subscriptions</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-
-            <li class="nav-item">
-              <a class="nav-link" href="breakfast.php">
-                <i class="fe fe-coffee fe-16"></i>
-                <span class="ml-3 item-text">Breakfast</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="lunch.php">
-                <i class="fe fe-slack fe-16"></i>
-                <span class="ml-3 item-text">Lunch</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="shuttle.php">
-                <i class="fe fe-truck fe-16"></i>
-                <span class="ml-3 item-text">Shuttle</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-
-          <!-- Extras -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extras</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="calendar.php">
-                <i class="fe fe-calendar fe-16"></i>
-                <span class="ml-3 item-text">Academic Calendar</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="notice-board.php">
-                <i class="fe fe-bell fe-16"></i>
-                <span class="ml-3 item-text">Notice Board</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-          <!-- Hostel -->
-          <p class=" nav-heading mt-4 mb-1">
-            <span>Hostel</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item active">
-              <a class="nav-link text-primary" href="#">
-                <i class="fe fe-file-plus fe-16"></i>
-                <span class="ml-3 item-text">Hostels</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link " href="room-types.php">
-                <i class="fe fe-user-plus fe-16"></i>
-                <span class="ml-3 item-text">Room Types</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link " href="hostel-membership.php">
-                <i class="fe fe-file-plus fe-16"></i>
-                <span class="ml-3 item-text">Membership</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-      </nav>
-    </aside>
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -398,7 +287,7 @@ if (isset($_GET['edit_id'])) {
                   </div>
                 </div>
               </div>
-              
+
               <div class="col-md-4 mb-4">
                 <div class="card shadow">
                   <div class="card-body">
@@ -414,7 +303,7 @@ if (isset($_GET['edit_id'])) {
                   </div>
                 </div>
               </div>
-              
+
               <div class="col-md-4 mb-4">
                 <div class="card shadow">
                   <div class="card-body">
@@ -430,7 +319,7 @@ if (isset($_GET['edit_id'])) {
                   </div>
                 </div>
               </div>
-              
+
               <!-- Hostel Table -->
               <div class="col-md-12 my-4">
                 <div class="row align-items-center my-3">
@@ -443,25 +332,25 @@ if (isset($_GET['edit_id'])) {
                     </button>
                   </div>
                 </div>
-                
+
                 <?php if (isset($success_msg)): ?>
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                  <?= $success_msg ?>
-                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                  </button>
-                </div>
+                  <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <?= $success_msg ?>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
                 <?php endif; ?>
-                
+
                 <?php if (isset($error_msg)): ?>
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                  <?= $error_msg ?>
-                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                  </button>
-                </div>
+                  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <?= $error_msg ?>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
                 <?php endif; ?>
-                
+
                 <div class="card shadow">
                   <div class="card-body">
                     <table class="table table-borderless table-hover" id="hostelTable">
@@ -477,46 +366,52 @@ if (isset($_GET['edit_id'])) {
                       </thead>
                       <tbody>
                         <?php foreach ($hostels as $index => $hostel): ?>
-                        <tr>
-                          <td><?= $index + 1 ?></td>
-                          <td>
-                            <p class="mb-0 text-muted"><strong><?= htmlspecialchars($hostel['hostel_name']) ?></strong></p>
-                            <small class="text-muted"><?= htmlspecialchars($hostel['description']) ?></small>
-                          </td>
-                          <td>
-                            <?php if ($hostel['hostel_type'] == 'Boys'): ?>
-                              <span class="badge badge-boys">Boys</span>
-                            <?php else: ?>
-                              <span class="badge badge-girls">Girls</span>
-                            <?php endif; ?>
-                          </td>
-                          <td>
-                            <?= $hostel['current_students'] ?> / <?= $hostel['capacity'] ?>
-                            <div class="progress mt-1">
-                              <div class="progress-bar 
-                                <?= ($hostel['occupancy_percentage'] > 90) ? 'bg-danger' : 
-                                   (($hostel['occupancy_percentage'] > 70) ? 'bg-warning' : 'bg-success') ?>" 
-                                role="progressbar" style="width: <?= $hostel['occupancy_percentage'] ?>%" 
-                                aria-valuenow="<?= $hostel['occupancy_percentage'] ?>" 
-                                aria-valuemin="0" aria-valuemax="100">
+                          <tr>
+                            <td><?= $index + 1 ?></td>
+                            <td>
+                              <p class="mb-0 text-muted"><strong><?= htmlspecialchars($hostel['hostel_name']) ?></strong>
+                              </p>
+                              <small class="text-muted"><?= htmlspecialchars($hostel['description']) ?></small>
+                            </td>
+                            <td>
+                              <?php if ($hostel['hostel_type'] == 'Boys'): ?>
+                                <span class="badge badge-boys">Boys</span>
+                              <?php else: ?>
+                                <span class="badge badge-girls">Girls</span>
+                              <?php endif; ?>
+                            </td>
+                            <td>
+                              <?= $hostel['current_students'] ?> / <?= $hostel['capacity'] ?>
+                              <div class="progress mt-1">
+                                <div class="progress-bar 
+                                <?= ($hostel['occupancy_percentage'] > 90) ? 'bg-danger' :
+                                  (($hostel['occupancy_percentage'] > 70) ? 'bg-warning' : 'bg-success') ?>"
+                                  role="progressbar" style="width: <?= $hostel['occupancy_percentage'] ?>%"
+                                  aria-valuenow="<?= $hostel['occupancy_percentage'] ?>" aria-valuemin="0"
+                                  aria-valuemax="100">
+                                </div>
                               </div>
-                            </div>
-                            <small class="capacity-info"><?= round($hostel['occupancy_percentage'], 2) ?>% occupied</small>
-                          </td>
-                          <td>
-                            <?= $hostel['current_students'] ?>
-                          </td>
-                          <td>
-                            <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                              <span class="text-muted sr-only">Action</span>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-right">
-                              <a class="dropdown-item" href="?edit_id=<?= $hostel['id'] ?>">Edit</a>
-                              <a class="dropdown-item delete-hostel" href="?delete_id=<?= $hostel['id'] ?>" onclick="return confirm('Are you sure you want to delete this hostel?')">Remove</a>
-                            </div>
-                          </td>
-                        </tr>
+                              <small class="capacity-info"><?= round($hostel['occupancy_percentage'], 2) ?>%
+                                occupied</small>
+                            </td>
+                            <td>
+                              <?= $hostel['current_students'] ?>
+                            </td>
+                            <td>
+                              <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="text-muted sr-only">Action</span>
+                              </button>
+                              <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item" href="?edit_id=<?= $hostel['id'] ?>">Edit</a>
+                                <form method="post" class="m-0" onsubmit="return confirm('Are you sure you want to delete this hostel?')">
+                                  <input type="hidden" name="delete_id" value="<?= (int) $hostel['id'] ?>">
+                                  <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                                  <button type="submit" class="dropdown-item delete-hostel">Remove</button>
+                                </form>
+                              </div>
+                            </td>
+                          </tr>
                         <?php endforeach; ?>
                       </tbody>
                     </table>
@@ -527,9 +422,10 @@ if (isset($_GET['edit_id'])) {
           </div>
         </div>
       </div>
-      
+
       <!-- Add/Edit Hostel Modal -->
-      <div class="modal fade" id="hostelModal" tabindex="-1" role="dialog" aria-labelledby="hostelModalLabel" aria-hidden="true">
+      <div class="modal fade" id="hostelModal" tabindex="-1" role="dialog" aria-labelledby="hostelModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -541,15 +437,15 @@ if (isset($_GET['edit_id'])) {
             <form method="POST" action="">
               <div class="modal-body">
                 <?php if (isset($edit_hostel)): ?>
-                <input type="hidden" name="hostel_id" value="<?= $edit_hostel['id'] ?>">
+                  <input type="hidden" name="hostel_id" value="<?= $edit_hostel['id'] ?>">
                 <?php endif; ?>
-                
+
                 <div class="form-group">
                   <label for="hostel_name">Hostel Name</label>
-                  <input type="text" class="form-control" id="hostel_name" name="hostel_name" 
+                  <input type="text" class="form-control" id="hostel_name" name="hostel_name"
                     value="<?= isset($edit_hostel) ? htmlspecialchars($edit_hostel['hostel_name']) : '' ?>" required>
                 </div>
-                
+
                 <div class="form-group">
                   <label for="hostel_type">Hostel Type</label>
                   <select class="form-control" id="hostel_type" name="hostel_type" required>
@@ -558,28 +454,30 @@ if (isset($_GET['edit_id'])) {
                     <option value="Girls" <?= (isset($edit_hostel) && $edit_hostel['hostel_type'] == 'Girls') ? 'selected' : '' ?>>Girls</option>
                   </select>
                 </div>
-                
+
                 <div class="form-group">
                   <label for="capacity">Total Capacity</label>
-                  <input type="number" class="form-control" id="capacity" name="capacity" 
+                  <input type="number" class="form-control" id="capacity" name="capacity"
                     value="<?= isset($edit_hostel) ? $edit_hostel['capacity'] : '' ?>" min="1" required>
                 </div>
-                
+
                 <div class="form-group">
                   <label for="current_students">Current Students</label>
-                  <input type="number" class="form-control" id="current_students" name="current_students" 
+                  <input type="number" class="form-control" id="current_students" name="current_students"
                     value="<?= isset($edit_hostel) ? $edit_hostel['current_students'] : '' ?>" min="0" required>
                   <small class="form-text text-muted">Number of students currently in this hostel</small>
                 </div>
-                
+
                 <div class="form-group">
                   <label for="description">Description</label>
-                  <textarea class="form-control" id="description" name="description" rows="2"><?= isset($edit_hostel) ? htmlspecialchars($edit_hostel['description']) : '' ?></textarea>
+                  <textarea class="form-control" id="description" name="description"
+                    rows="2"><?= isset($edit_hostel) ? htmlspecialchars($edit_hostel['description']) : '' ?></textarea>
                 </div>
               </div>
               <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="submit" name="<?= isset($edit_hostel) ? 'update_hostel' : 'add_hostel' ?>" class="btn btn-primary">
+                <button type="submit" name="<?= isset($edit_hostel) ? 'update_hostel' : 'add_hostel' ?>"
+                  class="btn btn-primary">
                   <?= isset($edit_hostel) ? 'Update' : 'Save' ?> Hostel
                 </button>
               </div>
@@ -587,122 +485,15 @@ if (isset($_GET['edit_id'])) {
           </div>
         </div>
       </div>
-      
+
       <!-- Existing Notification Modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
-      
+      <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
+
       <!-- Existing Shortcut Modal -->
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <div class="squircle bg-success justify-content-center">
-                    <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                  </div>
-                  <p class="text-success">Dashboard</p>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../academics/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
     </main>
   </div>
-  
+
   <!-- Existing JavaScript Includes -->
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
@@ -716,7 +507,7 @@ if (isset($_GET['edit_id'])) {
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
       // Initialize DataTable
       $('#hostelTable').DataTable({
         autoWidth: true,
@@ -725,31 +516,31 @@ if (isset($_GET['edit_id'])) {
           [10, 25, 50, "All"]
         ]
       });
-      
+
       // Validate current students doesn't exceed capacity
-      $('#current_students').on('change', function() {
+      $('#current_students').on('change', function () {
         var capacity = parseInt($('#capacity').val());
         var current = parseInt($(this).val());
-        
+
         if (current > capacity) {
           alert('Current students cannot exceed capacity!');
           $(this).val(capacity);
         }
       });
-      
+
       // Capacity must be at least 1
-      $('#capacity').on('change', function() {
+      $('#capacity').on('change', function () {
         if (parseInt($(this).val()) < 1) {
           alert('Capacity must be at least 1');
           $(this).val(1);
         }
       });
-      
+
       // Auto-calculate percentage when values change
-      $('#capacity, #current_students').on('input', function() {
+      $('#capacity, #current_students').on('input', function () {
         var capacity = parseInt($('#capacity').val()) || 0;
         var current = parseInt($('#current_students').val()) || 0;
-        
+
         if (capacity > 0 && current >= 0) {
           var percentage = (current / capacity) * 100;
           if (percentage > 100) {
@@ -758,7 +549,7 @@ if (isset($_GET['edit_id'])) {
           }
         }
       });
-      
+
       // Auto-open modal if in edit mode
       <?php if (isset($edit_hostel)): ?>
         $('#hostelModal').modal('show');
@@ -766,16 +557,6 @@ if (isset($_GET['edit_id'])) {
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
+
 </html>

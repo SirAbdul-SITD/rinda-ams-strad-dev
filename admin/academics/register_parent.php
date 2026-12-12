@@ -1,105 +1,116 @@
 <?php
+declare(strict_types=1);
 
-// Include your database connection file (e.g., settings.php)
 require('../settings.php');
 
-// Check if form data is submitted
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Initialize response array
-    $response = array();
+header('Content-Type: application/json; charset=utf-8');
 
-    // Retrieve form data
-    $role = $_POST['role'] ?? null;
-    $firstName = $_POST['firstName'] ?? null;
-    $lastName = $_POST['lastName'] ?? null;
-    $number = $_POST['number'] ?? null;
-    $email = $_POST['email'] ?? null;
-    $state_of_origin = $_POST['state_of_origin'] ?? null;
-    $occupation = $_POST['occupation'] ?? null;
-    $address = $_POST['address'] ?? null;
-    $city = $_POST['city'] ?? null;
-    $office_address = $_POST['office_address'] ?? null;
-    $ps = $_POST['ps'] ?? null;
-    $password = $_POST['number'] ?? null;
-    $confirmPassword = $_POST['number'] ?? null;
+$response = ['success' => false, 'message' => ''];
 
-    $requiredFields = [
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
+    exit;
+}
 
-        'firstName',
-        'lastName',
-        'number',
-        'email',
-       
-    ];
+// Accept both "number" and "phoneNumber" to avoid breaking any page
+$firstName = trim((string) ($_POST['firstName'] ?? ''));
+$lastName = trim((string) ($_POST['lastName'] ?? ''));
+$email = trim((string) ($_POST['email'] ?? ''));
+$phone = trim((string) ($_POST['number'] ?? ($_POST['phoneNumber'] ?? '')));
 
+$state = trim((string) ($_POST['state'] ?? ''));
+$state_of_origin = trim((string) ($_POST['state_of_origin'] ?? ''));
+$occupation = trim((string) ($_POST['occupation'] ?? ''));
+$address = trim((string) ($_POST['address'] ?? ''));
+$city = trim((string) ($_POST['city'] ?? '')); // only used if your DB has it
+$office_address = trim((string) ($_POST['office_address'] ?? ''));
+$ps = trim((string) ($_POST['ps'] ?? ''));
 
-    // Perform validation
-    // Check if all required fields are provided
-    foreach ($requiredFields as $field) {
-        if (empty($_POST[$field])) {
-            $response['success'] = false;
-            $response['message'] = "Error: " . $field . ' is required.';
-            // Output JSON response
-            header('Content-Type: application/json');
-            echo json_encode($response);
-            exit();
-        }
+// Optional role (if not provided, set a sane default)
+$role = trim((string) ($_POST['role'] ?? 'Parent'));
+
+// Validate required fields
+$required = [
+    'firstName' => $firstName,
+    'lastName' => $lastName,
+    'email' => $email,
+    'number' => $phone,
+];
+
+foreach ($required as $field => $value) {
+    if ($value === '') {
+        echo json_encode([
+            'success' => false,
+            'message' => "Error: {$field} is required."
+        ]);
+        exit;
+    }
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    echo json_encode(['success' => false, 'message' => 'Error: Invalid email address.']);
+    exit;
+}
+
+try {
+    // Check if email already exists
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM parents WHERE email = :email");
+    $stmt->execute([':email' => $email]);
+    if ((int) $stmt->fetchColumn() > 0) {
+        echo json_encode([
+            'success' => false,
+            'message' => 'Email already exists. Ask parent to sign in or reset password.'
+        ]);
+        exit;
     }
 
-    if ($password !== $confirmPassword) {
-        $response['success'] = false;
-        $response['message'] = "Passwords do not match.";
-    } else {
-        try {
-            // Check if email already exists
-            $query = "SELECT COUNT(*) FROM parents WHERE email = :email";
-            $stmt = $pdo->prepare($query);
-            $stmt->bindParam(':email', $email);
-            $stmt->execute();
-            $emailExists = $stmt->fetchColumn();
-
-            if ($emailExists) {
-                $response['success'] = false;
-                $response['message'] = "Email already exists. Please use a different email or signin.";
-            } else {
-                // Hash the password
-                $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-
-                // Prepare SQL statement to insert data into super_admin table
-                $insertQuery = "INSERT INTO parents (firstName, lastName, email, phoneNumber, address, state, state_of_origin, occupation, role, office_address, ps, password) 
-                                VALUES (:firstName, :lastName, :email, :phoneNumber, :address, :state, :state_of_origin, :occupation, :role, :office_address, :ps, :password) ";
-                $insertStmt = $pdo->prepare($insertQuery);
-                $insertStmt->bindParam(':email', $_POST['email']);
-                $insertStmt->bindParam(':firstName', $_POST['firstName']);
-                $insertStmt->bindParam(':lastName', $_POST['lastName']);
-                $insertStmt->bindParam(':phoneNumber', $_POST['number']);
-                $insertStmt->bindParam(':address', $_POST['address']);
-                $insertStmt->bindParam(':state', $_POST['state']);
-                $insertStmt->bindParam(':state_of_origin', $_POST['state_of_origin']);
-                $insertStmt->bindParam(':occupation', $_POST['occupation']);
-                $insertStmt->bindParam(':role', $_POST['role']);
-                $insertStmt->bindParam(':office_address', $_POST['office_address']);
-                $insertStmt->bindParam(':ps', $_POST['ps']);
-                $insertStmt->bindParam(':password', $hashedPassword);
-                $insertStmt->execute();
-
-                // Set success response
-                $response['success'] = true;
-                $response['message'] = "Registration successful. You can now login.";
-            }
-        } catch (PDOException $e) {
-            // Handle database errors
-            $response['success'] = false;
-            $response['message'] = "Error: " . $e->getMessage();
-        }
+    // (Recommended) Also prevent duplicate phone numbers if you want
+    $stmt2 = $pdo->prepare("SELECT COUNT(*) FROM parents WHERE phoneNumber = :phone");
+    $stmt2->execute([':phone' => $phone]);
+    if ((int) $stmt2->fetchColumn() > 0) {
+        echo json_encode([
+            'success' => false,
+            'message' => 'Phone number already exists. Ask parent to sign in or reset password.'
+        ]);
+        exit;
     }
 
-    // Output JSON response
-    header('Content-Type: application/json');
-    echo json_encode($response);
-} else {
-    // Set success response
-    $response['success'] = true;
-    $response['message'] = "Nothing Submitted";
-    exit();
+    // Default password = phone number (your original intention)
+    $hashedPassword = password_hash($phone, PASSWORD_DEFAULT);
+
+
+    $insertQuery = "INSERT INTO parents
+        (firstName, lastName, email, phoneNumber, address, state, city, state_of_origin, occupation, role, office_address, ps, password)
+        VALUES
+        (:firstName, :lastName, :email, :phoneNumber, :address, :state, :city, :state_of_origin, :occupation, :role, :office_address, :ps, :password)";
+
+    $insertStmt = $pdo->prepare($insertQuery);
+    $insertStmt->execute([
+        ':firstName' => $firstName,
+        ':lastName' => $lastName,
+        ':email' => $email,
+        ':phoneNumber' => $phone,
+        ':address' => $address,
+        ':state' => $state,
+        ':city' => $city,
+        ':state_of_origin' => $state_of_origin,
+        ':occupation' => $occupation,
+        ':role' => $role,
+        ':office_address' => $office_address,
+        ':ps' => $ps,
+        ':password' => $hashedPassword,
+    ]);
+
+    echo json_encode([
+        'success' => true,
+        'message' => 'Registration successful. Parent can now login with the email and phone number provided.'
+    ]);
+    exit;
+
+} catch (PDOException $e) {
+    echo json_encode([
+        'success' => false,
+        'message' => 'An error occurred. Please try again.'
+    ]);
+    exit;
 }

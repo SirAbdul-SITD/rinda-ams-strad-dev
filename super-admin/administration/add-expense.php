@@ -1,39 +1,71 @@
 <?php
+declare(strict_types=1);
 
-require('../settings.php');
+require_once '../settings.php';
+header('Content-Type: application/json; charset=utf-8');
 
-// Check if class and subject are set in the POST data
-if (isset($_POST['description']) && isset($_POST['amount']) && isset($_POST['date'])) {
-    $description = $_POST['description'];
-    $amount = $_POST['amount'];
-    $date = $_POST['date'];
-    $note = $_POST['note'] ?? null;
-
-
-
-    try {
-
-            // Add the new subject
-            $insertQuery = "INSERT INTO `expenses` (`description`, `amount`, `date`, `note`, `updated_by`) VALUES (:description, :amount, :date, :note, :updated_by)";
-            $insertQ = $pdo->prepare($insertQuery);
-            $insertQ->bindParam(':description', $description, PDO::PARAM_STR);
-            $insertQ->bindParam(':amount', $amount, PDO::PARAM_INT);
-            $insertQ->bindParam(':date', $date, PDO::PARAM_STR);
-            $insertQ->bindParam(':note', $note, PDO::PARAM_STR);
-            $insertQ->bindParam(':updated_by', $user_id, PDO::PARAM_INT);
-            $insertQ->execute();
-
-            if ($insertQ) {
-                $response = ['success' => true, 'message' => 'New Expense Added Successfully.'];
-            } else {
-                $response = ['success' => false, 'message' => 'Operation Not Completed'];
-            }
-        
-    } catch (PDOException $e) {
-        $response = ['success' => false, 'message' => 'Error Adding New Expense: ' . $e->getMessage()];
-    }
-} else {
-    $response = ['success' => false, 'message' => 'Please enter a valid description, amount and date!'];
+function respond(array $payload, int $status = 200): void
+{
+    http_response_code($status);
+    echo json_encode($payload);
+    exit;
 }
 
-echo json_encode($response);
+$description = trim((string) ($_POST['description'] ?? ''));
+$amountRaw = $_POST['amount'] ?? '';
+$date = (string) ($_POST['date'] ?? '');
+$note = trim((string) ($_POST['note'] ?? ''));
+$session = trim((string) ($_POST['session'] ?? ''));
+$term = (int) ($_POST['term'] ?? 0);
+
+if ($description === '' || $session === '' || !in_array($term, [1, 2, 3], true)) {
+    respond(['success' => false, 'message' => 'Please fill Description, Session and Term.'], 422);
+}
+
+if (!is_numeric($amountRaw) || (float) $amountRaw <= 0) {
+    respond(['success' => false, 'message' => 'Amount must be a number greater than 0.'], 422);
+}
+$amount = (float) $amountRaw;
+
+$dt = DateTime::createFromFormat('Y-m-d', $date);
+if (!$dt || $dt->format('Y-m-d') !== $date) {
+    respond(['success' => false, 'message' => 'Invalid date.'], 422);
+}
+
+// Use whatever logged-in id variable you already have in settings/session.
+// If you don’t have one, it will insert NULL (still fine unless you made it NOT NULL).
+$updated_by = $updated_by ?? ($staff_id ?? ($user_id ?? null));
+
+$id = (int) ($_POST['id'] ?? 0);
+
+try {
+    if ($id > 0) {
+        $stmt = $pdo->prepare('UPDATE expenses SET description = ?, amount = ?, session = ?, term = ?, date = ?, note = ?, updated_by = ? WHERE id = ?');
+        $stmt->execute([$description, $amount, $session, $term, $date, $note, $updated_by, $id]);
+        if ($stmt->rowCount() === 0 && !$pdo->query('SELECT 1 FROM expenses WHERE id = ' . $id)->fetchColumn()) {
+            respond(['success' => false, 'message' => 'Expense not found.'], 404);
+        }
+        respond(['success' => true, 'message' => 'Expense updated successfully.']);
+    }
+
+    $stmt = $pdo->prepare("
+    INSERT INTO expenses (description, amount, session, term, date, note, updated_by)
+    VALUES (:description, :amount, :session, :term, :date, :note, :updated_by)
+  ");
+
+    $stmt->execute([
+        ':description' => $description,
+        ':amount' => $amount,
+        ':session' => $session,
+        ':term' => $term,
+        ':date' => $date,
+        ':note' => $note,
+        ':updated_by' => $updated_by,
+    ]);
+
+    respond(['success' => true, 'message' => 'Expense added successfully.']);
+} catch (Throwable $e) {
+    error_log("add-expense.php error: " . $e->getMessage());
+    respond(['success' => false, 'message' => 'Failed to add expense.'], 500);
+}
+?>

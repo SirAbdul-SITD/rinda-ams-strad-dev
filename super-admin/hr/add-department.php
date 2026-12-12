@@ -2,7 +2,7 @@
 
 require('../settings.php');
 
-$user = 1;
+$user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
 
 try {
     // Check if class name is set in the POST data

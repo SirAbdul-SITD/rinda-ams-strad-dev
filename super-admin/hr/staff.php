@@ -1,379 +1,166 @@
 <?php
-// Include your database connection file (e.g., settings.php)
-require('../settings.php'); ?>
-<!doctype html>
-<html lang="en">
+// HR > Staff > View: one staff member's profile.
+declare(strict_types=1);
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Human Resources | Rinda AMS</title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="../css/feather.css">
-  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .card {
-      border-radius: 8px;
+require_once '../settings.php';
+require_once __DIR__ . '/staff-lookup.php';
+require_once __DIR__ . '/../../includes/account-security.php';
+acct_ensure($pdo);
+
+$staff = load_staff($pdo, requested_staff_id());
+if (!$staff) {
+    header('Location: staffs.php');
+    exit;
+}
+
+$pageTitle  = trim($staff['first_name'] . ' ' . $staff['last_name']) . ' - Staff';
+$activePage = 'staffs';
+$h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+$show = fn($v) => ($v === null || $v === '' || $v === '0000-00-00') ? '<span class="text-muted">—</span>' : nl2br($h($v));
+
+// A few HR records for this person
+$counts = ['leave' => 0, 'penalties' => 0, 'payslips' => 0];
+foreach ([
+    'leave' => 'SELECT COUNT(*) FROM leave_applications WHERE staff_id = ?',
+    'penalties' => 'SELECT COUNT(*) FROM penalties WHERE staff_id = ?',
+    'payslips' => 'SELECT COUNT(*) FROM payroll WHERE staff_id = ?',
+] as $k => $sql) {
+    try {
+        $st = $pdo->prepare($sql);
+        $st->execute([(int) $staff['id']]);
+        $counts[$k] = (int) $st->fetchColumn();
+    } catch (PDOException $e) {
+        // table not installed on this database
     }
-  </style>
-</head>
+}
 
-<body class="vertical  light  ">
-  <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
-      </form>
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item text-muted" href="#">Profile</a>
-            <a class="dropdown-item text-muted" href="#">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
+$sections = [
+    'Personal' => [
+        'Gender' => $staff['gender'], 'Date of Birth' => $staff['dob'], 'Marital Status' => $staff['marital_status'],
+        'Email' => $staff['email'], 'Mobile Number' => $staff['mobile_number'], 'Emergency Contact' => $staff['emergency_contact'],
+        'Current Address' => $staff['current_address'], 'Permanent Address' => $staff['permanent_address'],
+    ],
+    'Employment' => [
+        'Department' => $staff['department'], 'Designation' => $staff['designation'], 'Employment Date' => $staff['employment_date'],
+        'Contract Type' => $staff['contract_type'], 'Qualifications' => $staff['qualifications'], 'Experience' => $staff['experience'],
+    ],
+    'Payroll & Bank' => [
+        'Salary' => $staff['salary'] !== null ? '₦' . number_format((float) $staff['salary'], 2) : null,
+        'Bank Name' => $staff['bank_name'], 'Account Name' => $staff['account_name'], 'Account Number' => $staff['account_number'],
+    ],
+];
+
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+// Portal sign-in state
+$st = $pdo->prepare('SELECT email, password, privilege, admin, must_change_password FROM staffs WHERE id = ?');
+$st->execute([(int) $staff['id']]);
+$login = $st->fetch(PDO::FETCH_ASSOC) ?: [];
+$hasPassword = trim((string) ($login['password'] ?? '')) !== '';
+$usesEmail = $hasPassword && password_verify((string) $login['email'], (string) $login['password']);
+if (!$hasPassword) {
+    $pwState = ['danger', 'No password yet, so they cannot sign in.'];
+} elseif ($usesEmail) {
+    $pwState = ['warning', 'Password is their email address. They must change it at next sign-in.'];
+} elseif (!empty($login['must_change_password'])) {
+    $pwState = ['info', 'Temporary password. They have not signed in and changed it yet.'];
+} else {
+    $pwState = ['success', 'They have set their own password.'];
+}
+$loginFlash = staff_login_flash_html((int) $staff['id']);
+$loginError = $_SESSION['staff_login_error'] ?? '';
+unset($_SESSION['staff_login_error']);
+
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/sidebar.php';
+?>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12 col-xl-10">
+        <div class="row align-items-center my-3">
+          <div class="col">
+            <a href="staffs.php" class="text-muted small"><span class="fe fe-arrow-left mr-1"></span>Staff Directory</a>
+            <h3 class="page-title mb-0 mt-1"><?= $h($staff['first_name'] . ' ' . $staff['last_name']) ?></h3>
+            <p class="text-muted mb-0">
+              <?= $h($staff['designation'] ?: 'No designation') ?><?= $staff['department'] ? ' &middot; ' . $h($staff['department']) : '' ?>
+              &nbsp;<span class="badge badge-<?= (int) $staff['status'] === 1 ? 'success' : 'secondary' ?>"><?= (int) $staff['status'] === 1 ? 'Active' : 'Inactive' ?></span>
+            </p>
           </div>
-        </li>
-      </ul>
-    </nav>
-    <?php include 'sidebar.php'; ?>
-    <main role="main" class="main-content">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="row my-4">
-              <!-- Small table -->
-              <div class="col-md-12">
-                <div class="col-md-12 my-4">
-                  <div class="row align-items-center my-3">
-                    <div class="col">
-                      <h2 class="page-title">Staffs Directory</h2>
-                    </div>
-                    <div class="col-auto">
-                      <a href="add-staff.php">
-                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#eventModal"><span class="fe fe-plus fe-16 mr-3"></span>New</button></a>
-                    </div>
-                  </div>
-                  <div class="card shadow">
-                    <div class="card-body">
-                      <!-- table -->
-                      <?php
-
-
-
-                      try {
-                        // Query to fetch staff data along with their designation and department
-                        $query = "SELECT s.*, d.designation, dp.department 
-              FROM staffs s 
-              INNER JOIN designations d ON s.designation_id = d.id
-              INNER JOIN departments dp ON d.department_id = dp.id";
-                        $stmt = $pdo->prepare($query);
-                        $stmt->execute();
-                        $staffs = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                      } catch (PDOException $e) {
-                        // Handle database errors
-                        echo "Error: " . $e->getMessage();
-                      }
-
-                      ?>
-                      <div class="table-responsive">
-
-
-                        <table class="table datatables" id="dataTable-1">
-                          <thead>
-                            <tr>
-                              <th></th>
-                              <th>#</th>
-                              <th>Name</th>
-                              <th>Gender</th>
-                              <th>Mobile Number</th>
-                              <th>Email Address</th>
-                              <th>Designation</th>
-                              <th>Department</th>
-                              <th>Address</th>
-                              <th>Employment Date</th>
-                              <!-- <th>Action</th> -->
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <?php foreach ($staffs as $key => $staff) : ?>
-                              <tr>
-                                <td></td>
-                                <td>
-                                  <?php echo $key + 1; ?>
-                                </td>
-                                <td>
-                                  <?php echo $staff['first_name'] . ' ' . $staff['last_name']; ?>
-                                </td>
-                                <td>
-                                  <?php echo $staff['gender']; ?>
-                                </td>
-                                <td>
-                                  <?php echo $staff['mobile_number']; ?>
-                                </td>
-                                <td>
-                                  <?php echo $staff['email']; ?>
-                                </td>
-                                <td>
-                                  <?php echo $staff['designation']; ?>
-                                </td>
-                                <td>
-                                  <?php echo $staff['department']; ?>
-                                </td>
-                                <td>
-                                  <?php echo $staff['current_address']; ?>
-                                </td>
-                                <td>
-                                  <?php echo $staff['employment_date']; ?>
-                                </td>
-                                <!-- <td>
-                                <button>Edit</button>
-                                <button>Delete</button>
-                              </td> -->
-                              </tr>
-                            <?php endforeach; ?>
-                          </tbody>
-                        </table>
-
-                      </div>
-                    </div>
-                  </div>
-                </div> <!-- simple table -->
-              </div> <!-- end section -->
-            </div> <!-- .col-12 -->
-          </div> <!-- .row -->
-        </div> <!-- .container-fluid -->
-        <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-          <div class="modal-dialog modal-sm" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">&times;</span>
-                </button>
-              </div>
-              <div class="modal-body">
-                <div class="list-group list-group-flush my-n3">
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-box fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Package has uploaded successfull</strong></small>
-                        <div class="my-0 text-muted small">Package is zipped and uploaded</div>
-                        <small class="badge badge-pill badge-light text-muted">1m ago</small>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-download fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Widgets are updated successfull</strong></small>
-                        <div class="my-0 text-muted small">Just create new layout Index, form, table</div>
-                        <small class="badge badge-pill badge-light text-muted">2m ago</small>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-inbox fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Notifications have been sent</strong></small>
-                        <div class="my-0 text-muted small">Fusce dapibus, tellus ac cursus commodo</div>
-                        <small class="badge badge-pill badge-light text-muted">30m ago</small>
-                      </div>
-                    </div> <!-- / .row -->
-                  </div>
-                  <div class="list-group-item bg-transparent">
-                    <div class="row align-items-center">
-                      <div class="col-auto">
-                        <span class="fe fe-link fe-24"></span>
-                      </div>
-                      <div class="col">
-                        <small><strong>Link was attached to menu</strong></small>
-                        <div class="my-0 text-muted small">New layout has been attached to the menu</div>
-                        <small class="badge badge-pill badge-light text-muted">1h ago</small>
-                      </div>
-                    </div>
-                  </div> <!-- / .row -->
-                </div> <!-- / .list-group -->
-              </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal">Clear All</button>
-              </div>
-            </div>
+          <div class="col-auto">
+            <form action="edit_staff.php" method="post" class="d-inline">
+              <input type="hidden" name="csrf_token" value="<?= $h($_SESSION['csrf_token']) ?>">
+              <input type="hidden" name="staff_id" value="<?= (int) $staff['id'] ?>">
+              <button type="submit" class="btn btn-primary"><span class="fe fe-edit-2 fe-16 mr-2"></span>Edit</button>
+            </form>
           </div>
         </div>
 
-        <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-          <div class="modal-dialog" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">&times;</span>
-                </button>
-              </div>
-              <div class="modal-body px-5">
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="#" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Dashboard</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="../academics/" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Academics</p>
-                    </a>
-                  </div>
-                </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../lms" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">E-Learning</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="../messages" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Messages</p>
-                    </a>
-                  </div>
-                </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../shop" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Shop</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="#" style="text-decoration: none;">
-                      <div class="squircle bg-success justify-content-center text-white">
-                        <i class="fe fe-users fe-32 align-self-center"></i>
-                      </div>
-                      <p class="text-success">HR</p>
-                    </a>
-                  </div>
-                </div>
-                <div class="row align-items-center">
-                  <div class="col-6 text-center">
-                    <a href="../assessments" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                      </div>
-                      <p class="text-white">Assessments</p>
-                    </a>
-                  </div>
-                  <div class="col-6 text-center">
-                    <a href="#" style="text-decoration: none;">
-                      <div class="squircle bg-secondary justify-content-center">
-                        <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                      </div>
-                      <p class="text-muted">Settings</p>
-                    </a>
-                  </div>
+        <?= $loginFlash ?>
+        <?php if ($loginError): ?><div class="alert alert-danger"><?= $h($loginError) ?></div><?php endif; ?>
+        <div class="row">
+          <div class="col-lg-4 mb-4"><div class="row">
+          <div class="col-md-6 col-lg-12 mb-4 mb-lg-0">
+            <div class="card shadow text-center h-100">
+              <div class="card-body">
+                <?php if (!empty($staff['profile_image'])): ?>
+                  <img src="<?= $h($staff['profile_image']) ?>" alt="" class="avatar-img rounded-circle mb-3" style="width:96px;height:96px;object-fit:cover">
+                <?php else: ?>
+                  <div class="circle circle-lg bg-light mx-auto mb-3"><span class="fe fe-user fe-24 text-muted"></span></div>
+                <?php endif; ?>
+                <p class="mb-1"><?= $h($staff['email'] ?? '') ?></p>
+                <p class="text-muted mb-3"><?= $h($staff['mobile_number'] ?? '') ?></p>
+                <div class="row text-center border-top pt-3">
+                  <div class="col px-1"><strong><?= $counts['leave'] ?></strong><br><small class="text-muted text-nowrap">Leave</small></div>
+                  <div class="col px-1"><strong><?= $counts['penalties'] ?></strong><br><small class="text-muted text-nowrap">Penalties</small></div>
+                  <div class="col px-1"><strong><?= $counts['payslips'] ?></strong><br><small class="text-muted text-nowrap">Payslips</small></div>
                 </div>
               </div>
             </div>
           </div>
+          <div class="col-md-6 col-lg-12 mt-lg-4">
+            <div class="card shadow h-100" id="sign-in">
+              <div class="card-header"><strong>Portal sign-in</strong></div>
+              <div class="card-body">
+                <p class="mb-1 small text-break">Signs in with: <code><?= $h($login['email'] ?? '') ?></code></p>
+                <p class="mb-1 small">Staff portal: <?= (int) ($login['privilege'] ?? 0) === 3 ? '<span class="text-success">allowed</span>' : '<span class="text-muted">not allowed</span>' ?>
+                  &middot; Admin portal: <?= (int) ($login['admin'] ?? 0) === 1 ? '<span class="text-success">allowed</span>' : '<span class="text-muted">not allowed</span>' ?>
+                  <a href="../settings/permissions.php" class="ml-1">Change</a></p>
+                <p class="mb-3 small d-flex"><span class="fe fe-circle text-<?= $h($pwState[0]) ?> mr-2 mt-1" aria-hidden="true"></span><span><?= $h($pwState[1]) ?></span></p>
+                <form method="post" action="staff-login.php" onsubmit="return confirm('Give <?= $h(addslashes($staff['first_name'])) ?> a new temporary password? Their current password will stop working.');">
+                  <input type="hidden" name="csrf_token" value="<?= $h($_SESSION['csrf_token']) ?>">
+                  <input type="hidden" name="staff_id" value="<?= (int) $staff['id'] ?>">
+                  <div class="custom-control custom-checkbox mb-2">
+                    <input type="checkbox" class="custom-control-input" id="send_email" name="send_email" value="1" checked>
+                    <label class="custom-control-label small" for="send_email">Email it to them</label>
+                  </div>
+                  <button type="submit" class="btn btn-sm btn-outline-primary btn-block"><?= $hasPassword ? 'Reset password' : 'Create password' ?></button>
+                </form>
+              </div>
+            </div>
+          </div>
+          </div></div>
+          <div class="col-lg-8">
+            <?php foreach ($sections as $title => $fields): ?>
+              <div class="card shadow mb-4">
+                <div class="card-header"><strong><?= $h($title) ?></strong></div>
+                <div class="card-body">
+                  <dl class="row mb-0">
+                    <?php foreach ($fields as $label => $value): ?>
+                      <dt class="col-sm-4 text-muted font-weight-normal"><?= $h($label) ?></dt>
+                      <dd class="col-sm-8"><?= $show($value) ?></dd>
+                    <?php endforeach; ?>
+                  </dl>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          </div>
         </div>
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src='../js/jquery.dataTables.min.js'></script>
-  <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
-  </script>
-  <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
-</body>
-
-</html>
+      </div>
+    </div>
+  </div>
+</main>
+<?php require_once __DIR__ . '/../includes/foot.php';

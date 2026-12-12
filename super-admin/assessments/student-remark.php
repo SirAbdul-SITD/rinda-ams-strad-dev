@@ -1,5 +1,11 @@
 <?php
 require_once('../settings.php');
+require_once __DIR__ . '/../../includes/grading.php';
+require_once __DIR__ . '/../../includes/result-highest.php';
+require_once __DIR__ . '/../../includes/result-class.php';
+require_once __DIR__ . '/../../includes/result-teacher.php';
+$GRADING = grading_scale($pdo);
+$GRADE_BEST_CA = grading_best_ca($pdo);
 
 
 if (!isset($_POST['student'])) {
@@ -34,14 +40,15 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   <meta name="viewport" content=" initial-scale=0.1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Compile Results - Assessment | Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Process Results - Assessment | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
   <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
+  <link rel="stylesheet" href="../css/select2.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
@@ -122,12 +129,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
         </li>
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
+            <span class="fe fe-bell fe-16"></span><?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
 
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -147,92 +155,14 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-        </div>
-
-        <!-- Assessments -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Assessment</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="subjects.php">
-              <i class="fe fe-check-circle fe-16"></i>
-              <span class="ml-3 item-text">Mark by subject</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="students.php">
-              <i class="fe fe-user-check fe-16"></i>
-              <span class="ml-3 item-text">Mark by student</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-        <!-- Questions -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Questions</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="question-bank.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Bank</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="generate.php">
-              <i class="fe fe-sliders fe-16"></i>
-              <span class="ml-3 item-text">Generate</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-
-        <!-- Results -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Results</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="#">
-              <i class="fe fe-edit-3 fe-16"></i>
-              <span class="ml-3 item-text">Process result</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="past-results.php">
-              <i class="fe fe-tool fe-16"></i>
-              <span class="ml-3 item-text">Edit past results</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-      </nav>
-    </aside>
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -270,6 +200,14 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             $stmt->execute();
             $student = $stmt->fetch(PDO::FETCH_ASSOC);
 
+            // Past session/term: use the class(es) the student was in then (includes/result-class.php).
+            $RC = $student ? result_term_classes($pdo, $student, $session, $term) : ['past' => false, 'from_marks' => false];
+            if ($student) {
+              $student = result_apply_term_classes($student, $RC);
+            }
+            $RESULT_PAST = !empty($RC['past']);
+
+
 
 
 
@@ -284,7 +222,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             // Check if student data exists
             if ($student) {
               // Output the student data in the form
-            ?>
+              ?>
               <div class="row">
                 <div class="col-md-12" id="studentInfoWindow">
                   <div class="card profile shadow">
@@ -296,12 +234,15 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                             <?php
                             if ($student['photo'] == null) {
                               if ($student['gender'] == 'female') { ?>
-                                <img src="../../uploads/student-profiles/2.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
+                                <img src="../../uploads/student-profiles/2.jpeg" alt="Profile picture"
+                                  class="avatar-img rounded-circle">
                               <?php } else { ?>
-                                <img src="../../uploads/student-profiles/1.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
+                                <img src="../../uploads/student-profiles/1.jpeg" alt="Profile picture"
+                                  class="avatar-img rounded-circle">
                               <?php }
                             } else { ?>
-                              <img src="../../uploads/student-profiles/<?= $student['photo'] ?>" alt="Profile picture" class="avatar-img rounded-circle">
+                              <img src="../../uploads/student-profiles/<?= $student['photo'] ?>" alt="Profile picture"
+                                class="avatar-img rounded-circle">
                             <?php } ?>
                           </span>
                           <div class="col-12">
@@ -322,7 +263,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <div class="row">
                                 <p class="text-muted">Class </p>
                                 <p class="student-class">
-                                  <?= displayIfEmpty($student['class']); ?>
+                                  <?= displayIfEmpty($student['class'] ?? ''); ?>
                                 </p>
                               </div>
                               <div class="row">
@@ -340,28 +281,21 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <div class="row">
                                 <p class="text-muted">Height At The Begining Of Term </p>
                                 <p class="student-religion">
-                                  <?= displayIfEmpty($result_info['start_height']); ?>
+                                  <?= displayIfEmpty($result_info['start_height'] ?? ''); ?>
                                 </p>
                               </div>
                               <div class="row">
                                 <p class="text-muted">Weight At The Begining Of Term </p>
                                 <p class="student-blood-group">
-                                  <?= displayIfEmpty($result_info['start_weight']); ?>
+                                  <?= displayIfEmpty($result_info['start_weight'] ?? ''); ?>
                                 </p>
                               </div>
                               <div class="row">
                                 <p class="text-muted">Class Teacher </p>
                                 <p class="student-height">
                                   <?php
-                                  $pos = 1;
                                   $class_id = $student['class_id'];
-                                  $count = "SELECT a.teacher_id, CONCAT(s.first_name, ' ', s.last_name) AS full_name FROM assigned_classes a INNER JOIN staffs s ON a.teacher_id = s.id WHERE a.class_id = :class_id AND a.pos = :pos";
-                                  $stmt = $pdo->prepare($count);
-                                  $stmt->bindParam(':class_id', $class_id);
-                                  $stmt->bindParam(':pos', $pos);
-                                  $stmt->execute();
-                                  $class_teacher = $stmt->fetch(PDO::FETCH_ASSOC);
-                                  echo displayIfEmpty($class_teacher['full_name']);
+                                  echo displayIfEmpty(result_class_teacher_name($pdo, $class_id, 1, $session, $term, $RESULT_PAST));
 
                                   ?>
                                 </p>
@@ -369,13 +303,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <div class="row">
                                 <p class="text-muted">Award </p>
                                 <p class="student-weight">
-                                  <?= displayIfEmpty($result_info['award']); ?>
+                                  <?= displayIfEmpty($result_info['award'] ?? ''); ?>
                                 </p>
                               </div>
                               <div class="row">
                                 <p class="text-muted">Significant Contribution </p>
                                 <p class="student-disorder">
-                                  <?= displayIfEmpty($result_info['contributions']); ?>
+                                  <?= displayIfEmpty($result_info['contributions'] ?? ''); ?>
                                 </p>
                               </div>
                             </div>
@@ -385,12 +319,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                 <p class="student-email">
                                   <?php
                                   $class_id = $student['class_id'];
-                                  $count = "SELECT * FROM `students` WHERE `class_id` = :class_id";
-                                  $stmt = $pdo->prepare($count);
-                                  $stmt->bindParam(':class_id', $class_id);
-                                  $stmt->execute();
-                                  $row_count = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                                  echo displayIfEmpty(count($row_count));
+                                                                    echo displayIfEmpty(result_class_size($pdo, $class_id, $session, $term, $RESULT_PAST));
 
                                   ?>
                                 </p>
@@ -404,35 +333,28 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <div class="row">
                                 <p class="text-muted">Total Days Present </p>
                                 <p class="student-admitted-term">
-                                  <?= displayIfEmpty($result_info['days_present']); ?>
+                                  <?= displayIfEmpty($result_info['days_present'] ?? ''); ?>
                                 </p>
                               </div>
                               <div class="row">
                                 <p class="text-muted">Height At The End Of Term </p>
                                 <p class="student-admitted-session">
-                                  <?= displayIfEmpty($result_info['end_height']); ?>
+                                  <?= displayIfEmpty($result_info['end_height'] ?? ''); ?>
                                 </p>
                               </div>
 
                               <div class="row">
                                 <p class="text-muted">Weight At The End Of Term </p>
                                 <p class="student-address">
-                                  <?= displayIfEmpty($result_info['end_weight']); ?>
+                                  <?= displayIfEmpty($result_info['end_weight'] ?? ''); ?>
                                 </p>
                               </div>
                               <div class="row">
                                 <p class="text-muted">Class Teacher Assisstant </p>
                                 <p class="student-city">
                                   <?php
-                                  $pos = 2;
                                   $class_id = $student['class_id'];
-                                  $count = "SELECT a.teacher_id, CONCAT(s.first_name, ' ', s.last_name) AS full_name FROM assigned_classes a INNER JOIN staffs s ON a.teacher_id = s.id WHERE a.class_id = :class_id AND a.pos = :pos";
-                                  $stmt = $pdo->prepare($count);
-                                  $stmt->bindParam(':class_id', $class_id);
-                                  $stmt->bindParam(':pos', $pos);
-                                  $stmt->execute();
-                                  $class_teacher = $stmt->fetch(PDO::FETCH_ASSOC);
-                                  echo displayIfEmpty($class_teacher['full_name']);
+                                  echo displayIfEmpty(result_class_teacher_name($pdo, $class_id, 2, $session, $term, $RESULT_PAST));
 
                                   ?>
                                 </p>
@@ -440,7 +362,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <div class="row">
                                 <p class="text-muted">Office Held </p>
                                 <p class="student-state">
-                                  <?= displayIfEmpty($result_info['office_held']); ?>
+                                  <?= displayIfEmpty($result_info['office_held'] ?? ''); ?>
                                 </p>
                               </div>
 
@@ -451,16 +373,20 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
                               <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".gradingModal" class="btn mb-2 btn-outline-secondary">Grading System</button>
+                                <button href="./#" data-toggle="modal" data-target=".gradingModal"
+                                  class="btn mb-2 btn-outline-secondary">Grading System</button>
                               </span>
                               <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".resultInfo" class="btn mb-2 btn-outline-success">Update Result Info</button>
+                                <button href="./#" data-toggle="modal" data-target=".resultInfo"
+                                  class="btn mb-2 btn-outline-success">Update Result Info</button>
                               </span>
                               <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".pastResults" class="btn mb-2 btn-outline-success">Browse Past Results</button>
+                                <button href="./#" data-toggle="modal" data-target=".pastResults"
+                                  class="btn mb-2 btn-outline-success">Browse Past Results</button>
                               </span>
                               <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".resultComment" class="btn mb-2 btn-outline-success">Facilitators Remarks</button>
+                                <button href="./#" data-toggle="modal" data-target=".resultComment"
+                                  class="btn mb-2 btn-outline-success">Facilitators Remarks</button>
                               </span>
 
                             </div>
@@ -468,19 +394,19 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         </div>
 
 
-                      <?php
-                    } else {
-                      // If student data not found, display a message
-                      echo "Student data not found.";
-                    }
-                      ?>
+                        <?php
+            } else {
+              // If student data not found, display a message
+              echo "Student data not found.";
+            }
+            ?>
 
-                      </div>
+                    </div>
 
-                    </div> <!-- / .row- -->
-                  </div> <!-- / .card-body - -->
-                </div> <!-- / .card- -->
-              </div>
+                  </div> <!-- / .row- -->
+                </div> <!-- / .card-body - -->
+              </div> <!-- / .card- -->
+            </div>
           </div> <!-- / .col- -->
 
           <!--<div class="row my-4">-->
@@ -494,10 +420,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     <tr>
                       <th style='color: black'>SUBJECTS</th>
 
-                      <th style='color: black'>CA 1</th>
-                      <th style='color: black'>CA 2</th>
-                      <th style='color: black'>CA 3</th>
-                      <th style='color: black'>CA 4</th>
+                      <?php for ($ci = 1; $ci <= $GRADE_BEST_CA; $ci++): ?><th style='color: black'>CA <?= $ci ?></th><?php endfor; ?>
                       <?php
                       $exams = 'Exams';
                       $query_check_assessment_type = "SELECT * FROM assessment_types WHERE class_id = :class_id AND assessment_type = :exams";
@@ -506,7 +429,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       $stmt_check_assessment_type->bindParam(':exams', $exams);
                       $stmt_check_assessment_type->execute();
                       $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                      echo ($assessment_type ? "<td style='color: black'>" . $assessment_type['assessment_type']  . "</td>" : '');
+                      echo ($assessment_type ? "<td style='color: black'>" . $assessment_type['assessment_type'] . "</td>" : '');
 
                       ?>
                       <th style='color: black'>TOTAL MARKS</th>
@@ -538,7 +461,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                                AND m.session = :session
                                                AND m.term = :term
                                                AND t.assessment_type != :exams
-                                               ORDER BY m.mark DESC LIMIT 4";
+                                               ORDER BY m.mark DESC LIMIT " . (int) $GRADE_BEST_CA;
                       $stmt_ca_marks = $pdo->prepare($query_ca_marks);
                       $stmt_ca_marks->bindParam(':student_id', $id);
                       $stmt_ca_marks->bindParam(':subject_id', $subject_id);
@@ -556,7 +479,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       }
 
                       // Fill in empty cells if there are less than 4 CA marks
-                      for ($i = count($ca_marks); $i < 4; $i++) {
+                      for ($i = count($ca_marks); $i < $GRADE_BEST_CA; $i++) {
                         echo "<td></td>";
                       }
 
@@ -586,96 +509,15 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
                       // 			// Determine and display subject grade based on total marks
                       echo "<td class='text-left'>";
-                      if ($total_marks <= 40) {
-                        echo "'E'(Retake)";
-                      } elseif ($total_marks >= 41 && $total_marks <= 49) {
-                        echo "'D' FAIR";
-                      } elseif ($total_marks >= 50 && $total_marks <= 59) {
-                        echo "'C' (PASS)";
-                      } elseif ($total_marks >= 60 && $total_marks <= 69) {
-                        echo "'B-' (GOOD)";
-                      } elseif ($total_marks >= 70 && $total_marks <= 79) {
-                        echo "'B+' (GOOD SHOW)";
-                      } elseif ($total_marks >= 80 && $total_marks <= 89) {
-                        echo "'A-' (VERY GOOD)";
-                      } elseif ($total_marks >= 90 && $total_marks <= 100) {
-                        echo "'A+' (EXCELLENT)";
-                      } else {
-                        echo "Invalid Total Marks"; // or any default message
-                      }
+                      echo grade_label($total_marks, $GRADING);
                       echo "</td>";
 
 
 
 
 
-                      $max_total_marks = 0;
-                      $top_student_id = null;
-
-                      // Query to fetch all students in the class
-                      $query_student = "SELECT id FROM students WHERE class_id = :class_id";
-                      $stmt_student = $pdo->prepare($query_student);
-                      $stmt_student->bindParam(':class_id', $class_id, PDO::PARAM_INT);
-                      $stmt_student->execute();
-                      $studentss = $stmt_student->fetchAll(PDO::FETCH_ASSOC);
-
-                      // Loop through each student to calculate their total marks
-                      foreach ($studentss as $students) {
-                        $student_id = $students['id'];
-
-                        // Query to fetch the best 4 CA marks for the student and subject
-                        $query_ca_marks = "SELECT m.mark FROM assessment_marks m
-                               INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
-                               WHERE m.student_id = :student_id 
-                               AND m.subject_id = :subject_id 
-                               AND m.session = :session
-                               AND m.term = :term
-                               AND t.assessment_type != :exams
-                               ORDER BY m.mark DESC LIMIT 4";
-                        $stmt_ca_marks = $pdo->prepare($query_ca_marks);
-                        $stmt_ca_marks->bindParam(':student_id', $student_id);
-                        $stmt_ca_marks->bindParam(':subject_id', $subject_id);
-                        $stmt_ca_marks->bindParam(':session', $session);
-                        $stmt_ca_marks->bindParam(':term', $term);
-                        $stmt_ca_marks->bindParam(':exams', $exams);
-                        $stmt_ca_marks->execute();
-                        $ca_marks = $stmt_ca_marks->fetchAll(PDO::FETCH_ASSOC);
-
-                        // Calculate total CA marks for the student
-                        $total_ca_marks = 0;
-                        foreach ($ca_marks as $ca_mark) {
-                          $total_ca_marks += $ca_mark['mark'];
-                        }
-
-                        // Query to fetch the exam mark for the student and subject
-                        $query_exam_mark = "SELECT m.mark FROM assessment_marks m
-                                INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
-                                WHERE m.student_id = :student_id 
-                                AND m.subject_id = :subject_id 
-                                AND m.session = :session
-                                AND m.term = :term
-                                AND t.assessment_type = :exams";
-                        $stmt_exam_mark = $pdo->prepare($query_exam_mark);
-                        $stmt_exam_mark->bindParam(':student_id', $student_id);
-                        $stmt_exam_mark->bindParam(':subject_id', $subject_id);
-                        $stmt_exam_mark->bindParam(':session', $session);
-                        $stmt_exam_mark->bindParam(':term', $term);
-                        $stmt_exam_mark->bindParam(':exams', $exams);
-                        $stmt_exam_mark->execute();
-                        $exam_mark = $stmt_exam_mark->fetch(PDO::FETCH_ASSOC);
-
-                        // Calculate total marks for the student
-                        $exam_mark_value = $exam_mark ? $exam_mark['mark'] : 0;
-                        $total_marks = $total_ca_marks + $exam_mark_value;
-
-                        // Update the maximum total marks and the corresponding student ID if the current student's total marks are higher
-                        if ($total_marks > $max_total_marks) {
-                          $max_total_marks = $total_marks;
-                          $top_student_id = $student_id;
-                        }
-                      }
-
-                      // Display the maximum total marks and the corresponding student ID
+                      // Highest total in the class for this subject (one query per class, see includes/result-highest.php).
+                      $max_total_marks = result_highest_score($pdo, $RESULT_PAST ? 'subjects' : 'main', $class_id, $subject_id, $session, $term, $exams, (int) $GRADE_BEST_CA);
                       echo "<td>" . $max_total_marks . "</td>";
                     }
                     ?>
@@ -689,7 +531,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           <?php
           if ($student['multiClass'] == 1) {
             $islamiyyaClass_id = $student['2ndClass_id'];
-          ?>
+            ?>
 
             <!--<div class="row">-->
             <!-- Small table -->
@@ -703,10 +545,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       <tr>
                         <th style='color: black'>SUBJECTS</th>
 
-                        <th style='color: black'>CA 1</th>
-                        <th style='color: black'>CA 2</th>
-                        <th style='color: black'>CA 3</th>
-                        <th style='color: black'>CA 4</th>
+                        <?php for ($ci = 1; $ci <= $GRADE_BEST_CA; $ci++): ?><th style='color: black'>CA <?= $ci ?></th><?php endfor; ?>
                         <?php
                         $exams = 'Exams';
                         $query_check_assessment_type = "SELECT * FROM assessment_types WHERE class_id = :class_id AND assessment_type = :exams";
@@ -715,7 +554,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         $stmt_check_assessment_type->bindParam(':exams', $exams);
                         $stmt_check_assessment_type->execute();
                         $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                        echo ($assessment_type ? "<td style='color: black'>" . $assessment_type['assessment_type']  . "</td>" : '');
+                        echo ($assessment_type ? "<td style='color: black'>" . $assessment_type['assessment_type'] . "</td>" : '');
 
                         ?>
                         <th style='color: black'>TOTAL MARKS</th>
@@ -747,7 +586,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                                AND m.session = :session
                                                AND m.term = :term
                                                AND t.assessment_type != :exams
-                                               ORDER BY m.mark DESC LIMIT 4";
+                                               ORDER BY m.mark DESC LIMIT " . (int) $GRADE_BEST_CA;
                         $stmt_ca_marks = $pdo->prepare($query_ca_marks);
                         $stmt_ca_marks->bindParam(':student_id', $id);
                         $stmt_ca_marks->bindParam(':subject_id', $subject_id);
@@ -765,7 +604,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         }
 
                         // Fill in empty cells if there are less than 4 CA marks
-                        for ($i = count($ca_marks); $i < 4; $i++) {
+                        for ($i = count($ca_marks); $i < $GRADE_BEST_CA; $i++) {
                           echo "<td></td>";
                         }
 
@@ -795,23 +634,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
                         // 			// Determine and display subject grade based on total marks
                         echo "<td class='text-left'>";
-                        if ($total_marks <= 40) {
-                          echo "'E'(Retake)";
-                        } elseif ($total_marks >= 41 && $total_marks <= 49) {
-                          echo "'D' FAIR";
-                        } elseif ($total_marks >= 50 && $total_marks <= 59) {
-                          echo "'C' (PASS)";
-                        } elseif ($total_marks >= 60 && $total_marks <= 69) {
-                          echo "'B-' (GOOD)";
-                        } elseif ($total_marks >= 70 && $total_marks <= 79) {
-                          echo "'B+' (GOOD SHOW)";
-                        } elseif ($total_marks >= 80 && $total_marks <= 89) {
-                          echo "'A-' (VERY GOOD)";
-                        } elseif ($total_marks >= 90 && $total_marks <= 100) {
-                          echo "'A+' (EXCELLENT)";
-                        } else {
-                          echo "Invalid Total Marks"; // or any default message
-                        }
+                        echo grade_label($total_marks, $GRADING);
                         echo "</td>";
 
 
@@ -819,74 +642,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
                         // Initialize variables for tracking the highest total marks and the student with those marks
-                        $max_total_marks = 0;
-                        $top_student_id = null;
-
-                        // Query to fetch all students in the class
-                        $query_student = "SELECT id FROM students WHERE class_id = :class_id OR 2ndClass_id = :class_id";
-                        $stmt_student = $pdo->prepare($query_student);
-                        $stmt_student->bindParam(':class_id', $islamiyyaClass_id, PDO::PARAM_INT);
-                        $stmt_student->execute();
-                        $studentss = $stmt_student->fetchAll(PDO::FETCH_ASSOC);
-
-                        // Loop through each student to calculate their total marks
-                        foreach ($studentss as $students) {
-                          $student_id = $students['id'];
-
-                          // Query to fetch the best 4 CA marks for the student and subject
-                          $query_ca_marks = "SELECT m.mark FROM assessment_marks m
-                               INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
-                               WHERE m.student_id = :student_id 
-                               AND m.subject_id = :subject_id 
-                               AND m.session = :session
-                               AND m.term = :term
-                               AND t.assessment_type != :exams
-                               ORDER BY m.mark DESC LIMIT 4";
-                          $stmt_ca_marks = $pdo->prepare($query_ca_marks);
-                          $stmt_ca_marks->bindParam(':student_id', $student_id);
-                          $stmt_ca_marks->bindParam(':subject_id', $subject_id);
-                          $stmt_ca_marks->bindParam(':session', $session);
-                          $stmt_ca_marks->bindParam(':term', $term);
-                          $stmt_ca_marks->bindParam(':exams', $exams);
-                          $stmt_ca_marks->execute();
-                          $ca_marks = $stmt_ca_marks->fetchAll(PDO::FETCH_ASSOC);
-
-                          // Calculate total CA marks for the student
-                          $total_ca_marks = 0;
-                          foreach ($ca_marks as $ca_mark) {
-                            $total_ca_marks += $ca_mark['mark'];
-                          }
-
-                          // Query to fetch the exam mark for the student and subject
-                          $query_exam_mark = "SELECT m.mark FROM assessment_marks m
-                                INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
-                                WHERE m.student_id = :student_id 
-                                AND m.subject_id = :subject_id 
-                                AND m.session = :session
-                                AND m.term = :term
-                                AND t.assessment_type = :exams";
-                          $stmt_exam_mark = $pdo->prepare($query_exam_mark);
-                          $stmt_exam_mark->bindParam(':student_id', $student_id);
-                          $stmt_exam_mark->bindParam(':subject_id', $subject_id);
-                          $stmt_exam_mark->bindParam(':session', $session);
-                          $stmt_exam_mark->bindParam(':term', $term);
-                          $stmt_exam_mark->bindParam(':exams', $exams);
-                          $stmt_exam_mark->execute();
-                          $exam_mark = $stmt_exam_mark->fetch(PDO::FETCH_ASSOC);
-
-                          // Calculate total marks for the student
-                          $exam_mark_value = $exam_mark ? $exam_mark['mark'] : 0;
-                          $total_marks = $total_ca_marks + $exam_mark_value;
-
-                          // Update the maximum total marks and the corresponding student ID if the current student's total marks are higher
-                          if ($total_marks > $max_total_marks) {
-                            $max_total_marks = $total_marks;
-                            $top_student_id = $student_id;
-                          }
-                        }
-
-                        // Display the maximum total marks and the corresponding student ID
-                        echo "<td>" . $max_total_marks . "</td>";
+                        // Highest total in the class for this subject (one query per class, see includes/result-highest.php).
+                      $max_total_marks = result_highest_score($pdo, $RESULT_PAST ? 'subjects' : 'second', $islamiyyaClass_id, $subject_id, $session, $term, $exams, (int) $GRADE_BEST_CA);
+                      echo "<td>" . $max_total_marks . "</td>";
                       }
                       ?>
                     </tbody>
@@ -896,7 +654,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             </div>
             <!--</div>-->
 
-          <?php  } ?>
+          <?php } ?>
 
 
 
@@ -906,7 +664,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
   <!-- GradingModal -->
-  <div class="modal fade gradingModal modal-popup" id="gradingModal" tabindex="-1" role="dialog" aria-labelledby="Grading System" aria-hidden="true">
+  <div class="modal fade gradingModal modal-popup" id="gradingModal" tabindex="-1" role="dialog"
+    aria-labelledby="Grading System" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -918,34 +677,14 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
         <div class="modal-body m2">
           <div class="row">
 
-            <span class="col-4 text-center text-left" action="manage_parents.php" method="post">
-              <p>100 - 90</p>
-              <p>89 - 80</p>
-              <p>79 - 70</p>
-              <p>69 - 60</p>
-              <p>59 - 50</p>
-              <p>49 - 41</p>
-              <p>40 below</p>
+            <span class="col-4 text-center">
+              <?php foreach ($GRADING as $gb): ?><p><?= htmlspecialchars(grade_range_label($gb)) ?></p><?php endforeach; ?>
             </span>
-
-            <span class="col-4 text-center" action="manage_parents.php" method="post">
-              <p>--------------------</p>
-              <p>--------------------</p>
-              <p>--------------------</p>
-              <p>--------------------</p>
-              <p>--------------------</p>
-              <p>--------------------</p>
-              <p>--------------------</p>
+            <span class="col-4 text-center">
+              <?php foreach ($GRADING as $gb): ?><p>--------------------</p><?php endforeach; ?>
             </span>
-
-            <span class="col-4 text-left" action="manage_parents.php" method="post">
-              <p>'A+' (Excellent)</p>
-              <p>'A-' (Very Good) </p>
-              <p>'B+' (Good Show)</p>
-              <p>'B-' (Good)</p>
-              <p>'C' (Pass)</p>
-              <p>'D' (Fair)</p>
-              <p>'E' (Retake)</p>
+            <span class="col-4 text-left">
+              <?php foreach ($GRADING as $gb): ?><p>'<?= htmlspecialchars($gb['grade']) ?>'<?= trim((string) $gb['remark']) !== '' ? ' (' . htmlspecialchars($gb['remark']) . ')' : '' ?></p><?php endforeach; ?>
             </span>
 
 
@@ -959,7 +698,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   </div>
 
   <!-- Past Results -->
-  <div class="modal fade pastResults modal-popup" id="pastResults" tabindex="-1" role="dialog" aria-labelledby="Past Results" aria-hidden="true">
+  <div class="modal fade pastResults modal-popup" id="pastResults" tabindex="-1" role="dialog"
+    aria-labelledby="Past Results" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -981,13 +721,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     $stmt->execute();
                     $db_sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                    if (count($db_sessions) != 1) {
+                    if (count($db_sessions) < 1) {
                       echo '<option value="" selected disabled>No Previous Session Exist</option>';
                     } else {
                       echo "<option value='' selected>Select Session</option>";
-                      foreach ($db_sessions as $db_session) :
+                      foreach ($db_sessions as $db_session):
                         $past_sessions = $db_session['session'];
-                        echo "<option value='$past_sessions'>$past_sessions Session</option>";
+                        echo "<option value='" . htmlspecialchars((string) $past_sessions, ENT_QUOTES) . "'>" . htmlspecialchars((string) $past_sessions) . " Session</option>";
                       endforeach;
                     }
                     ?>
@@ -1011,7 +751,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             </div>
           </div>
           <div class="modal-footer">
-            <button type="submit" class="btn mb-2 btn-primary w-100">Save Changes</button>
+            <button type="submit" class="btn mb-2 btn-primary w-100">View results</button>
           </div>
         </form>
       </div>
@@ -1019,7 +759,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   </div>
 
   <!-- Comments -->
-  <div class="modal fade resultComment modal-popup" id="resultComment" tabindex="-1" role="dialog" aria-labelledby="Past Results" aria-hidden="true">
+  <div class="modal fade resultComment modal-popup" id="resultComment" tabindex="-1" role="dialog"
+    aria-labelledby="Past Results" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -1034,31 +775,36 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="class_teacher">Class Teacher's Comment</label>
-                  <textarea id="class_teacher" name="class_teacher" class="form-control"><?= $result_info['class_teacher'] ?></textarea>
+                  <textarea id="class_teacher" name="class_teacher"
+                    class="form-control"><?= htmlspecialchars((string) ($result_info['class_teacher'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="islamiyya_teacher">Islamiyya Teacher's Comment</label>
-                  <textarea id="islamiyya_teacher" name="islamiyya_teacher" class="form-control"><?= $result_info['islamiyya_teacher'] ?></textarea>
+                  <textarea id="islamiyya_teacher" name="islamiyya_teacher"
+                    class="form-control"><?= htmlspecialchars((string) ($result_info['islamiyya_teacher'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="primary_head">Head Of Primary's Comment</label>
-                  <textarea id="primary_head" name="primary_head" class="form-control"><?= $result_info['primary_head'] ?></textarea>
+                  <textarea id="primary_head" name="primary_head"
+                    class="form-control"><?= htmlspecialchars((string) ($result_info['primary_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="islamiyya_head">Head Of Islamiyya's Comment</label>
-                  <textarea id="islamiyya_head" name="islamiyya_head" class="form-control"><?= $result_info['islamiyya_head'] ?></textarea>
+                  <textarea id="islamiyya_head" name="islamiyya_head"
+                    class="form-control"><?= htmlspecialchars((string) ($result_info['islamiyya_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-group">
                   <label for="school_head">Head Of School Comment</label>
-                  <textarea id="school_head" name="school_head" class="form-control"><?= $result_info['school_head'] ?></textarea>
+                  <textarea id="school_head" name="school_head"
+                    class="form-control"><?= htmlspecialchars((string) ($result_info['school_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
                 </div>
               </div>
             </div>
@@ -1080,101 +826,14 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
   <!-- Notification Modal -->
-  <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-sm" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-        </div>
-        <div class="modal-body">
-          <div class="list-group list-group-flush my-n3">
-            <div class="list-group-item bg-transparent">
-              <div class="row align-items-center">
-                <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                  <div class="my-0 text-muted small">No notifications available</div>
-                </div>
-              </div>
-            </div>
-          </div> <!-- / .list-group -->
-        </div>
-        <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
-      </div>
-    </div>
-  </div>
+  <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
 
   <!-- Menu Modal -->
-  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body px-5">
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="../academics" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Academics</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="#" style="text-decoration: none;">
-                <div class="squircle bg-success justify-content-center">
-                  <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-success">Assessments</p>
-              </a>
-            </div>
-          </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="../curriculum" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Curriculum</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../resources" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Resources</p>
-              </a>
-            </div>
-          </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="../target" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Target</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../profile" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center text-white">
-                  <i class="fe fe-user fe-32 align-self-center"></i>
-                </div>
-                <p class="text-secondary">Profile</p>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
+  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 
   <!-- Update Result Info -->
-  <div class="modal fade resultInfo w-80" id="resultInfo" tabindex="-1" role="dialog" aria-labelledby="Result Infol" aria-hidden="true">
+  <div class="modal fade resultInfo w-80" id="resultInfo" tabindex="-1" role="dialog" aria-labelledby="Result Infol"
+    aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
       <div class="modal-content">
         <div class="modal-header justify-content-center">
@@ -1189,37 +848,67 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               <div class="col-md-6">
                 <div class="form-group mb-3">
                   <label for="daysOpened">Days Present</label>
-                  <input type="number" id="daysPresent" name="daysPresent" value="<?= $result_info['days_present'] ?>" class="form-control" placeholder="Days present in school">
+                  <input type="number" id="daysPresent" name="daysPresent" value="<?= htmlspecialchars((string) ($result_info['days_present'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                    class="form-control" placeholder="Days present in school">
                 </div>
                 <div class="form-group mb-3">
                   <label for="startHeight">Begining Of Term Height:</label>
-                  <input type="number" id="startHeight" name="startHeight" value="<?= $result_info['start_height'] ?>" class="form-control" placeholder="cm">
+                  <input type="number" id="startHeight" name="startHeight" value="<?= htmlspecialchars((string) ($result_info['start_height'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                    class="form-control" placeholder="cm">
                 </div>
                 <div class="form-group mb-3">
                   <label for="startWeight">Begining Of Term Weight:</label>
-                  <input type="number" id="startWeight" name="startWeight" value="<?= $result_info['start_weight'] ?>" class="form-control" placeholder="lb">
+                  <input type="number" id="startWeight" name="startWeight" value="<?= htmlspecialchars((string) ($result_info['start_weight'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                    class="form-control" placeholder="lb">
                 </div>
                 <div class="form-group mb-3">
                   <label for="officeHeld">Office Held</label>
-                  <input type="text" id="officeHeld" name="officeHeld" value="<?= $result_info['office_held'] ?>" class="form-control" placeholder="Office Held">
+                  <input type="text" id="officeHeld" name="officeHeld" value="<?= htmlspecialchars((string) ($result_info['office_held'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                    class="form-control" placeholder="Office Held">
                 </div>
               </div> <!-- /.col -->
               <div class="col-md-6">
                 <div class="form-group mb-3">
                   <label for="award">Award</label>
-                  <input type="text" id="award" name="award" value="<?= $result_info['award'] ?>" class="form-control" placeholder="Merit award collected">
+                  <input type="text" id="award" name="award" value="<?= htmlspecialchars((string) ($result_info['award'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="form-control"
+                    placeholder="Merit award collected">
                 </div>
                 <div class="form-group mb-3">
                   <label for="endHeight">Height At The End Of Term:</label>
-                  <input type="number" id="endHeight" name="endHeight" value="<?= $result_info['end_height'] ?>" class="form-control" placeholder="cm">
+                  <input type="number" id="endHeight" name="endHeight" value="<?= htmlspecialchars((string) ($result_info['end_height'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                    class="form-control" placeholder="cm">
                 </div>
                 <div class="form-group mb-3">
                   <label for="endWeight">Weight At The End Of Term:</label>
-                  <input type="number" id="endWeight" name="endWeight" value="<?= $result_info['end_weight'] ?>" class="form-control" placeholder="lb">
+                  <input type="number" id="endWeight" name="endWeight" value="<?= htmlspecialchars((string) ($result_info['end_weight'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                    class="form-control" placeholder="lb">
                 </div>
                 <div class="form-group mb-3">
                   <label for="contributions">Significant Contribution</label>
-                  <input type="text" id="contributions" name="contributions" value="<?= $result_info['contribution'] ?>" class="form-control" placeholder="Contributions">
+                  <input type="text" id="contributions" name="contributions" value="<?= htmlspecialchars((string) ($result_info['contributions'] ?? ''), ENT_QUOTES) ?>"
+                    class="form-control" placeholder="Contributions">
+                </div>
+                <?php
+                $ctNames = [];
+                foreach ([1, 2] as $ctPos) {
+                    $ctNames[$ctPos] = $student ? result_class_teacher_name($pdo, $student['class_id'], $ctPos, $session, $term, $RESULT_PAST) : '';
+                }
+                ?>
+                <div class="form-group mb-3">
+                  <label for="classTeacherName">Class Teacher</label>
+                  <input type="text" id="classTeacherName" name="classTeacherName" list="staffNameList" maxlength="255" autocomplete="off"
+                    value="<?= htmlspecialchars($ctNames[1], ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="Assigned class teacher">
+                </div>
+                <div class="form-group mb-3">
+                  <label for="classAssistantName">Class Teacher Assistant</label>
+                  <input type="text" id="classAssistantName" name="classAssistantName" list="staffNameList" maxlength="255" autocomplete="off"
+                    value="<?= htmlspecialchars($ctNames[2], ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="Assigned assistant">
+                  <small class="form-text text-muted">For everyone in <?= htmlspecialchars((string) ($student['class'] ?? 'this class'), ENT_QUOTES, 'UTF-8') ?> this term. Leave blank to use the assigned teacher. <?= $RESULT_PAST ? '' : 'When School &amp; Term moves to the next term, these are replaced by the teachers assigned then.' ?></small>
+                  <datalist id="staffNameList">
+                    <?php foreach ($pdo->query("SELECT TRIM(CONCAT(first_name, ' ', last_name)) AS n FROM staffs WHERE status = 1 ORDER BY first_name, last_name") as $ctRow): ?>
+                      <option value="<?= htmlspecialchars((string) $ctRow['n'], ENT_QUOTES, 'UTF-8') ?>">
+                    <?php endforeach; ?>
+                  </datalist>
                 </div>
                 <input type="hidden" name="student_id" value="<?= $id ?>">
                 <input type="hidden" name="session" value="<?= $session ?>">
@@ -1240,6 +929,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <script src="../js/select2.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
@@ -1251,6 +941,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script src='../js/jquery.validate.min.js'></script>
+  <script src='../js/jquery.timepicker.js'></script>
+  <script src='../js/jquery.mask.min.js'></script>
 
 
 
@@ -1271,7 +963,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 5000);
     }
@@ -1279,10 +971,10 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
 
-    document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("DOMContentLoaded", function () {
       const form = document.querySelector("#update-result-info");
       if (form) {
-        form.addEventListener("submit", function(event) {
+        form.addEventListener("submit", function (event) {
           event.preventDefault();
 
           $.ajax({
@@ -1290,18 +982,18 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             url: 'update-result-info.php',
             data: $(this).serialize(),
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
               if (response.success) {
                 displayPopup(response.message, true);
                 // Refresh the page after 2 seconds
-                setTimeout(function() {
+                setTimeout(function () {
                   location.reload();
                 }, 2000);
               } else {
                 displayPopup(response.message, false);
               }
             },
-            error: function(xhr, status, error) {
+            error: function (xhr, status, error) {
               console.log(xhr, status, error);
               displayPopup(error);
             }
@@ -1310,10 +1002,10 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
       }
     });
 
-    document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("DOMContentLoaded", function () {
       const form = document.querySelector("#update-result-remarks");
       if (form) {
-        form.addEventListener("submit", function(event) {
+        form.addEventListener("submit", function (event) {
           event.preventDefault();
 
           $.ajax({
@@ -1321,18 +1013,18 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             url: 'update-result-remarks.php',
             data: $(this).serialize(),
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
               if (response.success) {
                 displayPopup(response.message, true);
                 // Refresh the page after 2 seconds
-                setTimeout(function() {
+                setTimeout(function () {
                   location.reload();
                 }, 2000);
               } else {
                 displayPopup(response.message, false);
               }
             },
-            error: function(xhr, status, error) {
+            error: function (xhr, status, error) {
               console.log(xhr, status, error);
               displayPopup(error);
             }
@@ -1424,42 +1116,42 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
         ['bold', 'italic', 'underline', 'strike'],
         ['blockquote', 'code-block'],
         [{
-            'header': 1
-          },
-          {
-            'header': 2
-          }
+          'header': 1
+        },
+        {
+          'header': 2
+        }
         ],
         [{
-            'list': 'ordered'
-          },
-          {
-            'list': 'bullet'
-          }
+          'list': 'ordered'
+        },
+        {
+          'list': 'bullet'
+        }
         ],
         [{
-            'script': 'sub'
-          },
-          {
-            'script': 'super'
-          }
+          'script': 'sub'
+        },
+        {
+          'script': 'super'
+        }
         ],
         [{
-            'indent': '-1'
-          },
-          {
-            'indent': '+1'
-          }
+          'indent': '-1'
+        },
+        {
+          'indent': '+1'
+        }
         ], // outdent/indent
         [{
           'direction': 'rtl'
         }], // text direction
         [{
-            'color': []
-          },
-          {
-            'background': []
-          }
+          'color': []
+        },
+        {
+          'background': []
+        }
         ], // dropdown with defaults from theme
         [{
           'align': []
@@ -1474,14 +1166,14 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
       });
     }
     // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function() {
+    (function () {
       'use strict';
-      window.addEventListener('load', function() {
+      window.addEventListener('load', function () {
         // Fetch all the forms we want to apply custom Bootstrap validation styles to
         var forms = document.getElementsByClassName('needs-validation');
         // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function(form) {
-          form.addEventListener('submit', function(event) {
+        var validation = Array.prototype.filter.call(forms, function (form) {
+          form.addEventListener('submit', function (event) {
             if (form.checkValidity() === false) {
               event.preventDefault();
               event.stopPropagation();
@@ -1502,17 +1194,6 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

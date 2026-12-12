@@ -1,10 +1,150 @@
-<?php require_once('../settings.php');
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['session']) || isset($_POST['term'])) {
-  $_SESSION['session'] = $_POST['session']; //store session
-  $_SESSION['term'] = intval($_POST['term']); //store session
-  header("Location: invoices.php"); //redirect to avoid form resubmission
+<?php
+declare(strict_types=1);
+
+require_once '../settings.php';
+$activePage = 'invoices';
+
+
+function e($v): string
+{
+  return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+}
+
+$termNames = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
+
+/**
+ * Ensure we have sessions list.
+ * Preferred: loaded in settings.php as $sessions from your sessions table.
+ * Fallback: load from DB here.
+ */
+if (!isset($sessions) || !is_array($sessions)) {
+  $sessions = [];
+}
+// Older years can have invoices without a row in the sessions table, so the
+// year list also includes every year that already has invoices (read only).
+$invoiceYears = [];
+try {
+  $invoiceYears = $pdo->query("SELECT session FROM fees_invoices WHERE session <> '' GROUP BY session ORDER BY session DESC")->fetchAll(PDO::FETCH_COLUMN) ?: [];
+} catch (Throwable $e) {
+  error_log("Invoices: failed to load invoice years: " . $e->getMessage());
+}
+$sessions = array_values(array_unique(array_merge(array_map('strval', $sessions), array_map('strval', $invoiceYears))));
+rsort($sessions);
+
+// --------------------------
+// Handle filter submission
+// --------------------------
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['session']) || isset($_POST['term']))) {
+  $sess = trim((string) ($_POST['session'] ?? ''));
+  $term = (int) ($_POST['term'] ?? 4);
+
+  // Validate session
+  if ($sess !== '' && in_array($sess, $sessions, true)) {
+    $_SESSION['invoice_session'] = $sess;
+  } else {
+    // fallback to current system session from general_settings
+    $_SESSION['invoice_session'] = $curr_session ?? '';
+  }
+
+  // Validate term: 1..3 or 4(full year)
+  if (!in_array($term, [1, 2, 3, 4], true))
+    $term = 4;
+  $_SESSION['invoice_term'] = $term;
+
+  header("Location: invoices.php"); // avoid resubmission
   exit();
 }
+
+// --------------------------
+// Read current filter values
+// --------------------------
+$selectedSession = $_SESSION['invoice_session'] ?? ($curr_session ?? '');
+$selectedTerm = (int) ($_SESSION['invoice_term'] ?? 4); // default full year
+
+// Safety: if selectedSession not in sessions list, fallback to curr_session
+if ($selectedSession !== '' && !in_array($selectedSession, $sessions, true)) {
+  $selectedSession = $curr_session ?? '';
+}
+
+// --------------------------
+// Fetch invoices
+// --------------------------
+$params = [':session' => $selectedSession];
+
+$sql = "
+  SELECT
+    s.id,
+    CONCAT(s.firstName, ' ', s.lastName) AS full_name,
+    c.class,
+    i.id AS invoice_id,
+    i.invoice_ref,
+    i.type,
+    i.amount,
+    i.paid_amount,
+    i.validity,
+    i.session,
+    i.term,
+    i.status,
+    COALESCE(ps.parent_id, NULL) AS parent_id
+  FROM students s
+  INNER JOIN fees_invoices i ON i.student_id = s.id
+  INNER JOIN classes c ON i.class_id = c.id
+  LEFT JOIN (
+    SELECT student_id, MIN(parent_id) AS parent_id
+    FROM parent_student
+    GROUP BY student_id
+  ) ps ON ps.student_id = s.id
+  WHERE s.status = 1
+    AND i.amount != 0
+    AND i.session = :session
+";
+
+if (in_array($selectedTerm, [1, 2, 3], true)) {
+  $sql .= " AND i.term = :term ";
+  $params[':term'] = $selectedTerm;
+}
+
+$sql .= " ORDER BY i.term ASC, full_name ASC ";
+
+try {
+  $stmt = $pdo->prepare($sql);
+  $stmt->execute($params);
+  $invoices = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+} catch (Throwable $e) {
+  error_log("Invoices query error: " . $e->getMessage());
+  $invoices = [];
+}
+
+// --------------------------
+// Summaries
+// --------------------------
+$totalInvoices = 0;
+$totalInvoicesPaid = 0;
+$totalInvoicesUnpaid = 0;
+$totalAmountPaid = 0.0;
+$totalAmount = 0.0;
+
+foreach ($invoices as $inv) {
+  $totalInvoices++;
+  $amt = (float) ($inv['amount'] ?? 0);
+  $paid = (float) ($inv['paid_amount'] ?? 0);
+
+  $totalAmount += $amt;
+  $totalAmountPaid += $paid;
+
+  $status = (string) ($inv['status'] ?? '');
+  if ($status === 'Paid' || $status === 'Paid (Discounted)') {
+    $totalInvoicesPaid++;
+  } else {
+    $totalInvoicesUnpaid++;
+  }
+}
+
+$totalAmountUnpaid = max(0, $totalAmount - $totalAmountPaid);
+
+$percentagePaid = $totalAmount > 0 ? ($totalAmountPaid / $totalAmount) * 100 : 0;
+$percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100 : 0;
+
 ?>
 <!doctype html>
 <html lang="en">
@@ -12,47 +152,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['session']) || isset($_
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Student Invoices - Admin | Rinda AMS</title>
-  <!-- Simple bar CSS -->
+  <title>Student Invoices - Admin | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+
   <style>
     .card {
       border-radius: 8px;
     }
-
-    .modal-shortcut .con-item {
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .modal-shortcut .con-item:hover {
-      transform: scale(1.05);
-    }
-
-    .modal-shortcut .con-item {
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .modal-shortcut .con-item:hover {
-      transform: scale(1.05);
-    }
-
   </style>
 </head>
 
-<body class="vertical  light  ">
+<body class="vertical light">
   <div class="wrapper">
     <nav class="topnav navbar navbar-light">
       <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
@@ -76,11 +193,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['session']) || isset($_
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
+            <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
           </a>
         </li>
-       <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -100,527 +218,252 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['session']) || isset($_
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <?php $activePage = 'invoices'; include 'sidebar.php'; ?>
+
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
+        <?php if (!empty($_SESSION['invoice_flash'])): $invoice_flash = $_SESSION['invoice_flash']; unset($_SESSION['invoice_flash']); ?>
+          <div class="alert alert-<?= $invoice_flash['type'] === 'success' ? 'success' : 'danger' ?> alert-dismissible fade show mt-3" role="alert">
+            <?= htmlspecialchars($invoice_flash['message'], ENT_QUOTES, 'UTF-8') ?>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span>&times;</span></button>
+          </div>
+        <?php endif; ?>
+        <?php if (!$invoices && $invoiceYears && !in_array($selectedSession, $invoiceYears, true)): ?>
+          <div class="alert alert-info mt-3">
+            There are no invoices for <?= htmlspecialchars((string) $selectedSession, ENT_QUOTES, 'UTF-8') ?> yet.
+            The latest year with invoices is <strong><?= htmlspecialchars((string) $invoiceYears[0], ENT_QUOTES, 'UTF-8') ?></strong>.
+            Use <em>Filter</em> to change the academic year.
+          </div>
+        <?php endif; ?>
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row">
-              <!-- Small table -->
 
-              <?php
-
-              try {
-
-                $curr_session = isset($_SESSION['session']) ? $_SESSION['session'] : $curr_session;
-                $curr_term = isset($_SESSION['term']) && in_array((int) $_SESSION['term'], [1, 2, 3]) ? (int) $_SESSION['term'] : null;;
-
-
-
-                $status = 'Paid';
-
-                if (!empty($curr_term)) {
-                  $sql = "SELECT
-                        s.id, 
-                        CONCAT(s.firstName, ' ', s.lastName) AS full_name, 
-                        c.class, 
-                        i.invoice_ref, 
-                        i.type, 
-                        i.amount, 
-                        i.paid_amount,
-                        i.validity, 
-                        i.session, 
-                        i.status,
-                        ps.parent_id,
-                        ps.student_id,
-                        CASE 
-                            WHEN i.term = 1 THEN 'First Term' 
-                            WHEN i.term = 2 THEN 'Second Term' 
-                            WHEN i.term = 3 THEN 'Third Term' 
-                            ELSE '' 
-                        END AS term
-                    FROM students s  
-                    INNER JOIN fees_invoices i ON i.student_id = s.id 
-                    INNER JOIN classes c ON i.class_id = c.id
-                          LEFT JOIN (
-                    SELECT student_id, MIN(parent_id) as parent_id
-                    FROM parent_student
-                    GROUP BY student_id
-                  ) ps ON ps.student_id = s.id
-                    WHERE s.status = 1 
-                    AND i.term = :term
-                    AND i.amount != 0 
-                    AND (i.session = :session) 
-                    ORDER BY i.term ASC, full_name ASC";
-                    $stmt = $pdo->prepare($sql);
-                    $stmt->bindParam(':session', $curr_session);
-                    $stmt->bindParam(':term', $curr_term);
-                    // $stmt->bindParam(':status', $status);
-                } else {
-                  $sql = "SELECT
-                                s.id, 
-                                CONCAT(s.firstName, ' ', s.lastName) AS full_name, 
-                                c.class, 
-                                i.invoice_ref, 
-                                i.type, 
-                                i.amount, 
-                                i.paid_amount,
-                                i.validity, 
-                                i.session, 
-                                i.status,
-                                ps.parent_id,
-                                ps.student_id,
-                                CASE 
-                                      WHEN i.term = 1 THEN 'First Term' 
-                                      WHEN i.term = 2 THEN 'Second Term' 
-                                      WHEN i.term = 3 THEN 'Third Term' 
-                                      ELSE '' 
-                                  END AS term
-                              FROM students s  
-                              INNER JOIN fees_invoices i ON i.student_id = s.id 
-                              INNER JOIN classes c ON i.class_id = c.id
-                              LEFT JOIN (
-                        SELECT student_id, MIN(parent_id) as parent_id
-                        FROM parent_student
-                        GROUP BY student_id
-                      ) ps ON ps.student_id = s.id
-                              WHERE s.status = 1 
-                              AND i.amount != 0 
-                              AND (i.session = :session) 
-                              ORDER BY i.term ASC, full_name ASC";
-                  $stmt = $pdo->prepare($sql);
-                  $stmt->bindParam(':session', $curr_session);
-                  // $stmt->bindParam(':status', $status);
-                  }
-
-
-               
-                $stmt->execute();
-                $invoices = $stmt->fetchAll(PDO::FETCH_ASSOC);
-              } catch (PDOException $e) {
-                // Handle database error
-                echo 'Error: ' . $e->getMessage();
-                die();
-              }
-
-              // Initialize summary variables
-              $totalInvoices = 0;
-              $totalInvoicesPaid = 0;
-              $totalInvoicesUnpaid = 0;
-              $totalAmountPaid = 0;
-              $totalAmount = 0;
-
-
-              // Loop through each invoice to calculate totals
-              foreach ($invoices as $invoice) {
-                $totalInvoices++;
-                $totalAmountPaid += floatval($invoice['paid_amount']);
-                $totalAmount += floatval($invoice['amount']);
-
-                if ($invoice['status'] === 'Paid') {
-                  $totalInvoicesPaid++;
-
-                } else {
-
-                  $totalInvoicesUnpaid++;
-
-                }
-              }
-
-              $totalAmountUnpaid = $totalAmount - $totalAmountPaid;
-
-
-              $formattedTotalInvoicesPaid = number_format($totalInvoicesPaid);
-              $formattedTotalAmountPaid = '₦' . number_format($totalAmountPaid, 2);
-              $formattedTotalInvoicesUnpaid = number_format($totalInvoicesUnpaid);
-              $formattedTotalAmountUnpaid = '₦' . number_format($totalAmountUnpaid, 2);
-              $percentagePaid = $totalAmount > 0 ? ($totalAmountPaid / $totalAmount) * 100 : 0;
-              $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100 : 0;
-
-              $percentagePaidFormatted = number_format($percentagePaid, 2) . '%';
-              $percentageUnpaidFormatted = number_format($percentageUnpaid, 2) . '%';
-
-
-
-
-
-              ?>
-              <div class="col-md-12 my-4">
-                <div class="row align-items-center my-3">
-                  <div class="col">
-                    <h3 class="page-title">Invoices</h3>
-                  </div>
-                  <div class="col-auto">
-                    <button type="button" class="btn  btn-primary" data-toggle="modal" data-target="#newModal"><span
-                        class="fe fe-filter fe-16 mr-3"></span>Filter: <?= $curr_session ?></button>
-                  </div>
+            <div class="row align-items-center my-3">
+              <div class="col">
+                <h3 class="page-title">Invoices</h3>
+                <div class="text-muted small">
+                  Session: <strong><?= e($selectedSession) ?></strong>
+                  • Term:
+                  <strong>
+                    <?= $selectedTerm === 4 ? 'Full Year' : e($termNames[$selectedTerm] ?? '') ?>
+                  </strong>
                 </div>
-
-
-
-                <div class="row align-items-center my-3">
-                  <div class="col-md-6 mb-6">
-                    <div class="card shadow">
-                      <div class="card-body">
-                        <div class="row align-items-center mb-6">
-                          <div class="col">
-                            <span class="badge badge-pill badge-success" style="background-color: #93bb84"><?= $percentagePaidFormatted ?></span>
-                            <p class="small text-muted mb-0">Total paid amount</p>
-                            <p class="h2 mb-0"><?= $formattedTotalAmountPaid ?></p>
-                          </div>
-                          <div class="col-auto">
-                            <br>
-                            <p class="small text-muted mb-0">Invoices Paid</p>
-                            <p class="h2 mb-0"><?= $formattedTotalInvoicesPaid ?></p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-
-                  <div class="col-md-6 mb-6">
-                    <div class="card shadow">
-                      <div class="card-body">
-                        <div class="row align-items-center">
-                          <div class="col">
-                            <span class="badge badge-pill badge-success" style="background-color: #FB1010"><?= $percentageUnpaidFormatted ?></span>
-                            <p class="small text-muted mb-0">Total unpaid amount</p>
-                            <p class="h2 mb-0"><?= $formattedTotalAmountUnpaid ?></p>
-                          </div>
-                          <div class="col-auto">
-                            <br>
-                            <p class="small text-muted mb-0">Invoices unpaid</p>
-                            <p class="h2 mb-0"><?= $formattedTotalInvoicesUnpaid ?></p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-
-
-                <div class="row">
-                  <!-- Striped rows -->
-                  <div class="col-md-12 my-4">
-                    <div class="card shadow">
-                      <div class="card-body">
-                        <!-- table -->
-
-                        <table class="table datatables" id="dataTable-1">
-                          <thead>
-                            <tr>
-                              <th>#</th>
-                              <th>First Name</th>
-                              <th>Class</th>
-                              <th>Type</th>
-                              <th>Term</th>
-                              <th>Amount</th>
-                              <th>Paid</th>
-                              <th>Outstanding</th>
-                              <th>Status</th>
-                              <th>Action</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <?php
-
-
-                            foreach ($invoices as $index => $invoice): ?>
-                              <tr>
-                                <td>
-                                  <?= $index + 1 ?>
-                                </td>
-
-                                <td>
-                                  <?= $invoice['full_name'] ?>
-                                </td>
-                                <td>
-                                  <?= $invoice['class'] ?>
-                                </td>
-                                <td>
-                                  <?= $invoice['type'] ?>
-                                </td>
-                                <td>
-                                  <?= $invoice['term'] ?>
-                                </td>
-                                <td>
-                                  <?php
-                                  $formatted_amount = '₦' . number_format($invoice['amount'], 2);
-                                  echo
-                                    $formatted_amount;
-                                  ?>
-                                </td>
-                                <td>
-                                  <?php
-                                  $formatted_amount = '₦' . number_format($invoice['paid_amount'], 2);
-                                  echo
-                                    $formatted_amount;
-                                  ?>
-                                </td>
-                                <td>
-                                  <?php
-                                  if ($invoice['status'] !== 'Paid' && $invoice['status'] !== 'Paid (Discounted)') {
-                                    $defaulting_balance = $invoice['amount'] - $invoice['paid_amount'];
-                                    if ($defaulting_balance == 0) {
-                                      echo "<p class='text-success'>₦ " . number_format($defaulting_balance, 2) . "</p>";
-                                    } else {
-                                      echo "<p class='text-danger'>₦ " . number_format($defaulting_balance, 2) . "</p>";
-                                    }
-                                  } else {
-                                    echo "<p class='text-success'>₦ 0.00</p>";
-                                  }
-                                  ?>
-                                </td>
-                                <td>
-                                  <?php
-                                  if ($invoice['status'] === 'Paid') {
-                                    echo "<p class='text-success'>Paid in full</p>";
-                                  } elseif ($invoice['status'] == 'Unpaid') {
-                                    echo "<p class='text-danger'>Unpaid</p>";
-                                  }  elseif ($invoice['status'] == 'Paid (Discounted)') {
-                                    echo "<p class='text-success'>Paid (Discounted)</p>";
-                                  } elseif ($defaulting_balance == 0) {
-                                    echo "<p class='text-success'>Paid in full</p>";
-                                  } else {
-                                    $statusUnpaid = $invoice['status'];
-                                    echo "<p class='text-warning'>$statusUnpaid</p>";
-                                  }
-                                  ?>
-                                </td>
-                                <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <span class="text-muted sr-only">Action</span>
-                                  </button>
-                                  <div class="dropdown-menu dropdown-menu-right">
-
-                                    <!-- Change Status -->
-                                    <form action="update-invoice-status.php" method="POST" style="display: inline;">
-                                      <input type="hidden" name="ref" value="<?= $invoice['invoice_ref'] ?>">
-                                      <input type="hidden" name="student_id" value="<?= $invoice['id'] ?>">
-                                      <button type="submit" class="dropdown-item">Change status</button>
-                                    </form>
-                                  
-                                    <!-- Send Reminder -->
-                                    <?php if (!empty($invoice['parent_id'])): ?>
-                                      <form action="invoice-reminder.php" method="POST" style="display: inline;">
-                                        <input type="hidden" name="parent" value="<?= $invoice['parent_id'] ?>">
-                                        <input type="hidden" name="student" value="<?= $invoice['id'] ?>">
-                                        <button type="submit" class="dropdown-item">Send Reminder</button>
-                                      </form>
-                                    <?php else: ?>
-                                      <button class="dropdown-item disabled" title="Student not linked to any parent">Send Reminder</button>
-                                    <?php endif; ?>
-                                  
-                                    <!-- Parent Profile -->
-                                    <?php if (!empty($invoice['parent_id'])): ?>
-                                      <form action="../academics/parent.php" method="POST" style="display: inline;">
-                                        <input type="hidden" name="parent_id" value="<?= $invoice['parent_id'] ?>">
-                                        <button type="submit" class="dropdown-item">Parent Profile</button>
-                                      </form>
-                                    <?php else: ?>
-                                      <button class="dropdown-item disabled" title="Student not linked to any parent">Parent Profile</button>
-                                    <?php endif; ?>
-                                  
-                                  </div>
-
-
-                                </td>
-                              </tr>
-                            <?php endforeach; ?>
-
-                          </tbody>
-                        </table>
-
-                      </div>
-                    </div>
-                  </div> <!-- simple table -->
-                </div> <!-- end section -->
-              </div> <!-- .col-12 -->
-            </div> <!-- .row -->
-          </div> <!-- .container-fluid -->
-          <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog"
-            aria-labelledby="defaultModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-sm" role="document">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                    data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-                </div>
-                <div class="modal-body">
-                  <div class="list-group list-group-flush my-n3">
-                    <div class="list-group-item bg-transparent">
-                      <div class="row align-items-center">
-                        <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                          <div class="my-0 text-muted small">No notifications available</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div> <!-- / .list-group -->
-                </div>
-                <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block"
-                    data-dismiss="modal" disabled>Clear All</button> </div>
+              </div>
+              <div class="col-auto">
+                <a class="btn btn-outline-primary mr-2" href="create-invoices.php?<?= e(http_build_query(['session' => $selectedSession, 'term' => in_array($selectedTerm, [1, 2, 3], true) ? $selectedTerm : 1])) ?>"><span class="fe fe-plus fe-16 mr-2"></span>Create invoices</a>
+                <a class="btn btn-outline-success mr-2" href="../export.php?<?= e(http_build_query(['type' => 'invoices', 'session' => $selectedSession, 'term' => $selectedTerm])) ?>"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#filterModal">
+                  <span class="fe fe-filter fe-16 mr-2"></span>Filter
+                </button>
               </div>
             </div>
-          </div>
 
-          <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog"
-            aria-labelledby="defaultModalLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                  </button>
-                </div>
-                <div class="modal-body px-5">
-                  <div class="row align-items-center">
-                    <div class="col-6 text-center">
-                      <!-- <a href="#" style="text-decoration: none;"> -->
-                      <div class="squircle bg-success justify-content-center">
-                        <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
+            <div class="row align-items-center my-3">
+              <div class="col-md-6 mb-3">
+                <div class="card shadow">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col">
+                        <span class="badge badge-pill badge-success" style="background-color:#93bb84">
+                          <?= number_format($percentagePaid, 2) ?>%
+                        </span>
+                        <p class="small text-muted mb-0">Total paid amount</p>
+                        <p class="h2 mb-0">₦<?= number_format($totalAmountPaid, 2) ?></p>
                       </div>
-                      <p class="text-success">Dashboard</p>
-                      <!-- </a> -->
-                    </div>
-                    <div class="col-6 text-center con-item">
-                      <a href="../academics/" style="text-decoration: none;">
-                        <div class="squircle bg-secondary justify-content-center">
-                          <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                        </div>
-                        <p class="text-secondary control-panel-text">Academics</p>
-                      </a>
+                      <div class="col-auto">
+                        <p class="small text-muted mb-0">Invoices Paid</p>
+                        <p class="h2 mb-0"><?= number_format($totalInvoicesPaid) ?></p>
+                      </div>
                     </div>
                   </div>
-                  <div class="row align-items-center">
-                    <div class="col-6 text-center con-item">
-                      <a href="../lms" style="text-decoration: none;">
-                        <div class="squircle bg-secondary justify-content-center">
-                          <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                        </div>
-                        <p class="text-secondary control-panel-text">E-Learning</p>
-                      </a>
-                    </div>
-                    <div class="col-6 text-center con-item">
-                      <a href="../messages" style="text-decoration: none;">
-                        <div class="squircle bg-secondary justify-content-center">
-                          <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                        </div>
-                        <p class="text-secondary control-panel-text">Messages</p>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="row align-items-center">
-                    <div class="col-6 text-center con-item">
-                      <a href="../shop" style="text-decoration: none;">
-                        <div class="squircle bg-secondary justify-content-center">
-                          <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                        </div>
-                        <p class="text-secondary control-panel-text">Shop</p>
-                      </a>
-                    </div>
-                    <div class="col-6 text-center con-item">
-                      <a href="../hr/" style="text-decoration: none;">
-                        <div class="squircle bg-secondary justify-content-center text-white">
-                          <i class="fe fe-users fe-32 align-self-center"></i>
-                        </div>
-                        <p class="text-secondary control-panel-text">HR</p>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="row align-items-center">
-                    <div class="col-6 text-center con-item">
-                      <a href="../assessments" style="text-decoration: none;">
-                        <div class="squircle bg-secondary justify-content-center">
-                          <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                        </div>
-                        <p class="text-secondary control-panel-text">Assessments</p>
-                      </a>
-                    </div>
-                    <div class="col-6 text-center">
-                      <a href="#" style="text-decoration: none;">
-                        <div class="squircle bg-secondary justify-content-center">
-                          <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                        </div>
-                        <p class="text-muted">Settings</p>
-                      </a>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <div class="card shadow">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col">
+                        <span class="badge badge-pill badge-danger" style="background-color:#FB1010">
+                          <?= number_format($percentageUnpaid, 2) ?>%
+                        </span>
+                        <p class="small text-muted mb-0">Total unpaid amount</p>
+                        <p class="h2 mb-0">₦<?= number_format($totalAmountUnpaid, 2) ?></p>
+                      </div>
+                      <div class="col-auto">
+                        <p class="small text-muted mb-0">Invoices Unpaid</p>
+                        <p class="h2 mb-0"><?= number_format($totalInvoicesUnpaid) ?></p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
+
+            <div class="card shadow my-4">
+              <div class="card-body">
+                <table class="table datatables" id="dataTable-1">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Student</th>
+                      <th>Class</th>
+                      <th>Type</th>
+                      <th>Term</th>
+                      <th>Amount</th>
+                      <th>Paid</th>
+                      <th>Outstanding</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <?php foreach ($invoices as $index => $inv): ?>
+                      <?php
+                      $amount = (float) $inv['amount'];
+                      $paid = (float) $inv['paid_amount'];
+                      $status = (string) $inv['status'];
+                      $outstanding = 0.0;
+
+                      if ($status !== 'Paid' && $status !== 'Paid (Discounted)') {
+                        $outstanding = max(0, $amount - $paid);
+                      }
+                      $termLabel = $termNames[(int) $inv['term']] ?? '';
+                      ?>
+                      <tr>
+                        <td><?= (int) $index + 1 ?></td>
+                        <td><?= e($inv['full_name'] ?? '') ?></td>
+                        <td><?= e($inv['class'] ?? '') ?></td>
+                        <td><?= e($inv['type'] ?? '') ?></td>
+                        <td><?= e($termLabel) ?></td>
+                        <td>₦<?= number_format($amount, 2) ?></td>
+                        <td>₦<?= number_format($paid, 2) ?></td>
+                        <td>
+                          <?php if ($outstanding <= 0): ?>
+                            <span class="text-success">₦0.00</span>
+                          <?php else: ?>
+                            <span class="text-danger">₦<?= number_format($outstanding, 2) ?></span>
+                          <?php endif; ?>
+                        </td>
+                        <td>
+                          <?php
+                          if ($status === 'Paid')
+                            echo "<span class='text-success'>Paid in full</span>";
+                          elseif ($status === 'Paid (Discounted)')
+                            echo "<span class='text-success'>Paid (Discounted)</span>";
+                          elseif ($status === 'Unpaid')
+                            echo "<span class='text-danger'>Unpaid</span>";
+                          elseif ($outstanding <= 0)
+                            echo "<span class='text-success'>Paid in full</span>";
+                          else
+                            echo "<span class='text-warning'>" . e($status) . "</span>";
+                          ?>
+                        </td>
+                        <td>
+                          <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown"
+                            aria-haspopup="true" aria-expanded="false">
+                            <span class="text-muted sr-only">Action</span>
+                          </button>
+                          <div class="dropdown-menu dropdown-menu-right">
+
+                            <form action="update-invoice-status.php" method="POST">
+                              <input type="hidden" name="invoice_id" value="<?= (int) $inv['invoice_id'] ?>">
+                              <button type="submit" class="dropdown-item">Payments &amp; discounts</button>
+                            </form>
+                            <?php if ($paid > 0 || $status === 'Paid'): ?>
+                              <a class="dropdown-item" href="receipt.php?id=<?= (int) $inv['invoice_id'] ?>" target="_blank" rel="noopener">Print receipt</a>
+                            <?php endif; ?>
+
+                            <?php if (!empty($inv['parent_id'])): ?>
+                              <form action="invoice-reminder.php" method="POST">
+                                <input type="hidden" name="parent" value="<?= (int) $inv['parent_id'] ?>">
+                                <input type="hidden" name="student" value="<?= (int) $inv['id'] ?>">
+                                <button type="submit" class="dropdown-item">Send Reminder</button>
+                              </form>
+
+                              <form action="../academics/parent.php" method="POST">
+                                <input type="hidden" name="parent_id" value="<?= (int) $inv['parent_id'] ?>">
+                                <button type="submit" class="dropdown-item">Parent Profile</button>
+                              </form>
+                            <?php else: ?>
+                              <button class="dropdown-item disabled" title="Student not linked to any parent">Send
+                                Reminder</button>
+                              <button class="dropdown-item disabled" title="Student not linked to any parent">Parent
+                                Profile</button>
+                            <?php endif; ?>
+
+                          </div>
+                        </td>
+                      </tr>
+                    <?php endforeach; ?>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
           </div>
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
+        </div>
+      </div>
+    </main>
+  </div>
 
-
-  <!-- new Modal-->
-  <div class="modal fade" id="newModal" tabindex="-1" role="dialog" aria-labelledby="newModalLabel" aria-hidden="true">
+  <!-- Filter Modal -->
+  <div class="modal fade" id="filterModal" tabindex="-1" role="dialog" aria-labelledby="filterModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="newModalLabel">Filter Invoices</h5>
+          <h5 class="modal-title" id="filterModalLabel">Filter Invoices</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form id="newForm" method="post" action="">
-          <div class="modal-body">
-            
-              
-              <div class="form-row">
-                <div class="form-group col-md-6">
-                  <?php
-                    $sessionsQuery = "SELECT DISTINCT session FROM fees_invoices ORDER BY session DESC";
-                    $sessionsStmt = $pdo->prepare($sessionsQuery);
-                    $sessionsStmt->execute();
-                    $sessions = $sessionsStmt->fetchAll(PDO::FETCH_COLUMN); // returns array of sessions
-                    ?>
-                  <label for="session">Academic Year</label>
-                  <select class="custom-select" id="session" name="session" required>
-                    <!-- Options for subject -->
-                    <option selected disabled>Select</option>
-                    <?php foreach ($sessions as $sess): ?>
-                      <option value="<?= $sess ?>"><?= $sess ?></option>
-                    <?php endforeach; ?>
-                  </select>
-                </div>
 
-                <div class="form-group col-md-6">
-                  <label for="term">Term</label>
-                  <select class="custom-select" id="term" name="term" required>
-                    <!-- Options for class -->
-                    <option selected value="4">Full Year</option>
-                    <option value="1">First Term</option>
-                    <option value="2">Second Term</option>
-                    <option value="3">Third Term</option>
-                    
-                  </select>
-                </div>
+        <form method="post" action="">
+          <div class="modal-body">
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="session">Academic Year</label>
+                <select class="custom-select" id="session" name="session" required>
+                  <option value="" disabled>Select</option>
+                  <?php foreach ($sessions as $sess): ?>
+                    <option value="<?= e($sess) ?>" <?= ($sess === $selectedSession) ? 'selected' : '' ?>>
+                      <?= e($sess) ?>
+                    </option>
+                  <?php endforeach; ?>
+                </select>
               </div>
-            
+
+              <div class="form-group col-md-6">
+                <label for="term">Term</label>
+                <select class="custom-select" id="term" name="term" required>
+                  <option value="4" <?= ($selectedTerm === 4) ? 'selected' : '' ?>>Full Year</option>
+                  <option value="1" <?= ($selectedTerm === 1) ? 'selected' : '' ?>>First Term</option>
+                  <option value="2" <?= ($selectedTerm === 2) ? 'selected' : '' ?>>Second Term</option>
+                  <option value="3" <?= ($selectedTerm === 3) ? 'selected' : '' ?>>Third Term</option>
+                </select>
+              </div>
+            </div>
           </div>
+
           <div class="modal-footer">
-            <button type="submit" class="btn mb-2 btn-primary w-100">Filter</button>
+            <button type="submit" class="btn mb-2 btn-primary w-100">Apply Filter</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 
+  <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
 
-
-
-  <!-- end new -->
+  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
@@ -633,27 +476,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['session']) || isset($_
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
+  <script src="../js/apps.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
   <script>
     $('#dataTable-1').DataTable({
       autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
+      lengthMenu: [[16, 32, 64, -1], [16, 32, 64, "All"]]
+    });
+
+    // Accessibility: return focus to Filter button after modal close (kills Chrome aria warning)
+    $('#filterModal').on('hidden.bs.modal', function () {
+      $('button[data-target="#filterModal"]').trigger('focus');
     });
   </script>
-  <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
 
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

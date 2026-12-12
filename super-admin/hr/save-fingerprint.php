@@ -13,7 +13,7 @@ try {
     $fingerprint_id = trim($_POST['fingerprint_id']);
 
     if (!$staff_id || empty($fingerprint_id)) {
-        throw new Exception('Invalid input data');
+        throw new Exception('Choose a staff member and enter their device user ID.');
     }
 
     // Check if staff exists
@@ -23,11 +23,12 @@ try {
         throw new Exception('Staff member not found');
     }
 
-    // Check if fingerprint ID is already registered
-    $stmt = $pdo->prepare("SELECT id FROM staff_fingerprints WHERE fingerprint_id = ?");
+    // A device user ID belongs to one person
+    $stmt = $pdo->prepare("SELECT CONCAT(s.first_name, ' ', s.last_name) FROM staff_fingerprints f LEFT JOIN staffs s ON s.id = f.staff_id WHERE f.fingerprint_id = ?");
     $stmt->execute([$fingerprint_id]);
-    if ($stmt->fetch()) {
-        throw new Exception('This fingerprint ID is already registered');
+    $owner = $stmt->fetchColumn();
+    if ($owner !== false) {
+        throw new Exception('Device user ID ' . $fingerprint_id . ' is already linked to ' . ($owner ?: 'another staff member') . '.');
     }
 
     // Insert new fingerprint record
@@ -39,7 +40,7 @@ try {
 
     echo json_encode([
         'success' => true,
-        'message' => 'Fingerprint registered successfully'
+        'message' => 'Device user ID linked.'
     ]);
 
 } catch (Exception $e) {

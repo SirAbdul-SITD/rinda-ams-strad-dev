@@ -1,76 +1,152 @@
 <?php
-// Prevent any output before JSON response
-ob_start();
+declare(strict_types=1);
 
+// No output before JSON
 require_once '../settings.php';
 
-// Set proper headers
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 
-// Get parameters from DataTables
-$draw = $_GET['draw'] ?? 1;
-$start = $_GET['start'] ?? 0;
-$length = $_GET['length'] ?? 10;
-$search = $_GET['search'] ?? '';
-$start_date = $_GET['start_date'] ?? null;
-$end_date = $_GET['end_date'] ?? null;
-$department_id = $_GET['department_id'] ?? null;
-$status = $_GET['status'] ?? null;
+function respond(array $payload, int $status = 200): void
+{
+    http_response_code($status);
+    echo json_encode($payload, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+function get_int(string $k, int $default = 0): int
+{
+    $v = $_GET[$k] ?? $default;
+    if (is_array($v))
+        return $default;
+    return (int) $v;
+}
+
+function get_str(string $k, string $default = ''): string
+{
+    $v = $_GET[$k] ?? $default;
+    if (!is_string($v))
+        return $default;
+    return trim($v);
+}
+
+function valid_date(?string $v): ?string
+{
+    if (!$v)
+        return null;
+    $v = trim($v);
+    if ($v === '')
+        return null;
+    $dt = DateTime::createFromFormat('Y-m-d', $v);
+    if (!$dt || $dt->format('Y-m-d') !== $v)
+        return null;
+    return $v;
+}
 
 try {
-    // Build the base query
-    $query = "SELECT a.*, s.first_name, s.last_name, d.department 
-              FROM staffs_attendance a 
-              JOIN staffs s ON a.staff_id = s.id 
-              LEFT JOIN departments d ON s.department_id = d.id 
-              WHERE 1=1";
+    // DataTables params
+    $draw = get_int('draw', 1);
+    $start = max(0, get_int('start', 0));
+    $length = get_int('length', 10);
+    if ($length <= 0)
+        $length = 10;
+    if ($length > 500)
+        $length = 500;
+
+    // DataTables sends the search box as search[value]
+    $search = is_array($_GET['search'] ?? null) ? trim((string) ($_GET['search']['value'] ?? '')) : get_str('search', '');
+    $start_date = valid_date($_GET['start_date'] ?? null);
+    $end_date = valid_date($_GET['end_date'] ?? null);
+
+    $department_id = get_int('department_id', 0);
+    $status = strtolower(get_str('status', ''));
+
+    $allowedStatus = ['present', 'absent', 'late', 'half-day'];
+    if ($status !== '' && !in_array($status, $allowedStatus, true)) {
+        $status = '';
+    }
+
+    // Base FROM/JOIN
+    $from = "
+    FROM staffs_attendance a
+    JOIN staffs s ON a.staff_id = s.id
+    LEFT JOIN departments dp ON s.department_id = dp.id
+  ";
+
+    // Filters
+    $where = "WHERE 1=1";
     $params = [];
 
-    // Add search condition
-    if (!empty($search)) {
-        $query .= " AND (s.first_name LIKE ? OR s.last_name LIKE ? OR d.department LIKE ?)";
-        $searchParam = "%$search%";
-        $params = array_merge($params, [$searchParam, $searchParam, $searchParam]);
+    if ($search !== '') {
+        $where .= " AND (s.first_name LIKE ? OR s.last_name LIKE ? OR CONCAT(s.first_name, ' ', s.last_name) LIKE ? OR dp.department LIKE ? OR a.status LIKE ?)";
+        $like = '%' . addcslashes($search, '%_\\') . '%';
+        array_push($params, $like, $like, $like, $like, $like);
     }
 
-    // Add date range condition
     if ($start_date && $end_date) {
-        $query .= " AND a.date BETWEEN ? AND ?";
-        $params = array_merge($params, [$start_date, $end_date]);
+        $where .= " AND a.date BETWEEN ? AND ?";
+        $params[] = $start_date;
+        $params[] = $end_date;
+    } elseif ($start_date) {
+        $where .= " AND a.date >= ?";
+        $params[] = $start_date;
+    } elseif ($end_date) {
+        $where .= " AND a.date <= ?";
+        $params[] = $end_date;
     }
 
-    // Add department filter
-    if ($department_id) {
-        $query .= " AND s.department_id = ?";
+    if ($department_id > 0) {
+        $where .= " AND s.department_id = ?";
         $params[] = $department_id;
     }
 
-    // Add status filter
-    if ($status) {
-        $query .= " AND a.status = ?";
+    if ($status !== '') {
+        $where .= " AND a.status = ?";
         $params[] = $status;
     }
 
-    // Get total records count
-    $countQuery = str_replace("a.*, s.first_name, s.last_name, d.department", "COUNT(*) as total", $query);
-    $stmt = $pdo->prepare($countQuery);
-    $stmt->execute($params);
-    $totalRecords = $stmt->fetch(PDO::FETCH_ASSOC)['total'];
+    // 1) Total records (NO filters)
+    $stmtTotal = $pdo->query("SELECT COUNT(*) {$from}");
+    $recordsTotal = (int) $stmtTotal->fetchColumn();
 
-    // Add ordering and limit
-    $query .= " ORDER BY a.date DESC, s.first_name LIMIT ?, ?";
-    $params = array_merge($params, [(int)$start, (int)$length]);
+    // 2) Filtered records (WITH filters)
+    $stmtFiltered = $pdo->prepare("SELECT COUNT(*) {$from} {$where}");
+    $stmtFiltered->execute($params);
+    $recordsFiltered = (int) $stmtFiltered->fetchColumn();
 
-    // Execute the main query
-    $stmt = $pdo->prepare($query);
-    $stmt->execute($params);
-    $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    // Column order clicked in the table (whitelisted)
+    $sortable = [0 => 'a.date', 1 => 's.first_name', 2 => 'dp.department', 3 => 'a.status',
+        4 => 'a.check_in', 5 => 'a.check_out', 6 => 'a.working_hours'];
+    $orderCol = (int) ($_GET['order'][0]['column'] ?? 0);
+    $orderDir = strtolower((string) ($_GET['order'][0]['dir'] ?? 'desc')) === 'asc' ? 'ASC' : 'DESC';
+    $orderBy = ($sortable[$orderCol] ?? 'a.date') . " {$orderDir}, a.date DESC, s.first_name";
 
-    // Format the data for DataTables
-    $formattedData = [];
-    foreach ($data as $row) {
+    // 3) Fetch page rows
+    $sql = "
+    SELECT a.*, s.first_name, s.last_name, dp.department
+    {$from}
+    {$where}
+    ORDER BY {$orderBy}
+    LIMIT ?, ?
+  ";
+
+    $stmt = $pdo->prepare($sql);
+
+    // Filter values first, then the page offset and size (all positional:
+    // PDO refuses a query that mixes ? and :named placeholders).
+    $i = 1;
+    foreach ($params as $p) {
+        $stmt->bindValue($i++, $p);
+    }
+    $stmt->bindValue($i++, $start, PDO::PARAM_INT);
+    $stmt->bindValue($i, $length, PDO::PARAM_INT);
+
+    $stmt->execute();
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $formatted = [];
+    foreach ($rows as $row) {
         $status_class = '';
-        switch (strtolower($row['status'])) {
+        switch (strtolower((string) $row['status'])) {
             case 'present':
                 $status_class = 'status-present';
                 break;
@@ -85,51 +161,38 @@ try {
                 break;
         }
 
-        $formattedData[] = [
-            'date' => date('M d, Y', strtotime($row['date'])),
-            'employee' => htmlspecialchars($row['first_name'] . ' ' . $row['last_name']),
-            'department' => htmlspecialchars($row['department'] ?? ''),
-            'status' => '<span class="attendance-status ' . $status_class . '">' . ucfirst($row['status']) . '</span>',
-            'check_in' => $row['check_in'] ? date('h:i A', strtotime($row['check_in'])) : '-',
-            'check_out' => $row['check_out'] ? date('h:i A', strtotime($row['check_out'])) : '-',
-            'working_hours' => isset($row['working_hours']) && $row['working_hours'] ? $row['working_hours'] . ' hrs' : '-',
-            'actions' => '<button class="btn btn-sm btn-outline-primary edit-attendance" 
-                        data-id="' . $row['id'] . '"
-                        data-staff="' . $row['staff_id'] . '"
-                        data-date="' . $row['date'] . '"
-                        data-status="' . $row['status'] . '"
-                        data-checkin="' . $row['check_in'] . '"
-                        data-checkout="' . $row['check_out'] . '">
-                        <i class="fe fe-edit"></i>
-                        </button>'
+        $formatted[] = [
+            'date' => $row['date'] ? date('M d, Y', strtotime((string) $row['date'])) : '-',
+            'employee' => htmlspecialchars(trim(($row['first_name'] ?? '') . ' ' . ($row['last_name'] ?? ''))),
+            'department' => htmlspecialchars((string) ($row['department'] ?? '')) ?: '-',
+            'status' => '<span class="attendance-status ' . $status_class . '">' . ucfirst((string) $row['status']) . '</span>',
+            'check_in' => !empty($row['check_in']) ? date('h:i A', strtotime((string) $row['check_in'])) : '-',
+            'check_out' => !empty($row['check_out']) ? date('h:i A', strtotime((string) $row['check_out'])) : '-',
+            'working_hours' => !empty($row['working_hours']) ? htmlspecialchars((string) $row['working_hours']) . ' hrs' : '-',
+            'actions' => '
+        <button class="btn btn-sm btn-outline-primary edit-attendance"
+          data-id="' . (int) $row['id'] . '"
+          data-staff="' . (int) $row['staff_id'] . '"
+          data-date="' . htmlspecialchars((string) $row['date']) . '"
+          data-status="' . htmlspecialchars((string) $row['status']) . '"
+          data-checkin="' . htmlspecialchars((string) ($row['check_in'] ?? '')) . '"
+          data-checkout="' . htmlspecialchars((string) ($row['check_out'] ?? '')) . '">
+          <i class="fe fe-edit"></i>
+        </button>'
         ];
     }
 
-    // Clear any output buffer
-    ob_clean();
-
-    // Return JSON response
-    echo json_encode([
-        'draw' => intval($draw),
-        'recordsTotal' => $totalRecords,
-        'recordsFiltered' => $totalRecords,
-        'data' => $formattedData
+    respond([
+        'draw' => $draw,
+        'recordsTotal' => $recordsTotal,
+        'recordsFiltered' => $recordsFiltered,
+        'data' => $formatted
     ]);
 
-} catch (PDOException $e) {
-    // Log the error
-    error_log("Database Error: " . $e->getMessage());
-    
-    // Clear any output buffer
-    ob_clean();
-    
-    // Return error response
-    http_response_code(500);
-    echo json_encode([
+} catch (Throwable $e) {
+    error_log('get-attendance-data.php error: ' . $e->getMessage());
+    respond([
         'error' => true,
         'message' => 'An error occurred while fetching attendance data'
-    ]);
+    ], 500);
 }
-
-// End output buffering and flush
-ob_end_flush(); 

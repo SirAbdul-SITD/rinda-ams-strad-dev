@@ -66,12 +66,12 @@ if ($insertQuery) {
   <body>
     <div class='container'>
       <div class='header'>
-        <h2>Grithall Academy Student Application</h2>
+        <h2>{$SCH['name']} Student Application</h2>
       </div>
       <div class='content'>
         <p>
           We are delighted to confirm the successful initialisation of your
-          child's application into Grithall Academy.
+          child's application into {$SCH['name']}.
         </p>
         <p>Your application reference number is: <b>$ref</b></p>
 
@@ -82,7 +82,7 @@ if ($insertQuery) {
       </div>
       <div class='footer'>
         <p>Thank you for choosing Grithal Academy,</p>
-        <p>The GHA Rinda AMS Team</p>
+        <p>The {$SCH['name']} Team</p>
         <p>This is an automated message. Please do not reply to this email.</p>
       </div>
     </div>
@@ -91,12 +91,12 @@ if ($insertQuery) {
 ";
 
   // Additional headers
-  $headers .= 'From: Grithall Academy <noreply@strad.africa>' . "\r\n";
+  $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
   $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 
   // Send email
-  mail($email, $subject, $message, $headers);
+  app_mail($email, $subject, $message, $headers);
 
   $response = array(
     'success' => true,

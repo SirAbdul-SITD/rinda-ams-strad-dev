@@ -1,213 +1,37 @@
-<!doctype html>
-<html lang="en">
+<?php
+declare(strict_types=1);
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Login | Rinda AMS</title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="css/feather.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .login-left {
-      background: #0056b3;
-      color: #fff;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
-    .login-left .brand-logo {
-      width: 90px;
-      height: 90px;
-      margin-bottom: 1.5rem;
-      border-radius: 50%;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
-    }
-    .login-left h1 {
-      font-weight: 700;
-      font-size: 2.7rem;
-      color: #fff;
-      margin-bottom: 0.3rem;
-    }
-    .login-left p {
-      font-size: 1.2rem;
-      opacity: 0.95;
-      margin-bottom: 0;
-    }
-    .login-right {
-      display: flex;
-      align-items: center;
-      min-height: 100vh;
-      background: #f8f9fa;
-    }
-    @media (max-width: 991.98px) {
-      .login-left {
-        min-height: 200px;
-        padding: 2rem 1rem;
-      }
-      .login-right {
-        min-height: auto;
-        padding: 2rem 1rem;
-      }
-    }
-  </style>
-</head>
+// Load config to get school name safely (no auth guard, no DB exit)
+require_once __DIR__ . '/../includes/config.php';
+$school_name = get_school_name();
 
-<body class="light ">
-  <div class="container-fluid vh-100">
-    <div class="row h-100">
-      <!-- Left Side: Brand & Welcome -->
-      <div class="col-lg-6 login-left d-none d-lg-flex">
-        <div>
-          <div class="brand-logo mb-4 text-center">
-            <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-              <svg version="1.1" id="logo" class="navbar-brand-img brand-md" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
-                <g>
-                  <polygon class="st0" points="78,105 15,105 24,87 87,87   " />
-                  <polygon class="st0" points="96,69 33,69 42,51 105,51   " />
-                  <polygon class="st0" points="78,33 15,33 24,15 87,15   " />
-                </g>
-              </svg>
-            </a>
-          </div>
-          <h1>Welcome to Rinda AMS</h1>
-          <p>Empowering Education, Empowering You.<br>Sign in to access your dashboard and resources.</p>
-        </div>
-      </div>
-      <!-- Right Side: Login Form -->
-      <div class="col-lg-6 login-right d-flex align-items-center justify-content-center">
-        <div class="w-100" style="max-width: 400px;">
-          <form class="mx-auto text-center">
-            <a class="navbar-brand mx-auto mt-2 flex-fill text-center d-lg-none mb-4" href="./index.php">
-              <svg version="1.1" id="logo" class="navbar-brand-img brand-md" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
-                <g>
-                  <polygon class="st0" points="78,105 15,105 24,87 87,87   " />
-                  <polygon class="st0" points="96,69 33,69 42,51 105,51   " />
-                  <polygon class="st0" points="78,33 15,33 24,15 87,15   " />
-                </g>
-              </svg>
-            </a>
-            <h1 class="h5 mb-3"></h1>
-            <div class="form-group">
-              <label for="inputEmail" class="sr-only">Email address</label>
-              <input type="email" id="inputEmail" class="form-control form-control-lg" placeholder="Email address" required autofocus>
-            </div>
-            <div class="form-group">
-              <label for="inputPassword" class="sr-only">Password</label>
-              <input type="password" id="inputPassword" class="form-control form-control-lg" placeholder="Password" required>
-            </div>
-            <div class="checkbox mb-3 text-left">
-              <label>
-                <input type="checkbox" value="remember-me"> Stay logged in </label>
-            </div>
-            <button class="btn btn-lg btn-primary btn-block w-100" type="submit">Let me in</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-  <script src="js/jquery.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/moment.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/simplebar.min.js"></script>
-  <script src='js/daterangepicker.js'></script>
-  <script src='js/jquery.stickOnScroll.js'></script>
-  <script src="js/tinycolor-min.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/apps.js"></script>
+// ---- Security headers (safe defaults) ----
+header('X-Frame-Options: DENY'); // prevent clickjacking
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
 
-  <script>
-    //Function to display a popup message
-    function displayPopup(message, success) {
-      var popup = document.createElement('div');
-      popup.className = 'popup ' + (success ? 'success' : 'error');
+// ---- Session hardening (includes/session.php) ----
+secure_session_start();
 
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
-      var icon = document.createElement('i');
-      icon.className = iconClass;
-      popup.appendChild(icon);
-
-      var text = document.createElement('span');
-      text.textContent = message;
-      popup.appendChild(text);
-
-      document.body.appendChild(popup);
-
-      setTimeout(function() {
-        popup.remove();
-      }, 5000);
-    }
-
-
-
-
-    document.addEventListener('DOMContentLoaded', function() {
-      const loginForm = document.querySelector('form');
-
-      loginForm.addEventListener('submit', function(event) {
-        event.preventDefault();
-
-        const email = document.getElementById('inputEmail').value;
-        const password = document.getElementById('inputPassword').value;
-
-        // AJAX request to validate credentials
-        $.ajax({
-          type: 'POST',
-          url: 'validate_login.php', // Update with your PHP file for validating login
-          data: {
-            email: email,
-            password: password
-          },
-          dataType: 'json',
-          success: function(response) {
-            if (response.success) {
-              displayPopup(response.message, true);
-
-              // Redirect to index.php
-              window.location.href = response.redirect_url;
-            } else {
-              displayPopup(response.message, false); // Show error message if login fails
-            }
-          },
-          error: function(xhr, status, error) {
-            console.error(xhr.responseText); // Log any errors to the console
-            displayPopup(response.message, false); // Show generic error message
-          }
-        });
-      });
-    });
-  </script>
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
-</body>
-
-</html>
+// CSRF token for this login form
+if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token']) || strlen($_SESSION['csrf_token']) < 32) {
+  $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrfToken = $_SESSION['csrf_token'];
+?>
+<?php
+require_once __DIR__ . '/../includes/login-page.php';
+render_login_page([
+  'school'       => $school_name,
+  'portal'       => 'Super admin',
+  'headline_pre' => 'Lead the',
+  'headline'     => 'whole school',
+  'subline'      => 'Classes, staff, fees and results, all in one place.',
+  'palette'      => ['#3730a3', '#1A66E0', '#06b6d4'],
+  'csrf'         => $csrfToken,
+  'redirect'     => 'academics/',
+  'links'        => [
+    ['href' => 'forgot-password.php', 'label' => 'Forgot password?', 'inline' => true],
+  ],
+]);

@@ -1,4 +1,6 @@
 <?php require '../settings.php';
+require_once __DIR__ . '/../../includes/result-class.php';
+
 if (isset($_POST['session']) && isset($_POST['term'])) {
   $session = $_POST['session'];
   $term = $_POST['term'];
@@ -20,12 +22,12 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Modify Past Assessments - Assessments | Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Modify Past Assessments - Assessments | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
+  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
@@ -82,6 +84,17 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
         min-width: 720px;
       }
     }
+
+    /* Marks table: scroll sideways when there are many C.A columns; subject stays visible. */
+    .card-body { background: inherit; }
+    .marks-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: inherit; }
+    .marks-wrap table, .marks-wrap thead, .marks-wrap tbody, .marks-wrap tr { background: inherit; }
+    .marks-wrap table { min-width: max-content; margin-bottom: 0; }
+    .marks-wrap th, .marks-wrap td { white-space: nowrap; vertical-align: middle; }
+    .marks-wrap th:first-child, .marks-wrap td:first-child {
+      position: sticky; left: 0; z-index: 2; background: inherit;
+      white-space: normal; min-width: 150px; max-width: 220px; box-shadow: 2px 0 4px rgba(0, 0, 0, .06);
+    }
   </style>
 </head>
 
@@ -113,7 +126,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -135,6 +149,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
@@ -175,9 +190,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="students.php">
+            <a class="nav-link" href="classes.php">
               <i class="fe fe-user-check fe-16"></i>
-              <span class="ml-3 item-text">Mark by student</span>
+              <span class="ml-3 item-text">Mark by Class</span>
               </i>
             </a>
           </li>
@@ -224,8 +239,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             </a>
           </li>
         </ul>
-  <!-- Assignments & Materials -->
-  <p class="text-muted nav-heading mt-4 mb-1">
+        <!-- Assignments & Materials -->
+        <p class="text-muted nav-heading mt-4 mb-1">
           <span>Teaching Resources</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
@@ -236,7 +251,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="materials.php">
+            <a class="nav-link" href="../resources/index.php">
               <i class="fe fe-file-text fe-16"></i>
               <span class="ml-3 item-text">Materials</span>
             </a>
@@ -286,19 +301,35 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     $class_name = $subjects_class['class'];
                     $subject_name = $subjects_class['subject'];
 
+                    // Same rule as Mark by Subject: the class teacher, or this subject's teacher.
+                    $sAssigned = $pdo->prepare("SELECT 1 FROM assigned_classes WHERE teacher_id = :tid AND class_id = :cid
+                                                UNION SELECT 1 FROM subjects WHERE id = :sid AND assigned = :tid2
+                                                UNION SELECT 1 FROM assigned_subjects WHERE subject_id = :sid2 AND teacher_id = :tid3 LIMIT 1");
+                    $sAssigned->execute([':tid' => (int) $user_id, ':cid' => (int) $class, ':sid' => (int) $subject, ':tid2' => (int) $user_id, ':sid2' => (int) $subject, ':tid3' => (int) $user_id]);
+                    if (!$sAssigned->fetchColumn()) {
+                      echo "<div class='alert alert-danger'>You are not the teacher of this subject or class.</div>";
+                      $refused = true;
+                      $class = 0;
+                    }
+
                     // Fetch students
-                    $query_students = "SELECT * FROM students WHERE class_id = :class OR 2ndClass_id = :class ORDER BY firstName ASC";
+                    $query_students = "SELECT * FROM students WHERE (class_id = :class OR `2ndClass_id` = :class2) AND status = 1 ORDER BY firstName ASC";
                     $stmt_students = $pdo->prepare($query_students);
                     $stmt_students->bindParam(':class', $class, PDO::PARAM_INT);
+                    $stmt_students->bindParam(':class2', $class, PDO::PARAM_INT);
                     $stmt_students->execute();
                     $students = $stmt_students->fetchAll(PDO::FETCH_ASSOC);
+                    // Past term: the students who were in this class then (includes/result-class.php).
+                    $students = past_term_class_students($pdo, $class, $session, $term) ?? $students;
 
 
-                  ?>
+                    if (empty($refused)) {
+                    ?>
                     <h4 class="card-title">Marks Entry for
                       <?= $subject_name ?> - <?= $class_name ?>, <?= $term_name ?> - <?= $session ?> Session
                     </h4>
-                    <table class="table table-hover">
+                    <div class="marks-wrap">
+<table class="table table-hover">
                       <thead>
                         <tr>
                           <th>Student Name</th>
@@ -346,7 +377,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                             echo "<input type='hidden' name='assessment_id' value='{$assessment_id}'>";
                             echo "<input type='hidden' name='session' value='{$session}'>";
                             echo "<input type='hidden' name='term' value='{$term}'>";
-                            echo "<input type='number' class='form-control' name='marks' value='{$marks['mark']}' style='width: 70px; margin-bottom: 3px;'>";
+                            echo "<input type='number' step='any' min='0' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "' style='width: 70px; margin-bottom: 3px;'>";
                             echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px' onclick='toggleButtonClass(this)'>Save</button>";
                             echo "</form>";
                             echo "</td>";
@@ -356,7 +387,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         ?>
                       </tbody>
                     </table>
+</div>
 
+                  <?php } ?>
                   <?php } else { ?>
                     <div class="alert alert-danger alert-dismissible fade show" role="alert">
                       <strong>Nothing Selected! Redirecting...</strong>
@@ -364,7 +397,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         <span aria-hidden="true">&times;</span>
                       </button>
                     </div>
-                  <?php
+                    <?php
                     //Redirect to assessment.php if no class is selected
                     echo "<script>window.location.href = 'subjects.php'</script>";
                   }
@@ -380,11 +413,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-sm" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
+                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
@@ -397,11 +432,12 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                 </div>
               </div> <!-- / .list-group -->
             </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
+            <div class="modal-footer"> <a href="../academics/messages.php" class="btn btn-secondary btn-block">See all messages</a> </div>
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
+      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -505,17 +541,6 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
     }
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 
 
 
@@ -539,13 +564,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 1000);
     }
 
-    $(document).ready(function() {
-      $('.add_marks_form').submit(function(event) {
+    $(document).ready(function () {
+      $('.add_marks_form').submit(function (event) {
         event.preventDefault();
 
         // Serialize form data
@@ -557,7 +582,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           type: 'POST',
           data: formData,
           dataType: 'json',
-          success: function(response) {
+          success: function (response) {
             // Handle the response
             if (response.success) {
               displayPopup(response.message, true);
@@ -566,7 +591,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               displayPopup(response.message, false);
             }
           },
-          error: function(xhr, status, error) {
+          error: function (xhr, status, error) {
             // console.error(xhr.responseText);
             // Handle errors if any
           }

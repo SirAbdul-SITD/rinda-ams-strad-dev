@@ -1,6 +1,6 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
 error_reporting(E_ALL);
 
 require('../settings.php');
@@ -10,7 +10,7 @@ $user_id = $_SESSION['user_id'];
 $staff = $pdo->prepare("SELECT * FROM staffs WHERE id = :id");
 $staff->execute(['id' => $user_id]);
 $staff_info = $staff->fetch(PDO::FETCH_ASSOC);
-$full_name = $staff_info['firstName'] . ' ' . $staff_info['lastName'];
+$full_name = $staff_info['first_name'] . ' ' . $staff_info['last_name'];
 $gender = $staff_info['gender'];
 $account_type = $staff_info['account_type'] ?? 'Staff';
 
@@ -35,7 +35,7 @@ $trend_data = [];
 for ($i = 29; $i >= 0; $i--) {
     $date = date('Y-m-d', strtotime("-$i days"));
     $trend_labels[] = $date;
-    $trend_data[] = (isset($trend[$date]) && $trend[$date] === 'Present') ? 1 : 0;
+    $trend_data[] = (isset($trend[$date]) && in_array($trend[$date], ['present', 'late', 'half-day'], true)) ? 1 : 0;
 }
 ?>
 <!doctype html>
@@ -43,7 +43,8 @@ for ($i = 29; $i >= 0; $i--) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>My Attendance - Rinda AMS</title>
+  <title>My Attendance - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <link rel="icon" href="../assets/images/logo.jpg">
   <link rel="stylesheet" href="../css/simplebar.css">
   <link href="../overpass-font.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/feather.css">
@@ -101,6 +102,7 @@ for ($i = 29; $i >= 0; $i--) {
             <hr width="80%">
             <a class="dropdown-item" href="../profile">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
@@ -173,13 +175,19 @@ for ($i = 29; $i >= 0; $i--) {
 
         <!-- Penalties -->
         <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Disciplinary</span>
+          <span>Pay &amp; Discipline</span>
         </p>
         <ul class="navbar-nav flex-fill w-100 mb-2">
           <li class="nav-item">
             <a class="nav-link" href="penalties.php">
               <i class="fe fe-alert-triangle fe-16"></i>
               <span class="ml-3 item-text">Penalties</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="payslips.php">
+              <i class="fe fe-dollar-sign fe-16"></i>
+              <span class="ml-3 item-text">My Payslips</span>
             </a>
           </li>
         </ul>
