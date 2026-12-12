@@ -5,6 +5,7 @@ declare(strict_types=1);
 $pageTitle  = 'Account Settings';
 $activePage = 'settings';
 require_once __DIR__ . '/../settings.php';
+require_once __DIR__ . '/../../includes/account-security.php';
 
 if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -27,13 +28,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $flash = ['type' => 'danger', 'message' => 'Invalid session. Please refresh and try again.'];
     } elseif ($hash === false || !password_verify($current, (string) $hash)) {
         $flash = ['type' => 'danger', 'message' => 'Your current password is not correct.'];
-    } elseif (strlen($new) < 8) {
-        $flash = ['type' => 'danger', 'message' => 'The new password must be at least 8 characters.'];
-    } elseif ($new !== $confirm) {
-        $flash = ['type' => 'danger', 'message' => 'The new passwords do not match.'];
+    } elseif (password_verify($new, (string) $hash)) {
+        $flash = ['type' => 'danger', 'message' => 'Choose a password different from the current one.'];
+    } elseif (($problem = acct_password_problem($new, $confirm, (string) $email)) !== null) {
+        // Same rules as the reset page: 8+ characters, letters and numbers, not the email address.
+        $flash = ['type' => 'danger', 'message' => $problem];
     } else {
-        $pdo->prepare('UPDATE super_admin SET password = ? WHERE id = ?')
-            ->execute([password_hash($new, PASSWORD_DEFAULT), (int) $user_id]);
+        // Also ends any reset links still waiting in an inbox.
+        acct_set_password($pdo, 'super-admin', (int) $user_id, $new);
+        session_regenerate_id(true);
         $_SESSION['settings_flash'] = ['type' => 'success', 'message' => 'Password changed.'];
         header('Location: settings.php');
         exit;
@@ -62,6 +65,7 @@ require_once __DIR__ . '/sidebar.php';
             <div class="form-group">
               <label for="new_password">New password</label>
               <input type="password" class="form-control" id="new_password" name="new_password" minlength="8" required autocomplete="new-password">
+              <small class="form-text text-muted">At least 8 characters, with letters and numbers.</small>
             </div>
             <div class="form-group mb-0">
               <label for="confirm_password">Confirm new password</label>

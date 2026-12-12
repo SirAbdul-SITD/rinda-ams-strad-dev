@@ -30,7 +30,7 @@ render_login_page([
   'subline'      => 'Classes, staff, fees and results, all in one place.',
   'palette'      => ['#3730a3', '#1A66E0', '#06b6d4'],
   'csrf'         => $csrfToken,
-  'redirect'     => 'academics/',
+  'redirect'     => 'administration/',
   'links'        => [
     ['href' => 'forgot-password.php', 'label' => 'Forgot password?', 'inline' => true],
   ],

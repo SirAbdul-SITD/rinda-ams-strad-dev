@@ -161,8 +161,7 @@ try {
         $_SESSION['login_attempts']++;
         respond([
             'success' => false,
-            'message' => 'Access Denied.',
-            'redirect_url' => 'access-denied.php'
+            'message' => 'Your account is disabled. Please contact the main school account.'
         ], 403);
     }
 
@@ -218,8 +217,7 @@ try {
     ], 200);
 
 } catch (Throwable $e) {
-    // Log internally in real deployment (error_log)
-    // error_log($e);
+    error_log('super-admin/validate_login.php: ' . $e->getMessage());
     respond([
         'success' => false,
         'message' => 'An error occurred. Please try again.'
