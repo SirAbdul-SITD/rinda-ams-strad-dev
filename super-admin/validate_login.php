@@ -117,6 +117,14 @@ function sanitize_redirect_url(string $url, string $default = 'administration/')
     return $url;
 }
 
+
+// Server-side limit on wrong passwords (per account and per IP address), see includes/login-guard.php
+require_once __DIR__ . '/../includes/login-guard.php';
+$guardWait = login_guard_wait('super-admin', $emailNormalized);
+if ($guardWait > 0) {
+    respond(['success' => false, 'message' => login_guard_message($guardWait)], 429);
+}
+
 try {
     // Match the actual super_admin schema (no `privilege` column)
     $query = "
@@ -139,6 +147,7 @@ try {
 
     // Generic message to avoid account enumeration
     if (!$user || !isset($user['password']) || !password_verify($password, (string) $user['password'])) {
+        login_guard_fail('super-admin', $emailNormalized);
         $_SESSION['login_attempts']++;
         respond([
             'success' => false,
@@ -161,6 +170,8 @@ try {
 
     // Successful login: regenerate session ID
     session_regenerate_id(true);
+    login_guard_clear('super-admin', $emailNormalized);
+    app_remember_host(); // a real address of this school (used for password-reset links)
 
     // Optional: remember-me (simple approach)
     // NOTE: "Real" remember-me should be a persistent token stored hashed in DB.

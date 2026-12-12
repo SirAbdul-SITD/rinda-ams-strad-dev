@@ -61,6 +61,14 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     respond(['success' => false, 'message' => 'Incorrect email or password.'], 401);
 }
 
+
+// Server-side limit on wrong passwords (per account and per IP address), see includes/login-guard.php
+require_once __DIR__ . '/../includes/login-guard.php';
+$guardWait = login_guard_wait('staff', $email);
+if ($guardWait > 0) {
+    respond(['success' => false, 'message' => login_guard_message($guardWait)], 429);
+}
+
 try {
     if (!isset($pdo) || !($pdo instanceof PDO)) {
         respond(['success' => false, 'message' => 'Server configuration error.'], 500);
@@ -72,6 +80,7 @@ try {
 
     // Generic message to prevent account enumeration
     if (!$user || !isset($user['password']) || !password_verify($password, (string) $user['password'])) {
+        login_guard_fail('staff', $email);
         $_SESSION['admin_login_attempts']++;
         respond(['success' => false, 'message' => 'Incorrect email or password.'], 401);
     }
@@ -89,6 +98,8 @@ try {
 
     // Successful login: regenerate session ID to prevent fixation
     session_regenerate_id(true);
+    login_guard_clear('staff', $email);
+    app_remember_host(); // a real address of this school (used for password-reset links)
 
     // Reset throttle
     $_SESSION['admin_login_attempts'] = 0;

@@ -118,6 +118,14 @@ function sanitize_redirect_url(string $url, string $default = 'administration/')
     return $url;
 }
 
+
+// Server-side limit on wrong passwords (per account and per IP address), see includes/login-guard.php
+require_once __DIR__ . '/../includes/login-guard.php';
+$guardWait = login_guard_wait('staff', $emailNormalized);
+if ($guardWait > 0) {
+    respond(['success' => false, 'message' => login_guard_message($guardWait)], 429);
+}
+
 try {
     // IMPORTANT: include gender since you store it in session
     $query = "
@@ -140,6 +148,7 @@ try {
 
     // Generic message to avoid account enumeration
     if (!$user || !isset($user['password']) || !password_verify($password, (string) $user['password'])) {
+        login_guard_fail('staff', $emailNormalized);
         $_SESSION['login_attempts']++;
         respond([
             'success' => false,
@@ -169,6 +178,8 @@ try {
 
     // Successful login: regenerate session ID
     session_regenerate_id(true);
+    login_guard_clear('staff', $emailNormalized);
+    app_remember_host(); // a real address of this school (used for password-reset links)
 
     // Optional: remember-me (simple approach)
     // NOTE: "Real" remember-me should be a persistent token stored hashed in DB.
@@ -225,8 +236,7 @@ try {
     ], 200);
 
 } catch (Throwable $e) {
-    // Log internally in real deployment (error_log)
-    // error_log($e);
+    error_log('staffs/validate_login.php: ' . $e->getMessage());
     respond([
         'success' => false,
         'message' => 'An error occurred. Please try again.'

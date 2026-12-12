@@ -15,6 +15,7 @@
  */
 
 require_once __DIR__ . '/school-logo.php';
+require_once __DIR__ . '/login-guard.php';
 
 if (!function_exists('acct_ensure')) {
     define('ACCT_TABLES', ['staff' => 'staffs', 'parent' => 'parents', 'super-admin' => 'super_admin']);
@@ -342,53 +343,52 @@ if (!function_exists('acct_ensure')) {
         return hash_equals(acct_csrf(), (string) ($_POST['csrf_token'] ?? ''));
     }
 
-    /** A small standalone page (forgot / reset / change password). */
+    /**
+     * A standalone page (forgot / reset / change password), drawn with the same
+     * design as the portal's sign-in page (includes/login-page.php).
+     */
     function acct_page(string $school, string $portal, string $title, string $bodyHtml): void
     {
+        require_once __DIR__ . '/login-page.php';
         $e = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
-        $logo = 'assets/images/logo.jpg?v=' . rawurlencode(school_logo_version());
         header('X-Frame-Options: DENY');
-        header('Referrer-Policy: no-referrer');
-        ?>
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <link rel="icon" href="<?= $e($logo) ?>">
-  <title><?= $e($title) ?> · <?= $e($portal) ?> · <?= $e($school) ?></title>
-  <style>
-    :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --brand: #1A66E0; --bg: #f5f7fb; --ok: #047857; --bad: #b91c1c; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--ink); background: var(--bg); }
-    .box { width: 100%; max-width: 420px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 32px 28px;
-      box-shadow: 0 10px 30px rgba(17, 24, 39, .06); }
-    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
-    .brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-    .brand b { display: block; font-size: .95rem; } .brand span { color: var(--muted); font-size: .85rem; }
-    h1 { font-size: 1.4rem; margin: 0 0 6px; }
-    p { line-height: 1.5; margin: 0 0 16px; color: #374151; }
-    .muted { color: var(--muted); font-size: .9rem; }
-    label { display: block; font-weight: 600; font-size: .9rem; margin: 14px 0 6px; }
-    input[type=email], input[type=password] { width: 100%; padding: 11px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
-    input:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
-    button { width: 100%; margin-top: 20px; padding: 12px; border: 0; border-radius: 8px; background: var(--brand); color: #fff;
-      font-size: 1rem; font-weight: 600; cursor: pointer; }
-    .msg { padding: 10px 12px; border-radius: 8px; font-size: .92rem; margin-bottom: 14px; }
-    .msg.ok { background: #ecfdf5; color: var(--ok); } .msg.bad { background: #fef2f2; color: var(--bad); }
-    .links { margin-top: 18px; text-align: center; font-size: .9rem; } .links a { color: var(--brand); text-decoration: none; }
-  </style>
-</head>
-<body>
-  <main class="box">
-    <div class="brand"><img src="<?= $e($logo) ?>" alt=""><div><b><?= $e($school) ?></b><span><?= $e($portal) ?></span></div></div>
-    <?= $bodyHtml ?>
-  </main>
-</body>
-</html>
-        <?php
+        header('Referrer-Policy: no-referrer'); // keeps a reset link's token out of other sites' logs
+        $looks = [
+            'Staff portal' => [['#0f766e', '#0ea5e9', '#6366f1'], 'Ready to', 'inspire today?'],
+            'Admin portal' => [['#1e40af', '#0891b2', '#10b981'], 'Welcome back,', 'Admin'],
+            'Super admin portal' => [['#3730a3', '#1A66E0', '#06b6d4'], 'Lead the', 'whole school'],
+            'Parent portal' => [['#c2410c', '#ec4899', '#8b5cf6'], 'Follow the', 'learning journey'],
+        ];
+        [$palette, $pre, $headline] = $looks[$portal] ?? [['#1A66E0', '#06b6d4', '#6366f1'], 'Welcome to', $portal];
+        $card = '<div class="card acct">'
+            . '<span class="portal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            . '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>' . $e($portal) . '</span>'
+            . $bodyHtml
+            . '<div class="foot">Powered by <b>STRAD Africa</b> &middot; &copy; ' . date('Y') . '</div>'
+            . '</div>'
+            . '<style>
+                .acct h2 { margin: 14px 0 6px; font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
+                .acct p { margin: 0 0 16px; line-height: 1.5; color: #374151; }
+                .acct p.muted { color: var(--muted); font-size: .95rem; }
+                .acct label { display: block; margin: 14px 0 6px; font-size: .85rem; font-weight: 700; color: #374151; }
+                .acct input[type=email], .acct input[type=password] { width: 100%; height: 52px; padding: 0 16px; border: 2px solid var(--line);
+                  border-radius: 14px; font: inherit; font-size: 1rem; color: var(--ink); background: #fafbfc; transition: border-color .2s, box-shadow .2s; }
+                .acct input:focus { outline: none; border-color: var(--c2); background: #fff; box-shadow: 0 0 0 5px color-mix(in srgb, var(--c2) 16%, transparent); }
+                .acct form .btn { margin-top: 22px; }
+                .acct .msg { min-height: 0; margin: 0 0 14px; padding: 11px 14px; border-radius: 12px; text-align: left; font-size: .92rem; }
+                .acct .msg.ok { background: #ecfdf5; color: #047857; } .acct .msg.bad { background: #fef2f2; color: #b91c1c; }
+                .acct .links { margin-top: 18px; text-align: center; font-size: .92rem; color: var(--muted); }
+                .acct .links a { color: var(--c1); font-weight: 700; text-decoration: none; } .acct .links a:hover { text-decoration: underline; }
+              </style>';
+        render_login_page([
+            'school' => $school,
+            'portal' => $portal,
+            'title' => $title,
+            'headline_pre' => $pre,
+            'headline' => $headline,
+            'palette' => $palette,
+            'card' => $card,
+        ]);
     }
 
     /** "Forgot password?" page: asks for an email and sends a link. */
@@ -404,6 +404,12 @@ if (!function_exists('acct_ensure')) {
                 if ($wait <= time()) {
                     $_SESSION['acct_forgot_wait'] = time() + 20;
                     try {
+                        // Only link to an address the school really uses, so a forged Host header
+                        // cannot send the reset link (and its token) to someone else's site.
+                        if (!app_request_host_trusted($school)) {
+                            throw new RuntimeException('reset link not sent: unknown web address "' . app_request_host()
+                                . '". Add it to APP_HOSTS in .env, or sign in to the staff/admin portal once at this address.');
+                        }
                         acct_reset_request($pdo, $type, (string) ($_POST['email'] ?? ''), $school, acct_here_url($resetPage));
                     } catch (Throwable $ex) {
                         error_log('forgot-password: ' . $ex->getMessage());
@@ -413,12 +419,12 @@ if (!function_exists('acct_ensure')) {
                     . 'It works for one hour. Check your spam folder if it does not arrive.</div>';
             }
         }
-        acct_page($school['name'], $portal, 'Forgot password', '<h1>Forgot your password?</h1>'
+        acct_page($school['name'], $portal, 'Forgot password', '<h2>Forgot your password?</h2>'
             . '<p class="muted">Enter the email address you sign in with and we will email you a link to choose a new password.</p>'
             . $msg
             . '<form method="post" novalidate><input type="hidden" name="csrf_token" value="' . $e(acct_csrf()) . '">'
-            . '<label for="email">Email address</label><input type="email" id="email" name="email" required autocomplete="email" autofocus>'
-            . '<button type="submit">Send reset link</button></form>'
+            . '<label for="email">Email address</label><input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" autofocus>'
+            . '<button type="submit" class="btn">Send reset link</button></form>'
             . '<div class="links"><a href="login.php">Back to sign in</a></div>');
     }
 
@@ -429,7 +435,7 @@ if (!function_exists('acct_ensure')) {
         $token = (string) ($_POST['token'] ?? $_GET['token'] ?? '');
         $acct = acct_reset_lookup($pdo, $type, $token);
         if (!$acct) {
-            acct_page($school['name'], $portal, 'Reset password', '<h1>This link has expired</h1>'
+            acct_page($school['name'], $portal, 'Reset password', '<h2>This link has expired</h2>'
                 . '<p>Reset links work once, for one hour. Please ask for a new one.</p>'
                 . '<div class="links"><a href="forgot-password.php">Send a new link</a> &middot; <a href="login.php">Sign in</a></div>');
             return;
@@ -441,14 +447,14 @@ if (!function_exists('acct_ensure')) {
                 : 'Your session expired. Please try again.';
             if ($problem === null) {
                 acct_set_password($pdo, $type, (int) $acct['id'], $pw);
-                acct_page($school['name'], $portal, 'Password changed', '<h1>Password changed</h1>'
+                acct_page($school['name'], $portal, 'Password changed', '<h2>Password changed</h2>'
                     . '<div class="msg ok">Your new password is set. You can sign in with it now.</div>'
                     . '<div class="links"><a href="login.php">Sign in</a></div>');
                 return;
             }
             $msg = '<div class="msg bad">' . $e($problem) . '</div>';
         }
-        acct_page($school['name'], $portal, 'Reset password', '<h1>Choose a new password</h1>'
+        acct_page($school['name'], $portal, 'Reset password', '<h2>Choose a new password</h2>'
             . '<p class="muted">For ' . $e($acct['email']) . '. Use at least 8 characters, with letters and numbers.</p>'
             . $msg . acct_password_form($token));
     }
@@ -461,7 +467,7 @@ if (!function_exists('acct_ensure')) {
             . ($withCurrent ? '<label for="current">Current password</label><input type="password" id="current" name="current" required autocomplete="current-password">' : '')
             . '<label for="password">New password</label><input type="password" id="password" name="password" minlength="8" required autocomplete="new-password"' . ($withCurrent ? '' : ' autofocus') . '>'
             . '<label for="confirm">Type it again</label><input type="password" id="confirm" name="confirm" minlength="8" required autocomplete="new-password">'
-            . '<button type="submit">Save new password</button></form>';
+            . '<button type="submit" class="btn">Save new password</button></form>';
     }
 
     /**
@@ -504,9 +510,9 @@ if (!function_exists('acct_ensure')) {
             $msg = '<div class="msg bad">' . $e($problem) . '</div>';
         }
         $intro = $forced
-            ? '<h1>Choose your own password</h1><p class="muted">You signed in with a temporary password (or your email address). '
+            ? '<h2>Choose your own password</h2><p class="muted">You signed in with a temporary password (or your email address). '
               . 'Please choose a private password before you continue.</p>'
-            : '<h1>Change password</h1><p class="muted">Use at least 8 characters, with letters and numbers.</p>';
+            : '<h2>Change password</h2><p class="muted">Use at least 8 characters, with letters and numbers.</p>';
         acct_page($school['name'], $portal, 'Change password', $intro . $msg . acct_password_form('', true)
             . '<div class="links">' . ($forced ? '' : '<a href="' . $e($home) . '">Cancel</a> &middot; ') . '<a href="logout.php">Sign out</a></div>');
     }

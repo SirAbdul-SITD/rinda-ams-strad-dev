@@ -44,3 +44,6 @@ uploads/staff-profiles/*
 !uploads/staff-profiles/1.jpeg
 !uploads/staff-profiles/2.jpeg
 !uploads/staff-profiles/.htaccess
+
+# Sign-in counters and known web addresses (includes/login-guard.php)
+uploads/.private/
