@@ -125,6 +125,7 @@ try {
     </div>
 
     <script src="../js/jquery.min.js"></script>
+<?php include __DIR__ . '/../csrf-js.php'; ?>
     <script src="../js/bootstrap.min.js"></script>
     <script>
         function resolvePenalty(id) {

@@ -4,9 +4,10 @@
 declare(strict_types=1);
 
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
 
-$parent_id = (int) ($_POST['parent'] ?? $_GET['parent'] ?? 0);
-$student_id = (int) ($_POST['student'] ?? $_GET['student'] ?? 0);
+$parent_id = (int) ($_POST['parent'] ?? 0);
+$student_id = (int) ($_POST['student'] ?? 0);
 
 $back = 'invoices.php';
 // Go back to the page the button was on (only these pages, never an outside URL)
@@ -20,6 +21,11 @@ function reminder_done(string $type, string $message, string $back): void
     $_SESSION['invoice_flash'] = ['type' => $type, 'message' => $message];
     header('Location: ' . $back);
     exit;
+}
+
+// Sending email is an action: only from the page's button (POST + session token).
+if (!csrf_ok()) {
+    reminder_done('error', 'Your session expired. Reload the page and press Send Reminder again.', $back);
 }
 
 if ($parent_id <= 0 || $student_id <= 0) {

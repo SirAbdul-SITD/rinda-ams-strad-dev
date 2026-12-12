@@ -1,5 +1,7 @@
 <?php
 require_once '../settings.php'; // your PDO connection
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 require_once __DIR__ . '/../messages/messaging.php';
 header('Content-Type: application/json');
 

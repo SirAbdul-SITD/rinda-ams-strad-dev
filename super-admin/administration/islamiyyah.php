@@ -301,15 +301,15 @@
                                       href="update-invoice-status.php?id=<?= (int) $invoice['invoice_id'] ?>">Payments &amp;
                                       discounts</a>
 
-                                    <a class="dropdown-item <?php if (empty($invoice['parent_id'])) {
-                                      echo 'disabled';
-                                    } ?>"
-                                      href="invoice-reminder.php?parent=<?= htmlspecialchars((string) $invoice['parent_id'], ENT_QUOTES, 'UTF-8') ?>&student=<?= htmlspecialchars((string) $invoice['id'], ENT_QUOTES, 'UTF-8') ?>"
-                                      <?php if (empty($invoice['parent_id'])) {
-                                        echo 'title="Student not linked to any parent"';
-                                      } ?>>
-                                      Send Reminder
-                                    </a>
+                                    <?php if (!empty($invoice['parent_id'])): ?>
+                                      <form action="invoice-reminder.php" method="POST" class="m-0">
+                                        <input type="hidden" name="parent" value="<?= (int) $invoice['parent_id'] ?>">
+                                        <input type="hidden" name="student" value="<?= (int) $invoice['id'] ?>">
+                                        <button type="submit" class="dropdown-item">Send Reminder</button>
+                                      </form>
+                                    <?php else: ?>
+                                      <span class="dropdown-item disabled" title="Student not linked to any parent">Send Reminder</span>
+                                    <?php endif; ?>
 
                                     <a class="dropdown-item <?php if (empty($invoice['parent_id'])) {
                                       echo 'disabled';
@@ -341,6 +341,7 @@
 
 
   <script src="../js/jquery.min.js"></script>
+<?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>

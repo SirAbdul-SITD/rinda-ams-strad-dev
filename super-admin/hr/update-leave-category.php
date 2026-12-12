@@ -1,5 +1,7 @@
 <?php
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 header('Content-Type: application/json');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

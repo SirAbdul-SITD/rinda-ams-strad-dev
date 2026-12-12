@@ -150,6 +150,7 @@
                     <h3 class="page-title">IEP Categories</h3>
                   </div>
                   <div class="col-auto">
+                    <button type="button" class="btn btn-outline-primary mr-2" data-toggle="modal" data-target="#newModal"><span class="fe fe-plus fe-16 mr-2"></span>Add New</button>
                     <a href="iep-membership.php">
                       <button type="button" class="btn btn-primary"><span class="fe fe-plus fe-16 mr-3"></span>View
                         Subscribers</button></a>
@@ -359,6 +360,7 @@
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+<?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>

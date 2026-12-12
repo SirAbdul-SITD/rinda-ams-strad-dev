@@ -1,6 +1,8 @@
 <?php
 
 require('../settings.php');
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 // Check if class and subject are set in the POST data
 if (isset($_POST['type']) && isset($_POST['class'])) {

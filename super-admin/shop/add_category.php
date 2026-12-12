@@ -1,6 +1,8 @@
 <?php
 // Shop > Categories: add a category (JSON).
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 // No JSON content type: categories.php parses the reply text itself (JSON.parse).
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {

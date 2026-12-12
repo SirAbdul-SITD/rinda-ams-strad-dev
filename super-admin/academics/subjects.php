@@ -426,6 +426,7 @@
 
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+<?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/select2.min.js"></script>
     <script src="../js/jquery.timepicker.js"></script>
     <script src="../js/jquery.mask.min.js"></script>

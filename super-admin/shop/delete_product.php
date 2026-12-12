@@ -1,6 +1,8 @@
 <?php
 // Shop > Products: delete a product that has never been ordered (JSON).
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 require_once __DIR__ . '/product-image.php';
 header('Content-Type: application/json');
 

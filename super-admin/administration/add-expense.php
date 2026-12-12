@@ -2,6 +2,8 @@
 declare(strict_types=1);
 
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 header('Content-Type: application/json; charset=utf-8');
 
 function respond(array $payload, int $status = 200): void

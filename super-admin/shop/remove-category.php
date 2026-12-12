@@ -1,5 +1,7 @@
 <?php
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 // Check if the category ID is provided
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && (int) ($_POST["id"] ?? 0) > 0) {
