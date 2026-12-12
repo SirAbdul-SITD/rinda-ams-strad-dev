@@ -5,7 +5,26 @@ declare(strict_types=1);
  * Demo landing page.
  * Welcomes visitors and lets them pick which Rinda AMS portal to explore.
  * Self-contained: no database or session needed.
+ *
+ * If SCHOOL_WEBSITE is set in .env (e.g. https://myschool.com), visitors who
+ * open the bare portal address are sent to the school's website instead.
+ * The portals themselves (/parent/, /staffs/, /application/ ...) are unaffected.
  */
+
+$envFile = __DIR__ . '/.env';
+if (is_readable($envFile)) {
+    foreach (file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+        $line = trim($line);
+        if (strncmp($line, 'SCHOOL_WEBSITE=', 15) !== 0) {
+            continue;
+        }
+        $site = trim(substr($line, 15), " \t\"'");
+        if (preg_match('#^https?://[^\s/?\#]+(/[^\s]*)?$#i', $site)) {
+            header('Location: ' . $site, true, 302);
+            exit;
+        }
+    }
+}
 
 $portals = [
     [
