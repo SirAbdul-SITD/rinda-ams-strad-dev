@@ -15,12 +15,58 @@
  *     'csrf'     => $csrfToken,
  *     'redirect' => 'academics/',              // after login, if the server names none
  *     'links'    => [['href' => 'forgot-password.php', 'label' => 'Forgot password?']],
+ *     'edge'     => 'torn',                    // join between the halves: 'torn' (default) or 'wave'
+ *     // Another page in the same design (e.g. parent sign-up): your own card and script
+ *     // instead of the sign-in form.
+ *     'title'    => 'Create an account',
+ *     'card'     => '<form class="card" ...>...</form>',
+ *     'script'   => 'JavaScript run after the page script',
  *   ]);
  */
 
 require_once __DIR__ . '/school-logo.php';
 
 if (!function_exists('render_login_page')) {
+    /**
+     * The shape where the coloured half meets the form half, as two SVGs:
+     * one down the right edge (wide screens) and one along the bottom (phones,
+     * where the coloured half sits on top). Filled with the form side's colour.
+     */
+    function login_edge_svgs(string $edge): string
+    {
+        $bg = '#f5f7fb';
+        if ($edge === 'wave') {
+            $v = '<path d="M150 0 L95 0 C 20 90, 5 230, 70 330 C 140 430, 150 520, 95 600 C 50 670, 55 800, 110 1000 L150 1000 Z" fill="' . $bg . '"/>';
+            $h = '<path d="M0 60 L0 34 C 160 4, 300 4, 470 30 C 640 56, 800 58, 1000 22 L1000 60 Z" fill="' . $bg . '"/>';
+            $vw = 150;
+        } else {
+            // A torn notebook page: small uneven teeth on a slow drift (the same tear every time).
+            $seed = 7;
+            $rnd = static function () use (&$seed): float { $seed = ($seed * 9301 + 49297) % 233280; return $seed / 233280; };
+            $d = 'M70 0 L36 0';
+            for ($y = 0; $y < 1000;) {
+                $y += 6 + $rnd() * 16;
+                $x = 30 + 10 * sin($y / 90) + ($rnd() - .5) * 18;
+                $d .= sprintf(' L%.1f %.1f', $x, min($y, 1000));
+            }
+            $d .= ' L70 1000 Z';
+            $hd = 'M0 60 L0 30';
+            for ($x = 0; $x < 1000;) {
+                $x += 6 + $rnd() * 14;
+                $y = 26 + 6 * sin($x / 70) + ($rnd() - .5) * 14;
+                $hd .= sprintf(' L%.1f %.1f', min($x, 1000), $y);
+            }
+            $hd .= ' L1000 60 Z';
+            $v = '<path d="' . $d . '" fill="' . $bg . '" filter="url(#edgeShadow)"/>';
+            $h = '<path d="' . $hd . '" fill="' . $bg . '" filter="url(#edgeShadowH)"/>';
+            $v = '<defs><filter id="edgeShadow" x="-50%" y="0" width="200%" height="100%"><feDropShadow dx="-4" dy="0" stdDeviation="4" flood-opacity=".22"/></filter></defs>' . $v;
+            $h = '<defs><filter id="edgeShadowH" x="0" y="-80%" width="100%" height="260%"><feDropShadow dx="0" dy="-3" stdDeviation="3" flood-opacity=".2"/></filter></defs>' . $h;
+            $vw = 70;
+        }
+        return '<svg class="edge edge-v" viewBox="0 0 ' . $vw . ' 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">' . $v . '</svg>'
+            . '<svg class="edge edge-h" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">' . $h . '</svg>';
+    }
+
     function render_login_page(array $o): void
     {
         $e = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -32,6 +78,8 @@ if (!function_exists('render_login_page')) {
         $logo = 'assets/images/logo.jpg?v=' . rawurlencode(school_logo_version());
         $links = $o['links'] ?? [];
         $redirect = (string) ($o['redirect'] ?? 'dashboard/');
+        $edge = ($o['edge'] ?? 'torn') === 'wave' ? 'wave' : 'torn';
+        $card = $o['card'] ?? null;      // another page's card instead of the sign-in form
         $facts = [
             ['Did you know?', 'An octopus has three hearts and blue blood.'],
             ['Did you know?', 'Honey found in ancient Egyptian tombs was still good to eat.'],
@@ -53,7 +101,7 @@ if (!function_exists('render_login_page')) {
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="theme-color" content="<?= $e($c1) ?>">
   <link rel="icon" href="<?= $e($logo) ?>">
-  <title>Sign in · <?= $e($o['portal'] ?? 'Portal') ?> · <?= $e($school) ?></title>
+  <title><?= $e($o['title'] ?? 'Sign in') ?> · <?= $e($o['portal'] ?? 'Portal') ?> · <?= $e($school) ?></title>
   <link href="overpass-font.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,6 +141,15 @@ if (!function_exists('render_login_page')) {
       background: radial-gradient(ellipse at center, rgba(0,0,0,0) 35%, rgba(0,0,0,.22) 100%);
     }
     .doodles { position: absolute; inset: -20px; pointer-events: none; z-index: 1; }
+    /* the join with the form half: keep drawings and text clear of it */
+    .edge { position: absolute; z-index: 3; pointer-events: none; display: block; }
+    .edge-v { top: 0; right: -1px; width: 70px; height: 100%; }
+    .edge-h { display: none; left: 0; bottom: -1px; width: 100%; height: 34px; }
+    .lp.edge-torn .doodles { right: 50px; }
+    .lp.edge-torn .stage { padding-right: 90px; }
+    .lp.edge-wave .edge-v { width: 150px; }
+    .lp.edge-wave .doodles { right: 130px; }
+    .lp.edge-wave .stage { padding-right: 170px; }
     .layer { position: absolute; inset: 0; transition: transform .25s ease-out; }
     .d { position: absolute; color: #fff; opacity: .75; }
     .d svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -176,7 +233,8 @@ if (!function_exists('render_login_page')) {
       position: relative; flex: 1; display: flex; align-items: center; justify-content: center;
       padding: 40px 24px; overflow: hidden;
       background:
-        radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--c2) 12%, transparent) 0 120px, transparent 121px),
+        /* soft circles behind the card, placed so they sit wholly on this side (no straight cut at the join) */
+        radial-gradient(circle at 150px 18%, color-mix(in srgb, var(--c2) 12%, transparent) 0 120px, transparent 121px),
         radial-gradient(circle at 88% 85%, color-mix(in srgb, var(--c3) 12%, transparent) 0 160px, transparent 161px),
         #f5f7fb;
     }
@@ -272,7 +330,11 @@ if (!function_exists('render_login_page')) {
       .hero h1 { font-size: 1.9rem; }
       .hero p.sub, .fact, .hide-sm { display: none; }
       .badge-logo, .badge-logo img { width: 84px; height: 84px; }
-      .panel { flex: 1; margin-top: -48px; padding: 0 16px 32px; background: transparent; }
+      .panel { flex: 1; margin-top: -48px; padding: 0 16px 32px; background: transparent; z-index: 4; }
+      .edge-v { display: none; }
+      .edge-h { display: block; }
+      .lp.edge-torn .stage, .lp.edge-wave .stage { padding-right: 20px; }
+      .lp.edge-torn .doodles, .lp.edge-wave .doodles { right: -20px; }
       .card { padding: 30px 22px 22px; }
       .plane { top: 85%; }
     }
@@ -284,8 +346,9 @@ if (!function_exists('render_login_page')) {
   </style>
 </head>
 <body>
-<div class="lp">
+<div class="lp edge-<?= $edge ?>">
   <section class="stage" aria-hidden="false">
+    <?= login_edge_svgs($edge) ?>
     <div class="doodles" aria-hidden="true">
       <div class="layer" data-depth="0.6">
         <!-- pencil -->
@@ -380,6 +443,9 @@ if (!function_exists('render_login_page')) {
   </section>
 
   <main class="panel">
+<?php if ($card !== null): ?>
+    <?= $card ?>
+<?php else: ?>
     <form class="card" id="loginForm" method="post" action="validate_login.php" novalidate>
       <span class="portal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg>
@@ -429,6 +495,7 @@ if (!function_exists('render_login_page')) {
       </div>
       <div class="foot">Powered by <b>STRAD Africa</b> · &copy; <?= date('Y') ?></div>
     </form>
+<?php endif; ?>
   </main>
 </div>
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -470,6 +537,9 @@ if (!function_exists('render_login_page')) {
     });
     stage.addEventListener('mouseleave', function () { layers.forEach(function (l) { l.style.transform = ''; }); });
   }
+
+  window.LOGIN_PAGE = { reduce: reduce };
+  if (!document.getElementById('loginForm')) return; // another page in this design runs its own script
 
   // Show / hide password, Caps Lock hint
   var pw = document.getElementById('inputPassword'), eye = document.getElementById('togglePw');
@@ -547,6 +617,11 @@ if (!function_exists('render_login_page')) {
   });
 })();
 </script>
+<?php if (!empty($o['script'])): ?>
+<script>
+<?= $o['script'] ?>
+</script>
+<?php endif; ?>
 </body>
 </html>
 <?php

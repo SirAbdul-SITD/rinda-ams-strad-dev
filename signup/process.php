@@ -84,6 +84,11 @@ if ($password !== $confirmPassword) {
 try {
     $pdo = create_pdo();
 
+    // First-time setup only: refuse once any super admin exists.
+    if ((int) $pdo->query("SELECT COUNT(*) FROM super_admin")->fetchColumn() > 0) {
+        respond(['success' => false, 'message' => 'This school is already set up. Please sign in instead.'], 403);
+    }
+
     // Check if email already exists
     $stmt = $pdo->prepare("SELECT id FROM super_admin WHERE email = :email LIMIT 1");
     $stmt->execute([':email' => $email]);

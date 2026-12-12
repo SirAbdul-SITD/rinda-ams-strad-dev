@@ -1,110 +1,91 @@
 <?php
+// Parent portal > Create an account (from register.php). Public: anyone can
+// create a parent account, which on its own shows no children until the
+// school links them. Replies in JSON.
+declare(strict_types=1);
 
-// Include your database connection file (e.g., settings.php)
-require('db.php');
+require_once __DIR__ . '/../includes/config.php';
+secure_session_start();
+header('Content-Type: application/json; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
 
-// Check if form data is submitted
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Initialize response array
-    $response = array();
+function reg_reply(bool $ok, string $message, ?int $step = null, int $status = 200): void
+{
+    http_response_code($status);
+    echo json_encode(['success' => $ok, 'message' => $message] + ($step !== null ? ['step' => $step] : []));
+    exit;
+}
 
-    // Retrieve form data
-    $role = $_POST['role'] ?? null;
-    $firstName = $_POST['firstName'] ?? null;
-    $lastName = $_POST['lastName'] ?? null;
-    $number = $_POST['number'] ?? null;
-    $email = $_POST['email'] ?? null;
-    $state_of_origin = $_POST['state_of_origin'] ?? null;
-    $occupation = $_POST['occupation'] ?? null;
-    $address = $_POST['address'] ?? null;
-    $city = $_POST['city'] ?? null;
-    $office_address = $_POST['office_address'] ?? null;
-    $ps = $_POST['ps'] ?? null;
-    $password = $_POST['password'] ?? null;
-    $confirmPassword = $_POST['confirm_password'] ?? null;
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    reg_reply(false, 'Nothing was sent.', null, 405);
+}
+$token = (string) ($_POST['csrf_token'] ?? '');
+if ($token === '' || empty($_SESSION['csrf_token']) || !hash_equals((string) $_SESSION['csrf_token'], $token)) {
+    reg_reply(false, 'Your session expired. Reload the page and try again.', null, 419);
+}
+// A small guard against scripted sign-ups from one browser.
+$_SESSION['reg_tries'] = array_values(array_filter((array) ($_SESSION['reg_tries'] ?? []), fn($t) => $t > time() - 3600));
+if (count($_SESSION['reg_tries']) >= 10) {
+    reg_reply(false, 'Too many attempts. Please wait a while and try again.', null, 429);
+}
+$_SESSION['reg_tries'][] = time();
 
-    $requiredFields = [
-        'firstName',
-        'lastName',
-        'number',
-        'email',
-        'address',
-        'state',
-        'state_of_origin',
-        'occupation',
-        'office_address',
-        'password',
-        'confirm_password'
-    ];
+$in = static fn(string $k, int $max) => mb_substr(trim((string) ($_POST[$k] ?? '')), 0, $max);
+$v = [
+    'role' => $in('role', 20),
+    'firstName' => $in('firstName', 100),
+    'lastName' => $in('lastName', 100),
+    'number' => $in('number', 30),
+    'email' => mb_strtolower($in('email', 255)),
+    'address' => $in('address', 500),
+    'state' => $in('state', 100),
+    'state_of_origin' => $in('state_of_origin', 100),
+    'occupation' => $in('occupation', 255),
+    'office_address' => $in('office_address', 500),
+    'ps' => $in('ps', 500),
+];
+$password = (string) ($_POST['password'] ?? '');
 
-
-    // Perform validation
-    // Check if all required fields are provided
-    foreach ($requiredFields as $field) {
-        if (empty($_POST[$field])) {
-            $response['success'] = false;
-            $response['message'] = "Error: " . $field . ' is required.';
-            // Output JSON response
-            header('Content-Type: application/json');
-            echo json_encode($response);
-            exit();
-        }
+// field => [label, step on the form]
+$required = [
+    'role' => ['whether you are the father, mother or guardian', 0], 'firstName' => ['first name', 0], 'lastName' => ['last name', 0],
+    'number' => ['phone number', 0], 'email' => ['email address', 0], 'address' => ['home address', 1], 'state' => ['state you live in', 1],
+    'state_of_origin' => ['state of origin', 1], 'occupation' => ['occupation', 1], 'office_address' => ['office address', 1],
+];
+foreach ($required as $k => [$label, $step]) {
+    if ($v[$k] === '') {
+        reg_reply(false, 'Please fill in: ' . $label . '.', $step, 422);
     }
+}
+if (!in_array($v['role'], ['Father', 'Mother', 'Guardian'], true)) {
+    reg_reply(false, 'Choose whether you are the father, mother or guardian.', 0, 422);
+}
+if (!filter_var($v['email'], FILTER_VALIDATE_EMAIL)) {
+    reg_reply(false, 'Please enter a valid email address.', 0, 422);
+}
+if (strlen(preg_replace('/\D/', '', $v['number'])) < 7) {
+    reg_reply(false, 'Please enter a valid phone number.', 0, 422);
+}
+if (strlen($password) < 8 || strlen($password) > 128) {
+    reg_reply(false, 'Your password needs at least 8 characters.', 2, 422);
+}
+if ($password !== (string) ($_POST['confirm_password'] ?? '')) {
+    reg_reply(false, 'The two passwords are not the same.', 2, 422);
+}
 
-    if ($password !== $confirmPassword) {
-        $response['success'] = false;
-        $response['message'] = "Passwords do not match.";
-    } else {
-        try {
-            // Check if email already exists
-            $query = "SELECT COUNT(*) FROM parents WHERE email = :email";
-            $stmt = $pdo->prepare($query);
-            $stmt->bindParam(':email', $email);
-            $stmt->execute();
-            $emailExists = $stmt->fetchColumn();
-
-            if ($emailExists) {
-                $response['success'] = false;
-                $response['message'] = "Email already exists. Please use a different email or signin.";
-            } else {
-                // Hash the password
-                $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-
-                // Prepare SQL statement to insert data into super_admin table
-                $insertQuery = "INSERT INTO parents (firstName, lastName, email, phoneNumber, address, state, state_of_origin, occupation, role, office_address, ps, password) 
-                                VALUES (:firstName, :lastName, :email, :phoneNumber, :address, :state, :state_of_origin, :occupation, :role, :office_address, :ps, :password) ";
-                $insertStmt = $pdo->prepare($insertQuery);
-                $insertStmt->bindParam(':email', $_POST['email']);
-                $insertStmt->bindParam(':firstName', $_POST['firstName']);
-                $insertStmt->bindParam(':lastName', $_POST['lastName']);
-                $insertStmt->bindParam(':phoneNumber', $_POST['number']);
-                $insertStmt->bindParam(':address', $_POST['address']);
-                $insertStmt->bindParam(':state', $_POST['state']);
-                $insertStmt->bindParam(':state_of_origin', $_POST['state_of_origin']);
-                $insertStmt->bindParam(':occupation', $_POST['occupation']);
-                $insertStmt->bindParam(':role', $_POST['role']);
-                $insertStmt->bindParam(':office_address', $_POST['office_address']);
-                $insertStmt->bindParam(':ps', $_POST['ps']);
-                $insertStmt->bindParam(':password', $hashedPassword);
-                $insertStmt->execute();
-
-                // Set success response
-                $response['success'] = true;
-                $response['message'] = "Registration successful. You can now login.";
-            }
-        } catch (PDOException $e) {
-            // Handle database errors
-            $response['success'] = false;
-            $response['message'] = "Error: " . $e->getMessage();
-        }
+try {
+    $pdo = create_pdo();
+    $st = $pdo->prepare('SELECT COUNT(*) FROM parents WHERE LOWER(email) = ?');
+    $st->execute([$v['email']]);
+    if ((int) $st->fetchColumn() > 0) {
+        reg_reply(false, 'There is already an account with this email. Please sign in, or use "Forgot password?" on the sign-in page.', 0, 409);
     }
-
-    // Output JSON response
-    header('Content-Type: application/json');
-    echo json_encode($response);
-} else {
-    // Set success response
-    $response['success'] = true;
-    $response['message'] = "Nothing Submitted";
-    exit();
+    $pdo->prepare('INSERT INTO parents (firstName, lastName, email, phoneNumber, address, state, state_of_origin, occupation, role, office_address, ps, password)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        ->execute([$v['firstName'], $v['lastName'], $v['email'], $v['number'], $v['address'], $v['state'], $v['state_of_origin'],
+            $v['occupation'], $v['role'], $v['office_address'], $v['ps'] !== '' ? $v['ps'] : null, password_hash($password, PASSWORD_DEFAULT)]);
+    reg_reply(true, 'Your account is ready. Taking you to sign in…');
+} catch (Throwable $e) {
+    error_log('parent register: ' . $e->getMessage());
+    reg_reply(false, 'We could not create your account right now. Please try again.', null, 500);
 }

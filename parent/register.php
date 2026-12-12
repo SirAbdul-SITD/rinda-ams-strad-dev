@@ -1,804 +1,229 @@
-<!doctype html>
-<html lang="en">
+<?php
+// Parent portal > Create an account. Same design as the sign-in page, with
+// the wave join. Three short steps; saved by register_parent.php.
+declare(strict_types=1);
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="logo.jpg">
-  <title>Rinda AMS - Rinda AMS</title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="css/feather.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Overpass', sans-serif;
-      height: 100vh;
-      overflow: hidden;
-    }
+require_once __DIR__ . '/../includes/config.php';
+$school_name = get_school_name();
 
-    .register-container {
-      display: flex;
-      height: 100vh;
-      width: 100%;
-    }
+header('X-Frame-Options: DENY');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
 
-    .left-section {
-      flex: 1;
-      background-color: #1A66E0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 40px;
-      color: white;
-    }
+secure_session_start();
+if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token']) || strlen($_SESSION['csrf_token']) < 32) {
+  $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrfToken = $_SESSION['csrf_token'];
 
-    .logo-circle {
-      width: 80px;
-      height: 80px;
-      background-color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 30px;
-    }
+$e = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+$states = ['FCT', 'Abia', 'Adamawa', 'Akwa Ibom', 'Anambra', 'Bauchi', 'Bayelsa', 'Benue', 'Borno', 'Cross River', 'Delta',
+  'Ebonyi', 'Edo', 'Ekiti', 'Enugu', 'Gombe', 'Imo', 'Jigawa', 'Kaduna', 'Kano', 'Katsina', 'Kebbi', 'Kogi', 'Kwara', 'Lagos',
+  'Nasarawa', 'Niger', 'Ogun', 'Ondo', 'Osun', 'Oyo', 'Plateau', 'Rivers', 'Sokoto', 'Taraba', 'Yobe', 'Zamfara'];
+$stateOptions = static function (string $placeholder) use ($states, $e): string {
+  $o = '<option value="">' . $e($placeholder) . '</option>';
+  foreach ($states as $s) {
+    $o .= '<option value="' . $e($s) . '">' . $e($s) . '</option>';
+  }
+  return $o;
+};
+$icon = [
+  'user'  => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  'phone' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
+  'mail'  => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6l9 7 9-7"/></svg>',
+  'home'  => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  'map'   => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  'bag'   => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  'heart' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>',
+  'lock'  => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+];
+$field = static function (string $id, string $label, string $input, string $ico, string $cls = '') use ($icon): string {
+  return '<div class="field ' . $cls . '"><label for="' . $id . '">' . $label . '</label><div class="box">' . $input . $icon[$ico] . '</div></div>';
+};
 
-    .logo-icon {
-      width: 40px;
-      height: 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+ob_start();
+?>
+<style>
+  .card.reg { max-width: 540px; }
+  .reg .steps { display: flex; gap: 8px; margin: 0 0 18px; }
+  .reg .steps i { flex: 1; height: 6px; border-radius: 999px; background: var(--line); transition: background .3s; }
+  .reg .steps i.on { background: linear-gradient(90deg, var(--c1), var(--c2)); }
+  .reg .step-name { font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; margin: -8px 0 14px; }
+  .reg .step { display: none; }
+  .reg .step.on { display: block; animation: rise .4s both; }
+  .reg .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .reg .field select { width: 100%; height: 52px; padding: 0 14px 0 46px; border: 2px solid var(--line); border-radius: 14px; font: inherit;
+    font-size: 1rem; color: var(--ink); background: #fafbfc; appearance: auto; }
+  .reg .field select:focus { outline: none; border-color: var(--c2); background: #fff; box-shadow: 0 0 0 5px color-mix(in srgb, var(--c2) 16%, transparent); }
+  .reg .field input.bad, .reg .field select.bad { border-color: #dc2626; }
+  .reg .opt { font-weight: 400; color: var(--muted); }
+  .reg .roles { display: flex; gap: 8px; margin-bottom: 16px; }
+  .reg .roles label { flex: 1; }
+  .reg .roles input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .reg .roles span { display: block; text-align: center; padding: 11px 6px; border: 2px solid var(--line); border-radius: 14px; font-weight: 700;
+    cursor: pointer; color: #374151; transition: border-color .2s, background .2s, color .2s; }
+  .reg .roles input:checked + span { border-color: var(--c2); background: color-mix(in srgb, var(--c2) 10%, #fff); color: var(--c1); }
+  .reg .roles input:focus-visible + span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c2) 25%, transparent); }
+  .reg .roles.bad span { border-color: #dc2626; }
+  .reg .nav { display: flex; gap: 10px; }
+  .reg .nav .back { flex: 0 0 auto; height: 54px; padding: 0 20px; border-radius: 14px; border: 2px solid var(--line); background: #fff;
+    font: inherit; font-weight: 700; color: #374151; cursor: pointer; }
+  .reg .nav .back:hover { border-color: var(--c2); }
+  .reg .meter { height: 6px; border-radius: 999px; background: var(--line); margin-top: 8px; overflow: hidden; }
+  .reg .meter b { display: block; height: 100%; width: 0; background: #dc2626; transition: width .3s, background .3s; }
+  .reg .have { margin-top: 14px; text-align: center; font-size: .92rem; color: var(--muted); }
+  .reg .have a { color: var(--c1); font-weight: 700; text-decoration: none; }
+  @media (max-width: 520px) { .reg .two { grid-template-columns: 1fr; } }
+</style>
+<form class="card reg" id="regForm" method="post" action="register_parent.php" novalidate>
+  <span class="portal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg>
+    Parent portal
+  </span>
+  <h2>Create your account <span class="wave" aria-hidden="true">👋</span></h2>
+  <p class="hint">Three quick steps. You'll use your email and password to sign in.</p>
+  <input type="hidden" name="csrf_token" value="<?= $e($csrfToken) ?>">
+  <div>
+    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div class="step-name" id="stepName">Step 1 of 3 · About you</div>
 
-    .logo-line {
-      height: 4px;
-      background-color: #1A66E0;
-      border-radius: 2px;
-    }
-
-    .welcome-text {
-      text-align: center;
-      max-width: 400px;
-    }
-
-    .welcome-text h1 {
-      font-size: 2.5rem;
-      font-weight: bold;
-      margin-bottom: 20px;
-      line-height: 1.2;
-    }
-
-    .welcome-text p {
-      font-size: 1.1rem;
-      line-height: 1.6;
-      opacity: 0.9;
-    }
-
-    .right-section {
-      flex: 1;
-      background-color: #F8F8F8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px;
-      overflow-y: auto;
-    }
-
-    .register-form {
-      width: 100%;
-      max-width: 500px;
-    }
-
-    .form-logo {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .form-logo img {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-    }
-
-    .form-title {
-      text-align: center;
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: #333;
-      margin-bottom: 40px;
-      margin-top: 20px;
-    }
-
-    .form-group {
-      margin-bottom: 25px;
-      margin-top: 15px;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 18px 20px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      font-size: 16px;
-      transition: border-color 0.3s ease;
-      box-sizing: border-box;
-      color: #000;
-      background-color: #fff;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: #1A66E0;
-      box-shadow: 0 0 0 2px rgba(26, 102, 224, 0.2);
-    }
-
-    .form-control::placeholder {
-      color: #999;
-    }
-
-    /* Fix dropdown option text visibility with maximum specificity */
-    select.form-control option,
-    .form-control option,
-    select option {
-      color: #000000 !important;
-      background-color: #ffffff !important;
-      padding: 8px 12px !important;
-      font-size: 16px !important;
-      font-weight: normal !important;
-      text-shadow: none !important;
-      opacity: 1 !important;
-      visibility: visible !important;
-      display: block !important;
-    }
-
-    select.form-control option:hover,
-    .form-control option:hover,
-    select option:hover {
-      background-color: #f8f9fa !important;
-      color: #000000 !important;
-    }
-
-    select.form-control option:checked,
-    select.form-control option:selected,
-    .form-control option:checked,
-    .form-control option:selected,
-    select option:checked,
-    select option:selected {
-      background-color: #1A66E0 !important;
-      color: #ffffff !important;
-    }
-
-    /* Ensure select dropdown has proper styling */
-    select.form-control,
-    select {
-      appearance: none !important;
-      -webkit-appearance: none !important;
-      -moz-appearance: none !important;
-      background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"><path fill="%23666" d="M2 0L0 2h4zm0 5L0 3h4z"/></svg>') !important;
-      background-repeat: no-repeat !important;
-      background-position: right 15px center !important;
-      background-size: 12px !important;
-      padding-right: 40px !important;
-      color: #000000 !important;
-      background-color: #ffffff !important;
-    }
-
-    /* Force override any conflicting styles */
-    * select option {
-      color: #000000 !important;
-      background: #ffffff !important;
-    }
-
-    /* Additional fallback for webkit browsers */
-    select::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    select::-webkit-scrollbar-track {
-      background: #f1f1f1;
-    }
-
-    select::-webkit-scrollbar-thumb {
-      background: #888;
-      border-radius: 4px;
-    }
-
-    .form-row {
-      display: flex;
-      gap: 15px;
-      margin-bottom: 25px;
-      margin-top: 15px;
-    }
-
-    .form-row .form-group {
-      flex: 1;
-      margin-bottom: 0;
-      margin-top: 0;
-    }
-
-    .step {
-      display: none;
-    }
-
-    .step.active {
-      display: block;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 18px;
-      background-color: #1A66E0;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-      margin-top: 20px;
-    }
-
-    .btn:hover {
-      background-color: #1557c0;
-    }
-
-    .btn-secondary {
-      background-color: #6c757d;
-    }
-
-    .btn-secondary:hover {
-      background-color: #5a6268;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 15px;
-      margin-top: 20px;
-    }
-
-    .btn-group .btn {
-      flex: 1;
-      margin-top: 0;
-    }
-
-    .login-link {
-      text-align: center;
-      margin-top: 30px;
-    }
-
-    .login-link a {
-      text-decoration: none;
-    }
-
-    .footer-text {
-      text-align: center;
-      color: #999;
-      font-size: 12px;
-      margin-top: 40px;
-    }
-
-    .password-section {
-      background-color: #f9f9f9;
-      padding: 25px;
-      border-radius: 8px;
-      margin: 30px 0;
-    }
-
-    #message {
-      font-size: 12px;
-      margin-top: 8px;
-    }
-
-    .popup {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      padding: 10px 20px;
-      border-radius: 5px;
-      font-size: 14px;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      background-color: rgba(0, 10, 5, 0.8);
-      color: #fff;
-    }
-
-    .popup.success {
-      background-color: #4CAF50;
-      color: #fff;
-    }
-
-    .popup.error {
-      background-color: #F44336;
-      color: white;
-    }
-
-    .popup i {
-      margin-right: 5px;
-    }
-
-    @media (max-width: 768px) {
-      .register-container {
-        flex-direction: column;
-      }
-      
-      .left-section {
-        flex: none;
-        height: 200px;
-        padding: 20px;
-      }
-      
-      .welcome-text h1 {
-        font-size: 1.8rem;
-      }
-      
-      .welcome-text p {
-        font-size: 1rem;
-      }
-      
-      .right-section {
-        flex: 1;
-        padding: 20px;
-      }
-      
-      .form-row {
-        flex-direction: column;
-        gap: 0;
-      }
-    }
-
-    /* Final overrides for dropdown visibility */
-    body select option,
-    html select option {
-      color: #000 !important;
-      background-color: #fff !important;
-      font-size: 16px !important;
-    }
-
-    /* Ensure dropdowns are not affected by any theme CSS */
-    .register-form select option {
-      color: #000000 !important;
-      background: #ffffff !important;
-      opacity: 1 !important;
-    }
-
-    /* Browser-specific fixes */
-    select option:not(:checked) {
-      background-color: white !important;
-      color: black !important;
-    }
-  </style>
-</head>
-
-<body>
-  <div class="register-container">
-    <!-- Left Section - Blue Background -->
-    <div class="left-section">
-      <div class="logo-circle">
-        <div class="logo-icon">
-          <div class="logo-line"></div>
-          <div class="logo-line"></div>
-          <div class="logo-line"></div>
-        </div>
+    <div class="step on" data-name="About you">
+      <div class="roles" role="radiogroup" aria-label="You are the child's">
+        <?php foreach (['Father', 'Mother', 'Guardian'] as $r): ?>
+          <label><input type="radio" name="role" value="<?= $r ?>" required><span><?= $r ?></span></label>
+        <?php endforeach; ?>
       </div>
-      <div class="welcome-text">
-        <h1>Welcome to Rinda AMS</h1>
-        <p>Empowering Education, Empowering You.<br>Create your account to get started.</p>
+      <div class="two">
+        <?= $field('firstName', 'First name', '<input id="firstName" name="firstName" type="text" maxlength="100" autocomplete="given-name" required>', 'user') ?>
+        <?= $field('lastName', 'Last name', '<input id="lastName" name="lastName" type="text" maxlength="100" autocomplete="family-name" required>', 'user') ?>
+      </div>
+      <div class="two">
+        <?= $field('number', 'Phone number', '<input id="number" name="number" type="tel" maxlength="30" autocomplete="tel" placeholder="080..." required>', 'phone') ?>
+        <?= $field('email', 'Email address', '<input id="email" name="email" type="email" maxlength="255" autocomplete="email" placeholder="you@example.com" required>', 'mail') ?>
       </div>
     </div>
 
-    <!-- Right Section - White Background -->
-    <div class="right-section">
-      <div class="register-form">
-        <div class="form-logo">
-          <img src="logo.jpg" alt="Rinda AMS Logo">
-        </div>
-        <h2 class="form-title">Register</h2>
-        
-        <form id="registrationForm" action="your_action_url" method="POST">
-          <!-- Step 1: Basic Information -->
-          <div class="step active" id="step1">
-            <div class="form-group">
-              <select id="role" name="role" class="form-control" required style="color: #000 !important; background-color: #fff !important;">
-                <option value="" selected disabled style="color: #999 !important; background-color: #fff !important;">Select Parent Role</option>
-                <option value="Father" style="color: #000 !important; background-color: #fff !important;">Father</option>
-                <option value="Mother" style="color: #000 !important; background-color: #fff !important;">Mother</option>
-                <option value="Guardian" style="color: #000 !important; background-color: #fff !important;">Guardian</option>
-              </select>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <input id="firstName" name="firstName" type="text" class="form-control" placeholder="First Name" required>
-              </div>
-              <div class="form-group">
-                <input id="lastName" name="lastName" type="text" class="form-control" placeholder="Last Name" required>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <input id="number" name="number" type="tel" class="form-control" placeholder="Phone Number" required>
-              </div>
-              <div class="form-group">
-                <input id="email" name="email" type="email" class="form-control" placeholder="Email Address" required>
-              </div>
-            </div>
-
-            <div class="btn-group">
-              <button type="button" class="btn btn-secondary" onclick="prevStep()" style="display: none;">Previous</button>
-              <button type="button" class="btn" onclick="nextStep()">Next</button>
-            </div>
-          </div>
-
-          <!-- Step 2: Address Information -->
-          <div class="step" id="step2">
-            <div class="form-group">
-              <input id="address" name="address" type="text" class="form-control" placeholder="Current Address" required>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <select id="state" name="state" class="form-control" required>
-                  <option value="">Select Current State</option>
-                  <option value="FCT">FCT</option>
-                  <option value="Abia">Abia</option>
-                  <option value="Adamawa">Adamawa</option>
-                  <option value="Akwa Ibom">Akwa Ibom</option>
-                  <option value="Anambra">Anambra</option>
-                  <option value="Bauchi">Bauchi</option>
-                  <option value="Bayelsa">Bayelsa</option>
-                  <option value="Benue">Benue</option>
-                  <option value="Borno">Borno</option>
-                  <option value="Cross River">Cross River</option>
-                  <option value="Delta">Delta</option>
-                  <option value="Ebonyi">Ebonyi</option>
-                  <option value="Edo">Edo</option>
-                  <option value="Ekiti">Ekiti</option>
-                  <option value="Enugu">Enugu</option>
-                  <option value="Gombe">Gombe</option>
-                  <option value="Imo">Imo</option>
-                  <option value="Jigawa">Jigawa</option>
-                  <option value="Kaduna">Kaduna</option>
-                  <option value="Kano">Kano</option>
-                  <option value="Katsina">Katsina</option>
-                  <option value="Kebbi">Kebbi</option>
-                  <option value="Kogi">Kogi</option>
-                  <option value="Kwara">Kwara</option>
-                  <option value="Lagos">Lagos</option>
-                  <option value="Nasarawa">Nasarawa</option>
-                  <option value="Niger">Niger</option>
-                  <option value="Ogun">Ogun</option>
-                  <option value="Ondo">Ondo</option>
-                  <option value="Osun">Osun</option>
-                  <option value="Oyo">Oyo</option>
-                  <option value="Plateau">Plateau</option>
-                  <option value="Rivers">Rivers</option>
-                  <option value="Sokoto">Sokoto</option>
-                  <option value="Taraba">Taraba</option>
-                  <option value="Yobe">Yobe</option>
-                  <option value="Zamfara">Zamfara</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <select id="state_of_origin" name="state_of_origin" class="form-control" required>
-                  <option value="">Select State of Origin</option>
-                  <option value="FCT">FCT</option>
-                  <option value="Abia">Abia</option>
-                  <option value="Adamawa">Adamawa</option>
-                  <option value="Akwa Ibom">Akwa Ibom</option>
-                  <option value="Anambra">Anambra</option>
-                  <option value="Bauchi">Bauchi</option>
-                  <option value="Bayelsa">Bayelsa</option>
-                  <option value="Benue">Benue</option>
-                  <option value="Borno">Borno</option>
-                  <option value="Cross River">Cross River</option>
-                  <option value="Delta">Delta</option>
-                  <option value="Ebonyi">Ebonyi</option>
-                  <option value="Edo">Edo</option>
-                  <option value="Ekiti">Ekiti</option>
-                  <option value="Enugu">Enugu</option>
-                  <option value="Gombe">Gombe</option>
-                  <option value="Imo">Imo</option>
-                  <option value="Jigawa">Jigawa</option>
-                  <option value="Kaduna">Kaduna</option>
-                  <option value="Kano">Kano</option>
-                  <option value="Katsina">Katsina</option>
-                  <option value="Kebbi">Kebbi</option>
-                  <option value="Kogi">Kogi</option>
-                  <option value="Kwara">Kwara</option>
-                  <option value="Lagos">Lagos</option>
-                  <option value="Nasarawa">Nasarawa</option>
-                  <option value="Niger">Niger</option>
-                  <option value="Ogun">Ogun</option>
-                  <option value="Ondo">Ondo</option>
-                  <option value="Osun">Osun</option>
-                  <option value="Oyo">Oyo</option>
-                  <option value="Plateau">Plateau</option>
-                  <option value="Rivers">Rivers</option>
-                  <option value="Sokoto">Sokoto</option>
-                  <option value="Taraba">Taraba</option>
-                  <option value="Yobe">Yobe</option>
-                  <option value="Zamfara">Zamfara</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="btn-group">
-              <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
-              <button type="button" class="btn" onclick="nextStep()">Next</button>
-            </div>
-          </div>
-
-          <!-- Step 3: Work Information -->
-          <div class="step" id="step3">
-            <div class="form-row">
-              <div class="form-group">
-                <input id="job_description" name="occupation" type="text" class="form-control" placeholder="Job Description" required>
-              </div>
-              <div class="form-group">
-                <input id="office_address" name="office_address" type="text" class="form-control" placeholder="Office Address" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <input id="ps" name="ps" type="text" class="form-control" placeholder="Parenting Style Adopted at Home (Optional)">
-            </div>
-
-            <div class="btn-group">
-              <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
-              <button type="button" class="btn" onclick="nextStep()">Next</button>
-            </div>
-          </div>
-
-          <!-- Step 4: Password -->
-          <div class="step" id="step4">
-            <div class="password-section">
-              <div class="form-row">
-                <div class="form-group">
-                  <input type="password" class="form-control" id="inputPassword5" name="password" placeholder="New Password" oninput="validatePassword1()" required>
-                </div>
-                <div class="form-group">
-                  <input type="password" class="form-control" id="inputPassword6" name="confirm_password" placeholder="Confirm Password" oninput="validatePassword2()" required>
-                </div>
-              </div>
-              <p id="message"></p>
-            </div>
-
-            <div class="btn-group">
-              <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
-              <button type="submit" class="btn" id="submitBtn">Sign up</button>
-            </div>
-          </div>
-        </form>
-
-        <div class="login-link">
-          <a href="login.php">
-            <button class="btn" type="button">I already have an account</button>
-          </a>
-        </div>
-
-        <p class="footer-text">Powered By STRAD Africa © 2024</p>
+    <div class="step" data-name="Where you live and work">
+      <?= $field('address', 'Home address', '<input id="address" name="address" type="text" maxlength="500" autocomplete="street-address" required>', 'home') ?>
+      <div class="two">
+        <?= $field('state', 'State you live in', '<select id="state" name="state" required>' . $stateOptions('Choose a state') . '</select>', 'map') ?>
+        <?= $field('state_of_origin', 'State of origin', '<select id="state_of_origin" name="state_of_origin" required>' . $stateOptions('Choose a state') . '</select>', 'map') ?>
       </div>
+      <div class="two">
+        <?= $field('occupation', 'Occupation', '<input id="occupation" name="occupation" type="text" maxlength="255" autocomplete="organization-title" required>', 'bag') ?>
+        <?= $field('office_address', 'Office address', '<input id="office_address" name="office_address" type="text" maxlength="500" required>', 'home') ?>
+      </div>
+      <?= $field('ps', 'Parenting style at home <span class="opt">(optional)</span>', '<input id="ps" name="ps" type="text" maxlength="500">', 'heart') ?>
+    </div>
+
+    <div class="step" data-name="Your password">
+      <?= $field('password', 'Password', '<input id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="At least 8 characters" required>', 'lock') ?>
+      <div class="meter" aria-hidden="true"><b id="pwMeter"></b></div>
+      <div style="height:14px"></div>
+      <?= $field('confirm_password', 'Type it again', '<input id="confirm_password" name="confirm_password" type="password" maxlength="128" autocomplete="new-password" required>', 'lock') ?>
     </div>
   </div>
+  <div>
+    <div class="nav">
+      <button type="button" class="back" id="backBtn" hidden>Back</button>
+      <button class="btn" id="nextBtn" type="submit">
+        <span class="spin" aria-hidden="true"></span>
+        <span class="label" id="btnLabel">Next</span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="msg" id="regMsg" role="status" aria-live="polite"></div>
+    <p class="have">Already have an account? <a href="login.php">Sign in</a></p>
+  </div>
+  <div class="foot">Powered by <b>STRAD Africa</b> · &copy; <?= date('Y') ?></div>
+</form>
+<?php
+$card = (string) ob_get_clean();
 
-  <script src="js/jquery.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/moment.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/simplebar.min.js"></script>
-  <script src='js/daterangepicker.js'></script>
-  <script src='js/jquery.stickOnScroll.js'></script>
-  <script src="js/tinycolor-min.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/apps.js"></script>
-
-  <script>
-    let currentStep = 1;
-    const totalSteps = 4;
-
-    function showStep(step) {
-      // Hide all steps
-      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
-      // Show current step
-      document.getElementById('step' + step).classList.add('active');
-      
-      // Update button visibility
-      const prevBtn = document.querySelector('.btn-secondary');
-      if (prevBtn) {
-        prevBtn.style.display = step === 1 ? 'none' : 'inline-block';
-      }
-    }
-
-    function nextStep() {
-      if (currentStep < totalSteps) {
-        currentStep++;
-        showStep(currentStep);
-      }
-    }
-
-    function prevStep() {
-      if (currentStep > 1) {
-        currentStep--;
-        showStep(currentStep);
-      }
-    }
-
-    function validatePassword1() {
-      const password = document.getElementById('inputPassword5').value;
-      const message = document.getElementById('message');
-
-      // Password requirements: Minimum 8 characters, at least one number
-      const passwordPattern = /^(?=.*\d)(?=.*[a-zA-Z]).{8,}$/;
-
-      if (!password.match(passwordPattern)) {
-        message.innerText = "Password must meet the requirements: Minimum 8 characters, and at least one number";
-        message.style.color = "red";
-      } else {
-        message.innerText = "Passwords meet the requirements";
-        message.style.color = "green";
-      }
-    }
-
-    function validatePassword2() {
-      const password = document.getElementById('inputPassword5').value;
-      const confirmPassword = document.getElementById('inputPassword6').value;
-      const message = document.getElementById('message');
-
-      // Password requirements: Minimum 8 characters, at least one number
-      const passwordPattern = /^(?=.*\d)(?=.*[a-zA-Z]).{8,}$/;
-
-      if (password !== confirmPassword) {
-        message.innerText = "Passwords do not match";
-        message.style.color = "red";
-      } else if (!password.match(passwordPattern)) {
-        message.innerText = "Passwords match but do not meet the requirements: Minimum 8 characters, and at least one number";
-        message.style.color = "red";
-      } else {
-        message.innerText = "Passwords match and meet the requirements";
-        message.style.color = "green";
-      }
-    }
-
-    //Function to display a popup message
-    function displayPopup(message, success) {
-      var popup = document.createElement('div');
-      popup.className = 'popup ' + (success ? 'success' : 'error');
-
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
-      var icon = document.createElement('i');
-      icon.className = iconClass;
-      popup.appendChild(icon);
-
-      var text = document.createElement('span');
-      text.textContent = message;
-      popup.appendChild(text);
-
-      document.body.appendChild(popup);
-
-      setTimeout(function() {
-        popup.remove();
-      }, 5000);
-    }
-
-    document.addEventListener('DOMContentLoaded', function() {
-      const registrationForm = document.getElementById('registrationForm');
-      const submitBtn = document.getElementById('submitBtn');
-
-      // Add event listener to form submission
-      registrationForm.addEventListener('submit', function(event) {
-        event.preventDefault(); // Prevent default form submission
-
-        // Gather form data
-        const formData = new FormData(registrationForm);
-
-        // Send AJAX request
-        fetch('register_parent.php', {
-            method: 'POST',
-            body: formData
-          })
-          .then(response => response.json())
-          .then(response => {
-            // Handle response
-            if (response.success) {
-              displayPopup(response.message, true);
-              window.location.href = 'login.php';
-            } else {
-              displayPopup(response.message, false); // Show error message
-            }
-          })
-          .catch(error => {
-            console.error('Error:', error);
-            displayPopup(response.message, false);
-          });
-      });
+$script = <<<'JS'
+(function () {
+  var form = document.getElementById('regForm'), steps = form.querySelectorAll('.step'), bars = form.querySelectorAll('.steps i');
+  var back = document.getElementById('backBtn'), btn = document.getElementById('nextBtn'), label = document.getElementById('btnLabel');
+  var msg = document.getElementById('regMsg'), name = document.getElementById('stepName'), at = 0;
+  var reduce = (window.LOGIN_PAGE || {}).reduce;
+  function say(t, good) {
+    msg.textContent = t; msg.className = 'msg' + (good ? ' good' : '');
+    if (!good && t && !reduce) { form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); }
+  }
+  function show(n) {
+    at = n;
+    steps.forEach(function (s, i) { s.classList.toggle('on', i === n); });
+    bars.forEach(function (b, i) { b.classList.toggle('on', i <= n); });
+    name.textContent = 'Step ' + (n + 1) + ' of 3 · ' + steps[n].dataset.name;
+    back.hidden = n === 0;
+    label.textContent = n === 2 ? 'Create my account' : 'Next';
+    say('');
+    var first = steps[n].querySelector('input:not([type=radio]), select');
+    if (first && n > 0) first.focus();
+  }
+  // Check the fields of one step; say what is missing.
+  function check(n) {
+    var s = steps[n], bad = null;
+    s.querySelectorAll('.bad').forEach(function (el) { el.classList.remove('bad'); });
+    if (n === 0 && !s.querySelector('input[name=role]:checked')) { s.querySelector('.roles').classList.add('bad'); return say('Choose whether you are the father, mother or guardian.'), false; }
+    s.querySelectorAll('input[required], select[required]').forEach(function (el) {
+      if (el.type === 'radio') return;
+      if (!bad && !el.value.trim()) bad = el;
     });
-
-    // Aggressive dropdown fix function
-    function forceFixDropdowns() {
-      console.log('Fixing dropdowns...');
-      
-      // Remove any conflicting CSS classes that might be causing issues
-      const allStylesheets = document.querySelectorAll('link[rel="stylesheet"]');
-      
-      // Get all select elements
-      const selects = document.querySelectorAll('select');
-      console.log('Found', selects.length, 'select elements');
-      
-      selects.forEach((select, index) => {
-        console.log('Fixing select', index, select.id);
-        
-        // Force inline styles on select element
-        select.setAttribute('style', 'color: #000000 !important; background-color: #ffffff !important; border: 1px solid #ddd !important; padding: 18px 20px !important; font-size: 16px !important;');
-        
-        // Get and fix all options
-        const options = select.querySelectorAll('option');
-        console.log('Found', options.length, 'options in select', index);
-        
-        options.forEach((option, optIndex) => {
-          // Force inline styles on each option
-          option.setAttribute('style', 'color: #000000 !important; background-color: #ffffff !important; display: block !important; opacity: 1 !important; visibility: visible !important; font-size: 16px !important;');
-          console.log('Fixed option', optIndex, ':', option.textContent);
-        });
-        
-        // Add event listeners
-        select.addEventListener('change', function(e) {
-          console.log('Select changed:', this.id, 'value:', this.value);
-          this.setAttribute('style', 'color: #000000 !important; background-color: #ffffff !important; border: 1px solid #ddd !important; padding: 18px 20px !important; font-size: 16px !important;');
-        });
-        
-        select.addEventListener('focus', function(e) {
-          console.log('Select focused:', this.id);
-          this.setAttribute('style', 'color: #000000 !important; background-color: #ffffff !important; border: 1px solid #ddd !important; padding: 18px 20px !important; font-size: 16px !important;');
-        });
-        
-        select.addEventListener('click', function(e) {
-          console.log('Select clicked:', this.id);
-          // Re-apply styles to options when dropdown is opened
-          setTimeout(() => {
-            const opts = this.querySelectorAll('option');
-            opts.forEach(opt => {
-              opt.setAttribute('style', 'color: #000000 !important; background-color: #ffffff !important; display: block !important; opacity: 1 !important; visibility: visible !important; font-size: 16px !important;');
-            });
-          }, 10);
-        });
-      });
+    if (bad) { bad.classList.add('bad'); bad.focus(); say('Please fill in: ' + form.querySelector('label[for="' + bad.id + '"]').textContent.replace('(optional)', '').trim() + '.'); return false; }
+    if (n === 0) {
+      var em = form.email;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { em.classList.add('bad'); em.focus(); say('Please enter a valid email address.'); return false; }
+      if (form.number.value.replace(/\D/g, '').length < 7) { form.number.classList.add('bad'); form.number.focus(); say('Please enter a valid phone number.'); return false; }
     }
+    if (n === 2) {
+      if (form.password.value.length < 8) { form.password.classList.add('bad'); form.password.focus(); say('Your password needs at least 8 characters.'); return false; }
+      if (form.password.value !== form.confirm_password.value) { form.confirm_password.classList.add('bad'); form.confirm_password.focus(); say('The two passwords are not the same.'); return false; }
+    }
+    return true;
+  }
+  form.querySelector('.roles').addEventListener('change', function () { this.classList.remove('bad'); say(''); });
+  back.addEventListener('click', function () { show(Math.max(0, at - 1)); });
+  form.password.addEventListener('input', function () {
+    var v = this.value, sc = (v.length >= 8) + (v.length >= 12) + /[A-Z]/.test(v) + /[0-9]/.test(v) + /[^A-Za-z0-9]/.test(v);
+    var m = document.getElementById('pwMeter');
+    m.style.width = Math.min(100, sc * 20) + '%';
+    m.style.background = sc >= 4 ? '#059669' : sc >= 2 ? '#f59e0b' : '#dc2626';
+  });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!check(at)) return;
+    if (at < 2) return show(at + 1);
+    btn.classList.add('busy'); btn.disabled = true; label.textContent = 'Creating your account…'; say('');
+    fetch('register_parent.php', { method: 'POST', body: new FormData(form), credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (j) {
+        if (j.success) {
+          btn.classList.remove('busy'); btn.classList.add('ok'); label.textContent = 'Welcome!';
+          say(j.message || 'Your account is ready. Taking you to sign in…', true);
+          setTimeout(function () { window.location.href = 'login.php'; }, reduce ? 300 : 1600);
+          return;
+        }
+        btn.classList.remove('busy'); btn.disabled = false; label.textContent = 'Create my account';
+        if (typeof j.step === 'number') show(j.step);
+        say(j.message || 'We could not create your account. Please try again.');
+      })
+      .catch(function () { btn.classList.remove('busy'); btn.disabled = false; label.textContent = 'Create my account'; say('No connection. Please check your internet and try again.'); });
+  });
+})();
+JS;
 
-    // Run multiple times to ensure it works
-    document.addEventListener('DOMContentLoaded', function() {
-      console.log('DOM loaded, fixing dropdowns...');
-      forceFixDropdowns();
-    });
-    
-    // Run after page load
-    window.addEventListener('load', function() {
-      console.log('Window loaded, fixing dropdowns...');
-      forceFixDropdowns();
-    });
-    
-    // Run with delays
-    setTimeout(forceFixDropdowns, 100);
-    setTimeout(forceFixDropdowns, 500);
-    setTimeout(forceFixDropdowns, 1000);
-  </script>
-
-
-</body>
-
-</html>
+require_once __DIR__ . '/../includes/login-page.php';
+render_login_page([
+  'school'       => $school_name,
+  'portal'       => 'Parent portal',
+  'title'        => 'Create an account',
+  'headline_pre' => 'Join the',
+  'headline'     => 'family',
+  'subline'      => "Create your parent account to follow your children's results, invoices and school news.",
+  'palette'      => ['#c2410c', '#ec4899', '#8b5cf6'],
+  'edge'         => 'wave',
+  'card'         => $card,
+  'script'       => $script,
+]);

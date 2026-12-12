@@ -37,8 +37,10 @@ $csrfToken = $_SESSION['csrf_token'];
 // School name (safe)
 $school_name = get_school_name();
 
-// Check if any super_admin already exists — for first-run awareness
-$existingAccounts = 0;
+// This page only works for first-time setup: once any super admin exists it is
+// closed, so nobody can make themselves an admin from the open internet.
+// If the count cannot be read we fail closed.
+$existingAccounts = -1;
 try {
     $pdo = create_pdo();
     $stmt = $pdo->query("SELECT COUNT(*) FROM super_admin");
@@ -183,13 +185,12 @@ try {
 
             <div class="col-lg-6 signup-right d-flex align-items-center justify-content-center">
                 <div class="w-100" style="max-width: 460px;">
-                    <?php if ($existingAccounts > 0): ?>
-                        <div class="info-banner">
-                            <strong>Note:</strong> <?= (int) $existingAccounts ?> super admin account<?= $existingAccounts === 1 ? '' : 's' ?>
-                            already exist<?= $existingAccounts === 1 ? 's' : '' ?>. You can still create another one.
-                        </div>
-                    <?php endif; ?>
-
+                    <?php if ($existingAccounts !== 0): ?>
+                        <h2 class="h4 mb-3 text-center">Already set up</h2>
+                        <p class="text-muted text-center mb-4">This school already has its main account, so new
+                            admin accounts can only be added by an existing administrator after signing in.</p>
+                        <p class="text-center"><a class="btn btn-primary" href="../super-admin/login.php">Go to sign in</a></p>
+                    <?php else: ?>
                     <h2 class="h4 mb-3 text-center">Sign Up</h2>
                     <p class="text-muted text-center mb-4">Create a new super admin account.</p>
 
@@ -238,6 +239,7 @@ try {
                             <a href="../super-admin/login.php">Sign in</a>
                         </p>
                     </form>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

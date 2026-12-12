@@ -211,8 +211,8 @@ $portals = [
     </div>
 
     <div class="note">
-      Each portal asks you to sign in first. Setting up a fresh demo?
-      <a href="signup/">Create a super admin account</a> to get started.
+      Each portal asks you to sign in first. Brand-new install with no accounts yet?
+      <a href="signup/">Create the first super admin account</a> to get started.
     </div>
   </main>
 
