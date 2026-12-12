@@ -106,8 +106,8 @@
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item" href="../profile/edit_profile.php">Edit profile</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -244,22 +244,21 @@
                         
                         $query = "SELECT * FROM question_bank";
                         $stmt = $pdo->query($query);
+                        $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
-                        if ($stmt->rowCount() > 0) {
-                          while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                            // Output each row as a table row
-                            echo "<tr>";
-                            echo "<td>{$row['id']}</td>";
-                            echo "<td>{$row['source']}</td>";
-                            echo "<td>{$row['question']}</td>";
-                            echo "<td>{$row['answer']}</td>";
-                            echo "<td>{$row['subject']}</td>";
-                            echo "<td>{$row['class']}</td>";
-                            echo "<td><button class='btn btn-sm copy-icon' data-question='{$row['question']}' title='Copy Question'><i class='fe fe-copy fe-24'></i></button></td>";
-                            echo "</tr>";
-                          }
-                        } else {
-                          echo "<tr class='text-center'><td colspan='7'>No data available</td></tr>";
+                        // Questions are typed in by staff: escape them so markup in a question
+                        // can't run on this page. An empty table is left empty (DataTables
+                        // shows its own "No data" row; a colspan row made it raise an error).
+                        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                          echo "<tr>";
+                          echo "<td>" . $h($row['id']) . "</td>";
+                          echo "<td>" . $h($row['source']) . "</td>";
+                          echo "<td>" . $h($row['question']) . "</td>";
+                          echo "<td>" . $h($row['answer']) . "</td>";
+                          echo "<td>" . $h($row['subject']) . "</td>";
+                          echo "<td>" . $h($row['class']) . "</td>";
+                          echo "<td><button class='btn btn-sm copy-icon' title='Copy Question'><i class='fe fe-copy fe-24'></i></button></td>";
+                          echo "</tr>";
                         }
                         ?>
 
@@ -312,7 +311,7 @@
             <div class="modal-body px-5">
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../academics" style="text-decoration: none;">
+                  <a href="../academics/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-award fe-32 align-self-center text-white"></i>
                     </div>
@@ -330,7 +329,7 @@
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
+                  <a href="../curriculum/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
                     </div>
@@ -338,7 +337,7 @@
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../resources" style="text-decoration: none;">
+                  <a href="../resources/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                     </div>
@@ -348,15 +347,15 @@
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
+                  <a href="../academics/messages.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
+                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-secondary">Target</p>
+                    <p class="text-secondary">Messages</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../profile" style="text-decoration: none;">
+                  <a href="../profile/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center text-white">
                       <i class="fe fe-user fe-32 align-self-center"></i>
                     </div>

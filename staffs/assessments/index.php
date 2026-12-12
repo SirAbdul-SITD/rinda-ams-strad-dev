@@ -121,8 +121,8 @@
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item" href="../profile/edit_profile.php">Edit profile</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -474,7 +474,7 @@
             <div class="modal-body px-5">
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../academics" style="text-decoration: none;">
+                  <a href="../academics/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-award fe-32 align-self-center text-white"></i>
                     </div>
@@ -492,7 +492,7 @@
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
+                  <a href="../curriculum/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
                     </div>
@@ -500,7 +500,7 @@
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../resources" style="text-decoration: none;">
+                  <a href="../resources/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                     </div>
@@ -510,15 +510,15 @@
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
+                  <a href="../academics/messages.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
+                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-secondary">Target</p>
+                    <p class="text-secondary">Messages</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../profile" style="text-decoration: none;">
+                  <a href="../profile/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center text-white">
                       <i class="fe fe-user fe-32 align-self-center"></i>
                     </div>
@@ -562,6 +562,9 @@
   <script src="../js/tinycolor-min.js"></script>
   <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
+  <script src='../js/select2.min.js'></script>
+  <script src='../js/jquery.timepicker.js'></script>
+  <script src='../js/jquery.mask.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script src='../js/jquery.validate.min.js'></script>
 
@@ -795,10 +798,10 @@
     });
   </script>
   <script>
-    $('.select2').select2({
+    if ($.fn.select2) $('.select2').select2({
       theme: 'bootstrap4',
     });
-    $('.select2-multi').select2({
+    if ($.fn.select2) $('.select2-multi').select2({
       multiple: true,
       theme: 'bootstrap4',
     });

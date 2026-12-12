@@ -28,6 +28,14 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   }
 }
 
+// Only a class teacher of the student's class may open their result
+// (the student id comes from the form and can be changed).
+require_once __DIR__ . '/staff-scope.php';
+$REMARK_DENIED = !staff_can_remark_student($pdo, $user_id, $id, $session, $term);
+if ($REMARK_DENIED) {
+  $id = 0;
+}
+
 
 
 
@@ -154,8 +162,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item" href="../profile/edit_profile.php">Edit profile</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -301,6 +309,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               $student = result_apply_term_classes($student, $RC);
             }
             $RESULT_PAST = !empty($RC['past']);
+            $class_id = $student ? $student['class_id'] : 0; // no student: empty tables, no warnings
 
 
 
@@ -497,7 +506,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         <?php
             } else {
               // If student data not found, display a message
-              echo "Student data not found.";
+              echo !empty($REMARK_DENIED) ? "<div class='alert alert-danger'>You are not a class teacher of this student's class.</div>" : "Student data not found.";
             }
             ?>
 
@@ -539,7 +548,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                   </thead>
                   <tbody>
                     <?php
-                    $class_id = $student['class_id'];
+                    $class_id = $student['class_id'] ?? 0;
                     // Query to fetch subjects for the class
                     // Past terms also list subjects switched off since, so their marks still show.
                     $query_subjects = "SELECT * FROM subjects WHERE class_id = :class_id" . ($RESULT_PAST ? "" : " AND status = 1") . " ORDER BY subject ASC";
@@ -630,7 +639,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           <!--</div>-->
 
           <?php
-          if ($student['multiClass'] == 1) {
+          if (($student['multiClass'] ?? 0) == 1) {
             $islamiyyaClass_id = $student['2ndClass_id'];
             ?>
 
@@ -965,7 +974,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
         <div class="modal-body px-5">
           <div class="row align-items-center">
             <div class="col-6 text-center">
-              <a href="../academics" style="text-decoration: none;">
+              <a href="../academics/index.php" style="text-decoration: none;">
                 <div class="squircle bg-secondary justify-content-center">
                   <i class="fe fe-award fe-32 align-self-center text-white"></i>
                 </div>
@@ -983,7 +992,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           </div>
           <div class="row align-items-center">
             <div class="col-6 text-center">
-              <a href="../curriculum" style="text-decoration: none;">
+              <a href="../curriculum/index.php" style="text-decoration: none;">
                 <div class="squircle bg-secondary justify-content-center">
                   <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
                 </div>
@@ -991,7 +1000,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               </a>
             </div>
             <div class="col-6 text-center">
-              <a href="../resources" style="text-decoration: none;">
+              <a href="../resources/index.php" style="text-decoration: none;">
                 <div class="squircle bg-secondary justify-content-center">
                   <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                 </div>
@@ -1001,15 +1010,15 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           </div>
           <div class="row align-items-center">
             <div class="col-6 text-center">
-              <a href="../target" style="text-decoration: none;">
+              <a href="../academics/messages.php" style="text-decoration: none;">
                 <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
+                  <i class="fe fe-mail fe-32 align-self-center text-white"></i>
                 </div>
-                <p class="text-secondary">Target</p>
+                <p class="text-secondary">Messages</p>
               </a>
             </div>
             <div class="col-6 text-center">
-              <a href="../profile" style="text-decoration: none;">
+              <a href="../profile/index.php" style="text-decoration: none;">
                 <div class="squircle bg-secondary justify-content-center text-white">
                   <i class="fe fe-user fe-32 align-self-center"></i>
                 </div>

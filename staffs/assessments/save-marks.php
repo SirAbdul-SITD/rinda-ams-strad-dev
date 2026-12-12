@@ -15,6 +15,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $session = $_POST['session'];
     $term = $_POST['term'];
 
+    // Only the class teacher of the subject's class or the subject's own teacher
+    // may save its marks (the ids come from the form and can be changed).
+    require_once __DIR__ . '/staff-scope.php';
+    if (!staff_can_mark_subject($pdo, $user_id, $subject_id)) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => 'You are not the teacher of this subject or class.']);
+        exit;
+    }
+
     // Check if assessment type exists
     $query_check_assessment_type = "SELECT * FROM assessment_types WHERE assessment_id = :assessment_id";
     $stmt_check_assessment_type = $pdo->prepare($query_check_assessment_type);

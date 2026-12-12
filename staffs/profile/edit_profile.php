@@ -11,7 +11,9 @@ $staff = $stmt->fetch(PDO::FETCH_ASSOC);
 // Handle form submission
 $success = false;
 $error = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+  $error = 'Your session expired. Please refresh the page and try again.';
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $fields = [
     'first_name',
     'last_name',
@@ -287,7 +289,7 @@ $gender = $staff['gender'];
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="profile.php">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../profile/edit_profile.php">Edit profile</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -421,6 +423,7 @@ $gender = $staff['gender'];
               <?php endif; ?>
 
               <form method="post" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                 <div class="profile-cards-container">
                   <!-- Left Card - Personal Information & Address -->
                   <div class="profile-card-left">

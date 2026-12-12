@@ -1,42 +1,55 @@
 <?php
+declare(strict_types=1);
 
 require('../settings.php');
 
-$user = 1;
+header('Content-Type: application/json; charset=utf-8');
 
-if (isset($_POST['teacher']) && isset($_POST['subject'])) {
-
-    $teacher = $_POST['teacher'];
-    $subject = $_POST['subject'];
-
-    $checkSql = "SELECT 1 FROM `assigned_subjects` WHERE `subject_id` = :subject LIMIT 1";
-    $stmt = $pdo->prepare($checkSql);
-    $stmt->bindParam(':subject', $subject, PDO::PARAM_INT);
-    $stmt->execute();
-    $alreadyAssigned = $stmt->fetchColumn();
-
-    if ($alreadyAssigned) {
-        $response = ['success' => false, 'message' => 'Subject is already assigned to a teacher.'];
-    } else {
-        $insertSql = "INSERT INTO `assigned_subjects` (`teacher_id`, `subject_id`, `modified_by`) VALUES (:teacher, :subject, :user)";
-        $ins = $pdo->prepare($insertSql);
-        $ins->bindParam(':teacher', $teacher, PDO::PARAM_INT);
-        $ins->bindParam(':subject', $subject, PDO::PARAM_INT);
-        $ins->bindParam(':user', $user, PDO::PARAM_INT);
-        $ins->execute();
-
-        try {
-            $syncSql = "UPDATE `subjects` SET `assigned` = :teacher_id, `modified_by` = :user WHERE `id` = :subject_id";
-            $sync = $pdo->prepare($syncSql);
-            $sync->bindParam(':subject_id', $subject, PDO::PARAM_INT);
-            $sync->bindParam(':teacher_id', $teacher, PDO::PARAM_INT);
-            $sync->bindParam(':user', $user, PDO::PARAM_INT);
-            $sync->execute();
-        } catch (Exception $e) {}
-
-        $response = ['success' => true, 'message' => 'Subject Assigned Successfully.'];
-    }
+function respond(array $payload, int $statusCode = 200): void
+{
+    http_response_code($statusCode);
+    echo json_encode($payload);
+    exit;
 }
 
-echo json_encode($response);
-?>
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    respond(['success' => false, 'message' => 'Invalid request method'], 405);
+}
+
+// CSRF: the calling page must send csrf_token.
+$csrf = $_POST['csrf_token'] ?? '';
+if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    respond(['success' => false, 'message' => 'Invalid session. Please refresh and try again.'], 419);
+}
+
+// The logged-in teacher, recorded as modified_by.
+$user = (int) $user_id;
+
+$teacher = filter_var($_POST['teacher'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+$subject = filter_var($_POST['subject'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+if ($teacher === false || $subject === false) {
+    respond(['success' => false, 'message' => 'Missing required parameters.'], 422);
+}
+
+try {
+    $check = $pdo->prepare("SELECT 1 FROM `assigned_subjects` WHERE `subject_id` = :subject LIMIT 1");
+    $check->execute([':subject' => $subject]);
+    if ($check->fetchColumn()) {
+        respond(['success' => false, 'message' => 'Subject is already assigned to a teacher.']);
+    }
+
+    $ins = $pdo->prepare("INSERT INTO `assigned_subjects` (`teacher_id`, `subject_id`, `modified_by`) VALUES (:teacher, :subject, :user)");
+    $ins->execute([':teacher' => $teacher, ':subject' => $subject, ':user' => $user]);
+
+    try {
+        $sync = $pdo->prepare("UPDATE `subjects` SET `assigned` = :teacher_id, `modified_by` = :user WHERE `id` = :subject_id");
+        $sync->execute([':teacher_id' => $teacher, ':user' => $user, ':subject_id' => $subject]);
+    } catch (Throwable $e) {
+        error_log('[staffs assign_subject_form.php] sync: ' . $e->getMessage());
+    }
+
+    respond(['success' => true, 'message' => 'Subject Assigned Successfully.']);
+} catch (Throwable $e) {
+    error_log('[staffs assign_subject_form.php] ' . $e->getMessage());
+    respond(['success' => false, 'message' => 'Error occurred. Please contact Admin.'], 500);
+}

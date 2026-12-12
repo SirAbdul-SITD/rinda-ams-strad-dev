@@ -28,7 +28,7 @@ lms_portal_post($pdo, $lmsViewer, 'index.php' . (($_SERVER['QUERY_STRING'] ?? ''
   <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
 
-  <script src="jquery-3.6.0.min.js"></script>
+  <script src="../js/jquery.min.js"></script>
   <!-- Bootstrap CSS (if not already included) -->
   <style>
     /* Additional CSS styling for the video player */
@@ -104,8 +104,8 @@ lms_portal_post($pdo, $lmsViewer, 'index.php' . (($_SERVER['QUERY_STRING'] ?? ''
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item" href="../profile/edit_profile.php">Edit profile</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>

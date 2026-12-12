@@ -246,10 +246,10 @@
                               </td>
                               <td class="editable-field" data-field="subject" data-id="<?= $subject['id']; ?>">
                                 <span>
-                                  <?= $subject['subject']; ?>
+                                  <?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8'); ?>
                                 </span>
                                 <div class="input-group" style="display: none;">
-                                  <input type="text" class="form-control" value="<?= $subject['subject']; ?>">
+                                  <input type="text" class="form-control" value="<?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8'); ?>">
                                   <div class="input-group-append">
                                     <button class="btn btn-danger cancel-button" type="button"><span
                                         class="fe fe-x-circle "></span></button>
@@ -259,10 +259,10 @@
                                 </div>
                               </td>
                               <td>
-                                <?= $subject['class']; ?>
+                                <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8'); ?>
                               </td>
                               <td>
-                                <?= $subject['teacher_name'] ? $subject['teacher_name'] : "No teacher"; ?>
+                                <?= $subject['teacher_name'] ? htmlspecialchars((string) $subject['teacher_name'], ENT_QUOTES, 'UTF-8') : "No teacher"; ?>
 
                               </td>
                               <td>
@@ -346,7 +346,7 @@
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
+                  <a href="../assessments/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
                     </div>
@@ -356,7 +356,7 @@
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
+                  <a href="../curriculum/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
                     </div>
@@ -364,7 +364,7 @@
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../resources" style="text-decoration: none;">
+                  <a href="../resources/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                     </div>
@@ -374,15 +374,15 @@
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
+                  <a href="../academics/messages.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
+                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-secondary">Target</p>
+                    <p class="text-secondary">Messages</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../profile" style="text-decoration: none;">
+                  <a href="../profile/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center text-white">
                       <i class="fe fe-user fe-32 align-self-center"></i>
                     </div>
@@ -532,6 +532,7 @@
     }
   </script>
   <script>
+    const CSRF_TOKEN = "<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8'); ?>";
     document.addEventListener("DOMContentLoaded", function () {
 
       const addSubjectBtn = $('#addSubjectBtn');
@@ -565,9 +566,9 @@
           const inputElement = inputGroup.querySelector('input');
           inputElement.focus();
 
-          // Save button
+          // Save button (onclick, so opening Edit twice does not send two saves)
           const saveButton = inputGroup.querySelector('.save-button');
-          saveButton.addEventListener('click', function () {
+          saveButton.onclick = function () {
             const newName = inputElement.value;
 
             $.ajax({
@@ -575,7 +576,8 @@
               url: 'edit_subject.php',
               data: {
                 id: subjectId,
-                newName: newName
+                newName: newName,
+                csrf_token: CSRF_TOKEN
               }, // Pass subject ID and new name
               dataType: 'json',
               success: function (response) {
@@ -591,19 +593,19 @@
                   displayPopup(response.message, false);
                 }
               },
-              error: function (error, xhr) {
-                displayPopup('Error occurred during request. Contact Admin', false);
+              error: function (xhr) {
+                displayPopup((xhr.responseJSON && xhr.responseJSON.message) || 'Error occurred during request. Contact Admin', false);
               },
             });
-          });
+          };
 
           // Cancel button
           const cancelButton = inputGroup.querySelector('.cancel-button');
-          cancelButton.addEventListener('click', function () {
+          cancelButton.onclick = function () {
             // Hide input field and show span without changing the text
             inputGroup.style.display = 'none';
             spanElement.style.display = 'inline-block';
-          });
+          };
         }
       });
 
@@ -624,7 +626,8 @@
               type: 'POST',
               url: 'remove_subject.php',
               data: {
-                id: subjectId
+                id: subjectId,
+                csrf_token: CSRF_TOKEN
               },
               dataType: 'json',
               success: function (response) {
@@ -671,7 +674,7 @@
         format: 'MM/DD/YYYY'
       }
     });
-    $('.time-input').timepicker({
+    if ($.fn.timepicker) $('.time-input').timepicker({
       'scrollDefault': 'now',
       'zindex': '9999' /* fix modal open */
     });

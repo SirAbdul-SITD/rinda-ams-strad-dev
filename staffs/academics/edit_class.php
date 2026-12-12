@@ -1,51 +1,56 @@
 <?php
+declare(strict_types=1);
 
 require('../settings.php');
 
-$user = 1;
+header('Content-Type: application/json; charset=utf-8');
 
-if (isset($_POST['id']) && isset($_POST['newName'])) {
-    $classId = $_POST['id'];
-    $newName = $_POST['newName'];
+function respond(array $payload, int $statusCode = 200): void
+{
+    http_response_code($statusCode);
+    echo json_encode($payload);
+    exit;
+}
 
-    // Fetch the class's section
-    $query = "SELECT section_id FROM classes WHERE id = :classId";
-    $stmt = $pdo->prepare($query);
-    $stmt->bindParam(':classId', $classId, PDO::PARAM_INT);
-    $stmt->execute();
-    $result = $stmt->fetch(PDO::FETCH_ASSOC);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    respond(['success' => false, 'message' => 'Invalid request method'], 405);
+}
 
-    if ($result) {
-        $classSection = $result['section_id'];
+// CSRF: the calling page must send csrf_token.
+$csrf = $_POST['csrf_token'] ?? '';
+if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    respond(['success' => false, 'message' => 'Invalid session. Please refresh and try again.'], 419);
+}
 
-        // Check if a class with the new name exists in the same section
-        $query = "SELECT id FROM classes WHERE class = :newName AND section_id = :classSection";
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':newName', $newName, PDO::PARAM_STR);
-        $stmt->bindParam(':classSection', $classSection, PDO::PARAM_INT);
-        $stmt->execute();
-        $existingClass = $stmt->fetch(PDO::FETCH_ASSOC);
+// The logged-in teacher, recorded as modified_by.
+$user = (int) $user_id;
 
-        if ($existingClass) {
-            $response = ['success' => false, 'message' => 'A class with the same name already exists in this section.'];
-        } else {
-            // Update the class's name
-            $updateQuery = "UPDATE classes SET class = :newName, modified_by = :user WHERE id = :classId";
-            $updateStmt = $pdo->prepare($updateQuery);
-            $updateStmt->bindParam(':newName', $newName, PDO::PARAM_STR);
-            $updateStmt->bindParam(':user', $user, PDO::PARAM_INT);
-            $updateStmt->bindParam(':classId', $classId, PDO::PARAM_INT);
-            $updateStmt->execute();
+$classId = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+$newName = is_string($_POST['newName'] ?? null) ? trim($_POST['newName']) : '';
+if ($classId === false || $newName === '') {
+    respond(['success' => false, 'message' => 'Invalid request.'], 422);
+}
 
-            $response = ['success' => true, 'message' => 'Class name updated successfully.'];
-        }
-    } else {
-        $response = ['success' => false, 'message' => 'Class not found.'];
+try {
+    $stmt = $pdo->prepare("SELECT section_id FROM classes WHERE id = :id LIMIT 1");
+    $stmt->execute([':id' => $classId]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (!$row) {
+        respond(['success' => false, 'message' => 'Class not found.'], 404);
     }
 
-    echo json_encode($response);
-} else {
-    $response = ['success' => false, 'message' => 'Invalid request.'];
-    echo json_encode($response);
+    // Duplicate check within the same section (not counting this class itself)
+    $dup = $pdo->prepare("SELECT 1 FROM classes WHERE section_id = :section_id AND id <> :id AND LOWER(TRIM(class)) = LOWER(TRIM(:class)) LIMIT 1");
+    $dup->execute([':section_id' => (int) $row['section_id'], ':id' => $classId, ':class' => $newName]);
+    if ($dup->fetchColumn()) {
+        respond(['success' => false, 'message' => 'A class with the same name already exists in this section.'], 409);
+    }
+
+    $upd = $pdo->prepare("UPDATE classes SET class = :class, modified_by = :user WHERE id = :id");
+    $upd->execute([':class' => $newName, ':user' => $user, ':id' => $classId]);
+
+    respond(['success' => true, 'message' => 'Class name updated successfully.']);
+} catch (Throwable $e) {
+    error_log('[staffs edit_class.php] ' . $e->getMessage());
+    respond(['success' => false, 'message' => 'Error occurred. Please contact Admin.'], 500);
 }
-?>

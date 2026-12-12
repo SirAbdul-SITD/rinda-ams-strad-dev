@@ -1,31 +1,44 @@
 <?php
+declare(strict_types=1);
+
 require('../settings.php');
 
-$user = 1;
+header('Content-Type: application/json; charset=utf-8');
 
-if (isset($_POST['id']) && is_numeric($_POST['id'])) {
-    $subjectId = $_POST['id'];
-    $status = 3;
-
-    try {
-        $updateQuery = "UPDATE subjects SET status = :status, modified_by = :user WHERE id = :subjectId";
-        $stmt = $pdo->prepare($updateQuery);
-        $stmt->bindParam(':status', $status, PDO::PARAM_INT);
-        $stmt->bindParam(':user', $user, PDO::PARAM_INT);
-        $stmt->bindParam(':subjectId', $subjectId, PDO::PARAM_INT);
-        $stmt->execute();
-
-        if ($stmt->rowCount() > 0) {
-            $response = ['success' => true, 'message' => 'Subject removed successfully.'];
-        } else {
-            $response = ['success' => false, 'message' => 'Subject not found or already removed.'];
-        }
-    } catch (PDOException $e) {
-        $response = ['success' => false, 'message' => 'Error updating removing subject: ' . $e->getMessage()];
-    }
-} else {
-    $response = ['success' => false, 'message' => 'Invalid subject.'];
+function respond(array $payload, int $statusCode = 200): void
+{
+    http_response_code($statusCode);
+    echo json_encode($payload);
+    exit;
 }
 
-echo json_encode($response);
-?>
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    respond(['success' => false, 'message' => 'Invalid request method'], 405);
+}
+
+// CSRF: the calling page must send csrf_token.
+$csrf = $_POST['csrf_token'] ?? '';
+if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    respond(['success' => false, 'message' => 'Invalid session. Please refresh and try again.'], 419);
+}
+
+// The logged-in teacher, recorded as modified_by.
+$user = (int) $user_id;
+
+$subjectId = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+if ($subjectId === false) {
+    respond(['success' => false, 'message' => 'Invalid subject.'], 422);
+}
+
+try {
+    $stmt = $pdo->prepare("UPDATE subjects SET status = 3, modified_by = :user WHERE id = :id AND status <> 3");
+    $stmt->execute([':user' => $user, ':id' => $subjectId]);
+
+    if ($stmt->rowCount() > 0) {
+        respond(['success' => true, 'message' => 'Subject removed successfully.']);
+    }
+    respond(['success' => false, 'message' => 'Subject not found or already removed.'], 404);
+} catch (Throwable $e) {
+    error_log('[staffs remove_subject.php] ' . $e->getMessage());
+    respond(['success' => false, 'message' => 'Error occurred. Please contact Admin.'], 500);
+}

@@ -140,8 +140,8 @@ $curViewer = ['self' => 'curriculum.php', 'notes' => 'lesson-notes.php', 'scheme
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item" href="../profile/edit_profile.php">Edit profile</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -187,7 +187,7 @@ $curViewer = ['self' => 'curriculum.php', 'notes' => 'lesson-notes.php', 'scheme
             <div class="modal-body px-5">
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../academics" style="text-decoration: none;">
+                  <a href="../academics/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-award fe-32 align-self-center text-white"></i>
                     </div>
@@ -205,7 +205,7 @@ $curViewer = ['self' => 'curriculum.php', 'notes' => 'lesson-notes.php', 'scheme
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
+                  <a href="../curriculum/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
                     </div>
@@ -213,7 +213,7 @@ $curViewer = ['self' => 'curriculum.php', 'notes' => 'lesson-notes.php', 'scheme
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../resources" style="text-decoration: none;">
+                  <a href="../resources/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                     </div>
@@ -223,15 +223,15 @@ $curViewer = ['self' => 'curriculum.php', 'notes' => 'lesson-notes.php', 'scheme
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
+                  <a href="../academics/messages.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
+                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-secondary">Target</p>
+                    <p class="text-secondary">Messages</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../profile" style="text-decoration: none;">
+                  <a href="../profile/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center text-white">
                       <i class="fe fe-user fe-32 align-self-center"></i>
                     </div>

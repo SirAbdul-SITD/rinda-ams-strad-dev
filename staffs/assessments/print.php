@@ -1,3 +1,11 @@
+<?php
+// Compile Results was a duplicate of the remarks form in Process Results
+// (student-remark.php); old links and bookmarks go there instead. (It also
+// listed every student in the school and let any teacher edit any student's
+// head-of-school remarks.)
+header('Location: add-remarks.php');
+exit;
+?>
 <?php require('../settings.php');
 
 if (!isset($_POST['student'])) {
@@ -148,7 +156,7 @@ function displayIfEmpty($value)
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../settings/profile.php">Profile</a>
-            <a class="dropdown-item" href="../settings">Settings</a>
+            <a class="dropdown-item" href="../profile/edit_profile.php">Settings</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>

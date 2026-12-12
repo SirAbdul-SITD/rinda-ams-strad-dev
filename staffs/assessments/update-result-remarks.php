@@ -12,6 +12,13 @@ function checkEmpty($input)
 $student_id = checkEmpty($_POST['student_id']);
 $session = checkEmpty($_POST['session']);
 $term = checkEmpty($_POST['term']);
+
+// Only a class teacher of the student's class may save its result details.
+require_once __DIR__ . '/staff-scope.php';
+if (!staff_can_remark_student($pdo, $user_id, $student_id, $session, $term)) {
+    echo json_encode(['success' => false, 'message' => "You are not a class teacher of this student's class."]);
+    exit;
+}
 $class_teacher = checkEmpty($_POST['class_teacher']);
 $primary_head = checkEmpty($_POST['primary_head']);
 $islamiyya_teacher = checkEmpty($_POST['islamiyya_teacher']);

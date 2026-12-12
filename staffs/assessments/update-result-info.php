@@ -21,6 +21,13 @@ $contributions = checkEmpty($_POST['contributions']);
 $session = checkEmpty($_POST['session']);
 $term = checkEmpty($_POST['term']);
 
+// Only a class teacher of the student's class may save its result details.
+require_once __DIR__ . '/staff-scope.php';
+if (!staff_can_remark_student($pdo, $user_id, $student_id, $session, $term)) {
+    echo json_encode(['success' => false, 'message' => "You are not a class teacher of this student's class."]);
+    exit;
+}
+
 try {
     // Check if entry exists
     $query = "SELECT COUNT(*) FROM result_info WHERE session = :session AND term = :term AND student_id = :student_id";

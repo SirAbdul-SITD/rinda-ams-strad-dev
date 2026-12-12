@@ -133,8 +133,8 @@ if (!isset($_POST['admission_no'])) {
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item" href="../profile/edit_profile.php">Edit profile</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -271,7 +271,7 @@ if (!isset($_POST['admission_no'])) {
                   // Function to display "Nill" if value is empty
                   function displayIfEmpty($value)
                   {
-                    return empty($value) ? 'Nill' : $value;
+                    return empty($value) ? 'Nill' : htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
                   }
 
                   // Check if student data exists
@@ -323,16 +323,16 @@ if (!isset($_POST['admission_no'])) {
                                 class="avatar-img rounded-circle">
                             <?php }
                           } else { ?>
-                            <img src="../../uploads/student-profiles/<?= $student['photo'] ?>"
+                            <img src="../../uploads/student-profiles/<?= htmlspecialchars((string) $student['photo'], ENT_QUOTES, 'UTF-8') ?>"
                               alt="Profile picture" class="avatar-img rounded-circle">
                           <?php } ?>
                         </span>
                         <div class="col-12">
                           <h5 class="mt-3 student-name">
-                            <?= $student['firstName'] . ' ' . $student['lastName']; ?>
+                            <?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8'); ?>
                           </h5>
                           <p class="mt-3"><span class="badge badge-dark student-grade">
-                              <?= $student['admission_no']; ?>
+                              <?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8'); ?>
                             </span></p>
 
                         </div>
@@ -526,7 +526,7 @@ if (!isset($_POST['admission_no'])) {
                       </div>
                       <div class="modal-footer col-12">
                         <form action="" method="post" class=" col-12">
-                          <input type="hidden" name="admission_no" value="<?= $admission_no ?>">
+                          <input type="hidden" name="admission_no" value="<?= htmlspecialchars((string) $admission_no, ENT_QUOTES, 'UTF-8') ?>">
                           <button type="submit" class="btn btn-success w-100">Refresh </button>
                         </form>
                       </div>
@@ -598,7 +598,7 @@ if (!isset($_POST['admission_no'])) {
               </a>
             </div>
             <div class="col-6 text-center">
-              <a href="../assessments" style="text-decoration: none;">
+              <a href="../assessments/index.php" style="text-decoration: none;">
                 <div class="squircle bg-secondary justify-content-center">
                   <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
                 </div>
@@ -608,7 +608,7 @@ if (!isset($_POST['admission_no'])) {
           </div>
           <div class="row align-items-center">
             <div class="col-6 text-center">
-              <a href="../curriculum" style="text-decoration: none;">
+              <a href="../curriculum/index.php" style="text-decoration: none;">
                 <div class="squircle bg-secondary justify-content-center">
                   <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
                 </div>
@@ -616,7 +616,7 @@ if (!isset($_POST['admission_no'])) {
               </a>
             </div>
             <div class="col-6 text-center">
-              <a href="../resources" style="text-decoration: none;">
+              <a href="../resources/index.php" style="text-decoration: none;">
                 <div class="squircle bg-secondary justify-content-center">
                   <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                 </div>
@@ -626,15 +626,15 @@ if (!isset($_POST['admission_no'])) {
           </div>
           <div class="row align-items-center">
             <div class="col-6 text-center">
-              <a href="../target" style="text-decoration: none;">
+              <a href="../academics/messages.php" style="text-decoration: none;">
                 <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
+                  <i class="fe fe-mail fe-32 align-self-center text-white"></i>
                 </div>
-                <p class="text-secondary">Target</p>
+                <p class="text-secondary">Messages</p>
               </a>
             </div>
             <div class="col-6 text-center">
-              <a href="../profile" style="text-decoration: none;">
+              <a href="../profile/index.php" style="text-decoration: none;">
                 <div class="squircle bg-secondary justify-content-center text-white">
                   <i class="fe fe-user fe-32 align-self-center"></i>
                 </div>

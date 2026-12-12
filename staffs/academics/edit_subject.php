@@ -1,51 +1,62 @@
 <?php
+declare(strict_types=1);
 
 require('../settings.php');
 
-$user = 1;
+header('Content-Type: application/json; charset=utf-8');
 
-if (isset($_POST['id']) && isset($_POST['newName'])) {
-    $subjectId = $_POST['id'];
-    $newName = $_POST['newName'];
+function respond(array $payload, int $statusCode = 200): void
+{
+    http_response_code($statusCode);
+    echo json_encode($payload);
+    exit;
+}
 
-    // Fetch the subject's class
-    $query = "SELECT class_id FROM subjects WHERE id = :subjectId";
-    $stmt = $pdo->prepare($query);
-    $stmt->bindParam(':subjectId', $subjectId, PDO::PARAM_INT);
-    $stmt->execute();
-    $result = $stmt->fetch(PDO::FETCH_ASSOC);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    respond(['success' => false, 'message' => 'Invalid request method'], 405);
+}
 
-    if ($result) {
-        $classId = $result['class_id'];
+// CSRF: the calling page must send csrf_token.
+$csrf = $_POST['csrf_token'] ?? '';
+if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    respond(['success' => false, 'message' => 'Invalid session. Please refresh and try again.'], 419);
+}
 
-        // Check if a subject with the new name exists in the same class
-        $query = "SELECT id FROM subjects WHERE subject = :newName AND class_id = :classId";
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':newName', $newName, PDO::PARAM_STR);
-        $stmt->bindParam(':classId', $classId, PDO::PARAM_INT);
-        $stmt->execute();
-        $existingSubject = $stmt->fetchAll(PDO::FETCH_ASSOC);
+// The logged-in teacher, recorded as modified_by.
+$user = (int) $user_id;
 
-        if (count($existingSubject) > 0) {
-            $response = ['success' => false, 'message' => 'A subject with the same name already exists in this class.'];
-        } else {
-            // Update the subject's name
-            $updateQuery = "UPDATE subjects SET subject = :newName, modified_by = :user WHERE id = :subjectId";
-            $updateStmt = $pdo->prepare($updateQuery);
-            $updateStmt->bindParam(':newName', $newName, PDO::PARAM_STR);
-            $updateStmt->bindParam(':user', $user, PDO::PARAM_INT);
-            $updateStmt->bindParam(':subjectId', $subjectId, PDO::PARAM_INT);
-            $updateStmt->execute();
+$subjectId = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+$newName = is_string($_POST['newName'] ?? null) ? trim($_POST['newName']) : '';
+if ($subjectId === false || $newName === '') {
+    respond(['success' => false, 'message' => 'Invalid request.'], 422);
+}
 
-            $response = ['success' => true, 'message' => 'Subject name updated successfully.'];
-        }
-    } else {
-        $response = ['success' => false, 'message' => 'Subject not found.'];
+try {
+    // A teacher may only rename a subject they teach (the same list "My Subjects" shows).
+    $stmt = $pdo->prepare(
+        "SELECT s.class_id FROM subjects s
+         WHERE s.id = :id AND s.status = 1
+           AND (s.assigned = :me OR s.id IN (SELECT asub.subject_id FROM assigned_subjects asub WHERE asub.teacher_id = :me2))
+         LIMIT 1"
+    );
+    $stmt->execute([':id' => $subjectId, ':me' => $user, ':me2' => $user]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (!$row) {
+        respond(['success' => false, 'message' => 'Subject not found, or it is not one of your subjects.'], 404);
     }
 
-    echo json_encode($response);
-} else {
-    $response = ['success' => false, 'message' => 'Invalid request.'];
-    echo json_encode($response);
+    // Duplicate check within the same class (not counting this subject itself)
+    $dup = $pdo->prepare("SELECT 1 FROM subjects WHERE class_id = :class_id AND id <> :id AND status <> 3 AND LOWER(TRIM(subject)) = LOWER(TRIM(:name)) LIMIT 1");
+    $dup->execute([':class_id' => (int) $row['class_id'], ':id' => $subjectId, ':name' => $newName]);
+    if ($dup->fetchColumn()) {
+        respond(['success' => false, 'message' => 'A subject with the same name already exists in this class.'], 409);
+    }
+
+    $upd = $pdo->prepare("UPDATE subjects SET subject = :name, modified_by = :user WHERE id = :id");
+    $upd->execute([':name' => $newName, ':user' => $user, ':id' => $subjectId]);
+
+    respond(['success' => true, 'message' => 'Subject name updated successfully.']);
+} catch (Throwable $e) {
+    error_log('[staffs edit_subject.php] ' . $e->getMessage());
+    respond(['success' => false, 'message' => 'Error occurred. Please contact Admin.'], 500);
 }
-?>

@@ -175,8 +175,8 @@ $leftByCat = array_column($myBalances, 'remaining', 'category_id');
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item" href="../profile/edit_profile.php">Edit profile</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -421,12 +421,7 @@ $leftByCat = array_column($myBalances, 'remaining', 'category_id');
                         }
 
                         if (empty($leave_requests)): ?>
-                          <tr>
-                            <td colspan="8" class="text-center text-muted py-4">
-                              <i class="fe fe-inbox fe-48 mb-3"></i>
-                              <p>No leave requests found</p>
-                            </td>
-                          </tr>
+                          <?php /* empty: DataTables shows "No leave requests found" (a colspan row breaks it) */ ?>
                         <?php else:
                           foreach ($leave_requests as $index => $leave):
                             $statusClass = $leave['status'] === 'pending' ? 'status-pending' :
@@ -592,6 +587,7 @@ $leftByCat = array_column($myBalances, 'remaining', 'category_id');
       // DataTable init
       $('#dataTable-1').DataTable({
         autoWidth: true,
+        language: { emptyTable: 'No leave requests found' },
         "lengthMenu": [
           [16, 32, 64, -1],
           [16, 32, 64, "All"]

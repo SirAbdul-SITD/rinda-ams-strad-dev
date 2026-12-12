@@ -13,6 +13,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $class_id = $_POST['class_id'];
     $marks = $_POST['marks'];
 
+    // Only the class teacher of the subject's class or the subject's own teacher.
+    require_once __DIR__ . '/staff-scope.php';
+    if (!staff_can_mark_subject($pdo, $user_id, $subject_id)) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => 'You are not the teacher of this subject or class.', 'data' => []]);
+        exit;
+    }
+
     // Get session_id and term from settings.php
     $session_id = $curr_session; // e.g. 2024/2025, from settings.php
     // $term (current term id) comes from settings.php

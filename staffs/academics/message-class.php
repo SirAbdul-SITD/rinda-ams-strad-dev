@@ -130,8 +130,8 @@ $mc = msg_class_page($pdo, ['type' => 'staff', 'id' => (int) $user_id, 'name' =>
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item" href="../profile/edit_profile.php">Edit profile</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -308,7 +308,7 @@ $mc = msg_class_page($pdo, ['type' => 'staff', 'id' => (int) $user_id, 'name' =>
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
+                  <a href="../assessments/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
                     </div>
@@ -318,7 +318,7 @@ $mc = msg_class_page($pdo, ['type' => 'staff', 'id' => (int) $user_id, 'name' =>
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
+                  <a href="../curriculum/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
                     </div>
@@ -326,7 +326,7 @@ $mc = msg_class_page($pdo, ['type' => 'staff', 'id' => (int) $user_id, 'name' =>
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../resources" style="text-decoration: none;">
+                  <a href="../resources/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                     </div>
@@ -336,15 +336,15 @@ $mc = msg_class_page($pdo, ['type' => 'staff', 'id' => (int) $user_id, 'name' =>
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
+                  <a href="../academics/messages.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
+                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-secondary">Target</p>
+                    <p class="text-secondary">Messages</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../profile" style="text-decoration: none;">
+                  <a href="../profile/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center text-white">
                       <i class="fe fe-user fe-32 align-self-center"></i>
                     </div>

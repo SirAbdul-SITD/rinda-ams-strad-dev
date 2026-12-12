@@ -82,7 +82,7 @@ if (isset($_GET['reg'])) {
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../settings/profile.php">Profile</a>
-            <a class="dropdown-item" href="../settings">Settings</a>
+            <a class="dropdown-item" href="../profile/edit_profile.php">Settings</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -515,7 +515,7 @@ if (isset($_GET['reg'])) {
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none; decoration">
+                  <a href="../assessments/index.php" style="text-decoration: none; decoration">
                     <div class="squircle bg-primary justify-content-center">
                       <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
                     </div>
@@ -523,7 +523,7 @@ if (isset($_GET['reg'])) {
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../settings" style="text-decoration: none; decoration">
+                  <a href="../profile/edit_profile.php" style="text-decoration: none; decoration">
                     <div class="squircle bg-primary justify-content-center">
                       <i class="fe fe-settings fe-32 align-self-center text-white"></i>
                     </div>

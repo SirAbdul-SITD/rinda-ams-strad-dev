@@ -121,8 +121,8 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item" href="../profile/edit_profile.php">Edit profile</a>
             <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
@@ -220,12 +220,12 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
                         foreach ($students as $index => $student): ?>
                           <tr>
                             <td><?= $index + 1 ?></td>
-                            <td><?= $student['admission_no'] ?></td>
-                            <td><?= $student['full_name'] ?></td>
-                            <td><?= $student['class'] ?></td>
-                            <td><?= $student['gender'] ?></td>
-                            <td><?= $student['religion'] ?></td>
-                            <td><?= $student['address'] ?></td>
+                            <td><?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) $student['class'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) $student['gender'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) $student['religion'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) $student['address'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td>
                               <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -233,7 +233,7 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
                               </button>
                               <div class="dropdown-menu dropdown-menu-right">
                                 <form action="student.php" method="post">
-                                  <input type="hidden" name="admission_no" value="<?= $student['admission_no'] ?>">
+                                  <input type="hidden" name="admission_no" value="<?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>">
                                   <button type="submit" class="dropdown-item">View</button>
                                 </form>
                               </div>
@@ -301,7 +301,7 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
+                  <a href="../assessments/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
                     </div>
@@ -311,7 +311,7 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
+                  <a href="../curriculum/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
                     </div>
@@ -319,7 +319,7 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../resources" style="text-decoration: none;">
+                  <a href="../resources/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                     </div>
@@ -329,15 +329,15 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
               </div>
               <div class="row align-items-center">
                 <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
+                  <a href="../academics/messages.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
+                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-secondary">Target</p>
+                    <p class="text-secondary">Messages</p>
                   </a>
                 </div>
                 <div class="col-6 text-center">
-                  <a href="../profile" style="text-decoration: none;">
+                  <a href="../profile/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center text-white">
                       <i class="fe fe-user fe-32 align-self-center"></i>
                     </div>
