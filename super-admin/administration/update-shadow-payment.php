@@ -5,9 +5,19 @@ require('../settings.php');
 $response = ['success' => false, 'message' => 'Invalid request'];
 
 if (isset($_POST['id']) && isset($_POST['status'])) {
-    $student_id = $_POST['student-id'];
+    $student_id = (int) ($_POST['student-id'] ?? 0);
     $fee_id = $_POST['id'];
-    $status = $_POST['status'];
+    $status = (string) $_POST['status'];
+    $fee_id = (int) $fee_id;
+
+    // Old handler (the subscriber pages now use membership-page.php). Same checks as there:
+    // a real POST with the session's CSRF token, and only the two known statuses.
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+        || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))
+        || $fee_id <= 0 || !in_array($status, ['Paid', 'Unpaid'], true)) {
+        echo json_encode(['success' => false, 'message' => 'Invalid request']);
+        exit;
+    }
 
     // Check if the subscription ID exists
     $query = "SELECT m.status, m.parent_id, m.shadow_id, i.id FROM shadow_members m INNER JOIN shadow_fees i ON i.id = m.shadow_id WHERE m.id = :id";
@@ -49,12 +59,12 @@ if (isset($_POST['id']) && isset($_POST['status'])) {
                     $email = $parent['email'];
                     $comment = '';
                     if ($status == 'Unpaid') {
-                        $comment = "We appreciate your trust in Grithall Academy's student shadow services. An invoice for your child/ward's shadow subscription is currently unpaid. Kindly login to your dashboard to view the status of your subscriptions and ensure to complete payments in due time to avoid payment default.";
+                        $comment = "We appreciate your trust in {$SCH['name']}'s student shadow services. An invoice for your child/ward's shadow subscription is currently unpaid. Kindly login to your dashboard to view the status of your subscriptions and ensure to complete payments in due time to avoid payment default.";
                     } else {
-                        $comment = "We appreciate your trust in Grithall Academy's student shadow services. We have received payment for your child's shadow subscription. Kindly login to your dashboard to view the status of your subscriptions.";
+                        $comment = "We appreciate your trust in {$SCH['name']}'s student shadow services. We have received payment for your child's shadow subscription. Kindly login to your dashboard to view the status of your subscriptions.";
                     }
 
-                    $subject = "Student Lunch Payment Update";
+                    $subject = "Student Shadow Payment Update";
                     $message = "<!DOCTYPE html>
                         <html lang='en'>
                         <head>
@@ -105,12 +115,12 @@ if (isset($_POST['id']) && isset($_POST['status'])) {
                                 $comment
                                 </p>
                                 <p>
-                                You can follow <a href='https://parent.strad.africa/dashboard/shadow.php'>this link</a> and login to your dashboard to view all invoices.
+                                You can follow <a href='{$SCH['parent_portal_url']}/dashboard/shadow.php'>this link</a> and login to your dashboard to view all invoices.
                                 </p>
                             </div>
                             <div class='footer'>
                                 <p>Thank you,</p>
-                                <p>The GHA Rinda AMS Team</p>
+                                <p>The {$SCH['name']} Team</p>
                                 <p>This is an automated message. Please do not reply to this email.</p>
                             </div>
                         </div>
@@ -118,11 +128,11 @@ if (isset($_POST['id']) && isset($_POST['status'])) {
                         </html>";
 
                     // Set headers for the email
-                    $headers = 'From: Grithall Academy <noreply@strad.africa>' . "\r\n";
+                    $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
                     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
                     // Send the email
-                    mail($email, $subject, $message, $headers);
+                    app_mail($email, $subject, $message, $headers);
                 }
             }
 

@@ -50,6 +50,6 @@ try {
     }
     
 } catch (PDOException $e) {
-    echo "<p><strong>Error:</strong> " . $e->getMessage() . "</p>";
+    error_log($e->getMessage());
 }
 ?>

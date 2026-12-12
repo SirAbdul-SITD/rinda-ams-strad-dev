@@ -1,8 +1,10 @@
 <?php
 
 require('../settings.php');
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
-$user = 1;
+$user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
 
 if (isset($_POST['teacher']) && isset($_POST['subject'])) {
 

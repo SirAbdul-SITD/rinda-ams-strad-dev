@@ -1,10 +1,13 @@
 <?php
 require('../settings.php');
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
-$user = 1;
+$user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
 
-if (isset($_POST['id']) && is_numeric($_POST['id'])) {
-    $subjectId = $_POST['id'];
+$subjectId = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+if ($subjectId !== false) {
     $status = 3;
 
     try {
@@ -21,7 +24,8 @@ if (isset($_POST['id']) && is_numeric($_POST['id'])) {
             $response = ['success' => false, 'message' => 'Subject not found or already removed.'];
         }
     } catch (PDOException $e) {
-        $response = ['success' => false, 'message' => 'Error updating removing subject: ' . $e->getMessage()];
+        error_log('remove_subject: ' . $e->getMessage());
+        $response = ['success' => false, 'message' => 'Error occurred. Please contact Admin.'];
     }
 } else {
     $response = ['success' => false, 'message' => 'Invalid subject.'];

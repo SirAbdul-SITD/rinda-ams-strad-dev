@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Remarks - Assessments | Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Remarks - Assessments | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -56,7 +56,8 @@
           </a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
               <?php
               if ($gender == 'Female') { ?>
@@ -76,14 +77,15 @@
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item" href="../profile/edit_profile.php">Edit profile</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <?php 
+    <?php
     ?>
     <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
       <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
@@ -117,24 +119,6 @@
           </li>
         </ul>
 
-        <!-- Questions -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Questions</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="question-bank.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Bank</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="generate.php">
-              <i class="fe fe-sliders fe-16"></i>
-              <span class="ml-3 item-text">Generate</span>
-            </a>
-          </li>
-        </ul>
 
         <!-- Results -->
         <p class="text-muted nav-heading mt-4 mb-1">
@@ -167,7 +151,7 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="materials.php">
+            <a class="nav-link" href="../resources/index.php">
               <i class="fe fe-file-text fe-16"></i>
               <span class="ml-3 item-text">Materials</span>
             </a>
@@ -182,7 +166,8 @@
             <div class="row align-items-center my-3">
               <div class="col">
                 <h2 class="mb-2 page-title">Result Remarks</h2>
-                <p class="mb-3">The following students are from classes assigned to you, Please select a student to add or update their result remarks</p>
+                <p class="mb-3">The following students are from classes assigned to you, Please select a student to add
+                  or update their result remarks</p>
               </div>
             </div>
             <div class="row my-4">
@@ -205,9 +190,9 @@
                         <?php
                         try {
                           // Prepare SQL statement to fetch student data
-                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, a.teacher_id, a.class_id
+                          $sql = "SELECT DISTINCT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, a.teacher_id, c.id AS class_id
             FROM students s
-            INNER JOIN classes c ON s.class_id = c.id OR s.2ndClass_id = c.id
+            INNER JOIN classes c ON s.class_id = c.id OR s.`2ndClass_id` = c.id
             LEFT JOIN assigned_classes a ON c.id = a.class_id
             WHERE s.status = 1 AND a.teacher_id = :user";
                           $stmt = $pdo->prepare($sql);
@@ -216,11 +201,11 @@
                           $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (PDOException $e) {
                           // Handle database error
-                          echo 'Error: ' . $e->getMessage();
+                          error_log($e->getMessage());
                           die();
                         }
 
-                        foreach ($students as $index => $student) : ?>
+                        foreach ($students as $index => $student): ?>
                           <tr>
                             <td>
                               <?= $index + 1 ?>
@@ -258,96 +243,7 @@
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../academics" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Academics</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Assessments</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Curriculum</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../resources" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Resources</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Target</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../profile" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-user fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary">Profile</p>
-                  </a>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
+<?php include_once __DIR__ . '/../panels.php'; ?>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
@@ -371,17 +267,6 @@
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

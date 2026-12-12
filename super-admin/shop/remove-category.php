@@ -1,12 +1,23 @@
 <?php
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 // Check if the category ID is provided
-if (isset($_POST["id"])) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && (int) ($_POST["id"] ?? 0) > 0) {
     // Retrieve the category ID from the POST request
-    $id = $_POST["id"];
+    $id = (int) $_POST["id"];
 
     try {
+        // Products in this category would disappear from the shop lists
+        $used = $pdo->prepare('SELECT COUNT(*) FROM products WHERE category_id = ?');
+        $used->execute([$id]);
+        if ($used->fetchColumn() > 0) {
+            header('Content-Type: application/json');
+            echo json_encode(['success' => false, 'message' => 'This category still has products. Move them to another category first.']);
+            exit();
+        }
+
         // Prepare SQL statement to delete the category
         $sql = "DELETE FROM product_categories WHERE category_id=?";
         $stmt = $pdo->prepare($sql);

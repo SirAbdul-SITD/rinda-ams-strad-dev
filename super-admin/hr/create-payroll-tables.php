@@ -1,14 +1,15 @@
 <?php
-// Database configuration
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "rinda_ams";
+// One-off setup script: it changes the database structure, so it must not run
+// from a browser visit. Run it from the command line if ever needed.
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit('This script is disabled.');
+}
+// One-off setup script: only a logged-in super admin may run it.
+// settings.php loads the config, checks the login and creates $pdo.
+require_once __DIR__ . '/../settings.php';
 
 try {
-    $pdo = new PDO("mysql:host=$servername;dbname=$database;charset=utf8", $username, $password);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
     // Create payroll table
     $pdo->exec("CREATE TABLE IF NOT EXISTS payroll (
         id INT PRIMARY KEY AUTO_INCREMENT,
@@ -64,6 +65,6 @@ try {
 
     echo "Payroll tables created successfully!";
 } catch (PDOException $e) {
-    echo "Error creating tables: " . $e->getMessage();
+    error_log("Error creating tables: " . $e->getMessage());
+    echo "Error creating tables. Check logs for details.";
 }
-?> 

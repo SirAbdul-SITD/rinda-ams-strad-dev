@@ -1,7 +1,8 @@
 <?php
 // Start session if not already started
 if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+    require_once __DIR__ . '/../includes/session.php';
+    secure_session_start();
 }
 
 /**
@@ -9,7 +10,7 @@ if (session_status() === PHP_SESSION_NONE) {
  * @return bool
  */
 function isLoggedIn() {
-    return isset($_SESSION['user_id']) && isset($_SESSION['email']);
+    return isset($_SESSION['user_id']) && isset($_SESSION['email']) && ($_SESSION['portal'] ?? '') === 'super-admin';
 }
 
 /**

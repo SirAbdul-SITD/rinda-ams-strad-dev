@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>All Orders - Shop | Rinda AMS</title>
+  <title>All Orders - Shop | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -34,92 +34,10 @@
   </style>
 </head>
 
-<body class="horizontal light  ">
+<body class="vertical light">
   <div class="wrapper">
-    <nav class="navbar navbar-expand-lg navbar-light bg-white flex-row border-bottom shadow">
-      <div class="container-fluid">
-        <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="index.php">
-          <span class="avatar avatar-sm mt-2">
-            <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-          </span>
-        </a>
-        <button class="navbar-toggler mt-2 mr-auto toggle-sidebar text-muted">
-          <i class="fe fe-menu navbar-toggler-icon"></i>
-        </button>
-        <div class="navbar-slide bg-white ml-lg-4" id="navbarSupportedContent">
-          <a href="#" class="btn toggle-sidebar d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-            <i class="fe fe-x"><span class="sr-only"></span></i>
-          </a>
-          <ul class="navbar-nav mr-auto">
-            <li class="nav-item active">
-              <a class="nav-link" href="index.php">
-                <span class="ml-lg-2">Dashboard</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="categories.php">
-                <span class="ml-lg-2">Product Category</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="products.php">
-                <span class="ml-lg-2">Product Management</span>
-              </a>
-            </li>
-            <li class="nav-item active">
-              <a class="nav-link text-primary" href="orders.php">
-                <span class="ml-lg-2">Orders</span>
-                <span class="mb-2 badge badge-pill badge-primary pb-0">New</span>
-              </a>
-            </li>
-
-          </ul>
-        </div>
-        <form class="form-inline ml-md-auto d-none d-lg-flex searchform text-muted">
-          <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
-        </form>
-        <ul class="navbar-nav d-flex flex-row">
-          <li class="nav-item">
-            <a class="nav-link text-muted my-2" href="./#" id="modeSwitcher" data-mode="light">
-              <i class="fe fe-sun fe-16"></i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-              <i class="fe fe-grid fe-16"></i>
-            </a>
-          </li>
-          <li class="nav-item nav-notif">
-            <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-              <i class="fe fe-bell fe-16"></i>
-              <span class="dot dot-md bg-success"></span>
-            </a>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              <span class="avatar avatar-sm mt-2">
-                <?php
-                if ($gender == 'Female') { ?>
-                  <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-                <?php } else { ?>
-                  <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-                <?php } ?>
-              </span>
-            </a>
-            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-              <div class=" col-12 text-left">
-                <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
-                <strong><?= $account_type; ?></strong>
-              </div>
-              <hr width="80%">
-              <a class="dropdown-item text-muted" href="#">Profile</a>
-              <a class="dropdown-item text-muted" href="#">Settings</a>
-              <a class="dropdown-item" href="../logout.php">Log out</a>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </nav>
+    <?php require __DIR__ . '/../includes/topbar.php'; ?>
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
 
     <main role="main" class="main-content">
       <div class="container-fluid">
@@ -151,16 +69,19 @@
                     ?>
                     <!-- Display counts in the navigation -->
                     <li class="nav-item">
-                      <a class="nav-link active bg-transparent pr-2 pl-0 text-primary" href="#">All <span class="badge badge-pill bg-primary text-white ml-2"><?php echo $all_count; ?></span></a>
+                      <a class="nav-link active bg-transparent pr-2 pl-0 text-primary" href="#">All <span
+                          class="badge badge-pill bg-primary text-white ml-2"><?php echo $all_count; ?></span></a>
                     </li>
 
                     <li class="nav-item">
-                      <a class="nav-link text-muted px-2" href="#">Processing <span class="badge badge-pill bg-white border text-muted ml-2">
+                      <a class="nav-link text-muted px-2" href="#">Processing <span
+                          class="badge badge-pill bg-white border text-muted ml-2">
                           <?php echo $processing_count; ?>
                         </span></a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link text-muted px-2" href="#">Completed <span class="badge badge-pill bg-white border text-muted ml-2">
+                      <a class="nav-link text-muted px-2" href="#">Completed <span
+                          class="badge badge-pill bg-white border text-muted ml-2">
                           <?php echo $completed_count; ?>
                         </span></a>
                     </li>
@@ -202,18 +123,23 @@
                 $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 // Loop through each order and populate the table rows
                 foreach ($orders as $order) {
+                  // Name, phone etc. come from the parent's order form: escape them.
+                  $order['id'] = (int) $order['id'];
+                  foreach (['order_ref', 'purchase_date', 'name', 'phone', 'total', 'payment', 'status'] as $__k) {
+                    $order[$__k . '_h'] = htmlspecialchars((string) ($order[$__k] ?? ''), ENT_QUOTES, 'UTF-8');
+                  }
                   echo "<tr>";
-                  echo "<td>{$order['order_ref']}</td>";
-                  echo "<td>{$order['purchase_date']}</td>";
-                  echo "<td>{$order['name']}</td>";
-                  echo "<td>{$order['phone']}</td>";
-                  echo "<td>{$order['total']}</td>";
-                  echo "<td>{$order['payment']}</td>";
+                  echo "<td>{$order['order_ref_h']}</td>";
+                  echo "<td>{$order['purchase_date_h']}</td>";
+                  echo "<td>{$order['name_h']}</td>";
+                  echo "<td>{$order['phone_h']}</td>";
+                  echo "<td>{$order['total_h']}</td>";
+                  echo "<td>{$order['payment_h']}</td>";
                   // Check the status and set the corresponding indicator
                   if ($order['status'] === 'Completed') {
-                    echo "<td><span class=\"dot dot-lg bg-success mr-2\"></span> {$order['status']}</td>";
+                    echo "<td><span class=\"dot dot-lg bg-success mr-2\"></span> {$order['status_h']}</td>";
                   } else {
-                    echo "<td><span class=\"dot dot-lg bg-warning mr-2\"></span> {$order['status']}</td>";
+                    echo "<td><span class=\"dot dot-lg bg-warning mr-2\"></span> {$order['status_h']}</td>";
                   }
 
                   echo "<td>
@@ -254,7 +180,8 @@
 
 
       <!-- Change Status Modal -->
-      <div class="modal fade" id="changeStatusModal" tabindex="-1" role="dialog" aria-labelledby="changeStatusModalLabel" aria-hidden="true">
+      <div class="modal fade" id="changeStatusModal" tabindex="-1" role="dialog"
+        aria-labelledby="changeStatusModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -273,6 +200,7 @@
                   </select>
                 </div>
                 <input type="hidden" id="orderIdInput" name="order_id">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
               </form>
             </div>
             <div class="modal-footer">
@@ -286,7 +214,8 @@
 
 
       <!-- Modal for displaying order items -->
-      <div class="modal fade" id="orderItemsModal" tabindex="-1" role="dialog" aria-labelledby="orderItemsModalLabel" aria-hidden="true">
+      <div class="modal fade" id="orderItemsModal" tabindex="-1" role="dialog" aria-labelledby="orderItemsModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -306,113 +235,8 @@
       </div>
 
 
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../administration/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../academics/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-white">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      
+      
     </main> <!-- main -->
 
 
@@ -534,42 +358,42 @@
         ['bold', 'italic', 'underline', 'strike'],
         ['blockquote', 'code-block'],
         [{
-            'header': 1
-          },
-          {
-            'header': 2
-          }
+          'header': 1
+        },
+        {
+          'header': 2
+        }
         ],
         [{
-            'list': 'ordered'
-          },
-          {
-            'list': 'bullet'
-          }
+          'list': 'ordered'
+        },
+        {
+          'list': 'bullet'
+        }
         ],
         [{
-            'script': 'sub'
-          },
-          {
-            'script': 'super'
-          }
+          'script': 'sub'
+        },
+        {
+          'script': 'super'
+        }
         ],
         [{
-            'indent': '-1'
-          },
-          {
-            'indent': '+1'
-          }
+          'indent': '-1'
+        },
+        {
+          'indent': '+1'
+        }
         ], // outdent/indent
         [{
           'direction': 'rtl'
         }], // text direction
         [{
-            'color': []
-          },
-          {
-            'background': []
-          }
+          'color': []
+        },
+        {
+          'background': []
+        }
         ], // dropdown with defaults from theme
         [{
           'align': []
@@ -584,14 +408,14 @@
       });
     }
     // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function() {
+    (function () {
       'use strict';
-      window.addEventListener('load', function() {
+      window.addEventListener('load', function () {
         // Fetch all the forms we want to apply custom Bootstrap validation styles to
         var forms = document.getElementsByClassName('needs-validation');
         // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function(form) {
-          form.addEventListener('submit', function(event) {
+        var validation = Array.prototype.filter.call(forms, function (form) {
+          form.addEventListener('submit', function (event) {
             if (form.checkValidity() === false) {
               event.preventDefault();
               event.stopPropagation();
@@ -622,23 +446,12 @@
     }
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 
   <script>
-    document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("DOMContentLoaded", function () {
       var searchInput = document.getElementById('searchInput');
 
-      searchInput.addEventListener('keyup', function() {
+      searchInput.addEventListener('keyup', function () {
         var searchValue = searchInput.value.trim();
 
         // Send an AJAX request to fetch search results
@@ -649,7 +462,7 @@
     function fetchSearchResults(searchValue) {
       // Make an AJAX request to fetch search results
       var xhr = new XMLHttpRequest();
-      xhr.onreadystatechange = function() {
+      xhr.onreadystatechange = function () {
         if (this.readyState == 4 && this.status == 200) {
           // Update the table with the search results
           updateTable(JSON.parse(this.responseText));
@@ -663,24 +476,30 @@
       var tableBody = document.querySelector("#dataTable-1 tbody");
       tableBody.innerHTML = '';
 
-      data.forEach(function(order) {
+      // Order fields come from parents: escape before building HTML.
+      var esc = function (v) {
+        return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      };
+      data.forEach(function (order) {
         var newRow = document.createElement('tr');
         newRow.innerHTML = `
-            <td>${order.order_ref}</td>
-            <td>${order.purchase_date}</td>
-            <td>${order.name}</td>
-            <td>${order.phone}</td>
-            <td>${order.total}</td>
-            <td>${order.payment}</td>
-            <td><span class="dot dot-lg bg-${order.status === 'Completed' ? 'success' : 'warning'} mr-2"></span> ${order.status}</td>
+            <td>${esc(order.order_ref)}</td>
+            <td>${esc(order.purchase_date)}</td>
+            <td>${esc(order.name)}</td>
+            <td>${esc(order.phone)}</td>
+            <td>${esc(order.total)}</td>
+            <td>${esc(order.payment)}</td>
+            <td><span class="dot dot-lg bg-${order.status === 'Completed' ? 'success' : 'warning'} mr-2"></span> ${esc(order.status)}</td>
             <td>
                 <div class="dropdown">
                     <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                     </button>
                     <div class="dropdown-menu dropdown-menu-right">
-                        <a class="dropdown-item view-items-link" data-order-id="${order.id}" href="#">View Items</a>
-                        <a class="dropdown-item change-status-link" data-order-id="${order.id}" href="#">Change label</a>
+                        <a class="dropdown-item view-items-link" data-order-id="${esc(order.id)}" href="#">View Items</a>
+                        <a class="dropdown-item change-status-link" data-order-id="${esc(order.id)}" href="#">Change label</a>
                         <a class="dropdown-item" href="#">Send Receipt</a>
                     </div>
                 </div>
@@ -708,14 +527,14 @@
 
       document.body.appendChild(popup);
 
-      setTimeout(function() {
+      setTimeout(function () {
         popup.remove();
       }, 1000);
     }
 
 
     // JavaScript code to handle click event of "View Items" link
-    $(document).on('click', '.view-items-link', function() {
+    $(document).on('click', '.view-items-link', function () {
       var orderId = $(this).data('order-id');
 
       // AJAX request to fetch order items
@@ -725,11 +544,11 @@
         data: {
           order_id: orderId
         },
-        success: function(response) {
+        success: function (response) {
           $('#orderItemsList').html(response);
           $('#orderItemsModal').modal('show');
         },
-        error: function(xhr, status, error) {
+        error: function (xhr, status, error) {
           console.error('Error fetching order items:', error);
         }
       });
@@ -737,7 +556,8 @@
 
 
     // Handle click on "Change status" dropdown item
-    $('.change-status-link').click(function() {
+    // Delegated so rows redrawn by the search box work too.
+    $(document).on('click', '.change-status-link', function () {
       // Get the order ID from the data attribute
       var orderId = $(this).data('order-id');
 
@@ -750,7 +570,7 @@
 
 
     // Handle click on "Save changes" button in the modal
-    $('#saveStatusBtn').click(function() {
+    $('#saveStatusBtn').click(function () {
       // Get the form data
       var formData = $('#changeStatusForm').serialize();
 
@@ -759,20 +579,19 @@
         url: 'update_status.php', // Replace with your PHP file handling the update
         method: 'POST',
         data: formData,
-        success: function(response) {
+        success: function (response) {
           // Handle success response
           displayPopup(response, true);
           // console.log(response);
           // Close the modal
           $('#changeStatusModal').modal('hide');
           // Optionally, reload or update the page content
-          setTimeout(function() {
+          setTimeout(function () {
             location.reload();
           }, 1000);
         },
-        error: function(xhr, status, error) {
-          // Handle error response
-          console.error(xhr.responseText);
+        error: function (xhr) {
+          displayPopup(xhr.responseText || 'Could not update the order status.', false);
         }
       });
     });

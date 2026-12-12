@@ -1,38 +1,25 @@
 <?php
-require '../settings.php';
+// JSON endpoint kept for older screens: approve / reject / cancel a leave
+// request. Same rules as the Leave page (CSRF, allowed decisions only,
+// records who decided, emails the staff member).
+declare(strict_types=1);
+require_once __DIR__ . '/../settings.php';
+require_once __DIR__ . '/../../includes/hr.php';
+header('Content-Type: application/json');
+hr_ensure($pdo);
 
-// Check if the request method is POST
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Check if the required parameters are present in the POST data
-    if (isset($_POST['id']) && isset($_POST['status'])) {
-        // Sanitize and validate the input
-        $Id = filter_var($_POST['id'], FILTER_SANITIZE_NUMBER_INT); // Change 'Id' to 'id'
-        $status = $_POST['status'];
-
-        // Update the student status in the database
-        $sql = "UPDATE leave_applications SET status = :status WHERE id = :Id";
-
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
-        $stmt->bindParam(':Id', $Id, PDO::PARAM_INT);
-
-        if ($stmt->execute()) {
-            // Return success response
-            echo json_encode(['success' => true, 'message' => 'Request status updated successfully']);
-            exit();
-        } else {
-            // Return error response if the query fails
-            echo json_encode(['success' => false, 'message' => 'Failed to update request status']);
-            exit();
-        }
-    } else {
-        // Return error response if required parameters are missing
-        echo json_encode(['success' => false, 'message' => 'Missing parameters']);
-        exit();
-    }
-} else {
-    // Return error response if the request method is not POST
-    echo json_encode(['success' => false, 'message' => 'Invalid request method']);
-    exit();
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+    echo json_encode(['success' => false, 'message' => 'Your session expired. Reload the page and try again.']);
+    exit;
 }
-?>
+$map = ['approved' => 'approved', 'rejected' => 'rejected', 'cancelled' => 'cancelled', 'canceled' => 'cancelled', 'terminated' => 'cancelled'];
+$decision = $map[strtolower((string) ($_POST['status'] ?? ''))] ?? '';
+if ($decision === '') {
+    echo json_encode(['success' => false, 'message' => 'Unknown status.']);
+    exit;
+}
+[$ok, $msg] = hr_leave_decide($pdo, (int) ($_POST['id'] ?? 0), $decision, (int) $user_id, (string) ($_POST['note'] ?? ''), $SCH);
+if ($ok) {
+    activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Leave ' . $decision, 'hr/change-request-status.php', 'leave=' . (int) $_POST['id']);
+}
+echo json_encode(['success' => $ok, 'message' => $msg]);

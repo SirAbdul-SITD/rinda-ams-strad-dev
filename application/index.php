@@ -1,4 +1,8 @@
-<?php require('db.php'); ?>
+<?php require('db.php');
+$statusError = $_SESSION['status_error'] ?? '';
+unset($_SESSION['status_error']);
+$schoolName = htmlspecialchars((string) ($SCH['name'] ?? 'Rinda AMS'), ENT_QUOTES, 'UTF-8');
+?>
 <!doctype html>
 <html lang="en">
 
@@ -7,8 +11,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="">
-    <link rel="icon" href="favicon.ico">
-    <title>Rinda AMS - Rinda AMS</title>
+    <link rel="icon" href="logo.jpg">
+    <title>Admissions | <?= $schoolName ?></title>
     <!-- Simple bar CSS -->
     <link rel="stylesheet" href="css/simplebar.css">
     <!-- Fonts CSS -->
@@ -232,6 +236,9 @@
                             </div>
                         </div>
 
+                        <?php if ($statusError !== ''): ?>
+                            <div class="alert alert-danger"><?= htmlspecialchars($statusError, ENT_QUOTES, 'UTF-8') ?></div>
+                        <?php endif; ?>
                         <div class="row my-4">
                             <div class="col-md-6">
                                 <div class="card shadow bg-primary text-center mb-4">
@@ -253,7 +260,7 @@
                                         </span>
                                         <h3 class="h4 mt-4 mb-1 text-white">Apply for Admission</h3>
                                         <p class="text-white mb-4">Ready to take the first step towards securing a bright future for your child? Start our easy online application process today and take the first step towards joining our school community.</p>
-                                        <a href="chat-select.php" class="btn btn-lg bg-success-light text-white" data-toggle="modal" data-target="#startModal">Start Application<i class="fe fe-arrow-right fe-16 ml-2"></i></a>
+                                        <a href="#" class="btn btn-lg bg-success-light text-white" data-toggle="modal" data-target="#startModal">Start Application<i class="fe fe-arrow-right fe-16 ml-2"></i></a>
                                     </div> <!-- .card-body -->
                                 </div> <!-- .card -->
                             </div> <!-- .col-md-->
@@ -262,117 +269,6 @@
                     </div> <!-- .col-12 -->
                 </div> <!-- .row -->
             </div> <!-- .container-fluid -->
-
-            <!-- Notifications modal -->
-            <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-                <div class="modal-dialog modal-sm" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-                        </div>
-                        <div class="modal-body">
-                            <div class="list-group list-group-flush my-n3">
-                                <div class="list-group-item bg-transparent">
-                                    <div class="row align-items-center">
-                                        <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                                            <div class="my-0 text-muted small">No notifications available</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div> <!-- / .list-group -->
-                        </div>
-                        <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <div class="modal-body px-5">
-                            <div class="row align-items-center">
-                                <div class="col-6 text-center">
-                                    <a href="#" style="text-decoration: none;">
-                                        <div class="squircle bg-primary justify-content-center">
-                                            <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                                        </div>
-                                        <p class="text-primary">Dashboard</p>
-                                    </a>
-                                </div>
-                                <div class="col-6 text-center">
-                                    <a href="#" style="text-decoration: none;" class="text-success">
-                                        <div class="squircle bg-success justify-content-center">
-                                            <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                                        </div>
-                                        <p>Academics</p>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="row align-items-center">
-                                <div class="col-6 text-center">
-                                    <a href="lms" style="text-decoration: none;">
-                                        <div class="squircle bg-primary justify-content-center">
-                                            <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                                        </div>
-                                        <p class="text-primary">E-Learning</p>
-                                    </a>
-                                </div>
-                                <div class="col-6 text-center">
-                                    <a href="messages" style="text-decoration: none;">
-                                        <div class="squircle bg-primary justify-content-center">
-                                            <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                                        </div>
-                                        <p class="text-primary">Messages</p>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="row align-items-center">
-                                <div class="col-6 text-center">
-                                    <a href="shop" style="text-decoration: none;">
-                                        <div class="squircle bg-primary justify-content-center">
-                                            <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                                        </div>
-                                        <p class="text-primary">Shop</p>
-                                    </a>
-                                </div>
-                                <div class="col-6 text-center">
-                                    <a href="hr/" style="text-decoration: none;">
-                                        <div class="squircle bg-primary justify-content-center text-white">
-                                            <i class="fe fe-users fe-32 align-self-center"></i>
-                                        </div>
-                                        <p class="text-primary">HR</p>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="row align-items-center">
-                                <div class="col-6 text-center">
-                                    <a href="assessments" style="text-decoration: none;">
-                                        <div class="squircle bg-primary justify-content-center">
-                                            <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                                        </div>
-                                        <p class="text-primary">Assessments</p>
-                                    </a>
-                                </div>
-                                <div class="col-6 text-center">
-                                    <a href="settings" style="text-decoration: none;">
-                                        <div class="squircle bg-primary justify-content-center">
-                                            <i class="fe fe-settings fe-32 align-self-center text-white"></i>
-                                        </div>
-                                        <p class="text-primary">Settings</p>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
             <!-- Check Status -->
             <div class="modal fade" id="checkModal" tabindex="-1" role="dialog" aria-labelledby="checkModalTitle" aria-hidden="true">
@@ -383,8 +279,11 @@
                                 <h5 class="modal-title text-center" id="checkModalTitle">Check Application Status</h5>
                             </div>
                             <div class="modal-body">
-                                <p>Enter your application reference number (sent to your email at the start of your application process) to check the status of your application.</p>
-                                <input type="text" name="ref" id="ref" class="form-control w-100" required placeholder="GHA_1720248555">
+                                <p>Enter your application reference number (sent to your email when you started the application) and the same email address.</p>
+                                <label for="ref" class="small mb-1">Reference number</label>
+                                <input type="text" name="ref" id="ref" class="form-control w-100 mb-3" required placeholder="e.g. GHA_1720248555" autocomplete="off">
+                                <label for="status_email" class="small mb-1">Email address</label>
+                                <input type="email" name="email" id="status_email" class="form-control w-100" required placeholder="example@email.com">
                             </div>
                             <div class="modal-footer">
                                 <button type="submit" class="btn mb-2 btn-primary w-100">Check Status</button>
@@ -403,7 +302,7 @@
                         </div>
                         <form id="start-new">
                             <div class="modal-body">
-                                <p>Enter your email to receive your application reference number and subsiquent update on your update application.</p>
+                                <p>Enter your email to receive your application reference number and subsequent updates on your application.</p>
                                 <input type="email" name="email" id="email" class="form-control w-100" required placeholder="example@email.com">
                             </div>
                             <div class="modal-footer">
@@ -423,7 +322,7 @@
                         </div>
                         <form id="proceed-new" action="application.php">
                             <div class="modal-body">
-                                <p class="text-center">Your application has been initialised successfully. Here if your reference number below. A copy of the reference number has been sent to your email address. Please click proceed to start filling the form.</p>
+                                <p class="text-center">Your application has been initialised successfully. Here is your reference number. A copy of the reference number has been sent to your email address. Please click proceed to start filling the form.</p>
                                 <input type="text" disabled name="ref" id="ref_number" class="form-control w-100 text-center" required placeholder="">
                             </div>
                             <div class="modal-footer">
@@ -440,13 +339,13 @@
                     <div class="card col-12 loader">
                         <div class="mt-4" style="align-self: center">
                             <div class="logo mb-3">
-                                <img src="logo.jpg" alt="Grit Hall Academy Logo">
+                                <img src="logo.jpg" alt="">
                                 <div class="clock">
                                     <div class="hand hour"></div>
                                     <div class="hand minute"></div>
                                 </div>
                             </div>
-                            <strong>Proccessing <span class="dot-flashing"></span></strong>
+                            <strong>Processing <span class="dot-flashing"></span></strong>
                         </div>
                     </div>
                 </div>
@@ -675,15 +574,6 @@
         }
     </script>
     <script src="js/apps.js"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        gtag('js', new Date());
-        gtag('config', 'UA-56159088-1');
-    </script>
 
     <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
@@ -721,13 +611,18 @@
                                     backdrop: 'static',
                                     keyboard: false
                                 });
+                            } else {
+                                alert(response.message || 'Your application could not be started. Please try again.');
+                                $('#startModal').modal('show');
                             }
                         }, 500);
                     },
                     error: function(xhr, status, error) {
-                        $('#loadingModal').modal('hide');
-                        console.error(xhr, status, error);
-                        // Handle errors if any
+                        setTimeout(function() {
+                            $('#loadingModal').modal('hide');
+                            alert('Your application could not be started. Please check your connection and try again.');
+                            $('#startModal').modal('show');
+                        }, 500);
                     }
                 });
             });

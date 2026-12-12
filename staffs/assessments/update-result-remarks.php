@@ -3,6 +3,8 @@
 header('Content-Type: application/json');
 
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 function checkEmpty($input)
 {
@@ -12,6 +14,13 @@ function checkEmpty($input)
 $student_id = checkEmpty($_POST['student_id']);
 $session = checkEmpty($_POST['session']);
 $term = checkEmpty($_POST['term']);
+
+// Only a class teacher of the student's class may save its result details.
+require_once __DIR__ . '/staff-scope.php';
+if (!staff_can_remark_student($pdo, $user_id, $student_id, $session, $term)) {
+    echo json_encode(['success' => false, 'message' => "You are not a class teacher of this student's class."]);
+    exit;
+}
 $class_teacher = checkEmpty($_POST['class_teacher']);
 $primary_head = checkEmpty($_POST['primary_head']);
 $islamiyya_teacher = checkEmpty($_POST['islamiyya_teacher']);
@@ -49,5 +58,5 @@ try {
 
     echo json_encode(['success' => true, 'message' => 'Record saved successfully']);
 } catch (Exception $e) {
-    echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
+    echo json_encode(['success' => false, 'message' => 'An error occurred. Please try again.']);
 }

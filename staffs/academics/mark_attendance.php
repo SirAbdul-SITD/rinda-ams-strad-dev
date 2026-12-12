@@ -1,6 +1,6 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
 error_reporting(E_ALL);
 
 require('../settings.php');
@@ -14,28 +14,73 @@ $stmt = $pdo->prepare('SELECT c.id, c.class FROM classes c INNER JOIN assigned_c
 $stmt->execute([$user_id]);
 $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+// Only the classes this teacher is assigned to.
+$classIds = array_map('intval', array_column($classes, 'id'));
+$today = date('Y-m-d');
+$validDate = function ($d) use ($today) {
+    $dt = DateTime::createFromFormat('Y-m-d', (string) $d);
+    return ($dt && $dt->format('Y-m-d') === $d && $d <= $today) ? $d : null;
+};
+
 // Handle attendance submission
 $message = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['class_id'], $_POST['attendance_date'], $_POST['attendance'])) {
-    $class_id = $_POST['class_id'];
-    $attendance_date = $_POST['attendance_date'];
-    $attendance = $_POST['attendance']; // [student_id => status]
-    $success = true;
-    foreach ($attendance as $student_id => $status) {
-        // Upsert attendance record
-        $stmt = $pdo->prepare('REPLACE INTO attendance (student_id, class_id, date, status, marked_by) VALUES (?, ?, ?, ?, ?)');
-        if (!$stmt->execute([$student_id, $class_id, $attendance_date, $status, $user_id])) {
-            $success = false;
+    $class_id = (int) $_POST['class_id'];
+    $attendance_date = $validDate((string) $_POST['attendance_date']);
+    $attendance = is_array($_POST['attendance']) ? $_POST['attendance'] : []; // [student_id => status]
+    if (!hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+        $message = '<div class="alert alert-danger">Your session expired. Reload the page and save again.</div>';
+    } elseif (!in_array($class_id, $classIds, true)) {
+        $message = '<div class="alert alert-danger">You can only mark attendance for your own classes.</div>';
+    } elseif ($attendance_date === null) {
+        $message = '<div class="alert alert-danger">Choose a valid date (today or earlier).</div>';
+    } else {
+        // Students actually in this class (main or second class).
+        $in = $pdo->prepare('SELECT id FROM students WHERE status = 1 AND (class_id = ? OR `2ndClass_id` = ?)');
+        $in->execute([$class_id, $class_id]);
+        $classStudents = array_map('intval', $in->fetchAll(PDO::FETCH_COLUMN));
+        $find = $pdo->prepare('SELECT id FROM attendance WHERE student_id = ? AND class_id = ? AND date = ? ORDER BY id LIMIT 1');
+        $upd = $pdo->prepare('UPDATE attendance SET status = ?, marked_by = ? WHERE id = ?');
+        $ins = $pdo->prepare('INSERT INTO attendance (student_id, class_id, date, status, marked_by) VALUES (?, ?, ?, ?, ?)');
+        $saved = 0; $skipped = 0;
+        try {
+            $pdo->beginTransaction();
+            foreach ($attendance as $student_id => $status) {
+                $student_id = (int) $student_id;
+                if (!in_array($student_id, $classStudents, true) || !in_array($status, ['Present', 'Absent'], true)) {
+                    $skipped++;
+                    continue;
+                }
+                // Re-saving the same day updates that day's mark instead of adding another row.
+                $find->execute([$student_id, $class_id, $attendance_date]);
+                $existing = $find->fetchColumn();
+                if ($existing) {
+                    $upd->execute([$status, $user_id, $existing]);
+                } else {
+                    $ins->execute([$student_id, $class_id, $attendance_date, $status, $user_id]);
+                }
+                $saved++;
+            }
+            $pdo->commit();
+            $message = '<div class="alert alert-success">Attendance saved for ' . $saved . ' student(s) on ' . htmlspecialchars($attendance_date) . '.'
+                . ($skipped ? ' ' . $skipped . ' entr' . ($skipped === 1 ? 'y was' : 'ies were') . ' skipped.' : '') . '</div>';
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            error_log('mark_attendance: ' . $e->getMessage());
+            $message = '<div class="alert alert-danger">Error saving attendance.</div>';
         }
     }
-    $message = $success ? '<div class="alert alert-success">Attendance saved successfully!</div>' : '<div class="alert alert-danger">Error saving attendance.</div>';
 }
 
 // Fetch students for selected class
 $students = [];
-if (isset($_GET['class_id']) && $_GET['class_id']) {
-    $stmt = $pdo->prepare('SELECT id, firstName, lastName FROM students WHERE class_id = ? AND status = 1');
-    $stmt->execute([$_GET['class_id']]);
+$selClass = (int) ($_GET['class_id'] ?? 0);
+$selDate = $validDate((string) ($_GET['attendance_date'] ?? '')) ?? $today;
+if ($selClass && in_array($selClass, $classIds, true)) {
+    $stmt = $pdo->prepare('SELECT id, firstName, lastName FROM students WHERE (class_id = ? OR `2ndClass_id` = ?) AND status = 1 ORDER BY firstName, lastName');
+    $stmt->execute([$selClass, $selClass]);
     $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 ?>
@@ -55,20 +100,22 @@ if (isset($_GET['class_id']) && $_GET['class_id']) {
               <select class="form-control" id="class_id" name="class_id" required onchange="this.form.submit()">
                 <option value="">-- Select Class --</option>
                 <?php foreach ($classes as $c): ?>
-                  <option value="<?= $c['id'] ?>" <?= (isset($_GET['class_id']) && $_GET['class_id'] == $c['id']) ? 'selected' : '' ?>><?= htmlspecialchars($c['class']) ?></option>
+                  <option value="<?= (int) $c['id'] ?>" <?= $selClass === (int) $c['id'] ? 'selected' : '' ?>><?= htmlspecialchars($c['class']) ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
             <div class="form-group col-md-3">
               <label for="attendance_date">Date</label>
-              <input type="date" class="form-control" id="attendance_date" name="attendance_date" value="<?= date('Y-m-d') ?>" required>
+              <input type="date" class="form-control" id="attendance_date" name="attendance_date" value="<?= htmlspecialchars($selDate) ?>" max="<?= $today ?>" required onchange="if (this.form.class_id.value) this.form.submit()">
             </div>
           </div>
         </form>
         <?php if ($students): ?>
         <form method="post">
-          <input type="hidden" name="class_id" value="<?= htmlspecialchars($_GET['class_id']) ?>">
-          <input type="hidden" name="attendance_date" value="<?= date('Y-m-d') ?>">
+          <input type="hidden" name="class_id" value="<?= $selClass ?>">
+          <input type="hidden" name="attendance_date" value="<?= htmlspecialchars($selDate) ?>">
+          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+          <p class="text-muted">Marking attendance for <strong><?= htmlspecialchars(date('l, j F Y', strtotime($selDate))) ?></strong>.</p>
           <table class="table table-bordered">
             <thead>
               <tr>
@@ -81,10 +128,9 @@ if (isset($_GET['class_id']) && $_GET['class_id']) {
                 <tr>
                   <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName']) ?></td>
                   <td>
-                    <select name="attendance[<?= $student['id'] ?>]" class="form-control" required>
+                    <select name="attendance[<?= (int) $student['id'] ?>]" class="form-control" required>
                       <option value="Present">Present</option>
                       <option value="Absent">Absent</option>
-                      <option value="Late">Late</option>
                     </select>
                   </td>
                 </tr>
@@ -93,7 +139,7 @@ if (isset($_GET['class_id']) && $_GET['class_id']) {
           </table>
           <button type="submit" class="btn btn-primary">Save Attendance</button>
         </form>
-        <?php elseif(isset($_GET['class_id'])): ?>
+        <?php elseif ($selClass): ?>
           <div class="alert alert-warning">No students found for this class.</div>
         <?php endif; ?>
       </div>

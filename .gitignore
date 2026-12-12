@@ -1,0 +1,49 @@
+# Environment configuration
+.env
+
+# Error logs
+error_log
+*/error_log
+*/*/error_log
+
+# OS files
+.DS_Store
+*/.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Debug/test files
+test_*.php
+debug_*.php
+temp.php
+testground.php
+
+# School logo uploaded from Settings (original kept for "Restore")
+uploads/school/
+
+# E-learning uploads (materials, assignment attachments, homework handed in).
+# Only NEW files are ignored; files already in git stay tracked so a
+# `git pull` on a live server never deletes them.
+super-admin/lms/uploads/**
+!super-admin/lms/uploads/**/
+!super-admin/lms/uploads/.htaccess
+
+# Private uploads: HR staff documents and parent application documents stay on
+# the server, never in git. Only the folder guards are tracked.
+uploads/staff-documents/*
+!uploads/staff-documents/.htaccess
+uploads/application-documents/*
+!uploads/application-documents/.htaccess
+# Staff photos uploaded in HR or the staff portal (the two default pictures stay tracked).
+uploads/staff-profiles/*
+!uploads/staff-profiles/1.jpeg
+!uploads/staff-profiles/2.jpeg
+!uploads/staff-profiles/.htaccess
+
+# Sign-in counters and known web addresses (includes/login-guard.php)
+uploads/.private/

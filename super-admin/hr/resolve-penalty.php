@@ -1,5 +1,7 @@
 <?php
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 header('Content-Type: application/json');
 
@@ -28,7 +30,7 @@ try {
     }
 
     // Update the penalty status to resolved
-    $update_query = "UPDATE penalties SET status = 'resolved' WHERE id = ?";
+    $update_query = "UPDATE penalties SET status = 'resolved', resolved_at = CURRENT_TIMESTAMP WHERE id = ?";
     $update_stmt = $pdo->prepare($update_query);
     $result = $update_stmt->execute([$penalty_id]);
 

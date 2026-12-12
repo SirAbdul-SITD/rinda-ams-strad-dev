@@ -1,0 +1,18 @@
+# Security: never serve database dumps, logs, environment files or backups,
+# and don't list folder contents.
+Options -Indexes
+
+<IfModule mod_authz_core.c>
+  <FilesMatch "(\.(sql|log|bak|sh)$)|(^\.env)">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "(\.(sql|log|bak|sh)$)|(^\.env)">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>
+
+# Database setup files are for importing on the server, not for the web.
+RedirectMatch 404 /new\sdatabase/

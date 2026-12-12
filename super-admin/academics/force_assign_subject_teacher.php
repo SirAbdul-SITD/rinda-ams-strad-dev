@@ -1,13 +1,15 @@
 <?php
 
 require('../settings.php');
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
-$user = 1; 
+$user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
 
-if (isset($_POST['teacher']) && isset($_POST['subject'])) {
+$teacher = filter_var($_POST['teacher'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+$subject = filter_var($_POST['subject'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 
-    $teacher = $_POST['teacher'];
-    $subject = $_POST['subject'];
+if ($teacher !== false && $subject !== false) {
 
     try {
         // First, remove any existing assignment for this subject
@@ -28,7 +30,8 @@ if (isset($_POST['teacher']) && isset($_POST['subject'])) {
         $response = ['success' => true, 'message' => 'Subject Force Assigned Successfully.'];
 
     } catch (PDOException $e) {
-        $response = ['success' => false, 'message' => 'Database error: ' . $e->getMessage()];
+        error_log('force_assign_subject_teacher: ' . $e->getMessage());
+        $response = ['success' => false, 'message' => 'Error occurred. Please contact Admin.'];
     }
 
 } else {

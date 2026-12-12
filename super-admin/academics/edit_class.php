@@ -1,51 +1,85 @@
 <?php
+declare(strict_types=1);
 
 require('../settings.php');
 
-$user = 1;
+header('Content-Type: application/json; charset=utf-8');
 
-if (isset($_POST['id']) && isset($_POST['newName'])) {
-    $classId = $_POST['id'];
-    $newName = $_POST['newName'];
+function respond(array $payload, int $statusCode = 200): void
+{
+    http_response_code($statusCode);
+    echo json_encode($payload);
+    exit;
+}
 
-    // Fetch the class's section
-    $query = "SELECT section_id FROM classes WHERE id = :classId";
-    $stmt = $pdo->prepare($query);
-    $stmt->bindParam(':classId', $classId, PDO::PARAM_INT);
-    $stmt->execute();
-    $result = $stmt->fetch(PDO::FETCH_ASSOC);
+/**
+ * CSRF
+ * Make sure your AJAX includes csrf_token (add it in classes.php JS POST).
+ */
+$csrf = $_POST['csrf_token'] ?? '';
+if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    respond(['success' => false, 'message' => 'Invalid session. Please refresh and try again.'], 419);
+}
 
-    if ($result) {
-        $classSection = $result['section_id'];
+/**
+ * Inputs
+ */
+$idRaw = $_POST['id'] ?? null;
+$newNameRaw = $_POST['newName'] ?? '';
 
-        // Check if a class with the new name exists in the same section
-        $query = "SELECT id FROM classes WHERE class = :newName AND section_id = :classSection";
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':newName', $newName, PDO::PARAM_STR);
-        $stmt->bindParam(':classSection', $classSection, PDO::PARAM_INT);
-        $stmt->execute();
-        $existingClass = $stmt->fetch(PDO::FETCH_ASSOC);
+$classId = filter_var($idRaw, FILTER_VALIDATE_INT);
+$newName = is_string($newNameRaw) ? trim($newNameRaw) : '';
 
-        if ($existingClass) {
-            $response = ['success' => false, 'message' => 'A class with the same name already exists in this section.'];
-        } else {
-            // Update the class's name
-            $updateQuery = "UPDATE classes SET class = :newName, modified_by = :user WHERE id = :classId";
-            $updateStmt = $pdo->prepare($updateQuery);
-            $updateStmt->bindParam(':newName', $newName, PDO::PARAM_STR);
-            $updateStmt->bindParam(':user', $user, PDO::PARAM_INT);
-            $updateStmt->bindParam(':classId', $classId, PDO::PARAM_INT);
-            $updateStmt->execute();
+if ($classId === false || $classId <= 0 || $newName === '') {
+    respond(['success' => false, 'message' => 'Invalid request.'], 422);
+}
 
-            $response = ['success' => true, 'message' => 'Class name updated successfully.'];
-        }
-    } else {
-        $response = ['success' => false, 'message' => 'Class not found.'];
+/**
+ * Who modified it
+ */
+$user = (int) ($_SESSION['user_id'] ?? $_SESSION['staff_id'] ?? 1);
+
+try {
+    // Fetch class section
+    $stmt = $pdo->prepare("SELECT section_id, class FROM classes WHERE id = :id LIMIT 1");
+    $stmt->execute([':id' => $classId]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$row) {
+        respond(['success' => false, 'message' => 'Class not found.'], 404);
     }
 
-    echo json_encode($response);
-} else {
-    $response = ['success' => false, 'message' => 'Invalid request.'];
-    echo json_encode($response);
+    $sectionId = (int) $row['section_id'];
+
+    // Duplicate check within same section (exclude the same class id)
+    $dupSql = "
+        SELECT 1
+        FROM classes
+        WHERE section_id = :section_id
+          AND id <> :id
+          AND LOWER(TRIM(class)) = LOWER(TRIM(:class))
+        LIMIT 1
+    ";
+    $dup = $pdo->prepare($dupSql);
+    $dup->execute([
+        ':section_id' => $sectionId,
+        ':id' => $classId,
+        ':class' => $newName,
+    ]);
+
+    if ($dup->fetchColumn()) {
+        respond(['success' => false, 'message' => 'A class with the same name already exists in this section.'], 409);
+    }
+
+    // Update
+    $upd = $pdo->prepare("UPDATE classes SET class = :class, modified_by = :user WHERE id = :id");
+    $upd->execute([
+        ':class' => $newName,
+        ':user' => $user,
+        ':id' => $classId,
+    ]);
+
+    respond(['success' => true, 'message' => 'Class name updated successfully.']);
+} catch (Throwable $e) {
+    respond(['success' => false, 'message' => 'Error occurred. Please contact Admin.'], 500);
 }
-?>

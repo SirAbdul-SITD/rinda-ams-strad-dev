@@ -1,512 +1,227 @@
-<?php require '../settings.php';
-?>
-<!doctype html>
-<html lang="en">
+<?php
+// HR > Leave: every leave request in one place. pending-leave.php and
+// approved-leave.php include this file with a different starting filter.
+//   - file a request for a staff member (optionally approve it at once)
+//   - approve / reject pending requests with a note; the staff member is emailed
+//   - cancel approved leave that has not finished
+// Requests have a first and last day; only Monday-Friday count, and each
+// category's days are a yearly entitlement (see Leave Balances).
+declare(strict_types=1);
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Application - Leave | Rinda AMS</title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="../css/feather.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .card {
-      border-radius: 8px;
-    }
+$leaveView = $leaveView ?? 'all';
+$pageTitle  = ['pending' => 'Pending Leave', 'approved' => 'Approved Leave'][$leaveView] ?? 'Leave Applications';
+$activePage = 'leave';
 
-    .popup {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      padding: 10px 20px;
-      border-radius: 5px;
-      font-size: 14px;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
-      color: #fff;
-    }
+require_once __DIR__ . '/../settings.php';
+require_once __DIR__ . '/../../includes/hr.php';
+require_once __DIR__ . '/../includes/dash.php';
 
-    .popup.success {
-      background-color: #4CAF50;
-      color: #fff;
-    }
+hr_ensure($pdo);
+$h = 'dash_h';
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrf = $_SESSION['csrf_token'];
+$self = basename($_SERVER['SCRIPT_NAME']);
 
-    .popup.error {
-      background-color: #F44336;
-      color: white;
-    }
-
-    .popup i {
-      margin-right: 5px;
-    }
-
-    @media (max-width: 768px) {
-      .desktop {
-        display: none;
-        min-width: 720px;
-      }
-    }
-
-
-    @media (min-width: 768px) {
-      .mobile {
-        display: none;
-        min-width: 720px;
-      }
-    }
-  </style>
-</head>
-
-<body class="vertical  light  ">
-  <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search" placeholder="Type something..." aria-label="Search">
-      </form>
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item text-muted" href="#">Profile</a>
-            <a class="dropdown-item text-muted" href="#">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
-              <g>
-                <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
-                <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
-                <polygon class="st0" points="78,33 15,33 24,15 87,15 	" />
-              </g>
-            </svg>
-          </a>
-        </div>
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Staffs</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-home fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="staff.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Staffs Directory</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="department.php">
-              <i class="fe fe-users fe-16"></i>
-              <span class="ml-3 item-text">Department</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="designation.php">
-              <i class="fe fe-book fe-16"></i>
-              <span class="ml-3 item-text">Designation</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="attendance.php">
-              <i class="fe fe-calendar fe-16"></i>
-              <span class="ml-3 item-text">Attendance</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="fingerprints.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Fingerprints</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="penalties.php">
-              <i class="fe fe-alert-triangle fe-16"></i>
-              <span class="ml-3 item-text">Penalties</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="penalties-types.php">
-              <i class="fe fe-list fe-16"></i>
-              <span class="ml-3 item-text">Penalty Types</span>
-            </a>
-          </li>
-        </ul>
-
-        <!-- Leave -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Leave</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="leave-application.php">
-              <i class="fe fe-home fe-16"></i>
-              <span class="ml-3 item-text">Leave Application</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="leave-category.php">
-              <i class="fe fe-copy fe-16"></i>
-              <span class="ml-3 item-text">Leave Category</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="approved-leave.php">
-              <i class="fe fe-server fe-16"></i>
-              <span class="ml-3 item-text">Approved Leave</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="pending-leave.php">
-              <i class="fe fe-fast-forward fe-16"></i>
-              <span class="ml-3 item-text">Pending Requests</span>
-            </a>
-          </li>
-        </ul>
-
-        <!-- Extras -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Extras</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <!-- <li class="nav-item">
-            <a class="nav-link" href="#">
-              <i class="fe fe-home fe-16"></i>
-              <span class="ml-3 item-text">Attendance</span>
-              </i>
-            </a>
-          </li> -->
-          <li class="nav-item">
-            <a class="nav-link" href="payroll.php">
-              <i class="fe fe-dollar-sign fe-16"></i>
-              <span class="ml-3 item-text">Payroll</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </aside>
-    <main role="main" class="main-content">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <h2 class="page-title">Leave Application</h2>
-            <!-- <p class="text-muted">Demo for form control styles, layout options, and custom components for creating a
-              wide variety of forms.</p> -->
-            <div class="row">
-              <div class="col-md-12">
-                <div class="card shadow mb-4">
-                  <div class="card-header">
-                    <strong class="card-title">New Application</strong>
-                  </div>
-                  <div class="card-body">
-                    <form>
-                      <div class="form-row">
-                        <div class="form-group col-md-12">
-                          <label for="inputState">Leave Category</label>
-                          <select id="type" class="form-control select2 required" required name="type" required>
-                            <?php
-                            $query = "SELECT * FROM leave_categories ORDER BY `leave_categories`.`category` ASC";
-                            $stmt = $pdo->prepare($query);
-                            $stmt->execute();
-                            $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                            if (count($categories) === 0) {
-                              echo '<option value="" selected disabled>None added Yet!</option>';
-                            } else {
-                              echo "<option value=''>Select Department</option>";
-                              foreach ($categories as $category) :
-                                $x = $category['id'];
-                                $y = $category['category'];
-                                echo "<option value=$x>$y</option>";
-                              endforeach;
-                            }
-                            ?>
-                          </select>
-                        </div>
-                      </div>
-                      <!-- <div class="form-row">
-                        <div class="form-group col-md-6">
-                          <label for="inputAddress">From</label>
-                          <input type="date" class="form-control" id="inputAddress5" placeholder="">
-                        </div>
-
-                        <div class="form-group col-md-6">
-                          <label for="inputAddress">To</label>
-                          <input type="date" class="form-control" id="inputAddress5" placeholder="">
-                        </div>
-                      </div> -->
-
-                      <div class="form-group">
-                        <label for="custom-phone">Start Date:</label>
-                        <input class="form-control required" type="date" name="begin" id="begin">
-                      </div>
-
-                      <div class="form-group">
-                        <label for="custom-phone">Explanatory Note:</label>
-                        <textarea class="form-control required" id="explanation" name="explanation" rows="3" required></textarea>
-                      </div>
-
-                      <button type="button" class="btn btn-primary w-100" id="applySaveBtn">Apply For Leave</button>
-                    </form>
-                  </div> <!-- /. card-body -->
-                </div> <!-- /. card -->
-              </div> <!-- /. col -->
-            </div> <!-- /. end-section -->
-
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../academics/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-success">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-white">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
-
-  <script>
-    // Function to display a popup message
-    function displayPopup(message, success) {
-      var popup = document.createElement('div');
-      popup.className = 'popup ' + (success ? 'success' : 'error');
-
-      var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
-      var icon = document.createElement('i');
-      icon.className = iconClass;
-      popup.appendChild(icon);
-
-      var text = document.createElement('span');
-      text.textContent = message;
-      popup.appendChild(text);
-
-      document.body.appendChild(popup);
-
-      setTimeout(function() {
-        popup.remove();
-      }, 5000);
-    }
-
-
-
-    $(document).ready(function() {
-
-      // Event listener for saving changes
-      $('#applySaveBtn').on('click', function() {
-        console.log('clicked');
-        var Type = $('#type').val();
-        var Begin = $('#begin').val();
-        var Explanation = $('#explanation').val();
-
-        // Perform AJAX request to update category information in the database
-        $.ajax({
-          url: 'apply-leave.php',
-          type: 'POST',
-          data: {
-            type: Type,
-            begin: Begin,
-            exp: Explanation,
-          },
-          success: function(response) {
-            // Parse the JSON response
-            var responseData = JSON.parse(response);
-            displayPopup(responseData.message, responseData.success);
-            if (responseData.success == true) {
-              $('#newModal').modal('hide');
-              setTimeout(function() {
-                location.reload();
-              }, 2000);
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $flash = ['type' => 'danger', 'message' => 'Your session expired. Please try again.'];
+    if (hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+        $action = (string) ($_POST['action'] ?? '');
+        try {
+            if ($action === 'add') {
+                $sid = (int) ($_POST['staff_id'] ?? 0);
+                $cat = (int) ($_POST['category_id'] ?? 0);
+                $start = (string) ($_POST['start_date'] ?? '');
+                $end = (string) ($_POST['end_date'] ?? '') ?: $start;
+                $note = mb_substr(trim((string) ($_POST['note'] ?? '')), 0, 2500);
+                $chk = hr_leave_check($pdo, $sid, $cat, $start, $end);
+                $exists = $pdo->prepare('SELECT email, first_name FROM staffs WHERE id = ?');
+                $exists->execute([$sid]);
+                $staff = $exists->fetch(PDO::FETCH_ASSOC);
+                if (!$staff) {
+                    $chk['errors'][] = 'Choose the staff member.';
+                }
+                if ($note === '') {
+                    $chk['errors'][] = 'Add a short reason.';
+                }
+                if ($chk['over'] && empty($_POST['allow_over'])) {
+                    $chk['errors'][] = "That is {$chk['days']} working days but only " . max(0, (int) $chk['remaining'])
+                        . " {$chk['category']} days are left this year. Tick \"Allow beyond entitlement\" to file it anyway.";
+                }
+                if ($chk['errors']) {
+                    $flash = ['type' => 'danger', 'message' => implode(' ', $chk['errors'])];
+                } else {
+                    $approve = !empty($_POST['approve_now']);
+                    hr_leave_save($pdo, $sid, $cat, $start, $end, $chk['days'], $note, $approve ? (int) $user_id : null);
+                    $span = hr_leave_span($start, $end, $chk['days']);
+                    if ($approve) {
+                        hr_mail($SCH, [(string) $staff['email']], 'Leave approved',
+                            'Dear ' . $staff['first_name'] . ",\n\nThe school has recorded approved {$chk['category']} for you ($span).\n\n" . $SCH['name']);
+                    }
+                    $flash = ['type' => 'success', 'message' => "{$chk['category']} recorded ($span)" . ($approve ? ' and approved.' : '. It is waiting for a decision.')];
+                    activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Leave filed', 'hr/' . $self, "staff=$sid $start to $end" . ($approve ? ' approved' : ''));
+                }
+            } elseif (in_array($action, ['approved', 'rejected', 'cancelled'], true)) {
+                [$ok, $msg] = hr_leave_decide($pdo, (int) ($_POST['id'] ?? 0), $action, (int) $user_id, (string) ($_POST['note'] ?? ''), $SCH);
+                $flash = ['type' => $ok ? 'success' : 'danger', 'message' => $msg . ($ok && $action !== 'cancelled' ? ' They have been emailed.' : '')];
+                if ($ok) {
+                    activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Leave ' . $action, 'hr/' . $self, 'leave=' . (int) $_POST['id']);
+                }
             }
-          },
-          error: function(xhr, status, error) {
-            // Display error message
-            displayPopup(xhr.responseText, false);
-            console.error(xhr.responseText);
-          }
-        });
-      });
-    });
-  </script>
-</body>
+        } catch (Throwable $e) {
+            error_log('leave: ' . $e->getMessage());
+            $flash = ['type' => 'danger', 'message' => 'Could not save. Please try again.'];
+        }
+    }
+    $_SESSION['leave_flash'] = $flash;
+    header('Location: ' . $self . (isset($_GET['status']) ? '?status=' . urlencode((string) $_GET['status']) : ''));
+    exit;
+}
+$flash = $_SESSION['leave_flash'] ?? null;
+unset($_SESSION['leave_flash']);
 
-</html>
+// ---------------------------------------------------------------- Data
+$status = (string) ($_GET['status'] ?? ($leaveView === 'all' ? 'all' : $leaveView));
+if (!in_array($status, ['all', 'pending', 'approved', 'rejected', 'cancelled', 'current'], true)) {
+    $status = 'all';
+}
+$staffFilter = (int) ($_GET['staff'] ?? 0);
+$rows = dash_rows($pdo,
+    "SELECT la.*, LOWER(la.status) AS st, lc.category, lc.days AS cat_days, s.first_name, s.last_name,
+            CONCAT(d.first_name, ' ', d.last_name) AS decided_name
+       FROM leave_applications la
+       JOIN staffs s ON s.id = la.staff_id
+       LEFT JOIN leave_categories lc ON lc.id = la.category_id
+       LEFT JOIN super_admin d ON d.id = la.decided_by
+      WHERE (? = 0 OR la.staff_id = ?)
+      ORDER BY (LOWER(la.status) = 'pending') DESC, la.start_date DESC, la.id DESC", [$staffFilter, $staffFilter]);
+$today = date('Y-m-d');
+$counts = ['all' => 0, 'pending' => 0, 'approved' => 0, 'rejected' => 0, 'cancelled' => 0, 'current' => 0];
+foreach ($rows as &$r) {
+    $valid = (bool) preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $r['start_date']);
+    $r['end'] = $valid ? hr_leave_end($r['start_date'], $r['end_date'] ?: null, $r['days'] !== null ? (int) $r['days'] : null, $r['cat_days'] !== null ? (int) $r['cat_days'] : null) : null;
+    $r['n'] = $valid ? hr_leave_row_days($r) : 0;
+    $r['current'] = $r['st'] === 'approved' && $r['end'] && $r['end'] >= $today;
+    $counts['all']++;
+    $counts[$r['st']] = ($counts[$r['st']] ?? 0) + 1;
+    if ($r['current']) {
+        $counts['current']++;
+    }
+}
+unset($r);
+$list = array_values(array_filter($rows, fn($r) => $status === 'all' || ($status === 'current' ? $r['current'] : $r['st'] === $status)));
+$staff = dash_rows($pdo, "SELECT id, CONCAT(first_name, ' ', last_name) AS name FROM staffs WHERE status = 1 ORDER BY first_name, last_name");
+$cats = dash_rows($pdo, 'SELECT id, category, days FROM leave_categories WHERE status = 1 ORDER BY category');
+$badge = ['pending' => 'warning', 'approved' => 'success', 'rejected' => 'danger', 'cancelled' => 'secondary'];
+
+$extraHead = dash_css();
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/sidebar.php';
+?>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <?= dash_header($pageTitle, 'Requests, decisions and who is away', '<a class="btn btn-outline-primary mr-2" href="leave-balances.php"><span class="fe fe-pie-chart mr-1"></span>Balances</a><button class="btn btn-primary" data-toggle="modal" data-target="#addLeave"><span class="fe fe-plus mr-1"></span>Record leave</button>') ?>
+        <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
+
+        <div class="card shadow-sm mb-4">
+          <div class="card-header d-flex flex-wrap align-items-center">
+            <ul class="nav nav-pills small mr-auto">
+              <?php foreach (['pending' => 'Waiting', 'current' => 'On leave / upcoming', 'approved' => 'Approved', 'rejected' => 'Rejected', 'cancelled' => 'Cancelled', 'all' => 'All'] as $k => $label): ?>
+                <li class="nav-item"><a class="nav-link py-1 <?= $status === $k ? 'active' : '' ?>" href="?status=<?= $k ?><?= $staffFilter ? '&staff=' . $staffFilter : '' ?>"><?= $label ?> <span class="badge badge-light"><?= (int) ($counts[$k] ?? 0) ?></span></a></li>
+              <?php endforeach; ?>
+            </ul>
+            <form class="form-inline mt-2 mt-md-0"><input type="hidden" name="status" value="<?= $h($status) ?>">
+              <select name="staff" class="custom-select custom-select-sm" onchange="this.form.submit()" aria-label="Staff">
+                <option value="0">All staff</option>
+                <?php foreach ($staff as $s): ?><option value="<?= (int) $s['id'] ?>" <?= $staffFilter === (int) $s['id'] ? 'selected' : '' ?>><?= $h($s['name']) ?></option><?php endforeach; ?>
+              </select></form>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover table-sm mb-0">
+              <thead><tr><th>Staff</th><th>Type</th><th>Dates</th><th class="text-right">Days</th><th>Reason</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <?php foreach ($list as $r): $id = (int) $r['id']; ?>
+                  <tr>
+                    <td><?= $h($r['first_name'] . ' ' . $r['last_name']) ?></td>
+                    <td><?= $h($r['category'] ?? '—') ?></td>
+                    <td class="text-nowrap"><?php if ($r['end']): ?><?= $h(date('j M', strtotime($r['start_date']))) ?> – <?= $h(date('j M Y', strtotime($r['end']))) ?><?php if (!$r['end_date']): ?> <span class="fe fe-info text-muted" title="No end date was given; using the category's days"></span><?php endif; ?><?php else: ?><span class="text-muted"><?= $h($r['start_date']) ?></span><?php endif; ?>
+                      <?php if ($r['current'] && $r['start_date'] <= $today): ?><span class="badge badge-info">away now</span><?php endif; ?></td>
+                    <td class="text-right"><?= (int) $r['n'] ?></td>
+                    <td style="max-width:280px"><div class="text-truncate" title="<?= $h($r['explanatory_note']) ?>"><?= $h($r['explanatory_note']) ?></div>
+                      <?php if ($r['decided_name'] || $r['decision_note']): ?><div class="small text-muted"><?= $h(ucfirst($r['st'])) ?><?= $r['decided_name'] ? ' by ' . $h($r['decided_name']) : '' ?><?= $r['decided_at'] ? ' on ' . $h(date('j M', strtotime($r['decided_at']))) : '' ?><?= $r['decision_note'] ? ': ' . $h($r['decision_note']) : '' ?></div><?php endif; ?></td>
+                    <td><span class="badge badge-<?= $badge[$r['st']] ?? 'light' ?>"><?= $h(ucfirst($r['st'])) ?></span></td>
+                    <td class="text-right text-nowrap">
+                      <?php if ($r['st'] === 'pending'): ?>
+                        <button class="btn btn-sm btn-success js-decide" data-id="<?= $id ?>" data-act="approved" data-who="<?= $h($r['first_name'] . ' ' . $r['last_name']) ?>">Approve</button>
+                        <button class="btn btn-sm btn-outline-danger js-decide" data-id="<?= $id ?>" data-act="rejected" data-who="<?= $h($r['first_name'] . ' ' . $r['last_name']) ?>">Reject</button>
+                      <?php elseif ($r['current']): ?>
+                        <button class="btn btn-sm btn-outline-secondary js-decide" data-id="<?= $id ?>" data-act="cancelled" data-who="<?= $h($r['first_name'] . ' ' . $r['last_name']) ?>">Cancel</button>
+                      <?php endif; ?>
+                    </td>
+                  </tr>
+                <?php endforeach; ?>
+                <?php if (!$list): ?><tr><td colspan="7" class="text-center text-muted py-4">No leave requests here.</td></tr><?php endif; ?>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="modal fade" id="addLeave" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog" role="document"><form method="post" class="modal-content">
+  <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="action" value="add">
+  <div class="modal-header"><h5 class="modal-title">Record leave for a staff member</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
+  <div class="modal-body">
+    <div class="form-group"><label for="aStaff">Staff member</label><select class="custom-select" id="aStaff" name="staff_id" required><option value="">Choose…</option><?php foreach ($staff as $s): ?><option value="<?= (int) $s['id'] ?>"><?= $h($s['name']) ?></option><?php endforeach; ?></select></div>
+    <div class="form-group"><label for="aCat">Leave type</label><select class="custom-select" id="aCat" name="category_id" required><option value="">Choose…</option><?php foreach ($cats as $c): ?><option value="<?= (int) $c['id'] ?>"><?= $h($c['category']) ?> (<?= (int) $c['days'] ?> days a year)</option><?php endforeach; ?></select></div>
+    <div class="form-row">
+      <div class="form-group col-6"><label for="aStart">First day</label><input type="date" class="form-control" id="aStart" name="start_date" required></div>
+      <div class="form-group col-6"><label for="aEnd">Last day</label><input type="date" class="form-control" id="aEnd" name="end_date" required></div>
+    </div>
+    <p class="small text-muted" id="aDays"></p>
+    <div class="form-group"><label for="aNote">Reason</label><textarea class="form-control" id="aNote" name="note" rows="2" maxlength="2500" required></textarea></div>
+    <div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="aApprove" name="approve_now" value="1" checked><label class="custom-control-label" for="aApprove">Approve now</label></div>
+    <div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="aOver" name="allow_over" value="1"><label class="custom-control-label" for="aOver">Allow beyond the yearly entitlement</label></div>
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button><button class="btn btn-primary">Save</button></div>
+</form></div></div>
+
+<div class="modal fade" id="decideModal" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog" role="document"><form method="post" class="modal-content">
+  <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="action" id="dAct"><input type="hidden" name="id" id="dId">
+  <div class="modal-header"><h5 class="modal-title" id="dTitle"></h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
+  <div class="modal-body">
+    <div class="form-group mb-0"><label for="dNote">Note to the staff member <span class="text-muted" id="dOpt">(optional)</span></label><textarea class="form-control" id="dNote" name="note" rows="3" maxlength="500"></textarea></div>
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Back</button><button class="btn btn-primary" id="dBtn"></button></div>
+</form></div></div>
+<?php
+$extraScripts = <<<'JS'
+<script>
+$(function () {
+  function days() {
+    var s = $('#aStart').val(), e = $('#aEnd').val() || s;
+    if (!s || e < s) { $('#aDays').text(''); return; }
+    var d = new Date(s + 'T00:00:00'), end = new Date(e + 'T00:00:00'), n = 0;
+    while (d <= end) { if (d.getDay() % 6) n++; d.setDate(d.getDate() + 1); }
+    $('#aDays').text(n + ' working day' + (n === 1 ? '' : 's') + ' (weekends not counted)');
+  }
+  $('#aStart').on('change', function () { if (!$('#aEnd').val() || $('#aEnd').val() < this.value) $('#aEnd').val(this.value); $('#aEnd').attr('min', this.value); days(); });
+  $('#aEnd').on('change', days);
+  $('.js-decide').on('click', function () {
+    var b = $(this).data(), words = {approved: 'Approve', rejected: 'Reject', cancelled: 'Cancel leave'};
+    $('#dId').val(b.id); $('#dAct').val(b.act); $('#dNote').val('').prop('required', b.act === 'rejected');
+    $('#dOpt').text(b.act === 'rejected' ? '(required: say why)' : '(optional)');
+    $('#dTitle').text(words[b.act] + ': ' + b.who);
+    $('#dBtn').text(words[b.act]).attr('class', 'btn ' + (b.act === 'approved' ? 'btn-success' : 'btn-danger'));
+    $('#decideModal').modal('show');
+  });
+});
+</script>
+JS;
+require_once __DIR__ . '/../includes/foot.php';

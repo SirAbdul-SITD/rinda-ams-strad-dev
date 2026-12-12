@@ -1,0 +1,759 @@
+<?php
+/**
+ * Assignments (homework): a teacher sets work for one of their subjects,
+ * parents of that class see it (and are emailed), the teacher records each
+ * pupil's score, and can copy the scores into one C.A. column of the result
+ * sheet (assessment_marks), scaled to that column's marks. The copy is opt-in
+ * and only fills empty marks; replacing an existing mark is a separate,
+ * per-pupil choice (asg_ca_replace). assessment_types is only read.
+ *
+ * Tables
+ *   assignments        the work: class, subject, teacher, due date, max score,
+ *                      session + term it belongs to, optional attachment,
+ *                      optional C.A. column (assessment_types.assessment_id)
+ *   assignment_scores  one row per pupil: status (done/late/missing/excused),
+ *                      score, comment
+ *   assignment_submissions  work a parent handed in online for a pupil: one
+ *                      file (and note) per pupil, replaceable until it is marked
+ *
+ * Attachments are stored under super-admin/lms/uploads/assignments/ and are
+ * only served through pages that check who is asking (asg_stream).
+ */
+
+require_once __DIR__ . '/lms-materials.php';
+
+if (!function_exists('asg_ensure')) {
+    define('ASG_STATUSES', ['done' => 'Handed in', 'late' => 'Handed in late', 'missing' => 'Not handed in', 'excused' => 'Excused']);
+
+    function asg_ensure(PDO $pdo): void
+    {
+        static $done = false;
+        if ($done || (($_SESSION['asg_schema_v'] ?? 0) === 2)) {
+            return;
+        }
+        $has = function (string $col) use ($pdo): bool {
+            $st = $pdo->prepare("SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'assignments' AND COLUMN_NAME = ?");
+            $st->execute([$col]);
+            return (bool) $st->fetchColumn();
+        };
+        foreach ([
+            'session' => 'VARCHAR(16) NULL', 'term' => 'INT NULL', 'ca_assessment_id' => 'INT NULL',
+            'attachment_name' => 'VARCHAR(255) NULL', 'notified_at' => 'DATETIME NULL',
+        ] as $col => $def) {
+            if (!$has($col)) {
+                $pdo->exec("ALTER TABLE assignments ADD COLUMN `$col` $def");
+            }
+        }
+        $pdo->exec("CREATE TABLE IF NOT EXISTS assignment_scores (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            assignment_id INT NOT NULL,
+            student_id INT NOT NULL,
+            status ENUM('done','late','missing','excused') NULL,
+            score DECIMAL(6,2) NULL,
+            comment VARCHAR(500) NULL,
+            marked_by INT NULL,
+            marked_at DATETIME NULL,
+            UNIQUE KEY uq_asg_student (assignment_id, student_id),
+            KEY idx_student (student_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        $pdo->exec("CREATE TABLE IF NOT EXISTS assignment_submissions (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            assignment_id INT NOT NULL,
+            student_id INT NOT NULL,
+            parent_id INT NULL,
+            file_path VARCHAR(255) NOT NULL,
+            file_name VARCHAR(255) NULL,
+            note VARCHAR(500) NULL,
+            submitted_at DATETIME NOT NULL,
+            UNIQUE KEY uq_asg_sub (assignment_id, student_id),
+            KEY idx_sub_student (student_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+        $done = true;
+        $_SESSION['asg_schema_v'] = 2;
+    }
+
+    function asg_h($v): string
+    {
+        return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+    }
+
+    /** The current session ("2024/2025") and term number from Settings. */
+    function asg_current_term(PDO $pdo): array
+    {
+        try {
+            $r = $pdo->query('SELECT curr_session, term_id FROM general_settings LIMIT 1')->fetch(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            $r = null;
+        }
+        return [(string) ($r['curr_session'] ?? ''), (int) ($r['term_id'] ?? 0)];
+    }
+
+    /**
+     * Subjects (with their class) a teacher teaches; all subjects when $staffId
+     * is null. A teacher is linked either in assigned_subjects (staff portal)
+     * or as subjects.assigned (Academics > Subjects); either counts.
+     */
+    function asg_subjects(PDO $pdo, ?int $staffId): array
+    {
+        $sql = 'SELECT s.id, s.subject, s.class_id, c.class FROM subjects s JOIN classes c ON c.id = s.class_id WHERE s.status = 1';
+        $p = [];
+        if ($staffId !== null) {
+            $sql .= ' AND (s.assigned = ? OR EXISTS (SELECT 1 FROM assigned_subjects a WHERE a.subject_id = s.id AND a.teacher_id = ?))';
+            $p = [$staffId, $staffId];
+        }
+        $st = $pdo->prepare($sql . ' ORDER BY c.class, s.subject');
+        $st->execute($p);
+        return $st->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /** The teacher of a subject (assigned_subjects first, then subjects.assigned), or null. */
+    function asg_subject_teacher(PDO $pdo, int $subjectId): ?int
+    {
+        $st = $pdo->prepare('SELECT COALESCE((SELECT a.teacher_id FROM assigned_subjects a JOIN staffs t ON t.id = a.teacher_id WHERE a.subject_id = s.id ORDER BY a.id LIMIT 1),
+                                             (SELECT t.id FROM staffs t WHERE t.id = s.assigned)) FROM subjects s WHERE s.id = ?');
+        $st->execute([$subjectId]);
+        $t = $st->fetchColumn();
+        return $t ? (int) $t : null;
+    }
+
+    /** C.A. columns (not exams) of a class: [assessment_id => "C.A 1 (10 marks)"]. */
+    function asg_ca_columns(PDO $pdo, int $classId): array
+    {
+        $st = $pdo->prepare("SELECT assessment_id, assessment_type, marks FROM assessment_types
+                              WHERE class_id = ? AND assessment_type NOT LIKE '%exam%' ORDER BY assessment_id");
+        $st->execute([$classId]);
+        $out = [];
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            $out[(int) $r['assessment_id']] = ['name' => (string) $r['assessment_type'], 'marks' => (float) $r['marks']];
+        }
+        return $out;
+    }
+
+    /** One assignment with subject, class and teacher names. */
+    function asg_get(PDO $pdo, int $id): ?array
+    {
+        $st = $pdo->prepare("SELECT a.*, s.subject, c.class, CONCAT(t.first_name, ' ', t.last_name) AS teacher
+                               FROM assignments a JOIN subjects s ON s.id = a.subject_id JOIN classes c ON c.id = a.class_id
+                               LEFT JOIN staffs t ON t.id = a.teacher_id WHERE a.id = ?");
+        $st->execute([$id]);
+        $r = $st->fetch(PDO::FETCH_ASSOC);
+        return $r ?: null;
+    }
+
+    /** Assignments with marking progress. Filters: teacher_id, class_id, subject_id, q. */
+    function asg_list(PDO $pdo, array $f = []): array
+    {
+        $where = ['1 = 1'];
+        $p = [];
+        foreach (['teacher_id' => 'a.teacher_id', 'class_id' => 'a.class_id', 'subject_id' => 'a.subject_id'] as $k => $col) {
+            if (!empty($f[$k])) {
+                $where[] = "$col = ?";
+                $p[] = (int) $f[$k];
+            }
+        }
+        if (($f['q'] ?? '') !== '') {
+            $where[] = 'a.title LIKE ?';
+            $p[] = '%' . $f['q'] . '%';
+        }
+        $st = $pdo->prepare("SELECT a.*, s.subject, c.class, CONCAT(t.first_name, ' ', t.last_name) AS teacher,
+                    (SELECT COUNT(*) FROM students st WHERE st.class_id = a.class_id AND st.status = 1) AS pupils,
+                    (SELECT COUNT(*) FROM assignment_scores x WHERE x.assignment_id = a.id AND (x.marked_at IS NOT NULL OR x.score IS NOT NULL)) AS marked,
+                    (SELECT COUNT(*) FROM assignment_submissions u WHERE u.assignment_id = a.id) AS handed_in
+               FROM assignments a JOIN subjects s ON s.id = a.subject_id JOIN classes c ON c.id = a.class_id
+               LEFT JOIN staffs t ON t.id = a.teacher_id
+              WHERE " . implode(' AND ', $where) . ' ORDER BY a.due_date IS NULL, a.due_date DESC, a.id DESC');
+        $st->execute($p);
+        return $st->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /** "Due tomorrow", "Overdue by 3 days"... and a badge colour. */
+    function asg_due(?string $due): array
+    {
+        if (!$due) {
+            return ['No due date', 'secondary'];
+        }
+        $days = (int) floor((strtotime($due) - strtotime(date('Y-m-d'))) / 86400);
+        $date = date('D j M', strtotime($due));
+        if ($days < 0) {
+            return ["Was due $date", 'secondary'];
+        }
+        if ($days === 0) {
+            return ['Due today', 'danger'];
+        }
+        if ($days === 1) {
+            return ['Due tomorrow', 'warning'];
+        }
+        return ["Due $date", $days <= 3 ? 'warning' : 'info'];
+    }
+
+    /**
+     * Create or update an assignment. $staffId is the teacher (their subjects
+     * only), or null for management (any subject; the teacher is kept, or set
+     * to the subject's teacher on create). Returns the id.
+     */
+    function asg_save(PDO $pdo, array $post, ?array $file, ?int $staffId, ?array $existing = null): int
+    {
+        asg_ensure($pdo);
+        $title = mb_substr(trim((string) ($post['title'] ?? '')), 0, 255);
+        $desc = trim((string) ($post['description'] ?? ''));
+        $subjectId = (int) ($post['subject_id'] ?? 0);
+        $due = (string) ($post['due_date'] ?? '');
+        $max = (int) ($post['max_score'] ?? 0);
+        if ($title === '') {
+            throw new RuntimeException('Please enter a title.');
+        }
+        if ($desc === '') {
+            throw new RuntimeException('Please write what the pupils should do.');
+        }
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $due) || !strtotime($due)) {
+            throw new RuntimeException('Please choose the due date.');
+        }
+        if ($max < 1 || $max > 1000) {
+            throw new RuntimeException('Maximum score must be between 1 and 1000.');
+        }
+        $subject = null;
+        foreach (asg_subjects($pdo, $staffId) as $s) {
+            if ((int) $s['id'] === $subjectId) {
+                $subject = $s;
+            }
+        }
+        if (!$subject) {
+            throw new RuntimeException($staffId !== null ? 'Choose one of the subjects you teach.' : 'Choose a subject.');
+        }
+        $classId = (int) $subject['class_id'];
+        $ca = (int) ($post['ca_assessment_id'] ?? 0);
+        if ($ca && !isset(asg_ca_columns($pdo, $classId)[$ca])) {
+            throw new RuntimeException('That C.A. column does not belong to ' . $subject['class'] . '.');
+        }
+
+        $path = $existing['file_path'] ?? null;
+        $name = $existing['attachment_name'] ?? null;
+        $newFile = null;
+        if (!empty($post['remove_attachment']) && $path) {
+            $path = $name = null;
+        }
+        if ($file && $file['error'] !== UPLOAD_ERR_NO_FILE) {
+            if ($file['error'] !== UPLOAD_ERR_OK) {
+                throw new RuntimeException($file['error'] === UPLOAD_ERR_INI_SIZE ? "The file is larger than the server's upload limit." : 'The file could not be uploaded. Please try again.');
+            }
+            if ($file['size'] > 20 * 1024 * 1024) {
+                throw new RuntimeException('The attachment is too large (20MB at most).');
+            }
+            try {
+                $ext = lms_check_upload_name((string) $file['name']);
+                $dir = lms_ensure_dir('assignments');
+            } catch (Exception $e) {
+                throw new RuntimeException($e->getMessage());
+            }
+            $newFile = 'assignments/' . uniqid('asg_', true) . '.' . $ext;
+            if (!move_uploaded_file($file['tmp_name'], $dir . basename($newFile))) {
+                throw new RuntimeException('Failed to save the attachment on the server.');
+            }
+            $path = $newFile;
+            $name = mb_substr(basename(str_replace('\\', '/', (string) $file['name'])), 0, 255);
+        }
+
+        try {
+            if ($existing) {
+                $pdo->prepare('UPDATE assignments SET title = ?, description = ?, subject_id = ?, class_id = ?, due_date = ?, max_score = ?,
+                        ca_assessment_id = ?, file_path = ?, attachment_name = ? WHERE id = ?')
+                    ->execute([$title, $desc, $subjectId, $classId, $due, $max, $ca ?: null, $path, $name, (int) $existing['id']]);
+                $id = (int) $existing['id'];
+            } else {
+                $teacher = $staffId;
+                if ($teacher === null) {
+                    $teacher = asg_subject_teacher($pdo, $subjectId);
+                    if (!$teacher) {
+                        throw new RuntimeException('No teacher is assigned to ' . $subject['subject'] . ' (' . $subject['class'] . ') yet. Assign one in Academics > Subjects first.');
+                    }
+                }
+                [$session, $term] = asg_current_term($pdo);
+                $pdo->prepare('INSERT INTO assignments (title, description, class_id, subject_id, teacher_id, due_date, max_score, session, term,
+                        ca_assessment_id, file_path, attachment_name) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+                    ->execute([$title, $desc, $classId, $subjectId, $teacher, $due, $max, $session ?: null, $term ?: null, $ca ?: null, $path, $name]);
+                $id = (int) $pdo->lastInsertId();
+            }
+        } catch (Throwable $e) {
+            if ($newFile) {
+                lms_delete_file($newFile);
+            }
+            throw $e;
+        }
+        // The old attachment is no longer used.
+        if (!empty($existing['file_path']) && $existing['file_path'] !== $path) {
+            lms_delete_file($existing['file_path']);
+        }
+        return $id;
+    }
+
+    function asg_delete(PDO $pdo, array $row): void
+    {
+        foreach (asg_submissions($pdo, (int) $row['id']) as $sub) {
+            lms_delete_file($sub['file_path']);
+        }
+        $pdo->prepare('DELETE FROM assignment_submissions WHERE assignment_id = ?')->execute([(int) $row['id']]);
+        $pdo->prepare('DELETE FROM assignment_scores WHERE assignment_id = ?')->execute([(int) $row['id']]);
+        $pdo->prepare('DELETE FROM assignments WHERE id = ?')->execute([(int) $row['id']]);
+        if (!empty($row['file_path'])) {
+            lms_delete_file($row['file_path']);
+        }
+    }
+
+    /** Active pupils of a class, with any score already recorded for $assignmentId. */
+    function asg_sheet(PDO $pdo, array $row): array
+    {
+        $st = $pdo->prepare("SELECT st.id, st.admission_no, CONCAT(st.firstName, ' ', st.lastName) AS name,
+                    x.status, x.score, x.comment, x.marked_at
+               FROM students st LEFT JOIN assignment_scores x ON x.student_id = st.id AND x.assignment_id = ?
+              WHERE st.class_id = ? AND st.status = 1 ORDER BY st.firstName, st.lastName");
+        $st->execute([(int) $row['id'], (int) $row['class_id']]);
+        return $st->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Save the score sheet. $post['score'][student], ['status'][student],
+     * ['comment'][student]. With $toCa, scores are also written (scaled) into
+     * the assignment's C.A. column for its session and term, but only for
+     * pupils with no mark there yet. Returns [saved, copied, skipped].
+     */
+    function asg_save_scores(PDO $pdo, array $row, array $post, int $markedBy, bool $toCa): array
+    {
+        $max = (float) $row['max_score'];
+        $pupils = [];
+        foreach (asg_sheet($pdo, $row) as $p) {
+            $pupils[(int) $p['id']] = true;
+        }
+        $ca = null;
+        if ($toCa) {
+            $cols = asg_ca_columns($pdo, (int) $row['class_id']);
+            $ca = $cols[(int) ($row['ca_assessment_id'] ?? 0)] ?? null;
+            if (!$ca) {
+                throw new RuntimeException('Choose a C.A. column for this assignment first (Edit).');
+            }
+            if (empty($row['session']) || empty($row['term'])) {
+                throw new RuntimeException('This assignment has no session and term, so its scores cannot go into C.A.');
+            }
+        }
+        $up = $pdo->prepare('INSERT INTO assignment_scores (assignment_id, student_id, status, score, comment, marked_by, marked_at)
+                VALUES (?, ?, ?, ?, ?, ?, NOW())
+                ON DUPLICATE KEY UPDATE status = VALUES(status), score = VALUES(score), comment = VALUES(comment),
+                    marked_by = VALUES(marked_by), marked_at = VALUES(marked_at)');
+        // Check every row first, so one bad score saves nothing.
+        $rows = [];
+        foreach (array_keys($pupils) as $sid) {
+            $raw = trim(str_replace(',', '.', (string) ($post['score'][$sid] ?? '')));
+            $status = (string) ($post['status'][$sid] ?? '');
+            $status = isset(ASG_STATUSES[$status]) ? $status : null;
+            $comment = mb_substr(trim((string) ($post['comment'][$sid] ?? '')), 0, 500);
+            $score = null;
+            if ($raw !== '') {
+                if (!is_numeric($raw) || (float) $raw < 0 || (float) $raw > $max) {
+                    throw new RuntimeException('Scores must be between 0 and ' . rtrim(rtrim(number_format($max, 2, '.', ''), '0'), '.') . '. Nothing was saved.');
+                }
+                $score = round((float) $raw, 2);
+                $status = $status ?? 'done';
+            }
+            $rows[$sid] = [$status, $score, $comment];
+        }
+        $before = [];
+        $st = $pdo->prepare('SELECT student_id, score, comment FROM assignment_scores WHERE assignment_id = ?');
+        $st->execute([(int) $row['id']]);
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $b) {
+            $before[(int) $b['student_id']] = $b;
+        }
+        // Pupils with a new or changed score (or a new comment on a score): their parents can be told.
+        $changed = [];
+        foreach ($rows as $sid => [$status, $score, $comment]) {
+            $b = $before[$sid] ?? null;
+            $oldScore = ($b && $b['score'] !== null) ? round((float) $b['score'], 2) : null;
+            if ($score !== null && ($oldScore === null || $oldScore != $score || (string) ($b['comment'] ?? '') !== $comment)) {
+                $changed[$sid] = [$score, $comment];
+            }
+        }
+        $saved = $copied = $skipped = 0;
+        $caRows = [];
+        $pdo->beginTransaction();
+        try {
+            foreach ($rows as $sid => [$status, $score, $comment]) {
+                $up->execute([(int) $row['id'], $sid, $status, $score, $comment !== '' ? $comment : null, $markedBy]);
+                if ($status !== null || $score !== null || $comment !== '') {
+                    $saved++;
+                }
+                if ($ca && $score !== null) {
+                    $caRows[$sid] = round($score / $max * $ca['marks'], 2);
+                }
+            }
+            // Fill empty only: a pupil who already has a mark in this C.A.
+            // column is left alone (see asg_ca_replace to change it on purpose).
+            if ($ca && $caRows) {
+                $have = asg_ca_existing($pdo, $row);
+                $ins = $pdo->prepare('INSERT INTO assessment_marks (student_id, subject_id, class_id, session, term, assessment_id, mark) VALUES (?, ?, ?, ?, ?, ?, ?)');
+                foreach ($caRows as $sid => $mark) {
+                    if (array_key_exists($sid, $have)) {
+                        $skipped++;
+                        continue;
+                    }
+                    $ins->execute([$sid, (int) $row['subject_id'], (int) $row['class_id'], (string) $row['session'], (int) $row['term'], (string) (int) $row['ca_assessment_id'], $mark]);
+                    $copied++;
+                }
+            }
+            $pdo->commit();
+        } catch (Throwable $e) {
+            $pdo->rollBack();
+            throw $e;
+        }
+        return [$saved, $copied, $skipped, $changed];
+    }
+
+    /** [student_id => mark] already in the assignment's C.A. column for its session and term. */
+    function asg_ca_existing(PDO $pdo, array $row): array
+    {
+        if (empty($row['ca_assessment_id']) || empty($row['session']) || empty($row['term'])) {
+            return [];
+        }
+        $st = $pdo->prepare('SELECT student_id, MAX(mark) FROM assessment_marks
+                              WHERE subject_id = ? AND class_id = ? AND session = ? AND term = ? AND assessment_id = ? GROUP BY student_id');
+        $st->execute([(int) $row['subject_id'], (int) $row['class_id'], (string) $row['session'], (int) $row['term'], (string) (int) $row['ca_assessment_id']]);
+        return array_map('floatval', $st->fetchAll(PDO::FETCH_KEY_PAIR));
+    }
+
+    /**
+     * Pupils with a homework score whose C.A. column already holds a
+     * different mark: [[id, name, score, scaled, current], ...].
+     */
+    function asg_ca_conflicts(PDO $pdo, array $row): array
+    {
+        $ca = asg_ca_columns($pdo, (int) $row['class_id'])[(int) ($row['ca_assessment_id'] ?? 0)] ?? null;
+        if (!$ca || (float) $row['max_score'] <= 0) {
+            return [];
+        }
+        $have = asg_ca_existing($pdo, $row);
+        $out = [];
+        foreach (asg_sheet($pdo, $row) as $p) {
+            $sid = (int) $p['id'];
+            if ($p['score'] === null || !array_key_exists($sid, $have)) {
+                continue;
+            }
+            $scaled = round((float) $p['score'] / (float) $row['max_score'] * $ca['marks'], 2);
+            if (abs($scaled - $have[$sid]) >= 0.005) {
+                $out[] = ['id' => $sid, 'name' => $p['name'], 'score' => (float) $p['score'], 'scaled' => $scaled, 'current' => $have[$sid]];
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * Replace the C.A. mark of the chosen pupils with their (scaled) homework
+     * score. Only pupils listed by asg_ca_conflicts can be changed. Returns
+     * [[name, old, new], ...] for the log.
+     */
+    function asg_ca_replace(PDO $pdo, array $row, array $studentIds): array
+    {
+        $want = array_flip(array_map('intval', $studentIds));
+        $upd = $pdo->prepare('UPDATE assessment_marks SET mark = ? WHERE student_id = ? AND subject_id = ? AND class_id = ? AND session = ? AND term = ? AND assessment_id = ?');
+        $done = [];
+        $pdo->beginTransaction();
+        try {
+            foreach (asg_ca_conflicts($pdo, $row) as $c) {
+                if (!isset($want[$c['id']])) {
+                    continue;
+                }
+                $upd->execute([$c['scaled'], $c['id'], (int) $row['subject_id'], (int) $row['class_id'], (string) $row['session'], (int) $row['term'], (string) (int) $row['ca_assessment_id']]);
+                $done[] = [$c['name'], $c['current'], $c['scaled']];
+            }
+            $pdo->commit();
+        } catch (Throwable $e) {
+            $pdo->rollBack();
+            throw $e;
+        }
+        return $done;
+    }
+
+    /** Email parents of the class about a new assignment. Returns [emailed, failed, without email]. */
+    function asg_email_parents(PDO $pdo, array $row, string $school): array
+    {
+        $st = $pdo->prepare("SELECT DISTINCT p.id, p.email, CONCAT(p.firstName, ' ', p.lastName) AS name,
+                    GROUP_CONCAT(DISTINCT s.firstName ORDER BY s.firstName SEPARATOR ', ') AS kids
+               FROM parent_student ps JOIN parents p ON p.id = ps.parent_id JOIN students s ON s.id = ps.student_id
+              WHERE s.class_id = ? AND s.status = 1 AND ps.status = 1 GROUP BY p.id");
+        $st->execute([(int) $row['class_id']]);
+        $ok = $fail = $none = 0;
+        $subject = 'Homework: ' . $row['title'] . ' (' . $row['subject'] . ')';
+        $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n";
+        [$dueText] = asg_due($row['due_date'] ?? null);
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $p) {
+            if (!filter_var((string) $p['email'], FILTER_VALIDATE_EMAIL)) {
+                $none++;
+                continue;
+            }
+            $html = "<!DOCTYPE html><html><body style='font-family:Arial,sans-serif;color:#333'>"
+                . "<div style='max-width:600px;margin:20px auto;padding:20px;border:1px solid #eee;border-radius:8px'>"
+                . '<p>Dear ' . asg_h($p['name']) . ',</p>'
+                . '<p>' . asg_h($row['teacher'] ?: 'The teacher') . ' has set new ' . asg_h($row['subject']) . ' homework for '
+                . asg_h($row['class']) . ' (' . asg_h($p['kids']) . ').</p>'
+                . '<h3 style="margin-bottom:4px">' . asg_h($row['title']) . '</h3>'
+                . '<p style="color:#666;margin-top:0">' . asg_h($dueText) . ' · out of ' . (int) $row['max_score'] . '</p>'
+                . '<p>' . nl2br(asg_h($row['description'])) . '</p>'
+                . '<p>You can see it, and the score once it is marked, under <b>Homework</b> in the parent portal.</p>'
+                . "<p style='color:#888;border-top:1px solid #eee;padding-top:10px'>" . asg_h($school) . '</p></div></body></html>';
+            if (app_mail((string) $p['email'], $subject, $html, $headers)) {
+                $ok++;
+            } else {
+                $fail++;
+            }
+        }
+        $pdo->prepare('UPDATE assignments SET notified_at = NOW() WHERE id = ?')->execute([(int) $row['id']]);
+        return [$ok, $fail, $none];
+    }
+
+    /**
+     * Email each parent the new scores of their children on this assignment.
+     * $changed = [student_id => [score, comment]]. Returns [sent, failed, no address].
+     */
+    function asg_email_marks(PDO $pdo, array $row, array $changed, string $school): array
+    {
+        if (!$changed) {
+            return [0, 0, 0];
+        }
+        $ids = array_map('intval', array_keys($changed));
+        $st = $pdo->prepare("SELECT p.id AS pid, p.email, CONCAT(p.firstName, ' ', p.lastName) AS name, s.id AS sid, s.firstName AS kid
+               FROM parent_student ps JOIN parents p ON p.id = ps.parent_id JOIN students s ON s.id = ps.student_id
+              WHERE ps.status = 1 AND s.id IN (" . implode(',', array_fill(0, count($ids), '?')) . ') ORDER BY p.id, s.firstName');
+        $st->execute($ids);
+        $by = [];
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            $by[(int) $r['pid']]['p'] = $r;
+            $by[(int) $r['pid']]['kids'][] = $r;
+        }
+        $fmt = fn($n) => rtrim(rtrim(number_format((float) $n, 2, '.', ''), '0'), '.');
+        $subject = 'Homework marked: ' . trim((string) $row['title']) . ' (' . trim((string) $row['subject']) . ')';
+        $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n";
+        $ok = $fail = $none = 0;
+        foreach ($by as $x) {
+            $p = $x['p'];
+            if (!filter_var((string) $p['email'], FILTER_VALIDATE_EMAIL)) {
+                $none++;
+                continue;
+            }
+            $lines = '';
+            foreach ($x['kids'] as $k) {
+                [$score, $comment] = $changed[(int) $k['sid']];
+                $lines .= '<p style="margin:8px 0"><b>' . asg_h($k['kid']) . ':</b> ' . $fmt($score) . ' / ' . (int) $row['max_score']
+                    . ($comment !== '' ? '<br><span style="color:#666">Teacher: ' . asg_h($comment) . '</span>' : '') . '</p>';
+            }
+            $html = "<!DOCTYPE html><html><body style='font-family:Arial,sans-serif;color:#333'>"
+                . "<div style='max-width:600px;margin:20px auto;padding:20px;border:1px solid #eee;border-radius:8px'>"
+                . '<p>Dear ' . asg_h($p['name']) . ',</p>'
+                . '<p>' . asg_h($row['teacher'] ?: 'The teacher') . ' has marked the ' . asg_h($row['subject']) . ' homework <b>' . asg_h($row['title']) . '</b> (' . asg_h($row['class']) . ').</p>'
+                . $lines
+                . '<p>You can see it under <b>Homework</b> in the parent portal.</p>'
+                . "<p style='color:#888;border-top:1px solid #eee;padding-top:10px'>" . asg_h($school) . '</p></div></body></html>';
+            if (app_mail((string) $p['email'], $subject, $html, $headers)) {
+                $ok++;
+            } else {
+                $fail++;
+            }
+        }
+        return [$ok, $fail, $none];
+    }
+
+    /** A parent's children (active, with a class), each with their assignments and scores. */
+    function asg_parent_children(PDO $pdo, int $parentId): array
+    {
+        $st = $pdo->prepare("SELECT s.id, s.firstName, s.lastName, s.class_id, c.class
+               FROM parent_student ps JOIN students s ON s.id = ps.student_id JOIN classes c ON c.id = s.class_id
+              WHERE ps.parent_id = ? AND ps.status = 1 AND s.status = 1 ORDER BY s.firstName");
+        $st->execute([$parentId]);
+        $kids = $st->fetchAll(PDO::FETCH_ASSOC);
+        $q = $pdo->prepare("SELECT a.*, sb.subject, CONCAT(t.first_name, ' ', t.last_name) AS teacher, x.status AS my_status, x.score AS my_score, x.comment AS my_comment,
+                    u.id AS sub_id, u.file_name AS sub_name, u.note AS sub_note, u.submitted_at AS sub_at
+               FROM assignments a JOIN subjects sb ON sb.id = a.subject_id LEFT JOIN staffs t ON t.id = a.teacher_id
+               LEFT JOIN assignment_scores x ON x.assignment_id = a.id AND x.student_id = ?
+               LEFT JOIN assignment_submissions u ON u.assignment_id = a.id AND u.student_id = ?
+              WHERE a.class_id = ? ORDER BY a.due_date < CURDATE(), CASE WHEN a.due_date < CURDATE() THEN NULL ELSE a.due_date END, a.due_date DESC, a.id DESC");
+        foreach ($kids as &$k) {
+            $q->execute([(int) $k['id'], (int) $k['id'], (int) $k['class_id']]);
+            $k['assignments'] = $q->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return $kids;
+    }
+
+    /** True if the parent has an active child in the assignment's class. */
+    function asg_parent_can_see(PDO $pdo, int $parentId, array $row): bool
+    {
+        $st = $pdo->prepare('SELECT 1 FROM parent_student ps JOIN students s ON s.id = ps.student_id
+                              WHERE ps.parent_id = ? AND ps.status = 1 AND s.status = 1 AND s.class_id = ? LIMIT 1');
+        $st->execute([$parentId, (int) $row['class_id']]);
+        return (bool) $st->fetchColumn();
+    }
+
+    /** Send the attachment (caller has checked access). */
+    function asg_stream(array $row, bool $download = false): void
+    {
+        if (empty($row['file_path'])) {
+            http_response_code(404);
+            echo 'This assignment has no attachment.';
+            exit;
+        }
+        lms_stream(['file_path' => $row['file_path'], 'file_name' => $row['attachment_name'] ?: basename((string) $row['file_path']),
+            'title' => $row['title'], 'type' => 'document'], $download);
+    }
+    // ------------------------------------------------------------ handed in online
+
+    /** [student_id => submission row] for an assignment. */
+    function asg_submissions(PDO $pdo, int $assignmentId): array
+    {
+        $st = $pdo->prepare('SELECT * FROM assignment_submissions WHERE assignment_id = ?');
+        $st->execute([$assignmentId]);
+        $out = [];
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            $out[(int) $r['student_id']] = $r;
+        }
+        return $out;
+    }
+
+    function asg_submission(PDO $pdo, int $assignmentId, int $studentId): ?array
+    {
+        $st = $pdo->prepare('SELECT * FROM assignment_submissions WHERE assignment_id = ? AND student_id = ?');
+        $st->execute([$assignmentId, $studentId]);
+        return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
+
+    /** The parent's active child, if that child is in the assignment's class. */
+    function asg_parent_child(PDO $pdo, int $parentId, int $studentId, array $row): ?array
+    {
+        $st = $pdo->prepare('SELECT s.id, s.firstName, s.lastName FROM parent_student ps JOIN students s ON s.id = ps.student_id
+                              WHERE ps.parent_id = ? AND ps.status = 1 AND s.status = 1 AND s.id = ? AND s.class_id = ?');
+        $st->execute([$parentId, $studentId, (int) $row['class_id']]);
+        return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
+
+    /** True once the teacher has given a score; the parent can no longer change what was handed in. */
+    function asg_is_marked(PDO $pdo, int $assignmentId, int $studentId): bool
+    {
+        $st = $pdo->prepare('SELECT score FROM assignment_scores WHERE assignment_id = ? AND student_id = ?');
+        $st->execute([$assignmentId, $studentId]);
+        $v = $st->fetchColumn();
+        return $v !== false && $v !== null;
+    }
+
+    /**
+     * A parent hands in (or replaces) a pupil's work. Ticks "Handed in" (or "late")
+     * on the marking sheet when the teacher has not set a status yet.
+     */
+    function asg_submit(PDO $pdo, array $row, int $studentId, int $parentId, ?array $file, string $note): void
+    {
+        if (asg_is_marked($pdo, (int) $row['id'], $studentId)) {
+            throw new RuntimeException('This has already been marked, so it can no longer be changed.');
+        }
+        if (!$file || $file['error'] === UPLOAD_ERR_NO_FILE) {
+            throw new RuntimeException('Choose the file to hand in (a photo of the work, a PDF or a document).');
+        }
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            throw new RuntimeException($file['error'] === UPLOAD_ERR_INI_SIZE ? "The file is larger than the server's upload limit." : 'The file could not be uploaded. Please try again.');
+        }
+        if ($file['size'] > 20 * 1024 * 1024) {
+            throw new RuntimeException('The file is too large (20MB at most).');
+        }
+        try {
+            $ext = lms_check_upload_name((string) $file['name']);
+            $dir = lms_ensure_dir('assignments/handed-in');
+            // Pupils' work is only served through pages that check who is asking.
+            if (!is_file($dir . '.htaccess')) {
+                @file_put_contents($dir . '.htaccess', "# Handed-in homework: no direct web access.\n<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Deny from all\n</IfModule>\n");
+            }
+        } catch (Exception $e) {
+            throw new RuntimeException($e->getMessage());
+        }
+        $path = 'assignments/handed-in/' . uniqid('hw_', true) . '.' . $ext;
+        if (!move_uploaded_file($file['tmp_name'], $dir . basename($path))) {
+            throw new RuntimeException('Failed to save the file on the server.');
+        }
+        $name = mb_substr(basename(str_replace('\\', '/', (string) $file['name'])), 0, 255);
+        $note = mb_substr(trim($note), 0, 500);
+        $old = asg_submission($pdo, (int) $row['id'], $studentId);
+        if ($note === '' && $old) {
+            $note = (string) ($old['note'] ?? ''); // replacing only the file keeps the earlier note
+        }
+        try {
+            if ($old) {
+                $pdo->prepare('UPDATE assignment_submissions SET parent_id = ?, file_path = ?, file_name = ?, note = ?, submitted_at = NOW() WHERE id = ?')
+                    ->execute([$parentId, $path, $name, $note !== '' ? $note : null, (int) $old['id']]);
+            } else {
+                $pdo->prepare('INSERT INTO assignment_submissions (assignment_id, student_id, parent_id, file_path, file_name, note, submitted_at)
+                               VALUES (?, ?, ?, ?, ?, ?, NOW())')
+                    ->execute([(int) $row['id'], $studentId, $parentId, $path, $name, $note !== '' ? $note : null]);
+            }
+        } catch (Throwable $e) {
+            lms_delete_file($path);
+            throw $e;
+        }
+        if ($old) {
+            lms_delete_file($old['file_path']);
+        }
+        // Tell the teacher in their staff inbox.
+        if (!empty($row['teacher_id'])) {
+            try {
+                $kid = $pdo->prepare("SELECT CONCAT(firstName, ' ', lastName) FROM students WHERE id = ?");
+                $kid->execute([$studentId]);
+                $who = trim((string) $kid->fetchColumn()) ?: 'A pupil';
+                $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)')
+                    ->execute([(int) $row['teacher_id'], 'Homework handed in: ' . $row['title'],
+                        $who . ' (' . trim((string) $row['class']) . ') ' . ($old ? 'replaced their work' : 'handed in work') . ' for "' . $row['title'] . '" (' . trim((string) $row['subject']) . "):\n"
+                        . $name . ($note !== '' ? "\n\nNote from the parent: " . $note : '') . "\n\nOpen Assignments to see it and give a score."]);
+            } catch (PDOException $e) {
+                error_log('homework hand-in inbox: ' . $e->getMessage());
+            }
+        }
+        $late = $row['due_date'] && date('Y-m-d') > $row['due_date'];
+        $st = $pdo->prepare('SELECT id, status FROM assignment_scores WHERE assignment_id = ? AND student_id = ?');
+        $st->execute([(int) $row['id'], $studentId]);
+        $sc = $st->fetch(PDO::FETCH_ASSOC);
+        if (!$sc) {
+            $pdo->prepare('INSERT INTO assignment_scores (assignment_id, student_id, status) VALUES (?, ?, ?)')
+                ->execute([(int) $row['id'], $studentId, $late ? 'late' : 'done']);
+        } elseif ($sc['status'] === null || $sc['status'] === 'missing') {
+            $pdo->prepare('UPDATE assignment_scores SET status = ? WHERE id = ?')->execute([$late ? 'late' : 'done', (int) $sc['id']]);
+        }
+    }
+
+    /** A parent takes back what they handed in (only before it is marked). */
+    function asg_unsubmit(PDO $pdo, array $row, int $studentId): void
+    {
+        if (asg_is_marked($pdo, (int) $row['id'], $studentId)) {
+            throw new RuntimeException('This has already been marked, so it can no longer be removed.');
+        }
+        $old = asg_submission($pdo, (int) $row['id'], $studentId);
+        if (!$old) {
+            return;
+        }
+        $pdo->prepare('DELETE FROM assignment_submissions WHERE id = ?')->execute([(int) $old['id']]);
+        lms_delete_file($old['file_path']);
+        // Undo the automatic tick only if nothing else was recorded.
+        $pdo->prepare("UPDATE assignment_scores SET status = NULL WHERE assignment_id = ? AND student_id = ? AND status IN ('done','late')
+                         AND score IS NULL AND (comment IS NULL OR comment = '') AND marked_by IS NULL")
+            ->execute([(int) $row['id'], $studentId]);
+    }
+
+    /**
+     * Send the assignment's attachment, or with ?student=ID the work handed in for that
+     * pupil. The caller has already checked that the viewer may see this assignment.
+     */
+    function asg_stream_request(PDO $pdo, array $row): void
+    {
+        $sid = (int) ($_GET['student'] ?? 0);
+        $download = ($_GET['download'] ?? '') === '1';
+        if ($sid) {
+            $sub = asg_submission($pdo, (int) $row['id'], $sid);
+            if (!$sub) {
+                http_response_code(404);
+                echo 'Nothing was handed in for this pupil.';
+                exit;
+            }
+            lms_stream(['file_path' => $sub['file_path'], 'file_name' => $sub['file_name'] ?: basename((string) $sub['file_path']),
+                'title' => $row['title'], 'type' => 'document'], $download);
+            return;
+        }
+        asg_stream($row, $download);
+    }
+}

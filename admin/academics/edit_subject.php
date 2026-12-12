@@ -2,11 +2,26 @@
 
 require('../settings.php');
 
-$user = 1;
+
+header('Content-Type: application/json; charset=utf-8');
+
+// CSRF validation
+$csrf = $_POST['csrf_token'] ?? '';
+if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    echo json_encode(['success' => false, 'message' => 'Invalid session. Please refresh and try again.']);
+    exit;
+}
+
+$user = (int) ($_SESSION['user_id'] ?? $_SESSION['staff_id'] ?? 1);
 
 if (isset($_POST['id']) && isset($_POST['newName'])) {
-    $subjectId = $_POST['id'];
-    $newName = $_POST['newName'];
+    $subjectId = (int) $_POST['id'];
+    $newName = trim($_POST['newName']);
+
+    if ($subjectId <= 0 || strlen($newName) > 100 || $newName === '') {
+        echo json_encode(['success' => false, 'message' => 'Invalid subject ID or name.']);
+        exit;
+    }
 
     // Fetch the subject's class
     $query = "SELECT class_id FROM subjects WHERE id = :subjectId";

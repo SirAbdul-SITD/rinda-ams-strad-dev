@@ -1,8 +1,10 @@
 <?php
 
 require('../settings.php');
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
-$user = 1;
+$user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
 
 try {
     // Check if class name is set in the POST data
@@ -10,7 +12,10 @@ try {
         throw new Exception('Please enter a valid name for the department!');
     }
 
-    $name = $_POST['name'];
+    $name = trim((string) $_POST['name']);
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $name === '') {
+        throw new Exception('Please enter a valid name for the department!');
+    }
 
     // Check if the department with the same name already exists
     $query = "SELECT * FROM departments WHERE `department` = :name";

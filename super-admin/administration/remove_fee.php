@@ -1,10 +1,13 @@
 <?php
 require('../settings.php');
+header('Content-Type: application/json');
 
-$user = 1;
+$user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
 
-if (isset($_POST['id']) && is_numeric($_POST['id'])) {
-    $id = $_POST['id'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+    $response = ['success' => false, 'message' => 'Your session expired. Reload the page and try again.'];
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && (int) ($_POST['id'] ?? 0) > 0) {
+    $id = (int) $_POST['id'];
 
 
     try {

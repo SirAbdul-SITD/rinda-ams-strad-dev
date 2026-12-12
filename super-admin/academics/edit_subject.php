@@ -1,12 +1,19 @@
 <?php
 
 require('../settings.php');
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
-$user = 1;
+$user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
 
 if (isset($_POST['id']) && isset($_POST['newName'])) {
-    $subjectId = $_POST['id'];
-    $newName = $_POST['newName'];
+    $subjectId = (int) $_POST['id'];
+    $newName = is_string($_POST['newName']) ? trim($_POST['newName']) : '';
+
+    if ($subjectId <= 0 || $newName === '' || mb_strlen($newName) > 100) {
+        echo json_encode(['success' => false, 'message' => 'Invalid subject ID or name.']);
+        exit;
+    }
 
     // Fetch the subject's class
     $query = "SELECT class_id FROM subjects WHERE id = :subjectId";
@@ -18,11 +25,13 @@ if (isset($_POST['id']) && isset($_POST['newName'])) {
     if ($result) {
         $classId = $result['class_id'];
 
-        // Check if a subject with the new name exists in the same class
-        $query = "SELECT id FROM subjects WHERE subject = :newName AND class_id = :classId";
+        // Check if another (not removed) subject with the new name exists in the same class.
+        // This subject itself is excluded, so a case/spacing correction of its own name is allowed.
+        $query = "SELECT id FROM subjects WHERE class_id = :classId AND id <> :subjectId AND status <> 3 AND LOWER(TRIM(subject)) = LOWER(TRIM(:newName))";
         $stmt = $pdo->prepare($query);
         $stmt->bindParam(':newName', $newName, PDO::PARAM_STR);
         $stmt->bindParam(':classId', $classId, PDO::PARAM_INT);
+        $stmt->bindParam(':subjectId', $subjectId, PDO::PARAM_INT);
         $stmt->execute();
         $existingSubject = $stmt->fetchAll(PDO::FETCH_ASSOC);
 

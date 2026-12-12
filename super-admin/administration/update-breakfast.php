@@ -1,14 +1,22 @@
 <?php
 
 require('../settings.php');
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 
 if (isset($_POST['edit-breakfast-id']) && isset($_POST['edit-breakfast-category']) && isset($_POST['edit-breakfast-duration'])) {
 
-    $id = $_POST['edit-breakfast-id'];
-    $category = $_POST['edit-breakfast-category'];
+    $id = (int) $_POST['edit-breakfast-id'];
+    $category = trim((string) $_POST['edit-breakfast-category']);
     $amount = $_POST['edit-breakfast-amount'] ?? 0;
-    $duration = $_POST['edit-breakfast-duration'] ?? null;
+    $duration = trim((string) ($_POST['edit-breakfast-duration'] ?? ''));
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $id <= 0 || $category === '' || $duration === ''
+        || !is_numeric($amount) || (float) $amount < 0) {
+        echo json_encode(['success' => false, 'message' => 'Please enter a category, a valid amount and a duration.']);
+        exit;
+    }
 
     // Fetch the class's section
     $query = "SELECT id FROM breakfast_fees WHERE id = :id";

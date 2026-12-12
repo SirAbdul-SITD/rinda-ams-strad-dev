@@ -3,6 +3,8 @@
 header('Content-Type: application/json');
 
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 function checkEmpty($input)
 {
@@ -49,5 +51,5 @@ try {
 
     echo json_encode(['success' => true, 'message' => 'Record saved successfully']);
 } catch (Exception $e) {
-    echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
+    echo json_encode(['success' => false, 'message' => 'An error occurred. Please try again.']);
 }

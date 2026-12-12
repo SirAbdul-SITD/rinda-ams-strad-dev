@@ -1,14 +1,14 @@
 <?php
 // Tomprint API Configuration
-define('TOMPRINT_API_URL', 'http://your-tomprint-server/api'); // Replace with your Tomprint server URL
-define('TOMPRINT_API_KEY', 'your-api-key'); // Replace with your Tomprint API key
-define('TOMPRINT_DEVICE_ID', 'your-device-id'); // Replace with your Tomprint device ID
-
-// Attendance Settings
-define('WORK_START_TIME', '09:00:00');
-define('WORK_END_TIME', '17:00:00');
-define('LATE_THRESHOLD', '09:15:00'); // Consider late after this time
-define('EARLY_LEAVE_THRESHOLD', '16:30:00'); // Consider early leave before this time
+// Device details and working hours are set in HR > HR Settings (hr_settings table).
+require_once __DIR__ . '/../../includes/hr.php';
+hr_ensure($pdo);
+$tomprintSettings = hr_settings($pdo);
+define('TOMPRINT_API_URL', rtrim((string) $tomprintSettings['tomprint_url'], '/'));
+define('TOMPRINT_API_KEY', (string) $tomprintSettings['tomprint_key']);
+define('TOMPRINT_DEVICE_ID', (string) $tomprintSettings['tomprint_device']);
+define('WORK_START_TIME', $tomprintSettings['work_start'] . ':00');
+define('LATE_THRESHOLD', $tomprintSettings['late_after'] . ':00'); // late after this time
 
 // Database table for storing Tomprint logs
 define('TOMPRINT_LOGS_TABLE', 'tomprint_logs');

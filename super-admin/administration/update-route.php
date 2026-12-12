@@ -4,12 +4,19 @@
 
 
 require('../settings.php');
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 
 if (isset($_POST['edit-route-id']) && isset($_POST['edit-route-fare'])) {
 
-    $id = $_POST['edit-route-id'];
+    $id = (int) $_POST['edit-route-id'];
     $amount = $_POST['edit-route-fare'] ?? 0;
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $id <= 0 || !is_numeric($amount) || (float) $amount < 0) {
+        echo json_encode(['success' => false, 'message' => 'Please enter a valid fare.']);
+        exit;
+    }
 
     // Fetch the class's section
     $query = "SELECT id FROM routes WHERE id = :id";
@@ -30,7 +37,7 @@ if (isset($_POST['edit-route-id']) && isset($_POST['edit-route-fare'])) {
         $response = ['success' => true, 'message' => 'Information updated successfully.'];
     } 
     else {
-        $response = ['success' => false, 'message' => 'IEP Not Found.'];
+        $response = ['success' => false, 'message' => 'Route Not Found.'];
     }
 
     

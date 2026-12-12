@@ -8,13 +8,14 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>All Subjects - Academics | Rinda AMS</title>
+  <title>All Subjects - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
   <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
+  <link rel="stylesheet" href="../css/select2.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
@@ -103,7 +104,7 @@
         </li>
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
+            <span class="fe fe-bell fe-16"></span><?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
 
           </a>
         </li>
@@ -129,14 +130,14 @@
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
             <a class="dropdown-item" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <?php include 'sidebar.php'; ?>
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
 
 
     <main role="main" class="main-content">
@@ -184,9 +185,9 @@
                           } else {
                             echo '<option value="" selected disabled>Select Class</option>';
                             foreach ($classes as $class) {
-                              $classId = $class['id'];
-                              $className = $class['class'];
-                              $classSection = $class['section'];
+                              $classId = (int) $class['id'];
+                              $className = htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8');
+                              $classSection = htmlspecialchars((string) $class['section'], ENT_QUOTES, 'UTF-8');
                               echo "<option value='$classId'>$className - $classSection Section</option>";
                             }
                           }
@@ -237,16 +238,16 @@
                         <tbody>
                           <?php
                           foreach ($subjects as $index => $subject): ?>
-                            <tr data-id="<?= $subject['id']; ?>">
+                            <tr data-id="<?= (int) $subject['id']; ?>">
                               <td>
                                 <?= $index + 1; ?>
                               </td>
-                              <td class="editable-field" data-field="subject" data-id="<?= $subject['id']; ?>">
+                              <td class="editable-field" data-field="subject" data-id="<?= (int) $subject['id']; ?>">
                                 <span>
-                                  <?= $subject['subject']; ?>
+                                  <?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8'); ?>
                                 </span>
                                 <div class="input-group" style="display: none;">
-                                  <input type="text" class="form-control" value="<?= $subject['subject']; ?>">
+                                  <input type="text" class="form-control" value="<?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8'); ?>">
                                   <div class="input-group-append">
                                     <button class="btn btn-danger cancel-button" type="button"><span
                                         class="fe fe-x-circle "></span></button>
@@ -256,10 +257,10 @@
                                 </div>
                               </td>
                               <td>
-                                <?= $subject['class']; ?>
+                                <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8'); ?>
                               </td>
                               <td>
-                                <?= $subject['teacher_name'] ? $subject['teacher_name'] : "No teacher"; ?>
+                                <?= $subject['teacher_name'] ? htmlspecialchars((string) $subject['teacher_name'], ENT_QUOTES, 'UTF-8') : "No teacher"; ?>
 
                               </td>
                               <td>
@@ -350,10 +351,10 @@
                       } else {
                         echo "<option value=''>Select Teacher</option>";
                         foreach ($teachers as $teacher):
-                          $x = $teacher['id'];
-                          $y = $teacher['first_name'] . ' ' . $teacher['last_name'];
-                          $z = $teacher['email'];
-                          echo "<option value=$x>$y - $z</option>";
+                          $x = (int) $teacher['id'];
+                          $y = htmlspecialchars($teacher['first_name'] . ' ' . $teacher['last_name'], ENT_QUOTES, 'UTF-8');
+                          $z = htmlspecialchars((string) $teacher['email'], ENT_QUOTES, 'UTF-8');
+                          echo "<option value='$x'>$y - $z</option>";
                         endforeach;
                       }
                       ?>
@@ -416,124 +417,20 @@
 
 
       <!-- Notification Modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
 
       <!-- Menu Modal -->
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../administration/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 
     </main> <!-- main -->
 
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+<?php include __DIR__ . '/../csrf-js.php'; ?>
+  <script src="../js/select2.min.js"></script>
+    <script src="../js/jquery.timepicker.js"></script>
+    <script src="../js/jquery.mask.min.js"></script>
+    <script src="../js/quill.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
@@ -552,7 +449,7 @@
       var popup = document.createElement('div');
       popup.className = 'popup ' + (success ? 'success' : 'error');
 
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
+      var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
       var icon = document.createElement('i');
       icon.className = iconClass;
       popup.appendChild(icon);
@@ -619,6 +516,8 @@
               setTimeout(function () {
                 location.reload();
               }, 2000);
+            } else if (response.invalid) {
+              displayPopup(response.message, false);
             } else {
               $('#warningModel').modal('show');
             }
@@ -678,9 +577,10 @@
 
       // Event delegation for edit action
       document.body.addEventListener('click', function (event) {
-        if (event.target.classList.contains('edit-action')) {
+        const editLink = event.target.closest('.edit-action');
+        if (editLink) {
           event.preventDefault();
-          const parentTr = event.target.closest('tr');
+          const parentTr = editLink.closest('tr');
           const editableField = parentTr.querySelector('.editable-field');
           const spanElement = editableField.querySelector('span');
           const inputGroup = editableField.querySelector('.input-group');
@@ -694,7 +594,8 @@
 
           // Save button
           const saveButton = inputGroup.querySelector('.save-button');
-          saveButton.addEventListener('click', function () {
+          // onclick (not addEventListener) so repeated Edit clicks don't stack duplicate saves
+          saveButton.onclick = function () {
             const newName = inputElement.value;
 
             $.ajax({
@@ -722,23 +623,24 @@
                 displayPopup('Error occurred during request. Contact Admin', false);
               },
             });
-          });
+          };
 
           // Cancel button
           const cancelButton = inputGroup.querySelector('.cancel-button');
-          cancelButton.addEventListener('click', function () {
+          cancelButton.onclick = function () {
             // Hide input field and show span without changing the text
             inputGroup.style.display = 'none';
             spanElement.style.display = 'inline-block';
-          });
+          };
         }
       });
 
       // Event delegation for remove action
       document.body.addEventListener('click', function (event) {
-        if (event.target.classList.contains('remove-action')) {
+        const removeLink = event.target.closest('.remove-action');
+        if (removeLink) {
           event.preventDefault();
-          const parentTr = event.target.closest('tr');
+          const parentTr = removeLink.closest('tr');
           const subjectId = parentTr.dataset.id;
 
           // Show confirmation modal
@@ -941,17 +843,6 @@
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

@@ -1,6 +1,8 @@
 <?php
 require_once '../settings.php';
 require_once 'tomprint-config.php';
+require_once __DIR__ . '/../../includes/hr.php';
+hr_ensure($pdo);
 
 class TomprintAPI {
     private $pdo;
@@ -118,15 +120,17 @@ class TomprintAPI {
 
         // Check if attendance record exists
         $stmt = $this->pdo->prepare("
-            SELECT id FROM staffs_attendance 
+            SELECT id, source FROM staffs_attendance 
             WHERE staff_id = ? AND date = ?
+            ORDER BY id DESC LIMIT 1
         ");
         $stmt->execute([$staffId, $date]);
-        $attendanceId = $stmt->fetchColumn();
+        $existing = $stmt->fetch(PDO::FETCH_ASSOC);
+        $attendanceId = $existing ? $existing['id'] : false;
 
         if ($attendanceId) {
-            // Update existing record
-            if ($logType === 'check_out') {
+            // Update existing record (never one HR entered or corrected by hand)
+            if ($logType === 'check_out' && in_array($existing['source'], ['device', 'fingerprint'], true)) {
                 $stmt = $this->pdo->prepare("
                     UPDATE staffs_attendance 
                     SET check_out = ?, working_hours = TIMESTAMPDIFF(HOUR, check_in, ?)
@@ -139,8 +143,8 @@ class TomprintAPI {
             $status = $this->determineStatus($time);
             $stmt = $this->pdo->prepare("
                 INSERT INTO staffs_attendance 
-                (staff_id, date, status, check_in, check_out)
-                VALUES (?, ?, ?, ?, NULL)
+                (staff_id, date, status, check_in, check_out, source)
+                VALUES (?, ?, ?, ?, NULL, 'device')
             ");
             $stmt->execute([$staffId, $date, $status, $time]);
         }
@@ -148,13 +152,9 @@ class TomprintAPI {
 
     // Determine attendance status based on check-in time
     private function determineStatus($time) {
-        if ($time <= WORK_START_TIME) {
-            return 'present';
-        } elseif ($time <= LATE_THRESHOLD) {
-            return 'late';
-        } else {
-            return 'absent';
-        }
+        // Checked in after the "late after" time = late. (Before, anyone after
+        // the threshold was wrongly marked absent.)
+        return $time <= LATE_THRESHOLD ? 'present' : 'late';
     }
 
     // Make HTTP request to Tomprint API

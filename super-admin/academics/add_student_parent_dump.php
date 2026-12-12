@@ -1,6 +1,8 @@
 <?php
 
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 // Initialize response array
 $response = ['success' => false, 'message' => ''];
@@ -77,7 +79,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $pdo->rollBack();
 
         // Set error message
-        $response = ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
+        $response = ['success' => false, 'message' => 'An error occurred. Please try again.'];
     }
 } else {
     // If the request method is not POST, return an error response

@@ -19,8 +19,8 @@ if (!isset($_POST['admission_no'])) {
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Subjects - Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Student Profile - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -133,8 +133,9 @@ if (!isset($_POST['admission_no'])) {
               </strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
+            <a class="dropdown-item" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item" href="../profile/edit_profile.php">Edit profile</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
@@ -225,20 +226,6 @@ if (!isset($_POST['admission_no'])) {
             </li>
           </ul>
 
-          <!-- Extra -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extra</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-slash fe-16"></i>
-                <span class="ml-3 item-text">Disable Students</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
       </nav>
     </aside>
     <main role="main" class="main-content">
@@ -270,7 +257,7 @@ if (!isset($_POST['admission_no'])) {
                   // Function to display "Nill" if value is empty
                   function displayIfEmpty($value)
                   {
-                    return empty($value) ? 'Nill' : $value;
+                    return empty($value) ? 'Nill' : htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
                   }
 
                   // Check if student data exists
@@ -318,20 +305,20 @@ if (!isset($_POST['admission_no'])) {
                               <img src="../../uploads/student-profiles/2.jpeg" alt="Profile picture"
                                 class="avatar-img rounded-circle">
                             <?php } else { ?>
-                              <img src="https://strad.africa/uploads/student-profiles/1.jpeg" alt="Profile picture"
+                              <img src="../../uploads/student-profiles/1.jpeg" alt="Profile picture"
                                 class="avatar-img rounded-circle">
                             <?php }
                           } else { ?>
-                            <img src="https://strad.africa/uploads/student-profiles/<?= $student['photo'] ?>"
+                            <img src="../../uploads/student-profiles/<?= htmlspecialchars((string) $student['photo'], ENT_QUOTES, 'UTF-8') ?>"
                               alt="Profile picture" class="avatar-img rounded-circle">
                           <?php } ?>
                         </span>
                         <div class="col-12">
                           <h5 class="mt-3 student-name">
-                            <?= $student['firstName'] . ' ' . $student['lastName']; ?>
+                            <?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8'); ?>
                           </h5>
                           <p class="mt-3"><span class="badge badge-dark student-grade">
-                              <?= $student['admission_no']; ?>
+                              <?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8'); ?>
                             </span></p>
 
                         </div>
@@ -525,7 +512,7 @@ if (!isset($_POST['admission_no'])) {
                       </div>
                       <div class="modal-footer col-12">
                         <form action="" method="post" class=" col-12">
-                          <input type="hidden" name="admission_no" value="<?= $admission_no ?>">
+                          <input type="hidden" name="admission_no" value="<?= htmlspecialchars((string) $admission_no, ENT_QUOTES, 'UTF-8') ?>">
                           <button type="submit" class="btn btn-success w-100">Refresh </button>
                         </form>
                       </div>
@@ -551,102 +538,9 @@ if (!isset($_POST['admission_no'])) {
 
 
   <!-- Notification Modal -->
-  <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-sm" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-            data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-        </div>
-        <div class="modal-body">
-          <div class="list-group list-group-flush my-n3">
-            <div class="list-group-item bg-transparent">
-              <div class="row align-items-center">
-                <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                  <div class="my-0 text-muted small">No notifications available</div>
-                </div>
-              </div>
-            </div>
-          </div> <!-- / .list-group -->
-        </div>
-        <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-            disabled>Clear All</button> </div>
-      </div>
-    </div>
-  </div>
+<?php include_once __DIR__ . '/../panels.php'; ?>
 
   <!-- Menu Modal -->
-  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body px-5">
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="#" style="text-decoration: none;">
-                <div class="squircle bg-success justify-content-center">
-                  <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-success">Academics</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../assessments" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Assessments</p>
-              </a>
-            </div>
-          </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="../curriculum" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Curriculum</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../resources" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Resources</p>
-              </a>
-            </div>
-          </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="../target" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Target</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../profile" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center text-white">
-                  <i class="fe fe-user fe-32 align-self-center"></i>
-                </div>
-                <p class="text-secondary">Profile</p>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- Assign Warning Modal -->
   <div class="modal fade" id="warningModel" tabindex="-1" role="dialog" aria-labelledby="warningModelTitle"
@@ -670,6 +564,7 @@ if (!isset($_POST['admission_no'])) {
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
   <script src='../js/dropzone.min.js'></script>
+  <script src='../../includes/js/photo-dropzone.js'></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
@@ -681,21 +576,26 @@ if (!isset($_POST['admission_no'])) {
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script src='../js/jquery.validate.min.js'></script>
+  <script src='../js/select2.min.js'></script>
+  <script src='../js/jquery.timepicker.js'></script>
+  <script src='../js/jquery.mask.min.js'></script>
   <script>
     Dropzone.autoDiscover = false; // Disable auto initialization
 
     $(document).ready(function () {
       // Initialize Dropzone on the specific element
-      $("#my-dropzone").dropzone({
-        url: "upload.php",
-        paramName: "file", // Name of the file parameter to be sent to the server
-        maxFilesize: 50, // Maximum file size in MB
-        // Add more Dropzone options as needed
+      // Photo upload (iPhone HEIC photos are converted to JPG)
+      rindaPhotoDropzone('#my-dropzone', {
+        photo: '.avatar-xl img',
+        params: {
+          csrf_token: <?= json_encode($_SESSION['csrf_token'] ?? '') ?>,
+          student_id: <?= json_encode((int) ($student['id'] ?? 0)) ?>
+        }
       });
     });
   </script>
   <script>
-    document.getElementById('sectionSelect').addEventListener('change', function () {
+    document.getElementById('sectionSelect')?.addEventListener('change', function () {
       var sectionSelect = this.value;
       var classSelect = document.getElementById('classSelect');
       var studentSelect = document.getElementById('studentSelect');
@@ -740,7 +640,7 @@ if (!isset($_POST['admission_no'])) {
       }
     });
 
-    document.getElementById('classSelect').addEventListener('change', function () {
+    document.getElementById('classSelect')?.addEventListener('change', function () {
       var classSelect = this.value;
       var studentSelect = document.getElementById('studentSelect');
 
@@ -1204,17 +1104,6 @@ if (!isset($_POST['admission_no'])) {
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

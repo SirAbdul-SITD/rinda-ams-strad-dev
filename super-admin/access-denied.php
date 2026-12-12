@@ -1,6 +1,7 @@
 <?php
 // Start the session
-session_start();
+require_once __DIR__ . '/../includes/session.php';
+secure_session_start();
 
 // Unset all of the session variables
 $_SESSION = array();
@@ -32,7 +33,7 @@ session_destroy();
   <meta name="viewport" content="width=device-width, initial-scale=0.1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="../assets/images/logo.jpg">
+  <link rel="icon" href="assets/images/logo.jpg">
   <title>Access Denied</title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="css/simplebar.css">
@@ -57,9 +58,9 @@ session_destroy();
     <div class="align-items-center h-100 d-flex w-50 mx-auto">
       <div class="mx-auto text-center">
         <h1 class="display-1 m-0 font-weight-bolder text-muted" style="font-size:80px;">Access Denied</h1>
-        <h1 class="mb-1 text-muted font-weight-bold">You're Not Welcomed Here!</h1>
-        <h6 class="mb-3 text-muted">Your account has no previledge to access this dashboard, Please check the link if you made a mistake.</h6>
-        <a href="https://gha.riidalms.com.ng/home" class="btn btn-lg btn-primary px-5">Back to Home</a>
+        <h1 class="mb-1 text-muted font-weight-bold">This account can't use this portal</h1>
+        <h6 class="mb-3 text-muted">You have been signed out. If you think you should have access, please ask the school administrator. Teachers sign in on the staff portal, and admins on the admin portal.</h6>
+        <a href="login.php" class="btn btn-lg btn-primary px-5">Back to sign in</a>
       </div>
     </div>
   </div>
@@ -73,17 +74,6 @@ session_destroy();
   <script src="js/tinycolor-min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

@@ -1,39 +1,36 @@
 <?php
+// HR > Penalties: one penalty with its staff details (View and Edit dialogs).
 require '../settings.php';
 
 header('Content-Type: application/json');
 
+$penaltyId = (int) ($_POST['id'] ?? $_GET['id'] ?? $_GET['penalty_id'] ?? 0);
+if ($penaltyId <= 0) {
+    echo json_encode(['success' => false, 'message' => 'Penalty ID is required']);
+    exit;
+}
+
 try {
-    // Validate input
-    if (empty($_GET['penalty_id'])) {
-        throw new Exception('Penalty ID is required');
-    }
-
-    $penalty_id = intval($_GET['penalty_id']);
-
-    // Get penalty details
     $stmt = $pdo->prepare("
-        SELECT p.*, s.first_name, s.last_name, pt.type_name, pt.price
+        SELECT p.id, p.staff_id, p.penalty_type_id AS type_id, p.type, p.description, p.amount,
+               p.date, p.status, p.resolved_at,
+               CONCAT(s.first_name, ' ', s.last_name) AS staff_name, s.email, s.mobile_number AS phone,
+               d.department, COALESCE(pt.type_name, p.type) AS type_name
         FROM penalties p
         JOIN staffs s ON p.staff_id = s.id
-        JOIN penalty_types pt ON p.penalty_type_id = pt.id
+        LEFT JOIN departments d ON s.department_id = d.id
+        LEFT JOIN penalty_types pt ON p.penalty_type_id = pt.id
         WHERE p.id = ?
     ");
-    $stmt->execute([$penalty_id]);
+    $stmt->execute([$penaltyId]);
     $penalty = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$penalty) {
-        throw new Exception('Penalty not found');
+        echo json_encode(['success' => false, 'message' => 'Penalty not found']);
+        exit;
     }
-
-    echo json_encode([
-        'success' => true,
-        'data' => $penalty
-    ]);
-
-} catch (Exception $e) {
-    echo json_encode([
-        'success' => false,
-        'message' => $e->getMessage()
-    ]);
-} 
+    echo json_encode(['success' => true, 'penalty' => $penalty]);
+} catch (PDOException $e) {
+    error_log('get-penalty: ' . $e->getMessage());
+    echo json_encode(['success' => false, 'message' => 'Could not load the penalty.']);
+}

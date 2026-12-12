@@ -7,6 +7,7 @@ if (isset($_GET['ref'])) {
   $ref = $_SESSION['ref'];
 } else {
   header('Location: index.php');
+  exit;
 }
 
 
@@ -16,29 +17,28 @@ $stmt->execute([$ref]);
 $application_info = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$application_info) {
-  // throw new Exception("Invalid Application Reference Number");
+  // Unknown reference (e.g. a stale one left in the session): back to the list.
+  unset($_SESSION['ref']);
   header('Location: index.php');
+  exit;
 }
 
 
 $query = "SELECT class From classes WHERE id = ?";
 $stmt = $pdo->prepare($query);
 $stmt->execute([$application_info['class_id']]);
-$class = $stmt->fetch(PDO::FETCH_ASSOC);
+$class = $stmt->fetch(PDO::FETCH_ASSOC) ?: ['class' => '']; // no class chosen yet on a started application
 
 
 $secQuery = "SELECT section_id FROM classes WHERE id = ?";
 $sec = $pdo->prepare($secQuery);
 $sec->execute([$application_info['class_id']]);
 $section = $sec->fetch(PDO::FETCH_ASSOC);
-$section_id = $section['section_id'];
+$section_id = $section['section_id'] ?? null;
 
 
-if ($section_id == 3) {
-  $amount = '5,000';
-} else {
-  $amount = '15,000';
-}
+// Settings > School & Term > Application fee
+$amount = school_application_fee_text($SCH, $section_id);
 
 
 $comment = '';
@@ -49,7 +49,7 @@ if ($application_info['status'] == 'Initiated') {
 } elseif ($application_info['status'] == 'Submitted') {
   $progress = 40;
   $color = 'black';
-  $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of $amount to Grithall Academy Ltd, Account Number: 0003166996 at Jaiz Bank. Thank you for choosing us.";
+  $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of $amount to {$SCH['bank_sentence']}. Thank you for choosing us.";
 } elseif ($application_info['status'] == 'Paid') {
   $progress = 60;
   $color = 'blue';
@@ -61,7 +61,7 @@ if ($application_info['status'] == 'Initiated') {
 } elseif ($application_info['status'] == 'Admitted') {
   $progress = 100;
   $color = 'green';
-  $comment = "Congratulations! We are thrilled to inform you that your application has been successful, and you have been admitted to our institution. Welcome to the Grithall Academy family! Please await further details on your admission status and instructions for class payment. We look forward to having you with us.";
+  $comment = "Congratulations! We are thrilled to inform you that your application has been successful, and you have been admitted to our institution. Welcome to the {$SCH['name']} family! Please await further details on your admission status and instructions for class payment. We look forward to having you with us.";
 } elseif ($application_info['status'] == 'Rejected') {
   $progress = 100;
   $color = 'red';
@@ -78,7 +78,7 @@ if ($application_info['status'] == 'Initiated') {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Student Applications | Rinda AMS</title>
+  <title>Student Applications | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -174,14 +174,14 @@ if ($application_info['status'] == 'Initiated') {
         <li class="nav-item nav-notif">
           <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
+            <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
           </a>
         </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
+              <img src="../../uploads/staff-profiles/<?= (($gender ?? '') === 'Female') ? 2 : 1 ?>.jpeg" alt="" class="avatar-img rounded-circle">
             </span>
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
@@ -190,159 +190,14 @@ if ($application_info['status'] == 'Initiated') {
               <strong><?= $account_type; ?></strong>
             </div>
             <hr width="80%">
-            <a class="dropdown-item text-muted" href="#">Profile</a>
-            <a class="dropdown-item text-muted" href="#">Settings</a>
+            <a class="dropdown-item text-muted" href="../profile/index.php">Profile</a>
+            <a class="dropdown-item text-muted" href="../profile/settings.php">Settings</a>
             <a class="dropdown-item" href="../logout.php">Log out</a>
           </div>
         </li>
       </ul>
     </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
-              <g>
-                <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
-                <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
-                <polygon class="st0" points="78,33 15,33 24,15 87,15 	" />
-              </g>
-            </svg>
-          </a>
-        </div>
-        <!-- <div class="btn-box w-100 mt-4 mb-1">
-          <a href="../" class="btn mb-2 btn-primary btn-lg btn-block">
-            <i class="fe fe-arrow-left fe-12 mx-2"></i><span class="small">Back To Dashboard</span>
-          </a>
-        </div> -->
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="students.php">
-              <i class="fe fe-users fe-16"></i>
-              <span class="ml-3 item-text">Students</span>
-              </i>
-            </a>
-          </li>
-
-
-
-
-          <!-- Acadmics -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Academics</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="classes.php">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">Class</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="section.php">
-                <i class="fe fe-copy fe-16"></i>
-                <span class="ml-3 item-text">Section</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="subjects.php">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">Subject</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="class_management.php">
-                <i class="fe fe-fast-forward fe-16"></i>
-                <span class="ml-3 item-text">Class Management</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-          <!-- Admission -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Admission</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="admit_student.php">
-                <i class="fe fe-user-plus fe-16"></i>
-                <span class="ml-3 item-text">Admit New Student</span>
-                </i>
-              </a>
-            </li>
-            <!-- <li class="nav-item">
-              <a class="nav-link" href="enroll_student.php">
-                <i class="fe fe-user-plus fe-16"></i>
-                <span class="ml-3 item-text">Enroll into Islamiyyah</span>
-                </i>
-              </a>
-            </li> -->
-            <li class="nav-item active">
-              <a class="nav-link text-primary" href="applications.php">
-                <i class="fe fe-file-plus fe-16"></i>
-                <span class="ml-3 item-text">Student Applications</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="admissions.php">
-                <i class="fe fe-file-text fe-16"></i>
-                <span class="ml-3 item-text">Admitted Students</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="parents.php">
-                <i class="fe fe-zoom-in fe-16"></i>
-                <span class="ml-3 item-text">Manage Student Parents</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-
-          <!-- Extra -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extra</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-slash fe-16"></i>
-                <span class="ml-3 item-text">Disable Students</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="export-data.php">
-                <i class="fe fe-printer fe-16"></i>
-                <span class="ml-3 item-text">Students Export</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-      </nav>
-    </aside>
+    <?php require_once __DIR__ . '/sidebar.php'; ?>
 
     <main role="main" class="main-content">
       <div class="container-fluid">
@@ -357,7 +212,7 @@ if ($application_info['status'] == 'Initiated') {
                   <div class="row align-items-center">
                     <div class="col-md-3 text-center mb-5">
                       <strong>
-                        <h1><?= $application_info['status'] ?></h1>
+                        <h1><?= htmlspecialchars((string) $application_info['status'], ENT_QUOTES, 'UTF-8') ?></h1>
                       </strong>
                       <div class="col">
                         <div class="small mb-2 d-flex">
@@ -375,9 +230,9 @@ if ($application_info['status'] == 'Initiated') {
                       <div class="row align-items-center">
                         <div class="col-md-7">
                           <h4 class="mb-1">
-                            <?= $application_info['student_firstName'] . ' ' . $application_info['student_lastName']; ?>
+                            <?= htmlspecialchars($application_info['student_firstName'] . ' ' . $application_info['student_lastName'], ENT_QUOTES, 'UTF-8'); ?>
                           </h4>
-                          <p class=" mb-3"><span class="badge badge-dark"><?= $class['class'] ?></span></p>
+                          <p class=" mb-3"><span class="badge badge-dark"><?= htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8') ?></span></p>
                         </div>
                         <div class="col">
                         </div>
@@ -387,9 +242,9 @@ if ($application_info['status'] == 'Initiated') {
                           <p class="text-muted h5 mb-2"> <?= $comment; ?> </p>
                           <div class="col">
                             <?php if ($application_info['status'] == 'Initiated') { ?>
-                              <a href="application.php" class=" w-100">
-                                <button type="button" class="btn mb-2 btn-primary w-100">Fill Application Form</button>
-                              </a> <?php } else { ?>
+                              <div class="alert alert-info mb-2">Waiting for the applicant to fill the application form
+                                on the admissions portal with reference <strong><?= htmlspecialchars((string) $application_info['ref']) ?></strong>.</div>
+                              <?php } else { ?>
                               <button type="button" class="btn btn-primary w-100" id="reveal">Reveal Application
                                 Form</button>
                             <?php } ?>
@@ -400,7 +255,7 @@ if ($application_info['status'] == 'Initiated') {
                             Estate, Off Panaf Drive, Dawaki Abuja</p>
                           <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+234 809 907 2019</p>
                           <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+234 905 140 9256</p>
-                          <p class="mb-2"><i class="fa fa-envelope me-3"></i>grithallacademy@gmail.com</p>
+                          <p class="mb-2"><i class="fa fa-envelope me-3"></i><?= htmlspecialchars($SCH['email']) ?></p>
                         </div>
                       </div>
 
@@ -427,14 +282,14 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="student_firstName">First Name *</label>
                             <input id="student_firstName" name="student_firstName" type="text" class="form-control"
-                              disabled required value="<?= $application_info['student_firstName'] ?>">
+                              disabled required value="<?= htmlspecialchars((string) $application_info['student_firstName'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="student_lastName">Last Name *</label>
                             <input id="student_lastName" name="student_lastName" type="text" class="form-control"
-                              disabled required value="<?= $application_info['student_lastName'] ?>">
+                              disabled required value="<?= htmlspecialchars((string) $application_info['student_lastName'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -445,8 +300,8 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="student_gender">Gender *</label>
                             <select id="student_gender" name="student_gender" class="form-control" disabled required>
-                              <option selected value="<?= $application_info['student_gender'] ?>">
-                                <?= $application_info['student_gender'] ?>
+                              <option selected value="<?= htmlspecialchars((string) $application_info['student_gender'], ENT_QUOTES, 'UTF-8') ?>">
+                                <?= htmlspecialchars((string) $application_info['student_gender'], ENT_QUOTES, 'UTF-8') ?>
                               </option>
 
                             </select>
@@ -456,7 +311,7 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="student_dob">Date of Birth *</label>
                             <input id="student_dob" name="student_dob" type="date" class="form-control" disabled
-                              required value="<?= $application_info['student_dob'] ?>">
+                              required value="<?= htmlspecialchars((string) $application_info['student_dob'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -477,8 +332,8 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="student_state">State of origin*</label>
                             <select id="student_state" name="student_state" class="form-control" disabled required>
-                              <option selected value="<?= $application_info['student_state'] ?>">
-                                <?= $application_info['student_state'] ?>
+                              <option selected value="<?= htmlspecialchars((string) $application_info['student_state'], ENT_QUOTES, 'UTF-8') ?>">
+                                <?= htmlspecialchars((string) $application_info['student_state'], ENT_QUOTES, 'UTF-8') ?>
                               </option>
 
                             </select>
@@ -496,7 +351,7 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="student_origin">Place of origin *</label>
                             <input id="student_origin" name="student_origin" type="text" class="form-control" disabled
-                              required value="<?= $application_info['student_origin'] ?>">
+                              required value="<?= htmlspecialchars((string) $application_info['student_origin'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
 
@@ -504,7 +359,7 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="student_address">Residential address *</label>
                             <input id="student_address" name="student_address" type="text" class="form-control" disabled
-                              required value="<?= $application_info['student_address'] ?>">
+                              required value="<?= htmlspecialchars((string) $application_info['student_address'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -517,14 +372,14 @@ if ($application_info['status'] == 'Initiated') {
                             <label for="student_pos_in_family">Position in the family *</label>
                             <input id="student_pos_in_family" name="student_pos_in_family" type="number"
                               class="form-control" disabled required
-                              value="<?= $application_info['student_pos_in_family'] ?>">
+                              value="<?= htmlspecialchars((string) $application_info['student_pos_in_family'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="student_prev_school">Previous school</label>
                             <input id="student_prev_school" name="student_prev_school" type="text" class="form-control"
-                              disabled value="<?= $application_info['student_prev_school'] ?>">
+                              disabled value="<?= htmlspecialchars((string) $application_info['student_prev_school'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -536,7 +391,7 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="class_id">Applying class *</label>
                             <select id="class_id" disabled class="form-control select1" name="class_id" required>
-                              <option value="<?= $class ?>"><?= $class['class'] ?></option>
+                              <option value="<?= (int) $application_info['class_id'] ?>"><?= htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8') ?></option>
                             </select>
                           </div>
                         </div>
@@ -545,7 +400,7 @@ if ($application_info['status'] == 'Initiated') {
                             <label for="student_juz_memorised">Juz memorised *</label>
                             <input id="student_juz_memorised" name="student_juz_memorised" type="text"
                               class="form-control" disabled required
-                              value="<?= $application_info['student_juz_memorised'] ?>">
+                              value="<?= htmlspecialchars((string) $application_info['student_juz_memorised'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -557,8 +412,8 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="student_kyh">Know your huruf? *</label>
                             <select id="student_kyh" name="student_kyh" class="form-control" disabled required>
-                              <option value="<?= $application_info['student_kyh'] ?>">
-                                <?= $application_info['student_kyh'] ?>
+                              <option value="<?= htmlspecialchars((string) $application_info['student_kyh'], ENT_QUOTES, 'UTF-8') ?>">
+                                <?= htmlspecialchars((string) $application_info['student_kyh'], ENT_QUOTES, 'UTF-8') ?>
                               </option>
 
                             </select>
@@ -568,8 +423,8 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="student_quran">Can blend the Qur'an? *</label>
                             <select id="student_quran" name="student_quran" class="form-control" disabled required>
-                              <option value="<?= $application_info['student_quran'] ?>">
-                                <?= $application_info['student_quran'] ?>
+                              <option value="<?= htmlspecialchars((string) $application_info['student_quran'], ENT_QUOTES, 'UTF-8') ?>">
+                                <?= htmlspecialchars((string) $application_info['student_quran'], ENT_QUOTES, 'UTF-8') ?>
                               </option>
 
                             </select>
@@ -584,7 +439,7 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="student_languages">Language(s) child can speak *</label>
                             <textarea id="student_languages" name="student_languages" class="form-control" disabled
-                              required><?= $application_info['student_languages'] ?></textarea>
+                              required><?= htmlspecialchars((string) $application_info['student_languages'], ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
 
@@ -592,7 +447,7 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="referrer">How did you know about GHA? *</label>
                             <textarea id="referrer" name="referrer" class="form-control" disabled
-                              required><?= $application_info['referrer'] ?></textarea>
+                              required><?= htmlspecialchars((string) $application_info['referrer'], ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                       </div>
@@ -604,7 +459,7 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="rfj">Reason(s) for joining GHA *</label>
                             <textarea id="rfj" name="rfj" class="form-control" disabled
-                              required><?= $application_info['rfj'] ?></textarea>
+                              required><?= htmlspecialchars((string) $application_info['rfj'], ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                       </div>
@@ -616,7 +471,7 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="student_genotype">Genotype *</label>
                             <input id="student_genotype" name="student_genotype" type="text" class="form-control"
-                              disabled required value="<?= $application_info['student_genotype'] ?>">
+                              disabled required value="<?= htmlspecialchars((string) $application_info['student_genotype'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-6">
@@ -624,8 +479,8 @@ if ($application_info['status'] == 'Initiated') {
                             <label for="student_bloodGroup">Blood Group *</label>
                             <select id="student_bloodGroup" name="student_bloodGroup" class="form-control" disabled
                               required>
-                              <option value="<?= $application_info['student_bloodGroup'] ?>">
-                                <?= $application_info['student_bloodGroup'] ?>
+                              <option value="<?= htmlspecialchars((string) $application_info['student_bloodGroup'], ENT_QUOTES, 'UTF-8') ?>">
+                                <?= htmlspecialchars((string) $application_info['student_bloodGroup'], ENT_QUOTES, 'UTF-8') ?>
                               </option>
 
                             </select>
@@ -640,14 +495,14 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="student_likes">Likes *</label>
                             <textarea id="student_likes" name="student_likes" class="form-control" disabled
-                              required><?= $application_info['student_likes'] ?></textarea>
+                              required><?= htmlspecialchars((string) $application_info['student_likes'], ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="student_dislikes">Dislikes *</label>
                             <textarea id="student_dislikes" name="student_dislikes" class="form-control" disabled
-                              required><?= $application_info['student_dislikes'] ?></textarea>
+                              required><?= htmlspecialchars((string) $application_info['student_dislikes'], ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                       </div>
@@ -659,7 +514,7 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="student_allergies">Allergies *</label>
                             <textarea id="student_allergies" name="student_allergies" class="form-control" disabled
-                              required><?= $application_info['student_allergies'] ?></textarea>
+                              required><?= htmlspecialchars((string) $application_info['student_allergies'], ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                         <div class="col-md-6">
@@ -667,7 +522,7 @@ if ($application_info['status'] == 'Initiated') {
                             <label for="student_learning_disorder">Any Leaning difficulty? *</label>
                             <textarea id="student_learning_disorder" name="student_learning_disorder"
                               class="form-control" disabled
-                              required><?= $application_info['student_learning_disorder'] ?></textarea>
+                              required><?= htmlspecialchars((string) $application_info['student_learning_disorder'], ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                       </div>
@@ -679,7 +534,7 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="student_health_info">All vital health information *</label>
                             <textarea id="student_health_info" name="student_health_info" class="form-control" disabled
-                              required><?= $application_info['student_health_info'] ?></textarea>
+                              required><?= htmlspecialchars((string) $application_info['student_health_info'], ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                       </div>
@@ -694,6 +549,7 @@ if ($application_info['status'] == 'Initiated') {
 
 
                     <h3>Parents Info</h3>
+                    <section>
 
                     <span id="father">
                       <b class="mb-3">Father Info</b>
@@ -703,14 +559,14 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="father_firstName">First Name *</label>
                             <input id="father_firstName" name="father_firstName" type="text" class="form-control"
-                              disabled required value="<?= $application_info['father_firstName'] ?>">
+                              disabled required value="<?= htmlspecialchars((string) $application_info['father_firstName'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="father_lastName">Last Name *</label>
                             <input id="father_lastName" name="father_lastName" type="text" class="form-control" disabled
-                              required value="<?= $application_info['father_lastName'] ?>">
+                              required value="<?= htmlspecialchars((string) $application_info['father_lastName'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -720,15 +576,15 @@ if ($application_info['status'] == 'Initiated') {
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="father_number">Phone Number *</label>
-                            <input id="father_number" name="father_number" type="number" class="form-control" disabled
-                              required value="<?= $application_info['father_number'] ?>">
+                            <input id="father_number" name="father_number" type="text" class="form-control" disabled
+                              required value="<?= htmlspecialchars((string) $application_info['father_number'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="father_email">Email Address *</label>
                             <input id="father_email" name="father_email" type="email" class="form-control" disabled
-                              required value="<?= $application_info['father_email'] ?>">
+                              required value="<?= htmlspecialchars((string) $application_info['father_email'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -740,8 +596,8 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="father_state">State of origin *</label>
                             <select id="father_state" name="father_state" class="form-control" disabled required>
-                              <option value="<?= $application_info['father_state'] ?>">
-                                <?= $application_info['father_state'] ?>
+                              <option value="<?= htmlspecialchars((string) $application_info['father_state'], ENT_QUOTES, 'UTF-8') ?>">
+                                <?= htmlspecialchars((string) $application_info['father_state'], ENT_QUOTES, 'UTF-8') ?>
                               </option>
 
                             </select>
@@ -753,7 +609,7 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="father_job">Job description *</label>
                             <input id="father_job" name="father_job" type="text" class="form-control" disabled required
-                              value="<?= $application_info['father_job'] ?>">
+                              value="<?= htmlspecialchars((string) $application_info['father_job'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -764,14 +620,14 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="father_office">Office Address *</label>
                             <textarea id="father_office" name="father_office" class="form-control" disabled
-                              required><?= $application_info['father_office'] ?></textarea>
+                              required><?= htmlspecialchars((string) $application_info['father_office'], ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="father_ps">Parenting style adopted at home *</label>
                             <textarea id="father_ps" name="father_ps" class="form-control" disabled
-                              required><?= $application_info['father_ps'] ?></textarea>
+                              required><?= htmlspecialchars((string) $application_info['father_ps'], ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                       </div>
@@ -785,14 +641,14 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="mother_firstName">First Name *</label>
                             <input id="mother_firstName" name="mother_firstName" type="text" class="form-control"
-                              disabled required value="<?= $application_info['mother_firstName'] ?>">
+                              disabled required value="<?= htmlspecialchars((string) $application_info['mother_firstName'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="mother_lastName">Last Name *</label>
                             <input id="mother_lastName" name="mother_lastName" type="text" class="form-control" disabled
-                              required value="<?= $application_info['mother_lastName'] ?>">
+                              required value="<?= htmlspecialchars((string) $application_info['mother_lastName'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -802,15 +658,15 @@ if ($application_info['status'] == 'Initiated') {
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="mother_number">Phone Number *</label>
-                            <input id="mother_number" name="mother_number" type="number" class="form-control" disabled
-                              required value="<?= $application_info['mother_number'] ?>">
+                            <input id="mother_number" name="mother_number" type="text" class="form-control" disabled
+                              required value="<?= htmlspecialchars((string) $application_info['mother_number'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="mother_email">Email Address *</label>
                             <input id="mother_email" name="mother_email" type="email" class="form-control" disabled
-                              required value="<?= $application_info['mother_email'] ?>">
+                              required value="<?= htmlspecialchars((string) $application_info['mother_email'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -822,8 +678,8 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="mother_state">State of origin*</label>
                             <select id="mother_state" name="mother_state" class="form-control" disabled required>
-                              <option value="<?= $application_info['mother_state'] ?>">
-                                <?= $application_info['mother_state'] ?>
+                              <option value="<?= htmlspecialchars((string) $application_info['mother_state'], ENT_QUOTES, 'UTF-8') ?>">
+                                <?= htmlspecialchars((string) $application_info['mother_state'], ENT_QUOTES, 'UTF-8') ?>
                               </option>
 
                             </select>
@@ -835,7 +691,7 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="mother_job">Job description *</label>
                             <input id="mother_job" name="mother_job" type="text" class="form-control" disabled required
-                              value="<?= $application_info['mother_job'] ?>">
+                              value="<?= htmlspecialchars((string) $application_info['mother_job'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -846,14 +702,14 @@ if ($application_info['status'] == 'Initiated') {
                           <div class="form-group">
                             <label for="mother_office">Office Address *</label>
                             <textarea id="mother_office" name="mother_office" class="form-control" disabled
-                              required><?= $application_info['mother_office'] ?></textarea>
+                              required><?= htmlspecialchars((string) $application_info['mother_office'], ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="mother_ps">Parenting style adopted at home *</label>
                             <textarea id="mother_ps" name="mother_ps" class="form-control" disabled
-                              required><?= $application_info['mother_ps'] ?></textarea>
+                              required><?= htmlspecialchars((string) $application_info['mother_ps'], ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                       </div>
@@ -868,15 +724,15 @@ if ($application_info['status'] == 'Initiated') {
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="emergency_name">Emergency Contact Name *</label>
-                            <input id="emergency_name" name="emergency_name" type="number" class="form-control" disabled
-                              required value="<?= $application_info['emergency_name'] ?>">
+                            <input id="emergency_name" name="emergency_name" type="text" class="form-control" disabled
+                              required value="<?= htmlspecialchars((string) $application_info['emergency_name'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="emergency_number">Emergency Contact Number *</label>
-                            <input id="emergency_number" name="emergency_number" type="number" class="form-control"
-                              disabled required value="<?= $application_info['emergency_number'] ?>">
+                            <input id="emergency_number" name="emergency_number" type="text" class="form-control"
+                              disabled required value="<?= htmlspecialchars((string) $application_info['emergency_number'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -894,23 +750,23 @@ if ($application_info['status'] == 'Initiated') {
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="pickup_name1">Full Name *</label>
-                            <input id="pickup_name1" name="pickup_name1" type="number" class="form-control" disabled
-                              required value="<?= $application_info['pickup_name1'] ?>">
+                            <input id="pickup_name1" name="pickup_name1" type="text" class="form-control" disabled
+                              required value="<?= htmlspecialchars((string) $application_info['pickup_name1'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="pickup_relationship1">Relationship *</label>
-                            <input id="pickup_relationship1" name="pickup_relationship1" type="number"
+                            <input id="pickup_relationship1" name="pickup_relationship1" type="text"
                               class="form-control" disabled required
-                              value="<?= $application_info['pickup_relationship1'] ?>">
+                              value="<?= htmlspecialchars((string) $application_info['pickup_relationship1'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="pickup_number1">Contact Number *</label>
-                            <input id="pickup_number1" name="pickup_number1" type="number" class="form-control" disabled
-                              required value="<?= $application_info['pickup_number1'] ?>">
+                            <input id="pickup_number1" name="pickup_number1" type="text" class="form-control" disabled
+                              required value="<?= htmlspecialchars((string) $application_info['pickup_number1'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -923,22 +779,22 @@ if ($application_info['status'] == 'Initiated') {
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="student_firstName">Full Name </label>
-                            <input id="student_firstName" name="pickup_name2" type="number" class="form-control"
-                              disabled value="<?= $application_info['pickup_name2'] ?>">
+                            <input id="student_firstName" name="pickup_name2" type="text" class="form-control"
+                              disabled value="<?= htmlspecialchars((string) $application_info['pickup_name2'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="student_firstName">Relationship </label>
-                            <input id="student_firstName" name="pickup_relationship2" type="number" class="form-control"
-                              disabled value="<?= $application_info['pickup_relationship2'] ?>">
+                            <input id="student_firstName" name="pickup_relationship2" type="text" class="form-control"
+                              disabled value="<?= htmlspecialchars((string) $application_info['pickup_relationship2'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="student_firstName">Contact Number </label>
-                            <input id="student_firstName" name="pickup_number2" type="number" class="form-control"
-                              disabled value="<?= $application_info['pickup_number2'] ?>">
+                            <input id="student_firstName" name="pickup_number2" type="text" class="form-control"
+                              disabled value="<?= htmlspecialchars((string) $application_info['pickup_number2'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -950,22 +806,22 @@ if ($application_info['status'] == 'Initiated') {
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="student_firstName">Full Name </label>
-                            <input id="student_firstName" name="pickup_name3" type="number" class="form-control"
-                              disabled value="<?= $application_info['pickup_name3'] ?>">
+                            <input id="student_firstName" name="pickup_name3" type="text" class="form-control"
+                              disabled value="<?= htmlspecialchars((string) $application_info['pickup_name3'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="student_firstName">Relationship </label>
-                            <input id="student_firstName" name="pickup_relationship3" type="number" class="form-control"
-                              disabled value="<?= $application_info['pickup_relationship3'] ?>">
+                            <input id="student_firstName" name="pickup_relationship3" type="text" class="form-control"
+                              disabled value="<?= htmlspecialchars((string) $application_info['pickup_relationship3'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="student_firstName">Contact Number </label>
-                            <input id="student_firstName" name="pickup_number3" type="number" class="form-control"
-                              disabled value="<?= $application_info['pickup_number3'] ?>">
+                            <input id="student_firstName" name="pickup_number3" type="text" class="form-control"
+                              disabled value="<?= htmlspecialchars((string) $application_info['pickup_number3'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                       </div>
@@ -983,6 +839,36 @@ if ($application_info['status'] == 'Initiated') {
                 </form>
               </div> <!-- .card-body -->
             </div> <!-- .card -->
+<?php
+            // Documents the applicant uploaded on the admissions form.
+            $docs = [];
+            try {
+              $dq = $pdo->prepare('SELECT id, filename, create_datetime FROM application_uploads WHERE ref = ? ORDER BY id');
+              $dq->execute([$ref]);
+              $docs = $dq->fetchAll(PDO::FETCH_ASSOC);
+            } catch (PDOException $e) {
+              error_log('application documents: ' . $e->getMessage());
+            }
+            ?>
+            <div class="card shadow mb-4" id="applicationDocuments">
+              <div class="card-header"><strong class="card-title">Uploaded documents</strong></div>
+              <div class="card-body">
+                <?php if (!$docs): ?>
+                  <p class="text-muted mb-0">The applicant has not uploaded any documents.</p>
+                <?php else: ?>
+                  <ul class="list-unstyled mb-0">
+                    <?php foreach ($docs as $i => $d): ?>
+                      <li class="mb-2">
+                        <span class="fe fe-file mr-2"></span>
+                        <a href="application-file.php?id=<?= (int) $d['id'] ?>" target="_blank" rel="noopener">Document <?= $i + 1 ?> (<?= htmlspecialchars(strtoupper(pathinfo((string) $d['filename'], PATHINFO_EXTENSION)), ENT_QUOTES, 'UTF-8') ?>)</a>
+                        <small class="text-muted ml-2"><?= htmlspecialchars(date('j M Y, g:ia', strtotime((string) $d['create_datetime'])), ENT_QUOTES, 'UTF-8') ?></small>
+                        <a class="small ml-2" href="application-file.php?id=<?= (int) $d['id'] ?>&amp;download=1">Download</a>
+                      </li>
+                    <?php endforeach; ?>
+                  </ul>
+                <?php endif; ?>
+              </div>
+            </div>
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
@@ -994,10 +880,10 @@ if ($application_info['status'] == 'Initiated') {
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="modal-content">
             <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="successModelTitle">Application Form Submimitted</h5>
+              <h5 class="modal-title text-center" id="successModelTitle">Application Form Submitted</h5>
             </div>
             <div class="modal-body">Your Application Was Submitted Successfully, Please Make the <span
-                id='amount'></span> non-refundable application fee payment to the following account.</div>
+                id='amount'></span> non-refundable application fee payment to <?= htmlspecialchars((string) ($SCH['bank_sentence'] ?? ''), ENT_QUOTES, 'UTF-8') ?>.</div>
             <div class="modal-footer">
               <button type="button" class="btn mb-2 btn-primary w-100" id="force_assign">View Application
                 Status</button>
@@ -1213,15 +1099,6 @@ if ($application_info['status'] == 'Initiated') {
   </script>
 
   <script src="../js/apps.js"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 
   <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
@@ -1254,6 +1131,7 @@ if ($application_info['status'] == 'Initiated') {
 
       // Function to populate city dropdown based on selected state
       function populateCities(stateSelect, citySelect) {
+        if (!stateSelect || !citySelect) return; // read-only view: no city dropdown here
         const selectedState = stateSelect.value;
         // Clear previous options
         citySelect.innerHTML = "<option value=''>Select City</option>";
@@ -1267,6 +1145,8 @@ if ($application_info['status'] == 'Initiated') {
           });
         }
       }
+      var form = $("#application-form");
+
       // Initialize wizard after event listener
       $("#wizard").steps({
         headerTag: "h3",
@@ -1336,6 +1216,7 @@ if ($application_info['status'] == 'Initiated') {
       }
     });
   </script>
+  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 </body>
 
 </html>

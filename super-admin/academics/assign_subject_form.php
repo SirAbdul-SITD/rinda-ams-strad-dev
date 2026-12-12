@@ -1,13 +1,15 @@
 <?php
 
 require('../settings.php');
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
-$user = 1;
+$user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
 
-if (isset($_POST['teacher']) && isset($_POST['subject'])) {
+$teacher = filter_var($_POST['teacher'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+$subject = filter_var($_POST['subject'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 
-    $teacher = $_POST['teacher'];
-    $subject = $_POST['subject'];
+if ($teacher !== false && $subject !== false) {
 
     try {
         // Check if this subject is already assigned to this teacher
@@ -33,10 +35,12 @@ if (isset($_POST['teacher']) && isset($_POST['subject'])) {
             $response = ['success' => true, 'message' => 'Subject Assigned Successfully.'];
         }
     } catch (PDOException $e) {
-        $response = ['success' => false, 'message' => 'Database error: ' . $e->getMessage()];
+        error_log('assign_subject_form: ' . $e->getMessage());
+        // 'invalid' tells the page to show this message instead of the "already assigned" prompt
+        $response = ['success' => false, 'invalid' => true, 'message' => 'Error occurred. Please contact Admin.'];
     }
 } else {
-    $response = ['success' => false, 'message' => 'Missing required parameters.'];
+    $response = ['success' => false, 'invalid' => true, 'message' => 'Please select a subject and a teacher.'];
 }
 
 echo json_encode($response);

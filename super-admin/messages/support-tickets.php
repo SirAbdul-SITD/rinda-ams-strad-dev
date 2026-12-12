@@ -1,987 +1,368 @@
-<?php require_once '../settings.php'; ?>
-<!doctype html>
-<html lang="en">
+<?php
+// Messages > Support Tickets.
+//
+// Parents open tickets from the parent portal ("Help & Support"). Here the
+// school sees every ticket, replies, and moves it through
+// open → in progress → resolved / closed. The parent is emailed when the
+// school replies or changes the status.
+declare(strict_types=1);
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Rinda AMS - Rinda AMS</title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="../css/feather.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .card {
-      border-radius: 8px;
+$pageTitle  = 'Support Tickets';
+$activePage = 'support-tickets';
+
+require_once __DIR__ . '/../settings.php';
+require_once __DIR__ . '/../../includes/support-tickets.php';
+require_once __DIR__ . '/../../includes/message-send.php';
+
+$csrf = $_SESSION['csrf_token'];
+$h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+$staffName = trim((string) ($full_name ?? '')) ?: 'School office';
+
+$dbError = null;
+try {
+    tickets_ensure_tables($pdo);
+} catch (PDOException $e) {
+    error_log('support tickets: ' . $e->getMessage());
+    $dbError = 'Support tickets are unavailable: the database tables could not be created. Please run the latest migration.';
+}
+
+$flash = $_SESSION['ticket_flash'] ?? null;
+unset($_SESSION['ticket_flash']);
+$back = function (string $type, string $msg, int $id = 0) {
+    $_SESSION['ticket_flash'] = ['type' => $type, 'message' => $msg];
+    header('Location: support-tickets.php' . ($id ? '?id=' . $id : ''));
+    exit;
+};
+
+// ---------- Actions ----------
+if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+        $back('danger', 'Your session expired. Please try again.');
+    }
+    $id = (int) ($_POST['ticket_id'] ?? 0);
+    $ticket = $id ? ticket_get($pdo, $id) : null;
+    if (!$ticket) {
+        $back('danger', 'That ticket no longer exists.');
+    }
+    $action = (string) ($_POST['action'] ?? '');
+    $ref = ticket_ref($id);
+    $portal = $SCH['parent_portal_url'] ? rtrim($SCH['parent_portal_url'], '/') . '/dashboard/support.php?id=' . $id : '';
+
+    if ($action === 'reply') {
+        $body = ticket_clean((string) ($_POST['body'] ?? ''), 5000, true);
+        $status = (string) ($_POST['status'] ?? '');
+        if ($body === '') {
+            $back('danger', 'Write a reply first.', $id);
+        }
+        if (!isset(TICKET_STATUSES[$status])) {
+            $status = $ticket['status'] === 'open' ? 'in_progress' : $ticket['status'];
+        }
+        $pdo->beginTransaction();
+        $pdo->prepare("INSERT INTO support_ticket_replies (ticket_id, author_type, author_id, author_name, body) VALUES (?, 'school', ?, ?, ?)")
+            ->execute([$id, (int) $user_id, $staffName, $body]);
+        $pdo->prepare("UPDATE support_tickets SET status = ?, last_reply_by = 'school' WHERE id = ?")->execute([$status, $id]);
+        $pdo->commit();
+        ticket_mail($SCH, [(string) $ticket['requester_email']],
+            "Re: [$ref] " . $ticket['subject'],
+            "Dear " . ($ticket['requester_name'] ?: 'parent') . ",\n\n"
+            . $SCH['name'] . " has replied to your support request $ref:\n\n"
+            . $body . "\n\n"
+            . 'Status: ' . TICKET_STATUSES[$status][0] . "\n"
+            . ($portal ? "\nView or reply: $portal\n" : '')
+            . "\nThe " . $SCH['name'] . " Team\n");
+        // Tickets that came from WhatsApp: answer on WhatsApp too while Meta allows free text (24 hours)
+        $waNote = '';
+        $wa = $ticket['category'] === 'whatsapp' ? msg_ticket_wa_last($pdo, $id) : null;
+        if ($wa) {
+            if (time() - $wa['at'] < 86400) {
+                $r = wa_send_text($wa['phone'], $body . "\n\n- " . $SCH['name']);
+                $waNote = $r['ok'] ? ' Sent on WhatsApp too.' : ' WhatsApp could not send it: ' . $r['error'];
+            } else {
+                $waNote = ' Not sent on WhatsApp: more than 24 hours have passed since their last WhatsApp message, so only email and the parent portal carry it.';
+            }
+        }
+        $back('success', 'Reply sent' . ($ticket['requester_email'] ? ' and the parent was emailed.' : '.') . $waNote, $id);
     }
 
-    .modal-shortcut .con-item {
-      transition: transform 0.2s ease, color 0.2s ease;
+    if ($action === 'status') {
+        $status = (string) ($_POST['status'] ?? '');
+        if (!isset(TICKET_STATUSES[$status])) {
+            $back('danger', 'Choose a valid status.', $id);
+        }
+        if ($status !== $ticket['status']) {
+            $pdo->prepare('UPDATE support_tickets SET status = ? WHERE id = ?')->execute([$status, $id]);
+            if (in_array($status, ['resolved', 'closed'], true)) {
+                ticket_mail($SCH, [(string) $ticket['requester_email']],
+                    "[$ref] " . $ticket['subject'] . ' — ' . TICKET_STATUSES[$status][0],
+                    "Dear " . ($ticket['requester_name'] ?: 'parent') . ",\n\n"
+                    . "Your support request $ref has been marked " . strtolower(TICKET_STATUSES[$status][0]) . ".\n"
+                    . "If you still need help, reply in the parent portal and we'll pick it up again.\n"
+                    . ($portal ? "\n$portal\n" : '')
+                    . "\nThe " . $SCH['name'] . " Team\n");
+            }
+        }
+        $back('success', 'Status changed to ' . TICKET_STATUSES[$status][0] . '.', $id);
     }
 
-    .modal-shortcut .con-item:hover {
-      transform: scale(1.05);
+    if ($action === 'priority') {
+        $p = (string) ($_POST['priority'] ?? '');
+        if (isset(TICKET_PRIORITIES[$p])) {
+            $pdo->prepare('UPDATE support_tickets SET priority = ? WHERE id = ?')->execute([$p, $id]);
+        }
+        $back('success', 'Priority updated.', $id);
     }
 
-    .popup {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      padding: 10px 20px;
-      border-radius: 5px;
-      font-size: 14px;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
-      color: #fff;
+    if ($action === 'delete') {
+        $pdo->beginTransaction();
+        $pdo->prepare('DELETE FROM support_ticket_replies WHERE ticket_id = ?')->execute([$id]);
+        $pdo->prepare('DELETE FROM support_tickets WHERE id = ?')->execute([$id]);
+        $pdo->commit();
+        $back('success', "Ticket $ref deleted.");
     }
+    $back('danger', 'Unknown action.', $id);
+}
 
-    .popup.success {
-      background-color: #4CAF50;
-      color: #fff;
+// ---------- View data ----------
+$viewId = (int) ($_GET['id'] ?? 0);
+$ticket = (!$dbError && $viewId) ? ticket_get($pdo, $viewId) : null;
+if ($viewId && !$ticket && !$dbError) {
+    $flash = ['type' => 'warning', 'message' => 'That ticket no longer exists.'];
+}
+$replies = $ticket ? ticket_replies($pdo, $viewId) : [];
+$waFiles = $ticket && $ticket['category'] === 'whatsapp' ? msg_ticket_files($pdo, $viewId) : []; // photos / documents sent on WhatsApp
+
+$filter = (string) ($_GET['status'] ?? 'active');
+$counts = ['active' => 0, 'all' => 0] + array_fill_keys(array_keys(TICKET_STATUSES), 0);
+$list = [];
+if (!$dbError && !$ticket) {
+    foreach ($pdo->query('SELECT status, COUNT(*) n FROM support_tickets GROUP BY status') as $r) {
+        $counts[$r['status']] = (int) $r['n'];
+        $counts['all'] += (int) $r['n'];
+        if (in_array($r['status'], ['open', 'in_progress'], true)) {
+            $counts['active'] += (int) $r['n'];
+        }
     }
+    $where = match (true) {
+        $filter === 'all' => '1',
+        $filter === 'active' => "t.status IN ('open','in_progress')",
+        isset(TICKET_STATUSES[$filter]) => 't.status = ' . $pdo->quote($filter),
+        default => "t.status IN ('open','in_progress')",
+    };
+    $list = $pdo->query("SELECT t.*,
+            TRIM(CONCAT(COALESCE(p.firstName, s.first_name, ''), ' ', COALESCE(p.lastName, s.last_name, ''))) AS requester_name,
+            (SELECT COUNT(*) FROM support_ticket_replies r WHERE r.ticket_id = t.id) AS reply_count
+        FROM support_tickets t
+        LEFT JOIN parents p ON t.requester_type = 'parent' AND p.id = t.requester_id
+        LEFT JOIN staffs s ON t.requester_type = 'staff' AND s.id = t.requester_id
+        WHERE $where
+        ORDER BY FIELD(t.status, 'open', 'in_progress', 'resolved', 'closed'), FIELD(t.priority, 'high', 'normal', 'low'), t.updated_at DESC")
+        ->fetchAll(PDO::FETCH_ASSOC);
+}
+$fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
 
-    .popup.error {
-      background-color: #F44336;
-      color: white;
-    }
+require_once __DIR__ . '/../includes/head.php';
+require_once __DIR__ . '/../includes/topbar.php';
+require_once __DIR__ . '/sidebar.php';
+?>
+<style>
+  .ticket-msg { border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; max-width: 760px; }
+  .ticket-msg.from-parent { background: #f3f4f8; }
+  .ticket-msg.from-school { background: #e8f0fe; margin-left: auto; }
+  .ticket-msg .meta { font-size: .8rem; color: #6c757d; margin-bottom: 6px; }
+  .ticket-msg .body { white-space: pre-wrap; word-wrap: break-word; }
+  .ticket-row { cursor: pointer; }
+  .prio-high { color: #dc3545; font-weight: 600; }
+</style>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12 col-xl-10">
 
-    .popup i {
-      margin-right: 5px;
-    }
+        <?php if ($dbError): ?>
+          <div class="alert alert-danger mt-3"><?= $h($dbError) ?></div>
+        <?php endif; ?>
 
-    @media (max-width: 768px) {
-      .desktop {
-        display: none;
-        min-width: 720px;
-      }
-    }
-
-
-    @media (min-width: 768px) {
-      .mobile {
-        display: none;
-        min-width: 720px;
-      }
-    }
-  </style>
-</head>
-
-<body class="vertical  light  ">
-  <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
-          placeholder="Type something..." aria-label="Search">
-      </form>
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
-                  <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                  <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
+        <?php if ($ticket): ?>
+          <div class="row align-items-center my-3">
+            <div class="col">
+              <a href="support-tickets.php" class="small text-muted"><span class="fe fe-arrow-left"></span> All tickets</a>
+              <h2 class="page-title mb-1 mt-1"><?= $h($ticket['subject']) ?></h2>
+              <p class="text-muted mb-0"><?= $h(ticket_ref((int) $ticket['id'])) ?> · <?= $h(TICKET_CATEGORIES[$ticket['category']] ?? $ticket['category']) ?>
+                · opened <?= $h($fmtDate($ticket['created_at'])) ?></p>
             </div>
-            <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
+            <div class="col-auto"><?= ticket_status_badge($ticket['status']) ?></div>
           </div>
-        </li>
-      </ul>
-    </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
-              <g>
-                <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
-                <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
-                <polygon class="st0" points="78,33 15,33 24,15 87,15 	" />
-              </g>
-            </svg>
-          </a>
-        </div>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item dropdown">
-            <a href="#dashboard" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
-              <i class="fe fe-home fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span><span class="sr-only">(current)</span>
-            </a>
-            <ul class="collapse list-unstyled pl-4 w-100" id="dashboard">
-              <li class="nav-item active">
-                <a class="nav-link pl-3" href="./index.html"><span class="ml-1 item-text">Default</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./dashboard-analytics.html"><span
-                    class="ml-1 item-text">Analytics</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./dashboard-sales.html"><span
-                    class="ml-1 item-text">E-commerce</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./dashboard-saas.html"><span class="ml-1 item-text">Saas
-                    Dashboard</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./dashboard-system.html"><span class="ml-1 item-text">Systems</span></a>
-              </li>
-            </ul>
-          </li>
-        </ul>
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Components</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item dropdown">
-            <a href="#ui-elements" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
-              <i class="fe fe-box fe-16"></i>
-              <span class="ml-3 item-text">UI elements</span>
-            </a>
-            <ul class="collapse list-unstyled pl-4 w-100" id="ui-elements">
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./ui-color.html"><span class="ml-1 item-text">Colors</span>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./ui-typograpy.html"><span class="ml-1 item-text">Typograpy</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./ui-icons.html"><span class="ml-1 item-text">Icons</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./ui-buttons.html"><span class="ml-1 item-text">Buttons</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./ui-notification.html"><span
-                    class="ml-1 item-text">Notifications</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./ui-modals.html"><span class="ml-1 item-text">Modals</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./ui-tabs-accordion.html"><span class="ml-1 item-text">Tabs &
-                    Accordion</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./ui-progress.html"><span class="ml-1 item-text">Progress</span></a>
-              </li>
-            </ul>
-          </li>
-          <li class="nav-item w-100">
-            <a class="nav-link" href="widgets.html">
-              <i class="fe fe-layers fe-16"></i>
-              <span class="ml-3 item-text">Widgets</span>
-              <span class="badge badge-pill badge-primary">New</span>
-            </a>
-          </li>
-          <li class="nav-item dropdown">
-            <a href="#forms" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
-              <i class="fe fe-credit-card fe-16"></i>
-              <span class="ml-3 item-text">Forms</span>
-            </a>
-            <ul class="collapse list-unstyled pl-4 w-100" id="forms">
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./form_elements.html"><span class="ml-1 item-text">Basic
-                    Elements</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./form_advanced.html"><span class="ml-1 item-text">Advanced
-                    Elements</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./form_validation.html"><span
-                    class="ml-1 item-text">Validation</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./form_wizard.html"><span class="ml-1 item-text">Wizard</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./form_layouts.html"><span class="ml-1 item-text">Layouts</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./form_upload.html"><span class="ml-1 item-text">File upload</span></a>
-              </li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a href="#tables" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
-              <i class="fe fe-grid fe-16"></i>
-              <span class="ml-3 item-text">Tables</span>
-            </a>
-            <ul class="collapse list-unstyled pl-4 w-100" id="tables">
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./table_basic.html"><span class="ml-1 item-text">Basic Tables</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./table_advanced.html"><span class="ml-1 item-text">Advanced
-                    Tables</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./table_datatables.html"><span class="ml-1 item-text">Data
-                    Tables</span></a>
-              </li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a href="#charts" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
-              <i class="fe fe-pie-chart fe-16"></i>
-              <span class="ml-3 item-text">Charts</span>
-            </a>
-            <ul class="collapse list-unstyled pl-4 w-100" id="charts">
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./chart-inline.html"><span class="ml-1 item-text">Inline Chart</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./chart-chartjs.html"><span class="ml-1 item-text">Chartjs</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./chart-apexcharts.html"><span
-                    class="ml-1 item-text">ApexCharts</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./datamaps.html"><span class="ml-1 item-text">Datamaps</span></a>
-              </li>
-            </ul>
-          </li>
-        </ul>
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Apps</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item w-100">
-            <a class="nav-link" href="calendar.html">
-              <i class="fe fe-calendar fe-16"></i>
-              <span class="ml-3 item-text">Calendar</span>
-            </a>
-          </li>
-          <li class="nav-item dropdown">
-            <a href="#contact" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
-              <i class="fe fe-book fe-16"></i>
-              <span class="ml-3 item-text">Contacts</span>
-            </a>
-            <ul class="collapse list-unstyled pl-4 w-100" id="contact">
-              <a class="nav-link pl-3" href="./contacts-list.html"><span class="ml-1">Contact List</span></a>
-              <a class="nav-link pl-3" href="./contacts-grid.html"><span class="ml-1">Contact Grid</span></a>
-              <a class="nav-link pl-3" href="./contacts-new.html"><span class="ml-1">New Contact</span></a>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a href="#profile" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
-              <i class="fe fe-user fe-16"></i>
-              <span class="ml-3 item-text">Profile</span>
-            </a>
-            <ul class="collapse list-unstyled pl-4 w-100" id="profile">
-              <a class="nav-link pl-3" href="./profile.html"><span class="ml-1">Overview</span></a>
-              <a class="nav-link pl-3" href="./profile-settings.html"><span class="ml-1">Settings</span></a>
-              <a class="nav-link pl-3" href="./profile-security.html"><span class="ml-1">Security</span></a>
-              <a class="nav-link pl-3" href="./profile-notification.html"><span class="ml-1">Notifications</span></a>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a href="#fileman" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
-              <i class="fe fe-folder fe-16"></i>
-              <span class="ml-3 item-text">File Manager</span>
-            </a>
-            <ul class="collapse list-unstyled pl-4 w-100" id="fileman">
-              <a class="nav-link pl-3" href="./files-list.html"><span class="ml-1">Files List</span></a>
-              <a class="nav-link pl-3" href="./files-grid.html"><span class="ml-1">Files Grid</span></a>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a href="#support" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
-              <i class="fe fe-compass fe-16"></i>
-              <span class="ml-3 item-text">Help Desk</span>
-            </a>
-            <ul class="collapse list-unstyled pl-4 w-100" id="support">
-              <a class="nav-link pl-3" href="./support-center.html"><span class="ml-1">Home</span></a>
-              <a class="nav-link pl-3" href="./support-tickets.html"><span class="ml-1">Tickets</span></a>
-              <a class="nav-link pl-3" href="./support-ticket-detail.html"><span class="ml-1">Ticket Detail</span></a>
-              <a class="nav-link pl-3" href="./support-faqs.html"><span class="ml-1">FAQs</span></a>
-            </ul>
-          </li>
-        </ul>
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Extra</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item dropdown">
-            <a href="#pages" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
-              <i class="fe fe-file fe-16"></i>
-              <span class="ml-3 item-text">Pages</span>
-            </a>
-            <ul class="collapse list-unstyled pl-4 w-100 w-100" id="pages">
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./page-orders.html">
-                  <span class="ml-1 item-text">Orders</span>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./page-timeline.html">
-                  <span class="ml-1 item-text">Timeline</span>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./page-invoice.html">
-                  <span class="ml-1 item-text">Invoice</span>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./page-404.html">
-                  <span class="ml-1 item-text">Page 404</span>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./page-500.html">
-                  <span class="ml-1 item-text">Page 500</span>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./page-blank.html">
-                  <span class="ml-1 item-text">Blank</span>
-                </a>
-              </li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a href="#auth" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
-              <i class="fe fe-shield fe-16"></i>
-              <span class="ml-3 item-text">Authentication</span>
-            </a>
-            <ul class="collapse list-unstyled pl-4 w-100" id="auth">
-              <a class="nav-link pl-3" href="./auth-login.html"><span class="ml-1">Login 1</span></a>
-              <a class="nav-link pl-3" href="./auth-login-half.html"><span class="ml-1">Login 2</span></a>
-              <a class="nav-link pl-3" href="./auth-register.html"><span class="ml-1">Register</span></a>
-              <a class="nav-link pl-3" href="./auth-resetpw.html"><span class="ml-1">Reset Password</span></a>
-              <a class="nav-link pl-3" href="./auth-confirm.html"><span class="ml-1">Confirm Password</span></a>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a href="#layouts" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle nav-link">
-              <i class="fe fe-layout fe-16"></i>
-              <span class="ml-3 item-text">Layout</span>
-            </a>
-            <ul class="collapse list-unstyled pl-4 w-100" id="layouts">
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./index.html"><span class="ml-1 item-text">Default</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./index-horizontal.html"><span class="ml-1 item-text">Top
-                    Navigation</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link pl-3" href="./index-boxed.html"><span class="ml-1 item-text">Boxed</span></a>
-              </li>
-            </ul>
-          </li>
-        </ul>
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Documentation</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item w-100">
-            <a class="nav-link" href="../docs/index.html">
-              <i class="fe fe-help-circle fe-16"></i>
-              <span class="ml-3 item-text">Getting Start</span>
-            </a>
-          </li>
-        </ul>
-        <div class="btn-box w-100 mt-4 mb-1">
-          <a href="https://themeforest.net/item/tinydash-bootstrap-html-admin-dashboard-template/27511269"
-            target="_blank" class="btn mb-2 btn-primary btn-lg btn-block">
-            <i class="fe fe-shopping-cart fe-12 mx-2"></i><span class="small">Buy now</span>
-          </a>
-        </div>
-      </nav>
-    </aside>
-    <main role="main" class="main-content">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <h2 class="h3 mb-0 page-title">Tickets</h2>
-            <div class="row align-items-center my-4">
-              <div class="col-md-6">
-                <div id="chart-box">
-                  <div id="donutChartWidget"></div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="row align-items-center my-2">
-                  <div class="col">
-                    <strong>Completed</strong><br / />
-                    <span class="my-0 text-muted small">+85%</span>
-                  </div>
-                  <div class="col-auto">
-                    <strong class="my-0">1200</strong>
-                  </div>
-                  <div class="col-3">
-                    <div class="progress" style="height: 4px;">
-                      <div class="progress-bar bg-success" role="progressbar" style="width: 85%" aria-valuenow="85"
-                        aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="row align-items-center my-2">
-                  <div class="col">
-                    <strong>Processing</strong><br / />
-                    <span class="my-0 text-muted small">+60%</span>
-                  </div>
-                  <div class="col-auto">
-                    <strong>80</strong>
-                  </div>
-                  <div class="col-3">
-                    <div class="progress" style="height: 4px;">
-                      <div class="progress-bar bg-primary" role="progressbar" style="width: 75%" aria-valuenow="75"
-                        aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="row align-items-center my-2">
-                  <div class="col">
-                    <strong>Assigned</strong>
-                    <div class="my-0 text-muted small">+2%</div>
-                  </div>
-                  <div class="col-auto">
-                    <strong>262</strong>
-                  </div>
-                  <div class="col-3">
-                    <div class="progress" style="height: 4px;">
-                      <div class="progress-bar bg-warning" role="progressbar" style="width: 20%" aria-valuenow="20"
-                        aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="row align-items-center my-2">
-                  <div class="col">
-                    <strong>Pending</strong>
-                    <div class="my-0 text-muted small">+6%</div>
-                  </div>
-                  <div class="col-auto">
-                    <strong>26</strong>
-                  </div>
-                  <div class="col-3">
-                    <div class="progress" style="height: 4px;">
-                      <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0"
-                        aria-valuemax="100"></div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- .col-md-12 -->
-            </div> <!-- .row -->
-            <div class="row items-align-center my-4  d-none d-lg-flex">
-              <div class="col-md">
-                <ul class="nav nav-pills justify-content-start">
-                  <li class="nav-item">
-                    <a class="nav-link active bg-transparent pr-2 pl-0 text-primary" href="#">All <span
-                        class="badge badge-pill bg-primary text-white ml-2">164</span></a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link text-muted px-2" href="#">Pending <span
-                        class="badge badge-pill bg-white border text-muted ml-2">64</span></a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link text-muted px-2" href="#">Processing <span
-                        class="badge badge-pill bg-white border text-muted ml-2">48</span></a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link text-muted px-2" href="#">Completed <span
-                        class="badge badge-pill bg-white border text-muted ml-2">52</span></a>
-                  </li>
-                </ul>
-              </div>
-              <div class="col-md-auto ml-auto text-right">
-                <span class="small bg-white border py-1 px-2 rounded mr-2">
-                  <a href="#" class="text-muted"><i class="fe fe-x mx-1"></i></a>
-                  <span class="text-muted">Status : <strong>Pending</strong></span>
-                </span>
-                <span class="small bg-white border py-1 px-2 rounded mr-2">
-                  <a href="#" class="text-muted"><i class="fe fe-x mx-1"></i></a>
-                  <span class="text-muted">April 14, 2020 - May 13, 2020</span>
-                </span>
-                <button type="button" class="btn" data-toggle="modal" data-target=".modal-slide"><span
-                    class="fe fe-filter fe-16 text-muted"></span></button>
-                <button type="button" class="btn"><span class="fe fe-refresh-ccw fe-16 text-muted"></span></button>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-12">
-                <!-- table -->
-                <table class="table table-borderless table-striped">
-                  <thead>
-                    <tr>
-                      <th>ID</th>
-                      <th></th>
-                      <th>Subject</th>
-                      <th>Create At</th>
-                      <th>Status</th>
-                      <th>Updated At</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td class="text-muted small">2007</td>
-                      <td class="text-center"><span class="dot dot-lg bg-secondary mr-2"></span></td>
-                      <th scope="col">sed, sapien. Nunc pulvinar arcu et pede. Nunc sed</th>
-                      <td class="text-muted small">Apr 29, 2020</td>
-                      <td>
-                        <span class="small text-muted">Completed</span>
-                        <div class="progress mt-2" style="height: 3px;">
-                          <div class="progress-bar bg-success" role="progressbar" style="width: 100%"
-                            aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </td>
-                      <td class="text-muted small">May 9, 2020</td>
-                      <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                          data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                          <span class="text-muted sr-only">Action</span>
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right">
-                          <a class="dropdown-item" href="#">Edit</a>
-                          <a class="dropdown-item" href="#">Remove</a>
-                          <a class="dropdown-item" href="#">Assign</a>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="text-muted small">2053</td>
-                      <td class="text-center"><span class="dot dot-lg bg-success mr-2"></span></td>
-                      <th scope="col">lorem eu metus. In lorem. Donec elementum, lorem ut</th>
-                      <td class="text-muted small">May 4, 2020</td>
-                      <td>
-                        <span class="small text-muted">Completed</span>
-                        <div class="progress mt-2" style="height: 3px;">
-                          <div class="progress-bar bg-success" role="progressbar" style="width: 100%"
-                            aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </td>
-                      <td class="text-muted small">May 2, 2020</td>
-                      <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                          data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                          <span class="text-muted sr-only">Action</span>
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right">
-                          <a class="dropdown-item" href="#">Edit</a>
-                          <a class="dropdown-item" href="#">Remove</a>
-                          <a class="dropdown-item" href="#">Assign</a>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="text-muted small">2569</td>
-                      <td class="text-center"><span class="dot dot-lg bg-secondary mr-2"></span></td>
-                      <th scope="col">sagittis. Duis gravida. Praesent eu</th>
-                      <td class="text-muted small">May 7, 2020</td>
-                      <td>
-                        <span class="small text-muted">Pending</span>
-                        <div class="progress mt-2" style="height: 3px;">
-                          <div class="progress-bar bg-success" role="progressbar" style="width: 0%" aria-valuenow="0"
-                            aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </td>
-                      <td class="text-muted small">May 9, 2020</td>
-                      <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                          data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                          <span class="text-muted sr-only">Action</span>
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right">
-                          <a class="dropdown-item" href="#">Edit</a>
-                          <a class="dropdown-item" href="#">Remove</a>
-                          <a class="dropdown-item" href="#">Assign</a>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="text-muted small">2192</td>
-                      <td class="text-center"><span class="dot dot-lg bg-primary mr-2"></span></td>
-                      <th scope="col">mattis semper, dui lectus rutrum urna, nec luctus</th>
-                      <td class="text-muted small">May 5, 2020</td>
-                      <td>
-                        <span class="small text-muted">Processing</span>
-                        <div class="progress mt-2" style="height: 3px;">
-                          <div class="progress-bar bg-primary" role="progressbar" style="width: 50%" aria-valuenow="50"
-                            aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </td>
-                      <td class="text-muted small">Apr 27, 2020</td>
-                      <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                          data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                          <span class="text-muted sr-only">Action</span>
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right">
-                          <a class="dropdown-item" href="#">Edit</a>
-                          <a class="dropdown-item" href="#">Remove</a>
-                          <a class="dropdown-item" href="#">Assign</a>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="text-muted small">2028</td>
-                      <td class="text-center"><span class="dot dot-lg bg-success mr-2"></span></td>
-                      <th scope="col">at arcu. Vestibulum ante ipsum</th>
-                      <td class="text-muted small">May 2, 2020</td>
-                      <td>
-                        <span class="small text-muted">Assigned</span>
-                        <div class="progress mt-2" style="height: 3px;">
-                          <div class="progress-bar bg-warning" role="progressbar" style="width: 20%" aria-valuenow="20"
-                            aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </td>
-                      <td class="text-muted small">May 4, 2020</td>
-                      <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                          data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                          <span class="text-muted sr-only">Action</span>
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right">
-                          <a class="dropdown-item" href="#">Edit</a>
-                          <a class="dropdown-item" href="#">Remove</a>
-                          <a class="dropdown-item" href="#">Assign</a>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="text-muted small">2673</td>
-                      <td class="text-center"><span class="dot dot-lg bg-primary mr-2"></span></td>
-                      <th scope="col">dui nec urna suscipit nonummy. Fusce fermentum fermentum</th>
-                      <td class="text-muted small">May 13, 2020</td>
-                      <td>
-                        <span class="small text-muted">Processing</span>
-                        <div class="progress mt-2" style="height: 3px;">
-                          <div class="progress-bar bg-primary" role="progressbar" style="width: 50%" aria-valuenow="50"
-                            aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </td>
-                      <td class="text-muted small">May 3, 2020</td>
-                      <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                          data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                          <span class="text-muted sr-only">Action</span>
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right">
-                          <a class="dropdown-item" href="#">Edit</a>
-                          <a class="dropdown-item" href="#">Remove</a>
-                          <a class="dropdown-item" href="#">Assign</a>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="text-muted small">2698</td>
-                      <td class="text-center"><span class="dot dot-lg bg-primary mr-2"></span></td>
-                      <td>habitant morbi tristique senectus et</td>
-                      <td class="text-muted small">May 7, 2020</td>
-                      <td>
-                        <span class="small text-muted">Completed</span>
-                        <div class="progress mt-2" style="height: 3px;">
-                          <div class="progress-bar bg-success" role="progressbar" style="width: 100%"
-                            aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </td>
-                      <td class="text-muted small">May 8, 2020</td>
-                      <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                          data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                          <span class="text-muted sr-only">Action</span>
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right">
-                          <a class="dropdown-item" href="#">Edit</a>
-                          <a class="dropdown-item" href="#">Remove</a>
-                          <a class="dropdown-item" href="#">Assign</a>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="text-muted small">2382</td>
-                      <td class="text-center"><span class="dot dot-lg bg-secondary mr-2"></span></td>
-                      <td>arcu. Vestibulum ut eros non enim</td>
-                      <td class="text-muted small">May 2, 2020</td>
-                      <td>
-                        <span class="small text-muted">Assigned</span>
-                        <div class="progress mt-2" style="height: 3px;">
-                          <div class="progress-bar bg-warning" role="progressbar" style="width: 20%" aria-valuenow="20"
-                            aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </td>
-                      <td class="text-muted small">Apr 30, 2020</td>
-                      <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                          data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                          <span class="text-muted sr-only">Action</span>
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right">
-                          <a class="dropdown-item" href="#">Edit</a>
-                          <a class="dropdown-item" href="#">Remove</a>
-                          <a class="dropdown-item" href="#">Assign</a>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="text-muted small">2582</td>
-                      <td class="text-center"><span class="dot dot-lg bg-success mr-2"></span></td>
-                      <th scope="col">ipsum sodales purus, in molestie tortor nibh</th>
-                      <td class="text-muted small">May 2, 2020</td>
-                      <td>
-                        <span class="small text-muted">Completed</span>
-                        <div class="progress mt-2" style="height: 3px;">
-                          <div class="progress-bar bg-success" role="progressbar" style="width: 100%"
-                            aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </td>
-                      <td class="text-muted small">May 6, 2020</td>
-                      <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                          data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                          <span class="text-muted sr-only">Action</span>
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right">
-                          <a class="dropdown-item" href="#">Edit</a>
-                          <a class="dropdown-item" href="#">Remove</a>
-                          <a class="dropdown-item" href="#">Assign</a>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="text-muted small">2811</td>
-                      <td class="text-center"><span class="dot dot-lg bg-secondary mr-2"></span></td>
-                      <th scope="col">non, bibendum sed, est. Nunc laoreet lectus quis</th>
-                      <td class="text-muted small">Apr 5, 2020</td>
-                      <td>
-                        <span class="small text-muted">Processing</span>
-                        <div class="progress mt-2" style="height: 3px;">
-                          <div class="progress-bar bg-primary" role="progressbar" style="width: 50%" aria-valuenow="50"
-                            aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </td>
-                      <td class="text-muted small">May 14, 2020</td>
-                      <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                          data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                          <span class="text-muted sr-only">Action</span>
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right">
-                          <a class="dropdown-item" href="#">Edit</a>
-                          <a class="dropdown-item" href="#">Remove</a>
-                          <a class="dropdown-item" href="#">Assign</a>
-                        </div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-                <nav aria-label="Table Paging" class="my-3">
-                  <ul class="pagination justify-content-end mb-0">
-                    <li class="page-item"><a class="page-link" href="#">Previous</a></li>
-                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
-                    <li class="page-item"><a class="page-link" href="#">2</a></li>
-                    <li class="page-item"><a class="page-link" href="#">3</a></li>
-                    <li class="page-item"><a class="page-link" href="#">Next</a></li>
-                  </ul>
-                </nav>
-              </div> <!-- .col -->
-            </div> <!-- .row -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
 
-                    <div class="col text-center">
-                      <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
+          <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
+
+          <div class="row">
+            <div class="col-lg-8">
+              <div class="card shadow mb-4">
+                <div class="card-body">
+                  <?php foreach ($replies as $r):
+                      $school = $r['author_type'] === 'school'; ?>
+                    <div class="ticket-msg <?= $school ? 'from-school' : 'from-parent' ?>">
+                      <div class="meta"><strong><?= $h($r['author_name'] ?: ($school ? 'School' : 'Parent')) ?></strong>
+                        <?= $school ? '<span class="badge badge-primary ml-1">School</span>' : '' ?> · <?= $h($fmtDate($r['created_at'])) ?></div>
+                      <div class="body"><?= $h($r['body']) ?></div>
+                      <?= msg_attachments_html($waFiles[(int) $r['id']] ?? [], 'attachment.php?id=') ?>
+                    </div>
+                  <?php endforeach; ?>
+                  <?= msg_attachments_html($waFiles[0] ?? [], 'attachment.php?id=') ?>
+                  <?php if (!$replies): ?><p class="text-muted mb-0">No messages yet.</p><?php endif; ?>
+                </div>
+              </div>
+
+              <div class="card shadow mb-4">
+                <div class="card-header"><strong>Reply</strong></div>
+                <form method="post" class="card-body" id="replyForm">
+                  <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                  <input type="hidden" name="action" value="reply">
+                  <input type="hidden" name="ticket_id" value="<?= (int) $ticket['id'] ?>">
+                  <div class="form-group">
+                    <label for="replyBody" class="sr-only">Your reply</label>
+                    <textarea class="form-control" id="replyBody" name="body" rows="5" maxlength="5000" required
+                      placeholder="Write your reply to <?= $h($ticket['requester_name'] ?: 'the parent') ?>…"></textarea>
+                    <?php if ($ticket['category'] === 'whatsapp'): $waLast = msg_ticket_wa_last($pdo, (int) $ticket['id']); ?>
+                      <small class="text-muted d-block mt-1"><span class="fe fe-message-circle"></span> This came in on WhatsApp. <?= $waLast && time() - $waLast['at'] < 86400 ? 'Your reply also goes back on WhatsApp (allowed until ' . $h(date('D g:ia', $waLast['at'] + 86400)) . ').' : 'More than 24 hours have passed since their last WhatsApp message, so WhatsApp will not carry your reply; email and the parent portal will.' ?></small>
+                    <?php endif; ?>
+                  </div>
+                  <div class="form-row align-items-end">
+                    <div class="form-group col-sm-6 mb-sm-0">
+                      <label for="replyStatus" class="small text-muted">After sending, mark as</label>
+                      <select class="form-control" id="replyStatus" name="status">
+                        <?php foreach (TICKET_STATUSES as $k => [$label]): ?>
+                          <option value="<?= $k ?>"<?= $k === ($ticket['status'] === 'open' ? 'in_progress' : $ticket['status']) ? ' selected' : '' ?>><?= $h($label) ?></option>
+                        <?php endforeach; ?>
+                      </select>
+                    </div>
+                    <div class="form-group col-sm-6 mb-0 text-sm-right">
+                      <button type="submit" class="btn btn-primary"><span class="fe fe-send mr-1"></span> Send reply</button>
                     </div>
                   </div>
-                </div>
-              </div> <!-- / .list-group -->
+                  <?php if ($ticket['requester_email']): ?>
+                    <p class="small text-muted mt-2 mb-0">The parent will be emailed at <?= $h($ticket['requester_email']) ?>.</p>
+                  <?php endif; ?>
+                </form>
+              </div>
             </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button>
+
+            <div class="col-lg-4">
+              <div class="card shadow mb-4">
+                <div class="card-header"><strong>From</strong></div>
+                <div class="card-body">
+                  <p class="mb-1"><strong><?= $h($ticket['requester_name'] ?: 'Unknown') ?></strong>
+                    <span class="badge badge-light"><?= $h(ucfirst($ticket['requester_type'])) ?></span></p>
+                  <?php if ($ticket['requester_email']): ?><p class="mb-1 small"><a href="mailto:<?= $h($ticket['requester_email']) ?>"><?= $h($ticket['requester_email']) ?></a></p><?php endif; ?>
+                  <?php if ($ticket['requester_phone']): ?><p class="mb-0 small"><a href="tel:<?= $h($ticket['requester_phone']) ?>"><?= $h($ticket['requester_phone']) ?></a></p><?php endif; ?>
+                  <?php if ($ticket['requester_type'] === 'parent'): ?>
+                    <a class="btn btn-sm btn-outline-primary mt-3" href="../academics/parent.php?parent_id=<?= (int) $ticket['requester_id'] ?>">Parent profile</a>
+                  <?php endif; ?>
+                </div>
+              </div>
+              <div class="card shadow mb-4">
+                <div class="card-header"><strong>Manage</strong></div>
+                <div class="card-body">
+                  <form method="post" class="mb-3">
+                    <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                    <input type="hidden" name="action" value="status">
+                    <input type="hidden" name="ticket_id" value="<?= (int) $ticket['id'] ?>">
+                    <label for="statusSel" class="small text-muted">Status</label>
+                    <div class="input-group">
+                      <select class="form-control" id="statusSel" name="status">
+                        <?php foreach (TICKET_STATUSES as $k => [$label]): ?>
+                          <option value="<?= $k ?>"<?= $k === $ticket['status'] ? ' selected' : '' ?>><?= $h($label) ?></option>
+                        <?php endforeach; ?>
+                      </select>
+                      <div class="input-group-append"><button class="btn btn-outline-primary" type="submit">Save</button></div>
+                    </div>
+                  </form>
+                  <form method="post" class="mb-3">
+                    <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                    <input type="hidden" name="action" value="priority">
+                    <input type="hidden" name="ticket_id" value="<?= (int) $ticket['id'] ?>">
+                    <label for="prioSel" class="small text-muted">Priority</label>
+                    <div class="input-group">
+                      <select class="form-control" id="prioSel" name="priority">
+                        <?php foreach (TICKET_PRIORITIES as $k => $label): ?>
+                          <option value="<?= $k ?>"<?= $k === $ticket['priority'] ? ' selected' : '' ?>><?= $h($label) ?></option>
+                        <?php endforeach; ?>
+                      </select>
+                      <div class="input-group-append"><button class="btn btn-outline-primary" type="submit">Save</button></div>
+                    </div>
+                  </form>
+                  <form method="post" id="deleteForm">
+                    <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="ticket_id" value="<?= (int) $ticket['id'] ?>">
+                    <button type="submit" class="btn btn-sm btn-outline-danger"><span class="fe fe-trash-2"></span> Delete ticket</button>
+                  </form>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+
+        <?php elseif (!$dbError): ?>
+          <div class="row align-items-center my-3">
+            <div class="col">
+              <h2 class="page-title mb-1">Support Tickets</h2>
+              <p class="text-muted mb-0">Questions and problems parents send from <strong>Help &amp; Support</strong> in the parent portal.</p>
+            </div>
+          </div>
+          <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
+
+          <ul class="nav nav-pills mb-3">
+            <?php foreach (['active' => 'Needs attention', 'open' => 'Open', 'in_progress' => 'In progress', 'resolved' => 'Resolved', 'closed' => 'Closed', 'all' => 'All'] as $k => $label): ?>
+              <li class="nav-item"><a class="nav-link<?= $filter === $k ? ' active' : '' ?>" href="?status=<?= $k ?>"><?= $h($label) ?>
+                <span class="badge badge-<?= $filter === $k ? 'light' : 'secondary' ?> ml-1"><?= (int) ($counts[$k] ?? 0) ?></span></a></li>
+            <?php endforeach; ?>
+          </ul>
+
+          <div class="card shadow mb-4">
+            <div class="card-body">
+              <?php if (!$list): ?>
+                <div class="text-center text-muted py-5">
+                  <span class="fe fe-life-buoy fe-32 d-block mb-2"></span>
+                  <?= $counts['all'] ? 'No tickets here.' : 'No support tickets yet. When a parent asks for help from the parent portal, it will appear here.' ?>
+                </div>
+              <?php else: ?>
+                <div class="table-responsive">
+                  <table class="table table-hover mb-0" id="ticketTable">
+                    <thead><tr><th>Ticket</th><th>Subject</th><th>From</th><th>Category</th><th>Priority</th><th>Status</th><th>Last update</th></tr></thead>
+                    <tbody>
+                      <?php foreach ($list as $t): ?>
+                        <tr class="ticket-row" data-href="?id=<?= (int) $t['id'] ?>">
+                          <td class="text-muted small text-nowrap"><?= $h(ticket_ref((int) $t['id'])) ?></td>
+                          <td><a href="?id=<?= (int) $t['id'] ?>"><strong><?= $h($t['subject']) ?></strong></a>
+                            <?php if ($t['last_reply_by'] === 'requester' && in_array($t['status'], ['open', 'in_progress'], true)): ?>
+                              <span class="badge badge-pill badge-danger ml-1">Awaiting reply</span>
+                            <?php endif; ?>
+                            <div class="small text-muted"><?= (int) $t['reply_count'] ?> message(s)</div></td>
+                          <td><?= $h($t['requester_name'] ?: '—') ?></td>
+                          <td class="small"><?= $h(TICKET_CATEGORIES[$t['category']] ?? $t['category']) ?></td>
+                          <td class="small <?= $t['priority'] === 'high' ? 'prio-high' : '' ?>"><?= $h(TICKET_PRIORITIES[$t['priority']] ?? $t['priority']) ?></td>
+                          <td><?= ticket_status_badge($t['status']) ?></td>
+                          <td class="small text-muted text-nowrap"><?= $h($fmtDate($t['updated_at'])) ?></td>
+                        </tr>
+                      <?php endforeach; ?>
+                    </tbody>
+                  </table>
+                </div>
+              <?php endif; ?>
+            </div>
+          </div>
+        <?php endif; ?>
       </div>
-      <!-- Menu Modal -->
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../administration/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../academics" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src="../js/d3.min.js"></script>
-  <script src="../js/topojson.min.js"></script>
-  <script src="../js/datamaps.all.min.js"></script>
-  <script src="../js/datamaps-zoomto.js"></script>
-  <script src="../js/datamaps.custom.js"></script>
-  <script src="../js/Chart.min.js"></script>
-  <script>
-    /* defind global options */
-    Chart.defaults.global.defaultFontFamily = base.defaultFontFamily;
-    Chart.defaults.global.defaultFontColor = colors.mutedColor;
-  </script>
-  <script src="../js/gauge.min.js"></script>
-  <script src="../js/jquery.sparkline.min.js"></script>
-  <script src="../js/apexcharts.min.js"></script>
-  <script src="../js/apexcharts.custom.js"></script>
-  <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
-</body>
-
-</html>
+    </div>
+  </div>
+</main>
+<?php
+$extraScripts = <<<'JS'
+<script>
+$(function () {
+  $('.ticket-row').on('click', function (e) { if (!$(e.target).closest('a').length) window.location = $(this).data('href'); });
+  $('#deleteForm').on('submit', function () { return confirm('Delete this ticket and all its messages? This cannot be undone.'); });
+});
+</script>
+JS;
+require_once __DIR__ . '/../includes/foot.php';

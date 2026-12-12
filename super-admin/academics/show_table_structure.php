@@ -1,4 +1,6 @@
 <?php
+// Debug page: super admin login required (it used to open without it).
+require_once '../settings.php';
 // Show the actual structure of assigned_subjects table
 echo "<h2>Assigned Subjects Table Structure</h2>";
 
@@ -98,7 +100,7 @@ try {
     echo "<p><strong>Total records:</strong> " . $count['total'] . "</p>";
     
 } catch (PDOException $e) {
-    echo "<p><strong>Database Error:</strong> " . $e->getMessage() . "</p>";
+    error_log($e->getMessage());
     
     // Try alternative connection methods
     echo "<h3>Trying alternative connections...</h3>";
