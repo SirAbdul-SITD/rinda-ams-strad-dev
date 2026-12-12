@@ -36,7 +36,7 @@ require __DIR__ . '/../includes/page-top.php';
       </div>
       <div class="card shadow">
         <div class="card-body">
-          <table class="table table-hover datatables" id="staffTable">
+          <div class="table-responsive"><table class="table table-hover datatables" id="staffTable">
             <thead>
               <tr><th></th><th>Name</th><th>Designation</th><th>Department</th><th>Phone</th><th>Email</th><th>Status</th></tr>
             </thead>
@@ -53,7 +53,7 @@ require __DIR__ . '/../includes/page-top.php';
                 </tr>
               <?php endforeach; ?>
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
     </div>

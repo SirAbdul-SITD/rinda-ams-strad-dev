@@ -39,6 +39,7 @@ $sections = [
 
 $pageTitle = trim($staff['first_name'] . ' ' . $staff['last_name']) . ' - Staff';
 $sidebarFile = __DIR__ . '/sidebar.php';
+$extraHead = '<style>.tag-wrap{white-space:normal;text-align:left;line-height:1.4;max-width:100%;overflow-wrap:anywhere}</style>';
 require __DIR__ . '/../includes/page-top.php';
 ?>
 <div class="container-fluid">
@@ -68,13 +69,13 @@ require __DIR__ . '/../includes/page-top.php';
               <p class="small text-muted mb-1">Class teacher</p>
               <p class="mb-3">
                 <?php if ($classes): foreach ($classes as $c): ?>
-                  <span class="badge badge-light mr-1 mb-1"><?= $h($c['class']) ?><?= (int) $c['pos'] === 2 ? ' (assistant)' : '' ?></span>
+                  <span class="badge badge-light mr-1 mb-1 tag-wrap"><?= $h($c['class']) ?><?= (int) $c['pos'] === 2 ? ' (assistant)' : '' ?></span>
                 <?php endforeach; else: ?><span class="text-muted">—</span><?php endif; ?>
               </p>
               <p class="small text-muted mb-1">Subjects</p>
               <p class="mb-0">
                 <?php if ($subjects): foreach ($subjects as $s): ?>
-                  <span class="badge badge-light mr-1 mb-1"><?= $h($s['subject']) ?><?= $s['class'] ? ' · ' . $h($s['class']) : '' ?></span>
+                  <span class="badge badge-light mr-1 mb-1 tag-wrap"><?= $h($s['subject']) ?><?= $s['class'] ? ' · ' . $h($s['class']) : '' ?></span>
                 <?php endforeach; else: ?><span class="text-muted">—</span><?php endif; ?>
               </p>
             </div>
