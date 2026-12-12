@@ -107,3 +107,28 @@ function broadsheet_ordinal(?int $n): string
     $v = $n % 100;
     return $n . ($s[($v - 20) % 10] ?? $s[$v] ?? $s[0]);
 }
+
+/** Sends the broadsheet as a spreadsheet download (super-admin export.php and admin broadsheet). */
+function broadsheet_download(PDO $pdo, int $classId, string $session, int $term): void
+{
+    require_once __DIR__ . '/../../includes/spreadsheet.php';
+    $data = broadsheet_build($pdo, $classId, $session, $term);
+    $header = ['Position', 'Admission no', 'Student'];
+    foreach ($data['subjects'] as $s) {
+        $header[] = $s;
+        $header[] = $s . ' grade';
+    }
+    array_push($header, 'Total', 'Average', 'Subjects with marks');
+    $rows = [];
+    foreach ($data['students'] as $r) {
+        $line = [broadsheet_ordinal($r['position']), $r['admission_no'], $r['name']];
+        foreach ($data['subjects'] as $sid => $_) {
+            $line[] = $r['scores'][$sid] === null ? '' : round($r['scores'][$sid], 2);
+            $line[] = $r['grades'][$sid];
+        }
+        array_push($line, round($r['total'], 2), $r['average'] === null ? '' : round($r['average'], 2), $r['subjects_taken']);
+        $rows[] = $line;
+    }
+    $name = preg_replace('/[^A-Za-z0-9]+/', '-', (string) $data['class']) . '-' . str_replace('/', '-', $session) . "-term$term";
+    sheet_download("results-$name.csv", $header, $rows);
+}

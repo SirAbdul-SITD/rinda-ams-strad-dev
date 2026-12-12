@@ -104,25 +104,7 @@ try {
             if (!$classId || $term < 1 || $term > 3) {
                 throw new RuntimeException('Choose a class, academic year and term.');
             }
-            $data = broadsheet_build($pdo, $classId, $session, $term);
-            $header = ['Position', 'Admission no', 'Student'];
-            foreach ($data['subjects'] as $s) {
-                $header[] = $s;
-                $header[] = $s . ' grade';
-            }
-            array_push($header, 'Total', 'Average', 'Subjects with marks');
-            $rows = [];
-            foreach ($data['students'] as $r) {
-                $line = [broadsheet_ordinal($r['position']), $r['admission_no'], $r['name']];
-                foreach ($data['subjects'] as $sid => $_) {
-                    $line[] = $r['scores'][$sid] === null ? '' : round($r['scores'][$sid], 2);
-                    $line[] = $r['grades'][$sid];
-                }
-                array_push($line, round($r['total'], 2), $r['average'] === null ? '' : round($r['average'], 2), $r['subjects_taken']);
-                $rows[] = $line;
-            }
-            $name = preg_replace('/[^A-Za-z0-9]+/', '-', (string) $data['class']) . '-' . str_replace('/', '-', $session) . "-term$term";
-            sheet_download("results-$name.csv", $header, $rows);
+            broadsheet_download($pdo, $classId, $session, $term);
 
         default:
             throw new RuntimeException('Unknown export.');
