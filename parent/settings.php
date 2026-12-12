@@ -13,7 +13,8 @@ if (empty($_SESSION['csrf_token'])) {
 }
 
 // Redirect to the parent login if not signed in
-if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
+// Signed in to THIS portal (sessions are shared between portals on one domain).
+if (!isset($_SESSION['user_id']) || !isset($_SESSION['email']) || ($_SESSION['portal'] ?? '') !== 'parent') {
     $_SESSION['redirect_url'] = $_SERVER['REQUEST_URI'];
     header("Location: ../login.php");
     exit();

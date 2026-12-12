@@ -50,6 +50,7 @@ if ((int) $_SESSION['admin_login_attempts'] >= 10) {
 // Inputs
 $email    = isset($_POST['email']) ? mb_strtolower(trim((string) $_POST['email'])) : '';
 $password = isset($_POST['password']) ? (string) $_POST['password'] : '';
+$rememberMe = (int) ($_POST['remember_me'] ?? 0) === 1;
 
 if ($email === '' || $password === '') {
     $_SESSION['admin_login_attempts']++;
@@ -93,7 +94,7 @@ try {
     $adminRights = (int) ($user['admin'] ?? 0);
     if ($adminRights !== 1) {
         $_SESSION['admin_login_attempts']++;
-        respond(['success' => false, 'message' => 'Access Denied.', 'redirect_url' => '../access-denied.php'], 403);
+        respond(['success' => false, 'message' => 'Access Denied.', 'redirect_url' => 'access-denied.php'], 403);
     }
 
     // Successful login: regenerate session ID to prevent fixation
@@ -101,11 +102,25 @@ try {
     login_guard_clear('staff', $email);
     app_remember_host(); // a real address of this school (used for password-reset links)
 
+    // "Stay logged in": keep the session cookie for 7 days instead of until the browser closes.
+    if ($rememberMe) {
+        $params = session_get_cookie_params();
+        setcookie(session_name(), session_id(), [
+            'expires' => time() + 60 * 60 * 24 * 7,
+            'path' => $params['path'] ?? '/',
+            'domain' => $params['domain'] ?? '',
+            'secure' => $isHttps,
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+    }
+
     // Reset throttle
     $_SESSION['admin_login_attempts'] = 0;
     $_SESSION['admin_login_time'] = time();
 
     // Store session
+    $_SESSION['portal']       = 'admin'; // which portal this session is for
     $_SESSION['user_id']      = (int) $user['id'];
     $_SESSION['email']        = (string) $user['email'];
     $_SESSION['first_name']   = (string) ($user['first_name'] ?? '');
@@ -125,8 +140,9 @@ try {
     if (isset($_SESSION['redirect_url']) && is_string($_SESSION['redirect_url'])) {
         $redirect_url = $_SESSION['redirect_url'];
         unset($_SESSION['redirect_url']);
-        // Sanitize - allow only relative paths
-        if (str_contains($redirect_url, '://') || str_starts_with($redirect_url, '//')) {
+        // Only a page of this portal (no other website, no header tricks)
+        if (str_contains($redirect_url, '://') || str_starts_with($redirect_url, '//')
+            || str_contains($redirect_url, '\\') || preg_match('/[\r\n]/', $redirect_url)) {
             $redirect_url = 'academics/';
         }
     } else {

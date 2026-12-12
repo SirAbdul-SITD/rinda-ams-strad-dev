@@ -10,7 +10,7 @@ if (session_status() === PHP_SESSION_NONE) {
  * @return bool
  */
 function isLoggedIn() {
-    return isset($_SESSION['user_id']) && isset($_SESSION['email']);
+    return isset($_SESSION['user_id']) && isset($_SESSION['email']) && ($_SESSION['portal'] ?? '') === 'super-admin';
 }
 
 /**

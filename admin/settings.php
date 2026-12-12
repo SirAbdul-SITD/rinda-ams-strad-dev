@@ -13,7 +13,8 @@ if (empty($_SESSION['csrf_token'])) {
 }
 
 // Check if user ID and email session variables are not set
-if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
+// Signed in to THIS portal (sessions are shared between portals on one domain).
+if (!isset($_SESSION['user_id']) || !isset($_SESSION['email']) || ($_SESSION['portal'] ?? '') !== 'admin') {
 	$_SESSION['redirect_url'] = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
 	header("Location: ../login.php");
 	exit();

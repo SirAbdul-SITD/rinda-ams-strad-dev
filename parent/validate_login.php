@@ -53,6 +53,7 @@ try {
     session_regenerate_id(true);
     login_guard_clear('parent', $email);
 
+    $_SESSION['portal'] = 'parent'; // which portal this session is for
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['email'] = (string) $user['email'];
     $_SESSION['first_name'] = $user['firstName'];

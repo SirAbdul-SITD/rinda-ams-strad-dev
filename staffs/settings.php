@@ -18,7 +18,8 @@ if (empty($_SESSION['csrf_token'])) {
 $user_id = $_SESSION['user_id'] ?? null;
 $email = $_SESSION['email'] ?? null;
 
-if (!$user_id || !$email) {
+// Signed in to THIS portal (sessions are shared between portals on one domain).
+if (!$user_id || !$email || ($_SESSION['portal'] ?? '') !== 'staff') {
 	$_SESSION['redirect_url'] = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
 	header("Location: ../login.php");
 	exit();

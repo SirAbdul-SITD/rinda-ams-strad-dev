@@ -7,7 +7,7 @@ require_once __DIR__ . '/../includes/school-info.php';
 require_once __DIR__ . '/../includes/account-security.php';
 $pdo = create_pdo();
 $SCH = school_info($pdo);
-if (empty($_SESSION['user_id']) || (int) ($_SESSION['admin_rights'] ?? 0) !== 1) {
+if (empty($_SESSION['user_id']) || ($_SESSION['portal'] ?? '') !== 'admin' || (int) ($_SESSION['admin_rights'] ?? 0) !== 1) {
     header('Location: login.php');
     exit;
 }

@@ -194,6 +194,7 @@ try {
     $_SESSION['login_attempts_time'] = time();
 
     // Store session data
+    $_SESSION['portal'] = 'super-admin'; // which portal this session is for
     $_SESSION['user_id'] = (int) $user['id'];
     $_SESSION['email'] = (string) $user['email'];
     $_SESSION['first_name'] = (string) ($user['first_name'] ?? '');

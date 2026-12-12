@@ -58,10 +58,9 @@ session_destroy();
     <div class="align-items-center h-100 d-flex w-50 mx-auto">
       <div class="mx-auto text-center">
         <h1 class="display-1 m-0 font-weight-bolder text-danger" style="font-size:80px;">Access Denied</h1>
-        <h1 class="mb-1 text-muted font-weight-bold">You're Not Welcomed Here!</h1>
-        <h6 class="mb-3 text-muted">Your account has no privilege to access this dashboard, Please check the link if
-          you made a mistake.</h6>
-        <a href="index.php" class="btn btn-lg btn-primary px-5">Back to Home</a>
+        <h1 class="mb-1 text-muted font-weight-bold">This account can't use this portal</h1>
+        <h6 class="mb-3 text-muted">You have been signed out. If you think you should have access, please ask the school administrator. Teachers sign in on the staff portal, and admins on the admin portal.</h6>
+        <a href="login.php" class="btn btn-lg btn-primary px-5">Back to sign in</a>
       </div>
     </div>
   </div>
