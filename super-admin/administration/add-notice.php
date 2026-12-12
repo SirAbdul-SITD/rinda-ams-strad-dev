@@ -90,48 +90,46 @@ try {
 
     $response = ['success' => true, 'message' => 'Notice added successfully!'];
 
-    // Notify the chosen groups: email now, staff also in their portal inbox;
-    // WhatsApp/SMS are recorded for the gateway (as in Messages).
-    $sent = [];
-    $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n";
-    $body = fn($name) => '<p>Dear ' . htmlspecialchars((string) $name) . ',</p><p>'
-        . nl2br(htmlspecialchars($content)) . '</p><p style="color:#666">' . htmlspecialchars($school_name ?: 'School') . '</p>';
+    // Notify the chosen groups through the school's one sender (as Messages > compose):
+    // portal inbox always, plus the ticked channels (email, WhatsApp, SMS). Each parent's
+    // own channel settings are respected and the send is listed under Messages > Sent.
+    require_once __DIR__ . '/../../includes/message-send.php';
+    $SCH['name'] = ($SCH['name'] ?? '') ?: ($school_name ?: 'the school');
+    $sender = ['type' => 'super-admin', 'id' => (int) $user_id, 'name' => (string) ($full_name ?: 'Admin')];
     $groups = [
         'parents' => [$notifyParents, $notifyParentsEmail, $notifyParentsWhatsApp, $notifyParentsSMS],
         'staff' => [$notifyStaff, $notifyStaffEmail, $notifyStaffWhatsApp, $notifyStaffSMS],
     ];
+    $notes = [];
     foreach ($groups as $audience => [$on, $email, $whatsapp, $sms]) {
         if (!$on) {
             continue;
         }
-        try {
-            $people = message_recipients($pdo, $audience);
-        } catch (PDOException $e) {
-            error_log('add-notice recipients: ' . $e->getMessage());
-            continue;
+        $channels = array_keys(array_filter(['email' => $email, 'whatsapp' => $whatsapp, 'sms' => $sms]));
+        $skipped = [];
+        if (in_array('whatsapp', $channels, true) && !wa_configured()) {
+            $channels = array_values(array_diff($channels, ['whatsapp']));
+            $skipped[] = 'WhatsApp not sent: it is not set up yet in Settings > SMS & WhatsApp';
         }
-        $emailed = 0;
-        if ($audience === 'staff') {
-            $ins = $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, ?, 0)');
-            foreach ($people as $p) {
-                $ins->execute([(int) $p['id'], $subject, $content, $email]);
-            }
+        if (in_array('sms', $channels, true) && !sms_configured()) {
+            $channels = array_values(array_diff($channels, ['sms']));
+            $skipped[] = 'SMS not sent: it is not set up yet in Settings > SMS & WhatsApp';
         }
-        if ($email) {
-            foreach ($people as $p) {
-                if (!empty($p['email']) && filter_var($p['email'], FILTER_VALIDATE_EMAIL)
-                    && app_mail((string) $p['email'], $subject, $body($p['name']), $headers)) {
-                    $emailed++;
-                }
-            }
+        $req = ['audience' => $audience, 'ids' => null, 'subject' => $subject, 'body' => $content,
+                'channels' => $channels, 'sms_style' => 'short'];
+        $res = msg_dispatch($pdo, $req, $sender, $SCH);
+        if (!$res['ok'] && $res['code'] === 'low_balance') {
+            // Not enough SMS credit: send everything else, and say so.
+            $skipped[] = preg_replace('/ Top up.*$/', '', $res['message']) . ' SMS was not sent';
+            $req['channels'] = array_values(array_diff($channels, ['sms']));
+            $res = msg_dispatch($pdo, $req, $sender, $SCH);
         }
-        if ($whatsapp || $sms) {
-            error_log("Notice '$subject': WhatsApp/SMS pending for " . count($people) . " $audience");
-        }
-        $sent[] = count($people) . " $audience" . ($email ? " ($emailed emailed)" : '');
+        $label = $audience === 'parents' ? 'Parents' : 'Staff';
+        $notes[] = $label . ': ' . preg_replace('/^Message (sent|not sent): /', '', rtrim($res['message'], '.'))
+            . ($skipped ? ' (' . implode('; ', $skipped) . ')' : '');
     }
-    if ($sent) {
-        $response['message'] .= ' Notified ' . implode(' and ', $sent) . '.';
+    if ($notes) {
+        $response['message'] .= ' ' . implode('. ', $notes) . '.';
     }
 
 } catch (Exception $e) {

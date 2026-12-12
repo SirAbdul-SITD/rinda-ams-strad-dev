@@ -1,5 +1,6 @@
 <?php
-// Retired: this produced made-up sample questions. Real past questions live in the Question Bank.
+// Retired: Generate made up sample questions; like the Question Bank it is out of the school's menus (super-admin and
+// admin too). The questions stay in the database; old links land on Assessments.
 require '../settings.php';
-header('Location: question-bank.php');
+header('Location: index.php');
 exit;

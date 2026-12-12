@@ -182,18 +182,6 @@ asg_ui_post($pdo, $asgViewer);
           </li>
         </ul>
 
-        <!-- Questions -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Questions</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="question-bank.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Bank</span>
-            </a>
-          </li>
-        </ul>
 
         <!-- Results -->
         <p class="text-muted nav-heading mt-4 mb-1">
