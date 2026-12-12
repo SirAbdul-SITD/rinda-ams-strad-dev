@@ -154,71 +154,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
         </li>
       </ul>
     </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto flex-fill text-center" href="index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-            <!--<svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"-->
-            <!--  xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">-->
-            <!--  <g>-->
-            <!--    <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />-->
-            <!--    <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />-->
-            <!--    <polygon class="st0" points="78,33 15,33 24,15 87,15 	" />-->
-            <!--  </g>-->
-            <!--</svg>-->
-          </a>
-        </div>
-
-        <!-- Assessments -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Assessment</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="subjects.php">
-              <i class="fe fe-check-circle fe-16"></i>
-              <span class="ml-3 item-text">Mark by subject</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="students.php">
-              <i class="fe fe-user-check fe-16"></i>
-              <span class="ml-3 item-text">Mark by student</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-        <!-- Results -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Results</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="add-remarks.php">
-              <i class="fe fe-edit-3 fe-16"></i>
-              <span class="ml-3 item-text">Process result</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="past-results.php">
-              <i class="fe fe-tool fe-16"></i>
-              <span class="ml-3 item-text">Edit past results</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-      </nav>
-    </aside>
+    <?php require __DIR__ . '/sidebar.php'; ?>
     <script>
       function toggleButtonClass(button) {
         if (button.classList.contains('btn-secondary')) {
@@ -427,7 +363,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-secondary">Resources</p>
+                    <p class="text-secondary">E-learning</p>
                   </a>
                 </div>
               </div>

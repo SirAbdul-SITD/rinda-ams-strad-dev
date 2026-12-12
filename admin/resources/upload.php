@@ -96,39 +96,7 @@ lms_portal_post($pdo, $lmsViewer, 'upload.php');
         </li>
       </ul>
     </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-        </div>
-
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Learning materials</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="index.php">
-              <i class="fe fe-folder fe-16"></i>
-              <span class="ml-3 item-text">All materials</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="upload.php">
-              <i class="fe fe-plus fe-16"></i>
-              <span class="ml-3 item-text">Add material</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </aside>
+    <?php require __DIR__ . '/sidebar.php'; ?>
     <main role="main" class="main-content">
       <?= lms_portal_upload_html($pdo, $lmsViewer) ?>
           <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
@@ -174,7 +142,7 @@ lms_portal_post($pdo, $lmsViewer, 'upload.php');
                     <div class="squircle bg-success justify-content-center">
                       <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-success">Resources</p>
+                    <p class="text-success">E-learning</p>
                   </a>
                 </div>
               </div>

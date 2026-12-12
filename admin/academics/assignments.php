@@ -134,7 +134,7 @@ asg_ui_post($pdo, $asgViewer);
         </li>
       </ul>
     </nav>
-    <?php include __DIR__ . '/sidebar.php'; ?>
+    <?php require __DIR__ . '/../resources/sidebar.php'; ?>
     <main role="main" class="main-content">
       <?= asg_ui_html($pdo, $asgViewer) ?>
     </main>

@@ -133,7 +133,7 @@ $curViewer = ['self' => 'curriculum.php', 'notes' => null, 'scheme' => 'scheme.p
         </li>
       </ul>
     </nav>
-    <?php include __DIR__ . '/sidebar.php'; ?>
+    <?php require __DIR__ . '/../resources/sidebar.php'; ?>
     <main role="main" class="main-content">
       <?= cur_html($curViewer) ?>
     </main>

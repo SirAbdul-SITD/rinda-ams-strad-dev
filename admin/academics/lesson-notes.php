@@ -137,7 +137,7 @@ ln_ui_post($pdo, $lnViewer);
         </li>
       </ul>
     </nav>
-    <?php include __DIR__ . '/sidebar.php'; ?>
+    <?php require __DIR__ . '/../resources/sidebar.php'; ?>
     <main role="main" class="main-content">
       <?= ln_ui_html($pdo, $lnViewer) ?>
     </main>

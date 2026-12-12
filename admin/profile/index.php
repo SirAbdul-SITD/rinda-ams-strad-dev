@@ -108,7 +108,7 @@ if ($me) {
         </li>
       </ul>
     </nav>
-<?php require __DIR__ . '/../academics/sidebar.php'; ?>
+<?php require __DIR__ . '/sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -180,7 +180,7 @@ if ($me) {
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-archive fe-32 align-self-center text-white"></i>
                     </div>
-                    <p class="text-secondary">Resources</p>
+                    <p class="text-secondary">E-learning</p>
                   </a>
                 </div>
               </div>
