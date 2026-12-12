@@ -119,7 +119,7 @@ if (isset($_POST['id'])) {
           <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
+              <img src="../../uploads/staff-profiles/<?= (($gender ?? '') === 'Female') ? 2 : 1 ?>.jpeg" alt="..." class="avatar-img rounded-circle">
             </span>
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
@@ -204,7 +204,7 @@ if (isset($_POST['id'])) {
                                       <div class="col-auto">
                                         <div class="avatar avatar-sm mt-2">
                                           <!-- Placeholder image for avatar -->
-                                          <img src="../assets/avatars/default-avatar.jpg" alt="Avatar"
+                                          <img src="../../uploads/staff-profiles/1.jpeg" alt="Avatar"
                                             class="avatar-img rounded-circle">
                                         </div>
                                       </div>
@@ -274,7 +274,7 @@ if (isset($_POST['id'])) {
                                       <div class="col-auto">
                                         <div class="avatar avatar-sm mt-2">
                                           <!-- Placeholder image for avatar -->
-                                          <img src="../assets/avatars/default-avatar.jpg" alt="Avatar"
+                                          <img src="../../uploads/staff-profiles/1.jpeg" alt="Avatar"
                                             class="avatar-img rounded-circle">
                                         </div>
                                       </div>
@@ -345,7 +345,7 @@ if (isset($_POST['id'])) {
                                       <div class="col-auto">
                                         <div class="avatar avatar-sm mt-2">
                                           <!-- Placeholder image for avatar -->
-                                          <img src="../assets/avatars/default-avatar.jpg" alt="Avatar"
+                                          <img src="../../uploads/staff-profiles/1.jpeg" alt="Avatar"
                                             class="avatar-img rounded-circle">
                                         </div>
                                       </div>
@@ -497,93 +497,7 @@ if (isset($_POST['id'])) {
       </div>
 
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;" class="text-success">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p>Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-primary">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../settings" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <?php require __DIR__ . '/../includes/control-panel.php'; ?>
 
     </main> <!-- main -->
   </div> <!-- .wrapper -->
@@ -849,8 +763,7 @@ if (isset($_POST['id'])) {
   </script>
   <script src="../js/apps.js"></script>
 
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
+  <script src="../js/jquery.steps.min.js"></script>
   <script>
     $(document).ready(function () {
       // Define citiesByState object
@@ -1462,6 +1375,7 @@ if (isset($_POST['id'])) {
 
       // Function to populate city dropdown based on selected state
       function populateCities(stateSelect, citySelect) {
+        if (!stateSelect || !citySelect) return;
         const selectedState = stateSelect.value;
         console.log('Selected State:', selectedState);
         // Clear previous options

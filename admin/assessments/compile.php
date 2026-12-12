@@ -65,7 +65,7 @@ exit;
           <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
+              <img src="../../uploads/staff-profiles/<?= (($gender ?? '') === 'Female') ? 2 : 1 ?>.jpeg" alt="..." class="avatar-img rounded-circle">
             </span>
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
@@ -198,93 +198,7 @@ exit;
           </div>
         </div>
       </div>
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-primary">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-primary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-primary">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <?php require __DIR__ . '/../includes/control-panel.php'; ?>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>

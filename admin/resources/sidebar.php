@@ -8,6 +8,9 @@ $elAc = $elIn === 'academics' ? '' : '../academics/';
 $elRs = $elIn === 'resources' ? '' : '../resources/';
 
 render_module_sidebar([
+    ['heading' => 'Dashboard'],
+    ['label' => 'Dashboard', 'href' => $elRs . 'index.php', 'icon' => 'grid', 'exact' => true],
+
     ['heading' => 'Teaching'],
     ['label' => 'Lesson notes', 'href' => $elAc . 'lesson-notes.php', 'icon' => 'book'],
     ['label' => 'Scheme of work', 'href' => $elAc . 'scheme.php', 'icon' => 'calendar'],
@@ -15,7 +18,7 @@ render_module_sidebar([
      'match' => ['nigerian-curriculum.php', 'view-plan.php', 'view-content.php']],
 
     ['heading' => 'Materials'],
-    ['label' => 'All materials', 'href' => $elRs . 'index.php', 'icon' => 'folder', 'exact' => $elIn !== 'resources'],
+    ['label' => 'All materials', 'href' => $elRs . 'materials.php', 'icon' => 'folder', 'exact' => $elIn !== 'resources'],
     ['label' => 'Add material', 'href' => $elRs . 'upload.php', 'icon' => 'plus', 'exact' => $elIn !== 'resources'],
 
     ['heading' => 'Homework'],

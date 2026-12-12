@@ -4,9 +4,12 @@
 // the exam keeps the name "Exams". Only rows are added/changed here, never the table itself.
 require_once '../settings.php';
 require_once __DIR__ . '/../../includes/admin-permissions.php';
-if (!admin_can($pdo, 'assessment_types')) {
-    $_SESSION['assess_flash'] = 'Changing assessment types is not allowed for admins. Ask the super admin to allow it in Settings > Permissions.';
-    header('Location: index.php');
+// Admins can always see the types; adding, editing, copying and deleting follow the
+// "Change assessment types" switch in super-admin Settings > Permissions (on unless switched off).
+$readOnly = !admin_can($pdo, 'assessment_types');
+if ($readOnly && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $_SESSION['atype_flash'] = ['type' => 'warning', 'message' => 'Changing assessment types is switched off for admins. Ask the super admin to allow it in Settings > Permissions.'];
+    header('Location: assessment-types.php' . (!empty($_POST['class_id']) ? '?class_id=' . (int) $_POST['class_id'] : ''));
     exit;
 }
 require_once __DIR__ . '/../../includes/grading.php';
@@ -389,6 +392,10 @@ $classOptions = function (int $selected = 0, int $exclude = 0) use ($classes, $h
         <div class="row align-items-center my-3">
           <div class="col">
             <h2 class="page-title mb-1">Assessment Types</h2>
+            <?php if ($readOnly): ?>
+              <style>[data-target="#addModal"], [data-target="#copyModal"], .edit-btn, .delete-form { display: none !important; }</style>
+              <div class="alert alert-info py-2 small mb-2">View only: changing assessment types is switched off for admins. The super admin can allow it in Settings &gt; Permissions.</div>
+            <?php endif; ?>
             <p class="text-muted mb-0">The C.A.s and exam each class is marked on. They appear as columns when marking, in the order shown here.
               Report cards count the <strong>best <?= (int) $bestCa ?> C.A. score<?= $bestCa === 1 ? '' : 's' ?> plus the exam</strong>
               (<?php if (admin_can($pdo, 'grading')): ?><a href="grading.php">change in Grading</a><?php else: ?>set by the super admin<?php endif; ?>).</p>
@@ -682,69 +689,7 @@ $classOptions = function (int $selected = 0, int $exclude = 0) use ($classes, $h
           </div>
         </div>
       </div>
-      <!-- Menu Modal -->
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../academics" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Academics</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Assessments</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Curriculum</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../resources" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">E-learning</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../profile" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-user fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary">Profile</p>
-                  </a>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
+      <?php require __DIR__ . '/../includes/control-panel.php'; ?>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>

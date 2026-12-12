@@ -138,6 +138,7 @@ $curViewer = ['self' => 'curriculum.php', 'notes' => null, 'scheme' => 'scheme.p
       <?= cur_html($curViewer) ?>
     </main>
   </div> <!-- .wrapper -->
+  <?php require __DIR__ . '/../includes/control-panel.php'; ?>
   <script src="../js/jquery.min.js"></script>
   <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>

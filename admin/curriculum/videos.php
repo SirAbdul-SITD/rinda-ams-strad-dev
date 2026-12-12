@@ -1,4 +1,4 @@
 <?php
-// Kept so old links work: the file list now lives on ../resources/index.php.
-header('Location: ../resources/index.php?type=video');
+// Kept so old links work: the file list now lives on ../resources/materials.php.
+header('Location: ../resources/materials.php?type=video');
 exit;

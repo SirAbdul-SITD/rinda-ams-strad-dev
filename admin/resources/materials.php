@@ -1,0 +1,133 @@
+<?php
+// Learning materials (admin portal: management sees everything).
+// The list and the rules live in includes/lms-portal.php.
+require_once '../settings.php';
+require_once __DIR__ . '/../../includes/lms-portal.php';
+$lmsViewer = ['kind' => 'admin', 'id' => (int) $user_id, 'list' => 'materials.php'];
+lms_portal_post($pdo, $lmsViewer, 'materials.php' . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''));
+?>
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>All Files - Resources | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <!-- Simple bar CSS -->
+  <link rel="stylesheet" href="../css/simplebar.css">
+  <!-- Fonts CSS -->
+  <link href="../overpass-font.css" rel="stylesheet">
+  <!-- Icons CSS -->
+  <link rel="stylesheet" href="../css/feather.css">
+  <!-- Date Range Picker CSS -->
+  <link rel="stylesheet" href="../css/daterangepicker.css">
+  <!-- App CSS -->
+  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
+  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+
+  <!-- Bootstrap CSS (if not already included) -->
+  <style>
+    /* Additional CSS styling for the video player */
+    .video-container {
+      position: relative;
+      padding-top: 56.25%;
+
+    }
+
+    #videoPlayer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Center the play button */
+    .vjs-big-play-button {
+      /* top: 50%;
+      left: 50%; */
+      transform: translate(200%, 200%);
+    }
+  </style>
+</head>
+
+<body class="vertical  light  ">
+  <div class="wrapper">
+    <nav class="topnav navbar navbar-light">
+      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
+        <i class="fe fe-menu navbar-toggler-icon"></i>
+      </button>
+      <!--<form class="form-inline mr-auto searchform text-muted">-->
+      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
+      <!--    placeholder="Type something..." aria-label="Search">-->
+      <!--</form>-->
+      <ul class="nav">
+        <li class="nav-item">
+          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
+            <i class="fe fe-sun fe-16"></i>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
+            <span class="fe fe-grid fe-16"></span>
+          </a>
+        </li>
+        <li class="nav-item nav-notif">
+          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
+            <span class="fe fe-bell fe-16"></span>
+
+          </a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar avatar-sm mt-2">
+              <?php
+              if ($gender == 'Female') { ?>
+                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
+              <?php } else { ?>
+                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
+              <?php } ?>
+            </span>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
+            <div class=" col-12 text-left">
+              <p style="padding: 0%; margin: 0%;">
+                <?= $full_name; ?>
+              </p>
+              <strong>
+                <?= $account_type; ?>
+              </strong>
+            </div>
+            <hr width="80%">
+            <a class="dropdown-item" href="../profile">Profile</a>
+            <a class="dropdown-item" href="../change-password.php">Change password</a>
+            <a class="dropdown-item" href="../logout.php">Log out</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <?php require __DIR__ . '/sidebar.php'; ?>
+    <main role="main" class="main-content">
+      <?= lms_portal_list_html($pdo, $lmsViewer) ?>
+      <?php require __DIR__ . '/../includes/control-panel.php'; ?>
+
+    </main> <!-- main -->
+  </div> <!-- .wrapper -->
+  <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
+  <script src="../js/popper.min.js"></script>
+  <script src="../js/moment.min.js"></script>
+  <script src="../js/bootstrap.min.js"></script>
+  <script src="../js/simplebar.min.js"></script>
+  <script src='../js/daterangepicker.js'></script>
+  <script src='../js/jquery.stickOnScroll.js'></script>
+  <script src="../js/tinycolor-min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/apps.js"></script>
+</body>
+
+</html>

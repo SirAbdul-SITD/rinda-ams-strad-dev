@@ -1,4 +1,4 @@
 <?php
 // Audio, Video, Documents, Pictures and File Manager are now one list: Learning materials.
-header('Location: index.php?type=video', true, 301);
+header('Location: materials.php?type=video', true, 301);
 exit;

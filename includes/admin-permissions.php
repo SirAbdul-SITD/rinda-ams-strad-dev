@@ -2,7 +2,7 @@
 /**
  * What the admin portal may do beyond its defaults. Switched on/off by the super admin
  * in Settings > Permissions and stored in app_settings as admin_perm_<key> = '1' | '0'.
- * Every permission is off until a super admin turns it on.
+ * Each permission has a default (third value) that applies until a super admin saves the switch.
  */
 declare(strict_types=1);
 
@@ -12,7 +12,7 @@ if (!function_exists('admin_permissions')) {
     {
         return [
             'edit_parents' => ['Edit parent details', "Admins can change a parent's name, phone, email, address and status, or mark them inactive."],
-            'assessment_types' => ['Change assessment types', 'Admins can add, edit, copy and delete the C.A.s and exam each class is marked on (Assessments > Assessment Types). Types that already have marks can never be deleted.'],
+            'assessment_types' => ['Change assessment types', 'Admins can add, edit, copy and delete the C.A.s and exam each class is marked on (Assessments > Assessment Types). Types that already have marks can never be deleted. When off, admins can still see the types.', true],
             'grading' => ['Change grading', 'Admins can change the grade bands and how many C.A.s count (Assessments > Grading). This applies to every report card, including past terms.'],
             'staff_files' => ['Staff photos and documents', "Admins can see staff documents (CV, letters, certificates, ID) on Academics > Staff, upload new ones, delete them, and change staff photos. Without it they see the staff directory and profiles only."],
         ];
@@ -41,7 +41,8 @@ if (!function_exists('admin_permissions')) {
             admin_perm_ensure($pdo);
             $st = $pdo->prepare('SELECT value FROM app_settings WHERE name = ?');
             $st->execute(['admin_perm_' . $key]);
-            return $st->fetchColumn() === '1';
+            $v = $st->fetchColumn();
+            return $v === false ? (bool) (admin_permissions()[$key][2] ?? false) : $v === '1';
         } catch (PDOException $e) {
             error_log('admin_can: ' . $e->getMessage());
             return false;

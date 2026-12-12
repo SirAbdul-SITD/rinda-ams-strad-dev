@@ -73,6 +73,7 @@
       }
     }
   </style>
+  <?= $extraHead ?? '' ?>
 </head>
 
 <body class="vertical  light  ">

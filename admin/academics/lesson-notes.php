@@ -142,6 +142,7 @@ ln_ui_post($pdo, $lnViewer);
       <?= ln_ui_html($pdo, $lnViewer) ?>
     </main>
   </div> <!-- .wrapper -->
+  <?php require __DIR__ . '/../includes/control-panel.php'; ?>
   <script src="../js/jquery.min.js"></script>
   <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>

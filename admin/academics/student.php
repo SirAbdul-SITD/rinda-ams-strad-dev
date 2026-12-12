@@ -1,10 +1,10 @@
 <?php require('../settings.php');
 
-if (!isset($_POST['admission_no'])) {
+// Opened by a form post (admission_no) or a link (?admission_no=).
+$admission_no = (string) ($_POST['admission_no'] ?? $_GET['admission_no'] ?? '');
+if ($admission_no === '') {
   header("Location: students.php");
   exit;
-} else {
-  $admission_no = $_POST['admission_no'];
 }
 
 
@@ -14,7 +14,7 @@ if (!isset($_POST['admission_no'])) {
 <!doctype html>
 <html lang="en">
 <form id="hiddenForm" method="POST">
-  <input type="hidden" name="admission_no" value="<?= $admission_no ?>">
+  <input type="hidden" name="admission_no" value="<?= htmlspecialchars($admission_no, ENT_QUOTES, 'UTF-8') ?>">
 </form>
 
 <head>
@@ -219,10 +219,10 @@ if (!isset($_POST['admission_no'])) {
                       <div class="col-md-3 text-center mb-5">
                         <a href="#!" class="avatar avatar-xl">
                           <?php if (!empty($student['photo'])) { ?>
-                            <img src="../../uploads/student-profiles/<?= $student['photo'] ?>" alt="..."
+                            <img src="../../uploads/student-profiles/<?= htmlspecialchars((string) $student['photo'], ENT_QUOTES, 'UTF-8') ?>" alt="Student photo"
                               class="avatar-img rounded-circle">
                           <?php } else { ?>
-                            <img src="../../uploads/student-profiles/1.png" alt="..." class="avatar-img rounded-circle">
+                            <img src="../../uploads/student-profiles/<?= ($student['gender'] ?? '') === 'Female' ? '2.jpeg' : '1.jpeg' ?>" alt="Student" class="avatar-img rounded-circle">
                           <?php } ?>
 
 
@@ -353,7 +353,7 @@ if (!isset($_POST['admission_no'])) {
                           </div>
                           <div class="row mb-2">
                             <form class="m-1" action="edit_student.php" method="post">
-                              <input type="hidden" name="admission_no" value="<?php echo $admission_no; ?>">
+                              <input type="hidden" name="admission_no" value="<?= htmlspecialchars($admission_no, ENT_QUOTES, 'UTF-8') ?>">
                               <button type="submit" class="btn mb-2 btn-outline-primary">Edit Profile</button>
                             </form>
                             <form class="m-1" action="manage_parents.php" method="post">
@@ -364,6 +364,7 @@ if (!isset($_POST['admission_no'])) {
                               <input type="hidden" name="id" value="<?= $student['id'] ?>">
                               <button type="submit" class="btn mb-2 btn-outline-primary">Manage Class</button>
                             </form>
+                            <a class="btn mb-2 btn-outline-primary m-1" href="attendance.php?id=<?= (int) $student['id'] ?>">Attendance</a>
 
                             <?php if ($student['status'] == 1) { ?>
                               <form class="m-1" id="change-student-status" method="post">
@@ -456,69 +457,7 @@ if (!isset($_POST['admission_no'])) {
     </div>
   </div>
 
-  <!-- Menu Modal -->
-  <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body px-5">
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="#" style="text-decoration: none;">
-                <div class="squircle bg-success justify-content-center">
-                  <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-success">Academics</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../assessments" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Assessments</p>
-              </a>
-            </div>
-          </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="../curriculum" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">Curriculum</p>
-              </a>
-            </div>
-            <div class="col-6 text-center">
-              <a href="../resources" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center">
-                  <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                </div>
-                <p class="text-secondary">E-learning</p>
-              </a>
-            </div>
-          </div>
-          <div class="row align-items-center">
-            <div class="col-6 text-center">
-              <a href="../profile" style="text-decoration: none;">
-                <div class="squircle bg-secondary justify-content-center text-white">
-                  <i class="fe fe-user fe-32 align-self-center"></i>
-                </div>
-                <p class="text-secondary">Profile</p>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
+      <?php require __DIR__ . '/../includes/control-panel.php'; ?>
 
   <!-- Assign Warning Modal -->
   <div class="modal fade" id="warningModel" tabindex="-1" role="dialog" aria-labelledby="warningModelTitle"

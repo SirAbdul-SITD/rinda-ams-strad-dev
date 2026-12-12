@@ -1,194 +1,112 @@
 <?php
-// Learning materials (admin portal: management sees everything).
-// The list and the rules live in includes/lms-portal.php.
+// E-learning dashboard (admin portal): what is in the materials library, who it
+// is for, the latest additions, and lesson notes waiting for approval.
+declare(strict_types=1);
+
 require_once '../settings.php';
-require_once __DIR__ . '/../../includes/lms-portal.php';
-$lmsViewer = ['kind' => 'admin', 'id' => (int) $user_id];
-lms_portal_post($pdo, $lmsViewer, 'index.php' . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''));
+require_once __DIR__ . '/../../super-admin/includes/dash.php';
+require_once __DIR__ . '/../../includes/lms-materials.php';
+require_once __DIR__ . '/../../includes/lesson-notes.php';
+lms_ensure($pdo);
+ln_ensure($pdo);
+
+$h = 'dash_h';
+$ac = '../academics/';
+
+$waitingNotes = ln_list($pdo, ['status' => 'submitted']);
+$noteCounts = ['draft' => 0, 'submitted' => 0, 'approved' => 0, 'returned' => 0];
+foreach (dash_rows($pdo, 'SELECT status, COUNT(*) AS n FROM lesson_notes GROUP BY status') as $r) {
+    $noteCounts[(string) $r['status']] = (int) $r['n'];
+}
+$byType = [];
+foreach (dash_rows($pdo, 'SELECT type, COUNT(*) AS n FROM files GROUP BY type') as $r) {
+    $byType[(string) $r['type']] = (int) $r['n'];
+}
+$total = array_sum($byType);
+$byAudience = ['management' => 0, 'teachers' => 0, 'parents' => 0];
+foreach (dash_rows($pdo, "SELECT COALESCE(audience, 'teachers') AS a, COUNT(*) AS n FROM files GROUP BY a") as $r) {
+    $byAudience[(string) $r['a']] = (int) $r['n'];
+}
+$new30 = dash_int($pdo, 'SELECT COUNT(*) FROM files WHERE uploaded_at >= CURDATE() - INTERVAL 30 DAY');
+$noClass = dash_int($pdo, "SELECT COUNT(*) FROM files WHERE audience = 'parents' AND (class IS NULL OR class = '')");
+$recent = dash_rows($pdo, 'SELECT id, title, type, class, subject, topic, audience, uploaded_at FROM files ORDER BY uploaded_at DESC, id DESC LIMIT 8');
+$asgOpen = dash_int($pdo, 'SELECT COUNT(*) FROM assignments WHERE due_date IS NULL OR due_date >= CURDATE()');
+
+$attention = [];
+if ($noClass > 0) {
+    $attention[] = ['level' => 'warning', 'icon' => 'users', 'href' => 'materials.php?audience=parents', 'text' => dash_plural($noClass, 'parent material') . ' with no class set (no parent can see them)'];
+}
+if ($waitingNotes) {
+    $attention[] = ['level' => 'warning', 'icon' => 'book-open', 'href' => $ac . 'lesson-notes.php?tab=review', 'text' => dash_plural(count($waitingNotes), 'lesson note') . ' waiting for approval'];
+}
+
+$pageTitle = 'E-learning';
+$sidebarFile = __DIR__ . '/sidebar.php';
+$extraHead = dash_css();
+require __DIR__ . '/../includes/page-top.php';
 ?>
-<!doctype html>
-<html lang="en">
+<div class="container-fluid">
+  <div class="row justify-content-center">
+    <div class="col-12">
+      <?= dash_header('E-learning', date('l, j F Y')) ?>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="../assets/images/logo.jpg">
-  <title>All Files - Resources | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="../css/feather.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
-
-  <!-- Bootstrap CSS (if not already included) -->
-  <style>
-    /* Additional CSS styling for the video player */
-    .video-container {
-      position: relative;
-      padding-top: 56.25%;
-
-    }
-
-    #videoPlayer {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Center the play button */
-    .vjs-big-play-button {
-      /* top: 50%;
-      left: 50%; */
-      transform: translate(200%, 200%);
-    }
-  </style>
-</head>
-
-<body class="vertical  light  ">
-  <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../change-password.php">Change password</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    <?php require __DIR__ . '/sidebar.php'; ?>
-    <main role="main" class="main-content">
-      <?= lms_portal_list_html($pdo, $lmsViewer) ?>
-          <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../academics" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Academics</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Assessments</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Curriculum</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="index.php" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">E-learning</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../profile" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-user fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary">Profile</p>
-                  </a>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
+      <div class="row">
+        <?= dash_kpi('Materials', number_format($total), dash_plural($new30, 'new item') . ' in 30 days', 'folder', 'primary', 'materials.php') ?>
+        <?= dash_kpi('For parents', number_format($byAudience['parents']), 'Shown to parents of the class', 'users', 'success', 'materials.php?audience=parents') ?>
+        <?= dash_kpi('Lesson notes', number_format(array_sum($noteCounts)), number_format($noteCounts['approved']) . ' approved · ' . number_format($noteCounts['submitted']) . ' waiting', 'book-open', 'warning', $ac . 'lesson-notes.php') ?>
+        <?= dash_kpi('Open assignments', number_format($asgOpen), 'Not yet past their due date', 'clipboard', 'info', $ac . 'assignments.php') ?>
       </div>
 
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
-  <script src="../js/jquery.min.js"></script>
-  <?php include __DIR__ . '/../csrf-js.php'; ?>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src="../js/apps.js"></script>
-</body>
+      <div class="row">
+        <?= dash_attention($attention) ?>
+        <?= dash_quick([
+            ['materials.php', 'folder', 'Materials', 'text-primary'],
+            ['upload.php', 'plus', 'Add material', 'text-success'],
+            [$ac . 'lesson-notes.php', 'book-open', 'Lesson notes', 'text-primary'],
+            [$ac . 'scheme.php', 'calendar', 'Scheme of work', 'text-info'],
+            [$ac . 'curriculum.php', 'map', 'Curriculum', 'text-success'],
+            [$ac . 'assignments.php', 'clipboard', 'Assignments', 'text-warning'],
+        ]) ?>
+      </div>
 
-</html>
+      <div class="row">
+        <?= dash_card_open('Materials by kind', 'col-lg-6', 'materials.php', 'Open library') ?>
+          <div class="list-group list-group-flush">
+            <?php if (!$total) echo dash_empty('No materials yet.'); ?>
+            <?php foreach (LMS_TYPE_NAMES as $t => $label):
+                if (empty($byType[$t])) continue;
+                echo dash_row($label, '', '<small class="text-muted">' . $h(number_format($byType[$t])) . '</small>',
+                    'materials.php?type=' . urlencode($t), '<span class="fe fe-' . $h(lms_type_icon($t)) . ' text-muted mr-3"></span>');
+            endforeach; ?>
+          </div>
+        <?= dash_card_close() ?>
+        <?= dash_card_open('Latest materials', 'col-lg-6', 'materials.php', 'All') ?>
+          <div class="list-group list-group-flush">
+            <?php if (!$recent) echo dash_empty('Nothing added yet.'); ?>
+            <?php foreach ($recent as $r):
+                $sub = implode(' · ', array_filter([lms_audience_label($r['audience']), (string) $r['class'], (string) $r['subject'], (string) $r['topic']], fn($x) => $x !== ''));
+                echo dash_row((string) $r['title'], $sub,
+                    $r['uploaded_at'] ? '<small class="text-muted">' . $h(date('j M Y', strtotime((string) $r['uploaded_at']))) . '</small>' : '',
+                    'file.php?id=' . (int) $r['id'],
+                    '<span class="fe fe-' . $h(lms_type_icon($r['type'])) . ' text-muted mr-3"></span>');
+            endforeach; ?>
+          </div>
+        <?= dash_card_close() ?>
+      </div>
+
+      <div class="row">
+        <?= dash_card_open('Lesson notes waiting for approval', 'col-lg-12', $ac . 'lesson-notes.php?tab=review', 'Review') ?>
+          <div class="list-group list-group-flush">
+            <?php if (!$waitingNotes) echo dash_empty('Nothing is waiting for approval.'); ?>
+            <?php foreach (array_slice($waitingNotes, 0, 6) as $n):
+                echo dash_row((string) $n['topic'], implode(' · ', [(string) $n['subject'], (string) $n['class'], 'Term ' . (int) $n['term'] . ', week ' . (int) $n['week'], (string) $n['teacher']]),
+                    $n['submitted_at'] ? '<small class="text-muted">' . $h(date('j M', strtotime((string) $n['submitted_at']))) . '</small>' : '',
+                    $ac . 'lesson-notes.php?id=' . (int) $n['id']);
+            endforeach; ?>
+          </div>
+        <?= dash_card_close() ?>
+      </div>
+    </div>
+  </div>
+</div>
+<?php require __DIR__ . '/../includes/page-bottom.php';

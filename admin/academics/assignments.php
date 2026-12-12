@@ -139,6 +139,7 @@ asg_ui_post($pdo, $asgViewer);
       <?= asg_ui_html($pdo, $asgViewer) ?>
     </main>
   </div> <!-- .wrapper -->
+  <?php require __DIR__ . '/../includes/control-panel.php'; ?>
   <script src="../js/jquery.min.js"></script>
   <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
