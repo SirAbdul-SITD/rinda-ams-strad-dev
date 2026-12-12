@@ -16,10 +16,10 @@ $stmt->execute([$student_id]);
 $student = $stmt->fetch(PDO::FETCH_ASSOC);
 
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
-// Show "Nill" for empty values (escaped).
+// Show "Not set" for empty values (escaped).
 function displayIfEmpty($value)
 {
-  return ($value === null || $value === '' || $value === '0000-00-00') ? 'Nill' : htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+  return ($value === null || $value === '' || $value === '0000-00-00') ? 'Not set' : htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 function getTermName($term)
 {

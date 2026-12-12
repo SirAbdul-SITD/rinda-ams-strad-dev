@@ -122,7 +122,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           <div class="col-12">
             <div class="row align-items-center">
               <div class="col">
-                <h2 class="page-title">Update Result Info</h2>
+                <h2 class="page-title">Result</h2>
               </div>
             </div>
             <?php
@@ -197,7 +197,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
             function displayIfEmpty($value)
             {
-              return empty($value) ? ": Nill" : ': ' . htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+              return empty($value) ? ": —" : ': ' . htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
             }
 
             // Check if student data exists
