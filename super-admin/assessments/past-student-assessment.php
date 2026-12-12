@@ -1,4 +1,5 @@
-<?php require '../settings.php';
+<?php
+require_once __DIR__ . '/../../includes/marks-lookup.php'; require '../settings.php';
 require_once __DIR__ . '/../../includes/result-class.php';
 
 if (isset($_POST['session']) && isset($_POST['term'])) {
@@ -241,16 +242,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               foreach ($assessment_types as $assessment_type) {
                                 $assessment_id = $assessment_type['assessment_id'];
 
-                                // Fetch marks for this student and assessment type
-                                $query_marks = "SELECT * FROM assessment_marks WHERE student_id = :student_id AND assessment_id = :assessment_id AND subject_id = :subject_id AND session = :session AND term = :term";
-                                $stmt_marks = $pdo->prepare($query_marks);
-                                $stmt_marks->bindParam(':student_id', $student_id, PDO::PARAM_INT);
-                                $stmt_marks->bindParam(':subject_id', $subject['subject_id'], PDO::PARAM_INT);
-                                $stmt_marks->bindParam(':assessment_id', $assessment_id, PDO::PARAM_INT);
-                                $stmt_marks->bindParam(':session', $session, PDO::PARAM_STR);
-                                $stmt_marks->bindParam(':term', $term, PDO::PARAM_INT);
-                                $stmt_marks->execute();
-                                $marks = $stmt_marks->fetch(PDO::FETCH_ASSOC);
+                                // All marks for this grid are read once (includes/marks-lookup.php)
+                                $marks = marks_cell($pdo, 'student', $student_id, $subject['subject_id'], $assessment_id, $session, $term);
 
                                 // Display input field to enter marks
                                 echo "<td>";

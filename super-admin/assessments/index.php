@@ -66,17 +66,24 @@ if (!in_array($pick, $keys, true)) {
 $viewTerm = (int) $viewTerm;
 
 // ---- Subjects with their teacher and whether marks exist for the chosen term
+// Students marked per subject: one pass over the term's marks instead of one per subject.
+$markedBySubject = [];
+foreach (dash_rows($pdo, 'SELECT subject_id, COUNT(DISTINCT student_id) AS n FROM assessment_marks
+    WHERE session = ? AND term = ? GROUP BY subject_id', [$viewSession, $viewTerm]) as $r) {
+    $markedBySubject[(int) $r['subject_id']] = (int) $r['n'];
+}
 $subjects = dash_rows($pdo,
     "SELECT s.id, s.subject, s.class_id, s.assigned, c.class,
-            CONCAT(u.first_name, ' ', u.last_name) AS teacher_name,
-            (SELECT COUNT(DISTINCT m.student_id) FROM assessment_marks m
-              WHERE m.subject_id = s.id AND m.session = ? AND m.term = ?) AS marked_students
+            CONCAT(u.first_name, ' ', u.last_name) AS teacher_name
        FROM subjects s
        JOIN classes c ON s.class_id = c.id
        LEFT JOIN staffs u ON s.assigned = u.id
       WHERE s.status = 1 AND c.status = 1
-      ORDER BY c.class ASC, s.subject ASC",
-    [$viewSession, $viewTerm]);
+      ORDER BY c.class ASC, s.subject ASC");
+foreach ($subjects as &$sRow) {
+    $sRow['marked_students'] = $markedBySubject[(int) $sRow['id']] ?? 0;
+}
+unset($sRow);
 $teachers = dash_rows($pdo, 'SELECT id, first_name, last_name, email FROM staffs WHERE status = 1 ORDER BY first_name ASC');
 
 // ---- Per-class progress

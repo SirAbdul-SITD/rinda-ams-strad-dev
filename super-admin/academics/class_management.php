@@ -187,6 +187,14 @@
                           die();
                         }
 
+                        // Class lists and names, loaded once for the whole table
+                        $cmAllClasses = $pdo->query("SELECT * FROM classes WHERE status = 1 ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
+                        $cmIslClasses = $pdo->query("SELECT * FROM classes WHERE status = 1 AND section_id = 3 ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
+                        $cmClassName = [];
+                        foreach ($cmAllClasses as $c) {
+                          $cmClassName[(int) $c['id']] = $c['class'];
+                        }
+
                         foreach ($students as $index => $student): ?>
                           <tr>
                             <td><?= $index + 1 ?></td>
@@ -201,21 +209,10 @@
                                   $Class = (int) ($student['class_id'] ?? 0);
 
                                   $firstClass = 'Select Class';
-                                  if ($Class > 0) {
-                                    $sql = "SELECT class FROM classes WHERE status = 1 AND id = :Class";
-                                    $stmt = $pdo->prepare($sql);
-                                    $stmt->bindParam(':Class', $Class, PDO::PARAM_INT);
-                                    $stmt->execute();
-                                    $stmtClasses = $stmt->fetch(PDO::FETCH_ASSOC);
-                                    if ($stmtClasses && isset($stmtClasses['class'])) {
-                                      $firstClass = $stmtClasses['class'];
-                                    }
+                                  if ($Class > 0 && isset($cmClassName[$Class])) {
+                                    $firstClass = $cmClassName[$Class];
                                   }
-
-                                  $query = "SELECT * FROM classes WHERE status = 1 ORDER BY class DESC";
-                                  $stmt = $pdo->prepare($query);
-                                  $stmt->execute();
-                                  $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                                  $classes = $cmAllClasses;
 
                                   if (count($classes) === 0) {
                                     echo '<option value="" selected disabled>No class added Yet!</option>';
@@ -244,21 +241,10 @@
                                   $secondClass = (int) ($student['2ndClass_id'] ?? 0);
 
                                   $twoClass = 'Select Class';
-                                  if ($secondClass > 0) {
-                                    $sql = "SELECT class FROM classes WHERE status = 1 AND id = :secondClass";
-                                    $stmt = $pdo->prepare($sql);
-                                    $stmt->bindParam(':secondClass', $secondClass, PDO::PARAM_INT);
-                                    $stmt->execute();
-                                    $studentsSecondClass = $stmt->fetch(PDO::FETCH_ASSOC);
-                                    if ($studentsSecondClass && isset($studentsSecondClass['class'])) {
-                                      $twoClass = $studentsSecondClass['class'];
-                                    }
+                                  if ($secondClass > 0 && isset($cmClassName[$secondClass])) {
+                                    $twoClass = $cmClassName[$secondClass];
                                   }
-
-                                  $query = "SELECT * FROM classes WHERE status = 1 AND section_id = 3 ORDER BY class DESC";
-                                  $stmt = $pdo->prepare($query);
-                                  $stmt->execute();
-                                  $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                                  $classes = $cmIslClasses;
 
                                   if (count($classes) === 0) {
                                     echo '<option value="" selected disabled>No class added Yet!</option>';

@@ -215,7 +215,7 @@
                                 $stmt->bindParam(':pos', $pos);
                                 $stmt->execute();
                                 $class_teacher = $stmt->fetch(PDO::FETCH_ASSOC);
-                                echo $class_teacher['full_name'];
+                                echo htmlspecialchars((string) ($class_teacher['full_name'] ?? '—'), ENT_QUOTES, 'UTF-8');
                                 ?>
                               </td>
                             </tr>
