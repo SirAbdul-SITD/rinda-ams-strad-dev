@@ -187,33 +187,23 @@
                                 <?= $index + 1; ?>
                               </td>
                               <td>
-                                <?= $class['class']; ?>
+                                <?= htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8'); ?>
                               </td>
                               <td>
-                                <?= $class['section']; ?> Section
+                                <?= htmlspecialchars((string) $class['section'], ENT_QUOTES, 'UTF-8'); ?> Section
                               </td>
                               <td>
                                 <?php
                                 $class_id = $class['id'];
-                                $query = "SELECT * FROM students where `class_id` = :class";
-                                $stmt = $pdo->prepare($query);
-                                $stmt->bindParam(':class', $class_id, PDO::PARAM_STR);
-                                $stmt->execute();
-                                $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                                if (count($classes) < 1) {
-                                  echo 'Empty';
-                                } else {
-                                  echo count($classes);
-                                }
+                                $stmt = $pdo->prepare("SELECT COUNT(*) FROM students WHERE status = 1 AND (class_id = :class OR `2ndClass_id` = :class2)");
+                                $stmt->execute([':class' => $class_id, ':class2' => $class_id]);
+                                $studentCount = (int) $stmt->fetchColumn();
+                                echo $studentCount < 1 ? 'Empty' : $studentCount;
                                 ?>
                               </td>
                               <td>
-                                <form action="students.php" method="POST">
-                                  <input type="hidden" name="class" value="<?= $class['id']; ?>">
-                                  <button type="submit" class="btn  w-100 btn-primary">
-                                    Process student assessment</button>
-                                </form>
+                                <a href="../assessments/students.php?class_id=<?= (int) $class['id']; ?>" class="btn w-100 btn-primary">
+                                  Process student assessment</a>
                               </td>
                             </tr>
                           <?php endforeach ?>
