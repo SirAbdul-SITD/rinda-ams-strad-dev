@@ -151,7 +151,7 @@
             <div class="col-md-12 mb-12 mr-3">
               <div class="card shadow">
                 <div class="card-body">
-                  <form class="form-row needs-validation student-info-form" method="POST" action="parents.php">
+                  <form class="form-row needs-validation student-info-form" method="POST" action="class_management.php">
                     <div class="form-group col-4">
                       <label for="sectionSelect">Select Section</label>
                       <select id="sectionSelect" class="form-control" name="section" required>
@@ -166,8 +166,8 @@
                         } else {
                           echo '<option value="" disabled selected>Select Section</option>';
                           foreach ($sections as $section):
-                            $sectionId = $section['id'];
-                            $sectionName = $section['section'];
+                            $sectionId = (int) $section['id'];
+                            $sectionName = htmlspecialchars((string) $section['section'], ENT_QUOTES, 'UTF-8');
                             echo "<option value='$sectionId'>$sectionName Section</option>";
                           endforeach;
                         }
@@ -182,7 +182,7 @@
                     </div>
                     <div class="form-group col-4">
                       <label for="studentSelect">Select Student</label>
-                      <select id="studentSelect" class="form-control select1" required name="student" disabled>
+                      <select id="studentSelect" class="form-control select1" required name="id" disabled>
                         <option value=''>Select Student</option>
                       </select>
                     </div>
@@ -322,7 +322,7 @@
       var popup = document.createElement('div');
       popup.className = 'popup ' + (success ? 'success' : 'error');
 
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
+      var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
       var icon = document.createElement('i');
       icon.className = iconClass;
       popup.appendChild(icon);

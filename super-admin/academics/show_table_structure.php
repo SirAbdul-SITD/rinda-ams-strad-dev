@@ -1,4 +1,6 @@
 <?php
+// Debug page: super admin login required (it used to open without it).
+require_once '../settings.php';
 // Show the actual structure of assigned_subjects table
 echo "<h2>Assigned Subjects Table Structure</h2>";
 

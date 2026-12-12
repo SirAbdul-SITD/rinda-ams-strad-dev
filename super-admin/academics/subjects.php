@@ -185,9 +185,9 @@
                           } else {
                             echo '<option value="" selected disabled>Select Class</option>';
                             foreach ($classes as $class) {
-                              $classId = $class['id'];
-                              $className = $class['class'];
-                              $classSection = $class['section'];
+                              $classId = (int) $class['id'];
+                              $className = htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8');
+                              $classSection = htmlspecialchars((string) $class['section'], ENT_QUOTES, 'UTF-8');
                               echo "<option value='$classId'>$className - $classSection Section</option>";
                             }
                           }
@@ -238,16 +238,16 @@
                         <tbody>
                           <?php
                           foreach ($subjects as $index => $subject): ?>
-                            <tr data-id="<?= $subject['id']; ?>">
+                            <tr data-id="<?= (int) $subject['id']; ?>">
                               <td>
                                 <?= $index + 1; ?>
                               </td>
-                              <td class="editable-field" data-field="subject" data-id="<?= $subject['id']; ?>">
+                              <td class="editable-field" data-field="subject" data-id="<?= (int) $subject['id']; ?>">
                                 <span>
-                                  <?= $subject['subject']; ?>
+                                  <?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8'); ?>
                                 </span>
                                 <div class="input-group" style="display: none;">
-                                  <input type="text" class="form-control" value="<?= $subject['subject']; ?>">
+                                  <input type="text" class="form-control" value="<?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8'); ?>">
                                   <div class="input-group-append">
                                     <button class="btn btn-danger cancel-button" type="button"><span
                                         class="fe fe-x-circle "></span></button>
@@ -257,10 +257,10 @@
                                 </div>
                               </td>
                               <td>
-                                <?= $subject['class']; ?>
+                                <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8'); ?>
                               </td>
                               <td>
-                                <?= $subject['teacher_name'] ? $subject['teacher_name'] : "No teacher"; ?>
+                                <?= $subject['teacher_name'] ? htmlspecialchars((string) $subject['teacher_name'], ENT_QUOTES, 'UTF-8') : "No teacher"; ?>
 
                               </td>
                               <td>
@@ -351,10 +351,10 @@
                       } else {
                         echo "<option value=''>Select Teacher</option>";
                         foreach ($teachers as $teacher):
-                          $x = $teacher['id'];
-                          $y = $teacher['first_name'] . ' ' . $teacher['last_name'];
-                          $z = $teacher['email'];
-                          echo "<option value=$x>$y - $z</option>";
+                          $x = (int) $teacher['id'];
+                          $y = htmlspecialchars($teacher['first_name'] . ' ' . $teacher['last_name'], ENT_QUOTES, 'UTF-8');
+                          $z = htmlspecialchars((string) $teacher['email'], ENT_QUOTES, 'UTF-8');
+                          echo "<option value='$x'>$y - $z</option>";
                         endforeach;
                       }
                       ?>
@@ -448,7 +448,7 @@
       var popup = document.createElement('div');
       popup.className = 'popup ' + (success ? 'success' : 'error');
 
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
+      var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
       var icon = document.createElement('i');
       icon.className = iconClass;
       popup.appendChild(icon);
@@ -515,6 +515,8 @@
               setTimeout(function () {
                 location.reload();
               }, 2000);
+            } else if (response.invalid) {
+              displayPopup(response.message, false);
             } else {
               $('#warningModel').modal('show');
             }
@@ -574,9 +576,10 @@
 
       // Event delegation for edit action
       document.body.addEventListener('click', function (event) {
-        if (event.target.classList.contains('edit-action')) {
+        const editLink = event.target.closest('.edit-action');
+        if (editLink) {
           event.preventDefault();
-          const parentTr = event.target.closest('tr');
+          const parentTr = editLink.closest('tr');
           const editableField = parentTr.querySelector('.editable-field');
           const spanElement = editableField.querySelector('span');
           const inputGroup = editableField.querySelector('.input-group');
@@ -590,7 +593,8 @@
 
           // Save button
           const saveButton = inputGroup.querySelector('.save-button');
-          saveButton.addEventListener('click', function () {
+          // onclick (not addEventListener) so repeated Edit clicks don't stack duplicate saves
+          saveButton.onclick = function () {
             const newName = inputElement.value;
 
             $.ajax({
@@ -618,23 +622,24 @@
                 displayPopup('Error occurred during request. Contact Admin', false);
               },
             });
-          });
+          };
 
           // Cancel button
           const cancelButton = inputGroup.querySelector('.cancel-button');
-          cancelButton.addEventListener('click', function () {
+          cancelButton.onclick = function () {
             // Hide input field and show span without changing the text
             inputGroup.style.display = 'none';
             spanElement.style.display = 'inline-block';
-          });
+          };
         }
       });
 
       // Event delegation for remove action
       document.body.addEventListener('click', function (event) {
-        if (event.target.classList.contains('remove-action')) {
+        const removeLink = event.target.closest('.remove-action');
+        if (removeLink) {
           event.preventDefault();
-          const parentTr = event.target.closest('tr');
+          const parentTr = removeLink.closest('tr');
           const subjectId = parentTr.dataset.id;
 
           // Show confirmation modal

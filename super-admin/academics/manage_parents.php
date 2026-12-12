@@ -221,16 +221,16 @@ if (isset($_POST['id'])) {
                                 <?= $index + 1 ?>
                               </td>
                               <td>
-                                <?= $parent['firstName'] . ' ' . $parent['lastName'] ?>
+                                <?= htmlspecialchars($parent['firstName'] . ' ' . $parent['lastName'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $parent['relationship_type'] ?>
+                                <?= htmlspecialchars((string) $parent['relationship_type'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $parent['email'] ?>
+                                <?= htmlspecialchars((string) $parent['email'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $parent['phoneNumber'] ?>
+                                <?= htmlspecialchars((string) $parent['phoneNumber'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
                                 <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
@@ -239,7 +239,7 @@ if (isset($_POST['id'])) {
                                 </button>
                                 <div class="dropdown-menu dropdown-menu-right">
                                   <form action="message-parent.php" method="post">
-                                    <input type="hidden" name="parent_id" value="<?= $parent['id'] ?>">
+                                    <input type="hidden" name="parent_id" value="<?= (int) $parent['id'] ?>">
                                     <button type="submit" class="dropdown-item">Send Message</button>
                                   </form>
 

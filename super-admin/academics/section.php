@@ -190,9 +190,9 @@
                                     foreach ($sectionsClasses as $index => $sectionsClass) {
                                       $x = count($sectionsClasses) - 1;
                                       if ($index == $x) {
-                                        echo ' & ' . $sectionsClass['class'] . '.';
+                                        echo ' & ' . htmlspecialchars((string) $sectionsClass['class'], ENT_QUOTES, 'UTF-8') . '.';
                                       } else {
-                                        echo $sectionsClass['class'] . ', ';
+                                        echo htmlspecialchars((string) $sectionsClass['class'], ENT_QUOTES, 'UTF-8') . ', ';
                                       }
                                     }
                                   }
@@ -292,7 +292,7 @@
       var popup = document.createElement('div');
       popup.className = 'popup ' + (success ? 'success' : 'error');
 
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
+      var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
       var icon = document.createElement('i');
       icon.className = iconClass;
       popup.appendChild(icon);

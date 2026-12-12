@@ -28,8 +28,8 @@ if ($classId !== false && $classId > 0) {
             $response = ['success' => true, 'message' => 'Class already removed.'];
         } else {
             // Students must be moved first, or they would be left in a hidden class.
-            $inUse = $pdo->prepare("SELECT COUNT(*) FROM students WHERE class_id = :id");
-            $inUse->execute([':id' => $classId]);
+            $inUse = $pdo->prepare("SELECT COUNT(*) FROM students WHERE class_id = :id OR `2ndClass_id` = :id2");
+            $inUse->execute([":id" => $classId, ":id2" => $classId]);
             $count = (int) $inUse->fetchColumn();
 
             if ($count > 0) {

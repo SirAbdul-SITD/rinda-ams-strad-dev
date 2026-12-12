@@ -196,10 +196,10 @@
 
                                   <td>
                                     <?php
-                                    // Use COUNT(*) instead of fetching all students
-                                    $q = "SELECT COUNT(*) FROM students WHERE class_id = :class_id";
+                                    // Active students whose main or second (Islamiyyah) class is this one
+                                    $q = "SELECT COUNT(*) FROM students WHERE status = 1 AND (class_id = :class_id OR `2ndClass_id` = :class_id2)";
                                     $st = $pdo->prepare($q);
-                                    $st->execute([':class_id' => $classId]);
+                                    $st->execute([':class_id' => $classId, ':class_id2' => $classId]);
                                     $studentCount = (int) $st->fetchColumn();
                                     echo $studentCount < 1 ? 'Empty' : $studentCount;
                                     ?>
@@ -388,7 +388,7 @@
       var popup = document.createElement('div');
       popup.className = 'popup ' + (success ? 'success' : 'error');
 
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
+      var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
       var icon = document.createElement('i');
       icon.className = iconClass;
       popup.appendChild(icon);

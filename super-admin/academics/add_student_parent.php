@@ -210,17 +210,17 @@ if (isset($_POST['id'])) {
                                       <div class="col-auto">
                                         <div class="avatar avatar-sm mt-2">
                                           <!-- Placeholder image for avatar -->
-                                          <img src="../assets/avatars/default-avatar.jpg" alt="Avatar"
+                                          <img src="../../uploads/staff-profiles/1.jpeg" alt="Avatar"
                                             class="avatar-img rounded-circle">
                                         </div>
                                       </div>
 
                                       <div class="col">
                                         <small><strong>
-                                            <?= $parent['lastName'] . ', ' . $parent['firstName'] ?>
+                                            <?= htmlspecialchars($parent['lastName'] . ', ' . $parent['firstName'], ENT_QUOTES, 'UTF-8') ?>
                                           </strong></small>
                                         <div class="my-0 text-muted small">Occupation:
-                                          <?= $parent['occupation'] ?>
+                                          <?= htmlspecialchars((string) $parent['occupation'], ENT_QUOTES, 'UTF-8') ?>
                                         </div>
                                         <?php
                                         // Fetch the number of dependants under this parent from the database
@@ -239,9 +239,9 @@ if (isset($_POST['id'])) {
                                       </div>
                                       <div class="col-auto">
                                         <div class="custom-control custom-radio">
-                                          <input type="radio" id="father<?= $parent['id'] ?>" name="fatherId"
-                                            value="<?= $parent['id'] ?>" class="custom-control-input" required>
-                                          <label class="custom-control-label" for="father<?= $parent['id'] ?>"></label>
+                                          <input type="radio" id="father<?= (int) $parent['id'] ?>" name="fatherId"
+                                            value="<?= (int) $parent['id'] ?>" class="custom-control-input" required>
+                                          <label class="custom-control-label" for="father<?= (int) $parent['id'] ?>"></label>
                                         </div>
                                       </div>
                                     </div>
@@ -280,16 +280,16 @@ if (isset($_POST['id'])) {
                                       <div class="col-auto">
                                         <div class="avatar avatar-sm mt-2">
                                           <!-- Placeholder image for avatar -->
-                                          <img src="../assets/avatars/default-avatar.jpg" alt="Avatar"
+                                          <img src="../../uploads/staff-profiles/1.jpeg" alt="Avatar"
                                             class="avatar-img rounded-circle">
                                         </div>
                                       </div>
                                       <div class="col">
                                         <small><strong>
-                                            <?= $parent['lastName'] . ', ' . $parent['firstName'] ?>
+                                            <?= htmlspecialchars($parent['lastName'] . ', ' . $parent['firstName'], ENT_QUOTES, 'UTF-8') ?>
                                           </strong></small>
                                         <div class="my-0 text-muted small">Occupation:
-                                          <?= $parent['occupation'] ?>
+                                          <?= htmlspecialchars((string) $parent['occupation'], ENT_QUOTES, 'UTF-8') ?>
                                         </div>
                                         <?php
                                         // Fetch the number of dependants under this parent from the database
@@ -308,9 +308,9 @@ if (isset($_POST['id'])) {
                                       </div>
                                       <div class="col-auto">
                                         <div class="custom-control custom-radio">
-                                          <input type="radio" id="mother<?= $parent['id'] ?>" name="motherId"
-                                            value="<?= $parent['id'] ?>" class="custom-control-input" required>
-                                          <label class="custom-control-label" for="mother<?= $parent['id'] ?>"></label>
+                                          <input type="radio" id="mother<?= (int) $parent['id'] ?>" name="motherId"
+                                            value="<?= (int) $parent['id'] ?>" class="custom-control-input" required>
+                                          <label class="custom-control-label" for="mother<?= (int) $parent['id'] ?>"></label>
                                         </div>
                                       </div>
                                     </div>
@@ -351,16 +351,16 @@ if (isset($_POST['id'])) {
                                       <div class="col-auto">
                                         <div class="avatar avatar-sm mt-2">
                                           <!-- Placeholder image for avatar -->
-                                          <img src="../assets/avatars/default-avatar.jpg" alt="Avatar"
+                                          <img src="../../uploads/staff-profiles/1.jpeg" alt="Avatar"
                                             class="avatar-img rounded-circle">
                                         </div>
                                       </div>
                                       <div class="col">
                                         <small><strong>
-                                            <?= $parent['lastName'] . ', ' . $parent['firstName'] ?>
+                                            <?= htmlspecialchars($parent['lastName'] . ', ' . $parent['firstName'], ENT_QUOTES, 'UTF-8') ?>
                                           </strong></small>
                                         <div class="my-0 text-muted small">Occupation:
-                                          <?= $parent['occupation'] ?>
+                                          <?= htmlspecialchars((string) $parent['occupation'], ENT_QUOTES, 'UTF-8') ?>
                                         </div>
                                         <?php
                                         // Fetch the number of dependants under this parent from the database
@@ -379,9 +379,9 @@ if (isset($_POST['id'])) {
                                       </div>
                                       <div class="col-auto">
                                         <div class="custom-control custom-radio">
-                                          <input type="radio" id="guardian<?= $parent['id'] ?>" name="guardianId"
-                                            value="<?= $parent['id'] ?>" class="custom-control-input" required>
-                                          <label class="custom-control-label" for="guardian<?= $parent['id'] ?>"></label>
+                                          <input type="radio" id="guardian<?= (int) $parent['id'] ?>" name="guardianId"
+                                            value="<?= (int) $parent['id'] ?>" class="custom-control-input" required>
+                                          <label class="custom-control-label" for="guardian<?= (int) $parent['id'] ?>"></label>
                                         </div>
                                       </div>
                                     </div>
@@ -469,7 +469,7 @@ if (isset($_POST['id'])) {
 
 
                   </div>
-                  <input type="hidden" name="id" value="<?= $student_id ?> ">
+                  <input type="hidden" name="id" value="<?= (int) $student_id ?>">
                 </form>
               </div> <!-- .card-body -->
             </div> <!-- .card -->

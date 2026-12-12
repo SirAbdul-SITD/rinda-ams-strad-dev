@@ -52,8 +52,9 @@ try {
     }
 
     // Students must be moved first, or they would be left in a hidden class.
-    $inUse = $pdo->prepare("SELECT COUNT(*) FROM students WHERE class_id = :id");
-    $inUse->execute([':id' => $classId]);
+    // (main class or second/Islamiyyah class)
+    $inUse = $pdo->prepare("SELECT COUNT(*) FROM students WHERE class_id = :id OR `2ndClass_id` = :id2");
+    $inUse->execute([':id' => $classId, ':id2' => $classId]);
     $count = (int) $inUse->fetchColumn();
     if ($count > 0) {
         respond(['success' => false, 'message' => "This class still has {$count} student(s). Move them to another class first."], 409);

@@ -15,7 +15,7 @@ if (isset($_POST['parent_id']) || isset($_GET['parent_id'])) {
 // Function to display "Nill" if value is empty
 function displayIfEmpty($value)
 {
-  return empty($value) ? 'Nill' : $value;
+  return empty($value) ? 'Nill' : htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 ?>
 <!doctype html>
@@ -251,7 +251,7 @@ function displayIfEmpty($value)
 
                             <form action="link-student.php" method="post" class="d-inline">
                               <input type="hidden" name="parent_name"
-                                value="<?= trim(($parent['firstName'] ?? '') . ' ' . ($parent['lastName'] ?? '')) ?>">
+                                value="<?= htmlspecialchars(trim(($parent['firstName'] ?? '') . ' ' . ($parent['lastName'] ?? '')), ENT_QUOTES, 'UTF-8') ?>">
                               <input type="hidden" name="parent_id" value="<?= (int) $parent_id ?>">
                               <button type="submit" class="btn ml-2 btn-outline-success">Manage Dependents</button>
                             </form>

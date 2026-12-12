@@ -544,7 +544,7 @@ try {
       popup.className = 'popup ' + (success ? 'success' : 'error');
 
       var icon = document.createElement('i');
-      icon.className = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
+      icon.className = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
       popup.appendChild(icon);
 
       var text = document.createElement('span');
