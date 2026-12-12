@@ -233,7 +233,7 @@ require_once __DIR__ . '/sidebar.php';
                   <label class="custom-control-label" for="chSms">SMS</label>
                 </div>
                 <?php if (!$smsOn || !$waOn): ?>
-                  <small class="d-block text-muted mt-1"><?= !$smsOn && !$waOn ? 'WhatsApp and SMS are' : (!$smsOn ? 'SMS is' : 'WhatsApp is') ?> not set up yet. See <a href="../settings/messaging.php">Settings &gt; SMS &amp; WhatsApp</a>.</small>
+                  <small class="d-block text-muted mt-1"><?= !$smsOn && !$waOn ? 'WhatsApp and SMS are' : (!$smsOn ? 'SMS is' : 'WhatsApp is') ?> not set up yet. <?php if (!empty($is_owner)): ?>See <a href="../settings/messaging.php">Settings &gt; SMS &amp; WhatsApp</a>.<?php else: ?>Ask the main super admin to set it up.<?php endif; ?></small>
                 <?php endif; ?>
                 <?php if ($waOn): ?>
                   <small class="d-block text-muted mt-1 d-none" id="waNote">WhatsApp sends your approved message template with the subject and text filled in.</small>

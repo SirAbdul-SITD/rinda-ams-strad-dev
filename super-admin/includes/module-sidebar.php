@@ -91,6 +91,16 @@ if (!function_exists('render_module_sidebar')) {
             }
 
             $a = $isActive($item);
+            if (!empty($item['locked'])) {
+                // Greyed out: visible, but only the main super admin account can open it.
+                $tip = $e($item['locked_title'] ?? 'Only the main super admin account can open this.');
+                echo '      <li class="nav-item" title="' . $tip . '">'
+                    . '<span class="nav-link text-muted" style="opacity:.5;cursor:not-allowed" aria-disabled="true">'
+                    . '<i class="fe fe-' . $e($item['icon'] ?? 'circle') . ' fe-16"></i>'
+                    . '<span class="ml-3 item-text">' . $e($item['label']) . '</span>'
+                    . '<i class="fe fe-lock fe-12 ml-2"></i></span></li>' . "\n";
+                continue;
+            }
             echo '      <li class="nav-item' . ($a ? ' active' : '') . '">'
                 . '<a class="nav-link' . ($a ? ' text-primary' : '') . '" href="' . $e($item['href']) . '"'
                 . ($a ? ' aria-current="page"' : '') . '>'

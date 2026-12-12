@@ -10,6 +10,7 @@ $pageTitle  = 'Student photos';
 $activePage = 'photos';
 
 require_once __DIR__ . '/../settings.php';
+if (!$is_owner) { require __DIR__ . '/locked.php'; } // main super admin account only
 require_once __DIR__ . '/../../includes/student-photo.php';
 
 $csrf = $_SESSION['csrf_token'];

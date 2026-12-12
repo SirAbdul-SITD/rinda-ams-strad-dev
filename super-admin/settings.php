@@ -32,6 +32,9 @@ if ($admin_rights !== 1) {
 
 // ---------- DB Connection ----------
 $pdo = create_pdo();
+// Main super admin account (super_admin.type = 'super_admin'), read fresh each request.
+require_once __DIR__ . '/includes/owner.php';
+$is_owner = sa_is_owner($pdo, (int) $user_id);
 require_once __DIR__ . '/../includes/activity-log.php';
 activity_log_watch_posts('super-admin', $pdo);
 require_once __DIR__ . '/../includes/school-info.php';

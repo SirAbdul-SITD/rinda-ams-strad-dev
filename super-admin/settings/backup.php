@@ -8,6 +8,7 @@ $pageTitle  = 'Backup';
 $activePage = 'backup';
 
 require_once __DIR__ . '/../settings.php';
+if (!$is_owner) { require __DIR__ . '/locked.php'; } // main super admin account only
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');

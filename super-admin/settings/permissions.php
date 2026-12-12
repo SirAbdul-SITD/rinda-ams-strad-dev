@@ -64,6 +64,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 VALUES (?, ?, ?, 'Super Admin', ?, 1)")
                 ->execute([mb_substr($first, 0, 200), mb_substr($last, 0, 200), $email, password_hash($pass, PASSWORD_DEFAULT)]);
             $result = ['type' => 'success', 'message' => "$first $last can now sign in to the super admin portal."];
+        } elseif (in_array($action, ['admin_status', 'admin_password'], true) && (function () use ($pdo, $id) {
+            $t = $pdo->prepare('SELECT type FROM super_admin WHERE id = ?');
+            $t->execute([$id]);
+            return sa_type_is_owner($t->fetchColumn() ?: '');
+        })()) {
+            // Main super admin accounts (type 'super_admin') can't be disabled or have
+            // their password reset by anyone; they change their own password in Profile.
+            throw new RuntimeException("That is a main super admin account. It can't be disabled or have its password reset.");
         } elseif ($action === 'admin_status') {
             $status = ($_POST['status'] ?? '') === '1' ? 1 : 0;
             if ($status === 0) {
@@ -112,7 +120,7 @@ try {
     error_log('permissions staff: ' . $e->getMessage());
     $flash = ['type' => 'danger', 'message' => 'Could not load staff. Has the latest database migration been run?'];
 }
-$admins = $pdo->query('SELECT id, first_name, last_name, email, status FROM super_admin ORDER BY first_name')->fetchAll(PDO::FETCH_ASSOC);
+$admins = $pdo->query('SELECT id, first_name, last_name, email, status, type FROM super_admin ORDER BY first_name')->fetchAll(PDO::FETCH_ASSOC);
 
 require_once __DIR__ . '/../includes/head.php';
 require_once __DIR__ . '/../includes/topbar.php';
@@ -203,6 +211,9 @@ require_once __DIR__ . '/sidebar.php';
                     <td><?= $h($a['email']) ?></td>
                     <td><?= (int) $a['status'] === 1 ? 'Active' : '<span class="text-muted">Disabled</span>' ?></td>
                     <td class="text-right text-nowrap">
+                      <?php if (sa_type_is_owner($a['type'] ?? '')): ?>
+                        <span class="badge badge-dark" title="Main super admin account: can't be disabled or have its password reset."><span class="fe fe-lock fe-12"></span> Protected</span>
+                      <?php else: ?>
                       <button type="button" class="btn btn-sm btn-outline-secondary reset-pass" data-id="<?= $aid ?>" data-name="<?= $h($a['first_name'] . ' ' . $a['last_name']) ?>">Reset password</button>
                       <?php if ($aid !== (int) $user_id): ?>
                         <form method="post" class="d-inline admin-status-form">
@@ -213,6 +224,7 @@ require_once __DIR__ . '/sidebar.php';
                           <button type="submit" class="btn btn-sm <?= (int) $a['status'] === 1 ? 'btn-outline-danger' : 'btn-outline-success' ?>">
                             <?= (int) $a['status'] === 1 ? 'Disable' : 'Enable' ?></button>
                         </form>
+                      <?php endif; ?>
                       <?php endif; ?>
                     </td>
                   </tr>

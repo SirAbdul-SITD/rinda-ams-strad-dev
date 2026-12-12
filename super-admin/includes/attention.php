@@ -46,7 +46,8 @@ if (!function_exists('attention_items')) {
         }
 
         // Only once the activity log exists, so a fresh install isn't nagged before it can record anything.
-        if ($one('SELECT COUNT(*) FROM activity_log') !== null) {
+        // Backup is a main-super-admin-only page, so only that account is reminded.
+        if (!empty($GLOBALS['is_owner']) && $one('SELECT COUNT(*) FROM activity_log') !== null) {
             $last = $one("SELECT MAX(created_at) FROM activity_log WHERE action = 'Backup downloaded'");
             $days = $last ? (int) floor((time() - strtotime((string) $last)) / 86400) : null;
             if ($days === null || $days >= 7) {

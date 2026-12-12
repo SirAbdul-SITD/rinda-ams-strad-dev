@@ -8,6 +8,7 @@ $pageTitle  = 'AI drafting';
 $activePage = 'ai';
 
 require_once __DIR__ . '/../settings.php';
+if (!$is_owner) { require __DIR__ . '/locked.php'; } // main super admin account only
 require_once __DIR__ . '/../../includes/lesson-notes.php';
 require_once __DIR__ . '/../../includes/ai-draft.php';
 

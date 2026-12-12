@@ -8,6 +8,7 @@ $pageTitle  = 'SMS & WhatsApp';
 $activePage = 'messaging';
 
 require_once __DIR__ . '/../settings.php';
+if (!$is_owner) { require __DIR__ . '/locked.php'; } // main super admin account only
 require_once __DIR__ . '/../../includes/channels.php';
 require_once __DIR__ . '/../../includes/message-send.php';
 require_once __DIR__ . '/../../includes/mail-bounce.php';

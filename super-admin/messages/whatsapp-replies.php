@@ -92,7 +92,7 @@ require_once __DIR__ . '/sidebar.php';
         <p class="text-muted">Messages people sent to the school's WhatsApp number. Messages from parents also open (or add to) a <a href="support-tickets.php">support ticket</a>, where you can answer them.</p>
         <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
         <?php if (!wa_configured()): ?>
-          <div class="alert alert-info">WhatsApp is not set up yet. See <a href="../settings/messaging.php">Settings &gt; SMS &amp; WhatsApp</a>.</div>
+          <div class="alert alert-info">WhatsApp is not set up yet. <?php if (!empty($is_owner)): ?>See <a href="../settings/messaging.php">Settings &gt; SMS &amp; WhatsApp</a>.<?php else: ?>Ask the main super admin to set it up.<?php endif; ?></div>
         <?php endif; ?>
         <div class="btn-group mb-3">
           <a href="whatsapp-replies.php" class="btn btn-sm <?= $unknownOnly ? 'btn-outline-primary' : 'btn-primary' ?>">All</a>

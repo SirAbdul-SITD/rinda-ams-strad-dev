@@ -342,7 +342,11 @@ require_once __DIR__ . '/sidebar.php';
                   ];
                   foreach ($actions as [$href, $icon, $label, $tone]): ?>
                     <div class="col-6 col-sm-3">
-                      <a href="<?= $h($href) ?>"><span class="fe fe-<?= $icon ?> <?= $tone ?>"></span><small><?= $h($label) ?></small></a>
+                      <?php if ($href === '../settings/backup.php' && empty($is_owner)): ?>
+                        <span title="Only the main super admin account can open this." style="opacity:.45;cursor:not-allowed" aria-disabled="true"><span class="fe fe-<?= $icon ?> text-muted"></span><small class="text-muted"><?= $h($label) ?> <span class="fe fe-lock fe-12"></span></small></span>
+                      <?php else: ?>
+                        <a href="<?= $h($href) ?>"><span class="fe fe-<?= $icon ?> <?= $tone ?>"></span><small><?= $h($label) ?></small></a>
+                      <?php endif; ?>
                     </div>
                   <?php endforeach; ?>
                 </div>
