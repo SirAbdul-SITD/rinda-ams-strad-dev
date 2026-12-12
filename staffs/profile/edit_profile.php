@@ -35,13 +35,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   // Handle image upload
   $profile_image = $staff['profile_image'];
   if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === UPLOAD_ERR_OK) {
-    $ext = pathinfo($_FILES['profile_image']['name'], PATHINFO_EXTENSION);
-    $filename = $staff_id . '_' . time() . '.' . $ext;
-    $target = '../../uploads/staff-profiles/' . $filename;
-    if (move_uploaded_file($_FILES['profile_image']['tmp_name'], $target)) {
-      $profile_image = $filename;
+    // Check the real file type (not the name it was sent with) and save a
+    // re-encoded copy under our own name, so only a picture can ever land
+    // in the folder: never a script.
+    $tmp = $_FILES['profile_image']['tmp_name'];
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($tmp) ?: '';
+    $types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'];
+    $img = isset($types[$mime]) && function_exists('imagecreatefromstring') && $_FILES['profile_image']['size'] <= 10 * 1024 * 1024
+      ? @imagecreatefromstring((string) file_get_contents($tmp)) : false;
+    if ($img === false) {
+      $error = 'Please choose a JPG, PNG, WEBP or GIF picture (max 10MB).';
     } else {
-      $error = 'Failed to upload image.';
+      $filename = (int) $staff_id . '_' . time() . '.jpg';
+      $dir = __DIR__ . '/../../uploads/staff-profiles';
+      // Flatten transparency onto white before saving as JPG.
+      $out = imagecreatetruecolor(imagesx($img), imagesy($img));
+      imagefill($out, 0, 0, imagecolorallocate($out, 255, 255, 255));
+      imagecopy($out, $img, 0, 0, 0, 0, imagesx($img), imagesy($img));
+      if ((is_dir($dir) || @mkdir($dir, 0755, true)) && imagejpeg($out, $dir . '/' . $filename, 85)) {
+        @chmod($dir . '/' . $filename, 0644);
+        $profile_image = $filename;
+      } else {
+        $error = 'Failed to upload image.';
+      }
+      imagedestroy($out);
+      imagedestroy($img);
     }
   }
   $updates[] = 'profile_image = ?';
