@@ -53,6 +53,19 @@ try {
     session_regenerate_id(true);
     login_guard_clear('parent', $email);
 
+    // "Stay logged in": keep the session cookie for 7 days instead of until the browser closes.
+    if ((int) ($_POST['remember_me'] ?? 0) === 1) {
+        $params = session_get_cookie_params();
+        setcookie(session_name(), session_id(), [
+            'expires' => time() + 60 * 60 * 24 * 7,
+            'path' => $params['path'] ?? '/',
+            'domain' => $params['domain'] ?? '',
+            'secure' => secure_session_is_https(),
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+    }
+
     $_SESSION['portal'] = 'parent'; // which portal this session is for
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['email'] = (string) $user['email'];

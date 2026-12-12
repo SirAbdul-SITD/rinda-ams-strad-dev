@@ -378,7 +378,7 @@ if (!function_exists('acct_ensure')) {
                 .acct .msg { min-height: 0; margin: 0 0 14px; padding: 11px 14px; border-radius: 12px; text-align: left; font-size: .92rem; }
                 .acct .msg.ok { background: #ecfdf5; color: #047857; } .acct .msg.bad { background: #fef2f2; color: #b91c1c; }
                 .acct .links { margin-top: 18px; text-align: center; font-size: .92rem; color: var(--muted); }
-                .acct .links a { color: var(--c1); font-weight: 700; text-decoration: none; } .acct .links a:hover { text-decoration: underline; }
+                .acct .links a { margin: 0 6px; color: var(--c1); font-weight: 700; text-decoration: none; } .acct .links a:hover { text-decoration: underline; }
               </style>';
         render_login_page([
             'school' => $school,
@@ -515,6 +515,45 @@ if (!function_exists('acct_ensure')) {
             : '<h2>Change password</h2><p class="muted">Use at least 8 characters, with letters and numbers.</p>';
         acct_page($school['name'], $portal, 'Change password', $intro . $msg . acct_password_form('', true)
             . '<div class="links">' . ($forced ? '' : '<a href="' . $e($home) . '">Cancel</a> &middot; ') . '<a href="logout.php">Sign out</a></div>');
+    }
+
+    /** Change password for a signed-in parent. $home is the dashboard link. */
+    function acct_parent_change_page(PDO $pdo, int $parentId, array $school, string $home): void
+    {
+        $e = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+        $st = $pdo->prepare('SELECT id, email, password FROM parents WHERE id = ?');
+        $st->execute([$parentId]);
+        $u = $st->fetch(PDO::FETCH_ASSOC);
+        if (!$u) {
+            header('Location: logout.php');
+            exit;
+        }
+        $msg = '';
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $pw = (string) ($_POST['password'] ?? '');
+            if (!acct_csrf_ok()) {
+                $problem = 'Your session expired. Please try again.';
+            } elseif (!password_verify((string) ($_POST['current'] ?? ''), (string) $u['password'])) {
+                $problem = 'Your current password is not correct.';
+            } elseif (password_verify($pw, (string) $u['password'])) {
+                $problem = 'Choose a password different from the current one.';
+            } else {
+                $problem = acct_password_problem($pw, (string) ($_POST['confirm'] ?? ''), (string) $u['email']);
+            }
+            if ($problem === null) {
+                acct_set_password($pdo, 'parent', $parentId, $pw); // also ends any reset links
+                session_regenerate_id(true);
+                acct_page($school['name'], 'Parent portal', 'Password changed', '<h2>Password changed</h2>'
+                    . '<div class="msg ok">Your new password is set. Use it the next time you sign in.</div>'
+                    . '<div class="links"><a href="' . $e($home) . '">Back to the dashboard</a></div>');
+                return;
+            }
+            $msg = '<div class="msg bad">' . $e($problem) . '</div>';
+        }
+        acct_page($school['name'], 'Parent portal', 'Change password', '<h2>Change password</h2>'
+            . '<p class="muted">Use at least 8 characters, with letters and numbers.</p>'
+            . $msg . acct_password_form('', true)
+            . '<div class="links"><a href="' . $e($home) . '">Cancel</a> &middot; <a href="logout.php">Sign out</a></div>');
     }
 
     /** "../" prefix from the running page up to a portal folder (for redirects from shared settings files). */
