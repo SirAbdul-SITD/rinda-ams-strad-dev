@@ -4,6 +4,11 @@
 // the exam keeps the name "Exams". Only rows are added/changed here, never the table itself.
 require_once '../settings.php';
 require_once __DIR__ . '/../../includes/admin-permissions.php';
+if (!admin_can($pdo, 'assessment_types')) {
+    $_SESSION['assess_flash'] = 'Changing assessment types is not allowed for admins. Ask the super admin to allow it in Settings > Permissions.';
+    header('Location: index.php');
+    exit;
+}
 require_once __DIR__ . '/../../includes/grading.php';
 $bestCa = grading_best_ca($pdo);
 

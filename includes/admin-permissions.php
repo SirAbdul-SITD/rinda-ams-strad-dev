@@ -12,6 +12,7 @@ if (!function_exists('admin_permissions')) {
     {
         return [
             'edit_parents' => ['Edit parent details', "Admins can change a parent's name, phone, email, address and status, or mark them inactive."],
+            'assessment_types' => ['Change assessment types', 'Admins can add, edit, copy and delete the C.A.s and exam each class is marked on (Assessments > Assessment Types). Types that already have marks can never be deleted.'],
             'grading' => ['Change grading', 'Admins can change the grade bands and how many C.A.s count (Assessments > Grading). This applies to every report card, including past terms.'],
         ];
     }

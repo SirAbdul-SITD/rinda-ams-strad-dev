@@ -4,8 +4,8 @@
 require_once '../settings.php';
 require_once __DIR__ . '/../../includes/admin-permissions.php';
 if (!admin_can($pdo, 'grading')) {
-    $_SESSION['atype_flash'] = ['type' => 'warning', 'message' => 'Changing grading is not allowed for admins. Ask the super admin to allow it in Settings > Permissions.'];
-    header('Location: assessment-types.php');
+    $_SESSION['assess_flash'] = 'Changing grading is not allowed for admins. Ask the super admin to allow it in Settings > Permissions.';
+    header('Location: index.php');
     exit;
 }
 require_once __DIR__ . '/../../includes/grading.php';

@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../includes/module-sidebar.php';
 require_once __DIR__ . '/../../includes/admin-permissions.php';
 $asCanGrade = isset($pdo) && admin_can($pdo, 'grading');
+$asCanTypes = isset($pdo) && admin_can($pdo, 'assessment_types');
 
 render_module_sidebar(array_merge([
     ['heading' => 'Dashboard'],
@@ -11,8 +12,8 @@ render_module_sidebar(array_merge([
     ['heading' => 'Assessments'],
     ['label' => 'Mark by Subject', 'href' => 'subjects.php', 'icon' => 'check-circle', 'match' => ['subject-assessment.php']],
     ['label' => 'Mark by Student', 'href' => 'students.php', 'icon' => 'user-check', 'match' => ['student-assessment.php']],
-    ['label' => 'Assessment Types', 'href' => 'assessment-types.php', 'icon' => 'sliders'],
-], $asCanGrade ? [['label' => 'Grading', 'href' => 'grading.php', 'icon' => 'award']] : [], [
+], $asCanTypes ? [['label' => 'Assessment Types', 'href' => 'assessment-types.php', 'icon' => 'sliders']] : [],
+   $asCanGrade ? [['label' => 'Grading', 'href' => 'grading.php', 'icon' => 'award']] : [], [
 
     ['heading' => 'Results'],
     ['label' => 'Process Results', 'href' => 'add-remarks.php', 'icon' => 'edit-3',

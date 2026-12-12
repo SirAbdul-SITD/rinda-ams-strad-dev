@@ -1,4 +1,6 @@
-<?php require('../settings.php'); ?>
+<?php require('../settings.php');
+$assessFlash = $_SESSION['assess_flash'] ?? null;
+unset($_SESSION['assess_flash']); ?>
 <!doctype html>
 <html lang="en">
 
@@ -132,6 +134,9 @@
     <?php require __DIR__ . '/sidebar.php'; ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
+        <?php if ($assessFlash): ?>
+          <div class="alert alert-warning mt-3"><?= htmlspecialchars((string) $assessFlash, ENT_QUOTES, 'UTF-8') ?></div>
+        <?php endif; ?>
         <div class="row justify-content-center">
           <div class="col-12">
             <div class="row align-items-center my-3">
