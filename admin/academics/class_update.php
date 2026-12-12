@@ -5,6 +5,8 @@
  *   section=2 -> Islamiyyah class  (students.`2ndClass_id`, multiClass = 1)
  */
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 header('Content-Type: application/json');
 

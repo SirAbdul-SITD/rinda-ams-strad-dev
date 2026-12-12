@@ -188,9 +188,8 @@
                             <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8') ?></td>
 
                             <!-- Conventional -->
-                            <form action="class_update.php" class="update_form" method="POST">
-                              <td>
-                                <select class="form-control select1" required name="class_id">
+                            <td>
+                                <select class="form-control select1" required name="class_id" form="cm-main-<?= (int) $student['id'] ?>">
                                   <?php
                                   $Class = (int) ($student['class_id'] ?? 0);
 
@@ -213,16 +212,17 @@
                                   ?>
                                 </select>
                               </td>
-
-                              <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
-                              <input type="hidden" name="section" value="1">
-                              <td><button type="submit" class="btn btn-sm w-100 btn-success">Save</button></td>
-                            </form>
+                            <td>
+                              <form id="cm-main-<?= (int) $student['id'] ?>" action="class_update.php" class="update_form" method="POST">
+                                <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
+                                <input type="hidden" name="section" value="1">
+                                <button type="submit" class="btn btn-sm w-100 btn-success">Save</button>
+                              </form>
+                            </td>
 
                             <!-- Islamiyyah -->
-                            <form action="class_update.php" class="update_form" method="POST">
-                              <td>
-                                <select class="form-control select1" required name="class_id">
+                            <td>
+                                <select class="form-control select1" required name="class_id" form="cm-isl-<?= (int) $student['id'] ?>">
                                   <?php
                                   $secondClass = (int) ($student['2ndClass_id'] ?? 0);
 
@@ -245,11 +245,13 @@
                                   ?>
                                 </select>
                               </td>
-
-                              <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
-                              <input type="hidden" name="section" value="2">
-                              <td><button type="submit" class="btn btn-sm w-100 btn-success">Save</button></td>
-                            </form>
+                            <td>
+                              <form id="cm-isl-<?= (int) $student['id'] ?>" action="class_update.php" class="update_form" method="POST">
+                                <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
+                                <input type="hidden" name="section" value="2">
+                                <button type="submit" class="btn btn-sm w-100 btn-success">Save</button>
+                              </form>
+                            </td>
                           </tr>
                         <?php endforeach; ?>
                       </tbody>
