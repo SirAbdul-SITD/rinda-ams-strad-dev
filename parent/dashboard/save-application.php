@@ -143,12 +143,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $section_id = (int) $section['section_id'];
       $class_name = htmlspecialchars((string) $section['class'], ENT_QUOTES, 'UTF-8');
 
-      // Same rule as the application status page and the Apply page (section 3 = 5,000).
-      if ($section_id === 3) {
-        $amount = '₦ 5,000';
-      } else {
-        $amount = '₦ 15,000';
-      }
+      // Settings > School & Term > Application fee
+      $amount = '₦ ' . school_application_fee_text($SCH, $section_id);
       // Commit the transaction
       $pdo->commit();
 
@@ -321,7 +317,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       );
 
       // Set success message
-      $response = ['success' => true, 'message' => 'Student application submitted successfully.', 'section' => $section_id];
+      $response = ['success' => true, 'message' => 'Student application submitted successfully.', 'section' => $section_id, 'amount' => school_application_fee_text($SCH, $section_id)];
     } else {
       // Return an error response if the insertion fails
       $response = array(

@@ -1790,11 +1790,7 @@ if (empty($ref)) {
             success: function(response) {
               if (response.success) {
                 displayPopup(response.message, true);
-                if (response.section == 3) {
-                  document.getElementById("amount").innerText = '5,000';
-                } else {
-                  document.getElementById("amount").innerText = '15,000';
-                }
+                document.getElementById("amount").innerText = response.amount || ''; // Settings > School & Term > Application fee
                 $('#successModal').modal({
                   backdrop: 'static',
                   keyboard: false
@@ -1878,11 +1874,7 @@ if (empty($ref)) {
             // Handle the response
             if (response.success) {
               displayPopup(response.message, true);
-              if (response.section == 3) {
-                document.getElementById("amount").innerText = '5,000';
-              } else {
-                document.getElementById("amount").innerText = '15,000';
-              }
+              document.getElementById("amount").innerText = response.amount || ''; // Settings > School & Term > Application fee
 
               $('#successModal').modal({
                 backdrop: 'static',

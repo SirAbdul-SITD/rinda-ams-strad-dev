@@ -451,6 +451,8 @@ CALL rinda_add_column('general_settings', 'notify_emails', 'VARCHAR(1000) DEFAUL
 CALL rinda_add_column('general_settings', 'email_design', 'VARCHAR(20) DEFAULT NULL');
 CALL rinda_add_column('general_settings', 'email_accent', 'VARCHAR(7) DEFAULT NULL');
 CALL rinda_add_column('general_settings', 'email_footer', 'VARCHAR(300) DEFAULT NULL');
+-- Settings > School & Term > Application fee: JSON {"default": 15000, "3": 5000}
+CALL rinda_add_column('general_settings', 'application_fees', 'VARCHAR(1000) DEFAULT NULL');
 UPDATE general_settings SET
   bank_name = COALESCE(NULLIF(bank_name, ''), 'Jaiz Bank'),
   bank_account_name = COALESCE(NULLIF(bank_account_name, ''), 'Grithall Academy Ltd'),

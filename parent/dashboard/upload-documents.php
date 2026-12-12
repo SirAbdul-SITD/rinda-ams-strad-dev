@@ -236,14 +236,14 @@ if ($ref === '' || !$own->fetchColumn()) {
             <!-- Notifications modal -->
             <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
 
-            <!-- Application Form Submimitted -->
+            <!-- Application Form Submitted -->
             <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalTitle" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered" role="document">
                     <div class="modal-content">
                         <div class="modal-header justify-content-center">
-                            <h5 class="modal-title text-center" id="successModalTitle">Application Form Submimitted</h5>
+                            <h5 class="modal-title text-center" id="successModalTitle">Application Form Submitted</h5>
                         </div>
-                        <div class="modal-body">Your Application Was Submitted Successfully, Please Make the <span id='amount'></span> non-refundable application fee payment to the following account.</div>
+                        <div class="modal-body">Your Application Was Submitted Successfully, Please Make the <span id='amount'></span> non-refundable application fee payment to <?= htmlspecialchars((string) ($SCH['bank_sentence'] ?? ''), ENT_QUOTES, 'UTF-8') ?>.</div>
                         <div class="modal-footer">
                             <a href="application-status.php" class=" w-100">
                                 <button type="button" class="btn mb-2 btn-primary w-100">View Application Status</button>
@@ -254,12 +254,12 @@ if ($ref === '' || !$own->fetchColumn()) {
             </div>
 
 
-            <!-- Application Form A;ready Submimitted -->
+            <!-- Application Form Already Submitted -->
             <div class="modal fade" id="errorModal" tabindex="-1" role="dialog" aria-labelledby="errorModalTitle" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered" role="document">
                     <div class="modal-content">
                         <div class="modal-header justify-content-center">
-                            <h5 class="modal-title text-center" id="errorModalTitle">Application Already Submimitted</h5>
+                            <h5 class="modal-title text-center" id="errorModalTitle">Application Already Submitted</h5>
                         </div>
                         <div class="modal-body">You have already submitted this application before. Please make sure to pay the application fee. Use the button below to check your application status</div>
                         <div class="modal-footer">
@@ -600,11 +600,7 @@ if ($ref === '' || !$own->fetchColumn()) {
             // Handle the response
             if (response.success) {
               displayPopup(response.message, true);
-              if (response.section == 3) {
-                document.getElementById("amount").innerText = '5,000';
-              } else {
-                document.getElementById("amount").innerText = '15,000';
-              }
+              document.getElementById("amount").innerText = response.amount || ''; // Settings > School & Term > Application fee
 
               $('#successModal').modal({
                 backdrop: 'static',
@@ -630,4 +626,4 @@ if ($ref === '' || !$own->fetchColumn()) {
 <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 </body>
 
-</html>
+</html>

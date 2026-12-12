@@ -36,11 +36,8 @@ $section = $sec->fetch(PDO::FETCH_ASSOC);
 $section_id = $section['section_id'] ?? null;
 
 
-if ($section_id == 3) {
-  $amount = '5,000';
-} else {
-  $amount = '15,000';
-}
+// Settings > School & Term > Application fee
+$amount = school_application_fee_text($SCH, $section_id);
 
 
 $comment = '';

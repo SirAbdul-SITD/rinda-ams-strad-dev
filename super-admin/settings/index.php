@@ -38,6 +38,15 @@ $row = $pdo->query('SELECT * FROM general_settings ORDER BY id LIMIT 1')->fetch(
 $hasDaysClosed = (bool) $pdo->query("SHOW COLUMNS FROM general_settings LIKE 'days_closed'")->fetch();
 $hasTerms = (bool) $pdo->query("SHOW TABLES LIKE 'academic_terms'")->fetch();
 $hasLinks = (bool) $pdo->query("SHOW COLUMNS FROM general_settings LIKE 'notify_emails'")->fetch();
+$hasAppFees = (bool) $pdo->query("SHOW COLUMNS FROM general_settings LIKE 'application_fees'")->fetch();
+// Application fee: one amount per school section, plus one for any section left blank.
+$feeSections = $pdo->query('SELECT id, section FROM sections ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+$appFees = school_application_fee_list((string) ($row['application_fees'] ?? ''));
+$feeIn = ['default' => (string) $appFees['default']];
+foreach ($feeSections as $sec) {
+    $feeIn[(int) $sec['id']] = isset($appFees[(int) $sec['id']]) ? (string) $appFees[(int) $sec['id']] : '';
+}
+$feeShow = fn($v) => $v === '' ? '' : rtrim(rtrim(number_format((float) $v, 2, '.', ''), '0'), '.');
 $sessionRows = $pdo->query('SELECT session, status FROM sessions ORDER BY session DESC')->fetchAll(PDO::FETCH_ASSOC);
 $sessionNames = array_column($sessionRows, 'session');
 
@@ -93,6 +102,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
         }
+    }
+    $appFeesJson = null;
+    if ($hasAppFees) {
+        $posted = (array) ($_POST['app_fee'] ?? []);
+        $num = fn($v) => str_replace([',', ' ', '₦'], '', trim((string) $v));
+        $feeIn['default'] = $num($posted['default'] ?? '');
+        if ($feeIn['default'] === '' || !is_numeric($feeIn['default']) || (float) $feeIn['default'] < 0) {
+            $errors[] = 'Enter the usual application fee (0 if there is none).';
+        }
+        $save = ['default' => (float) $feeIn['default']];
+        foreach ($feeSections as $sec) {
+            $id = (int) $sec['id'];
+            $v = $num($posted[$id] ?? '');
+            $feeIn[$id] = $v;
+            if ($v === '') {
+                continue; // uses the usual fee
+            }
+            if (!is_numeric($v) || (float) $v < 0) {
+                $errors[] = 'Application fee for ' . $sec['section'] . ' must be an amount, or left blank.';
+            } else {
+                $save[(string) $id] = (float) $v;
+            }
+        }
+        $appFeesJson = json_encode($save);
     }
     if ($in['school_name'] === '') {
         $errors[] = 'School name is required.';
@@ -153,6 +186,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 foreach (array_keys(LINK_FIELDS) as $k) {
                     $fields[$k] = $in[$k] === '' ? null : $in[$k];
                 }
+            }
+            if ($hasAppFees && $appFeesJson !== null) {
+                $fields['application_fees'] = $appFeesJson;
             }
             if ($hasDaysClosed) {
                 $fields['days_closed'] = $in['days_closed'] === '' ? null : (int) $in['days_closed'];
@@ -376,6 +412,29 @@ require_once __DIR__ . '/sidebar.php';
             </div>
           </div>
           <?php endif; ?>
+
+          <div class="card shadow mb-4" id="applicationFee">
+            <div class="card-header"><strong>Application fee</strong> <span class="text-muted small">shown to families when they submit an admission application</span></div>
+            <div class="card-body">
+              <?php if (!$hasAppFees): ?>
+                <p class="mb-0 text-muted">Using the built-in amounts: ₦<?= $h(number_format($appFees[3] ?? 5000)) ?> for <?= $h(array_column($feeSections, 'section', 'id')[3] ?? 'section 3') ?> and ₦<?= $h(number_format($appFees['default'])) ?> for every other section. To change them, run <a href="db-update.php">Database update</a> first (main account).</p>
+              <?php else: ?>
+                <div class="form-row">
+                  <div class="form-group col-md-4">
+                    <label for="app_fee_default">Usual fee (₦)</label>
+                    <input type="text" inputmode="decimal" class="form-control" id="app_fee_default" name="app_fee[default]" required value="<?= $h($feeShow($feeIn['default'])) ?>">
+                    <small class="form-text text-muted">For any section below that is left blank.</small>
+                  </div>
+                  <?php foreach ($feeSections as $sec): $id = (int) $sec['id']; ?>
+                    <div class="form-group col-md-4">
+                      <label for="app_fee_<?= $id ?>"><?= $h($sec['section']) ?> (₦)</label>
+                      <input type="text" inputmode="decimal" class="form-control" id="app_fee_<?= $id ?>" name="app_fee[<?= $id ?>]" placeholder="Usual fee" value="<?= $h($feeShow($feeIn[$id] ?? '')) ?>">
+                    </div>
+                  <?php endforeach; ?>
+                </div>
+              <?php endif; ?>
+            </div>
+          </div>
 
           <?php if (!$hasDaysClosed || !$hasTerms || !$hasLinks): ?>
             <p class="text-muted small">Term dates, days closed and payment details appear here once the latest database migration has been run.</p>

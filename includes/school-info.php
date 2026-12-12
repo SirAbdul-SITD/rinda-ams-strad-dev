@@ -33,6 +33,8 @@ if (!function_exists('school_info')) {
         'email_design' => 'classic',
         'email_accent' => '#1b68ff',
         'email_footer' => '',
+        // Settings > School & Term > Application fee: JSON {"default": amount, "<section id>": amount}
+        'application_fees' => '',
         ];
     }
 
@@ -64,7 +66,45 @@ if (!function_exists('school_info')) {
         $s['bank_sentence'] = $s['bank_account_name'] . ', Account Number: ' . $s['bank_account_number'] . ' at ' . $s['bank_name'];
         $s['notify_list'] = array_values(array_filter(array_map('trim', preg_split('/[,;\s]+/', $s['notify_emails'])),
             static fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL)));
+        $s['application_fee_list'] = school_application_fee_list($s['application_fees']);
         return $cache = $s;
+    }
+
+    /**
+     * Application fee per school section, from the saved setting.
+     * Until the school sets one, the amounts used before: 5,000 for
+     * section 3 (Islamiyyah) and 15,000 for every other section.
+     * Returns ['default' => float, <section id> => float, ...].
+     */
+    function school_application_fee_list(string $json): array
+    {
+        $fees = ['default' => 15000.0, 3 => 5000.0];
+        $saved = $json !== '' ? json_decode($json, true) : null;
+        if (is_array($saved)) {
+            $fees = [];
+            foreach ($saved as $k => $v) {
+                if (is_numeric($v) && (float) $v >= 0 && ($k === 'default' || ctype_digit((string) $k))) {
+                    $fees[$k === 'default' ? 'default' : (int) $k] = (float) $v;
+                }
+            }
+            $fees += ['default' => 15000.0];
+        }
+        return $fees;
+    }
+
+    /** The application fee for a class's section, as a number. */
+    function school_application_fee(array $s, $sectionId): float
+    {
+        $list = $s['application_fee_list'] ?? school_application_fee_list((string) ($s['application_fees'] ?? ''));
+        $id = (int) $sectionId;
+        return (float) ($list[$id] ?? $list['default']);
+    }
+
+    /** The same, written for people: "15,000" (or "2,500.50"). */
+    function school_application_fee_text(array $s, $sectionId): string
+    {
+        $fee = school_application_fee($s, $sectionId);
+        return number_format($fee, floor($fee) == $fee ? 0 : 2);
     }
 
     /** Public URL of a file under the main site's /uploads folder. */

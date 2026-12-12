@@ -281,7 +281,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
     // Set success message
-    $response = ['success' => true, 'message' => 'Student application submitted successfully.', 'section' => $section_id];
+    $response = ['success' => true, 'message' => 'Student application submitted successfully.', 'section' => $section_id, 'amount' => school_application_fee_text($SCH, $section_id)];
   } catch (Throwable $e) {
     if ($pdo->inTransaction()) {
       $pdo->rollBack();

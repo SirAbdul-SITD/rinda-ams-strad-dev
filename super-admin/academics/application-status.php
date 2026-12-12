@@ -37,11 +37,8 @@ $section = $sec->fetch(PDO::FETCH_ASSOC);
 $section_id = $section['section_id'] ?? null;
 
 
-if ($section_id == 3) {
-  $amount = '5,000';
-} else {
-  $amount = '15,000';
-}
+// Settings > School & Term > Application fee
+$amount = school_application_fee_text($SCH, $section_id);
 
 
 $comment = '';
@@ -883,10 +880,10 @@ if ($application_info['status'] == 'Initiated') {
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="modal-content">
             <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="successModelTitle">Application Form Submimitted</h5>
+              <h5 class="modal-title text-center" id="successModelTitle">Application Form Submitted</h5>
             </div>
             <div class="modal-body">Your Application Was Submitted Successfully, Please Make the <span
-                id='amount'></span> non-refundable application fee payment to the following account.</div>
+                id='amount'></span> non-refundable application fee payment to <?= htmlspecialchars((string) ($SCH['bank_sentence'] ?? ''), ENT_QUOTES, 'UTF-8') ?>.</div>
             <div class="modal-footer">
               <button type="button" class="btn mb-2 btn-primary w-100" id="force_assign">View Application
                 Status</button>
