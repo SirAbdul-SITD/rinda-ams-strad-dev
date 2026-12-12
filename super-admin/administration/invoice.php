@@ -97,10 +97,10 @@ if (!$invoiceCheck->fetchColumn()) {
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -172,7 +172,7 @@ if (!$invoiceCheck->fetchColumn()) {
             <div class="row align-items-center mb-4">
               <div class="col">
                 <h2 class="h5 page-title"><small class="text-muted text-uppercase">Invoice</small><br />#
-                  <?= $invoice['invoice_number'] ?>
+                  <?= htmlspecialchars((string) $invoice['invoice_number'], ENT_QUOTES, 'UTF-8') ?>
                 </h2>
               </div>
               <div class="col-auto">
@@ -187,16 +187,16 @@ if (!$invoiceCheck->fetchColumn()) {
                     <img src="../assets/images/logo.jpg" class="navbar-brand-img brand-sm mx-auto mb-4" alt="...">
                     <h2 class="mb-0 text-uppercase">Invoice</h2>
                     <p class="text-muted">
-                      <?= $school_name ?>
+                      <?= htmlspecialchars((string) $school_name, ENT_QUOTES, 'UTF-8') ?>
                     </p>
                   </div>
                   <div class="col-md-5">
                     <p class="mb-4">
                     <p class="small text-muted text-uppercase mb-2">Invoice from</p>
                     <strong>
-                      <?= $school_name ?>
+                      <?= htmlspecialchars((string) $school_name, ENT_QUOTES, 'UTF-8') ?>
                     </strong><br /> <br />
-                    <?= $school_address ?> <br />
+                    <?= htmlspecialchars((string) $school_address, ENT_QUOTES, 'UTF-8') ?> <br />
                     </p>
                   </div>
 
@@ -206,9 +206,9 @@ if (!$invoiceCheck->fetchColumn()) {
                     <p class="mb-4">
                     <p class="small text-muted text-uppercase mb-2">Invoice To</p>
                     <strong>
-                      <?= $invoice['student_name'] ?>
+                      <?= htmlspecialchars((string) $invoice['student_name'], ENT_QUOTES, 'UTF-8') ?>
                     </strong><br /> <br />
-                    <?= $student['address'] ?> <br />
+                    <?= htmlspecialchars((string) $student['address'], ENT_QUOTES, 'UTF-8') ?> <br />
 
                     </p>
                   </div>
@@ -220,7 +220,7 @@ if (!$invoiceCheck->fetchColumn()) {
                     <p>
                       <span class="small text-muted text-uppercase">Invoice #</span><br />
                       <strong>
-                        <?= $invoice['invoice_number'] ?>
+                        <?= htmlspecialchars((string) $invoice['invoice_number'], ENT_QUOTES, 'UTF-8') ?>
                       </strong>
                     </p>
                   </div>
@@ -229,7 +229,7 @@ if (!$invoiceCheck->fetchColumn()) {
                     <p>
                       <small class="small text-muted text-uppercase">Due date</small><br />
                       <strong>
-                        <?= $invoice['due_date'] ?>
+                        <?= htmlspecialchars((string) $invoice['due_date'], ENT_QUOTES, 'UTF-8') ?>
                       </strong>
                     </p>
                   </div>
@@ -252,13 +252,13 @@ if (!$invoiceCheck->fetchColumn()) {
                           <?= $index + 1 ?>
                         </th>
                         <td>
-                          <?= $item['description'] ?>
+                          <?= htmlspecialchars((string) $item['description'], ENT_QUOTES, 'UTF-8') ?>
                         </td>
                         <td class="text-right">
                           <?= '₦' . number_format($item['unit_price'], 2) ?>
                         </td>
                         <td class="text-right">
-                          <?= $item['quantity'] ?>
+                          <?= htmlspecialchars((string) $item['quantity'], ENT_QUOTES, 'UTF-8') ?>
                         </td>
                         <td class="text-right">
                           <?= '₦' . number_format($item['unit_price'] * $item['quantity'], 2) ?>

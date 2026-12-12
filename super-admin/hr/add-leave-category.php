@@ -10,8 +10,11 @@ try {
         throw new Exception('Please enter valid name and days for the category');
     }
 
-    $name = $_POST['name'];
-    $days = $_POST['days'];
+    $name = trim((string) $_POST['name']);
+    $days = (int) $_POST['days'];
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $name === '' || $days <= 0) {
+        throw new Exception('Please enter valid name and days for the category');
+    }
 
     // Check if the designation with the same name already exists in this department
     $query = "SELECT id FROM leave_categories WHERE category = :name";

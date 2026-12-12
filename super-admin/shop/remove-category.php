@@ -2,9 +2,9 @@
 require_once '../settings.php';
 
 // Check if the category ID is provided
-if (isset($_POST["id"])) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && (int) ($_POST["id"] ?? 0) > 0) {
     // Retrieve the category ID from the POST request
-    $id = $_POST["id"];
+    $id = (int) $_POST["id"];
 
     try {
         // Products in this category would disappear from the shop lists

@@ -91,8 +91,8 @@
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class="col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
-              <strong><?= $account_type; ?></strong>
+              <p style="padding: 0%; margin: 0%;"><?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?></p>
+              <strong><?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?></strong>
             </div>
             <hr width="80%">
             <a class="dropdown-item text-muted" href="../profile/index.php">Profile</a>
@@ -154,17 +154,22 @@
                           . "</td>";
                         echo "<td>" . htmlspecialchars($type['description']) . "</td>";
                         echo "<td>₦" . number_format($type['amount'], 2) . "</td>";
+                        // Attribute values: escape so a quote in a name can't break the button.
+                        $tId = (int) $type['id'];
+                        $tName = htmlspecialchars((string) $type['type_name'], ENT_QUOTES, 'UTF-8');
+                        $tDesc = htmlspecialchars((string) $type['description'], ENT_QUOTES, 'UTF-8');
+                        $tAmount = htmlspecialchars((string) $type['amount'], ENT_QUOTES, 'UTF-8');
                         echo "<td>
                                 <button class='btn btn-sm btn-primary edit-type' 
-                                        data-id='{$type['id']}'
-                                        data-name='{$type['type_name']}'
-                                        data-description='{$type['description']}'
-                                        data-amount='{$type['amount']}'>
+                                        data-id='{$tId}'
+                                        data-name='{$tName}'
+                                        data-description='{$tDesc}'
+                                        data-amount='{$tAmount}'>
                                   <i class='fe fe-edit'></i>
                                 </button>
                                 <button class='btn btn-sm btn-danger delete-type' 
-                                        data-id='{$type['id']}'
-                                        data-name='{$type['type_name']}'>
+                                        data-id='{$tId}'
+                                        data-name='{$tName}'>
                                   <i class='fe fe-trash'></i>
                                 </button>
                               </td>";
@@ -338,7 +343,7 @@
       $(document).on('click', '.delete-type', function () {
         deleteTypeId = $(this).data('id');
         const typeName = $(this).data('name');
-        $('#deleteConfirmModal .modal-body').html(`Are you sure you want to delete the penalty type "${typeName}"? This action cannot be undone.`);
+        $('#deleteConfirmModal .modal-body').text(`Are you sure you want to delete the penalty type "${typeName}"? This action cannot be undone.`);
         $('#deleteConfirmModal').modal('show');
       });
 

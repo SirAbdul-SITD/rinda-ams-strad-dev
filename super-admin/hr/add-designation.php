@@ -10,9 +10,15 @@ try {
         throw new Exception('Please enter a valid name and select a department for the designation!');
     }
 
-    $name = $_POST['name'];
-    $id = $_POST['id'];
+    $name = trim((string) $_POST['name']);
+    $id = (int) $_POST['id'];
     $salary = !empty($_POST['salary']) ? $_POST['salary'] : null;
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $name === '' || $id <= 0) {
+        throw new Exception('Please enter a valid name and select a department for the designation!');
+    }
+    if ($salary !== null && (!is_numeric($salary) || (float) $salary < 0)) {
+        throw new Exception('Enter the salary as a number (0 or more).');
+    }
 
     // Check if the designation with the same name already exists in this department
     $query = "SELECT ds.*, dp.id FROM designations ds INNER JOIN departments dp ON ds.department_id = dp.id WHERE ds.department_id = :id AND ds.designation = :name";

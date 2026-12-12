@@ -151,10 +151,10 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -457,7 +457,7 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
         e.preventDefault();
         var d = $(this).data();
         if (!confirm('Delete the notice "' + d.subject + '"?')) return;
-        $.post('delete-notice.php', { id: d.id }, null, 'json')
+        $.post('delete-notice.php', { id: d.id, csrf_token: <?= json_encode((string) ($_SESSION['csrf_token'] ?? '')) ?> }, null, 'json')
           .done(function (r) { popup(r.message, r.success); if (r.success) setTimeout(function () { location.reload(); }, 900); })
           .fail(function () { popup('Could not delete the notice.', false); });
       });

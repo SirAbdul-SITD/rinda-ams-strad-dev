@@ -6,6 +6,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo 'Invalid request method';
     exit;
 }
+if (!hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+    http_response_code(403);
+    echo 'Your session expired. Reload the page and try again.';
+    exit;
+}
 $orderId = (int) ($_POST['order_id'] ?? 0);
 $status = (string) ($_POST['status'] ?? '');
 if ($orderId <= 0 || !in_array($status, ['Processing', 'Completed'], true)) {

@@ -5,6 +5,21 @@
 <?php
 
 // Handle form submissions
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['add_hostel']) || isset($_POST['update_hostel']))) {
+  // Same checks for add and edit: the session's CSRF token, a name, a known type, no negative numbers.
+  $__name = trim((string) ($_POST['hostel_name'] ?? ''));
+  if (!hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+    $error_msg = 'Your session expired. Reload the page and try again.';
+  } elseif ($__name === '' || !in_array($_POST['hostel_type'] ?? '', ['Boys', 'Girls'], true)
+    || (int) ($_POST['capacity'] ?? 0) < 0 || (int) ($_POST['current_students'] ?? 0) < 0) {
+    $error_msg = 'Enter a hostel name, choose Boys or Girls, and use numbers of 0 or more.';
+  }
+  if (isset($error_msg)) {
+    unset($_POST['add_hostel'], $_POST['update_hostel']);
+  } else {
+    $_POST['hostel_name'] = $__name;
+  }
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   // Add new hostel
   if (isset($_POST['add_hostel'])) {
@@ -12,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $hostel_type = $_POST['hostel_type'];
     $capacity = (int) $_POST['capacity'];
     $current_students = (int) $_POST['current_students'];
-    $description = $_POST['description'];
+    $description = (string) ($_POST['description'] ?? '');
     $occupancy_percentage = ($capacity > 0) ? ($current_students / $capacity) * 100 : 0;
 
     try {
@@ -42,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $hostel_type = $_POST['hostel_type'];
     $capacity = (int) $_POST['capacity'];
     $current_students = (int) $_POST['current_students'];
-    $description = $_POST['description'];
+    $description = (string) ($_POST['description'] ?? '');
     $occupancy_percentage = ($capacity > 0) ? ($current_students / $capacity) * 100 : 0;
 
     try {
@@ -251,10 +266,10 @@ if (isset($_GET['edit_id'])) {
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -335,7 +350,7 @@ if (isset($_GET['edit_id'])) {
 
                 <?php if (isset($success_msg)): ?>
                   <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    <?= $success_msg ?>
+                    <?= htmlspecialchars((string) $success_msg, ENT_QUOTES, 'UTF-8') ?>
                     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                       <span aria-hidden="true">&times;</span>
                     </button>
@@ -344,7 +359,7 @@ if (isset($_GET['edit_id'])) {
 
                 <?php if (isset($error_msg)): ?>
                   <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    <?= $error_msg ?>
+                    <?= htmlspecialchars((string) $error_msg, ENT_QUOTES, 'UTF-8') ?>
                     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                       <span aria-hidden="true">&times;</span>
                     </button>
@@ -381,13 +396,13 @@ if (isset($_GET['edit_id'])) {
                               <?php endif; ?>
                             </td>
                             <td>
-                              <?= $hostel['current_students'] ?> / <?= $hostel['capacity'] ?>
+                              <?= htmlspecialchars((string) $hostel['current_students'], ENT_QUOTES, 'UTF-8') ?> / <?= htmlspecialchars((string) $hostel['capacity'], ENT_QUOTES, 'UTF-8') ?>
                               <div class="progress mt-1">
                                 <div class="progress-bar 
                                 <?= ($hostel['occupancy_percentage'] > 90) ? 'bg-danger' :
                                   (($hostel['occupancy_percentage'] > 70) ? 'bg-warning' : 'bg-success') ?>"
-                                  role="progressbar" style="width: <?= $hostel['occupancy_percentage'] ?>%"
-                                  aria-valuenow="<?= $hostel['occupancy_percentage'] ?>" aria-valuemin="0"
+                                  role="progressbar" style="width: <?= htmlspecialchars((string) $hostel['occupancy_percentage'], ENT_QUOTES, 'UTF-8') ?>%"
+                                  aria-valuenow="<?= htmlspecialchars((string) $hostel['occupancy_percentage'], ENT_QUOTES, 'UTF-8') ?>" aria-valuemin="0"
                                   aria-valuemax="100">
                                 </div>
                               </div>
@@ -395,7 +410,7 @@ if (isset($_GET['edit_id'])) {
                                 occupied</small>
                             </td>
                             <td>
-                              <?= $hostel['current_students'] ?>
+                              <?= htmlspecialchars((string) $hostel['current_students'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
                               <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
@@ -403,7 +418,7 @@ if (isset($_GET['edit_id'])) {
                                 <span class="text-muted sr-only">Action</span>
                               </button>
                               <div class="dropdown-menu dropdown-menu-right">
-                                <a class="dropdown-item" href="?edit_id=<?= $hostel['id'] ?>">Edit</a>
+                                <a class="dropdown-item" href="?edit_id=<?= htmlspecialchars((string) $hostel['id'], ENT_QUOTES, 'UTF-8') ?>">Edit</a>
                                 <form method="post" class="m-0" onsubmit="return confirm('Are you sure you want to delete this hostel?')">
                                   <input type="hidden" name="delete_id" value="<?= (int) $hostel['id'] ?>">
                                   <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
@@ -435,9 +450,10 @@ if (isset($_GET['edit_id'])) {
               </button>
             </div>
             <form method="POST" action="">
+              <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
               <div class="modal-body">
                 <?php if (isset($edit_hostel)): ?>
-                  <input type="hidden" name="hostel_id" value="<?= $edit_hostel['id'] ?>">
+                  <input type="hidden" name="hostel_id" value="<?= htmlspecialchars((string) $edit_hostel['id'], ENT_QUOTES, 'UTF-8') ?>">
                 <?php endif; ?>
 
                 <div class="form-group">

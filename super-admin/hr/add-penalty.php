@@ -12,7 +12,11 @@ try {
 
     $staff_id = intval($_POST['staff_id']);
     $type_id = intval($_POST['type_id']);
-    $date = $_POST['date'];
+    $date = trim((string) $_POST['date']);
+    $d = DateTime::createFromFormat('Y-m-d', $date);
+    if (!$d || $d->format('Y-m-d') !== $date) {
+        throw new Exception('Invalid date.');
+    }
     $description = trim($_POST['description'] ?? '');
 
     // Check if staff exists

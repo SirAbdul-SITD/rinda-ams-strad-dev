@@ -123,8 +123,8 @@
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class="col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
-              <strong><?= $account_type; ?></strong>
+              <p style="padding: 0%; margin: 0%;"><?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?></p>
+              <strong><?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?></strong>
             </div>
             <hr width="80%">
             <a class="dropdown-item text-muted" href="../profile/index.php">Profile</a>
@@ -311,8 +311,8 @@
                               ORDER BY s.first_name, s.last_name";
                     $stmt = $pdo->query($query);
                     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                      $department = $row['department'] ? " ({$row['department']})" : "";
-                      echo "<option value='{$row['id']}'>{$row['first_name']} {$row['last_name']}{$department}</option>";
+                      $department = $row['department'] ? ' (' . $row['department'] . ')' : '';
+                      echo "<option value='" . (int) $row['id'] . "'>" . htmlspecialchars($row['first_name'] . ' ' . $row['last_name'] . $department, ENT_QUOTES, 'UTF-8') . "</option>";
                     }
                   } catch (PDOException $e) {
                     echo "Error: " . $e->getMessage();
@@ -423,8 +423,8 @@
                               ORDER BY s.first_name, s.last_name";
                     $stmt = $pdo->query($query);
                     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                      $department = $row['department'] ? " ({$row['department']})" : "";
-                      echo "<option value='{$row['id']}'>{$row['first_name']} {$row['last_name']}{$department}</option>";
+                      $department = $row['department'] ? ' (' . $row['department'] . ')' : '';
+                      echo "<option value='" . (int) $row['id'] . "'>" . htmlspecialchars($row['first_name'] . ' ' . $row['last_name'] . $department, ENT_QUOTES, 'UTF-8') . "</option>";
                     }
                   } catch (PDOException $e) {
                     echo "Error: " . $e->getMessage();

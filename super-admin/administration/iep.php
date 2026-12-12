@@ -123,10 +123,10 @@
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -187,16 +187,16 @@
                                 <tr>
 
                                   <td>
-                                    <input type="hidden" value="<?= $iep['id']; ?>" class="edit-iep-id" ?>
-                                    <input type="hidden" value="<?= $iep['amount']; ?>" class="edit-iep-amount" ?>
-                                    <input type="hidden" value="<?= $iep['category']; ?>" class="edit-iep-category" ?>
-                                    <input type="hidden" value="<?= $iep['duration']; ?>" class="edit-iep-duration" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $iep['id'], ENT_QUOTES, 'UTF-8') ?>" class="edit-iep-id" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $iep['amount'], ENT_QUOTES, 'UTF-8') ?>" class="edit-iep-amount" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $iep['category'], ENT_QUOTES, 'UTF-8') ?>" class="edit-iep-category" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $iep['duration'], ENT_QUOTES, 'UTF-8') ?>" class="edit-iep-duration" ?>
 
                                     <?= $index + 1 ?>
                                   </td>
                                   <td>
                                     <p class="mb-0 text-muted"><strong>
-                                        <?= $iep['category'] ?>
+                                        <?= htmlspecialchars((string) $iep['category'], ENT_QUOTES, 'UTF-8') ?>
                                       </strong></p>
                                   </td>
                                   <td>
@@ -209,7 +209,7 @@
 
                                   <td>
                                     <p class="mb-0 text-muted">
-                                      <?= $iep['duration'] ?>
+                                      <?= htmlspecialchars((string) $iep['duration'], ENT_QUOTES, 'UTF-8') ?>
                                     </p>
                                   </td>
                                   <td>
@@ -405,6 +405,15 @@
 
     $(document).ready(function () {
       // Event listener for the edit option
+      // Saved durations may be spelled differently from the options (or not listed):
+      // pick the matching option ignoring case, or add the saved value so the
+      // form still sends it instead of an empty select.
+      function setDurationOption($sel, value) {
+        value = (value || '').toString();
+        var match = $sel.find('option').filter(function () { return this.value.toLowerCase() === value.toLowerCase(); }).first();
+        if (!match.length && value !== '') { match = $('<option>').val(value).text(value).appendTo($sel); }
+        $sel.val(match.length ? match.val() : value);
+      }
       $('.table').on('click', '.dropdown-item.edit', function () {
         // $('').on('click'
 
@@ -419,7 +428,7 @@
         $('#edit-iep-id').val(feeId);
         $('#edit-iep-amount').val(feeName);
         $('#edit-iep-category').val(first_term);
-        $('#edit-iep-duration').val(second_term);
+        setDurationOption($('#edit-iep-duration'), second_term);
 
         // Show the edit modal
         $('#editModal').modal('show');

@@ -123,10 +123,10 @@
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -187,16 +187,16 @@
                                 <tr>
 
                                   <td>
-                                    <input type="hidden" value="<?= $shadow['id']; ?>" class="edit-shadow-id" ?>
-                                    <input type="hidden" value="<?= $shadow['amount']; ?>" class="edit-shadow-amount" ?>
-                                    <input type="hidden" value="<?= $shadow['category']; ?>" class="edit-shadow-category" ?>
-                                    <input type="hidden" value="<?= $shadow['duration']; ?>" class="edit-shadow-duration" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $shadow['id'], ENT_QUOTES, 'UTF-8') ?>" class="edit-shadow-id" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $shadow['amount'], ENT_QUOTES, 'UTF-8') ?>" class="edit-shadow-amount" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $shadow['category'], ENT_QUOTES, 'UTF-8') ?>" class="edit-shadow-category" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $shadow['duration'], ENT_QUOTES, 'UTF-8') ?>" class="edit-shadow-duration" ?>
 
                                     <?= $index + 1 ?>
                                   </td>
                                   <td>
                                     <p class="mb-0 text-muted"><strong>
-                                        <?= $shadow['category'] ?>
+                                        <?= htmlspecialchars((string) $shadow['category'], ENT_QUOTES, 'UTF-8') ?>
                                       </strong></p>
                                   </td>
                                   <td>
@@ -209,7 +209,7 @@
 
                                   <td>
                                     <p class="mb-0 text-muted">
-                                      <?= $shadow['duration'] ?>
+                                      <?= htmlspecialchars((string) $shadow['duration'], ENT_QUOTES, 'UTF-8') ?>
                                     </p>
                                   </td>
                                   <td>
@@ -405,6 +405,15 @@
 
     $(document).ready(function () {
       // Event listener for the edit option
+      // Saved durations may be spelled differently from the options (or not listed):
+      // pick the matching option ignoring case, or add the saved value so the
+      // form still sends it instead of an empty select.
+      function setDurationOption($sel, value) {
+        value = (value || '').toString();
+        var match = $sel.find('option').filter(function () { return this.value.toLowerCase() === value.toLowerCase(); }).first();
+        if (!match.length && value !== '') { match = $('<option>').val(value).text(value).appendTo($sel); }
+        $sel.val(match.length ? match.val() : value);
+      }
       $('.table').on('click', '.dropdown-item.edit', function () {
         // $('').on('click'
 
@@ -419,7 +428,7 @@
         $('#edit-shadow-id').val(feeId);
         $('#edit-shadow-amount').val(feeName);
         $('#edit-shadow-category').val(first_term);
-        $('#edit-shadow-duration').val(second_term);
+        setDurationOption($('#edit-shadow-duration'), second_term);
 
         // Show the edit modal
         $('#editModal').modal('show');

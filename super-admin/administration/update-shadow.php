@@ -5,10 +5,16 @@ require('../settings.php');
 
 if (isset($_POST['edit-shadow-id']) && isset($_POST['edit-shadow-category']) && isset($_POST['edit-shadow-duration'])) {
 
-    $id = $_POST['edit-shadow-id'];
-    $category = $_POST['edit-shadow-category'];
+    $id = (int) $_POST['edit-shadow-id'];
+    $category = trim((string) $_POST['edit-shadow-category']);
     $amount = $_POST['edit-shadow-amount'] ?? 0;
-    $duration = $_POST['edit-shadow-duration'] ?? null;
+    $duration = trim((string) ($_POST['edit-shadow-duration'] ?? ''));
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $id <= 0 || $category === '' || $duration === ''
+        || !is_numeric($amount) || (float) $amount < 0) {
+        echo json_encode(['success' => false, 'message' => 'Please enter a category, a valid amount and a duration.']);
+        exit;
+    }
 
     // Fetch the class's section
     $query = "SELECT id FROM shadow_fees WHERE id = :id";
@@ -31,7 +37,7 @@ if (isset($_POST['edit-shadow-id']) && isset($_POST['edit-shadow-category']) && 
         $response = ['success' => true, 'message' => 'Information updated successfully.'];
     } 
     else {
-        $response = ['success' => false, 'message' => 'IEP Not Found.'];
+        $response = ['success' => false, 'message' => 'Plan not found.'];
     }
 
     

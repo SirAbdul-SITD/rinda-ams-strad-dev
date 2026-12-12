@@ -15,10 +15,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 $name = trim((string) ($_POST['add-product-name'] ?? ''));
 $description = trim((string) ($_POST['add-product-description'] ?? ''));
-$category = trim((string) ($_POST['add-product-category'] ?? ''));
+$category = (int) ($_POST['add-product-category'] ?? 0);
 $price = $_POST['add-product-price'] ?? '';
 $quantity = $_POST['add-product-quantity'] ?? '';
-if ($name === '' || $category === '' || !is_numeric($price) || $price < 0 || !is_numeric($quantity) || $quantity < 0) {
+if ($name === '' || $category <= 0 || !is_numeric($price) || $price < 0 || !is_numeric($quantity) || $quantity < 0) {
     product_reply(false, 'Enter a name, category, price and stock (no negative numbers).');
 }
 

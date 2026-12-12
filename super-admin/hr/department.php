@@ -108,8 +108,8 @@
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
-              <strong><?= $account_type; ?></strong>
+              <p style="padding: 0%; margin: 0%;"><?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?></p>
+              <strong><?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?></strong>
             </div>
             <hr width="80%">
             <a class="dropdown-item text-muted" href="../profile/index.php">Profile</a>
@@ -187,10 +187,10 @@
                               <td>
                                 <p class="mb-0 text-muted">
                                   <strong class="mb-0 text-muted department-name"
-                                    data-department-id="<?= $department['id'] ?>">
-                                    <?= $department['department'] ?>
+                                    data-department-id="<?= htmlspecialchars((string) $department['id'], ENT_QUOTES, 'UTF-8') ?>">
+                                    <?= htmlspecialchars((string) $department['department'], ENT_QUOTES, 'UTF-8') ?>
                                   </strong>
-                                  <input type="hidden" class="department-id" value="<?= $department['id'] ?>">
+                                  <input type="hidden" class="department-id" value="<?= htmlspecialchars((string) $department['id'], ENT_QUOTES, 'UTF-8') ?>">
                                 </p>
                               </td>
                               <td>

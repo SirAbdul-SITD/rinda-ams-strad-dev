@@ -125,10 +125,10 @@
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -190,30 +190,30 @@
                                 <tr>
 
                                   <td>
-                                    <input type="hidden" value="<?= $route['id']; ?>" class="edit-route-id" ?>
-                                    <input type="hidden" value="<?= $route['fare']; ?>" class="edit-route-fare" ?>
-                                    <input type="hidden" value="<?= $route['category']; ?>" class="edit-route-category" ?>
-                                    <input type="hidden" value="<?= $route['type']; ?>" class="edit-route-type" ?>
-                                    <input type="hidden" value="<?= $route['route']; ?>" class="edit-route-route" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $route['id'], ENT_QUOTES, 'UTF-8') ?>" class="edit-route-id" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $route['fare'], ENT_QUOTES, 'UTF-8') ?>" class="edit-route-fare" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $route['category'], ENT_QUOTES, 'UTF-8') ?>" class="edit-route-category" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $route['type'], ENT_QUOTES, 'UTF-8') ?>" class="edit-route-type" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $route['route'], ENT_QUOTES, 'UTF-8') ?>" class="edit-route-route" ?>
 
                                     <?= $index + 1 ?>
                                   </td>
 
                                   <td>
                                     <p>
-                                      <?= $route['route'] ?>
+                                      <?= htmlspecialchars((string) $route['route'], ENT_QUOTES, 'UTF-8') ?>
                                     </p>
                                   </td>
 
                                   <td>
                                     <p>
-                                      <?= $route['type'] ?>
+                                      <?= htmlspecialchars((string) $route['type'], ENT_QUOTES, 'UTF-8') ?>
                                     </p>
                                   </td>
 
                                   <td>
                                     <p>
-                                      <?= $route['category'] ?>
+                                      <?= htmlspecialchars((string) $route['category'], ENT_QUOTES, 'UTF-8') ?>
                                     </p>
                                   </td>
                                   <td>

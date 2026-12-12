@@ -123,18 +123,23 @@
                 $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 // Loop through each order and populate the table rows
                 foreach ($orders as $order) {
+                  // Name, phone etc. come from the parent's order form: escape them.
+                  $order['id'] = (int) $order['id'];
+                  foreach (['order_ref', 'purchase_date', 'name', 'phone', 'total', 'payment', 'status'] as $__k) {
+                    $order[$__k . '_h'] = htmlspecialchars((string) ($order[$__k] ?? ''), ENT_QUOTES, 'UTF-8');
+                  }
                   echo "<tr>";
-                  echo "<td>{$order['order_ref']}</td>";
-                  echo "<td>{$order['purchase_date']}</td>";
-                  echo "<td>{$order['name']}</td>";
-                  echo "<td>{$order['phone']}</td>";
-                  echo "<td>{$order['total']}</td>";
-                  echo "<td>{$order['payment']}</td>";
+                  echo "<td>{$order['order_ref_h']}</td>";
+                  echo "<td>{$order['purchase_date_h']}</td>";
+                  echo "<td>{$order['name_h']}</td>";
+                  echo "<td>{$order['phone_h']}</td>";
+                  echo "<td>{$order['total_h']}</td>";
+                  echo "<td>{$order['payment_h']}</td>";
                   // Check the status and set the corresponding indicator
                   if ($order['status'] === 'Completed') {
-                    echo "<td><span class=\"dot dot-lg bg-success mr-2\"></span> {$order['status']}</td>";
+                    echo "<td><span class=\"dot dot-lg bg-success mr-2\"></span> {$order['status_h']}</td>";
                   } else {
-                    echo "<td><span class=\"dot dot-lg bg-warning mr-2\"></span> {$order['status']}</td>";
+                    echo "<td><span class=\"dot dot-lg bg-warning mr-2\"></span> {$order['status_h']}</td>";
                   }
 
                   echo "<td>
@@ -195,6 +200,7 @@
                   </select>
                 </div>
                 <input type="hidden" id="orderIdInput" name="order_id">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
               </form>
             </div>
             <div class="modal-footer">
@@ -470,24 +476,30 @@
       var tableBody = document.querySelector("#dataTable-1 tbody");
       tableBody.innerHTML = '';
 
+      // Order fields come from parents: escape before building HTML.
+      var esc = function (v) {
+        return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      };
       data.forEach(function (order) {
         var newRow = document.createElement('tr');
         newRow.innerHTML = `
-            <td>${order.order_ref}</td>
-            <td>${order.purchase_date}</td>
-            <td>${order.name}</td>
-            <td>${order.phone}</td>
-            <td>${order.total}</td>
-            <td>${order.payment}</td>
-            <td><span class="dot dot-lg bg-${order.status === 'Completed' ? 'success' : 'warning'} mr-2"></span> ${order.status}</td>
+            <td>${esc(order.order_ref)}</td>
+            <td>${esc(order.purchase_date)}</td>
+            <td>${esc(order.name)}</td>
+            <td>${esc(order.phone)}</td>
+            <td>${esc(order.total)}</td>
+            <td>${esc(order.payment)}</td>
+            <td><span class="dot dot-lg bg-${order.status === 'Completed' ? 'success' : 'warning'} mr-2"></span> ${esc(order.status)}</td>
             <td>
                 <div class="dropdown">
                     <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <span class="text-muted sr-only">Action</span>
                     </button>
                     <div class="dropdown-menu dropdown-menu-right">
-                        <a class="dropdown-item view-items-link" data-order-id="${order.id}" href="#">View Items</a>
-                        <a class="dropdown-item change-status-link" data-order-id="${order.id}" href="#">Change label</a>
+                        <a class="dropdown-item view-items-link" data-order-id="${esc(order.id)}" href="#">View Items</a>
+                        <a class="dropdown-item change-status-link" data-order-id="${esc(order.id)}" href="#">Change label</a>
                         <a class="dropdown-item" href="#">Send Receipt</a>
                     </div>
                 </div>
@@ -544,7 +556,8 @@
 
 
     // Handle click on "Change status" dropdown item
-    $('.change-status-link').click(function () {
+    // Delegated so rows redrawn by the search box work too.
+    $(document).on('click', '.change-status-link', function () {
       // Get the order ID from the data attribute
       var orderId = $(this).data('order-id');
 

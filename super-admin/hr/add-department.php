@@ -10,7 +10,10 @@ try {
         throw new Exception('Please enter a valid name for the department!');
     }
 
-    $name = $_POST['name'];
+    $name = trim((string) $_POST['name']);
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $name === '') {
+        throw new Exception('Please enter a valid name for the department!');
+    }
 
     // Check if the department with the same name already exists
     $query = "SELECT * FROM departments WHERE `department` = :name";

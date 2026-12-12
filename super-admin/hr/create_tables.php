@@ -1,4 +1,10 @@
 <?php
+// One-off setup script: it changes the database structure, so it must not run
+// from a browser visit. Run it from the command line if ever needed.
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit('This script is disabled.');
+}
 require_once '../settings.php';
 
 try {

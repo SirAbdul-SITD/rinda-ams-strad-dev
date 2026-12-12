@@ -58,8 +58,8 @@
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class="col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
-              <strong><?= $account_type; ?></strong>
+              <p style="padding: 0%; margin: 0%;"><?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?></p>
+              <strong><?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?></strong>
             </div>
             <hr width="80%">
             <a class="dropdown-item text-muted" href="../profile/index.php">Profile</a>
@@ -121,7 +121,7 @@
                           <td><?= date('M d, Y H:i', strtotime($row['created_at'])) ?></td>
                           <td><?= date('M d, Y H:i', strtotime($row['updated_at'])) ?></td>
                           <td>
-                            <button class="btn btn-sm btn-outline-danger delete-fingerprint" data-id="<?= $row['id'] ?>"
+                            <button class="btn btn-sm btn-outline-danger delete-fingerprint" data-id="<?= htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8') ?>"
                               data-staff="<?= htmlspecialchars($row['first_name'] . ' ' . $row['last_name']) ?>">
                               <i class="fe fe-trash-2"></i>
                             </button>

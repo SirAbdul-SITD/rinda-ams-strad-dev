@@ -4,11 +4,11 @@ include_once '../settings.php';
 
 // Check if order ID is provided
 if (isset($_POST['order_id'])) {
-  $orderId = $_POST['order_id'];
+  $orderId = (int) $_POST['order_id'];
 
   // Prepare and execute SQL query to fetch order items
   $stmt = $pdo->prepare("SELECT o.*, p.* FROM order_items o INNER JOIN products p ON o.product_id = p.id WHERE order_id = :order_id");
-  $stmt->bindParam(':order_id', $orderId);
+  $stmt->bindParam(':order_id', $orderId, PDO::PARAM_INT);
   $stmt->execute();
   
   // Fetch order items

@@ -61,7 +61,7 @@ $__cpTiles = [
                 </div>
               <?php else: ?>
                 <div class="col-6 text-center con-item">
-                  <a href="<?= $__cpPrefix . $__cpMod ?>/" style="text-decoration: none;">
+                  <a href="<?= $__cpPrefix . $__cpMod ?>/index.php" style="text-decoration: none;">
                     <div class="squircle bg-secondary justify-content-center">
                       <i class="fe fe-<?= $__cpIcon ?> fe-32 align-self-center text-white"></i>
                     </div>

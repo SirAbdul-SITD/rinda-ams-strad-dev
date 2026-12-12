@@ -101,8 +101,8 @@ try {
                             </div>
                             <div class="col-md-6">
                                 <h6 class="text-muted">Status</h6>
-                                <span class="status-badge status-<?= $penalty['status'] ?>">
-                                    <?= ucfirst($penalty['status']) ?>
+                                <span class="status-badge status-<?= htmlspecialchars((string) $penalty['status'], ENT_QUOTES, 'UTF-8') ?>">
+                                    <?= htmlspecialchars(ucfirst((string) $penalty['status']), ENT_QUOTES, 'UTF-8') ?>
                                 </span>
                             </div>
                         </div>

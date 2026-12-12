@@ -125,10 +125,10 @@
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -189,16 +189,16 @@
                                 <tr>
 
                                   <td>
-                                    <input type="hidden" value="<?= $lunch['id']; ?>" class="edit-lunch-id" ?>
-                                    <input type="hidden" value="<?= $lunch['amount']; ?>" class="edit-lunch-amount" ?>
-                                    <input type="hidden" value="<?= $lunch['category']; ?>" class="edit-lunch-category" ?>
-                                    <input type="hidden" value="<?= $lunch['duration']; ?>" class="edit-lunch-duration" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $lunch['id'], ENT_QUOTES, 'UTF-8') ?>" class="edit-lunch-id" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $lunch['amount'], ENT_QUOTES, 'UTF-8') ?>" class="edit-lunch-amount" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $lunch['category'], ENT_QUOTES, 'UTF-8') ?>" class="edit-lunch-category" ?>
+                                    <input type="hidden" value="<?= htmlspecialchars((string) $lunch['duration'], ENT_QUOTES, 'UTF-8') ?>" class="edit-lunch-duration" ?>
 
                                     <?= $index + 1 ?>
                                   </td>
                                   <td>
                                     <p class="mb-0 text-muted"><strong>
-                                        <?= $lunch['category'] ?>
+                                        <?= htmlspecialchars((string) $lunch['category'], ENT_QUOTES, 'UTF-8') ?>
                                       </strong></p>
                                   </td>
                                   <td>
@@ -211,7 +211,7 @@
 
                                   <td>
                                     <p class="mb-0 text-muted">
-                                      <?= $lunch['duration'] ?>
+                                      <?= htmlspecialchars((string) $lunch['duration'], ENT_QUOTES, 'UTF-8') ?>
                                     </p>
                                   </td>
                                   <td>
@@ -411,6 +411,15 @@
 
     $(document).ready(function () {
       // Event listener for the edit option
+      // Saved durations may be spelled differently from the options (or not listed):
+      // pick the matching option ignoring case, or add the saved value so the
+      // form still sends it instead of an empty select.
+      function setDurationOption($sel, value) {
+        value = (value || '').toString();
+        var match = $sel.find('option').filter(function () { return this.value.toLowerCase() === value.toLowerCase(); }).first();
+        if (!match.length && value !== '') { match = $('<option>').val(value).text(value).appendTo($sel); }
+        $sel.val(match.length ? match.val() : value);
+      }
       $('.table').on('click', '.dropdown-item.edit', function () {
         // $('').on('click'
 
@@ -425,7 +434,7 @@
         $('#edit-lunch-id').val(feeId);
         $('#edit-lunch-amount').val(feeName);
         $('#edit-lunch-category').val(first_term);
-        $('#edit-lunch-duration').val(second_term);
+        setDurationOption($('#edit-lunch-duration'), second_term);
 
         // Show the edit modal
         $('#editModal').modal('show');

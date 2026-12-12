@@ -4,7 +4,7 @@ require_once '../settings.php';
 header('Content-Type: application/json');
 
 $id = (int) ($_POST['id'] ?? 0);
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $id <= 0) {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $id <= 0 || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
     echo json_encode(['success' => false, 'message' => 'Invalid request.']);
     exit;
 }

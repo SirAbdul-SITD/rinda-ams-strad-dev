@@ -145,17 +145,17 @@
                             <td>
                               <p class="mb-0 text-muted">
                                 <strong class="mb-0 text-muted category-name"
-                                  data-category-id="<?= $category['category_id'] ?>">
-                                  <?= $category['category_name'] ?>
+                                  data-category-id="<?= htmlspecialchars((string) $category['category_id'], ENT_QUOTES, 'UTF-8') ?>">
+                                  <?= htmlspecialchars((string) $category['category_name'], ENT_QUOTES, 'UTF-8') ?>
                                 </strong>
-                                <input type="hidden" class="category-id" value="<?= $category['category_id'] ?>">
+                                <input type="hidden" class="category-id" value="<?= htmlspecialchars((string) $category['category_id'], ENT_QUOTES, 'UTF-8') ?>">
                               </p>
                             </td>
 
                             <td>
                               <p class="mb-0 text-muted">
                                 <strong class="mb-0 text-muted category-description">
-                                  <?= $category['category_description'] ?>
+                                  <?= htmlspecialchars((string) $category['category_description'], ENT_QUOTES, 'UTF-8') ?>
                                 </strong>
                               </p>
                             </td>

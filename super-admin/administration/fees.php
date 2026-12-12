@@ -10,7 +10,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>General Fees - Admin | <?= $school_name ?></title>
+  <title>General Fees - Admin | <?= htmlspecialchars((string) $school_name, ENT_QUOTES, 'UTF-8') ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -130,10 +130,10 @@
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -198,24 +198,24 @@
                             <tr>
 
                               <td>
-                                <input type="hidden" value="<?= $fees['fee_id']; ?>" class="edit-fee-id" ?>
-                                <input type="hidden" value="<?= $fees['type']; ?>" class="edit-fee-type" ?>
-                                <input type="hidden" value="<?= $fees['first_term']; ?>" class="edit-fee-first_term" ?>
-                                <input type="hidden" value="<?= $fees['second_term']; ?>" class="edit-fee-second_term" ?>
-                                <input type="hidden" value="<?= $fees['third_term']; ?>" class="edit-fee-third_term" ?>
-                                <input type="hidden" value="<?= $fees['annual']; ?>" class="edit-fee-annual">
+                                <input type="hidden" value="<?= htmlspecialchars((string) $fees['fee_id'], ENT_QUOTES, 'UTF-8') ?>" class="edit-fee-id" ?>
+                                <input type="hidden" value="<?= htmlspecialchars((string) $fees['type'], ENT_QUOTES, 'UTF-8') ?>" class="edit-fee-type" ?>
+                                <input type="hidden" value="<?= htmlspecialchars((string) $fees['first_term'], ENT_QUOTES, 'UTF-8') ?>" class="edit-fee-first_term" ?>
+                                <input type="hidden" value="<?= htmlspecialchars((string) $fees['second_term'], ENT_QUOTES, 'UTF-8') ?>" class="edit-fee-second_term" ?>
+                                <input type="hidden" value="<?= htmlspecialchars((string) $fees['third_term'], ENT_QUOTES, 'UTF-8') ?>" class="edit-fee-third_term" ?>
+                                <input type="hidden" value="<?= htmlspecialchars((string) $fees['annual'], ENT_QUOTES, 'UTF-8') ?>" class="edit-fee-annual">
 
                                 <?= $index + 1 ?>
                               </td>
 
                               <td>
                                 <p class="mb-0 text-muted"><strong>
-                                    <?= $fees['class'] ?></strong>
+                                    <?= htmlspecialchars((string) $fees['class'], ENT_QUOTES, 'UTF-8') ?></strong>
                                 </p>
                               </td>
                               <td>
                                 <p class="mb-0 text-muted">
-                                  <?= $fees['type'] ?>
+                                  <?= htmlspecialchars((string) $fees['type'], ENT_QUOTES, 'UTF-8') ?>
                                 </p>
                               </td>
                               <td>
@@ -239,10 +239,10 @@
                               </td>
 
                               <td class="text-muted">
-                                <?= $fees['full_name'] ?>
+                                <?= htmlspecialchars((string) $fees['full_name'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td class="text-muted">
-                                <?= $fees['updated_on'] ?>
+                                <?= htmlspecialchars((string) $fees['updated_on'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
                                 <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
@@ -360,7 +360,7 @@
                           $classId = $class['id'];
                           $className = $class['class'];
                           $classSection = $class['section'];
-                          echo "<option value='$classId'>$className - $classSection Section</option>";
+                          echo "<option value='" . (int) $classId . "'>" . htmlspecialchars("$className - $classSection Section", ENT_QUOTES, 'UTF-8') . "</option>";
                         }
                       }
                       ?>
@@ -587,7 +587,8 @@
             type: 'POST',
             url: 'remove_fee.php',
             data: {
-              id: feesId
+              id: feesId,
+              csrf_token: <?= json_encode((string) ($_SESSION['csrf_token'] ?? '')) ?>
             },
             dataType: 'json',
             success: function (response) {

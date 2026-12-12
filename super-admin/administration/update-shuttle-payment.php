@@ -5,9 +5,19 @@ require('../settings.php');
 $response = ['success' => false, 'message' => 'Invalid request'];
 
 if (isset($_POST['student-id']) && isset($_POST['shuttle-id']) && isset($_POST['status'])) {
-    $student_id = $_POST['student-id'];
+    $student_id = (int) ($_POST['student-id'] ?? 0);
     $fee_id = $_POST['shuttle-id'];
-    $status = $_POST['status'];
+    $status = (string) $_POST['status'];
+    $fee_id = (int) $fee_id;
+
+    // Old handler (the subscriber pages now use membership-page.php). Same checks as there:
+    // a real POST with the session's CSRF token, and only the two known statuses.
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+        || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))
+        || $fee_id <= 0 || !in_array($status, ['Paid', 'Unpaid'], true)) {
+        echo json_encode(['success' => false, 'message' => 'Invalid request']);
+        exit;
+    }
 
     // Check if the subscription ID exists
     $query = "SELECT m.status, m.parent_id, m.route_id, r.id FROM shuttle_members m INNER JOIN routes r ON r.id = m.route_id WHERE m.id = :id";
@@ -54,7 +64,7 @@ if (isset($_POST['student-id']) && isset($_POST['shuttle-id']) && isset($_POST['
                         $comment = "We appreciate your trust in {$SCH['name']}'s student shuttle services. We have received payment for your child's shuttle subscription. Kindly login to your dashboard to view the status of your subscriptions.";
                     }
 
-                    $subject = "Student Lunch Payment Update";
+                    $subject = "Student Shuttle Payment Update";
                     $message = "<!DOCTYPE html>
                         <html lang='en'>
                         <head>

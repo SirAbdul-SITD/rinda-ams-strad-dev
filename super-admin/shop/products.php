@@ -208,7 +208,7 @@
                         foreach ($product_categories as $category):
                           $x = $category['category_id'];
                           $y = $category['category_name'];
-                          echo "<option value=$x>$y</option>";
+                          echo '<option value="' . (int) $x . '">' . htmlspecialchars((string) $y, ENT_QUOTES, 'UTF-8') . '</option>';
                         endforeach;
                       }
                       ?>
@@ -299,7 +299,7 @@
                         foreach ($product_categories as $category):
                           $x = $category['category_id'];
                           $y = $category['category_name'];
-                          echo "<option value=$x>$y</option>";
+                          echo '<option value="' . (int) $x . '">' . htmlspecialchars((string) $y, ENT_QUOTES, 'UTF-8') . '</option>';
                         endforeach;
                       }
                       ?>
