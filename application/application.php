@@ -14,7 +14,7 @@ if (empty($ref)) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="logo.jpg">
-  <title>Rinda AMS - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Application form | <?= htmlspecialchars((string) ($SCH['name'] ?? 'Rinda AMS')) ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="css/simplebar.css">
   <!-- Fonts CSS -->
@@ -308,7 +308,7 @@ if (empty($ref)) {
 
                         <div class="col-md-6">
                           <div class="form-group">
-                            <label for="referrer">How did you know about GHA? *</label>
+                            <label for="referrer">How did you hear about <?= htmlspecialchars((string) $SCH['name'], ENT_QUOTES, 'UTF-8') ?>? *</label>
                             <textarea id="referrer" name="referrer" class="form-control required"></textarea>
                           </div>
                         </div>
@@ -319,7 +319,7 @@ if (empty($ref)) {
                         <!-- Reason(s) for joining GHA  -->
                         <div class="col-md-12">
                           <div class="form-group">
-                            <label for="rfj">Reason(s) for joining GHA *</label>
+                            <label for="rfj">Reason(s) for joining <?= htmlspecialchars((string) $SCH['name'], ENT_QUOTES, 'UTF-8') ?> *</label>
                             <textarea id="rfj" name="rfj" class="form-control required"></textarea>
                           </div>
                         </div>
@@ -896,14 +896,14 @@ if (empty($ref)) {
         </div>
       </div>
 
-      <!-- Application Form Submimitted -->
+      <!-- Application Form Submitted -->
       <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="modal-content">
             <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="successModalTitle">Application Form Submimitted</h5>
+              <h5 class="modal-title text-center" id="successModalTitle">Application Form Submitted</h5>
             </div>
-            <div class="modal-body">Your Application Was Submitted Successfully, Please Make the <span id='amount'></span> non-refundable application fee payment to the following account.</div>
+            <div class="modal-body">Your Application Was Submitted Successfully, Please Make the <span id='amount'></span> non-refundable application fee payment to <?= htmlspecialchars((string) $SCH['bank_sentence'], ENT_QUOTES, 'UTF-8') ?>.</div>
             <div class="modal-footer">
               <a href="application-status.php" class=" w-100">
                 <button type="button" class="btn mb-2 btn-primary w-100">View Application Status</button>
@@ -914,12 +914,12 @@ if (empty($ref)) {
       </div>
 
 
-      <!-- Application Form A;ready Submimitted -->
+      <!-- Application Form Already Submitted -->
       <div class="modal fade" id="errorModal" tabindex="-1" role="dialog" aria-labelledby="errorModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="modal-content">
             <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="errorModalTitle">Application Already Submimitted</h5>
+              <h5 class="modal-title text-center" id="errorModalTitle">Application Already Submitted</h5>
             </div>
             <div class="modal-body">You have already submitted this application before. Please make sure to pay the application fee. Use the button below to check your application status</div>
             <div class="modal-footer">
@@ -1751,6 +1751,7 @@ if (empty($ref)) {
 
       // Function to populate city dropdown based on selected state
       function populateCities(stateSelect, citySelect) {
+        if (!stateSelect || !citySelect) return; // this form has no city list for that person
         const selectedState = stateSelect.value;
         // Clear previous options
         citySelect.innerHTML = "<option value=''>Select City</option>";
@@ -1799,17 +1800,18 @@ if (empty($ref)) {
                   keyboard: false
                 });
 
-              } else {
-                displayPopup(response.message, false);
+              } else if (response.code === 'already_submitted') {
                 $('#errorModal').modal({
                   backdrop: 'static',
                   keyboard: false
                 });
+              } else {
+                // Something to fix on the form (e.g. a missing field): say what, and stay on the form.
+                displayPopup(response.message || 'Your application could not be submitted. Please try again.', false);
               }
             },
-            error: function(xhr, status, error) {
-              // Handle error
-              console.error(xhr.responseText);
+            error: function() {
+              displayPopup('Your application could not be submitted. Please check your connection and try again.', false);
             }
           });
         }

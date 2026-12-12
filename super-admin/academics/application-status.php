@@ -579,7 +579,7 @@ if ($application_info['status'] == 'Initiated') {
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="father_number">Phone Number *</label>
-                            <input id="father_number" name="father_number" type="number" class="form-control" disabled
+                            <input id="father_number" name="father_number" type="text" class="form-control" disabled
                               required value="<?= htmlspecialchars((string) $application_info['father_number'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
@@ -661,7 +661,7 @@ if ($application_info['status'] == 'Initiated') {
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="mother_number">Phone Number *</label>
-                            <input id="mother_number" name="mother_number" type="number" class="form-control" disabled
+                            <input id="mother_number" name="mother_number" type="text" class="form-control" disabled
                               required value="<?= htmlspecialchars((string) $application_info['mother_number'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
@@ -727,14 +727,14 @@ if ($application_info['status'] == 'Initiated') {
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="emergency_name">Emergency Contact Name *</label>
-                            <input id="emergency_name" name="emergency_name" type="number" class="form-control" disabled
+                            <input id="emergency_name" name="emergency_name" type="text" class="form-control" disabled
                               required value="<?= htmlspecialchars((string) $application_info['emergency_name'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="emergency_number">Emergency Contact Number *</label>
-                            <input id="emergency_number" name="emergency_number" type="number" class="form-control"
+                            <input id="emergency_number" name="emergency_number" type="text" class="form-control"
                               disabled required value="<?= htmlspecialchars((string) $application_info['emergency_number'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
@@ -753,14 +753,14 @@ if ($application_info['status'] == 'Initiated') {
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="pickup_name1">Full Name *</label>
-                            <input id="pickup_name1" name="pickup_name1" type="number" class="form-control" disabled
+                            <input id="pickup_name1" name="pickup_name1" type="text" class="form-control" disabled
                               required value="<?= htmlspecialchars((string) $application_info['pickup_name1'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="pickup_relationship1">Relationship *</label>
-                            <input id="pickup_relationship1" name="pickup_relationship1" type="number"
+                            <input id="pickup_relationship1" name="pickup_relationship1" type="text"
                               class="form-control" disabled required
                               value="<?= htmlspecialchars((string) $application_info['pickup_relationship1'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
@@ -768,7 +768,7 @@ if ($application_info['status'] == 'Initiated') {
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="pickup_number1">Contact Number *</label>
-                            <input id="pickup_number1" name="pickup_number1" type="number" class="form-control" disabled
+                            <input id="pickup_number1" name="pickup_number1" type="text" class="form-control" disabled
                               required value="<?= htmlspecialchars((string) $application_info['pickup_number1'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
@@ -782,21 +782,21 @@ if ($application_info['status'] == 'Initiated') {
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="student_firstName">Full Name </label>
-                            <input id="student_firstName" name="pickup_name2" type="number" class="form-control"
+                            <input id="student_firstName" name="pickup_name2" type="text" class="form-control"
                               disabled value="<?= htmlspecialchars((string) $application_info['pickup_name2'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="student_firstName">Relationship </label>
-                            <input id="student_firstName" name="pickup_relationship2" type="number" class="form-control"
+                            <input id="student_firstName" name="pickup_relationship2" type="text" class="form-control"
                               disabled value="<?= htmlspecialchars((string) $application_info['pickup_relationship2'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="student_firstName">Contact Number </label>
-                            <input id="student_firstName" name="pickup_number2" type="number" class="form-control"
+                            <input id="student_firstName" name="pickup_number2" type="text" class="form-control"
                               disabled value="<?= htmlspecialchars((string) $application_info['pickup_number2'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
@@ -809,21 +809,21 @@ if ($application_info['status'] == 'Initiated') {
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="student_firstName">Full Name </label>
-                            <input id="student_firstName" name="pickup_name3" type="number" class="form-control"
+                            <input id="student_firstName" name="pickup_name3" type="text" class="form-control"
                               disabled value="<?= htmlspecialchars((string) $application_info['pickup_name3'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="student_firstName">Relationship </label>
-                            <input id="student_firstName" name="pickup_relationship3" type="number" class="form-control"
+                            <input id="student_firstName" name="pickup_relationship3" type="text" class="form-control"
                               disabled value="<?= htmlspecialchars((string) $application_info['pickup_relationship3'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
                         <div class="col-md-4">
                           <div class="form-group">
                             <label for="student_firstName">Contact Number </label>
-                            <input id="student_firstName" name="pickup_number3" type="number" class="form-control"
+                            <input id="student_firstName" name="pickup_number3" type="text" class="form-control"
                               disabled value="<?= htmlspecialchars((string) $application_info['pickup_number3'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
@@ -842,6 +842,36 @@ if ($application_info['status'] == 'Initiated') {
                 </form>
               </div> <!-- .card-body -->
             </div> <!-- .card -->
+<?php
+            // Documents the applicant uploaded on the admissions form.
+            $docs = [];
+            try {
+              $dq = $pdo->prepare('SELECT id, filename, create_datetime FROM application_uploads WHERE ref = ? ORDER BY id');
+              $dq->execute([$ref]);
+              $docs = $dq->fetchAll(PDO::FETCH_ASSOC);
+            } catch (PDOException $e) {
+              error_log('application documents: ' . $e->getMessage());
+            }
+            ?>
+            <div class="card shadow mb-4" id="applicationDocuments">
+              <div class="card-header"><strong class="card-title">Uploaded documents</strong></div>
+              <div class="card-body">
+                <?php if (!$docs): ?>
+                  <p class="text-muted mb-0">The applicant has not uploaded any documents.</p>
+                <?php else: ?>
+                  <ul class="list-unstyled mb-0">
+                    <?php foreach ($docs as $i => $d): ?>
+                      <li class="mb-2">
+                        <span class="fe fe-file mr-2"></span>
+                        <a href="application-file.php?id=<?= (int) $d['id'] ?>" target="_blank" rel="noopener">Document <?= $i + 1 ?> (<?= htmlspecialchars(strtoupper(pathinfo((string) $d['filename'], PATHINFO_EXTENSION)), ENT_QUOTES, 'UTF-8') ?>)</a>
+                        <small class="text-muted ml-2"><?= htmlspecialchars(date('j M Y, g:ia', strtotime((string) $d['create_datetime'])), ENT_QUOTES, 'UTF-8') ?></small>
+                        <a class="small ml-2" href="application-file.php?id=<?= (int) $d['id'] ?>&amp;download=1">Download</a>
+                      </li>
+                    <?php endforeach; ?>
+                  </ul>
+                <?php endif; ?>
+              </div>
+            </div>
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->

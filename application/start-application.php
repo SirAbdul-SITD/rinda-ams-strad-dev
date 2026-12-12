@@ -2,26 +2,38 @@
 
 require 'db.php';
 
-// Get the email from the AJAX request
-$email = $_POST['email'];
+header('Content-Type: application/json; charset=utf-8');
 
-// Generate the application reference number using the current time
-$ref = 'GHA_' . time();
-$_SESSION['ref'] = $ref;
+$email = trim((string) ($_POST['email'] ?? ''));
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 200) {
+  echo json_encode(['success' => false, 'message' => 'Please enter a valid email address.']);
+  exit;
+}
+// A small guard against one browser starting applications in a loop.
+$_SESSION['app_starts'] = array_values(array_filter((array) ($_SESSION['app_starts'] ?? []), fn($t) => $t > time() - 3600));
+if (count($_SESSION['app_starts']) >= 5) {
+  echo json_encode(['success' => false, 'message' => 'You have started several applications in the last hour. Please check your email for the reference numbers.']);
+  exit;
+}
 
-// Save the email and reference number to the database
+// Reference number: the usual GHA_<time> with a random part, so two families
+// starting in the same second get different numbers and nobody can guess one.
+$ref = 'GHA_' . time() . '_' . strtoupper(bin2hex(random_bytes(3)));
+
 $application_status = 'Initiated';
-$query = 'INSERT INTO applications (email, ref, status) VALUES (:email, :ref, :status)';
-$insertQuery = $pdo->prepare($query);
-$insertQuery->bindParam(':ref', $ref, PDO::PARAM_STR);
-$insertQuery->bindParam(':email', $email, PDO::PARAM_STR);
-$insertQuery->bindParam(':status', $application_status, PDO::PARAM_STR);
-$insertQuery->execute();
+$insertQuery = $pdo->prepare('INSERT INTO applications (email, ref, status) VALUES (:email, :ref, :status)');
+$ok = $insertQuery->execute([':email' => $email, ':ref' => $ref, ':status' => $application_status]);
+if ($ok) {
+  $_SESSION['ref'] = $ref;
+  $_SESSION['app_starts'][] = time();
+}
+$insertQuery = $ok;
 
 if ($insertQuery) {
 
 
   $subject = "Student Application";
+  $SCH_NAME = htmlspecialchars((string) $SCH['name'], ENT_QUOTES, 'UTF-8');
 
   $message = "<!DOCTYPE html>
 <html lang='en'>
@@ -66,7 +78,7 @@ if ($insertQuery) {
   <body>
     <div class='container'>
       <div class='header'>
-        <h2>{$SCH['name']} Student Application</h2>
+        <h2>{$SCH_NAME} Student Application</h2>
       </div>
       <div class='content'>
         <p>
@@ -81,7 +93,7 @@ if ($insertQuery) {
         </p>
       </div>
       <div class='footer'>
-        <p>Thank you for choosing Grithal Academy,</p>
+        <p>Thank you for choosing {$SCH['name']},</p>
         <p>The {$SCH['name']} Team</p>
         <p>This is an automated message. Please do not reply to this email.</p>
       </div>

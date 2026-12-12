@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (isset($_SESSION['ref'])) {
       $ref = $_SESSION['ref'];
     } else {
-      throw new Exception("Please go back and input your applicatione reference number or start a new application");
+      throw new InvalidArgumentException('Your application was not found in this browser. Please open it again from the admissions page, or start a new one.');
     }
 
     // Check if admission number already exists
@@ -28,7 +28,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmtCheckAdmission->execute();
     $existingAdmission = $stmtCheckAdmission->fetchColumn();
     if ($existingAdmission != 1) {
-      throw new Exception('This Application Have Already Been Submitted.');
+      $alreadySubmitted = true;
+      throw new InvalidArgumentException('This application has already been submitted.');
     }
 
 
@@ -137,9 +138,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Check if all required fields are provided
     foreach ($requiredFields as $field) {
-      if (empty($_POST[$field])) {
-        throw new Exception(ucfirst($field) . ' is required.');
+      if (trim((string) ($_POST[$field] ?? '')) === '') {
+        // "father_firstName" -> "Father first name"
+        $label = ucfirst(strtolower(trim(preg_replace('/(?<!^)[A-Z]/', ' $0', str_replace('_', ' ', $field)))));
+        $label = strtr($label, ['Student ' => "Child's ", 'Rfj' => 'Reason for joining', 'Kyh' => 'Know your Hadith', 'Pos in family' => 'position in family', ' ps' => ' place of work', 'Pickup ' => 'Pickup person ']);
+        throw new InvalidArgumentException('Please fill in: ' . rtrim($label, '1') . '.');
       }
+    }
+    // The class must be a real class.
+    $cls = $pdo->prepare('SELECT COUNT(*) FROM classes WHERE id = ?');
+    $cls->execute([(int) $_POST['class_id']]);
+    if (!(int) $cls->fetchColumn()) {
+      throw new InvalidArgumentException('Please choose the class you are applying for.');
     }
 
 
@@ -151,7 +161,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $setValues = [];
     foreach ($Fields as $field) {
       $setValues[] = $field . ' = :' . $field;
-      $updateValues[':' . $field] = $_POST[$field];
+      $updateValues[':' . $field] = isset($_POST[$field]) ? mb_substr(trim((string) $_POST[$field]), 0, 2000) : null;
     }
 
     // Update the status field in the fields to be updated
@@ -182,9 +192,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $pdo->commit();
 
 
-    $student_fullName = $_POST['student_firstName'] . ' ' . $_POST['student_lastName'];
-    $father_fullName = $_POST['father_firstName'] . ' ' . $_POST['father_lastName'];
-    $mother_fullName = $_POST['mother_firstName'] . ' ' . $_POST['mother_lastName'];
+    $esc = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+    $student_fullName = $esc($_POST['student_firstName'] . ' ' . $_POST['student_lastName']);
+    $father_fullName = $esc($_POST['father_firstName'] . ' ' . $_POST['father_lastName']);
+    $mother_fullName = $esc($_POST['mother_firstName'] . ' ' . $_POST['mother_lastName']);
+    $class_name = $esc($class_name);
 
 
     $subject = "New Student Application";
@@ -270,12 +282,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Set success message
     $response = ['success' => true, 'message' => 'Student application submitted successfully.', 'section' => $section_id];
-  } catch (Exception $e) {
-    // Rollback the transaction on error
-    $pdo->rollBack();
-
-    // Set error message
-    $response = ['success' => false, 'message' => 'An error occurred. Please try again.'];
+  } catch (Throwable $e) {
+    if ($pdo->inTransaction()) {
+      $pdo->rollBack();
+    }
+    if ($e instanceof InvalidArgumentException) {
+      // Something the applicant can fix: say what it is.
+      $response = ['success' => false, 'message' => $e->getMessage()] + (!empty($alreadySubmitted) ? ['code' => 'already_submitted'] : []);
+    } else {
+      error_log('admissions save: ' . $e->getMessage());
+      $response = ['success' => false, 'message' => 'An error occurred. Please try again.'];
+    }
   }
 } else {
   // If the request method is not POST, return an error response

@@ -1,14 +1,24 @@
 <?php require('db.php');
 
+// The status page opens for the reference number AND the email it was started
+// with, so nobody can look up a family's application by guessing numbers.
 if (isset($_POST['ref'])) {
-  $ref = $_POST['ref'];
-  $_SESSION['ref'] = $ref;
-} elseif (isset($_SESSION['ref'])) {
-  $ref = $_SESSION['ref'];
-} else {
-  header('Location: index.php');
+  $st = $pdo->prepare('SELECT ref FROM applications WHERE ref = ? AND LOWER(email) = LOWER(?) LIMIT 1');
+  $st->execute([trim((string) $_POST['ref']), trim((string) ($_POST['email'] ?? ''))]);
+  $found = $st->fetchColumn();
+  if ($found === false) {
+    $_SESSION['status_error'] = 'We could not find an application with that reference number and email. Please check both and try again.';
+    header('Location: index.php');
+    exit;
+  }
+  session_regenerate_id(true);
+  $_SESSION['ref'] = $found;
 }
-
+$ref = (string) ($_SESSION['ref'] ?? '');
+if ($ref === '') {
+  header('Location: index.php');
+  exit;
+}
 
 $query = "SELECT * FROM applications WHERE ref = ?";
 $stmt = $pdo->prepare($query);
@@ -16,8 +26,9 @@ $stmt->execute([$ref]);
 $application_info = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$application_info) {
-  // throw new Exception("Invalid Application Reference Number");
+  unset($_SESSION['ref']);
   header('Location: index.php');
+  exit;
 }
 
 $c_id = $application_info['class_id'];
@@ -27,14 +38,14 @@ $stmt = $pdo->prepare($query);
 $stmt->execute([$application_info['class_id']]);
 $class = $stmt->fetch(PDO::FETCH_ASSOC);
 
-$ap_class = $class['class'];
+$ap_class = $class['class'] ?? 'Not chosen yet';
 
 
 $secQuery = "SELECT section_id FROM classes WHERE id = ?";
 $sec = $pdo->prepare($secQuery);
 $sec->execute([$application_info['class_id']]);
 $section = $sec->fetch(PDO::FETCH_ASSOC);
-$section_id = $section['section_id'];
+$section_id = $section['section_id'] ?? null;
 
 
 if ($section_id == 3) {
@@ -81,7 +92,7 @@ if ($application_info['status'] == 'Initiated') {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="logo.jpg">
-  <title>Rinda AMS - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Application status | <?= htmlspecialchars((string) ($SCH['name'] ?? 'Rinda AMS')) ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="css/simplebar.css">
   <!-- Fonts CSS -->
@@ -166,7 +177,7 @@ if ($application_info['status'] == 'Initiated') {
                   <div class="row align-items-center">
                     <div class="col-md-3 text-center mb-5">
                       <strong>
-                        <h1><?= $application_info['status'] ?></h1>
+                        <h1><?= htmlspecialchars((string) $application_info['status'], ENT_QUOTES, 'UTF-8') ?></h1>
                       </strong>
                       <div class="col">
                         <div class="small mb-2 d-flex">
@@ -181,8 +192,8 @@ if ($application_info['status'] == 'Initiated') {
                     <div class="col">
                       <div class="row align-items-center">
                         <div class="col-md-7">
-                          <h4 class="mb-1"><?= $application_info['student_firstName'] . ' ' . $application_info['student_lastName']; ?></h4>
-                          <p class=" mb-3"><span class="badge badge-dark"><?= $class['class'] ?></span></p>
+                          <h4 class="mb-1"><?= htmlspecialchars(trim($application_info['student_firstName'] . ' ' . $application_info['student_lastName']) ?: 'Application ' . $ref, ENT_QUOTES, 'UTF-8') ?></h4>
+                          <p class=" mb-3"><span class="badge badge-dark"><?= htmlspecialchars((string) $ap_class, ENT_QUOTES, 'UTF-8') ?></span></p>
                         </div>
                         <div class="col">
                         </div>
@@ -215,7 +226,7 @@ if ($application_info['status'] == 'Initiated') {
 
             <div class="card my-4" id="revealDetails" style="display: none;">
               <div class="card-header">
-                <strong><?= $ap_class ?> Invoices</strong>
+                <strong><?= htmlspecialchars((string) $ap_class, ENT_QUOTES, 'UTF-8') ?> Invoices</strong>
               </div>
               <div class="card-body">
 
@@ -303,7 +314,9 @@ if ($application_info['status'] == 'Initiated') {
                         </tr>
                     <?php endforeach;
                     } catch (Exception $e) {
-                      echo '<tr><td colspan="7" style="color: red;">Error: ' . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . '</td></tr>';
+                      // No class chosen yet, or the school has not set this class's fees.
+                      error_log('admissions fees table: ' . $e->getMessage());
+                      echo '<tr><td colspan="6" class="text-muted">The fees for this class will show here once the school publishes them.</td></tr>';
                     }
                     ?>
                   </tbody>
@@ -557,6 +570,7 @@ if ($application_info['status'] == 'Initiated') {
 
       // Function to populate city dropdown based on selected state
       function populateCities(stateSelect, citySelect) {
+        if (!stateSelect || !citySelect) return; // no city list on this page
         const selectedState = stateSelect.value;
         // Clear previous options
         citySelect.innerHTML = "<option value=''>Select City</option>";
