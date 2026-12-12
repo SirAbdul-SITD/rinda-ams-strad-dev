@@ -3,6 +3,8 @@
 // Signed-in parents only; only real PDFs, Word files and pictures are kept,
 // saved under our own name so nothing uploaded can run as a script.
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 header('Content-Type: application/json; charset=utf-8');
 
