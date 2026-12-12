@@ -1,5 +1,7 @@
 <?php
 require_once '../settings.php'; // Include your settings file with database connection
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 // Initialize response array
 $response = ['success' => false, 'message' => ''];
@@ -7,13 +9,13 @@ $response = ['success' => false, 'message' => ''];
 // Check if the form is submitted
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Get form data
-    $student_id = $_POST['student_id'];
-    $assessment_id = $_POST['assessment_id'];
-    $subject_id = $_POST['subject_id'];
-    $class_id = $_POST['class_id'];
-    $marks = $_POST['marks'];
-    $session = $_POST['session'];
-    $term = $_POST['term'];
+    $student_id = $_POST['student_id'] ?? '';
+    $assessment_id = $_POST['assessment_id'] ?? '';
+    $subject_id = $_POST['subject_id'] ?? '';
+    $class_id = $_POST['class_id'] ?? '';
+    $marks = $_POST['marks'] ?? '';
+    $session = $_POST['session'] ?? '';
+    $term = $_POST['term'] ?? '';
 
     // Only the class teacher of the subject's class or the subject's own teacher
     // may save its marks (the ids come from the form and can be changed).
