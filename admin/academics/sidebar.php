@@ -18,6 +18,7 @@ render_module_sidebar([
     ['label' => 'All Subjects', 'href' => 'all-subjects.php', 'icon' => 'server'],
     ['label' => 'All Classes', 'href' => 'all-classes.php', 'icon' => 'home', 'match' => ['section.php', 'groups.php']],
     ['label' => 'Class Management', 'href' => 'class_management.php', 'icon' => 'fast-forward'],
+    ['label' => 'Staff', 'href' => 'staffs.php', 'icon' => 'briefcase', 'match' => ['staff.php']],
 
     ['heading' => 'Extra'],
     ['label' => 'Disable Students', 'href' => 'disable-student.php', 'icon' => 'slash'],

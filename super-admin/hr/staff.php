@@ -5,7 +5,7 @@ declare(strict_types=1);
 require_once '../settings.php';
 require_once __DIR__ . '/staff-lookup.php';
 require_once __DIR__ . '/../../includes/account-security.php';
-require_once __DIR__ . '/../../includes/staff-files.php';
+require_once __DIR__ . '/../../includes/staff-files-ui.php';
 acct_ensure($pdo);
 
 $staff = load_staff($pdo, requested_staff_id());
@@ -73,10 +73,6 @@ if (!$hasPassword) {
 $loginFlash = staff_login_flash_html((int) $staff['id']);
 $loginError = $_SESSION['staff_login_error'] ?? '';
 unset($_SESSION['staff_login_error']);
-$filesFlash = $_SESSION['staff_files_flash'] ?? null;
-unset($_SESSION['staff_files_flash']);
-$docs = staff_docs_list($pdo, (int) $staff['id']);
-$hasPhoto = !empty($staff['profile_image']) && is_file(staff_files_root() . '/staff-profiles/' . basename((string) $staff['profile_image']));
 
 require_once __DIR__ . '/../includes/head.php';
 require_once __DIR__ . '/../includes/topbar.php';
@@ -106,27 +102,13 @@ require_once __DIR__ . '/sidebar.php';
 
         <?= $loginFlash ?>
         <?php if ($loginError): ?><div class="alert alert-danger"><?= $h($loginError) ?></div><?php endif; ?>
-        <?php if ($filesFlash): ?><div class="alert alert-<?= $h($filesFlash[0]) ?>"><?= $h($filesFlash[1]) ?></div><?php endif; ?>
+        <?= staff_files_flash_html() ?>
         <div class="row">
           <div class="col-lg-4 mb-4"><div class="row">
           <div class="col-md-6 col-lg-12 mb-4 mb-lg-0">
             <div class="card shadow text-center h-100">
               <div class="card-body">
-                <div id="photo">
-                  <img src="<?= $h(staff_photo_src($staff)) ?>" alt="Photo of <?= $h($staff['first_name']) ?>" class="rounded-circle mb-2" style="width:96px;height:96px;object-fit:cover">
-                  <form method="post" action="staff-files.php" enctype="multipart/form-data" class="mb-3">
-                    <input type="hidden" name="csrf_token" value="<?= $h($_SESSION['csrf_token']) ?>">
-                    <input type="hidden" name="staff_id" value="<?= (int) $staff['id'] ?>">
-                    <input type="hidden" name="action" value="photo">
-                    <label class="btn btn-sm btn-outline-primary mb-0">
-                      <span class="fe fe-camera mr-1"></span><?= $hasPhoto ? 'Change photo' : 'Upload photo' ?>
-                      <input type="file" name="photo" accept="image/jpeg,image/png,image/webp,image/gif" class="d-none" onchange="if (this.files.length) this.form.submit()">
-                    </label>
-                    <?php if ($hasPhoto): ?>
-                      <button type="submit" name="action" value="photo_remove" class="btn btn-sm btn-link text-danger" onclick="return confirm('Remove this photo?')">Remove</button>
-                    <?php endif; ?>
-                  </form>
-                </div>
+                <?= staff_photo_block($staff, true) ?>
                 <p class="mb-1"><?= $h($staff['email'] ?? '') ?></p>
                 <p class="text-muted mb-3"><?= $h($staff['mobile_number'] ?? '') ?></p>
                 <div class="row text-center border-top pt-3">
@@ -174,62 +156,7 @@ require_once __DIR__ . '/sidebar.php';
               </div>
             <?php endforeach; ?>
 
-            <div class="card shadow mb-4" id="documents">
-              <div class="card-header d-flex align-items-center">
-                <strong>Documents</strong>
-                <span class="badge badge-light ml-2"><?= count($docs) ?></span>
-              </div>
-              <div class="card-body">
-                <?php if ($docs): ?>
-                  <div class="table-responsive">
-                    <table class="table table-sm table-hover mb-3">
-                      <thead><tr><th>Document</th><th class="d-none d-md-table-cell">File</th><th class="text-nowrap">Added</th><th></th></tr></thead>
-                      <tbody>
-                        <?php foreach ($docs as $d): $canView = in_array($d['mime'], ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'], true); ?>
-                          <tr>
-                            <td><span class="fe fe-file-text text-muted mr-1"></span><?= $h($d['title']) ?></td>
-                            <td class="d-none d-md-table-cell small text-muted text-break"><?= $h($d['original_name']) ?> &middot; <?= $h(staff_doc_size((int) $d['size'])) ?></td>
-                            <td class="small text-nowrap"><?= $h(date('j M Y', strtotime((string) $d['created_at']))) ?></td>
-                            <td class="text-right text-nowrap">
-                              <?php if ($canView): ?><a class="btn btn-sm btn-link px-1" href="staff-files.php?doc=<?= (int) $d['id'] ?>&amp;view=1" target="_blank" rel="noopener">View</a><?php endif; ?>
-                              <a class="btn btn-sm btn-link px-1" href="staff-files.php?doc=<?= (int) $d['id'] ?>">Download</a>
-                              <form method="post" action="staff-files.php" class="d-inline" onsubmit="return confirm('Delete <?= $h(addslashes((string) $d['title'])) ?>? This cannot be undone.')">
-                                <input type="hidden" name="csrf_token" value="<?= $h($_SESSION['csrf_token']) ?>">
-                                <input type="hidden" name="staff_id" value="<?= (int) $staff['id'] ?>">
-                                <input type="hidden" name="doc_id" value="<?= (int) $d['id'] ?>">
-                                <button type="submit" name="action" value="doc_delete" class="btn btn-sm btn-link text-danger px-1">Delete</button>
-                              </form>
-                            </td>
-                          </tr>
-                        <?php endforeach; ?>
-                      </tbody>
-                    </table>
-                  </div>
-                <?php else: ?>
-                  <p class="text-muted">No documents yet. Add the CV, application letter, certificates, ID or anything else HR keeps on file.</p>
-                <?php endif; ?>
-                <form method="post" action="staff-files.php" enctype="multipart/form-data">
-                  <input type="hidden" name="csrf_token" value="<?= $h($_SESSION['csrf_token']) ?>">
-                  <input type="hidden" name="staff_id" value="<?= (int) $staff['id'] ?>">
-                  <input type="hidden" name="action" value="docs">
-                  <div class="form-row align-items-end">
-                    <div class="form-group col-md-5 mb-2">
-                      <label for="doc-title" class="small mb-1">Name (optional)</label>
-                      <input type="text" id="doc-title" name="title" maxlength="150" class="form-control form-control-sm" placeholder="e.g. CV, NYSC certificate">
-                    </div>
-                    <div class="form-group col-md-5 mb-2">
-                      <label for="doc-files" class="small mb-1">Files</label>
-                      <input type="file" id="doc-files" name="documents[]" multiple required class="form-control-file form-control-sm"
-                        accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp">
-                    </div>
-                    <div class="form-group col-md-2 mb-2">
-                      <button type="submit" class="btn btn-sm btn-primary btn-block"><span class="fe fe-upload mr-1"></span>Upload</button>
-                    </div>
-                  </div>
-                  <small class="text-muted">PDF, Word, Excel or pictures, up to 10MB each. When several files are chosen, each is named after its file.</small>
-                </form>
-              </div>
-            </div>
+            <?= staff_docs_card($pdo, $staff, true) ?>
           </div>
         </div>
       </div>
