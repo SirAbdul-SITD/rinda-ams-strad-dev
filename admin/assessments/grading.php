@@ -2,6 +2,12 @@
 // Assessments > Grading (admin portal): grade bands and the "best N C.A.s" rule used on
 // every report card. Same page and rules as super-admin Settings > Grading (shared data).
 require_once '../settings.php';
+require_once __DIR__ . '/../../includes/admin-permissions.php';
+if (!admin_can($pdo, 'grading')) {
+    $_SESSION['atype_flash'] = ['type' => 'warning', 'message' => 'Changing grading is not allowed for admins. Ask the super admin to allow it in Settings > Permissions.'];
+    header('Location: assessment-types.php');
+    exit;
+}
 require_once __DIR__ . '/../../includes/grading.php';
 
 $csrf = $_SESSION['csrf_token'];

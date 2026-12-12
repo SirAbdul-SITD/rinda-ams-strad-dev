@@ -3,6 +3,7 @@
 // types become the mark columns per class; a type with marks can be edited but not deleted;
 // the exam keeps the name "Exams". Only rows are added/changed here, never the table itself.
 require_once '../settings.php';
+require_once __DIR__ . '/../../includes/admin-permissions.php';
 require_once __DIR__ . '/../../includes/grading.php';
 $bestCa = grading_best_ca($pdo);
 
@@ -385,7 +386,7 @@ $classOptions = function (int $selected = 0, int $exclude = 0) use ($classes, $h
             <h2 class="page-title mb-1">Assessment Types</h2>
             <p class="text-muted mb-0">The C.A.s and exam each class is marked on. They appear as columns when marking, in the order shown here.
               Report cards count the <strong>best <?= (int) $bestCa ?> C.A. score<?= $bestCa === 1 ? '' : 's' ?> plus the exam</strong>
-              (<a href="grading.php">change in Grading</a>).</p>
+              (<?php if (admin_can($pdo, 'grading')): ?><a href="grading.php">change in Grading</a><?php else: ?>set by the super admin<?php endif; ?>).</p>
           </div>
           <div class="col-auto mt-2 mt-md-0">
             <form method="get" class="form-inline">

@@ -12,6 +12,7 @@ if (!function_exists('admin_permissions')) {
     {
         return [
             'edit_parents' => ['Edit parent details', "Admins can change a parent's name, phone, email, address and status, or mark them inactive."],
+            'grading' => ['Change grading', 'Admins can change the grade bands and how many C.A.s count (Assessments > Grading). This applies to every report card, including past terms.'],
         ];
     }
 
