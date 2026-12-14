@@ -7,12 +7,39 @@ declare(strict_types=1);
 require_once '../settings.php';
 require_once __DIR__ . '/../../super-admin/includes/dash.php';
 require_once __DIR__ . '/../../includes/admin-permissions.php';
+require_once __DIR__ . '/../../includes/subject-teacher.php';
 
 if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 $csrf = $_SESSION['csrf_token'];
 $h = 'dash_h';
+
+// ---- Remove a subject's teacher (marks are not touched)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'unassign') {
+    $msg = ['type' => 'danger', 'message' => 'Your session expired. Please try again.'];
+    if (hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+        try {
+            $subjectId = (int) ($_POST['subject'] ?? 0);
+            $sub = $pdo->prepare('SELECT subject FROM subjects WHERE id = ?');
+            $sub->execute([$subjectId]);
+            $subjectName = $sub->fetchColumn();
+            if ($subjectName === false) {
+                $msg = ['type' => 'danger', 'message' => 'Subject not found.'];
+            } elseif (subject_teacher_clear($pdo, $subjectId, (int) ($user_id ?? 0)) < 1) {
+                $msg = ['type' => 'warning', 'message' => trim((string) $subjectName) . ' has no teacher.'];
+            } else {
+                $msg = ['type' => 'success', 'message' => 'Teacher removed from ' . trim((string) $subjectName) . '.'];
+            }
+        } catch (Throwable $e) {
+            error_log('assessments remove teacher: ' . $e->getMessage());
+            $msg = ['type' => 'danger', 'message' => 'Could not remove the teacher. Please try again.'];
+        }
+    }
+    $_SESSION['assess_flash'] = $msg;
+    header('Location: index.php' . (isset($_GET['t']) ? '?t=' . rawurlencode((string) $_GET['t']) : ''));
+    exit;
+}
 
 // ---- Assign (or change) a subject teacher
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'assign') {
@@ -25,14 +52,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'assig
             $sub = $pdo->prepare('SELECT subject FROM subjects WHERE id = ? AND status = 1');
             $sub->execute([$subjectId]);
             $subjectName = $sub->fetchColumn();
-            $tch = $pdo->prepare("SELECT CONCAT(first_name, ' ', last_name) FROM staffs WHERE id = ?");
+            $tch = $pdo->prepare("SELECT CONCAT(first_name, ' ', last_name) FROM staffs WHERE id = ? AND status = 1");
             $tch->execute([$teacherId]);
             $teacherName = $tch->fetchColumn();
             if ($subjectName === false || $teacherName === false) {
                 $msg = ['type' => 'danger', 'message' => 'Choose a subject and a teacher.'];
             } else {
-                $pdo->prepare('UPDATE subjects SET assigned = ?, modified_by = ? WHERE id = ?')
-                    ->execute([$teacherId, (int) ($user_id ?? 0), $subjectId]);
+                subject_teacher_set($pdo, $subjectId, $teacherId, (int) ($user_id ?? 0));
                 $msg = ['type' => 'success', 'message' => trim((string) $teacherName) . ' now teaches ' . trim((string) $subjectName) . '.'];
             }
         } catch (Throwable $e) {
@@ -72,10 +98,9 @@ foreach (dash_rows($pdo, 'SELECT subject_id, COUNT(DISTINCT student_id) AS n FRO
 }
 $subjects = dash_rows($pdo,
     "SELECT s.id, s.subject, s.class_id, s.assigned, c.class,
-            CONCAT(u.first_name, ' ', u.last_name) AS teacher_name
+            " . subject_teacher_names_sql('s') . " AS teacher_name
        FROM subjects s
        JOIN classes c ON s.class_id = c.id
-       LEFT JOIN staffs u ON s.assigned = u.id
       WHERE s.status = 1 AND c.status = 1
       ORDER BY c.class ASC, s.subject ASC");
 foreach ($subjects as &$sRow) {
@@ -229,6 +254,12 @@ require __DIR__ . '/../includes/page-top.php';
                     <td>
                       <?php if (!empty($s['teacher_name'])): ?>
                         <?= $h($s['teacher_name']) ?>
+                        <form method="post" action="index.php<?= isset($_GET['t']) ? '?t=' . $h(rawurlencode((string) $_GET['t'])) : '' ?>" class="d-inline remove-teacher-form" data-name="<?= $h($s['teacher_name']) ?>">
+                          <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                          <input type="hidden" name="action" value="unassign">
+                          <input type="hidden" name="subject" value="<?= (int) $s['id'] ?>">
+                          <button type="submit" class="btn btn-link btn-sm p-0 ml-1 text-danger" title="Remove teacher"><span class="fe fe-x-circle"></span><span class="sr-only">Remove teacher</span></button>
+                        </form>
                       <?php else: ?>
                         <a href="#" class="text-warning assign-link" data-subject="<?= (int) $s['id'] ?>">Unassigned – assign</a>
                       <?php endif; ?>
@@ -307,6 +338,9 @@ $extraScripts = <<<'HTML'
       lengthMenu: [[16, 32, 64, -1], [16, 32, 64, 'All']]
     });
   }
+  $(document).on('submit', '.remove-teacher-form', function (e) {
+    if (!confirm('Remove ' + $(this).data('name') + ' as teacher of this subject? Marks already entered are kept.')) e.preventDefault();
+  });
   $(document).on('click', '.assign-link', function (e) {
     e.preventDefault();
     $('#subject').val(String($(this).data('subject')));

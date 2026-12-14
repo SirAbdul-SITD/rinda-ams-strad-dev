@@ -33,6 +33,9 @@ if ($admin_rights !== 1) {
 
 // ---------- DB Connection ----------
 $pdo = create_pdo();
+// Account disabled since signing in? Sign out now, not at the next sign-in.
+require_once __DIR__ . '/../includes/session-check.php';
+account_session_enforce($pdo, 'super-admin', (int) $user_id, __DIR__);
 // Main super admin account (super_admin.type = 'super_admin'), read fresh each request.
 require_once __DIR__ . '/includes/owner.php';
 $is_owner = sa_is_owner($pdo, (int) $user_id);

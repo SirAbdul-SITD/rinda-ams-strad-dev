@@ -149,7 +149,7 @@
                   <div class="card-body">
 
                     <?php
-                    $sql = "SELECT c.*, s.section, (SELECT GROUP_CONCAT(DISTINCT TRIM(CONCAT(TRIM(u.first_name), ' ', TRIM(u.last_name))) ORDER BY u.first_name SEPARATOR ', ') FROM assigned_classes a INNER JOIN staffs u ON u.id = a.teacher_id WHERE a.class_id = c.id) AS teacher_name
+                    $sql = "SELECT c.*, s.section, (SELECT GROUP_CONCAT(TRIM(CONCAT(TRIM(u.first_name), ' ', TRIM(u.last_name))) SEPARATOR ', ') FROM assigned_classes a INNER JOIN staffs u ON u.id = a.teacher_id WHERE a.class_id = c.id AND a.pos = 1) AS ct_name, (SELECT GROUP_CONCAT(TRIM(CONCAT(TRIM(u.first_name), ' ', TRIM(u.last_name))) SEPARATOR ', ') FROM assigned_classes a INNER JOIN staffs u ON u.id = a.teacher_id WHERE a.class_id = c.id AND a.pos = 2) AS asst_name
                             FROM classes c
                             INNER JOIN sections s ON c.section_id = s.id
                             WHERE c.status = 1
@@ -191,7 +191,12 @@
                                     </div>
                                   </td>
 
-                                  <td><?= $class['teacher_name'] ? htmlspecialchars((string) $class['teacher_name'], ENT_QUOTES, 'UTF-8') : "No teacher"; ?></td>
+                                  <td><?php
+                                $tParts = [];
+                                if (!empty($class['ct_name'])) $tParts[] = htmlspecialchars((string) $class['ct_name'], ENT_QUOTES, 'UTF-8') . ' <small class="text-muted">(Class teacher)</small>';
+                                if (!empty($class['asst_name'])) $tParts[] = htmlspecialchars((string) $class['asst_name'], ENT_QUOTES, 'UTF-8') . ' <small class="text-muted">(Assistant)</small>';
+                                echo $tParts ? implode('<br>', $tParts) : 'No teacher';
+                                ?></td>
                                   <td><?= htmlspecialchars((string) $class['section'], ENT_QUOTES, 'UTF-8'); ?> Section</td>
 
                                   <td>
@@ -213,6 +218,8 @@
                                     <div class="dropdown-menu dropdown-menu-right">
                                       <a class="dropdown-item edit-action" href="#">Edit</a>
                                       <a class="dropdown-item remove-action" href="#">Remove</a>
+                                      <?php if (!empty($class['ct_name'])): ?><a class="dropdown-item remove-teacher-action" data-pos="1" data-name="<?= htmlspecialchars((string) $class['ct_name'], ENT_QUOTES, 'UTF-8') ?>" href="#">Remove class teacher</a><?php endif; ?>
+                                      <?php if (!empty($class['asst_name'])): ?><a class="dropdown-item remove-teacher-action" data-pos="2" data-name="<?= htmlspecialchars((string) $class['asst_name'], ENT_QUOTES, 'UTF-8') ?>" href="#">Remove assistant</a><?php endif; ?>
                                     </div>
                                   </td>
                                 </tr>
@@ -278,7 +285,7 @@
                     <label for="teacher">Teacher</label>
                     <select id="teacher" class="form-control select2" required name="teacher">
                       <?php
-                      $query = "SELECT * FROM staffs";
+                      $query = "SELECT * FROM staffs WHERE status = 1 ORDER BY first_name, last_name";
                       $stmt = $pdo->prepare($query);
                       $stmt->execute();
                       $teachers = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -531,7 +538,32 @@
         });
       });
 
-      // Assign class teacher
+    // Remove class teacher / assistant (past terms and marks are not touched)
+    document.body.addEventListener('click', function (event) {
+      const link = event.target.closest('.remove-teacher-action');
+      if (!link) return;
+      event.preventDefault();
+      const pos = link.dataset.pos;
+      const role = pos === '1' ? 'class teacher' : 'assistant class teacher';
+      const classId = link.closest('tr').dataset.id;
+      if (!confirm('Remove ' + link.dataset.name + ' as ' + role + ' of this class?')) return;
+      $.ajax({
+        type: 'POST',
+        url: 'remove_class_teacher.php',
+        data: { class: classId, position: pos },
+        dataType: 'json',
+        success: function (response) {
+          displayPopup(response.message, !!response.success);
+          if (response.success) setTimeout(function () { location.reload(); }, 1500);
+        },
+        error: function (xhr) {
+          const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Error occurred during request. Contact Admin';
+          displayPopup(msg, false);
+        },
+      });
+    });
+
+    // Assign class teacher
       document.querySelectorAll(".assign_class_form").forEach(function (form) {
         form.addEventListener("submit", function (event) {
           event.preventDefault();

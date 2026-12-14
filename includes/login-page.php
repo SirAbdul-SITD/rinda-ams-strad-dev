@@ -80,6 +80,12 @@ if (!function_exists('render_login_page')) {
         $redirect = (string) ($o['redirect'] ?? 'dashboard/');
         $edge = ($o['edge'] ?? 'torn') === 'wave' ? 'wave' : 'torn';
         $card = $o['card'] ?? null;      // another page's card instead of the sign-in form
+        // Set by includes/session-check.php when an account was signed out (e.g. disabled); shown once.
+        $notice = '';
+        if (session_status() === PHP_SESSION_ACTIVE && !empty($_SESSION['login_notice'])) {
+            $notice = (string) $_SESSION['login_notice'];
+            unset($_SESSION['login_notice']);
+        }
         $facts = [
             ['Did you know?', 'An octopus has three hearts and blue blood.'],
             ['Did you know?', 'Honey found in ancient Egyptian tombs was still good to eat.'],
@@ -486,7 +492,7 @@ if (!function_exists('render_login_page')) {
           <span class="label" id="btnLabel">Let me in</span>
           <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
-        <div class="msg" id="loginMsg" role="status" aria-live="polite"></div>
+        <div class="msg" id="loginMsg" role="status" aria-live="polite"><?= $e($notice) ?></div>
         <?php $blockLinks = array_filter($links, static fn($l) => empty($l['inline'])); if ($blockLinks): ?>
           <div class="extra">
             <?php foreach ($blockLinks as $l): ?><a href="<?= $e($l['href']) ?>"><?= $e($l['label']) ?></a><?php endforeach; ?>

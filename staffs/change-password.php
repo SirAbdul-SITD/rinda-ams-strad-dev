@@ -11,6 +11,8 @@ if (empty($_SESSION['user_id']) || ($_SESSION['portal'] ?? '') !== 'staff' || (i
     header('Location: login.php');
     exit;
 }
+require_once __DIR__ . '/../includes/session-check.php';
+account_session_enforce($pdo, 'staff', (int) $_SESSION['user_id'], __DIR__);
 $home = (string) ($_SESSION['after_password_change'] ?? '');
 if ($home === '' || str_contains($home, '://') || str_starts_with($home, '//') || str_contains($home, '\\') || preg_match('/[\r\n]/', $home)) {
     $home = 'academics/';

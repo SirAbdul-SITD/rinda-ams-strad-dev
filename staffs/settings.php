@@ -40,6 +40,10 @@ if (!empty($_SESSION['must_change_password'])) {
 
 // ---------- DB Connection ----------
 $pdo = create_pdo();
+
+// Disabled since signing in (HR > Staff status)? Sign out now, not at the next sign-in.
+require_once __DIR__ . '/../includes/session-check.php';
+account_session_enforce($pdo, 'staff', (int) $user_id, __DIR__);
 require_once __DIR__ . '/../includes/activity-log.php';
 activity_log_watch_posts('staffs', $pdo);
 require_once __DIR__ . '/../includes/school-info.php';

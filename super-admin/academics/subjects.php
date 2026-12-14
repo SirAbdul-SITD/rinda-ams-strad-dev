@@ -1,4 +1,5 @@
-<?php require('../settings.php'); ?>
+<?php require('../settings.php');
+require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
 <!doctype html>
 <html lang="en">
 
@@ -208,10 +209,9 @@
                 <div class="card shadow">
                   <div class="card-body">
                     <?php
-                    $query = "SELECT s.*, c.class, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name 
-                    FROM subjects s 
-                    INNER JOIN classes c ON s.class_id = c.id 
-                    LEFT JOIN staffs u ON s.assigned = u.id 
+                    $query = "SELECT s.*, c.class, " . subject_teacher_names_sql('s') . " AS teacher_name
+                    FROM subjects s
+                    INNER JOIN classes c ON s.class_id = c.id
                     WHERE s.status = 1 AND c.status = 1
                     ORDER BY s.class_id ASC";
 
@@ -271,6 +271,7 @@
                                 <div class="dropdown-menu dropdown-menu-right">
                                   <a class="dropdown-item edit-action" href="#">Edit</a>
                                   <a class="dropdown-item remove-action" href="#">Remove</a>
+                                  <?php if (!empty($subject['teacher_name'])): ?><a class="dropdown-item remove-subject-teacher" data-name="<?= htmlspecialchars((string) $subject['teacher_name'], ENT_QUOTES, 'UTF-8') ?>" href="#">Remove teacher</a><?php endif; ?>
                                 </div>
                               </td>
                             </tr>
@@ -342,7 +343,7 @@
                     <label for="teacher">Teacher</label>
                     <select id="teacher" class="form-control select2" required name="teacher">
                       <?php
-                      $query = "SELECT * FROM staffs ORDER BY `staffs`.`first_name` ASC";
+                      $query = "SELECT * FROM staffs WHERE status = 1 ORDER BY `staffs`.`first_name` ASC";
                       $stmt = $pdo->prepare($query);
                       $stmt->execute();
                       $teachers = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -497,6 +498,29 @@
       });
     });
 
+
+    // Remove the subject's teacher (marks and past results are not touched)
+    document.body.addEventListener('click', function (event) {
+      const link = event.target.closest('.remove-subject-teacher');
+      if (!link) return;
+      event.preventDefault();
+      const subjectId = link.closest('tr').dataset.id;
+      if (!confirm('Remove ' + link.dataset.name + ' as teacher of this subject?')) return;
+      $.ajax({
+        type: 'POST',
+        url: 'remove_subject_teacher.php',
+        data: { subject: subjectId },
+        dataType: 'json',
+        success: function (response) {
+          displayPopup(response.message, !!response.success);
+          if (response.success) setTimeout(function () { location.reload(); }, 1500);
+        },
+        error: function (xhr) {
+          const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Error occurred during request. Contact Admin';
+          displayPopup(msg, false);
+        },
+      });
+    });
 
     // Assign Class Teacher js
     document.querySelectorAll(".assign_subject_form").forEach(function (form) {

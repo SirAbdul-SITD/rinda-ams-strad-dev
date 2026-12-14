@@ -32,6 +32,10 @@ if (!empty($_SESSION['must_change_password'])) {
 
 // Create database connection
 $pdo = create_pdo();
+
+// Disabled, or admin access removed, since signing in? Sign out now, not at the next sign-in.
+require_once __DIR__ . '/../includes/session-check.php';
+account_session_enforce($pdo, 'admin', (int) $_SESSION['user_id'], __DIR__);
 require_once __DIR__ . '/../includes/activity-log.php';
 activity_log_watch_posts('admin', $pdo);
 require_once __DIR__ . '/../includes/school-info.php';

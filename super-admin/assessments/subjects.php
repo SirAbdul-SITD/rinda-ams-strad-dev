@@ -1,4 +1,5 @@
-<?php require('../settings.php'); ?>
+<?php require('../settings.php');
+require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
 <!doctype html>
 <html lang="en">
 
@@ -153,10 +154,9 @@
                 <div class="card shadow">
                   <div class="card-body">
                     <?php
-                    $query = "SELECT s.*, c.class, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name 
-                    FROM subjects s 
-                    INNER JOIN classes c ON s.class_id = c.id 
-                    LEFT JOIN staffs u ON s.assigned = u.id 
+                    $query = "SELECT s.*, c.class, " . subject_teacher_names_sql('s') . " AS teacher_name
+                    FROM subjects s
+                    INNER JOIN classes c ON s.class_id = c.id
                     WHERE s.status = 1 AND c.status = 1
                     ORDER BY s.class_id ASC";
 
@@ -279,7 +279,7 @@
                     <label for="teacher">Teacher</label>
                     <select id="teacher" class="form-control select2" required name="teacher">
                       <?php
-                      $query = "SELECT * FROM staffs ORDER BY `staffs`.`first_name` ASC";
+                      $query = "SELECT * FROM staffs WHERE status = 1 ORDER BY `staffs`.`first_name` ASC";
                       $stmt = $pdo->prepare($query);
                       $stmt->execute();
                       $teachers = $stmt->fetchAll(PDO::FETCH_ASSOC);

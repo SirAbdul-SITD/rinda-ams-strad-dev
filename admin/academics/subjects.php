@@ -152,11 +152,12 @@
                     FROM subjects s 
                     INNER JOIN classes c ON s.class_id = c.id 
                     LEFT JOIN staffs u ON s.assigned = u.id 
-                    WHERE s.status = 1 AND c.status = 1 AND s.assigned = :user
+                    WHERE s.status = 1 AND c.status = 1 AND (s.assigned = :user OR s.id IN (SELECT ast.subject_id FROM assigned_subjects ast WHERE ast.teacher_id = :user2))
                     ORDER BY s.class_id ASC";
 
                     $stmt = $pdo->prepare($query);
                     $stmt->bindParam(':user', $user_id);
+                    $stmt->bindParam(':user2', $user_id);
                     $stmt->execute();
                     $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
 

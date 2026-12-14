@@ -1,4 +1,5 @@
 <?php require('../settings.php');
+require_once __DIR__ . '/../../includes/subject-teacher.php';
 if (isset($_POST['session']) && isset($_POST['term'])) {
   $session = $_POST['session'];
   $term = $_POST['term'];
@@ -167,10 +168,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                 <div class="card shadow">
                   <div class="card-body">
                     <?php
-                    $query = "SELECT s.*, c.class, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name 
-                    FROM subjects s 
-                    INNER JOIN classes c ON s.class_id = c.id 
-                    LEFT JOIN staffs u ON s.assigned = u.id 
+                    $query = "SELECT s.*, c.class, " . subject_teacher_names_sql('s') . " AS teacher_name
+                    FROM subjects s
+                    INNER JOIN classes c ON s.class_id = c.id
                     WHERE c.status = 1
                       AND (s.status = 1 OR s.id IN (SELECT m.subject_id FROM assessment_marks m WHERE m.session = :psession AND m.term = :pterm))
                     ORDER BY s.class_id ASC";
@@ -221,7 +221,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                 </div>
                               </td>
                               <td>
-                                <?= $subject['teacher_name']; ?>
+                                <?= htmlspecialchars((string) $subject['teacher_name'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
                                 <?= $subject['class']; ?>
@@ -299,7 +299,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     <label for="teacher">Teacher</label>
                     <select id="teacher" class="form-control select2" required name="teacher">
                       <?php
-                      $query = "SELECT * FROM staffs ORDER BY `staffs`.`first_name` ASC";
+                      $query = "SELECT * FROM staffs WHERE status = 1 ORDER BY `staffs`.`first_name` ASC";
                       $stmt = $pdo->prepare($query);
                       $stmt->execute();
                       $teachers = $stmt->fetchAll(PDO::FETCH_ASSOC);
