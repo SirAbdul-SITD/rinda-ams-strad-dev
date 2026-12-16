@@ -77,7 +77,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         'student_state',
         'student_origin',
         'student_address',
-        'student_pos_in_family',
         'class_id',
         'student_juz_memorised',
         'student_kyh',

@@ -221,8 +221,8 @@ if (empty($ref)) {
                         <!-- Height and Weight -->
                         <div class="col-md-6">
                           <div class="form-group">
-                            <label for="student_pos_in_family">Position in the family *</label>
-                            <input id="student_pos_in_family" name="student_pos_in_family" type="number" class="form-control required">
+                            <label for="student_pos_in_family">Position in the family</label>
+                            <input id="student_pos_in_family" name="student_pos_in_family" type="number" min="1" class="form-control">
                           </div>
                         </div>
                         <div class="col-md-6">

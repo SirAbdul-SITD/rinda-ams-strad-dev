@@ -369,9 +369,9 @@ if ($application_info['status'] == 'Initiated') {
                         <!-- Height and Weight -->
                         <div class="col-md-6">
                           <div class="form-group">
-                            <label for="student_pos_in_family">Position in the family *</label>
+                            <label for="student_pos_in_family">Position in the family</label>
                             <input id="student_pos_in_family" name="student_pos_in_family" type="number"
-                              class="form-control" disabled required
+                              class="form-control" disabled
                               value="<?= htmlspecialchars((string) $application_info['student_pos_in_family'], ENT_QUOTES, 'UTF-8') ?>">
                           </div>
                         </div>
