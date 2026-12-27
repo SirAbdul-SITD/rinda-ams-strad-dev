@@ -1,0 +1,227 @@
+<?php
+/**
+ * The whole menu of the super-admin portal, in one place. It feeds the Control Panel,
+ * the side menu, the phone tab bar, the "Search or jump to" box and the page name
+ * in the top bar (see includes/ui.php).
+ *
+ * Addresses are written from the super-admin/ folder. 'match' lists other pages that
+ * belong to an item, so the right item is highlighted on them.
+ */
+$locked = empty($GLOBALS['is_owner']); // system pages: main super admin account only
+
+return [
+    'home' => 'administration/index.php',
+
+    // Phone tab bar: label, icon, address, and the pages it stands for ('academics/' = every page in that folder).
+    'tabs' => [
+        ['label' => 'Home', 'icon' => 'home', 'href' => 'administration/index.php'],
+        ['label' => 'Students', 'icon' => 'users', 'href' => 'academics/students.php', 'match' => ['academics/']],
+        ['label' => 'Fees', 'icon' => 'credit-card', 'href' => 'administration/invoices.php',
+         'match' => ['administration/invoice.php', 'administration/create-invoices.php', 'administration/fees.php', 'administration/update-invoice-status.php']],
+        ['label' => 'Messages', 'icon' => 'mail', 'href' => 'messages/index.php', 'match' => ['messages/']],
+    ],
+
+    // The Control Panel (the grid button in the top bar): name, icon, address, section it stands for.
+    'panel' => [
+        ['Administration', 'cpu', 'administration/index.php', 'administration'],
+        ['Academics', 'user-plus', 'academics/index.php', 'academics'],
+        ['E-Learning', 'trello', 'lms/index.php', 'lms'],
+        ['Messages', 'mail', 'messages/index.php', 'messages'],
+        ['Shop', 'shopping-bag', 'shop/index.php', 'shop'],
+        ['HR', 'users', 'hr/index.php', 'hr'],
+        ['Assessments', 'check-circle', 'assessments/index.php', 'assessments'],
+        ['Settings', 'settings', 'settings/index.php', 'settings'],
+    ],
+
+    'modules' => [
+        'administration' => ['label' => 'Administration', 'short' => 'Admin', 'icon' => 'home', 'menu' => [
+            ['label' => 'Dashboard', 'href' => 'administration/index.php', 'icon' => 'grid'],
+            ['heading' => 'Finance'],
+            ['label' => 'General Fees', 'href' => 'administration/fees.php', 'icon' => 'layers'],
+            ['label' => 'Student Invoices', 'href' => 'administration/invoices.php', 'icon' => 'file-text',
+             'match' => ['administration/invoice.php', 'administration/update-invoice-status.php']],
+            ['label' => 'Create Invoices', 'href' => 'administration/create-invoices.php', 'icon' => 'plus-square'],
+            ['label' => 'School Expenses', 'href' => 'administration/expenses.php', 'icon' => 'credit-card'],
+            ['heading' => 'School'],
+            ['label' => 'Academic Calendar', 'href' => 'administration/calendar.php', 'icon' => 'calendar'],
+            ['label' => 'Notice Board', 'href' => 'administration/notice-board.php', 'icon' => 'bell'],
+            ['heading' => 'Services'],
+            ['label' => 'Hostel', 'icon' => 'home', 'children' => [
+                ['label' => 'Hostels', 'href' => 'administration/hostel.php'],
+                ['label' => 'Rooms', 'href' => 'administration/room-types.php'],
+                ['label' => 'Membership', 'href' => 'administration/hostel-membership.php'],
+            ]],
+            ['label' => 'Transport', 'icon' => 'truck', 'children' => [
+                ['label' => 'Vehicles', 'href' => 'administration/vehicles.php'],
+                ['label' => 'Drivers', 'href' => 'administration/drivers.php'],
+                ['label' => 'Routes', 'href' => 'administration/route.php'],
+                ['label' => 'Shuttle Plans', 'href' => 'administration/shuttle.php'],
+                ['label' => 'Shuttle Members', 'href' => 'administration/shuttle-membership.php'],
+            ]],
+            ['label' => 'Meals', 'icon' => 'coffee', 'children' => [
+                ['label' => 'Breakfast Plans', 'href' => 'administration/breakfast.php'],
+                ['label' => 'Breakfast Members', 'href' => 'administration/breakfast-membership.php'],
+                ['label' => 'Lunch Plans', 'href' => 'administration/lunch.php'],
+                ['label' => 'Lunch Members', 'href' => 'administration/lunch-membership.php'],
+            ]],
+            ['label' => 'Special Programs', 'icon' => 'star', 'children' => [
+                ['label' => 'IEP Plans', 'href' => 'administration/iep.php'],
+                ['label' => 'IEP Members', 'href' => 'administration/iep-membership.php'],
+                ['label' => 'Shadow Plans', 'href' => 'administration/shadow.php'],
+                ['label' => 'Shadow Members', 'href' => 'administration/shadow-membership.php'],
+                ['label' => 'Islamiyyah Fees', 'href' => 'administration/islamiyyah-fees.php'],
+                ['label' => 'Islamiyyah Invoices', 'href' => 'administration/islamiyyah.php'],
+                ['label' => 'Islamiyyah Members', 'href' => 'administration/islamiyyah-membership.php'],
+            ]],
+        ]],
+
+        'academics' => ['label' => 'Academics', 'icon' => 'award', 'menu' => [
+            ['label' => 'Dashboard', 'href' => 'academics/index.php', 'icon' => 'grid'],
+            ['heading' => 'Students'],
+            ['label' => 'Students', 'href' => 'academics/students.php', 'icon' => 'users',
+             'match' => ['academics/student.php', 'academics/edit_student.php', 'academics/select-student.php', 'academics/link-student.php']],
+            ['label' => 'Parents', 'href' => 'academics/parents.php', 'icon' => 'user-check',
+             'match' => ['academics/parent.php', 'academics/add_parent.php', 'academics/edit_parent.php', 'academics/manage_parents.php',
+                         'academics/add_student_parent.php', 'academics/message-parent.php']],
+            ['label' => 'ID Cards', 'href' => 'academics/id-cards.php', 'icon' => 'credit-card'],
+            ['label' => 'Import Students', 'href' => 'academics/import-students.php', 'icon' => 'upload'],
+            ['heading' => 'Classes'],
+            ['label' => 'Classes', 'href' => 'academics/classes.php', 'icon' => 'home'],
+            ['label' => 'Sections', 'href' => 'academics/section.php', 'icon' => 'copy'],
+            ['label' => 'Subjects', 'href' => 'academics/subjects.php', 'icon' => 'server'],
+            ['label' => 'Timetable', 'href' => 'academics/timetable.php', 'icon' => 'clock'],
+            ['label' => 'Student Groups', 'href' => 'academics/groups.php', 'icon' => 'layers'],
+            ['label' => 'Class Management', 'href' => 'academics/class_management.php', 'icon' => 'fast-forward',
+             'match' => ['academics/update_students_class.php']],
+            ['label' => 'Promote Students', 'href' => 'academics/promotion.php', 'icon' => 'trending-up'],
+            ['heading' => 'Admissions'],
+            ['label' => 'Applications', 'href' => 'academics/applications.php', 'icon' => 'file-plus',
+             'match' => ['academics/process.php', 'academics/application-status.php', 'academics/update-application-status.php', 'academics/blank-page.php']],
+            ['label' => 'Admitted Students', 'href' => 'academics/admissions.php', 'icon' => 'file-text'],
+            ['label' => 'Admit New Student', 'href' => 'academics/admit_student.php', 'icon' => 'user-plus'],
+            ['label' => 'Enroll into Islamiyyah', 'href' => 'academics/enroll_student.php', 'icon' => 'book-open'],
+            ['heading' => 'Leavers'],
+            ['label' => 'Disable Students', 'href' => 'academics/disable-student.php', 'icon' => 'slash'],
+            ['label' => 'Delete Students', 'href' => 'academics/delete-student.php', 'icon' => 'trash-2'],
+        ]],
+
+        'assessments' => ['label' => 'Assessments', 'icon' => 'check-circle', 'menu' => [
+            ['label' => 'Dashboard', 'href' => 'assessments/index.php', 'icon' => 'grid'],
+            ['heading' => 'Marks'],
+            ['label' => 'Mark by Subject', 'href' => 'assessments/subjects.php', 'icon' => 'check-circle',
+             'match' => ['assessments/subject-assessment.php']],
+            ['label' => 'Mark by Student', 'href' => 'assessments/students.php', 'icon' => 'user-check',
+             'match' => ['assessments/student-assessment.php']],
+            ['label' => 'Assessment Types', 'href' => 'assessments/assessment-types.php', 'icon' => 'sliders'],
+            ['heading' => 'Results'],
+            ['label' => 'Process Results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',
+             'match' => ['assessments/student-remark.php']],
+            ['label' => 'Broadsheet', 'href' => 'assessments/broadsheet.php', 'icon' => 'grid'],
+            ['label' => 'Edit Past Results', 'href' => 'assessments/past-results.php', 'icon' => 'tool',
+             'match' => ['assessments/past-students.php', 'assessments/past-subjects.php', 'assessments/past-student-assessment.php', 'assessments/past-subject-assessment.php']],
+        ]],
+
+        'lms' => ['label' => 'E-Learning', 'icon' => 'book-open', 'menu' => [
+            ['label' => 'Dashboard', 'href' => 'lms/index.php', 'icon' => 'grid'],
+            ['heading' => 'Teaching'],
+            ['label' => 'Lesson notes', 'href' => 'lms/lesson-notes.php', 'icon' => 'book',
+             'match' => ['lms/courses.php', 'lms/course-details.php', 'lms/chat.php']],
+            ['label' => 'Scheme of work', 'href' => 'lms/scheme.php', 'icon' => 'calendar'],
+            ['label' => 'Curriculum', 'href' => 'lms/curriculum.php', 'icon' => 'layers',
+             'match' => ['lms/nigerian-curriculum.php', 'lms/view-plan.php', 'lms/view-content.php']],
+            ['heading' => 'Materials'],
+            ['label' => 'All materials', 'href' => 'lms/materials.php', 'icon' => 'folder',
+             'match' => ['lms/audio.php', 'lms/videos.php', 'lms/documents.php', 'lms/file-manager.php']],
+            ['label' => 'Add material', 'href' => 'lms/upload.php', 'icon' => 'plus'],
+            ['heading' => 'Homework'],
+            ['label' => 'Assignments', 'href' => 'lms/assignments.php', 'icon' => 'clipboard'],
+        ]],
+
+        'messages' => ['label' => 'Messages', 'icon' => 'mail', 'menu' => [
+            ['label' => 'Dashboard', 'href' => 'messages/index.php', 'icon' => 'grid'],
+            ['heading' => 'Send'],
+            ['label' => 'Send a message', 'href' => 'messages/compose.php', 'icon' => 'send',
+             'match' => ['messages/teacher-message.php', 'messages/staff-message.php', 'messages/student-message.php',
+                         'messages/teacher-notification.php', 'messages/staff-notification.php', 'messages/student-notification.php']],
+            ['label' => 'Templates', 'href' => 'messages/templates.php', 'icon' => 'file-text', 'match' => ['messages/choose-templates.php']],
+            ['label' => 'Sent messages', 'href' => 'messages/sent.php', 'icon' => 'inbox'],
+            ['heading' => 'Contacts'],
+            ['label' => 'Parents', 'href' => 'messages/parent-contacts.php', 'icon' => 'users'],
+            ['label' => 'Teachers', 'href' => 'messages/teacher-contacts.php', 'icon' => 'user-check'],
+            ['label' => 'Staff', 'href' => 'messages/staff-contacts.php', 'icon' => 'briefcase'],
+            ['label' => 'Students', 'href' => 'messages/student-contacts.php', 'icon' => 'smile'],
+            ['heading' => 'Support'],
+            ['label' => 'Support Tickets', 'href' => 'messages/support-tickets.php', 'icon' => 'life-buoy'],
+            ['label' => 'WhatsApp replies', 'href' => 'messages/whatsapp-replies.php', 'icon' => 'message-circle'],
+        ]],
+
+        'hr' => ['label' => 'HR', 'icon' => 'briefcase', 'menu' => [
+            ['label' => 'Dashboard', 'href' => 'hr/index.php', 'icon' => 'grid'],
+            ['heading' => 'Staff'],
+            ['label' => 'Staff Directory', 'href' => 'hr/staffs.php', 'icon' => 'users',
+             'match' => ['hr/add-staff.php', 'hr/staff.php', 'hr/edit_staff.php']],
+            ['label' => 'Departments', 'href' => 'hr/department.php', 'icon' => 'briefcase'],
+            ['label' => 'Designations', 'href' => 'hr/designation.php', 'icon' => 'book'],
+            ['heading' => 'Attendance'],
+            ['label' => 'Attendance', 'href' => 'hr/attendance.php', 'icon' => 'calendar'],
+            ['label' => 'Monthly Summary', 'href' => 'hr/attendance-summary.php', 'icon' => 'bar-chart-2'],
+            ['label' => 'Import Fingerprint Log', 'href' => 'hr/attendance-import.php', 'icon' => 'upload'],
+            ['label' => 'Fingerprints', 'href' => 'hr/fingerprints.php', 'icon' => 'cpu'],
+            ['heading' => 'Leave'],
+            ['label' => 'Leave Applications', 'href' => 'hr/leave-application.php', 'icon' => 'file-text'],
+            ['label' => 'Pending Requests', 'href' => 'hr/pending-leave.php', 'icon' => 'clock'],
+            ['label' => 'Approved Leave', 'href' => 'hr/approved-leave.php', 'icon' => 'check-square'],
+            ['label' => 'Leave Balances', 'href' => 'hr/leave-balances.php', 'icon' => 'pie-chart'],
+            ['label' => 'Leave Categories', 'href' => 'hr/leave-category.php', 'icon' => 'copy'],
+            ['heading' => 'Pay & discipline'],
+            ['label' => 'Payroll', 'href' => 'hr/payroll.php', 'icon' => 'dollar-sign',
+             'match' => ['hr/view-payslip.php', 'hr/payroll-export.php']],
+            ['label' => 'Salary Structure', 'href' => 'hr/salary-structure.php', 'icon' => 'layers'],
+            ['label' => 'Loans & Advances', 'href' => 'hr/loans.php', 'icon' => 'credit-card'],
+            ['label' => 'HR Settings', 'href' => 'hr/payroll-settings.php', 'icon' => 'sliders'],
+            ['label' => 'Penalties', 'href' => 'hr/penalties.php', 'icon' => 'alert-triangle', 'match' => ['hr/view-penalty.php']],
+            ['label' => 'Penalty Types', 'href' => 'hr/penalties-types.php', 'icon' => 'list'],
+            ['heading' => 'Communication'],
+            ['label' => 'Message Staff', 'href' => 'hr/message.php', 'icon' => 'mail'],
+        ]],
+
+        'shop' => ['label' => 'Shop', 'icon' => 'shopping-bag', 'menu' => [
+            ['label' => 'Dashboard', 'href' => 'shop/index.php', 'icon' => 'grid'],
+            ['heading' => 'Store'],
+            ['label' => 'Categories', 'href' => 'shop/categories.php', 'icon' => 'tag'],
+            ['label' => 'Products', 'href' => 'shop/products.php', 'icon' => 'package'],
+            ['label' => 'Orders', 'href' => 'shop/orders.php', 'icon' => 'shopping-bag'],
+        ]],
+
+        'settings' => ['label' => 'Settings', 'icon' => 'settings', 'foot' => true, 'menu' => [
+            ['heading' => 'School'],
+            ['label' => 'School & Term', 'href' => 'settings/index.php', 'icon' => 'settings'],
+            ['label' => 'Academic Years', 'href' => 'settings/sessions.php', 'icon' => 'calendar'],
+            ['label' => 'Grading', 'href' => 'settings/grading.php', 'icon' => 'award'],
+            ['label' => 'Look & colours', 'href' => 'settings/appearance.php', 'icon' => 'droplet'],
+            ['label' => 'Email design', 'href' => 'settings/email-design.php', 'icon' => 'mail'],
+            ['label' => 'AI drafting', 'href' => 'settings/ai.php', 'icon' => 'zap', 'locked' => $locked],
+            ['label' => 'SMS & WhatsApp', 'href' => 'settings/messaging.php', 'icon' => 'message-square', 'locked' => $locked],
+            ['heading' => 'Access'],
+            ['label' => 'Permissions', 'href' => 'settings/permissions.php', 'icon' => 'shield'],
+            ['label' => 'Activity Log', 'href' => 'settings/activity-log.php', 'icon' => 'activity'],
+            ['heading' => 'Data'],
+            ['label' => 'Backup', 'href' => 'settings/backup.php', 'icon' => 'database', 'locked' => $locked],
+            ['label' => 'Student photos', 'href' => 'settings/photos.php', 'icon' => 'image', 'locked' => $locked],
+            ['label' => 'Database update', 'href' => 'settings/db-update.php', 'icon' => 'refresh-cw', 'locked' => $locked],
+        ]],
+
+        // Not in the Control Panel: opened from the user menu at the top right.
+        'profile' => ['label' => 'My account', 'icon' => 'user', 'hidden' => true, 'menu' => [
+            ['label' => 'Profile', 'href' => 'profile/index.php', 'icon' => 'user'],
+            ['label' => 'Password and sign-in', 'href' => 'profile/settings.php', 'icon' => 'lock'],
+        ]],
+    ],
+
+    'user' => [
+        ['label' => 'My profile', 'href' => 'profile/index.php', 'icon' => 'user'],
+        ['label' => 'Password and sign-in', 'href' => 'profile/settings.php', 'icon' => 'lock'],
+        ['label' => 'School settings', 'href' => 'settings/index.php', 'icon' => 'settings'],
+    ],
+    'logout' => 'logout.php',
+];

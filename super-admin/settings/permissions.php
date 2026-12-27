@@ -127,8 +127,8 @@ try {
 $admins = $pdo->query('SELECT id, first_name, last_name, email, status, type FROM super_admin ORDER BY first_name')->fetchAll(PDO::FETCH_ASSOC);
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">

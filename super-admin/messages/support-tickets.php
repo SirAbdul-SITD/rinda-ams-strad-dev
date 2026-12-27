@@ -169,8 +169,8 @@ if (!$dbError && !$ticket) {
 $fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <style>
   .ticket-msg { border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; max-width: 760px; }

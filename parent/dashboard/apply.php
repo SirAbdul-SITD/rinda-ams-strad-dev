@@ -12,8 +12,6 @@
     <title>New Application | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
     <!-- Simple bar CSS -->
     <link rel="stylesheet" href="../css/simplebar.css">
-    <!-- Fonts CSS -->
-    <link href="../overpass-font.css" rel="stylesheet">
     <!-- Icons CSS -->
     <link rel="stylesheet" href="../css/feather.css">
     <link rel="stylesheet" href="../css/select2.css">
@@ -25,8 +23,7 @@
     <!-- Date Range Picker CSS -->
     <link rel="stylesheet" href="../css/daterangepicker.css">
     <!-- App CSS -->
-    <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-    <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+    <link rel="stylesheet" href="../css/app-light.css">
     <style>
         .card {
             border-radius: 8px;
@@ -76,18 +73,19 @@
             }
         }
     </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
     <div class="wrapper">
-        <?php include('../includes/header.php'); ?>
-        <?php include('../includes/sidebar.php'); ?>
+        <?php rinda_ui_top(); ?>
+        <?php rinda_ui_menu(); ?>
         <main role="main" class="main-content">
             <div class="container-fluid">
                 <div class="row justify-content-center">
                     <div class="col-12 ">
                         <h3 class="page-title mt-5">New Student Admission</h3>
-                        <p>Fill the form below to sbmit a new student application. all field marked by astrix (*) most be filled</p>
+                        <p>Fill in the form below to submit a new student application. All fields marked with an asterisk (*) must be filled in.</p>
                         <div class="card my-4">
                             <div class="card-header">
                                 <strong>Admission Form</strong>
@@ -641,8 +639,6 @@
     <script src="../js/simplebar.min.js"></script>
     <script src='../js/daterangepicker.js'></script>
     <script src='../js/jquery.stickOnScroll.js'></script>
-    <script src="../js/tinycolor-min.js"></script>
-    <script src="../js/config.js"></script>
     <script src="../js/d3.min.js"></script>
     <script src="../js/topojson.min.js"></script>
     <script src="../js/datamaps.all.min.js"></script>
@@ -1600,7 +1596,6 @@
       });
     });
   </script> -->
-<?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 </body>
 
 </html>

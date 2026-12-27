@@ -8,7 +8,6 @@ $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $penalties = hr_self_penalties($pdo, (int) $user_id);
 
 $pageTitle = 'My Penalties';
-$sidebarFile = __DIR__ . '/sidebar.php';
 require __DIR__ . '/../includes/page-top.php';
 ?>
       <div class="container-fluid">

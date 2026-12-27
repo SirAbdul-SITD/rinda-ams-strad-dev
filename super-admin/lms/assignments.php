@@ -23,8 +23,8 @@ if (($tooLarge = csrf_post_too_large()) !== '') {
 asg_ui_post($pdo, $asgViewer);
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <?= asg_ui_html($pdo, $asgViewer) ?>

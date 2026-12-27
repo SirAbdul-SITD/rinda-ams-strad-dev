@@ -41,7 +41,6 @@ if ($waitingNotes) {
 }
 
 $pageTitle = 'E-learning';
-$sidebarFile = __DIR__ . '/sidebar.php';
 $extraHead = dash_css();
 require __DIR__ . '/../includes/page-top.php';
 ?>
@@ -50,7 +49,7 @@ require __DIR__ . '/../includes/page-top.php';
     <div class="col-12">
       <?= dash_header('E-learning', date('l, j F Y')) ?>
 
-      <div class="row">
+      <div class="stats is-4">
         <?= dash_kpi('Materials', number_format($total), dash_plural($new30, 'new item') . ' in 30 days', 'folder', 'primary', 'materials.php') ?>
         <?= dash_kpi('For parents', number_format($byAudience['parents']), 'Shown to parents of the class', 'users', 'success', 'materials.php?audience=parents') ?>
         <?= dash_kpi('Lesson notes', number_format(array_sum($noteCounts)), number_format($noteCounts['approved']) . ' approved · ' . number_format($noteCounts['submitted']) . ' waiting', 'book-open', 'warning', $ac . 'lesson-notes.php') ?>

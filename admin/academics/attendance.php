@@ -78,7 +78,6 @@ for ($w = $monday, $n = 1; $w <= $end && $n <= 20; $w = strtotime('+1 week', $w)
 $dayNames = array_slice(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 0, $dayCount);
 $termNames = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
 
-$sidebarFile = __DIR__ . '/sidebar.php';
 require __DIR__ . '/../includes/page-top.php';
 ?>
   <div class="container-fluid">

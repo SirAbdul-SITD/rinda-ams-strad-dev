@@ -56,16 +56,13 @@ if (!is_string($_POST['session'] ?? null) || !in_array((int) ($_POST['term'] ?? 
   <title>Results | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
@@ -116,12 +113,13 @@ if (!is_string($_POST['session'] ?? null) || !in_array((int) ($_POST['term'] ?? 
     }
   </style>
   <?= result_print_css() ?>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php include('../includes/header.php'); ?>
-    <?php include('../includes/sidebar.php'); ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <?= result_print_heading($school_name, $term_name, $session) ?>
@@ -400,12 +398,12 @@ if (!is_string($_POST['session'] ?? null) || !in_array((int) ($_POST['term'] ?? 
             <div class="card shadow">
               <div class="card-body">
 
-                <table class="table table-borderless table-hover">
+                <table class="table table-borderless table-hover" data-sum="TOTAL MARKS,SUBJECT GRADE" data-sum-none="No marks yet">
                   <thead>
                     <tr>
-                      <th style='color: black'>SUBJECTS</th>
+                      <th>SUBJECTS</th>
 
-                      <?php for ($ci = 1; $ci <= $GRADE_BEST_CA; $ci++): ?><th style='color: black'>CA <?= $ci ?></th><?php endfor; ?>
+                      <?php for ($ci = 1; $ci <= $GRADE_BEST_CA; $ci++): ?><th>CA <?= $ci ?></th><?php endfor; ?>
                       <?php
                       $exams = 'Exams';
                       $query_check_assessment_type = "SELECT * FROM assessment_types WHERE class_id = :class_id AND assessment_type = :exams";
@@ -414,12 +412,12 @@ if (!is_string($_POST['session'] ?? null) || !in_array((int) ($_POST['term'] ?? 
                       $stmt_check_assessment_type->bindParam(':exams', $exams);
                       $stmt_check_assessment_type->execute();
                       $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                      echo "<td style='color: black'>" . htmlspecialchars((string) ($assessment_type['assessment_type'] ?? $exams), ENT_QUOTES, 'UTF-8') . "</td>";
+                      echo "<th>" . htmlspecialchars((string) ($assessment_type['assessment_type'] ?? $exams), ENT_QUOTES, 'UTF-8') . "</th>";
 
                       ?>
-                      <th style='color: black'>TOTAL MARKS</th>
-                      <th style='color: black'>SUBJECT GRADE</th>
-                      <th style='color: black'>HIGHEST SCORE</th>
+                      <th>TOTAL MARKS</th>
+                      <th>SUBJECT GRADE</th>
+                      <th>HIGHEST SCORE</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -557,12 +555,12 @@ if (!is_string($_POST['session'] ?? null) || !in_array((int) ($_POST['term'] ?? 
               <div class="card shadow">
                 <div class="card-body">
 
-                  <table class="table table-borderless table-hover">
+                  <table class="table table-borderless table-hover" data-sum="TOTAL MARKS,SUBJECT GRADE" data-sum-none="No marks yet">
                     <thead>
                       <tr>
-                        <th style='color: black'>SUBJECTS</th>
+                        <th>SUBJECTS</th>
 
-                        <?php for ($ci = 1; $ci <= $GRADE_BEST_CA; $ci++): ?><th style='color: black'>CA <?= $ci ?></th><?php endfor; ?>
+                        <?php for ($ci = 1; $ci <= $GRADE_BEST_CA; $ci++): ?><th>CA <?= $ci ?></th><?php endfor; ?>
                         <?php
                         $exams = 'Exams';
                         $query_check_assessment_type = "SELECT * FROM assessment_types WHERE class_id = :class_id AND assessment_type = :exams";
@@ -571,12 +569,12 @@ if (!is_string($_POST['session'] ?? null) || !in_array((int) ($_POST['term'] ?? 
                         $stmt_check_assessment_type->bindParam(':exams', $exams);
                         $stmt_check_assessment_type->execute();
                         $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                        echo "<td style='color: black'>" . htmlspecialchars((string) ($assessment_type['assessment_type'] ?? $exams), ENT_QUOTES, 'UTF-8') . "</td>";
+                        echo "<th>" . htmlspecialchars((string) ($assessment_type['assessment_type'] ?? $exams), ENT_QUOTES, 'UTF-8') . "</th>";
 
                         ?>
-                        <th style='color: black'>TOTAL MARKS</th>
-                        <th style='color: black'>SUBJECT GRADE</th>
-                        <th style='color: black'>HIGHEST SCORE</th>
+                        <th>TOTAL MARKS</th>
+                        <th>SUBJECT GRADE</th>
+                        <th>HIGHEST SCORE</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -690,20 +688,9 @@ if (!is_string($_POST['session'] ?? null) || !in_array((int) ($_POST['term'] ?? 
           </button>
         </div>
         <div class="modal-body m2">
-          <div class="row">
-
-            <span class="col-4 text-center">
-              <?php foreach ($GRADING as $gb): ?><p><?= htmlspecialchars(grade_range_label($gb)) ?></p><?php endforeach; ?>
-            </span>
-            <span class="col-4 text-center">
-              <?php foreach ($GRADING as $gb): ?><p>--------------------</p><?php endforeach; ?>
-            </span>
-            <span class="col-4 text-left">
-              <?php foreach ($GRADING as $gb): ?><p>'<?= htmlspecialchars($gb['grade']) ?>'<?= trim((string) $gb['remark']) !== '' ? ' (' . htmlspecialchars($gb['remark']) . ')' : '' ?></p><?php endforeach; ?>
-            </span>
-
-
-          </div>
+          <table class="table table-sm mb-0 no-stack grade-key"><thead><tr><th>Marks</th><th>Grade</th></tr></thead><tbody>
+              <?php foreach ($GRADING as $gb): ?><tr><td><?= htmlspecialchars(grade_range_label($gb)) ?></td><td><strong><?= htmlspecialchars($gb['grade']) ?></strong><?= trim((string) $gb['remark']) !== '' ? ' (' . htmlspecialchars($gb['remark']) . ')' : '' ?></td></tr><?php endforeach; ?>
+            </tbody></table>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary w-100" data-dismiss="modal">Close</button>
@@ -829,7 +816,6 @@ if (!is_string($_POST['session'] ?? null) || !in_array((int) ($_POST['term'] ?? 
   <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
 
   <!-- Menu Modal -->
-  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 
   </main> <!-- main -->
 
@@ -841,8 +827,6 @@ if (!is_string($_POST['session'] ?? null) || !in_array((int) ($_POST['term'] ?? 
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script src='../js/jquery.validate.min.js'></script>

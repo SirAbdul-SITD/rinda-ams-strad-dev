@@ -49,8 +49,8 @@ if ($waitingNotes) {
 
 $extraHead = dash_css();
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
@@ -58,7 +58,7 @@ require_once __DIR__ . '/sidebar.php';
       <div class="col-12">
         <?= dash_header('Learning (LMS)', date('l, j F Y')) ?>
 
-        <div class="row">
+        <div class="stats is-4">
           <?= dash_kpi('Materials', number_format($total), dash_plural($new30, 'new item') . ' in 30 days', 'folder', 'primary', 'materials.php') ?>
           <?= dash_kpi('For parents', number_format($byAudience['parents']), 'Shown to parents of the class', 'users', 'success', 'materials.php?audience=parents') ?>
           <?= dash_kpi('For teachers', number_format($byAudience['teachers']), number_format($byAudience['management']) . ' management only', 'briefcase', 'info', 'materials.php?audience=teachers') ?>

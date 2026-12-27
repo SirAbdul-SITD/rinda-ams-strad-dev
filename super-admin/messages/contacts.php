@@ -75,8 +75,8 @@ $file = ['parents' => 'parent-contacts.php', 'teachers' => 'teacher-contacts.php
 $pageTitle  = MESSAGE_AUDIENCES[$audience]['label'] . ' contacts';
 $activePage = 'contacts';
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">

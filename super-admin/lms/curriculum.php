@@ -12,8 +12,8 @@ require_once __DIR__ . '/../../includes/curriculum-ui.php';
 $curViewer = ['self' => 'curriculum.php', 'notes' => null, 'scheme' => 'scheme.php'];
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <?= cur_html($curViewer) ?>

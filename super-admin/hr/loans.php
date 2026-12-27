@@ -153,8 +153,8 @@ foreach (dash_rows($pdo, 'SELECT r.*, p.month FROM staff_loan_repayments r LEFT 
 
 $extraHead = dash_css();
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
@@ -163,7 +163,7 @@ require_once __DIR__ . '/sidebar.php';
         <?= dash_header('Loans & salary advances', 'Repaid automatically from payslips each month', '<a class="btn btn-outline-primary mr-2" href="payroll.php"><span class="fe fe-arrow-left mr-1"></span>Payroll</a><button class="btn btn-primary" data-toggle="modal" data-target="#addLoan"><span class="fe fe-plus mr-1"></span>New loan / advance</button>') ?>
         <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
 
-        <div class="row">
+        <div class="stats is-4">
           <?= dash_kpi('Outstanding', $money($outstanding), 'still owed to the school', 'credit-card', 'warning') ?>
           <?= dash_kpi('Next payroll', $money($monthlyTotal), 'will be deducted', 'calendar', 'primary') ?>
           <?= dash_kpi('Active loans', (string) count(array_filter($loans, fn($l) => $l['status'] === 'active')), '', 'users', 'info') ?>

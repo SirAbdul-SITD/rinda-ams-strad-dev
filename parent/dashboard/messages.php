@@ -74,8 +74,8 @@ $unread = count(array_filter($list, fn($m) => !$m['read_at']));
     .msg-body { white-space: pre-wrap; word-wrap: break-word; }
   </style>
   <div class="wrapper">
-    <?php include('../includes/header.php'); ?>
-    <?php include('../includes/sidebar.php'); ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">

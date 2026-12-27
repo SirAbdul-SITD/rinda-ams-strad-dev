@@ -23,8 +23,8 @@ if (isset($_POST['breakfast_id'], $_POST['student_id'], $_POST['amount_fare']) &
 
 <body class="vertical  light  ">
     <div class="wrapper">
-        <?php include('../includes/header.php'); ?>
-        <?php include('../includes/sidebar.php'); ?>
+        <?php rinda_ui_top(); ?>
+        <?php rinda_ui_menu(); ?>
         <main role="main" class="main-content">
             <div class="container-fluid">
                 <div class="row justify-content-center">
@@ -100,7 +100,6 @@ if (isset($_POST['breakfast_id'], $_POST['student_id'], $_POST['amount_fare']) &
                 </div> <!-- .row -->
             </div> <!-- .container-fluid -->
             <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
-            <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
         </main> <!-- main -->
     </div> <!-- .wrapper -->
     <!-- Page-specific scripts -->

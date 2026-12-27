@@ -11,8 +11,6 @@
   <title>Products - Shop | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/select2.css">
@@ -24,8 +22,7 @@
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
@@ -204,12 +201,13 @@
       }
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php include('../includes/header.php'); ?>
-    <?php include('../includes/sidebar.php'); ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <?php
       // Fetch products from the database
@@ -249,7 +247,7 @@
                           <span class="badge badge-primary position-absolute p-1" style="top: 10px; left: 0;   border-top-left-radius: 0px; border-bottom-left-radius: 0px;">
                             <?= htmlspecialchars((string) $product['category_name'], ENT_QUOTES, 'UTF-8') ?>
                           </span>
-                          <img src="<?= htmlspecialchars(school_upload_url($SCH, 'shop/')) ?><?= rawurlencode(basename((string) $product['image_url'])) ?>" class="card-img-top h-60" alt="Product Image">
+                          <?php if (trim((string) $product['image_url']) !== ''): ?><img src="<?= htmlspecialchars(school_upload_url($SCH, 'shop/')) ?><?= rawurlencode(basename((string) $product['image_url'])) ?>" class="card-img-top h-60" alt="<?= htmlspecialchars((string) $product['name'], ENT_QUOTES, 'UTF-8') ?>"><?php else: ?><div class="no-photo"><i class="fe fe-shopping-bag" aria-hidden="true"></i></div><?php endif; ?>
                           <div class="card-body d-flex flex-column">
                             <h5 class="card-title">
                               <?= htmlspecialchars((string) $product['name'], ENT_QUOTES, 'UTF-8') ?>
@@ -374,7 +372,7 @@
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="editModelLabel">Purcase</h5>
+              <h5 class="modal-title" id="editModelLabel">Purchase</h5>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
               </button>
@@ -385,10 +383,10 @@
                   <img src="" class="img-thumbnail mt-2 col-12" id="edit-product-thumbnail" alt="Product Image" style="align-self: center;">
                 </div>
                 <div class="form-group col-12 align-self-center">
-                  <label for="edit-product-quantity" class="col-form-label">Stock:</label>
+                  <label for="edit-product-quantity" class="col-form-label">Quantity:</label>
                   <input type="number" class="form-control" id="product-quantity" name="product-quantity" value='1' required>
                 </div>
-                You're about to purcase <span id="edit-product-name"></span> at ₦<span id="edit-product-price"></span>/1. Click on the "Buy" button to proceed with your order.
+                You're about to purchase <span id="edit-product-name"></span> at ₦<span id="edit-product-price"></span>/1. Click on the "Buy" button to proceed with your order.
 
                 <input type="hidden" id="product-id" name="product_id">
                 <input type="hidden" id="p-price" name="p-price" required>
@@ -429,7 +427,7 @@
 
 
       <!-- Loading Modal -->
-      <div class="modal fade" id="loadingModal" tabindex="-1" role="dialog" aria-labelledby="loadingModalTitle" aria-hidden="true">
+      <div class="modal" id="loadingModal" tabindex="-1" role="dialog" aria-labelledby="loadingModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="card col-12 loader">
             <div class="mt-4" style="align-self: center">
@@ -449,7 +447,6 @@
 
 
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
-      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
     </main> <!-- main -->
 
   </div> <!-- .wrapper -->
@@ -460,8 +457,6 @@
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src="../js/d3.min.js"></script>
   <script src="../js/topojson.min.js"></script>
   <script src="../js/datamaps.all.min.js"></script>
@@ -725,7 +720,8 @@
         $('#p-price').val(productPrice);
         $('#edit-product-category').val(productCategory);
         $('#edit-product-quantity').val(productQuantity);
-        $('#edit-product-thumbnail').attr('src', <?= json_encode(school_upload_url($SCH, 'shop/')) ?> + encodeURIComponent(productImage));
+        $('#edit-product-thumbnail').toggle(!!productImage);
+        if (productImage) $('#edit-product-thumbnail').attr('src', <?= json_encode(school_upload_url($SCH, 'shop/')) ?> + encodeURIComponent(productImage));
 
         // Show the edit modal
         $('#editModel').modal('show');

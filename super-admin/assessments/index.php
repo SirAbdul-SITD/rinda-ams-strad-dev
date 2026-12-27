@@ -165,8 +165,8 @@ $termSelect .= '</select><noscript><button class="btn btn-sm btn-primary ml-2">S
 
 $extraHead = dash_css();
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
@@ -178,7 +178,7 @@ require_once __DIR__ . '/sidebar.php';
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
         <?php endif; ?>
 
-        <div class="row">
+        <div class="stats is-4">
           <?= dash_kpi('Subjects with marks', "$markedSubjects of $totalSubjects", $pct($markedSubjects, $totalSubjects) . '% started', 'edit-3', 'primary', 'subjects.php', $pct($markedSubjects, $totalSubjects)) ?>
           <?= dash_kpi('Students with marks', "$studentsMarked of $activeStudents", $pct($studentsMarked, $activeStudents) . '% of active students', 'users', 'info', 'students.php', $pct($studentsMarked, $activeStudents)) ?>
           <?= dash_kpi('Report-card details', "$infoDone of $activeStudents", 'Attendance, remarks and signatures', 'file-text', 'success', 'add-remarks.php', $pct($infoDone, $activeStudents)) ?>

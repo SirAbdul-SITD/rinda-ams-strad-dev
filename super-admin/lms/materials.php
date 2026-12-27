@@ -14,8 +14,8 @@ $lmsViewer = ['kind' => 'super-admin', 'id' => (int) $user_id, 'list' => 'materi
 lms_portal_post($pdo, $lmsViewer, 'materials.php' . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''));
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <?= lms_portal_list_html($pdo, $lmsViewer) ?>

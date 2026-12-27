@@ -16,7 +16,6 @@ $requests = $st->fetchAll(PDO::FETCH_ASSOC);
 $badge = ['pending' => 'warning', 'approved' => 'success', 'rejected' => 'danger'];
 
 $pageTitle = 'Request Leave';
-$sidebarFile = __DIR__ . '/sidebar.php';
 require __DIR__ . '/../includes/page-top.php';
 ?>
       <div class="container-fluid">

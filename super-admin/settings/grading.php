@@ -123,8 +123,8 @@ $best = $old['best'] ?? grading_best_ca($pdo);
 $fmtVal = fn($v) => is_numeric($v) ? $num($v) : (string) $v;
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">

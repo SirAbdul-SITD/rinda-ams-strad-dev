@@ -47,82 +47,49 @@ if (!function_exists('dash_rows')) {
         return trim(($names[$term] ?? "Term $term") . ' ' . $session);
     }
 
+    /** The styles now live in ui/rinda.css; kept so that older pages can still call it. */
     function dash_css(): string
     {
-        return <<<'CSS'
-<style>
-  .kpi .h4 { font-weight: 600; }
-  .kpi .kpi-value { overflow-wrap: anywhere; line-height: 1.2; }
-  .kpi .kpi-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex: 0 0 44px; }
-  .kpi .kpi-icon .fe { font-size: 20px; }
-  .bg-soft-primary { background: rgba(27, 104, 255, .12); color: #1b68ff; }
-  .bg-soft-success { background: rgba(58, 210, 159, .15); color: #23a479; }
-  .bg-soft-warning { background: rgba(238, 196, 47, .18); color: #b28704; }
-  .bg-soft-danger  { background: rgba(220, 53, 69, .12); color: #dc3545; }
-  .bg-soft-info    { background: rgba(23, 162, 184, .12); color: #17a2b8; }
-  .bg-soft-secondary { background: rgba(108, 117, 125, .12); color: #6c757d; }
-  .attention-item { border-left: 3px solid transparent; }
-  .attention-item.danger { border-left-color: #dc3545; }
-  .attention-item.warning { border-left-color: #eec42f; }
-  .attention-item.info { border-left-color: #1b68ff; }
-  .quick a { display: block; text-align: center; padding: 14px 6px; border-radius: 8px; color: inherit; }
-  .quick a:hover { background: rgba(27, 104, 255, .07); text-decoration: none; }
-  .quick .fe { font-size: 22px; display: block; margin-bottom: 6px; }
-  .chart-box { position: relative; height: 260px; }
-  .progress-thin { height: 6px; }
-  .dash-date { width: 44px; }
-</style>
-CSS;
+        return '';
     }
 
     function dash_header(string $title, string $subtitle, string $right = ''): string
     {
-        return '<div class="row align-items-center mb-3"><div class="col-12 col-md mb-2 mb-md-0">'
-            . '<h2 class="h4 page-title mb-1">' . dash_h($title) . '</h2>'
-            . '<p class="text-muted mb-0">' . dash_h($subtitle) . '</p></div>'
-            . ($right !== '' ? '<div class="col-12 col-md-auto">' . $right . '</div>' : '')
-            . '</div>';
+        return '<div class="phead"><div><h1 class="page-title">' . dash_h($title) . '</h1>'
+            . ($subtitle !== '' ? '<p>' . dash_h($subtitle) . '</p>' : '') . '</div>'
+            . ($right !== '' ? '<div class="phead-actions">' . $right . '</div>' : '') . '</div>';
     }
 
-    /** One stat card. $bar is an optional 0-100 progress value. */
+    /** One figure. Put them inside <div class="stats is-4">. $bar is an optional 0-100 progress value. */
     function dash_kpi(string $label, string $value, string $sub, string $icon, string $tone, string $href = '', ?float $bar = null): string
     {
-        $tag = $href !== '' ? 'a href="' . dash_h($href) . '"' : 'div';
-        $end = $href !== '' ? 'a' : 'div';
-        $html = '<div class="col-sm-6 col-xl-3 mb-4"><' . $tag . ' class="card shadow-sm kpi h-100 text-reset text-decoration-none">'
-            . '<div class="card-body d-flex align-items-center">'
-            . '<div class="kpi-icon bg-soft-' . dash_h($tone) . ' mr-3"><span class="fe fe-' . dash_h($icon) . '"></span></div>'
-            . '<div class="flex-fill" style="min-width:0">'
-            . '<div class="small text-muted">' . dash_h($label) . '</div>'
-            . '<div class="h4 mb-0 kpi-value" title="' . dash_h($value) . '">' . dash_h($value) . '</div>'
-            . '<div class="small text-muted" title="' . dash_h($sub) . '">' . dash_h($sub) . '</div>'
-            . '</div></div>';
+        $tag = $href !== '' ? 'a' : 'div';
+        $html = '<' . $tag . ' class="stat"' . ($href !== '' ? ' href="' . dash_h($href) . '"' : '') . '>'
+            . '<span class="stat-label"><i class="fe fe-' . dash_h($icon) . ' text-' . dash_h($tone) . '" aria-hidden="true"></i>' . dash_h($label) . '</span>'
+            . '<span class="stat-value">' . dash_h($value) . '</span>';
         if ($bar !== null) {
-            $tone2 = $bar >= 75 ? 'success' : ($bar >= 40 ? 'warning' : 'danger');
-            $html .= '<div class="progress progress-thin mx-3 mb-3"><div class="progress-bar bg-' . $tone2 . '" style="width:'
-                . max(0, min(100, $bar)) . '%"></div></div>';
+            $html .= '<span class="meter"><span style="width:' . max(0, min(100, $bar)) . '%"></span></span>';
         }
-        return $html . '</' . $end . '></div>';
+        return $html . '<span class="stat-meta">' . dash_h($sub) . '</span></' . $tag . '>';
     }
 
     /** Opens a card with a header; close with dash_card_close(). */
     function dash_card_open(string $title, string $col = 'col-lg-6', string $linkHref = '', string $linkText = '', string $note = ''): string
     {
-        return '<div class="' . dash_h($col) . ' mb-4"><div class="card shadow-sm h-100">'
-            . '<div class="card-header d-flex align-items-center"><strong class="card-title mb-0">' . dash_h($title) . '</strong>'
-            . ($note !== '' ? '<span class="small text-muted ml-2">' . dash_h($note) . '</span>' : '')
-            . ($linkHref !== '' ? '<a class="small ml-auto" href="' . dash_h($linkHref) . '">' . dash_h($linkText) . '</a>' : '')
-            . '</div>';
+        return '<div class="' . dash_h($col) . ' mb-4"><section class="block h-100"><header class="block-head"><h2>' . dash_h($title)
+            . ($note !== '' ? ' <small class="text-muted">' . dash_h($note) . '</small>' : '') . '</h2>'
+            . ($linkHref !== '' ? '<a href="' . dash_h($linkHref) . '">' . dash_h($linkText) . '</a>' : '')
+            . '</header>';
     }
 
     function dash_card_close(): string
     {
-        return '</div></div>';
+        return '</section></div>';
     }
 
     function dash_empty(string $text): string
     {
-        return '<div class="list-group-item text-muted text-center py-3">' . dash_h($text) . '</div>';
+        return '<div class="list-group-item text-muted text-center py-4">' . dash_h($text) . '</div>';
     }
 
     /**
@@ -144,17 +111,20 @@ CSS;
     function dash_date_badge(string $date): string
     {
         $t = strtotime($date) ?: time();
-        return '<div class="text-center mr-3 dash-date"><div class="small text-muted text-uppercase">' . date('M', $t)
-            . '</div><div class="h5 mb-0">' . date('j', $t) . '</div></div>';
+        return '<span class="datebox"><small>' . date('M', $t) . '</small><b>' . date('j', $t) . '</b></span>';
     }
 
-    /** Quick action tiles: [[href, icon, label, text-colour class], ...] */
+    /** Quick action tiles: [[href, icon, label], ...]. An empty href shows the tile greyed out, with the fourth value as the reason. */
     function dash_quick(array $actions, string $col = 'col-lg-7'): string
     {
-        $html = dash_card_open('Quick actions', $col) . '<div class="card-body quick"><div class="row no-gutters">';
-        foreach ($actions as [$href, $icon, $label, $tone]) {
-            $html .= '<div class="col-6 col-sm-3"><a href="' . dash_h($href) . '"><span class="fe fe-' . dash_h($icon) . ' '
-                . dash_h($tone) . '"></span><small>' . dash_h($label) . '</small></a></div>';
+        $html = dash_card_open('Quick actions', $col) . '<div class="block-body"><div class="quick mb-0">';
+        foreach ($actions as $action) {
+            [$href, $icon, $label] = $action;
+            if ($href === '') { // not allowed for this account: shown, but not a link; the fourth value says why
+                $html .= '<span class="is-off" title="' . dash_h($action[3] ?? '') . '" aria-disabled="true"><span class="row-ico"><i class="fe fe-lock" aria-hidden="true"></i></span>' . dash_h($label) . '</span>';
+                continue;
+            }
+            $html .= '<a href="' . dash_h($href) . '"><span class="row-ico"><i class="fe fe-' . dash_h($icon) . '" aria-hidden="true"></i></span>' . dash_h($label) . '</a>';
         }
         return $html . '</div></div>' . dash_card_close();
     }
@@ -165,18 +135,16 @@ CSS;
      */
     function dash_attention(array $items, string $col = 'col-lg-5'): string
     {
-        $html = dash_card_open('Needs attention', $col) . '<div class="list-group list-group-flush">';
+        $html = dash_card_open('Needs attention', $col) . '<div class="rows">';
         if (!$items) {
-            $html .= '<div class="list-group-item text-center text-muted py-4"><span class="fe fe-check-circle fe-24 text-success d-block mb-2"></span>'
-                . 'Nothing needs your attention here right now.</div>';
+            $html .= '<div><span class="row-ico is-ok"><i class="fe fe-check" aria-hidden="true"></i></span><span class="row-main">Nothing needs your attention here right now.</span></div>';
         }
         $order = ['danger' => 0, 'warning' => 1, 'info' => 2];
+        $tones = ['danger' => 'is-bad', 'warning' => 'is-warn', 'info' => 'is-accent'];
         usort($items, fn($a, $b) => ($order[$a['level']] ?? 3) <=> ($order[$b['level']] ?? 3));
         foreach ($items as $a) {
-            $tone = $a['level'] === 'info' ? 'primary' : $a['level'];
-            $html .= '<a href="' . dash_h($a['href']) . '" class="list-group-item list-group-item-action attention-item ' . dash_h($a['level'])
-                . ' d-flex align-items-center"><span class="fe fe-' . dash_h($a['icon']) . ' mr-3 text-' . dash_h($tone) . '"></span>'
-                . '<span class="mr-auto">' . dash_h($a['text']) . '</span><span class="fe fe-chevron-right text-muted"></span></a>';
+            $html .= '<a href="' . dash_h($a['href']) . '"><span class="row-ico ' . ($tones[$a['level']] ?? '') . '"><i class="fe fe-' . dash_h($a['icon']) . '" aria-hidden="true"></i></span>'
+                . '<span class="row-main">' . dash_h($a['text']) . '</span><i class="fe fe-chevron-right text-muted" aria-hidden="true"></i></a>';
         }
         return $html . '</div>' . dash_card_close();
     }
@@ -191,6 +159,27 @@ CSS;
 <script>
 window.DashChart = (function () {
   var ok = typeof Chart !== 'undefined';
+  if (ok) {
+    // Same type and colours as the page (ui/theme.js), thin bars with rounded ends, quiet grid lines
+    var g = Chart.defaults.global, r = Chart.elements.Rectangle.prototype;
+    g.defaultFontFamily = 'Inter, sans-serif'; g.defaultFontColor = colors.bodyColor; g.defaultFontSize = 12;
+    g.legend.labels.usePointStyle = true; g.legend.labels.boxWidth = 8; g.legend.labels.padding = 16;
+    g.tooltips.backgroundColor = '#1b1d23'; g.tooltips.cornerRadius = 8; g.tooltips.xPadding = 12; g.tooltips.yPadding = 10;
+    g.elements.arc.borderColor = colors.backgroundColor;
+    Chart.scaleService.updateScaleDefaults('linear', {gridLines: {color: colors.borderColor, zeroLineColor: colors.borderColor, drawBorder: false, drawTicks: false}, ticks: {padding: 8, maxTicksLimit: 6}});
+    r.draw = function () {
+      var c = this._chart.ctx, v = this._view, flat = v.horizontal, x = flat ? Math.min(v.base, v.x) : v.x - v.width / 2, y = flat ? v.y - v.height / 2 : Math.min(v.base, v.y),
+        w = flat ? Math.abs(v.x - v.base) : v.width, h = flat ? v.height : Math.abs(v.base - v.y), k = Math.min(4, w / 2, h / 2), stacked = false, d = this._chart.options.scales || {};
+      (d.xAxes || []).concat(d.yAxes || []).forEach(function (a) { if (a.stacked) stacked = true; });
+      if (w <= 0 || h <= 0) return;
+      c.beginPath(); c.fillStyle = v.backgroundColor;
+      if (stacked) { flat ? c.rect(x, y, Math.max(0, w - 2), h) : c.rect(x, y + 2, w, Math.max(0, h - 2)); }
+      else if (flat) { c.moveTo(x, y); c.lineTo(x + w - k, y); c.quadraticCurveTo(x + w, y, x + w, y + k); c.lineTo(x + w, y + h - k); c.quadraticCurveTo(x + w, y + h, x + w - k, y + h); c.lineTo(x, y + h); }
+      else if (v.y <= v.base) { c.moveTo(x, y + h); c.lineTo(x, y + k); c.quadraticCurveTo(x, y, x + k, y); c.lineTo(x + w - k, y); c.quadraticCurveTo(x + w, y, x + w, y + k); c.lineTo(x + w, y + h); }
+      else c.rect(x, y, w, h);
+      c.closePath(); c.fill();
+    };
+  }
   var naira = function (v) {
     var a = Math.abs(v);
     if (a >= 1e9) return '₦' + (v / 1e9).toFixed(1) + 'bn';
@@ -207,7 +196,7 @@ window.DashChart = (function () {
       var ticks = {beginAtZero: true, precision: 0};
       if (money) ticks.callback = naira;
       var valueAxis = [{stacked: stacked, ticks: ticks}];
-      var catAxis = [{stacked: stacked, gridLines: {display: false}}];
+      var catAxis = [{stacked: stacked, gridLines: {display: false}, maxBarThickness: 22, barPercentage: .82, categoryPercentage: .62}];
       new Chart(el.getContext('2d'), {
         type: horizontal ? 'horizontalBar' : 'bar',
         data: {labels: labels, datasets: datasets},
@@ -233,8 +222,13 @@ window.DashChart = (function () {
       var el = document.getElementById(id); if (!ok || !el) return;
       new Chart(el.getContext('2d'), {
         type: 'doughnut',
-        data: {labels: labels, datasets: [{data: values, backgroundColor: colours, borderWidth: 1}]},
-        options: {maintainAspectRatio: false, cutoutPercentage: 62, legend: {position: 'bottom'}}
+        data: {labels: labels, datasets: [{data: values, backgroundColor: colours, borderWidth: 2}]},
+        options: {maintainAspectRatio: false, cutoutPercentage: 70, legend: {position: 'bottom', labels: {
+          // the number is written beside each name, so nobody has to judge the ring by colour alone
+          generateLabels: function (chart) {
+            return Chart.defaults.doughnut.legend.labels.generateLabels(chart).map(function (l, i) { l.text += '  ' + Number(values[i]).toLocaleString(); return l; });
+          }
+        }}}
       });
     }
   };

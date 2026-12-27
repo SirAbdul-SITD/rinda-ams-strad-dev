@@ -74,8 +74,8 @@ $waHook = $hookBase !== '' ? $hookBase . '/whatsapp.php' : '';
 $waSecretOn = wa_app_secret() !== '';
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 $ok = fn(bool $on) => $on ? '<span class="badge badge-success">Set up</span>' : '<span class="badge badge-secondary">Not set up</span>';
 ?>
 <main role="main" class="main-content">

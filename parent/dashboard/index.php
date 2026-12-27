@@ -8,297 +8,134 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php include('../includes/header.php'); ?>
-    <?php include('../includes/sidebar.php'); ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="row align-items-center mb-2">
-              <div class="col">
-                <h2 class="h5 page-title">Good day <?php
-                                                    $gender = $gender ?? '';
-                                                    if ($gender == 'Male') {
-                                                      echo 'Mr';
-                                                    } elseif ($gender == 'Female') {
-                                                      echo 'Mrs';
-                                                    } ?>
-                  <?= htmlspecialchars((string) $full_name) ?>
-                </h2>
-              </div>
+        <?php
+        require_once __DIR__ . '/../../super-admin/includes/dash.php';
+        require_once __DIR__ . '/../../includes/notice-board.php';
+        require_once __DIR__ . '/../../includes/assignments.php';
+        require_once __DIR__ . '/../../includes/student-photo.php';
+        require_once __DIR__ . '/../includes/own-timeline.php';
+
+        // Own, active children (parent_student link)
+        $kids = dash_rows($pdo, "SELECT DISTINCT s.id, s.firstName, s.lastName, s.admission_no, s.photo, s.gender, c.class
+                                   FROM students s JOIN parent_student p ON p.student_id = s.id LEFT JOIN classes c ON c.id = s.class_id
+                                  WHERE p.parent_id = ? AND p.status = 1 AND s.status = 1 ORDER BY s.firstName", [(int) $user_id]);
+        // What is still owed: the same rule as the school's own finance pages
+        $bills = dash_rows($pdo, "SELECT i.student_id, i.amount, i.paid_amount, i.status
+                                    FROM fees_invoices i JOIN students s ON s.id = i.student_id AND s.status = 1
+                                   WHERE i.amount != 0 AND i.student_id IN (SELECT ps.student_id FROM parent_student ps WHERE ps.parent_id = ? AND ps.status = 1)", [(int) $user_id]);
+        $owed = [];
+        foreach ($bills as $b) {
+            if ($b['status'] === 'Paid' || $b['status'] === 'Paid (Discounted)') continue;
+            $left = max(0.0, (float) $b['amount'] - (float) $b['paid_amount']);
+            if ($left > 0) {
+                $owed[(int) $b['student_id']]['sum'] = ($owed[(int) $b['student_id']]['sum'] ?? 0) + $left;
+                $owed[(int) $b['student_id']]['n'] = ($owed[(int) $b['student_id']]['n'] ?? 0) + 1;
+            }
+        }
+        $owedSum = array_sum(array_column($owed, 'sum'));
+        $owedCount = array_sum(array_column($owed, 'n'));
+        // Homework not handed in yet and not past its date
+        $homework = [];
+        try {
+            asg_ensure($pdo);
+            foreach (asg_parent_children($pdo, (int) $user_id) as $k) {
+                foreach ($k['assignments'] as $a) {
+                    if ($a['due_date'] && $a['due_date'] >= date('Y-m-d') && !$a['sub_id'] && $a['my_score'] === null) {
+                        $homework[] = $a + ['child' => $k['firstName']];
+                    }
+                }
+            }
+            usort($homework, fn($x, $y) => strcmp((string) $x['due_date'], (string) $y['due_date']));
+        } catch (Throwable $e) {
+            error_log('parent dashboard homework: ' . $e->getMessage());
+        }
+        require_once __DIR__ . '/../../includes/messages.php';
+        $unread = (int) msg_parent_unread($pdo, (int) $user_id); // the same count as the menu and the bell
+        $money = fn($v) => '₦' . number_format((float) $v, 0);
+        $first = trim(explode(' ', trim((string) $full_name))[0]);
+
+        echo ui_hero(ui_greeting() . ', ' . $first, date('l, j F Y') . ' · ' . dash_term_label((int) ($term ?? 1), (string) ($curr_session ?? '')),
+            '<a class="btn btn-primary" href="results.php"><i class="fe fe-award" aria-hidden="true"></i> See results</a>'
+            . '<a class="btn" href="messages.php"><i class="fe fe-mail" aria-hidden="true"></i> Messages</a>');
+        ?>
+
+        <div class="stats">
+          <?= dash_kpi('Fees to pay', $money($owedSum), $owedCount ? dash_plural($owedCount, 'open invoice') : 'Everything is paid', 'credit-card', 'info', 'invoices.php') ?>
+          <?= dash_kpi('Homework to hand in', number_format(count($homework)), $homework ? asg_due($homework[0]['due_date'])[0] : 'Nothing waiting', 'clipboard', 'info', 'assignments.php') ?>
+          <?= dash_kpi('New messages', number_format($unread), $unread ? 'From the school' : 'All read', 'mail', 'info', 'messages.php') ?>
+        </div>
+
+        <h2 class="h5 mb-3">My children</h2>
+        <?php if (!$kids): ?>
+          <section class="block"><?= ui_empty('No child linked yet', 'The school links your children to your account. If yours are missing, send the school a message.', 'users', '<a class="btn btn-primary" href="support.php">Ask the school</a>') ?></section>
+        <?php endif; ?>
+        <div class="kids">
+          <?php foreach ($kids as $k): $adm = rawurlencode((string) $k['admission_no']); $due = $owed[(int) $k['id']]['sum'] ?? 0; ?>
+            <article class="kid">
+              <a class="kid-top" href="student.php?admission_no=<?= $adm ?>">
+                <?= ui_avatar($k['firstName'] . ' ' . $k['lastName'], trim((string) $k['photo']) !== '' ? ($SCH['site_url'] ?? '') . '/uploads/student-profiles/' . rawurlencode((string) $k['photo']) : '', 'lg') ?>
+                <span class="kid-name"><strong><?= dash_h($k['firstName'] . ' ' . $k['lastName']) ?></strong><small><?= dash_h(trim(($k['class'] ?? 'No class') . ' · ' . $k['admission_no'], ' ·')) ?></small></span>
+                <i class="fe fe-chevron-right text-muted" aria-hidden="true"></i>
+              </a>
+              <nav class="kid-links" aria-label="<?= dash_h($k['firstName']) ?>">
+                <a href="results.php"><i class="fe fe-award" aria-hidden="true"></i> Results</a>
+                <a href="assignments.php"><i class="fe fe-clipboard" aria-hidden="true"></i> Homework</a>
+                <a href="timetable.php"><i class="fe fe-clock" aria-hidden="true"></i> Timetable</a>
+              </nav>
+              <?php if ($due > 0): ?><a class="kid-due" href="invoices.php"><span>Fees to pay</span><strong><?= dash_h($money($due)) ?></strong></a><?php endif; ?>
+            </article>
+          <?php endforeach; ?>
+        </div>
+
+        <div class="row">
+          <?= dash_card_open('Homework to hand in', 'col-lg-6', 'assignments.php', 'All homework') ?>
+            <div class="rows">
+              <?php if (!$homework): ?>
+                <div><span class="row-ico is-ok"><i class="fe fe-check" aria-hidden="true"></i></span><span class="row-main">Nothing to hand in right now.</span></div>
+              <?php endif; ?>
+              <?php foreach (array_slice($homework, 0, 5) as $a): [$dueText, $dueTone] = asg_due($a['due_date']); ?>
+                <a href="assignments.php">
+                  <span class="row-ico is-accent"><i class="fe fe-clipboard" aria-hidden="true"></i></span>
+                  <span class="row-main"><strong><?= dash_h($a['title']) ?></strong><small><?= dash_h($a['child'] . ' · ' . $a['subject']) ?></small></span>
+                  <span class="badge badge-<?= dash_h($dueTone) ?>"><?= dash_h($dueText) ?></span>
+                </a>
+              <?php endforeach; ?>
             </div>
-            <?php require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'parents'); ?>
-            <div class="row">
-              <div class="col-md-6 col-xl-6 mb-4">
-                <div class="card shadow bg-primary text-white border-0">
-                  <div class="card-body">
-                    <div class="row align-items-center">
-                      <div class="col-3 text-center">
-                        <span class="circle circle-sm bg-primary-light">
-                          <i class="fe fe-16 fe-user text-white mb-0"></i>
-                        </span>
-                      </div>
-                      <div class="col pr-0">
-                        <p class="small text-muted mb-0">Dependants</p>
-                        <span class="h3 mb-0 text-white">
-                          <?php
-                          // The same children as the list below: pupils who left are not counted.
-                          $query = "SELECT DISTINCT s.id FROM parent_student p INNER JOIN students s ON s.id = p.student_id
-                                    INNER JOIN classes c ON c.id = s.class_id WHERE p.parent_id = :user AND p.status = 1 AND s.status = 1";
-                          $stmt = $pdo->prepare($query);
-                          $stmt->bindParam(':user', $user_id);
-                          $stmt->execute();
-                          $my_students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+          <?= dash_card_close() ?>
 
-                          if (count($my_students) > 1) {
-                            echo count($my_students) . "  <span class='small text-muted'>Dependants In Total</span>";
-                          } else {
-                            echo count($my_students) . "  <span class='small text-muted'>Dependant</span>";
-                          }
-                          ?>
-                        </span>
-
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6 col-xl-6 mb-4">
-                <div class="card shadow border-0">
-                  <div class="card-body">
-                    <div class="row align-items-center">
-                      <div class="col-3 text-center">
-                        <span class="circle circle-sm bg-primary">
-                          <i class="fe fe-16 fe-book text-white mb-0"></i>
-                        </span>
-                      </div>
-                      <div class="col pr-0">
-                        <p class="small text-muted mb-0">Invoices</p>
-                        <span class="h3 mb-0">
-                          <?php
-                          $status = 'Paid';
-
-                          $sql = "SELECT
-                          s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, 
-                          c.class, 
-                          i.invoice_ref, 
-                          i.type, 
-                          i.amount, 
-                          i.validity, 
-                          i.session, 
-                          i.status,
-                          CASE WHEN i.term = 1 THEN 'First Term' 
-                          WHEN i.term = 2 THEN 'Second Term' 
-                          WHEN i.term = 3 THEN 'Third Term' 
-                          ELSE '' END AS term, 
-                          p.student_id 
-                          FROM students s INNER JOIN classes c ON c.id = s.class_id 
-                          INNER JOIN  fees_invoices i ON i.student_id = s.id 
-                          INNER JOIN (SELECT DISTINCT student_id, parent_id, status FROM parent_student) p ON p.student_id = s.id 
-                          WHERE s.status = 1 AND i.amount != 0 AND p.status = 1 AND p.parent_id = :user AND (i.session = :session OR i.status != :status) ORDER BY i.term ASC";
-
-                          $stmt = $pdo->prepare($sql);
-                          $stmt->bindParam(':user', $user_id);
-                          $stmt->bindParam(':session', $curr_session);
-                          $stmt->bindParam(':status', $status);
-                          $stmt->execute();
-                          $my_invoices = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-
-                          if (count($my_invoices) > 1) {
-                            echo count($my_invoices) . "  <span class='small text-muted'>Invoices</span>";
-                          } else {
-                            echo count($my_invoices) . "  <span class='small text-primary'>Invoice</span>";
-                          };
-                          ?>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-
-            </div> <!-- end section -->
-
-            <div class="row">
-              <!-- Recent orders -->
-              <div class="col-md-8 mb-4">
-                <div class="card shadow">
-                  <div class="card-body">
-
-                    <!-- table -->
-                    <table class="table table-borderless table-hover">
-                      <thead>
-                        <tr>
-
-                          <th>Photo</th>
-                          <th>Admission No.</th>
-                          <th>Name</th>
-                          <th>Class</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <?php
-                        try {
-                          $sql = "SELECT DISTINCT s.firstName, s.id, s.admission_no, s.photo, s.gender, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class
-                          FROM students s
-                          INNER JOIN classes c ON s.class_id = c.id
-                          INNER JOIN parent_student p ON p.student_id = s.id
-                          WHERE s.status = 1 AND p.parent_id = :user AND p.status = 1";
-
-                          $stmt = $pdo->prepare($sql);
-                          $stmt->bindParam(':user', $user_id);
-                          $stmt->execute();
-                          $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                        } catch (PDOException $e) {
-                          // The details go to the server log, not to the page.
-                          error_log('parent dashboard: ' . $e->getMessage());
-                          echo 'This information could not be loaded. Please try again later.';
-                          die();
-                        }
-
-                        foreach ($students as $index => $student) : ?>
-
-                          <tr>
-                            <form action="student.php" method="post">
-
-                              <td>
-                                <span class="avatar avatar-sm mb-2">
-                                  <?php
-                                  if ($student['photo'] == null) {
-                                    if ($student['gender'] == 'female') { ?>
-                                      <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/2.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
-                                    <?php } else { ?>
-                                      <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/1.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
-                                    <?php }
-                                  } else { ?>
-                                    <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/<?= htmlspecialchars(rawurlencode((string) $student['photo']), ENT_QUOTES, 'UTF-8') ?>" alt="Profile picture" class="avatar-img rounded-circle">
-                                  <?php } ?>
-                                </span>
-                              </td>
-                              <td>
-                                <?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>
-                              </td>
-                              <td>
-                                <?= htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8') ?>
-                              </td>
-                              <td>
-                                <?= htmlspecialchars((string) $student['class'], ENT_QUOTES, 'UTF-8') ?>
-                              </td>
-
-
-                              <input type="hidden" name="admission_no" value="<?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>">
-                            </form>
-                          </tr>
-                        <?php endforeach; ?>
-
-                      </tbody>
-                    </table>
-
-                  </div>
-                </div>
-              </div> <!-- / .col-md-8 -->
-
-              <script>
-                const trs = document.querySelectorAll('tr');
-                trs.forEach(tr => {
-                  tr.addEventListener('click', () => {
-                    const form = tr.querySelector('form');
-                    if (form) form.submit();
-                  })
-                })
-              </script>
-
-
-
-              <!-- Recent Activity -->
-              <div class="col-md-4">
-                <div class="card shadow eq-card timeline">
-                  <div class="card-header">
-                    <strong class="card-title">Academic Timeline</strong>
-                    <a class="float-right small text-muted" href="timeline.php">View all</a>
-                  </div>
-                  <div class="card-body" data-simplebar>
-                    <?php
-                    // Coming events from the school calendar that are for parents (own-timeline.php).
-                    require_once __DIR__ . '/../includes/own-timeline.php';
-                    $timelineEvents = parent_calendar_events($pdo, date('Y-m-d'), 5);
-                    echo $timelineEvents ? parent_timeline_html($timelineEvents) : '<p class="text-muted small mb-0">Nothing is planned yet.</p>';
-                    ?>
-                  </div>
-                  <!-- / .card-body -->
-                </div> <!-- / .card -->
-              </div> <!-- / .col-md-3 -->
-            </div> <!-- end section -->
-
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
+          <?= dash_card_open('Coming up at school', 'col-lg-6', 'timeline.php', 'All events') ?>
+            <div class="rows">
+              <?php
+              // Notices for parents, then the exams, holidays and events of the school calendar
+              $events = notice_board_for($pdo, 'parents', 5);
+              $seen = array_map(fn($n) => $n['title'] . '|' . $n['start_date'], $events);
+              foreach (parent_calendar_events($pdo, date('Y-m-d'), 5) as $e) {
+                  if (!in_array($e['title'] . '|' . $e['start_date'], $seen, true)) $events[] = $e + ['content' => $e['description'], 'date_posted' => $e['start_date']];
+              }
+              $events = array_slice($events, 0, 6);
+              if (!$events): ?>
+                <div><span class="row-ico"><i class="fe fe-calendar" aria-hidden="true"></i></span><span class="row-main">Nothing planned yet.</span></div>
+              <?php endif; ?>
+              <?php foreach ($events as $n): $from = $n['start_date'] ?: $n['date_posted']; $to = $n['end_date']; ?>
+                <a href="timeline.php">
+                  <?= dash_date_badge((string) $from) ?>
+                  <span class="row-main"><strong><?= dash_h($n['title']) ?></strong><small><?= $to && $to !== $n['start_date'] ? 'Until ' . date('D j M', strtotime((string) $to)) : dash_h(mb_strimwidth(trim((string) $n['content']), 0, 80, '…')) ?></small></span>
+                </a>
+              <?php endforeach; ?>
+            </div>
+          <?= dash_card_close() ?>
+        </div>
+      </div>
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
-
-      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   
   <?php include('../includes/footer.php'); ?>
 
-  <!-- Dashboard-specific scripts (after jQuery and config.js from the footer) -->
-  <script src="../js/d3.min.js"></script>
-  <script src="../js/topojson.min.js"></script>
-  <script src="../js/datamaps.all.min.js"></script>
-  <script src="../js/datamaps-zoomto.js"></script>
-  <script src="../js/datamaps.custom.js"></script>
-  <script src="../js/Chart.min.js"></script>
-  <script>
-    /* defind global options */
-    Chart.defaults.global.defaultFontFamily = base.defaultFontFamily;
-    Chart.defaults.global.defaultFontColor = colors.mutedColor;
-  </script>
-  <script src="../js/gauge.min.js"></script>
-  <script src="../js/jquery.sparkline.min.js"></script>
-  <script src="../js/apexcharts.min.js"></script>
-  <script src="../js/apexcharts.index.js"></script>
-  <script src='../js/jquery.mask.min.js'></script>
-  <script src='../js/select2.min.js'></script>
-  <script src='../js/jquery.steps.min.js'></script>
-  <script src='../js/jquery.validate.min.js'></script>
-  <script src='../js/jquery.timepicker.js'></script>
-  <script src='../js/dropzone.min.js'></script>
-  <script src='../js/uppy.min.js'></script>
-  <script src='../js/quill.min.js'></script>
-  <script>
-    $('.select2').select2({
-      theme: 'bootstrap4',
-    });
-    $('.select2-multi').select2({
-      multiple: true,
-      theme: 'bootstrap4',
-    });
-    $('.drgpicker').daterangepicker({
-      singleDatePicker: true,
-      timePicker: false,
-      showDropdowns: true,
-      locale: {
-        format: 'MM/DD/YYYY'
-      }
-    });
-    $('.time-input').timepicker({
-      'scrollDefault': 'now',
-      'zindex': '9999' /* fix modal open */
-    });
-    /** date range picker */
-    if ($('.datetimes').length) {
-      $('.datetimes').daterangepicker({
-        timePicker: true,
-        startDate: moment().startOf('hour'),
-        endDate: moment().startOf('hour').add(32, 'hour'),
-        locale: {
-          format: 'M/DD hh:mm A'
-        }
-      });
-    }
-  </script>
-  
   <script>
     //Function to display a popup message
     function displayPopup(message, success) {

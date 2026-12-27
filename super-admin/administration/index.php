@@ -8,6 +8,7 @@ $activePage = 'administration-dashboard';
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../includes/attention.php';
+require_once __DIR__ . '/../includes/dash.php';
 
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $money = fn($v) => '₦' . number_format((float) $v, 2);
@@ -146,7 +147,7 @@ foreach (array_reverse(array_slice($terms, 0, 6)) as $t) {
           WHERE i.amount != 0 AND i.session = ? AND i.term = ?",
         [$s, $n]
     )[0] ?? ['expected' => 0, 'collected' => 0];
-    $trend['labels'][] = "Term $n " . $s;
+    $trend['labels'][] = ["Term $n", $s]; // two lines under the bars
     $trend['expected'][] = round((float) $row['expected'], 2);
     $trend['collected'][] = round((float) $row['collected'], 2);
     $trend['expenses'][] = round((float) ($one($expenseSql, [$s, $n, $s, $n]) ?? 0), 2);
@@ -181,54 +182,27 @@ $events = $q(
 );
 $activity = $q('SELECT portal, user_name, action, page, created_at FROM activity_log ORDER BY id DESC LIMIT 8');
 
-$extraHead = <<<'CSS'
-<style>
-  .kpi .h4 { font-weight: 600; }
-  .kpi .kpi-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex: 0 0 44px; }
-  .kpi .kpi-icon .fe { font-size: 20px; }
-  .bg-soft-primary { background: rgba(27, 104, 255, .12); color: #1b68ff; }
-  .bg-soft-success { background: rgba(58, 210, 159, .15); color: #23a479; }
-  .bg-soft-warning { background: rgba(238, 196, 47, .18); color: #b28704; }
-  .bg-soft-danger  { background: rgba(220, 53, 69, .12); color: #dc3545; }
-  .bg-soft-info    { background: rgba(23, 162, 184, .12); color: #17a2b8; }
-  .attention-item { border-left: 3px solid transparent; }
-  .attention-item.danger { border-left-color: #dc3545; }
-  .attention-item.warning { border-left-color: #eec42f; }
-  .attention-item.info { border-left-color: #1b68ff; }
-  .quick a { display: block; text-align: center; padding: 14px 6px; border-radius: 8px; color: inherit; }
-  .quick a:hover { background: rgba(27, 104, 255, .07); text-decoration: none; }
-  .quick .fe { font-size: 22px; display: block; margin-bottom: 6px; }
-  .chart-box { position: relative; height: 260px; }
-  .progress-thin { height: 6px; }
-</style>
-CSS;
-
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
     <div class="row justify-content-center">
       <div class="col-12">
 
-        <div class="row align-items-center mb-3">
-          <div class="col-12 col-md mb-2 mb-md-0">
-            <h2 class="h4 page-title mb-1">Welcome, <?= $h($full_name ?? '') ?></h2>
-            <p class="text-muted mb-0"><?= $h(date('l, j F Y')) ?> &middot; <?= $h($termLabel($currSession, $currTerm)) ?></p>
-          </div>
-          <div class="col-12 col-md-auto">
-            <form method="get" class="form-inline">
-              <label class="small text-muted mr-2" for="t">Fees for</label>
-              <select name="t" id="t" class="custom-select custom-select-sm" onchange="this.form.submit()">
-                <?php foreach ($terms as $t): $k = $t['session'] . '|' . (int) $t['term']; ?>
-                  <option value="<?= $h($k) ?>" <?= $k === $pick ? 'selected' : '' ?>><?= $h($termLabel((string) $t['session'], (int) $t['term'])) ?><?= $k === "$currSession|$currTerm" ? ' (current)' : '' ?><?= isset($withInvoices[$k]) ? '' : ' — no invoices yet' ?></option>
-                <?php endforeach; ?>
-              </select>
-              <noscript><button class="btn btn-sm btn-primary ml-2">Show</button></noscript>
-            </form>
-          </div>
-        </div>
+        <?php ob_start(); ?>
+          <form method="get" class="hero-form">
+            <label for="t">Fees for</label>
+            <select name="t" id="t" class="custom-select" onchange="this.form.submit()">
+              <?php foreach ($terms as $t): $k = $t['session'] . '|' . (int) $t['term']; ?>
+                <option value="<?= $h($k) ?>" <?= $k === $pick ? 'selected' : '' ?>><?= $h($termLabel((string) $t['session'], (int) $t['term'])) ?><?= $k === "$currSession|$currTerm" ? ' (current)' : '' ?><?= isset($withInvoices[$k]) ? '' : ' — no invoices' ?></option>
+              <?php endforeach; ?>
+            </select>
+            <noscript><button class="btn">Show</button></noscript>
+          </form>
+        <?php $termForm = ob_get_clean();
+        echo ui_hero(ui_greeting() . ', ' . trim(explode(' ', trim((string) ($full_name ?? '')))[0]), date('l, j F Y') . ' · ' . $termLabel($currSession, $currTerm), $termForm); ?>
 
         <?php if (!$fees['count']): ?>
           <div class="alert alert-light border d-flex align-items-center">
@@ -240,157 +214,78 @@ require_once __DIR__ . '/sidebar.php';
         <?php endif; ?>
 
         <!-- Money -->
-        <div class="row">
-          <?php
-          $owingCount = count($byStudent);
-          $kpis = [
-              ['Fees expected', $money0($fees['expected']), number_format($fees['count']) . ' invoice' . ($fees['count'] === 1 ? '' : 's'), 'file-text', 'primary', 'invoices.php', null],
-              ['Collected', $money0($fees['collected']), $collectedPct . '% of expected', 'check-circle', 'success', 'invoices.php', $collectedPct],
-              ['Outstanding', $money0($fees['outstanding']), number_format($owingCount) . ' student' . ($owingCount === 1 ? '' : 's') . ' owing', 'alert-circle', 'warning', 'invoices.php', null],
-              ['Expenses', $money0($termExpenses), 'Net ' . $money0($fees['collected'] - $termExpenses), 'credit-card', 'danger', 'expenses.php', null],
-          ];
-          foreach ($kpis as [$label, $value, $sub, $icon, $tone, $href, $bar]): ?>
-            <div class="col-sm-6 col-xl-3 mb-4">
-              <a href="<?= $h($href) ?>" class="card shadow-sm kpi h-100 text-reset text-decoration-none">
-                <div class="card-body d-flex align-items-center">
-                  <div class="kpi-icon bg-soft-<?= $tone ?> mr-3"><span class="fe fe-<?= $icon ?>"></span></div>
-                  <div class="flex-fill" style="min-width:0">
-                    <div class="small text-muted"><?= $h($label) ?></div>
-                    <div class="h4 mb-0 text-truncate" title="<?= $h($value) ?>"><?= $h($value) ?></div>
-                    <div class="small text-muted text-truncate" title="<?= $h($sub) ?>"><?= $h($sub) ?></div>
-                  </div>
-                </div>
-                <?php if ($bar !== null): ?>
-                  <div class="progress progress-thin mx-3 mb-3"><div class="progress-bar bg-success" style="width: <?= min(100, $bar) ?>%"></div></div>
-                <?php endif; ?>
-              </a>
-            </div>
-          <?php endforeach; ?>
+        <div class="stats is-4">
+          <?php $owingCount = count($byStudent); ?>
+          <?= dash_kpi('Fees expected', $money0($fees['expected']), dash_plural($fees['count'], 'invoice'), 'file-text', 'primary', 'invoices.php') ?>
+          <?= dash_kpi('Collected', $money0($fees['collected']), $collectedPct . '% of expected', 'check-circle', 'success', 'invoices.php', (float) $collectedPct) ?>
+          <?= dash_kpi('Outstanding', $money0($fees['outstanding']), dash_plural($owingCount, 'student') . ' owing', 'alert-circle', 'warning', 'invoices.php') ?>
+          <?= dash_kpi('Expenses', $money0($termExpenses), 'Net ' . $money0($fees['collected'] - $termExpenses), 'credit-card', 'danger', 'expenses.php') ?>
         </div>
 
         <!-- School -->
-        <div class="row">
+        <div class="stats is-4">
           <?php
           $unset = $studentTotal - $boys - $girls;
           $genderNote = $boys + $girls > 0
               ? number_format($boys) . ' boys · ' . number_format($girls) . ' girls' . ($unset > 0 ? ' · ' . number_format($unset) . ' not set' : '')
               : 'Active students';
-          $school = [
-              ['Students', number_format($studentTotal), $genderNote, 'users', 'info', '../academics/students.php'],
-              ['Staff', number_format($staffTotal), $staffMarked ? "$staffPresent of $staffMarked marked present today" : 'Attendance not marked today', 'briefcase', 'primary', '../hr/attendance.php'],
-              ['Classes', number_format($classTotal), 'Active classes', 'layers', 'success', '../academics/classes.php'],
-              ['Applications', number_format($pendingApplications), 'Waiting for review', 'file-plus', $pendingApplications ? 'warning' : 'success', '../academics/applications.php'],
-          ];
-          foreach ($school as [$label, $value, $sub, $icon, $tone, $href]): ?>
-            <div class="col-sm-6 col-xl-3 mb-4">
-              <a href="<?= $h($href) ?>" class="card shadow-sm kpi h-100 text-reset text-decoration-none">
-                <div class="card-body d-flex align-items-center">
-                  <div class="kpi-icon bg-soft-<?= $tone ?> mr-3"><span class="fe fe-<?= $icon ?>"></span></div>
-                  <div class="flex-fill" style="min-width:0">
-                    <div class="small text-muted"><?= $h($label) ?></div>
-                    <div class="h4 mb-0"><?= $h($value) ?></div>
-                    <div class="small text-muted text-truncate" title="<?= $h($sub) ?>"><?= $h($sub) ?></div>
-                  </div>
-                </div>
-              </a>
-            </div>
-          <?php endforeach; ?>
+          ?>
+          <?= dash_kpi('Students', number_format($studentTotal), $genderNote, 'users', 'info', '../academics/students.php') ?>
+          <?= dash_kpi('Staff', number_format($staffTotal), $staffMarked ? "$staffPresent of $staffMarked marked present today" : 'Attendance not marked today', 'briefcase', 'primary', '../hr/attendance.php') ?>
+          <?= dash_kpi('Classes', number_format($classTotal), 'Active classes', 'layers', 'success', '../academics/classes.php') ?>
+          <?= dash_kpi('Applications', number_format($pendingApplications), 'Waiting for review', 'file-plus', $pendingApplications ? 'warning' : 'success', '../academics/applications.php') ?>
         </div>
 
         <div class="row">
           <!-- Needs attention -->
-          <div class="col-lg-5 mb-4">
-            <div class="card shadow-sm h-100">
-              <div class="card-header d-flex align-items-center">
-                <strong class="card-title mb-0">Needs attention</strong>
-                <?php if ($attention): ?><span class="badge badge-pill badge-light ml-2"><?= count($attention) ?></span><?php endif; ?>
-              </div>
-              <div class="list-group list-group-flush">
-                <?php if (!$attention): ?>
-                  <div class="list-group-item text-center text-muted py-4">
-                    <span class="fe fe-check-circle fe-24 text-success d-block mb-2"></span>
-                    Nothing needs your attention right now.
-                  </div>
-                <?php endif; ?>
-                <?php foreach ($attention as $a): ?>
-                  <a href="../<?= $h($a['href']) ?>" class="list-group-item list-group-item-action attention-item <?= $h($a['level']) ?> d-flex align-items-center">
-                    <span class="fe fe-<?= $h($a['icon']) ?> mr-3 text-<?= $a['level'] === 'info' ? 'primary' : $h($a['level']) ?>"></span>
-                    <span class="mr-auto"><?= $h($a['text']) ?></span>
-                    <span class="fe fe-chevron-right text-muted"></span>
-                  </a>
-                <?php endforeach; ?>
-              </div>
-            </div>
-          </div>
-
+          <?= dash_attention(array_map(fn($a) => ['href' => '../' . $a['href']] + $a, $attention)) ?>
           <!-- Quick actions -->
-          <div class="col-lg-7 mb-4">
-            <div class="card shadow-sm h-100">
-              <div class="card-header"><strong class="card-title mb-0">Quick actions</strong></div>
-              <div class="card-body quick">
-                <div class="row no-gutters">
-                  <?php
-                  $actions = [
-                      ['invoices.php', 'file-text', 'Invoices', 'text-success'],
-                      ['fees.php', 'layers', 'Fees', 'text-primary'],
-                      ['expenses.php', 'credit-card', 'Expenses', 'text-danger'],
-                      ['calendar.php', 'calendar', 'Calendar', 'text-warning'],
-                      ['../academics/import-students.php', 'upload', 'Import students', 'text-info'],
-                      ['../academics/timetable.php', 'clock', 'Timetable', 'text-primary'],
-                      ['../assessments/broadsheet.php', 'grid', 'Broadsheet', 'text-success'],
-                      ['../settings/backup.php', 'database', 'Backup', 'text-secondary'],
-                  ];
-                  foreach ($actions as [$href, $icon, $label, $tone]): ?>
-                    <div class="col-6 col-sm-3">
-                      <?php if ($href === '../settings/backup.php' && empty($is_owner)): ?>
-                        <span title="Only the main super admin account can open this." style="opacity:.45;cursor:not-allowed" aria-disabled="true"><span class="fe fe-<?= $icon ?> text-muted"></span><small class="text-muted"><?= $h($label) ?> <span class="fe fe-lock fe-12"></span></small></span>
-                      <?php else: ?>
-                        <a href="<?= $h($href) ?>"><span class="fe fe-<?= $icon ?> <?= $tone ?>"></span><small><?= $h($label) ?></small></a>
-                      <?php endif; ?>
-                    </div>
-                  <?php endforeach; ?>
-                </div>
-              </div>
-            </div>
-          </div>
+          <?= dash_quick([
+              ['invoices.php', 'file-text', 'Invoices'],
+              ['fees.php', 'layers', 'Fees'],
+              ['expenses.php', 'credit-card', 'Expenses'],
+              ['calendar.php', 'calendar', 'Calendar'],
+              ['../academics/import-students.php', 'upload', 'Import students'],
+              ['../academics/timetable.php', 'clock', 'Timetable'],
+              ['../assessments/broadsheet.php', 'grid', 'Broadsheet'],
+              empty($is_owner) ? ['', 'database', 'Backup', 'Only the main super admin account can open this.'] : ['../settings/backup.php', 'database', 'Backup'],
+          ]) ?>
         </div>
 
         <div class="row">
           <div class="col-lg-8 mb-4">
-            <div class="card shadow-sm h-100">
-              <div class="card-header"><strong class="card-title mb-0">Fees and expenses by term</strong></div>
-              <div class="card-body">
+            <section class="block h-100">
+              <header class="block-head"><h2>Fees and expenses by term</h2></header>
+              <div class="block-body">
                 <?php if ($trend['labels']): ?>
                   <div class="chart-box"><canvas id="trendChart"></canvas></div>
                 <?php else: ?>
                   <p class="text-muted mb-0">No invoices yet.</p>
                 <?php endif; ?>
               </div>
-            </div>
+            </section>
           </div>
           <div class="col-lg-4 mb-4">
-            <div class="card shadow-sm h-100">
-              <div class="card-header"><strong class="card-title mb-0">Payment status</strong>
-                <span class="small text-muted ml-1"><?= $h($termLabel($viewSession, $viewTerm)) ?></span></div>
-              <div class="card-body">
+            <section class="block h-100">
+              <header class="block-head"><h2>Payment status <small class="text-muted"><?= $h($termLabel($viewSession, $viewTerm)) ?></small></h2></header>
+              <div class="block-body">
                 <?php if ($fees['count']): ?>
                   <div class="chart-box"><canvas id="statusChart"></canvas></div>
                 <?php else: ?>
                   <p class="text-muted mb-0">No invoices for this term.</p>
                 <?php endif; ?>
               </div>
-            </div>
+            </section>
           </div>
         </div>
 
         <div class="row">
           <div class="col-lg-7 mb-4">
-            <div class="card shadow-sm h-100">
-              <div class="card-header"><strong class="card-title mb-0">Fees by class</strong>
-                <span class="small text-muted ml-1"><?= $h($termLabel($viewSession, $viewTerm)) ?></span></div>
+            <section class="block h-100">
+              <header class="block-head"><h2>Fees by class <small class="text-muted"><?= $h($termLabel($viewSession, $viewTerm)) ?></small></h2></header>
               <div class="table-responsive">
-                <table class="table table-sm table-hover mb-0">
-                  <thead><tr><th>Class</th><th class="text-right">Students</th><th class="text-right">Expected</th><th class="text-right">Collected</th><th style="width:22%">Paid</th><th class="text-right">Outstanding</th></tr></thead>
+                <table class="table table-sm table-hover mb-0 no-stack">
+                  <thead><tr><th>Class</th><th class="text-right d-none d-md-table-cell">Students</th><th class="text-right d-none d-md-table-cell">Expected</th><th class="text-right d-none d-md-table-cell">Collected</th><th style="width:22%">Paid</th><th class="text-right">Outstanding</th></tr></thead>
                   <tbody>
                     <?php if (!$byClass): ?>
                       <tr><td colspan="6" class="text-center text-muted py-3">No invoices for this term.</td></tr>
@@ -398,9 +293,9 @@ require_once __DIR__ . '/sidebar.php';
                     <?php foreach ($byClass as $c): $pct = $c['expected'] > 0 ? (int) round($c['collected'] / $c['expected'] * 100) : 0; ?>
                       <tr>
                         <td><?= $h($c['class']) ?></td>
-                        <td class="text-right"><?= count($c['students']) ?></td>
-                        <td class="text-right" title="<?= $h($money($c['expected'])) ?>"><?= $h($moneyShort($c['expected'])) ?></td>
-                        <td class="text-right" title="<?= $h($money($c['collected'])) ?>"><?= $h($moneyShort($c['collected'])) ?></td>
+                        <td class="text-right d-none d-md-table-cell"><?= count($c['students']) ?></td>
+                        <td class="text-right d-none d-md-table-cell" title="<?= $h($money($c['expected'])) ?>"><?= $h($moneyShort($c['expected'])) ?></td>
+                        <td class="text-right d-none d-md-table-cell" title="<?= $h($money($c['collected'])) ?>"><?= $h($moneyShort($c['collected'])) ?></td>
                         <td class="align-middle"><div class="d-flex align-items-center">
                           <div class="progress progress-thin flex-fill mr-2"><div class="progress-bar <?= $pct >= 75 ? 'bg-success' : ($pct >= 40 ? 'bg-warning' : 'bg-danger') ?>" style="width: <?= min(100, $pct) ?>%"></div></div>
                           <small class="text-muted"><?= $pct ?>%</small></div></td>
@@ -410,12 +305,11 @@ require_once __DIR__ . '/sidebar.php';
                   </tbody>
                 </table>
               </div>
-            </div>
+            </section>
           </div>
           <div class="col-lg-5 mb-4">
-            <div class="card shadow-sm h-100">
-              <div class="card-header d-flex align-items-center"><strong class="card-title mb-0 mr-auto">Largest balances</strong>
-                <a class="small" href="invoices.php">All invoices</a></div>
+            <section class="block h-100">
+              <header class="block-head"><h2>Largest balances</h2><a href="invoices.php">All invoices</a></header>
               <div class="list-group list-group-flush">
                 <?php if (!$topOwing): ?>
                   <div class="list-group-item text-muted text-center py-3">No outstanding balances for this term.</div>
@@ -426,19 +320,18 @@ require_once __DIR__ . '/sidebar.php';
                       <div class="text-truncate"><?= $h($s['student']) ?></div>
                       <small class="text-muted"><?= $h($s['class']) ?></small>
                     </div>
-                    <strong class="text-warning ml-2 text-nowrap"><?= $h($money($s['owed'])) ?></strong>
+                    <strong class="ml-2 text-nowrap"><?= $h($money($s['owed'])) ?></strong>
                   </div>
                 <?php endforeach; ?>
               </div>
-            </div>
+            </section>
           </div>
         </div>
 
         <div class="row">
           <div class="col-lg-5 mb-4">
-            <div class="card shadow-sm h-100">
-              <div class="card-header d-flex align-items-center"><strong class="card-title mb-0 mr-auto">Coming up</strong>
-                <a class="small" href="calendar.php">Calendar</a></div>
+            <section class="block h-100">
+              <header class="block-head"><h2>Coming up</h2><a href="calendar.php">Calendar</a></header>
               <div class="list-group list-group-flush">
                 <?php if (!$events): ?>
                   <div class="list-group-item text-muted text-center py-3">Nothing on the calendar for the next 30 days.</div>
@@ -447,10 +340,7 @@ require_once __DIR__ . '/sidebar.php';
                     $start = strtotime((string) $ev['start_date']);
                     $end = $ev['end_date'] ? strtotime((string) $ev['end_date']) : $start; ?>
                   <div class="list-group-item d-flex align-items-center">
-                    <div class="text-center mr-3" style="width:44px">
-                      <div class="small text-muted text-uppercase"><?= date('M', $start) ?></div>
-                      <div class="h5 mb-0"><?= date('j', $start) ?></div>
-                    </div>
+                    <span class="datebox mr-3"><small><?= date('M', $start) ?></small><b><?= date('j', $start) ?></b></span>
                     <div style="min-width:0">
                       <div class="text-truncate"><?= $h($ev['title']) ?></div>
                       <small class="text-muted"><?= $h(ucfirst((string) $ev['event_type'])) ?><?= $end > $start ? ' · until ' . date('j M', $end) : '' ?></small>
@@ -458,12 +348,11 @@ require_once __DIR__ . '/sidebar.php';
                   </div>
                 <?php endforeach; ?>
               </div>
-            </div>
+            </section>
           </div>
           <div class="col-lg-7 mb-4">
-            <div class="card shadow-sm h-100">
-              <div class="card-header d-flex align-items-center"><strong class="card-title mb-0 mr-auto">Recent activity</strong>
-                <a class="small" href="../settings/activity-log.php">Activity log</a></div>
+            <section class="block h-100">
+              <header class="block-head"><h2>Recent activity</h2><a href="../settings/activity-log.php">Activity log</a></header>
               <div class="list-group list-group-flush">
                 <?php if (!$activity): ?>
                   <div class="list-group-item text-muted text-center py-3">No activity recorded yet.</div>
@@ -479,7 +368,7 @@ require_once __DIR__ . '/sidebar.php';
                   </div>
                 <?php endforeach; ?>
               </div>
-            </div>
+            </section>
           </div>
         </div>
 
@@ -493,53 +382,10 @@ $chartData = json_encode([
     'status' => ['labels' => array_keys($statusCount), 'values' => array_values($statusCount)],
 ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
 
-$extraScripts = '<script src="../js/Chart.min.js"></script><script>var DASH = ' . $chartData . ';</script>' . <<<'JS'
-<script>
-(function () {
-  if (typeof Chart === 'undefined') return;
-  var naira = function (v) {
-    var a = Math.abs(v);
-    if (a >= 1e9) return '₦' + (v / 1e9).toFixed(1) + 'bn';
-    if (a >= 1e6) return '₦' + (v / 1e6).toFixed(1) + 'm';
-    if (a >= 1e3) return '₦' + Math.round(v / 1e3) + 'k';
-    return '₦' + v;
-  };
-  var full = function (v) { return '₦' + Number(v).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
-
-  var trend = document.getElementById('trendChart');
-  if (trend) {
-    new Chart(trend.getContext('2d'), {
-      type: 'bar',
-      data: {
-        labels: DASH.trend.labels,
-        datasets: [
-          {label: 'Expected', data: DASH.trend.expected, backgroundColor: 'rgba(27,104,255,.18)', borderColor: 'rgba(27,104,255,.5)', borderWidth: 1},
-          {label: 'Collected', data: DASH.trend.collected, backgroundColor: '#3ad29f'},
-          {label: 'Expenses', data: DASH.trend.expenses, backgroundColor: '#dc3545'}
-        ]
-      },
-      options: {
-        maintainAspectRatio: false,
-        legend: {position: 'bottom'},
-        scales: {yAxes: [{ticks: {beginAtZero: true, callback: naira}}], xAxes: [{gridLines: {display: false}}]},
-        tooltips: {callbacks: {label: function (i, d) { return d.datasets[i.datasetIndex].label + ': ' + full(i.yLabel); }}}
-      }
-    });
-  }
-
-  var status = document.getElementById('statusChart');
-  if (status) {
-    new Chart(status.getContext('2d'), {
-      type: 'doughnut',
-      data: {
-        labels: DASH.status.labels,
-        datasets: [{data: DASH.status.values, backgroundColor: ['#3ad29f', '#eec42f', '#dc3545', '#17a2b8'], borderWidth: 1}]
-      },
-      options: {maintainAspectRatio: false, cutoutPercentage: 62, legend: {position: 'bottom'}}
-    });
-  }
-})();
-</script>
-JS;
+$extraScripts = dash_chart_js() . '<script>(function () { var d = ' . $chartData . ', c = window.chartColors, s = window.base;'
+    // Expected is the quiet backdrop, collected the main colour, expenses the second one
+    . "DashChart.bar('trendChart', d.trend.labels, [{label:'Expected', data:d.trend.expected, backgroundColor:extend.primaryColorLight},{label:'Collected', data:d.trend.collected, backgroundColor:c[0]},{label:'Expenses', data:d.trend.expenses, backgroundColor:c[1]}], {money:true});"
+    . "DashChart.doughnut('statusChart', d.status.labels, d.status.values, [s.successColor, s.warningColor, s.dangerColor, s.infoColor]);"
+    . '})();</script>';
 
 require_once __DIR__ . '/../includes/foot.php';

@@ -113,8 +113,8 @@ if ($penalties) {
 
 $extraHead = dash_css();
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
@@ -122,7 +122,7 @@ require_once __DIR__ . '/sidebar.php';
       <div class="col-12">
         <?= dash_header('HR', date('l, j F Y')) ?>
 
-        <div class="row">
+        <div class="stats is-4">
           <?= dash_kpi('Staff', number_format($staffTotal), implode(' · ', array_map(fn($g) => $g['n'] . ' ' . strtolower((string) $g['g']), $genderRows)) ?: 'Active staff', 'users', 'primary', 'staffs.php') ?>
           <?= dash_kpi('In today', $marked ? "$inToday of $marked" : '—', $marked ? "{$today['late']} late · {$today['absent']} absent" : 'Attendance not marked today', 'check-square', 'success', 'attendance.php', $marked ? round($inToday / $marked * 100) : null) ?>
           <?= dash_kpi('On leave today', number_format(count($onLeave)), dash_plural(count($pendingLeave), 'request') . ' pending', 'sun', count($pendingLeave) ? 'warning' : 'info', 'pending-leave.php') ?>
@@ -222,8 +222,8 @@ $chart = [
     'age' => ['labels' => array_keys($ages), 'values' => array_values($ages)],
 ];
 $extraScripts = dash_chart_js() . '<script>(function(){var d=' . dash_json($chart) . ';'
-    . "DashChart.bar('attChart', d.trend.labels, [{label:'In', data:d.trend.in, backgroundColor:'#3ad29f'},{label:'Absent', data:d.trend.absent, backgroundColor:'#dc3545'}], {stacked:true});"
-    . "DashChart.doughnut('deptChart', d.dept.labels, d.dept.values, ['#1b68ff','#3ad29f','#eec42f','#dc3545','#17a2b8','#6f42c1','#fd7e14','#20c997','#6c757d','#e83e8c']);"
-    . "DashChart.bar('ageChart', d.age.labels, [{label:'Staff', data:d.age.values, backgroundColor:'#1b68ff'}]);"
+    . "DashChart.bar('attChart', d.trend.labels, [{label:'In', data:d.trend.in, backgroundColor:base.successColor},{label:'Absent', data:d.trend.absent, backgroundColor:base.dangerColor}], {stacked:true});"
+    . "DashChart.bar('deptChart', d.dept.labels, [{label:'Staff', data:d.dept.values, backgroundColor:base.primaryColor}], {horizontal:true});"
+    . "DashChart.bar('ageChart', d.age.labels, [{label:'Staff', data:d.age.values, backgroundColor:base.primaryColor}]);"
     . '})();</script>';
 require_once __DIR__ . '/../includes/foot.php';

@@ -12,8 +12,8 @@ $lnViewer = ['kind' => 'super-admin', 'id' => (int) $user_id, 'name' => (string)
 ln_scheme_post($pdo, $lnViewer);
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <?= ln_scheme_html($pdo, $lnViewer) ?>

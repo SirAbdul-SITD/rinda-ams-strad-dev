@@ -79,8 +79,6 @@ if ($application_info['status'] == 'Initiated') {
   <title>Application Status | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/select2.css">
@@ -92,8 +90,7 @@ if ($application_info['status'] == 'Initiated') {
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
@@ -143,12 +140,13 @@ if ($application_info['status'] == 'Initiated') {
       }
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php include('../includes/header.php'); ?>
-    <?php include('../includes/sidebar.php'); ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
 
     <main role="main" class="main-content mt-5">
       <div class="container-fluid">
@@ -328,8 +326,6 @@ if ($application_info['status'] == 'Initiated') {
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src="../js/d3.min.js"></script>
   <script src="../js/topojson.min.js"></script>
   <script src="../js/datamaps.all.min.js"></script>
@@ -639,7 +635,6 @@ if ($application_info['status'] == 'Initiated') {
     });
   </script>
 <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
-<?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 </body>
 
 </html>

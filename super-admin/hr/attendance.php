@@ -21,12 +21,10 @@ function e($v): string
   <title>Attendance | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
 
   <link rel="stylesheet" href="../css/simplebar.css">
-  <link href="../overpass-font.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <link rel="stylesheet" href="../css/daterangepicker.css">
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
 
   <style>
     .card {
@@ -69,76 +67,33 @@ function e($v): string
     }
 
     .status-present {
-      background-color: #e8f5e9;
-      color: #2e7d32;
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
     }
 
     .status-absent {
-      background-color: #ffebee;
-      color: #c62828;
+      background-color: var(--bad-bg);
+      color: var(--bad-text);
     }
 
     .status-late {
-      background-color: #fff3e0;
-      color: #ef6c00;
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
     }
 
     .status-half-day {
-      background-color: #e3f2fd;
-      color: #1565c0;
+      background-color: var(--info-bg);
+      color: var(--info-text);
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical light">
   <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
-          placeholder="Type something..." aria-label="Search">
-      </form>
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-            <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../../uploads/staff-profiles/<?= (($gender ?? '') === 'Female') ? 2 : 1 ?>.jpeg" alt="" class="avatar-img rounded-circle">
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class="col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= e($full_name ?? '') ?></p>
-              <strong><?= e($account_type ?? '') ?></strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item text-muted" href="../profile/index.php">Profile</a>
-            <a class="dropdown-item text-muted" href="../profile/settings.php">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
+    <?php rinda_ui_top(); ?>
 
-    <?php require_once __DIR__ . '/sidebar.php'; ?>
+    <?php rinda_ui_menu(); ?>
 
     <main role="main" class="main-content">
       <div class="container-fluid">
@@ -357,8 +312,6 @@ function e($v): string
   <script src="../js/simplebar.min.js"></script>
   <script src="../js/daterangepicker.js"></script>
   <script src="../js/jquery.stickOnScroll.js"></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src="../js/jquery.dataTables.min.js"></script>
   <script src="../js/dataTables.bootstrap4.min.js"></script>
 
@@ -618,7 +571,6 @@ function e($v): string
 
     });
   </script>
-  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 </body>
 
 </html>

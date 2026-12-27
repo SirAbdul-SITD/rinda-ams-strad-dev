@@ -162,7 +162,6 @@ foreach ($terms as $t) {
 $termSelect .= '</select><noscript><button class="btn btn-sm btn-primary ml-2">Show</button></noscript></form>';
 
 $pageTitle = 'Assessments';
-$sidebarFile = __DIR__ . '/sidebar.php';
 $extraHead = dash_css();
 require __DIR__ . '/../includes/page-top.php';
 ?>
@@ -175,7 +174,7 @@ require __DIR__ . '/../includes/page-top.php';
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
         <?php endif; ?>
 
-        <div class="row">
+        <div class="stats is-4">
           <?= dash_kpi('Subjects with marks', "$markedSubjects of $totalSubjects", $pct($markedSubjects, $totalSubjects) . '% started', 'edit-3', 'primary', 'subjects.php', $pct($markedSubjects, $totalSubjects)) ?>
           <?= dash_kpi('Students with marks', "$studentsMarked of $activeStudents", $pct($studentsMarked, $activeStudents) . '% of active students', 'users', 'info', 'students.php', $pct($studentsMarked, $activeStudents)) ?>
           <?= dash_kpi('Report-card details', "$infoDone of $activeStudents", 'Attendance, remarks and signatures', 'file-text', 'success', 'add-remarks.php', $pct($infoDone, $activeStudents)) ?>

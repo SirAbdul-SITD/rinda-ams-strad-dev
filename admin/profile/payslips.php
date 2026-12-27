@@ -13,7 +13,6 @@ $year = date('Y');
 $ytd = array_sum(array_map(fn($s) => substr($s['ym'], 0, 4) === $year ? (float) $s['net_salary'] : 0, $slips));
 
 $pageTitle = 'My Payslips';
-$sidebarFile = __DIR__ . '/sidebar.php';
 require __DIR__ . '/../includes/page-top.php';
 ?>
       <div class="container-fluid">

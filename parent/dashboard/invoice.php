@@ -60,16 +60,13 @@ try {
   <title>Invoice | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
@@ -119,12 +116,13 @@ try {
       }
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php include('../includes/header.php'); ?>
-    <?php include('../includes/sidebar.php'); ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -141,7 +139,7 @@ try {
                   <div class="card-body">
                     <!-- table -->
                     <div class="table-responsive">
-                    <table class="table datatables" id="dataTable-1">
+                    <table class="table datatables" id="dataTable-1" data-title="Type" data-sum="Term,Balance,Status">
                       <thead>
                         <tr>
                           <th>#</th>
@@ -265,7 +263,6 @@ try {
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
 
 
-      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 
     </main> <!-- main -->
   </div> <!-- .wrapper -->
@@ -276,8 +273,6 @@ try {
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>

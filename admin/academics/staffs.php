@@ -14,7 +14,6 @@ $staff = $pdo->query("SELECT s.id, s.first_name, s.last_name, s.gender, s.email,
 $active = count(array_filter($staff, fn($s) => (int) $s['status'] === 1));
 
 $pageTitle = 'Staff - Academics';
-$sidebarFile = __DIR__ . '/sidebar.php';
 require __DIR__ . '/../includes/page-top.php';
 ?>
 <div class="container-fluid">

@@ -11,7 +11,6 @@ $t = fn($v) => $v ? date('g:i a', strtotime((string) $v)) : '-';
 $badge = ['present' => 'success', 'late' => 'warning', 'half-day' => 'warning', 'absent' => 'danger'];
 
 $pageTitle = 'My Attendance';
-$sidebarFile = __DIR__ . '/sidebar.php';
 require __DIR__ . '/../includes/page-top.php';
 ?>
       <div class="container-fluid">

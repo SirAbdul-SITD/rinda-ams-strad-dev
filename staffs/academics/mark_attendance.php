@@ -126,7 +126,7 @@ if ($students) {
           <input type="hidden" name="attendance_date" value="<?= htmlspecialchars($selDate) ?>">
           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
           <p class="text-muted">Marking attendance for <strong><?= htmlspecialchars(date('l, j F Y', strtotime($selDate))) ?></strong>.<?php if ($marked): ?> This day has already been marked: the saved marks are shown, and saving again updates them.<?php endif; ?></p>
-          <table class="table table-bordered">
+          <table class="table table-bordered table-stack is-pairs no-fold">
             <thead>
               <tr>
                 <th>Student Name</th>

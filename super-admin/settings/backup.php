@@ -135,8 +135,8 @@ $last = $pdo->query("SELECT created_at, user_name FROM activity_log WHERE action
 $mb = fn($b) => number_format($b / 1048576, 1) . ' MB';
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">

@@ -114,7 +114,7 @@ $extraHead = <<<'HTML'
 <style>
   .ed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
   @media (min-width: 1200px) { .ed-grid { grid-template-columns: repeat(5, 1fr); } }
-  .ed-option { position: relative; display: block; margin: 0; cursor: pointer; border: 2px solid transparent; border-radius: 10px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+  .ed-option { position: relative; display: block; margin: 0; cursor: pointer; border: 2px solid transparent; border-radius: 10px; background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.12); overflow: hidden; transition: border-color .15s, box-shadow .15s; }
   .ed-option:hover { box-shadow: 0 4px 14px rgba(0,0,0,.14); }
   .ed-option input { position: absolute; opacity: 0; }
   .ed-option.is-on { border-color: var(--ed-accent, #1b68ff); box-shadow: 0 0 0 3px rgba(27,104,255,.15); }
@@ -168,8 +168,8 @@ $extraScripts = <<<'HTML'
 HTML;
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 $presets = email_accents();
 $isPreset = isset($presets[$cur['accent']]);
 ?>

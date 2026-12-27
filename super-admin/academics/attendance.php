@@ -81,8 +81,8 @@ $dayNames = array_slice(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday',
 $termNames = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">

@@ -21,8 +21,8 @@ if (($tooLarge = csrf_post_too_large()) !== '') {
 lms_portal_post($pdo, $lmsViewer, 'upload.php');
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <?= lms_portal_upload_html($pdo, $lmsViewer) ?>

@@ -17,8 +17,6 @@ $ftPrefix = in_array($__currentDir, $__knownModules, true) ? '../' : '';
   <script src="<?= $ftPrefix ?>js/simplebar.min.js"></script>
   <script src="<?= $ftPrefix ?>js/daterangepicker.js"></script>
   <script src="<?= $ftPrefix ?>js/jquery.stickOnScroll.js"></script>
-  <script src="<?= $ftPrefix ?>js/tinycolor-min.js"></script>
-  <script src="<?= $ftPrefix ?>js/config.js"></script>
   <script src="<?= $ftPrefix ?>js/jquery.dataTables.min.js"></script>
   <script src="<?= $ftPrefix ?>js/dataTables.bootstrap4.min.js"></script>
   <script src="<?= $ftPrefix ?>js/apps.js"></script>

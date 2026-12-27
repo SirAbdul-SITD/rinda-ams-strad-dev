@@ -11,8 +11,6 @@
   <title>All Orders - Shop | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/select2.css">
@@ -25,78 +23,53 @@
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical light">
   <div class="wrapper">
-    <?php require __DIR__ . '/../includes/topbar.php'; ?>
-    <?php require_once __DIR__ . '/sidebar.php'; ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
 
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-11">
             <div class="row align-items-center my-3">
-              <div class="col-auto col-8">
+              <div class="col-12 col-md-8">
                 <h2 class="h3 mb-3 page-title">Orders</h2>
 
-                <div class="col-md">
+                <div>
                   <ul class="nav nav-pills justify-content-start">
                     <?php
-                    // Prepare and execute SQL query to count all orders
-                    $stmt_all = $pdo->prepare("SELECT COUNT(*) AS all_count FROM orders");
-                    $stmt_all->execute();
-                    $all_count = $stmt_all->fetch(PDO::FETCH_ASSOC)['all_count'];
-
-
-
-                    // Count orders with "Processing" status
-                    $stmt_processing = $pdo->prepare("SELECT COUNT(*) AS processing_count FROM orders WHERE status = 'Processing'");
-                    $stmt_processing->execute();
-                    $processing_count = $stmt_processing->fetch(PDO::FETCH_ASSOC)['processing_count'];
-
-                    // Count orders with "Completed" status
-                    $stmt_completed = $pdo->prepare("SELECT COUNT(*) AS completed_count FROM orders WHERE status = 'Completed'");
-                    $stmt_completed->execute();
-                    $completed_count = $stmt_completed->fetch(PDO::FETCH_ASSOC)['completed_count'];
-                    ?>
-                    <!-- Display counts in the navigation -->
+                    // One tab for each status in use, with its count; the chosen one filters the list.
+                    $counts = $pdo->query("SELECT COALESCE(status, '') AS s, COUNT(*) AS n FROM orders GROUP BY COALESCE(status, '')")->fetchAll(PDO::FETCH_KEY_PAIR);
+                    $counts += ['Processing' => 0, 'Completed' => 0];
+                    $show = isset($_GET['status']) && is_string($_GET['status']) && isset($counts[$_GET['status']]) ? $_GET['status'] : '';
+                    foreach (['' => array_sum($counts)] + array_diff_key($counts, ['' => 1]) as $__s => $__n): $on = (string) $__s === $show; ?>
                     <li class="nav-item">
-                      <a class="nav-link active bg-transparent pr-2 pl-0 text-primary" href="#">All <span
-                          class="badge badge-pill bg-primary text-white ml-2"><?php echo $all_count; ?></span></a>
+                      <a class="nav-link<?= $on ? ' active' : '' ?>"<?= $on ? ' aria-current="page"' : '' ?> href="orders.php<?= $__s === '' ? '' : '?status=' . rawurlencode((string) $__s) ?>"><?= $__s === '' ? 'All' : htmlspecialchars((string) $__s, ENT_QUOTES, 'UTF-8') ?> <span
+                          class="badge badge-pill badge-secondary ml-2"><?= (int) $__n ?></span></a>
                     </li>
-
-                    <li class="nav-item">
-                      <a class="nav-link text-muted px-2" href="#">Processing <span
-                          class="badge badge-pill bg-white border text-muted ml-2">
-                          <?php echo $processing_count; ?>
-                        </span></a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link text-muted px-2" href="#">Completed <span
-                          class="badge badge-pill bg-white border text-muted ml-2">
-                          <?php echo $completed_count; ?>
-                        </span></a>
-                    </li>
+                    <?php endforeach; ?>
                   </ul>
                 </div>
 
               </div>
 
-              <div class="col-auto col-4">
+              <div class="col-12 col-md-4 mt-2 mt-md-0">
                 <input class="form-control" type="search" name="search" id="searchInput" placeholder="Search Orders">
               </div>
 
 
             </div>
-            <table class="table border table-hover bg-white datatables" id="dataTable-1">
+            <table class="table border table-hover bg-white datatables" id="dataTable-1" data-title="Name" data-sum="Order Ref,Total,Status">
               <thead>
                 <tr role="row">
                   <th>Order Ref</th>
@@ -114,10 +87,11 @@
                 <?php
 
                 // Prepare the SQL query
-                $sql = "SELECT * FROM orders ORDER BY id DESC";
+                $sql = "SELECT * FROM orders" . ($show !== '' ? " WHERE status = ?" : '') . " ORDER BY id DESC";
 
                 // Execute the query
-                $stmt = $pdo->query($sql);
+                $stmt = $pdo->prepare($sql);
+                $stmt->execute($show !== '' ? [$show] : []);
 
                 // Fetch all rows as an associative array
                 $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -137,9 +111,9 @@
                   echo "<td>{$order['payment_h']}</td>";
                   // Check the status and set the corresponding indicator
                   if ($order['status'] === 'Completed') {
-                    echo "<td><span class=\"dot dot-lg bg-success mr-2\"></span> {$order['status_h']}</td>";
+                    echo "<td class=\"text-nowrap\"><span class=\"dot dot-lg bg-success mr-2\"></span> {$order['status_h']}</td>";
                   } else {
-                    echo "<td><span class=\"dot dot-lg bg-warning mr-2\"></span> {$order['status_h']}</td>";
+                    echo "<td class=\"text-nowrap\"><span class=\"dot dot-lg bg-warning mr-2\"></span> {$order['status_h']}</td>";
                   }
 
                   echo "<td>
@@ -162,17 +136,6 @@
 
               </tbody>
             </table>
-
-
-            <nav aria-label="Table Paging" class="my-3">
-              <ul class="pagination justify-content-end mb-0">
-                <li class="page-item"><a class="page-link" href="#">Previous</a></li>
-                <li class="page-item active"><a class="page-link" href="#">1</a></li>
-                <li class="page-item "><a class="page-link" href="#">2</a></li>
-                <li class="page-item"><a class="page-link" href="#">3</a></li>
-                <li class="page-item"><a class="page-link" href="#">Next</a></li>
-              </ul>
-            </nav>
           </div>
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
@@ -248,8 +211,6 @@
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src="../js/d3.min.js"></script>
   <script src="../js/topojson.min.js"></script>
   <script src="../js/datamaps.all.min.js"></script>

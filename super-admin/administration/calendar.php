@@ -578,200 +578,18 @@ foreach ($allEvents as $ev) {
     <title>Academic Calendar - Admin | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
 
     <link rel="stylesheet" href="../css/simplebar.css">
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-    <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+    <link rel="stylesheet" href="../css/app-light.css">
     <link rel="stylesheet" href="../css/feather.css">
 
-    <style>
-        .calendar-day {
-            position: relative;
-            min-height: 100px;
-            padding: 3px;
-            border: 1px solid #e3e6f0;
-            font-size: .8rem
-        }
-
-        .event-item {
-            margin: 1px 0;
-            padding: 2px 4px;
-            border-radius: 3px;
-            font-size: .75rem;
-            cursor: pointer;
-            background: #f8f9fc;
-            border-left: 2px solid #4e73df;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis
-        }
-
-        .event-title {
-            font-weight: 500;
-            margin-bottom: 1px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis
-        }
-
-        .event-time {
-            font-size: .7rem;
-            color: #6c757d;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis
-        }
-
-        .event-count-badge {
-            position: absolute;
-            top: 2px;
-            right: 2px;
-            background: #4e73df;
-            color: #fff;
-            border-radius: 50%;
-            width: 16px;
-            height: 16px;
-            text-align: center;
-            line-height: 16px;
-            font-size: .7rem
-        }
-
-        .event-class {
-            border-left-color: #4e73df
-        }
-
-        .event-exam {
-            border-left-color: #e74a3b
-        }
-
-        .event-holiday {
-            border-left-color: #1cc88a
-        }
-
-        .event-meeting {
-            border-left-color: #f6c23e
-        }
-
-        .event-online {
-            border-left-color: #36b9cc
-        }
-
-        .event-other {
-            border-left-color: #858796
-        }
-
-        .upcoming-event {
-            background: #eaecf4
-        }
-
-        .today {
-            background: #f8f9fc;
-            border: 2px solid #4e73df
-        }
-
-        .past-day {
-            background: #f8f9fc;
-            opacity: .7
-        }
-
-        .day-number {
-            font-size: .8rem;
-            font-weight: 500;
-            margin-bottom: 2px;
-            padding: 2px 4px;
-            border-radius: 50%;
-            display: inline-block
-        }
-
-        .day-number.today-circle {
-            background: #4e73df;
-            color: #fff
-        }
-
-        .calendar-title,
-        .month-title {
-            font-weight: 600;
-            color: #2e59d9
-        }
-
-        .term-info {
-            font-size: .875rem;
-            color: #6c757d
-        }
-
-        .main-content {
-            margin-left: 240px;
-            padding: 24px;
-            transition: margin-left .2s
-        }
-
-        @media (max-width:991.98px) {
-            .main-content {
-                margin-left: 0;
-                padding: 12px
-            }
-        }
-    </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical light">
     <div class="wrapper">
-        <nav class="topnav navbar navbar-light">
-            <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-                <i class="fe fe-menu navbar-toggler-icon"></i>
-            </button>
-            <form class="form-inline mr-auto searchform text-muted">
-                <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
-                    placeholder="Type something..." aria-label="Search">
-            </form>
-            <ul class="nav">
-                <li class="nav-item">
-                    <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-                        <i class="fe fe-sun fe-16"></i>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-                        <span class="fe fe-grid fe-16"></span>
-                    </a>
-                </li>
-                <li class="nav-item nav-notif">
-                    <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-                        <span class="fe fe-bell fe-16"></span>
-                        <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
-                    </a>
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink"
-                        role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <span class="avatar avatar-sm mt-2">
-                            <?php
-                            if ($gender == 'Female') { ?>
-                                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-                            <?php } else { ?>
-                                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-                            <?php } ?>
-                        </span>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-                        <div class=" col-12 text-left">
-                            <p style="padding: 0%; margin: 0%;">
-                                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
-                            </p>
-                            <strong>
-                                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
-                            </strong>
-                        </div>
-                        <hr width="80%">
-                        <a class="dropdown-item" href="../profile/index.php">Profile</a>
-                        <a class="dropdown-item" href="../profile/settings.php">Settings</a>
-                        <a class="dropdown-item" href="../logout.php">Log out</a>
-                    </div>
-                </li>
-            </ul>
-        </nav>
+        <?php rinda_ui_top(); ?>
 
         <?php $activePage = 'calendar';
-        require_once __DIR__ . '/sidebar.php'; ?>
+        rinda_ui_menu(); ?>
 
         <main role="main" class="main-content">
             <div class="container-fluid">
@@ -809,7 +627,7 @@ foreach ($allEvents as $ev) {
                         <!-- 14-day grid -->
                         <div class="calendar-container">
                             <div class="calendar-header">
-                                <h3 class="calendar-title text-center mb-2">
+                                <h3 class="calendar-title">
                                     <?= e($viewSession) ?> •
                                     <?= e($viewTermLabel) ?> •
                                     Week <?= (int) $viewWeekNumber ?>
@@ -817,16 +635,16 @@ foreach ($allEvents as $ev) {
                                     <?= $lastDayOfWeek->format('M j, Y') ?>)
                                 </h3>
 
-                                <div class="d-flex justify-content-center align-items-center mb-3">
-                                    <button class="btn btn-link text-dark p-0 mx-2" id="prevWeek" title="Previous Week">
+                                <div class="calendar-nav">
+                                    <button class="btn btn-ico" id="prevWeek" title="Previous Week" aria-label="Previous week">
                                         <i class="fe fe-chevron-left"></i>
                                     </button>
-                                    <button class="btn btn-link text-dark p-0 mx-2" id="nextWeek" title="Next Week">
+                                    <button class="btn btn-ico" id="nextWeek" title="Next Week" aria-label="Next week">
                                         <i class="fe fe-chevron-right"></i>
                                     </button>
                                 </div>
 
-                                <div class="term-info text-center">
+                                <div class="term-info">
                                     <span>Term Duration: <?= (int) $termWeeks ?> weeks</span>
                                     <?php if (!empty($termStartDate) && !empty($termEndDate)): ?>
                                         <span class="term-period">
@@ -873,7 +691,7 @@ foreach ($allEvents as $ev) {
                                         }
                                     });
 
-                                    echo '<div class="calendar-day' . ($isToday ? ' today' : '') . ($isPast ? ' past-day' : '') . '">';
+                                    echo '<div class="calendar-day' . ($isToday ? ' today' : '') . ($isPast ? ' past-day' : '') . '" data-day="' . e(date('D j M', strtotime($dayFormatted))) . '">';
                                     echo '<div class="day-number' . ($isToday ? ' today-circle' : '') . '">' . e($dayNumber) . '</div>';
 
                                     foreach ($dayEvents as $event) {
@@ -914,7 +732,7 @@ foreach ($allEvents as $ev) {
                             <h3 class="month-title">All Events (<?= e($viewSession) ?> • <?= e($viewTermLabel) ?>)</h3>
 
                             <div
-                                style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:20px;">
+                                class="event-kinds">
                                 <?php
                                 foreach ($eventTypes as $type) {
                                     $typeEvents = array_filter($allEvents, fn($ev) => ($ev['event_type'] ?? '') === $type);
@@ -930,7 +748,7 @@ foreach ($allEvents as $ev) {
 
                         <!-- Current Month list -->
                         <div class="calendar-container">
-                            <h3 class="month-title text-center mb-2"><?= e($currentDate->format('F Y')) ?></h3>
+                            <h3 class="month-title"><?= e($currentDate->format('F Y')) ?></h3>
 
                             <ul class="event-list">
                                 <?php
@@ -1176,8 +994,6 @@ foreach ($allEvents as $ev) {
     <script src="../js/bootstrap.min.js"></script>
     <script src="../js/simplebar.min.js"></script>
     <script src="../js/moment.min.js"></script>
-    <script src="../js/tinycolor-min.js"></script>
-    <script src="../js/config.js"></script>
 
     <script>
         // Events bucket for "All Events" type modal (CURRENT VIEWING term only)
@@ -1422,7 +1238,6 @@ foreach ($allEvents as $ev) {
 
         });
     </script>
-  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 </body>
 
 </html>

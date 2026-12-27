@@ -31,8 +31,8 @@ $notices = dash_rows($pdo,
 $noticesLive = count(array_filter($notices, fn($n) => strtotime((string) $n['start_date']) <= time()));
 $extraHead = dash_css();
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
@@ -40,7 +40,7 @@ require_once __DIR__ . '/sidebar.php';
       <div class="col-12">
         <?= dash_header('Messages', 'Help requests, notices and messages to parents and staff') ?>
 
-        <div class="row">
+        <div class="stats is-4">
           <?= dash_kpi('Help requests', number_format($awaiting), $awaiting ? 'Waiting for your reply · ' . count($ticketRows) . ' open' : count($ticketRows) . ' open, all answered', 'life-buoy', $awaiting ? 'warning' : 'success', $awaiting ? 'support-tickets.php?status=waiting' : 'support-tickets.php') ?>
           <?= dash_kpi('Parents by email', $parentsTotal ? round($parentsEmail / $parentsTotal * 100) . '%' : '—', "$parentsEmail of $parentsTotal have an email address", 'mail', 'primary', 'parent-contacts.php', $parentsTotal ? round($parentsEmail / $parentsTotal * 100) : null) ?>
           <?= dash_kpi('Parents by phone', $parentsTotal ? round($parentsPhone / $parentsTotal * 100) . '%' : '—', "$parentsPhone of $parentsTotal have a phone number", 'phone', 'info', 'parent-contacts.php', $parentsTotal ? round($parentsPhone / $parentsTotal * 100) : null) ?>

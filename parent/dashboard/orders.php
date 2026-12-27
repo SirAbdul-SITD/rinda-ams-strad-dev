@@ -11,8 +11,6 @@
   <title>My Orders - Shop | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/select2.css">
@@ -25,25 +23,25 @@
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php include('../includes/header.php'); ?>
-    <?php include('../includes/sidebar.php'); ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
             <div class="row align-items-center my-3">
-              <div class="col-auto col-8">
+              <div class="col-12 col-md-8">
                 <h2 class="h3 mb-3 page-title">Orders</h2>
 
                 <div class="col-md">
@@ -86,7 +84,7 @@
 
               </div>
 
-              <div class="col-auto col-4">
+              <div class="col-12 col-md-4">
                 <input class="form-control" type="search" name="search" id="searchInput" placeholder="Search Orders">
               </div>
 
@@ -96,7 +94,7 @@
               <div class="card shadow">
                 <div class="card-body">
                   <!-- table -->
-                  <table class="table datatables" id="dataTable-1">
+                  <table class="table datatables" id="dataTable-1" data-title="Order Ref" data-sum="Date,Total,Status">
                     <thead>
                       <tr>
                         <th>#</th>
@@ -131,7 +129,8 @@
                         echo "<tr>";
                         echo "<td>" . ($index + 1) . "</td>";
                         echo "<td>{$order['order_ref']}</td>";
-                        echo "<td>{$order['purchase_date']}</td>";
+                        $when = strtotime((string) $order['purchase_date']);
+                        echo '<td data-order="' . $order['purchase_date'] . '">' . ($when ? date('j M Y', $when) : $order['purchase_date']) . '</td>';
                         echo "<td>{$order['name']}</td>";
                         echo "<td>" . ($order['email'] !== '' ? $order['email'] : 'Not Provided') . "</td>";
                         echo "<td>" . ($order['phone'] !== '' ? $order['phone'] : 'Not Provided') . "</td>";
@@ -139,9 +138,9 @@
                         echo "<td>{$order['payment']}</td>";
                         // Check the status and set the corresponding indicator
                         if ($order['status'] === 'Completed') {
-                          echo "<td><span class=\"dot dot-lg bg-success mr-2\"></span> {$order['status']}</td>";
+                          echo "<td><span><span class=\"dot dot-lg bg-success mr-2\"></span> {$order['status']}</span></td>";
                         } else {
-                          echo "<td><span class=\"dot dot-lg bg-warning mr-2\"></span> {$order['status']}</td>";
+                          echo "<td><span><span class=\"dot dot-lg bg-warning mr-2\"></span> {$order['status']}</span></td>";
                         }
 
                         echo "<td>
@@ -195,7 +194,6 @@
 
 
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
-      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
     </main> <!-- main -->
 
 
@@ -207,8 +205,6 @@
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src="../js/d3.min.js"></script>
   <script src="../js/topojson.min.js"></script>
   <script src="../js/datamaps.all.min.js"></script>

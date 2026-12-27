@@ -92,7 +92,6 @@ if ($noParent > 0) {
 }
 
 $pageTitle = 'Academics Dashboard';
-$sidebarFile = __DIR__ . '/sidebar.php';
 $extraHead = dash_css();
 require __DIR__ . '/../includes/page-top.php';
 ?>
@@ -102,14 +101,14 @@ require __DIR__ . '/../includes/page-top.php';
       <?= dash_header('Academics', date('l, j F Y') . ' · ' . dash_term_label((int) ($term ?? 1), (string) ($curr_session ?? ''))) ?>
 
       <?php require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'staffs'); ?>
-      <div class="row">
+      <div class="stats is-4">
         <?= dash_kpi('Students', number_format($students), $genderNote, 'users', 'info', 'all-students.php') ?>
         <?= dash_kpi('Classes', number_format($classes), $noTeacher ? dash_plural($noTeacher, 'class', 'classes') . ' without a teacher' : 'All have a class teacher', 'layers', 'success', 'all-classes.php') ?>
         <?= dash_kpi('Subjects', number_format($subjects), $subjectsNoTeacher ? dash_plural($subjectsNoTeacher, 'subject') . ' without a teacher' : 'All have a teacher', 'book', 'primary', 'all-subjects.php') ?>
         <?= dash_kpi('Parents', number_format($parents), $noParent ? dash_plural($noParent, 'student') . ' not linked' : 'Every student is linked', 'user-check', 'warning', 'parents.php') ?>
       </div>
 
-      <div class="row">
+      <div class="stats is-4">
         <?= dash_kpi('Present today', $markedPct === null ? '—' : $markedPct . '%',
             $present + $absent > 0 ? "$present present · $absent absent · " . dash_plural($classesMarked, 'class', 'classes') . ' marked'
                 : ($lastMarked ? 'Not marked today · last ' . date('j M Y', strtotime((string) $lastMarked)) : 'No attendance marked yet'),
@@ -146,7 +145,7 @@ require __DIR__ . '/../includes/page-top.php';
 
         <?= dash_card_open('Class teachers', 'col-lg-5', 'all-classes.php', 'Assign') ?>
           <div class="table-responsive">
-            <table class="table table-sm table-hover mb-0">
+            <table class="table table-sm table-hover mb-0 no-stack">
               <thead><tr><th>Class</th><th class="text-right">Students</th><th>Class teacher</th></tr></thead>
               <tbody>
                 <?php if (!$classRows): ?><tr><td colspan="3" class="text-center text-muted py-3">No classes yet.</td></tr><?php endif; ?>
@@ -200,7 +199,7 @@ $chart = [
 ];
 $extraScripts = dash_chart_js() . '<script>(function(){var d=' . dash_json($chart) . ';'
     . "DashChart.bar('classChart', d.labels, ["
-    . "{label:'Boys', data:d.boys, backgroundColor:'#1b68ff'},"
-    . "{label:'Girls', data:d.girls, backgroundColor:'#f06292'},"
-    . "{label:'Not set', data:d.other, backgroundColor:'#ced4da'}], {horizontal:true, stacked:true});})();</script>";
+    . "{label:'Boys', data:d.boys, backgroundColor:chartColors[0]},"
+    . "{label:'Girls', data:d.girls, backgroundColor:chartColors[4]},"
+    . "{label:'Not set', data:d.other, backgroundColor:colors.mutedColor}], {horizontal:true, stacked:true});})();</script>";
 require __DIR__ . '/../includes/page-bottom.php';

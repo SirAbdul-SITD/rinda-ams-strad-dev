@@ -12,12 +12,10 @@
   <title>Process - Assessments | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
 
   <link rel="stylesheet" href="../css/simplebar.css">
-  <link href="../overpass-font.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <link rel="stylesheet" href="../css/daterangepicker.css">
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
 
   <style>
     .card {
@@ -135,163 +133,35 @@
 
     /* Subject column styling */
     .subject-cell {
-      background: #2f3640;
+      background: var(--surface); color: var(--text);
       font-weight: 600;
-      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      border-right: 1px solid var(--border);
     }
 
     /* Make sure sticky keeps color */
     .marks-table tbody td.subject-cell {
-      background: #2f3640;
+      background: var(--surface); color: var(--text);
     }
 
     /* Make sure sticky keeps color */
     .marks-table thead th.subject-cell {
-      background: #2f3640;
+      background: var(--surface-2);
     }
 
-    /* Add subtle separation shadow when scrolling */
-    .marks-table tbody td.subject-cell::after,
-    .marks-table thead th:first-child::after {
-      content: "";
-      position: absolute;
-      right: -1px;
-      top: 0;
-      height: 100%;
-      width: 6px;
-      background: linear-gradient(to right, rgba(0, 0, 0, 0.25), transparent);
-      pointer-events: none;
+  
+    @media (max-width: 767.98px) {
+      .marks-table thead th:first-child, .marks-table tbody td:first-child { width: 130px; min-width: 130px; max-width: 130px; }
+      .marks-table { min-width: 0; width: max-content; }
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
+    <?php rinda_ui_top(); ?>
 
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
-              </p>
-              <strong>
-                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item" href="../profile/index.php">Profile</a>
-            <a class="dropdown-item" href="../profile/edit_profile.php">Edit profile</a>
-            <a class="dropdown-item" href="../change-password.php">Change password</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-        </div>
-
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Assessment</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="subjects.php">
-              <i class="fe fe-check-circle fe-16"></i>
-              <span class="ml-3 item-text">Mark by subject</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="students.php">
-              <i class="fe fe-user-check fe-16"></i>
-              <span class="ml-3 item-text">Mark by student</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Results</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="add-remarks.php">
-              <i class="fe fe-edit-3 fe-16"></i>
-              <span class="ml-3 item-text">Process result</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="past-results.php">
-              <i class="fe fe-tool fe-16"></i>
-              <span class="ml-3 item-text">Edit past results</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Teaching Resources</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="assignments.php">
-              <i class="fe fe-edit fe-16"></i>
-              <span class="ml-3 item-text">Assignments</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../resources/index.php">
-              <i class="fe fe-file-text fe-16"></i>
-              <span class="ml-3 item-text">Materials</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </aside>
+    <?php rinda_ui_menu(); ?>
 
     <script>
       function toggleButtonClass(button) {
@@ -467,8 +337,6 @@
             </div>
           </div>
 
-          <!-- Notifications modal -->
-<?php include_once __DIR__ . '/../panels.php'; ?>
 
 
         </div>
@@ -484,8 +352,6 @@
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
 

@@ -116,8 +116,8 @@ $statutory = array_filter([
 
 $extraHead = dash_css();
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 $prev = date('Y-m', strtotime("$first -1 month"));
 $next = date('Y-m', strtotime("$first +1 month"));
 ?>
@@ -132,7 +132,7 @@ $next = date('Y-m', strtotime("$first +1 month"));
               <a href="payroll-settings.php">HR settings</a></p>
           </div>
           <div class="col-12 col-md-auto">
-            <form method="get" class="form-inline">
+            <form method="get" class="form-inline month-pick">
               <a class="btn btn-sm btn-light mr-1" href="?m=<?= $h($prev) ?>" title="Previous month"><span class="fe fe-chevron-left"></span></a>
               <input type="month" name="m" value="<?= $h($month) ?>" class="form-control form-control-sm" onchange="this.form.submit()" aria-label="Month">
               <a class="btn btn-sm btn-light ml-1" href="?m=<?= $h($next) ?>" title="Next month"><span class="fe fe-chevron-right"></span></a>
@@ -142,7 +142,7 @@ $next = date('Y-m', strtotime("$first +1 month"));
 
         <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
 
-        <div class="row">
+        <div class="stats is-4">
           <?= dash_kpi('Payslips · ' . $monthName, count($rows) . ' of ' . $activeStaff, $withoutSlip ? dash_plural($withoutSlip, 'active staff member') . ' without one' : 'All active staff included', 'file-text', 'primary', '', $activeStaff ? round(count($rows) / $activeStaff * 100) : null) ?>
           <?= dash_kpi('Gross pay', $money($tot['gross']), 'Deductions ' . $money($tot['ded']), 'trending-up', 'info') ?>
           <?= dash_kpi('Net pay', $money($tot['net']), $tot['employer'] > 0 ? 'Employer pension ' . $money($tot['employer']) : 'To be paid to staff', 'dollar-sign', 'success') ?>

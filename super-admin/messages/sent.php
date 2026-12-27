@@ -183,8 +183,8 @@ try {
 $pageTitle  = 'Sent messages';
 $activePage = 'sent';
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
@@ -363,7 +363,7 @@ require_once __DIR__ . '/sidebar.php';
 
           <div class="card shadow mb-4">
             <div class="table-responsive">
-              <table class="table table-hover mb-0">
+              <table class="table table-hover mb-0" data-title="Subject" data-sum="To,Date">
                 <thead><tr><th>Date</th><th>Subject</th><th>To</th><th>Sent by</th><th class="text-right">Delivery</th></tr></thead>
                 <tbody>
                   <?php if (!$rows): ?>

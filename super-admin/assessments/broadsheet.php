@@ -30,8 +30,8 @@ $termNames = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
 $query = http_build_query(['type' => 'results', 'class_id' => $classId, 'session' => $session, 'term' => $term]);
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <style>
   .bs-table th, .bs-table td { white-space: nowrap; font-size: 13px; }

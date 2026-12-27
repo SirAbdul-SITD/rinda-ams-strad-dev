@@ -84,8 +84,8 @@ $failed24 = (int) $pdo->query("SELECT COUNT(*) FROM activity_log WHERE action = 
 $qs = fn(array $over) => '?' . http_build_query(array_filter(array_merge($f, $over), fn($v) => $v !== '' && $v !== null));
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
@@ -145,7 +145,7 @@ require_once __DIR__ . '/sidebar.php';
               <p class="text-muted mb-0">Nothing recorded yet.</p>
             <?php else: ?>
               <div class="table-responsive">
-                <table class="table table-sm table-hover">
+                <table class="table table-sm table-hover" data-title="Who" data-sum="Action,Time">
                   <thead><tr><th>Time</th><th>Who</th><th>Action</th><th>Page</th><th>Details</th><th>IP</th></tr></thead>
                   <tbody>
                     <?php foreach ($rows as $r): ?>

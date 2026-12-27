@@ -30,50 +30,22 @@ session_destroy();
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=0.1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" href="assets/images/logo.jpg">
-  <title>Access Denied</title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
+  <title>Access denied</title>
   <link rel="stylesheet" href="css/feather.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .card {
-      border-radius: 8px;
-    }
-  </style>
+  <link rel="stylesheet" href="css/app-light.css">
+  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('mode') === 'dark' ? 'dark' : 'light'); } catch (e) {}</script>
+  <link rel="stylesheet" href="ui/rinda.css">
 </head>
 
-<body class="light ">
-  <div class="wrapper vh-100">
-    <div class="align-items-center h-100 d-flex w-50 mx-auto">
-      <div class="mx-auto text-center">
-        <h1 class="display-1 m-0 font-weight-bolder text-danger" style="font-size:80px;">Access Denied</h1>
-        <h1 class="mb-1 text-muted font-weight-bold">This account can't use this portal</h1>
-        <h6 class="mb-3 text-muted">You have been signed out. If you think you should have access, please ask the school administrator. Teachers sign in on the staff portal, and admins on the admin portal.</h6>
-        <a href="login.php" class="btn btn-lg btn-primary px-5">Back to sign in</a>
-      </div>
-    </div>
-  </div>
-  <script src="js/jquery.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/moment.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/simplebar.min.js"></script>
-  <script src='js/daterangepicker.js'></script>
-  <script src='js/jquery.stickOnScroll.js'></script>
-  <script src="js/tinycolor-min.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/apps.js"></script>
+<body>
+  <main class="empty" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:30rem;margin:0 auto;padding:1.5rem">
+    <span class="empty-ico"><i class="fe fe-lock" aria-hidden="true"></i></span>
+    <h1 class="h3">This account can't use this portal</h1>
+    <p>You have been signed out. If you think you should have access, please ask the school administrator. Teachers sign in on the staff portal, and admins on the admin portal.</p>
+    <a href="login.php" class="btn btn-secondary">Back to sign in</a>
+  </main>
 </body>
 
 </html>

@@ -412,7 +412,7 @@ if (!function_exists('asg_ui_post')) {
           <input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="id" value="<?= $id ?>"><input type="hidden" name="asg_action" value="scores">
           <div class="card-header d-flex align-items-center"><strong class="mr-auto">Marking</strong>
             <button type="button" class="btn btn-sm btn-link" id="asgAllDone">Mark all blank as handed in</button></div>
-          <div class="table-responsive"><table class="table table-sm mb-0">
+          <div class="table-responsive"><table class="table table-sm mb-0 mark-cards no-stack">
             <thead><tr><th>Pupil</th><th style="width:170px">Status</th><th style="width:110px">Score /<?= $fmt($max) ?></th><th>Comment for parents</th></tr></thead>
             <tbody>
               <?php foreach ($sheet as $p): $sid = (int) $p['id']; ?>
@@ -425,8 +425,8 @@ if (!function_exists('asg_ui_post')) {
                     <?php endif; ?></td>
                   <td><select class="custom-select custom-select-sm asg-status" name="status[<?= $sid ?>]" aria-label="Status for <?= asg_h($p['name']) ?>"><option value="">–</option>
                     <?php foreach (ASG_STATUSES as $k => $label): ?><option value="<?= $k ?>"<?= $p['status'] === $k ? ' selected' : '' ?>><?= asg_h($label) ?></option><?php endforeach; ?></select></td>
-                  <td><input class="form-control form-control-sm" name="score[<?= $sid ?>]" inputmode="decimal" value="<?= $p['score'] !== null ? $fmt($p['score']) : '' ?>" aria-label="Score for <?= asg_h($p['name']) ?>"></td>
-                  <td style="min-width:180px"><input class="form-control form-control-sm" name="comment[<?= $sid ?>]" maxlength="500" value="<?= asg_h($p['comment'] ?? '') ?>" aria-label="Comment for <?= asg_h($p['name']) ?>"></td>
+                  <td><input class="form-control form-control-sm" name="score[<?= $sid ?>]" placeholder="Score" inputmode="decimal" value="<?= $p['score'] !== null ? $fmt($p['score']) : '' ?>" aria-label="Score for <?= asg_h($p['name']) ?>"></td>
+                  <td style="min-width:180px"><input class="form-control form-control-sm" name="comment[<?= $sid ?>]" placeholder="Comment for parents" maxlength="500" value="<?= asg_h($p['comment'] ?? '') ?>" aria-label="Comment for <?= asg_h($p['name']) ?>"></td>
                 </tr>
               <?php endforeach; ?>
               <?php if (!$sheet): ?><tr><td colspan="4" class="text-center text-muted py-4">No active pupils in <?= asg_h($row['class']) ?>.</td></tr><?php endif; ?>

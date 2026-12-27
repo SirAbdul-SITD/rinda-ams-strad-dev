@@ -133,8 +133,8 @@ $y = (int) date('Y');
 $suggest = (date('n') >= 8 ? $y : $y - 1) . '/' . (date('n') >= 8 ? $y + 1 : $y);
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">

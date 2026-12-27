@@ -22,7 +22,6 @@ $heading = $classId ? $classes[$classId] : ($teachers[$teacherId] ?? '');
 $grid = $classId ? timetable_grid($pdo, 'class', $classId) : ($teacherId ? timetable_grid($pdo, 'teacher', $teacherId) : []);
 
 $pageTitle = 'Timetable';
-$sidebarFile = __DIR__ . '/sidebar.php';
 $extraHead = timetable_css();
 require __DIR__ . '/../includes/page-top.php';
 ?>

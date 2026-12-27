@@ -8,8 +8,8 @@ require_once __DIR__ . '/../../includes/school-logo.php';
  *   $pageTitle  = 'Fees';
  *   $activePage = 'fees';
  *   require_once __DIR__ . '/../includes/head.php';
- *   require_once __DIR__ . '/../includes/topbar.php';
- *   require_once __DIR__ . '/sidebar.php';            // the module's own sidebar
+ *   rinda_ui_top();
+ *   rinda_ui_menu();            // the module's own sidebar
  *   // <main class="main-content">...</main>
  *   require_once __DIR__ . '/../includes/foot.php';
  */
@@ -37,8 +37,7 @@ $__schoolName = !empty($school_name) ? $school_name : 'Rinda AMS';
   <link rel="stylesheet" href="<?= $hdPrefix ?>css/feather.css">
   <link rel="stylesheet" href="<?= $hdPrefix ?>css/dataTables.bootstrap4.css">
   <link rel="stylesheet" href="<?= $hdPrefix ?>css/daterangepicker.css">
-  <link rel="stylesheet" href="<?= $hdPrefix ?>css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="<?= $hdPrefix ?>css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="<?= $hdPrefix ?>css/app-light.css">
   <style>
     .card { border-radius: 8px; }
     .modal-shortcut .con-item {
@@ -49,6 +48,7 @@ $__schoolName = !empty($school_name) ? $school_name : 'Rinda AMS';
   <?php if (!empty($extraHead)): ?>
     <?= $extraHead ?>
   <?php endif; ?>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 <body class="vertical light">
   <div class="wrapper">

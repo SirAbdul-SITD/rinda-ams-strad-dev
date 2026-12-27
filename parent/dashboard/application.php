@@ -11,8 +11,6 @@
     <title>Application | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
     <!-- Simple bar CSS -->
     <link rel="stylesheet" href="../css/simplebar.css">
-    <!-- Fonts CSS -->
-    <link href="../overpass-font.css" rel="stylesheet">
     <!-- Icons CSS -->
     <link rel="stylesheet" href="../css/feather.css">
     <link rel="stylesheet" href="../css/select2.css">
@@ -24,8 +22,7 @@
     <!-- Date Range Picker CSS -->
     <link rel="stylesheet" href="../css/daterangepicker.css">
     <!-- App CSS -->
-    <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-    <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+    <link rel="stylesheet" href="../css/app-light.css">
     <style>
         .card {
             border-radius: 8px;
@@ -216,12 +213,13 @@
             }
         }
     </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
     <div class="wrapper">
-        <?php include('../includes/header.php'); ?>
-        <?php include('../includes/sidebar.php'); ?>
+        <?php rinda_ui_top(); ?>
+        <?php rinda_ui_menu(); ?>
         <main role="main" class="main-content">
             <div class="container-fluid">
                 <div class="row justify-content-center">
@@ -242,7 +240,7 @@
                                         </span>
                                         <h3 class="h4 mt-4 mb-1 text-white">Check Application Status</h3>
                                         <p class="text-white mb-4">Have you already submitted an application for your child? Enter your reference number to track the progress of their application and receive updates on its status.</p>
-                                        <a href="applications.php" class="btn btn-lg bg-primary-light text-white">View Applications<i class="fe fe-arrow-right fe-16 ml-2"></i></a>
+                                        <a href="applications.php" class="btn btn-lg btn-secondary">View Applications<i class="fe fe-arrow-right fe-16 ml-2"></i></a>
 
                                     </div> <!-- .card-body -->
                                 </div> <!-- .card -->
@@ -255,7 +253,7 @@
                                         </span>
                                         <h3 class="h4 mt-4 mb-1 text-white">Apply for Admission</h3>
                                         <p class="text-white mb-4">Ready to take the first step towards securing a bright future for your child? Start our easy online application process today and take the first step towards joining our school community.</p>
-                                        <a href="apply.php" class="btn btn-lg bg-success-light text-white" data-toggle="modal" data-target="#startModal">Start Application<i class="fe fe-arrow-right fe-16 ml-2"></i></a>
+                                        <a href="apply.php" class="btn btn-lg btn-secondary" data-toggle="modal" data-target="#startModal">Start Application<i class="fe fe-arrow-right fe-16 ml-2"></i></a>
                                     </div> <!-- .card-body -->
                                 </div> <!-- .card -->
                             </div> <!-- .col-md-->
@@ -269,7 +267,6 @@
             <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
 
 
-            <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
 
 
             <!-- Start Modal -->
@@ -313,7 +310,7 @@
             </div>
 
             <!-- Loading Modal -->
-            <div class="modal fade" id="loadingModal" tabindex="-1" role="dialog" aria-labelledby="loadingModalTitle" aria-hidden="true">
+            <div class="modal" id="loadingModal" tabindex="-1" role="dialog" aria-labelledby="loadingModalTitle" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered" role="document">
                     <div class="card col-12 loader">
                         <div class="mt-4" style="align-self: center">
@@ -339,8 +336,6 @@
     <script src="../js/simplebar.min.js"></script>
     <script src='../js/daterangepicker.js'></script>
     <script src='../js/jquery.stickOnScroll.js'></script>
-    <script src="../js/tinycolor-min.js"></script>
-    <script src="../js/config.js"></script>
     <script src="../js/d3.min.js"></script>
     <script src="../js/topojson.min.js"></script>
     <script src="../js/datamaps.all.min.js"></script>

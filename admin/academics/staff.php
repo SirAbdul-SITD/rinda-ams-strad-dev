@@ -38,7 +38,6 @@ $sections = [
 ];
 
 $pageTitle = trim($staff['first_name'] . ' ' . $staff['last_name']) . ' - Staff';
-$sidebarFile = __DIR__ . '/sidebar.php';
 $extraHead = '<style>.tag-wrap{white-space:normal;text-align:left;line-height:1.4;max-width:100%;overflow-wrap:anywhere}</style>';
 require __DIR__ . '/../includes/page-top.php';
 ?>

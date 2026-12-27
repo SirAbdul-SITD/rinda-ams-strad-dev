@@ -153,8 +153,8 @@ $fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
     .ticket-item:hover { background: #fafbfd; text-decoration: none; color: inherit; }
   </style>
   <div class="wrapper">
-    <?php include('../includes/header.php'); ?>
-    <?php include('../includes/sidebar.php'); ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">

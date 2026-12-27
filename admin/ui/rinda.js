@@ -1,0 +1,339 @@
+/* Rinda AMS: menu, "Search or jump to", lists on phones, small messages, loading line.
+   Loaded with "defer", so it runs after the page's own scripts. Nothing here saves or changes data.
+   This is the original; the copies in the other portals are made by "php includes/ui-sync.php". */
+(function () {
+  "use strict";
+  var doc = document, root = doc.documentElement, body = doc.body, $ = window.jQuery;
+  function all(sel, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(sel)); }
+  function make(tag, cls, html) { var x = doc.createElement(tag); if (cls) x.className = cls; if (html) x.innerHTML = html; return x; }
+  function phone() { return window.matchMedia("(max-width:767.98px)").matches; }
+  function drawerSize() { return window.matchMedia("(max-width:991.98px)").matches; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* ---------- menu ---------- */
+  var nav = doc.getElementById("leftSidebar"), scrim = null, opener = null;
+  var main = doc.querySelector("main, .main-content");
+  if (main && !doc.getElementById("rinda-main")) { if (!main.id) main.id = "rinda-main"; else { var skip = doc.querySelector(".rtop-skip"); if (skip) skip.href = "#" + main.id; } main.tabIndex = -1; }
+  function setMenu(open) {
+    if (!nav) return;
+    if (!scrim) { scrim = make("div", "rnav-scrim"); scrim.addEventListener("click", function () { setMenu(false); }); body.appendChild(scrim); void scrim.offsetWidth; }
+    body.classList.toggle("menu-open", open);
+    all(".main-content, .rtop, .tabbar").forEach(function (x) { x.inert = open; });
+    all("[data-menu-toggle]").forEach(function (b) { b.setAttribute("aria-expanded", open ? "true" : "false"); });
+    if (open) { var first = nav.querySelector(".rnav-link.active, .rnav-link"); if (first) first.focus({ preventScroll: true }); showActive(); }
+    else if (opener) { opener.focus({ preventScroll: true }); opener = null; }
+  }
+  /* a tablet turned on its side has no drawer: close it, or the page behind stays locked */
+  window.addEventListener("resize", function () { if (body.classList.contains("menu-open") && !drawerSize()) setMenu(false); });
+  doc.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-menu-toggle]");
+    if (!b) return;
+    e.preventDefault();
+    if (drawerSize()) { opener = b; setMenu(!body.classList.contains("menu-open")); return; }
+    var mini = root.getAttribute("data-menu") !== "mini";
+    if (mini) root.setAttribute("data-menu", "mini"); else root.removeAttribute("data-menu");
+    store("rinda-menu", mini ? "mini" : "full");
+    setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 230);   /* charts and lists re-measure */
+  });
+  function showActive() {   /* bring the current page into view in a long menu, without moving the page */
+    if (!nav) return;
+    all(".rpanel", nav).forEach(function (box) {
+      var a = box.querySelector(".active");
+      if (a && a.offsetTop + a.offsetHeight > box.clientHeight - 40) box.scrollTop = a.offsetTop - box.clientHeight / 2;
+    });
+  }
+  showActive();
+
+  /* the bell of staff and admins: opening it marks the messages as read */
+  if ($) $(doc).on("shown.bs.modal", ".modal-notif[data-read-url]", function () {
+    var m = this;
+    if (!Number(m.getAttribute("data-unread"))) return;
+    m.setAttribute("data-unread", "0");
+    $.post(m.getAttribute("data-read-url"), { csrf_token: m.getAttribute("data-token") }, function () { all(".nav-notif .dot, .rnav .nav-count, .tabbar .nav-count").forEach(function (x) { x.style.display = "none"; }); });
+  });
+
+  /* ---------- search or jump to ---------- */
+  var pal = null, input, list, items = [], at = 0, pages = null, timer = 0, seq = 0, palBack = null;
+  var toRoot = (function () { var s = doc.querySelector('script[src*="ui/rinda.js"]'); return s ? s.getAttribute("src").replace(/ui\/rinda\.js.*$/, "") : ""; })();
+  function get(url) { return fetch(toRoot + url, { credentials: "same-origin", headers: { "X-Requested-With": "XMLHttpRequest" } }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }); }
+  function openPalette() {
+    if (!doc.querySelector("[data-palette]") || body.classList.contains("modal-open")) return; /* an open pop-up keeps the typing to itself */
+    if (!pal) {
+      pal = make("div", "pal", '<div class="pal-box" role="dialog" aria-modal="true" aria-label="Search or jump to a page"><div class="pal-top"><i class="fe fe-search" aria-hidden="true"></i>'
+        + '<input type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">'
+        + '<button type="button" class="rtop-btn" data-pal-close aria-label="Close"><i class="fe fe-x" aria-hidden="true"></i></button></div><div class="pal-list" id="palList" role="listbox"></div></div>');
+      body.appendChild(pal);
+      input = pal.querySelector("input"); list = pal.querySelector(".pal-list");
+      input.placeholder = (doc.querySelector("[data-palette]").getAttribute("data-hint") || "Search or jump to…");
+      input.setAttribute("aria-label", "Search");
+      pal.addEventListener("mousedown", function (e) { if (e.target === pal) closePalette(); });
+      pal.querySelector("[data-pal-close]").addEventListener("click", closePalette);
+      input.addEventListener("input", function () { clearTimeout(timer); show(match(input.value), input.value.trim().length > 1); timer = setTimeout(find, 220); });
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); mark(at + (e.key === "ArrowDown" ? 1 : -1)); }
+        else if (e.key === "Enter") { e.preventDefault(); if (items[at]) { loading(); location.href = items[at].href; } }
+        else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closePalette(); }
+        else if (e.key === "Tab") e.preventDefault();
+      });
+      list.addEventListener("mousemove", function (e) { var a = e.target.closest(".pal-item"); if (a) mark(items.indexOf(a), true); });
+    }
+    palBack = doc.activeElement;
+    pal.classList.add("on"); body.style.overflow = "hidden"; input.value = "";
+    input.focus();
+    if (pages) show(match(""), false);
+    else { list.innerHTML = '<div class="pal-none">Loading…</div>'; get("ui-search.php?pages=1").then(function (d) { pages = d.pages || []; if (pal.classList.contains("on")) show(match(input.value), false); }).catch(function () { list.innerHTML = '<div class="pal-none">The list could not be loaded. Check your connection and try again.</div>'; }); }
+  }
+  function closePalette() { if (!pal) return; pal.classList.remove("on"); body.style.overflow = ""; if (palBack && palBack.focus) palBack.focus({ preventScroll: true }); }
+  function match(q) {
+    q = q.trim().toLowerCase();
+    var words = q.split(/\s+/), hit = (pages || []).filter(function (p) { var t = (p.title + " " + p.sub).toLowerCase(); return words.every(function (w) { return t.indexOf(w) >= 0; }); });
+    if (q) hit.sort(function (a, b) { return (b.title.toLowerCase().indexOf(q) === 0) - (a.title.toLowerCase().indexOf(q) === 0); });
+    return hit.length ? [{ label: "Pages", items: hit.slice(0, q ? 8 : 60) }] : [];
+  }
+  function find() {
+    var q = input.value.trim(), n = ++seq;
+    if (q.length < 2) return;
+    get("ui-search.php?q=" + encodeURIComponent(q)).then(function (d) { if (n === seq) show((d.groups || []).concat(match(q)), false); }).catch(function () { if (n === seq) show(match(q), false); });
+  }
+  function show(groups, waiting) {
+    list.textContent = ""; items = [];
+    groups.forEach(function (g) {
+      if (!g.items.length) return;
+      var h = make("p"); h.textContent = g.label; list.appendChild(h);
+      g.items.forEach(function (it) {
+        var a = make("a", "pal-item"); a.href = toRoot + it.href; a.setAttribute("role", "option"); a.id = "pal-" + items.length; a.tabIndex = -1;
+        a.appendChild(make("i", "fe fe-" + (/^[a-z0-9-]+$/.test(it.icon || "") ? it.icon : "file")));
+        var s = make("span"); s.textContent = it.title; if (it.sub) { var m = make("small"); m.textContent = it.sub; s.appendChild(m); } a.appendChild(s);
+        a.addEventListener("click", loading);
+        items.push(a); list.appendChild(a);
+      });
+    });
+    if (!items.length) { var none = make("div", "pal-none"); none.textContent = waiting ? "Searching…" : "Nothing matches that. Try a name, an admission number or a page."; list.appendChild(none); }
+    at = 0; mark(0);
+  }
+  function mark(i, mouse) {
+    if (!items.length) { input.removeAttribute("aria-activedescendant"); return; }
+    at = (i + items.length) % items.length;
+    items.forEach(function (a, k) { a.classList.toggle("on", k === at); a.setAttribute("aria-selected", k === at ? "true" : "false"); });
+    input.setAttribute("aria-activedescendant", items[at].id);
+    if (!mouse) items[at].scrollIntoView({ block: "nearest" });
+  }
+  doc.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-palette]")) { e.preventDefault(); openPalette(); } });
+  doc.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") { e.preventDefault(); if (pal && pal.classList.contains("on")) closePalette(); else openPalette(); }
+    else if (e.key === "Escape" && body.classList.contains("menu-open")) setMenu(false);
+  });
+  if (/Mac|iPhone|iPad/.test(navigator.platform || "")) all(".rtop-search kbd").forEach(function (k) { k.textContent = "⌘ K"; });
+
+  /* ---------- lists on phones: one slim row for each entry; a tap slides the rest open ----------
+     A list with typing boxes in it (marks, attendance) stays a grid and scrolls sideways instead.
+     A page can decide for itself with class "no-stack" or "table-stack" on the table. */
+  var WHO = /^(full |student.?s? |pupil.?s? |staff |employee |parent.?s? |teacher |applicant )?name$|^(employee|staff( member)?|student|pupil|parent|teacher|applicant|question)s?$/i, ACTION = /^(actions?|options?|manage|more|save|update|edit|delete|remove|view|open|print|receipt|download|link|)$/i, INDEX = /^(#|s\/?n|s\.n\.?|sn|no\.?|id|serial)$/i, TITLE = /name|title|student|parent|staff|subject|class|course|item|product|plan|category|type|date|session|vehicle|route|hostel|room/i;
+  /* a heading's own words; a second, smaller line in it ("30 a year") is left out */
+  function label(th) {
+    var c = th.cloneNode(true); all("small, .small", c).forEach(function (x) { x.remove(); });
+    if (!c.textContent.trim()) c = th.cloneNode(true);
+    all("br", c).forEach(function (x) { x.replaceWith(" "); }); all("*", c).forEach(function (x) { x.insertAdjacentText("afterend", " "); });
+    return c.textContent.replace(/\s+/g, " ").trim();
+  }
+  function heads(table) {
+    var rows = all("thead tr", table), last = rows[rows.length - 1];
+    return last && rows.length === 1 ? Array.prototype.map.call(last.children, function (th) { return label(th); }) : null;
+  }
+  function stackable(table) {
+    if (table.classList.contains("table-stack")) return true;
+    if (table.closest(".no-stack, .table-sticky, .daterangepicker, .datepicker, .fc, .ql-editor, .marks-wrap, [contenteditable], .ui-timepicker") || table.classList.contains("no-stack")) return false;
+    var h = heads(table);
+    if (!h || h.length < 3 || h.length > 14) return false;
+    /* boxes nobody types in (hidden ones, those in a row's menu or pop-up) do not count */
+    if (all("tbody input:not([type=checkbox]):not([type=hidden]):not([type=radio]), tbody select, tbody textarea, tbody [rowspan]", table).some(function (e) { return !e.hidden && e.style.display !== "none" && !e.closest('.modal, .dropdown-menu, [hidden], [style*="display: none"], [style*="display:none"]'); })) return false;
+    var r = table.querySelector("tbody tr");
+    return !(r && r.querySelector("td[colspan]") && all("tbody tr", table).length > 1 && all("tbody tr td[colspan]", table).length > all("tbody tr", table).length / 3);
+  }
+  function dress(table) {
+    var h = heads(table);
+    if (!h) return;
+    var body0 = all("tbody tr", table), title = -1;
+    // a "Students" column that only counts them is not a name
+    var counts = function (i) { var r = body0, n = 0; for (var k = 0; k < r.length && k < 5; k++) { var c = r[k].cells; if (c.length === h.length && !/^\s*\d*\s*$/.test(c[i].textContent)) n++; } return !n; };
+    h.forEach(function (t, i) { if (title < 0 && WHO.test(t) && !INDEX.test(t) && !counts(i)) title = i; });
+    h.forEach(function (t, i) { if (title < 0 && TITLE.test(t) && !INDEX.test(t)) title = i; });
+    if (title < 0) h.forEach(function (t, i) { if (title < 0 && t && !INDEX.test(t) && !ACTION.test(t)) title = i; });
+    if (table.dataset.title && h.indexOf(table.dataset.title) >= 0) title = h.indexOf(table.dataset.title); /* the page says which column names a row */
+    if (body0[0] && body0[0].children[0] && body0[0].children[0].tagName === "TH") title = 0; /* the row says itself what it is about: a day in a timetable */
+    table.setAttribute("role", "table");
+    all("thead, tbody, tfoot", table).forEach(function (x) { x.setAttribute("role", "rowgroup"); });
+    all("thead th", table).forEach(function (x) { x.setAttribute("role", "columnheader"); });
+    body0.forEach(function (tr) {
+      tr.setAttribute("role", "row");
+      if (tr.classList.contains("table-danger") && !tr.hasAttribute("data-label-seen")) { tr.setAttribute("data-label-seen", ""); tr.classList.add("is-open"); }
+      if (tr.cells.length !== h.length) { tr.classList.toggle("is-group", tr.cells.length === 1 && !tr.querySelector(".dataTables_empty")); return; }
+      Array.prototype.forEach.call(tr.cells, function (td, i) {
+        td.setAttribute("role", "cell");
+        if (td.hasAttribute("data-label") || td.classList.contains("cell-title")) return;
+        if (i === title) { td.classList.add("cell-title"); return; }
+        if (INDEX.test(h[i])) { td.classList.add("cell-hide"); return; }
+        var box = td.querySelector("input[type=checkbox]"), text = td.textContent.trim();
+        /* only a box that picks the row sits beside the name; a switch with its own heading ("Admin portal") keeps that heading */
+        if (box && !text && !td.querySelector(".btn") && !tr.classList.contains("has-check") && (!i || !h[i] || /^(select|choose|tick|pick|replace|all)\b/i.test(h[i]))) { td.classList.add("cell-check"); tr.classList.add("has-check"); return; }
+        if (ACTION.test(h[i]) && td.querySelector("a, button")) {
+          var menu = td.querySelector(".dropdown-menu");
+          td.classList.add(menu ? "cell-menu" : "cell-buttons"); if (menu) tr.classList.add("has-menu");
+          return;
+        }
+        if (!text && !td.children.length) { td.classList.add("cell-hide"); return; }
+        td.setAttribute("data-label", h[i]);
+        /* loose words beside an element (a dot and "Delivered") stay together */
+        if (phone() && td.children.length && Array.prototype.some.call(td.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })) { var v = doc.createElement("span"); while (td.firstChild) v.appendChild(td.firstChild); td.appendChild(v); }
+      });
+      pair(tr);
+      fold(tr);
+    });
+  }
+  /* a choice followed by a cell with only its Save button: side by side */
+  function pair(tr) {
+    all(".cell-buttons", tr).forEach(function (td) {
+      var before = td.previousElementSibling;
+      if (before && before.querySelector("select:not([hidden]), input.form-control:not([type=hidden])") && td.querySelectorAll(".btn, button").length === 1) { before.classList.add("cell-with"); td.classList.add("cell-beside"); }
+    });
+  }
+  /* what a cell says, without its buttons, boxes and hidden parts */
+  function says(td) {
+    var pick = td.querySelector("select");
+    if (pick) { var o = pick.options[pick.selectedIndex]; return o && !/^\W*(please )?(select|choose)\b/i.test(o.text) ? o.text.replace(/\s+/g, " ").replace(/^[\s\u2013\u2014-]+|[\s\u2013\u2014-]+$/g, "") : ""; }
+    var lesson = td.querySelector(".tt-subject"); if (lesson) return lesson.textContent.trim();
+    var c = td.cloneNode(true);
+    all("button, .btn, input, textarea, .modal, .dropdown-menu, .select2, script, style, .d-none, [hidden], .sr-only", c).forEach(function (x) { x.remove(); });
+    all("s, del", c).forEach(function (x) { x.textContent = "Cancelled " + x.textContent; });
+    all("*", c).forEach(function (x) { if (x.style.display === "none") x.remove(); else { x.insertAdjacentText("beforebegin", " "); x.insertAdjacentText("afterend", " "); } });
+    return c.textContent.replace(/\s+/g, " ").trim();
+  }
+  function weight(label) { return /address|email|gender|sex|religion|blood|remark|note|descr/i.test(label) ? 0 : /admission|adm\b|reg\.? ?no|status/i.test(label) ? 6 : /class|amount|balance|total|price|net/i.test(label) ? 5 : /date|due|day|time/i.test(label) ? 4 : /type|department|designation|role|subject|phone/i.test(label) ? 3 : 1; }
+  /* A row opens when it holds more than fits on two lines. Rows made for quick ticking
+     (attendance, permissions) stay open, so that nothing to fill in is ever out of sight. */
+  function fold(tr) {
+    var title = tr.querySelector(":scope > .cell-title"), cells = all(":scope > td[data-label], :scope > th[data-label]", tr), table = tr.closest("table");
+    if (!title) return;
+    var acts = all(":scope > .cell-buttons, :scope > .cell-menu", tr), said = [];
+    cells.forEach(function (td, i) { var t = says(td); if (t && t.length < 48 && weight(td.getAttribute("data-label")) && !/^[-\u2013\u2014]+$/.test(t)) said.push({ i: i, w: weight(td.getAttribute("data-label")), t: /^[\d.,%]+$/.test(t) && !/admission|adm\b|no\b|phone/i.test(td.getAttribute("data-label")) ? td.getAttribute("data-label") + " " + t : t }); });
+    var pick = table.dataset.sum ? table.dataset.sum.split(",") : null; /* the page says what the closed row shows */
+    if (pick) said = cells.map(function (td, i) { var k = td.getAttribute("data-label"), t = says(td); return { i: i, w: pick.indexOf(k) >= 0 && t && !/^[-\u2013\u2014]+$/.test(t) ? 1 : 0, t: /^[\d.,%]+$/.test(t) ? k.charAt(0) + k.slice(1).toLowerCase() + " " + t : t.replace(/(\d)\.00\b/g, "$1") }; }).filter(function (x) { return x.w; });
+    if (pick && !said.length && table.dataset.sumNone) said = [{ i: 0, w: 1, t: table.dataset.sumNone }];
+    said = said.sort(function (a, b) { return b.w - a.w || a.i - b.i; }).slice(0, 3).sort(function (a, b) { return a.i - b.i; });
+    var quick = !!tr.querySelector("input[type=radio], td[data-label] input[type=checkbox]") || table.classList.contains("no-fold") || (!!table.closest("form") && !!tr.querySelector("input.form-control:not([type=hidden]), textarea"));
+    var controls = !!tr.querySelector("td[data-label] select, td[data-label] input:not([type=hidden]), td[data-label] textarea");
+    var opens = !quick && (controls || !!pick || acts.some(function (a) { return a.classList.contains("cell-menu"); }) || cells.length > 2 || cells.length - said.length + acts.length > 1 || (acts.length && acts[0].querySelectorAll(".btn, button").length > 1));
+    var line = !quick && !opens && (acts.length === 1 || (!acts.length && cells.length > 0 && said.length === cells.length && !cells.some(function (td) { return td.querySelector("a, button"); })));
+    /* a long button would squeeze the name: then the row opens instead */
+    if (line && acts.length && acts[0].textContent.replace(/\s+/g, " ").trim().length > 14) { line = false; opens = true; }
+    tr.classList.toggle("can-open", opens); tr.classList.toggle("is-line", line);
+    if (opens || line) title.setAttribute("data-sum", said.map(function (x) { return x.t; }).join(" \u00b7 ")); else title.removeAttribute("data-sum");
+    if (line) cells.forEach(function (td) { td.classList.add("cell-hide"); });
+    if (title.getAttribute("data-sum") === "") title.removeAttribute("data-sum");
+    if (opens && phone()) { tr.tabIndex = 0; tr.setAttribute("aria-expanded", tr.classList.contains("is-open") ? "true" : "false"); }
+  }
+  function openRow(tr, open) {
+    var from = tr.offsetHeight;
+    tr.classList.toggle("is-open", open); tr.setAttribute("aria-expanded", open ? "true" : "false");
+    if (!tr.animate || window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    var to = tr.offsetHeight; tr.style.overflow = "hidden";
+    var a = tr.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 200, easing: "ease-out" });
+    a.onfinish = a.oncancel = function () { tr.style.overflow = ""; };
+    if (open) setTimeout(function () { var r = tr.getBoundingClientRect(), low = window.innerHeight - 76; if (r.bottom > low) window.scrollBy({ top: Math.min(r.bottom - low, r.top - 72), behavior: "smooth" }); }, 210);
+  }
+  /* A closed row opens wherever it is tapped, also on the name. In an open row the name's link and the buttons work as usual. */
+  doc.addEventListener("click", function (e) {
+    if (!phone() || !e.target.closest) return;
+    var tr = e.target.closest(".table-stack tr.can-open");
+    if (!tr || e.target.closest(".modal, .cell-check")) return;
+    var open = tr.classList.contains("is-open");
+    if (open && (!e.target.closest(".cell-title") && e.target !== tr || e.target.closest("a, button, input, select, textarea, label"))) return;
+    if (!open && e.target.closest("button, input, select, textarea, label")) return;
+    e.preventDefault(); e.stopPropagation();
+    openRow(tr, !open);
+  }, true);
+  doc.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && phone() && e.target.matches && e.target.matches(".table-stack tr.can-open")) { e.preventDefault(); openRow(e.target, !e.target.classList.contains("is-open")); }
+  });
+  /* a box the browser asks to fill in must be in sight */
+  doc.addEventListener("invalid", function (e) { var tr = e.target.closest && e.target.closest(".table-stack tr.can-open"); if (tr && phone() && !tr.classList.contains("is-open")) openRow(tr, true); }, true);
+  doc.addEventListener("change", function (e) { var tr = e.target.closest && e.target.closest(".table-stack tr.can-open"); if (tr) fold(tr); });
+  function stackAll(scope) {
+    all("table.table, table.dataTable", scope).forEach(function (t) {
+      if (t.hasAttribute("data-dressed")) return;
+      if (!stackable(t)) { t.setAttribute("data-dressed", "no"); return; }
+      t.setAttribute("data-dressed", "yes"); t.classList.add("table-stack"); dress(t);
+      var card = t.closest(".card, .block");
+      if (card && !card.closest(".modal") && all("table", card).length === 1 && !card.querySelector("form .form-group, .chart-box, canvas")) card.classList.add("is-stacked");
+      var tb = t.tBodies[0];
+      if (tb && window.MutationObserver) new MutationObserver(function () { dress(t); }).observe(tb, { childList: true });
+    });
+  }
+  stackAll(doc);
+  function dressFilters() { all(".dataTables_filter input").forEach(function (i) { if (!i.placeholder) { i.placeholder = "Search this list"; i.setAttribute("aria-label", "Search this list"); } }); }
+  dressFilters();
+  if ($) {
+    $(doc).on("init.dt", function () { dressFilters(); stackAll(doc); });
+    $(doc).on("ajaxComplete", function () { setTimeout(function () { stackAll(doc); }, 0); });
+    $(doc).on("shown.bs.modal", function (e) { stackAll(e.target); });
+  }
+  all(".more-horizontal").forEach(function (b) { if (!b.getAttribute("aria-label")) b.setAttribute("aria-label", "Actions"); });
+
+  /* A list that is wider than its card scrolls sideways inside it. Menus in such a list are placed
+     on the screen itself (position: fixed), so the scrolling box cannot cut them off. */
+  function widen() {
+    all(".main-content table").forEach(function (t) {
+      var box = t.parentElement;
+      if (!box || t.closest(".modal, .fc") || box.classList.contains("table-responsive")) return;
+      box.classList.remove("is-wide");
+      if (t.offsetWidth && t.scrollWidth > box.clientWidth + 1) box.classList.add("is-wide");
+    });
+  }
+  var widenLater; function widenSoon() { clearTimeout(widenLater); widenLater = setTimeout(widen, 60); }
+  /* the open tab must be in sight when the tabs scroll sideways */
+  all(".nav-tabs .active, .nav-pills .active, .chips .active").forEach(function (x) { var b = x.closest(".nav-tabs, .nav-pills, .chips"); if (b && b.scrollWidth > b.clientWidth + 1) b.scrollLeft += x.getBoundingClientRect().left - b.getBoundingClientRect().left - (b.clientWidth - x.offsetWidth) / 2; });
+  widen(); window.addEventListener("load", widen); window.addEventListener("resize", widenSoon);
+  if ($) {
+    $(doc).on("init.dt draw.dt ajaxComplete shown.bs.tab shown.bs.collapse", widenSoon);
+    if ($.fn.dropdown) { var dd = $.fn.dropdown.Constructor.Default; if (!dd.popperConfig) dd.popperConfig = { positionFixed: true }; }
+  }
+
+  /* ---------- small messages ----------
+     alert("Saved") becomes a message at the bottom of the screen. If the page moves on straight
+     after it, the message is shown again on the next page. */
+  var toasts = null, last = null, BAD = /error|fail|could ?n.t|could not|cannot|can.t|invalid|wrong|unable|denied|expired|not |please|must|at least|at most|too (large|big|many)|already|required|exceed/i;
+  function toast(msg, kind) {
+    msg = String(msg == null ? "" : msg).trim();
+    if (!msg) return;
+    if (!toasts) { toasts = make("div", "toasts"); toasts.setAttribute("aria-live", "polite"); body.appendChild(toasts); }
+    var bad = kind ? kind === "bad" : BAD.test(msg), t = make("div", "rtoast" + (bad ? " is-bad" : ""), '<i class="fe fe-' + (bad ? "alert-circle" : "check-circle") + '" aria-hidden="true"></i><span></span><button type="button" aria-label="Close"><i class="fe fe-x" aria-hidden="true"></i></button>');
+    t.setAttribute("role", bad ? "alert" : "status");
+    t.querySelector("span").textContent = msg;
+    toasts.appendChild(t);
+    while (toasts.children.length > 3) toasts.removeChild(toasts.firstChild);
+    var wait = Math.min(12000, (bad ? 6000 : 3500) + msg.length * 45), id = setTimeout(end, wait);
+    function end() { clearTimeout(id); if (t.parentNode) t.parentNode.removeChild(t); }
+    t.querySelector("button").addEventListener("click", end);
+    t.addEventListener("mouseenter", function () { clearTimeout(id); }); t.addEventListener("mouseleave", function () { id = setTimeout(end, 2500); });
+    last = { msg: msg, bad: bad, at: Date.now() };
+    return t;
+  }
+  window.rindaToast = toast;
+  window.alert = function (m) { toast(m); };
+  window.addEventListener("pagehide", function () { if (last && Date.now() - last.at < 1500) try { sessionStorage.setItem("rinda-toast", JSON.stringify(last)); } catch (e) { /* not kept */ } });
+  try { var kept = JSON.parse(sessionStorage.getItem("rinda-toast") || "null"); sessionStorage.removeItem("rinda-toast"); if (kept && Date.now() - kept.at < 20000) toast(kept.msg, kept.bad ? "bad" : "ok"); } catch (e) { /* nothing kept */ }
+
+  /* ---------- loading line ---------- */
+  var line = make("div", "rload"); line.setAttribute("aria-hidden", "true"); body.appendChild(line);
+  function loading() { void line.offsetWidth; line.classList.add("on"); }
+  window.addEventListener("pageshow", function () { line.classList.remove("on"); });
+  window.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.target && a.target !== "_self" || a.hasAttribute("download") || a.getAttribute("href").charAt(0) === "#" || a.protocol.indexOf("http") !== 0 || a.origin !== location.origin) return;
+    if (a.pathname === location.pathname && a.search === location.search && a.hash) return;
+    if (/export|download|backup|\.(pdf|csv|xlsx?|docx?|zip|jpe?g|png|mp[34])$/i.test(a.pathname + a.search)) return;
+    loading();
+  });
+  window.addEventListener("submit", function (e) { if (!e.defaultPrevented && (!e.target.target || e.target.target === "_self") && !/export|download|backup/i.test(e.target.action || "")) { loading(); setTimeout(function () { line.classList.remove("on"); }, 15000); } });
+})();

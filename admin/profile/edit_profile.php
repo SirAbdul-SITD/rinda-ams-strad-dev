@@ -39,7 +39,6 @@ $sections = [
 $required = ['first_name', 'last_name', 'email', 'mobile_number'];
 
 $pageTitle = 'Edit Profile';
-$sidebarFile = __DIR__ . '/sidebar.php';
 require __DIR__ . '/../includes/page-top.php';
 ?>
       <div class="container-fluid">

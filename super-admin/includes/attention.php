@@ -113,6 +113,12 @@ if (!function_exists('attention_items')) {
     /** The notifications modal the bell opens. */
     function attention_modal_html($pdo): string
     {
+        // the menu already prints it on every page; older pages ask for it once more
+        static $printed = false;
+        if ($printed) {
+            return '';
+        }
+        $printed = true;
         $items = $pdo instanceof PDO ? attention_items($pdo) : [];
         $pre = attention_prefix();
         $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');

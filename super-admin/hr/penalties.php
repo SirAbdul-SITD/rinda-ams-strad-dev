@@ -11,16 +11,13 @@
   <title>Penalties Management | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
@@ -84,59 +81,16 @@
       color: #1565c0;
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical light">
   <div class="wrapper">
     <!-- Top Navigation -->
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
-          placeholder="Type something..." aria-label="Search">
-      </form>
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-            <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_dot_html($pdo ?? null); ?>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../../uploads/staff-profiles/<?= (($gender ?? '') === 'Female') ? 2 : 1 ?>.jpeg" alt="" class="avatar-img rounded-circle">
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class="col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?></p>
-              <strong><?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?></strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item text-muted" href="../profile/index.php">Profile</a>
-            <a class="dropdown-item text-muted" href="../profile/settings.php">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
+    <?php rinda_ui_top(); ?>
 
     <!-- Sidebar -->
-    <?php require_once __DIR__ . '/sidebar.php'; ?>
+    <?php rinda_ui_menu(); ?>
 
     <!-- Main Content -->
     <main role="main" class="main-content">
@@ -300,7 +254,7 @@
             <div class="form-row">
               <div class="form-group col-md-6">
                 <label for="staff">Staff Member</label>
-                <select class="form-control select2" id="staff" required>
+                <select class="form-control" id="staff" required>
                   <option value="">Select Staff Member</option>
                   <?php
                   try {
@@ -412,7 +366,7 @@
             <div class="form-row">
               <div class="form-group col-md-6">
                 <label for="edit_staff_id">Staff Member</label>
-                <select class="form-control select2" id="edit_staff_id" name="staff_id" required>
+                <select class="form-control" id="edit_staff_id" name="staff_id" required>
                   <option value="">Select Staff Member</option>
                   <?php
                   try {
@@ -548,7 +502,6 @@
   <!-- .container-fluid -->
   <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
 
-  <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
   <!-- Scripts -->
   <script src="../js/jquery.min.js"></script>
 <?php include __DIR__ . '/../csrf-js.php'; ?>
@@ -558,8 +511,6 @@
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script src="../js/apps.js"></script>
@@ -939,12 +890,6 @@
         const month = $('#reportMonth').val();
         const type = $('#reportType').val();
         window.location.href = `download-penalty-report.php?month=${month}&type=${type}`;
-      });
-
-      // Initialize Select2 for all select elements
-      $('.select2').select2({
-        theme: 'bootstrap4',
-        width: '100%'
       });
 
       // Handle edit button click

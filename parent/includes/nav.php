@@ -1,0 +1,59 @@
+<?php
+/**
+ * The whole menu of the parent portal, in one place (see includes/ui.php).
+ * Addresses are written from the parent/ folder. Parents get one simple list, no module strip.
+ */
+return [
+    'home' => 'dashboard/index.php',
+
+    'tabs' => [
+        ['label' => 'Home', 'icon' => 'home', 'href' => 'dashboard/index.php', 'match' => ['dashboard/student.php', 'dashboard/students.php']],
+        ['label' => 'Results', 'icon' => 'award', 'href' => 'dashboard/past-results.php', 'match' => ['dashboard/results.php', 'dashboard/perfomance.php']],
+        ['label' => 'Fees', 'icon' => 'credit-card', 'href' => 'dashboard/invoices.php', 'match' => ['dashboard/invoice.php', 'dashboard/receipt.php']],
+        ['label' => 'Messages', 'icon' => 'mail', 'href' => 'dashboard/messages.php', 'badge' => 'messages'],
+    ],
+
+    // The Control Panel (the grid button in the top bar): name, icon, address, pages it stands for.
+    'panel' => [
+        ['Dashboard', 'home', 'dashboard/index.php', ['dashboard/index.php', 'dashboard/students.php', 'dashboard/student.php']],
+        ['Results', 'award', 'dashboard/past-results.php', ['dashboard/past-results.php', 'dashboard/results.php']],
+        ['Invoices', 'file-text', 'dashboard/invoices.php', ['dashboard/invoices.php', 'dashboard/invoice.php']],
+        ['Messages', 'mail', 'dashboard/messages.php', ['dashboard/messages.php']],
+        ['Homework', 'book-open', 'dashboard/assignments.php', ['dashboard/assignments.php', 'dashboard/materials.php']],
+        ['Store', 'shopping-bag', 'dashboard/store.php', ['dashboard/store.php', 'dashboard/orders.php']],
+    ],
+
+    'modules' => [
+        'dashboard' => ['label' => '', 'icon' => 'home', 'menu' => [
+            ['label' => 'Home', 'href' => 'dashboard/index.php', 'icon' => 'home', 'match' => ['dashboard/student.php', 'dashboard/students.php']],
+            ['label' => 'Messages', 'href' => 'dashboard/messages.php', 'icon' => 'mail', 'badge' => 'messages'],
+            ['label' => 'Invoices', 'href' => 'dashboard/invoices.php', 'icon' => 'credit-card', 'match' => ['dashboard/invoice.php', 'dashboard/receipt.php']],
+            ['heading' => 'Learning'],
+            ['label' => 'Results', 'href' => 'dashboard/past-results.php', 'icon' => 'award', 'match' => ['dashboard/results.php', 'dashboard/perfomance.php']],
+            ['label' => 'Homework', 'href' => 'dashboard/assignments.php', 'icon' => 'clipboard'],
+            ['label' => 'Learning Materials', 'href' => 'dashboard/materials.php', 'icon' => 'folder'],
+            ['label' => 'Timetable', 'href' => 'dashboard/timetable.php', 'icon' => 'clock'],
+            ['label' => 'Attendance', 'href' => 'dashboard/attendance.php', 'icon' => 'check-square'],
+            ['label' => 'Events', 'href' => 'dashboard/timeline.php', 'icon' => 'calendar'],
+            ['heading' => 'Services'],
+            ['label' => 'Breakfast', 'href' => 'dashboard/breakfast.php', 'icon' => 'coffee', 'match' => ['dashboard/subscribe-breakfast.php']],
+            ['label' => 'Lunch', 'href' => 'dashboard/lunch.php', 'icon' => 'sun', 'match' => ['dashboard/subscribe-lunch.php']],
+            ['label' => 'Shuttle', 'href' => 'dashboard/shuttle.php', 'icon' => 'truck', 'match' => ['dashboard/subscribe-shuttle.php']],
+            ['label' => 'IEP', 'href' => 'dashboard/iep.php', 'icon' => 'star', 'match' => ['dashboard/subscribe-iep.php']],
+            ['label' => 'Shadow', 'href' => 'dashboard/shadow.php', 'icon' => 'user-check', 'match' => ['dashboard/subscribe-shadow.php']],
+            ['heading' => 'Store'],
+            ['label' => 'Store', 'href' => 'dashboard/store.php', 'icon' => 'shopping-cart'],
+            ['label' => 'Orders', 'href' => 'dashboard/orders.php', 'icon' => 'shopping-bag'],
+            ['heading' => 'More'],
+            ['label' => 'Application', 'href' => 'dashboard/application.php', 'icon' => 'file-plus',
+             'match' => ['dashboard/applications.php', 'dashboard/apply.php', 'dashboard/application-status.php']],
+            ['label' => 'Help & Support', 'href' => 'dashboard/support.php', 'icon' => 'life-buoy'],
+            ['label' => 'Change Password', 'href' => 'change-password.php', 'icon' => 'lock'],
+        ]],
+    ],
+
+    'user' => [
+        ['label' => 'Change password', 'href' => 'change-password.php', 'icon' => 'lock'],
+    ],
+    'logout' => 'logout.php',
+];

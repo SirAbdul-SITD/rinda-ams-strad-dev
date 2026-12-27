@@ -82,8 +82,8 @@ $statusBadge = function (string $s) use ($h): string {
 
 $extraHead = dash_css();
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
@@ -91,7 +91,7 @@ require_once __DIR__ . '/sidebar.php';
       <div class="col-12">
         <?= dash_header('Shop', date('l, j F Y')) ?>
 
-        <div class="row">
+        <div class="stats is-4">
           <?= dash_kpi('Sales · ' . date('F'), $money($now['total']), $change === null ? dash_plural((int) $now['n'], 'order') : ($change >= 0 ? '+' : '') . $change . '% on ' . date('F', strtotime($lastMonth . '-01')), 'trending-up', 'success', 'orders.php') ?>
           <?= dash_kpi('To fulfil', number_format($processing), 'Orders still processing', 'package', $processing ? 'warning' : 'success', 'orders.php') ?>
           <?= dash_kpi('Products', number_format($products), $outOfStock ? dash_plural($outOfStock, 'product') . ' out of stock' : 'In the shop', 'shopping-bag', 'primary', 'products.php') ?>
@@ -163,6 +163,6 @@ $chart = [
     'total' => array_map(fn($m) => round($m['total'], 2), array_values($months)),
 ];
 $extraScripts = dash_chart_js() . '<script>(function(){var d=' . dash_json($chart) . ';'
-    . "DashChart.bar('salesChart', d.labels, [{label:'Sales', data:d.total, backgroundColor:'#3ad29f'}], {money:true});"
+    . "DashChart.bar('salesChart', d.labels, [{label:'Sales', data:d.total, backgroundColor:base.primaryColor}], {money:true});"
     . '})();</script>';
 require_once __DIR__ . '/../includes/foot.php';

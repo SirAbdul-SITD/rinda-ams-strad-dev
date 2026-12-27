@@ -111,8 +111,8 @@ if ($periods !== null && (int) $periods === 0) {
 
 $extraHead = dash_css();
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
@@ -120,14 +120,14 @@ require_once __DIR__ . '/sidebar.php';
       <div class="col-12">
         <?= dash_header('Academics', date('l, j F Y') . ' · ' . dash_term_label((int) ($term ?? 1), (string) ($curr_session ?? ''))) ?>
 
-        <div class="row">
+        <div class="stats is-4">
           <?= dash_kpi('Students', number_format($students), $genderNote, 'users', 'info', 'students.php') ?>
           <?= dash_kpi('Classes', number_format($classes), $noTeacher ? dash_plural($noTeacher, 'class', 'classes') . ' without a teacher' : 'All have a class teacher', 'layers', 'success', 'classes.php') ?>
           <?= dash_kpi('Subjects', number_format($subjects), $subjectsNoTeacher ? dash_plural($subjectsNoTeacher, 'subject') . ' without a teacher' : 'All have a teacher', 'book', 'primary', 'subjects.php') ?>
           <?= dash_kpi('Parents', number_format($parents), $noParent ? dash_plural($noParent, 'student') . ' not linked' : 'Every student is linked', 'user-check', 'warning', 'parents.php') ?>
         </div>
 
-        <div class="row">
+        <div class="stats is-4">
           <?= dash_kpi('Present today', $markedPct === null ? '—' : $markedPct . '%',
               $present + $absent > 0 ? "$present present · $absent absent · " . dash_plural($classesMarked, 'class', 'classes') . ' marked'
                   : ($lastMarked ? 'Not marked today · last ' . date('j M Y', strtotime((string) $lastMarked)) : 'No attendance marked yet'),
@@ -164,7 +164,7 @@ require_once __DIR__ . '/sidebar.php';
 
           <?= dash_card_open('Class teachers', 'col-lg-5', 'classes.php', 'Assign') ?>
             <div class="table-responsive">
-              <table class="table table-sm table-hover mb-0">
+              <table class="table table-sm table-hover mb-0 no-stack wrap-cells">
                 <thead><tr><th>Class</th><th class="text-right">Students</th><th>Class teacher</th></tr></thead>
                 <tbody>
                   <?php if (!$classRows): ?><tr><td colspan="3" class="text-center text-muted py-3">No classes yet.</td></tr><?php endif; ?>
@@ -232,7 +232,7 @@ $chart = [
 ];
 $extraScripts = dash_chart_js() . '<script>(function(){var d=' . dash_json($chart) . ';'
     . "DashChart.bar('classChart', d.labels, ["
-    . "{label:'Boys', data:d.boys, backgroundColor:'#1b68ff'},"
-    . "{label:'Girls', data:d.girls, backgroundColor:'#f06292'},"
-    . "{label:'Not set', data:d.other, backgroundColor:'#ced4da'}], {horizontal:true, stacked:true});})();</script>";
+    . "{label:'Boys', data:d.boys, backgroundColor:chartColors[0]},"
+    . "{label:'Girls', data:d.girls, backgroundColor:chartColors[4]},"
+    . "{label:'Not set', data:d.other, backgroundColor:colors.mutedColor}], {horizontal:true, stacked:true});})();</script>";
 require_once __DIR__ . '/../includes/foot.php';

@@ -100,8 +100,8 @@ try {
 $known_types = array_values(array_unique(array_merge($school_fee_types, array_column($fees, 'type'))));
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">

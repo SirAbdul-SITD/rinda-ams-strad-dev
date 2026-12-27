@@ -3,7 +3,8 @@
 require('../settings.php');
 require_once __DIR__ . '/../includes/own-child.php';
 
-$admission_no = (string) ($_POST['admission_no'] ?? '');
+$admission_no = $_POST['admission_no'] ?? $_GET['admission_no'] ?? ''; // from a list, a link or the search box
+$admission_no = is_string($admission_no) ? $admission_no : '';
 // A parent may only see their own children; anything else goes back to the list.
 $student_id = parent_child_by_admission($pdo, $user_id, $admission_no);
 if ($student_id <= 0) {
@@ -49,8 +50,8 @@ $page_title = 'Dependant | ' . ($SCH['name'] ?? 'Rinda');
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php include('../includes/header.php'); ?>
-    <?php include('../includes/sidebar.php'); ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">

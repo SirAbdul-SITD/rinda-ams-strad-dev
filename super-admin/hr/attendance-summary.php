@@ -44,8 +44,8 @@ $next = date('Y-m', strtotime($month . '-01 +1 month'));
 
 $extraHead = dash_css();
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
@@ -56,7 +56,7 @@ require_once __DIR__ . '/sidebar.php';
             . '<a class="btn btn-outline-secondary mr-2" href="?m=' . $next . '" aria-label="Next month"><span class="fe fe-chevron-right"></span></a>'
             . '<a class="btn btn-outline-primary" href="?m=' . $month . '&download=1"><span class="fe fe-download mr-1"></span>Download</a>') ?>
 
-        <div class="row">
+        <div class="stats is-4">
           <?= dash_kpi('Average attendance', $rates ? round(array_sum($rates) / count($rates)) . '%' : '—', 'of working days, leave excluded', 'check-circle', 'success') ?>
           <?= dash_kpi('Late arrivals', number_format($tot['late']), 'after ' . $settings['late_after'], 'clock', 'warning') ?>
           <?= dash_kpi('Absences', number_format($tot['absent']), 'not covered by leave', 'x-circle', 'danger') ?>

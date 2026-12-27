@@ -68,7 +68,7 @@ if (!function_exists('student_fees_summary')) {
         if ($f['invoices']) {
             $out .= '<p class="mb-2">Invoiced <strong>' . $n($f['total']) . '</strong>, paid <strong>' . $n($f['paid']) . '</strong>, balance <strong class="'
                 . ($f['owed'] > 0 ? 'text-danger' : 'text-success') . '">' . $n($f['owed']) . '</strong></p>'
-                . '<div class="table-responsive" style="max-height:320px"><table class="table table-sm mb-0"><thead><tr><th>Fee</th><th>Term</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead><tbody>';
+                . '<div class="table-responsive fees-scroll" style="max-height:320px"><table class="table table-sm mb-0"><thead><tr><th>Fee</th><th>Term</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead><tbody>';
             foreach ($f['invoices'] as $i) {
                 $out .= '<tr><td><a href="../administration/update-invoice-status.php?id=' . (int) $i['id'] . '">' . $h($i['type']) . '</a></td><td>'
                     . $h(($terms[(int) $i['term']] ?? 'Term ' . $i['term']) . ' ' . $i['session']) . '</td><td>' . $n($i['amount']) . '</td><td>' . $n($i['paid_amount'])

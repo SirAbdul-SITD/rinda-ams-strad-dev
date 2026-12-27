@@ -54,16 +54,13 @@ if ($REMARK_DENIED) {
   <title>Compile Results - Assessment | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
@@ -114,141 +111,13 @@ if ($REMARK_DENIED) {
     }
   </style>
   <?= result_print_css() ?>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
-              </p>
-              <strong>
-                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item" href="../profile/index.php">Profile</a>
-            <a class="dropdown-item" href="../profile/edit_profile.php">Edit profile</a>
-            <a class="dropdown-item" href="../change-password.php">Change password</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-        </div>
-
-        <!-- Assessments -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Assessment</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="subjects.php">
-              <i class="fe fe-check-circle fe-16"></i>
-              <span class="ml-3 item-text">Mark by subject</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="classes.php">
-              <i class="fe fe-user-check fe-16"></i>
-              <span class="ml-3 item-text">Mark by Class</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-
-
-        <!-- Results -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Results</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item active">
-            <a class="nav-link text-primary" href="#">
-              <i class="fe fe-edit-3 fe-16"></i>
-              <span class="ml-3 item-text">Process result</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="past-results.php">
-              <i class="fe fe-tool fe-16"></i>
-              <span class="ml-3 item-text">Edit past results</span>
-              </i>
-            </a>
-          </li>
-        </ul>
-        <!-- Assignments & Materials -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Teaching Resources</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="assignments.php">
-              <i class="fe fe-edit fe-16"></i>
-              <span class="ml-3 item-text">Assignments</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../resources/index.php">
-              <i class="fe fe-file-text fe-16"></i>
-              <span class="ml-3 item-text">Materials</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </aside>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <?= result_print_heading($school_name, $term_name, $session) ?>
@@ -304,7 +173,7 @@ if ($REMARK_DENIED) {
 
             function displayIfEmpty($value)
             {
-              return empty($value) ? ": Nill" : ': ' . htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+              return empty($value) ? ": Nil" : ': ' . htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
             }
 
             // Check if student data exists
@@ -509,12 +378,12 @@ if ($REMARK_DENIED) {
             <div class="card shadow">
               <div class="card-body">
 
-                <table class="table table-borderless table-hover">
+                <table class="table table-borderless table-hover" data-sum="TOTAL MARKS,SUBJECT GRADE" data-sum-none="No marks yet">
                   <thead>
                     <tr>
-                      <th style='color: black'>SUBJECTS</th>
+                      <th>SUBJECTS</th>
 
-                      <?php for ($ci = 1; $ci <= $GRADE_BEST_CA; $ci++): ?><th style='color: black'>CA <?= $ci ?></th><?php endfor; ?>
+                      <?php for ($ci = 1; $ci <= $GRADE_BEST_CA; $ci++): ?><th>CA <?= $ci ?></th><?php endfor; ?>
                       <?php
                       $exams = 'Exams';
                       $query_check_assessment_type = "SELECT * FROM assessment_types WHERE class_id = :class_id AND assessment_type = :exams";
@@ -523,12 +392,12 @@ if ($REMARK_DENIED) {
                       $stmt_check_assessment_type->bindParam(':exams', $exams);
                       $stmt_check_assessment_type->execute();
                       $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                      echo "<td style='color: black'>" . htmlspecialchars((string) ($assessment_type['assessment_type'] ?? $exams), ENT_QUOTES, 'UTF-8') . "</td>";
+                      echo "<th>" . htmlspecialchars((string) ($assessment_type['assessment_type'] ?? $exams), ENT_QUOTES, 'UTF-8') . "</th>";
 
                       ?>
-                      <th style='color: black'>TOTAL MARKS</th>
-                      <th style='color: black'>SUBJECT GRADE</th>
-                      <th style='color: black'>HIGHEST SCORE</th>
+                      <th>TOTAL MARKS</th>
+                      <th>SUBJECT GRADE</th>
+                      <th>HIGHEST SCORE</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -632,12 +501,12 @@ if ($REMARK_DENIED) {
               <div class="card shadow">
                 <div class="card-body">
 
-                  <table class="table table-borderless table-hover">
+                  <table class="table table-borderless table-hover" data-sum="TOTAL MARKS,SUBJECT GRADE" data-sum-none="No marks yet">
                     <thead>
                       <tr>
-                        <th style='color: black'>SUBJECTS</th>
+                        <th>SUBJECTS</th>
 
-                        <?php for ($ci = 1; $ci <= $GRADE_BEST_CA; $ci++): ?><th style='color: black'>CA <?= $ci ?></th><?php endfor; ?>
+                        <?php for ($ci = 1; $ci <= $GRADE_BEST_CA; $ci++): ?><th>CA <?= $ci ?></th><?php endfor; ?>
                         <?php
                         $exams = 'Exams';
                         $query_check_assessment_type = "SELECT * FROM assessment_types WHERE class_id = :class_id AND assessment_type = :exams";
@@ -646,12 +515,12 @@ if ($REMARK_DENIED) {
                         $stmt_check_assessment_type->bindParam(':exams', $exams);
                         $stmt_check_assessment_type->execute();
                         $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                        echo "<td style='color: black'>" . htmlspecialchars((string) ($assessment_type['assessment_type'] ?? $exams), ENT_QUOTES, 'UTF-8') . "</td>";
+                        echo "<th>" . htmlspecialchars((string) ($assessment_type['assessment_type'] ?? $exams), ENT_QUOTES, 'UTF-8') . "</th>";
 
                         ?>
-                        <th style='color: black'>TOTAL MARKS</th>
-                        <th style='color: black'>SUBJECT GRADE</th>
-                        <th style='color: black'>HIGHEST SCORE</th>
+                        <th>TOTAL MARKS</th>
+                        <th>SUBJECT GRADE</th>
+                        <th>HIGHEST SCORE</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -766,20 +635,9 @@ if ($REMARK_DENIED) {
           </button>
         </div>
         <div class="modal-body m2">
-          <div class="row">
-
-            <span class="col-4 text-center">
-              <?php foreach ($GRADING as $gb): ?><p><?= htmlspecialchars(grade_range_label($gb)) ?></p><?php endforeach; ?>
-            </span>
-            <span class="col-4 text-center">
-              <?php foreach ($GRADING as $gb): ?><p>--------------------</p><?php endforeach; ?>
-            </span>
-            <span class="col-4 text-left">
-              <?php foreach ($GRADING as $gb): ?><p>'<?= htmlspecialchars($gb['grade']) ?>'<?= trim((string) $gb['remark']) !== '' ? ' (' . htmlspecialchars($gb['remark']) . ')' : '' ?></p><?php endforeach; ?>
-            </span>
-
-
-          </div>
+          <table class="table table-sm mb-0 no-stack grade-key"><thead><tr><th>Marks</th><th>Grade</th></tr></thead><tbody>
+              <?php foreach ($GRADING as $gb): ?><tr><td><?= htmlspecialchars(grade_range_label($gb)) ?></td><td><strong><?= htmlspecialchars($gb['grade']) ?></strong><?= trim((string) $gb['remark']) !== '' ? ' (' . htmlspecialchars($gb['remark']) . ')' : '' ?></td></tr><?php endforeach; ?>
+            </tbody></table>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary w-100" data-dismiss="modal">Close</button>
@@ -855,7 +713,7 @@ if ($REMARK_DENIED) {
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">View Past Results</h5>
+          <h5 class="modal-title" id="exampleModalLabel">Facilitators Remarks</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
@@ -920,7 +778,6 @@ if ($REMARK_DENIED) {
 
 
   <!-- Notification Modal -->
-<?php include_once __DIR__ . '/../panels.php'; ?>
 
   <!-- Menu Modal -->
 
@@ -1032,8 +889,6 @@ if ($REMARK_DENIED) {
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script src='../js/jquery.validate.min.js'></script>

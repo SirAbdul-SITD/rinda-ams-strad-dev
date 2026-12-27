@@ -325,8 +325,8 @@ $targetOptions = function (string $selected, ?int $exclude) use ($classes, $h): 
 };
 
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
@@ -417,7 +417,7 @@ require_once __DIR__ . '/sidebar.php';
                 Each class's students are picked before anything moves, so Grade 1 → Grade 2 and Grade 2 → Grade 3 in the
                 same run never moves anyone twice. The mapping you use is remembered for next time.</p>
               <div class="table-responsive">
-                <table class="table table-sm">
+                <table class="table table-sm table-stack">
                   <thead><tr><th>Class</th><th class="text-right">Students</th><th class="text-right">Islamiyyah 2nd class</th><th style="min-width:220px">Promote to</th></tr></thead>
                   <tbody>
                     <?php foreach ($classes as $id => $c):

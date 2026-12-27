@@ -16,15 +16,12 @@ require_once __DIR__ . '/../../includes/service-plans.php';
   <title>Subscribe - breakfast | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
@@ -198,12 +195,13 @@ require_once __DIR__ . '/../../includes/service-plans.php';
       }
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php include('../includes/header.php'); ?>
-    <?php include('../includes/sidebar.php'); ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
     <script>
       function toggleButtonClass(button) {
         if (button.classList.contains('btn-secondary')) {
@@ -360,7 +358,7 @@ require_once __DIR__ . '/../../includes/service-plans.php';
 
 
       <!-- Loading Modal -->
-      <div class="modal fade" id="loadingModal" tabindex="-1" role="dialog" aria-labelledby="loadingModalTitle" aria-hidden="true">
+      <div class="modal" id="loadingModal" tabindex="-1" role="dialog" aria-labelledby="loadingModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="card col-12 loader">
             <div class="mt-4" style="align-self: center">
@@ -384,7 +382,6 @@ require_once __DIR__ . '/../../includes/service-plans.php';
 
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
       <!-- Menu Modal -->
-      <?php require_once __DIR__ . '/../includes/control-panel.php'; ?>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
@@ -395,8 +392,6 @@ require_once __DIR__ . '/../../includes/service-plans.php';
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src="../js/apps.js"></script>
 
   <script>

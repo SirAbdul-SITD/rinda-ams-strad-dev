@@ -122,8 +122,8 @@ $exampleTax = hr_paye_annual($exampleMonthly * 12, $bands) / 12;
 
 $extraHead = dash_css();
 require_once __DIR__ . '/../includes/head.php';
-require_once __DIR__ . '/../includes/topbar.php';
-require_once __DIR__ . '/sidebar.php';
+rinda_ui_top();
+rinda_ui_menu();
 $check = fn(string $k) => $s[$k] === '1' ? 'checked' : '';
 // Penalty types that look like they are for lateness or absence, to warn about charging twice.
 $absenceTypes = [];
