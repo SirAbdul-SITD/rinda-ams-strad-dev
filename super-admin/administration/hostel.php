@@ -46,7 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       ]);
       $success_msg = "Hostel added successfully!";
     } catch (PDOException $e) {
-      $error_msg = "Add Error: " . $e->getMessage();
+      error_log('hostel.php add: ' . $e->getMessage());
+      $error_msg = 'Could not add the hostel. Please try again.';
     }
   }
 
@@ -81,7 +82,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       ]);
       $success_msg = "Hostel updated successfully!";
     } catch (PDOException $e) {
-      $error_msg = "Update Error: " . $e->getMessage();
+      error_log('hostel.php update: ' . $e->getMessage());
+      $error_msg = 'Could not update the hostel. Please try again.';
     }
   }
 }
@@ -138,7 +140,8 @@ try {
     $total_girls = $stats['total_girls'];
   }
 } catch (PDOException $e) {
-  $error_msg = "Stats Error: " . $e->getMessage();
+  error_log('hostel.php stats: ' . $e->getMessage());
+  $error_msg = 'Could not load the hostel figures.';
 }
 
 // Get all hostels
@@ -149,7 +152,8 @@ try {
   $stmt = $pdo->query($sql);
   $hostels = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-  $error_msg = "Fetch Error: " . $e->getMessage();
+  error_log('hostel.php fetch: ' . $e->getMessage());
+  $error_msg = 'Could not load the hostels.';
 }
 
 // Get hostel data for editing
@@ -163,7 +167,8 @@ if (isset($_GET['edit_id'])) {
     $stmt->execute([':id' => $id]);
     $edit_hostel = $stmt->fetch(PDO::FETCH_ASSOC);
   } catch (PDOException $e) {
-    $error_msg = "Edit Fetch Error: " . $e->getMessage();
+    error_log('hostel.php edit fetch: ' . $e->getMessage());
+    $error_msg = 'Could not load that hostel.';
   }
 }
 ?>

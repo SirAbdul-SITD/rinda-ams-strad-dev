@@ -23,12 +23,25 @@ if ($me && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $first = trim((string) ($_POST['first_name'] ?? ''));
     $last  = trim((string) ($_POST['last_name'] ?? ''));
     $mail  = mb_strtolower(trim((string) ($_POST['email'] ?? '')));
+    $passwordOk = function () use ($pdo, $me): bool {
+        $current = $_POST['current_password'] ?? '';
+        $st = $pdo->prepare('SELECT password FROM super_admin WHERE id = ?');
+        $st->execute([$me['id']]);
+        $hash = $st->fetchColumn();
+        return is_string($current) && $current !== '' && $hash !== false && password_verify($current, (string) $hash);
+    };
     if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
         $flash = ['type' => 'danger', 'message' => 'Invalid session. Please refresh and try again.'];
     } elseif ($first === '' || $last === '') {
         $flash = ['type' => 'danger', 'message' => 'First and last name are required.'];
     } elseif (!filter_var($mail, FILTER_VALIDATE_EMAIL)) {
         $flash = ['type' => 'danger', 'message' => 'Enter a valid email address.'];
+    } elseif ($mail !== mb_strtolower(trim((string) $me['email'])) && !$passwordOk()) {
+        // The email is the sign-in name and where password-reset links go: changing it
+        // needs the current password, so an unattended signed-in screen is not enough.
+        $flash = ['type' => 'danger', 'message' => !is_string($_POST['current_password'] ?? null) || $_POST['current_password'] === ''
+            ? 'To change the email address, also enter your current password.'
+            : 'The current password is not correct, so the email address was not changed.'];
     } else {
         $dup = $pdo->prepare('SELECT COUNT(*) FROM super_admin WHERE email = ? AND id <> ?');
         $dup->execute([$mail, $me['id']]);
@@ -79,6 +92,10 @@ require_once __DIR__ . '/sidebar.php';
               <div class="form-group">
                 <label for="email">Email (used to sign in)</label>
                 <input type="email" class="form-control" id="email" name="email" required value="<?= $h($me['email']) ?>">
+              </div>
+              <div class="form-group">
+                <label for="current_password">Current password <span class="text-muted small">(only needed to change the email address)</span></label>
+                <input type="password" class="form-control" id="current_password" name="current_password" autocomplete="current-password">
               </div>
               <p class="text-muted small mb-0">Account type: <?= $h($me['type']) ?> · Created <?= $h(date('j M Y', strtotime((string) $me['create_datetime']))) ?></p>
             </div>

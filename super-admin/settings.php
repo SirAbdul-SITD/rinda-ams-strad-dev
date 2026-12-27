@@ -20,9 +20,9 @@ $email = $_SESSION['email'] ?? null;
 
 // Signed in to THIS portal (sessions are shared between portals on one domain).
 if (!$user_id || !$email || ($_SESSION['portal'] ?? '') !== 'super-admin') {
-	$_SESSION['redirect_url'] = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
-	header("Location: ../login.php");
-	exit();
+	// Pages go to sign-in and return here afterwards (query string kept); AJAX calls get a JSON 401.
+	require_once __DIR__ . '/../includes/session-check.php';
+	account_signin_required(__DIR__);
 }
 
 $admin_rights = $_SESSION['admin_rights'] ?? 0;

@@ -219,7 +219,7 @@ if (isset($_GET['ref'])) {
 
                   </div>
                 </div>
-                <input type="hidden" value="<?= $ref ?>" name="ref">
+                <input type="hidden" value="<?= htmlspecialchars((string) $ref, ENT_QUOTES, 'UTF-8') ?>" name="ref">
               </div>
               <div class="modal-footer d-flex justify-content-between">
                 <button type="submit" class="btn mb-2 btn-primary w-100">Update Status</button>

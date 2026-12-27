@@ -208,7 +208,7 @@ if (!$invoiceCheck->fetchColumn()) {
                     <strong>
                       <?= htmlspecialchars((string) $invoice['student_name'], ENT_QUOTES, 'UTF-8') ?>
                     </strong><br /> <br />
-                    <?= htmlspecialchars((string) $student['address'], ENT_QUOTES, 'UTF-8') ?> <br />
+                    <?= htmlspecialchars((string) ($student['address'] ?? ''), ENT_QUOTES, 'UTF-8') ?> <br />
 
                     </p>
                   </div>

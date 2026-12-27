@@ -265,7 +265,11 @@ require '../settings.php';
                 <p class="text-center">Below is the fare for your route configuration, please make this payment to the
                   below account to enroll <span id="student_name"></span> on school islamiyyah</p>
 
-                <div class="row">
+                <?php $bankSet = !isset($SCH['bank_set']) || $SCH['bank_set']; // false until the school saves its own account in Settings ?>
+                <?php if (!$bankSet) { ?>
+                  <p class="text-center"><strong>Pay into <?= htmlspecialchars((string) ($SCH['bank_sentence'] ?? ''), ENT_QUOTES, 'UTF-8') ?>.</strong></p>
+                <?php } ?>
+                <div class="row"<?= $bankSet ? '' : ' style="display:none"' ?>>
                   <div class="col-md-6">
                     <div class="form-group mb-3">
                       <label for="bank_name">Bank Name:</label>
@@ -282,7 +286,7 @@ require '../settings.php';
                   </div> <!-- /.col -->
                 </div>
                 <div class="row">
-                  <div class="col-md-6">
+                  <div class="col-md-6"<?= $bankSet ? '' : ' style="display:none"' ?>>
                     <div class="form-group mb-3">
                       <label for="account_number">Account Number:</label>
                       <input type="text" name="account_number" disabled class="form-control" required

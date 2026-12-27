@@ -36,9 +36,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (int) ($_POST["id"] ?? 0) > 0) {
             );
         }
     } catch (PDOException $e) {
+        error_log("remove-category.php: " . $e->getMessage());
         $response = array(
             "success" => false,
-            "message" => "Error removing category: " . $e->getMessage()
+            "message" => "Could not remove the category. Please try again."
         );
     }
 } else {

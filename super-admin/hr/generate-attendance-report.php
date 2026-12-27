@@ -1,5 +1,6 @@
 <?php
 require_once '../settings.php';
+require_once __DIR__ . '/../../includes/spreadsheet.php';
 
 // Enable error reporting for debugging
 error_reporting(E_ALL);
@@ -58,12 +59,14 @@ try {
     // Headers
     echo "Date\tEmployee Name\tDepartment\tStatus\tCheck In\tCheck Out\tWorking Hours\n";
 
-    // Data rows
+    // Data rows. Names are typed by people: keep each one in its own cell (no tabs or
+    // line breaks) and stop Excel running it as a formula.
+    $cell = static fn($v) => sheet_cell(trim(preg_replace('/[\t\r\n]+/', ' ', (string) $v)));
     foreach ($attendance_data as $row) {
         echo date('M d, Y', strtotime($row['date'])) . "\t";
-        echo $row['first_name'] . ' ' . $row['last_name'] . "\t";
-        echo ($row['department'] ?? '') . "\t";
-        echo ucfirst($row['status']) . "\t";
+        echo $cell($row['first_name'] . ' ' . $row['last_name']) . "\t";
+        echo $cell($row['department'] ?? '') . "\t";
+        echo $cell(ucfirst((string) $row['status'])) . "\t";
         echo ($row['check_in'] ? date('h:i A', strtotime($row['check_in'])) : '-') . "\t";
         echo ($row['check_out'] ? date('h:i A', strtotime($row['check_out'])) : '-') . "\t";
         echo ($row['working_hours'] ? $row['working_hours'] . ' hrs' : '-') . "\n";
@@ -78,6 +81,6 @@ try {
     header('Content-Type: application/json');
     echo json_encode([
         'success' => false,
-        'message' => 'Error generating report: ' . $e->getMessage()
+        'message' => 'Could not generate the report. Please try again.'
     ]);
 }

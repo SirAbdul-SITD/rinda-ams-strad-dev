@@ -14,7 +14,7 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
         $stmt->bindParam(':ref', $ref, PDO::PARAM_STR);
         $stmt->execute();
         $exist = $stmt->fetch(PDO::FETCH_ASSOC);
-        $email = $exist['email'];
+        $email = $exist['email'] ?? '';
 
 
 
@@ -39,6 +39,11 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
                 } elseif ($status == 'Submitted') {
                     $progress = 40;
                     $color = 'black';
+                    // Settings > School & Term > Application fee, for the section of the class applied for
+                    // (the same amount the application status page shows).
+                    $secStmt = $pdo->prepare("SELECT section_id FROM classes WHERE id = ?");
+                    $secStmt->execute([(int) ($exist['class_id'] ?? 0)]);
+                    $amount = school_application_fee_text($SCH, $secStmt->fetchColumn() ?: null);
                     $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of $amount to {$SCH['bank_sentence']}. Thank you for choosing us.";
                 } elseif ($status == 'Paid') {
                     $progress = 60;
@@ -60,6 +65,9 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
 
 
                 $subject = "Student Application Update";
+                // Shown as text in the email, whatever the request carried.
+                $statusHtml = htmlspecialchars((string) $status, ENT_QUOTES, 'UTF-8');
+                $refUrl = htmlspecialchars(rawurlencode((string) $ref), ENT_QUOTES, 'UTF-8');
 
                 $query = "SELECT email FROM parents WHERE `email` = :email";
                 $stmt = $pdo->prepare($query);
@@ -112,7 +120,7 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
                             <body>
                             <div class='container'>
                                 <div class='header'>
-                                    <h2>Application Status: $status</h2>
+                                    <h2>Application Status: $statusHtml</h2>
                                 </div>
                                 <div class='content'>
                                     <p id='status-text'>
@@ -121,7 +129,7 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
         
                                     
                                     <p>
-                                    You can follow <a a href='{$SCH['parent_portal_url']}/dashboard/application-status.php?ref=$ref'>this link</a> to view the progress of your application
+                                    You can follow <a a href='{$SCH['parent_portal_url']}/dashboard/application-status.php?ref=$refUrl'>this link</a> to view the progress of your application
                                     </p>
                                 </div>
                                 <div class='footer'>

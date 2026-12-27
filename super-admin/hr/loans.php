@@ -42,8 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $flash = ['type' => 'danger', 'message' => 'Enter the amount and the monthly repayment.'];
                 } elseif ($monthly > $amt) {
                     $flash = ['type' => 'danger', 'message' => 'The monthly repayment cannot be more than the amount.'];
-                } elseif (!preg_match('/^\d{4}-\d{2}$/', $start)) {
-                    $flash = ['type' => 'danger', 'message' => 'Choose the first month to deduct from.'];
+                } elseif (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $start)) { // a real month: 01 to 12
+                    $flash = ['type' => 'danger', 'message' => 'Choose the first month to deduct from (for example ' . date('Y-m') . ').'];
                 } else {
                     // What this person would take home that month before this loan,
                     // to warn when the repayment can't come off in one go.

@@ -37,6 +37,10 @@ try {
     product_reply(true, 'Product added.');
 } catch (RuntimeException $e) {
     $pdo->rollBack();
+    if ($e instanceof PDOException) { // a PDOException is a RuntimeException too
+        error_log('add_product.php: ' . $e->getMessage());
+        product_reply(false, 'Could not add the product. Please try again.');
+    }
     product_reply(false, $e->getMessage());
 } catch (PDOException $e) {
     $pdo->rollBack();

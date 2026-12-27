@@ -17,6 +17,12 @@ function send_json(bool $ok, string $message, array $extra = []): void
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     send_json(false, 'Invalid request method.');
 }
+// Attachments above the server's request limit arrive as an empty form (no token, no text).
+require_once __DIR__ . '/../csrf-check.php';
+$tooLarge = csrf_post_too_large();
+if ($tooLarge !== '') {
+    send_json(false, 'The attachments are too large: this server accepts at most ' . $tooLarge . ' in one message. Remove a file or choose smaller ones and try again.');
+}
 if (!hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
     send_json(false, 'Invalid session. Please refresh the page and try again.');
 }

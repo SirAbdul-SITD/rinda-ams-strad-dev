@@ -47,6 +47,10 @@ try {
     ]);
 
 } catch (Exception $e) {
+    if ($e instanceof PDOException) { // keep database error text out of the reply
+        error_log('resolve-penalty.php: ' . $e->getMessage());
+        $e = new Exception('Something went wrong. Please try again.');
+    }
     // Rollback transaction on error
     if ($pdo->inTransaction()) {
         $pdo->rollBack();

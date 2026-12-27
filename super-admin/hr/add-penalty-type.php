@@ -40,6 +40,10 @@ try {
     ]);
 
 } catch (Exception $e) {
+    if ($e instanceof PDOException) { // keep database error text out of the reply
+        error_log('add-penalty-type.php: ' . $e->getMessage());
+        $e = new Exception('Something went wrong. Please try again.');
+    }
     echo json_encode([
         'success' => false,
         'message' => $e->getMessage()

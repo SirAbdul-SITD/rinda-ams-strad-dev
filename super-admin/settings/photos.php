@@ -12,6 +12,7 @@ $activePage = 'photos';
 require_once __DIR__ . '/../settings.php';
 if (!$is_owner) { require __DIR__ . '/locked.php'; } // main super admin account only
 require_once __DIR__ . '/../../includes/student-photo.php';
+require_once __DIR__ . '/../csrf-check.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -35,6 +36,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     };
     if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
+        $limit = csrf_post_too_large(); // above the server's upload limit the form arrives empty
+        if ($limit !== '') {
+            $reply(['ok' => false, 'message' => 'That photo is too large: this server accepts at most ' . $limit . ' at a time.'], 413);
+        }
         $reply(['ok' => false, 'message' => 'Your session expired. Please refresh the page.'], 419);
     }
     $id = (int) ($_POST['student_id'] ?? 0);

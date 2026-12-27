@@ -179,9 +179,10 @@
                     $stmt_subjects->execute();
                     $subjects_class = $stmt_subjects->fetch(PDO::FETCH_ASSOC);
 
-                    $class = $subjects_class['class_id'];
-                    $class_name = $subjects_class['class'];
-                    $subject_name = $subjects_class['subject'];
+                    // (?? null: an unknown subject id gives an empty sheet, without PHP warnings)
+                    $class = $subjects_class['class_id'] ?? null;
+                    $class_name = $subjects_class['class'] ?? null;
+                    $subject_name = $subjects_class['subject'] ?? null;
 
                     // Fetch students
                     $query_students = "SELECT * FROM students WHERE (class_id = :class OR `2ndClass_id` = :class2) AND status = 1 ORDER BY firstName ASC";

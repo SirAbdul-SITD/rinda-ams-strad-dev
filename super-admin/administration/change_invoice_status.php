@@ -15,6 +15,10 @@ header('Content-Type: application/json');
 
 function invoice_respond(bool $ok, string $message): void
 {
+    // Answers given while the invoice row is locked (see below) end that transaction first.
+    if (($GLOBALS['pdo'] ?? null) instanceof PDO && $GLOBALS['pdo']->inTransaction()) {
+        $GLOBALS['pdo']->rollBack();
+    }
     echo json_encode(['success' => $ok, 'message' => $message]);
     exit;
 }
@@ -44,9 +48,13 @@ $money = function (string $key, string $label): float {
 
 $terms = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
 try {
+    // Read the invoice inside the transaction with its row locked, as fee-payment.php does: a
+    // payment recorded from another session at the same moment is then counted once, not twice.
+    fee_ledger_ensure($pdo);
+    $pdo->beginTransaction();
     $stmt = $pdo->prepare("SELECT i.id, i.invoice_ref, i.student_id, i.type, i.amount, i.paid_amount, i.status, i.session, i.term,
             CONCAT(s.firstName, ' ', s.lastName) AS student
-        FROM fees_invoices i LEFT JOIN students s ON s.id = i.student_id WHERE i.id = ?");
+        FROM fees_invoices i LEFT JOIN students s ON s.id = i.student_id WHERE i.id = ? FOR UPDATE");
     $stmt->execute([$invoiceId]);
     $invoice = $stmt->fetch(PDO::FETCH_ASSOC);
     if (!$invoice) {
@@ -96,8 +104,6 @@ try {
     }
 
     $chargeReason = mb_substr(trim((string) ($_POST['charge_reason'] ?? '')), 0, 255);
-    fee_ledger_ensure($pdo);
-    $pdo->beginTransaction();
     $pdo->prepare('UPDATE fees_invoices SET status = ?, amount = ?, paid_amount = ?, updated_by = ? WHERE id = ?')
         ->execute([$status, $amount, $paid, (int) $user_id, $invoiceId]);
     if ($additional > 0) {

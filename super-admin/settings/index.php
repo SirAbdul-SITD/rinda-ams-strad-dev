@@ -20,8 +20,8 @@ const LINK_FIELDS = [
     'bank_name' => ['Bank', 100, 'text', ''],
     'bank_account_name' => ['Account name', 200, 'text', ''],
     'bank_account_number' => ['Account number', 30, 'text', 'Shown to parents in payment instructions and emails.'],
-    'site_url' => ['Main website address', 255, 'url', 'Where the uploads folder is served, e.g. https://grithallacademy.com.ng. The parent portal loads photos from here.'],
-    'parent_portal_url' => ['Parent portal address', 255, 'url', 'Used for links in emails to parents, e.g. https://parent.strad.africa.'],
+    'site_url' => ['Main website address', 255, 'url', 'Where the uploads folder is served, e.g. https://www.yourschool.com. The parent portal loads photos from here.'],
+    'parent_portal_url' => ['Parent portal address', 255, 'url', 'Used for links in emails to parents, e.g. https://www.yourschool.com/parent.'],
     'application_portal_url' => ['Application portal address', 255, 'url', 'Used for links in admission emails.'],
     'mail_from_email' => ['Send emails from', 255, 'email', 'The "from" address on emails the system sends. When SMTP is set up (see Email sending below), the SMTP mailbox is used instead.'],
     'notify_emails' => ['Notify about new applications', 1000, 'emails', 'One or more addresses, separated by commas.'],
@@ -61,6 +61,17 @@ $in = [
 ];
 foreach (array_keys(LINK_FIELDS) as $k) {
     $in[$k] = (string) ($row[$k] ?? '');
+}
+// The first school's bank account and web addresses were once copied into every school's empty
+// settings. For any other school such a copied value is not its own: it counts as "not set"
+// everywhere (includes/school-info.php), so the form shows it empty and asks for the school's
+// own details. The saved row is only changed when the owner saves this page.
+$isFirstSchool = school_info_is_first_school($row['school_name'] ?? '');
+$copied = $isFirstSchool ? [] : school_info_not_own($pdo, $row);
+foreach ($copied as $k) {
+    $in[$k] = $k === 'notify_emails'
+        ? trim(str_ireplace(school_info_legacy()['notify_emails'], '', $in[$k]), " ,;\t\r\n")
+        : '';
 }
 
 $dateOk = function (string $d): bool {
@@ -212,6 +223,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
             $pdo->commit();
+            if ($hasLinks) {
+                school_info_mark_saved($pdo); // what is saved now is this school's own choice (school_info_not_own)
+            }
             $_SESSION['school_settings_flash'] = ['type' => 'success', 'message' => 'Settings saved.'];
             header('Location: index.php');
             exit;
@@ -251,6 +265,16 @@ try {
 }
 $savedSession = (string) ($row['curr_session'] ?? '');
 $savedTerm = (int) ($row['term_id'] ?? 0);
+// Payment details and web addresses this school has not filled in yet (the first school has its
+// built-in ones). Shown as a prompt at the top of the page.
+$notFilled = [];
+if ($hasLinks && !$isFirstSchool) {
+    foreach (['bank_account_number', 'site_url', 'parent_portal_url', 'application_portal_url', 'mail_from_email'] as $k) {
+        if (trim($in[$k]) === '') {
+            $notFilled[] = LINK_FIELDS[$k][0];
+        }
+    }
+}
 
 require_once __DIR__ . '/../includes/head.php';
 require_once __DIR__ . '/../includes/topbar.php';
@@ -267,6 +291,15 @@ require_once __DIR__ . '/sidebar.php';
         <?php foreach ($errors as $err): ?>
           <div class="alert alert-danger"><?= $h($err) ?></div>
         <?php endforeach; ?>
+        <?php if ($notFilled): ?>
+          <div class="alert alert-warning" id="fillDetails">
+            <strong>Please add your school's own details</strong> under <a href="#payments" class="alert-link">Payments &amp; links</a> below: <?= $h(implode(', ', $notFilled)) ?>.
+            <?php if (in_array(LINK_FIELDS['bank_account_number'][0], $notFilled, true)): ?>Until the account number is saved, invoices, receipts and emails ask parents to get the account details from the school office.<?php endif; ?>
+            <?php if (count($notFilled) > (int) in_array(LINK_FIELDS['bank_account_number'][0], $notFilled, true)): ?>Until the addresses are saved, links in emails and photos in the parent portal use the address the page was opened at, and emails are sent from the server's own address.<?php endif; ?>
+          </div>
+        <?php elseif (!$hasLinks && !$isFirstSchool): ?>
+          <div class="alert alert-warning" id="fillDetails">Your school's bank details and web addresses can be saved here once <a href="db-update.php" class="alert-link">Database update</a> has been run. Until then, invoices, receipts and emails ask parents to get the account details from the school office.</div>
+        <?php endif; ?>
 
         <div class="card shadow mb-4" id="logo">
           <div class="card-header"><strong>School logo</strong> <span class="text-muted small">sidebars, login pages, report cards and the browser tab, in every portal</span></div>
@@ -396,7 +429,7 @@ require_once __DIR__ . '/sidebar.php';
           </div>
 
           <?php if ($hasLinks): ?>
-          <div class="card shadow mb-4">
+          <div class="card shadow mb-4" id="payments">
             <div class="card-header"><strong>Payments &amp; links</strong> <span class="text-muted small">used in emails and the parent portal</span></div>
             <div class="card-body">
               <div class="form-row">

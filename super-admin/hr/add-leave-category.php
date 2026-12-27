@@ -40,6 +40,10 @@ try {
     // Success message
     $response = ['success' => true, 'message' => 'New Leave Category Added Successfully.'];
 } catch (Exception $e) {
+    if ($e instanceof PDOException) { // keep database error text out of the reply
+        error_log('add-leave-category.php: ' . $e->getMessage());
+        $e = new Exception('Something went wrong. Please try again.');
+    }
     // Error message
     $response = ['success' => false, 'message' => $e->getMessage()];
 }

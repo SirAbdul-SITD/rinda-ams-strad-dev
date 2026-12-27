@@ -47,12 +47,29 @@ class TomprintAPI {
             return false;
         }
 
+        // Keep only real punches. An answer with none (an error message from the device
+        // server, for example) counts as "could not read", not as a crash.
+        $answered = count($logs);
+        $logs = array_values(array_filter($logs, static fn($log) => is_array($log) && isset($log['fingerprint_id'], $log['timestamp'])));
+        if ($answered > 0 && !$logs) {
+            return false;
+        }
+        // Oldest punch first, whatever order the device lists them in: the first punch of
+        // a day is the check-in and each later one moves the check-out forward.
+        $when = static fn($log) => (int) strtotime((string) $log['timestamp']);
+        usort($logs, static fn($a, $b) => $when($a) <=> $when($b));
+
         $processed = 0;
         foreach ($logs as $log) {
             try {
                 // Extract staff ID from fingerprint data
                 $staffId = $this->getStaffIdFromFingerprint($log['fingerprint_id']);
                 if (!$staffId) {
+                    continue;
+                }
+                // The device returns the whole day on every sync: a punch taken in by an
+                // earlier sync must not be read again (it would count as the check-out).
+                if ($this->logStored($staffId, $log['timestamp'])) {
                     continue;
                 }
 
@@ -72,6 +89,17 @@ class TomprintAPI {
         }
 
         return $processed;
+    }
+
+    // Was this punch already stored by an earlier sync?
+    private function logStored($staffId, $timestamp) {
+        $ts = strtotime((string) $timestamp);
+        if ($ts === false) {
+            return false;
+        }
+        $stmt = $this->pdo->prepare("SELECT 1 FROM " . TOMPRINT_LOGS_TABLE . " WHERE staff_id = ? AND log_time = ? LIMIT 1");
+        $stmt->execute([$staffId, date('Y-m-d H:i:s', $ts)]);
+        return (bool) $stmt->fetchColumn();
     }
 
     // Get staff ID from fingerprint ID
@@ -133,10 +161,13 @@ class TomprintAPI {
             if ($logType === 'check_out' && in_array($existing['source'], ['device', 'fingerprint'], true)) {
                 $stmt = $this->pdo->prepare("
                     UPDATE staffs_attendance 
-                    SET check_out = ?, working_hours = TIMESTAMPDIFF(HOUR, check_in, ?)
-                    WHERE id = ?
+                    SET check_out = ?, working_hours = ROUND(TIME_TO_SEC(TIMEDIFF(?, check_in)) / 3600, 2)
+                    WHERE id = ? AND check_in < ? AND (check_out IS NULL OR check_out < ?)
                 ");
-                $stmt->execute([$time, $time, $attendanceId]);
+                // (TIMESTAMPDIFF with a bare time was refused by the database, so no check-out was ever saved.)
+                // The check-out only ever moves later: an earlier punch never replaces a later
+                // check-out (one from the fingerprint file import, or a punch read before it).
+                $stmt->execute([$time, $time, $attendanceId, $time, $time]);
             }
         } else {
             // Create new record

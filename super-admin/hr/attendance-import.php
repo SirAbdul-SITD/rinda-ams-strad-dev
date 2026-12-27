@@ -79,12 +79,21 @@ $preview = $_SESSION['attimp_preview'] ?? null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $flash = ['type' => 'danger', 'message' => 'Your session expired. Please try again.'];
+    // A file above the server's limit arrives as an empty form (no token, no file): say that instead.
+    require_once __DIR__ . '/../csrf-check.php';
+    $tooLarge = csrf_post_too_large();
+    if ($tooLarge !== '') {
+        $flash['message'] = 'That file is too large: this server accepts at most ' . $tooLarge . ' at a time. Export a shorter period from the fingerprint device and try again.';
+    }
     if (hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
         $action = (string) ($_POST['action'] ?? '');
         if ($action === 'upload') {
             unset($_SESSION['attimp_preview']);
             try {
                 $f = $_FILES['file'] ?? null;
+                if ($f && in_array($f['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+                    throw new RuntimeException('That file is too large: this server accepts files up to ' . ini_get('upload_max_filesize') . 'B. Export a shorter period from the fingerprint device and try again.');
+                }
                 if (!$f || $f['error'] !== UPLOAD_ERR_OK || $f['size'] > 10 * 1024 * 1024) {
                     throw new RuntimeException('Choose the log file exported from the fingerprint device (up to 10 MB).');
                 }

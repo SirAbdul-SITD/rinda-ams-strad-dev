@@ -315,7 +315,7 @@
                       echo "<option value='" . (int) $row['id'] . "'>" . htmlspecialchars($row['first_name'] . ' ' . $row['last_name'] . $department, ENT_QUOTES, 'UTF-8') . "</option>";
                     }
                   } catch (PDOException $e) {
-                    echo "Error: " . $e->getMessage();
+                    error_log('penalties.php: ' . $e->getMessage());
                   }
                   ?>
                 </select>
@@ -335,7 +335,7 @@
                       echo "<option value='" . (int) $row['id'] . "' data-amount='" . htmlspecialchars((string) $row['amount'], ENT_QUOTES) . "'>" . htmlspecialchars((string) $row['type_name']) . "</option>";
                     }
                   } catch (PDOException $e) {
-                    echo "Error: " . $e->getMessage();
+                    error_log('penalties.php: ' . $e->getMessage());
                   }
                   ?>
                 </select>
@@ -427,7 +427,7 @@
                       echo "<option value='" . (int) $row['id'] . "'>" . htmlspecialchars($row['first_name'] . ' ' . $row['last_name'] . $department, ENT_QUOTES, 'UTF-8') . "</option>";
                     }
                   } catch (PDOException $e) {
-                    echo "Error: " . $e->getMessage();
+                    error_log('penalties.php: ' . $e->getMessage());
                   }
                   ?>
                 </select>
@@ -444,7 +444,7 @@
                       echo "<option value='" . (int) $row['id'] . "' data-amount='" . htmlspecialchars((string) $row['amount'], ENT_QUOTES) . "'>" . htmlspecialchars((string) $row['type_name']) . "</option>";
                     }
                   } catch (PDOException $e) {
-                    echo "Error: " . $e->getMessage();
+                    error_log('penalties.php: ' . $e->getMessage());
                   }
                   ?>
                 </select>

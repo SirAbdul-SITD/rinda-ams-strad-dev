@@ -167,7 +167,7 @@
                                 } else {
                                   echo "<option value='' selected>Select Session</option>";
                                   foreach ($db_sessions as $db_session):
-                                    $past_sessions = $db_session['session'];
+                                    $past_sessions = htmlspecialchars((string) $db_session['session'], ENT_QUOTES, 'UTF-8');
                                     echo "<option value='$past_sessions'>$past_sessions Session</option>";
                                   endforeach;
                                 }
@@ -218,7 +218,7 @@
                                 } else {
                                   echo "<option value='' selected>Select Session</option>";
                                   foreach ($db_sessions as $db_session):
-                                    $past_sessions = $db_session['session'];
+                                    $past_sessions = htmlspecialchars((string) $db_session['session'], ENT_QUOTES, 'UTF-8');
                                     echo "<option value='$past_sessions'>$past_sessions Session</option>";
                                   endforeach;
                                 }

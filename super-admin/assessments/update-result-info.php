@@ -11,17 +11,35 @@ function checkEmpty($input)
     return empty($input) ? "" : $input;
 }
 
-$student_id = checkEmpty($_POST['student_id']);
-$daysPresent = checkEmpty($_POST['daysPresent']);
-$startHeight = checkEmpty($_POST['startHeight']);
-$startWeight = checkEmpty($_POST['startWeight']);
-$officeHeld = checkEmpty($_POST['officeHeld']);
-$award = checkEmpty($_POST['award']);
-$endHeight = checkEmpty($_POST['endHeight']);
-$endWeight = checkEmpty($_POST['endWeight']);
-$contributions = checkEmpty($_POST['contributions']);
-$session = checkEmpty($_POST['session']);
-$term = checkEmpty($_POST['term']);
+$student_id = checkEmpty($_POST['student_id'] ?? '');
+$daysPresent = checkEmpty($_POST['daysPresent'] ?? '');
+$startHeight = checkEmpty($_POST['startHeight'] ?? '');
+$startWeight = checkEmpty($_POST['startWeight'] ?? '');
+$officeHeld = checkEmpty($_POST['officeHeld'] ?? '');
+$award = checkEmpty($_POST['award'] ?? '');
+$endHeight = checkEmpty($_POST['endHeight'] ?? '');
+$endWeight = checkEmpty($_POST['endWeight'] ?? '');
+$contributions = checkEmpty($_POST['contributions'] ?? '');
+$session = checkEmpty($_POST['session'] ?? '');
+$term = checkEmpty($_POST['term'] ?? '');
+
+// The ids come from the form and can be changed: the student must exist and the
+// session and term must be real ones, or the record is saved where no report
+// card reads it (it used to answer "saved" for those too).
+$stmt_check_student = $pdo->prepare('SELECT COUNT(*) FROM students WHERE id = ?');
+$stmt_check_student->execute([(int) $student_id]);
+if (!ctype_digit((string) $student_id) || !(int) $stmt_check_student->fetchColumn()
+    || trim((string) $session) === '' || mb_strlen((string) $session) > 50 || !in_array((string) $term, ['1', '2', '3'], true)) {
+    echo json_encode(['success' => false, 'message' => 'Some details are missing. Reload the page and try again.']);
+    exit;
+}
+// Days present, heights and weights are numbers on the form: keep them so.
+foreach ([$daysPresent, $startHeight, $startWeight, $endHeight, $endWeight] as $number) {
+    if ($number !== '' && (!is_numeric($number) || (float) $number < 0)) {
+        echo json_encode(['success' => false, 'message' => 'Days present, height and weight must be numbers.']);
+        exit;
+    }
+}
 
 try {
     // Check if entry exists

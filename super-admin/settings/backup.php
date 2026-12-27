@@ -43,6 +43,9 @@ function backup_stream(PDO $pdo, string $dbName): void
     $reader = create_pdo();
     $reader->setAttribute(PDO::MYSQL_ATTR_USE_BUFFERED_QUERY, false);
     $reader->exec("SET NAMES utf8mb4");
+    // Timestamps are written in UTC, which is what the file's own "SET time_zone = '+00:00'" line
+    // tells the restoring server to expect (otherwise every timestamp shifts by the server's offset).
+    $reader->exec("SET time_zone = '+00:00'");
     $reader->exec('SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ');
     $reader->exec('START TRANSACTION WITH CONSISTENT SNAPSHOT');
 

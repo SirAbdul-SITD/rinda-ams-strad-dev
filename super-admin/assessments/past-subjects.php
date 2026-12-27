@@ -284,9 +284,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       } else {
                         echo "<option value=''>Select Subject</option>";
                         foreach ($subjects as $subject):
-                          $x = $subject['id'];
-                          $y = $subject['subject'];
-                          $z = $subject['class'];
+                          $x = (int) $subject['id'];
+                          $y = htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8');
+                          $z = htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8');
                           echo "<option value='$x'>$y - $z</option>";
                         endforeach;
                       }
@@ -308,9 +308,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       } else {
                         echo "<option value=''>Select Teacher</option>";
                         foreach ($teachers as $teacher):
-                          $x = $teacher['id'];
-                          $y = $teacher['first_name'] . ' ' . $teacher['last_name'];
-                          $z = $teacher['email'];
+                          $x = (int) $teacher['id'];
+                          $y = htmlspecialchars($teacher['first_name'] . ' ' . $teacher['last_name'], ENT_QUOTES, 'UTF-8');
+                          $z = htmlspecialchars((string) $teacher['email'], ENT_QUOTES, 'UTF-8');
                           echo "<option value=$x>$y - $z</option>";
                         endforeach;
                       }

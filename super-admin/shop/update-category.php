@@ -40,9 +40,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 );
             }
         } catch (PDOException $e) {
+            error_log("update-category.php: " . $e->getMessage());
             $response = array(
                 "success" => false,
-                "message" => "Error updating category: " . $e->getMessage()
+                "message" => "Could not update the category. Please try again."
             );
         }
     }

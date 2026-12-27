@@ -22,7 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals((string) ($_SESSION['c
             $response = ['success' => false, 'message' => 'Fee not found or already deleted.'];
         }
     } catch (PDOException $e) {
-        $response = ['success' => false, 'message' => 'Error deleting fee: ' . $e->getMessage()];
+        error_log('remove_fee.php: ' . $e->getMessage());
+        $response = ['success' => false, 'message' => 'Could not delete the fee. Please try again.'];
     }
 } else {
     $response = ['success' => false, 'message' => 'Invalid subject.'];

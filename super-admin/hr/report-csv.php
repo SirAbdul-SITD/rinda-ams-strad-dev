@@ -3,6 +3,8 @@
  * Streams rows as a CSV download (opens directly in Excel / Google Sheets).
  * Used by the HR payroll and penalty reports; needs no extra libraries.
  */
+require_once __DIR__ . '/../../includes/spreadsheet.php';
+
 function send_csv_report(string $filename, array $headers, array $rows, ?array $totals = null): void
 {
     header('Content-Type: text/csv; charset=utf-8');
@@ -13,7 +15,8 @@ function send_csv_report(string $filename, array $headers, array $rows, ?array $
     fwrite($out, "\xEF\xBB\xBF"); // UTF-8 BOM so Excel shows ₦ and names correctly
     fputcsv($out, $headers);
     foreach ($rows as $row) {
-        fputcsv($out, array_values($row));
+        // Names and descriptions are typed by people: sheet_cell() stops Excel running one as a formula.
+        fputcsv($out, array_map('sheet_cell', array_values($row)));
     }
     if ($totals !== null) {
         fputcsv($out, $totals);

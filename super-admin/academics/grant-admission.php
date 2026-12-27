@@ -9,14 +9,12 @@ $response = ['success' => false, 'message' => ''];
 
 // Check if the request method is POST
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  if (!isset($_POST['ref']) || !isset($_POST['name']) || !isset($_POST['class']) || !isset($_POST['gender']) || !isset($_POST['email'])) {
+  if (!isset($_POST['ref']) || !isset($_POST['name']) || !isset($_POST['class']) || !isset($_POST['gender']) || !isset($_POST['email'])
+      || array_filter([$_POST['ref'], $_POST['name'], $_POST['class'], $_POST['gender'], $_POST['email']], 'is_array')) {
       echo json_encode(['success' => false, 'message' => 'Some details are missing. Reload the page and try again.']);
       exit;
   }
   try {
-    // Start transaction
-    $pdo->beginTransaction();
-
     $ref = $_POST['ref'];
     $name = $_POST['name'];
     $class = $_POST['class'];
@@ -24,6 +22,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $status = 'Admitted';
     $email = $_POST['email'];
 
+    // Which application row(s) carry this reference (looked up before the transaction
+    // starts, so that the locking read below is the first thing the transaction sees).
+    // From here on the rows are addressed by id: `ref` has no index, and statements that
+    // search by it would lock the whole applications list until this request ends.
+    $findIds = $pdo->prepare("SELECT id FROM applications WHERE ref = :ref ORDER BY id");
+    $findIds->execute([':ref' => $ref]);
+    $applicationIds = array_map('intval', $findIds->fetchAll(PDO::FETCH_COLUMN));
+    $applicationIdList = implode(',', $applicationIds); // whole numbers only
+    $applicationId = $applicationIds[0] ?? 0;
+
+    // Start transaction
+    $pdo->beginTransaction();
+
+    // One pupil per application, even when the button is pressed twice or in two windows
+    // at the same moment: the application is locked first, so a second request waits
+    // here until the first has finished and then reads the status 'Admitted'.
+    $lockedStatuses = [];
+    if ($applicationIds) {
+      $lock = $pdo->query("SELECT status FROM applications WHERE id IN ($applicationIdList) ORDER BY id FOR UPDATE");
+      $lockedStatuses = $lock->fetchAll(PDO::FETCH_COLUMN);
+    }
 
     $query = "SELECT a.class_id, a.status, c.section_id FROM applications a INNER JOIN classes c ON a.class_id = c.id WHERE ref = :ref";
     $stmt = $pdo->prepare($query);
@@ -31,9 +50,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt->execute();
     $admission_exist = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($admission_exist['status'] === $status) {
-      throw new Exception("Student Already Granted Admission", 1);
+    if (in_array($status, $lockedStatuses, true) || ($admission_exist['status'] ?? null) === $status) {
+      $pdo->rollBack();
+      echo json_encode(['success' => false, 'message' => 'This applicant has already been granted admission.']);
+      exit;
     }
+
+    // The name and class come from what the applicant typed: show them as text in the email.
+    $nameHtml = htmlspecialchars((string) $name, ENT_QUOTES, 'UTF-8');
+    $classHtml = htmlspecialchars((string) $class, ENT_QUOTES, 'UTF-8');
+
+    // The letter's resumption date and signature were written for the first school and stay
+    // exactly as they are for it. Any other school signs with its own name instead of
+    // sending out the first school's head teacher's name.
+    $firstSchoolLetter = !function_exists('school_info_is_first_school') || school_info_is_first_school($SCH['name'] ?? '');
+    $resumptionText = $firstSchoolLetter ? " on the 16th of September, 2024" : "";
+    $signatureName = $firstSchoolLetter ? 'Z. A BANKOLE' : 'Head of School';
+    $signatureTitle = $firstSchoolLetter ? 'GHA HEAD OF SCHOOL' : htmlspecialchars((string) ($SCH['name_upper'] ?? ''), ENT_QUOTES, 'UTF-8');
 
     if ($gender === 'Male') {
       $pronounB = 'HE';
@@ -62,7 +95,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             pickup_name2, pickup_relationship2, pickup_number2, 
             pickup_name3, pickup_relationship3, pickup_number3
         FROM 
-            applications WHERE ref = :ref LIMIT 1";
+            applications WHERE id = :application_id LIMIT 1";
 
     // Prepare the statement
     $stmt = $pdo->prepare($sql);
@@ -71,16 +104,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt->bindParam(':admission', $admission_no, PDO::PARAM_STR);
     $stmt->bindParam(':session', $curr_session, PDO::PARAM_STR);
     $stmt->bindParam(':term', $term, PDO::PARAM_INT);
-    $stmt->bindParam(':ref', $ref, PDO::PARAM_STR);
+    $stmt->bindParam(':application_id', $applicationId, PDO::PARAM_INT);
 
     // Execute the query
     if ($stmt->execute()) {
       if ($stmt->rowCount() > 0) {
         $studentId = $pdo->lastInsertId();
         // Update application status
-        $insertQuery = "UPDATE `applications` SET `status` = :status, `modified_by` = :modified_by WHERE `ref` = :ref";
+        $insertQuery = "UPDATE `applications` SET `status` = :status, `modified_by` = :modified_by WHERE `id` IN ($applicationIdList)";
         $insertQ = $pdo->prepare($insertQuery);
-        $insertQ->bindParam(':ref', $ref, PDO::PARAM_STR);
         $insertQ->bindParam(':status', $status, PDO::PARAM_STR);
         $insertQ->bindParam(':modified_by', $user_id, PDO::PARAM_INT);
 
@@ -136,13 +168,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class='content'>
                             <p>Assalamu Alaikum</p>
                             <p>
-                            On behalf of {$SCH['name']}, I am pleased to inform you that your ward, $name, has been given a space as a pupil at our school ON PROBATION, PROVIDED THAT $pronounB FULFILLS ALL REQUIREMENTS FOR THE CLASS AT THE END OF THE SESSION.
+                            On behalf of {$SCH['name']}, I am pleased to inform you that your ward, $nameHtml, has been given a space as a pupil at our school ON PROBATION, PROVIDED THAT $pronounB FULFILLS ALL REQUIREMENTS FOR THE CLASS AT THE END OF THE SESSION.
                             </p>
                             <p>
-                            Based on $pronoun age and the assessment done, your ward is considered for placement into the $class class for the $curr_session $term_name of the $curr_session academic session, BI'ITHNILLAH.
+                            Based on $pronoun age and the assessment done, your ward is considered for placement into the $classHtml class for the $curr_session $term_name of the $curr_session academic session, BI'ITHNILLAH.
                             </p>
                             <p>
-                            Kindly meet the Administrative Officer for other necessary procedures before the school's resumption on the 16th of September, 2024.
+                            Kindly meet the Administrative Officer for other necessary procedures before the school's resumption$resumptionText.
                             </p>
                             <p>
                             We look forward to your ward having a beneficial and successful stay with us at {$SCH['name_upper']}.
@@ -156,8 +188,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         </div>
                         <div class='footer'>
                             <p>Yours faithfully,</p>
-                            <p>Z. A BANKOLE</p>
-                            <p>GHA HEAD OF SCHOOL</p>
+                            <p>$signatureName</p>
+                            <p>$signatureTitle</p>
                         </div>
                     </div>
                     </body>
@@ -172,7 +204,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
 
-          if ($admission_exist['section_id'] != 3) {
+          if (($admission_exist['section_id'] ?? null) != 3) {
             $query = "SELECT 
             s.id, 
             s.class_id, 
@@ -257,7 +289,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
   } catch (Exception $e) {
     // Rollback transaction on exception
-    $pdo->rollBack();
+    if ($pdo->inTransaction()) {
+      $pdo->rollBack();
+    }
     $response = ['success' => false, 'message' => 'An error occurred. Please try again.'];
   }
 } else {

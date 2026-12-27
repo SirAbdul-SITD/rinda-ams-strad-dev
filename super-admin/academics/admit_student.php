@@ -429,8 +429,8 @@
                                 echo "<option value=''>Select Academic Year</option>";
                                 foreach ($sessions as $session):
                                   $x = $session['id'];
-                                  $y = $session['session'];
-                                  echo "<option value=$y>$y</option>";
+                                  $y = htmlspecialchars((string) $session['session'], ENT_QUOTES, 'UTF-8');
+                                  echo "<option value='$y'>$y</option>";
                                 endforeach;
                               }
                               ?>
@@ -467,9 +467,9 @@
                               } else {
                                 echo "<option value=''>Select Class</option>";
                                 foreach ($classes as $class):
-                                  $x = $class['id'];
-                                  $y = $class['class'];
-                                  $z = $class['section'];
+                                  $x = (int) $class['id'];
+                                  $y = htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8');
+                                  $z = htmlspecialchars((string) $class['section'], ENT_QUOTES, 'UTF-8');
                                   echo "<option value=$x>$y - $z Section</option>";
                                 endforeach;
                               }
@@ -521,8 +521,8 @@
                                   echo "<option value=''>Select Academic Year</option>";
                                   foreach ($sessions as $session):
                                     $x = $session['id'];
-                                    $y = $session['session'];
-                                    echo "<option value=$y>$y</option>";
+                                    $y = htmlspecialchars((string) $session['session'], ENT_QUOTES, 'UTF-8');
+                                    echo "<option value='$y'>$y</option>";
                                   endforeach;
                                 }
                                 ?>
@@ -559,9 +559,9 @@
                                 } else {
                                   echo "<option value=''>Select Class</option>";
                                   foreach ($classes as $class):
-                                    $x = $class['id'];
-                                    $y = $class['class'];
-                                    $z = $class['section'];
+                                    $x = (int) $class['id'];
+                                    $y = htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8');
+                                    $z = htmlspecialchars((string) $class['section'], ENT_QUOTES, 'UTF-8');
                                     echo "<option value=$x>$y - $z Section</option>";
                                   endforeach;
                                 }

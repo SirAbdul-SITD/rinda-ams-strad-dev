@@ -61,16 +61,33 @@ function lms_delete_file(?string $stored): void
 }
 
 /**
- * Refuse file types the web server could run as code. Uploads are served
- * straight from lms/uploads/, so a .php file there would be executable.
+ * Only the kinds of file a school shares may be uploaded: documents, slides,
+ * spreadsheets, pictures, audio, video and zip archives. Everything else is
+ * refused, in particular anything a web server or a computer would run or a
+ * browser would open as a page (.php, .html, .xhtml, .svg, .js, .exe, .scr,
+ * .vbs, .jar, .hta, .bat, .cmd, .com, .msi, .ps1 ...): uploads are served from
+ * lms/uploads/ and are downloaded by teachers and parents.
+ * Returns the extension in lower case.
  */
 function lms_check_upload_name(string $original_name): string
 {
+    $original_name = trim($original_name);
     $ext = strtolower(pathinfo($original_name, PATHINFO_EXTENSION));
-    $blocked = ['php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'pht', 'phps', 'phar', 'inc',
-        'cgi', 'pl', 'py', 'sh', 'asp', 'aspx', 'jsp', 'shtml', 'htaccess', 'htpasswd', 'exe', 'bat', 'cmd', 'com', 'msi', 'js', 'html', 'htm', 'svg'];
+    $allowed = [
+        // documents, slides, spreadsheets
+        'pdf', 'doc', 'docx', 'dot', 'dotx', 'xls', 'xlsx', 'xlt', 'xltx', 'csv', 'ppt', 'pptx', 'pps', 'ppsx', 'pot', 'potx',
+        'txt', 'rtf', 'odt', 'ods', 'odp', 'pages', 'numbers', 'key', 'pub', 'epub',
+        // pictures
+        'jpg', 'jpeg', 'jfif', 'png', 'gif', 'webp', 'bmp', 'tif', 'tiff', 'heic', 'heif', 'avif',
+        // audio
+        'mp3', 'wav', 'oga', 'ogg', 'm4a', 'aac', 'wma', 'flac', 'amr', 'opus', 'mid', 'midi',
+        // video
+        'mp4', 'webm', 'ogv', 'mov', 'avi', 'mkv', 'm4v', '3gp', 'wmv', 'mpg', 'mpeg',
+        // archives
+        'zip', 'rar', '7z',
+    ];
     $base = strtolower(basename(str_replace('\\', '/', $original_name)));
-    if ($ext === '' || in_array($ext, $blocked, true) || $base[0] === '.' || preg_match('/\.(php\d?|phtml|phar)\./', $base)) {
+    if ($ext === '' || !in_array($ext, $allowed, true) || $base[0] === '.' || preg_match('/\.(php\d?|phtml|phar)\./', $base)) {
         throw new Exception('This type of file cannot be uploaded.');
     }
     return $ext;

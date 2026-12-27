@@ -166,6 +166,12 @@ $checkRow = function (array $r, array &$seenAdm) use ($pdo, $classByName): array
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = (string) ($_POST['action'] ?? '');
     try {
+        // A file above the server's request limit arrives as an empty form (no token, no file).
+        require_once __DIR__ . '/../csrf-check.php';
+        $tooLarge = csrf_post_too_large();
+        if ($tooLarge !== '') {
+            throw new RuntimeException('That file is too large: this server accepts at most ' . $tooLarge . ' at a time. Please choose a smaller file and try again.');
+        }
         if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
             throw new RuntimeException('Invalid session. Please refresh and try again.');
         }

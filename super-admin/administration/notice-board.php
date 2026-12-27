@@ -479,13 +479,15 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
 
         // Get data
         const subject = $(this).data('subject');
-        const content = $(this).data('content');
+        // Read as text (.data() would turn a notice that is only a number into a number).
+        const content = String($(this).attr('data-content') || '');
         const date = $(this).data('date');
 
         // Update main notice area
         $('.latest-notice .alert-heading').text(subject);
         $('.latest-notice span').last().text(date);
-        $('.latest-notice p').html(content.replace(/\n/g, '<br>'));
+        // Escape first, as the page does for the newest notice, then keep the line breaks.
+        $('.latest-notice p').html($('<div>').text(content).html().replace(/\n/g, '<br>'));
       });
     });
   </script>

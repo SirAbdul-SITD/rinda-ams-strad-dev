@@ -52,6 +52,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
                         $found[] = $label;
                     }
                 }
+                // Homework marks, handed-in work and fee notices sent to the parents are history
+                // too. These tables only exist once Assignments or the fee ledger has been used,
+                // so a missing table means none.
+                foreach (['assignment_scores' => 'homework marks', 'assignment_submissions' => 'homework handed in', 'parent_fee_notices' => 'fee notices sent to parents'] as $table => $label) {
+                    try {
+                        $c = $pdo->prepare("SELECT COUNT(*) FROM `$table` WHERE student_id = ?");
+                        $c->execute([$id]);
+                        if ((int) $c->fetchColumn() > 0) {
+                            $found[] = $label;
+                        }
+                    } catch (PDOException $e) {
+                        if ($e->getCode() !== '42S02') {
+                            throw $e;
+                        }
+                    }
+                }
                 if ($found) {
                     $result = ['type' => 'warning', 'message' => "$name has " . implode(', ', $found)
                         . ' on record, so they cannot be deleted. Use Disable Students instead to keep their history.'];

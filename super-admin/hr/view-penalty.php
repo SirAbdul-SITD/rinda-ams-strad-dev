@@ -24,7 +24,8 @@ try {
         die('Penalty not found');
     }
 } catch (PDOException $e) {
-    die('Error fetching penalty details: ' . $e->getMessage());
+    error_log('view-penalty.php: ' . $e->getMessage());
+    die('Could not load the penalty. Please try again.');
 }
 ?>
 

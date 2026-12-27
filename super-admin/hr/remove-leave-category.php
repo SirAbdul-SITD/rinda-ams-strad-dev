@@ -21,7 +21,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute();
             echo json_encode(['success' => true, 'message' => 'Category removed successfully.']);
         } catch (PDOException $e) {
-            echo json_encode(['success' => false, 'message' => 'Database error: ' . $e->getMessage()]);
+            error_log('remove-leave-category.php: ' . $e->getMessage());
+            echo json_encode(['success' => false, 'message' => 'Could not remove the category. Please try again.']);
         }
     } else {
         echo json_encode(['success' => false, 'message' => 'Invalid category ID.']);

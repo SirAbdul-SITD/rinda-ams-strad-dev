@@ -58,7 +58,8 @@ if (isset($_POST['type']) && isset($_POST['class'])) {
         }
        
     } catch (PDOException $e) {
-        $response = ['success' => false, 'message' => 'Error Adding New Fee: ' . $e->getMessage()];
+        error_log('add-fee.php: ' . $e->getMessage());
+        $response = ['success' => false, 'message' => 'Could not add the fee. Please try again.'];
     }
 } else {
     $response = ['success' => false, 'message' => 'Please enter a valid fee type and select class!'];

@@ -11,14 +11,25 @@ function checkEmpty($input)
     return empty($input) ? "" : $input;
 }
 
-$student_id = checkEmpty($_POST['student_id']);
-$session = checkEmpty($_POST['session']);
-$term = checkEmpty($_POST['term']);
-$class_teacher = checkEmpty($_POST['class_teacher']);
-$primary_head = checkEmpty($_POST['primary_head']);
-$islamiyya_teacher = checkEmpty($_POST['islamiyya_teacher']);
-$islamiyya_head = checkEmpty($_POST['islamiyya_head']);
-$school_head = checkEmpty($_POST['school_head']);
+$student_id = checkEmpty($_POST['student_id'] ?? '');
+$session = checkEmpty($_POST['session'] ?? '');
+$term = checkEmpty($_POST['term'] ?? '');
+$class_teacher = checkEmpty($_POST['class_teacher'] ?? '');
+$primary_head = checkEmpty($_POST['primary_head'] ?? '');
+$islamiyya_teacher = checkEmpty($_POST['islamiyya_teacher'] ?? '');
+$islamiyya_head = checkEmpty($_POST['islamiyya_head'] ?? '');
+$school_head = checkEmpty($_POST['school_head'] ?? '');
+
+// The ids come from the form and can be changed: the student must exist and the
+// session and term must be real ones, or the record is saved where no report
+// card reads it (it used to answer "saved" for those too).
+$stmt_check_student = $pdo->prepare('SELECT COUNT(*) FROM students WHERE id = ?');
+$stmt_check_student->execute([(int) $student_id]);
+if (!ctype_digit((string) $student_id) || !(int) $stmt_check_student->fetchColumn()
+    || trim((string) $session) === '' || mb_strlen((string) $session) > 50 || !in_array((string) $term, ['1', '2', '3'], true)) {
+    echo json_encode(['success' => false, 'message' => 'Some details are missing. Reload the page and try again.']);
+    exit;
+}
 
 try {
     // Check if entry exists

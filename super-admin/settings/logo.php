@@ -6,6 +6,7 @@
 // uploads/school/logo-original.jpg so it can be restored.
 require_once '../settings.php';
 require_once __DIR__ . '/../../includes/school-logo.php';
+require_once __DIR__ . '/../csrf-check.php';
 
 $back = static function (string $type, string $message): void {
     $_SESSION['school_settings_flash'] = ['type' => $type, 'message' => $message];
@@ -18,7 +19,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 if (!hash_equals($_SESSION['csrf_token'], (string) ($_POST['csrf_token'] ?? ''))) {
-    $back('danger', 'Your session expired. Please try again.');
+    // An image above the server's upload limit arrives empty: say that, not "session expired".
+    $back('danger', csrf_post_too_large() !== '' ? 'The image is too large. Please use one under 5 MB.' : 'Your session expired. Please try again.');
 }
 
 $root = school_logo_root();

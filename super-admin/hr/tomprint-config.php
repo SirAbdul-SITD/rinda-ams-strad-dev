@@ -1,6 +1,7 @@
 <?php
 // Tomprint API Configuration
 // Device details and working hours are set in HR > HR Settings (hr_settings table).
+require_once __DIR__ . '/../settings.php'; // sign-in check and $pdo, also when this file is opened directly
 require_once __DIR__ . '/../../includes/hr.php';
 hr_ensure($pdo);
 $tomprintSettings = hr_settings($pdo);

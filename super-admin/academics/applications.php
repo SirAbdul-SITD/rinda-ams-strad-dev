@@ -306,7 +306,7 @@
                         <?php
                         try {
                           // Prepare SQL statement to fetch student data
-                          $sql = "SELECT a.*, CONCAT(a.student_firstName, ' ', a.student_lastName) AS student_name, CONCAT(a.father_firstName, ' ', a.father_lastName) AS father_name, CONCAT(a.mother_firstName, ' ', a.mother_firstName) AS mother_name, c.class
+                          $sql = "SELECT a.*, CONCAT(a.student_firstName, ' ', a.student_lastName) AS student_name, CONCAT(a.father_firstName, ' ', a.father_lastName) AS father_name, CONCAT(a.mother_firstName, ' ', a.mother_lastName) AS mother_name, c.class
             FROM applications a
             INNER JOIN classes c ON a.class_id = c.id";
                           $stmt = $pdo->prepare($sql);
@@ -324,29 +324,29 @@
                               <?= $index + 1 ?>
                             </td>
                             <td>
-                              <?= $application['ref'] ?>
+                              <?= htmlspecialchars((string) ($application['ref'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $application['student_name'] ?>
+                              <?= htmlspecialchars((string) ($application['student_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $application['class'] ?>
+                              <?= htmlspecialchars((string) ($application['class'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $application['student_address'] ?>
+                              <?= htmlspecialchars((string) ($application['student_address'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $application['father_name'] ?>
+                              <?= htmlspecialchars((string) ($application['father_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $application['mother_name'] ?>
+                              <?= htmlspecialchars((string) ($application['mother_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </td>
 
                             <td>
-                              <?= $application['apply_datetime'] ?>
+                              <?= htmlspecialchars((string) ($application['apply_datetime'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $application['status'] ?>
+                              <?= htmlspecialchars((string) ($application['status'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -355,17 +355,17 @@
                               <div class="dropdown-menu dropdown-menu-right">
                                 <?php if ($application['status'] != 'Admitted') { ?>
                                   <a class="dropdown-item"
-                                    href="update-application-status.php?ref=<?= $application['ref'] ?>">Change status</a>
+                                    href="update-application-status.php?ref=<?= htmlspecialchars(rawurlencode((string) ($application['ref'] ?? '')), ENT_QUOTES, 'UTF-8') ?>">Change status</a>
                                 <?php } ?>
-                                <a class="dropdown-item" href="application-status.php?ref=<?= $application['ref'] ?>">View
+                                <a class="dropdown-item" href="application-status.php?ref=<?= htmlspecialchars(rawurlencode((string) ($application['ref'] ?? '')), ENT_QUOTES, 'UTF-8') ?>">View
                                   application</a>
                                 <?php if ($application['status'] != 'Admitted') { ?>
                                   <form class='update_form' action="grant-admission.php" method="post">
-                                    <input type='hidden' name='ref' value='<?= $application['ref'] ?>'>
-                                    <input type='hidden' name='email' value='<?= $application['email'] ?>'>
-                                    <input type='hidden' name='name' value='<?= $application['student_name'] ?>'>
-                                    <input type='hidden' name='class' value='<?= $application['class'] ?>'>
-                                    <input type='hidden' name='gender' value='<?= $application['student_gender'] ?>'>
+                                    <input type='hidden' name='ref' value='<?= htmlspecialchars((string) ($application['ref'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
+                                    <input type='hidden' name='email' value='<?= htmlspecialchars((string) ($application['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
+                                    <input type='hidden' name='name' value='<?= htmlspecialchars((string) ($application['student_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
+                                    <input type='hidden' name='class' value='<?= htmlspecialchars((string) ($application['class'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
+                                    <input type='hidden' name='gender' value='<?= htmlspecialchars((string) ($application['student_gender'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
                                     <button class="dropdown-item" type="submit">Grant Admission</button>
                                   </form>
                                 <?php } ?>
@@ -779,7 +779,9 @@
 
 
     $(document).ready(function () {
-      $('.update_form').submit(function (event) {
+      // Bound on the document: the list shows 16 rows at a time, and rows on the other pages
+      // (or found with Search) are not in the page yet when this runs.
+      $(document).on('submit', '.update_form', function (event) {
         event.preventDefault(); // Prevent the default form submission
 
         // Serialize form data

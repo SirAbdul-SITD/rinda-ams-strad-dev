@@ -21,6 +21,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $session = $_POST['session'];
     $term = $_POST['term'];
 
+    // The ids come from the form and can be changed: they must be whole numbers,
+    // the mark a number the column can hold and never negative (the page only
+    // checks that in the browser), and the student must exist.
+    foreach ([$student_id, $assessment_id, $subject_id, $class_id, $term] as $n) {
+        if (!(is_int($n) || (is_string($n) && ctype_digit($n)))) {
+            header('Content-Type: application/json');
+            echo json_encode(['success' => false, 'message' => 'Some details are missing. Reload the page and try again.']);
+            exit;
+        }
+    }
+    $marks = is_string($marks) ? trim($marks) : '';
+    if ($marks === '' || !is_numeric($marks) || (float) $marks < 0 || (float) $marks > 999.99) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => 'Enter the mark as a number, 0 or more.']);
+        exit;
+    }
+    $marks = (string) round((float) $marks, 2);
+    $stmt_check_student = $pdo->prepare('SELECT COUNT(*) FROM students WHERE id = ?');
+    $stmt_check_student->execute([(int) $student_id]);
+    if (!(int) $stmt_check_student->fetchColumn()) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => 'Student not found. Reload the page and try again.']);
+        exit;
+    }
+
     // Check if assessment type exists
     $query_check_assessment_type = "SELECT * FROM assessment_types WHERE assessment_id = :assessment_id";
     $stmt_check_assessment_type = $pdo->prepare($query_check_assessment_type);

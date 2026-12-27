@@ -143,7 +143,7 @@ function editEvent(PDO $pdo, int $id, bool $acHasSess, bool $acHasTerm, bool $nH
     } catch (Exception $e) {
         error_log("editEvent error: " . $e->getMessage());
         header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['error' => $e->getMessage()]);
+        echo json_encode(['error' => $e instanceof PDOException ? 'Could not load the event.' : $e->getMessage()]);
         exit();
     }
 }
@@ -460,7 +460,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         if ($pdo->inTransaction())
             $pdo->rollBack();
         error_log("Calendar POST error: " . $e->getMessage());
-        $_SESSION['message'] = ['type' => 'error', 'text' => 'Error: ' . $e->getMessage()];
+        $_SESSION['message'] = ['type' => 'error', 'text' => $e instanceof PDOException ? 'Could not save the event. Please try again.' : 'Error: ' . $e->getMessage()];
     }
 
     header("Location: " . $_SERVER['PHP_SELF']);

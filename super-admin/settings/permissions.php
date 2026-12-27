@@ -90,7 +90,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (strlen($pass) < 8) {
                 throw new RuntimeException('The password must be at least 8 characters.');
             }
-            $pdo->prepare('UPDATE super_admin SET password = ? WHERE id = ?')->execute([password_hash($pass, PASSWORD_DEFAULT), $id]);
+            $hash = password_hash($pass, PASSWORD_DEFAULT);
+            $pdo->prepare('UPDATE super_admin SET password = ? WHERE id = ?')->execute([$hash, $id]);
+            if ((int) $id === (int) ($_SESSION['user_id'] ?? 0)) {
+                account_password_mark($hash); // the account holder's other devices are signed out; this one stays
+            }
             $result = ['type' => 'success', 'message' => 'Password reset. Share the new password with the account holder.'];
         }
     } catch (RuntimeException $e) {

@@ -30,6 +30,13 @@ if (session_status() === PHP_SESSION_NONE)
 
 $csrf = $_POST['csrf_token'] ?? '';
 if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    // A photo and documents above the server's limit arrive as an empty form (no token, no
+    // fields): say that, not "invalid session".
+    require_once __DIR__ . '/../csrf-check.php';
+    $limit = csrf_post_too_large();
+    if ($limit !== '') {
+        respond(['success' => false, 'message' => 'The photo and documents are too large to send together: this server accepts at most ' . $limit . ' at a time. Nothing was saved. Please choose smaller files (documents can also be added later from the staff page) and try again.'], 413);
+    }
     respond(['success' => false, 'message' => 'Invalid session. Please refresh and try again.'], 419);
 }
 

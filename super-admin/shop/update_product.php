@@ -43,6 +43,10 @@ try {
     }
     product_reply(true, 'Product updated.');
 } catch (RuntimeException $e) {
+    if ($e instanceof PDOException) { // a PDOException is a RuntimeException too
+        error_log('update_product.php: ' . $e->getMessage());
+        product_reply(false, 'Could not update the product. Please try again.');
+    }
     product_reply(false, $e->getMessage());
 } catch (PDOException $e) {
     error_log('update_product.php: ' . $e->getMessage());

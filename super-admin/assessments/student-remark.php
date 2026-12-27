@@ -216,7 +216,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
             function displayIfEmpty($value)
             {
-              return empty($value) ? ": Nill" : ': ' . $value;
+              return empty($value) ? ": Nill" : ': ' . htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
             }
 
             // Check if student data exists
@@ -241,16 +241,16 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                   class="avatar-img rounded-circle">
                               <?php }
                             } else { ?>
-                              <img src="../../uploads/student-profiles/<?= $student['photo'] ?>" alt="Profile picture"
+                              <img src="../../uploads/student-profiles/<?= htmlspecialchars((string) $student['photo'], ENT_QUOTES, 'UTF-8') ?>" alt="Profile picture"
                                 class="avatar-img rounded-circle">
                             <?php } ?>
                           </span>
                           <div class="col-12">
                             <h5 class="mt-3 student-name">
-                              <?= $student['firstName'] . ' ' . $student['lastName']; ?>
+                              <?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8'); ?>
                             </h5>
                             <p class="mt-3"><span class="badge badge-dark student-grade">
-                                <?= $student['admission_no']; ?>
+                                <?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8'); ?>
                               </span></p>
 
                           </div>
@@ -429,7 +429,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       $stmt_check_assessment_type->bindParam(':exams', $exams);
                       $stmt_check_assessment_type->execute();
                       $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                      echo ($assessment_type ? "<td style='color: black'>" . $assessment_type['assessment_type'] . "</td>" : '');
+                      echo ($assessment_type ? "<td style='color: black'>" . htmlspecialchars((string) $assessment_type['assessment_type'], ENT_QUOTES, 'UTF-8') . "</td>" : '');
 
                       ?>
                       <th style='color: black'>TOTAL MARKS</th>
@@ -439,7 +439,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                   </thead>
                   <tbody>
                     <?php
-                    $class_id = $student['class_id'];
+                    $class_id = $student['class_id'] ?? null;
                     // Query to fetch subjects for the class
                     $query_subjects = "SELECT * FROM subjects WHERE class_id = :class_id ORDER BY subject ASC";
                     $stmt_subjects = $pdo->prepare($query_subjects);
@@ -451,7 +451,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     foreach ($subjects as $subject) {
                       $subject_id = $subject['id'];
                       echo "<tr class='text-center'>";
-                      echo "<td class='text-left'>" . $subject['subject'] . "</td>";
+                      echo "<td class='text-left'>" . htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') . "</td>";
 
                       // Query to fetch the best 4 CA marks for the subject and student
                       $query_ca_marks = "SELECT m.mark FROM assessment_marks m
@@ -474,7 +474,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       // Display the best 4 CA marks
                       $total_ca_marks = 0;
                       foreach ($ca_marks as $ca_mark) {
-                        echo "<td>" . $ca_mark['mark'] . "</td>";
+                        echo "<td>" . htmlspecialchars((string) $ca_mark['mark'], ENT_QUOTES, 'UTF-8') . "</td>";
                         $total_ca_marks += $ca_mark['mark'];
                       }
 
@@ -501,7 +501,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       $exam_mark = $stmt_exam_mark->fetch(PDO::FETCH_ASSOC);
 
                       $exam_mark_value = $exam_mark ? $exam_mark['mark'] : 0;
-                      echo "<td>" . $exam_mark_value . "</td>";
+                      echo "<td>" . htmlspecialchars((string) $exam_mark_value, ENT_QUOTES, 'UTF-8') . "</td>";
 
                       // Calculate and display the total marks
                       $total_marks = $total_ca_marks + $exam_mark_value;
@@ -529,7 +529,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           <!--</div>-->
 
           <?php
-          if ($student['multiClass'] == 1) {
+          if (($student['multiClass'] ?? null) == 1) {
             $islamiyyaClass_id = $student['2ndClass_id'];
             ?>
 
@@ -554,7 +554,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         $stmt_check_assessment_type->bindParam(':exams', $exams);
                         $stmt_check_assessment_type->execute();
                         $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                        echo ($assessment_type ? "<td style='color: black'>" . $assessment_type['assessment_type'] . "</td>" : '');
+                        echo ($assessment_type ? "<td style='color: black'>" . htmlspecialchars((string) $assessment_type['assessment_type'], ENT_QUOTES, 'UTF-8') . "</td>" : '');
 
                         ?>
                         <th style='color: black'>TOTAL MARKS</th>
@@ -576,7 +576,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       foreach ($subjects as $subject) {
                         $subject_id = $subject['id'];
                         echo "<tr class='text-center'>";
-                        echo "<td class='text-left'>" . $subject['subject'] . "</td>";
+                        echo "<td class='text-left'>" . htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') . "</td>";
 
                         // Query to fetch the best 4 CA marks for the subject and student
                         $query_ca_marks = "SELECT m.mark FROM assessment_marks m
@@ -599,7 +599,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         // Display the best 4 CA marks
                         $total_ca_marks = 0;
                         foreach ($ca_marks as $ca_mark) {
-                          echo "<td>" . $ca_mark['mark'] . "</td>";
+                          echo "<td>" . htmlspecialchars((string) $ca_mark['mark'], ENT_QUOTES, 'UTF-8') . "</td>";
                           $total_ca_marks += $ca_mark['mark'];
                         }
 
@@ -626,7 +626,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         $exam_mark = $stmt_exam_mark->fetch(PDO::FETCH_ASSOC);
 
                         $exam_mark_value = $exam_mark ? $exam_mark['mark'] : 0;
-                        echo "<td>" . $exam_mark_value . "</td>";
+                        echo "<td>" . htmlspecialchars((string) $exam_mark_value, ENT_QUOTES, 'UTF-8') . "</td>";
 
                         // Calculate and display the total marks
                         $total_marks = $total_ca_marks + $exam_mark_value;
@@ -745,7 +745,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     <option value="3">Third Term</option>
                   </select>
                 </div>
-                <input type="hidden" name="student" value="<?= $id ?>">
+                <input type="hidden" name="student" value="<?= htmlspecialchars((string) $id, ENT_QUOTES, 'UTF-8') ?>">
 
               </div> <!-- /.col -->
             </div>
@@ -809,9 +809,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               </div>
             </div>
           </div>
-          <input type="hidden" name="student_id" value="<?= $id ?>">
-          <input type="hidden" name="session" value="<?= $session ?>">
-          <input type="hidden" name="term" value="<?= $term ?>">
+          <input type="hidden" name="student_id" value="<?= htmlspecialchars((string) $id, ENT_QUOTES, 'UTF-8') ?>">
+          <input type="hidden" name="session" value="<?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?>">
+          <input type="hidden" name="term" value="<?= htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') ?>">
           <div class="modal-footer">
             <button type="submit" class="btn mb-2 btn-primary w-100">Save Changes</button>
           </div>
@@ -910,9 +910,9 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     <?php endforeach; ?>
                   </datalist>
                 </div>
-                <input type="hidden" name="student_id" value="<?= $id ?>">
-                <input type="hidden" name="session" value="<?= $session ?>">
-                <input type="hidden" name="term" value="<?= $term ?>">
+                <input type="hidden" name="student_id" value="<?= htmlspecialchars((string) $id, ENT_QUOTES, 'UTF-8') ?>">
+                <input type="hidden" name="session" value="<?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?>">
+                <input type="hidden" name="term" value="<?= htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') ?>">
               </div> <!-- /.col -->
             </div>
 

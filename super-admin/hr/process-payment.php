@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/hr.php';
+require_once __DIR__ . '/../csrf-check.php';
 header('Content-Type: application/json');
+// Marks a payslip paid (money record): only with this session's token, like HR > Payroll.
+csrf_require_json();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || (int) ($_POST['id'] ?? 0) <= 0) {
     echo json_encode(['success' => false, 'message' => 'Payroll ID is required']);

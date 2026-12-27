@@ -36,7 +36,8 @@ if (isset($_POST['id']) && isset($_POST['status'])) {
         if ($status == 'Paid') {
             $date = date('Y-m-d');
         } else {
-            $date = '0000-00-00';
+            // No payment date, as membership-page.php saves it ('0000-00-00' is refused by MySQL 8 strict mode).
+            $date = null;
         }
 
         // Update the payment status

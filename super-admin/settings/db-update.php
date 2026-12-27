@@ -1,8 +1,14 @@
 <?php
 // Settings > Database update: runs "new database/migrations_cleanup.sql" from
 // inside the app, one statement at a time, and lists any statement the
-// database refuses together with its error message. Safe to run again: the
-// file only adds what is missing and never deletes data.
+// database refuses together with its error message. Safe to run again: it
+// only adds what is missing and never deletes a row. As a safety net, any
+// statement of that file that would remove rows or tables (DELETE / TRUNCATE /
+// DROP TABLE ...) is left out and reported, whatever is ticked.
+// The few clean-up steps that do delete rows live in a second file,
+// "new database/optional_cleanup.sql". The page shows how many rows each of
+// them would remove from this database, and runs them (after the update) only
+// when the person ticks "Also run the optional clean-up".
 declare(strict_types=1);
 
 $pageTitle  = 'Database update';
@@ -14,6 +20,7 @@ if (!$is_owner) { require __DIR__ . '/locked.php'; } // main super admin account
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $file = dirname(__DIR__, 2) . '/new database/migrations_cleanup.sql';
+$optFile = dirname(__DIR__, 2) . '/new database/optional_cleanup.sql';
 
 /**
  * Split a .sql file into statements: honours DELIMITER lines (used for the
@@ -115,6 +122,16 @@ function dbu_helper(PDO $pdo, string $stmt): bool
     $tableOk = fn(string $t) => $has('SELECT 1 FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?', [$t]);
     $colOk = fn(string $t, string $c) => $has('SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?', [$t, $c]);
     $q = fn(string $n) => '`' . str_replace('`', '``', $n) . '`';
+    // Runs one step with an extra SQL mode, then puts the connection's own mode back.
+    $withMode = function (string $extra, callable $step) use ($pdo): void {
+        $old = (string) $pdo->query('SELECT @@SESSION.sql_mode')->fetchColumn();
+        $pdo->exec('SET SESSION sql_mode = ' . $pdo->quote(($old === '' ? '' : $old . ',') . $extra));
+        try {
+            $step();
+        } finally {
+            $pdo->exec('SET SESSION sql_mode = ' . $pdo->quote($old));
+        }
+    };
     switch (strtolower($m[1])) {
         case 'rinda_add_column':
             [$t, $c, $def] = $args + ['', '', ''];
@@ -125,7 +142,9 @@ function dbu_helper(PDO $pdo, string $stmt): bool
         case 'rinda_modify_column':
             [$t, $c, $def] = $args + ['', '', ''];
             if ($colOk($t, $c)) {
-                $pdo->exec('ALTER TABLE ' . $q($t) . ' MODIFY COLUMN ' . $q($c) . ' ' . $def);
+                // Strict mode: an existing value that does not fit the new definition stops the step and the table
+                // stays as it was (a server that is not in strict mode would otherwise cut or blank it quietly).
+                $withMode('STRICT_ALL_TABLES', fn() => $pdo->exec('ALTER TABLE ' . $q($t) . ' MODIFY COLUMN ' . $q($c) . ' ' . $def));
             }
             return true;
         case 'rinda_auto_increment_id':
@@ -134,7 +153,8 @@ function dbu_helper(PDO $pdo, string $stmt): bool
                 if (!$has("SELECT 1 FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_TYPE = 'PRIMARY KEY'", [$t])) {
                     $pdo->exec('ALTER TABLE ' . $q($t) . ' ADD PRIMARY KEY (`id`)');
                 }
-                $pdo->exec('ALTER TABLE ' . $q($t) . ' MODIFY COLUMN `id` INT(11) NOT NULL AUTO_INCREMENT');
+                // A row whose id is 0 keeps its id (the server would otherwise renumber it while adding the auto-numbering).
+                $withMode('NO_AUTO_VALUE_ON_ZERO', fn() => $pdo->exec('ALTER TABLE ' . $q($t) . ' MODIFY COLUMN `id` INT(11) NOT NULL AUTO_INCREMENT'));
             }
             return true;
         case 'rinda_run_if_table':
@@ -176,6 +196,99 @@ function dbu_helper(PDO $pdo, string $stmt): bool
             return true;
     }
     return false;
+}
+
+/**
+ * Does this statement remove rows, tables or columns (DELETE, TRUNCATE, DROP TABLE / VIEW /
+ * DATABASE, ALTER TABLE ... DROP COLUMN, also when handed to rinda_run_if_table /
+ * rinda_run_if_column)? The normal update never runs such a statement: it is left out and
+ * reported. Row-deleting clean-up belongs in optional_cleanup.sql (run only when ticked).
+ */
+function dbu_removes_data(string $stmt): bool
+{
+    $kw = '(DELETE|TRUNCATE|DROP\s+(TABLE|VIEW|DATABASE|SCHEMA))\b';
+    $stmt = (string) preg_replace('#^(\s*/\*.*?\*/)+#s', '', $stmt);
+    return (bool) (preg_match('/^\s*' . $kw . '/i', $stmt)
+        || preg_match('/^\s*ALTER\s+TABLE\b.*\bDROP\s+COLUMN\b/is', $stmt)
+        || preg_match('/^\s*CALL\s+rinda_run_if_\w+\s*\(.*?,\s*[\'"]\s*' . $kw . '/is', $stmt));
+}
+
+/**
+ * The steps of optional_cleanup.sql, read from its "-- STEP:", "-- TABLE:" and "-- COUNT:" lines:
+ * [['what' => plain words, 'table' => table name, 'count' => query giving the rows the step removes], ...].
+ */
+function dbu_optional_steps(string $sql): array
+{
+    $steps = [];
+    foreach (preg_split('/\R/', $sql) as $line) {
+        if (!preg_match('/^--\s*(STEP|TABLE|COUNT):\s*(.+?)\s*$/', $line, $m)) {
+            continue;
+        }
+        if ($m[1] === 'STEP') {
+            $steps[] = ['what' => $m[2], 'table' => '', 'count' => ''];
+        } elseif ($steps) {
+            $i = count($steps) - 1;
+            if ($m[1] === 'TABLE' && preg_match('/^\w+$/', $m[2])) {
+                $steps[$i]['table'] = $m[2];
+            } elseif ($m[1] === 'COUNT' && preg_match('/^SELECT\b[^;]*$/i', $m[2])) {
+                $steps[$i]['count'] = $m[2];
+            }
+        }
+    }
+    return $steps;
+}
+
+/** How many rows each optional step would remove right now; null = could not be counted (e.g. no such table). */
+function dbu_optional_counts(PDO $pdo, array $steps): array
+{
+    $out = [];
+    foreach ($steps as $i => $s) {
+        $out[$i] = null;
+        if ($s['count'] !== '') {
+            try {
+                $out[$i] = (int) $pdo->query($s['count'])->fetchColumn();
+            } catch (PDOException $e) {
+                $out[$i] = null;
+            }
+        }
+    }
+    return $out;
+}
+
+/**
+ * Runs a file's statements one by one. Returns ['ok' => how many ran, 'fails' => the ones the
+ * database refused, 'held' => the statements that remove data, left out because $cleanup is false].
+ * $cleanup is true only for optional_cleanup.sql, and only when the box on the page was ticked.
+ */
+function dbu_run(PDO $pdo, string $sql, bool $cleanup): array
+{
+    $ok = 0;
+    $fails = [];
+    $held = [];
+    foreach (dbu_split($sql) as [$ln, $stmt]) {
+        if (!$cleanup && dbu_removes_data($stmt)) {
+            $held[] = ['line' => $ln, 'sql' => mb_substr($stmt, 0, 600)];
+            continue;
+        }
+        try {
+            if (dbu_helper($pdo, $stmt)) {
+                $ok++;
+                continue;
+            }
+            $q = $pdo->query($stmt);
+            do {
+                if ($q->columnCount() > 0) {
+                    $q->fetchAll();
+                }
+            } while ($q->nextRowset());
+            $q->closeCursor();
+            $ok++;
+        } catch (PDOException $e) {
+            $info = $e->errorInfo;
+            $fails[] = ['line' => $ln, 'sql' => mb_substr($stmt, 0, 600), 'code' => (string) ($info[1] ?? $e->getCode()), 'error' => (string) ($info[2] ?? $e->getMessage())];
+        }
+    }
+    return ['ok' => $ok, 'fails' => $fails, 'held' => $held];
 }
 
 $result = $_SESSION['dbu_result'] ?? null;
@@ -334,39 +447,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         @set_time_limit(600);
         $t0 = microtime(true);
-        $ok = 0;
-        $fails = [];
         // Plain-text queries (not server-side prepares), which CREATE PROCEDURE needs;
         // every result set is read and dropped so the next statement can run.
         $pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES, true);
-        foreach (dbu_split((string) file_get_contents($file)) as [$ln, $stmt]) {
-            try {
-                if (dbu_helper($pdo, $stmt)) {
-                    $ok++;
-                    continue;
-                }
-                $q = $pdo->query($stmt);
-                do {
-                    if ($q->columnCount() > 0) {
-                        $q->fetchAll();
-                    }
-                } while ($q->nextRowset());
-                $q->closeCursor();
-                $ok++;
-            } catch (PDOException $e) {
-                $info = $e->errorInfo;
-                $fails[] = ['line' => $ln, 'sql' => mb_substr($stmt, 0, 600), 'code' => (string) ($info[1] ?? $e->getCode()), 'error' => (string) ($info[2] ?? $e->getMessage())];
+        // The update itself never deletes: a statement of the update file that would remove rows
+        // or tables is always left out (safety net) and reported.
+        $run = dbu_run($pdo, (string) file_get_contents($file), false);
+        // The row-deleting clean-up is a separate file. It runs after the update, and only when
+        // the box was ticked (never by itself).
+        $cleanup = ($_POST['run_cleanup'] ?? '') === '1' && is_readable($optFile);
+        $removed = null;
+        $removedNote = '';
+        if ($cleanup) {
+            $optSql = (string) file_get_contents($optFile);
+            $steps = dbu_optional_steps($optSql);
+            $before = dbu_optional_counts($pdo, $steps);
+            $opt = dbu_run($pdo, $optSql, true);
+            $after = dbu_optional_counts($pdo, $steps);
+            $removed = [];
+            foreach ($steps as $i => $s) {
+                $n = $before[$i] === null || $after[$i] === null ? null : max(0, $before[$i] - $after[$i]);
+                $removed[] = ['table' => $s['table'], 'rows' => $n];
+                $removedNote .= ($removedNote === '' ? '' : ', ') . $s['table'] . ' ' . ($n === null ? '?' : $n);
+            }
+            $run['ok'] += $opt['ok'];
+            foreach ($opt['fails'] as $f) {
+                $run['fails'][] = $f + ['file' => 'optional_cleanup.sql'];
             }
         }
-        $_SESSION['dbu_result'] = ['ok' => $ok, 'fails' => $fails, 'secs' => round(microtime(true) - $t0, 1)];
+        $_SESSION['dbu_result'] = $run + ['secs' => round(microtime(true) - $t0, 1), 'removed' => $removed];
         activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'update', 'settings/db-update.php',
-            "Ran database update: $ok statements done, " . count($fails) . ' refused');
+            "Ran database update: {$run['ok']} statements done, " . count($run['fails']) . ' refused'
+            . ($cleanup ? ', optional clean-up run (rows deleted: ' . ($removedNote === '' ? 'none' : $removedNote) . ')' : '')
+            . ($run['held'] ? ', ' . count($run['held']) . ' row-deleting steps of the update file left out' : ''));
     }
     header('Location: db-update.php');
     exit;
 }
 
 $version = (string) $pdo->query('SELECT VERSION()')->fetchColumn();
+// The optional clean-up (second file): what each step would remove from this database right
+// now. Shown before the tick box; nothing is run here.
+$optSteps = is_readable($optFile) ? dbu_optional_steps((string) file_get_contents($optFile)) : [];
+$optCounts = dbu_optional_counts($pdo, $optSteps);
+$optTotal = (int) array_sum(array_map('intval', $optCounts));
+$optUnknown = in_array(null, $optCounts, true);
+// Rows in each of those tables today, and a caution when a step would take most of a table
+// (steps that empty a whole table by design, such as the old reset links, say so themselves).
+$optRows = [];
+$optMost = [];
+foreach ($optSteps as $i => $s) {
+    $optRows[$i] = null;
+    try {
+        $optRows[$i] = $s['table'] !== '' ? (int) $pdo->query('SELECT COUNT(*) FROM `' . $s['table'] . '`')->fetchColumn() : null;
+    } catch (PDOException $e) {
+        $optRows[$i] = null;
+    }
+    $whole = (bool) preg_match('/^SELECT\s+COUNT\(\*\)\s+FROM\s+`?\w+`?$/i', $s['count']);
+    if (!$whole && $optCounts[$i] !== null && $optRows[$i] !== null && $optCounts[$i] > 0 && $optCounts[$i] * 2 >= $optRows[$i]) {
+        $optMost[] = $s['table'] . ' (' . number_format($optCounts[$i]) . ' of ' . number_format($optRows[$i]) . ' rows)';
+    }
+}
 
 require_once __DIR__ . '/../includes/head.php';
 require_once __DIR__ . '/../includes/topbar.php';
@@ -391,11 +532,18 @@ require_once __DIR__ . '/sidebar.php';
             <div class="card shadow-sm mb-4" id="dbuFails"><div class="list-group list-group-flush">
               <?php foreach ($result['fails'] as $f): ?>
                 <div class="list-group-item">
-                  <div class="small"><strong>Line <?= (int) $f['line'] ?></strong> &middot; error <?= $h($f['code']) ?>: <span class="text-danger"><?= $h($f['error']) ?></span></div>
+                  <div class="small"><strong><?= empty($f['file']) ? '' : $h($f['file']) . ', ' ?>Line <?= (int) $f['line'] ?></strong> &middot; error <?= $h($f['code']) ?>: <span class="text-danger"><?= $h($f['error']) ?></span></div>
                   <pre class="small bg-light p-2 mb-0 mt-1" style="white-space:pre-wrap;max-height:160px;overflow:auto"><?= $h($f['sql']) ?></pre>
                 </div>
               <?php endforeach; ?>
             </div></div>
+          <?php endif; ?>
+          <?php if (!empty($result['held'])): ?>
+            <div class="alert alert-info" id="dbuHeld"><?= count($result['held']) ?> step<?= count($result['held']) === 1 ? '' : 's' ?> of the update file would delete rows, tables or columns, so <?= count($result['held']) === 1 ? 'it was' : 'they were' ?> not run (line <?= $h(implode(', ', array_column($result['held'], 'line'))) ?>). Nothing was deleted. The update never deletes; tell your developer about this message.</div>
+          <?php endif; ?>
+          <?php if (is_array($result['removed'] ?? null)): ?>
+            <div class="alert alert-warning" id="dbuRemoved"><strong>Optional clean-up done.</strong> Rows deleted:
+              <?php foreach ($result['removed'] as $i => $r): ?><?= $i ? ', ' : ' ' ?><code><?= $h($r['table']) ?></code> <?= $r['rows'] === null ? 'could not be counted' : number_format((int) $r['rows']) ?><?php endforeach; ?>.</div>
           <?php endif; ?>
         <?php endif; ?>
 
@@ -409,8 +557,40 @@ require_once __DIR__ . '/sidebar.php';
                 <span class="fe fe-check-circle text-success mr-1"></span>Update file found (<?= $h(date('j M Y', (int) filemtime($file))) ?>).
               <?php endif; ?>
             </p>
-            <form method="post" id="dbuForm" onsubmit="if (!confirm('Run the database update now? Take a backup first if you have not.')) return false; this.querySelector('button').disabled = true; this.querySelector('button').textContent = 'Updating… this can take a minute';">
+            <form method="post" id="dbuForm" onsubmit="var c = document.getElementById('dbuCleanup'); if (!confirm(c &amp;&amp; c.checked ? 'Run the database update AND the optional clean-up? The clean-up deletes <?= (int) $optTotal ?> row(s) for good. Take a backup first.' : 'Run the database update now? Take a backup first if you have not.')) return false; var b = this.querySelector('button'); b.disabled = true; b.textContent = 'Updating… this can take a minute';">
               <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+              <?php if ($optSteps): ?>
+                <div class="border rounded p-3 mb-3" id="dbuOptional">
+                  <p class="mb-1"><strong>Optional clean-up</strong> <span class="badge badge-warning">deletes rows</span></p>
+                  <p class="small text-muted mb-2">The update itself deletes nothing. These extra steps are not needed for the system to work and never run unless you tick the box below. They delete rows for good. This is what they would remove from your database right now:</p>
+                  <div class="table-responsive">
+                    <table class="table table-sm small mb-2">
+                      <thead><tr><th>What would be deleted</th><th>Table</th><th class="text-right">Rows deleted now</th></tr></thead>
+                      <tbody>
+                        <?php foreach ($optSteps as $i => $s): ?>
+                          <tr>
+                            <td><?= $h($s['what']) ?></td>
+                            <td><code><?= $h($s['table']) ?></code></td>
+                            <td class="text-right text-nowrap"><?= $optCounts[$i] === null ? 'could not count' : '<strong>' . number_format($optCounts[$i]) . '</strong>' . ($optRows[$i] === null ? '' : ' of ' . number_format($optRows[$i])) ?></td>
+                          </tr>
+                        <?php endforeach; ?>
+                      </tbody>
+                    </table>
+                  </div>
+                  <?php if ($optMost): ?>
+                    <div class="alert alert-danger small py-2" id="dbuMost"><strong>Careful:</strong> this would delete most of the rows in <?= $h(implode(', ', $optMost)) ?>. That is unusual. Ask your developer to check before you tick the box.</div>
+                  <?php endif; ?>
+                  <?php if ($optTotal === 0 && !$optUnknown): ?>
+                    <p class="small mb-0"><span class="fe fe-check-circle text-success mr-1"></span>Nothing to clean up: these steps would not delete any row from your database.</p>
+                  <?php else: ?>
+                    <div class="custom-control custom-checkbox">
+                      <input type="checkbox" class="custom-control-input" id="dbuCleanup" name="run_cleanup" value="1">
+                      <label class="custom-control-label" for="dbuCleanup">Also run the optional clean-up: delete the <?= number_format($optTotal) ?> row<?= $optTotal === 1 ? '' : 's' ?> listed above (take a backup first)</label>
+                    </div>
+                    <p class="small text-muted mb-0 mt-1">Left unticked, no row is deleted.</p>
+                  <?php endif; ?>
+                </div>
+              <?php endif; ?>
               <button class="btn btn-primary"<?= is_readable($file) ? '' : ' disabled' ?>><span class="fe fe-database mr-1"></span>Run database update</button>
             </form>
           </div>

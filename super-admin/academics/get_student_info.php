@@ -17,6 +17,8 @@ if (isset($_POST['student']) && is_numeric($_POST['student'])) {
         $student = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($student) {
+            // Never send sign-in secrets to the browser.
+            unset($student['password'], $student['otp']);
             // If student information is found, return it as JSON response
             $response = [
                 'success' => true,

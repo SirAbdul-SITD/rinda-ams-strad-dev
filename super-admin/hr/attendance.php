@@ -549,7 +549,8 @@ function e($v): string
 
         $.ajax({
           url: 'mark-attendance-auto.php',
-          method: 'GET',
+          method: 'POST',
+          data: { csrf_token: $('input[name="csrf_token"]').first().val() },
           dataType: 'json',
           success: function (response) {
             if (response && response.success) {
