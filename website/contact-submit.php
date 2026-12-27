@@ -2,6 +2,7 @@
 // Handles the contact and pricing forms: emails the lead to SITE_EMAIL and
 // keeps a copy in data/leads.csv. Answers JSON to fetch(), otherwise redirects.
 require __DIR__ . '/config.php';
+require __DIR__ . '/includes/mailer.php';
 
 $wantsJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
 $back = basename((string) ($_POST['back'] ?? 'contact.php'));
@@ -117,7 +118,10 @@ $headers = 'From: ' . SITE_MAIL_FROM . "\r\n"
     . 'Reply-To: ' . $lead['email'] . "\r\n"
     . "Content-Type: text/plain; charset=UTF-8\r\n"
     . 'X-Mailer: Rinda website';
-$mailed = @mail(SITE_EMAIL, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
+$mailed = site_send_mail(SITE_EMAIL, $subject, $body, $headers);
+if (!$mailed) {
+    error_log('Rinda website: a contact form message was not emailed' . ($saved ? '; it is saved in website/data/leads.csv' : ' or saved'));
+}
 
 if (!$mailed && !$saved) {
     respond(false, 'Sorry, we could not send your message just now. Please email us at ' . SITE_EMAIL . '.');
