@@ -15,6 +15,8 @@ function shop_order_notify(PDO $pdo, array $order, array $SCH, string $title, st
             // kind 'order' opens the Orders page of the parent portal; it belongs to no child.
             $told['bell'] = $pdo->prepare('INSERT INTO parent_fee_notices (parent_id, student_id, invoice_id, kind, title, body) VALUES (?, 0, NULL, ?, ?, ?)')
                 ->execute([(int) $order['parent_id'], 'order', mb_substr($title, 0, 150), mb_substr($text, 0, 255)]);
+            require_once __DIR__ . '/../../includes/push.php';
+            push_note($pdo, 'parent', [$order['parent_id']], 'School shop', 'There is news about your order.', 'dashboard/orders.php', 'order');
         } catch (Throwable $e) {
             error_log('shop_order_notify: ' . $e->getMessage());
         }

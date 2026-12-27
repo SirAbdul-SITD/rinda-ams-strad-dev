@@ -858,3 +858,16 @@ html[data-theme="dark"] ::-webkit-calendar-picker-indicator{filter:none}
   .bs-table{zoom:.8}
   .is-stacked,.table-stack{overflow:visible!important}
 }
+
+/* ---- The installable app: home page card and its small pop-up (ui/app.js) ---- */
+[data-app][hidden] { display: none !important; }
+.rapp-card { display: flex; align-items: center; gap: .75rem; margin: 0 0 1rem; padding: .75rem .75rem .75rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); }
+.rapp-card > div { flex: 1; min-width: 0; }
+.rapp-card strong, .rapp-card span { display: block; }
+.rapp-card span { color: var(--text-2); font-size: .875rem; }
+.rapp-card .rapp-x { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--text-2); }
+.rapp-dialog { width: min(24rem, calc(100vw - 2rem)); padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); color: var(--text); }
+.rapp-dialog::backdrop { background: var(--scrim); }
+.rapp-dialog h2 { font-size: 1.125rem; margin: 0 0 .75rem; }
+.rapp-dialog ol { padding-left: 1.25rem; }
+.rapp-card + .hero, .rapp-card + * .hero:first-child { margin-top: 0; }

@@ -94,7 +94,7 @@ if (!function_exists('rinda_ui_head')) {
         if ($v === null) {
             $dir = dirname(__DIR__) . '/' . (ui_here()['portal'] ?: 'super-admin') . '/ui/';
             $sum = '';
-            foreach (['rinda.css', 'theme.js', 'rinda.js'] as $f) {
+            foreach (['rinda.css', 'theme.js', 'rinda.js', 'app.js'] as $f) {
                 $sum .= (int) @filemtime($dir . $f) . '.' . (int) @filesize($dir . $f) . ',';
             }
             $v = substr(md5($sum), 0, 8);
@@ -121,7 +121,32 @@ if (!function_exists('rinda_ui_head')) {
             . '<link rel="stylesheet" href="' . $p . 'rinda.css?v=' . $v . '">' . "\n"
             . '<style id="rinda-look">' . ui_look_css($look['accent'] ?: ui_portal_seed($here['portal'])) . '</style>' . "\n"
             . '<script src="' . $p . 'theme.js?v=' . $v . '"></script>' . "\n"
-            . '<script defer src="' . $p . 'rinda.js?v=' . $v . '"></script>' . "\n";
+            . '<script defer src="' . $p . 'rinda.js?v=' . $v . '"></script>' . "\n"
+            . ui_app_head($here['prefix'], (int) ($_SESSION['user_id'] ?? 0));
+    }
+
+    /** What makes a portal installable as an app (see includes/app-files.php and ui/app.js). $user 0 = the sign-in page. */
+    function ui_app_head(string $prefix, int $user = 0): string
+    {
+        $portal = ui_here()['portal'];
+        if (!in_array($portal, ['super-admin', 'admin', 'staffs', 'parent'], true)) {
+            return '';
+        }
+        $p = ui_e($prefix);
+        $more = '';
+        if ($user > 0) {
+            require_once __DIR__ . '/push.php';
+            $ok = ($GLOBALS['pdo'] ?? null) instanceof PDO && push_ready($GLOBALS['pdo']);
+            if ($ok) {
+                push_check_owner($GLOBALS['pdo'], $portal, $user);
+            }
+            $more = ' data-token="' . ui_e($_SESSION['csrf_token'] ?? '') . '" data-sign="' . substr(hash('sha256', ($_SESSION['csrf_token'] ?? '') . ($_SESSION['pw_sig'] ?? '')), 0, 12) . '" data-push="' . ($ok ? 1 : 0) . '" data-home="' . (int) (ui_nav()['home'] === ui_here()['path']) . '"';
+        }
+        return '<link rel="manifest" href="' . $p . 'app.php?f=manifest">' . "\n"
+            . '<link rel="apple-touch-icon" href="' . $p . 'app.php?f=icon&amp;s=180">' . "\n"
+            . '<meta name="mobile-web-app-capable" content="yes">' . "\n"
+            . '<meta name="rinda-app" content="' . ($user > 0 ? ui_e("$portal-$user") : '') . '" data-root="' . ($p ?: './') . '"' . $more . '>' . "\n"
+            . '<script defer src="' . $p . 'ui/app.js?v=' . ui_version() . '"></script>' . "\n";
     }
 
     /** The portal's menu (see the nav.php files). */
@@ -348,6 +373,9 @@ if (!function_exists('rinda_ui_head')) {
       <a class="dropdown-item" href="<?= ui_e($p . $l['href']) ?>"><i class="fe fe-<?= ui_e($l['icon']) ?>" aria-hidden="true"></i><?= ui_e($l['label']) ?></a>
 <?php endforeach; ?>
       <a class="dropdown-item rtop-mode-item" href="#" data-mode-toggle><i class="fe fe-moon" aria-hidden="true"></i><span class="when-light">Dark mode</span><span class="when-dark">Light mode</span></a>
+      <a class="dropdown-item" href="#" data-app="install" hidden><i class="fe fe-download" aria-hidden="true"></i>Install the app</a>
+      <a class="dropdown-item" href="#" data-app="push-on" hidden><i class="fe fe-bell" aria-hidden="true"></i>Turn on notifications</a>
+      <a class="dropdown-item" href="#" data-app="push-off" hidden><i class="fe fe-bell-off" aria-hidden="true"></i>Turn off notifications</a>
       <div class="dropdown-divider"></div>
       <a class="dropdown-item" href="<?= ui_e($p . $nav['logout']) ?>"><i class="fe fe-log-out" aria-hidden="true"></i>Log out</a>
     </div>

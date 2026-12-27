@@ -690,6 +690,8 @@ if (!function_exists('hr_ensure')) {
         try {
             $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)')
                 ->execute([$staffId, mb_substr($subject, 0, 255), $message]);
+            require_once __DIR__ . '/push.php';
+            push_staff_inbox($pdo, [$staffId]);
         } catch (Throwable $e) {
             error_log('hr_notify_staff: ' . $e->getMessage());
         }

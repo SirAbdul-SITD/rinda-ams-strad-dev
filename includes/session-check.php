@@ -169,6 +169,8 @@ if (!function_exists('account_session_problem')) {
             setcookie(session_name(), '', time() - 42000, $p['path'], $p['domain'], (bool) $p['secure'], (bool) $p['httponly']);
         }
         session_destroy();
+        require_once __DIR__ . '/push.php';
+        push_forget_this_phone(); // this phone stops getting their notices
 
         // A fresh session just to carry the message to the sign-in page.
         session_start();

@@ -337,6 +337,8 @@ if (!function_exists('msg_ensure')) {
                 $n++;
             }
         }
+        require_once __DIR__ . '/push.php';
+        push_note($pdo, 'parent', $parentIds, 'New message from school', 'Open the app to read it.', 'dashboard/messages.php');
         return $n;
     }
 

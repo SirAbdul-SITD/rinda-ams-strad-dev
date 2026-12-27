@@ -64,6 +64,10 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
             ->execute([$id, (int) $user_id, $staffName, $body]);
         $pdo->prepare("UPDATE support_tickets SET status = ?, last_reply_by = 'school' WHERE id = ?")->execute([$status, $id]);
         $pdo->commit();
+        if ($ticket['requester_type'] === 'parent') {
+            require_once __DIR__ . '/../../includes/push.php';
+            push_note($pdo, 'parent', [$ticket['requester_id']], 'Reply from school', 'The school answered your help request.', 'dashboard/support.php?id=' . $id);
+        }
         ticket_mail($SCH, [(string) $ticket['requester_email']],
             "Re: [$ref] " . $ticket['subject'],
             "Dear " . ($ticket['requester_name'] ?: ($ticket['requester_type'] === 'staff' ? 'colleague' : 'parent')) . ",\n\n"

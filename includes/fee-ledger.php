@@ -166,10 +166,13 @@ if (!function_exists('fee_ledger_ensure')) {
             $st->execute([$studentId]);
             $ins = $pdo->prepare('INSERT INTO parent_fee_notices (parent_id, student_id, invoice_id, kind, title, body) VALUES (?, ?, ?, ?, ?, ?)');
             $n = 0;
-            foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $pid) {
+            $to = $st->fetchAll(PDO::FETCH_COLUMN);
+            foreach ($to as $pid) {
                 $ins->execute([(int) $pid, $studentId, $invoiceId, mb_substr($kind, 0, 20), mb_substr($title, 0, 150), mb_substr($body, 0, 255)]);
                 $n++;
             }
+            require_once __DIR__ . '/push.php';
+            push_note($pdo, 'parent', $to, 'School fees', 'There is an update on your fees. Open the app to see it.', 'dashboard/invoices.php', 'fees');
             return $n;
         } catch (Throwable $e) {
             error_log('fee_notice_parents: ' . $e->getMessage());

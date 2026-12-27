@@ -358,6 +358,8 @@ if (!function_exists('ln_ensure')) {
         try {
             $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)')
                 ->execute([(int) $note['teacher_id'], $subject, $msg]);
+            require_once __DIR__ . '/push.php';
+            push_staff_inbox($pdo, [$note['teacher_id']]);
         } catch (PDOException $e) {
             error_log('lesson notes inbox: ' . $e->getMessage());
         }
@@ -438,6 +440,8 @@ if (!function_exists('ln_ensure')) {
             $ins->execute([$tid, "Lesson notes for term $term, week $week",
                 "Please write and submit your lesson notes for term $term, week $week:\n\n- " . implode("\n- ", $list) . "\n\n" . ($from !== '' ? "– $from" : '')]);
         }
+        require_once __DIR__ . '/push.php';
+        push_staff_inbox($pdo, array_keys($by));
         return count($by);
     }
 }

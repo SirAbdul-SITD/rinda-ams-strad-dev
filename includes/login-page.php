@@ -350,6 +350,7 @@ if (!function_exists('render_login_page')) {
       .plane { display: none; }
     }
   </style>
+<?php require_once __DIR__ . '/ui.php'; echo ui_app_head(''); ?>
 </head>
 <body>
 <div class="lp edge-<?= $edge ?>">

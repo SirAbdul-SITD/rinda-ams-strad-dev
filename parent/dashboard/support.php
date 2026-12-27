@@ -69,6 +69,8 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo->commit();
         unset($_SESSION['support_draft']);
         $ref = ticket_ref($id);
+        require_once __DIR__ . '/../../includes/push.php';
+        push_owners($pdo, 'Help request', 'Someone wrote to the school for help.', 'messages/support-tickets.php?id=' . $id);
         ticket_mail($SCH, $SCH['notify_list'] ?? [],
             "[$ref] New support request: $subject",
             "A parent has asked for help in the parent portal.\n\n"
@@ -97,6 +99,8 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 status = IF(status IN ('resolved','closed'), 'open', status) WHERE id = ?")->execute([$id]);
         $pdo->commit();
         $ref = ticket_ref($id);
+        require_once __DIR__ . '/../../includes/push.php';
+        push_owners($pdo, 'Help request', 'Someone wrote to the school for help.', 'messages/support-tickets.php?id=' . $id);
         ticket_mail($SCH, $SCH['notify_list'] ?? [],
             "Re: [$ref] " . $t['subject'],
             "$full_name replied to support request $ref:\n\n$body\n\nAnswer it in Rinda: Messages > Support Tickets.\n",

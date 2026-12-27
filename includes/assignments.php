@@ -725,6 +725,8 @@ if (!function_exists('asg_ensure')) {
                     ->execute([(int) $row['teacher_id'], 'Homework handed in: ' . $row['title'],
                         $who . ' (' . trim((string) $row['class']) . ') ' . ($old ? 'replaced their work' : 'handed in work') . ' for "' . $row['title'] . '" (' . trim((string) $row['subject']) . "):\n"
                         . $name . ($note !== '' ? "\n\nNote from the parent: " . $note : '') . "\n\nOpen Assignments to see it and give a score."]);
+                require_once __DIR__ . '/push.php';
+                push_staff_inbox($pdo, [$row['teacher_id']]);
             } catch (PDOException $e) {
                 error_log('homework hand-in inbox: ' . $e->getMessage());
             }

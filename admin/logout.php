@@ -2,6 +2,7 @@
 // Start the session
 require_once __DIR__ . '/../includes/session.php';
 secure_session_start();
+require_once __DIR__ . '/../includes/push.php';
 
 // Unset all of the session variables
 $_SESSION = array();
@@ -18,6 +19,7 @@ if (ini_get("session.use_cookies")) {
 
 // Finally, destroy the session.
 session_destroy();
+push_forget_this_phone(); // this phone stops getting their notices
 
 // Redirect to login page
 header("Location: login.php");

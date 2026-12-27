@@ -23,6 +23,7 @@
  */
 
 require_once __DIR__ . '/messages.php';
+require_once __DIR__ . '/push.php';
 require_once __DIR__ . '/channels.php';
 require_once __DIR__ . '/upload-limit.php';
 require_once __DIR__ . '/../super-admin/messages/messaging.php';
@@ -436,6 +437,7 @@ if (!function_exists('msg_dispatch')) {
                     $ins->execute([(int) $p['id'], $mine($p, $subject), $mine($p, $body), in_array('email', $channels, true) ? 1 : 0, $logId ?: null]);
                     $inbox++;
                 }
+                push_staff_inbox($pdo, array_column($people, 'id'));
             } catch (PDOException $e) {
                 error_log('msg_dispatch staff_messages: ' . $e->getMessage());
             }

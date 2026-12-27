@@ -147,6 +147,8 @@ function ticket_staff_inbox(PDO $pdo, array $ticket, string $subject, string $bo
     try {
         $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)')
             ->execute([(int) $ticket['requester_id'], mb_substr($subject, 0, 255), $body]);
+        require_once __DIR__ . '/push.php';
+        push_staff_inbox($pdo, [$ticket['requester_id']]);
     } catch (PDOException $e) {
         error_log('ticket_staff_inbox: ' . $e->getMessage());
     }
