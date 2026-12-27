@@ -8,7 +8,7 @@
 // get it in their portal messages.
 declare(strict_types=1);
 
-$pageTitle  = 'Support Tickets';
+$pageTitle  = 'Help requests';
 $activePage = 'support-tickets';
 
 require_once __DIR__ . '/../settings.php';
@@ -24,7 +24,7 @@ try {
     tickets_ensure_tables($pdo);
 } catch (PDOException $e) {
     error_log('support tickets: ' . $e->getMessage());
-    $dbError = 'Support tickets are unavailable: the database tables could not be created. Please run the latest migration.';
+    $dbError = 'Help requests are unavailable: the database tables could not be created. Please run the latest migration.';
 }
 
 $flash = $_SESSION['ticket_flash'] ?? null;
@@ -315,10 +315,10 @@ rinda_ui_menu();
           </div>
 
         <?php elseif (!$dbError): ?>
-          <div class="row align-items-center my-3">
-            <div class="col">
-              <h2 class="page-title mb-1">Support Tickets</h2>
-              <p class="text-muted mb-0">Questions and problems parents send from <strong>Help &amp; Support</strong>, and teachers and admins from <strong>Help requests</strong>, in their portals.</p>
+          <div class="phead">
+            <div>
+              <h1 class="page-title">Help requests</h1>
+              <p>Questions and problems parents send from <strong>Help &amp; Support</strong>, and teachers and admins from <strong>Help requests</strong>, in their portals.</p>
             </div>
           </div>
           <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
@@ -335,7 +335,7 @@ rinda_ui_menu();
               <?php if (!$list): ?>
                 <div class="text-center text-muted py-5">
                   <span class="fe fe-life-buoy fe-32 d-block mb-2"></span>
-                  <?= $counts['all'] ? 'No tickets here.' : 'No support tickets yet. When a parent or a member of staff asks for help in their portal, it will appear here.' ?>
+                  <?= $counts['all'] ? 'No help requests here.' : 'No help requests yet. When a parent or a member of staff asks for help in their portal, it will appear here.' ?>
                 </div>
               <?php else: ?>
                 <div class="table-responsive">

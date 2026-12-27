@@ -72,10 +72,12 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-10">
-        <h2 class="page-title my-3">AI drafting</h2>
-        <p class="text-muted">Teachers can press <strong>Draft with AI</strong> on the lesson-note form to fill in the objectives, presentation, evaluation and the other sections from the subject, class, topic and scheme of work. They read and correct the draft before they submit it; nothing is saved until they do. The AI service charges the school's account for each draft (each teacher can draft up to 20 notes an hour).</p>
+        <div class="phead"><div>
+          <h1 class="page-title">AI drafting</h1>
+          <p>Teachers can press <strong>Draft with AI</strong> on the lesson-note form to fill in the objectives, presentation, evaluation and the other sections from the subject, class, topic and scheme of work. They read and correct the draft before they submit it; nothing is saved until they do. The AI service charges the school's account for each draft (each teacher can draft up to 20 notes an hour).</p>
+        </div></div>
         <?php if ($flash): ?>
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
         <?php endif; ?>

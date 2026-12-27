@@ -38,7 +38,8 @@ rinda_ui_menu();
   <div class="container-fluid">
     <div class="row justify-content-center">
       <div class="col-12">
-        <?= dash_header('Messages', 'Help requests, notices and messages to parents and staff') ?>
+        <?= dash_header('Messages', 'Help requests, notices and messages to parents and staff',
+            '<a class="btn btn-outline-primary" href="support-tickets.php">Open help requests</a><a class="btn btn-primary" href="compose.php"><span class="fe fe-send mr-1" aria-hidden="true"></span>New message</a>') ?>
 
         <div class="stats is-4">
           <?= dash_kpi('Help requests', number_format($awaiting), $awaiting ? 'Waiting for your reply · ' . count($ticketRows) . ' open' : count($ticketRows) . ' open, all answered', 'life-buoy', $awaiting ? 'warning' : 'success', $awaiting ? 'support-tickets.php?status=waiting' : 'support-tickets.php') ?>
@@ -72,14 +73,10 @@ rinda_ui_menu();
           <?= dash_card_close() ?>
         </div>
 
-        <div class="w-75 mx-auto text-center py-4 my-2">
-          <h2 class="page-title mb-0">Get in touch</h2>
-          <p class="lead text-muted mb-0">
-            Pick who to message. Messages to parents are also saved in the parent portal.
-          </p>
-        </div>
+        <h2 class="h5 mb-1">Pick who to message</h2>
+        <p class="text-muted">Messages to parents are also saved in the parent portal.</p>
 
-        <div class="row my-4">
+        <div class="row">
           <div class="col-6 col-lg-3">
             <a href="compose.php?to=parents" style="text-decoration:none;">
               <div class="card shadow mb-4">
@@ -123,49 +120,6 @@ rinda_ui_menu();
                 </div>
               </div>
             </a>
-          </div>
-        </div>
-
-        <div class="my-5 text-center">
-          <h2 class="mb-0">Send custom messages</h2>
-          <p class="lead text-muted mb-5">
-            Write your own message, or start from a ready-made template.
-          </p>
-        </div>
-
-        <div class="row my-4">
-          <div class="col-md-6">
-            <div class="card shadow bg-primary text-center mb-4">
-              <div class="card-body p-5">
-                <span class="circle circle-md bg-primary-light">
-                  <i class="fe fe-navigation fe-24 text-white"></i>
-                </span>
-                <h3 class="h4 mt-4 mb-1 text-white">Send a message</h3>
-                <p class="text-white mb-4">
-                  Announcements and updates by email and portal inbox.
-                  See everything sent under Sent messages.
-                </p>
-                <a href="compose.php" class="btn btn-lg bg-primary-light text-white">
-                  New message <i class="fe fe-arrow-right fe-16 ml-2"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="card shadow bg-success text-center mb-4">
-              <div class="card-body p-5">
-                <span class="circle circle-md bg-success-light">
-                  <i class="fe fe-life-buoy fe-24 text-white"></i>
-                </span>
-                <h3 class="h4 mt-4 mb-1 text-white">Parent replies</h3>
-                <p class="text-white mb-4">
-                  Parents reply and ask questions through Help requests in their portal.
-                </p>
-                <a href="support-tickets.php" class="btn btn-lg bg-success-light text-white">
-                  Open support tickets <i class="fe fe-arrow-right fe-16 ml-2"></i>
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       </div>

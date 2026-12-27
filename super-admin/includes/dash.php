@@ -64,9 +64,12 @@ if (!function_exists('dash_rows')) {
     function dash_kpi(string $label, string $value, string $sub, string $icon, string $tone, string $href = '', ?float $bar = null): string
     {
         $tag = $href !== '' ? 'a' : 'div';
+        // Long amounts are written smaller, so that they stay on one line on a phone
+        $chars = mb_strlen($value);
+        $size = $chars > 14 ? ' is-longest' : ($chars > 11 ? ' is-longer' : ($chars > 9 ? ' is-long' : ''));
         $html = '<' . $tag . ' class="stat"' . ($href !== '' ? ' href="' . dash_h($href) . '"' : '') . '>'
             . '<span class="stat-label"><i class="fe fe-' . dash_h($icon) . ' text-' . dash_h($tone) . '" aria-hidden="true"></i>' . dash_h($label) . '</span>'
-            . '<span class="stat-value">' . dash_h($value) . '</span>';
+            . '<span class="stat-value' . $size . '">' . dash_h($value) . '</span>';
         if ($bar !== null) {
             $html .= '<span class="meter"><span style="width:' . max(0, min(100, $bar)) . '%"></span></span>';
         }

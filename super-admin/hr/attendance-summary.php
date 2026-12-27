@@ -4,7 +4,7 @@
 // attendance rate, for one month (up to today). Downloadable.
 declare(strict_types=1);
 
-$pageTitle  = 'Attendance Summary';
+$pageTitle  = 'Monthly Summary';
 $activePage = 'attendance-summary';
 
 require_once __DIR__ . '/../settings.php';
@@ -51,7 +51,7 @@ rinda_ui_menu();
   <div class="container-fluid">
     <div class="row justify-content-center">
       <div class="col-12">
-        <?= dash_header('Staff attendance · ' . $label, ($rows ? $rows[0]['working'] : 0) . ' working days counted so far (weekdays up to today)',
+        <?= dash_header('Monthly Summary · ' . $label, ($rows ? $rows[0]['working'] : 0) . ' working days counted so far (weekdays up to today)',
             '<a class="btn btn-outline-secondary mr-1" href="?m=' . $prev . '" aria-label="Previous month"><span class="fe fe-chevron-left"></span></a>'
             . '<a class="btn btn-outline-secondary mr-2" href="?m=' . $next . '" aria-label="Next month"><span class="fe fe-chevron-right"></span></a>'
             . '<a class="btn btn-outline-primary" href="?m=' . $month . '&download=1"><span class="fe fe-download mr-1"></span>Download</a>') ?>

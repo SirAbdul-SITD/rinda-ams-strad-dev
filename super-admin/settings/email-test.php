@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../settings.php';
 
-$back = 'index.php#email';
+$back = 'index.php#emailSending';
 $to = trim((string) ($_POST['to'] ?? ''));
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
     $_SESSION['school_settings_flash'] = ['type' => 'danger', 'message' => 'Your session expired. Please try again.'];
@@ -27,5 +27,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals((string) ($_SESSION['c
         : ['type' => 'danger', 'message' => "The test email could not be sent." . ($why !== '' ? " $why" : (smtp_configured() ? '' : ' This server has PHP mail() switched off; set up SMTP in the .env file.'))];
     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Test email', 'settings/email-test.php', ($ok ? 'sent' : 'failed') . " to $to");
 }
+$_SESSION['school_settings_flash']['at'] = 'emailSending';
 header('Location: ' . $back);
 exit;

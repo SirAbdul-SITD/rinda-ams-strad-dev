@@ -183,7 +183,7 @@ rinda_ui_menu();
               <span class="fe fe-sliders fe-16 mr-2"></span><?= $h($cfg['manage_label']) ?>
             </a>
             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addSubscriberModal">
-              <span class="fe fe-plus fe-16 mr-2"></span>Add Subscriber
+              <span class="fe fe-plus fe-16 mr-2"></span>Add member
             </button>
           </div>
         </div>
@@ -264,7 +264,7 @@ rinda_ui_menu();
         <input type="hidden" name="action" value="enroll">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title">Add <?= $h($cfg['service']) ?> Subscriber</h5>
+            <h5 class="modal-title">Add <?= $h($cfg['service']) ?> member</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button>
           </div>
           <div class="modal-body">
@@ -302,7 +302,7 @@ rinda_ui_menu();
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-primary">Add Subscriber</button>
+            <button type="submit" class="btn btn-primary">Add member</button>
           </div>
         </div>
       </form>
@@ -310,7 +310,7 @@ rinda_ui_menu();
   </div>
 </main>
 <?php
-$emptyText = json_encode('No ' . $cfg['service'] . ' subscribers this term yet.');
+$emptyText = json_encode('No ' . $cfg['service'] . ' members this term yet.');
 $extraScripts = <<<HTML
 <script>
   if ($.fn && $.fn.DataTable) {

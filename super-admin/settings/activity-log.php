@@ -91,13 +91,13 @@ rinda_ui_menu();
   <div class="container-fluid">
     <div class="row justify-content-center">
       <div class="col-12">
-        <div class="row align-items-center my-3">
-          <div class="col">
-            <h2 class="page-title mb-1">Activity Log</h2>
-            <p class="text-muted mb-0">Sign-ins and every change made in the super-admin, admin and staff portals, kept for a year.
+        <div class="phead">
+          <div>
+            <h1 class="page-title">Activity Log</h1>
+            <p>Sign-ins and every change made in the super-admin, admin and staff portals, kept for a year.
               Passwords are never recorded.</p>
           </div>
-          <div class="col-auto mt-2 mt-md-0">
+          <div class="phead-actions">
             <a class="btn btn-outline-success" href="<?= $h($qs(['export' => 1, 'page' => null])) ?>"><span class="fe fe-download mr-2"></span>Export to Excel</a>
           </div>
         </div>

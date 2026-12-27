@@ -131,13 +131,12 @@ try {
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="mb-2 page-title">Active Students</h2>
-              </div>
-              <div class="col-auto">
-                <a class="btn btn-outline-primary mr-2" href="import-students.php"><span class="fe fe-upload fe-16 mr-2"></span>Import</a>
-                <a class="btn btn-outline-success mr-2" href="../export.php?type=students"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
+            <div class="phead">
+              <h1 class="page-title">Students</h1>
+              <div class="phead-actions">
+                <a class="btn btn-primary" href="admit_student.php"><span class="fe fe-user-plus" aria-hidden="true"></span>Admit student</a>
+                <a class="btn btn-outline-primary" href="import-students.php"><span class="fe fe-upload" aria-hidden="true"></span>Import</a>
+                <a class="btn btn-outline-primary" href="../export.php?type=students"><span class="fe fe-download" aria-hidden="true"></span>Export to Excel</a>
               </div>
             </div>
 

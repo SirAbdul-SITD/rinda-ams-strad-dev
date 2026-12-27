@@ -41,6 +41,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     // An emptied box, confirmed on the page: remove that mark.
     require_once __DIR__ . '/../../includes/mark-limit.php';
+    if ($wait = mark_turn($pdo, $student_id, $subject_id, $assessment_id, $session, $term)) {
+        header('Content-Type: application/json');
+        echo json_encode($wait);
+        exit;
+    }
     if ($cleared = mark_clear($pdo, 'admin', $user_id, $full_name, $student_id, $subject_id, $assessment_id, $session, $term)) {
         header('Content-Type: application/json');
         echo json_encode($cleared);

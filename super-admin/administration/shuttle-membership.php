@@ -1,7 +1,7 @@
 <?php
 // Administration > Shuttle subscribers. The page itself is administration/membership-page.php.
 $membership = [
-    'title'        => 'Shuttle Subscribers',
+    'title'        => 'Shuttle Members',
     'active'       => 'shuttle-membership',
     'service'      => 'Shuttle',
     'table'        => 'shuttle_members',
@@ -12,7 +12,7 @@ $membership = [
     'plan_label'   => fn($p) => ($p["route"] ?? "") . " (" . ($p["type"] ?? "") . ", " . ($p["category"] ?? "") . ")",
     'plan_heading' => 'Route',
     'manage_href'  => 'shuttle.php',
-    'manage_label' => 'Manage Routes',
+    'manage_label' => 'Manage Plans',
     'plan_duration' => false,
 ];
 require __DIR__ . '/membership-page.php';

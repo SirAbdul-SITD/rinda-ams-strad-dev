@@ -34,6 +34,11 @@ $charges = fee_charges_for($pdo, (int) $inv['id']);
 $paymentsTotal = fee_payments_total($payments);
 $earlierPaid = round($invPaid - $paymentsTotal, 2); // paid before history was kept, or corrected with Change status
 $invBalance = max(0, round($invAmount - $invPaid, 2));
+require_once __DIR__ . '/../../includes/fee-receipt.php';
+$canPrint = fee_receipt_available($inv) && $inv['student'] !== null; // a receipt needs the student's record
+$paid = $_SESSION['payment_flash'] ?? null; // set by fee-payment.php, shown once
+unset($_SESSION['payment_flash']);
+$paidNow = is_array($paid) && (int) ($paid['invoice'] ?? 0) === (int) $inv['id'] ? (string) $paid['text'] : '';
 $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'islamiyyah.php' ? '&from=islamiyyah' : '');
 
 ?>
@@ -125,7 +130,16 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <h1 class="page-title">Invoice payments &amp; adjustments</h1>
+            <div class="phead"><h1 class="page-title">Invoice payments &amp; adjustments</h1></div>
+            <?php if ($paidNow !== ''): ?>
+              <div class="alert alert-success" role="status" id="paymentDone">
+                <p class="h5 mb-2"><i class="fe fe-check-circle mr-1" aria-hidden="true"></i> <?= $hv($paidNow) ?></p>
+                <div class="btn-row">
+                  <?php if ($canPrint): ?><a class="btn btn-primary" href="receipt.php?id=<?= (int) $inv['id'] ?>" target="_blank" rel="noopener"><i class="fe fe-printer" aria-hidden="true"></i>Print receipt</a><?php endif; ?>
+                  <a class="btn btn-secondary" href="<?= $hv($back) ?>">Back to invoices</a>
+                </div>
+              </div>
+            <?php endif; ?>
             <div class="card shadow-sm mb-3">
               <div class="card-body">
                 <div class="row">
@@ -137,6 +151,9 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
                   <div class="col-md-3 col-6"><small class="text-muted d-block">Balance</small><strong class="<?= $invAmount - $invPaid > 0 ? 'text-danger' : 'text-success' ?>">₦<?= number_format(max(0, $invAmount - $invPaid), 2) ?></strong></div>
                   <div class="col-md-3 col-6"><small class="text-muted d-block">Current status</small><strong><?= $hv($inv['status']) ?></strong></div>
                 </div>
+                <?php if ($canPrint && $paidNow === ''): ?>
+                  <a class="btn btn-outline-primary mt-3" href="receipt.php?id=<?= (int) $inv['id'] ?>" target="_blank" rel="noopener"><i class="fe fe-printer" aria-hidden="true"></i>Print receipt</a>
+                <?php endif; ?>
                 <?php if ($charges): ?>
                   <div class="mt-3 small" id="invCharges">
                     <strong>Original amount ₦<?= number_format(fee_original_amount($inv, $charges), 2) ?></strong>, then:
@@ -418,8 +435,9 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
       e.preventDefault();
       var btn = $(this).find('button[type=submit]').prop('disabled', true);
       $.post('fee-payment.php', $(this).serialize(), null, 'json').done(function (r) {
-        displayPopup(r.message, r.success);
-        if (r.success) { setTimeout(function () { location.href = <?= json_encode($selfUrl) ?>; }, 1200); } else { btn.prop('disabled', false); }
+        if (r.success) { location.href = <?= json_encode($selfUrl) ?>; return; } // the page then says what was recorded
+        displayPopup(r.message, false);
+        btn.prop('disabled', false);
       }).fail(function () { displayPopup('Could not save the payment. Try again.', false); btn.prop('disabled', false); });
     });
     $('.pay-void').tooltip({ placement: 'left', boundary: 'window' });

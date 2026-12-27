@@ -81,7 +81,7 @@
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="page-title">Classes</h2>
+                <h2 class="page-title">My Classes</h2>
               </div>
 
             </div>
@@ -108,7 +108,7 @@
                     $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                     if (count($classes) === 0) {
-                      echo '<p class="text-center">None added Yet!</p>';
+                      echo ui_empty('You are not a class teacher yet', 'Your classes show here once the school office adds you to them.', 'home');
                     } else {
                       ?>
 
@@ -147,11 +147,13 @@
                                 ?>
                               </td>
                               <td>
-                                <form action="students.php" method="POST">
-                                  <input type="hidden" name="class_id" value="<?= $class['id']; ?>">
-                                  <button type="submit" class="btn  w-100 btn-primary">
-                                    View student</button>
-                                </form>
+                                <div class="btn-row">
+                                  <form action="students.php" method="POST" class="flex-fill">
+                                    <input type="hidden" name="class_id" value="<?= $class['id']; ?>">
+                                    <button type="submit" class="btn w-100 btn-primary">View students</button>
+                                  </form>
+                                  <a class="btn btn-secondary flex-fill" href="message-class.php?class_id=<?= (int) $class['id'] ?>">Message parents</a>
+                                </div>
                               </td>
                             </tr>
                           <?php endforeach ?>

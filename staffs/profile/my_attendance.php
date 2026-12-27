@@ -64,7 +64,7 @@ for ($i = 29; $i >= 0; $i--) {
           <div class="col-12">
             <div class="row align-items-center mb-2">
               <div class="col">
-                <h2 class="h5 page-title">My Attendance</h2>
+                <h2 class="page-title">My Attendance</h2>
               </div>
             </div>
             <div class="row mb-4">

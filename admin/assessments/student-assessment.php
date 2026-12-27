@@ -87,14 +87,6 @@
   <div class="wrapper">
     <?php rinda_ui_top(); ?>
     <?php rinda_ui_menu(); ?>
-    <script>
-      function toggleButtonClass(button) {
-        if (button.classList.contains('btn-secondary')) {
-          button.classList.remove('btn-secondary');
-          button.classList.add('btn-success');
-        }
-      }
-    </script>
     <main role="main" class="main-content">
       <div class="row justify-content-center">
         <div class="col-12">
@@ -144,6 +136,7 @@
                           <?= htmlspecialchars((string) $student['lastName'], ENT_QUOTES, 'UTF-8') ?>
                           <?= htmlspecialchars((string) ($subjects[0]['class'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                         </h4>
+                        <?= marks_neighbour_links($pdo, $class_id, $student_id, 'student-assessment.php', ['class_id' => (int) $class_id]) ?>
                         <div class="marks-wrap">
 <table class="table table-hover">
                           <thead>
@@ -184,8 +177,8 @@
                                 echo "<input type='hidden' name='assessment_id' value='" . htmlspecialchars((string) $assessment_id, ENT_QUOTES, 'UTF-8') . "'>";
                                 echo "<input type='hidden' name='session' value='" . htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') . "'>";
                                 echo "<input type='hidden' name='term' value='" . htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') . "'>";
-                                echo "<input type='number' step='any' min='0' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $marks['mark'] ?? '') . " style='width: 70px; margin-bottom: 3px;'>";
-                                echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px' onclick='toggleButtonClass(this)'>Save</button>";
+                                echo "<input type='number' step='any' min='0' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $marks['mark'] ?? '', $subject['subject']) . " style='width: 70px; margin-bottom: 3px;'>";
+                                echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px'>Save</button>";
                                 echo "</form>";
                                 echo "</td>";
                               }
@@ -251,64 +244,6 @@
     }
   </script>
   <script src="../js/apps.js"></script>
-
-
-
-
-
-
-  <script>
-    // Function to display a popup message
-    function displayPopup(message, success) {
-      var popup = document.createElement('div');
-      popup.className = 'popup ' + (success ? 'success' : 'error');
-
-      var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
-      var icon = document.createElement('i');
-      icon.className = iconClass;
-      popup.appendChild(icon);
-
-      var text = document.createElement('span');
-      text.textContent = message;
-      popup.appendChild(text);
-
-      document.body.appendChild(popup);
-
-      setTimeout(function () {
-        popup.remove();
-      }, success ? 1000 : 5000);
-    }
-
-    $(document).ready(function () {
-      $('.add_marks_form').submit(function (event) { var form = this;
-        event.preventDefault(); // Prevent the default form submission
-
-        // Serialize form data
-        var formData = $(this).serialize();
-
-        // Submit form data via AJAX
-        $.ajax({
-          url: 'save-marks.php',
-          type: 'POST',
-          data: formData,
-          dataType: 'json',
-          success: function (response) {
-            // Handle the response
-            if (response.success) {
-              displayPopup(response.message, true);
-              // Optionally, update the UI or perform any other action
-            } else {
-              displayPopup(response.message, false); $(form).find('button[type=submit]').removeClass('btn-success').addClass('btn-secondary');
-            }
-          },
-          error: function (xhr, status, error) {
-            console.error(xhr.responseText);
-            // Handle errors if any
-          }
-        });
-      });
-    });
-  </script>
   <?= mark_limit_script() ?>
 </body>
 

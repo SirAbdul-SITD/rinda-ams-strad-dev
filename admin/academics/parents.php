@@ -49,7 +49,7 @@ unset($_SESSION['parent_flash']); ?>
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">Parents List</h2>
+                <h2 class="mb-2 page-title">Manage Parents</h2>
               </div>
               <div class="col-auto">
 

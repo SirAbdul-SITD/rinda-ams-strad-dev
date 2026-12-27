@@ -18,7 +18,7 @@ require __DIR__ . '/../includes/page-top.php';
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <h2 class="h4 mb-3 page-title">My Payslips</h2>
+            <div class="phead"><h1 class="page-title">My Payslips</h1></div>
             <div class="row mb-2">
               <div class="col-md-4 mb-3"><div class="card shadow-sm p-3"><div class="small text-muted">Last net pay</div><div class="h4 mb-0"><?= $slips ? $h($money($slips[0]['net_salary'])) : '-' ?></div><div class="small text-muted"><?= $slips ? $h(date('F Y', strtotime($slips[0]['ym'] . '-01'))) : 'No payslips yet' ?></div></div></div>
               <div class="col-md-4 mb-3"><div class="card shadow-sm p-3"><div class="small text-muted">Net pay in <?= $h($year) ?></div><div class="h4 mb-0"><?= $h($money($ytd)) ?></div><div class="small text-muted">received so far this year</div></div></div>

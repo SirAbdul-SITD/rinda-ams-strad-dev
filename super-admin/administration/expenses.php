@@ -224,7 +224,7 @@ try {
 
             <div class="row align-items-center my-3">
               <div class="col">
-                <h3 class="page-title">Expenses</h3>
+                <h3 class="page-title">School Expenses</h3>
                 <div class="text-muted small">
                   <?php if ($sessionF !== '' || in_array($termF, [1, 2, 3], true) || ($validStart && $validEnd)): ?>
                     Showing filtered results

@@ -17,7 +17,7 @@ $mc = msg_class_page($pdo, ['type' => 'staff', 'id' => (int) $user_id, 'name' =>
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Message a Class - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Message a class - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -91,13 +91,16 @@ $mc = msg_class_page($pdo, ['type' => 'staff', 'id' => (int) $user_id, 'name' =>
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">Message a Class</h2>
+                <h2 class="mb-2 page-title">Message a class</h2>
                 <p class="text-muted mb-0">Send one message to the parents of every pupil in a class.</p>
               </div>
             </div>
             <div class="row my-4">
               <div class="col-md-8">
-                <?= msg_class_form($mc, 'students.php') ?>
+                <?= msg_class_form($mc, 'messages.php') ?>
+                <?php if (is_scalar($_GET['class_id'] ?? null) && isset($mc['classes'][(int) $_GET['class_id']])): /* came from one class: tick it */ ?>
+                  <script>document.getElementById('cls<?= (int) $_GET['class_id'] ?>').checked = true;</script>
+                <?php endif; ?>
               </div>
             </div>
           </div>

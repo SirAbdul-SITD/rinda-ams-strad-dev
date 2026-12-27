@@ -64,13 +64,13 @@
     <main role="main" class="main-content">
       <div class="container-fluid">
         <!-- Page Header -->
-        <div class="row justify-content-between align-items-center mb-4">
-          <div class="col-12 col-md-auto">
-            <h1 class="h2 mb-2">Penalty Types</h1>
-            <p class="text-muted">Manage penalty types and their associated costs</p>
-            <p class="small text-muted mb-0"><span class="fe fe-info mr-1"></span>Lateness and absence don't need a type: they are taken from staff attendance automatically and charged by the rules in <a href="payroll-settings.php">Payroll settings</a>.</p>
+        <div class="phead">
+          <div>
+            <h1 class="page-title">Penalty Types</h1>
+            <p>Manage penalty types and their associated costs</p>
+            <p class="small"><span class="fe fe-info mr-1"></span>Lateness and absence don't need a type: they are taken from staff attendance automatically and charged by the rules in <a href="payroll-settings.php">Payroll settings</a>.</p>
           </div>
-          <div class="col-12 col-md-auto">
+          <div class="phead-actions">
             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addPenaltyTypeModal">
               <i class="fe fe-plus fe-16 mr-2"></i>Add New Type
             </button>

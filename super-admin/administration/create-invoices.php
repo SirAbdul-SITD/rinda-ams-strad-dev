@@ -194,7 +194,7 @@ rinda_ui_menu();
     <div class="row justify-content-center">
       <div class="col-12 col-xl-10">
         <div class="d-flex align-items-center my-3">
-          <h2 class="page-title mb-0 mr-auto">Create invoices</h2>
+          <h2 class="page-title mb-0 mr-auto">Create Invoices</h2>
           <a href="invoices.php" class="btn btn-sm btn-outline-secondary">Back to Student Invoices</a>
         </div>
         <?php if ($flash): ?><div class="alert alert-<?= $h($flash[0]) ?>"><?= $h($flash[1]) ?></div><?php endif; ?>

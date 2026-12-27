@@ -1,18 +1,13 @@
 <?php require('../settings.php');
+require_once __DIR__ . '/../../includes/mark-limit.php';
 require_once __DIR__ . '/../../includes/result-class.php';
 
-if (isset($_POST['session']) && isset($_POST['term'])) {
-  $session = $_POST['session'];
-  $term = $_POST['term'];
-
-  if ($term == 1) {
-    $term_name = 'First Term';
-  } elseif ($term == 2) {
-    $term_name = 'Second Term';
-  } elseif ($term == 3) {
-    $term_name = 'Third Term';
-  }
+$past = marks_past_term();
+if (!$past) {
+  header('Location: past-results.php');
+  exit;
 }
+[$session, $term, $term_name] = $past;
 ?>
 <!doctype html>
 <html lang="en">
@@ -51,9 +46,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">Assigned Students</h2>
-                <p class="mb-3">The following students are from classes assigned to you, Please select a students to
-                  update assessment marks for for <?= htmlspecialchars((string) $term_name, ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?> Session</p>
+                <h2 class="mb-2 page-title">Edit Past Results: by Student</h2>
+                <p class="mb-3">Choose a pupil from your classes to change their marks for <?= htmlspecialchars((string) $term_name, ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?> Session</p>
               </div>
             </div>
             <div class="row my-4">
@@ -109,14 +103,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                             </td>
 
                             <td>
-                              <form action="past-student-assessment.php" method="POST">
-                                <input type="hidden" name="student" value="<?= $student['id']; ?>">
-                                <input type="hidden" name="class_id" value="<?= (int) $student['class_id'] ?>">
-                                <input type="hidden" name="session" value="<?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?>">
-                                <input type="hidden" name="term" value="<?= htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') ?>">
-                                <button type="submit" class="btn  w-100 btn-primary"><i
-                                    class="fe fe-user-check fe-16"></i> Process student assessment</button>
-                              </form>
+                              <a href="past-student-assessment.php?<?= htmlspecialchars(http_build_query(['student' => (int) $student['id'], 'class_id' => (int) $student['class_id'], 'session' => $session, 'term' => $term]), ENT_QUOTES, 'UTF-8') ?>" class="btn w-100 btn-primary"><i class="fe fe-user-check fe-16" aria-hidden="true"></i> Edit marks</a>
 
                             </td>
                           </tr>
@@ -145,15 +132,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   <script src='../js/jquery.stickOnScroll.js'></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
-  </script>
+  <?= marks_list_script(3) ?>
   <script src="../js/apps.js"></script>
 </body>
 

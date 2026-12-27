@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Rinda AMS | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Products - Shop | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -95,16 +95,16 @@
 
       <div class="container-fluid">
         <div class="row justify-content-center">
-          <div class="col-11">
+          <div class="col-12">
             <!-- Small table -->
-            <div class="col-md-12 my-4">
-              <div class="row align-items-center my-3">
-                <div class="col">
-                  <h2 class="h4 mb-1">Products</h2>
+            <div>
+              <div class="phead">
+                <div>
+                  <h1 class="page-title">Products</h1>
                 </div>
-                <div class="col-auto">
+                <div class="phead-actions">
                   <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModel">
-                    <span class="fe fe-plus fe-16 mr-3"></span>New
+                    <span class="fe fe-plus fe-16 mr-2"></span>New product
                   </button>
                 </div>
               </div>

@@ -184,9 +184,9 @@ require __DIR__ . '/../includes/page-top.php';
         <div class="row">
           <?= dash_attention($attention) ?>
           <?= dash_quick(array_merge([
-              ['subjects.php', 'book-open', 'Mark by subject', 'text-primary'],
-              ['students.php', 'user', 'Mark by student', 'text-info'],
-              ['add-remarks.php', 'message-square', 'Process results', 'text-success'],
+              ['subjects.php', 'book-open', 'Enter marks by subject', 'text-primary'],
+              ['students.php', 'user', 'Enter marks by pupil', 'text-info'],
+              ['add-remarks.php', 'message-square', 'Remarks and results', 'text-success'],
               ['broadsheet.php', 'grid', 'Broadsheet', 'text-success'],
               ['assessment-types.php', 'sliders', 'Assessment types', 'text-secondary'],
               ['past-results.php', 'tool', 'Edit past results', 'text-warning'],
@@ -197,7 +197,7 @@ require __DIR__ . '/../includes/page-top.php';
           <?= dash_card_open('Progress by class', 'col-12', 'broadsheet.php', 'Broadsheet', dash_term_label($viewTerm, $viewSession)) ?>
             <div class="table-responsive">
               <table class="table table-sm table-hover mb-0">
-                <thead><tr><th>Class</th><th class="text-right">Students</th><th style="width:28%">Subjects with marks</th><th style="width:28%">Report-card details</th></tr></thead>
+                <thead><tr><th>Class</th><th class="text-right">Students</th><th style="width:28%" data-short="marks">Subjects with marks</th><th style="width:28%" data-short="report cards">Report-card details</th></tr></thead>
                 <tbody>
                   <?php if (!$byClass): ?><tr><td colspan="4" class="text-center text-muted py-3">No subjects set up yet.</td></tr><?php endif; ?>
                   <?php foreach ($byClass as $c):
@@ -267,12 +267,9 @@ require __DIR__ . '/../includes/page-top.php';
                       <?= (int) $s['marked_students'] > 0 ? '<span class="text-success">' . dash_plural((int) $s['marked_students'], 'student') . '</span>' : '<span class="text-muted">None yet</span>' ?>
                     </td>
                     <td class="text-right">
-                      <form action="subject-assessment.php" method="post" class="d-inline">
-                        <input type="hidden" name="subject" value="<?= (int) $s['id'] ?>">
-                        <button type="submit" class="btn btn-sm btn-outline-primary">
-                          <span class="fe fe-check-circle"></span> Process
-                        </button>
-                      </form>
+                      <a href="subject-assessment.php?subject=<?= (int) $s['id'] ?>" class="btn btn-sm btn-outline-primary">
+                        <span class="fe fe-edit-3" aria-hidden="true"></span> Enter marks
+                      </a>
                     </td>
                   </tr>
                 <?php endforeach; ?>

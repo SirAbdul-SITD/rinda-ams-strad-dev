@@ -110,13 +110,13 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-10">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h2 class="h4 mb-0">Message <?= $h($aud['label']) ?></h2>
-          <div class="btn-group">
+        <div class="phead">
+          <h1 class="page-title">Message <?= $h(strtolower($aud['label'])) ?></h1>
+          <div class="chips mb-0" role="group" aria-label="Who to message">
             <?php foreach (MESSAGE_AUDIENCES as $key => $a): ?>
-              <a href="compose.php?to=<?= $key ?>" class="btn btn-sm <?= $key === $audience ? 'btn-primary' : 'btn-outline-primary' ?>"><?= $h($a['label']) ?></a>
+              <a href="compose.php?to=<?= $key ?>" class="chip"<?= $key === $audience ? ' aria-current="page"' : '' ?>><?= $h($a['label']) ?></a>
             <?php endforeach; ?>
           </div>
         </div>

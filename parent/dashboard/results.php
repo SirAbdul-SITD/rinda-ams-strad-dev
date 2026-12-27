@@ -6,6 +6,7 @@ require_once __DIR__ . '/../../includes/result-class.php';
 require_once __DIR__ . '/../../includes/result-teacher.php';
 require_once __DIR__ . '/../../includes/result-print.php';
 require_once __DIR__ . '/../../includes/result-release.php';
+require_once __DIR__ . '/../includes/own-results.php';
 $GRADING = grading_scale($pdo);
 $GRADE_BEST_CA = grading_best_ca($pdo);
 
@@ -26,7 +27,7 @@ if (!$own->fetchColumn()) {
 
 // Without a session and term there is no result to show: let the parent pick them.
 if (!is_string($_POST['session'] ?? null) || !in_array((int) ($_POST['term'] ?? 0), [1, 2, 3], true)) {
-  header("Location: past-results.php");
+  header("Location: past-results.php?child=$id");
   exit;
 } else {
   $session = $_POST['session'];
@@ -46,7 +47,7 @@ $known = $pdo->prepare('SELECT session FROM sessions WHERE session = ? LIMIT 1')
 $known->execute([$session]);
 $session = $known->fetchColumn();
 if ($session === false) {
-  header("Location: past-results.php");
+  header("Location: past-results.php?child=$id");
   exit;
 }
 $session = (string) $session;
@@ -57,13 +58,18 @@ $kid->execute([$id]);
 $kid = $kid->fetch(PDO::FETCH_ASSOC);
 if (!release_open($pdo, $kid ? result_term_classes($pdo, $kid, $session, $term)['class_id'] : 0, $session, $term)) {
   $_SESSION['results_wait'] = ($kid ? trim((string) $kid['firstName']) . "'s" : 'The') . " $term_name $session results are not out yet. The school will tell you when they are ready.";
-  header("Location: past-results.php");
+  header("Location: past-results.php?child=$id");
+  exit;
+}
+// A term with nothing on the report card gets a clear answer, not an empty report.
+if (!parent_term_has_results($pdo, $id, $session, $term)) {
+  $_SESSION['results_wait'] = "No marks have been entered for $term_name $session yet" . ($kid ? ' for ' . trim((string) $kid['firstName']) : '') . '.';
+  header("Location: past-results.php?child=$id");
   exit;
 }
 
-
-
-
+// A grade as this page shows it: A+ (EXCELLENT), without the quote marks of the shared label.
+$gradeText = fn($total) => preg_replace('/^&#0?39;(.*?)&#0?39;/', '$1', grade_label($total, $GRADING));
 ?>
 <!doctype html>
 <html lang="en">
@@ -139,18 +145,13 @@ if (!release_open($pdo, $kid ? result_term_classes($pdo, $kid, $session, $term)[
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_top(['back' => 'dashboard/past-results.php?child=' . $id]); ?>
     <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <?= result_print_heading($school_name, $term_name, $session) ?>
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row align-items-center">
-              <div class="col">
-                <h2 class="page-title no-print">Result</h2>
-              </div>
-            </div>
             <?php
 
 
@@ -167,7 +168,7 @@ if (!release_open($pdo, $kid ? result_term_classes($pdo, $kid, $session, $term)[
             // SQL query to fetch student data based on admission number
             $sql = "SELECT s.*, c.class, c.section_id
         FROM students s
-        INNER JOIN classes c ON s.class_id = c.id
+        LEFT JOIN classes c ON s.class_id = c.id
         WHERE s.id = :id";
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam(':id', $id, PDO::PARAM_INT);
@@ -226,11 +227,43 @@ if (!release_open($pdo, $kid ? result_term_classes($pdo, $kid, $session, $term)[
               return empty($value) ? ": —" : ': ' . htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
             }
 
+            // The details of the report card, for phones: they come after the marks, without the empty ones.
+            $details = [];
+            if ($student) {
+              $class_id = $student['class_id'];
+              $details = array_filter([
+                'Admission No.' => $student['admission_no'],
+                'Total School Days' => $days_opened ?: '',
+                'Class Teacher' => result_class_teacher_name($pdo, $class_id, 1, $session, $term, $RESULT_PAST),
+                'Class Teacher Assistant' => result_class_teacher_name($pdo, $class_id, 2, $session, $term, $RESULT_PAST),
+                'Number In Class' => result_class_size($pdo, $class_id, $session, $term, $RESULT_PAST),
+                'Office Held' => $result_info['office_held'] ?? '',
+                'Award' => $result_info['award'] ?? '',
+                'Significant Contribution' => $result_info['contributions'] ?? '',
+                'Height At The Beginning Of Term' => $result_info['start_height'] ?? '',
+                'Height At The End Of Term' => $result_info['end_height'] ?? '',
+                'Weight At The Beginning Of Term' => $result_info['start_weight'] ?? '',
+                'Weight At The End Of Term' => $result_info['end_weight'] ?? '',
+              ], fn($v) => trim((string) $v) !== '');
+            }
             // Check if student data exists
             if ($student) {
               // Output the student data in the form
             ?>
-              <div class="row">
+              <div class="phead no-print">
+                <div>
+                  <h1 class="page-title"><?= ui_e($student['firstName'] . ' ' . $student['lastName']) ?></h1>
+                  <p><?= ui_e(implode(' · ', array_filter([trim((string) $student['class']), "$term_name $session"]))) ?>
+                    <?php if (!empty($result_info['days_present'])): ?><span class="d-block d-md-none">Days present: <?= ui_e($result_info['days_present']) ?></span><?php endif; ?></p>
+                </div>
+                <div class="phead-actions">
+                  <button type="button" data-toggle="modal" data-target=".resultComment" class="btn btn-primary">Teacher's remarks</button>
+                  <button type="button" onclick="window.print()" class="btn btn-secondary"><i class="fe fe-printer" aria-hidden="true"></i> Print</button>
+                  <a href="past-results.php?child=<?= $id ?>" class="btn btn-secondary">Another term</a>
+                  <button type="button" data-toggle="modal" data-target=".gradingModal" class="btn btn-secondary">Grading</button>
+                </div>
+              </div>
+              <div class="row d-none d-md-flex d-print-flex">
                 <div class="col-md-12" id="studentInfoWindow">
                   <div class="card profile shadow">
                     <div class="card-body">
@@ -283,13 +316,13 @@ if (!release_open($pdo, $kid ? result_term_classes($pdo, $kid, $session, $term)[
                                 </p>
                               </div>
                               <div class="row">
-                                <p class="text-muted">Height At The Begining Of Term </p>
+                                <p class="text-muted">Height At The Beginning Of Term </p>
                                 <p class="student-religion">
                                   <?= displayIfEmpty($result_info['start_height'] ?? ''); ?>
                                 </p>
                               </div>
                               <div class="row">
-                                <p class="text-muted">Weight At The Begining Of Term </p>
+                                <p class="text-muted">Weight At The Beginning Of Term </p>
                                 <p class="student-blood-group">
                                   <?= displayIfEmpty($result_info['start_weight'] ?? ''); ?>
                                 </p>
@@ -359,7 +392,7 @@ if (!release_open($pdo, $kid ? result_term_classes($pdo, $kid, $session, $term)[
                                 </p>
                               </div>
                               <div class="row">
-                                <p class="text-muted">Class Teacher Assisstant </p>
+                                <p class="text-muted">Class Teacher Assistant </p>
                                 <p class="student-city">
                                   <?php
                                   $class_id = $student['class_id'];
@@ -374,24 +407,6 @@ if (!release_open($pdo, $kid ? result_term_classes($pdo, $kid, $session, $term)[
                                   <?= displayIfEmpty($result_info['office_held'] ?? ''); ?>
                                 </p>
                               </div>
-
-                            </div>
-                          </div>
-                          <div class="row ">
-                            <div class="row mb-2">
-
-
-                              <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".gradingModal" class="btn mb-2 btn-outline-secondary">Grading System</button>
-                              </span>
-
-                              <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".pastResults" class="btn mb-2 btn-outline-success">Browse Past Results</button>
-                              </span>
-                              <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".resultComment" class="btn mb-2 btn-outline-success">Facilitators Remarks</button>
-                              </span>
-                              <?= result_print_button() ?>
 
                             </div>
                           </div>
@@ -511,7 +526,7 @@ if (!release_open($pdo, $kid ? result_term_classes($pdo, $kid, $session, $term)[
 
                       // 			// Determine and display subject grade based on total marks
                       echo "<td class='text-left'>";
-                      echo $no_marks ? '&mdash;' : grade_label($total_marks, $GRADING);
+                      echo $no_marks ? '&mdash;' : $gradeText($total_marks);
                       echo "</td>";
 
 
@@ -668,7 +683,7 @@ if (!release_open($pdo, $kid ? result_term_classes($pdo, $kid, $session, $term)[
 
                         // 			// Determine and display subject grade based on total marks
                         echo "<td class='text-left'>";
-                        echo $no_marks ? '&mdash;' : grade_label($total_marks, $GRADING);
+                        echo $no_marks ? '&mdash;' : $gradeText($total_marks);
                         echo "</td>";
 
 
@@ -692,6 +707,18 @@ if (!release_open($pdo, $kid ? result_term_classes($pdo, $kid, $session, $term)[
 
 
 
+          <?php if ($details): ?>
+            <div class="col-md-12 d-md-none no-print mt-3">
+              <section class="block px-3"><details class="fold border-0">
+                <summary>More details</summary>
+                <dl class="kv">
+                  <?php foreach ($details as $label => $value): ?>
+                    <dt><?= ui_e($label) ?></dt><dd><?= ui_e($value) ?></dd>
+                  <?php endforeach; ?>
+                </dl>
+              </details></section>
+            </div>
+          <?php endif; ?>
           <?= $student ? result_print_remarks($result_info) : '' ?>
         </div> <!-- .col-12 -->
       </div> <!-- .row -->
@@ -720,109 +747,33 @@ if (!release_open($pdo, $kid ? result_term_classes($pdo, $kid, $session, $term)[
     </div>
   </div>
 
-  <!-- Past Results -->
-  <div class="modal fade pastResults modal-popup" id="pastResults" tabindex="-1" role="dialog" aria-labelledby="Past Results" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">View Past Results</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <form id="view-past-result" method="POST" action="">
-          <div class="modal-body">
-            <div class="row col-12">
-              <div class="col-md-6">
-                <div class="form-group mb-3">
-                  <label for="sessions">Session</label>
-                  <select class="form-control select1" required name="session">
-                    <?php
-                    $query = "SELECT session FROM sessions ORDER BY session DESC";
-                    $stmt = $pdo->prepare($query);
-                    $stmt->execute();
-                    $db_sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                    if (count($db_sessions) < 1) {
-                      echo '<option value="" selected disabled>No Previous Session Exist</option>';
-                    } else {
-                      echo "<option value='' selected>Select Session</option>";
-                      foreach ($db_sessions as $db_session) :
-                        $past_sessions = $db_session['session'];
-                        echo "<option value='" . htmlspecialchars((string) $past_sessions, ENT_QUOTES) . "'>" . htmlspecialchars((string) $past_sessions) . " Session</option>";
-                      endforeach;
-                    }
-                    ?>
-                  </select>
-                </div>
-
-              </div> <!-- /.col -->
-              <div class="col-md-6">
-                <div class="form-group mb-3">
-                  <label for="award">Term</label>
-                  <select class="form-control select1" required name="term">
-                    <option value="" selected disabled>Select Term</option>
-                    <option value="1">First Term</option>
-                    <option value="2">Second Term</option>
-                    <option value="3">Third Term</option>
-                  </select>
-                </div>
-                <input type="hidden" name="id" value="<?= htmlspecialchars((string) $id, ENT_QUOTES) ?>">
-
-              </div> <!-- /.col -->
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="submit" class="btn mb-2 btn-primary w-100">View results</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
   <!-- Comments -->
-  <div class="modal fade resultComment modal-popup" id="resultComment" tabindex="-1" role="dialog" aria-labelledby="Past Results" aria-hidden="true">
+  <div class="modal fade resultComment modal-popup" id="resultComment" tabindex="-1" role="dialog" aria-labelledby="resultCommentTitle" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">View Past Results</h5>
+          <h5 class="modal-title" id="resultCommentTitle">Teacher's remarks</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
         <div class="modal-body">
-          <div class="row">
-            <div class="col-md-12">
-              <div class="form-group">
-                <label for="class_teacher">Class Teacher's Comment</label>
-                <textarea id="class_teacher" name="class_teacher" class="form-control" disabled required><?= htmlspecialchars((string) ($result_info['class_teacher'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
-              </div>
-            </div>
-            <div class="col-md-12">
-              <div class="form-group">
-                <label for="islamiyya_teacher">Islamiyya Teacher's Comment</label>
-                <textarea id="islamiyya_teacher" name="islamiyya_teacher" class="form-control" disabled required><?= htmlspecialchars((string) ($result_info['islamiyya_teacher'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
-              </div>
-            </div>
-            <div class="col-md-12">
-              <div class="form-group">
-                <label for="primary_head">Head Of Primary's Comment</label>
-                <textarea id="primary_head" name="primary_head" class="form-control" disabled required><?= htmlspecialchars((string) ($result_info['primary_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
-              </div>
-            </div>
-            <div class="col-md-12">
-              <div class="form-group">
-                <label for="islamiyya_head">Head Of Islamiyya's Comment</label>
-                <textarea id="islamiyya_head" name="islamiyya_head" class="form-control" disabled required><?= htmlspecialchars((string) ($result_info['islamiyya_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
-              </div>
-            </div>
-            <div class="col-md-12">
-              <div class="form-group">
-                <label for="school_head">Head Of School Comment</label>
-                <textarea id="school_head" name="school_head" class="form-control" disabled required><?= htmlspecialchars((string) ($result_info['school_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
-              </div>
-            </div>
-          </div>
+          <?php
+          $remarks = array_filter([
+            "Class Teacher's Comment" => $result_info['class_teacher'] ?? '',
+            "Islamiyya Teacher's Comment" => $result_info['islamiyya_teacher'] ?? '',
+            "Head Of Primary's Comment" => $result_info['primary_head'] ?? '',
+            "Head Of Islamiyya's Comment" => $result_info['islamiyya_head'] ?? '',
+            'Head Of School Comment' => $result_info['school_head'] ?? '',
+          ], fn($v) => trim((string) $v) !== '');
+          foreach ($remarks as $label => $text): ?>
+            <p class="text-muted mb-1"><?= ui_e($label) ?></p>
+            <p><?= nl2br(ui_e($text)) ?></p>
+          <?php endforeach; ?>
+          <?php if (!$remarks): ?><p class="mb-0">There are no remarks for this term yet.</p><?php endif; ?>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         </div>
       </div>
     </div>

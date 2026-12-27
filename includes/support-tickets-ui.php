@@ -3,7 +3,7 @@
  * "Help requests" for people who work at the school: a teacher (staff portal) or
  * an admin (admin portal) asks management something, follows the answer and
  * writes back. The same tickets as the parent portal's Help & Support; the owner
- * answers them in Messages > Support Tickets.
+ * answers them in Messages > Help requests.
  *
  *   $viewer = ['id' => staff id, 'name' => ..., 'email' => ..., 'self' => 'support.php'];
  *   $sup = support_staff_page($pdo, $viewer, $SCH);   // handles the forms, before any output
@@ -87,7 +87,7 @@ if (!function_exists('support_staff_page')) {
                 ticket_mail($SCH, $SCH['notify_list'] ?? [], "[$ref] New help request from staff: $subject",
                     "A member of staff has asked for help.\n\nTicket:   $ref\nFrom:     $name" . ($email !== '' ? " ($email)" : '') . "\n"
                     . 'Category: ' . TICKET_CATEGORIES[$category] . "\nPriority: " . TICKET_PRIORITIES[$priority] . "\n\n"
-                    . $body . "\n\nAnswer it in Rinda: Messages > Support Tickets.\n", $email);
+                    . $body . "\n\nAnswer it in Rinda: Messages > Help requests.\n", $email);
                 $back('success', "Your request $ref has been sent to the school management. You will get a message here when they reply.", $id);
             }
             $id = (int) ($_POST['ticket_id'] ?? 0);
@@ -110,7 +110,7 @@ if (!function_exists('support_staff_page')) {
                 require_once __DIR__ . '/push.php';
                 push_owners($pdo, 'Help request', 'Someone wrote to the school for help.', 'messages/support-tickets.php?id=' . $id);
                 ticket_mail($SCH, $SCH['notify_list'] ?? [], "Re: [$ref] " . $t['subject'],
-                    "$name replied to help request $ref:\n\n$body\n\nAnswer it in Rinda: Messages > Support Tickets.\n", $email);
+                    "$name replied to help request $ref:\n\n$body\n\nAnswer it in Rinda: Messages > Help requests.\n", $email);
                 $back('success', 'Message sent.', $id);
             }
             if ($action === 'close') {

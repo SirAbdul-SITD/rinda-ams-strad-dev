@@ -80,10 +80,12 @@ $ok = fn(bool $on) => $on ? '<span class="badge badge-success">Set up</span>' : 
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-10">
-        <h2 class="page-title my-3">SMS &amp; WhatsApp</h2>
-        <p class="text-muted">Once set up, <strong>SMS</strong> and <strong>WhatsApp</strong> can be ticked when sending from Messages and from Message Parent. Every message is still saved in the parent portal, so parents without a phone on file miss nothing. Each SMS and WhatsApp message is charged to the school's own account with the provider.</p>
+        <div class="phead"><div>
+          <h1 class="page-title">SMS &amp; WhatsApp</h1>
+          <p>Once set up, <strong>SMS</strong> and <strong>WhatsApp</strong> can be ticked when sending from Messages and from Message Parent. Every message is still saved in the parent portal, so parents without a phone on file miss nothing. Each SMS and WhatsApp message is charged to the school's own account with the provider.</p>
+        </div></div>
         <?php if ($flash): ?>
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
         <?php endif; ?>

@@ -1,7 +1,7 @@
 <?php
 require_once('../settings.php');
 require_once __DIR__ . '/../includes/own-child.php';
-require_once __DIR__ . '/../../includes/service-plans.php';
+require_once __DIR__ . '/../includes/own-service.php';
 
 // Subscribe only this parent's own children (the student id comes from the form).
 if (isset($_POST['lunch_id'], $_POST['student_id'], $_POST['amount_fare']) && parent_owns_student($pdo, $user_id, $_POST['student_id'])
@@ -10,12 +10,19 @@ if (isset($_POST['lunch_id'], $_POST['student_id'], $_POST['amount_fare']) && pa
   // Price and option come from the server's quote (subscribe-lunch-proccess.php),
   // not from the browser, so the amount can't be edited.
   $quote = sub_quote_get('lunch', $_POST['student_id']);
-  if ($quote) {
-    service_subscribe($pdo, 'lunch', $quote, (int) $_POST['student_id'], (int) $user_id, (string) $curr_session, (int) $term);
+  if (!$quote) {
+    parent_service_back('lunch', false, 'That price is no longer held. Nothing was saved. Tap Subscribe and choose again.', (int) $_POST['student_id']);
   }
+  $saved = service_subscribe($pdo, 'lunch', $quote, (int) $_POST['student_id'], (int) $user_id, (string) $curr_session, (int) $term);
+  parent_service_result($pdo, 'lunch', (int) $_POST['student_id'], $saved, (string) $curr_session, (int) $term);
+} elseif (isset($_POST['lunch_id'])) {
+  parent_service_back('lunch', false, 'That did not go through, so nothing was saved. Please try again.');
 }
+$page_title = "Lunch | " . ($SCH['name'] ?? 'Rinda');
 ?>
-<?php $page_title = "Lunch | " . ($SCH['name'] ?? 'Rinda'); ?>
+<!doctype html>
+<html lang="en">
+
 <?php include('../includes/head.php'); ?>
 
 <body class="vertical  light  ">
@@ -24,90 +31,37 @@ if (isset($_POST['lunch_id'], $_POST['student_id'], $_POST['amount_fare']) && pa
     <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="row">
-              <!-- Small table -->
-              <div class="col-md-12 my-4">
-                <div class="row align-items-center my-3">
-                  <div class="col">
-                    <h3 class="page-title">School Lunch</h3>
-                  </div>
-                  <div class="col-auto">
-                    <a href="subscribe-lunch.php">
-                      <button type="button" class="btn btn-primary"><span class="fe fe-plus fe-16 mr-3"></span>Subscribe</button></a>
-                  </div>
-                </div>
-                <div class="card shadow">
-                  <div class="card-body">
-                    <!-- table -->
-                    <table class="table table-borderless table-hover">
-                      <thead>
-                        <tr>
-
-                          <th>#</th>
-                          <th>Dependant</th>
-                          <th>Plan</th>
-                          <th>Fee</th>
-                          <th>Status</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <?php
-
-                        // The price shown is the one agreed when subscribing (the school's list shows the same).
-                        $lunches = service_subscriptions($pdo, 'lunch', (int) $user_id, (string) $curr_session, (int) $term);
-
-
-
-                        if (count($lunches) > 0) {
-                          // Loop through each lunch and display it in the table
-                          foreach ($lunches as $index => $lunch) {
-                            echo "<tr>";
-                            echo "<td>" . ($index + 1) . "</td>";
-                            echo "<td>" . htmlspecialchars((string) $lunch['full_name'], ENT_QUOTES, 'UTF-8') . "</td>";
-                            echo "<td>" . htmlspecialchars(trim($lunch['category'] . ' (' . $lunch['duration'] . ')', ' ()') . ((string) $lunch['duration'] !== '' ? ')' : ''), ENT_QUOTES, 'UTF-8') . "</td>";
-                            $formatted_amount = '₦ ' . number_format((float) $lunch['fee'], 2);
-                            echo "<td>" . $formatted_amount . "</td>";
-                            if ($lunch['status'] == 'Unpaid') {
-                              echo "<td class='text-danger'>" . htmlspecialchars((string) $lunch['status'], ENT_QUOTES, 'UTF-8') . "</td>";
-                            } elseif ($lunch['status'] == 'Paid') {
-                              echo "<td class='text-success'>" . htmlspecialchars((string) $lunch['status'], ENT_QUOTES, 'UTF-8') . "</td>";
-                            } else {
-                              echo "<td class='text-muted'>" . htmlspecialchars((string) $lunch['status'], ENT_QUOTES, 'UTF-8') . "</td>";
-                            }
-
-
-                            echo "</tr>";
-                          }
-                        } else {
-                          // If no lunchs are found, display a message
-                          echo "<tr><td colspan='12' class='text-center'>None Subscribed.</td></tr>";
-                        }
-                        ?>
-
-
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div> <!-- customized table -->
-            </div> <!-- end section -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
+        <?= parent_service_head('lunch') ?>
+        <?php
+        // The price shown is the one agreed when subscribing (the school's list shows the same).
+        $rows = service_subscriptions($pdo, 'lunch', (int) $user_id, (string) $curr_session, (int) $term);
+        if (!$rows): ?>
+          <?= parent_service_empty('lunch') ?>
+        <?php else: ?>
+          <section class="block">
+            <table class="table" data-title="Child" data-sum="Plan,Fee">
+              <thead><tr><th>#</th><th>Child</th><th>Plan</th><th>Fee</th><th>Status</th></tr></thead>
+              <tbody>
+                <?php foreach ($rows as $index => $r):
+                  $plan = trim((string) $r['category']) . ((string) $r['duration'] !== '' ? ' (' . $r['duration'] . ')' : ''); ?>
+                  <tr>
+                    <td><?= $index + 1 ?></td>
+                    <?= parent_service_child((string) $r['full_name'], (string) $r['status']) ?>
+                    <td><?= htmlspecialchars($plan, ENT_QUOTES, 'UTF-8') ?></td>
+                    <td>₦<?= number_format((float) $r['fee'], 2) ?></td>
+                    <?= parent_service_status((string) $r['status'], (int) $r['student_id']) ?>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </section>
+        <?php endif; ?>
       </div> <!-- .container-fluid -->
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
-  <!-- Page-specific scripts -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function () { $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    }); });
-  </script>
-  
+
   <?php include('../includes/footer.php'); ?>
+</body>
+
+</html>

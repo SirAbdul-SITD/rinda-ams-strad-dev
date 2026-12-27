@@ -14,6 +14,7 @@ require_once __DIR__ . '/../includes/dash.php';
 hr_ensure($pdo);
 $h = 'dash_h';
 $money = fn($v) => '₦' . number_format((float) $v, 2);
+$figure = fn($v) => preg_replace('/\.00$/', '', $money($v)); // tiles: kobo only when there is some
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -160,12 +161,12 @@ rinda_ui_menu();
   <div class="container-fluid">
     <div class="row justify-content-center">
       <div class="col-12">
-        <?= dash_header('Loans & salary advances', 'Repaid automatically from payslips each month', '<a class="btn btn-outline-primary mr-2" href="payroll.php"><span class="fe fe-arrow-left mr-1"></span>Payroll</a><button class="btn btn-primary" data-toggle="modal" data-target="#addLoan"><span class="fe fe-plus mr-1"></span>New loan / advance</button>') ?>
+        <?= dash_header('Loans & Advances', 'Repaid automatically from payslips each month', '<a class="btn btn-outline-primary mr-2" href="payroll.php"><span class="fe fe-arrow-left mr-1"></span>Payroll</a><button class="btn btn-primary" data-toggle="modal" data-target="#addLoan"><span class="fe fe-plus mr-1"></span>New loan / advance</button>') ?>
         <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
 
         <div class="stats is-4">
-          <?= dash_kpi('Outstanding', $money($outstanding), 'still owed to the school', 'credit-card', 'warning') ?>
-          <?= dash_kpi('Next payroll', $money($monthlyTotal), 'will be deducted', 'calendar', 'primary') ?>
+          <?= dash_kpi('Outstanding', $figure($outstanding), 'still owed to the school', 'credit-card', 'warning') ?>
+          <?= dash_kpi('Next payroll', $figure($monthlyTotal), 'will be deducted', 'calendar', 'primary') ?>
           <?= dash_kpi('Active loans', (string) count(array_filter($loans, fn($l) => $l['status'] === 'active')), '', 'users', 'info') ?>
         </div>
 

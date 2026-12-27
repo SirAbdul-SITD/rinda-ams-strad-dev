@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Disable Student - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Active and disabled students - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -78,9 +78,10 @@
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="mb-2 page-title">Disable Students</h2>
+            <div class="phead">
+              <div>
+                <h1 class="page-title">Active and disabled students</h1>
+                <p>A disabled student is taken off class lists, marks and new invoices. Nothing is deleted: switch the student on again at any time.</p>
               </div>
             </div>
 
@@ -90,7 +91,7 @@
                 <div class="card shadow">
                   <div class="card-body">
                     <!-- table -->
-                    <table class="table datatables" id="dataTable-1">
+                    <table class="table datatables no-fold" id="dataTable-1">
                       <thead>
                         <tr>
                           <th>#</th>
@@ -98,7 +99,7 @@
                           <th>Name</th>
                           <th>Class</th>
                           <th>Gender</th>
-                          <th>Action</th>
+                          <th>Status</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -135,10 +136,12 @@
                             </td>
                             <td>
                               <div class="custom-control custom-switch">
-                                <input type="checkbox" <?= $student['status'] == 1 ? 'checked' : ''; ?>
-                                  class="custom-control-input student-status-toggle" id="student-<?= (int) $student['id']; ?>"
-                                  data-student-id="<?= (int) $student['id']; ?>">
-                                <label class="custom-control-label" for="student-<?= (int) $student['id']; ?>"></label>
+                                <input type="checkbox" <?= (int) $student['status'] === 1 ? 'checked' : '' ?>
+                                  class="custom-control-input student-status-toggle"
+                                  id="student-<?= (int) $student['id']; ?>" data-student-id="<?= (int) $student['id']; ?>"
+                                  data-name="<?= htmlspecialchars(trim($student['firstName'] . ' ' . $student['lastName']), ENT_QUOTES, 'UTF-8'); ?>"
+                                  aria-label="<?= htmlspecialchars(trim($student['firstName'] . ' ' . $student['lastName']), ENT_QUOTES, 'UTF-8'); ?> is active">
+                                <label class="custom-control-label" for="student-<?= (int) $student['id']; ?>"><?= (int) $student['status'] === 1 ? 'Active' : 'Disabled' ?></label>
                               </div>
                             </td>
                           </tr>
@@ -171,64 +174,45 @@
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
-    //Function to display a popup message
-    function displayPopup(message, success) {
-      var popup = document.createElement('div');
-      popup.className = 'popup ' + (success ? 'success' : 'error');
+    (function () {
+      var csrf = <?= json_encode((string) ($_SESSION['csrf_token'] ?? ''), JSON_HEX_TAG | JSON_HEX_AMP) ?>;
 
-      var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
-      var icon = document.createElement('i');
-      icon.className = iconClass;
-      popup.appendChild(icon);
+      function show(box, on) {
+        box.checked = on;
+        box.nextElementSibling.textContent = on ? 'Active' : 'Disabled';
+      }
 
-      var text = document.createElement('span');
-      text.textContent = message;
-      popup.appendChild(text);
+      function save(box, on) {
+        show(box, on);
+        box.disabled = true;
+        $.ajax({
+          type: 'POST',
+          url: 'switch_student_status.php',
+          data: { studentId: box.dataset.studentId, status: on ? 1 : 0, csrf_token: csrf },
+          dataType: 'json'
+        }).done(function (r) {
+          if (!r.success) { failed(box, on, r.message); return; }
+          var t = rindaToast(box.dataset.name + ' is now ' + (on ? 'active' : 'disabled'), 'ok');
+          var undo = document.createElement('button');
+          undo.type = 'button';
+          undo.className = 'toast-undo';
+          undo.textContent = 'Undo';
+          undo.addEventListener('click', function () { t.remove(); save(box, !on); });
+          t.insertBefore(undo, t.lastElementChild);
+        }).fail(function (x) {
+          failed(box, on, x.responseJSON && x.responseJSON.message);
+        }).always(function () { box.disabled = false; });
+      }
 
-      document.body.appendChild(popup);
+      function failed(box, on, why) {
+        show(box, !on);
+        rindaToast(box.dataset.name + ' was not changed. ' + (why || 'Check your connection and try again.'), 'bad');
+      }
 
-      setTimeout(function () {
-        popup.remove();
-      }, 5000);
-    }
-
-
-    document.addEventListener("DOMContentLoaded", function () {
-      // Use event delegation to handle dynamically added checkboxes
       document.addEventListener('change', function (event) {
-        // Check if the event target is a checkbox with the class 'student-status-toggle'
-        if (event.target.classList.contains('student-status-toggle')) {
-          const checkbox = event.target;
-          const studentId = checkbox.dataset.studentId; // Get the student ID from the data attribute
-          const status = checkbox.checked ? 1 : 0; // Get the new status of the student
-
-          // Send AJAX request to switch student status
-          $.ajax({
-            type: 'POST',
-            url: 'switch_student_status.php',
-            data: {
-              studentId: studentId,
-              status: status
-            },
-            dataType: 'json',
-            success: function (response) {
-              if (response.success) {
-                displayPopup(response.message, true);
-              } else {
-                // If the request fails, revert the checkbox to its previous state
-                checkbox.checked = !checkbox.checked;
-                displayPopup(response.message, false);
-              }
-            },
-            error: function () {
-              // If an error occurs, revert the checkbox to its previous state
-              checkbox.checked = !checkbox.checked;
-              displayPopup('Error occurred during request. Please try again.', false);
-            }
-          });
-        }
+        if (event.target.classList.contains('student-status-toggle')) save(event.target, event.target.checked);
       });
-    });
+    })();
   </script>
 
 

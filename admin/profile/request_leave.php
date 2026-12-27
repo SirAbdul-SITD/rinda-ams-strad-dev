@@ -21,7 +21,7 @@ require __DIR__ . '/../includes/page-top.php';
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <h2 class="h4 mb-3 page-title">Request Leave</h2>
+            <div class="phead"><h1 class="page-title">Request Leave</h1></div>
             <div id="leaveMessage" role="status"></div>
             <div class="card shadow-sm mb-4">
               <div class="card-header"><strong class="card-title mb-0">New request</strong></div>

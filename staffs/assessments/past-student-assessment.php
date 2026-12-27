@@ -2,18 +2,12 @@
 require_once __DIR__ . '/../../includes/marks-lookup.php'; require '../settings.php';
 require_once __DIR__ . '/../../includes/result-class.php';
 
-if (isset($_POST['session']) && isset($_POST['term'])) {
-  $session = $_POST['session'];
-  $term = $_POST['term'];
-
-  if ($term == 1) {
-    $term_name = 'First Term';
-  } elseif ($term == 2) {
-    $term_name = 'Second Term';
-  } elseif ($term == 3) {
-    $term_name = 'Third Term';
-  }
+$past = marks_past_term();
+if (!$past) {
+  header('Location: past-results.php');
+  exit;
 }
+[$session, $term, $term_name] = $past;
 ?>
 <!doctype html>
 <html lang="en">
@@ -99,16 +93,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_top(['back' => 'assessments/past-students.php?' . http_build_query(['session' => $session, 'term' => $term])]); ?>
     <?php rinda_ui_menu(); ?>
-    <script>
-      function toggleButtonClass(button) {
-        if (button.classList.contains('btn-secondary')) {
-          button.classList.remove('btn-secondary');
-          button.classList.add('btn-success');
-        }
-      }
-    </script>
     <main role="main" class="main-content">
       <div class="row justify-content-center">
         <div class="col-12">
@@ -144,7 +130,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     if ($student) {
                       // Fetch subjects for the student's class
                       // The class picked in the list, or the class the student was in that term.
-                      $class_id = past_term_student_class($pdo, $student, $session, $term, $_POST['class_id'] ?? 0);
+                      $class_id = past_term_student_class($pdo, $student, $session, $term, $_REQUEST['class_id'] ?? 0);
                       $subjects = result_subjects($pdo, $class_id, $session, $term);
 
                       // Same rule as Mark by Student: only the class teacher (or assistant).
@@ -201,8 +187,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                 echo "<input type='hidden' name='assessment_id' value='" . htmlspecialchars((string) $assessment_id, ENT_QUOTES, 'UTF-8') . "'>";
                                 echo "<input type='hidden' name='session' value='" . htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') . "'>";
                                 echo "<input type='hidden' name='term' value='" . htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') . "'>";
-                                echo "<input type='number' step='any' min='0' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $marks['mark'] ?? '') . " style='width: 70px; margin-bottom: 3px;'>";
-                                echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px' onclick='toggleButtonClass(this)'>Save</button>";
+                                echo "<input type='number' step='any' min='0' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $marks['mark'] ?? '', $subject['subject']) . " style='width: 70px; margin-bottom: 3px;'>";
+                                echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px'>Save</button>";
                                 echo "</form>";
                                 echo "</td>";
                               }
@@ -267,64 +253,6 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
     }
   </script>
   <script src="../js/apps.js"></script>
-
-
-
-
-
-
-  <script>
-    // Function to display a popup message
-    function displayPopup(message, success) {
-      var popup = document.createElement('div');
-      popup.className = 'popup ' + (success ? 'success' : 'error');
-
-      var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
-      var icon = document.createElement('i');
-      icon.className = iconClass;
-      popup.appendChild(icon);
-
-      var text = document.createElement('span');
-      text.textContent = message;
-      popup.appendChild(text);
-
-      document.body.appendChild(popup);
-
-      setTimeout(function () {
-        popup.remove();
-      }, success ? 1000 : 5000);
-    }
-
-    $(document).ready(function () {
-      $('.add_marks_form').submit(function (event) { var form = this;
-        event.preventDefault(); // Prevent the default form submission
-
-        // Serialize form data
-        var formData = $(this).serialize();
-
-        // Submit form data via AJAX
-        $.ajax({
-          url: 'save-marks.php',
-          type: 'POST',
-          data: formData,
-          dataType: 'json',
-          success: function (response) {
-            // Handle the response
-            if (response.success) {
-              displayPopup(response.message, true);
-              // Optionally, update the UI or perform any other action
-            } else {
-              displayPopup(response.message, false); $(form).find('button[type=submit]').removeClass('btn-success').addClass('btn-secondary');
-            }
-          },
-          error: function (xhr, status, error) {
-            console.error(xhr.responseText);
-            // Handle errors if any
-          }
-        });
-      });
-    });
-  </script>
   <?= mark_limit_script() ?>
 </body>
 

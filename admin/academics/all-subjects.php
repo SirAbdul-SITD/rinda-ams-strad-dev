@@ -82,7 +82,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="page-title">Subjects</h2>
+                <h2 class="page-title">All Subjects</h2>
               </div>
               <div class="col-auto">
                 <button type="button" class="btn btn-primary" data-toggle="modal"

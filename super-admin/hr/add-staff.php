@@ -21,7 +21,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title><?= $edit ? 'Edit' : 'Add' ?> - Staffs | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title><?= $edit ? 'Edit staff' : 'New staff member' ?> - HR | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -96,13 +96,13 @@ $fsel = function (string $k, string $value) use ($edit): string {
     <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
-        <div class="row justify-content-center">
+        <div class="row">
           <div class="col-12 col-lg-10">
-            <h3 class="page-title"><?= $edit ? 'Edit Staff: ' . $fv('first_name') . ' ' . $fv('last_name') : 'Add Staff' ?></h3>
-            <p><?= $edit ? 'Update the details below and select Finish to save.' : 'Use the form below to add a new staff.' ?> All fields marked by asterisk (*) must be filled</p>
+            <h1 class="page-title"><?= $edit ? 'Edit staff: ' . $fv('first_name') . ' ' . $fv('last_name') : 'New staff member' ?></h1>
+            <p><?= $edit ? 'Update the details below and select Finish to save.' : 'Fill in the form below, then select Finish to save.' ?> Boxes marked * must be filled.</p>
             <div class="card my-4">
               <div class="card-header">
-                <strong><?= $edit ? 'Staff Details' : 'Admission Form' ?></strong>
+                <strong>Staff details</strong>
               </div>
               <div class="card-body">
                 <form id="example-form" action="save-staff.php" method="POST">
@@ -114,7 +114,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
                       <input type="hidden" name="staff_id" value="<?= (int) $edit['id'] ?>">
                     <?php endif; ?>
 
-                    <h3>BASIC INFO</h3>
+                    <h3>Basic info</h3>
                     <section>
 
                       <!-- Designation & Joining Date -->
@@ -249,7 +249,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
                     </section>
 
 
-                    <h3>PAYROLL DETAILS</h3>
+                    <h3>Payroll details</h3>
                     <section>
                       <div class="form-row">
                         <div class="form-group col-md-6">
@@ -283,7 +283,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
 
 
 
-                    <h3>BANK DETAILS</h3>
+                    <h3>Bank details</h3>
                     <section>
                       <div class="form-group">
                         <label for="text">Bank Name</label>
@@ -304,7 +304,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
                     </section>
 
 
-                    <h3>PHOTO &amp; DOCUMENTS</h3>
+                    <h3>Photo and documents</h3>
                     <section>
                       <p class="text-muted">Optional. <?= $edit ? 'New files are added to what is already on file; to remove or replace one, use the staff page.' : 'You can also add or change these later on the staff page.' ?></p>
                       <div class="form-group">
@@ -321,7 +321,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
 
 
 
-                    <h3>FINISH</h3>
+                    <h3>Finish</h3>
                     <section>
 
 
@@ -637,6 +637,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
         headerTag: "h3",
         bodyTag: "section",
         transitionEffect: "slideLeft",
+        titleTemplate: '<span class="step-of">Step #index# of ' + $('#wizard > h3').length + ': </span><span class="number">#index#.</span> #title#',
         onStepChanging: function (event, currentIndex, newIndex) {
           form.validate().settings.ignore = ":disabled,:hidden";
           return form.valid();

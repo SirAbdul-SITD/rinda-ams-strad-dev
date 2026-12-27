@@ -82,7 +82,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="page-title">Mark by Subject</h2>
+                <h2 class="page-title">Enter marks by subject</h2>
                 <p class="mb-3">Choose a subject to enter or update its assessment marks for the current term.</p>
               </div>
             </div>
@@ -154,11 +154,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
                                 <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <form action="subject-assessment.php" method="POST">
-                                  <input type="hidden" name="subject" value="<?= htmlspecialchars((string) $subject['id'], ENT_QUOTES, 'UTF-8') ?>">
-                                  <button type="submit" class="btn  w-100 btn-primary"><i
-                                      class="fe fe-check-circle fe-16"></i> Process subject assessment</button>
-                                </form>
+                                <a href="subject-assessment.php?<?= htmlspecialchars(http_build_query(['subject' => (int) $subject['id']]), ENT_QUOTES, 'UTF-8') ?>" class="btn w-100 btn-primary"><i class="fe fe-edit-3 fe-16" aria-hidden="true"></i> Enter marks</a>
 
                               </td>
                             </tr>

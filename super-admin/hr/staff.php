@@ -82,11 +82,11 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-10">
         <div class="row align-items-center my-3">
           <div class="col">
-            <a href="staffs.php" class="text-muted small"><span class="fe fe-arrow-left mr-1"></span>Staff Directory</a>
+            <a href="staffs.php" class="text-muted small"><span class="fe fe-arrow-left mr-1"></span>Staff directory</a>
             <h3 class="page-title mb-0 mt-1"><?= $h($staff['first_name'] . ' ' . $staff['last_name']) ?></h3>
             <p class="text-muted mb-0">
               <?= $h($staff['designation'] ?: 'No designation') ?><?= $staff['department'] ? ' &middot; ' . $h($staff['department']) : '' ?>

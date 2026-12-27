@@ -79,10 +79,10 @@
         <div class="col-12">
           <div class="row">
             <!-- Small table -->
-            <div class="col-md-12 my-4">
-              <div class="row align-items-center my-3">
-                <div class="col">
-                  <h2 class="page-title">Designations</h2>
+            <div class="col-md-12">
+              <div class="phead">
+                <div>
+                  <h1 class="page-title">Designations</h1>
                   <?php
                   // Staff left pointing at a designation or department that was deleted earlier.
                   $orphans = $pdo->query("SELECT s.id, TRIM(CONCAT(s.first_name, ' ', s.last_name)) AS name FROM staffs s
@@ -96,7 +96,7 @@
                     </div>
                   <?php endif; ?>
                 </div>
-                <div class="col-auto">
+                <div class="phead-actions">
                   <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModel"><span
                       class="fe fe-plus fe-16 mr-3"></span>New</button>
                 </div>

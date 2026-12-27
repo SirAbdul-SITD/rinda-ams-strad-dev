@@ -80,7 +80,7 @@
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">Active Students</h2>
+                <h2 class="mb-2 page-title">My Students</h2>
               </div>
               <div class="col-auto">
                 <a href="message-class.php" class="btn btn-primary btn-sm"><span class="fe fe-send mr-1"></span> Message a class</a>

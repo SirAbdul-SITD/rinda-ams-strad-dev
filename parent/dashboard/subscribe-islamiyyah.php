@@ -199,7 +199,7 @@ require '../settings.php';
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_top(['title' => 'Islamiyyah', 'back' => 'dashboard/islamiyyah.php']); ?>
     <?php rinda_ui_menu(); ?>
     <script>
       function toggleButtonClass(button) {
@@ -213,25 +213,20 @@ require '../settings.php';
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="w-50 mx-auto text-center justify-content-center py-5 my-5">
-              <h2 class="page-title mb-0">Enroll on islamiyyah</h2>
-              <p class="lead text-muted mb-0">Please select islamiyyah class and days</p>
-            </div>
-            <div class="row my-4">
+            <div class="phead"><div><h1 class="page-title">Enroll in Islamiyyah</h1><p>Choose your child, the Islamiyyah class and the days.</p></div></div>
+            <div class="row">
 
               <div class="col-12">
                 <div class="card shadow mb-4">
                   <div class="card-body">
 
                     <form id="results" method="POST"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
-                      <div class="modal-body">
 
-
-                        <div class="row col-12">
+                        <div class="row">
                           <div class="col-md-12">
                             <div class="form-group mb-3">
-                              <label for="dependant">Select Dependant</label>
-                              <select class="form-control select1" required name="id">
+                              <label for="child">Child</label>
+                              <select class="form-control select1" required name="id" id="child">
                                 <?php
                                 $sql = "SELECT DISTINCT s.firstName, s.id, s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class
                                   FROM students s
@@ -245,13 +240,13 @@ require '../settings.php';
                                 $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                 if (count($students) === 0) {
-                                  echo '<option value="" selected disabled>You  Have No Dependant</option>';
+                                  echo '<option value="" selected disabled>No child linked yet</option>';
                                 } else {
-                                  echo "<option value='' selected disabled>Select Dependant</option>";
+                                  echo "<option value='' selected disabled>Choose a child</option>";
                                   foreach ($students as $student) :
-                                    $dependant = htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8');
-                                    $dependant_id = (int) $student['id'];
-                                    echo "<option value='$dependant_id'>$dependant</option>";
+                                    $child_name = htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8');
+                                    $child_id = (int) $student['id'];
+                                    echo "<option value='$child_id'>$child_name</option>";
                                   endforeach;
                                 }
                                 ?>
@@ -260,16 +255,14 @@ require '../settings.php';
 
                           </div> <!-- /.col -->
 
-
-
                         </div>
 
-                        <div class="row col-12">
+                        <div class="row">
 
                           <div class="col-md-6">
                             <div class="form-group mb-3">
-                              <label for="class">Class</label>
-                              <select class="form-control select1" required name="class">
+                              <label for="pick_class">Class</label>
+                              <select class="form-control select1" required name="class" id="pick_class">
                                 <?php
                                 $query = "SELECT * FROM classes WHERE section_id = 3";
                                 $stmt = $pdo->query($query);
@@ -291,11 +284,10 @@ require '../settings.php';
 
                           </div> <!-- /.col -->
 
-
                           <div class="col-md-6">
                             <div class="form-group mb-3">
-                              <label for="days">Days</label>
-                              <select class="form-control select1" required name="days">
+                              <label for="pick_days">Days</label>
+                              <select class="form-control select1" required name="days" id="pick_days">
                                 <option value='' selected disabled>Select Days</option>
                                 <option value='Weekends Only'>Weekends Only</option>
                                 <option value='Weekdays & Weekends'>Weekdays & Weekends</option>
@@ -303,10 +295,7 @@ require '../settings.php';
                             </div>
                           </div> <!-- /.col -->
                         </div>
-                      </div>
-                      <div class="modal-footer">
-                        <button type="submit" class="btn mb-2 btn-primary w-100">Enroll In Islamiyyah</button>
-                      </div>
+                      <button type="submit" class="btn btn-primary btn-block">Enroll In Islamiyyah</button>
                     </form>
 
                   </div> <!-- .card-body -->

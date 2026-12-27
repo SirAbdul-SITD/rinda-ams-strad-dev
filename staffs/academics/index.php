@@ -151,14 +151,14 @@ try {
   error_log('staff dashboard homework: ' . $e->getMessage());
 }
 
-// Recent activities: the newest pupils in this teacher's classes. 
+// Pupils who joined this teacher's classes in the last 30 days
 try {
-  $recent_activities_query = $pdo->prepare("SELECT DISTINCT 'student' as type, s.id, s.admission_no, s.firstName, s.lastName, DATE_FORMAT(s.join_date, '%e %b %Y') as activity_date
+  $recent_activities_query = $pdo->prepare("SELECT DISTINCT 'student' as type, s.id, s.admission_no, s.firstName, s.lastName, s.join_date, DATE_FORMAT(s.join_date, '%e %b %Y') as activity_date
                                FROM students s
                                INNER JOIN assigned_classes a ON a.class_id IN (s.class_id, s.`2ndClass_id`)
-                               WHERE s.status = 1 AND a.teacher_id = ?
-                               ORDER BY s.id DESC LIMIT 5");
-  $recent_activities_query->execute([$user_id]);
+                               WHERE s.status = 1 AND a.teacher_id = ? AND s.join_date BETWEEN ? AND ?
+                               ORDER BY s.join_date DESC, s.id DESC LIMIT 5");
+  $recent_activities_query->execute([$user_id, date('Y-m-d', strtotime('-30 days')), date('Y-m-d')]);
   $recent_activities = $recent_activities_query->fetchAll(PDO::FETCH_ASSOC);
 } catch (Exception $e) {
   $recent_activities = [];
@@ -268,7 +268,7 @@ try {
 
         <div class="stats is-4">
           <?= dash_kpi('My students', number_format((int) $my_students_count), 'In my classes', 'users', 'info', 'students.php') ?>
-          <?= dash_kpi('My subjects', number_format((int) $my_subjects_count), 'Teaching this term', 'book', 'info', '../assessments/subjects.php') ?>
+          <?= dash_kpi('My subjects', number_format((int) $my_subjects_count), 'Teaching this term', 'book', 'info', 'subjects.php') ?>
           <?= dash_kpi('My classes', number_format((int) $my_classes_count), 'Class teacher or assistant', 'home', 'info', 'classes.php') ?>
           <?= dash_kpi('Open homework', number_format((int) $pending_assignments), 'Not due yet', 'edit', 'info', '../assessments/assignments.php') ?>
         </div>
@@ -305,6 +305,17 @@ try {
           <?= dash_card_close() ?>
         </div>
 
+        <div class="row">
+          <?= dash_quick([
+              ['../assessments/assignments.php', 'edit', 'Set homework'],
+              ['lesson-notes.php', 'book', 'Lesson note'],
+              ['message-class.php', 'send', 'Message a class'],
+              ['../resources/index.php', 'file-text', 'Share materials'],
+              ['../profile/request_leave.php', 'sun', 'Request leave'],
+              ['../profile/payslips.php', 'credit-card', 'My payslips'],
+          ], 'col-12') ?>
+        </div>
+
         <?php if ($to_mark): ?>
           <section class="block">
             <header class="block-head"><h2>Homework to mark</h2><a href="../assessments/assignments.php">All homework</a></header>
@@ -320,10 +331,9 @@ try {
           </section>
         <?php endif; ?>
 
-        <?php if ($top_performers || $recent_activities): ?>
-          <div class="row">
+        <div class="row">
             <?php if ($top_performers): ?>
-              <?= dash_card_open('Best marks so far this term', $recent_activities ? 'col-lg-6' : 'col-12', '../assessments/students.php', 'All results') ?>
+              <?= dash_card_open('Best marks so far this term', 'col-lg-7', '../assessments/students.php', 'All results') ?>
                 <div class="rows">
                   <?php foreach ($top_performers as $p): ?>
                     <a href="student.php?admission_no=<?= rawurlencode((string) $p['admission_no']) ?>">
@@ -335,32 +345,7 @@ try {
                 </div>
               <?= dash_card_close() ?>
             <?php endif; ?>
-            <?php if ($recent_activities): ?>
-              <?= dash_card_open('Newest pupils in my classes', $top_performers ? 'col-lg-6' : 'col-12', 'students.php', 'All students') ?>
-                <div class="rows">
-                  <?php foreach ($recent_activities as $p): ?>
-                    <a href="student.php?admission_no=<?= rawurlencode((string) $p['admission_no']) ?>">
-                      <?= ui_avatar($p['firstName'] . ' ' . $p['lastName']) ?>
-                      <span class="row-main"><strong><?= dash_h($p['firstName'] . ' ' . $p['lastName']) ?></strong><small><?= $p['activity_date'] ? 'Joined ' . dash_h($p['activity_date']) : '' ?></small></span>
-                    </a>
-                  <?php endforeach; ?>
-                </div>
-              <?= dash_card_close() ?>
-            <?php endif; ?>
-          </div>
-        <?php endif; ?>
-
-        <?= notice_board_card($pdo, 'staffs') ?>
-
-        <div class="row">
-          <?= dash_quick([
-              ['mark_attendance.php', 'calendar', 'Mark attendance'],
-              ['../assessments/assignments.php', 'edit', 'Set homework'],
-              ['../resources/index.php', 'file-text', 'Share materials'],
-              ['../profile/request_leave.php', 'clock', 'Request leave'],
-          ], 'col-lg-7') ?>
-
-          <?= dash_card_open('My attendance this month', 'col-lg-5', '../profile/my_attendance.php', 'Details') ?>
+          <?= dash_card_open('My attendance this month', $top_performers ? 'col-lg-5' : 'col-12', '../profile/my_attendance.php', 'Details') ?>
             <div class="block-body">
               <?php $monthTotal = (int) ($month_attendance['total'] ?? 0); $absent = (int) ($month_attendance['absent'] ?? 0); $in = $monthTotal - $absent; ?>
               <?php if ($monthTotal): ?>
@@ -374,6 +359,8 @@ try {
           <?= dash_card_close() ?>
         </div>
 
+        <?= notice_board_card($pdo, 'staffs') ?>
+
         <?php if ($recent_leaves): ?>
           <section class="block">
             <header class="block-head"><h2>My leave requests</h2><a href="../profile/request_leave.php">New request</a></header>
@@ -384,6 +371,20 @@ try {
                   <span class="row-main"><strong><?= dash_h(ucfirst((string) ($leave['leave_type'] ?: 'Leave'))) ?></strong><small><?= $d1 ? date('j M Y', $d1) : '' ?><?= $d2 && $d2 !== $d1 ? ' to ' . date('j M Y', $d2) : '' ?></small></span>
                   <span class="badge badge-<?= $st === 'approved' ? 'success' : ($st === 'pending' ? 'warning' : 'danger') ?>"><?= dash_h(ucfirst((string) $leave['status'])) ?></span>
                 </div>
+              <?php endforeach; ?>
+            </div>
+          </section>
+        <?php endif; ?>
+
+        <?php if ($recent_activities): ?>
+          <section class="block">
+            <header class="block-head"><h2>New pupils in my classes</h2><a href="students.php">All students</a></header>
+            <div class="rows">
+              <?php foreach ($recent_activities as $p): ?>
+                <a href="student.php?admission_no=<?= rawurlencode((string) $p['admission_no']) ?>">
+                  <?= ui_avatar($p['firstName'] . ' ' . $p['lastName']) ?>
+                  <span class="row-main"><strong><?= dash_h($p['firstName'] . ' ' . $p['lastName']) ?></strong><small><?= $p['activity_date'] ? 'Joined ' . dash_h($p['activity_date']) : '' ?></small></span>
+                </a>
               <?php endforeach; ?>
             </div>
           </section>

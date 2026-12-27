@@ -105,6 +105,7 @@ try {
 
     echo json_encode([
         'success' => true,
+        'id' => (int) $pdo->lastInsertId(),
         'message' => 'Registration successful. Parent can now login with the email and phone number provided.'
     ]);
     exit;

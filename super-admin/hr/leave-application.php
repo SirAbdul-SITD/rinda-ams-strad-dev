@@ -9,7 +9,7 @@
 declare(strict_types=1);
 
 $leaveView = $leaveView ?? 'all';
-$pageTitle  = ['pending' => 'Pending Leave', 'approved' => 'Approved Leave'][$leaveView] ?? 'Leave Applications';
+$pageTitle  = ['pending' => 'Pending Requests', 'current' => 'Approved Leave'][$leaveView] ?? 'Leave Applications';
 $activePage = 'leave';
 
 require_once __DIR__ . '/../settings.php';

@@ -42,9 +42,9 @@ $pageTitle = 'Edit Profile';
 require __DIR__ . '/../includes/page-top.php';
 ?>
       <div class="container-fluid">
-        <div class="row justify-content-center">
+        <div class="row">
           <div class="col-12 col-lg-8">
-            <h2 class="h4 mb-3 page-title">Edit Profile</h2>
+            <div class="phead"><h1 class="page-title">Edit Profile</h1></div>
             <?php if ($error !== ''): ?><div class="alert alert-danger"><?= $h($error) ?></div><?php endif; ?>
             <form method="post" enctype="multipart/form-data">
               <input type="hidden" name="csrf_token" value="<?= $h($_SESSION['csrf_token']) ?>">

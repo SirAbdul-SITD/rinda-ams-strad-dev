@@ -1059,7 +1059,7 @@ if (!function_exists('msg_dispatch')) {
         if ($notify) {
             $ref = ticket_ref($tid);
             ticket_mail($SCH, $SCH['notify_list'] ?? [], "[$ref] " . ($new ? 'New WhatsApp message' : 'WhatsApp reply') . " from $name",
-                "$name wrote to the school on WhatsApp (+$from).\n\n$text\n\nAnswer it in Rinda: Messages > Support Tickets ($ref). Your answer goes back on WhatsApp if it is within 24 hours of their message.\n");
+                "$name wrote to the school on WhatsApp (+$from).\n\n$text\n\nAnswer it in Rinda: Messages > Help requests ($ref). Your answer goes back on WhatsApp if it is within 24 hours of their message.\n");
         }
         return $tid;
     }

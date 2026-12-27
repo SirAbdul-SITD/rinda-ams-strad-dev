@@ -248,7 +248,7 @@ rinda_ui_menu();
   <div class="container-fluid">
     <div class="row justify-content-center">
       <div class="col-12 col-xl-10">
-        <?= dash_header('Import fingerprint log', 'Turn the clock-in machine\'s export into staff attendance', '<a class="btn btn-outline-primary" href="attendance.php"><span class="fe fe-arrow-left mr-1"></span>Attendance</a>') ?>
+        <?= dash_header('Import Fingerprint Log', 'Turn the clock-in machine\'s export into staff attendance', '<a class="btn btn-outline-primary" href="attendance.php"><span class="fe fe-arrow-left mr-1"></span>Attendance</a>') ?>
         <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
         <?php if (!empty($flash['differences'])): ?>
           <div class="card shadow-sm mb-4">

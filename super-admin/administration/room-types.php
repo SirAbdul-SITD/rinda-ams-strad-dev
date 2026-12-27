@@ -94,7 +94,7 @@ rinda_ui_menu();
     <div class="row justify-content-center">
       <div class="col-12">
         <div class="row align-items-center my-3">
-          <div class="col"><h2 class="page-title mb-0">Hostel Rooms</h2></div>
+          <div class="col"><h2 class="page-title mb-0">Rooms</h2></div>
           <div class="col-auto">
             <button type="button" class="btn btn-primary" id="newRoomBtn" <?= $hostels ? '' : 'disabled title="Add a hostel first"' ?>>
               <span class="fe fe-plus fe-16 mr-2"></span>New Room</button>

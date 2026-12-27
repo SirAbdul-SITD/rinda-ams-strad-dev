@@ -32,7 +32,7 @@ require_once('../settings.php');
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_top(['title' => 'Islamiyyah']); ?>
     <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
@@ -40,20 +40,13 @@ require_once('../settings.php');
           <div class="col-12">
             <div class="row">
               <!-- Small table -->
-              <div class="col-md-12 my-4">
-                <div class="row align-items-center my-3">
-                  <div class="col">
-                    <h3 class="page-title">Islamiyyah</h3>
-                  </div>
-                  <div class="col-auto">
-                    <a href="subscribe-islamiyyah.php">
-                      <button type="button" class="btn btn-primary"><span class="fe fe-plus fe-16 mr-3"></span>Enroll</button></a>
-                  </div>
-                </div>
+              <div class="col-md-12 mb-4">
+                <div class="phead"><div><h1 class="page-title">Islamiyyah</h1><p>Your children who attend Islamiyyah and the fees for it.</p></div>
+                  <div class="phead-actions"><a class="btn btn-primary" href="subscribe-islamiyyah.php"><i class="fe fe-plus" aria-hidden="true"></i> Enroll</a></div></div>
                 <div class="card shadow">
                   <div class="card-body">
                     <!-- table -->
-                    <table class="table table-borderless table-hover">
+                    <table class="table table-borderless table-hover" data-title="Full Name" data-sum="Class,Type,Total Fees">
                       <thead>
                         <tr>
 
@@ -125,6 +118,9 @@ require_once('../settings.php');
                             </td>
                           </tr>
                         <?php endforeach; ?>
+                        <?php if (!$invoices && !isset($e)): ?>
+                          <tr><td colspan="5" class="text-center text-muted">None of your children attend Islamiyyah yet. Tap Enroll to add one.</td></tr>
+                        <?php endif; ?>
                       </tbody>
 
 

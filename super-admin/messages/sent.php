@@ -188,7 +188,7 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-10">
         <?php if ($error): ?>
           <div class="alert alert-danger"><?= $h($error) ?></div>
@@ -309,9 +309,9 @@ rinda_ui_menu();
             <?php endif; ?>
           <?php endif; ?>
         <?php else: ?>
-          <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-            <h2 class="h4 mb-2 mr-3">Sent messages</h2>
-            <a href="compose.php" class="btn btn-primary btn-sm mb-2"><span class="fe fe-send mr-1"></span> New message</a>
+          <div class="phead">
+            <h1 class="page-title">Sent messages</h1>
+            <a href="compose.php" class="btn btn-primary"><span class="fe fe-send mr-1"></span> New message</a>
           </div>
           <?php if ($scheduled): ?>
             <div class="card shadow mb-4" id="scheduled">

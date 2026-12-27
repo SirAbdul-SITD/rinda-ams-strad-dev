@@ -14,6 +14,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'find_
 }
 $appFindFlash = $_SESSION['app_find_flash'] ?? null;
 unset($_SESSION['app_find_flash']);
+
+try {
+  // Prepare SQL statement to fetch student data
+  $sql = "SELECT a.*, CONCAT(a.student_firstName, ' ', a.student_lastName) AS student_name, CONCAT(a.father_firstName, ' ', a.father_lastName) AS father_name, CONCAT(a.mother_firstName, ' ', a.mother_lastName) AS mother_name, c.class
+    FROM applications a
+    LEFT JOIN classes c ON a.class_id = c.id WHERE a.email = :email";
+  $stmt = $pdo->prepare($sql);
+  $stmt->bindParam('email', $user_email);
+  $stmt->execute();
+  // The email alone is not proof (anyone can register with any address).
+  $applications = array_values(array_filter($stmt->fetchAll(PDO::FETCH_ASSOC), fn($a) => parent_app_can_open($pdo, (int) $user_id, $a)));
+} catch (PDOException $e) {
+  // The details go to the server log, not to the page.
+  error_log('parent applications: ' . $e->getMessage());
+  echo 'This information could not be loaded. Please try again later.';
+  die();
+}
 ?>
 <!doctype html>
 <html lang="en">
@@ -94,15 +111,7 @@ unset($_SESSION['app_find_flash']);
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="mb-2 page-title">Applications</h2>
-              </div>
-              <!-- <div class="col-auto">
-                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#eventModal"><span
-                    class="fe fe-filter fe-12 mr-2"></span>Load All</button>
-              </div> -->
-            </div>
+            <div class="phead"><div><h1 class="page-title">My applications</h1><p>The applications you have sent, and how far each one has gone.</p></div></div>
 
             <?php if ($appFindFlash): ?>
               <div class="alert alert-<?= htmlspecialchars((string) $appFindFlash[0], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $appFindFlash[1], ENT_QUOTES, 'UTF-8') ?></div>
@@ -111,11 +120,15 @@ unset($_SESSION['app_find_flash']);
             <div class="row my-4">
               <!-- Small table -->
               <div class="col-md-12">
+                <?php if (!$applications): ?>
+                  <section class="block"><?= ui_empty('You have not applied for a child yet', 'Start here, or find an application you made on the school\'s admissions page below.', 'file-plus',
+                    '<a class="btn btn-primary" href="apply.php">Start application</a>') ?></section>
+                <?php else: ?>
                 <div class="card shadow">
                   <div class="card-body">
 
                     <!-- table -->
-                    <table class="table datatables" id="dataTable-1">
+                    <table class="table datatables" id="dataTable-1" data-title="Applicant Name" data-sum="Class Applied,Application Status">
                       <thead>
                         <tr>
                           <th>#</th>
@@ -133,23 +146,6 @@ unset($_SESSION['app_find_flash']);
 
                       <tbody>
                         <?php
-                        try {
-                          // Prepare SQL statement to fetch student data
-                          $sql = "SELECT a.*, CONCAT(a.student_firstName, ' ', a.student_lastName) AS student_name, CONCAT(a.father_firstName, ' ', a.father_lastName) AS father_name, CONCAT(a.mother_firstName, ' ', a.mother_lastName) AS mother_name, c.class
-            FROM applications a
-            LEFT JOIN classes c ON a.class_id = c.id WHERE a.email = :email";
-                          $stmt = $pdo->prepare($sql);
-                          $stmt->bindParam('email', $user_email);
-                          $stmt->execute();
-                          // The email alone is not proof (anyone can register with any address).
-                          $applications = array_values(array_filter($stmt->fetchAll(PDO::FETCH_ASSOC), fn($a) => parent_app_can_open($pdo, (int) $user_id, $a)));
-                        } catch (PDOException $e) {
-                          // The details go to the server log, not to the page.
-                          error_log('parent applications: ' . $e->getMessage());
-                          echo 'This information could not be loaded. Please try again later.';
-                          die();
-                        }
-
                         foreach ($applications as $index => $application) : ?>
                           <tr>
                             <td>
@@ -195,6 +191,7 @@ unset($_SESSION['app_find_flash']);
                     </table>
                   </div>
                 </div>
+                <?php endif; ?>
               </div> <!-- simple table -->
               <div class="col-md-12 mt-3">
                 <div class="card shadow">
@@ -217,29 +214,6 @@ unset($_SESSION['app_find_flash']);
 
       <!-- Notifications modal -->
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
-
-
-
-
-
- <!-- new event modal -->
-
-      <!--Admit confirmation Modal -->
-      <div class="modal fade" id="confirmationModel" tabindex="-1" role="dialog" aria-labelledby="confirmationModelTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-          <div class="modal-content">
-            <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="confirmationModelTitle">Class Role Already Assigned</h5>
-            </div>
-            <div class="modal-body">This Role Is Already Assigned to another teacher, do you want to change teacher
-              assign to this role?</div>
-            <div class="modal-footer">
-              <button type="button" class="btn mb-2 btn-secondary" data-dismiss="modal">Cancel</button>
-              <button type="button" class="btn mb-2 btn-primary" id="force_assign">Change Role</button>
-            </div>
-          </div>
-        </div>
-      </div>
 
 
     </main> <!-- main -->

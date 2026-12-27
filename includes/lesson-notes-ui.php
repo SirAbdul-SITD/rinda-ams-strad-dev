@@ -204,7 +204,7 @@ if (!function_exists('ln_ui_post')) {
         $week = (int) ($_POST['week'] ?? 0);
         $topic = trim((string) ($_POST['topic'] ?? ''));
         if (!$subject) {
-            $fail('Choose one of your subjects first.');
+            $fail('Choose a subject first.');
         }
         if ($term < 1 || $term > 3 || $week < 1 || $week > LN_WEEKS || $topic === '') {
             $fail('Choose the term and week, and type the topic first.');
@@ -473,7 +473,7 @@ if (!function_exists('ln_ui_post')) {
     <?php if ($n && $n['status'] === 'returned' && $n['review_comment']): ?>
       <div class="alert alert-danger"><strong>Returned by <?= asg_h($n['reviewer_name'] ?: 'the school') ?>:</strong> <?= nl2br(asg_h($n['review_comment'])) ?></div>
     <?php endif; ?>
-    <?php if (!$subjects): ?><div class="alert alert-warning">You have no subjects assigned yet. Ask the school to assign your subjects (Academics > Subjects).</div><?php endif; ?>
+    <?php if (!$subjects): ?><div class="alert alert-warning">You have no subjects or class yet. Ask the school office to add you to a subject or a class.</div><?php endif; ?>
     <form method="post" class="card shadow-sm" id="lnForm" action="<?= asg_h($v['self']) ?>">
       <input type="hidden" name="csrf_token" value="<?= asg_h(ln_ui_csrf()) ?>">
       <?php if ($n): ?><input type="hidden" name="id" value="<?= (int) $n['id'] ?>"><?php endif; ?>
@@ -746,7 +746,7 @@ if (!function_exists('ln_ui_post')) {
         $all = asg_subjects($pdo, null);
         foreach ($all as $s) {
             if ((int) $s['id'] === $subjectId) {
-                if ($edit && $v['kind'] === 'staff' && !in_array($subjectId, array_map(fn($x) => (int) $x['id'], asg_subjects($pdo, (int) $v['id'])), true)) {
+                if ($edit && $v['kind'] === 'staff' && !in_array($subjectId, array_map(fn($x) => (int) $x['id'], asg_subjects($pdo, (int) $v['id'], true)), true)) {
                     throw new RuntimeException('Only the teacher of this subject, or management, can change its scheme of work.');
                 }
                 return $s;
@@ -758,7 +758,7 @@ if (!function_exists('ln_ui_post')) {
     function ln_scheme_html(PDO $pdo, array $v): string
     {
         $all = asg_subjects($pdo, null);
-        $mine = $v['kind'] === 'staff' ? array_map(fn($x) => (int) $x['id'], asg_subjects($pdo, (int) $v['id'])) : null;
+        $mine = $v['kind'] === 'staff' ? array_map(fn($x) => (int) $x['id'], asg_subjects($pdo, (int) $v['id'], true)) : null;
         [$session, $curTerm] = asg_current_term($pdo);
         $subjectId = (int) ($_GET['subject_id'] ?? 0);
         $term = (int) ($_GET['term'] ?? ($curTerm ?: 1));

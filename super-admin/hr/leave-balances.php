@@ -43,7 +43,7 @@ rinda_ui_menu();
   <div class="container-fluid">
     <div class="row justify-content-center">
       <div class="col-12">
-        <?= dash_header('Leave balances ' . $year, 'Days left of each leave type this year (weekdays only)',
+        <?= dash_header('Leave Balances ' . $year, 'Days left of each leave type this year (weekdays only)',
             '<a class="btn btn-outline-secondary mr-1" href="?year=' . ($year - 1) . '" aria-label="Previous year"><span class="fe fe-chevron-left"></span></a>'
             . '<a class="btn btn-outline-secondary mr-2" href="?year=' . ($year + 1) . '" aria-label="Next year"><span class="fe fe-chevron-right"></span></a>'
             . '<a class="btn btn-outline-primary" href="?year=' . $year . '&download=1"><span class="fe fe-download mr-1"></span>Download</a>') ?>

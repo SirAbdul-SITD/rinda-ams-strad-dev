@@ -1,16 +1,11 @@
 <?php require('../settings.php');
-if (isset($_POST['session']) && isset($_POST['term'])) {
-  $session = $_POST['session'];
-  $term = $_POST['term'];
-
-  if ($term == 1) {
-    $term_name = 'First Term';
-  } elseif ($term == 2) {
-    $term_name = 'Second Term';
-  } elseif ($term == 3) {
-    $term_name = 'Third Term';
-  }
+require_once __DIR__ . '/../../includes/mark-limit.php';
+$past = marks_past_term();
+if (!$past) {
+  header('Location: past-results.php');
+  exit;
 }
+[$session, $term, $term_name] = $past;
 ?>
 <!doctype html>
 <html lang="en">
@@ -93,9 +88,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="page-title">Assigned Subjects</h2>
-                <p class="mb-3">The following subjects are assigned to you, Please select a subject to update assessment
-                  marks for <?= htmlspecialchars((string) $term_name, ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?> Session</p>
+                <h2 class="page-title">Edit Past Results: by Subject</h2>
+                <p class="mb-3">Choose a subject to change its marks for <?= htmlspecialchars((string) $term_name, ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?> Session</p>
               </div>
             </div>
 
@@ -176,13 +170,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                 <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <form action="past-subject-assessment.php" method="POST">
-                                  <input type="hidden" name="subject" value="<?= $subject['id']; ?>">
-                                  <input type="hidden" name="session" value="<?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?>">
-                                  <input type="hidden" name="term" value="<?= htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') ?>">
-                                  <button type="submit" class="btn  w-100 btn-primary"><i
-                                      class="fe fe-check-circle fe-16"></i> Process subject assessment</button>
-                                </form>
+                                <a href="past-subject-assessment.php?<?= htmlspecialchars(http_build_query(['subject' => (int) $subject['id'], 'session' => $session, 'term' => $term]), ENT_QUOTES, 'UTF-8') ?>" class="btn w-100 btn-primary"><i class="fe fe-check-circle fe-16" aria-hidden="true"></i> Edit marks</a>
 
                               </td>
                             </tr>

@@ -12,7 +12,7 @@ if (isset($_POST['student']) && is_numeric($_POST['student']) && parent_owns_stu
 
     try {
         // Prepare and execute the query to fetch student information
-        // Only what the Dependant profile shows. (This used to return every column of
+        // Only what the child's profile shows. (This used to return every column of
         // the row, including the pupil's password hash and one-time code.)
         $query = "SELECT s.id, s.admission_no, s.firstName, s.lastName, s.gender, s.dob, s.class_id, s.photo, s.religion,
                          s.bloodGroup, s.height, s.weight, s.disorder, s.email, s.phoneNumber, s.address, s.city, s.state,

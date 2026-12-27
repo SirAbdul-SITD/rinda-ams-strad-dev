@@ -1,4 +1,6 @@
-<?php require('../settings.php'); ?>
+<?php require('../settings.php');
+require_once __DIR__ . '/../../includes/mark-limit.php';
+?>
 <!doctype html>
 <html lang="en">
 
@@ -36,7 +38,7 @@
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">Mark by Student</h2>
+                <h2 class="mb-2 page-title">Enter marks by pupil</h2>
                 <p class="mb-3">Choose a student to enter or update their assessment marks for the current term.</p>
               </div>
 
@@ -94,12 +96,7 @@
                               <?= htmlspecialchars((string) ($student['teacher_name'] ?? '') !== '' ? (string) $student['teacher_name'] : 'No teacher', ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <form action="student-assessment.php" method="POST">
-                                <input type="hidden" name="student" value="<?= $student['id']; ?>">
-                                <input type="hidden" name="class_id" value="<?= $student['class_id']; ?>">
-                                <button type="submit" class="btn  w-100 btn-primary"><i
-                                    class="fe fe-user-check fe-16"></i> Process student assessment</button>
-                              </form>
+                              <a href="student-assessment.php?<?= htmlspecialchars(http_build_query(['student' => (int) $student['id'], 'class_id' => (int) $student['class_id']]), ENT_QUOTES, 'UTF-8') ?>" class="btn w-100 btn-primary"><i class="fe fe-edit-3 fe-16" aria-hidden="true"></i> Enter marks</a>
 
                             </td>
                           </tr>
@@ -129,15 +126,7 @@
   <script src='../js/jquery.stickOnScroll.js'></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
-  </script>
+  <?= marks_list_script(3) ?>
   <script src="../js/apps.js"></script>
 </body>
 

@@ -1,7 +1,8 @@
 <?php
-// Dependant profile: one of the signed-in parent's own children (opened by admission number).
+// Child's profile: one of the signed-in parent's own children (opened by admission number).
 require('../settings.php');
 require_once __DIR__ . '/../includes/own-child.php';
+require_once __DIR__ . '/../includes/children.php';
 
 $admission_no = $_POST['admission_no'] ?? $_GET['admission_no'] ?? ''; // from a list, a link or the search box
 $admission_no = is_string($admission_no) ? $admission_no : '';
@@ -17,14 +18,9 @@ $stmt->execute([$student_id]);
 $student = $stmt->fetch(PDO::FETCH_ASSOC);
 
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
-// Show "Not set" for empty values (escaped).
-function displayIfEmpty($value)
-{
-  return ($value === null || $value === '' || $value === '0000-00-00') ? 'Not set' : htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
-}
 function getTermName($term)
 {
-  return [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'][(int) $term] ?? 'Unknown Term';
+  return [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'][(int) $term] ?? '';
 }
 // students.session holds either the session text (2024/2025) or an old sessions.id.
 function getSessionName(PDO $pdo, $value)
@@ -42,7 +38,30 @@ function getSessionName(PDO $pdo, $value)
   return $value;
 }
 
-$page_title = 'Dependant | ' . ($SCH['name'] ?? 'Rinda');
+// Only what the school has filled in is listed; one line below offers to send the rest.
+$details = $missing = [];
+if ($student) {
+  foreach ([
+    'Class' => $student['class'] ?? '', 'Admission No.' => $student['admission_no'] ?? '', 'Gender' => $student['gender'] ?? '', 'Date of Birth' => $student['dob'] ?? '',
+    'Religion' => $student['religion'] ?? '', 'Blood Group' => $student['bloodGroup'] ?? '', 'Height' => $student['height'] ?? '',
+    'Weight' => $student['weight'] ?? '', 'Disorder' => $student['disorder'] ?? '',
+    'Email' => $student['email'] ?? '', 'Phone Number' => $student['phoneNumber'] ?? '',
+    'Admitted Term' => getTermName($student['term'] ?? 0), 'Admitted Session' => getSessionName($pdo, $student['session'] ?? ''), 'Admission Date' => $student['join_date'] ?? '',
+    'Address' => $student['address'] ?? '', 'City' => $student['city'] ?? '', 'State' => $student['state'] ?? '', 'Country' => $student['country'] ?? '',
+  ] as $label => $value) {
+    $value = trim((string) $value);
+    if ($value === '' || $value === '0000-00-00') {
+      if (!in_array($label, ['Class', 'Disorder', 'Admitted Term', 'Admitted Session', 'Admission Date'], true)) { // those are not the parent's to send
+        $missing[] = $label;
+      }
+    } else {
+      $details[$label] = in_array($label, ['Date of Birth', 'Admission Date'], true) && preg_match('/^\d{4}-\d\d-\d\d/', $value) && strtotime($value)
+        ? date('j M Y', strtotime($value)) : ($label === 'Gender' ? ucfirst($value) : $value);
+    }
+  }
+}
+$name = $student ? parent_child_name($student) : '';
+$page_title = ($name ?: 'My child') . ' | ' . ($SCH['name'] ?? 'Rinda');
 ?>
 <!doctype html>
 <html lang="en">
@@ -50,90 +69,46 @@ $page_title = 'Dependant | ' . ($SCH['name'] ?? 'Rinda');
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_top(['title' => $name ?: 'My child']); ?>
     <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="page-title">Dependant Profile</h2>
-              </div>
+      <div class="container-fluid" id="studentInfoWindow">
+        <?php if ($student): ?>
+          <div class="phead">
+            <div class="person">
+              <?= parent_child_avatar($student, 'lg') ?>
+              <div class="person-text"><h1 class="page-title"><?= $h($name) ?></h1>
+                <p><?= $h(trim(($student['class'] ?? 'No class') . ' · ' . $student['admission_no'], ' ·')) ?></p></div>
             </div>
-
-            <div class="col-md-12 mb-12 my-3" id="studentInfoWindow">
-              <div class="card profile shadow">
-                <div class="card-body my-4">
-                  <?php if ($student) {
-                    if (empty($student['photo'])) {
-                      $pic = ($student['gender'] ?? '') === 'female' ? '2.jpeg' : '1.jpeg';
-                    } else {
-                      $pic = $student['photo'];
-                    }
-                    $rows = [
-                      ['Class', $student['class'] ?? ''], ['Gender', $student['gender'] ?? ''], ['Date of Birth', $student['dob'] ?? ''],
-                      ['Religion', $student['religion'] ?? ''], ['Blood Group', $student['bloodGroup'] ?? ''], ['Height', $student['height'] ?? ''],
-                      ['Weight', $student['weight'] ?? ''], ['Disorder', $student['disorder'] ?? ''],
-                    ];
-                    $rows2 = [
-                      ['Email', $student['email'] ?? ''], ['Phone Number', $student['phoneNumber'] ?? ''],
-                      ['Admitted Term', getTermName($student['term'] ?? 0)], ['Admitted Session', getSessionName($pdo, $student['session'] ?? '')],
-                      ['Address', $student['address'] ?? ''], ['City', $student['city'] ?? ''], ['State', $student['state'] ?? ''], ['Country', $student['country'] ?? ''],
-                    ];
-                  ?>
-                    <div class="row align-items-center">
-                      <div class="col-md-3 text-center mb-5">
-                        <span class="avatar avatar-xl mb-2">
-                          <img src="<?= $h($SCH['site_url'] ?? '') ?>/uploads/student-profiles/<?= $h(rawurlencode($pic)) ?>" alt="Profile picture" class="avatar-img rounded-circle">
-                        </span>
-                        <div class="col-12">
-                          <h5 class="mt-3 student-name"><?= $h(trim(($student['firstName'] ?? '') . ' ' . ($student['lastName'] ?? ''))) ?></h5>
-                          <p class="mt-3"><span class="badge badge-dark student-grade"><?= $h($student['admission_no'] ?? '') ?></span></p>
-                        </div>
-                      </div>
-
-                      <div class="col">
-                        <div class="row mb-4">
-                          <div class="col-md-7">
-                            <?php foreach ($rows as [$label, $value]): ?>
-                              <div class="row">
-                                <p class="text-muted"><?= $h($label) ?>: </p>
-                                <p class="ml-1"><?= displayIfEmpty($value) ?></p>
-                              </div>
-                            <?php endforeach; ?>
-                          </div>
-                          <div class="col">
-                            <?php foreach ($rows2 as [$label, $value]): ?>
-                              <div class="row">
-                                <p class="text-muted"><?= $h($label) ?>: </p>
-                                <p class="ml-1"><?= displayIfEmpty($value) ?></p>
-                              </div>
-                            <?php endforeach; ?>
-                          </div>
-                        </div>
-
-                        <div class="row mb-2">
-                          <span class="mb-0">Admission Date <span id="student-joined"><?= displayIfEmpty($student['join_date'] ?? '') ?></span></span>
-                        </div>
-                        <div class="row mb-2">
-                          <form class="m-1" action="past-results.php" method="post">
-                            <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
-                            <button type="submit" class="btn mb-2 btn-outline-success">View Past Results</button>
-                          </form>
-                        </div>
-                      </div>
-                    </div>
-                  <?php } else { ?>
-                    <p class="text-muted mb-0">Student data not found.</p>
-                  <?php } ?>
-                </div> <!-- / .card-body -->
-              </div> <!-- / .card -->
-            </div>
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
+          </div>
+          <nav class="quick" aria-label="<?= $h($name) ?>">
+            <?php foreach ([
+              ['past-results.php?child=' . $student_id, 'award', 'Results'],
+              ['invoice.php?child=' . $student_id, 'credit-card', 'Fees'],
+              ['assignments.php', 'clipboard', 'Homework'],
+              ['attendance.php?child=' . $student_id, 'check-square', 'Attendance'],
+              ['timetable.php', 'clock', 'Timetable'],
+            ] as [$href, $icon, $label]): ?>
+              <a href="<?= $h($href) ?>"><span class="row-ico"><i class="fe fe-<?= $icon ?>" aria-hidden="true"></i></span><?= $h($label) ?></a>
+            <?php endforeach; ?>
+          </nav>
+          <section class="block">
+            <header class="block-head"><h2>Details the school has</h2></header>
+            <ul class="rows">
+              <?php foreach ($details as $label => $value): ?>
+                <li><span class="row-main"><small><?= $h($label) ?></small><strong><?= $h($value) ?></strong></span></li>
+              <?php endforeach; ?>
+              <?php if ($missing): ?>
+                <li><span class="row-main">Some details are missing: <?= $h(implode(', ', array_map('strtolower', $missing))) ?>.
+                  <a href="support.php?<?= $h(http_build_query(['subject' => 'Details for ' . $name])) ?>">Send them to the school</a></span></li>
+              <?php endif; ?>
+            </ul>
+          </section>
+        <?php else: ?>
+          <p class="text-muted mb-0">Student data not found.</p>
+        <?php endif; ?>
       </div> <!-- .container-fluid -->
-    </main>
+    </main> <!-- main -->
   </div> <!-- .wrapper -->
   <?php include('../includes/footer.php'); ?>
 </body>

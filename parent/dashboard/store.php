@@ -223,12 +223,12 @@
 
       <div class="container-fluid">
         <div class="row justify-content-center">
-          <div class="col-11">
+          <div class="col-12">
             <!-- Small table -->
-            <div class="col-md-12 my-4">
-              <div class="row align-items-center my-3">
+            <div>
+              <div class="row align-items-center mb-3">
                 <div class="col">
-                  <h2 class="h4 mb-1">Shop Products</h2>
+                  <h1 class="page-title mb-0">Store</h1>
                 </div>
                 <div class="col-auto"><a href="orders.php">
                     <button type="button" class="btn btn-primary">

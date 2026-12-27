@@ -44,32 +44,31 @@ $full_name = isset($full_name) && is_string($full_name) && $full_name !== '' ? $
 $account_type = isset($account_type) && is_string($account_type) && $account_type !== '' ? $account_type : 'Super Admin';
 
 // ---- Helpers (moved outside if blocks) ----
-function displayIfEmpty(?string $value): string
-{
-  $v = trim((string) $value);
-  return $v === '' ? 'Nil' : $v;
-}
-
 function getTermName(int $term): string
 {
   return match ($term) {
     1 => 'First Term',
     2 => 'Second Term',
     3 => 'Third Term',
-    default => 'Unknown Term',
+    default => '',
   };
 }
 
-function getSessionName(PDO $pdo, int $sessionId): string
+// The year is kept as written ("2025/2026"); older records keep the id of the year.
+function getSessionName(PDO $pdo, string $session): string
 {
+  if (!ctype_digit($session)) {
+    return $session;
+  }
+  $sessionId = (int) $session;
   try {
     $stmt = $pdo->prepare("SELECT session FROM sessions WHERE id = :id LIMIT 1");
     $stmt->execute([':id' => $sessionId]);
     $row = $stmt->fetch();
-    return $row && isset($row['session']) ? (string) $row['session'] : 'Unknown Session';
+    return $row && isset($row['session']) ? (string) $row['session'] : '';
   } catch (Throwable $e) {
     error_log('[student.php] getSessionName failed: ' . $e->getMessage());
-    return 'Unknown Session';
+    return '';
   }
 }
 
@@ -106,7 +105,7 @@ try {
       s.status,
       c.class AS class_name
     FROM students s
-    INNER JOIN classes c ON s.class_id = c.id
+    LEFT JOIN classes c ON s.class_id = c.id
     WHERE s.admission_no = :admission_no
     LIMIT 1
   ";
@@ -116,6 +115,49 @@ try {
 } catch (Throwable $e) {
   error_log('[student.php] Failed loading student: ' . $e->getMessage());
   $load_error = true;
+}
+
+// ---- What the page shows ----
+$parents = $details = $missing = [];
+$fees = null;
+$name = $photo = '';
+$owed = 0.0;
+if ($student) {
+  require_once __DIR__ . '/../../includes/student-fees.php';
+  $fees = student_fees_summary($pdo, (int) $student['id'], (string) $curr_session, (int) $term);
+  $owed = $fees['owed'] + $fees['svc']['owed'];
+  $name = trim(($student['firstName'] ?? '') . ' ' . ($student['lastName'] ?? '')) ?: 'Student';
+  $photo = !empty($student['photo']) ? '../../uploads/student-profiles/' . rawurlencode(basename((string) $student['photo'])) : '';
+  try {
+    $stmt = $pdo->prepare("SELECT p.id, p.firstName, p.lastName, p.phoneNumber, MAX(ps.relationship_type) AS relationship
+        FROM parent_student ps INNER JOIN parents p ON p.id = ps.parent_id AND COALESCE(p.status, 1) = 1
+        WHERE ps.student_id = ? AND ps.status = 1 GROUP BY p.id, p.firstName, p.lastName, p.phoneNumber ORDER BY p.id");
+    $stmt->execute([(int) $student['id']]);
+    $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);
+  } catch (Throwable $e) {
+    error_log('[student.php] Failed loading parents: ' . $e->getMessage());
+  }
+  $day = static function (?string $d): string {
+    $t = $d !== null && $d !== '' && !str_starts_with($d, '0000') ? strtotime($d) : false;
+    return $t ? date('j F Y', $t) : trim((string) $d, '0- ');
+  };
+  $all = [
+    'Gender' => $student['gender'], 'Date of birth' => $day($student['dob']), 'Religion' => $student['religion'],
+    'Blood group' => $student['bloodGroup'], 'Height' => $student['height'] ? $student['height'] . ' cm' : '',
+    'Weight' => $student['weight'] ? $student['weight'] . ' kg' : '', 'Disorder' => $student['disorder'],
+    'Email' => $student['email'], 'Phone number' => $student['phoneNumber'], 'Address' => $student['address'],
+    'City' => $student['city'], 'State' => $student['state'], 'Country' => $student['country'],
+    'Admission date' => $day($student['join_date']), 'Admitted term' => getTermName((int) $student['term']),
+    'Admitted year' => getSessionName($pdo, (string) $student['session']),
+  ];
+  foreach ($all as $label => $value) {
+    $value = trim((string) $value);
+    if ($value !== '') {
+      $details[$label] = $value;
+    } elseif ($label !== 'Disorder') { // most children have none
+      $missing[] = mb_strtolower($label);
+    }
+  }
 }
 ?>
 <!doctype html>
@@ -212,233 +254,113 @@ try {
         <div class="row justify-content-center">
           <div class="col-12">
 
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="page-title">Student Profile</h2>
-              </div>
-            </div>
-
             <?php if ($load_error): ?>
               <div class="alert alert-danger">Could not load student right now. Please refresh.</div>
-            <?php endif; ?>
+            <?php elseif (!$student): ?>
+              <h1 class="page-title">Student Profile</h1>
+              <?= ui_empty('Student not found', 'No student has the admission number ' . $admission_no . '.', 'user-x', '<a class="btn btn-primary" href="students.php">All students</a>') ?>
+            <?php else: ?>
+              <div class="person mb-4">
+                <?= ui_avatar($name, $photo, 'lg') ?>
+                <div class="person-text">
+                  <h1 class="page-title mb-1"><?= e($name) ?></h1>
+                  <span class="text-muted"><?= e((string) ($student['class_name'] ?? '') ?: 'No class') ?> &middot; <?= e((string) $student['admission_no']) ?></span>
+                  <?php if ((int) $student['status'] !== 1): ?><span class="badge badge-danger ml-1">Disabled</span><?php endif; ?>
+                </div>
+              </div>
 
-            <div class="col-md-12 mb-12 my-3" id="studentInfoWindow">
-              <div class="card profile shadow">
-                <div class="card-body my-4">
-                  <div class="row align-items-center">
-
-                    <?php if ($student): ?>
-                      <div class="col-md-3 text-center mb-5">
-                        <a href="#!" class="avatar avatar-xl">
-                          <?php if (!empty($student['photo'])): ?>
-                            <img
-                              src="../../uploads/student-profiles/<?= htmlspecialchars((string) $student['photo'], ENT_QUOTES, 'UTF-8'); ?>"
-                              alt="Student Photo" class="avatar-img rounded-circle">
-
-                          <?php elseif ($student['gender'] === 'Male'): ?>
-                            <img src="../../uploads/student-profiles/1.jpeg" alt="Male Student"
-                              class="avatar-img rounded-circle">
-
-                          <?php elseif ($student['gender'] === 'Female'): ?>
-                            <img src="../../uploads/student-profiles/2.jpeg" alt="Female Student"
-                              class="avatar-img rounded-circle">
-
-                          <?php else: ?>
-                            <img src="../../uploads/student-profiles/1.jpeg" alt="Student"
-                              class="avatar-img rounded-circle">
-                          <?php endif; ?>
-                        </a>
-                      </div>
-
-                      <div class="col">
-                        <div class="row align-items-center">
-                          <div class="col-md-7">
-                            <h4 class="mb-1 student-name">
-                              <?= e(displayIfEmpty(($student['firstName'] ?? '') . ' ' . ($student['lastName'] ?? ''))); ?>
-                            </h4>
-                            <p class="mb-3">
-                              <span class="badge badge-dark student-grade">
-                                <?= e(displayIfEmpty((string) ($student['admission_no'] ?? ''))); ?>
-                              </span>
-                            </p>
-                          </div>
-                          <div class="col"></div>
-                        </div>
-
-                        <div class="row mb-4">
-                          <div class="col-md-7">
-                            <div class="row">
-                              <p class="text-muted">Class: </p>
-                              <p class="student-class"><?= e(displayIfEmpty((string) ($student['class_name'] ?? ''))); ?>
-                              </p>
-                            </div>
-                            <div class="row">
-                              <p class="text-muted">Gender: </p>
-                              <p class="student-gender"><?= e(displayIfEmpty((string) ($student['gender'] ?? ''))); ?></p>
-                            </div>
-                            <div class="row">
-                              <p class="text-muted">Date of Birth: </p>
-                              <p class="student-dob"><?= e(displayIfEmpty((string) ($student['dob'] ?? ''))); ?></p>
-                            </div>
-                            <div class="row">
-                              <p class="text-muted">Religion: </p>
-                              <p class="student-religion"><?= e(displayIfEmpty((string) ($student['religion'] ?? ''))); ?>
-                              </p>
-                            </div>
-                            <div class="row">
-                              <p class="text-muted">Blood Group: </p>
-                              <p class="student-blood-group">
-                                <?= e(displayIfEmpty((string) ($student['bloodGroup'] ?? ''))); ?>
-                              </p>
-                            </div>
-                            <div class="row">
-                              <p class="text-muted">Height: </p>
-                              <p class="student-height"><?= e(displayIfEmpty((string) ($student['height'] ?? ''))); ?></p>
-                            </div>
-                            <div class="row">
-                              <p class="text-muted">Weight: </p>
-                              <p class="student-weight"><?= e(displayIfEmpty((string) ($student['weight'] ?? ''))); ?></p>
-                            </div>
-                            <div class="row">
-                              <p class="text-muted">Disorder: </p>
-                              <p class="student-disorder"><?= e(displayIfEmpty((string) ($student['disorder'] ?? ''))); ?>
-                              </p>
-                            </div>
-                          </div>
-
-                          <div class="col">
-                            <div class="row">
-                              <p class="text-muted">Email: </p>
-                              <p class="student-email"><?= e(displayIfEmpty((string) ($student['email'] ?? ''))); ?></p>
-                            </div>
-                            <div class="row">
-                              <p class="text-muted">Phone Number: </p>
-                              <p class="student-phone"><?= e(displayIfEmpty((string) ($student['phoneNumber'] ?? ''))); ?>
-                              </p>
-                            </div>
-                            <div class="row">
-                              <p class="text-muted">Admitted Term: </p>
-                              <p class="student-admitted-term">
-                                <?= e(displayIfEmpty(getTermName((int) ($student['term'] ?? 0)))); ?>
-                              </p>
-                            </div>
-                            <div class="row">
-                              <p class="text-muted">Admitted Session: </p>
-                              <p class="student-admitted-session">
-                                <?= e(displayIfEmpty(getSessionName($pdo, (int) ($student['session'] ?? 0)))); ?>
-                              </p>
-                            </div>
-                            <div class="row">
-                              <p class="text-muted">Address: </p>
-                              <p class="student-address"><?= e(displayIfEmpty((string) ($student['address'] ?? ''))); ?>
-                              </p>
-                            </div>
-                            <div class="row">
-                              <p class="text-muted">City: </p>
-                              <p class="student-city"><?= e(displayIfEmpty((string) ($student['city'] ?? ''))); ?></p>
-                            </div>
-                            <div class="row">
-                              <p class="text-muted">State: </p>
-                              <p class="student-state"><?= e(displayIfEmpty((string) ($student['state'] ?? ''))); ?></p>
-                            </div>
-                            <div class="row">
-                              <p class="text-muted">Country: </p>
-                              <p class="student-country"><?= e(displayIfEmpty((string) ($student['country'] ?? ''))); ?>
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div class="row">
-                          <div class="col-md-4 mb-2">
-                            <span class="mb-0">Admission Date <span
-                                id="student-joined"><?= e(displayIfEmpty((string) ($student['join_date'] ?? ''))); ?></span></span>
-                          </div>
-
-                          <div class="row mb-2">
-                            <form class="m-1" action="edit_student.php" method="post">
-                              <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-                              <input type="hidden" name="admission_no" value="<?= e((string) $admission_no); ?>">
-                              <button type="submit" class="btn mb-2 btn-outline-primary">Edit Profile</button>
-                            </form>
-
-                            <form class="m-1" action="manage_parents.php" method="post">
-                              <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-                              <input type="hidden" name="id" value="<?= (int) $student['id']; ?>">
-                              <button type="submit" class="btn mb-2 btn-outline-primary">Manage Parents</button>
-                            </form>
-
-                            <a class="m-1 btn mb-2 btn-outline-primary" href="attendance.php?id=<?= (int) $student['id']; ?>">Attendance</a>
-
-                            <form class="m-1" action="class_management.php" method="post">
-                              <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-                              <input type="hidden" name="id" value="<?= (int) $student['id']; ?>">
-                              <button type="submit" class="btn mb-2 btn-outline-primary">Manage Class</button>
-                            </form>
-
-                            <?php if ((int) $student['status'] === 1): ?>
-                              <form class="m-1" id="change-student-status" method="post">
-                                <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-                                <input type="hidden" name="studentId" value="<?= (int) $student['id']; ?>">
-                                <input type="hidden" name="status" value="0">
-                                <button type="submit" class="change-status btn mb-2 btn-outline-danger">Disable
-                                  Student</button>
-                              </form>
-                            <?php else: ?>
-                              <form class="m-1" id="change-student-status" method="post">
-                                <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-                                <input type="hidden" name="studentId" value="<?= (int) $student['id']; ?>">
-                                <input type="hidden" name="status" value="1">
-                                <button type="submit" class="change-status btn mb-2 btn-outline-success">Enable
-                                  Student</button>
-                              </form>
-                            <?php endif; ?>
-
-                          </div>
-                        </div>
-
-                      </div>
-                    <?php else: ?>
-                      <div class="col-12">
-                        <div class="alert alert-warning mb-0">Student data not found.</div>
-                      </div>
+              <div class="grid-2">
+                <div class="stats">
+                  <a class="stat" href="#studentFees">
+                    <span class="stat-label"><i class="fe fe-credit-card" aria-hidden="true"></i><?= $owed > 0 ? 'Owes' : 'Fees' ?></span>
+                    <span class="stat-value <?= $owed > 0 ? 'text-danger' : 'text-success' ?>">₦<?= number_format($owed, 2) ?></span>
+                    <span class="stat-meta"><?= $owed > 0 ? 'See each term below' : ($fees['invoices'] ? 'Nothing left to pay' : 'No invoices yet') ?></span>
+                  </a>
+                </div>
+                <section class="block">
+                  <header class="block-head"><h2>Parents</h2><a href="manage_parents.php?id=<?= (int) $student['id'] ?>"><?= $parents ? 'Manage' : 'Add or link' ?></a></header>
+                  <div class="rows">
+                    <?php if (!$parents): ?>
+                      <div><span class="row-main text-muted">No parent is linked yet, so nobody sees this child in the parent portal.</span></div>
                     <?php endif; ?>
-                    <?php if (!empty($student['id'])) {
-                      require_once __DIR__ . '/../../includes/student-fees.php';
-                      echo '<div class="col-12 mt-3">' . student_fees_card($pdo, (int) $student['id'], (string) $curr_session, (int) $term) . '</div>';
-                    } ?>
+                    <?php foreach ($parents as $p): $tel = preg_replace('/[^0-9+]/', '', (string) $p['phoneNumber']); ?>
+                      <div>
+                        <span class="row-main"><strong><?= e(trim($p['firstName'] . ' ' . $p['lastName'])) ?></strong><small><?= e(implode(', ', array_filter([(string) $p['relationship'], (string) $p['phoneNumber']]))) ?></small></span>
+                        <?php if ($tel !== ''): ?><a class="btn btn-sm btn-outline-primary" href="tel:<?= e($tel) ?>" aria-label="Call <?= e(trim($p['firstName'] . ' ' . $p['lastName'])) ?>"><i class="fe fe-phone" aria-hidden="true"></i>Call</a><?php endif; ?>
+                      </div>
+                    <?php endforeach; ?>
+                  </div>
+                </section>
+              </div>
 
+              <div class="btn-row mb-4">
+                <form action="edit_student.php" method="post">
+                  <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                  <input type="hidden" name="admission_no" value="<?= e($admission_no); ?>">
+                  <button type="submit" class="btn btn-outline-primary"><i class="fe fe-edit-2" aria-hidden="true"></i>Edit</button>
+                </form>
+                <a class="btn btn-outline-primary" href="attendance.php?id=<?= (int) $student['id']; ?>"><i class="fe fe-check-square" aria-hidden="true"></i>Attendance</a>
+                <form action="class_management.php" method="post">
+                  <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                  <input type="hidden" name="id" value="<?= (int) $student['id']; ?>">
+                  <button type="submit" class="btn btn-outline-primary"><i class="fe fe-shuffle" aria-hidden="true"></i>Change class</button>
+                </form>
+                <div class="dropdown">
+                  <button type="button" class="btn btn-outline-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">More</button>
+                  <div class="dropdown-menu dropdown-menu-right">
+                    <form id="change-student-status" method="post">
+                      <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                      <input type="hidden" name="studentId" value="<?= (int) $student['id']; ?>">
+                      <input type="hidden" name="status" value="<?= (int) $student['status'] === 1 ? 0 : 1 ?>">
+                      <button type="submit" class="change-status dropdown-item <?= (int) $student['status'] === 1 ? 'text-danger' : '' ?>"><?= (int) $student['status'] === 1 ? 'Disable student' : 'Enable student' ?></button>
+                    </form>
                   </div>
                 </div>
               </div>
-            </div>
+
+              <?= student_fees_card($pdo, (int) $student['id'], (string) $curr_session, (int) $term, $fees) ?>
+
+              <section class="block" id="studentDetails">
+                <header class="block-head"><h2>Personal details</h2></header>
+                <div class="block-body">
+                  <dl class="kv">
+                    <?php foreach ($details as $label => $value): ?><dt><?= e($label) ?></dt><dd><?= e($value) ?></dd><?php endforeach; ?>
+                  </dl>
+                  <?php if ($missing): ?>
+                    <form class="mt-3" action="edit_student.php" method="post">
+                      <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                      <input type="hidden" name="admission_no" value="<?= e($admission_no); ?>">
+                      <span class="text-muted"><?= count($missing) === 1 ? '1 detail' : count($missing) . ' details' ?> missing: <?= e(implode(', ', $missing)) ?>.</span>
+                      <button type="submit" class="link-btn"><?= count($missing) === 1 ? 'Complete it' : 'Complete them' ?></button>
+                    </form>
+                  <?php endif; ?>
+                </div>
+              </section>
+            <?php endif; ?>
 
           </div>
         </div>
       </div>
 
-      <!-- Confirmation modal (unchanged) -->
+      <!-- Confirmation modal -->
       <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel">Confirmation</h5>
+              <h5 class="modal-title" id="exampleModalLabel"><?= $student && (int) $student['status'] !== 1 ? 'Enable this student?' : 'Disable this student?' ?></h5>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
-            <div class="modal-body">Are you sure you want to disable this student?</div>
+            <div class="modal-body"><?= $student && (int) $student['status'] !== 1 ? 'The student goes back on the class and student lists.' : 'The student is taken off the class and student lists. Nothing is deleted, and you can enable the student again.' ?></div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-              <button type="button" class="btn btn-danger confirm-remove">Change Status</button>
+              <button type="button" class="btn <?= $student && (int) $student['status'] !== 1 ? 'btn-primary' : 'btn-danger' ?> confirm-remove"><?= $student && (int) $student['status'] !== 1 ? 'Enable student' : 'Disable student' ?></button>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Notification modal (unchanged) -->
-      <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
 
       <!-- Notifications modal -->
       <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>

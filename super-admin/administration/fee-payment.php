@@ -89,6 +89,8 @@ if ($action === 'record') {
             fee_term_name((int) $inv['term']), (string) $inv['session'], $n($newPaid), $n($total), (string) $inv['status'], $newStatus));
 
     $left = max(0, $total - $newPaid);
+    // Shown at the top of the invoice page when it loads again.
+    $_SESSION['payment_flash'] = ['invoice' => $invoiceId, 'text' => $n($amount) . ' recorded. ' . ($left > 0 ? 'Balance ' . $n($left) . '.' : 'This invoice is now fully paid.')];
     fee_notice_parents($pdo, (int) $inv['student_id'], $invoiceId, 'payment',
         'Payment of ' . $n($amount) . ' received',
         fee_student_first($pdo, (int) $inv['student_id']) . ', ' . $inv['type'] . ' (' . fee_term_name((int) $inv['term']) . ' ' . $inv['session'] . '). '

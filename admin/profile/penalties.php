@@ -13,7 +13,7 @@ require __DIR__ . '/../includes/page-top.php';
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <h2 class="h4 mb-3 page-title">My Penalties</h2>
+            <div class="phead"><h1 class="page-title">My Penalties</h1></div>
             <div class="card shadow-sm mb-4">
               <div class="table-responsive">
                 <table class="table table-hover mb-0">

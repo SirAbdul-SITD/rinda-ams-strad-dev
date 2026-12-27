@@ -81,7 +81,7 @@
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="page-title">Subjects</h2>
+                <h2 class="page-title">My Subjects</h2>
               </div>
 
             </div>

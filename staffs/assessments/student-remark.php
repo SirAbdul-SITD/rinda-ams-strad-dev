@@ -5,29 +5,21 @@ require_once __DIR__ . '/../../includes/result-highest.php';
 require_once __DIR__ . '/../../includes/result-class.php';
 require_once __DIR__ . '/../../includes/result-teacher.php';
 require_once __DIR__ . '/../../includes/result-print.php';
+require_once __DIR__ . '/../../includes/mark-limit.php';
 $GRADING = grading_scale($pdo);
 $GRADE_BEST_CA = grading_best_ca($pdo);
 
 
-if (!isset($_POST['student'])) {
+if (!isset($_REQUEST['student'])) {
   header("Location: add-remarks.php");
   exit;
 } else {
   // A student id is a whole number; anything else (it is printed into the forms below) becomes 0.
-  $id = is_scalar($_POST['student']) ? (int) $_POST['student'] : 0;
+  $id = is_scalar($_REQUEST['student']) ? (int) $_REQUEST['student'] : 0;
 }
 
-if (isset($_POST['session']) && isset($_POST['term'])) {
-  $session = $_POST['session'];
-  $term = $_POST['term'];
-
-  if ($term == 1) {
-    $term_name = 'First Term';
-  } elseif ($term == 2) {
-    $term_name = 'Second Term';
-  } elseif ($term == 3) {
-    $term_name = 'Third Term';
-  }
+if ($past = marks_past_term()) { // else the current term
+  [$session, $term, $term_name] = $past;
 }
 
 // Only a class teacher of the student's class may open their result
@@ -51,7 +43,7 @@ if ($REMARK_DENIED) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Compile Results - Assessment | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Report card details - Assessment | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -123,11 +115,6 @@ if ($REMARK_DENIED) {
         <?= result_print_heading($school_name, $term_name, $session) ?>
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row align-items-center">
-              <div class="col">
-                <h2 class="page-title no-print">Update Result Info</h2>
-              </div>
-            </div>
             <?php
 
 
@@ -176,6 +163,37 @@ if ($REMARK_DENIED) {
               return empty($value) ? ": Nil" : ': ' . htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
             }
 
+            ?>
+            <?php
+            $near = '';
+            if ($student && !$RESULT_PAST) {
+              // The next pupil comes from the class this teacher is class teacher of (main or second).
+              $st = $pdo->prepare('SELECT class_id FROM assigned_classes WHERE teacher_id = ? AND class_id IN (?, ?) ORDER BY class_id = ? DESC LIMIT 1');
+              $st->execute([(int) $user_id, (int) $student['class_id'], (int) $student['2ndClass_id'], (int) $student['class_id']]);
+              if ($nearClass = $st->fetchColumn()) {
+                $near = marks_neighbour_links($pdo, $nearClass, $id, 'student-remark.php');
+              }
+            }
+            ?>
+            <div class="phead no-print">
+              <div>
+                <h2 class="page-title"><?= $student ? htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8') : 'Report card details' ?></h2>
+                <?php if ($student): ?>
+                  <p><?= htmlspecialchars(trim((string) $student['class']) . ', ' . $term_name . ' ' . $session, ENT_QUOTES, 'UTF-8') ?></p>
+                <?php endif; ?>
+              </div>
+              <?php if ($student): ?>
+                <div class="phead-actions">
+                  <button type="button" data-toggle="modal" data-target=".resultInfo" class="btn btn-primary">Edit report card details</button>
+                  <button type="button" data-toggle="modal" data-target=".resultComment" class="btn btn-secondary">Teachers' remarks</button>
+                  <button type="button" data-toggle="modal" data-target=".pastResults" class="btn btn-secondary">Past results</button>
+                  <button type="button" data-toggle="modal" data-target=".gradingModal" class="btn btn-secondary">Grading system</button>
+                  <button type="button" onclick="window.print()" class="btn btn-secondary"><span class="fe fe-printer mr-2" aria-hidden="true"></span>Print</button>
+                </div>
+              <?php endif; ?>
+            </div>
+            <?= $near ?>
+            <?php
             // Check if student data exists
             if ($student) {
               // Output the student data in the form
@@ -236,13 +254,13 @@ if ($REMARK_DENIED) {
                                 </p>
                               </div>
                               <div class="row">
-                                <p class="text-muted">Height At The Begining Of Term </p>
+                                <p class="text-muted">Height At The Beginning Of Term </p>
                                 <p class="student-religion">
                                   <?= displayIfEmpty($result_info['start_height'] ?? ''); ?>
                                 </p>
                               </div>
                               <div class="row">
-                                <p class="text-muted">Weight At The Begining Of Term </p>
+                                <p class="text-muted">Weight At The Beginning Of Term </p>
                                 <p class="student-blood-group">
                                   <?= displayIfEmpty($result_info['start_weight'] ?? ''); ?>
                                 </p>
@@ -312,7 +330,7 @@ if ($REMARK_DENIED) {
                                 </p>
                               </div>
                               <div class="row">
-                                <p class="text-muted">Class Teacher Assisstant </p>
+                                <p class="text-muted">Class Teacher Assistant </p>
                                 <p class="student-city">
                                   <?php
                                   $class_id = $student['class_id'];
@@ -327,30 +345,6 @@ if ($REMARK_DENIED) {
                                   <?= displayIfEmpty($result_info['office_held'] ?? ''); ?>
                                 </p>
                               </div>
-
-                            </div>
-                          </div>
-                          <div class="row ">
-                            <div class="row mb-2">
-
-
-                              <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".gradingModal"
-                                  class="btn mb-2 btn-outline-secondary">Grading System</button>
-                              </span>
-                              <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".resultInfo"
-                                  class="btn mb-2 btn-outline-success">Update Result Info</button>
-                              </span>
-                              <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".pastResults"
-                                  class="btn mb-2 btn-outline-success">Browse Past Results</button>
-                              </span>
-                              <span class="m-1">
-                                <button href="./#" data-toggle="modal" data-target=".resultComment"
-                                  class="btn mb-2 btn-outline-success">Facilitators Remarks</button>
-                              </span>
-                              <?= result_print_button() ?>
 
                             </div>
                           </div>
@@ -657,7 +651,7 @@ if ($REMARK_DENIED) {
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form id="view-past-result" method="POST" action="">
+        <form method="GET" action="student-remark.php">
           <div class="modal-body">
             <div class="row col-12">
               <div class="col-md-6">
@@ -713,7 +707,7 @@ if ($REMARK_DENIED) {
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">Facilitators Remarks</h5>
+          <h5 class="modal-title" id="exampleModalLabel">Teachers' remarks</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
@@ -787,7 +781,7 @@ if ($REMARK_DENIED) {
     <div class="modal-dialog modal-dialog-centered" role="document">
       <div class="modal-content">
         <div class="modal-header justify-content-center">
-          <h5 class="modal-title text-center" id="warningModelTitle">Update Result Info</h5>
+          <h5 class="modal-title text-center" id="warningModelTitle">Edit report card details</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
@@ -805,12 +799,12 @@ if ($REMARK_DENIED) {
                   <?php endif; ?>
                 </div>
                 <div class="form-group mb-3">
-                  <label for="startHeight">Begining Of Term Height:</label>
+                  <label for="startHeight">Beginning Of Term Height:</label>
                   <input type="number" id="startHeight" name="startHeight" value="<?= htmlspecialchars((string) ($result_info['start_height'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                     class="form-control" placeholder="cm">
                 </div>
                 <div class="form-group mb-3">
-                  <label for="startWeight">Begining Of Term Weight:</label>
+                  <label for="startWeight">Beginning Of Term Weight:</label>
                   <input type="number" id="startWeight" name="startWeight" value="<?= htmlspecialchars((string) ($result_info['start_weight'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                     class="form-control" placeholder="lb">
                 </div>
@@ -936,18 +930,16 @@ if ($REMARK_DENIED) {
             dataType: 'json',
             success: function (response) {
               if (response.success) {
-                displayPopup(response.message, true);
-                // Refresh the page after 2 seconds
-                setTimeout(function () {
-                  location.reload();
-                }, 2000);
+                $('.modal').modal('hide');
+                rindaToast(response.message, 'ok'); // stays on after the reload
+                location.reload();
               } else {
                 displayPopup(response.message, false);
               }
             },
             error: function (xhr, status, error) {
               console.log(xhr, status, error);
-              displayPopup(error);
+              displayPopup('Not saved. Check your connection and try again.', false);
             }
           });
         });
@@ -967,18 +959,16 @@ if ($REMARK_DENIED) {
             dataType: 'json',
             success: function (response) {
               if (response.success) {
-                displayPopup(response.message, true);
-                // Refresh the page after 2 seconds
-                setTimeout(function () {
-                  location.reload();
-                }, 2000);
+                $('.modal').modal('hide');
+                rindaToast(response.message, 'ok'); // stays on after the reload
+                location.reload();
               } else {
                 displayPopup(response.message, false);
               }
             },
             error: function (xhr, status, error) {
               console.log(xhr, status, error);
-              displayPopup(error);
+              displayPopup('Not saved. Check your connection and try again.', false);
             }
           });
         });
@@ -1145,6 +1135,7 @@ if ($REMARK_DENIED) {
       ]
     });
   </script>
+  <?= marks_empty_details_script() ?>
   <script src="../js/apps.js"></script>
 </body>
 

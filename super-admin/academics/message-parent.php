@@ -150,7 +150,7 @@ $mpH = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                   </div>
                 </div>
                 <?php else: ?>
-                  <a href="manage_parents.php" class="btn btn-outline-secondary">Back to Manage Parents</a>
+                  <a href="parents.php" class="btn btn-outline-secondary">Back to Parents</a>
                 <?php endif; ?>
               </div> <!-- /col -->
 

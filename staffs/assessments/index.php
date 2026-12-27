@@ -1,4 +1,5 @@
-<?php require('../settings.php'); ?>
+<?php require('../settings.php');
+require_once __DIR__ . '/../../includes/mark-limit.php'; ?>
 <!doctype html>
 <html lang="en">
 
@@ -80,9 +81,8 @@
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="page-title">Assigned Subjects</h2>
-                <p class="mb-3">The following subjects are assigned to you, Please select a subject to add or update
-                  their assessment marks</p>
+                <h2 class="page-title">Enter marks by subject</h2>
+                <p class="mb-3">Choose a subject to enter or change its marks for the current term.</p>
               </div>
             </div>
             <?php require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'staffs'); ?>
@@ -118,6 +118,7 @@
                     $stmt->bindValue(':me3', (int) $user_id, PDO::PARAM_INT);
                     $stmt->execute();
                     $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                    $progress = marks_progress($pdo, $subjects, $session, $term);
 
 
                     if (count($subjects) === 0) {
@@ -125,13 +126,13 @@
                     } else {
                       ?>
                       <!-- table -->
-                      <table class="table datatables" id="dataTable-1">
+                      <table class="table datatables sum-wrap" id="dataTable-1">
                         <thead>
                           <tr>
                             <th>#</th>
                             <th>Subject</th>
                             <th>Class</th>
-
+                            <th data-short="">Marks</th>
                             <th>Action</th>
                           </tr>
                         </thead>
@@ -160,11 +161,10 @@
                                 <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <form action="subject-assessment.php" method="POST">
-                                  <input type="hidden" name="subject" value="<?= $subject['id']; ?>">
-                                  <button type="submit" class="btn  w-100 btn-primary"><i
-                                      class="fe fe-check-circle fe-16"></i> Process subject assessment</button>
-                                </form>
+                                <?= htmlspecialchars($progress[(int) $subject['id']] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                              </td>
+                              <td>
+                                <a href="subject-assessment.php?subject=<?= (int) $subject['id'] ?>" class="btn w-100 btn-primary"><i class="fe fe-edit-3 fe-16" aria-hidden="true"></i> Enter marks</a>
 
                               </td>
                             </tr>
@@ -358,6 +358,7 @@
   <script>
     $('#dataTable-1').DataTable({
       autoWidth: true,
+      pageLength: -1,
       "lengthMenu": [
         [16, 32, 64, -1],
         [16, 32, 64, "All"]

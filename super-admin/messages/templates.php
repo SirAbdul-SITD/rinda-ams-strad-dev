@@ -82,7 +82,7 @@ foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $t) {
 $counts = $pdo->query('SELECT audience, COUNT(*) FROM message_templates GROUP BY audience')->fetchAll(PDO::FETCH_KEY_PAIR);
 $cats = $pdo->query('SELECT DISTINCT category FROM message_templates ORDER BY category')->fetchAll(PDO::FETCH_COLUMN);
 
-$pageTitle  = 'Message templates';
+$pageTitle  = 'Templates';
 $activePage = 'templates';
 require_once __DIR__ . '/../includes/head.php';
 rinda_ui_top();
@@ -90,11 +90,11 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-10">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-          <h2 class="h4 mb-2 mr-3">Message templates</h2>
-          <button type="button" class="btn btn-primary btn-sm mb-2 js-new"><span class="fe fe-plus mr-1"></span> New template</button>
+        <div class="phead">
+          <h1 class="page-title">Templates</h1>
+          <button type="button" class="btn btn-primary js-new"><span class="fe fe-plus mr-1"></span> New template</button>
         </div>
         <?php if ($flash): ?>
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>

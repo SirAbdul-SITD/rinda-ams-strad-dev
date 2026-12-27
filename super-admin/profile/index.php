@@ -2,7 +2,7 @@
 // My Account > Profile: the signed-in super admin's name and email.
 declare(strict_types=1);
 
-$pageTitle  = 'My Profile';
+$pageTitle  = 'My profile';
 $activePage = 'profile';
 require_once __DIR__ . '/../settings.php';
 
@@ -67,9 +67,9 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-lg-8">
-        <h2 class="h4 mb-3">My Profile</h2>
+        <div class="phead"><h1 class="page-title">My profile</h1></div>
         <?php if ($flash): ?>
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
         <?php endif; ?>

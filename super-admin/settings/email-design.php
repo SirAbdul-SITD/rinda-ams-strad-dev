@@ -175,10 +175,12 @@ $isPreset = isset($presets[$cur['accent']]);
 ?>
 <main role="main" class="main-content" style="--ed-accent: <?= $h($cur['accent']) ?>">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-11">
-        <h2 class="page-title my-3">Email design</h2>
-        <p class="text-muted">Choose how every email from the school looks: password resets, staff sign-in details, messages to parents and staff, replies to help requests, invoices and admission emails. Each one carries your logo, school name, address and email (from <a href="index.php">School &amp; Term</a>).</p>
+        <div class="phead"><div>
+          <h1 class="page-title">Email design</h1>
+          <p>Choose how every email from the school looks: password resets, staff sign-in details, messages to parents and staff, replies to help requests, invoices and admission emails. Each one carries your logo, school name, address and email (from <a href="index.php">School &amp; Term</a>).</p>
+        </div></div>
         <?php if ($flash): ?>
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
         <?php endif; ?>

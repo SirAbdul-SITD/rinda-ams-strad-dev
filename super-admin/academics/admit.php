@@ -34,11 +34,15 @@ $fields = [
     'class_id' => 'class_id', 'term' => 'term',
 ];
 $required = ['student_firstName' => 'First name', 'student_lastName' => 'Last name',
-    'student_gender' => 'Gender', 'class_id' => 'Class'];
+    'student_gender' => 'Gender', 'student_dob' => 'Date of birth', 'class_id' => 'Class'];
 foreach ($required as $k => $label) {
     if ($post($k) === '') {
         admit_respond(false, "$label is required.", 422);
     }
+}
+$dob = DateTimeImmutable::createFromFormat('!Y-m-d', $post('student_dob'));
+if (!$dob || $dob->format('Y-m-d') !== $post('student_dob') || $dob->format('Y') < 1900 || $dob > new DateTimeImmutable('today')) {
+    admit_respond(false, 'Please enter a correct date of birth. It cannot be in the future.', 422);
 }
 $email = $post('student_email');
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {

@@ -1,269 +1,126 @@
-<?php require_once '../settings.php' ?>
+<?php
+// Results: the child, then the released terms that have marks for that child, newest first.
+// results.php shows the report and makes the same checks again.
+require_once '../settings.php';
+require_once __DIR__ . '/../includes/own-child.php';
+require_once __DIR__ . '/../includes/children.php';
+require_once __DIR__ . '/../includes/own-results.php';
+$page_title = 'Results | ' . ($SCH['name'] ?? 'Rinda');
+
+$kids = $terms = $db_sessions = [];
+$kid = null;
+$loadError = false;
+try {
+  $kids = parent_children($pdo, (int) $user_id);
+  $id = $_POST['id'] ?? $_GET['child'] ?? null;
+  if ($id !== null) {
+    // Only this parent's own children; anything else goes back to the list.
+    if (!is_scalar($id) || !parent_owns_student($pdo, $user_id, $id)) {
+      header('Location: past-results.php');
+      exit;
+    }
+    $id = (int) $id;
+  } elseif (count($kids) === 1) {
+    $id = (int) $kids[0]['id'];
+  }
+  if ($id) {
+    $st = $pdo->prepare('SELECT s.*, c.class FROM students s LEFT JOIN classes c ON s.class_id = c.id WHERE s.id = ?');
+    $st->execute([$id]);
+    $kid = $st->fetch(PDO::FETCH_ASSOC) ?: null;
+  }
+  if ($kid) {
+    $terms = parent_result_terms($pdo, $kid);
+    $db_sessions = $pdo->query('SELECT session FROM sessions ORDER BY session DESC')->fetchAll(PDO::FETCH_COLUMN);
+  }
+} catch (PDOException $e) {
+  // The details go to the server log, not to the page.
+  error_log('parent past-results: ' . $e->getMessage());
+  $loadError = true;
+}
+$wait = (string) ($_SESSION['results_wait'] ?? '');
+unset($_SESSION['results_wait']);
+$h = 'ui_e';
+?>
 <!doctype html>
 <html lang="en">
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Past Results - Assessments | Rinda AMS</title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="../css/feather.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css">
-  <style>
-    .card {
-      border-radius: 8px;
-    }
-
-    .popup {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      padding: 10px 20px;
-      border-radius: 5px;
-      font-size: 14px;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
-      color: #fff;
-    }
-
-    .popup.success {
-      background-color: #4CAF50;
-      color: #fff;
-    }
-
-    .popup.error {
-      background-color: #F44336;
-      color: white;
-    }
-
-    .popup i {
-      margin-right: 5px;
-    }
-
-    @media (max-width: 768px) {
-      .desktop {
-        display: none;
-        min-width: 720px;
-      }
-    }
-
-
-    @media (min-width: 768px) {
-      .mobile {
-        display: none;
-        min-width: 720px;
-      }
-    }
-  </style>
-  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
-</head>
+<?php include('../includes/head.php'); ?>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_top($kid && count($kids) > 1 ? ['back' => 'dashboard/past-results.php'] : []); ?>
     <?php rinda_ui_menu(); ?>
-    <script>
-      function toggleButtonClass(button) {
-        if (button.classList.contains('btn-secondary')) {
-          button.classList.remove('btn-secondary');
-          button.classList.add('btn-success');
-        }
-      }
-    </script>
     <main role="main" class="main-content">
       <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="w-50 mx-auto text-center justify-content-center py-5 my-5">
-              <h2 class="page-title mb-0">Browse Past Results</h2>
-              <p class="lead text-muted mb-0">Please select to browse past results</p>
-            </div>
-            <?php if (!empty($_SESSION['results_wait'])) { ?>
-              <div class="alert alert-info" role="status"><?= htmlspecialchars((string) $_SESSION['results_wait'], ENT_QUOTES, 'UTF-8') ?></div>
-            <?php unset($_SESSION['results_wait']); } ?>
-            <div class="row my-4">
-              <?php if (isset($_POST['id'])) { ?>
+        <div class="phead"><div>
+          <h1 class="page-title">Results<?= $kid ? ' for ' . $h(parent_child_name($kid)) : '' ?></h1>
+          <p><?= $kid ? 'Choose a term to see the report.' : 'Choose a child to see their results.' ?></p>
+        </div></div>
+        <?php if ($wait !== ''): ?>
+          <div class="alert alert-info" role="status"><?= $h($wait) ?></div>
+        <?php endif; ?>
 
-                <div class="col-12">
-                  <div class="card shadow mb-4">
-                    <div class="card-body">
+        <?php if ($loadError): ?>
+          <div class="alert alert-danger">This information could not be loaded. Please try again later.</div>
+        <?php elseif (!$kid): ?>
+          <?= parent_children_rows($kids, fn($k) => 'past-results.php?child=' . (int) $k['id']) ?>
+        <?php else: ?>
+          <section class="block">
+            <?php if (!$terms): ?>
+              <?= ui_empty('No results to show yet', 'The school will tell you when results are ready.', 'award') ?>
+            <?php else: ?>
+              <ul class="rows">
+                <?php foreach ($terms as $t): $label = release_term_name($t['term']) . ' ' . $t['session']; ?>
+                  <li>
+                    <span class="row-ico is-accent"><i class="fe fe-award" aria-hidden="true"></i></span>
+                    <span class="row-main"><strong><?= $h(release_term_name($t['term'])) ?></strong><small><?= $h($t['session']) ?></small></span>
+                    <form method="POST" action="results.php" class="m-0">
+                      <input type="hidden" name="id" value="<?= (int) $kid['id'] ?>">
+                      <input type="hidden" name="session" value="<?= $h($t['session']) ?>">
+                      <input type="hidden" name="term" value="<?= (int) $t['term'] ?>">
+                      <button type="submit" class="btn btn-primary" aria-label="View <?= $h($label) ?>">View</button>
+                    </form>
+                  </li>
+                <?php endforeach; ?>
+              </ul>
+            <?php endif; ?>
+          </section>
 
-                      <form id="results" method="POST" action="results.php">
-                        <div class="modal-body">
-                          <div class="row col-12">
-                            <div class="col-md-6">
-                              <div class="form-group mb-3">
-                                <label for="session">Session</label>
-                                <select class="form-control select1" required name="session">
-                                  <?php
-                                  $query = "SELECT session FROM sessions ORDER BY session DESC";
-                                  $stmt = $pdo->prepare($query);
-                                  $stmt->execute();
-                                  $db_sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                                  if (count($db_sessions) < 1) {
-                                    echo '<option value="" selected disabled>No Previous Session Exist</option>';
-                                  } else {
-                                    echo "<option value='' selected>Select Session</option>";
-                                    foreach ($db_sessions as $db_session) :
-                                      $past_sessions = $db_session['session'];
-                                      $ps = htmlspecialchars((string) $past_sessions, ENT_QUOTES, 'UTF-8');
-                                      echo "<option value='$ps'>$ps Session</option>";
-                                    endforeach;
-                                  }
-                                  ?>
-                                </select>
-                              </div>
-
-                            </div> <!-- /.col -->
-                            <div class="col-md-6">
-                              <div class="form-group mb-3">
-                                <label for="term">Term</label>
-                                <select class="form-control select1" required name="term">
-                                  <option value="" selected disabled>Select Term</option>
-                                  <option value="1">First Term</option>
-                                  <option value="2">Second Term</option>
-                                  <option value="3">Third Term</option>
-                                </select>
-                              </div>
-                            </div> <!-- /.col -->
-                          </div>
-                        </div>
-                        <input type="hidden" name="id" value="<?= (int) $_POST['id'] ?>">
-                        <div class="modal-footer">
-                          <button type="submit" class="btn mb-2 btn-success w-100">Browse Results</button>
-                        </div>
-                      </form>
-
-                    </div> <!-- .card-body -->
-                  </div>
-                </div> <!-- .col-md-->
-
-              <?php } else { ?>
-
-                <div class="col-12">
-                  <div class="row align-items-center my-3">
-                    <div class="col">
-                      <h2 class="mb-2 page-title">Dependants</h2>
-                    </div>
-                  </div>
-                  <div class="row my-4">
-                    <!-- Small table -->
-                    <div class="col-md-12">
-                      <div class="card shadow">
-                        <div class="card-body">
-                          <!-- table -->
-                          <table class="table datatables" id="dataTable-1">
-                            <thead>
-                              <tr>
-                                <th>#</th>
-                                <th>Admission No.</th>
-                                <th>Name</th>
-                                <th>Class</th>
-                                <th>Action</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <?php
-                              try {
-                                $sql = "SELECT DISTINCT s.firstName, s.id, s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class
-                                FROM students s
-                                INNER JOIN classes c ON s.class_id = c.id
-                                INNER JOIN parent_student p ON p.student_id = s.id
-                                WHERE s.status = 1 AND p.parent_id = :user AND p.status = 1";
-
-                                $stmt = $pdo->prepare($sql);
-                                $stmt->bindParam(':user', $user_id);
-                                $stmt->execute();
-                                $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                              } catch (PDOException $e) {
-                                // The details go to the server log, not to the page.
-                                error_log('parent past-results: ' . $e->getMessage());
-                                echo 'This information could not be loaded. Please try again later.';
-                                die();
-                              }
-
-                              foreach ($students as $index => $student) : ?>
-                                <tr>
-                                  <td>
-                                    <?= $index + 1 ?>
-                                  </td>
-                                  <td>
-                                    <?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>
-                                  </td>
-                                  <td>
-                                    <?= htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8') ?>
-                                  </td>
-                                  <td>
-                                    <?= htmlspecialchars((string) $student['class'], ENT_QUOTES, 'UTF-8') ?>
-                                  </td>
-
-                                  <td>
-                                    <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                      <span class="text-muted sr-only">Action</span>
-                                    </button>
-                                    <div class="dropdown-menu dropdown-menu-right">
-                                      <form action="" method="post">
-                                        <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
-                                        <button type="submit" class="dropdown-item">View</button>
-                                      </form>
-
-                                    </div>
-                                  </td>
-                                </tr>
-                              <?php endforeach; ?>
-
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-                    </div> <!-- simple table -->
-
-
-                  </div> <!-- end section -->
-                </div> <!-- .col-12 -->
-
-              <?php } ?>
-
-
-            </div> <!-- .row -->
-
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
+          <section class="block px-3"><details class="fold border-0">
+            <summary>Another term</summary>
+            <form id="results" method="POST" action="results.php">
+              <p class="text-muted">Only terms with results are listed above. If you expected another one, choose it here.</p>
+              <div class="row">
+                <div class="col-md-6 form-group">
+                  <label for="session">Session</label>
+                  <select class="form-control" required name="session" id="session">
+                    <option value="" selected disabled><?= $db_sessions ? 'Select Session' : 'No Previous Session Exist' ?></option>
+                    <?php foreach ($db_sessions as $s): ?>
+                      <option value="<?= $h($s) ?>"><?= $h($s) ?> Session</option>
+                    <?php endforeach; ?>
+                  </select>
+                </div>
+                <div class="col-md-6 form-group">
+                  <label for="term">Term</label>
+                  <select class="form-control" required name="term" id="term">
+                    <option value="" selected disabled>Select Term</option>
+                    <option value="1">First Term</option>
+                    <option value="2">Second Term</option>
+                    <option value="3">Third Term</option>
+                  </select>
+                </div>
+              </div>
+              <input type="hidden" name="id" value="<?= (int) $kid['id'] ?>">
+              <button type="submit" class="btn btn-secondary">Show results</button>
+            </form>
+          </details></section>
+        <?php endif; ?>
       </div> <!-- .container-fluid -->
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
-      <!-- Menu Modal -->
     </main> <!-- main -->
   </div> <!-- .wrapper -->
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/apps.js"></script>
 
-  <script>
-    function setCookie(name, value) {
-      document.cookie = name + "=" + value + "; path=/";
-
-      setTimeout(function() {
-        window.location.href = 'choose-templates.php';
-      }, 1);
-    }
-  </script>
+  <?php include('../includes/footer.php'); ?>
 </body>
 
 </html>

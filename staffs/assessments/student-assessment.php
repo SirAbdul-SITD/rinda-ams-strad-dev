@@ -159,18 +159,10 @@
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_top(['back' => 'assessments/students.php?class_id=' . (int) ($_REQUEST['class_id'] ?? 0)]); ?>
 
     <?php rinda_ui_menu(); ?>
 
-    <script>
-      function toggleButtonClass(button) {
-        if (button.classList.contains('btn-secondary')) {
-          button.classList.remove('btn-secondary');
-          button.classList.add('btn-success');
-        }
-      }
-    </script>
 
     <main role="main" class="main-content">
       <div class="row justify-content-center">
@@ -275,6 +267,7 @@
                                 <?= htmlspecialchars($className, ENT_QUOTES, 'UTF-8') ?>
                               </h4>
 
+                              <?= marks_neighbour_links($pdo, $class_id, $student_id, 'student-assessment.php', ['class_id' => (int) $class_id]) ?>
                               <div class="table-responsive marks-table-wrap">
                                 <table class="table table-hover marks-table">
                                   <thead>
@@ -306,8 +299,8 @@
                                         echo "<input type='hidden' name='term' value='" . htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') . "'>";
 
                                         echo "<div class='marks-cell'>";
-                                        echo "<input type='number' step='any' min='0' class='form-control marks-input' name='marks' value='" . htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $val) . ">";
-                                        echo "<button type='submit' class='btn btn-sm btn-secondary marks-btn' onclick='toggleButtonClass(this)'>Save</button>";
+                                        echo "<input type='number' step='any' min='0' class='form-control marks-input' name='marks' value='" . htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $val, $subject['subject']) . ">";
+                                        echo "<button type='submit' class='btn btn-sm btn-secondary marks-btn'>Save</button>";
                                         echo "</div>";
 
                                         echo "</form>";
@@ -375,50 +368,6 @@
   </script>
 
   <script src="../js/apps.js"></script>
-
-
-  <script>
-    function displayPopup(message, success) {
-      var popup = document.createElement('div');
-      popup.className = 'popup ' + (success ? 'success' : 'error');
-
-      var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
-      var icon = document.createElement('i');
-      icon.className = iconClass;
-      popup.appendChild(icon);
-
-      var text = document.createElement('span');
-      text.textContent = message;
-      popup.appendChild(text);
-
-      document.body.appendChild(popup);
-      setTimeout(function () { popup.remove(); }, success ? 1000 : 5000);
-    }
-
-    $(document).ready(function () {
-      $('.add_marks_form').submit(function (event) { var form = this;
-        event.preventDefault();
-        var formData = $(this).serialize();
-
-        $.ajax({
-          url: 'save-marks.php',
-          type: 'POST',
-          data: formData,
-          dataType: 'json',
-          success: function (response) {
-            if (response.success) {
-              displayPopup(response.message, true);
-            } else {
-              displayPopup(response.message, false); $(form).find('button[type=submit]').removeClass('btn-success').addClass('btn-secondary');
-            }
-          },
-          error: function (xhr, status, error) {
-            console.error(xhr.responseText);
-          }
-        });
-      });
-    });
-  </script>
   <?= mark_limit_script() ?>
 </body>
 

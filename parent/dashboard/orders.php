@@ -40,9 +40,9 @@
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row align-items-center my-3">
+            <div class="row align-items-center mb-3">
               <div class="col-12 col-md-8">
-                <h2 class="h3 mb-3 page-title">Orders</h2>
+                <h1 class="mb-3 page-title">Orders</h1>
 
                 <div class="col-md">
                   <ul class="nav nav-pills justify-content-start">

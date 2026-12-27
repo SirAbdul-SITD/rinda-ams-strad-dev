@@ -1,4 +1,6 @@
-<?php require('../settings.php'); ?>
+<?php require('../settings.php');
+require_once __DIR__ . '/../../includes/mark-limit.php';
+?>
 <!doctype html>
 <html lang="en">
 
@@ -36,9 +38,8 @@
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">Result Remarks</h2>
-                <p class="mb-3">The following students are from classes assigned to you, Please select a student to add
-                  or update their result remarks</p>
+                <h2 class="mb-2 page-title">Remarks and results</h2>
+                <p class="mb-3">Choose a pupil to fill in their report card details and remarks for the current term.</p>
               </div>
             </div>
             <div class="row my-4">
@@ -47,13 +48,14 @@
                 <div class="card shadow">
                   <div class="card-body">
                     <!-- table -->
-                    <table class="table datatables" id="dataTable-1">
+                    <table class="table datatables sum-wrap" id="dataTable-1" data-sum="Class,Report card">
                       <thead>
                         <tr>
                           <th>#</th>
                           <th>Admission No.</th>
                           <th>Name</th>
                           <th>Class</th>
+                          <th data-short="Report card:">Report card</th>
                           <th>Action</th>
                         </tr>
                       </thead>
@@ -70,6 +72,10 @@
                           $stmt->bindParam(':user', $user_id);
                           $stmt->execute();
                           $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          // Report card details saved this term, as counted on the dashboard.
+                          $stmt = $pdo->prepare('SELECT student_id, 1 FROM result_info WHERE session = ? AND term = ?');
+                          $stmt->execute([$session, $term]);
+                          $hasInfo = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
                         } catch (PDOException $e) {
                           // Handle database error
                           error_log($e->getMessage());
@@ -92,11 +98,10 @@
                             </td>
 
                             <td>
-                              <form action="student-remark.php" method="POST">
-                                <input type="hidden" name="student" value="<?= $student['id']; ?>">
-                                <button type="submit" class="btn  w-100 btn-primary"><i class="fe fe-edit-3 fe-16"></i>
-                                  Add Remarks</button>
-                              </form>
+                              <?= isset($hasInfo[(int) $student['id']]) ? '<span class="badge badge-success">Done</span>' : '<span class="badge badge-secondary">Not yet</span>' ?>
+                            </td>
+                            <td>
+                              <a href="student-remark.php?<?= htmlspecialchars(http_build_query(['student' => (int) $student['id']]), ENT_QUOTES, 'UTF-8') ?>" class="btn w-100 btn-primary"><i class="fe fe-edit-3 fe-16" aria-hidden="true"></i> Report card details</a>
 
                             </td>
                           </tr>
@@ -125,15 +130,7 @@
   <script src='../js/jquery.stickOnScroll.js'></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
-  </script>
+  <?= marks_list_script(3) ?>
   <script src="../js/apps.js"></script>
 </body>
 

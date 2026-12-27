@@ -206,7 +206,7 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
 
             <div class="row align-items-center my-3">
               <div class="col">
-                <h3 class="page-title">Invoices</h3>
+                <h3 class="page-title">Student Invoices</h3>
                 <div class="text-muted small">
                   Session: <strong><?= e($selectedSession) ?></strong>
                   • Term:

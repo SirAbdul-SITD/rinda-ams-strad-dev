@@ -148,11 +148,11 @@ if ($application_info['status'] == 'Initiated') {
     <?php rinda_ui_top(); ?>
     <?php rinda_ui_menu(); ?>
 
-    <main role="main" class="main-content mt-5">
+    <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <h3 class="page-title">Application Status</h3>
+            <h1 class="page-title">Application Status</h1>
             <p>View the status of your application and latest updates on this page</p>
 
             <div class="card my-4">

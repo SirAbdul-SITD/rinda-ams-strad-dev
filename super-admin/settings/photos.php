@@ -97,12 +97,12 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-10">
-        <div class="row align-items-center my-3">
-          <div class="col">
-            <h2 class="page-title mb-1">Student photos</h2>
-            <p class="text-muted mb-0">Convert student photos saved in iPhone HEIC format to JPG, so they show in every browser and on ID cards.</p>
+        <div class="phead">
+          <div>
+            <h1 class="page-title">Student photos</h1>
+            <p>Convert student photos saved in iPhone HEIC format to JPG, so they show in every browser and on ID cards.</p>
           </div>
         </div>
 

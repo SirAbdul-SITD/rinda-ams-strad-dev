@@ -29,7 +29,7 @@ if (!isset($csrf) || !is_string($csrf) || $csrf === '') {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Staffs - Human Resources | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Staff directory - Human Resources | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -57,21 +57,15 @@ if (!isset($csrf) || !is_string($csrf) || $csrf === '') {
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row my-4">
+            <div class="row">
               <!-- Small table -->
               <div class="col-md-12">
-                <div class="col-md-12 my-4">
-                  <div class="row align-items-center my-3">
-                    <div class="col">
-                      <h2 class="page-title">Staffs Directory</h2>
-                    </div>
-                    <div class="col-auto">
-                      <a class="btn btn-outline-success mr-2" href="../export.php?type=staff"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
-                      <a href="add-staff.php">
-                        <button type="button" class="btn btn-primary">
-                          <span class="fe fe-plus fe-16 mr-3"></span>New
-                        </button>
-                      </a>
+                <div>
+                  <div class="phead">
+                    <h1 class="page-title">Staff directory</h1>
+                    <div class="phead-actions">
+                      <a class="btn btn-outline-success" href="../export.php?type=staff"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
+                      <a class="btn btn-primary" href="add-staff.php"><span class="fe fe-plus fe-16 mr-2"></span>New staff</a>
                     </div>
                   </div>
                   <div class="card shadow">

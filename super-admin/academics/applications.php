@@ -626,7 +626,7 @@
           <div class="card col-12 loader">
             <div class="mt-4" style="align-self: center">
               <div class="logo mb-3">
-                <img src="../logo.jpg" alt="Grit Hall Academy Logo">
+                <img src="../logo.jpg" alt="">
                 <div class="clock">
                   <div class="hand hour"></div>
                   <div class="hand minute"></div>

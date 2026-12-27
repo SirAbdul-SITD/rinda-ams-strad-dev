@@ -128,12 +128,12 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-9">
-        <div class="row align-items-center my-3">
-          <div class="col">
-            <h2 class="page-title mb-1">Grading</h2>
-            <p class="text-muted mb-0">How report cards turn a subject total into a grade. Changes apply to every report card
+        <div class="phead">
+          <div>
+            <h1 class="page-title">Grading</h1>
+            <p>How report cards turn a subject total into a grade. Changes apply to every report card
               (staff, admin and the parent portal) straight away, including past terms.</p>
           </div>
         </div>

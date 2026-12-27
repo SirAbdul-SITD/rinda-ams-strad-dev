@@ -140,12 +140,12 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-8">
-        <div class="row align-items-center my-3">
-          <div class="col">
-            <h2 class="page-title mb-1">Backup</h2>
-            <p class="text-muted mb-0">Download a complete copy of the school's database: students, results, fees, staff, everything.</p>
+        <div class="phead">
+          <div>
+            <h1 class="page-title">Backup</h1>
+            <p>Download a complete copy of the school's database: students, results, fees, staff, everything.</p>
           </div>
         </div>
         <?php if ($flash): ?><div class="alert alert-danger"><?= $h($flash) ?></div><?php endif; ?>

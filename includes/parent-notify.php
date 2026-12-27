@@ -73,7 +73,7 @@ if (!function_exists('parent_notif_items')) {
         // Homework due today to 3 days ahead, not yet handed in or marked.
         $hw = $rows("SELECT a.id, a.title, a.due_date, s.id AS sid, s.firstName, sb.subject
                        FROM parent_student ps JOIN students s ON s.id = ps.student_id
-                       JOIN assignments a ON a.class_id = s.class_id
+                       JOIN assignments a ON a.class_id IN (s.class_id, s.`2ndClass_id`)
                        LEFT JOIN subjects sb ON sb.id = a.subject_id
                        LEFT JOIN assignment_submissions u ON u.assignment_id = a.id AND u.student_id = s.id
                        LEFT JOIN assignment_scores x ON x.assignment_id = a.id AND x.student_id = s.id

@@ -99,7 +99,7 @@ require '../settings.php';
         <div class="row justify-content-center">
           <div class="col-12">
             <div class="w-50 mx-auto text-center justify-content-center py-5 my-5">
-              <h2 class="page-title mb-0">Enroll an existing student into islamiyyah</h2>
+              <h2 class="page-title mb-0">Enroll into Islamiyyah</h2>
               <p class="lead text-muted mb-0">Please select islamiyyah class and days</p>
             </div>
             <div class="row my-4">

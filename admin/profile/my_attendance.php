@@ -16,7 +16,7 @@ require __DIR__ . '/../includes/page-top.php';
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <h2 class="h4 mb-3 page-title">My Attendance</h2>
+            <div class="phead"><h1 class="page-title">My Attendance</h1></div>
             <div class="row mb-2">
               <?php foreach ([
                 ['Attended', $att['attended'], $att['late'] ? $att['late'] . ' late' : 'days'],

@@ -70,38 +70,50 @@ if (!function_exists('student_fees_summary')) {
         return $out;
     }
 
-    function student_fees_card(PDO $pdo, int $studentId, string $session, int $term): string
+    function student_fees_card(PDO $pdo, int $studentId, string $session, int $term, ?array $f = null): string
     {
-        $f = student_fees_summary($pdo, $studentId, $session, $term);
+        $f ??= student_fees_summary($pdo, $studentId, $session, $term);
         $h = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
         $n = static fn($v) => '₦' . number_format((float) $v, 2);
         $terms = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
-        $out = '<div class="card shadow mb-4" id="studentFees"><div class="card-header"><strong class="card-title">Fees and services</strong></div><div class="card-body">';
-        if ($f['invoices']) {
-            $out .= '<p class="mb-2">Invoiced <strong>' . $n($f['total']) . '</strong>, paid <strong>' . $n($f['paid']) . '</strong>, balance <strong class="'
-                . ($f['owed'] > 0 ? 'text-danger' : 'text-success') . '">' . $n($f['owed']) . '</strong></p>'
-                . '<div class="table-responsive fees-scroll" style="max-height:320px"><table class="table table-sm mb-0"><thead><tr><th>Fee</th><th>Term</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead><tbody>';
-            foreach ($f['invoices'] as $i) {
-                $out .= '<tr><td><a href="../administration/update-invoice-status.php?id=' . (int) $i['id'] . '">' . $h($i['type']) . '</a></td><td>'
-                    . $h(($terms[(int) $i['term']] ?? 'Term ' . $i['term']) . ' ' . $i['session']) . '</td><td>' . $n($i['amount']) . '</td><td>' . $n($i['paid_amount'])
-                    . '</td><td class="' . ($i['balance'] > 0 ? 'text-danger' : 'text-success') . '">' . $n($i['balance']) . '</td><td>' . $h($i['status']) . '</td></tr>';
-            }
-            $out .= '</tbody></table></div>';
-        } else {
-            $out .= '<p class="text-muted mb-0">No invoices yet.</p>';
-        }
+        $tone = static fn(float $v) => $v > 0 ? 'text-danger' : 'text-success';
+        $left = static fn(float $v) => $v > 0 ? $n($v) . ' to pay' : 'Paid';
+        $out = '<section class="block" id="studentFees"><header class="block-head"><h2>Fees and services</h2></header><div class="block-body">';
         if ($f['svc']['total'] > 0) {
             $all = $f['owed'] + $f['svc']['owed'];
-            $out .= '<p class="mt-3 mb-1">School services in ' . $h($session) . ': charged <strong>' . $n($f['svc']['total']) . '</strong>, paid <strong>' . $n($f['svc']['paid'])
-                . '</strong>, balance <strong class="' . ($f['svc']['owed'] > 0 ? 'text-danger' : 'text-success') . '">' . $n($f['svc']['owed']) . '</strong></p>'
-                . '<p class="mb-0">Invoices and services together: <strong class="' . ($all > 0 ? 'text-danger' : 'text-success') . '">' . $n($all) . '</strong> to pay</p>';
+            $out .= '<p class="mb-1">Invoices and services together: <strong class="' . $tone($all) . '">' . $n($all) . '</strong> to pay</p>'
+                . '<p class="mb-1">School services in ' . $h($session) . ': charged <strong>' . $n($f['svc']['total']) . '</strong>, paid <strong>' . $n($f['svc']['paid'])
+                . '</strong>, balance <strong class="' . $tone($f['svc']['owed']) . '">' . $n($f['svc']['owed']) . '</strong></p>';
+        }
+        if ($f['invoices']) {
+            $out .= '<p>' . ($f['svc']['total'] > 0 ? 'Invoices: charged' : 'Charged') . ' <strong>' . $n($f['total']) . '</strong>, paid <strong>' . $n($f['paid'])
+                . '</strong>, balance <strong class="' . $tone($f['owed']) . '">' . $n($f['owed']) . '</strong></p>';
+            $byTerm = []; // newest first, as they were read
+            foreach ($f['invoices'] as $i) {
+                $byTerm[$i['session'] . '|' . (int) $i['term']][] = $i;
+            }
+            $now = isset($byTerm["$session|$term"]) ? "$session|$term" : array_key_first($byTerm);
+            foreach ($byTerm as $key => $list) {
+                [$year, $t] = explode('|', $key);
+                $owed = array_sum(array_column($list, 'balance'));
+                $out .= '<details class="fold"' . ($key === $now ? ' open' : '') . '><summary><span class="row-main">' . $h(($terms[(int) $t] ?? 'Term ' . $t) . ' ' . $year)
+                    . '</span><span class="row-end"><strong class="' . $tone($owed) . '">' . $left($owed) . '</strong></span></summary>'
+                    . '<div class="table-responsive"><table class="table table-sm" data-sum="Balance,Status"><thead><tr><th>Fee</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead><tbody>';
+                foreach ($list as $i) {
+                    $out .= '<tr><td><a href="../administration/update-invoice-status.php?id=' . (int) $i['id'] . '">' . $h($i['type']) . '</a></td><td>' . $n($i['amount'])
+                        . '</td><td>' . $n($i['paid_amount']) . '</td><td class="' . $tone($i['balance']) . '">' . $n($i['balance']) . '</td><td>' . $h($i['status']) . '</td></tr>';
+                }
+                $out .= '</tbody></table></div></details>';
+            }
+        } else {
+            $out .= '<p class="text-muted mb-0">No invoices yet.</p>';
         }
         if ($f['older']) {
             $out .= '<p class="small text-muted mt-2 mb-0">Also still marked Unpaid from earlier years, not added above: '
                 . $h(implode('; ', array_map(static fn($c) => $c['service'] . ', ' . ($terms[$c['term']] ?? 'Term ' . $c['term']) . ' ' . $c['session'] . ', ' . $n($c['owed']), $f['older']))) . '.</p>';
         }
         if ($f['services'] || $f['hostel']) {
-            $out .= '<h6 class="mt-4">This term</h6><ul class="list-unstyled mb-0">';
+            $out .= '<h3 class="h6 mt-4">Services this term</h3><ul class="list-unstyled mb-0">';
             foreach ($f['services'] as $s) {
                 $out .= '<li>' . $h($s['service']) . ($s['plan'] !== '' ? ' (' . $h($s['plan']) . ')' : '') . ': ' . $n($s['fee'])
                     . ' <span class="' . ($s['status'] === 'Paid' ? 'text-success' : 'text-danger') . '">' . $h($s['status']) . '</span></li>';
@@ -112,6 +124,6 @@ if (!function_exists('student_fees_summary')) {
             }
             $out .= '</ul>';
         }
-        return $out . '</div></div>';
+        return $out . '</div></section>';
     }
 }

@@ -94,7 +94,7 @@
                 <div class="card shadow mb-4">
                   <div class="card-body">
 
-                    <form id="view-past-result" method="POST" action="past-subjects.php">
+                    <form method="GET" action="past-subjects.php">
                       <div class="modal-body">
                         <div class="row col-12">
                           <div class="col-md-6">
@@ -145,7 +145,7 @@
                 <div class="card shadow mb-4">
                   <div class="card-body">
 
-                    <form id="view-past-result" method="POST" action="past-students.php">
+                    <form method="GET" action="past-students.php">
                       <div class="modal-body">
                         <div class="row col-12">
                           <div class="col-md-6">

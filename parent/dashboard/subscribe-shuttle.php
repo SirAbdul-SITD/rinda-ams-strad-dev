@@ -1,5 +1,6 @@
 <?php
 require '../settings.php';
+require_once __DIR__ . '/../includes/own-service.php';
 
 ?>
 
@@ -213,25 +214,20 @@ require '../settings.php';
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="w-50 mx-auto text-center justify-content-center py-5 my-5">
-              <h2 class="page-title mb-0">Subcribe to school shuttle</h2>
-              <p class="lead text-muted mb-0">Please select route options to calculate shuttle fee</p>
-            </div>
-            <div class="row my-4">
+            <div class="phead"><div><h1 class="page-title">Subscribe to the school shuttle</h1><p>Choose your child and the route to see the fare.</p></div></div>
+            <div class="row">
 
               <div class="col-12">
                 <div class="card shadow mb-4">
                   <div class="card-body">
 
                     <form id="results" method="POST"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
-                      <div class="modal-body">
 
-
-                        <div class="row col-12">
+                        <div class="row">
                           <div class="col-md-6">
                             <div class="form-group mb-3">
-                              <label for="dependant">Select Dependant</label>
-                              <select class="form-control select1" required name="id">
+                              <label for="child">Child</label>
+                              <select class="form-control select1" required name="id" id="child">
                                 <?php
                                 $sql = "SELECT DISTINCT s.firstName, s.id, s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class
                                   FROM students s
@@ -244,14 +240,14 @@ require '../settings.php';
                                 $stmt->execute();
                                 $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                                if (count($students) > !0) {
-                                  echo '<option value="" selected disabled>You  Have No Dependant</option>';
+                                if (count($students) === 0) {
+                                  echo '<option value="" selected disabled>No child linked yet</option>';
                                 } else {
-                                  echo "<option value='' selected disabled>Select Dependant</option>";
+                                  echo "<option value='' selected disabled>Choose a child</option>";
                                   foreach ($students as $student) :
-                                    $dependant = htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8');
-                                    $dependant_id = (int) $student['id'];
-                                    echo "<option value='$dependant_id'>$dependant</option>";
+                                    $child_name = htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8');
+                                    $child_id = (int) $student['id'];
+                                    echo "<option value='$child_id'>$child_name</option>";
                                   endforeach;
                                 }
                                 ?>
@@ -261,14 +257,14 @@ require '../settings.php';
                           </div> <!-- /.col -->
                           <div class="col-md-6">
                             <div class="form-group mb-3">
-                              <label for="route">Routes</label>
-                              <select class="form-control select1" required name="route">
+                              <label for="pick_route">Routes</label>
+                              <select class="form-control select1" required name="route" id="pick_route">
                                 <?php
                                 $query = "SELECT DISTINCT route FROM routes";
                                 $stmt = $pdo->query($query);
                                 $routes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                                if (count($routes) > !0) {
+                                if (count($routes) === 0) {
                                   echo '<option value="" selected disabled>None</option>';
                                 } else {
                                   echo "<option value='' selected disabled>Select Route</option>";
@@ -283,18 +279,17 @@ require '../settings.php';
                           </div> <!-- /.col -->
                         </div>
 
-
-                        <div class="row col-12">
+                        <div class="row">
                           <div class="col-md-6">
                             <div class="form-group mb-3">
-                              <label for="type">Type</label>
-                              <select class="form-control select1" required name="type">
+                              <label for="pick_type">Type</label>
+                              <select class="form-control select1" required name="type" id="pick_type">
                                 <?php
                                 $query = "SELECT DISTINCT type FROM routes";
                                 $stmt = $pdo->query($query);
                                 $types = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                                if (count($types) > !0) {
+                                if (count($types) === 0) {
                                   echo '<option value="" selected disabled>None</option>';
                                 } else {
                                   echo "<option value='' selected disabled>Select Type</option>";
@@ -310,14 +305,14 @@ require '../settings.php';
                           </div> <!-- /.col -->
                           <div class="col-md-6">
                             <div class="form-group mb-3">
-                              <label for="category">Category</label>
-                              <select class="form-control select1" required name="category">
+                              <label for="pick_category">Category</label>
+                              <select class="form-control select1" required name="category" id="pick_category">
                                 <?php
                                 $query = "SELECT DISTINCT category FROM routes";
                                 $stmt = $pdo->query($query);
                                 $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                                if (count($categories) > !0) {
+                                if (count($categories) === 0) {
                                   echo '<option value="" selected disabled>None</option>';
                                 } else {
                                   echo "<option value='' selected disabled>Select category</option>";
@@ -332,11 +327,8 @@ require '../settings.php';
                           </div> <!-- /.col -->
                         </div>
 
-                        <small class="col-12">Subscription validity: 1 Term</small>
-                      </div>
-                      <div class="modal-footer">
-                        <button type="submit" class="btn mb-2 btn-primary w-100">Calculate fare</button>
-                      </div>
+                        <p class="text-muted">This covers one term.</p>
+                      <button type="submit" class="btn btn-primary btn-block">Calculate fare</button>
                     </form>
 
                   </div> <!-- .card-body -->
@@ -349,65 +341,7 @@ require '../settings.php';
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
 
-      <!-- success Modal -->
-      <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-          <div class="modal-content">
-            <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="successModalTitle">Route Fare</h5>
-            </div>
-            <form id="proceed-new" method="POST" action="shuttle.php"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
-              <div class="modal-body">
-                <p class="text-center">Below is the fare for your route configuration, please make this payment to the below account to enroll <span id="student_name"></span> on school shuttle</p>
-
-                <?php if (!empty($SCH['bank_set'])): /* the school has saved its own bank account (Settings) */ ?>
-                <div class="row">
-                  <div class="col-md-6">
-                    <div class="form-group mb-3">
-                      <label for="bank_name">Bank Name:</label>
-                      <input type="text" name="bank_name" disabled class="form-control" required value="<?= htmlspecialchars($SCH['bank_name']) ?>">
-                    </div>
-
-                  </div> <!-- /.col -->
-                  <div class="col-md-6">
-                    <div class="form-group mb-3">
-                      <label for="account_name">Account Name:</label>
-                      <input type="text" name="account_name" disabled class="form-control" required value="<?= htmlspecialchars($SCH['bank_account_name']) ?>">
-                    </div>
-                  </div> <!-- /.col -->
-                </div>
-                <?php else: ?>
-                <p class="text-center"><strong>Please pay to <?= htmlspecialchars((string) $SCH['bank_sentence'], ENT_QUOTES, 'UTF-8') ?>.</strong></p>
-                <?php endif; ?>
-                <div class="row">
-                  <?php if (!empty($SCH['bank_set'])): /* account number only when the school has saved its account */ ?>
-                  <div class="col-md-6">
-                    <div class="form-group mb-3">
-                      <label for="account_number">Account Number:</label>
-                      <input type="text" name="account_number" disabled class="form-control" required value="<?= htmlspecialchars($SCH['bank_account_number']) ?>">
-                    </div>
-
-                  </div> <!-- /.col -->
-                  <?php endif; ?>
-                  <div class="col-md-6">
-                    <div class="form-group mb-3">
-                      <label for="payment_amount">Payment Amount:</label>
-                      <input type="text" disabled name="payment_amount" id="amount" class="form-control" required>
-                    </div>
-                  </div> <!-- /.col -->
-                </div>
-              </div>
-              <input type="hidden" name="student_id" id="student_id" class="form-control" required>
-              <input type="hidden" name="route_id" id="route_id" class="form-control" required>
-              <input type="hidden" name="amount_fare" id="amount_fare" class="form-control" required>
-              <div class="modal-footer">
-                <button type="submit" class="btn mb-2 btn-success w-100">Click to subscribe</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-
+      <?= parent_service_sheet('shuttle', ['student_id', 'route_id', 'amount_fare']) ?>
 
       <!-- Loading Modal -->
       <div class="modal" id="loadingModal" tabindex="-1" role="dialog" aria-labelledby="loadingModalTitle" aria-hidden="true">
@@ -508,15 +442,13 @@ require '../settings.php';
                 var route_id = response.route_id;
 
                 document.getElementById("amount_fare").value = amount;
-                document.getElementById("amount").value = amount;
+                document.getElementById("amount").textContent = amount;
                 document.getElementById("student_id").value = student_id;
                 document.getElementById("route_id").value = route_id;
                 document.getElementById("student_name").textContent = student_name;
 
-                $('#successModal').modal({
-
-                  keyboard: false
-                });
+                $('#proceed-new [type=submit]').text('Subscribe ' + student_name.split(' ')[0] + ', ' + document.getElementById('amount').textContent.replace('₦ ', '₦').replace(/\.00$/, ''));
+                $('#successModal').modal();
               } else {
                 displayPopup(response.message, false);
               }

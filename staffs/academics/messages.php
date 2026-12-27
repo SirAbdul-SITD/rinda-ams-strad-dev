@@ -58,6 +58,16 @@ $inbox = staff_inbox_page($pdo, (int) $user_id);
       margin-right: 5px;
     }
 
+    @media (max-width: 767.98px) {
+      .form-inline .form-control {
+        margin: 0 0 .5rem !important;
+      }
+
+      .form-inline .btn {
+        flex: 1 1 auto;
+      }
+    }
+
     @media (max-width: 768px) {
       .desktop {
         display: none;
@@ -83,7 +93,13 @@ $inbox = staff_inbox_page($pdo, (int) $user_id);
 
 
     <main role="main" class="main-content">
-      <?= staff_inbox_html($pdo, $inbox) ?>
+      <?php
+      $compose = '<a href="message-class.php" class="btn btn-primary"><i class="fe fe-send" aria-hidden="true"></i> Message a class</a>';
+      // The inbox is shared with the admin portal; only teachers message a class from here.
+      $inboxHtml = preg_replace('/<div class="col-auto">/', '<div class="col-12 col-sm-auto btn-row mt-2 mt-sm-0">' . $compose, staff_inbox_html($pdo, $inbox), 1);
+      echo str_replace('<div class="list-group-item text-center text-muted py-4">No messages yet.</div>',
+          ui_empty('No messages yet', 'Messages from the school show here. You can also write to the parents of your class.', 'mail', '<a href="message-class.php" class="btn btn-secondary">Message a class</a>'), $inboxHtml);
+      ?>
 
 
 

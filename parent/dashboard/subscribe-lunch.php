@@ -1,6 +1,6 @@
 <?php
 require '../settings.php';
-require_once __DIR__ . '/../../includes/service-plans.php';
+require_once __DIR__ . '/../includes/own-service.php';
 
 ?>
 
@@ -214,25 +214,20 @@ require_once __DIR__ . '/../../includes/service-plans.php';
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="w-50 mx-auto text-center justify-content-center py-5 my-5">
-              <h2 class="page-title mb-0">Subcribe to school lunch</h2>
-              <p class="lead text-muted mb-0">Please select lunch options to calculate lunch fee</p>
-            </div>
-            <div class="row my-4">
+            <div class="phead"><div><h1 class="page-title">Subscribe to lunch</h1><p>Choose your child and a plan to see the price.</p></div></div>
+            <div class="row">
 
               <div class="col-12">
                 <div class="card shadow mb-4">
                   <div class="card-body">
 
                     <form id="results" method="POST"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
-                      <div class="modal-body">
 
-
-                        <div class="row col-12">
+                        <div class="row">
                           <div class="col-md-6">
                             <div class="form-group mb-3">
-                              <label for="dependant">Select Dependant</label>
-                              <select class="form-control select1" required name="id">
+                              <label for="child">Child</label>
+                              <select class="form-control select1" required name="id" id="child">
                                 <?php
                                 $sql = "SELECT DISTINCT s.firstName, s.id, s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, c.section_id
                                   FROM students s
@@ -247,13 +242,13 @@ require_once __DIR__ . '/../../includes/service-plans.php';
 
                                 // Plans come from the school's own list; a child with no plan for its class can't be chosen.
                                 $childPlans = service_plans_by_child($pdo, 'lunch', array_column($students, 'id'));
-                                echo '<option value="" selected disabled>' . ($students ? 'Select Dependant' : 'You Have No Dependant') . '</option>';
+                                echo '<option value="" selected disabled>' . ($students ? 'Choose a child' : 'No child linked yet') . '</option>';
                                 foreach ($students as $student) {
-                                  $dependant = htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8');
-                                  $dependant_id = (int) $student['id'];
-                                  echo empty($childPlans[$dependant_id])
-                                    ? "<option value='$dependant_id' disabled>$dependant (no plan for this class)</option>"
-                                    : "<option value='$dependant_id'>$dependant</option>";
+                                  $child_name = htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8');
+                                  $child_id = (int) $student['id'];
+                                  echo empty($childPlans[$child_id])
+                                    ? "<option value='$child_id' disabled>$child_name (no plan for this class)</option>"
+                                    : "<option value='$child_id'>$child_name</option>";
                                 }
                                 ?>
                               </select>
@@ -264,7 +259,7 @@ require_once __DIR__ . '/../../includes/service-plans.php';
                             <div class="form-group mb-3">
                               <label for="plan_id">Plan</label>
                               <select class="form-control" required name="plan_id" id="plan_id">
-                                <option value="" selected disabled>Select Dependant first</option>
+                                <option value="" selected disabled>Choose a child first</option>
                                 <?php
                                 $planRows = $planFor = [];
                                 foreach ($childPlans as $cid => $list) {
@@ -282,10 +277,7 @@ require_once __DIR__ . '/../../includes/service-plans.php';
                           </div> <!-- /.col -->
                         </div>
 
-                      </div>
-                      <div class="modal-footer">
-                        <button type="submit" class="btn mb-2 btn-primary w-100">Calculate fees</button>
-                      </div>
+                      <button type="submit" class="btn btn-primary btn-block">Calculate fees</button>
                     </form>
 
                   </div> <!-- .card-body -->
@@ -298,65 +290,7 @@ require_once __DIR__ . '/../../includes/service-plans.php';
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
 
-      <!-- success Modal -->
-      <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-          <div class="modal-content">
-            <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="successModalTitle">Lunch Fee</h5>
-            </div>
-            <form id="proceed-new" method="POST" action="lunch.php"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
-              <div class="modal-body">
-                <p class="text-center">Below is the amount for the selected lunch options, please make this payment to the below account to enroll <span id="student_name"></span> on school lunch</p>
-
-                <?php if (!empty($SCH['bank_set'])): /* the school has saved its own bank account (Settings) */ ?>
-                <div class="row">
-                  <div class="col-md-6">
-                    <div class="form-group mb-3">
-                      <label for="bank_name">Bank Name:</label>
-                      <input type="text" name="bank_name" disabled class="form-control" required value="<?= htmlspecialchars($SCH['bank_name']) ?>">
-                    </div>
-
-                  </div> <!-- /.col -->
-                  <div class="col-md-6">
-                    <div class="form-group mb-3">
-                      <label for="account_name">Account Name:</label>
-                      <input type="text" name="account_name" disabled class="form-control" required value="<?= htmlspecialchars($SCH['bank_account_name']) ?>">
-                    </div>
-                  </div> <!-- /.col -->
-                </div>
-                <?php else: ?>
-                <p class="text-center"><strong>Please pay to <?= htmlspecialchars((string) $SCH['bank_sentence'], ENT_QUOTES, 'UTF-8') ?>.</strong></p>
-                <?php endif; ?>
-                <div class="row">
-                  <?php if (!empty($SCH['bank_set'])): /* account number only when the school has saved its account */ ?>
-                  <div class="col-md-6">
-                    <div class="form-group mb-3">
-                      <label for="account_number">Account Number:</label>
-                      <input type="text" name="account_number" disabled class="form-control" required value="<?= htmlspecialchars($SCH['bank_account_number']) ?>">
-                    </div>
-
-                  </div> <!-- /.col -->
-                  <?php endif; ?>
-                  <div class="col-md-6">
-                    <div class="form-group mb-3">
-                      <label for="payment_amount">Payment Amount:</label>
-                      <input type="text" disabled name="payment_amount" id="amount" class="form-control" required>
-                    </div>
-                  </div> <!-- /.col -->
-                </div>
-              </div>
-              <input type="hidden" name="student_id" id="student_id" class="form-control" required>
-              <input type="hidden" name="lunch_id" id="lunch_id" class="form-control" required>
-              <input type="hidden" name="amount_fare" id="amount_fare" class="form-control" required>
-              <div class="modal-footer">
-                <button type="submit" class="btn mb-2 btn-success w-100">Click to subscribe</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-
+      <?= parent_service_sheet('lunch', ['student_id', 'lunch_id', 'amount_fare']) ?>
 
       <!-- Loading Modal -->
       <div class="modal" id="loadingModal" tabindex="-1" role="dialog" aria-labelledby="loadingModalTitle" aria-hidden="true">
@@ -468,15 +402,13 @@ require_once __DIR__ . '/../../includes/service-plans.php';
                 var lunch_id = response.lunch_id;
 
                 document.getElementById("amount_fare").value = amount;
-                document.getElementById("amount").value = amount_fare;
+                document.getElementById("amount").textContent = amount_fare;
                 document.getElementById("student_id").value = student_id;
                 document.getElementById("lunch_id").value = lunch_id;
                 document.getElementById("student_name").textContent = student_name;
 
-                $('#successModal').modal({
-
-                  keyboard: false
-                });
+                $('#proceed-new [type=submit]').text('Subscribe ' + student_name.split(' ')[0] + ', ' + document.getElementById('amount').textContent.replace('₦ ', '₦').replace(/\.00$/, ''));
+                $('#successModal').modal();
               } else {
                 displayPopup(response.message, false);
               }

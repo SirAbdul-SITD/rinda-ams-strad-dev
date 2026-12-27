@@ -1,7 +1,7 @@
 <?php
 // Administration > Breakfast subscribers. The page itself is administration/membership-page.php.
 $membership = [
-    'title'        => 'Breakfast Subscribers',
+    'title'        => 'Breakfast Members',
     'active'       => 'breakfast-membership',
     'service'      => 'Breakfast',
     'table'        => 'breakfast_members',

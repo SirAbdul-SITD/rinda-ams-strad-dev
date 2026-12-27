@@ -84,7 +84,7 @@
             <div class="container-fluid">
                 <div class="row justify-content-center">
                     <div class="col-12 ">
-                        <h3 class="page-title mt-5">New Student Admission</h3>
+                        <h1 class="page-title">New Student Admission</h1>
                         <p>Fill in the form below to submit a new student application. All fields marked with an asterisk (*) must be filled in.</p>
                         <div class="card my-4">
                             <div class="card-header">

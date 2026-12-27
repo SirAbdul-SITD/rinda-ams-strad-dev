@@ -25,7 +25,7 @@ return [
     'panel' => [
         ['Administration', 'cpu', 'administration/index.php', 'administration'],
         ['Academics', 'user-plus', 'academics/index.php', 'academics'],
-        ['E-Learning', 'trello', 'lms/index.php', 'lms'],
+        ['E-learning', 'trello', 'lms/index.php', 'lms'],
         ['Messages', 'mail', 'messages/index.php', 'messages'],
         ['Shop', 'shopping-bag', 'shop/index.php', 'shop'],
         ['HR', 'users', 'hr/index.php', 'hr'],
@@ -108,13 +108,13 @@ return [
         'assessments' => ['label' => 'Assessments', 'icon' => 'check-circle', 'menu' => [
             ['label' => 'Dashboard', 'href' => 'assessments/index.php', 'icon' => 'grid'],
             ['heading' => 'Marks'],
-            ['label' => 'Mark by Subject', 'href' => 'assessments/subjects.php', 'icon' => 'check-circle',
+            ['label' => 'Enter marks by subject', 'href' => 'assessments/subjects.php', 'icon' => 'check-circle',
              'match' => ['assessments/subject-assessment.php']],
-            ['label' => 'Mark by Student', 'href' => 'assessments/students.php', 'icon' => 'user-check',
+            ['label' => 'Enter marks by pupil', 'href' => 'assessments/students.php', 'icon' => 'user-check',
              'match' => ['assessments/student-assessment.php']],
             ['label' => 'Assessment Types', 'href' => 'assessments/assessment-types.php', 'icon' => 'sliders'],
             ['heading' => 'Results'],
-            ['label' => 'Process Results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',
+            ['label' => 'Remarks and results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',
              'match' => ['assessments/student-remark.php']],
             ['label' => 'Broadsheet', 'href' => 'assessments/broadsheet.php', 'icon' => 'grid'],
             ['label' => 'Release Results', 'href' => 'assessments/release-results.php', 'icon' => 'send'],
@@ -122,7 +122,7 @@ return [
              'match' => ['assessments/past-students.php', 'assessments/past-subjects.php', 'assessments/past-student-assessment.php', 'assessments/past-subject-assessment.php']],
         ]],
 
-        'lms' => ['label' => 'E-Learning', 'icon' => 'book-open', 'menu' => [
+        'lms' => ['label' => 'E-learning', 'icon' => 'book-open', 'menu' => [
             ['label' => 'Dashboard', 'href' => 'lms/index.php', 'icon' => 'grid'],
             ['heading' => 'Teaching'],
             ['label' => 'Lesson notes', 'href' => 'lms/lesson-notes.php', 'icon' => 'book',
@@ -152,14 +152,14 @@ return [
             ['label' => 'Staff', 'href' => 'messages/staff-contacts.php', 'icon' => 'briefcase'],
             ['label' => 'Students', 'href' => 'messages/student-contacts.php', 'icon' => 'smile'],
             ['heading' => 'Support'],
-            ['label' => 'Support Tickets', 'href' => 'messages/support-tickets.php', 'icon' => 'life-buoy'],
+            ['label' => 'Help requests', 'href' => 'messages/support-tickets.php', 'icon' => 'life-buoy'],
             ['label' => 'WhatsApp replies', 'href' => 'messages/whatsapp-replies.php', 'icon' => 'message-circle'],
         ]],
 
         'hr' => ['label' => 'HR', 'icon' => 'briefcase', 'menu' => [
             ['label' => 'Dashboard', 'href' => 'hr/index.php', 'icon' => 'grid'],
             ['heading' => 'Staff'],
-            ['label' => 'Staff Directory', 'href' => 'hr/staffs.php', 'icon' => 'users',
+            ['label' => 'Staff directory', 'href' => 'hr/staffs.php', 'icon' => 'users',
              'match' => ['hr/add-staff.php', 'hr/staff.php', 'hr/edit_staff.php']],
             ['label' => 'Departments', 'href' => 'hr/department.php', 'icon' => 'briefcase'],
             ['label' => 'Designations', 'href' => 'hr/designation.php', 'icon' => 'book'],
@@ -214,7 +214,7 @@ return [
 
         // Not in the Control Panel: opened from the user menu at the top right.
         'profile' => ['label' => 'My account', 'icon' => 'user', 'hidden' => true, 'menu' => [
-            ['label' => 'Profile', 'href' => 'profile/index.php', 'icon' => 'user'],
+            ['label' => 'My profile', 'href' => 'profile/index.php', 'icon' => 'user'],
             ['label' => 'Password and sign-in', 'href' => 'profile/settings.php', 'icon' => 'lock'],
         ]],
     ],

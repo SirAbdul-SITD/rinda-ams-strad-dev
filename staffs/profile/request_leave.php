@@ -58,60 +58,6 @@ $leftByCat = array_column($myBalances, 'remaining', 'category_id');
       margin-right: 5px;
     }
 
-    .leave-status {
-      padding: 5px 10px;
-      border-radius: 15px;
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    .status-pending {
-      background-color: #fff3e0;
-      color: #ef6c00;
-    }
-
-    .status-approved {
-      background-color: #e8f5e9;
-      color: #2e7d32;
-    }
-
-    .status-rejected {
-      background-color: #ffebee;
-      color: #c62828;
-    }
-
-    .status-canceled {
-      background-color: #f5f5f5;
-      color: #757575;
-    }
-
-    .leave-type {
-      padding: 3px 8px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 500;
-    }
-
-    .type-sick {
-      background-color: #ffebee;
-      color: #c62828;
-    }
-
-    .type-casual {
-      background-color: #e3f2fd;
-      color: #1565c0;
-    }
-
-    .type-annual {
-      background-color: #f3e5f5;
-      color: #7b1fa2;
-    }
-
-    .type-emergency {
-      background-color: #fff3e0;
-      color: #ef6c00;
-    }
-
     @media (max-width: 768px) {
       .desktop {
         display: none;
@@ -137,10 +83,10 @@ $leftByCat = array_column($myBalances, 'remaining', 'category_id');
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="mb-2 page-title">Leave Management</h2>
-                <p class="text-muted">Request leave and view your leave history</p>
+            <div class="phead">
+              <div>
+                <h2 class="page-title">Request Leave</h2>
+                <p>Ask for leave and see the requests you have made.</p>
               </div>
             </div>
 
@@ -212,11 +158,11 @@ $leftByCat = array_column($myBalances, 'remaining', 'category_id');
                       </div>
                       <div class="row">
                         <div class="col-12">
-                          <div class="form-group">
+                          <div class="form-group btn-row">
                             <button type="submit" class="btn btn-primary">
                               <i class="fe fe-send mr-2"></i>Apply For Leave
                             </button>
-                            <button type="reset" class="btn btn-secondary ml-2">
+                            <button type="reset" class="btn btn-secondary">
                               <i class="fe fe-refresh-cw mr-2"></i>Reset Form
                             </button>
                           </div>
@@ -272,8 +218,8 @@ $leftByCat = array_column($myBalances, 'remaining', 'category_id');
                           <?php /* empty: DataTables shows "No leave requests found" (a colspan row breaks it) */ ?>
                         <?php else:
                           foreach ($leave_requests as $index => $leave):
-                            $statusClass = $leave['status'] === 'pending' ? 'status-pending' :
-                              ($leave['status'] === 'approved' ? 'status-approved' : 'status-rejected');
+                            $statusClass = $leave['status'] === 'pending' ? 'badge-warning' :
+                              ($leave['status'] === 'approved' ? 'badge-success' : 'badge-danger');
                             $validStart = (bool) preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $leave['start_date']);
                             $leaveEnd = $validStart ? hr_leave_end($leave['start_date'], $leave['end_date'] ?: null, $leave['days'] !== null ? (int) $leave['days'] : null, $leave['cat_days'] !== null ? (int) $leave['cat_days'] : null) : null;
                             ?>
@@ -284,7 +230,7 @@ $leftByCat = array_column($myBalances, 'remaining', 'category_id');
                               <td><?= $validStart ? hr_leave_row_days($leave) : '' ?></td>
                               <td><?= htmlspecialchars($leave['explanatory_note']) ?><?php if (!empty($leave['decision_note'])): ?><div class="small text-muted">School's note: <?= htmlspecialchars($leave['decision_note']) ?></div><?php endif; ?></td>
                               <td><span
-                                  class="leave-status <?= htmlspecialchars((string) $statusClass, ENT_QUOTES, 'UTF-8') ?>"><?= ucfirst($leave['status'] ?? 'pending') ?></span>
+                                  class="badge <?= htmlspecialchars((string) $statusClass, ENT_QUOTES, 'UTF-8') ?>"><?= ucfirst($leave['status'] ?? 'pending') ?></span>
                               </td>
                               <td><?= date('M d, Y', strtotime($leave['create_datetime'] ?? 'now')) ?></td>
                               <td>
@@ -357,15 +303,15 @@ $leftByCat = array_column($myBalances, 'remaining', 'category_id');
             const leave = response.leave;
             const esc = function (v) { return $('<div>').text(v == null ? '' : String(v)).html(); };
             const fmt = function (d) { return d ? new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' }) : ''; };
-            const statusClass = leave.status === 'pending' ? 'status-pending' :
-              (leave.status === 'approved' ? 'status-approved' : 'status-rejected');
+            const statusClass = leave.status === 'pending' ? 'badge-warning' :
+              (leave.status === 'approved' ? 'badge-success' : 'badge-danger');
 
             const content = `
               <div class="row">
                 <div class="col-md-6">
                   <p><strong>Leave Category:</strong> ${esc(leave.category_name || 'Unknown')}</p>
                   <p><strong>Dates:</strong> ${fmt(leave.start_date)}${leave.end_date ? ' – ' + fmt(leave.end_date) : ''}${leave.days ? ' (' + esc(leave.days) + ' working days)' : ''}</p>
-                  <p><strong>Status:</strong> <span class="leave-status ${statusClass}">${(leave.status || 'pending').charAt(0).toUpperCase() + (leave.status || 'pending').slice(1)}</span></p>
+                  <p><strong>Status:</strong> <span class="badge ${statusClass}">${(leave.status || 'pending').charAt(0).toUpperCase() + (leave.status || 'pending').slice(1)}</span></p>
                 </div>
                 <div class="col-md-6">
                   <p><strong>Applied On:</strong> ${new Date(leave.created_at || new Date()).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>

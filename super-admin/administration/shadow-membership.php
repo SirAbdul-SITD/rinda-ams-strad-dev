@@ -1,7 +1,7 @@
 <?php
 // Administration > Shadow Teacher subscribers. The page itself is administration/membership-page.php.
 $membership = [
-    'title'        => 'Shadow Teacher Subscribers',
+    'title'        => 'Shadow Members',
     'active'       => 'shadow-membership',
     'service'      => 'Shadow Teacher',
     'table'        => 'shadow_members',
@@ -12,7 +12,7 @@ $membership = [
     'plan_label'   => fn($p) => trim(($p["category"] ?? "") . " — " . ($p["duration"] ?? ""), " —"),
     'plan_heading' => 'Category',
     'manage_href'  => 'shadow.php',
-    'manage_label' => 'Manage Shadow Categories',
+    'manage_label' => 'Manage Plans',
     'plan_duration' => true,
 ];
 require __DIR__ . '/membership-page.php';

@@ -297,7 +297,7 @@ if (!function_exists('asg_ui_post')) {
     <div class="d-flex align-items-center my-3"><h2 class="page-title mb-0 mr-auto"><?= $row ? 'Edit assignment' : 'New assignment' ?></h2><a class="btn btn-outline-secondary" href="<?= asg_h($back) ?>">Cancel</a></div>
     <?= asg_ui_flash() ?>
     <?php if (!$subjects): ?>
-      <div class="alert alert-warning"><?= $staffId !== null ? 'You have no subjects assigned yet. Ask the school to assign your subjects (Academics > Subjects).' : 'There are no active subjects yet.' ?></div>
+      <div class="alert alert-warning"><?= $staffId !== null ? 'You have no subjects or class yet. Ask the school office to add you to a subject or a class.' : 'There are no active subjects yet.' ?></div>
     <?php endif; ?>
     <form method="post" enctype="multipart/form-data" class="card shadow-sm" id="asgForm" action="<?= asg_h($viewer['self']) ?>">
       <input type="hidden" name="csrf_token" value="<?= asg_h(asg_ui_csrf()) ?>"><input type="hidden" name="asg_action" value="save">

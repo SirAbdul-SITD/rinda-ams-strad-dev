@@ -106,7 +106,14 @@ ln_ui_post($pdo, $lnViewer);
     <?php rinda_ui_menu(); ?>
 
     <main role="main" class="main-content">
-      <?= ln_ui_html($pdo, $lnViewer) ?>
+      <?php if (isset($_GET['new']) && !asg_subjects($pdo, (int) $user_id)): /* nothing to choose from: say why instead of showing a form that cannot be sent */ ?>
+        <div class="container-fluid">
+          <div class="phead"><h2 class="page-title">New lesson note</h2><div class="phead-actions"><a class="btn btn-secondary" href="lesson-notes.php">Back</a></div></div>
+          <section class="block"><?= ui_empty('You have no subjects or class yet', 'You can write lesson notes once the school office adds you as the teacher of a subject, or as the class teacher of a class.', 'book', '<a class="btn btn-primary" href="support.php">Ask the school</a>') ?></section>
+        </div>
+      <?php else: ?>
+        <?= ln_ui_html($pdo, $lnViewer) ?>
+      <?php endif; ?>
     </main>
   </div>
 

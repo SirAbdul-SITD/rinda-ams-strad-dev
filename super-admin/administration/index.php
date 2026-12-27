@@ -144,6 +144,7 @@ foreach ($invoiceRows as $r) {
 uasort($byClass, fn($a, $b) => strnatcasecmp((string) $a['class'], (string) $b['class']));
 uasort($byStudent, fn($a, $b) => $b['owed'] <=> $a['owed']);
 $topOwing = array_slice($byStudent, 0, 6, true);
+$admissionNos = $topOwing ? array_column($q('SELECT id, admission_no FROM students WHERE id IN (' . implode(',', array_keys($topOwing)) . ')'), 'admission_no', 'id') : [];
 $collectedPct = $fees['expected'] > 0 ? round($fees['collected'] / $fees['expected'] * 100, 1) : 0;
 
 // Expenses are stored by session/term; older rows without them are matched by date to the term's dates.
@@ -205,7 +206,7 @@ $events = $q(
       WHERE COALESCE(end_date, start_date) >= CURDATE() AND start_date <= CURDATE() + INTERVAL 30 DAY
       ORDER BY start_date LIMIT 6'
 );
-$activity = $q('SELECT portal, user_name, action, page, created_at FROM activity_log ORDER BY id DESC LIMIT 8');
+$activity = activity_log_recent($q('SELECT portal, user_name, action, page, status, created_at FROM activity_log ORDER BY id DESC LIMIT 300'), 5);
 
 require_once __DIR__ . '/../includes/head.php';
 rinda_ui_top();
@@ -266,13 +267,13 @@ rinda_ui_menu();
           <?= dash_attention(array_map(fn($a) => ['href' => '../' . $a['href']] + $a, $attention)) ?>
           <!-- Quick actions -->
           <?= dash_quick([
+              ['../academics/admit_student.php', 'user-plus', 'Admit student'],
               ['invoices.php', 'file-text', 'Invoices'],
               ['fees.php', 'layers', 'Fees'],
               ['expenses.php', 'credit-card', 'Expenses'],
               ['calendar.php', 'calendar', 'Calendar'],
               ['../academics/import-students.php', 'upload', 'Import students'],
               ['../academics/timetable.php', 'clock', 'Timetable'],
-              ['../assessments/broadsheet.php', 'grid', 'Broadsheet'],
               empty($is_owner) ? ['', 'database', 'Backup', 'Only the main super admin account can open this.'] : ['../settings/backup.php', 'database', 'Backup'],
           ]) ?>
         </div>
@@ -339,15 +340,10 @@ rinda_ui_menu();
                 <?php if (!$topOwing): ?>
                   <div class="list-group-item text-muted text-center py-3">No outstanding balances for this term.</div>
                 <?php endif; ?>
-                <?php foreach ($topOwing as $s): ?>
-                  <div class="list-group-item d-flex align-items-center">
-                    <div class="mr-auto" style="min-width:0">
-                      <div class="text-truncate"><?= $h($s['student']) ?></div>
-                      <small class="text-muted"><?= $h($s['class']) ?></small>
-                    </div>
-                    <strong class="ml-2 text-nowrap"><?= $h($money($s['owed'])) ?></strong>
-                  </div>
-                <?php endforeach; ?>
+                <?php foreach ($topOwing as $sid => $s):
+                    echo dash_row($s['student'], (string) $s['class'], '<strong>' . $h($money($s['owed'])) . '</strong><i class="fe fe-chevron-right text-muted ml-2" aria-hidden="true"></i>',
+                        ($admissionNos[$sid] ?? '') !== '' ? '../academics/student.php?admission_no=' . rawurlencode((string) $admissionNos[$sid]) . '#studentFees' : '');
+                endforeach; ?>
               </div>
             </section>
           </div>
@@ -384,10 +380,10 @@ rinda_ui_menu();
                 <?php endif; ?>
                 <?php foreach ($activity as $ac): ?>
                   <div class="list-group-item d-flex align-items-center">
-                    <span class="fe fe-<?= $ac['action'] === 'Sign-in failed' ? 'x-circle text-danger' : ($ac['action'] === 'Signed in' ? 'log-in text-success' : 'edit-3 text-muted') ?> mr-3"></span>
+                    <span class="fe fe-<?= $ac['action'] === 'Sign-in failed' ? 'x-circle text-danger' : ($ac['action'] === 'Signed in' ? 'log-in text-success' : 'edit-3 text-muted') ?> mr-3" aria-hidden="true"></span>
                     <div class="mr-auto" style="min-width:0">
-                      <div class="text-truncate"><?= $h($ac['user_name'] ?: 'Unknown') ?> <span class="text-muted">· <?= $h($ac['action']) ?></span></div>
-                      <small class="text-muted text-truncate d-block"><?= $h(ucfirst((string) $ac['portal'])) ?><?= $ac['page'] !== '' && $ac['page'] !== 'login' ? ' · ' . $h($ac['page']) : '' ?></small>
+                      <div><?= $h($ac['user_name'] ?: 'Someone') ?> <span class="text-muted">&middot; <?= $h($ac['words']) ?><?= $ac['times'] > 1 ? ', ' . (int) $ac['times'] . ' times' : '' ?></span></div>
+                      <small class="text-muted"><?= $h(ucfirst((string) $ac['portal'])) ?></small>
                     </div>
                     <small class="text-muted ml-2 text-nowrap"><?= $h(date('j M, H:i', strtotime((string) $ac['created_at']))) ?></small>
                   </div>

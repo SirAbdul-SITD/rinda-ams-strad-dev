@@ -91,7 +91,7 @@ if (!parent_app_get($pdo, (int) $user_id, (string) $user_email, $ref)) {
             <div class="container-fluid">
                 <div class="row justify-content-center">
                     <div class="col-12 ">
-                        <h3 class="page-title mt-5">Upload Documents</h3>
+                        <h1 class="page-title">Upload Documents</h1>
 
                         <div class="card my-4">
 

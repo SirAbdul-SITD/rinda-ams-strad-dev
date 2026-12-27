@@ -2,7 +2,7 @@
 // My Account > Settings: change the signed-in super admin's password.
 declare(strict_types=1);
 
-$pageTitle  = 'Account Settings';
+$pageTitle  = 'Password and sign-in';
 $activePage = 'settings';
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/account-security.php';
@@ -49,9 +49,9 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-lg-6">
-        <h2 class="h4 mb-3">Change Password</h2>
+        <div class="phead"><h1 class="page-title">Password and sign-in</h1></div>
         <?php if ($flash): ?>
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
         <?php endif; ?>

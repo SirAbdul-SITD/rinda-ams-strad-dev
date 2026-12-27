@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>All Orders - Shop | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Orders - Shop | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -40,10 +40,10 @@
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
-          <div class="col-11">
-            <div class="row align-items-center my-3">
+          <div class="col-12">
+            <div class="phead"><h1 class="page-title">Orders</h1></div>
+            <div class="row align-items-center mb-3">
               <div class="col-12 col-md-8">
-                <h2 class="h3 mb-3 page-title">Orders</h2>
 
                 <div>
                   <ul class="nav nav-pills justify-content-start">

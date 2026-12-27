@@ -1,7 +1,8 @@
 <?php require('../settings.php');
+require_once __DIR__ . '/../../includes/mark-limit.php';
 $class_id = null;
-if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
-  $class_id = (int) $_POST['class_id'];
+if (isset($_REQUEST['class_id']) && $_REQUEST['class_id'] !== '') {
+  $class_id = (int) $_REQUEST['class_id'];
 }
 ?>
 <!doctype html>
@@ -41,9 +42,8 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">Assigned Students</h2>
-                <p class="mb-3">The following students are from classes assigned to you, Please select a students to add
-                  or update their assessment marks</p>
+                <h2 class="mb-2 page-title">Enter marks by pupil</h2>
+                <p class="mb-3">Choose a pupil from your classes to enter or change their marks for the current term.</p>
               </div>
             </div>
             <div class="row my-4">
@@ -144,12 +144,7 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
                             </td>
 
                             <td>
-                              <form action="student-assessment.php" method="POST">
-                                <input type="hidden" name="student" value="<?= $student['id']; ?>">
-                                <input type="hidden" name="class_id" value="<?= htmlspecialchars((string) $student['class_id'], ENT_QUOTES, 'UTF-8') ?>">
-                                <button type="submit" class="btn  w-100 btn-primary"><i
-                                    class="fe fe-user-check fe-16"></i> Process student assessment</button>
-                              </form>
+                              <a href="student-assessment.php?<?= htmlspecialchars(http_build_query(['student' => (int) $student['id'], 'class_id' => (int) $student['class_id']]), ENT_QUOTES, 'UTF-8') ?>" class="btn w-100 btn-primary"><i class="fe fe-edit-3 fe-16" aria-hidden="true"></i> Enter marks</a>
 
                             </td>
                           </tr>
@@ -178,15 +173,7 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
   <script src='../js/jquery.stickOnScroll.js'></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
-  </script>
+  <?= marks_list_script(3) ?>
   <script src="../js/apps.js"></script>
 </body>
 

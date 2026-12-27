@@ -521,10 +521,12 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-10">
-        <h2 class="page-title my-3">Database update</h2>
-        <p class="text-muted">After new code is uploaded, this adds the tables and columns it needs to your database. It only adds what is missing; it never deletes or changes your school's records, marks or results, so it is safe to run more than once. Take a <a href="backup.php">backup</a> first.</p>
+        <div class="phead"><div>
+          <h1 class="page-title">Database update</h1>
+          <p>After new code is uploaded, this adds the tables and columns it needs to your database. It only adds what is missing; it never deletes or changes your school's records, marks or results, so it is safe to run more than once. Take a <a href="backup.php">backup</a> first.</p>
+        </div></div>
 
         <?php if (!empty($result['error'])): ?>
           <div class="alert alert-danger"><?= $h($result['error']) ?></div>

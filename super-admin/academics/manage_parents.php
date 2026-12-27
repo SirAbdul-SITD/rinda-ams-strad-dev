@@ -1,12 +1,16 @@
 <?php require('../settings.php');
 
-if (isset($_POST['id'])) {
-  $student_id = $_POST['id'];
-} else {
-  echo '<script>alert("Please select a student.");</script>';
+// Opened from the student's profile (POST) or by address, to come back to it after adding a parent.
+$student_id = (int) ($_POST['id'] ?? $_GET['id'] ?? 0);
+$st = $pdo->prepare("SELECT s.id, s.admission_no, TRIM(CONCAT(COALESCE(s.firstName, ''), ' ', COALESCE(s.lastName, ''))) AS name, c.class
+    FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.id = ?");
+$st->execute([$student_id]);
+$student = $st->fetch(PDO::FETCH_ASSOC);
+if (!$student) {
   header("Location: students.php");
   exit;
 }
+$h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 ?>
 <!doctype html>
 <html lang="en">
@@ -17,14 +21,15 @@ if (isset($_POST['id'])) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Manage Parent | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Parents of <?= $h($student['name']) ?> | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
-  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
+  <link rel="stylesheet" href="../css/select2.css">
+  <link rel="stylesheet" href="../css/select2-bootstrap4.css">
   <!-- App CSS -->
   <link rel="stylesheet" href="../css/app-light.css">
   <style>
@@ -94,9 +99,6 @@ if (isset($_POST['id'])) {
 
 
     <?php
-    if (isset($_POST['id'])) {
-      $student_id = $_POST['id'];
-
       try {
         // Query the parent_student table to get parent IDs associated with the student ID
         $sql = "SELECT DISTINCT parent_id FROM parent_student WHERE student_id = :student_id AND status = 1";
@@ -127,9 +129,10 @@ if (isset($_POST['id'])) {
         error_log($e->getMessage());
         die();
       }
-    } else {
-      $parents = [];
-    }
+      // For "Link existing parent": every parent account in use that is not linked to this child yet
+      $linked = array_map(static fn($p) => (int) $p['id'], $parents);
+      $others = array_filter($pdo->query("SELECT id, firstName, lastName, phoneNumber FROM parents WHERE COALESCE(status, 1) = 1 ORDER BY firstName, lastName")->fetchAll(PDO::FETCH_ASSOC),
+        static fn($p) => !in_array((int) $p['id'], $linked, true));
     ?>
 
 
@@ -137,11 +140,48 @@ if (isset($_POST['id'])) {
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="mb-2 page-title">Parents List</h2>
+            <div class="phead">
+              <div>
+                <h1 class="page-title">Parents of <?= $h($student['name']) ?><?= $student['class'] ? ' (' . $h($student['class']) . ')' : '' ?></h1>
+                <p><a href="student.php?admission_no=<?= $h(rawurlencode((string) $student['admission_no'])) ?>">Back to the student's profile</a></p>
               </div>
+              <div class="phead-actions">
+                <button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#linkParent" aria-controls="linkParent" aria-expanded="<?= $parents ? 'false' : 'true' ?>"><i class="fe fe-link" aria-hidden="true"></i>Link existing parent</button>
+                <a class="btn btn-outline-primary" href="add_parent.php?student_id=<?= $student_id ?>"><i class="fe fe-user-plus" aria-hidden="true"></i>Add new parent</a>
+              </div>
+            </div>
 
+            <div class="collapse<?= $parents ? '' : ' show' ?>" id="linkParent">
+              <section class="block">
+                <header class="block-head"><h2>Link existing parent</h2></header>
+                <form class="block-body" id="linkForm">
+                  <input type="hidden" name="id" value="<?= $student_id ?>">
+                  <div class="form-row">
+                    <div class="form-group col-md-6">
+                      <label for="linkWho">Parent</label>
+                      <select class="form-control" id="linkWho" name="parent_id" required>
+                        <option value="">Search by name or phone</option>
+                        <?php foreach ($others as $p): ?>
+                          <option value="<?= (int) $p['id'] ?>"><?= $h(trim($p['firstName'] . ' ' . $p['lastName']) . ($p['phoneNumber'] ? ', ' . $p['phoneNumber'] : '')) ?></option>
+                        <?php endforeach; ?>
+                      </select>
+                    </div>
+                    <div class="form-group col-md-3">
+                      <label for="linkAs">Relationship</label>
+                      <select class="form-control" id="linkAs" name="relationship" required>
+                        <option value="">Choose</option>
+                        <option>Father</option>
+                        <option>Mother</option>
+                        <option>Guardian</option>
+                      </select>
+                    </div>
+                    <div class="form-group col-md-3 d-flex align-items-end">
+                      <button type="submit" class="btn btn-primary btn-block">Link parent</button>
+                    </div>
+                  </div>
+                  <p class="text-muted mb-0">A linked parent sees this child's results, fees and messages in the parent portal.</p>
+                </form>
+              </section>
             </div>
             <div class="row my-4">
               <div class="col-md-12">
@@ -184,6 +224,7 @@ if (isset($_POST['id'])) {
                                   <span class="text-muted sr-only">Action</span>
                                 </button>
                                 <div class="dropdown-menu dropdown-menu-right">
+                                  <a class="dropdown-item" href="parent.php?parent_id=<?= (int) $parent['id'] ?>">Open profile</a>
                                   <form action="message-parent.php" method="post">
                                     <input type="hidden" name="parent_id" value="<?= (int) $parent['id'] ?>">
                                     <button type="submit" class="dropdown-item">Send Message</button>
@@ -195,7 +236,7 @@ if (isset($_POST['id'])) {
                           <?php endforeach; ?>
                         <?php else: ?>
                           <tr>
-                            <td colspan="6" class="text-center">No parents found for this student. <a href="parents.php" class="btn btn-sm btn-primary ml-2">Add or link a parent</a></td>
+                            <td colspan="6" class="text-center">No parent is linked to this student yet.</td>
                           </tr>
                         <?php endif; ?>
                       </tbody>
@@ -219,24 +260,31 @@ if (isset($_POST['id'])) {
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src='../js/jquery.dataTables.min.js'></script>
-  <script src='../js/dataTables.bootstrap4.min.js'></script>
+  <script src='../js/select2.min.js'></script>
+  <script src="../js/apps.js"></script>
   <script>
-    $('#dataTable-1').has('tbody td:not([colspan])').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
+    $('#linkWho').select2({ theme: 'bootstrap4', width: '100%' });
+    $('#linkForm').on('submit', function (e) {
+      e.preventDefault();
+      var btn = $(this).find('button[type=submit]').prop('disabled', true);
+      $.post('proccess_link.php', $(this).serialize(), null, 'json').done(function (r) {
+        if (r.success) {
+          rindaToast('Parent linked', 'ok');
+          location.href = 'manage_parents.php?id=<?= $student_id ?>';
+        } else { rindaToast(r.message, 'bad'); btn.prop('disabled', false); }
+      }).fail(function (x) {
+        rindaToast((x.responseJSON && x.responseJSON.message) || 'The parent was not linked. Check your connection and try again.', 'bad');
+        btn.prop('disabled', false);
+      });
     });
   </script>
-  <script src="../js/apps.js"></script>
 </body>
 
 </html>

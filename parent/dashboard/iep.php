@@ -1,7 +1,7 @@
 <?php
 require_once('../settings.php');
 require_once __DIR__ . '/../includes/own-child.php';
-require_once __DIR__ . '/../../includes/service-plans.php';
+require_once __DIR__ . '/../includes/own-service.php';
 
 // Subscribe only this parent's own children (the student id comes from the form).
 if (isset($_POST['iep_id'], $_POST['student_id'], $_POST['amount_fare'], $_POST['duration']) && parent_owns_student($pdo, $user_id, $_POST['student_id'])
@@ -10,9 +10,13 @@ if (isset($_POST['iep_id'], $_POST['student_id'], $_POST['amount_fare'], $_POST[
   // Price and option come from the server's quote (subscribe-iep-proccess.php),
   // not from the browser, so the amount can't be edited.
   $quote = sub_quote_get('iep', $_POST['student_id']);
-  if ($quote) {
-    service_subscribe($pdo, 'iep', $quote, (int) $_POST['student_id'], (int) $user_id, (string) $curr_session, (int) $term);
+  if (!$quote) {
+    parent_service_back('iep', false, 'That price is no longer held. Nothing was saved. Tap Subscribe and choose again.', (int) $_POST['student_id']);
   }
+  $saved = service_subscribe($pdo, 'iep', $quote, (int) $_POST['student_id'], (int) $user_id, (string) $curr_session, (int) $term);
+  parent_service_result($pdo, 'iep', (int) $_POST['student_id'], $saved, (string) $curr_session, (int) $term);
+} elseif (isset($_POST['iep_id'])) {
+  parent_service_back('iep', false, 'That did not go through, so nothing was saved. Please try again.');
 }
 ?>
 <!doctype html>
@@ -24,7 +28,7 @@ if (isset($_POST['iep_id'], $_POST['student_id'], $_POST['amount_fare'], $_POST[
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>IEP | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
+  <title>Learning support plan (IEP) | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -48,87 +52,37 @@ if (isset($_POST['iep_id'], $_POST['student_id'], $_POST['amount_fare'], $_POST[
     <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="row">
-              <!-- Small table -->
-              <div class="col-md-12 my-4">
-                <div class="row align-items-center my-3">
-                  <div class="col">
-                    <h3 class="page-title">IEP</h3>
-                  </div>
-                  <div class="col-auto">
-                    <a href="subscribe-iep.php">
-                      <button type="button" class="btn btn-primary"><span class="fe fe-plus fe-16 mr-3"></span>Subscribe</button></a>
-                  </div>
-                </div>
-                <div class="card shadow">
-                  <div class="card-body">
-                    <!-- table -->
-                    <table class="table table-borderless table-hover">
-                      <thead>
-                        <tr>
-                          <th>#</th>
-                          <th>Dependant</th>
-                          <th>Duration</th>
-                          <th>Fee</th>
-                          <th>Start Date</th>
-                          <th>End Date</th>
-                          <th>Status</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <?php
-
-                        // The price shown is the one agreed when subscribing (the school's list shows the same).
-                        $iepes = service_subscriptions($pdo, 'iep', (int) $user_id, (string) $curr_session, (int) $term);
-
-
-
-                        if (count($iepes) > 0) {
-                          // Loop through each iep and display it in the table
-                          foreach ($iepes as $index => $iep) {
-                            echo "<tr>";
-                            echo "<td>" . ($index + 1) . "</td>";
-                            echo "<td>" . htmlspecialchars((string) $iep['full_name'], ENT_QUOTES, 'UTF-8') . "</td>";
-
-                            echo "<td>" . htmlspecialchars(service_duration_label('iep', $iep['duration']), ENT_QUOTES, 'UTF-8') . "</td>";
-                            echo "<td>₦ " . number_format((float) $iep['fee'], 2) . "</td>";
-
-                            // The subscription starts when the school records the payment.
-                            $started = !empty($iep['payment_date']) && $iep['payment_date'] !== '0000-00-00';
-                            $length = strtolower(service_duration_label('iep', $iep['duration']));
-                            $ends = strpos($length, 'session') !== false ? 'End of session'
-                              : (strpos($length, 'month') !== false ? ($started ? date('Y-m-d', strtotime($iep['payment_date'] . ' +1 month')) : '') : 'End of term');
-                            echo "<td>" . ($started ? htmlspecialchars((string) $iep['payment_date'], ENT_QUOTES, 'UTF-8') : 'Not started') . "</td>";
-                            echo "<td>" . ($started ? $ends : 'Not started') . "</td>";
-
-                            if ($iep['status'] == 'Pending Confirmation') {
-                              echo "<td class='text-muted'>" . htmlspecialchars((string) $iep['status'], ENT_QUOTES, 'UTF-8') . "</td>";
-                            } elseif ($iep['status'] == 'Paid') {
-                              echo "<td class='text-success'>" . htmlspecialchars((string) $iep['status'], ENT_QUOTES, 'UTF-8') . "</td>";
-                            } else {
-                              echo "<td class='text-danger'>" . htmlspecialchars((string) $iep['status'], ENT_QUOTES, 'UTF-8') . "</td>";
-                            }
-
-
-                            echo "</tr>";
-                          }
-                        } else {
-                          // If no ieps are found, display a message
-                          echo "<tr><td colspan='12' class='text-center'>None Subscribed.</td></tr>";
-                        }
-                        ?>
-
-
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div> <!-- customized table -->
-            </div> <!-- end section -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
+        <?= parent_service_head('iep') ?>
+        <?php
+        // The price shown is the one agreed when subscribing (the school's list shows the same).
+        $rows = service_subscriptions($pdo, 'iep', (int) $user_id, (string) $curr_session, (int) $term);
+        if (!$rows): ?>
+          <?= parent_service_empty('iep') ?>
+        <?php else: ?>
+          <section class="block">
+            <table class="table" data-title="Child" data-sum="Duration,Fee">
+              <thead><tr><th>#</th><th>Child</th><th>Duration</th><th>Fee</th><th>Start Date</th><th>End Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <?php foreach ($rows as $index => $r):
+                  // The subscription starts when the school records the payment.
+                  $started = !empty($r['payment_date']) && $r['payment_date'] !== '0000-00-00';
+                  $length = service_duration_label('iep', $r['duration']);
+                  $ends = stripos($length, 'session') !== false ? 'End of session'
+                    : (stripos($length, 'month') !== false ? ($started ? date('Y-m-d', strtotime($r['payment_date'] . ' +1 month')) : '') : 'End of term'); ?>
+                  <tr>
+                    <td><?= $index + 1 ?></td>
+                    <?= parent_service_child((string) $r['full_name'], (string) $r['status']) ?>
+                    <td><?= htmlspecialchars($length, ENT_QUOTES, 'UTF-8') ?></td>
+                    <td>₦<?= number_format((float) $r['fee'], 2) ?></td>
+                    <td><?= $started ? htmlspecialchars((string) $r['payment_date'], ENT_QUOTES, 'UTF-8') : 'Not started' ?></td>
+                    <td><?= $started ? $ends : 'Not started' ?></td>
+                    <?= parent_service_status((string) $r['status'], (int) $r['student_id']) ?>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </section>
+        <?php endif; ?>
       </div> <!-- .container-fluid -->
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
     </main> <!-- main -->
@@ -142,15 +96,6 @@ if (isset($_POST['iep_id'], $_POST['student_id'], $_POST['amount_fare'], $_POST[
   <script src='../js/jquery.stickOnScroll.js'></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
-  </script>
   <script src="../js/apps.js"></script>
 </body>
 

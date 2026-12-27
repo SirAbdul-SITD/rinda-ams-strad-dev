@@ -138,11 +138,11 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-9">
-        <div class="row align-items-center my-3">
-          <div class="col"><h2 class="page-title mb-0">Academic Years</h2></div>
-          <div class="col-auto"><button type="button" class="btn btn-primary" id="newSessionBtn">
+        <div class="phead">
+          <h1 class="page-title">Academic Years</h1>
+          <div class="phead-actions"><button type="button" class="btn btn-primary" id="newSessionBtn">
             <span class="fe fe-plus fe-16 mr-2"></span>New Academic Year</button></div>
         </div>
         <?php if ($flash): ?>

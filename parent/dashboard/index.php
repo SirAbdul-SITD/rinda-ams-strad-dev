@@ -18,35 +18,22 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
         require_once __DIR__ . '/../../includes/assignments.php';
         require_once __DIR__ . '/../../includes/student-photo.php';
         require_once __DIR__ . '/../includes/own-timeline.php';
+        require_once __DIR__ . '/../includes/children.php';
 
         // Own, active children (parent_student link)
         $kids = dash_rows($pdo, "SELECT DISTINCT s.id, s.firstName, s.lastName, s.admission_no, s.photo, s.gender, c.class
                                    FROM students s JOIN parent_student p ON p.student_id = s.id LEFT JOIN classes c ON c.id = s.class_id
                                   WHERE p.parent_id = ? AND p.status = 1 AND s.status = 1 ORDER BY s.firstName", [(int) $user_id]);
-        // What is still owed: the same rule as the school's own finance pages
-        $bills = dash_rows($pdo, "SELECT i.student_id, i.amount, i.paid_amount, i.status
-                                    FROM fees_invoices i JOIN students s ON s.id = i.student_id AND s.status = 1
-                                   WHERE i.amount != 0 AND i.student_id IN (SELECT ps.student_id FROM parent_student ps WHERE ps.parent_id = ? AND ps.status = 1)", [(int) $user_id]);
-        $owed = [];
-        foreach ($bills as $b) {
-            if ($b['status'] === 'Paid' || $b['status'] === 'Paid (Discounted)') continue;
-            $left = max(0.0, (float) $b['amount'] - (float) $b['paid_amount']);
-            if ($left > 0) {
-                $owed[(int) $b['student_id']]['sum'] = ($owed[(int) $b['student_id']]['sum'] ?? 0) + $left;
-                $owed[(int) $b['student_id']]['n'] = ($owed[(int) $b['student_id']]['n'] ?? 0) + 1;
-            }
-        }
-        // plus this year's unpaid school services (meals, shuttle, IEP, shadow teacher), which are not invoices
-        require_once __DIR__ . '/../../includes/service-plans.php';
-        $svcCount = 0;
-        foreach (service_charges($pdo, ['students' => array_column($kids, 'id'), 'session' => (string) ($curr_session ?? '')]) as $c) {
-            if ($c['owed'] > 0) {
-                $owed[$c['student_id']]['sum'] = ($owed[$c['student_id']]['sum'] ?? 0) + $c['owed'];
-                $svcCount++;
-            }
+        // What is still owed: fee invoices and this year's school services (includes/children.php)
+        try {
+            $owed = parent_owed($pdo, (int) $user_id, array_column($kids, 'id'), (string) ($curr_session ?? ''));
+        } catch (Throwable $e) {
+            error_log('parent dashboard fees: ' . $e->getMessage());
+            $owed = [];
         }
         $owedSum = array_sum(array_column($owed, 'sum'));
         $owedCount = array_sum(array_column($owed, 'n'));
+        $svcCount = array_sum(array_column($owed, 'services'));
         // Homework not handed in yet and not past its date
         $homework = [];
         try {
@@ -68,14 +55,23 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
         $first = trim(explode(' ', trim((string) $full_name))[0]);
 
         echo ui_hero(ui_greeting() . ', ' . $first, date('l, j F Y') . ' · ' . dash_term_label((int) ($term ?? 1), (string) ($curr_session ?? '')),
-            '<a class="btn btn-primary" href="results.php"><i class="fe fe-award" aria-hidden="true"></i> See results</a>'
-            . '<a class="btn" href="messages.php"><i class="fe fe-mail" aria-hidden="true"></i> Messages</a>');
+            $owedSum > 0
+                ? '<a class="btn btn-primary" href="invoices.php"><i class="fe fe-credit-card" aria-hidden="true"></i> Pay fees</a>'
+                  . '<a class="btn" href="past-results.php"><i class="fe fe-award" aria-hidden="true"></i> See results</a>'
+                : '<a class="btn btn-primary" href="past-results.php"><i class="fe fe-award" aria-hidden="true"></i> See results</a>'
+                  . '<a class="btn" href="messages.php"><i class="fe fe-mail" aria-hidden="true"></i> Messages</a>');
+        $calendar = parent_calendar_events($pdo, date('Y-m-d'), 5);
+        $next = $calendar[0] ?? null;
         ?>
 
         <div class="stats">
           <?= dash_kpi('Fees to pay', $money($owedSum), implode(' · ', array_filter([$owedCount ? dash_plural($owedCount, 'open invoice') : '', $svcCount ? dash_plural($svcCount, 'school service') : ''])) ?: 'Everything is paid', 'credit-card', 'info', 'invoices.php') ?>
           <?= dash_kpi('Homework to hand in', number_format(count($homework)), $homework ? asg_due($homework[0]['due_date'])[0] : 'Nothing waiting', 'clipboard', 'info', 'assignments.php') ?>
-          <?= dash_kpi('New messages', number_format($unread), $unread ? 'From the school' : 'All read', 'mail', 'info', 'messages.php') ?>
+          <?php if ($unread || !$next): ?>
+            <?= dash_kpi('New messages', number_format($unread), $unread ? 'From the school' : 'All read', 'mail', 'info', 'messages.php') ?>
+          <?php else: ?>
+            <a class="stat is-text" href="timeline.php"><span class="stat-label"><i class="fe fe-calendar" aria-hidden="true"></i>Next at school</span><strong class="stat-value"><?= dash_h($next['title']) ?></strong><span class="stat-meta"><?= dash_h(parent_event_dates($next)) ?></span></a>
+          <?php endif; ?>
         </div>
 
         <h2 class="h5 mb-3">My children</h2>
@@ -91,11 +87,11 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
                 <i class="fe fe-chevron-right text-muted" aria-hidden="true"></i>
               </a>
               <nav class="kid-links" aria-label="<?= dash_h($k['firstName']) ?>">
-                <a href="results.php"><i class="fe fe-award" aria-hidden="true"></i> Results</a>
+                <a href="past-results.php?child=<?= (int) $k['id'] ?>"><i class="fe fe-award" aria-hidden="true"></i> Results</a>
                 <a href="assignments.php"><i class="fe fe-clipboard" aria-hidden="true"></i> Homework</a>
                 <a href="timetable.php"><i class="fe fe-clock" aria-hidden="true"></i> Timetable</a>
               </nav>
-              <?php if ($due > 0): ?><a class="kid-due" href="invoices.php"><span>Fees to pay</span><strong><?= dash_h($money($due)) ?></strong></a><?php endif; ?>
+              <?php if ($due > 0): ?><a class="kid-due" href="invoice.php?child=<?= (int) $k['id'] ?>"><span>Fees to pay</span><strong><?= dash_h($money($due)) ?></strong></a><?php endif; ?>
             </article>
           <?php endforeach; ?>
         </div>
@@ -122,7 +118,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
               // Notices for parents, then the exams, holidays and events of the school calendar
               $events = notice_board_for($pdo, 'parents', 5);
               $seen = array_map(fn($n) => $n['title'] . '|' . $n['start_date'], $events);
-              foreach (parent_calendar_events($pdo, date('Y-m-d'), 5) as $e) {
+              foreach ($calendar as $e) {
                   if (!in_array($e['title'] . '|' . $e['start_date'], $seen, true)) $events[] = $e + ['content' => $e['description'], 'date_posted' => $e['start_date']];
               }
               $events = array_slice($events, 0, 6);

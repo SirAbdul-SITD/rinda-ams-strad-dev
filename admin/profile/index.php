@@ -52,9 +52,9 @@ if ($me) {
 <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
-        <div class="row justify-content-center">
+        <div class="row">
           <div class="col-12 col-lg-8">
-            <h2 class="h4 mb-3 page-title">My Profile</h2>
+            <div class="phead"><h1 class="page-title">My Profile</h1></div>
             <?php if (!empty($_SESSION['profile_saved'])): unset($_SESSION['profile_saved']); ?><div class="alert alert-success">Profile updated successfully.</div><?php endif; ?>
             <?php if (!$me): ?>
               <div class="alert alert-warning">Your account could not be found. Please log out and sign in again.</div>

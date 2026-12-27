@@ -94,13 +94,12 @@
               <div class="col-md-12 my-4">
                 <div class="row align-items-center my-3">
                   <div class="col">
-                    <h3 class="page-title">Shadow Categories</h3>
+                    <h3 class="page-title">Shadow Plans</h3>
                   </div>
                   <div class="col-auto">
                     <button type="button" class="btn btn-outline-primary mr-2" data-toggle="modal" data-target="#newModal"><span class="fe fe-plus fe-16 mr-2"></span>Add New</button>
                     <a href="shadow-membership.php">
-                      <button type="button" class="btn btn-primary"><span class="fe fe-plus fe-16 mr-3"></span>View
-                        Subscribers</button></a>
+                      <button type="button" class="btn btn-primary"><span class="fe fe-users fe-16 mr-3"></span>View members</button></a>
                   </div>
                 </div>
                 <div class="row">

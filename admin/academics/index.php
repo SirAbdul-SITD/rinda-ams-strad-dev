@@ -98,25 +98,21 @@ require __DIR__ . '/../includes/page-top.php';
 <div class="container-fluid">
   <div class="row justify-content-center">
     <div class="col-12">
-      <?= dash_header('Academics', date('l, j F Y') . ' · ' . dash_term_label((int) ($term ?? 1), (string) ($curr_session ?? ''))) ?>
-
-      <?php require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'staffs'); ?>
+      <?= ui_hero(ui_greeting() . ', ' . trim(explode(' ', trim((string) ($full_name ?? '')))[0]),
+          date('l, j F Y') . ' · ' . dash_term_label((int) ($term ?? 1), (string) ($curr_session ?? '')),
+          '<a class="btn btn-primary" href="all-students.php"><i class="fe fe-users" aria-hidden="true"></i> All students</a>'
+          . '<a class="btn" href="../assessments/index.php"><i class="fe fe-edit-3" aria-hidden="true"></i> Assessments</a>') ?>
       <div class="stats is-4">
         <?= dash_kpi('Students', number_format($students), $genderNote, 'users', 'info', 'all-students.php') ?>
+        <?= dash_kpi('Present today', $markedPct === null ? 'Not marked' : $markedPct . '%',
+            $present + $absent > 0 ? "$present present · $absent absent · " . dash_plural($classesMarked, 'class', 'classes') . ' marked'
+                : ($lastMarked ? 'Last marked ' . date('j M Y', strtotime((string) $lastMarked)) : 'No attendance marked yet'),
+            'check-square', 'success', '', $markedPct) ?>
         <?= dash_kpi('Classes', number_format($classes), $noTeacher ? dash_plural($noTeacher, 'class', 'classes') . ' without a teacher' : 'All have a class teacher', 'layers', 'success', 'all-classes.php') ?>
-        <?= dash_kpi('Subjects', number_format($subjects), $subjectsNoTeacher ? dash_plural($subjectsNoTeacher, 'subject') . ' without a teacher' : 'All have a teacher', 'book', 'primary', 'all-subjects.php') ?>
         <?= dash_kpi('Parents', number_format($parents), $noParent ? dash_plural($noParent, 'student') . ' not linked' : 'Every student is linked', 'user-check', 'warning', 'parents.php') ?>
       </div>
 
-      <div class="stats is-4">
-        <?= dash_kpi('Present today', $markedPct === null ? '—' : $markedPct . '%',
-            $present + $absent > 0 ? "$present present · $absent absent · " . dash_plural($classesMarked, 'class', 'classes') . ' marked'
-                : ($lastMarked ? 'Not marked today · last ' . date('j M Y', strtotime((string) $lastMarked)) : 'No attendance marked yet'),
-            'check-square', 'success', '', $markedPct) ?>
-        <?= dash_kpi('Staff', number_format($staff), 'Active staff', 'briefcase', 'primary', 'staffs.php') ?>
-        <?= dash_kpi('No class', number_format($noClass), 'Active students without a class', 'alert-circle', $noClass ? 'danger' : 'success', 'class_management.php') ?>
-        <?= dash_kpi('Disabled', number_format($disabled), 'Students switched off', 'slash', 'secondary', 'disable-student.php') ?>
-      </div>
+      <?php require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'staffs'); ?>
 
       <div class="row">
         <?= dash_attention($attention) ?>
@@ -130,6 +126,12 @@ require __DIR__ . '/../includes/page-top.php';
             ['staffs.php', 'briefcase', 'Staff', 'text-primary'],
             ['disable-student.php', 'slash', 'Disable students', 'text-danger'],
         ]) ?>
+      </div>
+
+      <div class="stats">
+        <?= dash_kpi('Subjects', number_format($subjects), $subjectsNoTeacher ? dash_plural($subjectsNoTeacher, 'subject') . ' without a teacher' : 'All have a teacher', 'book', 'primary', 'all-subjects.php') ?>
+        <?= dash_kpi('Staff', number_format($staff), 'Active staff', 'briefcase', 'primary', 'staffs.php') ?>
+        <?= dash_kpi('Disabled', number_format($disabled), 'Students switched off', 'slash', 'secondary', 'disable-student.php') ?>
       </div>
 
       <div class="row">

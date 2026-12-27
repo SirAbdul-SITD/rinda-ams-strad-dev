@@ -171,4 +171,62 @@ if (!function_exists('activity_log')) {
             }
         });
     }
+
+    /**
+     * One line of the log in plain words for the home page ("Entered marks"), or '' when it says
+     * nothing worth showing there: a page that was only opened, or a form that was refused.
+     */
+    function activity_log_words(string $action, string $page, ?int $status = null): string
+    {
+        $named = ['Fee payment recorded' => 'Recorded a payment', 'Fee payment voided' => 'Cancelled a payment', 'Fee discount given' => 'Gave a discount',
+            'Fee extra charge added' => 'Added an extra charge', 'Fee reminder sent' => 'Sent a fee reminder', 'Hostel invoices created' => 'Created hostel invoices',
+            'Invoices created' => 'Created invoices', 'Invoice status changed' => 'Changed an invoice', 'Mark removed' => 'Removed a mark'];
+        if (!in_array($action, ['Form submitted', 'create', 'update', 'delete'], true)) {
+            return $named[$action] ?? $action;
+        }
+        $file = basename($page, '.php');
+        // These open a page, or write their own line (fee-payment).
+        $quiet = ['student', 'edit_student', 'manage_parents', 'add_student_parent', 'parent', 'parents', 'students', 'link-student', 'class_management', 'message-parent',
+            'student-assessment', 'subject-assessment', 'past-student-assessment', 'past-subject-assessment', 'past-students', 'past-subjects', 'student-remark',
+            'print', 'staff', 'edit_staff', 'update-invoice-status', 'invoice', 'fee-payment', 'change_invoice_status', 'invoice-reminder', 'steps'];
+        if ($action === 'Form submitted' && (in_array($file, $quiet, true) || ($status !== null && $status >= 400))) {
+            return '';
+        }
+        $pages = ['save-marks' => 'Entered marks', 'save-student-marks' => 'Entered marks', 'admit' => 'Admitted a student', 'grant-admission' => 'Admitted a student',
+            'update-student-info' => 'Updated a student', 'switch_student_status' => 'Turned a student on or off', 'delete-student' => 'Used Delete Students',
+            'register_parent' => 'Added a parent', 'edit_parent' => 'Updated a parent', 'proccess_link' => 'Linked a parent to a student', 'unlink-student' => 'Unlinked a parent from a student',
+            'change_application_status' => 'Changed an application', 'class_update' => 'Moved students to a class', 'promotion' => 'Used Promote Students',
+            'mark_attendance' => 'Marked attendance', 'save-attendance' => 'Marked attendance', 'update-result-remarks' => 'Wrote result remarks', 'update-result-info' => 'Updated results',
+            'release-results' => 'Changed result release', 'add-expense' => 'Added an expense', 'add-notice' => 'Posted a notice', 'send-message' => 'Sent a message', 'update_status' => 'Updated a shop order',
+            'add_product' => 'Added a product', 'timetable' => 'Changed a timetable', 'calendar' => 'Changed the calendar', 'support-tickets' => 'Answered a help request'];
+        if (isset($pages[$file])) {
+            return $pages[$file];
+        }
+        $areas = ['academics' => 'Academics', 'administration' => 'Administration', 'assessments' => 'Assessments', 'lms' => 'E-learning', 'messages' => 'Messages',
+            'hr' => 'HR', 'shop' => 'Shop', 'settings' => 'Settings', 'profile' => 'their account', 'Lesson notes' => 'Lesson notes', 'Assignments' => 'Assignments'];
+        $area = $areas[explode('/', $page)[0]] ?? '';
+        return 'Saved a change' . ($area !== '' ? ' in ' . $area : '');
+    }
+
+    /** The newest $max lines in plain words. The same person doing the same thing in a row is one line, with a count. */
+    function activity_log_recent(array $rows, int $max): array
+    {
+        $out = [];
+        foreach ($rows as $r) {
+            $words = activity_log_words((string) $r['action'], (string) $r['page'], isset($r['status']) ? (int) $r['status'] : null);
+            if ($words === '') {
+                continue;
+            }
+            $last = array_key_last($out);
+            if ($last !== null && $out[$last]['words'] === $words && $out[$last]['user_name'] === $r['user_name'] && $out[$last]['portal'] === $r['portal']) {
+                $out[$last]['times']++;
+                continue;
+            }
+            if (count($out) === $max) {
+                break;
+            }
+            $out[] = $r + ['words' => $words, 'times' => 1];
+        }
+        return $out;
+    }
 }

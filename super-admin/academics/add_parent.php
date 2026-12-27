@@ -1,4 +1,13 @@
-<?php require('../settings.php'); ?>
+<?php require('../settings.php');
+
+// ?student_id=.. (from a student's parents page): the new parent is linked to that child as well.
+$for = null;
+if (!empty($_GET['student_id'])) {
+  $st = $pdo->prepare("SELECT id, TRIM(CONCAT(COALESCE(firstName, ''), ' ', COALESCE(lastName, ''))) AS name FROM students WHERE id = ?");
+  $st->execute([(int) $_GET['student_id']]);
+  $for = $st->fetch(PDO::FETCH_ASSOC) ?: null;
+}
+?>
 <!doctype html>
 <html lang="en">
 
@@ -85,13 +94,30 @@
 
     <main role="main" class="main-content">
       <div class="container-fluid">
-        <div class="wrapper">
-          <div class="align-items-center">
-            <form id="registrationForm" class="mx-auto">
-              <div class="mx-auto text-center my-4">
-                <h2 class="my-3">Add A Parent</h2>
+        <div class="row">
+          <div class="col-12 col-xl-10">
+            <div class="phead">
+              <div>
+                <h1 class="page-title">Add parent<?= $for ? ' for ' . htmlspecialchars($for['name'], ENT_QUOTES, 'UTF-8') : '' ?></h1>
+                <?php if ($for): ?><p><a href="manage_parents.php?id=<?= (int) $for['id'] ?>">Back to the student's parents</a></p><?php endif; ?>
               </div>
-
+            </div>
+            <form id="registrationForm">
+              <?php if ($for): ?>
+                <div class="form-row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="relationship">Relationship to <?= htmlspecialchars($for['name'], ENT_QUOTES, 'UTF-8') ?> *</label>
+                      <select id="relationship" name="relationship" class="form-control" required>
+                        <option value="">Choose</option>
+                        <option>Father</option>
+                        <option>Mother</option>
+                        <option>Guardian</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              <?php endif; ?>
               <div class="form-row">
                 <div class="col-md-6">
                   <div class="form-group">
@@ -256,8 +282,7 @@
                 </div>
               </div>
 
-              <button id="submitBtn" class="btn btn-lg btn-success btn-block" type="submit">Add Parent</button>
-              <p class="mt-5 mb-3 text-muted text-center">Powered By Rinda AI © 2024</p>
+              <button id="submitBtn" class="btn btn-lg btn-primary btn-block" type="submit"><?= $for ? 'Add and link parent' : 'Add parent' ?></button>
             </form>
           </div>
         </div>
@@ -357,11 +382,14 @@
       stateEl.addEventListener('change', function () { populateCities(stateEl, cityEl); });
       populateCities(stateEl, cityEl);
 
+      const childId = <?= $for ? (int) $for['id'] : 0 ?>; // the student to link the new parent to
       const registrationForm = document.getElementById('registrationForm');
       registrationForm.addEventListener('submit', function (event) {
         event.preventDefault();
 
         const formData = new FormData(registrationForm);
+        const button = document.getElementById('submitBtn');
+        button.disabled = true;
 
         fetch('register_parent.php', {
           method: 'POST',
@@ -371,14 +399,24 @@
           .then(res => {
             if (res.success) {
               displayPopup(res.message, true);
-              window.location.href = 'parents.php';
+              if (!childId) { window.location.href = 'parents.php'; return; }
+              const link = new FormData();
+              link.append('id', childId);
+              link.append('parent_id', res.id);
+              link.append('relationship', formData.get('relationship'));
+              return fetch('proccess_link.php', { method: 'POST', body: link }).then(r => r.json()).catch(() => ({ success: false })).then(l => {
+                if (!l.success) { displayPopup('The parent was added but not linked. Use Link existing parent to link them.', false); }
+                setTimeout(() => { window.location.href = 'manage_parents.php?id=' + childId; }, l.success ? 0 : 2500);
+              });
             } else {
               displayPopup(res.message || 'Failed to add parent', false);
+              button.disabled = false;
             }
           })
           .catch(err => {
             console.error(err);
-            displayPopup('Network/server error. Try again.', false);
+            displayPopup('The parent was not saved. Check your connection and try again.', false);
+            button.disabled = false;
           });
       });
     });

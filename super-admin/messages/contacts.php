@@ -80,11 +80,11 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-10">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-          <h2 class="h4 mb-2 mr-3"><?= $h(MESSAGE_AUDIENCES[$audience]['label']) ?> contacts <small class="text-muted">(<?= $total ?>)</small></h2>
-          <a href="compose.php?to=<?= $h($audience) ?>" class="btn btn-primary btn-sm mb-2"><span class="fe fe-send mr-1"></span> Message all <?= $h(strtolower(MESSAGE_AUDIENCES[$audience]['label'])) ?></a>
+        <div class="phead">
+          <h1 class="page-title"><?= $h(MESSAGE_AUDIENCES[$audience]['label']) ?> contacts <small class="text-muted">(<?= $total ?>)</small></h1>
+          <a href="compose.php?to=<?= $h($audience) ?>" class="btn btn-primary"><span class="fe fe-send mr-1"></span> Message all <?= $h(strtolower(MESSAGE_AUDIENCES[$audience]['label'])) ?></a>
         </div>
         <form method="get" class="form-row mb-3" action="<?= $h($file) ?>">
           <div class="col-sm-8 col-md-6 mb-2">

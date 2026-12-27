@@ -11,7 +11,7 @@ return [
         ['label' => 'Classes', 'icon' => 'users', 'href' => 'academics/classes.php',
          'match' => ['academics/students.php', 'academics/student.php', 'academics/subjects.php', 'academics/mark_attendance.php', 'academics/view_attendance.php', 'academics/timetable.php']],
         ['label' => 'Marks', 'icon' => 'check-circle', 'href' => 'assessments/index.php', 'match' => ['assessments/']],
-        ['label' => 'Messages', 'icon' => 'mail', 'href' => 'academics/messages.php', 'badge' => 'messages'],
+        ['label' => 'Messages', 'icon' => 'mail', 'href' => 'academics/messages.php', 'badge' => 'messages', 'match' => ['academics/message-class.php']],
     ],
 
     // The Control Panel (the grid button in the top bar): name, icon, address, section it stands for.
@@ -30,7 +30,7 @@ return [
             ['label' => 'My Students', 'href' => 'academics/students.php', 'icon' => 'users',
              'match' => ['academics/student.php', 'academics/manage_parents.php', 'academics/message-parent.php']],
             ['label' => 'My Subjects', 'href' => 'academics/subjects.php', 'icon' => 'server'],
-            ['label' => 'My Classes', 'href' => 'academics/classes.php', 'icon' => 'home', 'match' => ['academics/message-class.php']],
+            ['label' => 'My Classes', 'href' => 'academics/classes.php', 'icon' => 'home'],
             ['label' => 'My Timetable', 'href' => 'academics/timetable.php', 'icon' => 'clock'],
             ['label' => 'Mark Student Attendance', 'href' => 'academics/mark_attendance.php', 'icon' => 'calendar', 'match' => ['academics/view_attendance.php']],
             ['heading' => 'Whole school'],
@@ -41,12 +41,12 @@ return [
 
         'assessments' => ['label' => 'Assessments', 'icon' => 'check-circle', 'menu' => [
             ['heading' => 'Marks'],
-            ['label' => 'Mark by Subject', 'href' => 'assessments/index.php', 'icon' => 'check-circle',
+            ['label' => 'Enter marks by subject', 'href' => 'assessments/index.php', 'icon' => 'check-circle',
              'match' => ['assessments/subjects.php', 'assessments/subject-assessment.php']],
-            ['label' => 'Mark by Class', 'href' => 'assessments/classes.php', 'icon' => 'user-check',
+            ['label' => 'Enter marks by pupil', 'href' => 'assessments/classes.php', 'icon' => 'user-check',
              'match' => ['assessments/students.php', 'assessments/student-assessment.php']],
             ['heading' => 'Results'],
-            ['label' => 'Process Results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',
+            ['label' => 'Remarks and results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',
              'match' => ['assessments/student-remark.php', 'assessments/compile.php', 'assessments/print.php']],
             ['label' => 'Edit Past Results', 'href' => 'assessments/past-results.php', 'icon' => 'tool',
              'match' => ['assessments/past-students.php', 'assessments/past-subjects.php', 'assessments/past-student-assessment.php', 'assessments/past-subject-assessment.php']],
@@ -60,7 +60,7 @@ return [
              'match' => ['academics/nigerian-curriculum.php', 'academics/view-plan.php', 'academics/view-content.php', 'curriculum/',
                          'resources/curriculum.php', 'resources/nigerian-curriculum.php', 'resources/view-plan.php', 'resources/view-content.php']],
             ['heading' => 'Materials'],
-            ['label' => 'All materials', 'href' => 'resources/index.php', 'icon' => 'folder', 'match' => ['assessments/materials.php', 'resources/file.php']],
+            ['label' => 'Learning materials', 'href' => 'resources/index.php', 'icon' => 'folder', 'match' => ['assessments/materials.php', 'resources/file.php']],
             ['label' => 'Add material', 'href' => 'resources/upload.php', 'icon' => 'plus'],
             ['heading' => 'Homework'],
             ['label' => 'Assignments', 'href' => 'assessments/assignments.php', 'icon' => 'clipboard'],
@@ -68,6 +68,7 @@ return [
 
         'messages' => ['label' => 'Messages', 'icon' => 'mail', 'badge' => 'messages', 'menu' => [
             ['label' => 'Inbox', 'href' => 'academics/messages.php', 'icon' => 'inbox'],
+            ['label' => 'Message a class', 'href' => 'academics/message-class.php', 'icon' => 'send'],
             ['label' => 'Help Requests', 'href' => 'academics/support.php', 'icon' => 'life-buoy'],
         ]],
 
@@ -79,7 +80,7 @@ return [
             ['heading' => 'Work'],
             ['label' => 'My Attendance', 'href' => 'profile/my_attendance.php', 'icon' => 'calendar'],
             ['label' => 'Request Leave', 'href' => 'profile/request_leave.php', 'icon' => 'sun'],
-            ['label' => 'Penalties', 'href' => 'profile/penalties.php', 'icon' => 'alert-triangle'],
+            ['label' => 'My Penalties', 'href' => 'profile/penalties.php', 'icon' => 'alert-triangle'],
             ['label' => 'My Payslips', 'href' => 'profile/payslips.php', 'icon' => 'credit-card', 'match' => ['profile/payslip.php']],
         ]],
     ],

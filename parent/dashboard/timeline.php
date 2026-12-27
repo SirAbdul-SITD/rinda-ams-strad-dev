@@ -1,8 +1,8 @@
 <?php
-// Academic Timeline: coming and past events from the school calendar that are for parents.
+// School events: coming and past events from the school calendar that are for parents.
 require('../settings.php');
 require_once __DIR__ . '/../includes/own-timeline.php';
-$page_title = 'Academic Timeline | ' . ($SCH['name'] ?? 'Rinda');
+$page_title = 'School events | ' . ($SCH['name'] ?? 'Rinda');
 
 $upcoming = parent_calendar_events($pdo, date('Y-m-d'), 50);
 $past = parent_calendar_events($pdo, date('Y-m-d'), 20, true);
@@ -18,12 +18,10 @@ $notices = parent_board_notices($pdo);
     <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
-        <div class="row align-items-center my-3">
-          <div class="col">
-            <h2 class="page-title mb-0">Academic Timeline</h2>
-            <p class="text-muted mb-0">Exams, holidays and events from the school calendar.</p>
-          </div>
-        </div>
+        <div class="phead"><div>
+          <h1 class="page-title">School events</h1>
+          <p>Exams, holidays and events from the school calendar.</p>
+        </div></div>
         <?php if ($notices): ?>
           <div class="card shadow timeline mb-4">
             <div class="card-header"><strong class="card-title">Notices from the school</strong></div>

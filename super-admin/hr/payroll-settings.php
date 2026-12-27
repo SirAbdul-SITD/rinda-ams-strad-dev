@@ -137,7 +137,7 @@ try {
   <div class="container-fluid">
     <div class="row justify-content-center">
       <div class="col-12 col-xl-10">
-        <?= dash_header('HR & payroll settings', 'Statutory deductions, penalties, working hours and fingerprint device', '<a class="btn btn-outline-primary" href="payroll.php"><span class="fe fe-arrow-left mr-1"></span>Payroll</a>') ?>
+        <?= dash_header('HR Settings', 'Statutory deductions, penalties, working hours and fingerprint device', '<a class="btn btn-outline-primary" href="payroll.php"><span class="fe fe-arrow-left mr-1"></span>Payroll</a>') ?>
         <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
         <div class="alert alert-light border small">
           These settings are a starting point based on Nigeria's Pension Reform Act 2014, the NHF Act and the Nigeria Tax Act 2025 (in force from January 2026).

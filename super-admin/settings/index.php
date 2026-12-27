@@ -30,6 +30,7 @@ const LINK_FIELDS = [
 
 $flash = $_SESSION['school_settings_flash'] ?? null;
 unset($_SESSION['school_settings_flash']);
+$flashAt = $flash['at'] ?? ''; // the card a message belongs to; '' = top of the page
 $errors = [];
 
 $row = $pdo->query('SELECT * FROM general_settings ORDER BY id LIMIT 1')->fetch(PDO::FETCH_ASSOC) ?: [];
@@ -292,7 +293,7 @@ $notFilled = [];
 if ($hasLinks && !$isFirstSchool) {
     foreach (['bank_account_number', 'site_url', 'parent_portal_url', 'application_portal_url', 'mail_from_email'] as $k) {
         if (trim($in[$k]) === '') {
-            $notFilled[] = LINK_FIELDS[$k][0];
+            $notFilled[$k] = LINK_FIELDS[$k][0];
         }
     }
 }
@@ -303,81 +304,39 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-9">
-        <h2 class="page-title my-3">School &amp; Term</h2>
-        <?php if ($flash): ?>
+        <div class="phead"><h1 class="page-title">School &amp; Term</h1></div>
+        <?php if ($flash && !$flashAt): ?>
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
         <?php endif; ?>
         <?php foreach ($errors as $err): ?>
           <div class="alert alert-danger"><?= $h($err) ?></div>
         <?php endforeach; ?>
-        <?php if ($notFilled): ?>
+        <?php if ($notFilled): $noBank = isset($notFilled['bank_account_number']); ?>
           <div class="alert alert-warning" id="fillDetails">
-            <strong>Please add your school's own details</strong> under <a href="#payments" class="alert-link">Payments &amp; links</a> below: <?= $h(implode(', ', $notFilled)) ?>.
-            <?php if (in_array(LINK_FIELDS['bank_account_number'][0], $notFilled, true)): ?>Until the account number is saved, invoices, receipts and emails ask parents to get the account details from the school office.<?php endif; ?>
-            <?php if (count($notFilled) > (int) in_array(LINK_FIELDS['bank_account_number'][0], $notFilled, true)): ?>Until the addresses are saved, links in emails and photos in the parent portal use the address the page was opened at, and emails are sent from the server's own address.<?php endif; ?>
+            <strong><?= count($notFilled) === 1 ? '1 detail is missing' : count($notFilled) . ' details are missing' ?>:</strong>
+            <?php $sep = ''; foreach ($notFilled as $k => $label): ?><?= $sep ?><a class="alert-link" href="#<?= $h($k) ?>"><?= $h($label) ?></a><?php $sep = ', '; endforeach; ?>.
+            <?php if ($noBank): ?>Until the account number is saved, parents are told to ask the school office where to pay.<?php endif; ?>
           </div>
         <?php elseif (!$hasLinks && !$isFirstSchool): ?>
           <div class="alert alert-warning" id="fillDetails">Your school's bank details and web addresses can be saved here once <a href="db-update.php" class="alert-link">Database update</a> has been run. Until then, invoices, receipts and emails ask parents to get the account details from the school office.</div>
         <?php endif; ?>
 
-        <div class="card shadow mb-4" id="logo">
-          <div class="card-header"><strong>School logo</strong> <span class="text-muted small">sidebars, login pages, report cards and the browser tab, in every portal</span></div>
-          <div class="card-body">
-            <div class="d-flex flex-wrap align-items-center">
-              <img src="../assets/images/logo.jpg?v=<?= $h(school_logo_version()) ?>" alt="Current logo"
-                class="rounded-circle border mr-4 mb-3" style="width:96px;height:96px;object-fit:cover">
-              <form method="post" action="logo.php" enctype="multipart/form-data" class="flex-fill mb-3" id="logoForm">
-                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
-                <div class="form-row align-items-end">
-                  <div class="form-group col-md-8 mb-2">
-                    <label for="logoFile">New logo</label>
-                    <input type="file" class="form-control-file" id="logoFile" name="logo" accept="image/jpeg,image/png,image/gif,image/webp" required>
-                    <small class="form-text text-muted">JPG, PNG, GIF or WebP, under 5 MB. A square image of 512 &times; 512 pixels or more looks best, because the sidebar shows it in a circle.</small>
-                  </div>
-                  <div class="form-group col-md-4 mb-2">
-                    <button type="submit" class="btn btn-primary btn-block" id="uploadLogo">Upload logo</button>
-                  </div>
-                </div>
-              </form>
-            </div>
-            <?php if (is_file(school_logo_root() . '/uploads/school/logo-original.jpg')): ?>
-              <form method="post" action="logo.php" class="mb-0"
-                onsubmit="return confirm('Put the original logo back in every portal?');">
-                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
-                <input type="hidden" name="action" value="restore">
-                <button type="submit" class="btn btn-link p-0" id="restoreLogo">Restore the original logo</button>
-              </form>
-            <?php endif; ?>
-          </div>
-        </div>
+        <nav class="chips" aria-label="Sections of this page">
+          <a class="chip" href="#term">Term</a>
+          <a class="chip" href="#school">School</a>
+          <?php if ($hasLinks): ?><a class="chip" href="#payments">Payments &amp; links</a><?php endif; ?>
+          <a class="chip" href="#applicationFee">Application fee</a>
+          <a class="chip" href="#admissionNumbers">Admission numbers</a>
+          <a class="chip" href="#emailSending">Email</a>
+          <a class="chip" href="#logo">Logo</a>
+        </nav>
 
-        <form method="post" id="schoolSettingsForm" data-session="<?= $h($savedSession) ?>" data-term="<?= $savedTerm ?>">
+        <form method="post" action="index.php" id="schoolSettingsForm" class="save-form<?= $errors ? ' is-changed' : '' ?>" data-session="<?= $h($savedSession) ?>" data-term="<?= $savedTerm ?>">
           <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
 
-          <div class="card shadow mb-4">
-            <div class="card-header"><strong>School</strong></div>
-            <div class="card-body">
-              <div class="form-row">
-                <div class="form-group col-md-6">
-                  <label for="school_name">School name</label>
-                  <input class="form-control" id="school_name" name="school_name" maxlength="200" required value="<?= $h($in['school_name']) ?>">
-                  <small class="form-text text-muted">Shown on every page title, emails and report cards.</small>
-                </div>
-                <div class="form-group col-md-6">
-                  <label for="email">School email</label>
-                  <input type="email" class="form-control" id="email" name="email" maxlength="225" required value="<?= $h($in['email']) ?>">
-                </div>
-              </div>
-              <div class="form-group mb-0">
-                <label for="address">Address</label>
-                <textarea class="form-control" id="address" name="address" rows="2" maxlength="2000"><?= $h($in['address']) ?></textarea>
-              </div>
-            </div>
-          </div>
-
-          <div class="card shadow mb-4">
+          <div class="card shadow mb-4" id="term">
             <div class="card-header"><strong>Current academic year &amp; term</strong></div>
             <div class="card-body">
               <div class="form-row">
@@ -449,6 +408,27 @@ rinda_ui_menu();
             </div>
           </div>
 
+          <div class="card shadow mb-4" id="school">
+            <div class="card-header"><strong>School</strong></div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="school_name">School name</label>
+                  <input class="form-control" id="school_name" name="school_name" maxlength="200" required value="<?= $h($in['school_name']) ?>">
+                  <small class="form-text text-muted">Shown on every page title, emails and report cards.</small>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="email">School email</label>
+                  <input type="email" class="form-control" id="email" name="email" maxlength="225" required value="<?= $h($in['email']) ?>">
+                </div>
+              </div>
+              <div class="form-group mb-0">
+                <label for="address">Address</label>
+                <textarea class="form-control" id="address" name="address" rows="2" maxlength="2000"><?= $h($in['address']) ?></textarea>
+              </div>
+            </div>
+          </div>
+
           <?php if ($hasLinks): ?>
           <div class="card shadow mb-4" id="payments">
             <div class="card-header"><strong>Payments &amp; links</strong> <span class="text-muted small">used in emails and the parent portal</span></div>
@@ -508,7 +488,10 @@ rinda_ui_menu();
           <?php if (!$hasDaysClosed || !$hasTerms || !$hasLinks): ?>
             <p class="text-muted small">Term dates, days closed and payment details appear here once the latest database migration has been run.</p>
           <?php endif; ?>
-          <button type="submit" class="btn btn-primary mb-4" id="saveSettings">Save settings</button>
+          <div class="form-actions">
+            <span class="unsaved" role="status"><span<?= $errors ? '' : ' hidden' ?>>Changes not saved yet</span></span>
+            <button type="submit" class="btn btn-primary" id="saveSettings">Save settings</button>
+          </div>
         </form>
 
         <?php
@@ -516,18 +499,23 @@ rinda_ui_menu();
           $smtpOn = smtp_configured();
           $nativeMail = !$smtpOn && !in_array('mail', array_map('trim', explode(',', (string) ini_get('disable_functions'))), true);
         ?>
-        <div class="card shadow-sm mb-5" id="email">
+        <div class="card shadow mb-4" id="emailSending">
           <div class="card-header"><strong>Email sending</strong> <span class="text-muted small">receipts, password resets, messages and notices</span></div>
           <div class="card-body">
+            <?php if ($flash && $flashAt === 'emailSending'): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
             <?php if ($smtpOn): ?>
               <p class="mb-2"><span class="fe fe-check-circle text-success mr-1"></span>Sending through <strong><?= $h($smtp['host']) ?></strong> (port <?= (int) $smtp['port'] ?>, <?= $h(strtoupper($smtp['secure'])) ?>) as <strong><?= $h($smtp['from']) ?></strong>.</p>
             <?php elseif ($nativeMail): ?>
-              <p class="mb-2"><span class="fe fe-info text-primary mr-1"></span>Sending with the server's built-in mail. If emails don't arrive, set up SMTP.</p>
+              <p class="mb-2"><span class="fe fe-info text-primary mr-1"></span>Sending with the server's built-in mail. If emails don't arrive, show your website technician the note below.</p>
             <?php else: ?>
-              <p class="mb-2"><span class="fe fe-alert-triangle text-warning mr-1"></span><strong>Emails are not being sent.</strong> This server has PHP mail() switched off, so SMTP must be set up.</p>
+              <p class="mb-2"><span class="fe fe-alert-triangle text-warning mr-1"></span><strong>Emails are not being sent.</strong> Your website technician can turn them on with the note below.</p>
             <?php endif; ?>
-            <p class="small text-muted">SMTP is set in the <code>.env</code> file on the server (the password is never stored in the database):
-              <code>SMTP_HOST</code>, <code>SMTP_PORT</code> (465 or 587), <code>SMTP_SECURE</code> (ssl or tls), <code>SMTP_USERNAME</code>, <code>SMTP_PASSWORD</code> and <code>MAIL_FROM</code>. Your hosting provider gives you these for a mailbox.</p>
+            <details class="more-info mb-3">
+              <summary>For your website technician</summary>
+              <?php if (!$smtpOn && !$nativeMail): ?><p class="small text-muted mb-2">This server has PHP mail() switched off, so SMTP must be set up.</p><?php endif; ?>
+              <p class="small text-muted mb-0">SMTP is set in the <code>.env</code> file on the server (the password is never stored in the database):
+                <code>SMTP_HOST</code>, <code>SMTP_PORT</code> (465 or 587), <code>SMTP_SECURE</code> (ssl or tls), <code>SMTP_USERNAME</code>, <code>SMTP_PASSWORD</code> and <code>MAIL_FROM</code>. The hosting provider gives you these for a mailbox.</p>
+            </details>
             <form method="post" action="email-test.php" class="form-inline">
               <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
               <label class="mr-2 mb-2" for="testTo">Send a test email to</label>
@@ -535,6 +523,38 @@ rinda_ui_menu();
               <button class="btn btn-outline-primary mb-2"><span class="fe fe-send mr-1"></span>Send test</button>
             </form>
             <p class="small mb-0"><span class="fe fe-mail mr-1"></span>To change how emails look (design, colour, footer line), open <a href="email-design.php">Email design</a>.</p>
+          </div>
+        </div>
+
+        <div class="card shadow mb-4" id="logo">
+          <div class="card-header"><strong>School logo</strong> <span class="text-muted small">sidebars, login pages, report cards and the browser tab, in every portal</span></div>
+          <div class="card-body">
+            <?php if ($flash && $flashAt === 'logo'): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
+            <div class="d-flex flex-wrap align-items-center">
+              <img src="../assets/images/logo.jpg?v=<?= $h(school_logo_version()) ?>" alt="Current logo"
+                class="rounded-circle border mr-4 mb-3" style="width:96px;height:96px;object-fit:cover">
+              <form method="post" action="logo.php" enctype="multipart/form-data" class="flex-fill mb-3" id="logoForm">
+                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                <div class="form-row align-items-end">
+                  <div class="form-group col-md-8 mb-2">
+                    <label for="logoFile">New logo</label>
+                    <input type="file" class="form-control-file" id="logoFile" name="logo" accept="image/jpeg,image/png,image/gif,image/webp" required>
+                    <small class="form-text text-muted">JPG, PNG, GIF or WebP, under 5 MB. A square image of 512 &times; 512 pixels or more looks best, because the sidebar shows it in a circle.</small>
+                  </div>
+                  <div class="form-group col-md-4 mb-2">
+                    <button type="submit" class="btn btn-primary btn-block" id="uploadLogo">Upload logo</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+            <?php if (is_file(school_logo_root() . '/uploads/school/logo-original.jpg')): ?>
+              <form method="post" action="logo.php" class="mb-0"
+                onsubmit="return confirm('Put the original logo back in every portal?');">
+                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+                <input type="hidden" name="action" value="restore">
+                <button type="submit" class="btn btn-link p-0" id="restoreLogo">Restore the original logo</button>
+              </form>
+            <?php endif; ?>
           </div>
         </div>
       </div>
@@ -563,10 +583,26 @@ $(function () {
     var f = $(this);
     var changed = $('#curr_session').val() !== String(f.data('session')) || $('#term_id').val() !== String(f.data('term'));
     if (changed) {
-      return confirm('Change the current academic year/term to ' + $('#curr_session').val() + ', '
+      return leaving = confirm('Change the current academic year/term to ' + $('#curr_session').val() + ', '
         + $('#term_id option:selected').text() + '? New fees, attendance and results will be recorded against it.');
     }
-    return true;
+    return leaving = true;
+  });
+
+  // A field that differs from what was loaded brings up the Save bar and the warning on leaving.
+  var form = $('#schoolSettingsForm'), leaving = false, failed = form.hasClass('is-changed'), start = form.serialize();
+  function unsaved() { return failed || form.serialize() !== start; }
+  form.on('input change', function () {
+    var on = unsaved();
+    form.toggleClass('is-changed', on).find('.unsaved > span').prop('hidden', !on);
+  });
+  window.addEventListener('beforeunload', function (e) {
+    if (!leaving && unsaved()) { e.preventDefault(); e.returnValue = ''; }
+  });
+  window.addEventListener('pageshow', function () { leaving = false; });
+  $('#fillDetails').on('click', 'a[href^="#"]', function () {
+    var box = $(this.getAttribute('href'));
+    setTimeout(function () { box.trigger('focus'); }, 0);
   });
 });
 </script>

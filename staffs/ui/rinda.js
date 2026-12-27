@@ -153,6 +153,7 @@
   function dress(table) {
     var h = heads(table);
     if (!h) return;
+    var brief = all("thead th", table).map(function (th) { return th.getAttribute("data-short"); });   /* a heading's name in the closed row: <th data-short="marks"> */
     var body0 = all("tbody tr", table), title = -1;
     // a "Students" column that only counts them is not a name
     var counts = function (i) { var r = body0, n = 0; for (var k = 0; k < r.length && k < 5; k++) { var c = r[k].cells; if (c.length === h.length && !/^\s*\d*\s*$/.test(c[i].textContent)) n++; } return !n; };
@@ -170,6 +171,7 @@
       if (tr.cells.length !== h.length) { tr.classList.toggle("is-group", tr.cells.length === 1 && !tr.querySelector(".dataTables_empty")); return; }
       Array.prototype.forEach.call(tr.cells, function (td, i) {
         td.setAttribute("role", "cell");
+        if (brief[i] !== null) td.setAttribute("data-short", brief[i]);
         if (td.hasAttribute("data-label") || td.classList.contains("cell-title")) return;
         if (i === title) { td.classList.add("cell-title"); return; }
         if (INDEX.test(h[i])) { td.classList.add("cell-hide"); return; }
@@ -215,9 +217,11 @@
     var title = tr.querySelector(":scope > .cell-title"), cells = all(":scope > td[data-label], :scope > th[data-label]", tr), table = tr.closest("table");
     if (!title) return;
     var acts = all(":scope > .cell-buttons, :scope > .cell-menu", tr), said = [];
-    cells.forEach(function (td, i) { var t = says(td); if (t && t.length < 48 && weight(td.getAttribute("data-label")) && !/^[-\u2013\u2014]+$/.test(t)) said.push({ i: i, w: weight(td.getAttribute("data-label")), t: /^[\d.,%]+$/.test(t) && !/admission|adm\b|no\b|phone/i.test(td.getAttribute("data-label")) ? td.getAttribute("data-label") + " " + t : t }); });
+    /* a value with the short name of its column, when the page gives one: "marks 0 of 7", "Basic \u20a660,000" */
+    function named(td, t) { var s = td.getAttribute("data-short"); return s === null ? null : (s ? s + " " : "") + t.replace(/(\d)\.00\b/g, "$1"); }
+    cells.forEach(function (td, i) { var t = says(td), k = named(td, t); if (t && k !== null && t.length < 48 && !/^[-\u2013\u2014]+$/.test(t)) said.push({ i: i, w: Math.max(2, weight(td.getAttribute("data-label"))), t: k }); else if (t && t.length < 48 && weight(td.getAttribute("data-label")) && !/^[-\u2013\u2014]+$/.test(t)) said.push({ i: i, w: weight(td.getAttribute("data-label")), t: /^[\d.,%]+$/.test(t) && !/admission|adm\b|no\b|phone/i.test(td.getAttribute("data-label")) ? td.getAttribute("data-label") + " " + t : t }); });
     var pick = table.dataset.sum ? table.dataset.sum.split(",") : null; /* the page says what the closed row shows */
-    if (pick) said = cells.map(function (td, i) { var k = td.getAttribute("data-label"), t = says(td); return { i: i, w: pick.indexOf(k) >= 0 && t && !/^[-\u2013\u2014]+$/.test(t) ? 1 : 0, t: /^[\d.,%]+$/.test(t) ? k.charAt(0) + k.slice(1).toLowerCase() + " " + t : t.replace(/(\d)\.00\b/g, "$1") }; }).filter(function (x) { return x.w; });
+    if (pick) said = cells.map(function (td, i) { var k = td.getAttribute("data-label"), t = says(td); return { i: i, w: pick.indexOf(k) >= 0 && t && !/^[-\u2013\u2014]+$/.test(t) ? 1 : 0, t: named(td, t) !== null ? named(td, t) : /^[\d.,%]+$/.test(t) ? k.charAt(0) + k.slice(1).toLowerCase() + " " + t : t.replace(/(\d)\.00\b/g, "$1") }; }).filter(function (x) { return x.w; });
     if (pick && !said.length && table.dataset.sumNone) said = [{ i: 0, w: 1, t: table.dataset.sumNone }];
     said = said.sort(function (a, b) { return b.w - a.w || a.i - b.i; }).slice(0, 3).sort(function (a, b) { return a.i - b.i; });
     var quick = !!tr.querySelector("input[type=radio], td[data-label] input[type=checkbox]") || table.classList.contains("no-fold") || (!!table.closest("form") && !!tr.querySelector("input.form-control:not([type=hidden]), textarea"));
@@ -286,9 +290,12 @@
       var box = t.parentElement;
       if (!box || t.closest(".modal, .fc") || box.classList.contains("table-responsive")) return;
       box.classList.remove("is-wide");
-      if (t.offsetWidth && t.scrollWidth > box.clientWidth + 1) box.classList.add("is-wide");
+      if (t.offsetWidth && t.scrollWidth > box.clientWidth + 1) { box.style.setProperty("--wide-pad", getComputedStyle(box).paddingRight); box.classList.add("is-wide"); }
+      more(box);
     });
   }
+  function more(box) { box.classList.toggle("has-more", box.classList.contains("is-wide") && box.scrollLeft + box.clientWidth < box.scrollWidth - 8); }
+  doc.addEventListener("scroll", function (e) { if (e.target.classList && e.target.classList.contains("is-wide")) more(e.target); }, { capture: true, passive: true });
   var widenLater; function widenSoon() { clearTimeout(widenLater); widenLater = setTimeout(widen, 60); }
   /* the open tab must be in sight when the tabs scroll sideways */
   all(".nav-tabs .active, .nav-pills .active, .chips .active").forEach(function (x) { var b = x.closest(".nav-tabs, .nav-pills, .chips"); if (b && b.scrollWidth > b.clientWidth + 1) b.scrollLeft += x.getBoundingClientRect().left - b.getBoundingClientRect().left - (b.clientWidth - x.offsetWidth) / 2; });
@@ -335,5 +342,119 @@
     if (/export|download|backup|\.(pdf|csv|xlsx?|docx?|zip|jpe?g|png|mp[34])$/i.test(a.pathname + a.search)) return;
     loading();
   });
-  window.addEventListener("submit", function (e) { if (!e.defaultPrevented && (!e.target.target || e.target.target === "_self") && !/export|download|backup/i.test(e.target.action || "")) { loading(); setTimeout(function () { line.classList.remove("on"); }, 15000); } });
+
+  /* ---------- saving ----------
+     While something is being saved, the button that was pressed says "Saving…" and a second press or
+     Enter does nothing, so that nothing is sent twice. The button is never disabled and its own words
+     are not touched: the page may still read or change it. A page that disables its button itself
+     keeps its own way. Left out: marks pages (own messages) and anything inside [data-no-busy]. */
+  var press = null, busy = null, held = null, OWN = ".add_marks_form, [data-no-busy]";
+  var READS = /^(get|fetch|load|search|check|list|preview)[-_]|messages-read|^save-(student-)?marks/i;
+  function saving(el) { return !!el && el.classList.contains("is-saving"); }
+  function words(b) {
+    var t = (b.textContent || "").replace(/\s+/g, " ").trim();
+    if (!t || !b.matches('.btn, [href="#finish"]')) return "";
+    if (!/^save/i.test(t)) {
+      if (/\b(delete|remove|unlink|discard|void)\b/i.test(t)) return "Removing…";
+      if (/\b(send|resend|reply|remind)\b/i.test(t)) return "Sending…";
+      if (/\b(upload|import)\b/i.test(t)) return "Uploading…";
+    }
+    return /\b(save|add|apply|finish|set|create|update|change|edit|assign|submit|record|enrol|enroll|admit|approve|link|mark|publish|post)\b/i.test(t) ? "Saving…" : "Please wait…";
+  }
+  function begin() {   /* the press that led to this request; a request sent on from a running one belongs to it */
+    var p = press;
+    press = null;
+    if (!p) { if (busy && busy.n) { busy.n++; return busy; } return null; }
+    var b = p.btn, own = !b || b.disabled || b.classList.contains("disabled") || b.innerHTML !== p.html;
+    busy = { btn: b, form: p.form, html: p.html, n: 1, own: own };
+    if (p.form) p.form.setAttribute("aria-busy", "true");
+    if (!own) {
+      var w = words(b);
+      busy.width = b.style.minWidth;
+      if (w) { b.style.minWidth = b.offsetWidth + "px"; b.setAttribute("data-busy", w); }
+      b.setAttribute("aria-busy", "true"); b.setAttribute("aria-disabled", "true"); b.classList.add("is-saving");
+    }
+    loading();
+    return busy;
+  }
+  function free(it) {
+    if (it.form) it.form.removeAttribute("aria-busy");
+    if (!it.own) { it.btn.classList.remove("is-saving"); ["data-busy", "aria-busy", "aria-disabled"].forEach(function (a) { it.btn.removeAttribute(a); }); it.btn.style.minWidth = it.width; }
+    if (busy === it) { busy = null; line.classList.remove("on"); }
+  }
+  function finish(it, saved) {
+    if (!it || --it.n > 0) return;
+    free(it);
+    /* many pages load again a moment after "Saved": until then the same press would save it once more */
+    if (saved && it.btn) held = { btn: it.btn, html: it.btn.innerHTML, until: Date.now() + 2200 };
+  }
+  window.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button, input[type=submit], input[type=button], a");
+    var again = b && held && held.btn === b && Date.now() < held.until && held.html === b.innerHTML;
+    if (saving(b) || again) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    held = null; press = null;
+    if (!b || b.closest(OWN) || b.form && b.form.closest(OWN)) return;
+    var p = press = { btn: b, form: b.form || b.closest("form"), html: b.innerHTML };
+    setTimeout(function () { if (press === p) press = null; }, 500);   /* a later request is not this button's */
+  }, true);
+  window.addEventListener("input", function () { held = null; }, true);
+  window.addEventListener("submit", function (e) {
+    var f = e.target;
+    if (busy && busy.form === f) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (f.closest(OWN) || press && press.form === f) return;
+    var p = press = { btn: e.submitter || null, form: f, html: e.submitter ? e.submitter.innerHTML : "" };
+    setTimeout(function () { if (press === p) press = null; }, 500);
+  }, true);
+  window.addEventListener("submit", function (e) {   /* a form that leaves the page */
+    var f = e.target, to = e.submitter && e.submitter.getAttribute("formtarget") || f.target, it;
+    if (e.defaultPrevented || to && to !== "_self" || /export|download|backup/i.test(e.submitter && e.submitter.hasAttribute("formaction") ? e.submitter.formAction : f.getAttribute("action") || location.pathname)) return;
+    if (String(f.method).toLowerCase() === "post" && (it = begin())) { setTimeout(function () { if (it.n) { it.n = 1; finish(it); } }, 20000); return; }
+    loading(); setTimeout(function () { if (!busy) line.classList.remove("on"); }, 15000);
+  });
+  window.addEventListener("pageshow", function () { if (busy) free(busy); });
+  var leaving = false;
+  window.addEventListener("pagehide", function () { leaving = true; }); window.addEventListener("pageshow", function () { leaving = false; });
+  var OFFLINE = "No internet connection. What you typed is still here. Check your connection and try again.";
+  function offline() {   /* in place of the page's own message ("Server error"), when it has just shown one */
+    var x = body.lastElementChild, fresh = toasts && toasts.lastElementChild;
+    if (x && x.matches(".popup.error, .popup.danger, .alert-danger")) { var s = x.querySelector("span"); (s || x).textContent = OFFLINE; }
+    else { if (fresh && last && Date.now() - last.at < 100) toasts.removeChild(fresh); toast(OFFLINE, "bad"); }
+  }
+  function writes(method, url) { return String(method || "").toUpperCase() === "POST" && !READS.test(String(url || "").split(/[?#]/)[0].split("/").pop()); }
+  if ($ && $.ajax) {
+    $(doc).on("ajaxSend", function (e, xhr, o) {
+      var it = writes(o.type, o.url) ? begin() : null, make = o.xhr;
+      if (!it) return;
+      xhr.rindaBusy = it;
+      /* ajaxComplete never comes when the page's own handler stops on an error */
+      o.xhr = function () {
+        var raw = make.apply(this, arguments);
+        if (raw && raw.addEventListener) raw.addEventListener("loadend", function () { setTimeout(function () { if (xhr.rindaBusy) { xhr.rindaBusy = null; finish(it); } }, 50); });
+        return raw;
+      };
+    });
+    $(doc).on("ajaxError", function (e, xhr, o, why) { if (xhr.rindaBusy && !xhr.status && why !== "abort" && why !== "timeout" && !leaving) offline(); });
+    $(doc).on("ajaxComplete", function (e, xhr) { var r = xhr.responseJSON, it = xhr.rindaBusy; xhr.rindaBusy = null; finish(it, xhr.status >= 200 && xhr.status < 300 && !(r && (r.success === false || r.ok === false || r.status === "error"))); });
+  }
+  if (window.fetch && window.Promise) {
+    var plainFetch = window.fetch;
+    window.fetch = function (to, o) {
+      var it = o && writes(o.method, to && to.url || to) ? begin() : null, went = plainFetch.apply(this, arguments);
+      if (it) went.then(function () { finish(it); }, function () { finish(it); });
+      return went;
+    };
+  }
+  /* The top bar lies on the welcome band (clear, white) until the band has gone by. */
+  (function () {
+    var hero = document.querySelector(".main-content .hero"), root = document.documentElement, wait = false;
+    if (!hero) return;
+    function look() {
+      wait = false;
+      root.classList.toggle("is-scrolled", window.scrollY > 8);
+      root.classList.toggle("on-hero", hero.getBoundingClientRect().bottom > 72);
+    }
+    addEventListener("scroll", function () { if (!wait) { wait = true; requestAnimationFrame(look); } }, { passive: true });
+    addEventListener("resize", look);
+    look();
+  })();
 })();

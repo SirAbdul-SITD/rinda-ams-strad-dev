@@ -81,7 +81,8 @@
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="page-title">Classes</h2>
+                <h2 class="page-title">Enter marks by pupil</h2>
+                <p class="mb-3">Choose a class, then a pupil.</p>
               </div>
 
             </div>
@@ -113,7 +114,7 @@
                       ?>
 
                       <!-- table -->
-                      <table class="table datatables" id="dataTable-1">
+                      <table class="table datatables sum-wrap" id="dataTable-1">
                         <thead>
                           <tr>
                             <th>#</th>
@@ -138,26 +139,14 @@
                               </td>
                               <td>
                                 <?php
-                                $class_id = $class['id'];
-                                $query = "SELECT * FROM students where `class_id` = :class";
-                                $stmt = $pdo->prepare($query);
-                                $stmt->bindParam(':class', $class_id, PDO::PARAM_STR);
-                                $stmt->execute();
-                                $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                                if (count($classes) < 1) {
-                                  echo 'Empty';
-                                } else {
-                                  echo count($classes);
-                                }
+                                // Main and second class, as on My Classes.
+                                $stmt = $pdo->prepare("SELECT COUNT(*) FROM students WHERE status = 1 AND (class_id = ? OR `2ndClass_id` = ?)");
+                                $stmt->execute([(int) $class['id'], (int) $class['id']]);
+                                echo (int) $stmt->fetchColumn() ?: 'Empty';
                                 ?>
                               </td>
                               <td>
-                                <form action="students.php" method="POST">
-                                  <input type="hidden" name="class_id" value="<?= $class['id']; ?>">
-                                  <button type="submit" class="btn  w-100 btn-primary">
-                                    Process student assessment</button>
-                                </form>
+                                <a href="students.php?class_id=<?= (int) $class['id'] ?>" class="btn w-100 btn-primary">Choose a pupil</a>
                               </td>
                             </tr>
                           <?php endforeach ?>

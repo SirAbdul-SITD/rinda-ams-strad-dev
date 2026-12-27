@@ -9,7 +9,7 @@ require_once __DIR__ . '/../../includes/school-logo.php';
 require_once __DIR__ . '/../csrf-check.php';
 
 $back = static function (string $type, string $message): void {
-    $_SESSION['school_settings_flash'] = ['type' => $type, 'message' => $message];
+    $_SESSION['school_settings_flash'] = ['type' => $type, 'message' => $message, 'at' => 'logo'];
     header('Location: index.php#logo');
     exit;
 };

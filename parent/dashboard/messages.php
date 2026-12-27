@@ -101,9 +101,9 @@ $unread = count(array_filter($list, fn($m) => !$m['read_at']));
                 </div>
               </div>
             <?php else: ?>
-              <div class="d-flex flex-wrap justify-content-between align-items-center my-3">
+              <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
                 <div class="mr-3 mb-2">
-                  <h2 class="h4 mb-0">Messages</h2>
+                  <h1 class="page-title mb-0">Messages</h1>
                   <small class="text-muted">Announcements and notes from the school<?= $unread ? ' · ' . $unread . ' unread' : '' ?></small>
                 </div>
                 <div class="mb-2">

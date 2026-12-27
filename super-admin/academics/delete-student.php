@@ -121,7 +121,7 @@ rinda_ui_menu();
       <div class="col-12">
         <div class="row align-items-center my-3">
           <div class="col">
-            <h2 class="page-title mb-1">Delete Student</h2>
+            <h2 class="page-title mb-1">Delete Students</h2>
             <p class="text-muted mb-0">Only for students added by mistake. Students with results, invoices or attendance can't be deleted; disable them instead.</p>
           </div>
         </div>

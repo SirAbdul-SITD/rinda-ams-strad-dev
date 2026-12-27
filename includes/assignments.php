@@ -91,15 +91,17 @@ if (!function_exists('asg_ensure')) {
     /**
      * Subjects (with their class) a teacher teaches; all subjects when $staffId
      * is null. A teacher is linked either in assigned_subjects (staff portal)
-     * or as subjects.assigned (Academics > Subjects); either counts.
+     * or as subjects.assigned (Academics > Subjects); either counts. Class teachers
+     * also get every subject of their class, as on the marks pages; $taughtOnly leaves those out.
      */
-    function asg_subjects(PDO $pdo, ?int $staffId): array
+    function asg_subjects(PDO $pdo, ?int $staffId, bool $taughtOnly = false): array
     {
         $sql = 'SELECT s.id, s.subject, s.class_id, c.class FROM subjects s JOIN classes c ON c.id = s.class_id WHERE s.status = 1';
         $p = [];
         if ($staffId !== null) {
-            $sql .= ' AND (s.assigned = ? OR EXISTS (SELECT 1 FROM assigned_subjects a WHERE a.subject_id = s.id AND a.teacher_id = ?))';
-            $p = [$staffId, $staffId];
+            $sql .= ' AND (s.assigned = ? OR EXISTS (SELECT 1 FROM assigned_subjects a WHERE a.subject_id = s.id AND a.teacher_id = ?)'
+                . ($taughtOnly ? ')' : ' OR EXISTS (SELECT 1 FROM assigned_classes ac WHERE ac.class_id = s.class_id AND ac.teacher_id = ?))');
+            $p = $taughtOnly ? [$staffId, $staffId] : [$staffId, $staffId, $staffId];
         }
         $st = $pdo->prepare($sql . ' ORDER BY c.class, s.subject');
         $st->execute($p);
@@ -156,7 +158,7 @@ if (!function_exists('asg_ensure')) {
             $p[] = '%' . $f['q'] . '%';
         }
         $st = $pdo->prepare("SELECT a.*, s.subject, c.class, CONCAT(t.first_name, ' ', t.last_name) AS teacher,
-                    (SELECT COUNT(*) FROM students st WHERE st.class_id = a.class_id AND st.status = 1) AS pupils,
+                    (SELECT COUNT(*) FROM students st WHERE (st.class_id = a.class_id OR st.`2ndClass_id` = a.class_id) AND st.status = 1) AS pupils,
                     (SELECT COUNT(*) FROM assignment_scores x WHERE x.assignment_id = a.id AND (x.score IS NOT NULL OR (x.marked_at IS NOT NULL AND (x.status IS NOT NULL OR x.comment IS NOT NULL)))) AS marked,
                     (SELECT COUNT(*) FROM assignment_submissions u WHERE u.assignment_id = a.id) AS handed_in
                FROM assignments a JOIN subjects s ON s.id = a.subject_id JOIN classes c ON c.id = a.class_id
@@ -218,7 +220,7 @@ if (!function_exists('asg_ensure')) {
             }
         }
         if (!$subject) {
-            throw new RuntimeException($staffId !== null ? 'Choose one of the subjects you teach.' : 'Choose a subject.');
+            throw new RuntimeException($staffId !== null ? 'Choose one of your subjects, or a subject of your class.' : 'Choose a subject.');
         }
         $classId = (int) $subject['class_id'];
         if ($existing) {
@@ -318,8 +320,8 @@ if (!function_exists('asg_ensure')) {
         $st = $pdo->prepare("SELECT st.id, st.admission_no, CONCAT(st.firstName, ' ', st.lastName) AS name,
                     x.status, x.score, x.comment, x.marked_at
                FROM students st LEFT JOIN assignment_scores x ON x.student_id = st.id AND x.assignment_id = ?
-              WHERE st.class_id = ? AND st.status = 1 ORDER BY st.firstName, st.lastName");
-        $st->execute([(int) $row['id'], (int) $row['class_id']]);
+              WHERE (st.class_id = ? OR st.`2ndClass_id` = ?) AND st.status = 1 ORDER BY st.firstName, st.lastName");
+        $st->execute([(int) $row['id'], (int) $row['class_id'], (int) $row['class_id']]);
         return $st->fetchAll(PDO::FETCH_ASSOC);
     }
 
@@ -433,8 +435,8 @@ if (!function_exists('asg_ensure')) {
             return [];
         }
         $st = $pdo->prepare('SELECT student_id, MAX(mark) FROM assessment_marks
-                              WHERE subject_id = ? AND class_id = ? AND session = ? AND term = ? AND assessment_id = ? GROUP BY student_id');
-        $st->execute([(int) $row['subject_id'], (int) $row['class_id'], (string) $row['session'], (int) $row['term'], (string) (int) $row['ca_assessment_id']]);
+                              WHERE subject_id = ? AND session = ? AND term = ? AND assessment_id = ? GROUP BY student_id');
+        $st->execute([(int) $row['subject_id'], (string) $row['session'], (int) $row['term'], (string) (int) $row['ca_assessment_id']]);
         return array_map('floatval', $st->fetchAll(PDO::FETCH_KEY_PAIR));
     }
 
@@ -474,7 +476,7 @@ if (!function_exists('asg_ensure')) {
     function asg_ca_replace(PDO $pdo, array $row, array $studentIds): array
     {
         $want = array_flip(array_map('intval', $studentIds));
-        $upd = $pdo->prepare('UPDATE assessment_marks SET mark = ? WHERE student_id = ? AND subject_id = ? AND class_id = ? AND session = ? AND term = ? AND assessment_id = ?');
+        $upd = $pdo->prepare('UPDATE assessment_marks SET mark = ? WHERE student_id = ? AND subject_id = ? AND session = ? AND term = ? AND assessment_id = ?');
         $done = [];
         $pdo->beginTransaction();
         try {
@@ -482,7 +484,7 @@ if (!function_exists('asg_ensure')) {
                 if (!isset($want[$c['id']])) {
                     continue;
                 }
-                $upd->execute([$c['scaled'], $c['id'], (int) $row['subject_id'], (int) $row['class_id'], (string) $row['session'], (int) $row['term'], (string) (int) $row['ca_assessment_id']]);
+                $upd->execute([$c['scaled'], $c['id'], (int) $row['subject_id'], (string) $row['session'], (int) $row['term'], (string) (int) $row['ca_assessment_id']]);
                 $done[] = [$c['name'], $c['current'], $c['scaled']];
             }
             $pdo->commit();
@@ -499,8 +501,8 @@ if (!function_exists('asg_ensure')) {
         $st = $pdo->prepare("SELECT DISTINCT p.id, p.email, CONCAT(p.firstName, ' ', p.lastName) AS name,
                     GROUP_CONCAT(DISTINCT s.firstName ORDER BY s.firstName SEPARATOR ', ') AS kids
                FROM parent_student ps JOIN parents p ON p.id = ps.parent_id JOIN students s ON s.id = ps.student_id
-              WHERE s.class_id = ? AND s.status = 1 AND ps.status = 1 GROUP BY p.id");
-        $st->execute([(int) $row['class_id']]);
+              WHERE (s.class_id = ? OR s.`2ndClass_id` = ?) AND s.status = 1 AND ps.status = 1 GROUP BY p.id");
+        $st->execute([(int) $row['class_id'], (int) $row['class_id']]);
         $ok = $fail = $none = 0;
         $subject = 'Homework: ' . $row['title'] . ' (' . $row['subject'] . ')';
         $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n";
@@ -584,7 +586,7 @@ if (!function_exists('asg_ensure')) {
     /** A parent's children (active, with a class), each with their assignments and scores. */
     function asg_parent_children(PDO $pdo, int $parentId): array
     {
-        $st = $pdo->prepare("SELECT s.id, s.firstName, s.lastName, s.class_id, c.class
+        $st = $pdo->prepare("SELECT s.id, s.firstName, s.lastName, s.class_id, s.`2ndClass_id`, c.class
                FROM parent_student ps JOIN students s ON s.id = ps.student_id JOIN classes c ON c.id = s.class_id
               WHERE ps.parent_id = ? AND ps.status = 1 AND s.status = 1 ORDER BY s.firstName");
         $st->execute([$parentId]);
@@ -594,12 +596,12 @@ if (!function_exists('asg_ensure')) {
                FROM assignments a JOIN subjects sb ON sb.id = a.subject_id LEFT JOIN staffs t ON t.id = a.teacher_id
                LEFT JOIN assignment_scores x ON x.assignment_id = a.id AND x.student_id = ?
                LEFT JOIN assignment_submissions u ON u.assignment_id = a.id AND u.student_id = ?
-              WHERE a.class_id = ? AND (a.session IS NULL OR a.session = '' OR a.session = ? OR a.due_date >= CURDATE() OR x.id IS NOT NULL OR u.id IS NOT NULL)
+              WHERE a.class_id IN (?, ?) AND (a.session IS NULL OR a.session = '' OR a.session = ? OR a.due_date >= CURDATE() OR x.id IS NOT NULL OR u.id IS NOT NULL)
               ORDER BY a.due_date < CURDATE(), CASE WHEN a.due_date < CURDATE() THEN NULL ELSE a.due_date END, a.due_date DESC, a.id DESC");
         // Homework set in an earlier year for last year's pupils of the class is not this child's.
         [$session] = asg_current_term($pdo);
         foreach ($kids as &$k) {
-            $q->execute([(int) $k['id'], (int) $k['id'], (int) $k['class_id'], $session]);
+            $q->execute([(int) $k['id'], (int) $k['id'], (int) $k['class_id'], (int) $k['2ndClass_id'], $session]);
             $k['assignments'] = $q->fetchAll(PDO::FETCH_ASSOC);
         }
         return $kids;
@@ -609,7 +611,7 @@ if (!function_exists('asg_ensure')) {
     function asg_parent_can_see(PDO $pdo, int $parentId, array $row): bool
     {
         $st = $pdo->prepare('SELECT 1 FROM parent_student ps JOIN students s ON s.id = ps.student_id
-                              WHERE ps.parent_id = ? AND ps.status = 1 AND s.status = 1 AND s.class_id = ? LIMIT 1');
+                              WHERE ps.parent_id = ? AND ps.status = 1 AND s.status = 1 AND ? IN (s.class_id, s.`2ndClass_id`) LIMIT 1');
         $st->execute([$parentId, (int) $row['class_id']]);
         return (bool) $st->fetchColumn();
     }
@@ -650,7 +652,7 @@ if (!function_exists('asg_ensure')) {
     function asg_parent_child(PDO $pdo, int $parentId, int $studentId, array $row): ?array
     {
         $st = $pdo->prepare('SELECT s.id, s.firstName, s.lastName FROM parent_student ps JOIN students s ON s.id = ps.student_id
-                              WHERE ps.parent_id = ? AND ps.status = 1 AND s.status = 1 AND s.id = ? AND s.class_id = ?');
+                              WHERE ps.parent_id = ? AND ps.status = 1 AND s.status = 1 AND s.id = ? AND ? IN (s.class_id, s.`2ndClass_id`)');
         $st->execute([$parentId, $studentId, (int) $row['class_id']]);
         return $st->fetch(PDO::FETCH_ASSOC) ?: null;
     }

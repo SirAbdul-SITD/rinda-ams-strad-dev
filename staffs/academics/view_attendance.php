@@ -5,7 +5,7 @@ $page_title = 'View Student Attendance - Rinda AMS';
 // Only the classes this teacher is assigned to (the list the Class box shows).
 // Checked here, before the page and the export links below read class_id.
 $user_id = $_SESSION['user_id'];
-$stmt = $pdo->prepare('SELECT c.id, c.class FROM classes c INNER JOIN assigned_classes a ON c.id = a.class_id WHERE a.teacher_id = ?');
+$stmt = $pdo->prepare('SELECT DISTINCT c.id, c.class FROM classes c INNER JOIN assigned_classes a ON c.id = a.class_id WHERE a.teacher_id = ? ORDER BY c.class');
 $stmt->execute([$user_id]);
 $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $notOwnClass = false;
@@ -57,128 +57,194 @@ if ($class_id) {
         $attendance_records = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
+
+// What to show: one day (the latest marked one unless a day is asked for) or every day, and everyone or only the absent.
+$today = date('Y-m-d');
+$asked = is_string($_GET['date'] ?? null) ? DateTime::createFromFormat('!Y-m-d', $_GET['date']) : false;
+$asked = $asked && $asked->format('Y-m-d') === $_GET['date'] && $_GET['date'] <= $today ? $_GET['date'] : '';
+$allDays = $asked === '' && ($_GET['days'] ?? '') === 'all';
+$day = $asked ?: ($attendance_records ? (string) $attendance_records[0]['date'] : ''); // newest first
+$onlyAbsent = !empty($_GET['absent']);
+$shown = $allDays ? $attendance_records : array_filter($attendance_records, fn($r) => $r['date'] === $day);
+$statuses = array_count_values(array_map(fn($r) => (string) $r['status'], $shown));
+$absentCount = $statuses['Absent'] ?? 0;
+if ($onlyAbsent) {
+    $shown = array_filter($shown, fn($r) => $r['status'] === 'Absent');
+}
+$names = [];
+foreach ($students as $s) {
+    $names[(int) $s['id']] = $s['firstName'] . ' ' . $s['lastName'];
+}
+$className = (string) (array_column($classes, 'class', 'id')[(int) $class_id] ?? '');
+$niceDay = $day !== '' ? date('l, j F Y', strtotime($day)) : '';
+$markUrl = 'mark_attendance.php?class_id=' . (int) $class_id . ($asked ? '&attendance_date=' . $asked : '');
+$url = fn(array $change) => 'view_attendance.php?' . http_build_query(array_filter($change + [
+    'class_id' => (int) $class_id, 'date' => $asked, 'days' => $allDays ? 'all' : '', 'absent' => $onlyAbsent ? 1 : '',
+], fn($v) => $v !== '')); // the class was checked above
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
     <div class="row justify-content-center">
       <div class="col-12">
-        <h2 class="page-title">View Student Attendance</h2>
+        <div class="phead">
+          <h2 class="page-title">View Student Attendance</h2>
+          <?php if ($classes && (!$class_id || $statuses)): /* without marks, the button is in the page itself */ ?><div class="phead-actions"><a href="<?= ui_e($class_id ? $markUrl : 'mark_attendance.php') ?>" class="btn btn-secondary">Mark attendance</a></div><?php endif; ?>
+        </div>
         <?php if ($notOwnClass): ?>
           <div class="alert alert-danger">You can only view attendance for your own classes.</div>
         <?php endif; ?>
-        <form method="get" class="mb-4">
+        <?php if (!$classes): ?>
+        <section class="block"><?= ui_empty('You are not a class teacher yet', 'Attendance is kept by the class teacher or assistant. Ask the school office to add you to your class.', 'users', '<a class="btn btn-primary" href="support.php">Ask the school</a>') ?></section>
+        <?php else: ?>
+        <form method="get" id="attFilter">
+          <?php if ($onlyAbsent): ?><input type="hidden" name="absent" value="1"><?php endif; ?>
+          <?php if ($allDays): ?><input type="hidden" name="days" value="all"><?php endif; ?>
           <div class="form-row align-items-end">
             <div class="form-group col-md-4">
               <label for="class_id">Class</label>
-              <select class="form-control" id="class_id" name="class_id" required onchange="this.form.submit()">
+              <select class="form-control" id="class_id" name="class_id" required>
                 <option value="">-- Select Class --</option>
                 <?php foreach ($classes as $c): ?>
-                  <option value="<?= $c['id'] ?>" <?= ($class_id == $c['id']) ? 'selected' : '' ?>><?= htmlspecialchars($c['class']) ?></option>
+                  <option value="<?= (int) $c['id'] ?>" <?= ($class_id == $c['id']) ? 'selected' : '' ?>><?= htmlspecialchars($c['class']) ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
+            <?php if ($attendance_records || $asked): ?>
+            <div class="form-group col-md-3">
+              <label for="date">Day</label>
+              <input type="date" class="form-control" id="date" name="date" value="<?= $allDays ? '' : ui_e($day) ?>" max="<?= $today ?>"<?= $asked ? ' data-asked="1"' : '' ?>>
+            </div>
+            <?php endif; ?>
           </div>
         </form>
-        <?php if ($class_id && $students): ?>
-        <div class="card shadow mb-4">
-          <div class="card-body">
-            <table id="attendanceTable" class="table table-bordered table-striped">
-              <thead>
-                <tr>
-                  <th>Student Name</th>
-                  <th>Date</th>
-                  <th>Status</th>
-                  <th>Export</th>
-                </tr>
-              </thead>
-              <tbody>
-                <?php foreach ($students as $student): ?>
-                  <?php $student_attendance = array_filter($attendance_records, function($a) use ($student) { return $a['student_id'] == $student['id']; }); ?>
-                  <?php foreach ($student_attendance as $record): ?>
-                    <tr>
-                      <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName']) ?></td>
-                      <td><?= htmlspecialchars($record['date']) ?></td>
-                      <td><?= htmlspecialchars($record['status']) ?></td>
-                      <td><a href="export_attendance.php?class_id=<?= $class_id ?>&export_student=<?= $student['id'] ?>" class="btn btn-sm btn-outline-primary">Export</a></td>
-                    </tr>
-                  <?php endforeach; ?>
-                <?php endforeach; ?>
-              </tbody>
-            </table>
-            <div class="mt-3">
-              <a href="export_attendance.php?class_id=<?= $class_id ?>" class="btn btn-success">Export All Students CSV</a>
-              <button onclick="exportTableToCSV('attendance_<?= date('Ymd_His') ?>.csv')" class="btn btn-secondary ml-2">Backup Export</button>
+        <?php if ($class_id && !$students): ?>
+          <div class="alert alert-warning">No students found for this class.</div>
+        <?php elseif ($class_id && !$attendance_records): ?>
+          <section class="block"><?= ui_empty('No attendance marked for ' . $className . ' yet', 'Mark the class once and it shows here.', 'calendar', '<a class="btn btn-primary" href="' . ui_e($markUrl) . '">Mark attendance</a>') ?></section>
+        <?php elseif ($class_id): ?>
+          <div class="chips">
+            <a class="chip" href="<?= ui_e($url(['days' => ''])) ?>"<?= $allDays ? '' : ' aria-current="true"' ?>>One day</a>
+            <a class="chip" href="<?= ui_e($url(['days' => 'all', 'date' => ''])) ?>"<?= $allDays ? ' aria-current="true"' : '' ?>>All days</a>
+            <a class="chip" href="<?= ui_e($url(['absent' => $onlyAbsent ? '' : 1])) ?>"<?= $onlyAbsent ? ' aria-current="true"' : '' ?>><?= $onlyAbsent ? '<i class="fe fe-check" aria-hidden="true"></i>' : '' ?>Absent only</a>
+          </div>
+          <?php if (!$statuses): ?>
+          <section class="block"><?= ui_empty('No attendance marked on ' . $niceDay, $className . ' has no attendance for this day.', 'calendar', '<a class="btn btn-primary" href="' . ui_e($markUrl) . '">Mark this day</a>') ?></section>
+          <?php else: ?>
+          <div class="phead mb-3">
+            <div>
+              <h3 class="h5 mb-0"><?php
+                echo array_sum($statuses) - $absentCount, ' present, ', $absentCount, ' absent';
+              ?></h3>
+              <p class="mb-0"><?= ui_e($className) ?>, <?php $dayCount = count(array_unique(array_column($attendance_records, 'date'))); echo $allDays ? 'all days (' . $dayCount . ' day' . ($dayCount === 1 ? '' : 's') . ' marked)' : $niceDay; ?></p>
+            </div>
+            <div class="dropdown">
+              <button type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fe fe-download" aria-hidden="true"></i> Download</button>
+              <div class="dropdown-menu dropdown-menu-right">
+                <a class="dropdown-item" href="export_attendance.php?class_id=<?= (int) $class_id ?>">Whole class, all days (CSV)</a>
+                <?php if ($shown): ?>
+                <div class="dropdown-divider"></div>
+                <h6 class="dropdown-header">Only the list on this page</h6>
+                <?php foreach (['excel' => 'Excel', 'csv' => 'CSV', 'pdf' => 'PDF', 'print' => 'Print', 'copy' => 'Copy'] as $kind => $label): ?>
+                <button type="button" class="dropdown-item" data-export="<?= $kind ?>"><?= $label ?></button>
+                <?php endforeach; endif; ?>
+              </div>
             </div>
           </div>
-        </div>
-        <?php elseif($class_id): ?>
-          <div class="alert alert-warning">No students or attendance records found for this class.</div>
+          <?php if (!$shown): ?>
+          <section class="block"><?= ui_empty('Nobody was absent', $allDays ? 'No absence is recorded for ' . $className . '.' : 'Everyone marked in ' . $className . ' was present on ' . $niceDay . '.', 'check') ?></section>
+          <?php else: ?>
+          <div class="card shadow mb-4">
+            <div class="card-body">
+              <table id="attendanceTable" class="table table-bordered table-striped" data-title="Student Name">
+                <thead>
+                  <tr>
+                    <th>Student Name</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Export</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($shown as $record): ?>
+                    <tr>
+                      <td><?= htmlspecialchars($names[(int) $record['student_id']] ?? '') ?></td>
+                      <td data-order="<?= htmlspecialchars($record['date']) ?>"><?= date('D j M Y', strtotime($record['date'])) ?></td>
+                      <td><span class="badge badge-<?= ['Present' => 'success', 'Absent' => 'danger'][$record['status']] ?? 'secondary' ?>"><?= htmlspecialchars((string) $record['status']) ?></span></td>
+                      <td><a href="export_attendance.php?class_id=<?= (int) $class_id ?>&amp;export_student=<?= (int) $record['student_id'] ?>" class="btn btn-sm btn-outline-primary" title="This pupil's attendance on all days">Export</a></td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <?php endif; ?>
+          <?php endif; ?>
+        <?php endif; ?>
         <?php endif; ?>
       </div>
     </div>
   </div>
 </main>
-<link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
 <script src="../js/jquery.min.js"></script>
 <script src="../js/jquery.dataTables.min.js"></script>
 <script src="../js/dataTables.bootstrap4.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
 <script>
-$(document).ready(function() {
+$(function () {
+  // Another class starts at its own latest day, unless the teacher chose the day.
+  $('#attFilter').on('change', 'select, input', function () {
+    var date = $('#date');
+    if (!$('#class_id').val()) return;
+    if (this.id === 'class_id' && !date.data('asked')) date.prop('disabled', true);
+    this.form.submit();
+  });
+
+  if (!$('#attendanceTable').length) return;
+  var allDays = <?= $allDays ? 'true' : 'false' ?>;
+  var table = $('#attendanceTable').DataTable({
+    pageLength: 50,
+    lengthMenu: [[50, 100, -1], [50, 100, 'All']],
+    order: allDays ? [[1, 'desc'], [0, 'asc']] : [[0, 'asc']]
+  });
+
   // Same rule as sheet_cell() (includes/spreadsheet.php): a name that starts with = + - @
   // must not run as a formula when the copied or downloaded rows are opened in Excel.
+  // Dates go out as 2026-12-27, so that a spreadsheet can sort them.
+  var plainCell = function (data, row, column, node) {
+    return node.getAttribute('data-order') || node.textContent.replace(/\s+/g, ' ').trim();
+  };
   var safeCell = function (data, row, column, node) {
-    var text = String(node && node.textContent != null ? node.textContent : data).replace(/\s+/g, ' ').trim();
+    var text = plainCell(data, row, column, node);
     return (/^[=+\-@]/.test(text) && isNaN(Number(text))) ? "'" + text : text;
   };
-  $('#attendanceTable').DataTable({
-    dom: 'Bfrtip',
-    buttons: [
-      { extend: 'copy', exportOptions: { format: { body: safeCell } } },
-      { extend: 'csv', exportOptions: { format: { body: safeCell } } },
-      'excel', 'pdf', 'print'
-    ]
+  var columns = [0, 1, 2], fileName = <?= json_encode('Attendance ' . $className . ($allDays ? '' : ' ' . $day), JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+  var kinds = {
+    copy: { extend: 'copy', exportOptions: { columns: columns, format: { body: safeCell } } },
+    csv: { extend: 'csv', filename: fileName, exportOptions: { columns: columns, format: { body: safeCell } } },
+    excel: { extend: 'excel', filename: fileName, title: fileName, exportOptions: { columns: columns, format: { body: plainCell } } },
+    pdf: { extend: 'pdf', filename: fileName, title: fileName, exportOptions: { columns: columns } },
+    print: { extend: 'print', title: fileName, exportOptions: { columns: columns } }
+  };
+  // The export tools are large, so they are fetched when a download is asked for.
+  var dt = 'https://cdn.datatables.net/buttons/2.3.6/js/', cf = 'https://cdnjs.cloudflare.com/ajax/libs/';
+  var base = [dt + 'dataTables.buttons.min.js', dt + 'buttons.html5.min.js', dt + 'buttons.print.min.js'];
+  var extra = { excel: [cf + 'jszip/3.1.3/jszip.min.js'], pdf: [cf + 'pdfmake/0.1.53/pdfmake.min.js', cf + 'pdfmake/0.1.53/vfs_fonts.js'] };
+  var got = {};
+  function load(files) {
+    return files.reduce(function (before, file) {
+      return before.then(function () {
+        return got[file] || $.ajax({ url: file, dataType: 'script', cache: true, timeout: 30000 }).then(function () { got[file] = true; });
+      });
+    }, $.when());
+  }
+  $('[data-export]').on('click', function () {
+    var kind = $(this).data('export');
+    load((extra[kind] || []).concat(base)).then(function () {
+      var group = new $.fn.dataTable.Buttons(table, { buttons: [kinds[kind]] });
+      group.s.buttons[0].node.click();
+    }, function () {
+      alert('The download could not start. Check your connection, or use "Whole class, all days (CSV)".');
+    });
   });
 });
-
-// Backup CSV export function
-function exportTableToCSV(filename) {
-  var csv = [];
-  // Every row of the table, not only the page of it that is on screen.
-  var rows = document.querySelectorAll("#attendanceTable thead tr");
-  rows = Array.prototype.slice.call(rows).concat($('#attendanceTable').DataTable().rows({ search: 'applied', order: 'applied' }).nodes().toArray());
-  
-  for (var i = 0; i < rows.length; i++) {
-    var row = [], cols = rows[i].querySelectorAll("td, th");
-    
-    for (var j = 0; j < cols.length - 1; j++) { // Skip last column (Export button)
-      var cellText = cols[j].innerText;
-      // Same rule as sheet_cell() (includes/spreadsheet.php): a name that starts
-      // with = + - @ must not run as a formula when the file is opened in Excel.
-      if (/^[=+\-@\t\r]/.test(cellText) && isNaN(Number(cellText))) {
-        cellText = "'" + cellText;
-      }
-      cellText = cellText.replace(/"/g, '""'); // Escape quotes
-      row.push('"' + cellText + '"');
-    }
-    
-    csv.push(row.join(","));
-  }
-  
-  // Download CSV file
-  var csvFile = new Blob([csv.join("\n")], {type: "text/csv"});
-  var downloadLink = document.createElement("a");
-  downloadLink.download = filename;
-  downloadLink.href = window.URL.createObjectURL(csvFile);
-  downloadLink.style.display = "none";
-  document.body.appendChild(downloadLink);
-  downloadLink.click();
-  document.body.removeChild(downloadLink);
-}
 </script>
-<?php include 'footer.php'; ?> 
+<?php include 'footer.php'; ?>

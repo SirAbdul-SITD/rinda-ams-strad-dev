@@ -3,7 +3,7 @@
 // latest additions, and lesson notes waiting for approval.
 declare(strict_types=1);
 
-$pageTitle  = 'LMS Dashboard';
+$pageTitle  = 'E-learning';
 $activePage = 'lms-dashboard';
 
 require_once __DIR__ . '/../settings.php';
@@ -56,7 +56,7 @@ rinda_ui_menu();
   <div class="container-fluid">
     <div class="row justify-content-center">
       <div class="col-12">
-        <?= dash_header('Learning (LMS)', date('l, j F Y')) ?>
+        <?= dash_header('E-learning', date('l, j F Y')) ?>
 
         <div class="stats is-4">
           <?= dash_kpi('Materials', number_format($total), dash_plural($new30, 'new item') . ' in 30 days', 'folder', 'primary', 'materials.php') ?>

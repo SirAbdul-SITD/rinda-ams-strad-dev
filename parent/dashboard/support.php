@@ -76,7 +76,7 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
             "A parent has asked for help in the parent portal.\n\n"
             . "Ticket:   $ref\nFrom:     $full_name ($user_email)\n"
             . 'Category: ' . TICKET_CATEGORIES[$category] . "\nPriority: " . TICKET_PRIORITIES[$priority] . "\n\n"
-            . $body . "\n\nAnswer it in Rinda: Messages > Support Tickets.\n",
+            . $body . "\n\nAnswer it in Rinda: Messages > Help requests.\n",
             (string) $user_email);
         $back('success', "Thank you! Your request $ref has been sent to the school. You'll get an email when they reply.", $id);
     }
@@ -103,7 +103,7 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
         push_owners($pdo, 'Help request', 'Someone wrote to the school for help.', 'messages/support-tickets.php?id=' . $id);
         ticket_mail($SCH, $SCH['notify_list'] ?? [],
             "Re: [$ref] " . $t['subject'],
-            "$full_name replied to support request $ref:\n\n$body\n\nAnswer it in Rinda: Messages > Support Tickets.\n",
+            "$full_name replied to support request $ref:\n\n$body\n\nAnswer it in Rinda: Messages > Help requests.\n",
             (string) $user_email);
         $back('success', 'Message sent.', $id);
     }

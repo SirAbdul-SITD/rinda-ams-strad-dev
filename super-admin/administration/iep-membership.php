@@ -1,7 +1,7 @@
 <?php
 // Administration > IEP subscribers. The page itself is administration/membership-page.php.
 $membership = [
-    'title'        => 'IEP Subscribers',
+    'title'        => 'IEP Members',
     'active'       => 'iep-membership',
     'service'      => 'IEP',
     'table'        => 'iep_members',

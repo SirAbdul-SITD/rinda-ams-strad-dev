@@ -1,6 +1,25 @@
-<?php 
-require('../settings.php'); 
-$page_title = "Invoices | " . ($SCH['name'] ?? 'Rinda');
+<?php
+// Fees: what each child owes, one tap away from that child's invoices and how to pay.
+require('../settings.php');
+require_once __DIR__ . '/../includes/children.php';
+$page_title = "Fees | " . ($SCH['name'] ?? 'Rinda');
+
+$loadError = false;
+$owed = null;
+$kids = [];
+try {
+  $kids = parent_children($pdo, (int) $user_id);
+  $owed = parent_owed($pdo, (int) $user_id, array_column($kids, 'id'), (string) $curr_session);
+} catch (Throwable $e) {
+  // The details go to the server log, not to the page.
+  error_log('parent invoices: ' . $e->getMessage());
+  $loadError = !$kids;
+}
+if (count($kids) === 1) {
+  header('Location: invoice.php?child=' . (int) $kids[0]['id']);
+  exit();
+}
+$total = $owed ? array_sum(array_column($owed, 'sum')) : 0;
 ?>
 <!doctype html>
 <html lang="en">
@@ -13,101 +32,26 @@ $page_title = "Invoices | " . ($SCH['name'] ?? 'Rinda');
     <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="mb-2 page-title">Dependants Invoice</h2>
-              </div>
-            </div>
-            <div class="row my-4">
-              <!-- Small table -->
-              <div class="col-md-12">
-                <div class="card shadow">
-                  <div class="card-body">
-                    <!-- table -->
-                    <table class="table datatables" id="dataTable-1">
-                      <thead>
-                        <tr>
-                          <th>#</th>
-                          <th>Admission No.</th>
-                          <th>Name</th>
-                          <th>Class</th>
-                          <th>Action</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <?php
-                        try {
-                          $sql = "SELECT DISTINCT s.firstName, s.id, s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class
-                          FROM students s
-                          LEFT JOIN classes c ON s.class_id = c.id
-                          INNER JOIN parent_student p ON p.student_id = s.id
-                          WHERE s.status = 1 AND p.parent_id = :user AND p.status = 1";
-
-                          $stmt = $pdo->prepare($sql);
-                          $stmt->bindParam(':user', $user_id);
-                          $stmt->execute();
-                          $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                        } catch (PDOException $e) {
-                          // The details go to the server log, not to the page.
-                          error_log('parent invoices: ' . $e->getMessage());
-                          echo 'This information could not be loaded. Please try again later.';
-                          die();
-                        }
-
-                        foreach ($students as $index => $student) : ?>
-                          <tr>
-                            <td>
-                              <?= $index + 1 ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) $student['class'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td>
-                              <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="text-muted sr-only">Action</span>
-                              </button>
-                              <div class="dropdown-menu dropdown-menu-right">
-                                <form action="invoice.php" method="post">
-                                  <input type="hidden" name="student_id" value="<?= (int) $student['id'] ?>">
-                                  <input type="hidden" name="name" value="<?= htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8') ?>">
-                                  <button type="submit" class="dropdown-item">View Invoices</button>
-                                </form>
-
-                              </div>
-                            </td>
-                          </tr>
-                        <?php endforeach; ?>
-
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div> <!-- simple table -->
-
-
-            </div> <!-- end section -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
+        <div class="phead"><div>
+          <h1 class="page-title">Fees</h1>
+          <p><?= $total > 0 ? 'To pay for all your children: <strong>₦' . number_format($total, 2) . '</strong>. Choose a child to see how to pay.' : 'Choose a child to see their invoices and receipts.' ?></p>
+        </div></div>
+        <?php if ($loadError): ?>
+          <div class="alert alert-danger">This information could not be loaded. Please try again later.</div>
+        <?php else: ?>
+          <?= parent_children_rows($kids, fn($k) => 'invoice.php?child=' . (int) $k['id'], function ($k) use ($owed) {
+            if ($owed === null) {
+              return '';
+            }
+            $due = $owed[(int) $k['id']]['sum'] ?? 0;
+            return $due > 0 ? '<span class="row-end"><strong>₦' . number_format($due, fmod($due, 1) ? 2 : 0) . '</strong><small class="d-block">to pay</small></span>' : '<span class="badge badge-success">Nothing to pay</span>';
+          }) ?>
+        <?php endif; ?>
       </div> <!-- .container-fluid -->
-
-
-      <!-- Notifications modal -->
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
-
-
-
     </main> <!-- main -->
   </div> <!-- .wrapper -->
-  
+
   <?php include('../includes/footer.php'); ?>
 </body>
 

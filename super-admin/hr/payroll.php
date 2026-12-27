@@ -15,6 +15,7 @@ require_once __DIR__ . '/../includes/dash.php';
 hr_ensure($pdo);
 $h = 'dash_h';
 $money = fn($v) => '₦' . number_format((float) $v, 2);
+$figure = fn($v) => preg_replace('/\.00$/', '', $money($v)); // tiles: kobo only when there is some
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -125,65 +126,64 @@ $next = date('Y-m', strtotime("$first +1 month"));
   <div class="container-fluid">
     <div class="row justify-content-center">
       <div class="col-12">
-        <div class="row align-items-center mb-3">
-          <div class="col-12 col-md mb-2 mb-md-0">
-            <h2 class="h4 page-title mb-1">Payroll</h2>
-            <p class="text-muted mb-0">Deducting: <?= $statutory ? $h(implode(', ', $statutory)) . ', recurring deductions and loans' : 'recurring deductions and loans only' ?> ·
+        <div class="phead">
+          <div>
+            <h1 class="page-title">Payroll</h1>
+            <p>Deducting: <?= $statutory ? $h(implode(', ', $statutory)) . ', recurring deductions and loans' : 'recurring deductions and loans only' ?> ·
               <a href="payroll-settings.php">HR settings</a></p>
           </div>
-          <div class="col-12 col-md-auto">
-            <form method="get" class="form-inline month-pick">
-              <a class="btn btn-sm btn-light mr-1" href="?m=<?= $h($prev) ?>" title="Previous month"><span class="fe fe-chevron-left"></span></a>
-              <input type="month" name="m" value="<?= $h($month) ?>" class="form-control form-control-sm" onchange="this.form.submit()" aria-label="Month">
-              <a class="btn btn-sm btn-light ml-1" href="?m=<?= $h($next) ?>" title="Next month"><span class="fe fe-chevron-right"></span></a>
-            </form>
-          </div>
+          <form method="get" class="month-pick">
+            <a class="btn btn-light" href="?m=<?= $h($prev) ?>" aria-label="Previous month"><span class="fe fe-chevron-left"></span></a>
+            <input type="month" name="m" value="<?= $h($month) ?>" class="form-control" onchange="this.form.submit()" aria-label="Month">
+            <a class="btn btn-light" href="?m=<?= $h($next) ?>" aria-label="Next month"><span class="fe fe-chevron-right"></span></a>
+          </form>
         </div>
 
         <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
 
         <div class="stats is-4">
           <?= dash_kpi('Payslips · ' . $monthName, count($rows) . ' of ' . $activeStaff, $withoutSlip ? dash_plural($withoutSlip, 'active staff member') . ' without one' : 'All active staff included', 'file-text', 'primary', '', $activeStaff ? round(count($rows) / $activeStaff * 100) : null) ?>
-          <?= dash_kpi('Gross pay', $money($tot['gross']), 'Deductions ' . $money($tot['ded']), 'trending-up', 'info') ?>
-          <?= dash_kpi('Net pay', $money($tot['net']), $tot['employer'] > 0 ? 'Employer pension ' . $money($tot['employer']) : 'To be paid to staff', 'dollar-sign', 'success') ?>
-          <?= dash_kpi('Still to pay', $money($tot['net_pending']), $tot['paid'] . ' of ' . count($rows) . ' paid', 'clock', $tot['pending'] ? 'warning' : 'success', '', count($rows) ? round($tot['paid'] / count($rows) * 100) : null) ?>
+          <?= dash_kpi('Gross pay', $figure($tot['gross']), 'Deductions ' . $figure($tot['ded']), 'trending-up', 'info') ?>
+          <?= dash_kpi('Net pay', $figure($tot['net']), $tot['employer'] > 0 ? 'Employer pension ' . $figure($tot['employer']) : 'To be paid to staff', 'dollar-sign', 'success') ?>
+          <?= dash_kpi('Still to pay', $figure($tot['net_pending']), $tot['paid'] . ' of ' . count($rows) . ' paid', 'clock', $tot['pending'] ? 'warning' : 'success', '', count($rows) ? round($tot['paid'] / count($rows) * 100) : null) ?>
         </div>
 
-        <div class="card shadow-sm mb-4">
-          <div class="card-body d-flex flex-wrap align-items-center" style="gap:8px">
-            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#generateModal">
-              <span class="fe fe-play mr-1"></span><?= $rows ? 'Prepare / recalculate' : 'Prepare payslips' ?>
-            </button>
-            <button type="button" class="btn btn-success" id="payBtn" <?= $tot['pending'] ? '' : 'disabled' ?>>
-              <span class="fe fe-check mr-1"></span>Mark selected paid
-            </button>
-            <div class="dropdown">
-              <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-toggle="dropdown" <?= $rows ? '' : 'disabled' ?>>
-                <span class="fe fe-download mr-1"></span>Downloads
-              </button>
-              <div class="dropdown-menu">
+        <div class="page-tools">
+          <?php if ($tot['pending']): ?>
+            <button type="button" class="btn btn-primary" id="payBtn"><span class="fe fe-check mr-1"></span>Mark selected paid</button>
+          <?php else: ?>
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#generateModal"><span class="fe fe-play mr-1"></span><?= $rows ? 'Prepare / recalculate' : 'Prepare payslips' ?></button>
+          <?php endif; ?>
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">More</button>
+            <div class="dropdown-menu dropdown-menu-right">
+              <?php if ($tot['pending']): ?>
+                <button type="button" class="dropdown-item" data-toggle="modal" data-target="#generateModal">Prepare / recalculate payslips</button>
+              <?php endif; ?>
+              <a class="dropdown-item" href="salary-structure.php">Salary structure</a>
+              <a class="dropdown-item" href="loans.php">Loans &amp; advances</a>
+              <?php if ($rows): ?>
+                <div class="dropdown-divider"></div>
+                <h6 class="dropdown-header">Downloads</h6>
                 <a class="dropdown-item" href="payroll-export.php?type=bank&pending=1&month=<?= $h($month) ?>">Bank transfer schedule (unpaid)</a>
                 <a class="dropdown-item" href="payroll-export.php?type=bank&month=<?= $h($month) ?>">Bank transfer schedule (all)</a>
                 <a class="dropdown-item" href="payroll-export.php?type=pension&month=<?= $h($month) ?>">Pension schedule</a>
                 <a class="dropdown-item" href="payroll-export.php?type=paye&month=<?= $h($month) ?>">PAYE schedule</a>
                 <a class="dropdown-item" href="payroll-export.php?type=register&month=<?= $h($month) ?>">Payroll register</a>
-              </div>
-            </div>
-            <div class="ml-auto d-flex flex-wrap" style="gap:8px">
-              <a class="btn btn-outline-primary" href="salary-structure.php"><span class="fe fe-sliders mr-1"></span>Salary structure</a>
-              <a class="btn btn-outline-primary" href="loans.php"><span class="fe fe-credit-card mr-1"></span>Loans &amp; advances</a>
+              <?php endif; ?>
               <?php if ($tot['pending']): ?>
+                <div class="dropdown-divider"></div>
                 <form method="post" onsubmit="return confirm('Remove all unpaid payslips for <?= $h($monthName) ?>? Paid payslips are kept, and penalties and loan instalments go back to waiting.');">
                   <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="action" value="discard"><input type="hidden" name="m" value="<?= $h($month) ?>">
-                  <button class="btn btn-outline-danger"><span class="fe fe-trash-2 mr-1"></span>Discard unpaid</button>
+                  <button class="dropdown-item text-danger">Discard unpaid payslips</button>
                 </form>
               <?php endif; ?>
             </div>
           </div>
-          <?php if ($noBank): ?>
-            <div class="card-footer small text-warning"><span class="fe fe-alert-triangle mr-1"></span><?= dash_plural($noBank, 'staff member') ?> on this payroll <?= $noBank === 1 ? 'has' : 'have' ?> no bank details, so the bank schedule will be incomplete. Add them in Staff Directory.</div>
-          <?php endif; ?>
         </div>
+        <?php if ($noBank): ?>
+          <div class="alert alert-warning"><?= dash_plural($noBank, 'staff member') ?> on this payroll <?= $noBank === 1 ? 'has' : 'have' ?> no bank details, so the bank schedule will be incomplete. Add them in <a href="staffs.php" class="alert-link">Staff directory</a>.</div>
+        <?php endif; ?>
 
         <div class="card shadow-sm mb-4">
           <div class="card-body">

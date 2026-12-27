@@ -63,7 +63,7 @@
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">Profile Dashboard</h2>
+                <h2 class="mb-2 page-title">Overview</h2>
                 <p class="text-muted">Welcome back, <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>!</p>
               </div>
             </div>

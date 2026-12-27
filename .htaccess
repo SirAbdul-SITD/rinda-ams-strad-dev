@@ -47,3 +47,41 @@ Options -Indexes
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
 </IfModule>
+
+# Speed: smaller and fewer downloads. Only the look, scripts, fonts and pictures of
+# the site itself: pages (.php) and anything in an uploads folder are left alone.
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "(?i)/uploads?/" rinda_upload no-gzip
+  SetEnvIf Request_URI "/ui/[^/]+\.(css|js)$" rinda_ui
+</IfModule>
+<IfModule mod_deflate.c>
+  <FilesMatch "\.(css|js|json|svg|ttf)$">
+    SetOutputFilter DEFLATE
+  </FilesMatch>
+</IfModule>
+<IfModule mod_setenvif.c>
+  <IfModule mod_headers.c>
+    <FilesMatch "\.(woff2?|ttf|eot|otf|svg|png|jpe?g|gif|webp|ico)$">
+      Header set Cache-Control "public, max-age=604800" env=!rinda_upload
+    </FilesMatch>
+    # Styles and scripts: used from the browser's copy, and looked up again within the
+    # day, so that an update of the site reaches everybody. The logo can be changed in Settings.
+    <FilesMatch "(\.(css|js)|(^|-)logo\.(jpe?g|png|svg))$">
+      Header set Cache-Control "public, max-age=3600, stale-while-revalidate=82800" env=!rinda_upload
+    </FilesMatch>
+    # The ui folder is asked for with ?v=..., which changes with the files: kept for a year
+    <IfModule mod_authz_core.c>
+      <FilesMatch "\.(css|js)$">
+        <If "%{QUERY_STRING} =~ /(^|&)v=[0-9a-f]+(&|$)/">
+          Header set Cache-Control "public, max-age=31536000, immutable" env=rinda_ui
+        </If>
+      </FilesMatch>
+    </IfModule>
+  </IfModule>
+</IfModule>
+# A compressed file gets another ETag, which would make browsers download it again
+<IfModule mod_deflate.c>
+  <FilesMatch "\.(css|js|json|svg|ttf)$">
+    FileETag None
+  </FilesMatch>
+</IfModule>

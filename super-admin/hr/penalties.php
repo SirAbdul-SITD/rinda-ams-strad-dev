@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Penalties Management | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Penalties - HR | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -51,14 +51,6 @@
       margin-right: 5px;
     }
 
-    .penalty-card {
-      transition: transform 0.2s;
-    }
-
-    .penalty-card:hover {
-      transform: translateY(-5px);
-    }
-
     .status-badge {
       padding: 5px 10px;
       border-radius: 15px;
@@ -67,18 +59,18 @@
     }
 
     .status-active {
-      background-color: #e8f5e9;
-      color: #2e7d32;
+      background-color: var(--bad-bg);
+      color: var(--bad-text);
     }
 
     .status-pending {
-      background-color: #fff3e0;
-      color: #ef6c00;
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
     }
 
     .status-resolved {
-      background-color: #e3f2fd;
-      color: #1565c0;
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
     }
   </style>
   <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
@@ -96,27 +88,21 @@
     <main role="main" class="main-content">
       <div class="container-fluid">
         <!-- Page Header -->
-        <div class="row justify-content-between align-items-center mb-4">
-          <div class="col-12 col-md-auto">
-            <h1 class="h2 mb-2">Penalties Management</h1>
-            <p class="text-muted">Manage staff penalties and disciplinary actions</p>
+        <div class="phead">
+          <div>
+            <h1 class="page-title">Penalties</h1>
+            <p>Manage staff penalties and disciplinary actions</p>
           </div>
-          <div class="col-12 col-md-auto">
-            <div class="btn-group">
-              <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addPenaltyModal">
-                <i class="fe fe-plus fe-16 mr-2"></i>Add Penalty
-              </button>
-              <button type="button" class="btn btn-outline-primary" data-toggle="modal"
-                data-target="#penaltyReportModal">
-                <i class="fe fe-download fe-16 mr-2"></i>Download Report
-              </button>
-            </div>
+          <div class="phead-actions">
+            <button type="button" class="btn btn-outline-primary" data-toggle="modal" data-target="#penaltyReportModal"><i class="fe fe-download mr-1" aria-hidden="true"></i>Report</button>
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addPenaltyModal"><i class="fe fe-plus mr-1" aria-hidden="true"></i>Add penalty</button>
           </div>
         </div>
 
         <?php
         // Penalties summary: recorded penalties plus lateness/absence from attendance
         require_once __DIR__ . '/../../includes/hr.php';
+        require_once __DIR__ . '/../includes/dash.php';
         $active_penalties = $pending_penalties = $resolved_penalties = 0;
         $total_amount = 0;
         try {
@@ -130,76 +116,11 @@
         }
         ?>
 
-        <!-- Summary Cards -->
-        <div class="row">
-          <div class="col-md-3">
-            <div class="card shadow mb-4 penalty-card">
-              <div class="card-body">
-                <div class="row align-items-center">
-                  <div class="col">
-                    <h6 class="text-uppercase text-muted mb-2">Active Penalties</h6>
-                    <span class="h2 mb-0"><?= $active_penalties ?></span>
-                  </div>
-                  <div class="col-auto">
-                    <div class="activity-icon">
-                      <span class="fe fe-alert-triangle fe-24 text-danger"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="card shadow mb-4 penalty-card">
-              <div class="card-body">
-                <div class="row align-items-center">
-                  <div class="col">
-                    <h6 class="text-uppercase text-muted mb-2">Pending Penalties</h6>
-                    <span class="h2 mb-0"><?= $pending_penalties ?></span>
-                  </div>
-                  <div class="col-auto">
-                    <div class="activity-icon">
-                      <span class="fe fe-clock fe-24 text-warning"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="card shadow mb-4 penalty-card">
-              <div class="card-body">
-                <div class="row align-items-center">
-                  <div class="col">
-                    <h6 class="text-uppercase text-muted mb-2">Resolved Penalties</h6>
-                    <span class="h2 mb-0"><?= $resolved_penalties ?></span>
-                  </div>
-                  <div class="col-auto">
-                    <div class="activity-icon">
-                      <span class="fe fe-check-circle fe-24 text-success"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="card shadow mb-4 penalty-card">
-              <div class="card-body">
-                <div class="row align-items-center">
-                  <div class="col">
-                    <h6 class="text-uppercase text-muted mb-2">Total Resolved Amount</h6>
-                    <span class="h2 mb-0">₦<?= number_format($total_amount, 2) ?></span>
-                  </div>
-                  <div class="col-auto">
-                    <div class="activity-icon">
-                      <span class="fe fe-dollar-sign fe-24 text-primary"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="stats is-4">
+          <?= dash_kpi('Active', number_format($active_penalties), 'In force, not settled', 'alert-triangle', 'danger') ?>
+          <?= dash_kpi('Pending', number_format($pending_penalties), 'Not settled yet', 'clock', 'warning') ?>
+          <?= dash_kpi('Resolved', number_format($resolved_penalties), 'Settled', 'check-circle', 'success') ?>
+          <?= dash_kpi('Resolved amount', '₦' . preg_replace('/\.00$/', '', number_format($total_amount, 2)), 'Settled so far', 'dollar-sign', 'primary') ?>
         </div>
 
         <!-- Penalties Table -->

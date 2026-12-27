@@ -265,7 +265,7 @@ if (!function_exists('ln_ensure')) {
             }
         }
         if (!$subject) {
-            throw new RuntimeException('Choose one of the subjects you teach.');
+            throw new RuntimeException('Choose one of your subjects, or a subject of your class.');
         }
         $term = (int) ($post['term'] ?? 0);
         $week = (int) ($post['week'] ?? 0);

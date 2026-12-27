@@ -47,7 +47,7 @@
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="page-title">All Classes</h2>
+                <h2 class="page-title">Classes</h2>
               </div>
               <div class="col-auto">
                 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#eventModal">Assign</button>

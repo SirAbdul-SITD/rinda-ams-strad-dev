@@ -80,7 +80,7 @@
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">All Active Students</h2>
+                <h2 class="mb-2 page-title">All Students</h2>
               </div>
             </div>
             <div class="row my-4">

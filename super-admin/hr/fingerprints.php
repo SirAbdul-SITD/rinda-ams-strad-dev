@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Staff Fingerprints | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Fingerprints - HR | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -29,12 +29,12 @@
 
     <main role="main" class="main-content">
       <div class="container-fluid">
-        <div class="row justify-content-between align-items-center mb-4">
-          <div class="col-12 col-md-auto">
-            <h1 class="h2 mb-2">Staff Fingerprints</h1>
-            <p class="text-muted mb-0">Link each person's <strong>device user ID</strong> (the number the clock-in machine gave them) to their staff record, so imported punches land on the right person.</p>
+        <div class="phead">
+          <div>
+            <h1 class="page-title">Fingerprints</h1>
+            <p>Link each person's <strong>device user ID</strong> (the number the clock-in machine gave them) to their staff record, so imported punches land on the right person.</p>
           </div>
-          <div class="col-12 col-md-auto">
+          <div class="phead-actions">
             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#registerFingerprintModal">
               <i class="fe fe-plus"></i> Link staff to device
             </button>

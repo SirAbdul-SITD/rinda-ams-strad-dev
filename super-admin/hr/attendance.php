@@ -97,22 +97,27 @@ function e($v): string
 
     <main role="main" class="main-content">
       <div class="container-fluid">
-        <div class="row justify-content-between align-items-center mb-4">
-          <div class="col-12 col-md-auto">
-            <h1 class="h2 mb-2">Attendance Management</h1>
-            <p class="text-muted">Mark and manage staff attendance</p>
+        <div class="phead">
+          <div>
+            <h1 class="page-title">Attendance</h1>
+            <p>Mark and manage staff attendance</p>
           </div>
-          <div class="col-12 col-md-auto">
-            <div class="btn-group">
-              <button type="button" class="btn btn-primary" id="markAttendanceBtn">Mark Attendance</button>
-              <button type="button" class="btn btn-outline-primary" id="generateReportBtn">Generate Report</button>
-              <a class="btn btn-outline-primary" href="attendance-summary.php">Monthly Summary</a>
-              <a class="btn btn-outline-primary" href="attendance-import.php">Import Fingerprint Log</a>
+          <div class="page-tools">
+            <button type="button" class="btn btn-primary" id="markAttendanceBtn">Mark attendance</button>
+            <div class="dropdown">
+              <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">More</button>
+              <div class="dropdown-menu dropdown-menu-right">
+                <a class="dropdown-item" href="attendance-summary.php">Monthly summary</a>
+                <button type="button" class="dropdown-item" id="generateReportBtn">Generate report</button>
+                <a class="dropdown-item" href="attendance-import.php">Import fingerprint log</a>
+                <button type="button" class="dropdown-item" id="syncTomprintBtn">Sync Tomprint</button>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="row mb-4">
+        <button type="button" class="btn btn-outline-secondary btn-block d-md-none mb-3" data-toggle="collapse" data-target="#filterBox" aria-expanded="false" aria-controls="filterBox"><span class="fe fe-filter mr-1"></span>Filter<span id="filterCount"></span></button>
+        <div class="row collapse d-md-flex mb-4" id="filterBox">
           <div class="col-md-12">
             <div class="card shadow">
               <div class="card-body">
@@ -165,17 +170,6 @@ function e($v): string
         <div class="row">
           <div class="col-md-12">
             <div class="card shadow">
-              <div class="card-header d-flex justify-content-between align-items-center">
-                <h3 class="card-title mb-0">Attendance Management</h3>
-                <div class="card-tools">
-                  <button type="button" class="btn btn-primary mark-attendance">
-                    Mark Attendance
-                  </button>
-                  <button type="button" class="btn btn-success" id="syncTomprintBtn">
-                    Sync Tomprint
-                  </button>
-                </div>
-              </div>
               <div class="card-body">
                 <div class="table-responsive">
                   <table class="table table-hover" id="attendanceTable">
@@ -396,6 +390,9 @@ function e($v): string
       $('#filterForm').on('submit', function (e) {
         e.preventDefault();
         table.ajax.reload();
+        var set = ($('#departmentFilter').val() ? 1 : 0) + ($('#statusFilter').val() ? 1 : 0);
+        $('#filterCount').text(set ? ' (' + set + ')' : '');
+        $('#filterBox').collapse('hide');
       });
 
       // Open Mark Attendance modal
@@ -431,7 +428,7 @@ function e($v): string
       $(document).on('click', '.mark-anyway', function (e) { e.preventDefault(); enableRow($(this).closest('tr')); });
       $('#attendance_date').on('change', function () { if (!$('#attendance_id').val()) showStaffFor(this.value); });
 
-      $('#markAttendanceBtn, .mark-attendance').click(function () {
+      $('#markAttendanceBtn').click(function () {
         resetAttendanceForm();
         $('#attendance_date').val(moment().format('YYYY-MM-DD'));
         showStaffFor($('#attendance_date').val());

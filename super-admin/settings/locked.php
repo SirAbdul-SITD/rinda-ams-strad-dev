@@ -26,9 +26,9 @@ rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row">
       <div class="col-12 col-xl-8">
-        <h2 class="page-title my-3"><?= htmlspecialchars((string) $pageTitle, ENT_QUOTES, 'UTF-8') ?></h2>
+        <div class="phead"><h1 class="page-title"><?= htmlspecialchars((string) $pageTitle, ENT_QUOTES, 'UTF-8') ?></h1></div>
         <div class="card shadow mb-4" style="opacity:.75">
           <div class="card-body text-center py-5">
             <span class="fe fe-lock fe-32 text-muted d-block mb-3"></span>
