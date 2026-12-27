@@ -23,7 +23,8 @@ if (isset($_POST['id']) && is_numeric($_POST['id'])) {
             $response = ['success' => false, 'message' => 'Subject not found or already removed.'];
         }
     } catch (PDOException $e) {
-        $response = ['success' => false, 'message' => 'Error updating removing subject: ' . $e->getMessage()];
+        error_log('remove_subject: ' . $e->getMessage());
+        $response = ['success' => false, 'message' => 'Could not remove the subject. Please try again.'];
     }
 } else {
     $response = ['success' => false, 'message' => 'Invalid subject.'];

@@ -107,8 +107,8 @@
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
-              <strong><?= $account_type; ?></strong>
+              <p style="padding: 0%; margin: 0%;"><?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?></p>
+              <strong><?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?></strong>
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile/index.php">Profile</a>
@@ -170,9 +170,9 @@
                                     foreach ($sectionsClasses as $index => $sectionsClass) {
                                       $x = count($sectionsClasses) - 1;
                                       if ($index == $x) {
-                                        echo ' & ' . $sectionsClass['class'] . '.';
+                                        echo ' & ' . htmlspecialchars((string) $sectionsClass['class'], ENT_QUOTES, 'UTF-8') . '.';
                                       } else {
-                                        echo $sectionsClass['class'] . ', ';
+                                        echo htmlspecialchars((string) $sectionsClass['class'], ENT_QUOTES, 'UTF-8') . ', ';
                                       }
                                     }
                                   }

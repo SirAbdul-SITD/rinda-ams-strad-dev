@@ -15,9 +15,9 @@ if (empty($_SESSION['csrf_token'])) {
 // Check if user ID and email session variables are not set
 // Signed in to THIS portal (sessions are shared between portals on one domain).
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['email']) || ($_SESSION['portal'] ?? '') !== 'admin') {
-	$_SESSION['redirect_url'] = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
-	header("Location: ../login.php");
-	exit();
+	// Pages go to sign-in and return here afterwards (query string kept); AJAX calls get a JSON 401.
+	require_once __DIR__ . '/../includes/session-check.php';
+	account_signin_required(__DIR__);
 } elseif (($_SESSION['admin_rights'] ?? 0) != 1) {
 	header("Location: ../access-denied.php");
 	exit();

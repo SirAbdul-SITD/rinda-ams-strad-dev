@@ -115,10 +115,10 @@
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -186,10 +186,10 @@
                               </td>
                               <td class="editable-field" data-field="subject" data-id="<?= $subject['id']; ?>">
                                 <span>
-                                  <?= $subject['subject']; ?>
+                                  <?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') ?>
                                 </span>
                                 <div class="input-group" style="display: none;">
-                                  <input type="text" class="form-control" value="<?= $subject['subject']; ?>">
+                                  <input type="text" class="form-control" value="<?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') ?>">
                                   <div class="input-group-append">
                                     <button class="btn btn-danger cancel-button" type="button"><span
                                         class="fe fe-x-circle "></span></button>
@@ -199,7 +199,7 @@
                                 </div>
                               </td>
                               <td>
-                                <?= $subject['class']; ?>
+                                <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
                                 <?php

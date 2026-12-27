@@ -370,10 +370,10 @@ $classOptions = function (int $selected = 0, int $exclude = 0) use ($classes, $h
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -516,7 +516,7 @@ $classOptions = function (int $selected = 0, int $exclude = 0) use ($classes, $h
                           <?php if ($hasDupes($s)): ?><span class="badge badge-danger">Same name twice</span><?php endif; ?>
                         <?php endif; ?>
                       </td>
-                      <td class="text-right"><a class="btn btn-sm btn-outline-primary" href="?class_id=<?= $cid ?>">Manage</a></td>
+                      <td class="text-right"><a class="btn btn-sm btn-outline-primary" href="?class_id=<?= htmlspecialchars((string) $cid, ENT_QUOTES, 'UTF-8') ?>">Manage</a></td>
                     </tr>
                   <?php endforeach; ?>
                 </tbody>
@@ -551,7 +551,7 @@ $classOptions = function (int $selected = 0, int $exclude = 0) use ($classes, $h
         </div>
         <div class="form-group" id="nameGroup">
           <label for="addName">Name</label>
-          <input type="text" class="form-control" id="addName" name="assessment_type" maxlength="50" value="C.A <?= $nextCa ?>" required>
+          <input type="text" class="form-control" id="addName" name="assessment_type" maxlength="50" value="C.A <?= htmlspecialchars((string) $nextCa, ENT_QUOTES, 'UTF-8') ?>" required>
         </div>
         <div class="form-row">
           <div class="form-group col-4">
@@ -575,8 +575,8 @@ $classOptions = function (int $selected = 0, int $exclude = 0) use ($classes, $h
             <?php endif; ?>
             <?php foreach ($classes as $cid => $c): if ($cid === $classId) continue; ?>
               <div class="custom-control custom-checkbox">
-                <input type="checkbox" class="custom-control-input also" id="also<?= $cid ?>" name="also[]" value="<?= $cid ?>">
-                <label class="custom-control-label" for="also<?= $cid ?>"><?= $h(trim($c['class'])) ?> <span class="text-muted small"><?= $h($c['section'] ?? '') ?></span></label>
+                <input type="checkbox" class="custom-control-input also" id="also<?= htmlspecialchars((string) $cid, ENT_QUOTES, 'UTF-8') ?>" name="also[]" value="<?= htmlspecialchars((string) $cid, ENT_QUOTES, 'UTF-8') ?>">
+                <label class="custom-control-label" for="also<?= htmlspecialchars((string) $cid, ENT_QUOTES, 'UTF-8') ?>"><?= $h(trim($c['class'])) ?> <span class="text-muted small"><?= $h($c['section'] ?? '') ?></span></label>
               </div>
             <?php endforeach; ?>
           </div>

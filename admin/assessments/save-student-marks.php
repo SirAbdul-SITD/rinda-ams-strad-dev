@@ -8,12 +8,44 @@ $response = ['success' => false, 'message' => '', 'data' => []];
 
 // Check if the form is submitted
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_POST['student_id']) || !isset($_POST['assessment_id']) || !isset($_POST['subject_id']) || !isset($_POST['class_id']) || !isset($_POST['marks'])) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => 'Some details are missing. Reload the page and try again.']);
+        exit;
+    }
     // Get form data
     $student_id = $_POST['student_id'];
     $assessment_id = $_POST['assessment_id'];
     $subject_id = $_POST['subject_id'];
     $class_id = $_POST['class_id'];
     $marks = $_POST['marks'];
+
+    // Same checks as the super-admin handler. The ids come from the form and can
+    // be changed: they must be whole numbers, the mark a number the column can
+    // hold and never negative (the page only checks that in the browser), and
+    // the student must exist. Decimals, 0 and marks above the type's maximum
+    // are accepted, as before.
+    foreach ([$student_id, $assessment_id, $subject_id, $class_id, $term] as $n) {
+        if (!(is_int($n) || (is_string($n) && ctype_digit($n)))) {
+            header('Content-Type: application/json');
+            echo json_encode(['success' => false, 'message' => 'Some details are missing. Reload the page and try again.']);
+            exit;
+        }
+    }
+    $marks = is_string($marks) ? trim($marks) : '';
+    if ($marks === '' || !is_numeric($marks) || (float) $marks < 0 || (float) $marks > 999.99) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => 'Enter the mark as a number, 0 or more.']);
+        exit;
+    }
+    $marks = (string) round((float) $marks, 2);
+    $stmt_check_student = $pdo->prepare('SELECT COUNT(*) FROM students WHERE id = ?');
+    $stmt_check_student->execute([(int) $student_id]);
+    if (!(int) $stmt_check_student->fetchColumn()) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => 'Student not found. Reload the page and try again.']);
+        exit;
+    }
 
     // Get session_id and term from settings.php
     $session_id = $curr_session; // e.g. 2024/2025, from settings.php

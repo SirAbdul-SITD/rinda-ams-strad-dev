@@ -129,10 +129,10 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -151,8 +151,8 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
             <div class="row align-items-center my-3">
               <div class="col">
                 <h2 class="page-title">Edit Past Results: by Subject</h2>
-                <p class="mb-3">Choose a subject to update its assessment marks for <?= $term_name ?> -
-                  <?= $session ?> Session</p>
+                <p class="mb-3">Choose a subject to update its assessment marks for <?= htmlspecialchars((string) $term_name, ENT_QUOTES, 'UTF-8') ?> -
+                  <?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?> Session</p>
               </div>
             </div>
 
@@ -208,10 +208,10 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               </td>
                               <td class="editable-field" data-field="subject" data-id="<?= $subject['id']; ?>">
                                 <span>
-                                  <?= $subject['subject']; ?>
+                                  <?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') ?>
                                 </span>
                                 <div class="input-group" style="display: none;">
-                                  <input type="text" class="form-control" value="<?= $subject['subject']; ?>">
+                                  <input type="text" class="form-control" value="<?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') ?>">
                                   <div class="input-group-append">
                                     <button class="btn btn-danger cancel-button" type="button"><span
                                         class="fe fe-x-circle "></span></button>
@@ -224,13 +224,13 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                                 <?= htmlspecialchars((string) $subject['teacher_name'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $subject['class']; ?>
+                                <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
                                 <form action="past-subject-assessment.php" method="POST">
                                   <input type="hidden" name="subject" value="<?= $subject['id']; ?>">
-                                  <input type="hidden" name="session" value="<?= $session; ?>">
-                                  <input type="hidden" name="term" value="<?= $term; ?>">
+                                  <input type="hidden" name="session" value="<?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?>">
+                                  <input type="hidden" name="term" value="<?= htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') ?>">
                                   <button type="submit" class="btn  w-100 btn-primary"><i
                                       class="fe fe-check-circle fe-16"></i> Process subject assessment</button>
                                 </form>
@@ -287,7 +287,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                           $x = $subject['id'];
                           $y = $subject['subject'];
                           $z = $subject['class'];
-                          echo "<option value='$x'>$y - $z</option>";
+                          echo "<option value='" . htmlspecialchars((string) $x, ENT_QUOTES, 'UTF-8') . "'>" . htmlspecialchars((string) $y, ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars((string) $z, ENT_QUOTES, 'UTF-8') . "</option>";
                         endforeach;
                       }
                       ?>
@@ -311,7 +311,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                           $x = $teacher['id'];
                           $y = $teacher['first_name'] . ' ' . $teacher['last_name'];
                           $z = $teacher['email'];
-                          echo "<option value=$x>$y - $z</option>";
+                          echo "<option value=" . htmlspecialchars((string) $x, ENT_QUOTES, 'UTF-8') . ">" . htmlspecialchars((string) $y, ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars((string) $z, ENT_QUOTES, 'UTF-8') . "</option>";
                         endforeach;
                       }
                       ?>

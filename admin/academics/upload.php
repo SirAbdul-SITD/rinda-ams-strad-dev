@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once '../settings.php';
 require_once __DIR__ . '/../../includes/student-photo.php';
+require_once __DIR__ . '/../csrf-check.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -21,6 +22,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 $csrf = $_POST['csrf_token'] ?? '';
 if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    // A photo above the server's upload limit arrives empty: say that, not "invalid session".
+    $limit = csrf_post_too_large();
+    if ($limit !== '') {
+        respond(['success' => false, 'message' => 'That photo is too large: this server accepts at most ' . $limit . ' at a time. Please choose a smaller one.'], 413);
+    }
     respond(['success' => false, 'message' => 'Invalid session. Please refresh and try again.'], 419);
 }
 

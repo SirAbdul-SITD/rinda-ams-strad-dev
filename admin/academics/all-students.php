@@ -114,10 +114,10 @@
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -179,22 +179,22 @@
                               <?= $index + 1 ?>
                             </td>
                             <td>
-                              <?= $student['admission_no'] ?>
+                              <?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['full_name'] ?>
+                              <?= htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['class'] ?>
+                              <?= htmlspecialchars((string) $student['class'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['gender'] ?>
+                              <?= htmlspecialchars((string) $student['gender'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['religion'] ?>
+                              <?= htmlspecialchars((string) $student['religion'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['address'] ?>
+                              <?= htmlspecialchars((string) $student['address'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
                               <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
@@ -203,11 +203,11 @@
                               </button>
                               <div class="dropdown-menu dropdown-menu-right">
                                 <form action="student.php" method="post">
-                                  <input type="hidden" name="admission_no" value="<?= $student['admission_no'] ?>">
+                                  <input type="hidden" name="admission_no" value="<?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>">
                                   <button type="submit" class="dropdown-item">View</button>
                                 </form>
                                 <form action="edit_student.php" method="post">
-                                  <input type="hidden" name="admission_no" value="<?= $student['admission_no'] ?>">
+                                  <input type="hidden" name="admission_no" value="<?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>">
                                   <button type="submit" class="dropdown-item">Edit</button>
                                 </form>
                               </div>

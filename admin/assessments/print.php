@@ -49,7 +49,7 @@ $result_info = $stmt->fetch(PDO::FETCH_ASSOC);
 
 function displayIfEmpty($value)
 {
-  return empty($value) ? ": Nill" : ': ' . $value;
+  return empty($value) ? ": Nill" : ': ' . htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 ?>
 <!doctype html>
@@ -146,10 +146,10 @@ function displayIfEmpty($value)
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -213,41 +213,41 @@ function displayIfEmpty($value)
                           <div class="form-group">
                             <label for="class_teacher">Class Teacher's Comment</label>
                             <textarea id="class_teacher" name="class_teacher"
-                              class="form-control"><?= $result_info['class_teacher'] ?? '' ?></textarea>
+                              class="form-control"><?= htmlspecialchars((string) ($result_info['class_teacher'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                         <div class="col-md-12">
                           <div class="form-group">
                             <label for="islamiyya_teacher">Islamiyya Teacher's Comment</label>
                             <textarea id="islamiyya_teacher" name="islamiyya_teacher"
-                              class="form-control"><?= $result_info['islamiyya_teacher'] ?? '' ?></textarea>
+                              class="form-control"><?= htmlspecialchars((string) ($result_info['islamiyya_teacher'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                         <div class="col-md-12">
                           <div class="form-group">
                             <label for="primary_head">Head Of Primary's Comment</label>
                             <textarea id="primary_head" name="primary_head"
-                              class="form-control"><?= $result_info['primary_head'] ?? '' ?></textarea>
+                              class="form-control"><?= htmlspecialchars((string) ($result_info['primary_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                         <div class="col-md-12">
                           <div class="form-group">
                             <label for="islamiyya_head">Head Of Islamiyya's Comment</label>
                             <textarea id="islamiyya_head" name="islamiyya_head"
-                              class="form-control"><?= $result_info['islamiyya_head'] ?? '' ?></textarea>
+                              class="form-control"><?= htmlspecialchars((string) ($result_info['islamiyya_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                         <div class="col-md-12">
                           <div class="form-group">
                             <label for="school_head">Head Of School Comment</label>
                             <textarea id="school_head" name="school_head"
-                              class="form-control"><?= $result_info['school_head'] ?? '' ?></textarea>
+                              class="form-control"><?= htmlspecialchars((string) ($result_info['school_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
                           </div>
                         </div>
                       </div>
                       <input type="hidden" name="student_id" value="<?= $id ?>">
-                      <input type="hidden" name="session" value="<?= $session ?>">
-                      <input type="hidden" name="term" value="<?= $term ?>">
+                      <input type="hidden" name="session" value="<?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?>">
+                      <input type="hidden" name="term" value="<?= htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') ?>">
                       <button type="submit" class="btn mb-2 btn-primary w-100">Save Changes</button>
                     </form>
                   </div>

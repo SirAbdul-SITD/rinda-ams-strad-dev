@@ -34,6 +34,13 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// The sign-in page sends its form token; a post from another website does not have it.
+$csrf = $_POST['csrf_token'] ?? '';
+if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])
+    || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    respond(['success' => false, 'message' => 'Invalid session. Please refresh and try again.'], 419);
+}
+
 // Basic rate limiting (session-based)
 if (!isset($_SESSION['admin_login_attempts'], $_SESSION['admin_login_time'])) {
     $_SESSION['admin_login_attempts'] = 0;
@@ -122,6 +129,9 @@ try {
     // Store session
     $_SESSION['portal']       = 'admin'; // which portal this session is for
     $_SESSION['user_id']      = (int) $user['id'];
+    // Lets a later password change sign this session out (includes/session-check.php).
+    require_once __DIR__ . '/../includes/session-check.php';
+    account_password_mark((string) ($user['password'] ?? ''));
     $_SESSION['email']        = (string) $user['email'];
     $_SESSION['first_name']   = (string) ($user['first_name'] ?? '');
     $_SESSION['last_name']    = (string) ($user['last_name'] ?? '');
@@ -142,7 +152,8 @@ try {
         unset($_SESSION['redirect_url']);
         // Only a page of this portal (no other website, no header tricks)
         if (str_contains($redirect_url, '://') || str_starts_with($redirect_url, '//')
-            || str_contains($redirect_url, '\\') || preg_match('/[\r\n]/', $redirect_url)) {
+            || str_contains($redirect_url, '\\') || preg_match('/[\r\n]/', $redirect_url)
+            || !account_return_is_here($redirect_url)) { // kept while at another portal's sign-in
             $redirect_url = 'academics/';
         }
     } else {

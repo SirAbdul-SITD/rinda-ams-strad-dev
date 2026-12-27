@@ -103,8 +103,8 @@ require __DIR__ . '/../includes/page-top.php';
         </div>
 
         <div class="row">
-          <div class="col-md-4 mb-3"><div class="card shadow"><div class="card-body"><small class="text-muted">Present</small><h3 class="mb-0 text-success"><?= $present ?></h3></div></div></div>
-          <div class="col-md-4 mb-3"><div class="card shadow"><div class="card-body"><small class="text-muted">Absent</small><h3 class="mb-0 text-danger"><?= $absent ?></h3></div></div></div>
+          <div class="col-md-4 mb-3"><div class="card shadow"><div class="card-body"><small class="text-muted">Present</small><h3 class="mb-0 text-success"><?= htmlspecialchars((string) $present, ENT_QUOTES, 'UTF-8') ?></h3></div></div></div>
+          <div class="col-md-4 mb-3"><div class="card shadow"><div class="card-body"><small class="text-muted">Absent</small><h3 class="mb-0 text-danger"><?= htmlspecialchars((string) $absent, ENT_QUOTES, 'UTF-8') ?></h3></div></div></div>
           <div class="col-md-4 mb-3"><div class="card shadow"><div class="card-body"><small class="text-muted">Attendance rate</small><h3 class="mb-0"><?= $rate === null ? '—' : $rate . '%' ?></h3></div></div></div>
         </div>
 
@@ -125,7 +125,7 @@ require __DIR__ . '/../includes/page-top.php';
               <tbody>
                 <?php foreach ($dayNames as $i => $dayName): ?>
                   <tr>
-                    <td class="text-left"><?= $dayName ?></td>
+                    <td class="text-left"><?= htmlspecialchars((string) $dayName, ENT_QUOTES, 'UTF-8') ?></td>
                     <?php foreach ($weeks as $days): ?>
                       <?php $date = $days[$i]; $st = $records[$date] ?? null; ?>
                       <td title="<?= $h(date('D j M Y', strtotime($date))) ?><?= $st ? ': ' . $h($st) : '' ?>">

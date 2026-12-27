@@ -123,10 +123,10 @@ if (isset($_POST['id'])) {
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -202,16 +202,16 @@ if (isset($_POST['id'])) {
                                 <?= $index + 1 ?>
                               </td>
                               <td>
-                                <?= $parent['firstName'] . ' ' . $parent['lastName'] ?>
+                                <?= htmlspecialchars((string) ($parent['firstName'] . ' ' . $parent['lastName']), ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $parent['relationship_type'] ?>
+                                <?= htmlspecialchars((string) $parent['relationship_type'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $parent['email'] ?>
+                                <?= htmlspecialchars((string) $parent['email'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $parent['phoneNumber'] ?>
+                                <?= htmlspecialchars((string) $parent['phoneNumber'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
                                 <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"

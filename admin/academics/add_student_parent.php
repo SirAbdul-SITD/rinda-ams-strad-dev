@@ -124,8 +124,8 @@ if (isset($_POST['id'])) {
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
-              <strong><?= $account_type; ?></strong>
+              <p style="padding: 0%; margin: 0%;"><?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?></p>
+              <strong><?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?></strong>
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile/index.php">Profile</a>
@@ -167,7 +167,8 @@ if (isset($_POST['id'])) {
                         $stmt = $pdo->query("SELECT * FROM parents WHERE status = 1");
                         $parentsData = $stmt->fetchAll(PDO::FETCH_ASSOC);
                       } catch (PDOException $e) {
-                        $response = ['success' => false, 'message' => 'Error fetching parent data: ' . $e->getMessage()];
+                        error_log('add_student_parent: ' . $e->getMessage());
+                        $response = ['success' => false, 'message' => 'Could not load the parents list. Please try again.'];
                         exit(json_encode($response));
                       }
 
@@ -210,10 +211,10 @@ if (isset($_POST['id'])) {
 
                                       <div class="col">
                                         <small><strong>
-                                            <?= $parent['lastName'] . ', ' . $parent['firstName'] ?>
+                                            <?= htmlspecialchars((string) ($parent['lastName'] . ', ' . $parent['firstName']), ENT_QUOTES, 'UTF-8') ?>
                                           </strong></small>
                                         <div class="my-0 text-muted small">Occupation:
-                                          <?= $parent['occupation'] ?>
+                                          <?= htmlspecialchars((string) $parent['occupation'], ENT_QUOTES, 'UTF-8') ?>
                                         </div>
                                         <?php
                                         // Fetch the number of dependants under this parent from the database
@@ -279,10 +280,10 @@ if (isset($_POST['id'])) {
                                       </div>
                                       <div class="col">
                                         <small><strong>
-                                            <?= $parent['lastName'] . ', ' . $parent['firstName'] ?>
+                                            <?= htmlspecialchars((string) ($parent['lastName'] . ', ' . $parent['firstName']), ENT_QUOTES, 'UTF-8') ?>
                                           </strong></small>
                                         <div class="my-0 text-muted small">Occupation:
-                                          <?= $parent['occupation'] ?>
+                                          <?= htmlspecialchars((string) $parent['occupation'], ENT_QUOTES, 'UTF-8') ?>
                                         </div>
                                         <?php
                                         // Fetch the number of dependants under this parent from the database
@@ -350,10 +351,10 @@ if (isset($_POST['id'])) {
                                       </div>
                                       <div class="col">
                                         <small><strong>
-                                            <?= $parent['lastName'] . ', ' . $parent['firstName'] ?>
+                                            <?= htmlspecialchars((string) ($parent['lastName'] . ', ' . $parent['firstName']), ENT_QUOTES, 'UTF-8') ?>
                                           </strong></small>
                                         <div class="my-0 text-muted small">Occupation:
-                                          <?= $parent['occupation'] ?>
+                                          <?= htmlspecialchars((string) $parent['occupation'], ENT_QUOTES, 'UTF-8') ?>
                                         </div>
                                         <?php
                                         // Fetch the number of dependants under this parent from the database
@@ -462,7 +463,7 @@ if (isset($_POST['id'])) {
 
 
                   </div>
-                  <input type="hidden" name="id" value="<?= $student_id ?> ">
+                  <input type="hidden" name="id" value="<?= htmlspecialchars((string) $student_id, ENT_QUOTES, 'UTF-8') ?> ">
                 </form>
               </div> <!-- .card-body -->
             </div> <!-- .card -->

@@ -116,10 +116,10 @@
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -326,7 +326,7 @@
                           $w = htmlspecialchars((string) $class['section'], ENT_QUOTES, 'UTF-8');
                           $x = (int) $class['id'];
                           $y = htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8');
-                          echo "<option value='$x'>$y - $w Section</option>";
+                          echo "<option value='" . htmlspecialchars((string) $x, ENT_QUOTES, 'UTF-8') . "'>$y - $w Section</option>";
                         endforeach;
                       }
                       ?>
@@ -350,7 +350,7 @@
                           $x = (int) $teacher['id'];
                           $y = htmlspecialchars($teacher['first_name'] . ' ' . $teacher['last_name'], ENT_QUOTES, 'UTF-8');
                           $z = htmlspecialchars((string) $teacher['email'], ENT_QUOTES, 'UTF-8');
-                          echo "<option value='$x'>$y - $z</option>";
+                          echo "<option value='" . htmlspecialchars((string) $x, ENT_QUOTES, 'UTF-8') . "'>$y - $z</option>";
                         endforeach;
                       }
                       ?>

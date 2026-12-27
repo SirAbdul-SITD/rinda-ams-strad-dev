@@ -115,10 +115,10 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -189,10 +189,10 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
                               </td>
                               <td class="editable-field" data-field="subject" data-id="<?= $subject['id']; ?>">
                                 <span>
-                                  <?= $subject['subject']; ?>
+                                  <?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') ?>
                                 </span>
                                 <div class="input-group" style="display: none;">
-                                  <input type="text" class="form-control" value="<?= $subject['subject']; ?>">
+                                  <input type="text" class="form-control" value="<?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') ?>">
                                   <div class="input-group-append">
                                     <button class="btn btn-danger cancel-button" type="button"><span
                                         class="fe fe-x-circle "></span></button>
@@ -205,7 +205,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
                                 <?= htmlspecialchars((string) $subject['teacher_name'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= $subject['class']; ?>
+                                <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
                                 <form action="subject-assessment.php" method="POST">
@@ -266,7 +266,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
                           $x = $subject['id'];
                           $y = $subject['subject'];
                           $z = $subject['class'];
-                          echo "<option value='$x'>$y - $z</option>";
+                          echo "<option value='" . htmlspecialchars((string) $x, ENT_QUOTES, 'UTF-8') . "'>" . htmlspecialchars((string) $y, ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars((string) $z, ENT_QUOTES, 'UTF-8') . "</option>";
                         endforeach;
                       }
                       ?>
@@ -290,7 +290,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
                           $x = $teacher['id'];
                           $y = $teacher['first_name'] . ' ' . $teacher['last_name'];
                           $z = $teacher['email'];
-                          echo "<option value=$x>$y - $z</option>";
+                          echo "<option value=" . htmlspecialchars((string) $x, ENT_QUOTES, 'UTF-8') . ">" . htmlspecialchars((string) $y, ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars((string) $z, ENT_QUOTES, 'UTF-8') . "</option>";
                         endforeach;
                       }
                       ?>
