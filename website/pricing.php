@@ -14,7 +14,7 @@ page_hero('Pricing that fits your school', 'Every school is different. Tell us a
         <div><dt>Setup and training</dt><dd>Bringing in your records, your logo and details, and training for your team.</dd></div>
       </dl>
       <h2 class="h-sm">Every school gets</h2>
-      <?= checks(['All five portals: owners, admins, teachers, parents, applicants', 'Free updates and new features', 'Friendly support from our team in Kaduna', 'Your data stays yours']) ?>
+      <?= checks(['All five portals: owners, admins, teachers, parents, applicants', 'Free updates and new features', 'Friendly support from our team', 'Your data stays yours']) ?>
     </div>
     <div class="form-card">
       <h2 class="h-sm">Get a quote</h2>

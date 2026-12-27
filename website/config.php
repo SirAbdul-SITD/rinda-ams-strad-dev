@@ -7,7 +7,7 @@ const SITE_NAME     = 'Rinda';
 const SITE_TAGLINE  = 'Run your whole school from one place';
 const SITE_URL      = 'https://rinda.strad.africa';
 const SITE_EMAIL    = 'rinda@strad.africa';
-const SITE_LOCATION = 'Kaduna, Nigeria';
+const SITE_LOCATION = 'Nigeria';
 const SITE_COMPANY  = 'STRAD Africa';
 
 // Address shown as the sender of lead emails. Many hosts reject mail whose

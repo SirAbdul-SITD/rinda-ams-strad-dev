@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/includes/layout.php';
-site_header('index', 'Home', 'Rinda is an all-in-one school management system from Kaduna, Nigeria: admissions, results and report cards, fees, staff and payroll, lesson notes, and a parent portal that works on any phone.');
+site_header('index', 'Home', 'Rinda is an all-in-one school management system: admissions, results and report cards, fees, staff and payroll, lesson notes, and a parent portal that works on any phone.');
 
 $day = [
     ['7:45', 'The register is done before assembly ends', 'A teacher opens the class on a phone, taps Absent for anyone missing, and saves. The office sees the count straight away.', 'm-attendance', 'Class register on a teacher\'s phone, with Present and Absent for each pupil'],
@@ -149,7 +149,7 @@ $day = [
       <details><summary>Can we bring our existing records?</summary><p>Yes. We help you bring in students, classes, staff and fees, so you start with your real data and not a blank page.</p></details>
       <details><summary>Does it follow the Nigerian curriculum?</summary><p>Yes. The NERDC curriculum from Primary One to SSS Three is included, and you can add your own subjects, such as Islamiyyah studies.</p></details>
       <details><summary>Who can see what?</summary><p>Owners, administrators, teachers, parents and applicants each have their own portal. Owners choose who can open the staff and admin portals, and what administrators may change.</p></details>
-      <details><summary>Will you train our staff?</summary><p>Yes. Setup and training are part of getting started, and our team in Kaduna is a message away when you need help.</p></details>
+      <details><summary>Will you train our staff?</summary><p>Yes. Setup and training are part of getting started, and our team is a message away when you need help.</p></details>
     </div>
   </div>
 </section>

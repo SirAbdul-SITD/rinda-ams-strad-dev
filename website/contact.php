@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/includes/layout.php';
 $topic = is_string($_GET['topic'] ?? null) ? $_GET['topic'] : 'general';
-site_header('contact', 'Contact', 'Contact the Rinda team in Kaduna, Nigeria. Book a demo, ask about pricing or get help with your account.');
+site_header('contact', 'Contact', 'Contact the Rinda team. Book a demo, ask about pricing or get help with your account.');
 page_hero($topic === 'demo' ? 'Book a free demo' : 'Talk to us', 'Send us a message and a real person from our team will reply, usually within one working day.');
 ?>
 <section class="section tight">

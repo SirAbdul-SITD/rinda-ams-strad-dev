@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/includes/layout.php';
-site_header('about', 'About', 'Rinda is made by STRAD Africa in Kaduna, Nigeria, to make running a school simpler.');
-page_hero('Made in Kaduna, for schools', 'Rinda is built by ' . SITE_COMPANY . ', a team in Kaduna, Nigeria, that believes school admin should feel light, so teachers and leaders can focus on children.');
+site_header('about', 'About', 'Rinda is made by STRAD Africa to make running a school simpler.');
+page_hero('Made for schools', 'Rinda is built by ' . SITE_COMPANY . ', a team that believes school admin should feel light, so teachers and leaders can focus on children.');
 ?>
 <section class="section tight">
   <div class="wrap split story">
@@ -26,5 +26,5 @@ page_hero('Made in Kaduna, for schools', 'Rinda is built by ' . SITE_COMPANY . '
   </div>
 </section>
 <?php
-closing('Come and say hello', SITE_EMAIL . ', ' . SITE_LOCATION, [['Contact us', 'contact.php']]);
+closing('Come and say hello', SITE_EMAIL, [['Contact us', 'contact.php']]);
 site_footer();
