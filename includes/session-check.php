@@ -98,9 +98,11 @@ if (!function_exists('account_session_problem')) {
     {
         $accept = (string) ($_SERVER['HTTP_ACCEPT'] ?? '');
         return strtolower((string) ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '')) === 'xmlhttprequest'
-            || (str_contains($accept, 'application/json') && !str_contains($accept, 'text/html'))
-            // Browsers mark every fetch()/XHR this way; a page, frame or download never is.
-            || strtolower((string) ($_SERVER['HTTP_SEC_FETCH_DEST'] ?? '')) === 'empty';
+            // A page being opened always asks for text/html. This goes before the mark below, because in the
+            // installed app every page is fetched by the service worker and carries that mark too.
+            || (!str_contains($accept, 'text/html')
+                && (str_contains($accept, 'application/json')
+                    || strtolower((string) ($_SERVER['HTTP_SEC_FETCH_DEST'] ?? '')) === 'empty'));
     }
 
     /**
