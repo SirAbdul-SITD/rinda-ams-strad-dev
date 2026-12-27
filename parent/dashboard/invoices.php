@@ -41,7 +41,7 @@ $page_title = "Invoices | " . ($SCH['name'] ?? 'Rinda');
                         try {
                           $sql = "SELECT DISTINCT s.firstName, s.id, s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class
                           FROM students s
-                          INNER JOIN classes c ON s.class_id = c.id
+                          LEFT JOIN classes c ON s.class_id = c.id
                           INNER JOIN parent_student p ON p.student_id = s.id
                           WHERE s.status = 1 AND p.parent_id = :user AND p.status = 1";
 

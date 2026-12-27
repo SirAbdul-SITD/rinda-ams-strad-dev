@@ -158,7 +158,7 @@
         FROM students s  
         INNER JOIN fees_invoices i ON i.student_id = s.id 
         INNER JOIN classes c ON i.class_id = c.id
-        LEFT JOIN (SELECT l.student_id, MIN(l.parent_id) AS parent_id FROM parent_student l INNER JOIN parents p ON p.id = l.parent_id AND p.status = 1 WHERE l.status = 1 GROUP BY l.student_id) ps ON ps.student_id = s.id
+        LEFT JOIN (SELECT l.student_id, MIN(l.parent_id) AS parent_id FROM parent_student l INNER JOIN parents p ON p.id = l.parent_id AND COALESCE(p.status, 1) = 1 WHERE l.status = 1 GROUP BY l.student_id) ps ON ps.student_id = s.id
         WHERE s.status = 1 
         AND c.section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3)
         AND i.amount != 0 

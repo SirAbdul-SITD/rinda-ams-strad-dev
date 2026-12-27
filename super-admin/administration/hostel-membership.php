@@ -5,6 +5,7 @@ $pageTitle  = 'Hostel Membership';
 $activePage = 'hostel-membership';
 
 require_once __DIR__ . '/../settings.php';
+require_once __DIR__ . '/../../includes/fee-ledger.php';
 
 // ---- CSRF ----
 if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
@@ -33,6 +34,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = (string) ($_POST['action'] ?? 'assign');
     if (!is_string($posted) || !hash_equals($_SESSION['csrf_token'], $posted)) {
         $flash = ['type' => 'error', 'message' => 'Invalid session. Please refresh and try again.'];
+    } elseif ($action === 'charge') {
+        // Hostels have no price of their own: this adds one "Hostel" fee invoice for each student in the hostel
+        // this term who has none yet. It only ever adds, so pressing it again (or after new students) is safe.
+        $amount = round((float) ($_POST['amount'] ?? 0), 2);
+        $hostelId = (int) ($_POST['hostel_id'] ?? 0);
+        if ($amount <= 0 || $amount > 99999999) {
+            $flash = ['type' => 'error', 'message' => 'Enter the hostel fee for the term.'];
+        } elseif ((int) $pdo->query("SELECT GET_LOCK('rinda_create_invoices', 20)")->fetchColumn() !== 1) {
+            $flash = ['type' => 'error', 'message' => 'Invoices are being created by someone else right now. Try again in a minute.'];
+        } else {
+            try {
+                $st = $pdo->prepare("SELECT s.id, s.class_id FROM hostel_members m INNER JOIN students s ON s.id = m.student_id
+                    WHERE m.status = 'active' AND m.session = ? AND m.term = ? AND s.status = 1" . ($hostelId ? ' AND m.hostel_id = ?' : '') . "
+                      AND NOT EXISTS (SELECT 1 FROM fees_invoices i WHERE i.student_id = s.id AND i.session = m.session AND i.term = m.term AND i.amount != 0
+                                      AND (i.type LIKE '%hostel%' OR i.type LIKE '%boarding%'))");
+                $st->execute(array_merge([$curr_session, $term], $hostelId ? [$hostelId] : []));
+                $due = $st->fetchAll(PDO::FETCH_ASSOC);
+                $pdo->beginTransaction();
+                $ins = $pdo->prepare("INSERT INTO fees_invoices (fee_id, invoice_ref, student_id, class_id, type, amount, validity, session, term, updated_by)
+                    VALUES (0, ?, ?, ?, 'Hostel', ?, 'Per Term', ?, ?, ?)");
+                foreach ($due as $d) {
+                    $ins->execute(['GHA_inv' . time() . bin2hex(random_bytes(3)), (int) $d['id'], (int) $d['class_id'], $amount, $curr_session, $term, (int) $user_id]);
+                }
+                $pdo->commit();
+                $flash = ['type' => 'success', 'message' => $due
+                    ? count($due) . (count($due) === 1 ? ' hostel invoice' : ' hostel invoices') . ' of ₦' . number_format($amount, 2) . ' created. Record payments under Invoices.'
+                    : 'No new invoices were needed: every student here already has a hostel invoice this term.'];
+                if ($due) {
+                    activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'Hostel invoices created', 'administration/hostel-membership.php',
+                        sprintf('%d invoices of ₦%s for %s, term %d', count($due), number_format($amount, 2), $curr_session, $term));
+                    foreach ($due as $d) {
+                        fee_notice_parents($pdo, (int) $d['id'], null, 'invoice', 'New invoice: Hostel', fee_student_first($pdo, (int) $d['id']) . ': hostel fee for this term, ₦' . number_format($amount, 2) . '.');
+                    }
+                }
+            } catch (Throwable $e) {
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
+                error_log('hostel-membership charge failed: ' . $e->getMessage());
+                $flash = ['type' => 'error', 'message' => 'The hostel invoices could not be created. Please try again.'];
+            }
+            $pdo->query("SELECT RELEASE_LOCK('rinda_create_invoices')");
+        }
     } elseif ($action === 'checkout') {
         $id = (int) ($_POST['id'] ?? 0);
         try {
@@ -166,6 +210,16 @@ try {
     $rooms = [];
 }
 
+// Which of them have been charged for the hostel this term
+$hostelInvoice = [];
+try {
+    $st = $pdo->prepare("SELECT student_id, status FROM fees_invoices WHERE session = ? AND term = ? AND amount != 0 AND (type LIKE '%hostel%' OR type LIKE '%boarding%')");
+    $st->execute([$curr_session, $term]);
+    $hostelInvoice = $st->fetchAll(PDO::FETCH_KEY_PAIR);
+} catch (PDOException $e) {
+    error_log('hostel-membership invoices: ' . $e->getMessage());
+}
+
 require_once __DIR__ . '/../includes/head.php';
 rinda_ui_top();
 rinda_ui_menu();
@@ -192,6 +246,11 @@ rinda_ui_menu();
             </p>
           </div>
           <div class="col-auto">
+            <?php if ($members): ?>
+              <button type="button" class="btn btn-outline-primary mr-2" data-toggle="modal" data-target="#chargeHostelModal">
+                <span class="fe fe-file-text fe-16 mr-2"></span>Charge hostel fee
+              </button>
+            <?php endif; ?>
             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addMemberModal">
               <span class="fe fe-plus fe-16 mr-2"></span>Assign Student
             </button>
@@ -229,6 +288,8 @@ rinda_ui_menu();
                       <td><?= htmlspecialchars((string) ($m['check_in'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
                       <td>
                         <span class="badge badge-success"><?= htmlspecialchars((string) $m['status'], ENT_QUOTES, 'UTF-8') ?></span>
+                        <?php $paidState = (string) ($hostelInvoice[$m['student_id']] ?? ''); ?>
+                        <small class="d-block text-nowrap <?= $paidState === '' ? 'text-muted' : (strpos($paidState, 'Paid') === 0 ? 'text-success' : 'text-danger') ?>">Fee: <?= htmlspecialchars($paidState === '' ? 'not charged' : $paidState, ENT_QUOTES, 'UTF-8') ?></small>
                       </td>
                       <td class="text-right">
                         <form method="post" class="m-0" onsubmit="return confirm('Check this student out of the hostel?')">
@@ -245,6 +306,40 @@ rinda_ui_menu();
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Charge hostel fee -->
+  <div class="modal fade" id="chargeHostelModal" tabindex="-1" role="dialog" aria-labelledby="chargeHostelLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <form method="post" action="" class="modal-content">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
+        <input type="hidden" name="action" value="charge">
+        <div class="modal-header">
+          <h5 class="modal-title" id="chargeHostelLabel">Charge hostel fee</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted">Creates one Hostel invoice for this term for each student in the hostel. Students who already have a hostel invoice are skipped. Parents see it with their other fees.</p>
+          <div class="form-group">
+            <label for="charge_hostel">Hostel</label>
+            <select class="custom-select" id="charge_hostel" name="hostel_id">
+              <option value="0">All hostels</option>
+              <?php foreach ($hostels as $h): ?>
+                <option value="<?= (int) $h['id'] ?>"><?= htmlspecialchars((string) $h['hostel_name'], ENT_QUOTES, 'UTF-8') ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+          <div class="form-group mb-0">
+            <label for="charge_amount">Fee for the term (₦)</label>
+            <input type="number" class="form-control" id="charge_amount" name="amount" min="1" step="0.01" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create invoices</button>
+        </div>
+      </form>
     </div>
   </div>
 

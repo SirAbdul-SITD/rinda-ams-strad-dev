@@ -78,7 +78,7 @@ unset($_SESSION['parent_flash']); ?>
                         <?php
                         try {
                           // Prepare SQL statement to fetch parent records
-                          $sql = "SELECT * FROM parents WHERE status = 1";
+                          $sql = "SELECT * FROM parents WHERE COALESCE(status, 1) = 1";
                           $stmt = $pdo->prepare($sql);
                           $stmt->execute();
                           $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);

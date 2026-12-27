@@ -68,7 +68,7 @@ if ($unknownOnly) {
     uasort($threads, fn($a, $b) => strcmp($b['last_in'], $a['last_in']));
     $files = msg_inbound_files($pdo, array_column($all, 'id'));
     if ($threads) {
-        $parents = $pdo->query("SELECT id, TRIM(CONCAT(firstName, ' ', COALESCE(lastName, ''))) AS name, phoneNumber FROM parents WHERE status = 1 ORDER BY firstName, lastName")->fetchAll(PDO::FETCH_ASSOC);
+        $parents = $pdo->query("SELECT id, TRIM(CONCAT(firstName, ' ', COALESCE(lastName, ''))) AS name, phoneNumber FROM parents WHERE COALESCE(status, 1) = 1 ORDER BY firstName, lastName")->fetchAll(PDO::FETCH_ASSOC);
     }
 } else {
     $rows = $pdo->query('SELECT i.*, TRIM(CONCAT(p.firstName, \' \', COALESCE(p.lastName, \'\'))) AS parent_name

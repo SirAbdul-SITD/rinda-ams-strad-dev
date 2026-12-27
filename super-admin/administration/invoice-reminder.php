@@ -1,6 +1,6 @@
 <?php
 // Administration > Invoices / Islamiyyah: "Send Reminder" emails the parent a list of
-// the student's unpaid invoices and puts the reminder in the bell of the student's
+// the student's unpaid invoices (and this year's unpaid school services) and puts the reminder in the bell of the student's
 // parents, then returns to the page the button was on.
 declare(strict_types=1);
 
@@ -41,7 +41,7 @@ try {
         reminder_done('error', 'That parent is not linked to this student.', $back);
     }
 
-    $stmt = $pdo->prepare("SELECT CONCAT(firstName, ' ', lastName) AS name, email FROM parents WHERE id = ? AND status = 1");
+    $stmt = $pdo->prepare("SELECT CONCAT(firstName, ' ', lastName) AS name, email FROM parents WHERE id = ? AND COALESCE(status, 1) = 1");
     $stmt->execute([$parent_id]);
     $parent = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -55,6 +55,16 @@ try {
         ORDER BY session, term, id");
     $stmt->execute([$student_id]);
     $unpaid = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    require_once __DIR__ . '/../../includes/service-plans.php';
+    $invoiceCount = count($unpaid);
+    foreach (service_charges($pdo, ['students' => [$student_id], 'session' => (string) $curr_session]) as $c) {
+        if ($c['owed'] > 0) {
+            $unpaid[] = ['type' => $c['service'] . ($c['plan'] !== '' ? ' - ' . $c['plan'] : ''), 'amount' => $c['amount'], 'paid_amount' => $c['paid'], 'session' => $c['session'], 'term' => $c['term']];
+        }
+    }
+    $services = count($unpaid) - $invoiceCount;
+    $what = implode(' and ', array_filter([$invoiceCount ? $invoiceCount . ($invoiceCount === 1 ? ' invoice' : ' invoices') : '',
+        $services ? $services . ($services === 1 ? ' school service' : ' school services') : '']));
 } catch (PDOException $e) {
     error_log('invoice-reminder.php: ' . $e->getMessage());
     reminder_done('error', 'Could not load the invoices. Please try again.', $back);
@@ -64,7 +74,7 @@ if (!$parent) {
     reminder_done('error', 'That parent account is not active, so no reminder was sent.', $back);
 }
 if (!$unpaid) {
-    reminder_done('success', "$student has no unpaid invoices, so no reminder was needed.", $back);
+    reminder_done('success', "$student has no unpaid invoices or services, so no reminder was needed.", $back);
 }
 
 $terms = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
@@ -78,7 +88,7 @@ foreach ($unpaid as $inv) {
 
 // In the parents' bell on their portal, also when there is no email address to write to.
 $told = fee_notice_parents($pdo, $student_id, null, 'reminder', 'Fee reminder',
-    "$student: " . count($unpaid) . (count($unpaid) === 1 ? ' invoice' : ' invoices') . ' still to be paid. Total outstanding ₦' . number_format($total, 2) . '.');
+    "$student: $what" . ' still to be paid. Total outstanding ₦' . number_format($total, 2) . '.');
 
 activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'Fee reminder sent', 'administration/invoices.php',
     sprintf('Student #%d %s: %d unpaid, ₦%s outstanding', $student_id, $student, count($unpaid), number_format($total, 2)));
@@ -93,7 +103,7 @@ $body = "Dear {$parent['name']},\n\n"
     . "This is a friendly reminder that the following fees for $student are still outstanding:\n\n"
     . implode("\n", $lines)
     . "\n\nTotal outstanding: NGN " . number_format($total, 2)
-    . "\n\nPlease log in to your parent dashboard to view the invoices and make payment.\n\n$school";
+    . "\n\nPlease log in to your parent dashboard to view the details and make payment.\n\n$school";
 $headers = "MIME-Version: 1.0\r\nContent-type: text/plain; charset=UTF-8\r\n";
 
 if (app_mail($parent['email'], "Fee reminder for $student", $body, $headers)) {

@@ -175,7 +175,7 @@ try {
                           p.student_id 
                           FROM students s  
                           INNER JOIN  fees_invoices i ON i.student_id = s.id 
-                          INNER JOIN classes c ON i.class_id =  c.id
+                          LEFT JOIN classes c ON i.class_id =  c.id
                           INNER JOIN (SELECT DISTINCT parent_id, student_id, status FROM parent_student) p ON p.student_id = s.id 
                           WHERE s.status = 1 AND i.amount != 0 AND p.status = 1 AND p.parent_id = :user AND s.id = :student_id AND (i.session = :session OR i.status != :status) ORDER BY i.session DESC, i.term ASC, i.id ASC";
 
@@ -239,9 +239,28 @@ try {
                       </tbody>
                     </table>
                     </div>
-                    <?php if ($owing > 0): ?>
+                    <?php
+                    // School services are charged outside the invoices: this year's unpaid ones are listed and added.
+                    require_once __DIR__ . '/../../includes/service-plans.php';
+                    $svcOpen = array_filter(service_charges($pdo, ['students' => [$student_id], 'session' => (string) $curr_session]), fn($c) => $c['owed'] > 0);
+                    $svcOwing = array_sum(array_column($svcOpen, 'owed'));
+                    ?>
+                    <?php if ($svcOpen): ?>
+                      <h3 class="h6 mt-4 mb-2">School services to pay</h3>
+                      <ul class="list-group">
+                        <?php foreach ($svcOpen as $c): ?>
+                          <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><a href="<?= $c['kind'] ?>.php"><?= htmlspecialchars($c['service'], ENT_QUOTES, 'UTF-8') ?></a>
+                              <small class="d-block text-muted"><?= htmlspecialchars(implode(' · ', array_filter([$c['plan'], [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'][$c['term']] ?? '', $c['session']])), ENT_QUOTES, 'UTF-8') ?></small></span>
+                            <strong class="text-danger text-nowrap ml-2">₦<?= number_format($c['owed'], 2) ?></strong>
+                          </li>
+                        <?php endforeach; ?>
+                      </ul>
+                    <?php endif; ?>
+                    <?php if ($owing + $svcOwing > 0): ?>
                       <div class="alert alert-light border mt-3 mb-0">
-                        <strong>To pay: ₦<?= number_format($owing, 2) ?></strong><br>
+                        <strong>To pay: ₦<?= number_format($owing + $svcOwing, 2) ?></strong><?php if ($svcOwing > 0): ?>
+                          <span class="d-block small text-muted">Fee invoices ₦<?= number_format($owing, 2) ?> · School services ₦<?= number_format($svcOwing, 2) ?></span><?php else: ?><br><?php endif; ?>
                         Pay to <?= htmlspecialchars((string) $SCH['bank_sentence'], ENT_QUOTES, 'UTF-8') ?>. Use your child's name as the payment reference, then send the proof of payment to the school.
                         <?php if (trim((string) ($SCH['address'] ?? '')) !== ''): ?>
                           <div class="small text-muted mt-1"><?= htmlspecialchars($SCH['name'] . ', ' . $SCH['address'], ENT_QUOTES, 'UTF-8') ?></div>

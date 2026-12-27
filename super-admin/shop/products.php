@@ -305,6 +305,7 @@
                   </div>
                   <div class="form-group col-6">
                     <label for="edit-product-quantity" class="col-form-label">Stock:</label>
+                    <input type="hidden" id="edit-product-quantity-was" name="edit-product-quantity-was">
                     <input type="number" class="form-control" id="edit-product-quantity" name="edit-product-quantity"
                       required>
                   </div>
@@ -635,7 +636,7 @@
         $('#edit-product-description').val(productDescription);
         $('#edit-product-price').val(productPrice);
         $('#edit-categories').val(String(productCategory)).trigger('change');
-        $('#edit-product-quantity').val(productQuantity);
+        $('#edit-product-quantity, #edit-product-quantity-was').val(productQuantity);
         $('#edit-product-thumbnail').attr('src', productImage);
         $('#edit-product-image').val('');
 

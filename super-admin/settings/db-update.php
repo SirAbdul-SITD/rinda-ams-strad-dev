@@ -157,6 +157,12 @@ function dbu_helper(PDO $pdo, string $stmt): bool
                 $withMode('NO_AUTO_VALUE_ON_ZERO', fn() => $pdo->exec('ALTER TABLE ' . $q($t) . ' MODIFY COLUMN `id` INT(11) NOT NULL AUTO_INCREMENT'));
             }
             return true;
+        case 'rinda_add_index':
+            [$t, $i, $cols] = $args + ['', '', ''];
+            if ($tableOk($t) && !$has('SELECT 1 FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?', [$t, $i])) {
+                $pdo->exec('ALTER TABLE ' . $q($t) . ' ADD INDEX ' . $q($i) . ' (' . $cols . ')');
+            }
+            return true;
         case 'rinda_run_if_table':
             if ($tableOk((string) ($args[0] ?? ''))) {
                 $pdo->exec((string) ($args[1] ?? ''));
@@ -325,7 +331,7 @@ foreach (array_merge($chatLive, array_map(fn($t) => 'archived_' . $t, $chatArchi
 }
 
 // Optional lookup index on assessment_marks. Only added or removed when someone
-// clicks the button below; the normal update never touches it. An index is a
+// clicks the button below; the normal update adds three other ones, never this. An index is a
 // lookup aid: no column, mark or row changes, and removing it puts the table back.
 const DBU_MARKS_INDEX = 'idx_marks_lookup';
 $marksIndex = null; // true = present, false = absent, null = could not check
@@ -599,7 +605,7 @@ rinda_ui_menu();
         <div class="card shadow-sm mb-4" id="dbuIndex">
           <div class="card-header"><strong>Optional: speed up results and marks pages</strong></div>
           <div class="card-body">
-            <p class="small text-muted">Adds a lookup index to the marks table (<code>assessment_marks</code>) so result sheets, Process Results and marks pages find a class's marks faster as your records grow. It is like the index at the back of a book: <strong>no marks, columns or rows are changed</strong>, and Remove puts the table back exactly as it was. The normal database update never adds it; it only happens when you click the button. On a large table it can take a minute. Take a <a href="backup.php">backup</a> first.</p>
+            <p class="small text-muted">Adds one more lookup index to the marks table (<code>assessment_marks</code>) so result sheets, Process Results and marks pages find a class's marks faster as your records grow. It is like the index at the back of a book: <strong>no marks, columns or rows are changed</strong>, and Remove puts the table back exactly as it was. The normal database update already adds three smaller ones; this one is only added when you click the button. On a large table it can take a minute. Take a <a href="backup.php">backup</a> first.</p>
             <?php if ($marksIndex === null): ?>
               <p class="small mb-0"><span class="fe fe-alert-triangle text-warning mr-1"></span>Could not read the marks table on this database.</p>
             <?php elseif ($marksIndex): ?>

@@ -20,9 +20,9 @@ $ticketRows = dash_rows($pdo,
                  ELSE (SELECT CONCAT(s.first_name, ' ', s.last_name) FROM staffs s WHERE s.id = t.requester_id) END AS who
        FROM support_tickets t WHERE t.status IN ('open', 'in_progress') ORDER BY t.last_reply_by = 'requester' DESC, t.updated_at DESC");
 $awaiting = count(array_filter($ticketRows, fn($t) => $t['last_reply_by'] === 'requester'));
-$parentsTotal = dash_int($pdo, 'SELECT COUNT(*) FROM parents WHERE status = 1');
-$parentsEmail = dash_int($pdo, "SELECT COUNT(*) FROM parents WHERE status = 1 AND email LIKE '%@%'");
-$parentsPhone = dash_int($pdo, "SELECT COUNT(*) FROM parents WHERE status = 1 AND COALESCE(phoneNumber, '') <> ''");
+$parentsTotal = dash_int($pdo, 'SELECT COUNT(*) FROM parents WHERE COALESCE(status, 1) = 1');
+$parentsEmail = dash_int($pdo, "SELECT COUNT(*) FROM parents WHERE COALESCE(status, 1) = 1 AND email LIKE '%@%'");
+$parentsPhone = dash_int($pdo, "SELECT COUNT(*) FROM parents WHERE COALESCE(status, 1) = 1 AND COALESCE(phoneNumber, '') <> ''");
 $staffMsgs = dash_int($pdo, 'SELECT COUNT(*) FROM staff_messages WHERE created_at >= CURDATE() - INTERVAL 30 DAY');
 $notices = dash_rows($pdo,
     'SELECT title, start_date, end_date, date_posted FROM notices

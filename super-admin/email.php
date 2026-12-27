@@ -9,7 +9,7 @@ if (PHP_SAPI !== 'cli') {
 require_once 'settings.php';
 
 // Query to get all parent emails
-$query = "SELECT email FROM parents WHERE email IS NOT NULL AND status = 1";
+$query = "SELECT email FROM parents WHERE email IS NOT NULL AND COALESCE(status, 1) = 1";
 $stmt = $pdo->prepare($query);
 $stmt->execute();
 $parentEmails = $stmt->fetchAll(PDO::FETCH_COLUMN);

@@ -108,7 +108,7 @@ $canEditParent = admin_can($pdo, 'edit_parents'); ?>
                     $sql = "SELECT p.*,
                           (SELECT COUNT(*) FROM parent_student WHERE parent_id = p.id AND status = 1) AS num_dependents
                     FROM parents p
-                    WHERE p.id = :parent_id AND p.status = 1";
+                    WHERE p.id = :parent_id AND COALESCE(p.status, 1) = 1";
 
                     $stmt = $pdo->prepare($sql);
                     $stmt->bindParam(':parent_id', $parent_id);

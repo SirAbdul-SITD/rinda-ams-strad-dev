@@ -70,7 +70,7 @@ if (!function_exists('staff_can_remark_student')) {
 if (!function_exists('staff_teaches_class')) {
     /**
      * True when the teacher is a class teacher of the class or teaches one of its
-     * subjects (set on the subject, or in assigned_subjects): the classes whose
+     * subjects that is still in use (set on the subject, or in assigned_subjects): the classes whose
      * pupils the staff pages list for them.
      */
     function staff_teaches_class(PDO $pdo, $teacherId, $classId): bool
@@ -82,7 +82,7 @@ if (!function_exists('staff_teaches_class')) {
         $st = $pdo->prepare('SELECT 1 FROM assigned_classes WHERE teacher_id = :me AND class_id = :cid
                              UNION
                              SELECT 1 FROM subjects s
-                              WHERE s.class_id = :cid2
+                              WHERE s.class_id = :cid2 AND s.status = 1
                                 AND (s.assigned = :me2
                                      OR s.id IN (SELECT asub.subject_id FROM assigned_subjects asub WHERE asub.teacher_id = :me3))
                              LIMIT 1');
@@ -94,6 +94,20 @@ if (!function_exists('staff_teaches_class')) {
             ':me3' => (int) $teacherId,
         ]);
         return (bool) $st->fetchColumn();
+    }
+}
+
+if (!function_exists('staff_class_ids')) {
+    /** Every class staff_teaches_class() is true for: class teacher of it, or teaching one of its subjects. */
+    function staff_class_ids(PDO $pdo, $teacherId): array
+    {
+        $st = $pdo->prepare('SELECT class_id FROM assigned_classes WHERE teacher_id = ?
+                             UNION
+                             SELECT s.class_id FROM subjects s
+                              WHERE s.status = 1
+                                AND (s.assigned = ? OR s.id IN (SELECT asub.subject_id FROM assigned_subjects asub WHERE asub.teacher_id = ?))');
+        $st->execute([(int) $teacherId, (int) $teacherId, (int) $teacherId]);
+        return array_values(array_filter(array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN))));
     }
 }
 

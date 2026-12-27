@@ -91,7 +91,7 @@ $sql = "
   LEFT JOIN classes c ON i.class_id = c.id
   LEFT JOIN (
     SELECT l.student_id, MIN(l.parent_id) AS parent_id
-    FROM parent_student l INNER JOIN parents p ON p.id = l.parent_id AND p.status = 1
+    FROM parent_student l INNER JOIN parents p ON p.id = l.parent_id AND COALESCE(p.status, 1) = 1
     WHERE l.status = 1
     GROUP BY l.student_id
   ) ps ON ps.student_id = s.id
@@ -144,6 +144,14 @@ foreach ($invoices as $k => $inv) {
     $totalInvoicesUnpaid++;
     $totalAmountUnpaid += max(0, $amt - $paid);
   }
+}
+
+// School services are charged outside the invoices: shown under the totals, never mixed into them.
+require_once __DIR__ . '/../../includes/service-plans.php';
+$svcTotal = $svcOwed = 0.0;
+foreach (service_charges($pdo, ['session' => (string) $selectedSession] + (in_array($selectedTerm, [1, 2, 3], true) ? ['term' => $selectedTerm] : [])) as $c) {
+  $svcTotal += $c['amount'];
+  $svcOwed += $c['owed'];
 }
 
 $percentagePaid = $totalAmount > 0 ? ($totalAmountPaid / $totalAmount) * 100 : 0;
@@ -257,6 +265,11 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                 </div>
               </div>
             </div>
+
+            <?php if ($svcTotal > 0): ?>
+              <p class="text-muted small mb-0">These totals are the invoices. School services (meals, shuttle, IEP, shadow teacher) for the same period:
+                <strong>₦<?= number_format($svcTotal, 2) ?></strong> charged, <strong>₦<?= number_format($svcOwed, 2) ?></strong> still to be paid. The Administration dashboard adds both together.</p>
+            <?php endif; ?>
 
             <div class="card shadow my-4">
               <div class="card-body">

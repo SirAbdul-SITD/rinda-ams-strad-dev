@@ -7,6 +7,20 @@ if (!is_string($admission_no) || $admission_no === '') {
   exit;
 }
 
+// A teacher opens the profiles of the pupils they teach: class teacher of the pupil's class
+// (first or second), or teaching a subject in it. Anyone else gets the same page as a wrong number.
+require_once __DIR__ . '/../assessments/staff-scope.php';
+$ownPupil = $pdo->prepare('SELECT id, class_id, `2ndClass_id` AS second_class_id FROM students WHERE admission_no = ?');
+$ownPupil->execute([$admission_no]);
+$myClasses = staff_class_ids($pdo, $user_id);
+$pupil_id = 0;
+foreach ($ownPupil->fetchAll(PDO::FETCH_ASSOC) as $r) {
+  if (in_array((int) $r['class_id'], $myClasses, true) || in_array((int) $r['second_class_id'], $myClasses, true)) {
+    $pupil_id = (int) $r['id'];
+    break;
+  }
+}
+
 
 
 
@@ -105,10 +119,10 @@ if (!is_string($admission_no) || $admission_no === '') {
 
 
                   // SQL query to fetch student data based on admission number
-                  $sql = "SELECT s.*, c.class FROM students s INNER JOIN classes c ON s.class_id = c.id WHERE s.admission_no = :admission_no";
+                  $sql = "SELECT s.*, c.class FROM students s INNER JOIN classes c ON s.class_id = c.id WHERE s.id = :pupil_id";
 
                   $stmt = $pdo->prepare($sql);
-                  $stmt->bindParam(':admission_no', $admission_no);
+                  $stmt->bindParam(':pupil_id', $pupil_id, PDO::PARAM_INT);
                   $stmt->execute();
                   $student = $stmt->fetch(PDO::FETCH_ASSOC);
 

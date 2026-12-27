@@ -50,7 +50,7 @@ if (isset($_POST['id']) && isset($_POST['status'])) {
         if ($updateQ->execute()) {
             if (!empty($parent_id)) {
                 // Fetch the parent's email
-                $sql = "SELECT email FROM parents WHERE id = :parent_id AND status = 1";
+                $sql = "SELECT email FROM parents WHERE id = :parent_id AND COALESCE(status, 1) = 1";
                 $stmt = $pdo->prepare($sql);
                 $stmt->bindParam(':parent_id', $parent_id);
                 $stmt->execute();

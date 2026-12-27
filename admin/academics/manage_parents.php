@@ -94,7 +94,7 @@ if (isset($_POST['id'])) {
         $sql = "SELECT p.id, p.firstName, p.lastName, p.email, p.phoneNumber, p.occupation, ps.relationship_type
                 FROM parents p
                 INNER JOIN parent_student ps ON p.id = ps.parent_id
-                WHERE ps.student_id = :student_id AND ps.status = 1 AND p.status = 1";
+                WHERE ps.student_id = :student_id AND ps.status = 1 AND COALESCE(p.status, 1) = 1";
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':student_id', $student_id, PDO::PARAM_INT);
         $stmt->execute();

@@ -40,6 +40,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // The mark must be a number the column can hold and never negative.
+    // An emptied box, confirmed on the page: remove that mark.
+    require_once __DIR__ . '/../../includes/mark-limit.php';
+    if ($cleared = mark_clear($pdo, 'staffs', $user_id, $full_name, $student_id, $subject_id, $assessment_id, $curr_session, $term)) {
+        header('Content-Type: application/json');
+        echo json_encode($cleared);
+        exit;
+    }
     $marks = is_string($marks) ? trim($marks) : '';
     if ($marks === '' || !is_numeric($marks) || (float) $marks < 0 || (float) $marks > 999.99) {
         header('Content-Type: application/json');

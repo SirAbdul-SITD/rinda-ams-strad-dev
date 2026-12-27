@@ -7,6 +7,8 @@
  *
  * Same rules as Student Invoices and the Administration dashboard: a "Paid" invoice with no
  * amount recorded counts as paid in full, and nothing is owed on Paid or Paid (Discounted).
+ * School services (meals, shuttle, IEP, shadow teacher) are kept outside the invoices, so they are added
+ * on their own line; unpaid ones from earlier years are only pointed out, not added.
  * Read-only.
  */
 
@@ -25,7 +27,8 @@ if (!function_exists('student_fees_summary')) {
                 return [];
             }
         };
-        $out = ['invoices' => [], 'total' => 0.0, 'paid' => 0.0, 'owed' => 0.0, 'services' => [], 'hostel' => null];
+        $out = ['invoices' => [], 'total' => 0.0, 'paid' => 0.0, 'owed' => 0.0, 'services' => [], 'hostel' => null,
+            'svc' => ['total' => 0.0, 'paid' => 0.0, 'owed' => 0.0], 'older' => []];
         foreach ($rows('SELECT id, invoice_ref, type, session, term, amount, paid_amount, status FROM fees_invoices
                          WHERE student_id = ? AND amount != 0 ORDER BY session DESC, term DESC, id', [$studentId]) as $r) {
             $amount = (float) $r['amount'];
@@ -35,6 +38,15 @@ if (!function_exists('student_fees_summary')) {
             $out['paid'] += $paid;
             $out['owed'] += $owed;
             $out['invoices'][] = ['paid_amount' => $paid, 'balance' => $owed] + $r;
+        }
+        foreach (service_charges($pdo, ['students' => [$studentId]]) as $c) {
+            if ($c['session'] === $session) {
+                $out['svc']['total'] += $c['amount'];
+                $out['svc']['paid'] += $c['paid'];
+                $out['svc']['owed'] += $c['owed'];
+            } elseif ($c['owed'] > 0) {
+                $out['older'][] = $c;
+            }
         }
         foreach (service_kinds() as $kind => [$plans, $table, $col]) {
             $long = in_array($kind, ['iep', 'shadow'], true);
@@ -77,6 +89,16 @@ if (!function_exists('student_fees_summary')) {
             $out .= '</tbody></table></div>';
         } else {
             $out .= '<p class="text-muted mb-0">No invoices yet.</p>';
+        }
+        if ($f['svc']['total'] > 0) {
+            $all = $f['owed'] + $f['svc']['owed'];
+            $out .= '<p class="mt-3 mb-1">School services in ' . $h($session) . ': charged <strong>' . $n($f['svc']['total']) . '</strong>, paid <strong>' . $n($f['svc']['paid'])
+                . '</strong>, balance <strong class="' . ($f['svc']['owed'] > 0 ? 'text-danger' : 'text-success') . '">' . $n($f['svc']['owed']) . '</strong></p>'
+                . '<p class="mb-0">Invoices and services together: <strong class="' . ($all > 0 ? 'text-danger' : 'text-success') . '">' . $n($all) . '</strong> to pay</p>';
+        }
+        if ($f['older']) {
+            $out .= '<p class="small text-muted mt-2 mb-0">Also still marked Unpaid from earlier years, not added above: '
+                . $h(implode('; ', array_map(static fn($c) => $c['service'] . ', ' . ($terms[$c['term']] ?? 'Term ' . $c['term']) . ' ' . $c['session'] . ', ' . $n($c['owed']), $f['older']))) . '.</p>';
         }
         if ($f['services'] || $f['hostel']) {
             $out .= '<h6 class="mt-4">This term</h6><ul class="list-unstyled mb-0">';

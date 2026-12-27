@@ -48,7 +48,7 @@ try {
                     (SELECT GROUP_CONCAT(TRIM(CONCAT(s.firstName, ' ', s.lastName, ' (', COALESCE(TRIM(c.class), ''), ')')) SEPARATOR '; ')
                        FROM parent_student ps JOIN students s ON s.id = ps.student_id LEFT JOIN classes c ON c.id = s.class_id
                        WHERE ps.parent_id = p.id AND ps.status = 1 AND s.status = 1) AS children,
-                    IF(p.status = 1, 'Active', 'Disabled')
+                    IF(COALESCE(p.status, 1) = 1, 'Active', 'Disabled')
                 FROM parents p ORDER BY p.firstName, p.lastName");
             sheet_download("parents-$date.csv",
                 ['First name', 'Last name', 'Relationship', 'Email', 'Phone', 'Occupation', 'Address', 'City', 'State', 'Children', 'Status'],

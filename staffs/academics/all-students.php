@@ -97,8 +97,6 @@
                           <th>Name</th>
                           <th>Class</th>
                           <th>Gender</th>
-                          <th>Religion</th>
-                          <th>Address</th>
                           <th>Action</th>
                         </tr>
                       </thead>
@@ -106,7 +104,7 @@
                         <?php
                         try {
                           // Prepare SQL statement to fetch student data
-                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, s.religion, s.address, s.gender, c.class, s.join_date 
+                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, s.gender, c.class, s.class_id, s.`2ndClass_id` AS second_class_id 
             FROM students s
             INNER JOIN classes c ON s.class_id = c.id
             WHERE s.status = 1";
@@ -119,7 +117,11 @@
                           die();
                         }
 
-                        foreach ($students as $index => $student): ?>
+                        // Names and classes of the whole school; the profile opens only for this teacher's own pupils.
+                        require_once __DIR__ . '/../assessments/staff-scope.php';
+                        $myClasses = staff_class_ids($pdo, $user_id);
+                        foreach ($students as $index => $student):
+                          $mine = in_array((int) $student['class_id'], $myClasses, true) || in_array((int) $student['second_class_id'], $myClasses, true); ?>
                           <tr>
                             <td>
                               <?= $index + 1 ?>
@@ -137,12 +139,7 @@
                               <?= htmlspecialchars((string) $student['gender'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= htmlspecialchars((string) $student['religion'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) $student['address'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
+                              <?php if ($mine): ?>
                               <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="text-muted sr-only">Action</span>
@@ -154,6 +151,7 @@
                                 </form>
 
                               </div>
+                              <?php endif; ?>
                             </td>
                           </tr>
                         <?php endforeach; ?>

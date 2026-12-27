@@ -13,7 +13,7 @@ if (!hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csr
 }
 $orderId = (int) ($_POST['order_id'] ?? 0);
 $status = (string) ($_POST['status'] ?? '');
-if ($orderId <= 0 || !in_array($status, ['Processing', 'Completed'], true)) {
+if ($orderId <= 0 || !in_array($status, ['Processing', 'Completed', 'Cancelled'], true)) {
     http_response_code(422);
     echo 'Choose a valid status.';
     exit;
@@ -27,16 +27,19 @@ try {
         echo 'Order not found.';
         exit;
     }
-    $stmt = $pdo->prepare('UPDATE orders SET status = ? WHERE id = ?');
-    $stmt->execute([$status, $orderId]);
-    if ($order['status'] !== $status) { // the order confirmation promises the parent this news
+    require_once __DIR__ . '/../../includes/shop-stock.php';
+    $done = shop_set_status($pdo, $orderId, $status);
+    if ($done['old'] !== $status) { // the order confirmation promises the parent this news
         require_once __DIR__ . '/order-notify.php';
         shop_order_notify($pdo, $order, $SCH, 'Order ' . $order['order_ref'] . ': ' . $status,
-            $status === 'Completed' ? 'Your order ' . $order['order_ref'] . ' is completed.' : 'Your order ' . $order['order_ref'] . ' is being processed.');
+            'Your order ' . $order['order_ref'] . (['Completed' => ' is completed.', 'Cancelled' => ' was cancelled. Contact the school if you have already paid.'][$status] ?? ' is being processed.'));
     }
-    echo 'Status updated successfully';
+    echo trim('Status updated successfully. ' . $done['note']);
 } catch (PDOException $e) {
     error_log('shop update_status: ' . $e->getMessage());
     http_response_code(500);
     echo 'Error occurred while updating status';
+} catch (RuntimeException $e) {
+    http_response_code(422);
+    echo $e->getMessage();
 }

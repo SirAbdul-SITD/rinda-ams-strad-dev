@@ -125,7 +125,7 @@
                       <tbody>
                         <?php
                         try {
-                          $sql = "SELECT * FROM parents WHERE status = 1 ORDER BY id DESC";
+                          $sql = "SELECT * FROM parents WHERE COALESCE(status, 1) = 1 ORDER BY id DESC";
                           $stmt = $pdo->prepare($sql);
                           $stmt->execute();
                           $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);

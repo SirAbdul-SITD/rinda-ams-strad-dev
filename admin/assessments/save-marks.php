@@ -39,6 +39,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo json_encode(['success' => false, 'message' => 'Some details are missing. Reload the page and try again.']);
         exit;
     }
+    // An emptied box, confirmed on the page: remove that mark.
+    require_once __DIR__ . '/../../includes/mark-limit.php';
+    if ($cleared = mark_clear($pdo, 'admin', $user_id, $full_name, $student_id, $subject_id, $assessment_id, $session, $term)) {
+        header('Content-Type: application/json');
+        echo json_encode($cleared);
+        exit;
+    }
     $marks = is_string($marks) ? trim($marks) : '';
     if ($marks === '' || !is_numeric($marks) || (float) $marks < 0 || (float) $marks > 999.99) {
         header('Content-Type: application/json');

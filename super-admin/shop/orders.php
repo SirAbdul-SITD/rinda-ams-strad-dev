@@ -160,6 +160,7 @@
                   <select class="form-control" id="statusSelect" name="status">
                     <option value="Processing">Processing</option>
                     <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled (items go back in stock)</option>
                   </select>
                 </div>
                 <input type="hidden" id="orderIdInput" name="order_id">

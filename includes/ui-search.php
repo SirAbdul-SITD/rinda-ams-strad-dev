@@ -69,9 +69,14 @@ if (!function_exists('ui_search_reply')) {
 
         [$w, $a] = $where('s.firstName, s.lastName, s.admission_no');
         $mine = $portal === 'parent' ? ' AND EXISTS (SELECT 1 FROM parent_student ps WHERE ps.student_id = s.id AND ps.parent_id = ? AND ps.status = 1)' : '';
+        if ($portal === 'staffs') { // teachers find the pupils they teach (the profile opens for no one else)
+            require_once __DIR__ . '/../staffs/assessments/staff-scope.php';
+            $ids = implode(',', staff_class_ids($pdo, $uid)) ?: '0';
+            $only = " AND (s.class_id IN ($ids) OR s.`2ndClass_id` IN ($ids))";
+        }
         // teachers and parents see current pupils only, as in their lists; the office also finds those who left, marked as such
         $now = $portal === 'parent' || $portal === 'staffs' ? ' AND s.status = 1' : '';
-        $found = $rows("SELECT s.id, s.firstName, s.lastName, s.admission_no, s.status, c.class FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE $w$mine$now ORDER BY s.firstName, s.lastName LIMIT 7",
+        $found = $rows("SELECT s.id, s.firstName, s.lastName, s.admission_no, s.status, c.class FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE $w$mine$now" . ($only ?? '') . " ORDER BY s.firstName, s.lastName LIMIT 7",
             $mine ? array_merge($a, [$uid]) : $a);
         $page = $portal === 'parent' ? 'dashboard/student.php?admission_no=' : 'academics/student.php?admission_no=';
         $groups[] = ['label' => $portal === 'parent' ? 'My children' : 'Students', 'items' => array_map(static fn($r) => [

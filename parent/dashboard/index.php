@@ -36,6 +36,15 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
                 $owed[(int) $b['student_id']]['n'] = ($owed[(int) $b['student_id']]['n'] ?? 0) + 1;
             }
         }
+        // plus this year's unpaid school services (meals, shuttle, IEP, shadow teacher), which are not invoices
+        require_once __DIR__ . '/../../includes/service-plans.php';
+        $svcCount = 0;
+        foreach (service_charges($pdo, ['students' => array_column($kids, 'id'), 'session' => (string) ($curr_session ?? '')]) as $c) {
+            if ($c['owed'] > 0) {
+                $owed[$c['student_id']]['sum'] = ($owed[$c['student_id']]['sum'] ?? 0) + $c['owed'];
+                $svcCount++;
+            }
+        }
         $owedSum = array_sum(array_column($owed, 'sum'));
         $owedCount = array_sum(array_column($owed, 'n'));
         // Homework not handed in yet and not past its date
@@ -64,7 +73,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
         ?>
 
         <div class="stats">
-          <?= dash_kpi('Fees to pay', $money($owedSum), $owedCount ? dash_plural($owedCount, 'open invoice') : 'Everything is paid', 'credit-card', 'info', 'invoices.php') ?>
+          <?= dash_kpi('Fees to pay', $money($owedSum), implode(' · ', array_filter([$owedCount ? dash_plural($owedCount, 'open invoice') : '', $svcCount ? dash_plural($svcCount, 'school service') : ''])) ?: 'Everything is paid', 'credit-card', 'info', 'invoices.php') ?>
           <?= dash_kpi('Homework to hand in', number_format(count($homework)), $homework ? asg_due($homework[0]['due_date'])[0] : 'Nothing waiting', 'clipboard', 'info', 'assignments.php') ?>
           <?= dash_kpi('New messages', number_format($unread), $unread ? 'From the school' : 'All read', 'mail', 'info', 'messages.php') ?>
         </div>

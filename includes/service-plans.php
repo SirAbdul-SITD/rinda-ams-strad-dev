@@ -212,6 +212,68 @@ if (!function_exists('service_plans_by_child')) {
         return true;
     }
 
+    /**
+     * What active students were charged for school services (breakfast, lunch, IEP, shadow teacher, shuttle),
+     * one row per subscription in the term it was taken. These are kept apart from fees_invoices, so every
+     * page that adds up fees adds them from here. Read only.
+     * Paid means settled; otherwise the fee less anything recorded as paid is still owed.
+     * Islamiyyah is not here: enrolling creates ordinary fee invoices.
+     * $only: any of session, term, students (list of ids).
+     * Rows: student_id, student, class_id, class, service, plan, session, term, amount, paid, owed, status.
+     */
+    function service_charges(PDO $pdo, array $only = []): array
+    {
+        $where = 's.status = 1';
+        $args = [];
+        foreach (['session', 'term'] as $k) {
+            if (isset($only[$k])) {
+                $where .= " AND m.$k = ?";
+                $args[] = $only[$k];
+            }
+        }
+        if (isset($only['students'])) {
+            $ids = array_values(array_filter(array_map('intval', $only['students'])));
+            if (!$ids) {
+                return [];
+            }
+            $where .= ' AND m.student_id IN (' . implode(',', $ids) . ')';
+        }
+        $names = ['breakfast' => 'Breakfast', 'lunch' => 'Lunch', 'iep' => 'IEP', 'shadow' => 'Shadow teacher', 'shuttle' => 'Shuttle'];
+        $out = [];
+        foreach ($names as $kind => $name) {
+            if ($kind === 'shuttle') {
+                [$plans, $table, $col, $cols] = ['routes', 'shuttle_members', 'route_id', 'm.fare AS fee, p.route AS category, p.type AS duration'];
+            } else {
+                [$plans, $table, $col] = service_kinds()[$kind];
+                $cols = 'm.fee, p.category, ' . (in_array($kind, ['iep', 'shadow'], true) ? 'm.duration' : 'p.duration');
+            }
+            try {
+                $st = $pdo->prepare("SELECT m.id, m.student_id, CONCAT(s.firstName, ' ', s.lastName) AS student, s.class_id, c.class,
+                        m.session, m.term, m.status, m.paid_amount, $cols
+                    FROM `$table` m INNER JOIN students s ON s.id = m.student_id LEFT JOIN classes c ON c.id = s.class_id
+                    LEFT JOIN `$plans` p ON p.id = m.`$col` WHERE $where ORDER BY m.id");
+                $st->execute($args);
+                $rows = $st->fetchAll(PDO::FETCH_ASSOC);
+            } catch (Throwable $e) { // a service this school does not have
+                error_log('service_charges: ' . $e->getMessage());
+                continue;
+            }
+            foreach ($rows as $r) {
+                $amount = (float) str_replace(',', '', (string) $r['fee']);
+                if ($amount <= 0) {
+                    continue;
+                }
+                $settled = strncasecmp(trim((string) $r['status']), 'Paid', 4) === 0;
+                $paid = (float) $r['paid_amount'] > 0 ? (float) $r['paid_amount'] : ($settled ? $amount : 0.0);
+                $out[] = ['student_id' => (int) $r['student_id'], 'student' => $r['student'], 'class_id' => $r['class_id'], 'class' => $r['class'],
+                    'kind' => $kind, 'service' => $name, 'plan' => implode(', ', array_filter([trim((string) $r['category']), trim(service_duration_label($kind, $r['duration']))])),
+                    'session' => (string) $r['session'], 'term' => (int) $r['term'], 'amount' => $amount, 'paid' => $paid,
+                    'owed' => $settled ? 0.0 : max(0.0, $amount - $paid), 'status' => (string) $r['status']];
+            }
+        }
+        return $out;
+    }
+
     /** One parent's children on this service now (whole-session ones also in later terms), with the price agreed at the time. */
     function service_subscriptions(PDO $pdo, string $kind, int $parentId, string $session, int $term): array
     {

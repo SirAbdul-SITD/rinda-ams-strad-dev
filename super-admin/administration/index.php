@@ -9,6 +9,7 @@ $activePage = 'administration-dashboard';
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../includes/attention.php';
 require_once __DIR__ . '/../includes/dash.php';
+require_once __DIR__ . '/../../includes/service-plans.php';
 
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $money = fn($v) => '₦' . number_format((float) $v, 2);
@@ -89,7 +90,25 @@ $invoiceRows = $q(
       WHERE i.amount != 0 AND i.session = ? AND i.term = ?",
     [$viewSession, $viewTerm]
 );
+// School services (meals, shuttle, IEP, shadow teacher) are charged outside the invoices: they are
+// added here, and the cards say how much of each total they are.
+$serviceRows = service_charges($pdo);
 $fees = ['expected' => 0.0, 'collected' => 0.0, 'outstanding' => 0.0, 'count' => 0];
+$svc = ['expected' => 0.0, 'collected' => 0.0, 'outstanding' => 0.0];
+$classThen = []; // the class on the student's invoice of that term, for services (which don't keep a class)
+foreach ($invoiceRows as $r) {
+    if ($r['class_id'] !== null) $classThen[(int) $r['student_id']] ??= [$r['class_id'], $r['class']];
+}
+foreach ($serviceRows as $r) {
+    if ($r['session'] === $viewSession && $r['term'] === $viewTerm) {
+        [$cid, $cname] = $classThen[$r['student_id']] ?? [$r['class_id'], $r['class']];
+        $invoiceRows[] = ['student_id' => $r['student_id'], 'student' => $r['student'], 'class_id' => $cid, 'class' => $cname,
+            'amount' => $r['amount'], 'paid_amount' => $r['paid'], 'status' => $r['owed'] > 0 ? 'Unpaid' : 'Paid', 'service' => true];
+        $svc['expected'] += $r['amount'];
+        $svc['collected'] += $r['paid'];
+        $svc['outstanding'] += $r['owed'];
+    }
+}
 $statusCount = ['Paid in full' => 0, 'Part paid' => 0, 'Unpaid' => 0, 'Discounted' => 0];
 $byClass = [];
 $byStudent = [];
@@ -99,7 +118,7 @@ foreach ($invoiceRows as $r) {
     $paid = $r['paid_amount'] !== null ? (float) $r['paid_amount'] : ($status === 'Paid' ? $amount : 0.0);
     $owed = ($status === 'Paid' || $status === 'Paid (Discounted)') ? 0.0 : max(0.0, $amount - $paid);
 
-    $fees['count']++;
+    if (empty($r['service'])) $fees['count']++;
     $fees['expected'] += $amount;
     $fees['collected'] += $paid;
     $fees['outstanding'] += $owed;
@@ -148,6 +167,12 @@ foreach (array_reverse(array_slice($terms, 0, 6)) as $t) {
         [$s, $n]
     )[0] ?? ['expected' => 0, 'collected' => 0];
     $trend['labels'][] = ["Term $n", $s]; // two lines under the bars
+    foreach ($serviceRows as $r) {
+        if ($r['session'] === $s && $r['term'] === $n) {
+            $row['expected'] += $r['amount'];
+            $row['collected'] += $r['paid'];
+        }
+    }
     $trend['expected'][] = round((float) $row['expected'], 2);
     $trend['collected'][] = round((float) $row['collected'], 2);
     $trend['expenses'][] = round((float) ($one($expenseSql, [$s, $n, $s, $n]) ?? 0), 2);
@@ -216,9 +241,9 @@ rinda_ui_menu();
         <!-- Money -->
         <div class="stats is-4">
           <?php $owingCount = count($byStudent); ?>
-          <?= dash_kpi('Fees expected', $money0($fees['expected']), dash_plural($fees['count'], 'invoice'), 'file-text', 'primary', 'invoices.php') ?>
-          <?= dash_kpi('Collected', $money0($fees['collected']), $collectedPct . '% of expected', 'check-circle', 'success', 'invoices.php', (float) $collectedPct) ?>
-          <?= dash_kpi('Outstanding', $money0($fees['outstanding']), dash_plural($owingCount, 'student') . ' owing', 'alert-circle', 'warning', 'invoices.php') ?>
+          <?= dash_kpi('Fees expected', $money0($fees['expected']), dash_plural($fees['count'], 'invoice') . ($svc['expected'] > 0 ? ' · services ' . $moneyShort($svc['expected']) : ''), 'file-text', 'primary', 'invoices.php') ?>
+          <?= dash_kpi('Collected', $money0($fees['collected']), $collectedPct . '% of expected' . ($svc['collected'] > 0 ? ' · services ' . $moneyShort($svc['collected']) : ''), 'check-circle', 'success', 'invoices.php', (float) $collectedPct) ?>
+          <?= dash_kpi('Outstanding', $money0($fees['outstanding']), dash_plural($owingCount, 'student') . ' owing' . ($svc['outstanding'] > 0 ? ' · services ' . $moneyShort($svc['outstanding']) : ''), 'alert-circle', 'warning', 'invoices.php') ?>
           <?= dash_kpi('Expenses', $money0($termExpenses), 'Net ' . $money0($fees['collected'] - $termExpenses), 'credit-card', 'danger', 'expenses.php') ?>
         </div>
 
@@ -269,7 +294,7 @@ rinda_ui_menu();
             <section class="block h-100">
               <header class="block-head"><h2>Payment status <small class="text-muted"><?= $h($termLabel($viewSession, $viewTerm)) ?></small></h2></header>
               <div class="block-body">
-                <?php if ($fees['count']): ?>
+                <?php if (array_sum($statusCount)): ?>
                   <div class="chart-box"><canvas id="statusChart"></canvas></div>
                 <?php else: ?>
                   <p class="text-muted mb-0">No invoices for this term.</p>

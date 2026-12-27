@@ -54,6 +54,76 @@ if (!function_exists('mark_max')) {
         return " max='$n' data-max='$n'" . (is_numeric($value) && round((float) $value, 2) > $max ? " data-over='1' title='Above the maximum of $n. Please check this mark.'" : '');
     }
 
+    /**
+     * A past term lists a pupil who has since moved class only because of the marks they hold there.
+     * True when this box is the last of them: without it no page would offer the pupil again.
+     */
+    function mark_is_only_link(PDO $pdo, int $studentId, int $subjectId, int $assessmentId, string $session, int $term): bool
+    {
+        require_once __DIR__ . '/result-class.php';
+        if (!result_is_past_term($pdo, $session, $term)) {
+            return false;
+        }
+        $st = $pdo->prepare('SELECT 1 FROM subjects sb INNER JOIN students s ON (s.class_id = sb.class_id OR s.`2ndClass_id` = sb.class_id)
+                              WHERE sb.id = ? AND s.id = ? LIMIT 1');
+        $st->execute([$subjectId, $studentId]);
+        if ($st->fetchColumn()) {
+            return false;
+        }
+        $st = $pdo->prepare('SELECT 1 FROM assessment_marks m
+                              INNER JOIN subjects sm ON sm.id = m.subject_id
+                              INNER JOIN subjects sb ON sb.class_id = sm.class_id
+                              WHERE sb.id = ? AND m.student_id = ? AND m.session = ? AND m.term = ?
+                                AND NOT (m.subject_id = ? AND m.assessment_id = ?) LIMIT 1');
+        $st->execute([$subjectId, $studentId, $session, $term, $subjectId, $assessmentId]);
+        return !$st->fetchColumn();
+    }
+
+    /**
+     * Empty a box: remove the mark typed for one pupil, subject and assessment in one term.
+     * Only when the page asked for it (clear=1, sent after the teacher confirms) and the caller has
+     * checked who may change these marks. The old value is written to the activity log.
+     * Returns null when this is not a request to clear, else the answer for the page.
+     */
+    function mark_clear(PDO $pdo, string $portal, $userId, $userName, $studentId, $subjectId, $assessmentId, $session, $term): ?array
+    {
+        if (($_POST['clear'] ?? '') !== '1' || !is_string($_POST['marks'] ?? null) || trim($_POST['marks']) !== '') {
+            return null;
+        }
+        $key = [(int) $studentId, (int) $subjectId, (int) $assessmentId, (string) $session, (int) $term];
+        $where = 'student_id = ? AND subject_id = ? AND assessment_id = ? AND session = ? AND term = ?';
+        $pdo->beginTransaction();
+        try {
+            // Every copy of this one box (old versions could save a second one), so no older mark shows up again.
+            $st = $pdo->prepare("SELECT id, mark FROM assessment_marks WHERE $where ORDER BY id FOR UPDATE");
+            $st->execute($key);
+            $old = $st->fetchAll(PDO::FETCH_KEY_PAIR);
+            if ($old && mark_is_only_link($pdo, ...$key)) {
+                $pdo->rollBack();
+                return ['success' => false, 'message' => "This is the pupil's only mark in this class for that term, so removing it would take the pupil off this list. Type the correct mark instead."];
+            }
+            $del = $pdo->prepare('DELETE FROM assessment_marks WHERE id = ?');
+            foreach (array_keys($old) as $id) {
+                $del->execute([$id]);
+            }
+            $pdo->commit();
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            error_log('mark_clear: ' . $e->getMessage());
+            return ['success' => false, 'message' => 'The mark could not be removed. Please try again.'];
+        }
+        if (!$old) {
+            return ['success' => false, 'message' => 'There is no mark here to remove.'];
+        }
+        if (function_exists('activity_log')) {
+            activity_log($pdo, $portal, (int) $userId, (string) $userName, 'Mark removed', 'assessments/' . basename((string) ($_SERVER['SCRIPT_NAME'] ?? '')),
+                vsprintf('Pupil #%d, subject #%d, assessment #%d, %s term %d: was ', $key) . implode(', ', $old));
+        }
+        return ['success' => true, 'message' => 'Mark removed.'];
+    }
+
     /** Once per marks page: a clear message in the box, and the Save button does not turn green for a refused mark. */
     function mark_limit_script(): string
     {
@@ -77,6 +147,25 @@ if (!function_exists('mark_max')) {
         if (i.validity.rangeOverflow) i.setCustomValidity('This is out of ' + i.max + '. Enter ' + i.max + ' or less.');
         b = i.form.querySelector('button[type="submit"]');
         if (b) { b.classList.remove('btn-success'); b.classList.add('btn-secondary'); }
+      }, true);
+      // Emptied and saved: ask first, then remove the mark.
+      document.addEventListener('submit', function (e) {
+        var f = e.target, i = f.matches && f.matches('.add_marks_form') ? f.querySelector('input[name="marks"]') : null, c, b;
+        if (!i) return;
+        if (i.value.trim() !== '') { f.dataset.last = i.value; return; }
+        var last = f.dataset.last || i.defaultValue;
+        if (last === '') return;
+        b = f.querySelector('button[type="submit"]');
+        if (!confirm('Remove this mark? The box will be empty, as if no mark was ever typed.')) {
+          e.preventDefault(); e.stopImmediatePropagation();
+          i.value = last; limit(i);
+          if (b) { b.classList.remove('btn-success'); b.classList.add('btn-secondary'); }
+          return;
+        }
+        c = document.createElement('input');
+        c.type = 'hidden'; c.name = 'clear'; c.value = '1';
+        f.appendChild(c);
+        setTimeout(function () { c.remove(); }, 0); // only for this one save
       }, true);
       document.addEventListener('input', function (e) {
         var i = box(e);

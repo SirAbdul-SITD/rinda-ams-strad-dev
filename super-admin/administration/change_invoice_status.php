@@ -143,7 +143,7 @@ fee_notice_parents($pdo, $studentId, $invoiceId, 'status', 'Invoice status: ' . 
 if ($studentId > 0 && !empty($_POST['notify'])) {
     try {
         $stmt = $pdo->prepare('SELECT p.email FROM parent_student ps INNER JOIN parents p ON p.id = ps.parent_id
-            WHERE ps.student_id = ? AND ps.status = 1 AND p.status = 1');
+            WHERE ps.student_id = ? AND ps.status = 1 AND COALESCE(p.status, 1) = 1');
         $stmt->execute([$studentId]);
         $emails = array_unique(array_filter(array_column($stmt->fetchAll(PDO::FETCH_ASSOC), 'email'),
             fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL)));

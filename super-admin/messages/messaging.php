@@ -32,7 +32,7 @@ function message_recipients(PDO $pdo, string $audience, ?array $ids = null): arr
     switch ($audience) {
         case 'parents':
             $sql = "SELECT x.id, CONCAT(x.firstName, ' ', x.lastName) AS name, x.email, x.phoneNumber AS phone
-                    FROM parents x WHERE x.status = 1$in ORDER BY x.firstName, x.lastName";
+                    FROM parents x WHERE COALESCE(x.status, 1) = 1$in ORDER BY x.firstName, x.lastName";
             break;
         case 'students':
             $sql = "SELECT x.id, CONCAT(x.firstName, ' ', x.lastName) AS name, x.email, x.phoneNumber AS phone

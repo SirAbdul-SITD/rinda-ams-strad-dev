@@ -41,7 +41,7 @@ function membership_notify_parent(PDO $pdo, ?int $parent_id, string $service, st
         return;
     }
     try {
-        $stmt = $pdo->prepare('SELECT email FROM parents WHERE id = ? AND status = 1');
+        $stmt = $pdo->prepare('SELECT email FROM parents WHERE id = ? AND COALESCE(status, 1) = 1');
         $stmt->execute([$parent_id]);
         $email = $stmt->fetchColumn();
     } catch (PDOException $e) {

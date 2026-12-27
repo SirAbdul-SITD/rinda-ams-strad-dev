@@ -49,7 +49,7 @@ $subjects = dash_int($pdo, 'SELECT COUNT(*) FROM subjects WHERE status = 1');
 $subjectsNoTeacher = dash_int($pdo,
     'SELECT COUNT(*) FROM subjects sb LEFT JOIN staffs st ON st.id = sb.assigned WHERE sb.status = 1 AND st.id IS NULL');
 $staff = dash_int($pdo, 'SELECT COUNT(*) FROM staffs WHERE status = 1');
-$parents = dash_int($pdo, 'SELECT COUNT(*) FROM parents WHERE status = 1');
+$parents = dash_int($pdo, 'SELECT COUNT(*) FROM parents WHERE COALESCE(status, 1) = 1');
 $noParent = dash_int($pdo,
     'SELECT COUNT(*) FROM students s WHERE s.status = 1 AND NOT EXISTS (SELECT 1 FROM parent_student ps WHERE ps.student_id = s.id AND ps.status = 1)');
 $noClass = dash_int($pdo, 'SELECT COUNT(*) FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.status = 1 AND c.id IS NULL');

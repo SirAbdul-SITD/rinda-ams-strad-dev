@@ -928,7 +928,7 @@ if (!function_exists('msg_dispatch')) {
             return 0;
         }
         $tail = substr($phone, -10);
-        $st = $pdo->prepare("SELECT id, phoneNumber FROM parents WHERE status = 1 AND phoneNumber LIKE ? ORDER BY id");
+        $st = $pdo->prepare("SELECT id, phoneNumber FROM parents WHERE COALESCE(status, 1) = 1 AND phoneNumber LIKE ? ORDER BY id");
         $st->execute(['%' . substr($tail, -7)]);
         foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
             if (chan_phone((string) $r['phoneNumber']) === $phone) {
@@ -1174,7 +1174,7 @@ if (!function_exists('msg_dispatch')) {
         require_once __DIR__ . '/support-tickets.php';
         msg_ensure($pdo);
         $phone = preg_replace('/\D+/', '', $phone);
-        $st = $pdo->prepare("SELECT id, phoneNumber, TRIM(CONCAT(firstName, ' ', COALESCE(lastName, ''))) AS name FROM parents WHERE id = ? AND status = 1");
+        $st = $pdo->prepare("SELECT id, phoneNumber, TRIM(CONCAT(firstName, ' ', COALESCE(lastName, ''))) AS name FROM parents WHERE id = ? AND COALESCE(status, 1) = 1");
         $st->execute([$parentId]);
         $parent = $st->fetch(PDO::FETCH_ASSOC);
         if (!$parent || $phone === '') {
@@ -1230,7 +1230,7 @@ if (!function_exists('msg_dispatch')) {
         }
         $st = $pdo->prepare('SELECT DISTINCT ps.parent_id FROM parent_student ps JOIN students st ON st.id = ps.student_id
                              JOIN parents p ON p.id = ps.parent_id
-                             WHERE ps.status = 1 AND st.status = 1 AND p.status = 1 AND st.class_id IN (' . implode(',', array_fill(0, count($classIds), '?')) . ')');
+                             WHERE ps.status = 1 AND st.status = 1 AND COALESCE(p.status, 1) = 1 AND st.class_id IN (' . implode(',', array_fill(0, count($classIds), '?')) . ')');
         $st->execute($classIds);
         return array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN));
     }

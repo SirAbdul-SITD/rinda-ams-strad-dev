@@ -118,7 +118,7 @@ if (isset($_POST['id'])) {
 
                       // Retrieve parent data from the database
                       try {
-                        $stmt = $pdo->query("SELECT * FROM parents WHERE status = 1");
+                        $stmt = $pdo->query("SELECT * FROM parents WHERE COALESCE(status, 1) = 1");
                         $parentsData = $stmt->fetchAll(PDO::FETCH_ASSOC);
                       } catch (PDOException $e) {
                         error_log('add_student_parent: ' . $e->getMessage());

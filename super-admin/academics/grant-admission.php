@@ -140,7 +140,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           $appEmail = trim((string) ($app['email'] ?? ''));
           if ($appEmail !== '') {
             require_once __DIR__ . '/../../parent/includes/own-application.php';
-            $ps = $pdo->prepare('SELECT id, role FROM parents WHERE email = ? AND status = 1');
+            $ps = $pdo->prepare('SELECT id, role FROM parents WHERE email = ? AND COALESCE(status, 1) = 1');
             $ps->execute([$appEmail]);
             $accounts = $ps->fetchAll(PDO::FETCH_ASSOC);
             $parentAccount = count($accounts) === 1 ? $accounts[0] : null;

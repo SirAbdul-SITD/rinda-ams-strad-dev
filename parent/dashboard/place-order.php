@@ -25,6 +25,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
         echo 'Sorry, ' . $product['name'] . ' is out of stock.';
         exit;
     }
+    $onlyLeft = fn(int $left) => $left > 0 ? 'Sorry, only ' . $left . ' of ' . $product['name'] . ' left. Please order ' . $left . ' or fewer.'
+        : 'Sorry, ' . $product['name'] . ' is out of stock.';
+    if ($productQuantity > (int) $product['quantity_available']) {
+        http_response_code(422);
+        echo $onlyLeft((int) $product['quantity_available']);
+        exit;
+    }
     $productPrice = (float) $product['price'];
     $product_name = (string) $product['name'];
 
@@ -39,6 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
         echo 'That quantity is too large. Please enter a smaller number or contact the school for bulk orders.';
         exit;
     }
+    require_once __DIR__ . '/../../includes/shop-stock.php';
+    $stockTracked = shop_stock_tracked($pdo);
     $ref = '#' . time();
     // Two orders in the same second would share a reference: the later one gets "-2", "-3"...
     // The named lock (freed after the order is saved, or when this request ends) keeps two requests apart.
@@ -52,7 +61,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
     $status = 'Processing';
 
     try {
-        $pdo->beginTransaction(); // the order and its item are saved together
+        $pdo->beginTransaction(); // the order, its item and the stock are saved together
+        if (!shop_take_stock($pdo, $productId, $productQuantity)) { // someone else just bought them
+            $pdo->rollBack();
+            $prod->execute([$productId]);
+            http_response_code(422);
+            echo $onlyLeft((int) ($prod->fetch(PDO::FETCH_ASSOC)['quantity_available'] ?? 0));
+            exit;
+        }
         // Prepare and execute SQL statement to insert a new order
         $sql = "INSERT INTO orders (name, phone, email, total, total_amount, order_ref, parent_id, status, payment) 
                 VALUES (:name, :phone, :email, :total, :total_amount, :order_ref, :parent_id, :status, :payment)";
@@ -85,6 +101,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
 
             // Execute the statement
             if ($stmt->execute()) {
+                if ($stockTracked) {
+                    $pdo->prepare('UPDATE orders SET stock_taken = 1 WHERE id = ?')->execute([$lastId]);
+                }
                 $pdo->commit();
                 $pdo->query("SELECT RELEASE_LOCK('shop_order_ref')");
 

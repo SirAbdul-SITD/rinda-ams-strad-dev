@@ -19,7 +19,7 @@ $like = '%' . addcslashes($search, '%_\\') . '%';
 
 switch ($audience) {
     case 'parents':
-        $from = 'FROM parents x WHERE x.status = 1';
+        $from = 'FROM parents x WHERE COALESCE(x.status, 1) = 1';
         $match = ['x.firstName', 'x.lastName', "CONCAT(x.firstName, ' ', x.lastName)", 'x.email', 'x.phoneNumber', 'x.occupation'];
         $select = "SELECT x.id, CONCAT(x.firstName, ' ', x.lastName) AS name, x.email, x.phoneNumber AS phone, x.occupation AS extra,
                    (SELECT COUNT(*) FROM parent_student ps WHERE ps.parent_id = x.id AND ps.status = 1) AS kids";

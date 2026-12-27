@@ -1181,6 +1181,32 @@ CREATE TABLE IF NOT EXISTS result_releases (
   UNIQUE KEY uq_result_releases (class_id, session, term)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Shop: 1 = this order's items were taken off the stock count, so cancelling it puts them back (then 2).
+-- Orders made before stock was counted stay 0 and never change the stock.
+CALL rinda_add_column('orders', 'stock_taken', 'TINYINT(1) NOT NULL DEFAULT 0');
+
+-- Faster marks pages and report cards: three indexes on assessment_marks, added only when missing.
+-- An index is a lookup list kept beside the table: no mark, row or column is changed.
+DROP PROCEDURE IF EXISTS rinda_add_index;
+DELIMITER //
+CREATE PROCEDURE rinda_add_index(IN tbl VARCHAR(64), IN idx VARCHAR(64), IN cols VARCHAR(255))
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.TABLES
+             WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = tbl AND TABLE_TYPE = 'BASE TABLE')
+     AND NOT EXISTS (SELECT 1 FROM information_schema.STATISTICS
+                     WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = tbl AND INDEX_NAME = idx) THEN
+    SET @rinda_sql = CONCAT('ALTER TABLE `', tbl, '` ADD INDEX `', idx, '` (', cols, ')');
+    PREPARE rinda_stmt FROM @rinda_sql;
+    EXECUTE rinda_stmt;
+    DEALLOCATE PREPARE rinda_stmt;
+  END IF;
+END //
+DELIMITER ;
+CALL rinda_add_index('assessment_marks', 'idx_marks_student', 'student_id, session, term');
+CALL rinda_add_index('assessment_marks', 'idx_marks_subject', 'subject_id, session, term');
+CALL rinda_add_index('assessment_marks', 'idx_marks_term', 'session, term');
+DROP PROCEDURE rinda_add_index;
+
 DROP PROCEDURE IF EXISTS rinda_auto_increment_id;
 DROP PROCEDURE IF EXISTS rinda_add_column;
 DROP PROCEDURE IF EXISTS rinda_modify_column;

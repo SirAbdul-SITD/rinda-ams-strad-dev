@@ -260,9 +260,12 @@
                                 <?php $formatted_amount = '₦' . number_format($product['price'], 2);
                                 echo $formatted_amount; ?>
                               </p>
+                              <?php if ((int) $product['quantity_available'] > 0): ?>
+                                <p class="col-6 small text-muted text-right mb-2"><?= number_format((int) $product['quantity_available']) ?> left</p>
+                              <?php endif; ?>
 
                             </div>
-                            <button class="btn btn-primary mt-auto w-100 edit-product-btn" data-product-id="<?= (int) $product['id'] ?>" data-product-name="<?= htmlspecialchars((string) $product['name'], ENT_QUOTES, 'UTF-8') ?>" data-product-description="<?= htmlspecialchars((string) $product['description'], ENT_QUOTES, 'UTF-8') ?>" data-product-category-id="<?= htmlspecialchars((string) $product['category_id'], ENT_QUOTES, 'UTF-8') ?>" data-category-name="<?= htmlspecialchars((string) $product['category_name'], ENT_QUOTES, 'UTF-8') ?>" data-available-quantity="<?php echo $product['quantity_available']; ?>" data-product-price="<?php echo $product['price']; ?>" data-product-image="<?= htmlspecialchars((string) $product['image_url'], ENT_QUOTES, 'UTF-8') ?>"<?= (int) $product['quantity_available'] <= 0 ? ' disabled' : '' ?>>
+                            <button class="btn btn-primary mt-auto w-100 edit-product-btn" data-product-id="<?= (int) $product['id'] ?>" data-available-quantity="<?= (int) $product['quantity_available'] ?>" data-product-name="<?= htmlspecialchars((string) $product['name'], ENT_QUOTES, 'UTF-8') ?>" data-product-description="<?= htmlspecialchars((string) $product['description'], ENT_QUOTES, 'UTF-8') ?>" data-product-category-id="<?= htmlspecialchars((string) $product['category_id'], ENT_QUOTES, 'UTF-8') ?>" data-category-name="<?= htmlspecialchars((string) $product['category_name'], ENT_QUOTES, 'UTF-8') ?>" data-available-quantity="<?php echo $product['quantity_available']; ?>" data-product-price="<?php echo $product['price']; ?>" data-product-image="<?= htmlspecialchars((string) $product['image_url'], ENT_QUOTES, 'UTF-8') ?>"<?= (int) $product['quantity_available'] <= 0 ? ' disabled' : '' ?>>
                               <?= (int) $product['quantity_available'] <= 0 ? 'Out of stock' : 'Purchase' ?>
                             </button>
                           </div>
@@ -384,7 +387,7 @@
                 </div>
                 <div class="form-group col-12 align-self-center">
                   <label for="edit-product-quantity" class="col-form-label">Quantity:</label>
-                  <input type="number" class="form-control" id="product-quantity" name="product-quantity" value='1' required>
+                  <input type="number" class="form-control" id="product-quantity" name="product-quantity" value='1' min="1" step="1" required>
                 </div>
                 You're about to purchase <span id="edit-product-name"></span> at ₦<span id="edit-product-price"></span>/1. Click on the "Buy" button to proceed with your order.
 
@@ -719,7 +722,7 @@
         $('#edit-product-price').text(productPrice);
         $('#p-price').val(productPrice);
         $('#edit-product-category').val(productCategory);
-        $('#edit-product-quantity').val(productQuantity);
+        $('#product-quantity').attr('max', productQuantity); // no more than what is left
         $('#edit-product-thumbnail').toggle(!!productImage);
         if (productImage) $('#edit-product-thumbnail').attr('src', <?= json_encode(school_upload_url($SCH, 'shop/')) ?> + encodeURIComponent(productImage));
 
@@ -731,6 +734,7 @@
 
     document.getElementById('editProductBtn').addEventListener('click', function() {
       var form = document.getElementById('editProductForm');
+      if (!form.reportValidity()) return; // e.g. more than what is left
       var formData = new FormData(form);
 
       // Show the loading modal before sending the request

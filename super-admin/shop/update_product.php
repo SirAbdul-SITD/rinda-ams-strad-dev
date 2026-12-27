@@ -36,8 +36,11 @@ try {
     if (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE) {
         $image = shop_save_image($_FILES['image'], $id);
     }
-    $pdo->prepare('UPDATE products SET name = ?, description = ?, price = ?, category_id = ?, quantity_available = ?, image_url = ? WHERE id = ?')
-        ->execute([$name, $description, $price, $category, (int) $quantity, $image, $id]);
+    // Items may have been sold since the form was opened: keep the count unless a new one was typed.
+    $was = $_POST['edit-product-quantity-was'] ?? null;
+    $sameStock = is_numeric($was) && (int) $was === (int) $quantity;
+    $pdo->prepare('UPDATE products SET name = ?, description = ?, price = ?, category_id = ?,' . ($sameStock ? '' : ' quantity_available = ?,') . ' image_url = ? WHERE id = ?')
+        ->execute(array_merge([$name, $description, $price, $category], $sameStock ? [] : [(int) $quantity], [$image, $id]));
     if ($image !== $oldImage) {
         shop_delete_image($oldImage);
     }

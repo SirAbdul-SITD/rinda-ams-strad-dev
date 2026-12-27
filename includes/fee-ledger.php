@@ -143,7 +143,7 @@ if (!function_exists('fee_ledger_ensure')) {
     function fee_parent_emails(PDO $pdo, int $studentId): array
     {
         $st = $pdo->prepare('SELECT p.email FROM parent_student ps INNER JOIN parents p ON p.id = ps.parent_id
-            WHERE ps.student_id = ? AND ps.status = 1 AND p.status = 1');
+            WHERE ps.student_id = ? AND ps.status = 1 AND COALESCE(p.status, 1) = 1');
         $st->execute([$studentId]);
         return array_values(array_unique(array_filter(array_column($st->fetchAll(PDO::FETCH_ASSOC), 'email'),
             fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL))));
@@ -162,7 +162,7 @@ if (!function_exists('fee_ledger_ensure')) {
         try {
             fee_ledger_ensure($pdo);
             $st = $pdo->prepare('SELECT DISTINCT ps.parent_id FROM parent_student ps INNER JOIN parents p ON p.id = ps.parent_id
-                WHERE ps.student_id = ? AND ps.status = 1 AND p.status = 1');
+                WHERE ps.student_id = ? AND ps.status = 1 AND COALESCE(p.status, 1) = 1');
             $st->execute([$studentId]);
             $ins = $pdo->prepare('INSERT INTO parent_fee_notices (parent_id, student_id, invoice_id, kind, title, body) VALUES (?, ?, ?, ?, ?, ?)');
             $n = 0;
