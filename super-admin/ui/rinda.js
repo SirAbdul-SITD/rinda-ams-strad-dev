@@ -18,7 +18,7 @@
     if (!nav) return;
     if (!scrim) { scrim = make("div", "rnav-scrim"); scrim.addEventListener("click", function () { setMenu(false); }); body.appendChild(scrim); void scrim.offsetWidth; }
     body.classList.toggle("menu-open", open);
-    all(".main-content, .rtop, .tabbar").forEach(function (x) { x.inert = open; });
+    all(".main-content, .rtop, .tabbar").forEach(function (x) { x.inert = open || x === main && body.classList.contains("is-leaving"); });
     all("[data-menu-toggle]").forEach(function (b) { b.setAttribute("aria-expanded", open ? "true" : "false"); });
     if (open) { var first = nav.querySelector(".rnav-link.active, .rnav-link"); if (first) first.focus({ preventScroll: true }); showActive(); }
     else if (opener) { opener.focus({ preventScroll: true }); opener = null; }
@@ -71,7 +71,7 @@
       input.addEventListener("input", function () { clearTimeout(timer); show(match(input.value), input.value.trim().length > 1); timer = setTimeout(find, 220); });
       input.addEventListener("keydown", function (e) {
         if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); mark(at + (e.key === "ArrowDown" ? 1 : -1)); }
-        else if (e.key === "Enter") { e.preventDefault(); if (items[at]) { loading(); location.href = items[at].href; } }
+        else if (e.key === "Enter") { e.preventDefault(); if (items[at]) { go(items[at]); location.href = items[at].href; } }
         else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closePalette(); }
         else if (e.key === "Tab") e.preventDefault();
       });
@@ -330,18 +330,171 @@
   window.addEventListener("pagehide", function () { if (last && Date.now() - last.at < 1500) try { sessionStorage.setItem("rinda-toast", JSON.stringify(last)); } catch (e) { /* not kept */ } });
   try { var kept = JSON.parse(sessionStorage.getItem("rinda-toast") || "null"); sessionStorage.removeItem("rinda-toast"); if (kept && Date.now() - kept.at < 20000) toast(kept.msg, kept.bad ? "bad" : "ok"); } catch (e) { /* nothing kept */ }
 
-  /* ---------- loading line ---------- */
+  /* ---------- going to another page ----------
+     A tap is answered at once: the pill glides to the tapped tab and the link stays pressed. If the page is
+     not there after a moment, grey shapes stand where it will appear; after 8 seconds a card says that the
+     connection is slow. All of it is on top of the page: if the page stays after all, it is as it was. */
   var line = make("div", "rload"); line.setAttribute("aria-hidden", "true"); body.appendChild(line);
   function loading() { void line.offsetWidth; line.classList.add("on"); }
-  window.addEventListener("pageshow", function () { line.classList.remove("on"); });
-  window.addEventListener("click", function (e) {
-    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    var a = e.target.closest && e.target.closest("a[href]");
-    if (!a || a.target && a.target !== "_self" || a.hasAttribute("download") || a.getAttribute("href").charAt(0) === "#" || a.protocol.indexOf("http") !== 0 || a.origin !== location.origin) return;
-    if (a.pathname === location.pathname && a.search === location.search && a.hash) return;
-    if (/export|download|backup|\.(pdf|csv|xlsx?|docx?|zip|jpe?g|png|mp[34])$/i.test(a.pathname + a.search)) return;
+  var FILES = /export|download|attachment|template=|report-csv|generate-|(^|[\/-])files?\.php|\.(pdf|csv|xlsx?|docx?|pptx?|zip|jpe?g|png|webp|gif|mp[34])$/i;
+  var tabbar = doc.querySelector(".tabbar"), tabs = all(".tabbar-item"), pill = null, going = null, skel = null, moved = 0, left = null, loose = false;
+  var say = make("div", "sr-only"); say.setAttribute("role", "status"); body.appendChild(say);   /* there from the start: screen readers only read out changes */
+  var tabOn = tabs.filter(function (t) { return t.classList.contains("active"); })[0] || null;
+
+  function placePill(tab, glide) {
+    if (!tabbar) return;
+    if (!tab) { if (pill) { pill.remove(); pill = null; tabbar.classList.remove("has-pill"); } return; }   /* a page outside the tabs */
+    var i = tab.querySelector(".tabbar-ico").getBoundingClientRect(), b = tabbar.getBoundingClientRect();
+    if (!i.width) return;   /* no tab bar on a computer */
+    if (!pill) { pill = make("span", "tabbar-pill"); pill.setAttribute("aria-hidden", "true"); tabbar.insertBefore(pill, tabbar.firstChild); tabbar.classList.add("has-pill"); glide = false; }
+    pill.classList.toggle("is-still", !glide);
+    /* measured from the bar's corner; the icon may be a little smaller while the finger is on it */
+    pill.style.transform = "translate(" + Math.round(i.left + i.width / 2 - b.left - 28) + "px," + Math.round(i.top + i.height / 2 - b.top - 15) + "px)";
+    if (!glide) { void pill.offsetWidth; pill.classList.remove("is-still"); }
+  }
+  placePill(tabOn);
+  window.addEventListener("resize", function () { placePill(tabs.filter(function (t) { return t.classList.contains("active"); })[0]); });
+
+  function lightTab(tab) {
+    tabs.forEach(function (t) { t.classList.toggle("active", t === tab); });
+    placePill(tab, true);
+  }
+  function tabFor(a) { return tabs.filter(function (t) { return t.href && t.pathname === a.pathname; })[0]; }
+
+  function shapes(a, name) {
+    function b(w, h, more) { return '<i class="sk"' + ' style="width:' + w + ';height:' + h + (more || "") + '"></i>'; }
+    function many(n, f) { for (var s = "", i = 0; i < n; i++) s += f(i); return s; }
+    var path = a.pathname.replace(/^.*\/([^\/]*\/[^\/]*)$/, "$1"), ws = ["62%", "48%", "70%", "55%", "44%", "66%", "52%", "60%"];
+    var home = /(^|\/)(super-admin\/administration|admin\/academics|staffs\/academics|parent\/dashboard)\/(index\.php)?$/.test(a.pathname);
+    var start = !home && /\/(index\.php)?$/.test(a.pathname) && !/staffs\/assessments|settings|profile|curriculum/.test(a.pathname);
+    var form = /settings|profile|admit|compose|apply|(^|[\/_-])(add|create|edit|new|request)([_-]|\.)/.test(path);
+    function figures() { return '<div class="stats">' + many(4, function () { return '<div class="stat">' + b("60%", ".875rem") + b("45%", "1.75rem", ";margin-top:.75rem") + b("75%", ".75rem", ";margin-top:.75rem") + "</div>"; }) + "</div>"; }
+    function rows() { return '<div class="block">' + many(4, function (i) { return '<div class="sk-row">' + b("2.25rem", "2.25rem") + "<div>" + b(ws[i], ".875rem") + b(ws[i + 3], ".75rem") + "</div></div>"; }) + "</div>"; }
+    var head = '<div class="sk-head">' + (name ? "<strong></strong>" : b("11rem", "1.75rem")) + b("16rem", ".875rem") + "</div>";
+    if (home) return '<div class="hero"><div class="sk-hero">' + b("8rem", "1.25rem") + b("13rem", "2rem") + b("10rem", "1rem") + "</div></div>" + figures() + rows();
+    if (start) return head + figures() + rows();
+    if (form) return head + '<div class="block sk-form">' + many(6, function () { return "<div>" + b("7rem", ".75rem") + b("100%", "2.75rem") + "</div>"; }) + "</div>";
+    return head + b("100%", "2.75rem", ";margin-bottom:1rem;border-radius:var(--r-md)") + '<div class="block sk-list">'
+      + many(8, function (i) { return '<div class="sk-row">' + b("2.25rem", "2.25rem", ";border-radius:50%") + "<div>" + b(ws[i], ".875rem") + b(ws[7 - i], ".75rem") + "</div></div>"; }) + "</div>";
+  }
+  function showSkeleton() {
+    if (!going || skel || !main) return;
+    var focus = doc.activeElement;
+    if (body.classList.contains("menu-open")) { if (nav.contains(focus)) focus = opener; opener = null; setMenu(false); }
+    going.focus = focus && focus !== body ? focus : null;
+    skel = make("div", "skel", '<div class="skel-in" aria-hidden="true">' + shapes(going.a, going.name) + "</div>");
+    fitSkeleton();
+    skel.addEventListener("wheel", function (e) { e.preventDefault(); }, { passive: false });   /* the page behind stays where it is */
+    skel.addEventListener("click", function (e) { if (e.target.closest(".skel-slow")) return; slow(); });   /* a way back before the 8 seconds are over */
+    if (going.name && skel.querySelector(".sk-head strong")) skel.querySelector(".sk-head strong").textContent = going.name;
+    going.look = [root.classList.contains("on-hero"), root.classList.contains("is-scrolled")];
+    root.classList.toggle("on-hero", !!skel.querySelector(".hero")); root.classList.remove("is-scrolled");
+    /* what is open now goes with the page; what is opened from here on is seen as usual */
+    going.hid = all(".modal.show, .modal-backdrop, .pal, .dropdown-menu.show, .popup").filter(function (x) { return getComputedStyle(x).display !== "none"; });
+    going.hid.forEach(function (x) { x.classList.add("sk-hid"); });
+    main.inert = true; main.setAttribute("aria-hidden", "true");
+    body.classList.add("is-leaving"); body.appendChild(skel);
+    tell("Loading" + (going.name ? " " + going.name : ""));
+  }
+  function fitSkeleton() {   /* exactly over the page, also after turning the phone or folding the menu */
+    if (!skel) return;
+    var at = main.getBoundingClientRect(), css = getComputedStyle(main);
+    skel.style.left = at.left + "px"; skel.style.width = at.width + "px";
+    skel.firstChild.style.padding = css.paddingTop + " " + css.paddingRight + " 0 " + css.paddingLeft;
+  }
+  window.addEventListener("resize", fitSkeleton);
+  if (main && window.ResizeObserver) new ResizeObserver(fitSkeleton).observe(main);
+  function tell(t) { say.textContent = t; }
+  function slow() {
+    if (!going) return;
+    showSkeleton();
+    if (!skel || skel.querySelector(".skel-slow")) return;
+    clearTimeout(going.slow);
+    var c = make("div", "skel-slow", '<p><strong></strong><span></span></p><div><button type="button" class="btn btn-outline-secondary">Stay here</button><button type="button" class="btn btn-primary">Try again</button></div>');
+    var off = navigator.onLine === false, late = Date.now() - going.at > 7500;
+    c.querySelector("strong").textContent = off ? "No internet connection" : late ? "Slow connection, still loading…" : "Still loading…";
+    c.querySelector("span").textContent = off ? "Check your data or Wi-Fi, then try again." : "You can wait, or try again.";
+    var b = c.querySelectorAll("button"), url = going.a.href;
+    b[0].addEventListener("click", stay);
+    b[1].addEventListener("click", function () { c.remove(); body.classList.remove("is-slow"); going.at = Date.now(); going.slow = setTimeout(slow, 8000); skel.tabIndex = -1; skel.focus({ preventScroll: true }); window.stop(); location.href = url; });
+    skel.appendChild(c);
+    body.classList.add("is-slow");
+    tell(c.querySelector("strong").textContent + " " + c.querySelector("span").textContent);
+  }
+  function stay() { window.stop(); reset(); }
+  function reset() {
+    line.classList.remove("on");
+    if (!going) return;
+    var g = going;
+    going = null;
+    clearTimeout(g.show); clearTimeout(g.slow);
+    window.removeEventListener("beforeunload", asked);
+    g.a.classList.remove("is-going");
+    if (g.menu) { all(".rnav-link.active", nav).forEach(function (x) { x.classList.remove("active"); }); g.menu.forEach(function (x) { x.classList.add("active"); }); }
+    if (skel) { skel.remove(); skel = null; root.classList.toggle("on-hero", g.look[0]); root.classList.toggle("is-scrolled", g.look[1]); tell(""); main.inert = body.classList.contains("menu-open"); main.removeAttribute("aria-hidden"); }
+    (g.hid || []).forEach(function (x) { x.classList.remove("sk-hid"); });
+    body.classList.remove("is-leaving", "is-slow");
+    window.dispatchEvent(new Event("scroll"));   /* the top bar looks again where the page is */
+    if (g.focus && g.focus.getClientRects().length && (!doc.activeElement || doc.activeElement === body)) g.focus.focus({ preventScroll: true });
+    lightTab(tabOn);
+  }
+  function go(a) {
+    /* a load that is still running is ended first: else it goes on after "Stay" and takes the page away */
+    if (going || left || loose) { window.stop(); left = null; loose = false; }
+    if (going) reset();
+    var t = a.closest(".tabbar-item"), m = a.closest(".rnav-link"), c = a.closest(".cpanel-item"), label = (t || m || c) && (m ? a.querySelector("span:not(.nav-count)") : (t || c).lastElementChild);
+    going = { a: a, at: Date.now(), name: label ? label.textContent.trim() : "" };
+    a.classList.add("is-going");
+    t = t || tabFor(a);
+    if (t) lightTab(t);
+    if (m) { going.menu = all(".rnav-link.active", nav); going.menu.forEach(function (x) { x.classList.remove("active"); }); m.classList.add("active"); }
+    window.addEventListener("beforeunload", asked);
+    going.show = setTimeout(showSkeleton, 200);
+    going.slow = setTimeout(slow, 8000);
     loading();
+  }
+  window.addEventListener("pageshow", function () { left = null; loose = false; reset(); });
+  window.addEventListener("pagehide", function () { left = null; });
+  doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && going) stay(); });   /* Esc stops loading in every browser */
+  /* "Leave this page?" (marks or settings not saved yet): the page is shown while the person decides.
+     Listened for from the tap on, so that it comes after the page's own question. */
+  function asked(e) {
+    if (!going || !(e.defaultPrevented || typeof e.returnValue === "string" && e.returnValue)) return;
+    var a = going.a;
+    reset();
+    left = a;
+    /* runs when the question is answered: "Leave" shows the loading again; "Stay" has told us so by then */
+    setTimeout(function () {
+      if (left !== a || going) return;
+      left = null;
+      if (window.navigation) go(a);
+      else { loose = true; loading(); setTimeout(function () { if (!going) line.classList.remove("on"); }, 4000); }
+    }, 150);
+  }
+  /* the loading was stopped (the browser's own X, or "Stay"), and not by going somewhere else */
+  if (window.navigation && navigation.addEventListener) {
+    navigation.addEventListener("navigate", function () { moved++; });
+    navigation.addEventListener("navigateerror", function () {
+      left = null;
+      var g = going, at = moved;
+      setTimeout(function () { if (g && going === g && moved === at) reset(); }, 60);
+    });
+  }
+  function pageLink(e) {   /* the link that opens another page of this site in this window, or nothing */
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return null;
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.target && a.target !== "_self" || a.hasAttribute("download") || a.getAttribute("href").charAt(0) === "#" || a.protocol.indexOf("http") !== 0 || a.origin !== location.origin) return null;
+    if (a.pathname === location.pathname && a.search === location.search && a.hash) return null;
+    return FILES.test(a.pathname + a.search) ? null : a;
+  }
+  window.addEventListener("click", function (e) {
+    var a = pageLink(e);
+    if (!a) return;
+    /* a second tap on the same link would only start the loading over */
+    if (going && going.a.href === a.href && Date.now() - going.at < (window.navigation ? 8000 : 2000)) { e.preventDefault(); return; }
+    go(a);
   });
+  doc.addEventListener("touchstart", function () { }, { passive: true });   /* iPhones show the pressed look only with this */
 
   /* ---------- saving ----------
      While something is being saved, the button that was pressed says "Saving…" and a second press or
@@ -450,6 +603,7 @@
     if (!hero) return;
     function look() {
       wait = false;
+      if (document.body.classList.contains("is-leaving")) return;
       root.classList.toggle("is-scrolled", window.scrollY > 8);
       root.classList.toggle("on-hero", hero.getBoundingClientRect().bottom > 72);
     }

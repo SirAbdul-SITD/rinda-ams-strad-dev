@@ -84,12 +84,6 @@
                 <h2 class="page-title">Select Student</h2>
                 <p>Kindly select a student to add parent</p>
               </div>
-              <div class="col-auto">
-
-                <a href="admit_student.php">
-                  <button type="button" class="btn btn-primary"><span class="fe fe-plus fe-16 mr-3"></span>Add
-                    Student</button></a>
-              </div>
             </div>
 
 
