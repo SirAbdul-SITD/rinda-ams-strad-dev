@@ -1,5 +1,6 @@
 <?php
 require_once('../settings.php');
+require_once __DIR__ . '/../includes/own-islamiyyah.php';
 
 
 ?>
@@ -91,6 +92,21 @@ require_once('../settings.php');
                           $stmt->bindParam(':type2', $type2, PDO::PARAM_STR);
                           $stmt->execute();
                           $invoices = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+                          // Children the school placed in an Islamiyyah class without an invoice attend too.
+                          $billed = array_column($invoices, 'student_id', 'student_id');
+                          $st = $pdo->prepare("SELECT DISTINCT s.id AS student_id, CONCAT(s.firstName, ' ', s.lastName) AS full_name,
+                                 c.class, '' AS type, NULL AS total_amount
+                               FROM students s
+                               INNER JOIN parent_student p ON p.student_id = s.id AND p.parent_id = ? AND p.status = 1
+                               INNER JOIN classes c ON c.id IN (s.class_id, s.`2ndClass_id`) AND c.section_id = ?
+                               WHERE s.status = 1 ORDER BY s.id");
+                          $st->execute([(int) $user_id, islamiyyah_offered_section($pdo) ?? 0]);
+                          foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $row) {
+                            if (!isset($billed[$row['student_id']])) {
+                              $invoices[] = $row;
+                            }
+                          }
                         } catch (PDOException $e) {
                           // The details go to the server log, not to the page.
                           error_log('parent islamiyyah list: ' . $e->getMessage());
@@ -111,10 +127,10 @@ require_once('../settings.php');
                               <?= htmlspecialchars((string) $invoice['class'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= htmlspecialchars($displayType, ENT_QUOTES, 'UTF-8') ?>
+                              <?= $displayType !== '' ? htmlspecialchars($displayType, ENT_QUOTES, 'UTF-8') : '-' ?>
                             </td>
                             <td>
-                              <?= '₦' . number_format((float) $invoice['total_amount'], 2) ?>
+                              <?= $invoice['total_amount'] !== null ? '₦' . number_format((float) $invoice['total_amount'], 2) : 'No fees added yet' ?>
                             </td>
                           </tr>
                         <?php endforeach; ?>

@@ -32,7 +32,7 @@ $toc = [
       <p>Set your periods once and fill in each class. Teachers see their own lessons, and parents see their child's week.</p>
       <?= screen('timetable', 'Weekly class timetable with periods, subjects and teachers') ?>
       <h3>Promote the whole school in minutes</h3>
-      <p>Choose where each class goes, preview who will move, then confirm. Nobody moves up twice in the same run, Islamiyyah classes move alongside, and the latest promotion can be undone.</p>
+      <p>Choose where each class goes, preview who will move, then confirm. You are warned before anyone moves up twice in a year, Islamiyyah classes move alongside, and the latest promotion can be undone.</p>
       <?= screen('promotion', 'Promotion page showing which class each group moves to') ?>
     </section>
 
@@ -91,7 +91,7 @@ $toc = [
 
     <section class="feat" id="services">
       <h2>School services</h2>
-      <p>Parents can subscribe to the bus, meals and learning support from their portal. You see members, plans and payments.</p>
+      <p>Parents can sign up for the bus, meals, Islamiyyah and learning support from their portal. You see members, plans and payments.</p>
       <dl class="defs">
         <?php foreach ([
           'School bus' => 'Vehicles, drivers, routes and members.',
@@ -119,7 +119,7 @@ $toc = [
         <?= phone('m-results', 'Results for one child, subject by subject') ?>
         <?= phone('m-store', 'School store in the parent portal') ?>
       </div>
-      <?= checks(['Results and printable report cards', 'Fees, bank details and receipts', 'Homework, handed in online', 'Attendance and timetable', 'Messages, and a way to ask for help', 'Bus, meals, learning support and the store']) ?>
+      <?= checks(['Results and printable report cards', 'Fees, bank details and receipts', 'Homework, handed in online', 'Attendance and timetable', 'Messages, and a way to ask for help', 'Bus, meals, Islamiyyah and the store']) ?>
     </section>
 
     <section class="feat" id="settings">

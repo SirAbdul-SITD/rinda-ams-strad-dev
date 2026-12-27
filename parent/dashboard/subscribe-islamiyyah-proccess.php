@@ -20,6 +20,20 @@ if (!parent_owns_student($pdo, $user_id, $_POST['id'])) {
     exit;
 }
 
+// Bill only what the parent was shown: the fees or the term may have changed since the page opened.
+try {
+    $lines = islamiyyah_bill(islamiyyah_fees_for($pdo, (int) $_POST['class'], $_POST['days']), max(1, min(3, (int) $term)));
+    $due = array_sum(array_column($lines, 1));
+} catch (Throwable $e) {
+    error_log('parent islamiyyah price check: ' . $e->getMessage());
+    echo json_encode(['success' => false, 'message' => 'Something went wrong. Please try again.']);
+    exit;
+}
+if ($lines && abs($due - (float) (is_string($_POST['shown_total'] ?? null) ? $_POST['shown_total'] : 0)) > 0.005) {
+    echo json_encode(['success' => false, 'message' => 'The fees have changed. Please refresh the page and check the new price.']);
+    exit;
+}
+
 $result = islamiyyah_enrol($pdo, (int) $_POST['id'], (int) $_POST['class'], $_POST['days'], (string) $curr_session, (int) $term, (int) $user_id);
 if (!$result['success'] && preg_match('/already|No Islamiyyah fees/', $result['message'])) {
     $result['message'] .= ' Please contact the school for help.';

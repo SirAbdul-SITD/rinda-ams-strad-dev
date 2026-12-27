@@ -3,6 +3,12 @@
  * The whole menu of the parent portal, in one place (see includes/ui.php).
  * Addresses are written from the parent/ folder. Parents get one simple list, no module strip.
  */
+require_once __DIR__ . '/own-islamiyyah.php';
+// Islamiyyah shows only at schools that offer it.
+$islamiyyahMenu = islamiyyah_in_menu($GLOBALS['pdo'] ?? null, (int) ($GLOBALS['user_id'] ?? 0))
+    ? [['label' => 'Islamiyyah', 'href' => 'dashboard/islamiyyah.php', 'icon' => 'moon', 'match' => ['dashboard/subscribe-islamiyyah.php']]]
+    : [];
+
 return [
     'home' => 'dashboard/index.php',
 
@@ -39,6 +45,7 @@ return [
             ['label' => 'Breakfast', 'href' => 'dashboard/breakfast.php', 'icon' => 'coffee', 'match' => ['dashboard/subscribe-breakfast.php']],
             ['label' => 'Lunch', 'href' => 'dashboard/lunch.php', 'icon' => 'sun', 'match' => ['dashboard/subscribe-lunch.php']],
             ['label' => 'School shuttle', 'href' => 'dashboard/shuttle.php', 'icon' => 'truck', 'match' => ['dashboard/subscribe-shuttle.php']],
+            ...$islamiyyahMenu,
             ['label' => 'Learning support plan (IEP)', 'href' => 'dashboard/iep.php', 'icon' => 'star', 'match' => ['dashboard/subscribe-iep.php']],
             ['label' => 'Support teacher (Shadow)', 'href' => 'dashboard/shadow.php', 'icon' => 'user-check', 'match' => ['dashboard/subscribe-shadow.php']],
             ['heading' => 'Store'],

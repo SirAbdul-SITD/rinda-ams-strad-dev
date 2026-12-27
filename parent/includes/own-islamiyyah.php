@@ -14,6 +14,93 @@ if (!function_exists('islamiyyah_enrol')) {
     }
 
     /**
+     * The Islamiyyah section as parents see it, or null when the school has none. (The plain id above
+     * falls back to 3, which at some schools is an ordinary section; here it must have Islamiyyah fees.)
+     */
+    function islamiyyah_offered_section(PDO $pdo): ?int
+    {
+        $id = $pdo->query("SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1")->fetchColumn();
+        if ($id !== false) {
+            return (int) $id;
+        }
+        $has = $pdo->query('SELECT 1 FROM classes c INNER JOIN islamiyyah_fees f ON f.class_id = c.id WHERE c.section_id = 3 LIMIT 1')->fetchColumn();
+        return $has ? 3 : null;
+    }
+
+    /**
+     * The invoices an enrolment makes: [fee row, amount, validity, term] each.
+     * Used for the bill itself and for the price shown before enrolling, so they always agree.
+     */
+    function islamiyyah_bill(array $fees, int $term): array
+    {
+        $lines = [];
+        foreach ($fees as $fee) {
+            $perTerm = [1 => (float) $fee['first_term'], 2 => (float) $fee['second_term'], 3 => (float) $fee['third_term']];
+            if (array_sum($perTerm) == 0) {
+                if ((float) $fee['annual'] > 0) {
+                    $lines[] = [$fee, (float) $fee['annual'], 'Annual', $term]; // annual-only fee: once
+                }
+                continue;
+            }
+            for ($t = $term; $t <= 3; $t++) {
+                if ($perTerm[$t] > 0) {
+                    $lines[] = [$fee, $perTerm[$t], 'Per Term', $t];
+                }
+            }
+        }
+        return $lines;
+    }
+
+    /** The fees that apply to a class: school fees for the days chosen, and every other fee. */
+    function islamiyyah_fees_for(PDO $pdo, int $classId, string $days): array
+    {
+        $feeType = $days === 'Weekdays & Weekends' ? 'School Fees (Weekdays & Weekends)' : 'School Fees (Weekends)';
+        $st = $pdo->prepare("SELECT id, type, first_term, second_term, third_term, annual FROM islamiyyah_fees
+            WHERE class_id = ? AND (type = ? OR type NOT LIKE 'School Fees%') ORDER BY id");
+        $st->execute([$classId, $feeType]);
+        return $st->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /** Islamiyyah classes a parent can enrol in: active, with fees set. */
+    function islamiyyah_open_classes(PDO $pdo): array
+    {
+        $section = islamiyyah_offered_section($pdo);
+        if ($section === null) {
+            return [];
+        }
+        $st = $pdo->prepare('SELECT c.id, c.class FROM classes c WHERE c.section_id = ? AND c.status = 1
+            AND EXISTS (SELECT 1 FROM islamiyyah_fees f WHERE f.class_id = c.id) ORDER BY c.class');
+        $st->execute([$section]);
+        return $st->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /** Show Islamiyyah in this parent's menu? Yes when a class is open, or their child already attends. */
+    function islamiyyah_in_menu(?PDO $pdo, int $parentId): bool
+    {
+        if (!$pdo) {
+            return false;
+        }
+        try {
+            if (islamiyyah_open_classes($pdo)) {
+                return true;
+            }
+            $section = islamiyyah_offered_section($pdo);
+            if ($section === null) {
+                return false;
+            }
+            $st = $pdo->prepare('SELECT 1 FROM students s
+                INNER JOIN parent_student p ON p.student_id = s.id AND p.parent_id = ? AND p.status = 1
+                INNER JOIN classes c ON c.id IN (s.class_id, s.`2ndClass_id`) AND c.section_id = ?
+                WHERE s.status = 1 LIMIT 1');
+            $st->execute([$parentId, $section]);
+            return (bool) $st->fetchColumn();
+        } catch (Throwable $e) {
+            error_log('islamiyyah menu: ' . $e->getMessage());
+            return false;
+        }
+    }
+
+    /**
      * Enrol and invoice for the rest of the session. Everything is saved or
      * nothing is. Returns ['success' => bool, 'message' => string, 'name' => ?, 'amount' => ?].
      */
@@ -65,12 +152,7 @@ if (!function_exists('islamiyyah_enrol')) {
                 return $no($student['full_name'] . ' already attends a second class. Remove that class first, then enroll in Islamiyyah.');
             }
 
-            // School fees depend on the days chosen; every other Islamiyyah fee always applies.
-            $feeType = $days === 'Weekdays & Weekends' ? 'School Fees (Weekdays & Weekends)' : 'School Fees (Weekends)';
-            $st = $pdo->prepare("SELECT id, type, first_term, second_term, third_term, annual FROM islamiyyah_fees
-                WHERE class_id = ? AND (type = ? OR type NOT LIKE 'School Fees%') ORDER BY id");
-            $st->execute([$classId, $feeType]);
-            $fees = $st->fetchAll(PDO::FETCH_ASSOC);
+            $fees = islamiyyah_fees_for($pdo, $classId, $days);
             if (!$fees) {
                 return $no('No Islamiyyah fees are set for this class yet.');
             }
@@ -85,25 +167,15 @@ if (!function_exists('islamiyyah_enrol')) {
             $insert = $pdo->prepare('INSERT INTO fees_invoices (fee_id, invoice_ref, student_id, class_id, type, amount, validity, session, term)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
             $total = 0.0;
-            $bill = function (array $fee, float $amount, string $validity, int $t) use ($insert, $studentId, $classId, $session, &$total): void {
-                if ($amount > 0) {
-                    $insert->execute([(int) $fee['id'], 'GHA_inv' . time() . bin2hex(random_bytes(3)), $studentId, $classId,
-                        $fee['type'], $amount, $validity, $session, $t]);
-                    $total += $amount;
-                }
-            };
+            foreach (islamiyyah_bill($fees, $term) as [$fee, $amount, $validity, $t]) {
+                $insert->execute([(int) $fee['id'], 'GHA_inv' . time() . bin2hex(random_bytes(3)), $studentId, $classId,
+                    $fee['type'], $amount, $validity, $session, $t]);
+                $total += $amount;
+            }
             $schoolFeeId = null;
             foreach ($fees as $fee) {
                 if (strpos((string) $fee['type'], 'School Fees') === 0) {
                     $schoolFeeId = (int) $fee['id'];
-                }
-                $perTerm = [1 => (float) $fee['first_term'], 2 => (float) $fee['second_term'], 3 => (float) $fee['third_term']];
-                if (array_sum($perTerm) == 0) {
-                    $bill($fee, (float) $fee['annual'], 'Annual', $term); // annual-only fee: once
-                    continue;
-                }
-                for ($t = $term; $t <= 3; $t++) {
-                    $bill($fee, $perTerm[$t], 'Per Term', $t);
                 }
             }
 

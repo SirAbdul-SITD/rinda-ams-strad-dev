@@ -1,6 +1,21 @@
 <?php
 require '../settings.php';
+require_once __DIR__ . '/../includes/own-islamiyyah.php';
 
+// The price of each class and choice of days, so parents see it before they enroll.
+$islClasses = $islPrices = [];
+try {
+  $islClasses = islamiyyah_open_classes($pdo);
+  foreach ($islClasses as $c) {
+    foreach (['Weekends Only', 'Weekdays & Weekends'] as $d) {
+      $lines = islamiyyah_bill(islamiyyah_fees_for($pdo, (int) $c['id'], $d), max(1, min(3, (int) $term)));
+      $islPrices[(int) $c['id']][$d] = array_sum(array_column($lines, 1));
+    }
+  }
+} catch (Throwable $e) {
+  error_log('parent islamiyyah prices: ' . $e->getMessage());
+  $islClasses = $islPrices = [];
+}
 ?>
 
 <!doctype html>
@@ -228,7 +243,7 @@ require '../settings.php';
                               <label for="child">Child</label>
                               <select class="form-control select1" required name="id" id="child">
                                 <?php
-                                $sql = "SELECT DISTINCT s.firstName, s.id, s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class
+                                $sql = "SELECT DISTINCT s.firstName, s.id, s.admission_no, s.class_id, s.`2ndClass_id` AS second_id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class
                                   FROM students s
                                   INNER JOIN classes c ON s.class_id = c.id
                                   INNER JOIN parent_student p ON p.student_id = s.id
@@ -246,7 +261,10 @@ require '../settings.php';
                                   foreach ($students as $student) :
                                     $child_name = htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8');
                                     $child_id = (int) $student['id'];
-                                    echo "<option value='$child_id'>$child_name</option>";
+                                    // The Islamiyyah class the child is already in, so it is chosen for the parent.
+                                    $in = array_intersect([(int) $student['second_id'], (int) $student['class_id']], array_map('intval', array_column($islClasses, 'id')));
+                                    $child_class = $in ? reset($in) : '';
+                                    echo "<option value='$child_id' data-class='$child_class'>$child_name</option>";
                                   endforeach;
                                 }
                                 ?>
@@ -264,17 +282,15 @@ require '../settings.php';
                               <label for="pick_class">Class</label>
                               <select class="form-control select1" required name="class" id="pick_class">
                                 <?php
-                                $query = "SELECT * FROM classes WHERE section_id = 3";
-                                $stmt = $pdo->query($query);
-                                $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                                $classes = $islClasses;
 
                                 if (count($classes) === 0) {
-                                  echo '<option value="" selected disabled>None</option>';
+                                  echo '<option value="" selected disabled>No class is open yet. Please ask the school.</option>';
                                 } else {
                                   echo "<option value='' selected disabled>Select Class</option>";
                                   foreach ($classes as $class) :
-                                    $islamiyyah_class_id = $class['id'];
-                                    $islamiyyah_class_name = $class['class'];
+                                    $islamiyyah_class_id = (int) $class['id'];
+                                    $islamiyyah_class_name = htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8');
                                     echo "<option value='$islamiyyah_class_id'>$islamiyyah_class_name</option>";
                                   endforeach;
                                 }
@@ -295,7 +311,9 @@ require '../settings.php';
                             </div>
                           </div> <!-- /.col -->
                         </div>
-                      <button type="submit" class="btn btn-primary btn-block">Enroll In Islamiyyah</button>
+                      <input type="hidden" name="shown_total" id="shown_total" value="">
+                      <p id="islPrice" role="status" aria-live="polite"></p>
+                      <button type="submit" class="btn btn-primary btn-block">Enroll in Islamiyyah</button>
                     </form>
 
                   </div> <!-- .card-body -->
@@ -437,8 +455,26 @@ require '../settings.php';
 
 
     $(document).ready(function() {
+      var prices = <?= json_encode((object) $islPrices, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+      function price() {
+        var c = prices[$('#pick_class').val()];
+        var p = c && c[$('#pick_days').val()];
+        return p ? '\u20A6' + Number(p).toLocaleString('en-NG', { minimumFractionDigits: 2 }) : '';
+      }
+      $('#child').on('change', function() {
+        var c = $('#child option:selected').data('class');
+        if (c) $('#pick_class').val(String(c)).trigger('change');
+      });
+      $('#pick_class, #pick_days').on('change', function() {
+        var p = price(), c = prices[$('#pick_class').val()];
+        $('#shown_total').val(p ? c[$('#pick_days').val()] : '');
+        $('#islPrice').text(p ? 'Fees for the rest of this session: ' + p + '. They are added to your Fees page when you enroll.' : '');
+      });
+
       $('#results').submit(function(event) {
         event.preventDefault(); // Prevent the default form submission
+        var p = price();
+        if (!confirm('Enroll ' + $('#child option:selected').text().trim() + ' in Islamiyyah?' + (p ? ' Fees of ' + p + ' will be added to your Fees page.' : ''))) return;
 
         // Serialize form data
         var formData = $(this).serialize();

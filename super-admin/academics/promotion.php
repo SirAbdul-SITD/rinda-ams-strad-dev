@@ -110,6 +110,43 @@ $planChanges = function (array $moves, bool $include2nd, bool $lock) use ($pdo):
     return $changes;
 };
 
+/**
+ * Students in $changes who were already promoted: "field:studentId" => ['at' => date, 'batch' => id]
+ * of their latest move. That is anyone moved in the last 8 months by a promotion that was not undone
+ * and who is not back in the class they started from. Comparing with the starting class (not the
+ * exact class they went to) still knows a student who was put in another arm by hand afterwards,
+ * and does not hold back one who was moved up by mistake and returned.
+ * Months, not the session name: schools promote both before and after they
+ * change the session, and next year's promotion must not be mistaken for a repeat.
+ */
+$movedBefore = function (array $changes) use ($pdo): array {
+    if (!$changes) {
+        return [];
+    }
+    $start = $latest = [];
+    $rows = $pdo->query('SELECT l.batch_id, l.student_id, l.field, l.old_class_id, b.created_at
+        FROM student_promotion_log l INNER JOIN student_promotion_batches b ON b.id = l.batch_id
+        WHERE b.undone_at IS NULL AND b.created_at >= NOW() - INTERVAL 8 MONTH
+          AND l.old_class_id IS NOT NULL AND l.new_class_id IS NOT NULL AND l.new_class_id <> l.old_class_id
+        ORDER BY l.batch_id, l.id');
+    foreach ($rows as $r) {
+        $key = $r['field'] . ':' . $r['student_id'];
+        $start[$key] = $start[$key] ?? (int) $r['old_class_id'];
+        $latest[$key] = ['at' => (string) $r['created_at'], 'batch' => (int) $r['batch_id']];
+    }
+    $found = [];
+    foreach ($changes as $c) {
+        $key = $c['field'] . ':' . $c['student_id'];
+        if (isset($start[$key]) && $start[$key] !== (int) $c['source']) {
+            $found[$key] = $latest[$key];
+        }
+    }
+    return $found;
+};
+$changeKey = fn(array $c): string => $c['field'] . ':' . $c['student_id'];
+$moveAgain = !empty($_POST['again']); // the owner ticked "move them up again too"
+$seenBatch = (int) ($_POST['seen_batch'] ?? 0); // the newest promotion when the preview was shown
+
 // ---------- Read the request (preview and confirm share it) ----------
 $mode = ($_POST['mode'] ?? $_GET['mode'] ?? 'school') === 'class' ? 'class' : 'school';
 // Second classes move with the mapping unless unticked (one-class mode picks them per student).
@@ -166,8 +203,25 @@ if (($_POST['action'] ?? '') === 'promote' && !$errors && $moves) {
         if (!$changes) {
             throw new RuntimeException('No students to promote. The classes may have changed; please preview again.');
         }
+        // Students already promoted this year stay where they are unless the owner said otherwise.
+        // The tick covers only the students in that preview, not any moved since (someone else
+        // promoting at the same time, or the same form sent again with the Back button).
+        $leftOut = 0;
+        if ($already = $movedBefore($changes)) {
+            $total = count($changes);
+            $changes = array_values(array_filter($changes, fn($c) => !isset($already[$changeKey($c)])
+                || ($moveAgain && $already[$changeKey($c)]['batch'] <= $seenBatch)));
+            $leftOut = $total - count($changes);
+            if (!$changes) {
+                throw new RuntimeException('Nothing was changed. All of these students were already promoted this year.');
+            }
+        }
+        $movedFrom = array_column($changes, 'source', 'source');
         $summary = [];
         foreach ($moves as [$src, $t]) {
+            if (!isset($movedFrom[$src])) {
+                continue; // nobody moved from this class
+            }
             $summary[] = $className($src) . ' → ' . $targetLabel($t);
         }
         $pdo->prepare('INSERT INTO student_promotion_batches (mode, session, summary, students_moved, created_by)
@@ -197,7 +251,8 @@ if (($_POST['action'] ?? '') === 'promote' && !$errors && $moves) {
         }
         $pdo->commit();
         $_SESSION['promotion_flash'] = ['type' => 'success', 'message' => count($changes)
-            . ' class placement(s) updated. You can undo this batch below if something is wrong.'];
+            . ' class placement(s) updated.' . ($leftOut ? " $leftOut already promoted this year were left where they are." : '')
+            . ' You can undo this batch below if something is wrong.'];
     } catch (Throwable $e) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
@@ -225,7 +280,7 @@ if (($_POST['action'] ?? '') === 'undo') {
         $rows = $pdo->prepare('SELECT * FROM student_promotion_log WHERE batch_id = ? ORDER BY id DESC');
         $rows->execute([$batchId]);
         $restored = 0;
-        $skipped = 0;
+        $skipped = [];
         foreach ($rows->fetchAll(PDO::FETCH_ASSOC) as $r) {
             // Only restore students still exactly as this batch left them.
             if ($r['field'] === 'class_id') {
@@ -239,14 +294,20 @@ if (($_POST['action'] ?? '') === 'undo') {
                 $st->execute([$r['old_class_id'], $r['old_multi'], (int) $user_id, $r['student_id'],
                     $r['new_class_id'], $r['new_multi']]);
             }
-            $st->rowCount() > 0 ? $restored++ : $skipped++;
+            $st->rowCount() > 0 ? $restored++ : $skipped[(int) $r['student_id']] = (int) $r['student_id'];
         }
         $pdo->prepare('UPDATE student_promotion_batches SET undone_at = NOW(), undone_by = ? WHERE id = ?')
             ->execute([(int) $user_id, $batchId]);
         $pdo->commit();
         $msg = "Promotion undone: $restored placement(s) restored.";
         if ($skipped) {
-            $msg .= " $skipped were left alone because they were changed after the promotion.";
+            // The undone batch no longer protects them, so say who they are.
+            $in = implode(',', array_slice($skipped, 0, 15));
+            $names = $pdo->query("SELECT CONCAT(firstName, ' ', lastName) FROM students WHERE id IN ($in) ORDER BY firstName, lastName")
+                ->fetchAll(PDO::FETCH_COLUMN);
+            $msg .= ' ' . count($skipped) . ' student(s) were left alone because they were changed after the promotion: '
+                . implode(', ', $names) . (count($skipped) > 15 ? ' and others' : '')
+                . '. Please check their classes before you promote again.';
         }
         $_SESSION['promotion_flash'] = ['type' => $skipped ? 'warning' : 'success', 'message' => $msg];
     } catch (Throwable $e) {
@@ -263,12 +324,21 @@ if (($_POST['action'] ?? '') === 'undo') {
 
 // ---------- Preview ----------
 $preview = null;
+$already = [];
 if (($_POST['action'] ?? '') === 'preview' && !$errors && $moves) {
     try {
         $preview = $planChanges($moves, $include2nd, false);
         if (!$preview) {
             $errors[] = 'No active students are in the chosen class(es).';
             $preview = null;
+        } else {
+            try {
+                $seenBatch = (int) $pdo->query('SELECT MAX(id) FROM student_promotion_batches')->fetchColumn();
+                $already = $movedBefore($preview);
+            } catch (PDOException $e) {
+                // No history tables yet (said below); confirming is refused without them.
+                error_log('promotion history: ' . $e->getMessage());
+            }
         }
     } catch (PDOException $e) {
         error_log('promotion preview: ' . $e->getMessage());
@@ -301,6 +371,18 @@ $latestOpen = 0;
 foreach ($batches as $b) {
     if ($b['undone_at'] === null) {
         $latestOpen = max($latestOpen, (int) $b['id']);
+    }
+}
+
+// The last whole-school promotion that still stands, for the notice above the form.
+$lastSchool = null;
+if ($mode === 'school' && $preview === null) {
+    try {
+        $lastSchool = $pdo->query("SELECT created_at, students_moved FROM student_promotion_batches
+            WHERE mode = 'school' AND undone_at IS NULL AND created_at >= NOW() - INTERVAL 8 MONTH
+            ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC) ?: null;
+    } catch (PDOException $e) {
+        // Table missing until the migration is run (said below).
     }
 }
 
@@ -349,16 +431,14 @@ rinda_ui_menu();
 
         <?php if ($preview !== null): ?>
           <?php
-          $groups = [];
+          $groups = $repeats = [];
           foreach ($preview as $c) {
-              $groups[$c['source'] . '|' . $c['target'] . '|' . $c['field']][] = $c;
+              $g = $c['source'] . '|' . $c['target'] . '|' . $c['field'];
+              isset($already[$changeKey($c)]) ? $repeats[$g][] = $c : $groups[$g][] = $c;
           }
-          ?>
-          <div class="card shadow border-warning mb-4">
-            <div class="card-header"><strong>Preview: please check before confirming</strong></div>
-            <div class="card-body">
-              <p><?= count(array_unique(array_column($preview, 'student_id'))) ?> student(s) will be updated:</p>
-              <?php foreach ($groups as $rows):
+          $fresh = array_filter($preview, fn($c) => !isset($already[$changeKey($c)]));
+          $groupList = function (array $groups) use ($h, $className, $targetLabel): void {
+              foreach ($groups as $rows):
                   $first = $rows[0]; ?>
                 <details class="mb-2">
                   <summary>
@@ -372,7 +452,28 @@ rinda_ui_menu();
                     <?php endforeach; ?>
                   </ul>
                 </details>
-              <?php endforeach; ?>
+              <?php endforeach;
+          };
+          ?>
+          <div class="card shadow border-warning mb-4">
+            <div class="card-header"><strong>Preview: please check before confirming</strong></div>
+            <div class="card-body">
+              <?php if ($fresh): ?>
+                <p><?= count($fresh) ?> class placement(s) will be updated:</p>
+                <?php $groupList($groups); ?>
+              <?php endif; ?>
+              <?php if ($repeats):
+                  $repeatCount = count($preview) - count($fresh); ?>
+                <div class="alert alert-warning <?= $fresh ? 'mt-3' : '' ?> mb-0" id="repeatWarning">
+                  <p class="mb-2"><strong><?= $repeatCount ?> class placement(s) were already moved up this year</strong>
+                    (last on <?= $h(date('j F Y', strtotime(max(array_column($already, 'at'))))) ?>). They will stay as they are, so nobody skips a class by mistake.</p>
+                  <?php $groupList($repeats); ?>
+                  <div class="custom-control custom-checkbox mt-3">
+                    <input type="checkbox" class="custom-control-input" id="again" name="again" value="1" form="confirmForm">
+                    <label class="custom-control-label" for="again">Move these <?= $repeatCount ?> up again too</label>
+                  </div>
+                </div>
+              <?php endif; ?>
               <?php if (in_array('graduate', array_column($preview, 'target'), true)): ?>
                 <p class="text-muted small mt-3 mb-0">Graduating students are disabled (kept with their last class for records);
                   a graduating Islamiyyah second class is removed from the student.</p>
@@ -383,6 +484,7 @@ rinda_ui_menu();
                 <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
                 <input type="hidden" name="action" value="promote">
                 <input type="hidden" name="mode" value="<?= $h($mode) ?>">
+                <input type="hidden" name="seen_batch" value="<?= (int) $seenBatch ?>">
                 <?php if ($mode === 'school'): ?>
                   <?php if ($include2nd): ?><input type="hidden" name="include2nd" value="1"><?php endif; ?>
                   <?php foreach ($formTargets as $src => $t): ?>
@@ -395,7 +497,7 @@ rinda_ui_menu();
                     <input type="hidden" name="pick[]" value="<?= $h($pk) ?>">
                   <?php endforeach; ?>
                 <?php endif; ?>
-                <button type="submit" class="btn btn-warning" id="confirmPromotion">Confirm promotion</button>
+                <button type="submit" class="btn btn-warning" id="confirmPromotion"<?= $fresh ? '' : ' data-needs-again' ?>>Confirm promotion</button>
               </form>
               <a href="promotion.php?mode=<?= $h($mode) ?><?= $mode === 'class' ? '&source=' . (int) $singleSource : '' ?>" class="btn btn-link">Cancel</a>
             </div>
@@ -407,6 +509,13 @@ rinda_ui_menu();
           <li class="nav-item"><a class="nav-link<?= $mode === 'class' ? ' active' : '' ?>" href="promotion.php?mode=class">One class</a></li>
         </ul>
 
+        <?php if ($lastSchool): ?>
+          <div class="alert alert-warning">
+            <strong>A whole-school promotion was already run on <?= $h(date('j F Y', strtotime($lastSchool['created_at']))) ?></strong>
+            and moved <?= (int) $lastSchool['students_moved'] ?> student(s). The classes are listed under Recent promotions below.
+            If you promote again now, students who already moved up are left where they are unless you choose to move them a second time.
+          </div>
+        <?php endif; ?>
         <?php if ($mode === 'school'): ?>
           <form method="post" class="card shadow mb-4" id="schoolForm">
             <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
@@ -542,7 +651,14 @@ $extraScripts = <<<'JS'
 $(function () {
   $('#tickAll').on('click', function (e) { e.preventDefault(); $('.pick').prop('checked', true); });
   $('#untickAll').on('click', function (e) { e.preventDefault(); $('.pick').prop('checked', false); });
+  // Everyone in the preview was already promoted: nothing to confirm until the box is ticked.
+  var needsAgain = $('#confirmPromotion[data-needs-again]');
+  needsAgain.prop('disabled', !$('#again').prop('checked'));
+  $('#again').on('change', function () { needsAgain.prop('disabled', !this.checked); });
   $('#confirmForm').on('submit', function () {
+    if ($('#again').prop('checked')) {
+      return confirm('Some of these students were already promoted this year and will move up a SECOND time. Are you sure?');
+    }
     return confirm('Move these students now? You can undo the latest promotion afterwards.');
   });
   $(document).on('submit', '.undo-form', function () {
