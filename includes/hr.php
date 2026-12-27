@@ -154,8 +154,9 @@ if (!function_exists('hr_ensure')) {
             $pdo->exec("ALTER TABLE staffs_attendance ADD COLUMN source VARCHAR(20) NULL DEFAULT NULL");
             $pdo->exec("UPDATE staffs_attendance SET source = 'fingerprint' WHERE notes IN ('Fingerprint', 'No fingerprint')");
         }
-        // One row per staff per day. Older data may hold duplicates: those are cleaned by the
-        // migration (keeps the latest); until then the key is simply not added.
+        // One row per staff per day. Older data may hold duplicates: the key is then simply not
+        // added and nothing is deleted. The owner can remove the duplicates (keeping the latest)
+        // with the optional clean-up in Settings > Database update.
         $hasKey = $pdo->query("SHOW INDEX FROM staffs_attendance WHERE Key_name = 'uq_staff_date'")->fetch();
         if (!$hasKey && !$pdo->query('SELECT 1 FROM staffs_attendance GROUP BY staff_id, date HAVING COUNT(*) > 1 LIMIT 1')->fetch()) {
             $pdo->exec('ALTER TABLE staffs_attendance ADD UNIQUE KEY uq_staff_date (staff_id, date)');
@@ -523,6 +524,17 @@ if (!function_exists('hr_ensure')) {
      */
     function hr_generate(PDO $pdo, string $month, ?int $departmentId, bool $recalculate, ?string $paymentDate = null): array
     {
+        // Callers pass on what a form sent: only a real month (YYYY-MM) and, when given, a real
+        // calendar date (YYYY-MM-DD) may reach the payroll tables. Nothing is touched otherwise.
+        if (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $month)) {
+            throw new InvalidArgumentException('Payroll month must look like 2026-01.');
+        }
+        $paymentDate = trim((string) $paymentDate);
+        if ($paymentDate === '') {
+            $paymentDate = null;
+        } elseif (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $paymentDate, $pd) || !checkdate((int) $pd[2], (int) $pd[3], (int) $pd[1])) {
+            throw new InvalidArgumentException('Payroll payment date must be a real date like 2026-01-31.');
+        }
         hr_ensure($pdo);
         $settings = hr_settings($pdo);
         $first = $month . '-01';

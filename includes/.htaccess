@@ -1,0 +1,13 @@
+# Shared PHP code, loaded by the portals' pages; never opened from the web.
+# (The scripts in js/ and the data files stay reachable.)
+<IfModule mod_authz_core.c>
+  <FilesMatch "\.php$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "\.php$">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>

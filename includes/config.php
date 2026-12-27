@@ -79,6 +79,47 @@ error_reporting(E_ALL);
 require_once __DIR__ . '/session.php';
 secure_session_settings();
 
+/*
+ * Browser safety headers for every page that loads this file:
+ * - nosniff: a file is used as the type the server names, never a guessed one.
+ * - SAMEORIGIN: another website cannot show these pages inside a frame (to trick
+ *   someone into clicking). The app's own print / preview frames still work.
+ *   The public admissions form (application/) is left as it was, because a
+ *   school may show it inside its own website.
+ * - Referrer-Policy: other websites are told the site's address only, never the
+ *   page address (which can carry ids).
+ * A page may send a stricter value afterwards (the sign-in pages send DENY).
+ */
+if (PHP_SAPI !== 'cli' && !headers_sent()) {
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    $appScript = (string) (realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')) ?: '');
+    if (strpos($appScript, dirname(__DIR__) . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR) !== 0) {
+        header('X-Frame-Options: SAMEORIGIN');
+    }
+    unset($appScript);
+}
+
+/*
+ * Time zone (optional). Without APP_TIMEZONE in .env nothing changes: PHP keeps
+ * the server's time zone and the database keeps its own. With, for example,
+ * APP_TIMEZONE=Africa/Lagos, PHP's dates and the database connection (NOW(),
+ * CURDATE(), CURRENT_TIMESTAMP) both use that zone, so "today" and saved times
+ * follow the school's clock on any host.
+ */
+$appTimezone = trim((string) ($_ENV_CONFIG['APP_TIMEZONE'] ?? ''));
+if ($appTimezone !== '' && !in_array($appTimezone, timezone_identifiers_list(), true)) {
+    error_log('APP_TIMEZONE "' . $appTimezone . '" in .env is not a known time zone (example: Africa/Lagos); it is ignored.');
+    $appTimezone = '';
+}
+if (!defined('APP_TIMEZONE')) {
+    define('APP_TIMEZONE', $appTimezone);
+}
+if (APP_TIMEZONE !== '') {
+    date_default_timezone_set(APP_TIMEZONE);
+}
+unset($appTimezone);
+
 /**
  * Create a PDO database connection with secure defaults.
  */
@@ -95,6 +136,15 @@ function create_pdo(): PDO
                 PDO::ATTR_EMULATE_PREPARES   => false,
             ]
         );
+        if (APP_TIMEZONE !== '') {
+            // The same zone for NOW() / CURRENT_TIMESTAMP on this connection. Sent as the zone's
+            // current UTC offset (e.g. +01:00): every server accepts that, zone names need extra tables.
+            try {
+                $pdo->exec("SET time_zone = '" . date('P') . "'");
+            } catch (Throwable $e) {
+                error_log('APP_TIMEZONE: the database did not accept the time zone: ' . $e->getMessage());
+            }
+        }
         return $pdo;
     } catch (PDOException $e) {
         error_log('Database Connection Error: ' . $e->getMessage());

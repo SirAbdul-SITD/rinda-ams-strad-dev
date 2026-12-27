@@ -22,7 +22,15 @@ function result_is_past_term(PDO $pdo, $session, $term): bool
             return false;
         }
     }
-    return !((string) ($cur['curr_session'] ?? '') === (string) $session && (string) ($cur['term_id'] ?? '') === (string) $term);
+    // Compared the way the database compares them when it looks up marks: the session
+    // ignores letter case and spaces at the end, the term is a number ('01' and ' 1' are
+    // term 1). Another spelling of the current term is therefore still the current term.
+    if (!is_scalar($session) || !is_scalar($term)) {
+        return true;
+    }
+    $sameSession = strcasecmp(rtrim((string) ($cur['curr_session'] ?? '')), rtrim((string) $session)) === 0;
+    $sameTerm = is_numeric($cur['term_id'] ?? null) && (float) $cur['term_id'] === (float) trim((string) $term);
+    return !($sameSession && $sameTerm);
 }
 
 /**

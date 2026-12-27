@@ -117,15 +117,50 @@ if (!function_exists('acct_ensure')) {
             || strcasecmp($typedPassword, (string) ($user['email'] ?? '')) === 0;
     }
 
+    /**
+     * True when a parent signed in with their own phone number as the password. Accounts the
+     * school makes for parents start that way (email + phone number is all it takes to get in),
+     * so the parent is asked to choose a private password before using the portal.
+     * Spaces, "+", brackets and dashes do not count, and +234 803... is the same as 0803...
+     */
+    function parent_needs_new_password(array $user, string $typedPassword): bool
+    {
+        $phone = trim((string) ($user['phoneNumber'] ?? ''));
+        $typed = trim($typedPassword);
+        if ($phone === '' || $typed === '') {
+            return false;
+        }
+        if (strcasecmp($typed, $phone) === 0) {
+            return true;
+        }
+        if (preg_match('/[^\d\s+().\-]/', $typed)) {
+            return false; // has letters or other signs: a password the parent made up
+        }
+        $t = preg_replace('/\D+/', '', $typed);
+        $p = preg_replace('/\D+/', '', $phone);
+        if ($t === '' || $p === '') {
+            return false;
+        }
+        return $t === $p || (strlen($t) >= 10 && strlen($p) >= 10 && substr($t, -10) === substr($p, -10));
+    }
+
     /** Sets a new password for an account and ends any pending reset links. */
     function acct_set_password(PDO $pdo, string $type, int $id, string $pw): void
     {
         acct_ensure($pdo);
         $table = ACCT_TABLES[$type];
         $extra = $type === 'staff' ? ', must_change_password = 0' : '';
-        $pdo->prepare("UPDATE $table SET password = ?$extra WHERE id = ?")->execute([password_hash($pw, PASSWORD_DEFAULT), $id]);
+        $hash = password_hash($pw, PASSWORD_DEFAULT);
+        $pdo->prepare("UPDATE $table SET password = ?$extra WHERE id = ?")->execute([$hash, $id]);
         $pdo->prepare('UPDATE account_password_resets SET used_at = NOW() WHERE account_type = ? AND account_id = ? AND used_at IS NULL')
             ->execute([$type, $id]);
+        // Every other device signed in to this account is signed out at its next page
+        // (includes/session-check.php). The one that made the change stays signed in.
+        $portal = (string) ($_SESSION['portal'] ?? '');
+        if ((int) ($_SESSION['user_id'] ?? 0) === $id && (ACCT_TABLES[$portal === 'admin' ? 'staff' : $portal] ?? '') === $table) {
+            require_once __DIR__ . '/session-check.php';
+            account_password_mark($hash);
+        }
     }
 
     /**
@@ -517,8 +552,12 @@ if (!function_exists('acct_ensure')) {
             . '<div class="links">' . ($forced ? '' : '<a href="' . $e($home) . '">Cancel</a> &middot; ') . '<a href="logout.php">Sign out</a></div>');
     }
 
-    /** Change password for a signed-in parent. $home is the dashboard link. */
-    function acct_parent_change_page(PDO $pdo, int $parentId, array $school, string $home): void
+    /**
+     * Change password for a signed-in parent. $home is the dashboard link.
+     * $forced: the parent signed in with the phone number the school set as the first password
+     * (parent_needs_new_password) and has to choose a private one before using the portal.
+     */
+    function acct_parent_change_page(PDO $pdo, int $parentId, array $school, string $home, bool $forced = false): void
     {
         $e = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
         $st = $pdo->prepare('SELECT id, email, password FROM parents WHERE id = ?');
@@ -542,13 +581,24 @@ if (!function_exists('acct_ensure')) {
             }
             if ($problem === null) {
                 acct_set_password($pdo, 'parent', $parentId, $pw); // also ends any reset links
+                unset($_SESSION['parent_must_change_password'], $_SESSION['parent_after_password_change']);
                 session_regenerate_id(true);
                 acct_page($school['name'], 'Parent portal', 'Password changed', '<h2>Password changed</h2>'
                     . '<div class="msg ok">Your new password is set. Use it the next time you sign in.</div>'
-                    . '<div class="links"><a href="' . $e($home) . '">Back to the dashboard</a></div>');
+                    . '<div class="links"><a href="' . $e($home) . '">' . ($forced ? 'Continue to the portal' : 'Back to the dashboard') . '</a></div>');
                 return;
             }
             $msg = '<div class="msg bad">' . $e($problem) . '</div>';
+        }
+        if ($forced) {
+            acct_page($school['name'], 'Parent portal', 'Choose your own password', '<h2>Choose your own password</h2>'
+                . '<p class="muted">Welcome! The school set up your account with your phone number as its password. '
+                . 'To keep your children&rsquo;s information private, please choose your own password before you continue.</p>'
+                . '<p class="muted">Your current password is the phone number you just signed in with. '
+                . 'For the new one, use at least 8 characters, with letters and numbers.</p>'
+                . $msg . acct_password_form('', true)
+                . '<div class="links"><a href="logout.php">Sign out</a></div>');
+            return;
         }
         acct_page($school['name'], 'Parent portal', 'Change password', '<h2>Change password</h2>'
             . '<p class="muted">Use at least 8 characters, with letters and numbers.</p>'

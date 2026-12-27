@@ -4,8 +4,13 @@
  *
  * 1. Failed sign-ins are counted on the server (per account and per IP
  *    address), so clearing cookies does not give a fresh set of guesses.
- *    8 wrong passwords for one account, or 40 from one address, within
+ *    8 wrong passwords for one account, or too many from one address, within
  *    15 minutes locks further tries for 15 minutes.
+ *    The address count is kept per portal, so mistakes on one sign-in page
+ *    never lock the others. A whole school can share one address (school
+ *    Wi-Fi, a phone network), so the staff and parent sign-in pages allow 200
+ *    wrong passwords per address: 100 staff who each mistype once in the same
+ *    quarter of an hour are not locked out. Everything else allows 40.
  *
  * 2. Known web addresses: password-reset emails only link to an address the
  *    school really uses (Settings addresses, APP_HOSTS in .env, or an address
@@ -19,7 +24,8 @@
 if (!function_exists('app_private_dir')) {
     define('LOGIN_GUARD_WINDOW', 900);      // seconds counted
     define('LOGIN_GUARD_ACCOUNT_MAX', 8);   // wrong passwords per account per window
-    define('LOGIN_GUARD_IP_MAX', 40);       // wrong passwords per IP address per window
+    define('LOGIN_GUARD_IP_MAX', 40);       // wrong passwords per IP address per window, per portal
+    define('LOGIN_GUARD_IP_MAX_SHARED', 200); // the same for the staff and parent sign-in pages and the application look-ups (a school behind one address)
 
     /** A folder for small private files, not reachable from the web. */
     function app_private_dir(): string
@@ -81,8 +87,15 @@ if (!function_exists('app_private_dir')) {
         $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
         return [
             'a' . hash('sha256', $portal . '|' . mb_strtolower(trim($email))),
-            'i' . hash('sha256', $ip),
+            // Per portal: wrong passwords on one sign-in page do not lock the other portals for this address.
+            'i' . hash('sha256', $portal . '|' . $ip),
         ];
+    }
+
+    /** Wrong tries allowed from one address per window on this sign-in or look-up page. */
+    function login_guard_ip_max(string $portal): int
+    {
+        return in_array($portal, ['staff', 'parent', 'application', 'parent-application'], true) ? LOGIN_GUARD_IP_MAX_SHARED : LOGIN_GUARD_IP_MAX;
     }
 
     /** Seconds until this account / address may try again (0 = may try now). */
@@ -105,14 +118,15 @@ if (!function_exists('app_private_dir')) {
     function login_guard_fail(string $portal, string $email): void
     {
         [$ka, $ki] = login_guard_keys($portal, $email);
-        app_private_update('login-guard.json', static function (array $d) use ($ka, $ki) {
+        $ipMax = login_guard_ip_max($portal);
+        app_private_update('login-guard.json', static function (array $d) use ($ka, $ki, $ipMax) {
             $now = time();
             foreach ($d as $k => $v) { // forget old entries
                 if (($v['start'] ?? 0) < $now - LOGIN_GUARD_WINDOW && ($v['until'] ?? 0) < $now) {
                     unset($d[$k]);
                 }
             }
-            foreach ([$ka => LOGIN_GUARD_ACCOUNT_MAX, $ki => LOGIN_GUARD_IP_MAX] as $k => $max) {
+            foreach ([$ka => LOGIN_GUARD_ACCOUNT_MAX, $ki => $ipMax] as $k => $max) {
                 $e = $d[$k] ?? ['n' => 0, 'start' => $now, 'until' => 0];
                 if ($e['start'] < $now - LOGIN_GUARD_WINDOW) {
                     $e = ['n' => 0, 'start' => $now, 'until' => 0];

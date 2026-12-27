@@ -1,6 +1,9 @@
 -- Cleanup migration for super-admin feature completion.
 -- Adds tables required by the rebuilt Administration, HR, and Messages modules.
 -- Safe to run on an existing database; uses IF NOT EXISTS.
+-- This file deletes NO rows and drops no table: it only adds what is missing.
+-- The few clean-up steps that delete rows are in "optional_cleanup.sql",
+-- which is never run automatically.
 
 SET FOREIGN_KEY_CHECKS = 0;
 
@@ -249,6 +252,11 @@ CREATE PROCEDURE rinda_modify_column(IN tbl VARCHAR(64), IN col VARCHAR(64), IN 
 BEGIN
   IF EXISTS (SELECT 1 FROM information_schema.COLUMNS
              WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = tbl AND COLUMN_NAME = col) THEN
+    -- Strict mode for this one step (the server puts its own mode back when the
+    -- step ends). An existing value that does not fit the new definition then
+    -- stops the step with an error and the table stays as it was. A server that
+    -- is not in strict mode would otherwise cut or blank the value quietly.
+    SET SESSION sql_mode = CONCAT_WS(',', NULLIF(@@SESSION.sql_mode, ''), 'STRICT_ALL_TABLES');
     SET @rinda_sql = CONCAT('ALTER TABLE `', tbl, '` MODIFY COLUMN `', col, '` ', def);
     PREPARE rinda_stmt FROM @rinda_sql;
     EXECUTE rinda_stmt;
@@ -341,7 +349,7 @@ CALL rinda_modify_column('islamiyyah_members', 'parent_id', 'INT(11) DEFAULT NUL
 -- ---------------------------------------------------------------------------
 -- Tables whose `id` was exported without AUTO_INCREMENT (and sometimes without
 -- a primary key), so adding a row fails. Only runs when the id is not
--- auto-incrementing yet; existing ids are kept.
+-- auto-incrementing yet; existing ids are kept (a row whose id is 0 included).
 -- ---------------------------------------------------------------------------
 DROP PROCEDURE IF EXISTS rinda_auto_increment_id;
 DELIMITER //
@@ -350,6 +358,10 @@ BEGIN
   IF EXISTS (SELECT 1 FROM information_schema.COLUMNS
              WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = tbl AND COLUMN_NAME = 'id'
                AND EXTRA NOT LIKE '%auto_increment%') THEN
+    -- A row whose id is 0 keeps its id. Without NO_AUTO_VALUE_ON_ZERO the server
+    -- would give that row a new number while it adds the auto-numbering. The
+    -- server puts its own mode back when this step ends.
+    SET SESSION sql_mode = CONCAT_WS(',', NULLIF(@@SESSION.sql_mode, ''), 'NO_AUTO_VALUE_ON_ZERO');
     IF NOT EXISTS (SELECT 1 FROM information_schema.TABLE_CONSTRAINTS
                    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = tbl AND CONSTRAINT_TYPE = 'PRIMARY KEY') THEN
       SET @rinda_sql = CONCAT('ALTER TABLE `', tbl, '` ADD PRIMARY KEY (`id`)');
@@ -453,6 +465,13 @@ CALL rinda_add_column('general_settings', 'email_accent', 'VARCHAR(7) DEFAULT NU
 CALL rinda_add_column('general_settings', 'email_footer', 'VARCHAR(300) DEFAULT NULL');
 -- Settings > School & Term > Application fee: JSON {"default": 15000, "3": 5000}
 CALL rinda_add_column('general_settings', 'application_fees', 'VARCHAR(1000) DEFAULT NULL');
+-- The values below belong to ONE school (the first school to use the system,
+-- whose details were written into the code before Settings had these fields).
+-- They are filled in for that school only, recognised by its saved name, so
+-- nothing changes there. Every other school keeps these fields empty until it
+-- fills them in under Settings > School & Term: one school's bank account or
+-- web addresses must never appear on another school's invoices and emails.
+-- (includes/school-info.php follows the same rule when it reads the settings.)
 UPDATE general_settings SET
   bank_name = COALESCE(NULLIF(bank_name, ''), 'Jaiz Bank'),
   bank_account_name = COALESCE(NULLIF(bank_account_name, ''), 'Grithall Academy Ltd'),
@@ -461,7 +480,15 @@ UPDATE general_settings SET
   parent_portal_url = COALESCE(NULLIF(parent_portal_url, ''), 'https://parent.strad.africa'),
   application_portal_url = COALESCE(NULLIF(application_portal_url, ''), 'https://application.strad.africa'),
   mail_from_email = COALESCE(NULLIF(mail_from_email, ''), 'noreply@strad.africa'),
-  notify_emails = COALESCE(NULLIF(notify_emails, ''), email);
+  notify_emails = COALESCE(NULLIF(notify_emails, ''), email)
+  WHERE REPLACE(REPLACE(REPLACE(LOWER(school_name), ' ', ''), '-', ''), '.', '') LIKE '%grithall%';
+-- Every other school: notices about new applications go to the school's own
+-- email address until it chooses others (empty field only; never the address
+-- above).
+UPDATE general_settings SET notify_emails = email
+  WHERE (notify_emails IS NULL OR notify_emails = '')
+    AND email IS NOT NULL AND TRIM(email) <> ''
+    AND LOWER(TRIM(email)) <> 'grithallacademy@gmail.com';
 
 -- Administration > Academic Calendar: the event form offers an "Online
 -- Event" type and can post an event to the notice board. Older databases
@@ -967,18 +994,23 @@ CREATE TABLE IF NOT EXISTS account_password_resets (
   UNIQUE KEY uq_token (token_hash),
   KEY idx_account (account_type, account_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
--- Old reset links (stored in plain text, never expired) stop working.
-DELETE FROM password_reset;
+-- Old reset links (table `password_reset`) stopped working when the pages moved
+-- to the table above: no page reads the old table any more. Its rows are left
+-- where they are; "optional_cleanup.sql" can empty it if the school wants.
 
 -- HR > Attendance: where each row came from, and one row per staff per day.
 CALL rinda_add_column('staffs_attendance', 'source', 'VARCHAR(20) NULL DEFAULT NULL');
 UPDATE staffs_attendance SET source = 'fingerprint' WHERE source IS NULL AND notes IN ('Fingerprint', 'No fingerprint');
--- Duplicates (same staff, same day) double-counted in summaries: keep the latest entry of each day.
-DELETE a FROM staffs_attendance a
-  JOIN staffs_attendance b ON b.staff_id = a.staff_id AND b.date = a.date AND b.id > a.id;
+-- One row per staff per day: the key is added only when it is missing AND no
+-- staff member has two rows for the same day. Where such duplicates exist
+-- nothing is deleted and the key is simply left out (the attendance pages work
+-- with or without it; summaries read the latest row of each day).
+-- "optional_cleanup.sql" removes the older duplicates and then adds the key.
 SET @rinda_has_key := (SELECT COUNT(*) FROM information_schema.STATISTICS
   WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'staffs_attendance' AND INDEX_NAME = 'uq_staff_date');
-SET @rinda_sql := IF(@rinda_has_key = 0, 'ALTER TABLE staffs_attendance ADD UNIQUE KEY uq_staff_date (staff_id, date)', 'SELECT 1');
+SET @rinda_dupes := (SELECT COUNT(*) FROM (SELECT staff_id FROM staffs_attendance
+  GROUP BY staff_id, `date` HAVING COUNT(*) > 1) rinda_d);
+SET @rinda_sql := IF(@rinda_has_key = 0 AND @rinda_dupes = 0, 'ALTER TABLE staffs_attendance ADD UNIQUE KEY uq_staff_date (staff_id, date)', 'SELECT 1');
 PREPARE rinda_stmt FROM @rinda_sql;
 EXECUTE rinda_stmt;
 DEALLOCATE PREPARE rinda_stmt;
@@ -1000,11 +1032,8 @@ INSERT INTO penalty_deductions (penalty_id, payroll_id, amount)
    WHERE p.payroll_id IS NOT NULL
      AND NOT EXISTS (SELECT 1 FROM penalty_deductions d WHERE d.penalty_id = p.id);
 
--- Academics > Parents: links whose parent row no longer exists. A new parent
--- that reuses such an id would otherwise inherit the old parent's children.
-DELETE ps FROM parent_student ps
-  LEFT JOIN parents p ON p.id = ps.parent_id
-  WHERE p.id IS NULL;
+-- Academics > Parents: links whose parent row no longer exists are left in
+-- place by this update. "optional_cleanup.sql" can remove them.
 -- Parent shop orders: only `total` is used; `total_amount` was required too.
 CALL rinda_modify_column('orders', 'total_amount', 'DECIMAL(10,2) NOT NULL DEFAULT 0');
 

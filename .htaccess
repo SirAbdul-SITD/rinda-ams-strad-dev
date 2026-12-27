@@ -1,18 +1,49 @@
 # Security: never serve database dumps, logs, environment files or backups,
 # and don't list folder contents.
+# Also kept off the web: PHP's own error log (many hosts write a file named
+# "error_log" into each folder), Composer files and developer notes.
 Options -Indexes
 
 <IfModule mod_authz_core.c>
-  <FilesMatch "(\.(sql|log|bak|sh)$)|(^\.env)">
+  <FilesMatch "(\.(sql|log|bak|sh|phar|md)$)|(^\.env)|(^error_log$)|(^composer\.(json|lock)$)">
     Require all denied
   </FilesMatch>
 </IfModule>
 <IfModule !mod_authz_core.c>
-  <FilesMatch "(\.(sql|log|bak|sh)$)|(^\.env)">
+  <FilesMatch "(\.(sql|log|bak|sh|phar|md)$)|(^\.env)|(^error_log$)|(^composer\.(json|lock)$)">
     Order allow,deny
     Deny from all
   </FilesMatch>
 </IfModule>
 
-# Database setup files are for importing on the server, not for the web.
-RedirectMatch 404 /new\sdatabase/
+# The three rules below need mod_alias (part of every usual Apache / LiteSpeed
+# set-up). Where it is missing, the same rules are applied with mod_rewrite;
+# where both are missing the site still works, without these extra rules.
+#
+# 1. Database setup files are for importing on the server, not for the web.
+# 2. Hidden files and folders (.git, .env, .claude, uploads/.private ...) are
+#    never served. A site updated with "git pull" has its whole history in .git.
+#    /.well-known/ stays open: SSL certificate renewal uses it.
+# 3. Uploaded files are data, never programs: no script inside an uploads folder
+#    is run or served, whatever else its name contains (e.g. photo.php.jpg).
+<IfModule mod_alias.c>
+  RedirectMatch 404 /new\sdatabase/
+  RedirectMatch 404 "/\.(?!well-known(/|$))"
+  RedirectMatch 403 "(?i)/uploads?/.*\.(php\d?|phtml|pht|phps|phar)(\.|/|$)"
+  RedirectMatch 403 "(?i)/uploads?/.*\.(inc|cgi|pl|py|sh|asp|aspx|jsp|shtml)$"
+</IfModule>
+<IfModule !mod_alias.c>
+  <IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule "(^|/)new\sdatabase/" - [R=404,L]
+    RewriteRule "(^|/)\.(?!well-known(/|$))" - [R=404,L]
+    RewriteRule "(?i)(^|/)uploads?/.*\.(php\d?|phtml|pht|phps|phar)(\.|/|$)" - [F,L]
+    RewriteRule "(?i)(^|/)uploads?/.*\.(inc|cgi|pl|py|sh|asp|aspx|jsp|shtml)$" - [F,L]
+  </IfModule>
+</IfModule>
+
+# Browsers use every file as the type the server names, never a guessed one.
+# (Pages add their own frame and referrer rules in includes/config.php.)
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>

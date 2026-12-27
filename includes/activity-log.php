@@ -159,7 +159,15 @@ if (!function_exists('activity_log')) {
                 $name = trim(($_SESSION['first_name'] ?? '') . ' ' . ($_SESSION['last_name'] ?? ''));
                 activity_log(null, $portal, (int) $after, $name !== '' ? $name : ($_SESSION['email'] ?? null), 'Signed in', 'login', '');
             } elseif ($emailTried !== '') {
-                activity_log(null, $portal, null, null, 'Sign-in failed', 'login', 'email=' . $emailTried, http_response_code() ?: null);
+                // Keep only real attempts: a wrong password or a disabled account (401 / 403) for a
+                // proper email address. Those are limited by includes/login-guard.php. Requests refused
+                // before the password is looked at (no form token, locked out, nothing typed) are not
+                // kept: anyone could send them without limit and fill the log.
+                $code = http_response_code();
+                if (!in_array($code, [401, 403], true) || !filter_var($emailTried, FILTER_VALIDATE_EMAIL)) {
+                    return;
+                }
+                activity_log(null, $portal, null, null, 'Sign-in failed', 'login', 'email=' . $emailTried, $code);
             }
         });
     }
