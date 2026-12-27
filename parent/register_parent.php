@@ -16,6 +16,35 @@ function reg_reply(bool $ok, string $message, ?int $step = null, int $status = 2
     exit;
 }
 
+const REG_IP_MAX = 60;      // accounts made (or "already registered" answers) per internet connection ...
+const REG_IP_WINDOW = 3600; // ... in this many seconds
+
+/**
+ * Count kept on the server per internet connection, in the same private folder as the sign-in
+ * guard. The count in the session (below) belongs to the visitor, so a script that starts a new
+ * session for every request never reached it. $add = false only asks. True = over the limit.
+ * If the folder cannot be written the count is skipped (people can still register).
+ */
+function reg_ip_over_limit(bool $add): bool
+{
+    $key = 'i' . hash('sha256', (string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+    return (bool) app_private_update('register-guard.json', static function (array $d) use ($key, $add) {
+        $now = time();
+        foreach ($d as $k => $e) { // forget old entries
+            if (($e['start'] ?? 0) < $now - REG_IP_WINDOW) {
+                unset($d[$k]);
+            }
+        }
+        $e = $d[$key] ?? ['n' => 0, 'start' => $now];
+        $over = $e['n'] >= REG_IP_MAX;
+        if ($add && !$over) {
+            $e['n']++;
+            $d[$key] = $e;
+        }
+        return [$d, $over];
+    });
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     reg_reply(false, 'Nothing was sent.', null, 405);
 }
@@ -29,6 +58,11 @@ if (count($_SESSION['reg_tries']) >= 10) {
     reg_reply(false, 'Too many attempts. Please wait a while and try again.', null, 429);
 }
 $_SESSION['reg_tries'][] = time();
+// The same guard for scripts that start a new session every time (see reg_ip_over_limit).
+require_once __DIR__ . '/../includes/login-guard.php';
+if (reg_ip_over_limit(false)) {
+    reg_reply(false, 'Too many new accounts from this internet connection in the last hour. Please try again later, or ask the school office to add you.', null, 429);
+}
 
 $in = static fn(string $k, int $max) => mb_substr(trim((string) ($_POST[$k] ?? '')), 0, $max);
 $v = [
@@ -78,12 +112,14 @@ try {
     $st = $pdo->prepare('SELECT COUNT(*) FROM parents WHERE LOWER(email) = ?');
     $st->execute([$v['email']]);
     if ((int) $st->fetchColumn() > 0) {
+        reg_ip_over_limit(true);
         reg_reply(false, 'There is already an account with this email. Please sign in, or use "Forgot password?" on the sign-in page.', 0, 409);
     }
     $pdo->prepare('INSERT INTO parents (firstName, lastName, email, phoneNumber, address, state, state_of_origin, occupation, role, office_address, ps, password)
                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
         ->execute([$v['firstName'], $v['lastName'], $v['email'], $v['number'], $v['address'], $v['state'], $v['state_of_origin'],
             $v['occupation'], $v['role'], $v['office_address'], $v['ps'] !== '' ? $v['ps'] : null, password_hash($password, PASSWORD_DEFAULT)]);
+    reg_ip_over_limit(true);
     reg_reply(true, 'Your account is ready. Taking you to sign in…');
 } catch (Throwable $e) {
     error_log('parent register: ' . $e->getMessage());

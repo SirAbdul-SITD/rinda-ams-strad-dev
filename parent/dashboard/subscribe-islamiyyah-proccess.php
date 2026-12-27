@@ -58,8 +58,39 @@ try {
         $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         if (!$students) {
-            throw new Exception("No students found or invalid class ID.");
+            echo json_encode(['success' => false, 'message' => 'No Islamiyyah fees are set for that class. Please choose another class or contact the school.']);
+            exit();
         }
+
+        // One enrolment per child per session. Without this a repeated or
+        // double-clicked request billed the child a second (third...) time.
+        // The named lock makes two requests sent at the same moment take turns.
+        $lockName = 'isl_enrol_' . (int) $id;
+        $lk = $pdo->prepare('SELECT GET_LOCK(?, 10)');
+        $lk->execute([$lockName]);
+        if ((int) $lk->fetchColumn() !== 1) {
+            echo json_encode(['success' => false, 'message' => 'Please try again in a moment.']);
+            exit();
+        }
+        $islLocked = true;
+        // An Islamiyyah invoice is one for an Islamiyyah class (the section this
+        // form offers), or one that matches a fee on the Islamiyyah fee list.
+        // The class test matters: when the school deletes a fee and adds it
+        // again, the old invoices no longer match the fee list, and the child
+        // could be enrolled and billed a second time.
+        $dup = $pdo->prepare("SELECT COUNT(*) FROM fees_invoices fi
+              WHERE fi.student_id = ? AND fi.session = ? AND fi.term >= ?
+                AND (EXISTS (SELECT 1 FROM islamiyyah_fees f WHERE f.id = fi.fee_id AND f.type = fi.type AND f.class_id = fi.class_id)
+                  OR EXISTS (SELECT 1 FROM classes c WHERE c.id = fi.class_id
+                        AND c.section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3)))");
+        $dup->execute([(int) $id, $curr_session, (int) $term_id]);
+        if ((int) $dup->fetchColumn() > 0) {
+            $pdo->prepare('SELECT RELEASE_LOCK(?)')->execute([$lockName]);
+            echo json_encode(['success' => false, 'message' => $students[0]['full_name'] . ' is already enrolled in Islamiyyah for this session. Please contact the school to change the class or days.']);
+            exit();
+        }
+        // All of the child's invoices are saved, or none.
+        $pdo->beginTransaction();
 
         $grand_total = 0;
         foreach ($students as $student) {
@@ -115,20 +146,29 @@ try {
             }
             $grand_total += $amounts;
         }
+        $pdo->commit();
+        $pdo->prepare('SELECT RELEASE_LOCK(?)')->execute([$lockName]);
 
 
         echo json_encode(['success' => true, 'message' => 'Student successfuly enrolled in Islamiyyah class', 'amount' => $grand_total]);
     } else {
         echo json_encode(['success' => false, 'message' => 'Invalid Request']);
     }
-} catch (Exception $e) {
+} catch (Throwable $e) {
     // Rollback the transaction on error (only if one was started)
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }
+    if (!empty($islLocked)) {
+        try {
+            $pdo->prepare('SELECT RELEASE_LOCK(?)')->execute([$lockName]);
+        } catch (Throwable $ignored) {
+        }
+    }
 
-    // Tell the page what went wrong (was built but never sent)
-    echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
+    // The details go to the server log; the page gets a plain message.
+    error_log('parent islamiyyah enrol: ' . $e->getMessage());
+    echo json_encode(['success' => false, 'message' => 'Something went wrong and the enrolment was not saved. Please try again.']);
 }
 
 

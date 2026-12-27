@@ -2,6 +2,7 @@
 require('../settings.php');
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
+require_once __DIR__ . '/../includes/own-application.php';
 
 // Escape user inputs to prevent SQL injection
 
@@ -15,8 +16,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $pdo->beginTransaction();
 
 
-    // Generate the application reference number using the current time
-    $ref = 'GHA_' . time();
+    // Reference number: the time plus a random part. A bare GHA_<time> could be
+    // guessed, and two families submitting in the same second shared it, so the
+    // UPDATE below (keyed on the reference) wrote one family's form into both.
+    $ref = parent_app_new_ref();
 
 
     // Save the email and reference number to the database
@@ -102,7 +105,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       // Check if all required fields are provided
       foreach ($requiredFields as $field) {
         if (empty($_POST[$field])) {
-          throw new Exception(ucfirst($field) . ' is required.');
+          throw new InvalidArgumentException(ucfirst($field) . ' is required.');
         }
       }
 
@@ -137,13 +140,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $sec->execute([$class_id]);
       $section = $sec->fetch(PDO::FETCH_ASSOC);
       if (!$section) {
-        throw new Exception('Please choose a class.');
+        throw new InvalidArgumentException('Please choose a class.');
       }
       $section_id = (int) $section['section_id'];
       $class_name = htmlspecialchars((string) $section['class'], ENT_QUOTES, 'UTF-8');
 
       // Settings > School & Term > Application fee
       $amount = '₦ ' . school_application_fee_text($SCH, $section_id);
+
       // Commit the transaction
       $pdo->commit();
 
@@ -325,14 +329,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       );
       echo json_encode($response);
     }
-  } catch (Exception $e) {
+  } catch (Throwable $e) {
     // Rollback the transaction on error (only while it is still open)
     if ($pdo->inTransaction()) {
       $pdo->rollBack();
     }
 
-    // Set error message
-    $response = ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
+    if ($e instanceof InvalidArgumentException) {
+      // Something the parent can fix: say what it is.
+      $response = ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
+    } else {
+      // The details go to the server log, not to the page.
+      error_log('parent save-application: ' . $e->getMessage());
+      $response = ['success' => false, 'message' => 'An error occurred and the application was not saved. Please try again.'];
+    }
   }
 } else {
   // If the request method is not POST, return an error response

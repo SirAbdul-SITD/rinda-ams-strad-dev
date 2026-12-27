@@ -251,9 +251,10 @@ if (empty($ref)) {
                               } else {
                                 echo "<option value=''>Select Class</option>";
                                 foreach ($classes as $class) :
-                                  $x = $class['id'];
-                                  $y = $class['class'];
-                                  $z = $class['section'];
+                                  // Class and section names are typed by the school: escape them for the page.
+                                  $x = (int) $class['id'];
+                                  $y = htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8');
+                                  $z = htmlspecialchars((string) $class['section'], ENT_QUOTES, 'UTF-8');
                                   echo "<option value=$x>$y - $z Section</option>";
                                 endforeach;
                               }
@@ -1845,7 +1846,7 @@ if (empty($ref)) {
       $("#my-dropzone").dropzone({
         url: "upload.php",
         paramName: "file", // Name of the file parameter to be sent to the server
-        maxFilesize: 10, // Maximum file size in MB
+        maxFilesize: 15, // Maximum file size in MB (upload.php allows 15MB)
         // Add more Dropzone options as needed
       });
     });

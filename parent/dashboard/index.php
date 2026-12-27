@@ -149,8 +149,9 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
                           $stmt->execute();
                           $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (PDOException $e) {
-                          // Handle database error
-                          echo 'Error: ' . $e->getMessage();
+                          // The details go to the server log, not to the page.
+                          error_log('parent dashboard: ' . $e->getMessage());
+                          echo 'This information could not be loaded. Please try again later.';
                           die();
                         }
 

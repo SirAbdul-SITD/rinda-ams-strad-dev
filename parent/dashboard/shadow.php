@@ -110,7 +110,7 @@ if (isset($_POST['shadow_id'], $_POST['student_id'], $_POST['amount_fare'], $_PO
                       <tbody>
                         <?php
 
-                        $query = "SELECT s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, m.student_id, m.parent_id, m.shadow_id, m.status, m.paid_amount, m.payment_date, r.id, m.duration, r.amount, p.student_id, p.parent_id FROM students s INNER JOIN parent_student p ON s.id = p.student_id INNER JOIN shadow_members m ON m.student_id = s.id INNER JOIN shadow_fees r ON r.id = m.shadow_id WHERE s.status = 1 AND p.parent_id = :user AND m.session = :session AND m.term = :term";
+                        $query = "SELECT s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, m.student_id, m.parent_id, m.shadow_id, m.status, m.paid_amount, m.payment_date, r.id, m.duration, r.amount, p.student_id, p.parent_id FROM students s INNER JOIN parent_student p ON s.id = p.student_id INNER JOIN shadow_members m ON m.student_id = s.id INNER JOIN shadow_fees r ON r.id = m.shadow_id WHERE s.status = 1 AND p.status = 1 AND p.parent_id = :user AND m.session = :session AND m.term = :term";
                         $stmt = $pdo->prepare($query);
                         $stmt->bindParam(':user', $user_id);
                         $stmt->bindParam(':session', $curr_session);

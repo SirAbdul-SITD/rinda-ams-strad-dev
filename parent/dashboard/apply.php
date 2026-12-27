@@ -247,9 +247,10 @@
                                                             } else {
                                                                 echo "<option value=''>Select Class</option>";
                                                                 foreach ($classes as $class) :
-                                                                    $x = $class['id'];
-                                                                    $y = $class['class'];
-                                                                    $z = $class['section'];
+                                                                    // Class and section names are typed by the school: escape them for the page.
+                                                                    $x = (int) $class['id'];
+                                                                    $y = htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8');
+                                                                    $z = htmlspecialchars((string) $class['section'], ENT_QUOTES, 'UTF-8');
                                                                     echo "<option value=$x>$y - $z Section</option>";
                                                                 endforeach;
                                                             }

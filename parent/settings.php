@@ -15,12 +15,28 @@ if (empty($_SESSION['csrf_token'])) {
 // Redirect to the parent login if not signed in
 // Signed in to THIS portal (sessions are shared between portals on one domain).
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['email']) || ($_SESSION['portal'] ?? '') !== 'parent') {
-    $_SESSION['redirect_url'] = $_SERVER['REQUEST_URI'];
-    header("Location: ../login.php");
-    exit();
+    // Pages go to sign-in and return here afterwards (query string kept); AJAX calls get a JSON 401.
+    require_once __DIR__ . '/../includes/session-check.php';
+    account_signin_required(__DIR__);
 }
 
 $pdo = create_pdo();
+// Account disabled (or removed) since signing in? Sign out now, not at the next sign-in.
+require_once __DIR__ . '/../includes/session-check.php';
+account_session_enforce($pdo, 'parent', (int) $_SESSION['user_id'], __DIR__);
+// Signed in with the phone number the school set as the first password (parent/validate_login.php):
+// every page leads to "choose your own password" until that is done.
+if (!empty($_SESSION['parent_must_change_password'])) {
+    $toChangePassword = account_portal_prefix(__DIR__) . 'change-password.php';
+    if (account_request_is_ajax()) {
+        http_response_code(403);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['success' => false, 'message' => 'Please choose your own password first.', 'redirect_url' => $toChangePassword]);
+        exit;
+    }
+    header('Location: ' . $toChangePassword);
+    exit;
+}
 require_once __DIR__ . '/../includes/school-info.php';
 require_once __DIR__ . '/../includes/parent-notify.php';
 $SCH = school_info($pdo);

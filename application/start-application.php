@@ -9,11 +9,33 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !filter_var($email, FILTER_VALIDATE
   echo json_encode(['success' => false, 'message' => 'Please enter a valid email address.']);
   exit;
 }
-// A small guard against one browser starting applications in a loop.
+// A small guard against one browser starting applications in a loop. 30 an
+// hour, not fewer: on an open day the admissions desk starts one family after
+// another on the same computer. (Flooding one inbox is stopped below, per email.)
 $_SESSION['app_starts'] = array_values(array_filter((array) ($_SESSION['app_starts'] ?? []), fn($t) => $t > time() - 3600));
-if (count($_SESSION['app_starts']) >= 5) {
+if (count($_SESSION['app_starts']) >= 30) {
   echo json_encode(['success' => false, 'message' => 'You have started several applications in the last hour. Please check your email for the reference numbers.']);
   exit;
+}
+
+// The same kind of limit counted on the server for the email address, because
+// a script simply drops the cookie: every start sends an email, so without it
+// the form could be looped to flood somebody's inbox. name+anything@ counts as
+// name@ (those all arrive in the same inbox).
+try {
+  $at = (int) strrpos($email, '@');
+  $local = substr($email, 0, $at);
+  $domain = substr($email, $at);
+  $plus = strpos($local, '+');
+  $base = $plus === false ? $local : substr($local, 0, $plus);
+  $recent = $pdo->prepare('SELECT COUNT(*) FROM applications WHERE (email = ? OR email LIKE ?) AND apply_datetime >= (NOW() - INTERVAL 1 HOUR)');
+  $recent->execute([$base . $domain, addcslashes($base, '\\%_') . '+%' . addcslashes($domain, '\\%_')]);
+  if ((int) $recent->fetchColumn() >= 6) {
+    echo json_encode(['success' => false, 'message' => 'Several applications were started for this email address in the last hour. Please check your email for the reference numbers, or try again later.']);
+    exit;
+  }
+} catch (Throwable $e) {
+  error_log('application start limit: ' . $e->getMessage());
 }
 
 // Reference number: the usual GHA_<time> with a random part, so two families

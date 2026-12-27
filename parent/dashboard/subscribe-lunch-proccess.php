@@ -104,5 +104,7 @@ try {
         echo json_encode(['success' => false, 'message' => 'Invalid Request']);
     }
 } catch (Exception $e) {
-    echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
+    // The details go to the server log; the page gets a plain message.
+    error_log('parent subscribe lunch: ' . $e->getMessage());
+    echo json_encode(['success' => false, 'message' => 'Something went wrong. Please try again.']);
 }

@@ -8,11 +8,10 @@ if (isset($_GET['ref'])) {
 }
 
 
-// Only the parent who applied (same email) can see an application.
-$query = "SELECT * FROM applications WHERE ref = ? AND email = ?";
-$stmt = $pdo->prepare($query);
-$stmt->execute([$ref, $user_email]);
-$application_info = $stmt->fetch(PDO::FETCH_ASSOC);
+// Only the parent who applied can see an application (rules in own-application.php:
+// the same email alone is not enough, because account emails are not verified).
+require_once __DIR__ . '/../includes/own-application.php';
+$application_info = parent_app_get($pdo, (int) $user_id, (string) $user_email, $ref);
 
 if (!$application_info) {
   header('Location: applications.php');
@@ -300,7 +299,9 @@ if ($application_info['status'] == 'Initiated') {
                         </tr>
                     <?php endforeach;
                     } catch (Exception $e) {
-                      echo '<tr><td colspan="7" style="color: red;">Error: ' . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . '</td></tr>';
+                      // No class chosen yet, or the school has not set this class's fees.
+                      error_log('parent admissions fees table: ' . $e->getMessage());
+                      echo '<tr><td colspan="7" class="text-muted">The fees for this class will show here once the school publishes them.</td></tr>';
                     }
                     ?>
                   </tbody>

@@ -1,4 +1,20 @@
-<?php require_once '../settings.php' ?>
+<?php require_once '../settings.php';
+require_once __DIR__ . '/../includes/own-application.php';
+// "Find my application": an application started on the public admissions page
+// is listed here once the parent enters its reference number (own-application.php).
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'find_application') {
+  if (!hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+    $_SESSION['app_find_flash'] = ['danger', 'Your session expired. Please try again.'];
+  } else {
+    [$appFound, $appFindMsg] = parent_app_claim($pdo, (int) $user_id, (string) $user_email, (string) ($_POST['ref'] ?? ''));
+    $_SESSION['app_find_flash'] = [$appFound ? 'success' : 'danger', $appFindMsg];
+  }
+  header('Location: applications.php', true, 303);
+  exit;
+}
+$appFindFlash = $_SESSION['app_find_flash'] ?? null;
+unset($_SESSION['app_find_flash']);
+?>
 <!doctype html>
 <html lang="en">
 
@@ -90,6 +106,10 @@
               </div> -->
             </div>
 
+            <?php if ($appFindFlash): ?>
+              <div class="alert alert-<?= htmlspecialchars((string) $appFindFlash[0], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $appFindFlash[1], ENT_QUOTES, 'UTF-8') ?></div>
+            <?php endif; ?>
+
             <div class="row my-4">
               <!-- Small table -->
               <div class="col-md-12">
@@ -123,10 +143,12 @@
                           $stmt = $pdo->prepare($sql);
                           $stmt->bindParam('email', $user_email);
                           $stmt->execute();
-                          $applications = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          // The email alone is not proof (anyone can register with any address).
+                          $applications = array_values(array_filter($stmt->fetchAll(PDO::FETCH_ASSOC), fn($a) => parent_app_can_open($pdo, (int) $user_id, $a)));
                         } catch (PDOException $e) {
-                          // Handle database error
-                          echo 'Error: ' . $e->getMessage();
+                          // The details go to the server log, not to the page.
+                          error_log('parent applications: ' . $e->getMessage());
+                          echo 'This information could not be loaded. Please try again later.';
                           die();
                         }
 
@@ -176,6 +198,20 @@
                   </div>
                 </div>
               </div> <!-- simple table -->
+              <div class="col-md-12 mt-3">
+                <div class="card shadow">
+                  <div class="card-body">
+                    <p class="mb-2">Applied on the school's admissions page? Enter the reference number from the email you received, to see that application here. You only need to do this once. If you no longer have the email, please ask the school office for the number.</p>
+                    <form method="post" action="applications.php" class="form-inline">
+                      <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                      <input type="hidden" name="action" value="find_application">
+                      <label class="sr-only" for="find-ref">Reference number</label>
+                      <input type="text" class="form-control mr-2 mb-2" id="find-ref" name="ref" required maxlength="60" autocomplete="off" placeholder="e.g. GHA_1720248555_AB12CD" style="min-width: 17em">
+                      <button type="submit" class="btn btn-outline-primary mb-2">Find application</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
             </div> <!-- end section -->
           </div> <!-- .col-12 -->
         </div> <!-- .row -->

@@ -25,6 +25,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
     // Text from the form goes into HTML emails: escape it.
     $e = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
     $total = $productPrice * $productQuantity;
+    // A sane ceiling: absurd quantities used to overflow the total column and
+    // come back as a raw database error.
+    if ($productQuantity > 1000 || $total > 99999999.99) {
+        echo 'That quantity is too large. Please enter a smaller number or contact the school for bulk orders.';
+        exit;
+    }
     $ref = '#' . time();
     $payment = 'Cash';
     $status = 'Processing';
@@ -66,6 +72,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
 
 
                 $subject = "Order Confirmation";
+
+                // Where to pay: the school's account when it has saved one (Settings), else the ready-made sentence.
+                $bankLines = !empty($SCH['bank_set'])
+                    ? "<p>Please make your payment to the following account:</p>
+                        <p><strong>Account Name:</strong> {$SCH['bank_account_name']}</p>
+                        <p><strong>Account Number:</strong> {$SCH['bank_account_number']}</p>
+                        <p><strong>Bank:</strong> {$SCH['bank_name']}</p>"
+                    : '<p>Please make your payment to ' . htmlspecialchars((string) $SCH['bank_sentence'], ENT_QUOTES, 'UTF-8') . '.</p>';
 
                 $message = "<!DOCTYPE html>
                     <html lang='en'>
@@ -119,10 +133,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
                         <p><strong>Item Name:</strong> {$e($product_name)}</p>
                         <p><strong>Item Quantity:</strong> {$e($productQuantity)}</p>
                         <p><strong>Total Amount:</strong> ₦{$e($total)}</p>
-                        <p>Please make your payment to the following account:</p>
-                        <p><strong>Account Name:</strong> {$SCH['bank_account_name']}</p>
-                        <p><strong>Account Number:</strong> {$SCH['bank_account_number']}</p>
-                        <p><strong>Bank:</strong> {$SCH['bank_name']}</p>
+                        {$bankLines}
                         <p>Once your payment is confirmed, we will process your order and notify you accordingly.</p>
                         <p>If you have any questions or need further assistance, feel free to contact us.</p>
                         </div>
@@ -240,8 +251,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
             echo 'Error occurred while placing your order';
         }
     } catch (PDOException $e) {
-        // Handle any errors
-        echo 'Database error: ' . $e->getMessage();
+        // The details go to the server log; the parent sees a plain message.
+        error_log('parent place-order: ' . $e->getMessage());
+        echo 'Your order could not be saved. Please try again.';
     }
 } else {
     // If the request is not AJAX or product ID is not provided

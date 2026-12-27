@@ -1,9 +1,8 @@
 <?php require('../settings.php');
-// Only the parent who made the application (same email) can add documents to it.
+// Only the parent who made the application can add documents to it (rules in own-application.php).
+require_once __DIR__ . '/../includes/own-application.php';
 $ref = (string) ($_GET['ref'] ?? '');
-$own = $pdo->prepare('SELECT 1 FROM applications WHERE ref = ? AND email = ? LIMIT 1');
-$own->execute([$ref, $user_email]);
-if ($ref === '' || !$own->fetchColumn()) {
+if (!parent_app_get($pdo, (int) $user_id, (string) $user_email, $ref)) {
     header('Location: applications.php');
     exit;
 }
@@ -570,8 +569,10 @@ if ($ref === '' || !$own->fetchColumn()) {
             // Initialize Dropzone on the specific element
             $("#my-dropzone").dropzone({
                 url: "upload.php",
+                // The session token (upload.php refuses a request without it) and the application the documents are for.
+                params: { csrf_token: window.CSRF_TOKEN || '', ref: <?= json_encode($ref, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?> },
                 paramName: "file", // Name of the file parameter to be sent to the server
-                maxFilesize: 10, // Maximum file size in MB
+                maxFilesize: 15, // Maximum file size in MB (upload.php allows 15MB)
                 // Add more Dropzone options as needed
             });
         });

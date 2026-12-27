@@ -49,6 +49,11 @@ try {
         respond(['success' => false, 'message' => 'Incorrect email or password.'], 401);
     }
 
+    // Disabled parent accounts may not sign in (same rule as the other portals; an empty status counts as active).
+    if ((int) ($user['status'] ?? 1) !== 1) {
+        respond(['success' => false, 'message' => 'Your account is disabled. Please contact the school.'], 403);
+    }
+
     // New session id on sign-in, so an id planted before login is useless.
     session_regenerate_id(true);
     login_guard_clear('parent', $email);
@@ -68,6 +73,9 @@ try {
 
     $_SESSION['portal'] = 'parent'; // which portal this session is for
     $_SESSION['user_id'] = $user['id'];
+    // Lets a later password change sign this session out (includes/session-check.php).
+    require_once __DIR__ . '/../includes/session-check.php';
+    account_password_mark((string) ($user['password'] ?? ''));
     $_SESSION['email'] = (string) $user['email'];
     $_SESSION['first_name'] = $user['firstName'];
     $_SESSION['last_name'] = $user['lastName'];
@@ -80,10 +88,23 @@ try {
     $redirect = 'dashboard/';
     if (isset($_SESSION['redirect_url']) && is_string($_SESSION['redirect_url'])) {
         $r = str_replace(["\r", "\n"], '', trim($_SESSION['redirect_url']));
-        if ($r !== '' && strpos($r, '://') === false && strpos($r, '//') !== 0 && strpos($r, '\\') === false) {
+        if ($r !== '' && strpos($r, '://') === false && strpos($r, '//') !== 0 && strpos($r, '\\') === false
+            && account_return_is_here($r)) { // not an address kept while at another portal's sign-in
             $redirect = $r;
         }
         unset($_SESSION['redirect_url']);
+    }
+
+    // Accounts the school makes for parents start with the phone number as the password.
+    // Signing in with it works, but the parent chooses a private password before using the
+    // portal: parent/settings.php sends every page to change-password.php until then.
+    require_once __DIR__ . '/../includes/account-security.php';
+    if (parent_needs_new_password($user, $password)) {
+        $_SESSION['parent_must_change_password'] = 1;
+        $_SESSION['parent_after_password_change'] = $redirect;
+        $redirect = 'change-password.php';
+    } else {
+        unset($_SESSION['parent_must_change_password'], $_SESSION['parent_after_password_change']);
     }
 
     respond(['success' => true, 'message' => 'Login successful.', 'redirect_url' => $redirect]);

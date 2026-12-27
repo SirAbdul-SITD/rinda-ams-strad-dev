@@ -3,10 +3,48 @@
 // The status page opens for the reference number AND the email it was started
 // with, so nobody can look up a family's application by guessing numbers.
 if (isset($_POST['ref'])) {
+  $lookupEmail = trim((string) ($_POST['email'] ?? ''));
+  // Wrong guesses are counted on the server, per email and per address
+  // (includes/login-guard.php), and in this browser's session. Older
+  // references are just GHA_<time>, so without a limit somebody who knows a
+  // family's email could try numbers until one opens their application.
+  $guardFile = __DIR__ . '/../includes/login-guard.php';
+  if (is_file($guardFile)) {
+    require_once $guardFile;
+  }
+  $useGuard = function_exists('login_guard_wait') && function_exists('login_guard_fail');
+  // The database compares emails without regard to capitals or accents ("é" is
+  // "e"), so wrong tries are counted against the address as it is stored.
+  // Counted against what was typed, every spelling of a family's email had its
+  // own 8 tries.
+  $guardEmail = $lookupEmail;
+  try {
+    $ge = $pdo->prepare('SELECT MIN(LOWER(email)) FROM applications WHERE LOWER(email) = LOWER(?)');
+    $ge->execute([$lookupEmail]);
+    $storedEmail = $ge->fetchColumn();
+    if (is_string($storedEmail) && $storedEmail !== '') {
+      $guardEmail = $storedEmail;
+    }
+  } catch (Throwable $e) {
+    error_log('application status guard: ' . $e->getMessage());
+  }
+  $_SESSION['status_misses'] = array_values(array_filter((array) ($_SESSION['status_misses'] ?? []), fn($t) => $t > time() - 900));
+  // The count kept in this browser only decides when the server-side guard is
+  // missing: a shared computer at the admissions desk must not be locked for
+  // everybody after a few families mistype their numbers.
+  if ($useGuard ? login_guard_wait('application', $guardEmail) > 0 : count($_SESSION['status_misses']) >= 8) {
+    $_SESSION['status_error'] = 'Too many wrong attempts. Please wait 15 minutes and try again, or contact the school.';
+    header('Location: index.php');
+    exit;
+  }
   $st = $pdo->prepare('SELECT ref FROM applications WHERE ref = ? AND LOWER(email) = LOWER(?) LIMIT 1');
-  $st->execute([trim((string) $_POST['ref']), trim((string) ($_POST['email'] ?? ''))]);
+  $st->execute([trim((string) $_POST['ref']), $lookupEmail]);
   $found = $st->fetchColumn();
   if ($found === false) {
+    $_SESSION['status_misses'][] = time();
+    if ($useGuard) {
+      login_guard_fail('application', $guardEmail);
+    }
     $_SESSION['status_error'] = 'We could not find an application with that reference number and email. Please check both and try again.';
     header('Location: index.php');
     exit;

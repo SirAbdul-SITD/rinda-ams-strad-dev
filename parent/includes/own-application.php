@@ -1,0 +1,195 @@
+<?php
+// Which admission applications a signed-in parent may open in the portal.
+//
+// An application only records the email it was started with, and anyone can
+// create a parent account with any email address (the address is not
+// verified). A matching email alone therefore must not open an application:
+// somebody could sign up with another family's address and read their child's
+// form (health notes, home address, pick-up contacts) and its reference number.
+//
+// A parent may open an application started with their account's email when
+//   1. it was made inside the parent portal (reference GHA_<time>_P......), or
+//   2. they typed its reference number on the Applications page (it was
+//      emailed to the address the application was started with, so knowing it
+//      shows the mailbox is theirs). This is remembered for the account, so
+//      the number is asked for once, not at every sign-in, or
+//   3. the school has linked a child to this account (the school vouches for it), or
+//   4. it has an old-style reference (GHA_<time>) and this account already
+//      existed when it was made.
+
+if (!function_exists('parent_app_new_ref')) {
+    /** Reference for an application made in the portal: not guessable, never shared by two families. */
+    function parent_app_new_ref(): string
+    {
+        return 'GHA_' . time() . '_P' . strtoupper(bin2hex(random_bytes(3)));
+    }
+
+    /** True when the school has linked at least one child to this parent account. */
+    function parent_app_school_linked(PDO $pdo, int $parentId): bool
+    {
+        static $memo = [];
+        if (!isset($memo[$parentId])) {
+            $st = $pdo->prepare('SELECT 1 FROM parent_student WHERE parent_id = ? AND status = 1 LIMIT 1');
+            $st->execute([$parentId]);
+            $memo[$parentId] = (bool) $st->fetchColumn();
+        }
+        return $memo[$parentId];
+    }
+
+    /**
+     * When the parent account was created (unix time), or null when that is not known.
+     * The parents table has three creation columns; two of them were added to
+     * existing databases later, so on older accounts they hold the day the
+     * column was added. The earliest one is the real creation time.
+     */
+    function parent_app_account_time(PDO $pdo, int $parentId): ?int
+    {
+        static $memo = [];
+        if (!array_key_exists($parentId, $memo)) {
+            $memo[$parentId] = null;
+            foreach (['created_at', 'create_datetime', 'date_created'] as $col) {
+                try {
+                    $st = $pdo->prepare('SELECT UNIX_TIMESTAMP(`' . $col . '`) FROM parents WHERE id = ?');
+                    $st->execute([$parentId]);
+                    $t = $st->fetchColumn();
+                    if ($t !== false && $t !== null && (int) $t > 0 && ($memo[$parentId] === null || (int) $t < $memo[$parentId])) {
+                        $memo[$parentId] = (int) $t;
+                    }
+                } catch (PDOException $e) {
+                    // This database does not have that column: use the others.
+                }
+            }
+        }
+        return $memo[$parentId];
+    }
+
+    /** Name of the app_settings row that remembers "this account entered the reference of this application". */
+    function parent_app_memory_key(int $parentId, string $ref): string
+    {
+        return 'parent_app_' . $parentId . '_' . substr(hash('sha256', $ref), 0, 40);
+    }
+
+    /**
+     * The references this account has entered before (rule 2), kept in the
+     * app_settings table so that they survive signing out. No new table or
+     * column: when the table is missing the answer is "none" and the reference
+     * is simply asked for again in the next session.
+     */
+    function parent_app_remembered(PDO $pdo, int $parentId, ?string $addRef = null): array
+    {
+        static $memo = [];
+        if (!isset($memo[$parentId])) {
+            $memo[$parentId] = [];
+            try {
+                $st = $pdo->prepare('SELECT name, value FROM app_settings WHERE name LIKE ?');
+                $st->execute(['parent_app_' . $parentId . '_%']);
+                foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $row) {
+                    $ref = (string) $row['value'];
+                    // "_" also matches any character in LIKE: only exact rows count.
+                    if ($ref !== '' && hash_equals(parent_app_memory_key($parentId, $ref), (string) $row['name'])) {
+                        $memo[$parentId][$ref] = true;
+                    }
+                }
+            } catch (PDOException $e) {
+                // No app_settings table on this database.
+            }
+        }
+        if ($addRef !== null && $addRef !== '') {
+            $memo[$parentId][$addRef] = true;
+        }
+        return $memo[$parentId];
+    }
+
+    /** Remembers for the account that the parent entered this application's reference. */
+    function parent_app_remember(PDO $pdo, int $parentId, string $ref): void
+    {
+        try {
+            $pdo->prepare('INSERT INTO app_settings (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)')
+                ->execute([parent_app_memory_key($parentId, $ref), $ref]);
+        } catch (PDOException $e) {
+            // Still listed for this session; the number is asked for again next time.
+            error_log('parent application memory: ' . $e->getMessage());
+        }
+        parent_app_remembered($pdo, $parentId, $ref);
+    }
+
+    /**
+     * May this parent open this application? $app is a row that was already
+     * matched on the account's email (see the rules at the top of this file).
+     */
+    function parent_app_can_open(PDO $pdo, int $parentId, array $app): bool
+    {
+        $ref = (string) ($app['ref'] ?? '');
+        if ($parentId <= 0 || $ref === '') {
+            return false;
+        }
+        if (preg_match('/^GHA_\d+_P[0-9A-F]{6}$/', $ref)) {
+            return true;
+        }
+        if (!empty($_SESSION['parent_app_refs'][$ref])) {
+            return true;
+        }
+        if (parent_app_school_linked($pdo, $parentId)) {
+            return true;
+        }
+        if (isset(parent_app_remembered($pdo, $parentId)[$ref])) {
+            return true;
+        }
+        if (preg_match('/^GHA_(\d{9,11})$/', $ref, $m)) {
+            $born = parent_app_account_time($pdo, $parentId);
+            return $born !== null && $born <= (int) $m[1];
+        }
+        return false;
+    }
+
+    /** The application with that reference, or null when this parent may not open it. */
+    function parent_app_get(PDO $pdo, int $parentId, string $email, string $ref): ?array
+    {
+        if ($ref === '' || $email === '') {
+            return null;
+        }
+        $st = $pdo->prepare('SELECT * FROM applications WHERE ref = ? AND email = ? LIMIT 1');
+        $st->execute([$ref, $email]);
+        $app = $st->fetch(PDO::FETCH_ASSOC);
+        return ($app && parent_app_can_open($pdo, $parentId, $app)) ? $app : null;
+    }
+
+    /**
+     * "Find my application": the parent types a reference number. Returns
+     * [ok, message]. Wrong guesses are counted on the server (login-guard.php,
+     * when present) and in the session, so references cannot be tried in bulk.
+     */
+    function parent_app_claim(PDO $pdo, int $parentId, string $email, string $ref): array
+    {
+        $ref = mb_substr(trim($ref), 0, 60);
+        if ($ref === '') {
+            return [false, 'Please enter the reference number.'];
+        }
+        $guard = __DIR__ . '/../../includes/login-guard.php';
+        if (is_file($guard)) {
+            require_once $guard;
+        }
+        $useGuard = function_exists('login_guard_wait') && function_exists('login_guard_fail');
+        $tooMany = 'Too many wrong reference numbers. Please wait 15 minutes and try again, or contact the school.';
+        if ($useGuard && login_guard_wait('parent-application', $email) > 0) {
+            return [false, $tooMany];
+        }
+        $_SESSION['parent_app_misses'] = array_values(array_filter((array) ($_SESSION['parent_app_misses'] ?? []), fn($t) => $t > time() - 900));
+        if (count($_SESSION['parent_app_misses']) >= 8) {
+            return [false, $tooMany];
+        }
+        $st = $pdo->prepare('SELECT ref FROM applications WHERE ref = ? AND email = ? LIMIT 1');
+        $st->execute([$ref, $email]);
+        $found = $st->fetchColumn();
+        if ($found === false) {
+            $_SESSION['parent_app_misses'][] = time();
+            if ($useGuard) {
+                login_guard_fail('parent-application', $email);
+            }
+            return [false, 'We could not find an application with that reference number for your email address (' . $email . '). Please check the number in the email you received when you applied. The application must have been started with this same email address.'];
+        }
+        $_SESSION['parent_app_refs'][(string) $found] = 1;
+        parent_app_remember($pdo, $parentId, (string) $found);
+        return [true, 'Application ' . (string) $found . ' is now listed below.'];
+    }
+}

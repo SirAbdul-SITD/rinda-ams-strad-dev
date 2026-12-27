@@ -8,6 +8,12 @@ try {
     if (isset($_POST['id']) && isset($_POST['duration'])) {
         $id = $_POST['id'];
         $duration = $_POST['duration'];
+        // The page offers 1 or 2 only; anything else is not a real option
+        // (it used to be priced as the long option and saved as typed).
+        if (!is_string($duration) || !in_array($duration, ['1', '2'], true)) {
+            echo json_encode(['success' => false, 'message' => 'Please choose a duration.']);
+            exit();
+        }
 
         // Only this parent's own children (parent_student link).
         if (!parent_owns_student($pdo, $user_id, $id)) {
@@ -102,5 +108,7 @@ try {
         echo json_encode(['success' => false, 'message' => 'Invalid Request']);
     }
 } catch (Exception $e) {
-    echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
+    // The details go to the server log; the page gets a plain message.
+    error_log('parent subscribe shadow: ' . $e->getMessage());
+    echo json_encode(['success' => false, 'message' => 'Something went wrong. Please try again.']);
 }

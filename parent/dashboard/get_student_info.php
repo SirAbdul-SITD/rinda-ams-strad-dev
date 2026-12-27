@@ -12,7 +12,12 @@ if (isset($_POST['student']) && is_numeric($_POST['student']) && parent_owns_stu
 
     try {
         // Prepare and execute the query to fetch student information
-        $query = "SELECT s.*, c.class FROM students s INNER JOIN classes c ON s.class_id = c.id  WHERE s.id = :student_id AND s.status = 1";
+        // Only what the Dependant profile shows. (This used to return every column of
+        // the row, including the pupil's password hash and one-time code.)
+        $query = "SELECT s.id, s.admission_no, s.firstName, s.lastName, s.gender, s.dob, s.class_id, s.photo, s.religion,
+                         s.bloodGroup, s.height, s.weight, s.disorder, s.email, s.phoneNumber, s.address, s.city, s.state,
+                         s.country, s.term, s.session, s.join_date, c.class
+                    FROM students s INNER JOIN classes c ON s.class_id = c.id  WHERE s.id = :student_id AND s.status = 1";
         // $query = "SELECT * FROM students WHERE id = :student_id";
         $stmt = $pdo->prepare($query);
         $stmt->bindParam(':student_id', $student_id, PDO::PARAM_INT);

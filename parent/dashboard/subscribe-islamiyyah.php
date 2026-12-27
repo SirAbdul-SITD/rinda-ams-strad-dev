@@ -332,6 +332,7 @@ require '../settings.php';
               <div class="modal-body">
                 <p class="text-center">Below is the fare for your route configuration, please make this payment to the below account to enroll <span id="student_name"></span> on school islamiyyah</p>
 
+                <?php if (!empty($SCH['bank_set'])): /* the school has saved its own bank account (Settings) */ ?>
                 <div class="row">
                   <div class="col-md-6">
                     <div class="form-group mb-3">
@@ -347,7 +348,11 @@ require '../settings.php';
                     </div>
                   </div> <!-- /.col -->
                 </div>
+                <?php else: ?>
+                <p class="text-center"><strong>Please pay to <?= htmlspecialchars((string) $SCH['bank_sentence'], ENT_QUOTES, 'UTF-8') ?>.</strong></p>
+                <?php endif; ?>
                 <div class="row">
+                  <?php if (!empty($SCH['bank_set'])): /* account number only when the school has saved its account */ ?>
                   <div class="col-md-6">
                     <div class="form-group mb-3">
                       <label for="account_number">Account Number:</label>
@@ -355,6 +360,7 @@ require '../settings.php';
                     </div>
 
                   </div> <!-- /.col -->
+                  <?php endif; ?>
                   <div class="col-md-6">
                     <div class="form-group mb-3">
                       <label for="payment_amount">Payment Amount:</label>

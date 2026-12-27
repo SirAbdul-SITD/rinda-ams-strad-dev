@@ -74,20 +74,22 @@ require_once('../settings.php');
                           $type1 = 'School Fees (Weekdays & Weekends)';
                           $type2 = 'School Fees (Weekends)';
 
-                          $sql = "SELECT DISTINCT s.id AS student_id, 
-                               CONCAT(s.firstName, ' ', s.lastName) AS full_name, 
-                               c.class, 
+                          // One row per child and Islamiyyah option. (The old query mixed SUM() with
+                          // plain columns and no GROUP BY: MySQL 8 refuses that, and elsewhere it
+                          // returned a single row for the whole family.)
+                          $sql = "SELECT s.id AS student_id,
+                               CONCAT(s.firstName, ' ', s.lastName) AS full_name,
+                               c.class,
                                i.type, SUM(i.amount) AS total_amount
-                                FROM students s 
-                                INNER JOIN fees_invoices i ON i.student_id = s.id 
-                                INNER JOIN classes c ON c.id = i.class_id 
-                                
-                                INNER JOIN parent_student p ON p.student_id = s.id 
-                                WHERE s.status = 1 
+                                FROM students s
+                                INNER JOIN fees_invoices i ON i.student_id = s.id
+                                INNER JOIN classes c ON c.id = i.class_id
+                                WHERE s.status = 1
                                   AND (i.type = :type1 OR i.type = :type2)
-                                  AND i.amount != 0 
-                                  AND p.parent_id = :user 
-                                  AND (i.session = :session OR i.status != :status) 
+                                  AND i.amount != 0
+                                  AND EXISTS (SELECT 1 FROM parent_student p WHERE p.student_id = s.id AND p.parent_id = :user AND p.status = 1)
+                                  AND (i.session = :session OR i.status != :status)
+                                GROUP BY s.id, s.firstName, s.lastName, c.class, i.type
                                 ORDER BY s.id ASC";
 
                           $stmt = $pdo->prepare($sql);
@@ -99,31 +101,18 @@ require_once('../settings.php');
                           $stmt->execute();
                           $invoices = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (PDOException $e) {
-                          // Handle database error
-                          echo 'Error: ' . $e->getMessage();
-                          die();
+                          // The details go to the server log, not to the page.
+                          error_log('parent islamiyyah list: ' . $e->getMessage());
+                          $invoices = [];
+                          echo '<tr><td colspan="5" class="text-center text-danger">This list could not be loaded. Please try again later.</td></tr>';
                         }
 
-                        $inserted = []; // Initialize the array to keep track of inserted student IDs
-
                         foreach ($invoices as $index => $invoice) :
-                          if (in_array($invoice['student_id'], $inserted)) {
-                            continue; // Skip this student if already inserted
-                          }
-
-                          $inserted[] = $invoice['student_id']; // Add student ID to the array
-
                           // Extract 'Weekdays & Weekends' or 'Weekends' from the type
                           $displayType = str_replace(['School Fees ', '(', ')'], '', (string) ($invoice['type'] ?? ''));
                         ?>
                           <tr>
-                            <td>
-                              <?php if (in_array($invoice['student_id'], $inserted)) {
-                                continue; // Skip this student if already inserted
-                              } else {
-                                $index + 1;
-                              } ?>
-                            </td>
+                            <td><?= $index + 1 ?></td>
                             <td>
                               <?= htmlspecialchars((string) $invoice['full_name'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
@@ -131,16 +120,10 @@ require_once('../settings.php');
                               <?= htmlspecialchars((string) $invoice['class'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $displayType ?>
+                              <?= htmlspecialchars($displayType, ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?php if (in_array($invoice['student_id'], $inserted)) {
-                                continue; // Skip this student if already inserted
-                              } else {
-                                $formatted_amount = '₦' . number_format($invoice['total_amount'], 2);
-                                echo
-                                $formatted_amount;
-                              } ?>
+                              <?= '₦' . number_format((float) $invoice['total_amount'], 2) ?>
                             </td>
                           </tr>
                         <?php endforeach; ?>
