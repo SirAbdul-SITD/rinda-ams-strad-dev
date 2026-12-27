@@ -449,7 +449,7 @@
     if (t) lightTab(t);
     if (m) { going.menu = all(".rnav-link.active", nav); going.menu.forEach(function (x) { x.classList.remove("active"); }); m.classList.add("active"); }
     window.addEventListener("beforeunload", asked);
-    going.show = setTimeout(showSkeleton, 200);
+    going.show = setTimeout(showSkeleton, 300);
     going.slow = setTimeout(slow, 8000);
     loading();
   }

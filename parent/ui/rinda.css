@@ -860,12 +860,7 @@ html[data-theme="dark"] ::-webkit-calendar-picker-indicator{filter:none}
 
 /* ------------------------------------------------------ 14. Motion and print */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
-@media (prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:.14s}
-  .rnav{view-transition-name:rinda-menu} /* not the glass bars: a named box can't blur the page behind it */
-}
-@media (prefers-reduced-motion:no-preference) and (max-width:767.98px){.rnav{view-transition-name:none}}
+/* no fade between two pages: for a moment it shows both, one through the other */
 @media print{
   .rtop,.rnav,.rnav-scrim,.tabbar,.toasts,.rload,.pal,.hero-actions,.phead-actions,.dataTables_filter,.dataTables_length,.dataTables_paginate{display:none!important}
   body .main-content,.vertical .main-content{margin:0!important;padding:0!important}
@@ -1174,8 +1169,8 @@ a,button,.btn{-webkit-tap-highlight-color:transparent}
   .tabbar-item:active .tabbar-ico{transform:scale(.86)}
 }
 /* grey shapes where the next page will be: over the page, under the bars */
-.skel{position:fixed;z-index:1021;top:0;bottom:0;overflow:hidden;background:var(--bg);touch-action:none;animation:skel-in .16s ease-out}
-.skel:focus{outline:0}.skel-in{pointer-events:none}
+.skel{position:fixed;z-index:1021;top:0;bottom:0;overflow:hidden;background:var(--bg);touch-action:none} /* covers the old page at once: no fade in */
+.skel:focus{outline:0}.skel-in{pointer-events:none;animation:skel-in .16s ease-out}
 .skel .sk{display:block;max-width:100%;border-radius:var(--r-sm);background:var(--surface-3);animation:sk-pulse 1.4s ease-in-out infinite alternate}
 .skel .hero .sk{background:rgba(255,255,255,.26)}
 .sk-hero{display:grid;gap:.75rem}
