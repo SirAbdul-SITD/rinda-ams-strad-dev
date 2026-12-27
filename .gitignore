@@ -45,5 +45,9 @@ uploads/staff-profiles/*
 !uploads/staff-profiles/2.jpeg
 !uploads/staff-profiles/.htaccess
 
+# Pictures in report card designs, signatures and the school stamp.
+uploads/result-formats/*
+!uploads/result-formats/.htaccess
+
 # Sign-in counters and known web addresses (includes/login-guard.php)
 uploads/.private/

@@ -258,7 +258,7 @@ $gradeText = fn($total) => preg_replace('/^&#0?39;(.*?)&#0?39;/', '$1', grade_la
                 </div>
                 <div class="phead-actions">
                   <button type="button" data-toggle="modal" data-target=".resultComment" class="btn btn-primary">Teacher's remarks</button>
-                  <button type="button" onclick="window.print()" class="btn btn-secondary"><i class="fe fe-printer" aria-hidden="true"></i> Print</button>
+                  <?php require_once __DIR__ . '/../../includes/report-card.php'; echo rc_print_button($pdo, $student, $session, $term, '<i class="fe fe-printer" aria-hidden="true"></i> ', 'report-card.php', 'child'); ?>
                   <a href="past-results.php?child=<?= $id ?>" class="btn btn-secondary">Another term</a>
                   <button type="button" data-toggle="modal" data-target=".gradingModal" class="btn btn-secondary">Grading</button>
                 </div>

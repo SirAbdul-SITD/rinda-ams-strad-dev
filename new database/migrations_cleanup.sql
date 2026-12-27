@@ -1181,6 +1181,62 @@ CREATE TABLE IF NOT EXISTS result_releases (
   UNIQUE KEY uq_result_releases (class_id, session, term)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Result format builder (Assessments > Result format): the school's own report card design.
+-- "design" is what is being worked on, "live" what is printed. No marks are kept in any of these tables.
+CREATE TABLE IF NOT EXISTS result_formats (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  design MEDIUMTEXT NOT NULL,
+  live MEDIUMTEXT NULL,
+  live_at DATETIME NULL,
+  rev INT NOT NULL DEFAULT 1,
+  updated_by VARCHAR(150) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Which format the whole school, a section or a class prints with. Nothing here = the standard printout.
+CREATE TABLE IF NOT EXISTS result_format_use (
+  scope VARCHAR(10) NOT NULL,
+  scope_id INT NOT NULL DEFAULT 0,
+  format_id INT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (scope, scope_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Signature and stamp pictures for report cards (ref_id = the class, for a class teacher's signature).
+CREATE TABLE IF NOT EXISTS result_signatures (
+  kind VARCHAR(10) NOT NULL,
+  ref_id INT NOT NULL DEFAULT 0,
+  file VARCHAR(60) NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (kind, ref_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Behaviour and skills on report cards: what is rated, and each pupil's rating for a term.
+CREATE TABLE IF NOT EXISTS result_rating_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  grp VARCHAR(60) NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  section_id INT NOT NULL DEFAULT 0,
+  sort INT NOT NULL DEFAULT 0,
+  status TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS result_ratings (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  class_id INT NOT NULL,
+  session VARCHAR(16) NOT NULL,
+  term INT NOT NULL,
+  item_id INT NOT NULL,
+  rating VARCHAR(12) NOT NULL,
+  rated_by VARCHAR(150) NOT NULL DEFAULT '',
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_result_ratings (student_id, class_id, session, term, item_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- Shop: 1 = this order's items were taken off the stock count, so cancelling it puts them back (then 2).
 -- Orders made before stock was counted stay 0 and never change the stock.
 CALL rinda_add_column('orders', 'stock_taken', 'TINYINT(1) NOT NULL DEFAULT 0');

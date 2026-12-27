@@ -175,7 +175,7 @@ if ($past = marks_past_term()) { // else the current term
                   <button type="button" data-toggle="modal" data-target=".resultComment" class="btn btn-secondary">Teachers' remarks</button>
                   <button type="button" data-toggle="modal" data-target=".pastResults" class="btn btn-secondary">Past results</button>
                   <button type="button" data-toggle="modal" data-target=".gradingModal" class="btn btn-secondary">Grading system</button>
-                  <button type="button" onclick="window.print()" class="btn btn-secondary"><span class="fe fe-printer mr-2" aria-hidden="true"></span>Print</button>
+                  <?php require_once __DIR__ . '/../../includes/report-card.php'; echo rc_print_button($pdo, $student, $session, $term, '<span class="fe fe-printer mr-2" aria-hidden="true"></span>'); ?>
                 </div>
               <?php endif; ?>
             </div>

@@ -48,6 +48,8 @@ return [
             ['heading' => 'Results'],
             ['label' => 'Remarks and results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',
              'match' => ['assessments/student-remark.php', 'assessments/compile.php', 'assessments/print.php']],
+            ['label' => 'Behaviour and skills', 'href' => 'assessments/ratings.php', 'icon' => 'star'],
+            ['label' => 'Print results', 'href' => 'assessments/print-results.php', 'icon' => 'printer'],
             ['label' => 'Edit Past Results', 'href' => 'assessments/past-results.php', 'icon' => 'tool',
              'match' => ['assessments/past-students.php', 'assessments/past-subjects.php', 'assessments/past-student-assessment.php', 'assessments/past-subject-assessment.php']],
         ]],

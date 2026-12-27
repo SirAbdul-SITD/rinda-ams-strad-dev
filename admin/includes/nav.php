@@ -5,6 +5,7 @@
  */
 require_once __DIR__ . '/../../includes/admin-permissions.php';
 $canGrade = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'grading');
+$canFormat = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'result_format');
 $canRelease = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'release_results');
 
 return [
@@ -60,7 +61,9 @@ return [
             ['label' => 'Remarks and results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',
              'match' => ['assessments/student-remark.php', 'assessments/compile.php', 'assessments/print.php']],
             ['label' => 'Broadsheet', 'href' => 'assessments/broadsheet.php', 'icon' => 'grid'],
-        ], $canRelease ? [['label' => 'Release Results', 'href' => 'assessments/release-results.php', 'icon' => 'send']] : [], [
+            ['label' => 'Behaviour and skills', 'href' => 'assessments/ratings.php', 'icon' => 'star'],
+            ['label' => 'Print results', 'href' => 'assessments/print-results.php', 'icon' => 'printer'],
+        ], $canFormat ? [['label' => 'Result format', 'href' => 'assessments/result-format.php', 'icon' => 'layout', 'match' => ['assessments/result-format-edit.php']]] : [], $canRelease ? [['label' => 'Release Results', 'href' => 'assessments/release-results.php', 'icon' => 'send']] : [], [
             ['label' => 'Edit Past Results', 'href' => 'assessments/past-results.php', 'icon' => 'tool',
              'match' => ['assessments/past-students.php', 'assessments/past-subjects.php', 'assessments/past-student-assessment.php', 'assessments/past-subject-assessment.php']],
         ])],
