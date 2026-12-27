@@ -2,8 +2,9 @@
 declare(strict_types=1);
 
 /**
- * Demo landing page.
- * Welcomes visitors and lets them pick which Rinda AMS portal to explore.
+ * Front page: pick a portal (parents, staff, admin, super admin).
+ * Opened at an address ending in /demo/ or starting with demo. it speaks to
+ * visitors trying Rinda; anywhere else it is a plain portal list for the school.
  * Self-contained: no database or session needed.
  *
  * If SCHOOL_WEBSITE is set in .env (e.g. https://myschool.com), visitors who
@@ -26,217 +27,115 @@ if (is_readable($envFile)) {
     }
 }
 
+$folder = strtolower(basename(str_replace('\\', '/', dirname((string) ($_SERVER['SCRIPT_NAME'] ?? '')))));
+$host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+$demoFolder = $folder === 'demo';
+$demo = $demoFolder || strncmp($host, 'demo.', 5) === 0;
+
 $portals = [
-    [
-        'title' => 'Super Admin',
-        'tag'   => 'Full control',
-        'desc'  => 'Academics, assessments, administration, HR, e-learning, messages and the school shop, all in one place.',
-        'href'  => 'super-admin/login.php',
-        'icon'  => '<path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/>',
-        'accent'=> 'blue',
-    ],
-    [
-        'title' => 'School Admin',
-        'tag'   => 'Day-to-day running',
-        'desc'  => 'Manage classes, students, subjects, curriculum and assessments for the school.',
-        'href'  => 'admin/login.php',
-        'icon'  => '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
-        'accent'=> 'indigo',
-    ],
-    [
-        'title' => 'Staff & Teachers',
-        'tag'   => 'Classroom tools',
-        'desc'  => 'Record assessments, enter marks and remarks, and work with assigned classes and subjects.',
-        'href'  => 'staffs/login.php',
-        'icon'  => '<path d="M2 7l10-4 10 4-10 4L2 7z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/>',
-        'accent'=> 'green',
-    ],
-    [
-        'title' => 'Admissions',
-        'tag'   => 'For applicants',
-        'desc'  => 'Start a new admission application, upload documents and check application status.',
-        'href'  => 'application/index.php',
-        'icon'  => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M12 12v6"/>',
-        'accent'=> 'amber',
-    ],
-    [
-        'title' => 'Parents',
-        'tag'   => 'Families',
-        'desc'  => 'Follow your children\'s results, pay invoices, and subscribe to meals, shuttle and special programmes.',
-        'href'  => 'parent/login.php',
-        'icon'  => '<circle cx="9" cy="7" r="3"/><path d="M3 21v-1a6 6 0 0 1 12 0v1"/><circle cx="17" cy="9" r="2.5"/><path d="M16 21v-1a5 5 0 0 1 5-5"/>',
-        'accent'=> 'rose',
-    ],
+    ['Parents', 'See results, pay fees, follow homework and get school messages.', 'parent/login.php',
+        '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20v-.500a6.500 6.500 0 0 1 13 0v.500"/><circle cx="18" cy="11" r="2.500"/><path d="M18 16.500a4 4 0 0 1 3.500 3.500"/>'],
+    ['Staff', 'Take the register, enter marks, and write lesson notes and assignments.', 'staffs/login.php',
+        '<path d="M2 8.500 12 4l10 4.500L12 13 2 8.500z"/><path d="M6 10.500V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-5.500"/><path d="M22 8.500V15"/>'],
+    ['Admin', 'Run classes, students, subjects and assessments day to day.', 'admin/login.php',
+        '<rect x="3" y="3" width="7.500" height="10" rx="2"/><rect x="13.500" y="3" width="7.500" height="6" rx="2"/><rect x="13.500" y="12" width="7.500" height="9" rx="2"/><rect x="3" y="16" width="7.500" height="5" rx="2"/>'],
+    ['Super admin', 'Everything: fees, payroll, HR, report cards, messages and settings.', 'super-admin/login.php',
+        '<path d="M12 2.500 20 6v6c0 5-3.500 8.300-8 9.500C7.500 20.300 4 17 4 12V6l8-3.500z"/><path d="m8.800 12 2.200 2.200 4.200-4.400"/>'],
 ];
+$e = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 ?>
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rinda AMS Demo</title>
-  <meta name="description" content="Explore the Rinda AMS school management demo. Choose a portal to get started.">
-  <link rel="icon" href="logo.jpg">
+  <title><?= $demo ? 'Try the Rinda demo' : 'Choose your portal · Rinda' ?></title>
+  <meta name="description" content="<?= $demo ? 'See Rinda as a parent, a teacher, an admin or a super admin.' : 'Choose your portal to sign in.' ?>">
+  <?php if ($demo): ?><meta name="robots" content="noindex"><?php endif; ?>
+  <meta name="theme-color" content="#F7F8F4">
+  <link rel="icon" type="image/svg+xml" href="website/assets/img/logo-mark.svg">
   <style>
-    :root {
-      --bg: #f5f7fb;
-      --surface: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --primary: #1b68ff;
-      --primary-soft: #e8f0ff;
-      --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 4px 16px rgba(16, 24, 40, .06);
-      --blue: #1b68ff;   --blue-soft: #e8f0ff;
-      --indigo: #5b5bd6; --indigo-soft: #eeedfc;
-      --green: #16a34a;  --green-soft: #e7f6ec;
-      --amber: #d97706;  --amber-soft: #fdf2e2;
-      --gray: #6b7280;   --gray-soft: #f0f1f3;
-      --rose: #e11d48;   --rose-soft: #fde8ec;
+    @font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(website/assets/fonts/outfit-600.woff2) format("woff2"); }
+    @font-face { font-family: Inter; font-weight: 400 700; font-display: swap; src: url(website/assets/fonts/inter.woff2) format("woff2"); }
+    :root { --bg: #F7F8F4; --card: #fff; --ink: #12150F; --ink-2: #4C5246; --line: #E1E5D9; --lime: #C5F25A; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink-2);
+      font: 400 1.0625rem/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--ink); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 24px; }
+    .logo { height: 30px; width: auto; color: var(--ink); display: block; }
+    header a { font-weight: 500; font-size: .9375rem; padding-block: 10px; }
+    main { flex: 1; padding-block: clamp(32px, 7vh, 80px) 56px; }
+    h1, h2 { font-family: Outfit, "Segoe UI", system-ui, sans-serif; font-weight: 600; color: var(--ink); margin: 0; text-wrap: balance; }
+    h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1; letter-spacing: -.035em; }
+    .lead { margin: 16px 0 0; font-size: clamp(1.0625rem, 1.6vw, 1.25rem); max-width: 34em; }
+    .cards { list-style: none; margin: clamp(32px, 5vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card { height: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 20px; padding: 28px; background: var(--card);
+      border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: inherit; transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .2s, box-shadow .25s; }
+    .ic { position: relative; width: 60px; height: 60px; border-radius: 18px; background: var(--ink); color: var(--lime); display: grid; place-items: center; }
+    .ic svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .ic::after { content: ""; position: absolute; left: 50%; top: -9px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--lime); opacity: 0; transform: translateY(-14px); }
+    .card h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.018em; }
+    .card p { margin: 4px 0 0; font-size: 1rem; }
+    .go { width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+    .more { margin: 28px 0 0; }
+    .more + .more { margin-top: 8px; }
+    footer { padding-block: 24px 32px; font-size: .9375rem; }
+    @media (hover: hover) {
+      .card:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: 0 14px 32px rgba(18, 21, 15, .08); }
+      .card:hover .go { transform: translateX(4px); }
+      .card:hover .ic::after { opacity: 1; animation: drop .55s cubic-bezier(.3,0,.7,1) forwards; }
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f1420;
-        --surface: #171d2b;
-        --text: #e5e7eb;
-        --muted: #9aa3b2;
-        --border: #263043;
-        --primary-soft: #1a2846;
-        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
-        --blue: #5b8dff;   --blue-soft: #1a2846;
-        --indigo: #8f8cf0; --indigo-soft: #24233f;
-        --green: #4ade80;  --green-soft: #15291d;
-        --amber: #fbbf24;  --amber-soft: #2d2412;
-        --gray: #9aa3b2;   --gray-soft: #222a38;
-        --rose: #fb7185;   --rose-soft: #2f1820;
-      }
+    .card:active { transform: scale(.985); }
+    @keyframes drop { 0% { transform: translateY(-22px); } 40% { transform: translateY(2px) scale(1.25, .75); } 65% { transform: translateY(-10px); } 100% { transform: none; } }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; gap: 12px; }
+      .card { padding: 20px; gap: 4px 16px; border-radius: 20px; }
+      .ic { width: 52px; height: 52px; border-radius: 16px; }
+      .card h2 { font-size: 1.3125rem; }
+      .card p { font-size: .9375rem; }
     }
-
-    * { box-sizing: border-box; }
-    html, body { margin: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-
-    header.top { padding: 20px 0; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
-    .brand img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
-
-    .hero { padding: 40px 0 32px; max-width: 680px; }
-    .badge {
-      display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
-      color: var(--primary); background: var(--primary-soft); padding: 4px 10px; border-radius: 999px;
-    }
-    .hero h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 14px 0 12px; letter-spacing: -.02em; }
-    .hero p { font-size: 17px; color: var(--muted); margin: 0; }
-
-    .section-label { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 8px 0 14px; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-
-    .card {
-      position: relative; display: flex; flex-direction: column; gap: 10px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 22px; box-shadow: var(--shadow); text-decoration: none;
-      transition: transform .15s ease, border-color .15s ease;
-    }
-    a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    a.card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .card.disabled { opacity: .7; }
-
-    .card-head { display: flex; align-items: center; gap: 12px; }
-    .icon {
-      width: 44px; height: 44px; border-radius: 10px; flex: none;
-      display: grid; place-items: center; background: var(--accent-soft); color: var(--accent);
-    }
-    .icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .card h2 { font-size: 18px; margin: 0; }
-    .tag { font-size: 12px; color: var(--accent); font-weight: 600; }
-    .card p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
-    .cta { font-size: 14px; font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
-    a.card:hover .cta span { transform: translateX(3px); }
-    .cta span { transition: transform .15s ease; }
-
-    .accent-blue   { --accent: var(--blue);   --accent-soft: var(--blue-soft); }
-    .accent-indigo { --accent: var(--indigo); --accent-soft: var(--indigo-soft); }
-    .accent-green  { --accent: var(--green);  --accent-soft: var(--green-soft); }
-    .accent-amber  { --accent: var(--amber);  --accent-soft: var(--amber-soft); }
-    .accent-rose   { --accent: var(--rose);   --accent-soft: var(--rose-soft); }
-    .accent-gray   { --accent: var(--gray);   --accent-soft: var(--gray-soft); }
-
-    .note {
-      margin: 28px 0 0; padding: 16px 18px; border-radius: 12px;
-      background: var(--surface); border: 1px dashed var(--border); color: var(--muted); font-size: 14px;
-    }
-    .note a { color: var(--primary); font-weight: 600; }
-
-    footer { padding: 36px 0 28px; color: var(--muted); font-size: 13px; }
-
-    @media (max-width: 480px) {
-      .hero { padding: 24px 0 20px; }
-      .grid { grid-template-columns: 1fr; }
-    }
+    @media (prefers-reduced-motion: reduce) { .card, .go { transition: none; } .card:hover .ic::after { animation: none; } }
   </style>
 </head>
 <body>
-  <header class="top">
+  <header>
     <div class="wrap">
-      <a class="brand" href="./">
-        <img src="logo.jpg" alt="">
-        <span>Rinda AMS</span>
-      </a>
+      <svg class="logo" role="img" aria-label="Rinda" xmlns="http://www.w3.org/2000/svg" viewBox="-22.4 -725.6 2459.1 737.6"><path d="M76.5 -76.5V-195.7Q76.5 -409.5 290.3 -409.5H341.5" fill="none" stroke="currentColor" stroke-width="153" stroke-linecap="round" stroke-linejoin="round"/><path d="M482.2 0V-486H635.2V0Z" fill="currentColor" fill-rule="nonzero"/><path d="M1063.3 0V-277Q1063.3 -315 1039.8 -338.5Q1016.3 -362 980.3 -362Q955.3 -362 936.3 -351.5Q917.3 -341 906.3 -321.5Q895.3 -302 895.3 -277L836.3 -306Q836.3 -363 861.3 -406Q886.3 -449 930.8 -472.5Q975.3 -496 1031.3 -496Q1085.3 -496 1126.8 -470.5Q1168.3 -445 1192.3 -403Q1216.3 -361 1216.3 -311V0ZM742.3 0V-486H895.3V0Z" fill="currentColor" fill-rule="nonzero"/><path d="M1323.4 0V-486H1595.6A243.0 243.0 0 0 1 1595.6 0ZM1476.4 -140.8H1595.6A102.2 102.2 0 0 0 1595.6 -345.2H1476.4Z" fill="currentColor" fill-rule="evenodd"/><path d="M2148.7 10Q2081.7 10 2029.2 -23Q1976.7 -56 1946.2 -113Q1915.7 -170 1915.7 -243Q1915.7 -316 1946.2 -373Q1976.7 -430 2029.2 -463Q2081.7 -496 2148.7 -496Q2197.7 -496 2237.2 -477Q2276.7 -458 2301.7 -424.5Q2326.7 -391 2329.7 -348V-138Q2326.7 -95 2302.2 -61.5Q2277.7 -28 2237.7 -9Q2197.7 10 2148.7 10ZM2179.7 -128Q2228.7 -128 2258.7 -160.5Q2288.7 -193 2288.7 -243Q2288.7 -277 2275.2 -303Q2261.7 -329 2237.2 -343.5Q2212.7 -358 2180.7 -358Q2148.7 -358 2124.2 -343.5Q2099.7 -329 2085.2 -303Q2070.7 -277 2070.7 -243Q2070.7 -210 2084.7 -184Q2098.7 -158 2123.7 -143Q2148.7 -128 2179.7 -128ZM2282.7 0V-131L2305.7 -249L2282.7 -367V-486H2432.7V0Z" fill="currentColor" fill-rule="nonzero"/><circle cx="76.5" cy="-626.8" r="94.9" fill="#A4D93A"/></svg>
+
+      <?php if ($demoFolder): ?><a href="../">Back to the website</a><?php endif; ?>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <span class="badge">Live demo</span>
-      <h1>Welcome to the Rinda AMS demo</h1>
-      <p>
-        Rinda AMS is a complete school management system. Pick a portal below to see the
-        school from that person's point of view.
-      </p>
-    </section>
+    <?php if ($demo): ?>
+      <h1>Who would you like to be?</h1>
+      <p class="lead">Pick one to see a school on Rinda from that person's side.</p>
+    <?php else: ?>
+      <h1>Welcome back</h1>
+      <p class="lead">Choose your portal to sign in.</p>
+    <?php endif; ?>
 
-    <p class="section-label">Choose a dashboard to explore</p>
-
-    <div class="grid">
-      <?php foreach ($portals as $p):
-        $cls = 'card accent-' . $p['accent'] . ($p['href'] ? '' : ' disabled');
-        $tagOpen  = $p['href'] ? '<a class="' . $cls . '" href="' . htmlspecialchars($p['href'], ENT_QUOTES, 'UTF-8') . '">' : '<div class="' . $cls . '" aria-disabled="true">';
-        $tagClose = $p['href'] ? '</a>' : '</div>';
-      ?>
-        <?= $tagOpen ?>
-          <div class="card-head">
-            <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><?= $p['icon'] ?></svg></div>
-            <div>
-              <h2><?= htmlspecialchars($p['title'], ENT_QUOTES, 'UTF-8') ?></h2>
-              <div class="tag"><?= htmlspecialchars($p['tag'], ENT_QUOTES, 'UTF-8') ?></div>
-            </div>
-          </div>
-          <p><?= htmlspecialchars($p['desc'], ENT_QUOTES, 'UTF-8') ?></p>
-          <?php if ($p['href']): ?>
-            <div class="cta">Open dashboard <span aria-hidden="true">&rarr;</span></div>
-          <?php endif; ?>
-        <?= $tagClose ?>
+    <ul class="cards">
+      <?php foreach ($portals as [$title, $text, $href, $icon]): ?>
+        <li><a class="card" href="<?= $e($href) ?>">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><?= $icon ?></svg></span>
+          <div><h2><?= $e($title) ?></h2><p><?= $e($text) ?></p></div>
+          <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a></li>
       <?php endforeach; ?>
-    </div>
+    </ul>
 
-    <div class="note">
-      Each portal asks you to sign in first. Brand-new install with no accounts yet?
-      <a href="signup/">Create the first super admin account</a> to get started.
-    </div>
+    <p class="more">New family? <a href="application/index.php"><?= $demo ? 'See the online admission form' : 'Apply for admission' ?></a></p>
+    <?php if ($demoFolder): ?>
+      <p class="more">Each one asks you to sign in. No demo login yet? <a href="../contact.php?topic=demo">Ask us for one</a></p>
+    <?php elseif (!$demo): ?>
+      <p class="more">Just installed Rinda? <a href="signup/">Create the first super admin account</a></p>
+    <?php endif; ?>
   </main>
 
-  <footer>
-    <div class="wrap">&copy; <?= date('Y') ?> Rinda AMS &middot; Demo environment</div>
-  </footer>
+  <footer><div class="wrap">&copy; <?= date('Y') ?> Rinda</div></footer>
 </body>
 </html>
