@@ -23,8 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $postedCsrf = $_POST['csrf_token'] ?? '';
 if (!is_string($postedCsrf) || $postedCsrf === '' || !hash_equals($csrf, $postedCsrf)) {
-  http_response_code(419);
-  exit('Invalid session. Please refresh and try again.');
+  header('Location: students.php'); // list left open since an earlier sign-in: open it afresh
+  exit;
 }
 
 $admission_no = $_POST['admission_no'] ?? '';

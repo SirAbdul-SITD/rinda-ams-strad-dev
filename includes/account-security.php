@@ -398,7 +398,9 @@ if (!function_exists('acct_ensure')) {
             'Parent portal' => [['#c2410c', '#ec4899', '#8b5cf6'], 'Follow the', 'learning journey'],
         ];
         [$palette, $pre, $headline] = $looks[$portal] ?? [['#1A66E0', '#06b6d4', '#6366f1'], 'Welcome to', $portal];
-        $card = '<div class="card acct">'
+        // Back never asks to send the form again ("Confirm Form Resubmission").
+        $sent = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' ? '<script>try{history.replaceState(history.state,"",location.href)}catch(e){}</script>' : '';
+        $card = $sent . '<div class="card acct">'
             . '<span class="portal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
             . '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>' . $e($portal) . '</span>'
             . $bodyHtml

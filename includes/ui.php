@@ -112,6 +112,7 @@ if (!function_exists('rinda_ui_head')) {
         $p = ui_e($here['prefix'] . 'ui/');
         $v = ui_version();
         $look = ui_look();
+        echo function_exists('page_return_script') ? page_return_script() : '';
         echo '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' . "\n"
             . '<meta name="theme-color" content="#ffffff">' . "\n"
             . '<script>(function(d){d.setAttribute("data-rail","' . $look['rail'] . '");'

@@ -51,6 +51,9 @@ if (isset($_POST['ref'])) {
   }
   session_regenerate_id(true);
   $_SESSION['ref'] = $found;
+  // Opened with a normal address, so Back and refresh never ask to send the form again.
+  header('Location: application-status.php');
+  exit;
 }
 $ref = (string) ($_SESSION['ref'] ?? '');
 if ($ref === '') {

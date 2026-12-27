@@ -37,6 +37,9 @@ if (!empty($_SESSION['parent_must_change_password'])) {
     header('Location: ' . $toChangePassword);
     exit;
 }
+// Back and refresh work on pages opened by a form, without "Confirm Form Resubmission".
+require_once __DIR__ . '/../includes/page-return.php';
+page_return_begin();
 require_once __DIR__ . '/../includes/school-info.php';
 require_once __DIR__ . '/../includes/parent-notify.php';
 $SCH = school_info($pdo);

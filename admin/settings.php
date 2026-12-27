@@ -38,6 +38,9 @@ require_once __DIR__ . '/../includes/session-check.php';
 account_session_enforce($pdo, 'admin', (int) $_SESSION['user_id'], __DIR__);
 require_once __DIR__ . '/../includes/activity-log.php';
 activity_log_watch_posts('admin', $pdo);
+// Back and refresh work on pages opened by a form, without "Confirm Form Resubmission".
+require_once __DIR__ . '/../includes/page-return.php';
+page_return_begin();
 require_once __DIR__ . '/../includes/school-info.php';
 $SCH = school_info($pdo);
 
