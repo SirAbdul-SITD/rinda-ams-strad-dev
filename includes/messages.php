@@ -325,8 +325,11 @@ if (!function_exists('msg_ensure')) {
         return $parts;
     }
 
-    /** Put a message in each parent's portal inbox. Returns how many were saved. */
-    function msg_to_parent_inbox(PDO $pdo, array $parentIds, string $subject, string $body, string $senderName, int $logId = 0): int
+    /**
+     * Put a message in each parent's portal inbox. Returns how many were saved.
+     * $push = [title, text, page] for their phones, when "New message from school" is not the best notice.
+     */
+    function msg_to_parent_inbox(PDO $pdo, array $parentIds, string $subject, string $body, string $senderName, int $logId = 0, ?array $push = null): int
     {
         msg_ensure($pdo);
         $ins = $pdo->prepare('INSERT INTO parent_messages (parent_id, log_id, subject, body, sender_name) VALUES (?, ?, ?, ?, ?)');
@@ -338,7 +341,8 @@ if (!function_exists('msg_ensure')) {
             }
         }
         require_once __DIR__ . '/push.php';
-        push_note($pdo, 'parent', $parentIds, 'New message from school', 'Open the app to read it.', 'dashboard/messages.php');
+        [$title, $text, $page] = $push ?? ['New message from school', 'Open the app to read it.', 'dashboard/messages.php'];
+        push_note($pdo, 'parent', $parentIds, $title, $text, $page);
         return $n;
     }
 

@@ -456,6 +456,9 @@ if (!function_exists('asg_ensure')) {
                 continue;
             }
             $scaled = round((float) $p['score'] / (float) $row['max_score'] * $ca['marks'], 2);
+            if ($ca['marks'] > 0 && $scaled > $ca['marks']) {
+                continue; // scored before "Marked out of" was lowered: it would go above the C.A.'s maximum
+            }
             if (abs($scaled - $have[$sid]) >= 0.005) {
                 $out[] = ['id' => $sid, 'name' => $p['name'], 'score' => (float) $p['score'], 'scaled' => $scaled, 'current' => $have[$sid]];
             }

@@ -5,6 +5,7 @@
  */
 require_once __DIR__ . '/../../includes/admin-permissions.php';
 $canGrade = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'grading');
+$canRelease = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'release_results');
 
 return [
     'home' => 'academics/index.php',
@@ -59,6 +60,7 @@ return [
             ['label' => 'Process Results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',
              'match' => ['assessments/student-remark.php', 'assessments/compile.php', 'assessments/print.php']],
             ['label' => 'Broadsheet', 'href' => 'assessments/broadsheet.php', 'icon' => 'grid'],
+        ], $canRelease ? [['label' => 'Release Results', 'href' => 'assessments/release-results.php', 'icon' => 'send']] : [], [
             ['label' => 'Edit Past Results', 'href' => 'assessments/past-results.php', 'icon' => 'tool',
              'match' => ['assessments/past-students.php', 'assessments/past-subjects.php', 'assessments/past-student-assessment.php', 'assessments/past-subject-assessment.php']],
         ])],

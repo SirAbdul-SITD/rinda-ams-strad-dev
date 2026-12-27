@@ -71,6 +71,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt_check_marks->execute();
         $existing_marks = $stmt_check_marks->fetch(PDO::FETCH_ASSOC);
 
+        // A new mark can't be above the assessment's maximum (marks saved before stay as they are).
+        require_once __DIR__ . '/../../includes/mark-limit.php';
+        if ($tooHigh = mark_too_high($assessment_type, $marks, $existing_marks['mark'] ?? null)) {
+            header('Content-Type: application/json');
+            echo json_encode(['success' => false, 'message' => $tooHigh, 'data' => []]);
+            exit;
+        }
+
         if ($existing_marks) {
             // Update existing marks
             $query_update_marks = "UPDATE assessment_marks SET mark = :marks WHERE student_id = :student_id AND assessment_id = :assessment_id AND subject_id = :subject_id AND session = :session_id AND term = :term";

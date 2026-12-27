@@ -117,6 +117,7 @@ return [
             ['label' => 'Process Results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',
              'match' => ['assessments/student-remark.php']],
             ['label' => 'Broadsheet', 'href' => 'assessments/broadsheet.php', 'icon' => 'grid'],
+            ['label' => 'Release Results', 'href' => 'assessments/release-results.php', 'icon' => 'send'],
             ['label' => 'Edit Past Results', 'href' => 'assessments/past-results.php', 'icon' => 'tool',
              'match' => ['assessments/past-students.php', 'assessments/past-subjects.php', 'assessments/past-student-assessment.php', 'assessments/past-subject-assessment.php']],
         ]],

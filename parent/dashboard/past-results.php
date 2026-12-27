@@ -89,6 +89,9 @@
               <h2 class="page-title mb-0">Browse Past Results</h2>
               <p class="lead text-muted mb-0">Please select to browse past results</p>
             </div>
+            <?php if (!empty($_SESSION['results_wait'])) { ?>
+              <div class="alert alert-info" role="status"><?= htmlspecialchars((string) $_SESSION['results_wait'], ENT_QUOTES, 'UTF-8') ?></div>
+            <?php unset($_SESSION['results_wait']); } ?>
             <div class="row my-4">
               <?php if (isset($_POST['id'])) { ?>
 

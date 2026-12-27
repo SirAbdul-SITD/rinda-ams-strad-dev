@@ -1,4 +1,4 @@
-<?php require '../settings.php'; ?>
+<?php require_once __DIR__ . '/../../includes/mark-limit.php'; require '../settings.php'; ?>
 <?php require_once __DIR__ . '/../../includes/marks-lookup.php'; ?>
 <?php require_once __DIR__ . '/../../includes/result-class.php'; ?>
 <!doctype html>
@@ -158,7 +158,7 @@
                               $assessment_types = $stmt_assessment_types->fetchAll(PDO::FETCH_ASSOC);
 
                               foreach ($assessment_types as $assessment_type) {
-                                echo "<th>" . htmlspecialchars((string) $assessment_type['assessment_type'], ENT_QUOTES, 'UTF-8') . "</th>";
+                                echo "<th>" . htmlspecialchars((string) $assessment_type['assessment_type'], ENT_QUOTES, 'UTF-8') . mark_max_html($assessment_type) . "</th>";
                               }
                               ?>
                             </tr>
@@ -184,7 +184,7 @@
                                 echo "<input type='hidden' name='assessment_id' value='" . htmlspecialchars((string) $assessment_id, ENT_QUOTES, 'UTF-8') . "'>";
                                 echo "<input type='hidden' name='session' value='" . htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') . "'>";
                                 echo "<input type='hidden' name='term' value='" . htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') . "'>";
-                                echo "<input type='number' step='any' min='0' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "' style='width: 70px; margin-bottom: 3px;'>";
+                                echo "<input type='number' step='any' min='0' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $marks['mark'] ?? '') . " style='width: 70px; margin-bottom: 3px;'>";
                                 echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px' onclick='toggleButtonClass(this)'>Save</button>";
                                 echo "</form>";
                                 echo "</td>";
@@ -276,11 +276,11 @@
 
       setTimeout(function () {
         popup.remove();
-      }, 1000);
+      }, success ? 1000 : 5000);
     }
 
     $(document).ready(function () {
-      $('.add_marks_form').submit(function (event) {
+      $('.add_marks_form').submit(function (event) { var form = this;
         event.preventDefault(); // Prevent the default form submission
 
         // Serialize form data
@@ -298,7 +298,7 @@
               displayPopup(response.message, true);
               // Optionally, update the UI or perform any other action
             } else {
-              displayPopup(response.message, false);
+              displayPopup(response.message, false); $(form).find('button[type=submit]').removeClass('btn-success').addClass('btn-secondary');
             }
           },
           error: function (xhr, status, error) {
@@ -309,9 +309,7 @@
       });
     });
   </script>
-
-
-
+  <?= mark_limit_script() ?>
 </body>
 
 </html>

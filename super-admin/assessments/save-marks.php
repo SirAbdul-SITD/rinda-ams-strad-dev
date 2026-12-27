@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // used to match the class too, so a mark recorded under another class
         // got a second copy instead of being corrected.) Oldest row first, the
         // one the pages read.
-        $query_check_marks = "SELECT id FROM assessment_marks WHERE student_id = :student_id AND assessment_id = :assessment_id AND session = :session AND term = :term AND subject_id = :subject_id ORDER BY id ASC LIMIT 1";
+        $query_check_marks = "SELECT id, mark FROM assessment_marks WHERE student_id = :student_id AND assessment_id = :assessment_id AND session = :session AND term = :term AND subject_id = :subject_id ORDER BY id ASC LIMIT 1";
         $stmt_check_marks = $pdo->prepare($query_check_marks);
         $stmt_check_marks->bindParam(':student_id', $student_id, PDO::PARAM_INT);
         $stmt_check_marks->bindParam(':subject_id', $subject_id, PDO::PARAM_INT);
@@ -68,6 +68,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt_check_marks->bindParam(':term', $term, PDO::PARAM_INT);
         $stmt_check_marks->execute();
         $existing_marks = $stmt_check_marks->fetch(PDO::FETCH_ASSOC);
+
+        // A new mark can't be above the assessment's maximum (marks saved before stay as they are).
+        require_once __DIR__ . '/../../includes/mark-limit.php';
+        if ($tooHigh = mark_too_high($assessment_type, $marks, $existing_marks['mark'] ?? null)) {
+            header('Content-Type: application/json');
+            echo json_encode(['success' => false, 'message' => $tooHigh]);
+            exit;
+        }
 
         if ($existing_marks) {
             // Update that one mark only; its recorded class is left as it is.

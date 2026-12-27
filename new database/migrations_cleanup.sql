@@ -1167,6 +1167,20 @@ CREATE TABLE IF NOT EXISTS push_subscriptions (
   KEY idx_push_who (who, user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Results released to parents, one row per class and term (Assessments > Release Results).
+-- released_at empty = held back again. No marks are kept here.
+CREATE TABLE IF NOT EXISTS result_releases (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  class_id INT NOT NULL,
+  session VARCHAR(16) NOT NULL,
+  term INT NOT NULL,
+  released_at DATETIME NULL,
+  released_by VARCHAR(150) NOT NULL DEFAULT '',
+  told_at DATETIME NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_result_releases (class_id, session, term)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 DROP PROCEDURE IF EXISTS rinda_auto_increment_id;
 DROP PROCEDURE IF EXISTS rinda_add_column;
 DROP PROCEDURE IF EXISTS rinda_modify_column;

@@ -5,6 +5,7 @@ require_once __DIR__ . '/../../includes/result-highest.php';
 require_once __DIR__ . '/../../includes/result-class.php';
 require_once __DIR__ . '/../../includes/result-teacher.php';
 require_once __DIR__ . '/../../includes/result-print.php';
+require_once __DIR__ . '/../../includes/result-release.php';
 $GRADING = grading_scale($pdo);
 $GRADE_BEST_CA = grading_best_ca($pdo);
 
@@ -38,6 +39,26 @@ if (!is_string($_POST['session'] ?? null) || !in_array((int) ($_POST['term'] ?? 
   } elseif ($term == 3) {
     $term_name = 'Third Term';
   }
+}
+
+// The year exactly as the school wrote it, so another spelling can't slip past the check below.
+$known = $pdo->prepare('SELECT session FROM sessions WHERE session = ? LIMIT 1');
+$known->execute([$session]);
+$session = $known->fetchColumn();
+if ($session === false) {
+  header("Location: past-results.php");
+  exit;
+}
+$session = (string) $session;
+
+// Results the school has not released yet (Assessments > Release Results).
+$kid = $pdo->prepare('SELECT s.*, c.class FROM students s LEFT JOIN classes c ON s.class_id = c.id WHERE s.id = ?');
+$kid->execute([$id]);
+$kid = $kid->fetch(PDO::FETCH_ASSOC);
+if (!release_open($pdo, $kid ? result_term_classes($pdo, $kid, $session, $term)['class_id'] : 0, $session, $term)) {
+  $_SESSION['results_wait'] = ($kid ? trim((string) $kid['firstName']) . "'s" : 'The') . " $term_name $session results are not out yet. The school will tell you when they are ready.";
+  header("Location: past-results.php");
+  exit;
 }
 
 

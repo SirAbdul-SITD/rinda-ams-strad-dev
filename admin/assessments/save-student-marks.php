@@ -23,8 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Same checks as the super-admin handler. The ids come from the form and can
     // be changed: they must be whole numbers, the mark a number the column can
     // hold and never negative (the page only checks that in the browser), and
-    // the student must exist. Decimals, 0 and marks above the type's maximum
-    // are accepted, as before.
+    // the student must exist. Decimals and 0 are fine;
+    // the type's maximum is checked below.
     foreach ([$student_id, $assessment_id, $subject_id, $class_id, $term] as $n) {
         if (!(is_int($n) || (is_string($n) && ctype_digit($n)))) {
             header('Content-Type: application/json');
@@ -69,6 +69,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt_check_marks->bindParam(':term', $term, PDO::PARAM_INT);
         $stmt_check_marks->execute();
         $existing_marks = $stmt_check_marks->fetch(PDO::FETCH_ASSOC);
+
+        // A new mark can't be above the assessment's maximum (marks saved before stay as they are).
+        require_once __DIR__ . '/../../includes/mark-limit.php';
+        if ($tooHigh = mark_too_high($assessment_type, $marks, $existing_marks['mark'] ?? null)) {
+            header('Content-Type: application/json');
+            echo json_encode(['success' => false, 'message' => $tooHigh, 'data' => []]);
+            exit;
+        }
 
         if ($existing_marks) {
             // Update existing marks

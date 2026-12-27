@@ -1,4 +1,4 @@
-<?php require '../settings.php'; ?>
+<?php require_once __DIR__ . '/../../includes/mark-limit.php'; require '../settings.php'; ?>
 <?php require_once __DIR__ . '/../../includes/result-class.php'; ?>
 <!doctype html>
 <html lang="en">
@@ -236,7 +236,7 @@
                           } else {
 
                             // Assessment types
-                            $qTypes = "SELECT assessment_id, assessment_type FROM assessment_types WHERE class_id = :cid ORDER BY assessment_id ASC";
+                            $qTypes = "SELECT assessment_id, assessment_type, marks FROM assessment_types WHERE class_id = :cid ORDER BY assessment_id ASC";
                             $stTypes = $pdo->prepare($qTypes);
                             $stTypes->bindValue(':cid', $class_id, PDO::PARAM_INT);
                             $stTypes->execute();
@@ -281,7 +281,7 @@
                                     <tr>
                                       <th class="subject-cell">Subject</th>
                                       <?php foreach ($assessment_types as $assessment_type) { ?>
-                                        <th><?= htmlspecialchars($assessment_type['assessment_type'], ENT_QUOTES, 'UTF-8') ?></th>
+                                        <th><?= htmlspecialchars($assessment_type['assessment_type'], ENT_QUOTES, 'UTF-8') ?><?= mark_max_html($assessment_type) ?></th>
                                       <?php } ?>
                                     </tr>
                                   </thead>
@@ -306,7 +306,7 @@
                                         echo "<input type='hidden' name='term' value='" . htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') . "'>";
 
                                         echo "<div class='marks-cell'>";
-                                        echo "<input type='number' step='any' min='0' class='form-control marks-input' name='marks' value='" . htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8') . "'>";
+                                        echo "<input type='number' step='any' min='0' class='form-control marks-input' name='marks' value='" . htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $val) . ">";
                                         echo "<button type='submit' class='btn btn-sm btn-secondary marks-btn' onclick='toggleButtonClass(this)'>Save</button>";
                                         echo "</div>";
 
@@ -392,11 +392,11 @@
       popup.appendChild(text);
 
       document.body.appendChild(popup);
-      setTimeout(function () { popup.remove(); }, 1000);
+      setTimeout(function () { popup.remove(); }, success ? 1000 : 5000);
     }
 
     $(document).ready(function () {
-      $('.add_marks_form').submit(function (event) {
+      $('.add_marks_form').submit(function (event) { var form = this;
         event.preventDefault();
         var formData = $(this).serialize();
 
@@ -409,7 +409,7 @@
             if (response.success) {
               displayPopup(response.message, true);
             } else {
-              displayPopup(response.message, false);
+              displayPopup(response.message, false); $(form).find('button[type=submit]').removeClass('btn-success').addClass('btn-secondary');
             }
           },
           error: function (xhr, status, error) {
@@ -419,7 +419,7 @@
       });
     });
   </script>
-
+  <?= mark_limit_script() ?>
 </body>
 
 </html>
