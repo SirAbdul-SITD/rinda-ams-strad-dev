@@ -1,7 +1,5 @@
 (function () {
   'use strict';
-  var root = document.documentElement;
-  root.classList.remove('no-js');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Sticky header shadow
@@ -9,67 +7,69 @@
   function onScroll() { if (header) header.classList.toggle('scrolled', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // Mobile menu
+  // Mobile menu. While it is open, the page behind it can't be reached with the keyboard.
   var toggle = document.querySelector('.nav-toggle');
   if (toggle) {
-    toggle.addEventListener('click', function () {
-      var open = document.body.classList.toggle('nav-open');
+    var setMenu = function (open) {
+      document.body.classList.toggle('nav-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    });
+      document.querySelectorAll('#main, .site-footer').forEach(function (el) { el.inert = open; });
+    };
+    toggle.addEventListener('click', function () { setMenu(!document.body.classList.contains('nav-open')); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { toggle.click(); toggle.focus(); }
+      if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setMenu(false); toggle.focus(); }
     });
     document.querySelectorAll('.site-nav a').forEach(function (a) {
-      a.addEventListener('click', function () { document.body.classList.remove('nav-open'); toggle.setAttribute('aria-expanded', 'false'); });
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+    // Turning a tablet sideways can hide the menu button, so close the menu then
+    window.addEventListener('resize', function () {
+      if (document.body.classList.contains('nav-open') && !toggle.offsetParent) setMenu(false);
     });
   }
 
-  // Scroll reveal
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add('in'); });
+  // "A school day": the phone on the right shows the step you are reading
+  var steps = document.querySelectorAll('[data-step]');
+  var shots = document.querySelectorAll('[data-shot]');
+  if (steps.length) {
+    var current = 0, waiting = false;
+    var pick = function () {
+      waiting = false;
+      var n = 0;
+      steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < window.innerHeight * 0.5) n = i; });
+      if (n === current) return;
+      current = n;
+      steps.forEach(function (s, i) { s.classList.toggle('on', i === n); });
+      shots.forEach(function (s, i) { s.classList.toggle('on', i === n); });
+    };
+    window.addEventListener('scroll', function () {
+      if (!waiting) { waiting = true; requestAnimationFrame(pick); }
+    }, { passive: true });
+    pick();
   }
 
-  // Parallax doodles follow the pointer (desktop only)
-  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
-    var layers = document.querySelectorAll('.doodles .layer');
-    if (layers.length) {
-      var raf = 0, mx = 0, my = 0;
-      window.addEventListener('pointermove', function (e) {
-        mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5;
-        if (!raf) raf = requestAnimationFrame(function () {
-          raf = 0;
-          layers.forEach(function (l) {
-            var d = parseFloat(l.getAttribute('data-depth') || '1');
-            l.style.transform = 'translate3d(' + (mx * d * -18) + 'px,' + (my * d * -14) + 'px,0)';
-          });
-        });
-      }, { passive: true });
-    }
-  }
-
-  // Confetti
-  function confetti() {
-    if (reduce) return;
-    var colors = ['#4F46E5', '#1A66E0', '#06B6D4', '#FFC83D', '#FF7AB6', '#34D399'];
-    for (var i = 0; i < 90; i++) {
-      var c = document.createElement('i');
-      c.className = 'confetti';
-      c.style.left = Math.random() * 100 + 'vw';
-      c.style.background = colors[i % colors.length];
-      c.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
-      c.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
-      c.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
-      c.style.animationDelay = (Math.random() * 0.4) + 's';
-      document.body.appendChild(c);
-      setTimeout(function (el) { el.remove(); }, 4800, c);
-    }
+  // Features page: mark the section you are in
+  var links = document.querySelectorAll('.toc a');
+  var feats = document.querySelectorAll('.feat');
+  if (links.length) {
+    var marked = null, queued = false;
+    var mark = function () {
+      queued = false;
+      var n = 0;
+      feats.forEach(function (f, i) { if (f.getBoundingClientRect().top < window.innerHeight * 0.3) n = i; });
+      if (n === marked) return;
+      marked = n;
+      links.forEach(function (a, i) {
+        if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      var nav = links[n].parentNode;
+      if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: links[n].offsetLeft - 20, behavior: 'auto' });
+    };
+    window.addEventListener('scroll', function () {
+      if (!queued) { queued = true; requestAnimationFrame(mark); }
+    }, { passive: true });
+    mark();
   }
 
   // Contact form: validate, then send with fetch (falls back to a normal post)
@@ -79,10 +79,10 @@
     var lbl = btn.querySelector('.lbl');
     function show(text, ok) {
       form.querySelectorAll('.form-alert:not([data-msg])').forEach(function (a) { a.remove(); });
-      msg.hidden = false; msg.className = 'form-alert ' + (ok ? 'ok' : 'err'); msg.textContent = text;
+      msg.className = 'form-alert ' + (ok ? 'ok' : 'err'); msg.textContent = text;
       msg.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     }
-    form.addEventListener('input', function (e) { e.target.classList.remove('bad'); });
+    form.addEventListener('input', function (e) { e.target.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); });
     form.addEventListener('submit', function (e) {
       if (!window.fetch || !window.FormData) return;
       e.preventDefault();
@@ -91,6 +91,7 @@
         var v = f.value.trim();
         var invalid = !v || (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
         f.classList.toggle('bad', invalid);
+        if (invalid) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid');
         if (invalid) bad.push(f);
       });
       if (bad.length) { show('Please fill in the highlighted fields.', false); bad[0].focus(); return; }
@@ -101,11 +102,11 @@
         .then(function (res) {
           if (res.ok) {
             show(res.message || 'Thank you! We will be in touch soon.', true);
-            form.reset(); confetti(); lbl.textContent = 'Sent!';
+            form.reset(); lbl.textContent = 'Sent!';
             setTimeout(function () { lbl.textContent = 'Send another message'; btn.disabled = false; }, 2500);
           } else {
             show(res.message || 'Sorry, something went wrong. Please try again.', false);
-            (res.fields || []).forEach(function (n) { var f = form.elements[n]; if (f) f.classList.add('bad'); });
+            (res.fields || []).forEach(function (n) { var f = form.elements[n]; if (f) { f.classList.add('bad'); f.setAttribute('aria-invalid', 'true'); } });
             btn.disabled = false; lbl.textContent = 'Send message';
           }
         })
@@ -113,11 +114,4 @@
         .finally(function () { spin.remove(); });
     });
   });
-
-  // Year-round greeting in the hero, matching the login pages
-  var greet = document.querySelector('[data-greet]');
-  if (greet) {
-    var h = new Date().getHours();
-    greet.textContent = h < 12 ? 'Good morning!' : h < 17 ? 'Good afternoon!' : 'Good evening!';
-  }
 })();

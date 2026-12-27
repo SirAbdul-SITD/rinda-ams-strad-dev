@@ -1,215 +1,158 @@
 <?php
 require __DIR__ . '/includes/layout.php';
-site_header('index', 'Home', 'Rinda is a joyful, all-in-one school management system from Kaduna, Nigeria: admissions, results, fees, staff, lessons with AI lesson plans, and a parent portal that works on any phone.');
+site_header('index', 'Home', 'Rinda is an all-in-one school management system from Kaduna, Nigeria: admissions, results and report cards, fees, staff and payroll, lesson notes, and a parent portal that works on any phone.');
+
+$day = [
+    ['7:45', 'The register is done before assembly ends', 'A teacher opens the class on a phone, taps Absent for anyone missing, and saves. The office sees the count straight away.', 'm-attendance', 'Class register on a teacher\'s phone, with Present and Absent for each pupil'],
+    ['9:20', 'A lesson note, drafted and checked', 'Choose the class, subject and topic. AI can draft the note from the scheme of work. The teacher corrects it, then sends it for approval.', 'm-note', 'Lesson note form with a Draft with AI button'],
+    ['13:30', 'Marks go in once', 'Each mark saves by itself as the teacher moves to the next. Totals, grades and positions are worked out for you.', 'm-marks', 'Marks entry for a Mathematics class on a phone'],
+    ['15:00', 'One message reaches every parent', 'Write it once. Parents get it in their portal, and by email, WhatsApp or SMS if your school uses them.', 'm-messages', 'A school message about an open day in the parent portal'],
+    ['18:30', 'A parent reads the results at home', 'When you release the results, parents are told. They open the report card on their phone and can print it.', 'm-results', 'A child\'s results in the parent portal'],
+];
 ?>
 <section class="hero">
-  <?php hero_doodles(); ?>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="pill"><span class="dot"></span><span data-greet>Hello!</span>&nbsp;Welcome to Rinda</span>
-      <h1>Run your whole school with <?= underline('joy') ?></h1>
-      <p class="lead">Rinda brings admissions, classes, results, fees, staff, lessons and parents together in one friendly place, so your team spends less time on paperwork and more time on children.</p>
-      <div class="hero-cta">
-        <a class="btn btn-sun btn-lg" href="contact.php?topic=demo">Book a free demo</a>
-        <a class="btn btn-ghost btn-lg" href="features.php">See every feature</a>
+  <div class="wrap hero-top">
+    <h1>Run your whole school from one place</h1>
+    <div>
+      <p class="lead">Rinda brings admissions, results, fees, staff, lessons and parents together, so your team spends less time on paperwork and more time on children.</p>
+      <div class="actions">
+        <a class="btn" href="contact.php?topic=demo">Book a free demo</a>
+        <a class="btn btn-line" href="features.php">See every feature</a>
       </div>
-      <ul class="ticks">
-        <li>Built for Nigerian schools</li>
-        <li>Works on any phone</li>
-        <li>Setup and training included</li>
-      </ul>
-    </div>
-    <div class="hero-art">
-      <?= browser_shot('dash.jpg', 'Rinda dashboard showing students, teachers, classes and parents at a glance') ?>
-      <?= phone_shot('parent.jpg', 'Rinda parent portal on a phone') ?>
-      <div class="sticker bob" style="left:-26px;bottom:18%;--r:-4deg"><span class="ic c-mint"><?= icon('award') ?></span><span>Report cards<small>compiled in one click</small></span></div>
-      <div class="sticker bob2" style="right:16%;top:-22px;--r:3deg"><span class="ic c-pink"><?= icon('wallet') ?></span><span>Fees &amp; invoices<small>always up to date</small></span></div>
     </div>
   </div>
-  <?= hero_wave() ?>
-</section>
-
-<section class="section" style="padding-top:40px">
-  <div class="wrap center">
-    <p class="muted reveal">Everything a school runs on, in one place</p>
-    <div class="strip">
-      <?php foreach ([['🎒', 'Admissions'], ['📚', 'Classes & subjects'], ['📝', 'Results'], ['💳', 'Fees'], ['🧑‍🏫', 'Staff & HR'], ['🖐️', 'Fingerprint attendance'], ['🤖', 'AI lesson plans'], ['🚌', 'Transport'], ['🍲', 'Meals'], ['🏠', 'Hostel'], ['🛍️', 'School shop'], ['💬', 'Messages']] as $i => [$em, $t]): ?>
-        <span class="chip reveal d<?= $i % 5 ?>"><span class="em"><?= $em ?></span><?= e($t) ?></span>
-      <?php endforeach; ?>
+  <div class="stage">
+    <div class="wrap stage-in">
+      <?= screen('finance', 'Rinda dashboard for a demo school: fees expected, collected and outstanding, students, staff and classes', '', true, '(max-width: 700px) 150vw, 1100px', 2200) ?>
+      <?= phone('m-parent', 'The parent portal on a phone, with fees, homework and two children', '', true) ?>
     </div>
   </div>
 </section>
 
-<section class="section tint">
+<section class="section day" aria-labelledby="day-h">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">one school, five doors</span>
-      <h2>A portal for everyone in your school</h2>
-      <p>Each person signs in to their own portal and sees only what they need. The school decides who can do what.</p>
+    <div class="head">
+      <h2 id="day-h">A school day on Rinda</h2>
+      <p>These are real screens from a demo school. All of this works on the phones your teachers and parents already have.</p>
     </div>
-    <div class="portals">
-      <?php foreach ([
-        ['c-indigo', 'school', 'Owners & heads', 'The full picture: every module, settings and permissions.'],
-        ['c-blue', 'briefcase', 'Administrators', 'Fees, invoices, expenses, calendar, notices and services.'],
-        ['c-mint', 'book', 'Teachers', 'Classes, attendance, marks, lessons and assignments.'],
-        ['c-pink', 'heart', 'Parents', 'Results, invoices, timeline and the school store on their phone.'],
-        ['c-sun', 'form', 'Applicants', 'Apply online, upload documents and track the application.'],
-      ] as $i => [$c, $ic, $t, $d]): ?>
-        <div class="portal reveal d<?= $i ?>"><div class="ic <?= $c ?>"><?= icon($ic) ?></div><h3><?= e($t) ?></h3><p><?= e($d) ?></p></div>
-      <?php endforeach; ?>
-    </div>
-    <p class="center" style="margin-top:28px"><a class="btn btn-outline" href="who-its-for.php">How each portal helps →</a></p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="show">
-      <div class="reveal">
-        <span class="eyebrow">results day, sorted</span>
-        <h2>From marks to report cards without the late nights</h2>
-        <p>Teachers enter continuous assessment and exam marks by subject or by student. Rinda adds them up, ranks, and compiles printable report cards with remarks, ready for parents to see online.</p>
-        <ul class="checks">
-          <li>Mark by subject or by student, with your own assessment columns</li>
-          <li>Teacher and head teacher remarks on every report card</li>
-          <li>Past results stay available, term after term</li>
-          <li>Question bank for building tests</li>
-        </ul>
-        <a href="features.php#results" class="btn btn-outline">More about results</a>
-      </div>
-      <div class="art reveal d2">
-        <?= browser_shot('assess.jpg', 'Assigned subjects ready for marking in Rinda', 'school.rinda.app/assessments') ?>
-        <span class="scribble hide-sm" style="left:-10px;bottom:-46px">click, mark, done! <svg viewBox="0 0 60 40"><path d="M2 30C20 34 40 26 52 8M44 8h8v8"/></svg></span>
-      </div>
-    </div>
-
-    <div class="show flip">
-      <div class="reveal">
-        <span class="eyebrow">money matters</span>
-        <h2>Fees, invoices and expenses that add up</h2>
-        <p>Set fees per class and term, raise invoices for every student, record payments and see what is still owed. Track school expenses and watch collections grow on the finance dashboard.</p>
-        <ul class="checks">
-          <li>Fee plans for each class, term and service</li>
-          <li>Invoices and reminders parents can see on their phone</li>
-          <li>Expense tracking with a clear breakdown</li>
-          <li>Bank details and payment links set once in Settings</li>
-        </ul>
-        <a href="features.php#finance" class="btn btn-outline">More about finance</a>
-      </div>
-      <div class="art reveal d2">
-        <?= browser_shot('admin-dash.jpg', 'Rinda finance dashboard with fees collection trend and expenses breakdown', 'school.rinda.app/administration') ?>
-      </div>
-    </div>
-
-    <div class="show">
-      <div class="reveal">
-        <span class="eyebrow">lesson magic ✨</span>
-        <h2>Lessons, curriculum and AI lesson plans</h2>
-        <p>Browse the NERDC curriculum from Primary One to SSS Three, generate lesson plans and notes with AI, and share video, audio and documents with your classes.</p>
-        <ul class="checks">
-          <li>Nigerian curriculum built in, class by class</li>
-          <li>AI-assisted lesson plans and lesson content</li>
-          <li>Video, audio and document library with a file manager</li>
-        </ul>
-        <a href="features.php#lms" class="btn btn-outline">More about lessons</a>
-      </div>
-      <div class="art reveal d2">
-        <?= browser_shot('curr.jpg', 'NERDC curriculum classes in the Rinda learning module', 'school.rinda.app/lms/curriculum') ?>
-      </div>
-    </div>
-
-    <div class="show flip">
-      <div class="reveal">
-        <span class="eyebrow">parents, in the loop</span>
-        <h2>A parent portal that fits in a pocket</h2>
-        <p>Parents see each of their children, results, invoices and the school timeline from their phone. They can apply for admission, subscribe to transport or meals, and order from the school store.</p>
-        <ul class="checks">
-          <li>All their children in one account</li>
-          <li>Invoices, results and notices in one tap</li>
-          <li>Messages and announcements from the school</li>
-        </ul>
-        <a href="features.php#parents" class="btn btn-outline">More about the parent portal</a>
-      </div>
-      <div class="art phones reveal d2">
-        <?= phone_shot('parent.jpg', 'Parent dashboard listing two children and their invoices') ?>
-        <?= phone_shot('pinv.jpg', 'Parent view of their children\'s invoices') ?>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section tint">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">and so much more</span>
-      <h2>Everything your school runs on</h2>
-      <p>Rinda grew up inside real schools, so it covers the everyday jobs that other systems forget.</p>
-    </div>
-    <div class="cards">
-      <?php foreach ([
-        ['c-indigo', 'users', 'Students & admissions', 'Online applications, admission numbers, classes, sections, groups and parent links.'],
-        ['c-mint', 'trend', 'Promotion in minutes', 'Move the whole school to the next class at the end of the session, with a preview and undo.'],
-        ['c-cyan', 'finger', 'Staff attendance', 'Mark attendance by hand or sync fingerprint devices, then report by department.'],
-        ['c-orange', 'briefcase', 'HR & payroll', 'Staff directory, departments, leave requests, payroll and penalties.'],
-        ['c-blue', 'calendar', 'Calendar & notices', 'Classes, exams, holidays, meetings and online events, plus a notice board.'],
-        ['c-pink', 'chat', 'Messages & live chat', 'Notify parents, teachers, staff or students, or chat with them directly.'],
-        ['c-sun', 'bus', 'Transport, meals & hostel', 'Routes, vehicles, drivers, breakfast and lunch plans, rooms and members.'],
-        ['c-violet', 'bag', 'School shop', 'Sell uniforms and books. Parents order from the store, you track orders.'],
-        ['c-indigo', 'cog', 'Your school, your way', 'Your logo, school details, terms, payment links and staff permissions.'],
-      ] as $i => [$c, $ic, $t, $d]): ?>
-        <div class="card reveal d<?= $i % 3 ?>"><div class="ic <?= $c ?>"><?= icon($ic) ?></div><h3><?= e($t) ?></h3><p><?= e($d) ?></p></div>
-      <?php endforeach; ?>
-    </div>
-    <p class="center" style="margin-top:34px"><a class="btn btn-primary" href="features.php">Explore all features</a></p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">easy as 1, 2, 3, 4</span>
-      <h2>Getting started is simple</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><h3>Say hello</h3><p>Tell us about your school using the contact form. We'll set up a call at a time that suits you.</p></div>
-      <div class="step reveal d1"><h3>See it live</h3><p>We walk you through Rinda with a demo school, and answer every question.</p></div>
-      <div class="step reveal d2"><h3>We set you up</h3><p>We bring in your classes, students, staff and fees, and add your logo and colours.</p></div>
-      <div class="step reveal d3"><h3>Train &amp; launch</h3><p>Your admins, teachers and parents learn the ropes, and we stay close for support.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section tint">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">good questions</span>
-      <h2>Frequently asked questions</h2>
-    </div>
-    <div class="faq reveal">
-      <details><summary>How much does Rinda cost?</summary><p>Every school is different, so we price by school size and the modules you need. <a href="pricing.php">Tell us about your school</a> and we'll send you a clear quote.</p></details>
-      <details><summary>Do parents need to install an app?</summary><p>No. The parent portal works in any phone browser. Parents sign in with the email and password the school gives them.</p></details>
-      <details><summary>Can we bring our existing records?</summary><p>Yes. We help you bring in students, classes, staff and fee structures so you start with your real data, not a blank page.</p></details>
-      <details><summary>Does it follow the Nigerian curriculum?</summary><p>Yes. The learning module includes the NERDC curriculum from Primary One to SSS Three, and you can add your own subjects such as Islamiyyah studies.</p></details>
-      <details><summary>Who can see what?</summary><p>Each person has their own portal: owners, administrators, teachers, parents and applicants. Owners can set permissions for every staff account.</p></details>
-      <details><summary>Will you train our staff?</summary><p>Yes. Setup and training are part of getting started, and our team in Kaduna is a message away when you need help.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="cta reveal">
-      <?php hero_doodles(false); ?>
-      <div style="position:relative;z-index:2">
-        <span class="eyebrow light">ready when you are</span>
-        <h2>Bring a little joy to school admin</h2>
-        <p>Book a free demo and see how Rinda would work for your school.</p>
-        <div class="hero-cta">
-          <a class="btn btn-sun btn-lg" href="contact.php?topic=demo">Book a free demo</a>
-          <a class="btn btn-ghost btn-lg" href="pricing.php">Ask for pricing</a>
+    <div class="day-grid">
+      <ol class="day-list">
+        <?php foreach ($day as $i => [$time, $t, $d, $img, $alt]): ?>
+          <li data-step="<?= $i ?>"<?= $i ? '' : ' class="on"' ?>>
+            <span class="time"><?= e($time) ?></span>
+            <div>
+              <h3><?= e($t) ?></h3>
+              <p><?= e($d) ?></p>
+              <?= phone($img, $alt) ?>
+            </div>
+          </li>
+        <?php endforeach; ?>
+      </ol>
+      <div class="day-stage" aria-hidden="true">
+        <div class="phone">
+          <?php foreach ($day as $i => [, , , $img]): ?>
+            <?= str_replace('<img ', '<img data-shot="' . $i . '"' . ($i ? '' : ' class="on"') . ' ', shot_img($img, '', 420, 780, '320px', 390, 844)) ?>
+          <?php endforeach; ?>
         </div>
       </div>
     </div>
   </div>
 </section>
-<?php site_footer(); ?>
+
+<section class="section dark" aria-labelledby="res-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="res-h">Your report card, in your own design</h2>
+      <p>Start from a ready-made format or copy the one you print today. Drag things where you want them, then print a whole class at once.</p>
+    </div>
+  </div>
+  <div class="cards-row" role="group" tabindex="0" aria-label="Four report card designs">
+    <?php foreach ([['classic', 'Classic'], ['modern', 'Modern'], ['islamiyyah', 'Islamiyyah'], ['nursery', 'Nursery']] as [$k, $label]): ?>
+      <figure><?= shot_img("card-$k", "$label report card for a demo pupil", 480, 900, '(max-width: 700px) 74vw, 25vw', 900, 1273) ?><figcaption><?= e($label) ?></figcaption></figure>
+    <?php endforeach; ?>
+  </div>
+  <div class="wrap trio">
+    <div><h3>Totals without a calculator</h3><p>Use your own C.A. columns and grading scale. Rinda adds, grades and ranks.</p></div>
+    <div><h3>Mistakes caught early</h3><p>Before results go out, you see which classes are not finished and any mark above the maximum.</p></div>
+    <div><h3>Out when you say so</h3><p>Hold results until you are ready, then release a class with one tap. Parents are told.</p></div>
+  </div>
+  <div class="wrap"><a class="more" href="features.php#results">More about results</a></div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <h2>Know who has paid, and who has not</h2>
+      <p>Set fees by class and term, create invoices for everyone at once, and record each payment. Parents see their balance, your bank details and every receipt.</p>
+      <?= checks(['Receipts and full payment history', 'Reminders to parents who still owe', 'Expenses, so you see what is really left', 'Export to Excel for your accountant']) ?>
+      <a class="more" href="features.php#finance">More about finance</a>
+    </div>
+    <div class="duo">
+      <?= screen('invoices', 'Student invoices with amounts paid and outstanding') ?>
+      <?= phone('m-fees', 'A parent\'s fees page with the balance, bank details and a button to tell the school they have paid', '', false, '(max-width: 700px) 30vw, 190px', 240) ?>
+    </div>
+  </div>
+</section>
+
+<section class="section white" aria-labelledby="doors-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="doors-h">Everyone signs in to their own Rinda</h2>
+      <p>Each person sees what they need and nothing more. You decide which portals each member of staff can open.</p>
+    </div>
+    <div class="doors" role="group" tabindex="0" aria-label="Three of the portals">
+      <div><?= phone('m-admin', 'Owner\'s home screen with fees collected and outstanding') ?><h3>Owners and heads</h3><p>The whole school at a glance, with fees, payroll, services and settings.</p></div>
+      <div><?= phone('m-teacher', 'Teacher\'s home screen with today\'s lessons') ?><h3>Teachers</h3><p>Today's lessons, the register, marks, homework and payslips.</p></div>
+      <div><?= phone('m-homework', 'Homework due, in the parent portal') ?><h3>Parents</h3><p>Results, fees, homework, timetable and messages for every child.</p></div>
+    </div>
+    <p class="doors-note"><b>Administrators</b> have a portal for classes, students, results and lessons, and <b>new families</b> can apply online. The owner, administrator, teacher and parent portals can each be added to an Android or iPhone home screen, so they open like an app.</p>
+    <a class="more" href="who-its-for.php">How each portal helps</a>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="all-h">
+  <div class="wrap">
+    <div class="head"><h2 id="all-h">The rest of the school runs here too</h2></div>
+    <div class="index">
+      <?php foreach ([
+        ['Students', 'academics', ['Online applications', 'Import from Excel', 'Class timetables', 'ID cards', 'Whole-school promotion, with undo']],
+        ['Staff', 'hr', ['Attendance and late arrivals', 'Fingerprint log import', 'Leave requests and balances', 'Payroll with PAYE and pension', 'Payslips']],
+        ['Teaching', 'lms', ['NERDC curriculum, Primary 1 to SSS 3', 'Scheme of work', 'Lesson notes with approval', 'Homework from the parent portal', 'Learning materials']],
+        ['Services', 'services', ['School bus', 'Breakfast and lunch', 'Hostel', 'Islamiyyah', 'Learning support']],
+        ['Everything else', 'settings', ['School shop', 'Calendar and notice board', 'Help requests from parents', 'Activity log', 'Database backup']],
+      ] as [$t, $id, $list]): ?>
+        <div><h3><a href="features.php#<?= e($id) ?>"><?= e($t) ?></a></h3><ul><li><?= implode('</li><li>', array_map('e', $list)) ?></li></ul></div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<section class="section start" aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="head"><h2 id="start-h">How you get started</h2></div>
+    <ol class="steps">
+      <li><h3>Say hello</h3><p>Tell us about your school. We'll set up a call at a time that suits you.</p></li>
+      <li><h3>See it live</h3><p>We show you a demo school and answer every question.</p></li>
+      <li><h3>We set you up</h3><p>We bring in your classes, students, staff and fees, and add your logo.</p></li>
+      <li><h3>Train and launch</h3><p>We train your team, and stay close for support.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section white">
+  <div class="wrap faq-grid">
+    <h2>Questions schools ask us</h2>
+    <div class="faq">
+      <details><summary>How much does Rinda cost?</summary><p>Every school is different, so we price by school size and the modules you need. <a href="pricing.php">Tell us about your school</a> and we'll send you a clear quote.</p></details>
+      <details><summary>Do parents need to install an app?</summary><p>No. The parent portal opens in any phone browser. Parents who want an app icon can add it to their home screen on Android or iPhone.</p></details>
+      <details><summary>Can we keep our own report card format?</summary><p>Yes. You can design it yourself with drag and drop, or upload a photo of your present one and place everything on top of it.</p></details>
+      <details><summary>Can we bring our existing records?</summary><p>Yes. We help you bring in students, classes, staff and fees, so you start with your real data and not a blank page.</p></details>
+      <details><summary>Does it follow the Nigerian curriculum?</summary><p>Yes. The NERDC curriculum from Primary One to SSS Three is included, and you can add your own subjects, such as Islamiyyah studies.</p></details>
+      <details><summary>Who can see what?</summary><p>Owners, administrators, teachers, parents and applicants each have their own portal. Owners choose who can open the staff and admin portals, and what administrators may change.</p></details>
+      <details><summary>Will you train our staff?</summary><p>Yes. Setup and training are part of getting started, and our team in Kaduna is a message away when you need help.</p></details>
+    </div>
+  </div>
+</section>
+<?php
+closing('See it with your own school in mind', 'Book a free demo. We\'ll show you around and answer every question.', [['Book a free demo', 'contact.php?topic=demo'], ['Ask for pricing', 'pricing.php']]);
+site_footer();

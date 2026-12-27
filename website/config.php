@@ -4,7 +4,8 @@
 // and also appended to data/leads.csv (that folder is not web-readable).
 
 const SITE_NAME     = 'Rinda';
-const SITE_TAGLINE  = 'The joyful school management system';
+const SITE_TAGLINE  = 'Run your whole school from one place';
+const SITE_URL      = 'https://rinda.strad.africa';
 const SITE_EMAIL    = 'rinda@strad.africa';
 const SITE_LOCATION = 'Kaduna, Nigeria';
 const SITE_COMPANY  = 'STRAD Africa';
