@@ -10,37 +10,6 @@ if (!isset($_SESSION['user_id'])) {
 $user_id = $_SESSION['user_id'];
 
 try {
-    // First check if leave_categories table exists and has data
-    $check_categories = "SHOW TABLES LIKE 'leave_categories'";
-    $check_stmt = $pdo->prepare($check_categories);
-    $check_stmt->execute();
-    
-    if ($check_stmt->rowCount() == 0) {
-        // Create leave_categories table if it doesn't exist
-        $create_categories = "CREATE TABLE IF NOT EXISTS leave_categories (
-            id INT AUTO_INCREMENT PRIMARY KEY,
-            category VARCHAR(100) NOT NULL,
-            days INT DEFAULT 1,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )";
-        $pdo->exec($create_categories);
-        
-        // Insert default categories
-        $default_categories = [
-            ['Sick Leave', 3],
-            ['Casual Leave', 2],
-            ['Annual Leave', 14],
-            ['Emergency Leave', 1]
-        ];
-        
-        $insert_sql = "INSERT INTO leave_categories (category, days) VALUES (?, ?)";
-        $insert_stmt = $pdo->prepare($insert_sql);
-        
-        foreach ($default_categories as $category) {
-            $insert_stmt->execute($category);
-        }
-    }
-    
     // Get recent leave requests (last 5) - with fallback if join fails
     try {
         $sql = "SELECT la.explanatory_note, la.start_date, la.end_date, la.status, lc.category 
@@ -81,15 +50,12 @@ try {
 
     echo json_encode([
         'success' => true,
-        'leaves' => $leaves,
-        'debug' => [
-            'user_id' => $user_id,
-            'count' => count($leaves)
-        ]
+        'leaves' => $leaves
     ]);
 } catch (PDOException $e) {
+    error_log('[staffs get_recent_leaves.php] ' . $e->getMessage());
     echo json_encode([
         'success' => false,
-        'message' => 'Database error: ' . $e->getMessage()
+        'message' => 'Could not load your leave requests.'
     ]);
 } 

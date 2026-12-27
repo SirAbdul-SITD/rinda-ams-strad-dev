@@ -125,10 +125,10 @@ $mpH = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -275,8 +275,8 @@ $mpH = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                         </div>
                         <?php foreach (['sms' => 'Also send it by SMS', 'whatsapp' => 'Also send it on WhatsApp'] as $ck => $cl): ?>
                           <div class="custom-control custom-checkbox">
-                            <input type="checkbox" id="channel_<?= $ck ?>" name="<?= $ck ?>" value="1" class="custom-control-input"<?= $mp[$ck] && $mp['phone'] ? '' : ' disabled' ?>>
-                            <label class="custom-control-label" for="channel_<?= $ck ?>"><?= $cl ?><?= !$mp[$ck] ? ' (not set up yet)' : (!$mp['phone'] ? ' (no valid phone number on file)' : '') ?></label>
+                            <input type="checkbox" id="channel_<?= htmlspecialchars((string) $ck, ENT_QUOTES, 'UTF-8') ?>" name="<?= htmlspecialchars((string) $ck, ENT_QUOTES, 'UTF-8') ?>" value="1" class="custom-control-input"<?= $mp[$ck] && $mp['phone'] ? '' : ' disabled' ?>>
+                            <label class="custom-control-label" for="channel_<?= htmlspecialchars((string) $ck, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $cl, ENT_QUOTES, 'UTF-8') ?><?= !$mp[$ck] ? ' (not set up yet)' : (!$mp['phone'] ? ' (no valid phone number on file)' : '') ?></label>
                           </div>
                         <?php endforeach; ?>
                       </div>

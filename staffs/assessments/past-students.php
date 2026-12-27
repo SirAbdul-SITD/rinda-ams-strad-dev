@@ -85,10 +85,10 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -186,7 +186,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
               <div class="col">
                 <h2 class="mb-2 page-title">Assigned Students</h2>
                 <p class="mb-3">The following students are from classes assigned to you, Please select a students to
-                  update assessment marks for for <?= $term_name ?> - <?= $session ?> Session</p>
+                  update assessment marks for for <?= htmlspecialchars((string) $term_name, ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?> Session</p>
               </div>
             </div>
             <div class="row my-4">
@@ -232,21 +232,21 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <?= $index + 1 ?>
                             </td>
                             <td>
-                              <?= $student['admission_no'] ?>
+                              <?= htmlspecialchars((string) $student['admission_no'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['full_name'] ?>
+                              <?= htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $student['class'] ?>
+                              <?= htmlspecialchars((string) $student['class'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
 
                             <td>
                               <form action="past-student-assessment.php" method="POST">
                                 <input type="hidden" name="student" value="<?= $student['id']; ?>">
                                 <input type="hidden" name="class_id" value="<?= (int) $student['class_id'] ?>">
-                                <input type="hidden" name="session" value="<?= $session; ?>">
-                                <input type="hidden" name="term" value="<?= $term; ?>">
+                                <input type="hidden" name="session" value="<?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?>">
+                                <input type="hidden" name="term" value="<?= htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') ?>">
                                 <button type="submit" class="btn  w-100 btn-primary"><i
                                     class="fe fe-user-check fe-16"></i> Process student assessment</button>
                               </form>

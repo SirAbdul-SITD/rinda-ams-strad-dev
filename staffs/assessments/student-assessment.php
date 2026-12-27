@@ -202,10 +202,10 @@
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -436,12 +436,12 @@
 
                                         echo "<td>";
                                         echo "<form class='add_marks_form'>";
-                                        echo "<input type='hidden' name='student_id' value='{$student_id}'>";
-                                        echo "<input type='hidden' name='class_id' value='{$class_id}'>";
-                                        echo "<input type='hidden' name='subject_id' value='{$subId}'>";
-                                        echo "<input type='hidden' name='assessment_id' value='{$assessment_id}'>";
+                                        echo "<input type='hidden' name='student_id' value='" . htmlspecialchars((string) $student_id, ENT_QUOTES, 'UTF-8') . "'>";
+                                        echo "<input type='hidden' name='class_id' value='" . htmlspecialchars((string) $class_id, ENT_QUOTES, 'UTF-8') . "'>";
+                                        echo "<input type='hidden' name='subject_id' value='" . htmlspecialchars((string) $subId, ENT_QUOTES, 'UTF-8') . "'>";
+                                        echo "<input type='hidden' name='assessment_id' value='" . htmlspecialchars((string) $assessment_id, ENT_QUOTES, 'UTF-8') . "'>";
                                         echo "<input type='hidden' name='session' value='" . htmlspecialchars($session, ENT_QUOTES, 'UTF-8') . "'>";
-                                        echo "<input type='hidden' name='term' value='{$term}'>";
+                                        echo "<input type='hidden' name='term' value='" . htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') . "'>";
 
                                         echo "<div class='marks-cell'>";
                                         echo "<input type='number' step='any' min='0' class='form-control marks-input' name='marks' value='" . htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8') . "'>";
@@ -464,7 +464,8 @@
                         }
                       }
                     } catch (PDOException $e) {
-                      echo "<div class='alert alert-danger'>Error: " . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . "</div>";
+                      error_log('Mark by student error: ' . $e->getMessage());
+                      echo "<div class='alert alert-danger'>Could not load this student's marks. Please try again.</div>";
                       die();
                     }
                   }

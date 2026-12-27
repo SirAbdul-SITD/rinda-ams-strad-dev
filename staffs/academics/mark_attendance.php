@@ -106,7 +106,7 @@ if ($selClass && in_array($selClass, $classIds, true)) {
             </div>
             <div class="form-group col-md-3">
               <label for="attendance_date">Date</label>
-              <input type="date" class="form-control" id="attendance_date" name="attendance_date" value="<?= htmlspecialchars($selDate) ?>" max="<?= $today ?>" required onchange="if (this.form.class_id.value) this.form.submit()">
+              <input type="date" class="form-control" id="attendance_date" name="attendance_date" value="<?= htmlspecialchars($selDate) ?>" max="<?= htmlspecialchars((string) $today, ENT_QUOTES, 'UTF-8') ?>" required onchange="if (this.form.class_id.value) this.form.submit()">
             </div>
           </div>
         </form>

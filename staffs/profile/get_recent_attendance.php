@@ -29,8 +29,9 @@ try {
         'attendance' => $attendance
     ]);
 } catch (PDOException $e) {
+    error_log('[staffs get_recent_attendance.php] ' . $e->getMessage());
     echo json_encode([
         'success' => false,
-        'message' => 'Database error: ' . $e->getMessage()
+        'message' => 'Could not load your attendance.'
     ]);
 } 

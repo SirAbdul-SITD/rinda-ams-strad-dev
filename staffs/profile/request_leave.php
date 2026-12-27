@@ -168,10 +168,10 @@ $leftByCat = array_column($myBalances, 'remaining', 'category_id');
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -436,7 +436,7 @@ $leftByCat = array_column($myBalances, 'remaining', 'category_id');
                               <td><?= $validStart ? hr_leave_row_days($leave) : '' ?></td>
                               <td><?= htmlspecialchars($leave['explanatory_note']) ?><?php if (!empty($leave['decision_note'])): ?><div class="small text-muted">School's note: <?= htmlspecialchars($leave['decision_note']) ?></div><?php endif; ?></td>
                               <td><span
-                                  class="leave-status <?= $statusClass ?>"><?= ucfirst($leave['status'] ?? 'pending') ?></span>
+                                  class="leave-status <?= htmlspecialchars((string) $statusClass, ENT_QUOTES, 'UTF-8') ?>"><?= ucfirst($leave['status'] ?? 'pending') ?></span>
                               </td>
                               <td><?= date('M d, Y', strtotime($leave['create_datetime'] ?? 'now')) ?></td>
                               <td>

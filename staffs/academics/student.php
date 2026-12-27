@@ -126,10 +126,10 @@ if (!isset($_POST['admission_no'])) {
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -442,16 +442,31 @@ if (!isset($_POST['admission_no'])) {
                           </form>
                         </div>
 
+                        <?php
+                        // Changing the photo: only for a pupil in a class this teacher is class
+                        // teacher of or teaches a subject in (upload.php checks photo_id).
+                        require_once __DIR__ . '/../assessments/staff-scope.php';
+                        $canChangePhoto = staff_teaches_class($pdo, $user_id, $student['class_id'])
+                          || staff_teaches_class($pdo, $user_id, $student['2ndClass_id'] ?? 0);
+                        ?>
+                        <?php if ($canChangePhoto): ?>
                         <div class="row mb-2">
 
                           <button type="submit" class="btn mb-2 btn-outline-success" data-toggle="modal"
                             data-target="#uploadModal">Change Profile Photo</button>
 
                         </div>
+                        <?php endif; ?>
 
                       </div>
 
-                      <?php $_SESSION['photo_id'] = $student['id']; ?>
+                      <?php
+                      if ($canChangePhoto) {
+                        $_SESSION['photo_id'] = $student['id'];
+                      } else {
+                        unset($_SESSION['photo_id']);
+                      }
+                      ?>
                     </div>
                   </div> <!-- / .row- -->
                 </div> <!-- / .card-body - -->

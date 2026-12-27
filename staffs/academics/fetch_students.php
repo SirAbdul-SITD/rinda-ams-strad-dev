@@ -1,17 +1,24 @@
 <?php
+// The pupils of one class, for a "choose a student" box. Names and ids only
+// (never the whole row), and only for a class this teacher is class teacher of
+// or teaches a subject in.
 require '../settings.php';
+require_once __DIR__ . '/../assessments/staff-scope.php';
+header('Content-Type: application/json; charset=utf-8');
 
 // Check if the class ID is provided and not empty
-if (isset($_POST['class_id']) && !empty($_POST['class_id'])) {
-    // Sanitize the class ID value
-    $class_id = $_POST['class_id'];
+if (isset($_POST['class_id']) && is_numeric($_POST['class_id'])) {
+    $class_id = (int) $_POST['class_id'];
 
-    // Prepare and execute a query to fetch students based on the selected class_id
-    $query = "SELECT * FROM students WHERE class_id = :class_id AND status = 1 ORDER BY firstName ASC";
-    $stmt = $pdo->prepare($query);
-    $stmt->bindParam(':class_id', $class_id, PDO::PARAM_INT);
-    $stmt->execute();
-    $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $students = [];
+    if (staff_teaches_class($pdo, $user_id, $class_id)) {
+        // Prepare and execute a query to fetch students based on the selected class_id
+        $query = "SELECT id, firstName, lastName FROM students WHERE class_id = :class_id AND status = 1 ORDER BY firstName ASC";
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':class_id', $class_id, PDO::PARAM_INT);
+        $stmt->execute();
+        $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 
     // Check if any students are found
     if ($students) {
@@ -28,4 +35,3 @@ if (isset($_POST['class_id']) && !empty($_POST['class_id'])) {
 
 // Output the JSON response
 echo json_encode($response);
-?>

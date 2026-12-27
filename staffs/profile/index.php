@@ -105,10 +105,10 @@
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -231,7 +231,7 @@
             <div class="row align-items-center my-3">
               <div class="col">
                 <h2 class="mb-2 page-title">Profile Dashboard</h2>
-                <p class="text-muted">Welcome back, <?= $full_name ?>!</p>
+                <p class="text-muted">Welcome back, <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>!</p>
               </div>
             </div>
 
@@ -259,7 +259,7 @@
                     <div class="d-flex align-items-center">
                       <div class="flex-grow-1">
                         <h4 class="mb-0" id="leaveBalance">--</h4>
-                        <p class="mb-0">Leave Balance</p>
+                        <p class="mb-0" id="leaveBalanceLabel">Leave Balance</p>
                       </div>
                       <div class="ml-3">
                         <i class="fe fe-clock fe-24"></i>
@@ -385,6 +385,11 @@
       loadRecentLeaves();
     });
 
+    // Text from the server goes into the lists below with .html(): escape it first.
+    function escHtml(v) {
+      return $('<div>').text(v == null ? '' : String(v)).html().replace(/"/g, '&quot;');
+    }
+
     function loadDashboardData() {
       $.ajax({
         url: 'get_dashboard_data.php',
@@ -395,6 +400,7 @@
           if (data.success) {
             $('#attendancePercentage').text(data.attendance_percentage + '%');
             $('#leaveBalance').text(data.leave_balance);
+            if (data.leave_label) { $('#leaveBalanceLabel').text(data.leave_label); }
             $('#pendingPenalties').text(data.pending_penalties);
             $('#totalSubjects').text(data.total_subjects);
           } else {
@@ -420,10 +426,10 @@
             data.attendance.forEach(function(record) {
               html += '<div class="d-flex justify-content-between align-items-center mb-2">';
               html += '<div>';
-              html += '<strong>' + record.date + '</strong><br>';
-              html += '<small class="text-muted">' + record.status + '</small>';
+              html += '<strong>' + escHtml(record.date) + '</strong><br>';
+              html += '<small class="text-muted">' + escHtml(record.status) + '</small>';
               html += '</div>';
-              html += '<span class="badge badge-' + (record.status === 'present' ? 'success' : (record.status === 'late' || record.status === 'half-day' ? 'warning' : 'danger')) + '">' + record.status + '</span>';
+              html += '<span class="badge badge-' + (record.status === 'present' ? 'success' : (record.status === 'late' || record.status === 'half-day' ? 'warning' : 'danger')) + '">' + escHtml(record.status) + '</span>';
               html += '</div>';
             });
             $('#recentAttendance').html(html);
@@ -451,10 +457,10 @@
             data.leaves.forEach(function(leave) {
               html += '<div class="d-flex justify-content-between align-items-center mb-2">';
               html += '<div>';
-              html += '<strong>' + leave.explanatory_note + '</strong><br>';
-              html += '<small class="text-muted">' + leave.start_date + ' to ' + leave.end_date + ' (' + leave.category + ')</small>';
+              html += '<strong>' + escHtml(leave.explanatory_note) + '</strong><br>';
+              html += '<small class="text-muted">' + escHtml(leave.start_date) + ' to ' + escHtml(leave.end_date) + ' (' + escHtml(leave.category) + ')</small>';
               html += '</div>';
-              html += '<span class="badge badge-' + (leave.status.toLowerCase() === 'approved' ? 'success' : (leave.status.toLowerCase() === 'pending' ? 'warning' : 'danger')) + '">' + leave.status + '</span>';
+              html += '<span class="badge badge-' + (leave.status.toLowerCase() === 'approved' ? 'success' : (leave.status.toLowerCase() === 'pending' ? 'warning' : 'danger')) + '">' + escHtml(leave.status) + '</span>';
               html += '</div>';
             });
             $('#recentLeaves').html(html);

@@ -57,7 +57,7 @@
           <a class="nav-link text-muted my-2 position-relative" href="./#" data-toggle="modal" data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
             <?php if (isset($unread_notifications) && $unread_notifications > 0): ?>
-              <span class="notification-badge"><?= $unread_notifications ?></span>
+              <span class="notification-badge"><?= htmlspecialchars((string) $unread_notifications, ENT_QUOTES, 'UTF-8') ?></span>
             <?php endif; ?>
           </a>
         </li>

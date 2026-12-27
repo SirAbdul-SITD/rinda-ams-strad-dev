@@ -1,5 +1,6 @@
 <?php
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
 
 $staff_id = $_SESSION['user_id'];
 
@@ -12,7 +13,11 @@ $staff = $stmt->fetch(PDO::FETCH_ASSOC);
 $success = false;
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
-  $error = 'Your session expired. Please refresh the page and try again.';
+  // A form above the server's upload limit arrives empty: say that, not "session expired".
+  $limit = csrf_post_too_large();
+  $error = $limit !== ''
+    ? 'That picture is too large: this server accepts at most ' . $limit . ' at a time. Please choose a smaller picture. Nothing was saved.'
+    : 'Your session expired. Please refresh the page and try again.';
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $fields = [
     'first_name',
@@ -28,6 +33,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals((string) ($_SESSION['c
     'account_name',
     'account_number'
   ];
+  // The email is what this person signs in with: it must be a real address and
+  // not one another staff member already uses (the rule HR > Staff applies).
+  // Checked only when it is being changed, so an old record can still be saved.
+  if (isset($_POST['email']) && trim((string) $_POST['email']) !== (string) $staff['email']) {
+    $_POST['email'] = trim((string) $_POST['email']);
+    if (!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
+      $error = 'Please enter a valid email address.';
+    } else {
+      $dup = $pdo->prepare('SELECT 1 FROM staffs WHERE email = ? AND id <> ? LIMIT 1');
+      $dup->execute([$_POST['email'], $staff_id]);
+      if ($dup->fetchColumn()) {
+        $error = 'That email address is already used by another staff member.';
+      }
+    }
+  }
   $updates = [];
   $params = [];
   foreach ($fields as $field) {
@@ -36,7 +56,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals((string) ($_SESSION['c
   }
   // Handle image upload
   $profile_image = $staff['profile_image'];
-  if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === UPLOAD_ERR_OK) {
+  $uploadCode = (int) ($_FILES['profile_image']['error'] ?? UPLOAD_ERR_NO_FILE);
+  if (!$error && $uploadCode !== UPLOAD_ERR_OK && $uploadCode !== UPLOAD_ERR_NO_FILE) {
+    // A picture was chosen but did not arrive: say so, instead of saving the rest without it.
+    $error = $uploadCode === UPLOAD_ERR_INI_SIZE || $uploadCode === UPLOAD_ERR_FORM_SIZE
+      ? 'That picture is too large for this server (the limit is ' . ini_get('upload_max_filesize') . 'B). Please choose a smaller picture. Nothing was saved.'
+      : 'The picture could not be uploaded. Please try again. Nothing was saved.';
+  }
+  if (!$error && isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === UPLOAD_ERR_OK) {
     // Check the real file type (not the name it was sent with) and save a
     // re-encoded copy under our own name, so only a picture can ever land
     // in the folder: never a script.
@@ -281,10 +308,10 @@ $gender = $staff['gender'];
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">

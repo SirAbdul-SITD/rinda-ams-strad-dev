@@ -204,6 +204,9 @@ try {
     // Store session data
     $_SESSION['portal'] = 'staff'; // which portal this session is for
     $_SESSION['user_id'] = (int) $user['id'];
+    // Lets a later password change sign this session out (includes/session-check.php).
+    require_once __DIR__ . '/../includes/session-check.php';
+    account_password_mark((string) ($user['password'] ?? ''));
     $_SESSION['email'] = (string) $user['email'];
     $_SESSION['first_name'] = (string) ($user['first_name'] ?? '');
     $_SESSION['last_name'] = (string) ($user['last_name'] ?? '');
@@ -221,6 +224,9 @@ try {
     if (isset($_SESSION['redirect_url']) && is_string($_SESSION['redirect_url'])) {
         $redirect_url = sanitize_redirect_url($_SESSION['redirect_url'], 'academics/');
         unset($_SESSION['redirect_url']);
+        if (!account_return_is_here($redirect_url)) { // kept while at another portal's sign-in
+            $redirect_url = 'academics/';
+        }
     } else {
         $redirect_url = 'academics/';
     }

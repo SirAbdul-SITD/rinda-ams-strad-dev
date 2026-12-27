@@ -114,10 +114,10 @@
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -274,10 +274,10 @@
                               </td>
                               <td class="editable-field" data-field="subject" data-id="<?= $subject['id']; ?>">
                                 <span>
-                                  <?= $subject['subject']; ?>
+                                  <?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') ?>
                                 </span>
                                 <div class="input-group" style="display: none;">
-                                  <input type="text" class="form-control" value="<?= $subject['subject']; ?>">
+                                  <input type="text" class="form-control" value="<?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') ?>">
                                   <div class="input-group-append">
                                     <button class="btn btn-danger cancel-button" type="button"><span
                                         class="fe fe-x-circle "></span></button>
@@ -287,7 +287,7 @@
                                 </div>
                               </td>
                               <td>
-                                <?= $subject['class']; ?>
+                                <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
                                 <form action="subject-assessment.php" method="POST">
@@ -345,10 +345,10 @@
                       } else {
                         echo "<option value=''>Select Subject</option>";
                         foreach ($subjects as $subject):
-                          $x = $subject['id'];
+                          $x = (int) $subject['id'];
                           $y = $subject['subject'];
                           $z = $subject['class'];
-                          echo "<option value='$x'>$y - $z</option>";
+                          echo "<option value='" . htmlspecialchars((string) $x, ENT_QUOTES, 'UTF-8') . "'>" . htmlspecialchars((string) $y, ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars((string) $z, ENT_QUOTES, 'UTF-8') . "</option>";
                         endforeach;
                       }
                       ?>
@@ -359,23 +359,9 @@
                   <div class="form-group col-12">
                     <label for="teacher">Teacher</label>
                     <select id="teacher" class="form-control select2" required name="teacher">
-                      <?php
-                      $query = "SELECT * FROM staffs ORDER BY `staffs`.`first_name` ASC";
-                      $stmt = $pdo->prepare($query);
-                      $stmt->execute();
-                      $teachers = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                      if (count($teachers) === 0) {
-                        echo '<option value="" selected disabled>No Teacher added Yet!</option>';
-                      } else {
-                        echo "<option value=''>Select Teacher</option>";
-                        foreach ($teachers as $teacher):
-                          $x = $teacher['id'];
-                          $y = $teacher['first_name'] . ' ' . $teacher['last_name'];
-                          $z = $teacher['email'];
-                          echo "<option value=$x>$y - $z</option>";
-                        endforeach;
-                      }
-                      ?>
+                      <?php /* Teachers do not assign subject teachers (the school does that under Academics > Subjects),
+                               so the list of all staff names and email addresses is no longer printed into this page. */ ?>
+                      <option value="">Select Teacher</option>
                     </select>
                   </div>
                 </div>

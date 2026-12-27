@@ -1,149 +1,39 @@
 <?php
 require('../settings.php');
-include 'header.php';
 $page_title = 'View Student Attendance - Rinda AMS';
 
-// Debug mode - show what data would be exported
-if (isset($_GET['debug']) && isset($_GET['class_id']) && ($_GET['export_student'] ?? false || $_GET['export_all'] ?? false)) {
-    $class_id = intval($_GET['class_id']);
-    echo "<div class='container mt-4'><h3>Debug: Export Data Preview</h3>";
-    
-    try {
-        if (isset($_GET['export_student'])) {
-            $student_id = intval($_GET['export_student']);
-            $stmt = $pdo->prepare('
-                SELECT DISTINCT s.firstName, s.lastName, a.date, a.status 
-                FROM attendance a 
-                JOIN students s ON a.student_id = s.id 
-                WHERE a.class_id = ? AND a.student_id = ? 
-                ORDER BY a.date DESC
-            ');
-            $stmt->execute([$class_id, $student_id]);
-            echo "<p>Query for student ID: $student_id in class ID: $class_id</p>";
-        } else {
-            $stmt = $pdo->prepare('
-                SELECT DISTINCT s.firstName, s.lastName, a.date, a.status 
-                FROM attendance a 
-                JOIN students s ON a.student_id = s.id 
-                WHERE a.class_id = ? 
-                ORDER BY s.lastName, s.firstName, a.date DESC
-            ');
-            $stmt->execute([$class_id]);
-            echo "<p>Query for all students in class ID: $class_id</p>";
-        }
-        
-        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        echo "<p>Found " . count($rows) . " records</p>";
-        
-        // Show the actual SQL query for debugging
-        echo "<p><strong>SQL Query:</strong> " . htmlspecialchars($stmt->queryString) . "</p>";
-        echo "<p><strong>Parameters:</strong> class_id=" . $class_id;
-        if (isset($student_id)) echo ", student_id=" . $student_id;
-        echo "</p>";
-        
-        if (count($rows) > 0) {
-            echo "<table class='table table-sm'><thead><tr><th>Student Name</th><th>Date</th><th>Status</th></tr></thead><tbody>";
-            foreach ($rows as $row) {
-                echo "<tr><td>" . htmlspecialchars($row['firstName'] . ' ' . $row['lastName']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['date']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['status']) . "</td></tr>";
-            }
-            echo "</tbody></table>";
-        } else {
-            echo "<p class='text-warning'>No records found!</p>";
-        }
-        
-    } catch (Exception $e) {
-        echo "<p class='text-danger'>Error: " . htmlspecialchars($e->getMessage()) . "</p>";
-    }
-    
-    echo "<a href='?class_id=$class_id' class='btn btn-secondary'>Back to Attendance</a></div>";
-    exit;
-}
-
-// Test export - simple version
-if (isset($_GET['test']) && isset($_GET['class_id'])) {
-    $class_id = intval($_GET['class_id']);
-    
-    header('Content-Type: text/csv');
-    header('Content-Disposition: attachment; filename="test_export.csv"');
-    
-    echo "Student Name,Date,Status\n";
-    echo "Test Student,2025-11-07,Present\n";
-    echo "Another Student,2025-11-07,Absent\n";
-    exit;
-}
-
-// Export logic - simplified version like the working test
-if (isset($_GET['class_id']) && ($_GET['export_student'] ?? false || $_GET['export_all'] ?? false)) {
-    $class_id = intval($_GET['class_id']);
-    
-    // Use same headers as working test export
-    header('Content-Type: text/csv');
-    header('Content-Disposition: attachment; filename="attendance_export_' . date('Ymd_His') . '.csv"');
-    
-    // Start CSV output
-    echo "Student Name,Date,Status\n";
-    
-    try {
-        if (isset($_GET['export_student'])) {
-            // Export single student
-            $student_id = intval($_GET['export_student']);
-            $stmt = $pdo->prepare('
-                SELECT DISTINCT s.firstName, s.lastName, a.date, a.status 
-                FROM attendance a 
-                JOIN students s ON a.student_id = s.id 
-                WHERE a.class_id = ? AND a.student_id = ? 
-                ORDER BY a.date DESC
-            ');
-            $stmt->execute([$class_id, $student_id]);
-            
-        } elseif (isset($_GET['export_all'])) {
-            // Export all students
-            $stmt = $pdo->prepare('
-                SELECT DISTINCT s.firstName, s.lastName, a.date, a.status 
-                FROM attendance a 
-                JOIN students s ON a.student_id = s.id 
-                WHERE a.class_id = ? 
-                ORDER BY s.lastName, s.firstName, a.date DESC
-            ');
-            $stmt->execute([$class_id]);
-        }
-        
-        // Output each row
-        $count = 0;
-        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $studentName = $row['firstName'] . ' ' . $row['lastName'];
-            $date = $row['date'];
-            $status = $row['status'];
-            
-            // Escape commas and quotes in CSV
-            $studentName = '"' . str_replace('"', '""', $studentName) . '"';
-            $date = '"' . str_replace('"', '""', $date) . '"';
-            $status = '"' . str_replace('"', '""', $status) . '"';
-            
-            echo "$studentName,$date,$status\n";
-            $count++;
-        }
-        
-        // If no records found
-        if ($count === 0) {
-            echo '"No attendance records found","",""\n';
-        }
-        
-    } catch (Exception $e) {
-        echo '"Error: ' . str_replace('"', '""', $e->getMessage()) . '","",""\n';
-        error_log("Attendance Export Error: " . $e->getMessage());
-    }
-    
-    exit;
-}
-
-// Fetch all classes assigned to this staff
+// Only the classes this teacher is assigned to (the list the Class box shows).
+// Checked here, before the page and the export links below read class_id.
 $user_id = $_SESSION['user_id'];
 $stmt = $pdo->prepare('SELECT c.id, c.class FROM classes c INNER JOIN assigned_classes a ON c.id = a.class_id WHERE a.teacher_id = ?');
 $stmt->execute([$user_id]);
 $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$notOwnClass = false;
+if (isset($_GET['class_id']) && $_GET['class_id'] !== '') {
+    $reqClassId = is_scalar($_GET['class_id']) ? (int) $_GET['class_id'] : 0;
+    if (in_array($reqClassId, array_map('intval', array_column($classes, 'id')), true)) {
+        $_GET['class_id'] = $reqClassId;
+    } else {
+        unset($_GET['class_id']);
+        $notOwnClass = true;
+    }
+}
+
+// Export links that still point at this page (view_attendance.php?class_id=..&export_all=1) are
+// answered by the export file, which sends a clean CSV. (This page used to print the CSV after
+// its own HTML had started, so the downloaded file began with HTML.) The class was checked above.
+if (isset($_GET['class_id']) && (!empty($_GET['export_student']) || !empty($_GET['export_all']))) {
+    $to = 'export_attendance.php?class_id=' . (int) $_GET['class_id'];
+    if (!empty($_GET['export_student']) && is_scalar($_GET['export_student'])) {
+        $to .= '&export_student=' . (int) $_GET['export_student'];
+    }
+    header('Location: ' . $to);
+    exit;
+}
+
+include 'header.php';
+
+// $classes (this teacher's classes) was loaded at the top.
 
 // Handle class filter
 $class_id = isset($_GET['class_id']) ? $_GET['class_id'] : '';
@@ -169,6 +59,9 @@ if ($class_id) {
     <div class="row justify-content-center">
       <div class="col-12">
         <h2 class="page-title">View Student Attendance</h2>
+        <?php if ($notOwnClass): ?>
+          <div class="alert alert-danger">You can only view attendance for your own classes.</div>
+        <?php endif; ?>
         <form method="get" class="mb-4">
           <div class="form-row align-items-end">
             <div class="form-group col-md-4">
@@ -210,9 +103,7 @@ if ($class_id) {
             </table>
             <div class="mt-3">
               <a href="export_attendance.php?class_id=<?= $class_id ?>" class="btn btn-success">Export All Students CSV</a>
-              <a href="?class_id=<?= $class_id ?>&export_all=1&debug=1" class="btn btn-info ml-2">Debug Export</a>
               <button onclick="exportTableToCSV('attendance_<?= date('Ymd_His') ?>.csv')" class="btn btn-secondary ml-2">Backup Export</button>
-              <a href="?class_id=<?= $class_id ?>&export_all=1&test=1" class="btn btn-warning ml-2">Test Export</a>
             </div>
           </div>
         </div>
@@ -235,10 +126,18 @@ if ($class_id) {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
 <script>
 $(document).ready(function() {
+  // Same rule as sheet_cell() (includes/spreadsheet.php): a name that starts with = + - @
+  // must not run as a formula when the copied or downloaded rows are opened in Excel.
+  var safeCell = function (data, row, column, node) {
+    var text = String(node && node.textContent != null ? node.textContent : data).replace(/\s+/g, ' ').trim();
+    return (/^[=+\-@]/.test(text) && isNaN(Number(text))) ? "'" + text : text;
+  };
   $('#attendanceTable').DataTable({
     dom: 'Bfrtip',
     buttons: [
-      'copy', 'csv', 'excel', 'pdf', 'print'
+      { extend: 'copy', exportOptions: { format: { body: safeCell } } },
+      { extend: 'csv', exportOptions: { format: { body: safeCell } } },
+      'excel', 'pdf', 'print'
     ]
   });
 });
@@ -246,13 +145,21 @@ $(document).ready(function() {
 // Backup CSV export function
 function exportTableToCSV(filename) {
   var csv = [];
-  var rows = document.querySelectorAll("#attendanceTable tr");
+  // Every row of the table, not only the page of it that is on screen.
+  var rows = document.querySelectorAll("#attendanceTable thead tr");
+  rows = Array.prototype.slice.call(rows).concat($('#attendanceTable').DataTable().rows({ search: 'applied', order: 'applied' }).nodes().toArray());
   
   for (var i = 0; i < rows.length; i++) {
     var row = [], cols = rows[i].querySelectorAll("td, th");
     
     for (var j = 0; j < cols.length - 1; j++) { // Skip last column (Export button)
-      var cellText = cols[j].innerText.replace(/"/g, '""'); // Escape quotes
+      var cellText = cols[j].innerText;
+      // Same rule as sheet_cell() (includes/spreadsheet.php): a name that starts
+      // with = + - @ must not run as a formula when the file is opened in Excel.
+      if (/^[=+\-@\t\r]/.test(cellText) && isNaN(Number(cellText))) {
+        cellText = "'" + cellText;
+      }
+      cellText = cellText.replace(/"/g, '""'); // Escape quotes
       row.push('"' + cellText + '"');
     }
     

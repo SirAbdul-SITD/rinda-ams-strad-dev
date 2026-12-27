@@ -123,10 +123,10 @@ if (isset($_POST['id'])) {
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -228,10 +228,21 @@ if (isset($_POST['id'])) {
 
 
     <?php
+    $notOwnPupil = false;
     if (isset($_POST['id'])) {
-      $student_id = $_POST['id'];
+      $student_id = (int) $_POST['id'];
 
       try {
+        // Parents' phone numbers and emails: only for a pupil in a class this teacher
+        // is class teacher of or teaches a subject in (the same rule as Send Message).
+        require_once __DIR__ . '/../assessments/staff-scope.php';
+        $own = $pdo->prepare('SELECT class_id, `2ndClass_id` AS second_class_id FROM students WHERE id = ?');
+        $own->execute([$student_id]);
+        $ownRow = $own->fetch(PDO::FETCH_ASSOC);
+        if (!$ownRow || (!staff_teaches_class($pdo, $user_id, $ownRow['class_id']) && !staff_teaches_class($pdo, $user_id, $ownRow['second_class_id']))) {
+          $notOwnPupil = true;
+          $student_id = 0;
+        }
         // Single JOIN query instead of N+1 loop
         $sql = "SELECT p.id, p.firstName, p.lastName, p.email, p.phoneNumber, p.occupation, ps.relationship_type
                 FROM parents p
@@ -265,6 +276,9 @@ if (isset($_POST['id'])) {
               </div>
 
             </div>
+            <?php if ($notOwnPupil): ?>
+              <div class="alert alert-warning">You can only see the parents of pupils in the classes you teach.</div>
+            <?php endif; ?>
             <div class="row my-4">
               <div class="col-md-12">
                 <div class="card shadow">

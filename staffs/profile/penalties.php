@@ -151,10 +151,10 @@
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class=" col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -311,7 +311,7 @@
                             <td><?= htmlspecialchars($penalty['description']) ?></td>
                             <td>&#8358;<?= number_format((float) $penalty['amount'], 2) ?><?php if (!empty($penalty['payroll_month'])): ?><div class="small text-muted">From <?= htmlspecialchars($penalty['payroll_month']) ?> pay</div><?php endif; ?></td>
                             <td><?= date('M d, Y', strtotime($penalty['date'])) ?></td>
-                            <td><span class="penalty-status <?= $statusClass ?>"><?= ucfirst($penalty['status']) ?></span>
+                            <td><span class="penalty-status <?= htmlspecialchars((string) $statusClass, ENT_QUOTES, 'UTF-8') ?>"><?= ucfirst($penalty['status']) ?></span>
                             </td>
                           </tr>
                         <?php endforeach; ?>

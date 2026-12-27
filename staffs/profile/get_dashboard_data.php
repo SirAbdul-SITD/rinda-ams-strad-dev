@@ -76,7 +76,34 @@ try {
     $stmt->bindParam(':user_id', $user_id);
     $stmt->execute();
     $used_leaves = $stmt->fetchColumn();
-    $leave_balance = max(0, 30 - $used_leaves); // Assuming 30 days annual leave
+    $leave_balance = max(0, 30 - $used_leaves); // Old estimate (30 days a year): only used if the figures below cannot be read
+    $leave_label = 'Leave Balance';
+    // Days left this year, by the same rules as the Request Leave page (includes/hr.php).
+    // The card shows the ordinary yearly leave (a leave type named annual, vacation or holiday,
+    // in that order): adding maternity, sick or marriage days to it would promise days nobody
+    // can simply take. Without such a type it is the total over the school's leave types.
+    try {
+        require_once __DIR__ . '/../../includes/hr.php';
+        $left = 0;
+        $yearly = [];
+        foreach (hr_leave_balances($pdo, (int) date('Y'), (int) $user_id) as $b) {
+            $days = max(0, (int) $b['remaining']);
+            $left += $days;
+            foreach (['annual', 'vacation', 'holiday'] as $rank => $word) {
+                if (preg_match('/\b' . $word . 's?\b/i', (string) $b['category'])) {
+                    $yearly[$rank] ??= [$days, trim((string) $b['category'])];
+                }
+            }
+        }
+        $leave_balance = $left;
+        if ($yearly) {
+            ksort($yearly);
+            [$leave_balance, $name] = reset($yearly);
+            $leave_label = $name . ' days left';
+        }
+    } catch (Throwable $e) {
+        error_log('[staffs get_dashboard_data.php] leave balance: ' . $e->getMessage());
+    }
 
     // Pending Penalties
     $penalties_query = "SELECT COUNT(*) as count FROM penalties WHERE staff_id = :user_id AND status = 'pending'";
@@ -86,9 +113,13 @@ try {
     $pending_penalties = $stmt->fetchColumn();
 
     // Total Subjects
-    $total_subjects_query = "SELECT COUNT(*) as count FROM subjects WHERE assigned = :user_id AND status = 1";
+    // Same subjects as the My Subjects list: the teacher set on the subject itself or in assigned_subjects.
+    $total_subjects_query = "SELECT COUNT(*) as count FROM subjects s INNER JOIN classes c ON s.class_id = c.id
+                             WHERE s.status = 1 AND c.status = 1
+                               AND (s.assigned = :user_id OR s.id IN (SELECT asub.subject_id FROM assigned_subjects asub WHERE asub.teacher_id = :user_id2))";
     $stmt = $pdo->prepare($total_subjects_query);
-    $stmt->bindParam(':user_id', $user_id);
+    $stmt->bindValue(':user_id', $user_id);
+    $stmt->bindValue(':user_id2', $user_id);
     $stmt->execute();
     $total_subjects = $stmt->fetchColumn();
 
@@ -96,14 +127,16 @@ try {
         'success' => true,
         'attendance_percentage' => $attendance_percentage,
         'leave_balance' => $leave_balance,
+        'leave_label' => $leave_label,
         'pending_penalties' => $pending_penalties,
         'total_subjects' => $total_subjects
     ]);
 
 } catch (Exception $e) {
+    error_log('[staffs get_dashboard_data.php] ' . $e->getMessage());
     echo json_encode([
         'success' => false,
-        'error' => $e->getMessage(),
+        'error' => 'Could not load the dashboard figures.',
         'my_students' => 0,
         'my_subjects' => 0,
         'my_classes' => 0,

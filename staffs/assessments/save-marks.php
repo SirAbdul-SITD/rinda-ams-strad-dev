@@ -17,12 +17,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $session = $_POST['session'] ?? '';
     $term = $_POST['term'] ?? '';
 
+    // The ids come from the form and can be changed: they must be whole numbers
+    // (same checks as super-admin/assessments/save-marks.php).
+    foreach ([$student_id, $assessment_id, $subject_id, $class_id, $term] as $n) {
+        if (!(is_int($n) || (is_string($n) && ctype_digit($n)))) {
+            header('Content-Type: application/json');
+            echo json_encode(['success' => false, 'message' => 'Some details are missing. Reload the page and try again.']);
+            exit;
+        }
+    }
+    if (!is_string($session)) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => 'Some details are missing. Reload the page and try again.']);
+        exit;
+    }
+
     // Only the class teacher of the subject's class or the subject's own teacher
     // may save its marks (the ids come from the form and can be changed).
     require_once __DIR__ . '/staff-scope.php';
     if (!staff_can_mark_subject($pdo, $user_id, $subject_id)) {
         header('Content-Type: application/json');
         echo json_encode(['success' => false, 'message' => 'You are not the teacher of this subject or class.']);
+        exit;
+    }
+    // The student must belong to that subject's class, so a changed student id
+    // cannot put marks on a pupil of another class.
+    if (!staff_pupil_in_subject_class($pdo, $student_id, $subject_id, $session, $term)) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => 'This student is not in the class of this subject.']);
+        exit;
+    }
+
+    // The mark must be a number the column can hold and never negative (the page
+    // only checks that in the browser). Decimals, zero and marks above the
+    // assessment's nominal maximum stay allowed, as before.
+    $marks = is_string($marks) ? trim($marks) : '';
+    if ($marks === '' || !is_numeric($marks) || (float) $marks < 0 || (float) $marks > 999.99) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => 'Enter the mark as a number, 0 or more.']);
+        exit;
+    }
+    $marks = (string) round((float) $marks, 2);
+    $stmt_check_student = $pdo->prepare('SELECT COUNT(*) FROM students WHERE id = ?');
+    $stmt_check_student->execute([(int) $student_id]);
+    if (!(int) $stmt_check_student->fetchColumn()) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => 'Student not found. Reload the page and try again.']);
         exit;
     }
 

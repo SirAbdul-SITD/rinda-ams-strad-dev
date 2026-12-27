@@ -30,13 +30,16 @@ try {
 
 // My Subjects Count - Simplified query
 try {
+  // Same subjects as the My Subjects list (subjects.php): the teacher set on the
+  // subject itself or in assigned_subjects.
   $my_subjects_query = "SELECT COUNT(*) as count
                          FROM subjects s
                          INNER JOIN classes c ON s.class_id = c.id
-                         INNER JOIN assigned_subjects asub ON s.id = asub.subject_id
-                         WHERE s.status = 1 AND c.status = 1 AND asub.teacher_id = :user_id";
+                         WHERE s.status = 1 AND c.status = 1
+                           AND (s.assigned = :user_id OR s.id IN (SELECT asub.subject_id FROM assigned_subjects asub WHERE asub.teacher_id = :user_id2))";
   $stmt = $pdo->prepare($my_subjects_query);
-  $stmt->bindParam(':user_id', $user_id);
+  $stmt->bindValue(':user_id', $user_id);
+  $stmt->bindValue(':user_id2', $user_id);
   $stmt->execute();
   $my_subjects_count = $stmt->fetchColumn();
 } catch (Exception $e) {
@@ -392,7 +395,7 @@ try {
             data-target=".modal-notif">
             <span class="fe fe-bell fe-16"></span>
             <?php if ($unread_notifications > 0): ?>
-              <span class="notification-badge"><?= $unread_notifications ?></span>
+              <span class="notification-badge"><?= htmlspecialchars((string) $unread_notifications, ENT_QUOTES, 'UTF-8') ?></span>
             <?php endif; ?>
           </a>
         </li>
@@ -409,8 +412,8 @@ try {
           </a>
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class="col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
-              <strong><?= $account_type; ?></strong>
+              <p style="padding: 0%; margin: 0%;"><?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?></p>
+              <strong><?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?></strong>
             </div>
             <hr width="80%">
             <a class="dropdown-item" href="../profile/index.php">Profile</a>
@@ -436,7 +439,7 @@ try {
                   } elseif ($gender == 'Female') {
                     echo 'Mrs';
                   }
-                  ?> <?= $full_name; ?>! 👋
+                  ?> <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>! 👋
                 </h2>
                 <p class="text-muted mb-0">Here's what's happening in your classes today</p>
               </div>
@@ -461,7 +464,7 @@ try {
                       </div>
                       <div class="col pr-0">
                         <p class="small text-white-50 mb-0">My Students</p>
-                        <span class="h3 mb-0 text-white"><?= $my_students_count ?></span>
+                        <span class="h3 mb-0 text-white"><?= htmlspecialchars((string) $my_students_count, ENT_QUOTES, 'UTF-8') ?></span>
                         <span class="small text-white-50">Active Students</span>
                       </div>
                     </div>
@@ -480,7 +483,7 @@ try {
                       </div>
                       <div class="col pr-0">
                         <p class="small text-white-50 mb-0">My Subjects</p>
-                        <span class="h3 mb-0 text-white"><?= $my_subjects_count ?></span>
+                        <span class="h3 mb-0 text-white"><?= htmlspecialchars((string) $my_subjects_count, ENT_QUOTES, 'UTF-8') ?></span>
                         <span class="small text-white-50">Teaching</span>
                       </div>
                     </div>
@@ -499,7 +502,7 @@ try {
                       </div>
                       <div class="col pr-0">
                         <p class="small text-white-50 mb-0">My Classes</p>
-                        <span class="h3 mb-0 text-white"><?= $my_classes_count ?></span>
+                        <span class="h3 mb-0 text-white"><?= htmlspecialchars((string) $my_classes_count, ENT_QUOTES, 'UTF-8') ?></span>
                         <span class="small text-white-50">Assigned</span>
                       </div>
                     </div>
@@ -518,7 +521,7 @@ try {
                       </div>
                       <div class="col pr-0">
                         <p class="small text-white-50 mb-0">Pending Tasks</p>
-                        <span class="h3 mb-0 text-white"><?= $pending_assignments ?></span>
+                        <span class="h3 mb-0 text-white"><?= htmlspecialchars((string) $pending_assignments, ENT_QUOTES, 'UTF-8') ?></span>
                         <span class="small text-white-50">Assignments</span>
                       </div>
                     </div>
@@ -608,15 +611,15 @@ try {
                           <div class="col-md-8">
                             <div class="row text-center">
                               <div class="col-4">
-                                <h5 class="text-success"><?= $month_attendance['present'] ?></h5>
+                                <h5 class="text-success"><?= htmlspecialchars((string) $month_attendance['present'], ENT_QUOTES, 'UTF-8') ?></h5>
                                 <small class="text-muted">Present</small>
                               </div>
                               <div class="col-4">
-                                <h5 class="text-danger"><?= $month_attendance['absent'] ?></h5>
+                                <h5 class="text-danger"><?= htmlspecialchars((string) $month_attendance['absent'], ENT_QUOTES, 'UTF-8') ?></h5>
                                 <small class="text-muted">Absent</small>
                               </div>
                               <div class="col-4">
-                                <h5 class="text-primary"><?= $month_attendance['total'] ?></h5>
+                                <h5 class="text-primary"><?= htmlspecialchars((string) $month_attendance['total'], ENT_QUOTES, 'UTF-8') ?></h5>
                                 <small class="text-muted">Total Days</small>
                               </div>
                             </div>
@@ -642,15 +645,15 @@ try {
                           <?php foreach ($recent_activities as $activity): ?>
                             <div class="activity-item">
                               <div class="d-flex align-items-center">
-                                <div class="activity-icon <?= $activity['type'] ?> mr-3">
+                                <div class="activity-icon <?= htmlspecialchars((string) $activity['type'], ENT_QUOTES, 'UTF-8') ?> mr-3">
                                   <i class="fe fe-<?= $activity['type'] == 'student' ? 'user' : 'users' ?>"></i>
                                 </div>
                                 <div class="flex-grow-1">
                                   <h6 class="mb-1">
                                     <?= htmlspecialchars($activity['firstName'] . ' ' . $activity['lastName']) ?></h6>
-                                  <small class="text-muted">Active <?= $activity['type'] ?></small>
+                                  <small class="text-muted">Active <?= htmlspecialchars((string) $activity['type'], ENT_QUOTES, 'UTF-8') ?></small>
                                 </div>
-                                <small class="text-muted"><?= $activity['activity_date'] ?></small>
+                                <small class="text-muted"><?= htmlspecialchars((string) $activity['activity_date'], ENT_QUOTES, 'UTF-8') ?></small>
                               </div>
                             </div>
                           <?php endforeach; ?>
@@ -726,19 +729,19 @@ try {
                   <div class="card-body">
                     <div class="row text-center">
                       <div class="col-6 mb-3">
-                        <h4 class="text-primary"><?= $my_students_count ?></h4>
+                        <h4 class="text-primary"><?= htmlspecialchars((string) $my_students_count, ENT_QUOTES, 'UTF-8') ?></h4>
                         <small class="text-muted">Students</small>
                       </div>
                       <div class="col-6 mb-3">
-                        <h4 class="text-success"><?= $my_subjects_count ?></h4>
+                        <h4 class="text-success"><?= htmlspecialchars((string) $my_subjects_count, ENT_QUOTES, 'UTF-8') ?></h4>
                         <small class="text-muted">Subjects</small>
                       </div>
                       <div class="col-6 mb-3">
-                        <h4 class="text-info"><?= $my_classes_count ?></h4>
+                        <h4 class="text-info"><?= htmlspecialchars((string) $my_classes_count, ENT_QUOTES, 'UTF-8') ?></h4>
                         <small class="text-muted">Classes</small>
                       </div>
                       <div class="col-6 mb-3">
-                        <h4 class="text-warning"><?= $pending_assignments ?></h4>
+                        <h4 class="text-warning"><?= htmlspecialchars((string) $pending_assignments, ENT_QUOTES, 'UTF-8') ?></h4>
                         <small class="text-muted">Pending</small>
                       </div>
                     </div>
@@ -773,10 +776,8 @@ try {
 
   <script>
     $(document).ready(function () {
-      // Auto-refresh dashboard data every 5 minutes
-      setInterval(function () {
-        refreshDashboardData();
-      }, 300000);
+      // (The 5-minute auto-refresh was removed: it called get_dashboard_data.php,
+      // which does not exist in this folder. The figures load with the page.)
 
       // Initialize tooltips
       $('[data-toggle="tooltip"]').tooltip();
@@ -801,34 +802,6 @@ try {
       };
 
       // Opening the bell marks the messages as read (staffs/panels.php)
-
-      // Refresh dashboard data via AJAX
-      function refreshDashboardData() {
-        $.ajax({
-          url: 'get_dashboard_data.php',
-          type: 'GET',
-          dataType: 'json',
-          success: function (data) {
-            // Update statistics
-            $('.stat-card .h3').each(function (index) {
-              var values = [data.my_students, data.my_subjects, data.my_classes, data.pending_assignments];
-              if (values[index] !== undefined) {
-                $(this).text(values[index]);
-              }
-            });
-
-            // Update notification badge
-            if (data.unread_notifications > 0) {
-              $('.notification-badge').text(data.unread_notifications).show();
-            } else {
-              $('.notification-badge').hide();
-            }
-          },
-          error: function () {
-            console.log('Failed to refresh dashboard data');
-          }
-        });
-      }
 
       // Initialize charts if needed
       if (typeof Chart !== 'undefined') {

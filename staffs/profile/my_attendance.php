@@ -96,10 +96,10 @@ for ($i = 29; $i >= 0; $i--) {
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <div class="col-12 text-left">
               <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
+                <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>
               </p>
               <strong>
-                <?= $account_type; ?>
+                <?= htmlspecialchars((string) $account_type, ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <hr width="80%">
@@ -226,9 +226,9 @@ for ($i = 29; $i >= 0; $i--) {
             </div>
             <div class="row mb-4">
               <div class="col-md-3"><div class="card p-3"><b>Total Days:</b> <?= $total_days ?></div></div>
-              <div class="col-md-3"><div class="card p-3"><b>Present:</b> <?= $present ?><?= $late ? ' <small class="text-warning">(' . $late . ' late)</small>' : '' ?></div></div>
-              <div class="col-md-3"><div class="card p-3"><b>Absent:</b> <?= $absent ?></div></div>
-              <div class="col-md-3"><div class="card p-3"><b>Attendance %:</b> <?= $percentage ?>%</div></div>
+              <div class="col-md-3"><div class="card p-3"><b>Present:</b> <?= htmlspecialchars((string) $present, ENT_QUOTES, 'UTF-8') ?><?= $late ? ' <small class="text-warning">(' . $late . ' late)</small>' : '' ?></div></div>
+              <div class="col-md-3"><div class="card p-3"><b>Absent:</b> <?= htmlspecialchars((string) $absent, ENT_QUOTES, 'UTF-8') ?></div></div>
+              <div class="col-md-3"><div class="card p-3"><b>Attendance %:</b> <?= htmlspecialchars((string) $percentage, ENT_QUOTES, 'UTF-8') ?>%</div></div>
             </div>
             <div class="card mb-4 p-3">
               <h5>Attendance Trend (Last 30 Days)</h5>
