@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $capacity = (int) $_POST['capacity'];
     $current_students = (int) $_POST['current_students'];
     $description = (string) ($_POST['description'] ?? '');
-    $occupancy_percentage = ($capacity > 0) ? ($current_students / $capacity) * 100 : 0;
+    $occupancy_percentage = ($capacity > 0) ? min(255, ($current_students / $capacity) * 100) : 0;
 
     try {
       $sql = "INSERT INTO hostels 
@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $capacity = (int) $_POST['capacity'];
     $current_students = (int) $_POST['current_students'];
     $description = (string) ($_POST['description'] ?? '');
-    $occupancy_percentage = ($capacity > 0) ? ($current_students / $capacity) * 100 : 0;
+    $occupancy_percentage = ($capacity > 0) ? min(255, ($current_students / $capacity) * 100) : 0;
 
     try {
       $sql = "UPDATE hostels SET 

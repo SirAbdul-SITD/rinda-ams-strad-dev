@@ -175,7 +175,7 @@
 
                         // Class lists and names, loaded once for the whole table
                         $cmAllClasses = $pdo->query("SELECT * FROM classes WHERE status = 1 ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
-                        $cmIslClasses = $pdo->query("SELECT * FROM classes WHERE status = 1 AND section_id = 3 ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
+                        $cmIslClasses = $pdo->query("SELECT * FROM classes WHERE status = 1 AND section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3) ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
                         $cmClassName = [];
                         foreach ($cmAllClasses as $c) {
                           $cmClassName[(int) $c['id']] = $c['class'];
@@ -236,6 +236,9 @@
                                     echo '<option value="" selected disabled>No class added Yet!</option>';
                                   } else {
                                     echo "<option disabled selected value=''>" . htmlspecialchars((string) $twoClass, ENT_QUOTES, 'UTF-8') . "</option>";
+                                    if ($secondClass > 0) {
+                                      echo "<option value='0'>None (leaves Islamiyyah)</option>";
+                                    }
                                     foreach ($classes as $class) {
                                       $x = (int) $class['id'];
                                       $y = $class['class'];
@@ -336,7 +339,8 @@
 
 
     $(document).ready(function () {
-      $('.update_form').submit(function (event) {
+      // Bound on the document: rows on the other pages of the list are not in the page yet.
+      $(document).on('submit', '.update_form', function (event) {
         event.preventDefault(); // Prevent the default form submission
 
         // Serialize form data

@@ -179,16 +179,12 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
                               WHERE
                                 s.status = 1
                                 AND a.teacher_id = :user_id
-                                AND (
-                                  s.class_id = :class_id1
-                                  OR s.`2ndClass_id` = :class_id2
-                                )
+                                AND c.id = :class_id1
                               ORDER BY c.class ASC, s.firstName ASC
                             ";
                             $stmt = $pdo->prepare($sql);
                             $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
                             $stmt->bindValue(':class_id1', $class_id, PDO::PARAM_INT);
-                            $stmt->bindValue(':class_id2', $class_id, PDO::PARAM_INT);
                             $stmt->execute();
                             $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                           } else {

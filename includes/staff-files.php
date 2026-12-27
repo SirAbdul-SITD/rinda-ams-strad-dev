@@ -40,7 +40,15 @@ if (!function_exists('staff_files_root')) {
         return ['ok' => false, 'message' => $message];
     }
 
-    /** One uploaded file from $_FILES, or null when nothing was chosen. */
+    /** A PHP upload limit in words, e.g. "2 MB". */
+    function staff_files_ini_size(string $setting): string
+    {
+        $raw = trim((string) ini_get($setting));
+        $unit = strtoupper(substr($raw, -1));
+        return (float) $raw . ' ' . (['K' => 'KB', 'M' => 'MB', 'G' => 'GB'][$unit] ?? 'bytes');
+    }
+
+    /** What is wrong with one uploaded file from $_FILES, or null when it is fine. */
     function staff_files_check_upload($file, int $maxBytes): ?string
     {
         if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
@@ -48,7 +56,7 @@ if (!function_exists('staff_files_root')) {
         }
         $err = (int) ($file['error'] ?? -1);
         if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) {
-            return 'The file is too large for the server.';
+            return 'The file is too large: this server accepts files up to ' . staff_files_ini_size('upload_max_filesize') . '.';
         }
         if ($err !== UPLOAD_ERR_OK || !is_uploaded_file((string) ($file['tmp_name'] ?? ''))) {
             return 'The upload did not complete. Please try again.';
@@ -264,6 +272,7 @@ if (!function_exists('staff_files_root')) {
     function staff_docs_list(PDO $pdo, int $staffId): array
     {
         staff_docs_ensure($pdo);
+        $_SESSION['staff_files_last'] = $staffId; // whose page is open, see staff_files_endpoint()
         $st = $pdo->prepare('SELECT * FROM staff_documents WHERE staff_id = ? ORDER BY created_at DESC, id DESC');
         $st->execute([$staffId]);
         return $st->fetchAll(PDO::FETCH_ASSOC);
@@ -337,8 +346,15 @@ if (!function_exists('staff_files_root')) {
 
         $token = $_POST['csrf_token'] ?? '';
         if (!is_string($token) || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $token)) {
-            // Also lands here when the upload was bigger than the server's post_max_size (PHP then drops the whole form).
-            $_SESSION['staff_files_flash'] = ['danger', 'The form expired or the files were too large for the server. Please try again.'];
+            $msg = 'The form expired. Please try again.';
+            if (empty($_POST) && empty($_FILES) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+                // Bigger than the server's post_max_size: PHP drops the whole form, staff_id included.
+                $msg = 'That upload is too large: this server accepts at most ' . staff_files_ini_size('post_max_size')
+                    . ' at a time. Please choose smaller files, or send them one by one.';
+                $staffId = (int) ($_SESSION['staff_files_last'] ?? 0);
+                $back = 'staff.php?id=' . $staffId;
+            }
+            $_SESSION['staff_files_flash'] = ['danger', $msg];
             header('Location: ' . ($staffId > 0 ? $back : 'staffs.php'));
             exit;
         }

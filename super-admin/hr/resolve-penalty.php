@@ -16,7 +16,8 @@ try {
     $pdo->beginTransaction();
 
     // First check if the penalty exists and is pending
-    $check_query = "SELECT id, status FROM penalties WHERE id = ?";
+    $check_query = "SELECT p.id, p.status, pr.status AS payroll_status, DATE_FORMAT(pr.month, '%M %Y') AS payroll_month
+        FROM penalties p LEFT JOIN payroll pr ON pr.id = p.payroll_id WHERE p.id = ?";
     $check_stmt = $pdo->prepare($check_query);
     $check_stmt->execute([$penalty_id]);
     $penalty = $check_stmt->fetch(PDO::FETCH_ASSOC);
@@ -27,6 +28,10 @@ try {
 
     if ($penalty['status'] !== 'pending') {
         throw new Exception('Only pending penalties can be resolved');
+    }
+    if ($penalty['payroll_status'] === 'pending') {
+        // It would read "resolved" while the unpaid payslip still takes the money.
+        throw new Exception('This penalty is on the unpaid ' . $penalty['payroll_month'] . ' payslip and is settled when that is paid. To waive it, discard that payslip, resolve the penalty, then prepare the payroll again.');
     }
 
     // Update the penalty status to resolved

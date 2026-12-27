@@ -17,7 +17,7 @@ $staff_id = $_SESSION['user_id'];
 try {
   $my_students_query = "SELECT COUNT(DISTINCT s.id) as count 
                          FROM students s
-                         INNER JOIN classes c ON s.class_id = c.id
+                         INNER JOIN classes c ON c.id IN (s.class_id, s.`2ndClass_id`)
                          LEFT JOIN assigned_classes a ON c.id = a.class_id
                          WHERE s.status = 1 AND a.teacher_id = :user_id";
   $stmt = $pdo->prepare($my_students_query);
@@ -60,14 +60,14 @@ try {
 // Today's Attendance - Simplified
 try {
   $today = date('Y-m-d');
-  $today_attendance_query = "SELECT COUNT(*) as count FROM staffs_attendance WHERE staff_id = :user_id AND date = :today";
+  $today_attendance_query = "SELECT status FROM staffs_attendance WHERE staff_id = :user_id AND date = :today ORDER BY id DESC LIMIT 1";
   $stmt = $pdo->prepare($today_attendance_query);
   $stmt->bindParam(':user_id', $user_id);
   $stmt->bindParam(':today', $today);
   $stmt->execute();
-  $today_attendance = $stmt->fetchColumn();
+  $today_attendance = trim((string) $stmt->fetchColumn()); // '' until the office marks it
 } catch (Exception $e) {
-  $today_attendance = 0;
+  $today_attendance = '';
 }
 
 // This Month's Attendance - Simplified
@@ -99,35 +99,35 @@ try {
   $pending_assignments = 0;
 }
 
-// Recent Activities - Simplified (removed problematic date queries)
+// Recent activities: the newest pupils in this teacher's classes. (The old query was not valid
+// SQL, so the card was always empty; it also covered the whole school.)
 try {
-  $recent_activities_query = "SELECT 'student' as type, firstName, lastName, 'Recent' as activity_date 
-                               FROM students 
-                               WHERE status = 1
-                               ORDER BY id DESC LIMIT 5
-                               UNION ALL
-                               SELECT 'parent' as type, firstName, lastName, 'Recent' as activity_date 
-                               FROM parents 
-                               WHERE status = 1
-                               ORDER BY id DESC LIMIT 5";
-  $recent_activities = $pdo->query($recent_activities_query)->fetchAll(PDO::FETCH_ASSOC);
+  $recent_activities_query = $pdo->prepare("SELECT DISTINCT 'student' as type, s.id, s.firstName, s.lastName, DATE_FORMAT(s.join_date, '%e %b %Y') as activity_date
+                               FROM students s
+                               INNER JOIN assigned_classes a ON a.class_id IN (s.class_id, s.`2ndClass_id`)
+                               WHERE s.status = 1 AND a.teacher_id = ?
+                               ORDER BY s.id DESC LIMIT 5");
+  $recent_activities_query->execute([$user_id]);
+  $recent_activities = $recent_activities_query->fetchAll(PDO::FETCH_ASSOC);
 } catch (Exception $e) {
   $recent_activities = [];
 }
 
-// Student Performance - Simplified
+// Top performers: marks scored out of the marks possible, for what has been entered this term
+// in this teacher's classes. (It used to print a made-up 85% beside the first five names.)
 try {
-  $performance_query = "SELECT s.firstName, s.lastName, c.class, '85' as avg_marks
-                         FROM students s
-                         INNER JOIN classes c ON s.class_id = c.id
-                         LEFT JOIN assigned_classes ac ON c.id = ac.class_id
-                         WHERE ac.teacher_id = :user_id AND s.status = 1
-                         GROUP BY s.id
-                         ORDER BY s.firstName ASC
+  $performance_query = "SELECT s.id, s.firstName, s.lastName, c.class, LEAST(100, SUM(m.mark) / SUM(t.marks) * 100) as avg_marks
+                         FROM assessment_marks m
+                         INNER JOIN assessment_types t ON t.assessment_id = m.assessment_id AND t.marks > 0
+                         INNER JOIN students s ON s.id = m.student_id
+                         INNER JOIN classes c ON c.id = m.class_id AND c.id IN (s.class_id, s.`2ndClass_id`)
+                         WHERE s.status = 1 AND m.session = :session AND m.term = :term
+                           AND m.class_id IN (SELECT class_id FROM assigned_classes WHERE teacher_id = :user_id)
+                         GROUP BY s.id, s.firstName, s.lastName, c.id, c.class
+                         ORDER BY avg_marks DESC
                          LIMIT 5";
   $stmt = $pdo->prepare($performance_query);
-  $stmt->bindParam(':user_id', $user_id);
-  $stmt->execute();
+  $stmt->execute([':session' => (string) $curr_session, ':term' => (int) $term, ':user_id' => (int) $user_id]);
   $top_performers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (Exception $e) {
   $top_performers = [];
@@ -446,7 +446,7 @@ try {
               <div class="col-auto">
                 <div class="d-flex align-items-center">
                   <span class="text-muted mr-2"><?= date('l, F j, Y') ?></span>
-                  <div class="badge badge-success"><?= $today_attendance > 0 ? 'Present' : 'Not Marked' ?></div>
+                  <div class="badge badge-<?= $today_attendance === '' ? 'secondary' : ($today_attendance === 'Present' ? 'success' : 'warning') ?>"><?= $today_attendance === '' ? 'Not Marked' : htmlspecialchars($today_attendance, ENT_QUOTES, 'UTF-8') ?></div>
                 </div>
               </div>
             </div>
@@ -651,7 +651,7 @@ try {
                                 <div class="flex-grow-1">
                                   <h6 class="mb-1">
                                     <?= htmlspecialchars($activity['firstName'] . ' ' . $activity['lastName']) ?></h6>
-                                  <small class="text-muted">Active <?= htmlspecialchars((string) $activity['type'], ENT_QUOTES, 'UTF-8') ?></small>
+                                  <small class="text-muted">Joined your class list</small>
                                 </div>
                                 <small class="text-muted"><?= htmlspecialchars((string) $activity['activity_date'], ENT_QUOTES, 'UTF-8') ?></small>
                               </div>
@@ -687,7 +687,7 @@ try {
                           </div>
                           <div class="text-right">
                             <h6 class="mb-1 text-success"><?= number_format($student['avg_marks'], 1) ?>%</h6>
-                            <small class="text-muted">Average</small>
+                            <small class="text-muted">This term</small>
                           </div>
                         </div>
                       <?php endforeach; ?>

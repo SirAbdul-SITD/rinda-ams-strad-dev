@@ -1,45 +1,17 @@
 <?php
 require_once('../settings.php');
 require_once __DIR__ . '/../includes/own-child.php';
+require_once __DIR__ . '/../../includes/service-plans.php';
 
 // Subscribe only this parent's own children (the student id comes from the form).
 if (isset($_POST['shadow_id'], $_POST['student_id'], $_POST['amount_fare'], $_POST['duration']) && parent_owns_student($pdo, $user_id, $_POST['student_id'])
   && hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
 
-  $student_id = $_POST['student_id'];
   // Price and option come from the server's quote (subscribe-shadow-proccess.php),
   // not from the browser, so the amount can't be edited.
-  $quote = sub_quote_get('shadow', $student_id);
-  $shadow_id = $quote ? $quote['id'] : null;
-  $fee = $quote ? $quote['amount'] : null;
-  $duration = $quote ? $quote['duration'] : null;
-
-  // Check if the subscription already exists
-  $query = "SELECT status 
-            FROM shadow_members 
-            WHERE shadow_id = :shadow_id AND student_id = :student_id AND session = :session AND term = :term AND duration = :duration";
-  $stmt = $pdo->prepare($query);
-  $stmt->bindParam(':shadow_id', $shadow_id);
-  $stmt->bindParam(':student_id', $student_id);
-  $stmt->bindParam(':session', $curr_session);
-  $stmt->bindParam(':term', $term);
-  $stmt->bindParam(':duration', $duration);
-  $stmt->execute();
-  $member_available = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-  if (!$quote || count($member_available) > 0) {
-  } else {
-
-    $insertQuery = "INSERT INTO `shadow_members` (`shadow_id`, `parent_id`, `student_id`, `fee`, session, term, duration) VALUES (:shadow_id, :parent_id, :student_id, :fee, :session, :term, :duration)";
-    $insertQ = $pdo->prepare($insertQuery);
-    $insertQ->bindParam(':shadow_id', $shadow_id, PDO::PARAM_INT);
-    $insertQ->bindParam(':parent_id', $user_id, PDO::PARAM_INT);
-    $insertQ->bindParam(':student_id', $student_id, PDO::PARAM_INT);
-    $insertQ->bindParam(':session', $curr_session);
-    $insertQ->bindParam(':term', $term);
-    $insertQ->bindParam(':fee', $fee);
-    $insertQ->bindParam(':duration', $duration);
-    $insertQ->execute();
+  $quote = sub_quote_get('shadow', $_POST['student_id']);
+  if ($quote) {
+    service_subscribe($pdo, 'shadow', $quote, (int) $_POST['student_id'], (int) $user_id, (string) $curr_session, (int) $term);
   }
 }
 ?>
@@ -110,13 +82,8 @@ if (isset($_POST['shadow_id'], $_POST['student_id'], $_POST['amount_fare'], $_PO
                       <tbody>
                         <?php
 
-                        $query = "SELECT s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, m.student_id, m.parent_id, m.shadow_id, m.status, m.paid_amount, m.payment_date, r.id, m.duration, r.amount, p.student_id, p.parent_id FROM students s INNER JOIN parent_student p ON s.id = p.student_id INNER JOIN shadow_members m ON m.student_id = s.id INNER JOIN shadow_fees r ON r.id = m.shadow_id WHERE s.status = 1 AND p.status = 1 AND p.parent_id = :user AND m.session = :session AND m.term = :term";
-                        $stmt = $pdo->prepare($query);
-                        $stmt->bindParam(':user', $user_id);
-                        $stmt->bindParam(':session', $curr_session);
-                        $stmt->bindParam(':term', $term);
-                        $stmt->execute();
-                        $shadowes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                        // The price shown is the one agreed when subscribing (the school's list shows the same).
+                        $shadowes = service_subscriptions($pdo, 'shadow', (int) $user_id, (string) $curr_session, (int) $term);
 
 
 
@@ -126,38 +93,16 @@ if (isset($_POST['shadow_id'], $_POST['student_id'], $_POST['amount_fare'], $_PO
                             echo "<tr>";
                             echo "<td>" . ($index + 1) . "</td>";
                             echo "<td>" . htmlspecialchars((string) $shadow['full_name'], ENT_QUOTES, 'UTF-8') . "</td>";
-                            if ($shadow['duration'] == '1') {
-                              echo "<td>A Month</td>";
-                            } else {
-                              echo "<td>Whole Term</td>";
-                            }
+                            echo "<td>" . htmlspecialchars(service_duration_label('shadow', $shadow['duration']), ENT_QUOTES, 'UTF-8') . "</td>";
+                            echo "<td>₦ " . number_format((float) $shadow['fee'], 2) . "</td>";
 
-
-                            if ($shadow['duration'] == '1') {
-                              $formatted_amount = '₦ ' . number_format($shadow['amount'], 2);
-                            } else {
-                              $term = $shadow['amount'] * 3;
-                              $formatted_amount = '₦ ' . number_format($term, 2);
-                            }
-
-
-
-                            echo "<td>" . $formatted_amount . "</td>";
-
-
-                            if ($shadow['payment_date'] == '0000-00-00') {
-                              echo "<td>Not started</td>";
-                            } else {
-                              echo "<td>" . $shadow['payment_date'] . "</td>";
-                            }
-
-                            if ($shadow['payment_date'] == '0000-00-00') {
-                              echo "<td>Not started</td>";
-                            } elseif ($shadow['duration'] == 1) {
-                              echo "<td>End of term</td>";
-                            } elseif ($shadow['duration'] == 2) {
-                              echo "<td>End of session</td>";
-                            }
+                            // The subscription starts when the school records the payment.
+                            $started = !empty($shadow['payment_date']) && $shadow['payment_date'] !== '0000-00-00';
+                            $length = strtolower(service_duration_label('shadow', $shadow['duration']));
+                            $ends = strpos($length, 'session') !== false ? 'End of session'
+                              : (strpos($length, 'month') !== false ? ($started ? date('Y-m-d', strtotime($shadow['payment_date'] . ' +1 month')) : '') : 'End of term');
+                            echo "<td>" . ($started ? htmlspecialchars((string) $shadow['payment_date'], ENT_QUOTES, 'UTF-8') : 'Not started') . "</td>";
+                            echo "<td>" . ($started ? $ends : 'Not started') . "</td>";
 
                             if ($shadow['status'] == 'Pending Confirmation') {
                               echo "<td class='text-muted'>" . htmlspecialchars((string) $shadow['status'], ENT_QUOTES, 'UTF-8') . "</td>";

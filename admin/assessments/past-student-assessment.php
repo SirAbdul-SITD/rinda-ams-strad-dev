@@ -200,11 +200,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       // Fetch subjects for the student's class
                       // The class picked in the list, or the class the student was in that term.
                       $class_id = past_term_student_class($pdo, $student, $session, $term, $_POST['class_id'] ?? 0);
-                      $query_subjects = "SELECT s.id AS subject_id, s.subject, c.class FROM subjects s INNER JOIN classes c ON s.class_id = c.id WHERE s.class_id = :class_id";
-                      $stmt_subjects = $pdo->prepare($query_subjects);
-                      $stmt_subjects->bindParam(':class_id', $class_id, PDO::PARAM_INT);
-                      $stmt_subjects->execute();
-                      $subjects = $stmt_subjects->fetchAll(PDO::FETCH_ASSOC);
+                      $subjects = result_subjects($pdo, $class_id, $session, $term);
 
                       if ($subjects) {
                         ?>

@@ -9,6 +9,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $id <= 0 || !hash_equals((string) (
     exit;
 }
 try {
+    // A notice made from a calendar event: the event stays, but is no longer a notice.
+    try {
+        $pdo->prepare('UPDATE academic_calendar SET is_notice = 0 WHERE id = (SELECT event_id FROM notices WHERE id = ?)')->execute([$id]);
+    } catch (PDOException $e) { // a database without those columns has no such link: the notice is still deleted
+        error_log('delete-notice.php calendar: ' . $e->getMessage());
+    }
     $stmt = $pdo->prepare('DELETE FROM notices WHERE id = ?');
     $stmt->execute([$id]);
     echo json_encode($stmt->rowCount()

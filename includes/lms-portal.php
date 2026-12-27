@@ -14,6 +14,7 @@
  */
 
 require_once __DIR__ . '/lms-materials.php';
+require_once __DIR__ . '/upload-limit.php';
 
 if (!function_exists('lms_portal_post')) {
     function lms_portal_h($v): string
@@ -55,6 +56,12 @@ if (!function_exists('lms_portal_post')) {
     function lms_portal_post(PDO $pdo, array $viewer, ?string $back = null): void
     {
         lms_ensure($pdo);
+        $tooLarge = upload_too_large((string) $viewer['kind']);
+        if ($tooLarge !== '') {
+            $_SESSION['lms_flash'] = ['type' => 'danger', 'message' => $tooLarge];
+            header('Location: ' . lms_portal_url($viewer, 'add'));
+            exit;
+        }
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['lms_action'])) {
             return;
         }

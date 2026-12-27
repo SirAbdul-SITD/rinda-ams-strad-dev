@@ -48,11 +48,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $parentType = 'guardian';
             }
 
-            // Check if the parent-student relationship already exists
-            $sqlCheckRelationship = "SELECT COUNT(*) FROM parent_student WHERE parent_id = ? AND student_id = ? AND relationship_type = ?";
+            // Check if the parent is linked to the student now. A link removed earlier (status 0)
+            // does not count: it used to stop the parent from being linked again.
+            $sqlCheckRelationship = "SELECT COUNT(*) FROM parent_student WHERE parent_id = ? AND student_id = ? AND status = 1";
             $stmtCheckRelationship = $pdo->prepare($sqlCheckRelationship);
-            $stmtCheckRelationship->execute([$parentId, $studentId, $parentType]);
+            $stmtCheckRelationship->execute([$parentId, $studentId]);
             $existingRelationships = $stmtCheckRelationship->fetchColumn();
+
+            // Already linked: keep one link and save the relationship chosen now
+            if ($existingRelationships > 0) {
+                $pdo->prepare("UPDATE parent_student SET relationship_type = ? WHERE parent_id = ? AND student_id = ? AND status = 1")
+                    ->execute([$parentType, $parentId, $studentId]);
+            }
 
             // If the relationship doesn't exist, insert it
             if ($existingRelationships == 0) {

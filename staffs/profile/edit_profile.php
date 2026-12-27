@@ -1,6 +1,7 @@
 <?php
 require_once '../settings.php';
 require_once __DIR__ . '/../csrf-check.php';
+require_once __DIR__ . '/../../includes/hr-self.php';
 
 $staff_id = $_SESSION['user_id'];
 
@@ -19,95 +20,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals((string) ($_SESSION['c
     ? 'That picture is too large: this server accepts at most ' . $limit . ' at a time. Please choose a smaller picture. Nothing was saved.'
     : 'Your session expired. Please refresh the page and try again.';
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  $fields = [
-    'first_name',
-    'last_name',
-    'email',
-    'mobile_number',
-    'emergency_contact',
-    'current_address',
-    'permanent_address',
-    'qualifications',
-    'experience',
-    'bank_name',
-    'account_name',
-    'account_number'
-  ];
-  // The email is what this person signs in with: it must be a real address and
-  // not one another staff member already uses (the rule HR > Staff applies).
-  // Checked only when it is being changed, so an old record can still be saved.
-  if (isset($_POST['email']) && trim((string) $_POST['email']) !== (string) $staff['email']) {
-    $_POST['email'] = trim((string) $_POST['email']);
-    if (!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
-      $error = 'Please enter a valid email address.';
-    } else {
-      $dup = $pdo->prepare('SELECT 1 FROM staffs WHERE email = ? AND id <> ? LIMIT 1');
-      $dup->execute([$_POST['email'], $staff_id]);
-      if ($dup->fetchColumn()) {
-        $error = 'That email address is already used by another staff member.';
-      }
-    }
-  }
-  $updates = [];
-  $params = [];
-  foreach ($fields as $field) {
-    $updates[] = "$field = ?";
-    $params[] = $_POST[$field] ?? $staff[$field];
-  }
-  // Handle image upload
-  $profile_image = $staff['profile_image'];
-  $uploadCode = (int) ($_FILES['profile_image']['error'] ?? UPLOAD_ERR_NO_FILE);
-  if (!$error && $uploadCode !== UPLOAD_ERR_OK && $uploadCode !== UPLOAD_ERR_NO_FILE) {
-    // A picture was chosen but did not arrive: say so, instead of saving the rest without it.
-    $error = $uploadCode === UPLOAD_ERR_INI_SIZE || $uploadCode === UPLOAD_ERR_FORM_SIZE
-      ? 'That picture is too large for this server (the limit is ' . ini_get('upload_max_filesize') . 'B). Please choose a smaller picture. Nothing was saved.'
-      : 'The picture could not be uploaded. Please try again. Nothing was saved.';
-  }
-  if (!$error && isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === UPLOAD_ERR_OK) {
-    // Check the real file type (not the name it was sent with) and save a
-    // re-encoded copy under our own name, so only a picture can ever land
-    // in the folder: never a script.
-    $tmp = $_FILES['profile_image']['tmp_name'];
-    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($tmp) ?: '';
-    $types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'];
-    $img = isset($types[$mime]) && function_exists('imagecreatefromstring') && $_FILES['profile_image']['size'] <= 10 * 1024 * 1024
-      ? @imagecreatefromstring((string) file_get_contents($tmp)) : false;
-    if ($img === false) {
-      $error = 'Please choose a JPG, PNG, WEBP or GIF picture (max 10MB).';
-    } else {
-      $filename = (int) $staff_id . '_' . time() . '.jpg';
-      $dir = __DIR__ . '/../../uploads/staff-profiles';
-      // Flatten transparency onto white before saving as JPG.
-      $out = imagecreatetruecolor(imagesx($img), imagesy($img));
-      imagefill($out, 0, 0, imagecolorallocate($out, 255, 255, 255));
-      imagecopy($out, $img, 0, 0, 0, 0, imagesx($img), imagesy($img));
-      if ((is_dir($dir) || @mkdir($dir, 0755, true)) && imagejpeg($out, $dir . '/' . $filename, 85)) {
-        @chmod($dir . '/' . $filename, 0644);
-        $profile_image = $filename;
-      } else {
-        $error = 'Failed to upload image.';
-      }
-      imagedestroy($out);
-      imagedestroy($img);
-    }
-  }
-  $updates[] = 'profile_image = ?';
-  $params[] = $profile_image;
-  $params[] = $staff_id;
-  if (!$error) {
-    $sql = 'UPDATE staffs SET ' . implode(', ', $updates) . ' WHERE id = ?';
-    $stmt = $pdo->prepare($sql);
-    if ($stmt->execute($params)) {
-      $success = true;
-      // Refresh staff info
-      $stmt = $pdo->prepare('SELECT * FROM staffs WHERE id = ?');
-      $stmt->execute([$staff_id]);
-      $staff = $stmt->fetch(PDO::FETCH_ASSOC);
-    } else {
-      $error = 'Failed to update profile.';
-    }
+  $error = hr_self_profile_save($pdo, (int) $staff_id, $_POST, $_FILES['profile_image'] ?? null);
+  $success = $error === '';
+  if ($success) {
+    // Refresh staff info
+    $stmt->execute([$staff_id]);
+    $staff = $stmt->fetch(PDO::FETCH_ASSOC);
   }
 }
+
+// After a refused save the form keeps what was typed.
+$typed = $error !== '' ? array_filter($_POST, 'is_string') : [];
+
 // Profile image logic
 $profile_img = '../../uploads/staff-profiles/' . ($staff['gender'] == 'Female' ? '2.jpeg' : '1.jpeg');
 if (!empty($staff['profile_image']) && file_exists('../../uploads/staff-profiles/' . $staff['profile_image'])) {
@@ -464,27 +388,27 @@ $gender = $staff['gender'];
                       <div class="form-group">
                         <label>First Name</label>
                         <input type="text" name="first_name" class="form-control"
-                          value="<?= htmlspecialchars($staff['first_name']) ?>" required>
+                          value="<?= htmlspecialchars((string) ($typed['first_name'] ?? $staff['first_name'])) ?>" required>
                       </div>
                       <div class="form-group">
                         <label>Last Name</label>
                         <input type="text" name="last_name" class="form-control"
-                          value="<?= htmlspecialchars($staff['last_name']) ?>" required>
+                          value="<?= htmlspecialchars((string) ($typed['last_name'] ?? $staff['last_name'])) ?>" required>
                       </div>
                       <div class="form-group">
                         <label>Email</label>
                         <input type="email" name="email" class="form-control"
-                          value="<?= htmlspecialchars($staff['email']) ?>">
+                          value="<?= htmlspecialchars((string) ($typed['email'] ?? $staff['email'])) ?>">
                       </div>
                       <div class="form-group">
                         <label>Mobile Number</label>
                         <input type="text" name="mobile_number" class="form-control"
-                          value="<?= htmlspecialchars($staff['mobile_number']) ?>">
+                          value="<?= htmlspecialchars((string) ($typed['mobile_number'] ?? $staff['mobile_number'])) ?>">
                       </div>
                       <div class="form-group">
                         <label>Emergency Contact</label>
                         <input type="text" name="emergency_contact" class="form-control"
-                          value="<?= htmlspecialchars($staff['emergency_contact']) ?>">
+                          value="<?= htmlspecialchars((string) ($typed['emergency_contact'] ?? $staff['emergency_contact'])) ?>">
                       </div>
                     </div>
 
@@ -493,12 +417,12 @@ $gender = $staff['gender'];
                       <div class="form-group">
                         <label>Current Address</label>
                         <textarea name="current_address" class="form-control"
-                          rows="3"><?= htmlspecialchars($staff['current_address']) ?></textarea>
+                          rows="3"><?= htmlspecialchars((string) ($typed['current_address'] ?? $staff['current_address'])) ?></textarea>
                       </div>
                       <div class="form-group">
                         <label>Permanent Address</label>
                         <textarea name="permanent_address" class="form-control"
-                          rows="3"><?= htmlspecialchars($staff['permanent_address']) ?></textarea>
+                          rows="3"><?= htmlspecialchars((string) ($typed['permanent_address'] ?? $staff['permanent_address'])) ?></textarea>
                       </div>
                     </div>
                   </div>
@@ -510,12 +434,12 @@ $gender = $staff['gender'];
                       <div class="form-group">
                         <label>Qualifications</label>
                         <textarea name="qualifications" class="form-control"
-                          rows="4"><?= htmlspecialchars($staff['qualifications']) ?></textarea>
+                          rows="4"><?= htmlspecialchars((string) ($typed['qualifications'] ?? $staff['qualifications'])) ?></textarea>
                       </div>
                       <div class="form-group">
                         <label>Experience</label>
                         <textarea name="experience" class="form-control"
-                          rows="4"><?= htmlspecialchars($staff['experience']) ?></textarea>
+                          rows="4"><?= htmlspecialchars((string) ($typed['experience'] ?? $staff['experience'])) ?></textarea>
                       </div>
                     </div>
 
@@ -524,17 +448,17 @@ $gender = $staff['gender'];
                       <div class="form-group">
                         <label>Bank Name</label>
                         <input type="text" name="bank_name" class="form-control"
-                          value="<?= htmlspecialchars($staff['bank_name']) ?>">
+                          value="<?= htmlspecialchars((string) ($typed['bank_name'] ?? $staff['bank_name'])) ?>">
                       </div>
                       <div class="form-group">
                         <label>Account Name</label>
                         <input type="text" name="account_name" class="form-control"
-                          value="<?= htmlspecialchars($staff['account_name']) ?>">
+                          value="<?= htmlspecialchars((string) ($typed['account_name'] ?? $staff['account_name'])) ?>">
                       </div>
                       <div class="form-group">
                         <label>Account Number</label>
                         <input type="text" name="account_number" class="form-control"
-                          value="<?= htmlspecialchars($staff['account_number']) ?>">
+                          value="<?= htmlspecialchars((string) ($typed['account_number'] ?? $staff['account_number'])) ?>">
                       </div>
                     </div>
 

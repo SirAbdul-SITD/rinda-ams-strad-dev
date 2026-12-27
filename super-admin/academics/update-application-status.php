@@ -170,7 +170,7 @@ if (isset($_GET['ref'])) {
                     <p><strong>Interviewed:</strong> The interview has been conducted successfully. This status is
                       handled by the management.</p>
                     <p><strong>Admitted:</strong> Admitted into the school and is now a student of <?= htmlspecialchars($SCH['name']) ?>.
-                      This status is handled by the management as well.</p>
+                      Set by using <b>Grant Admission</b> on the Applications list, which also creates the pupil record.</p>
                     <p><strong>Rejected:</strong> Admission was not successful. You can contact the school for further
                       inquiry. This status is handled by the management.</p>
                   </div>
@@ -211,8 +211,6 @@ if (isset($_GET['ref'])) {
                       <option value='Paid' <?= $currentStatus === 'Paid' ? 'selected disabled' : '' ?>>Paid</option>
                       <option value='Interviewed' <?= $currentStatus === 'Interviewed' ? 'selected disabled' : '' ?>>
                         Interviewed</option>
-                      <option value='Admitted' <?= $currentStatus === 'Admitted' ? 'selected disabled' : '' ?>>Admitted
-                      </option>
                       <option value='Rejected' <?= $currentStatus === 'Rejected' ? 'selected disabled' : '' ?>>Rejected
                       </option>
                     </select>
@@ -301,7 +299,7 @@ if (isset($_GET['ref'])) {
                 window.location.href = 'applications.php';
               }, 2000);
             } else {
-              $('#warningModel').modal('show');
+              displayPopup(response.message, false);
             }
           },
           error: function (error, xhr) {

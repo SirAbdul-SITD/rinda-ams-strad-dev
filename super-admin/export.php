@@ -33,8 +33,8 @@ try {
                        FROM parent_student ps JOIN parents p ON p.id = ps.parent_id WHERE ps.student_id = s.id AND ps.status = 1) AS parent_emails
                 FROM students s
                 LEFT JOIN classes c ON c.id = s.class_id
-                LEFT JOIN classes c2 ON c2.id = s.`2ndClass_id` AND s.multiClass = 1
-                WHERE s.status = 1" . ($classId ? ' AND (s.class_id = ? OR (s.multiClass = 1 AND s.`2ndClass_id` = ?))' : '') . "
+                LEFT JOIN classes c2 ON c2.id = s.`2ndClass_id`
+                WHERE s.status = 1" . ($classId ? ' AND (s.class_id = ? OR s.`2ndClass_id` = ?)' : '') . "
                 ORDER BY c.class, s.firstName, s.lastName";
             $st = $pdo->prepare($sql);
             $st->execute($classId ? [$classId, $classId] : []);
@@ -61,7 +61,7 @@ try {
                     IF(s.status = 1, 'Active', 'Inactive')
                 FROM staffs s
                 LEFT JOIN designations d ON d.id = s.designation_id
-                LEFT JOIN departments dp ON dp.id = s.department_id
+                LEFT JOIN departments dp ON dp.id = COALESCE(s.department_id, d.department_id)
                 ORDER BY s.first_name, s.last_name");
             sheet_download("staff-$date.csv",
                 ['First name', 'Last name', 'Gender', 'Email', 'Phone', 'Designation', 'Department', 'Employment date', 'Contract',

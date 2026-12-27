@@ -283,7 +283,7 @@
               <div class="col-md-12">
                 <div class="card shadow">
                   <div class="card-body">
-                    <table class="table datatables" id="dataTable-1">
+                    <div class="table-responsive"><table class="table datatables" id="dataTable-1">
                       <thead>
                         <tr>
                           <th>#</th>
@@ -296,19 +296,16 @@
                       </thead>
                       <tbody>
                         <?php
-                        // Show only penalties for the logged-in staff
-                        $sql = "SELECT p.*, DATE_FORMAT(pr.month, '%M %Y') AS payroll_month FROM penalties p LEFT JOIN payroll pr ON pr.id = p.payroll_id WHERE p.staff_id = :user_id ORDER BY p.date DESC";
-                        $stmt = $pdo->prepare($sql);
-                        $stmt->bindParam(':user_id', $user_id);
-                        $stmt->execute();
-                        $penalties = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                        // Only the logged-in staff member's: recorded by HR, or late/absent days taken from attendance
+                        require_once __DIR__ . '/../../includes/hr-self.php';
+                        $penalties = hr_self_penalties($pdo, (int) $user_id);
                         foreach ($penalties as $index => $penalty):
-                          $statusClass = $penalty['status'] === 'resolved' ? 'status-resolved' : 'status-active';
+                          $statusClass = in_array($penalty['status'], ['resolved', 'not charged'], true) ? 'status-resolved' : 'status-active';
                           ?>
                           <tr>
                             <td><?= $index + 1 ?></td>
                             <td><?= htmlspecialchars($penalty['type']) ?></td>
-                            <td><?= htmlspecialchars($penalty['description']) ?></td>
+                            <td><?= htmlspecialchars((string) $penalty['description']) ?></td>
                             <td>&#8358;<?= number_format((float) $penalty['amount'], 2) ?><?php if (!empty($penalty['payroll_month'])): ?><div class="small text-muted">From <?= htmlspecialchars($penalty['payroll_month']) ?> pay</div><?php endif; ?></td>
                             <td><?= date('M d, Y', strtotime($penalty['date'])) ?></td>
                             <td><span class="penalty-status <?= htmlspecialchars((string) $statusClass, ENT_QUOTES, 'UTF-8') ?>"><?= ucfirst($penalty['status']) ?></span>
@@ -316,7 +313,7 @@
                           </tr>
                         <?php endforeach; ?>
                       </tbody>
-                    </table>
+                    </table></div>
                   </div>
                 </div>
               </div>

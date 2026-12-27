@@ -1,5 +1,6 @@
 <?php
 require '../settings.php';
+header('Content-Type: application/json; charset=utf-8');
 
 // Check if the class ID is provided and not empty
 if (isset($_POST['class_id']) && !empty($_POST['class_id'])) {

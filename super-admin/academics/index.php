@@ -46,7 +46,7 @@ $subjectsNoTeacher = dash_int($pdo,
 // ---- Parents
 $parents = dash_int($pdo, 'SELECT COUNT(*) FROM parents WHERE status = 1');
 $noParent = dash_int($pdo,
-    'SELECT COUNT(*) FROM students s WHERE s.status = 1 AND NOT EXISTS (SELECT 1 FROM parent_student ps WHERE ps.student_id = s.id)');
+    'SELECT COUNT(*) FROM students s WHERE s.status = 1 AND NOT EXISTS (SELECT 1 FROM parent_student ps WHERE ps.student_id = s.id AND ps.status = 1)');
 $noClass = dash_int($pdo, 'SELECT COUNT(*) FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.status = 1 AND c.id IS NULL');
 
 // ---- Attendance today (marked by class teachers in the staff portal)

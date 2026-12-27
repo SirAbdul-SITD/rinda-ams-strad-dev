@@ -548,7 +548,7 @@
           },
           success: function (response) {
             // Parse the JSON response
-            var responseData = JSON.parse(response);
+            var responseData = typeof response === 'string' ? JSON.parse(response) : response;
             displayPopup(responseData.message, responseData.success);
             if (responseData.success == true) {
               $('#newModal').modal('hide');

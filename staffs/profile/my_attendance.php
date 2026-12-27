@@ -14,24 +14,18 @@ $full_name = $staff_info['first_name'] . ' ' . $staff_info['last_name'];
 $gender = $staff_info['gender'];
 $account_type = $staff_info['account_type'] ?? 'Staff';
 
-// Fetch attendance records for this staff
-$stmt = $pdo->prepare("SELECT date, status, check_in, check_out, working_hours, notes FROM staffs_attendance WHERE staff_id = :user ORDER BY date DESC");
-$stmt->execute(['user' => $user_id]);
-$records = $stmt->fetchAll(PDO::FETCH_ASSOC);
-// Stats
-$total_days = count($records);
-$present = 0;
-$late = 0;
-$absent = 0;
-$trend = [];
-foreach ($records as $rec) {
-    $st = strtolower((string) $rec['status']);
-    if ($st === 'late') $late++;
-    if (in_array($st, ['present', 'late', 'half-day'], true)) $present++; // days at school
-    if ($st === 'absent') $absent++;
-    $trend[$rec['date']] = $rec['status'];
-}
-$percentage = $total_days ? round(($present / $total_days) * 100, 1) : 0;
+// Attendance, one row per day, with approved leave shown (same figures as the dashboard card)
+require_once __DIR__ . '/../../includes/hr-self.php';
+$att = hr_self_attendance($pdo, (int) $user_id);
+$records = $att['days'];
+$total_days = $att['attended'] + $att['absent'];
+$present = $att['attended']; // days at school
+$late = $att['late'];
+$absent = $att['absent'];
+$on_leave = $att['leave'];
+$percentage = $att['percentage'];
+$trend = array_column($records, 'status', 'date');
+
 // Prepare trend data for last 30 days
 $trend_labels = [];
 $trend_data = [];
@@ -227,7 +221,7 @@ for ($i = 29; $i >= 0; $i--) {
             <div class="row mb-4">
               <div class="col-md-3"><div class="card p-3"><b>Total Days:</b> <?= $total_days ?></div></div>
               <div class="col-md-3"><div class="card p-3"><b>Present:</b> <?= htmlspecialchars((string) $present, ENT_QUOTES, 'UTF-8') ?><?= $late ? ' <small class="text-warning">(' . $late . ' late)</small>' : '' ?></div></div>
-              <div class="col-md-3"><div class="card p-3"><b>Absent:</b> <?= htmlspecialchars((string) $absent, ENT_QUOTES, 'UTF-8') ?></div></div>
+              <div class="col-md-3"><div class="card p-3"><b>Absent:</b> <?= htmlspecialchars((string) $absent, ENT_QUOTES, 'UTF-8') ?><?= $on_leave ? ' <small class="text-info">(' . $on_leave . ' on approved leave)</small>' : '' ?></div></div>
               <div class="col-md-3"><div class="card p-3"><b>Attendance %:</b> <?= htmlspecialchars((string) $percentage, ENT_QUOTES, 'UTF-8') ?>%</div></div>
             </div>
             <div class="card mb-4 p-3">
@@ -236,15 +230,15 @@ for ($i = 29; $i >= 0; $i--) {
             </div>
             <div class="card p-3">
               <h5>Attendance Records</h5>
-              <table class="table table-bordered">
+              <div class="table-responsive"><table class="table table-bordered">
                 <thead><tr><th>Date</th><th>Status</th><th>Check in</th><th>Check out</th><th>Hours</th><th>Note</th></tr></thead>
                 <tbody>
                 <?php foreach ($records as $rec): ?>
                   <?php $t = fn($v) => $v ? date('g:i a', strtotime((string) $v)) : '–'; ?>
-                  <tr><td><?= htmlspecialchars(date('D j M Y', strtotime((string) $rec['date']))) ?></td><td><?= htmlspecialchars(ucfirst((string) $rec['status'])) ?></td><td><?= $t($rec['check_in']) ?></td><td><?= $t($rec['check_out']) ?></td><td><?= $rec['working_hours'] !== null && $rec['working_hours'] !== '' ? htmlspecialchars((string) $rec['working_hours']) : '–' ?></td><td class="small text-muted"><?= htmlspecialchars((string) ($rec['notes'] ?? '')) ?></td></tr>
+                  <tr><td><?= htmlspecialchars(date('D j M Y', strtotime((string) $rec['date']))) ?></td><td><?= htmlspecialchars($rec['leave'] ? 'On leave' : ucfirst((string) $rec['status'])) ?></td><td><?= $t($rec['check_in']) ?></td><td><?= $t($rec['check_out']) ?></td><td><?= $rec['working_hours'] !== null && $rec['working_hours'] !== '' ? htmlspecialchars((string) $rec['working_hours']) : '–' ?></td><td class="small text-muted"><?= htmlspecialchars((string) ($rec['notes'] ?? '')) ?></td></tr>
                 <?php endforeach; ?>
                 </tbody>
-              </table>
+              </table></div>
             </div>
             <a href="index.php" class="btn btn-secondary mt-3">Back to Dashboard</a>
           </div>

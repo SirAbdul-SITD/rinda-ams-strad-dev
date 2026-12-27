@@ -109,7 +109,7 @@
                       $query = "SELECT f.*, s.first_name, s.last_name, d.department 
                                FROM staff_fingerprints f 
                                JOIN staffs s ON f.staff_id = s.id 
-                               LEFT JOIN departments d ON s.department_id = d.id 
+                               LEFT JOIN departments d ON d.id = COALESCE(s.department_id, (SELECT dz.department_id FROM designations dz WHERE dz.id = s.designation_id)) 
                                ORDER BY s.first_name";
                       $stmt = $pdo->query($query);
                       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -158,7 +158,7 @@
                 <?php
                 $staff_query = "SELECT s.*, d.department 
                               FROM staffs s 
-                              LEFT JOIN departments d ON s.department_id = d.id 
+                              LEFT JOIN departments d ON d.id = COALESCE(s.department_id, (SELECT dz.department_id FROM designations dz WHERE dz.id = s.designation_id)) 
                               WHERE s.id NOT IN (SELECT staff_id FROM staff_fingerprints)
                               ORDER BY s.first_name";
                 $staff_stmt = $pdo->query($staff_query);

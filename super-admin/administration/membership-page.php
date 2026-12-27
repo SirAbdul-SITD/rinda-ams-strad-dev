@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/membership-enroll.php';
+require_once __DIR__ . '/../../includes/fee-ledger.php';
+require_once __DIR__ . '/../../includes/service-plans.php';
 
 if (!isset($membership) || !is_array($membership)) {
     // Opened directly: this file is included by the per-service pages.
@@ -30,6 +32,7 @@ $csrf = $_SESSION['csrf_token'];
 
 /** Plan label shown in lists, e.g. "Term" or "Wuse - Maitama (Both-ways, Weekdays)". */
 $planLabel = $cfg['plan_label'];
+$kind = str_replace('_members', '', $table); // breakfast, lunch, shuttle, iep or shadow
 
 /** Email the parent when a payment status changes (the old per-service handlers did this). */
 function membership_notify_parent(PDO $pdo, ?int $parent_id, string $service, string $student, string $status, string $school): void
@@ -74,12 +77,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = membership_enroll($pdo, [
             'table' => $table, 'plan_col' => $planCol, 'fee_col' => $feeCol,
             'label' => $cfg['service'], 'extra' => $extra,
+            'whole' => !empty($cfg['plan_duration']) ? service_session_durations($kind) : [],
         ], $planId, (int) ($_POST['student_id'] ?? 0), (float) ($_POST['fee'] ?? 0), (string) $curr_session, (int) $term);
     } elseif ($action === 'set_status') {
         $id = (int) ($_POST['id'] ?? 0);
         $status = ($_POST['status'] ?? '') === 'Paid' ? 'Paid' : 'Unpaid';
         try {
-            $row = $pdo->prepare("SELECT m.id, m.parent_id, m.`$feeCol` AS fee, CONCAT(s.firstName, ' ', s.lastName) AS full_name
+            $row = $pdo->prepare("SELECT m.id, m.student_id, m.status, m.parent_id, m.`$feeCol` AS fee, CONCAT(s.firstName, ' ', s.lastName) AS full_name
                 FROM `$table` m INNER JOIN students s ON s.id = m.student_id WHERE m.id = ?");
             $row->execute([$id]);
             $m = $row->fetch(PDO::FETCH_ASSOC);
@@ -90,6 +94,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->prepare("UPDATE `$table` SET status = ?, paid_amount = ?, payment_date = ? WHERE id = ?")
                     ->execute([$status, $paid ? (float) $m['fee'] : 0, $paid ? date('Y-m-d') : null, $id]);
                 membership_notify_parent($pdo, $m['parent_id'] ? (int) $m['parent_id'] : null, $cfg['service'], (string) $m['full_name'], $status, (string) ($school_name ?? ''));
+                if ($m['status'] !== $status) {
+                    // Also in the parents' bell; it opens this service's page on their portal.
+                    fee_notice_parents($pdo, (int) $m['student_id'], null, $kind, $cfg['service'] . ' subscription: ' . $status,
+                        $m['full_name'] . ($paid ? ': payment of ₦' . number_format((float) $m['fee'], 2) . ' received.' : ': ₦' . number_format((float) $m['fee'], 2) . ' is still to be paid.'));
+                }
                 $result = ['type' => 'success', 'message' => $m['full_name'] . ' marked as ' . $status . '.'];
             }
         } catch (PDOException $e) {
@@ -109,17 +118,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $subscribers = [];
 try {
+    // A whole-session subscription bought in an earlier term still counts this term.
+    $whole = !empty($cfg['plan_duration']) ? service_session_durations($kind) : [];
+    $orWhole = $whole ? " OR (m.term < :term2 AND m.duration IN ('" . implode("', '", $whole) . "'))" : '';
     $stmt = $pdo->prepare(
-        "SELECT m.id, m.status, m.paid_amount, m.payment_date, m.`$feeCol` AS fee, m.student_id, m.parent_id,
+        "SELECT m.id, m.status, m.paid_amount, m.payment_date, m.`$feeCol` AS fee, m.student_id, m.parent_id, m.term," . (!empty($cfg['plan_duration']) ? ' m.duration AS member_duration,' : '') . "
                 s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name,
                 r.id AS plan_id, {$cfg['plan_select']}
          FROM `$table` m
          INNER JOIN students s ON s.id = m.student_id
          LEFT JOIN `{$cfg['plan_table']}` r ON r.id = m.`$planCol`
-         WHERE s.status = 1 AND m.session = :session AND m.term = :term
+         WHERE s.status = 1 AND m.session = :session AND (m.term = :term$orWhole)
          ORDER BY s.firstName, s.lastName"
     );
-    $stmt->execute([':session' => $curr_session, ':term' => $term]);
+    $stmt->execute([':session' => $curr_session, ':term' => $term] + ($whole ? [':term2' => $term] : []));
     $subscribers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     error_log("$table list failed: " . $e->getMessage());
@@ -199,7 +211,12 @@ require_once __DIR__ . '/sidebar.php';
                     <td><?= $i + 1 ?></td>
                     <td><?= $h($m['full_name']) ?></td>
                     <td><?= $h($m['admission_no'] ?? '') ?></td>
-                    <td><?= $m['plan_id'] !== null ? $h($planLabel($m)) : '<span class="text-muted">Plan removed</span>' ?></td>
+                    <td><?= $m['plan_id'] !== null ? $h($planLabel($m)) : '<span class="text-muted">Plan removed</span>' ?><?php
+                      if (in_array((string) ($m['member_duration'] ?? ''), ['1', '2'], true)): /* length the parent chose */ ?>
+                        <small class="d-block text-muted">For <?= $h(strtolower(service_duration_label($kind, $m['member_duration']))) ?><?= (int) $m['term'] !== (int) $term ? ', from term ' . (int) $m['term'] : '' ?></small>
+                      <?php elseif ((int) $m['term'] !== (int) $term): ?>
+                        <small class="d-block text-muted">Whole session, from term <?= (int) $m['term'] ?></small>
+                      <?php endif; ?></td>
                     <td>&#8358;<?= number_format((float) $m['fee'], 2) ?></td>
                     <td>&#8358;<?= number_format((float) ($m['paid_amount'] ?? 0), 2) ?></td>
                     <td><?= (!$pd || $pd === '0000-00-00') ? '<span class="text-muted">—</span>' : $h($pd) ?></td>

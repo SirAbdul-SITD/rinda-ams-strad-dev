@@ -144,9 +144,10 @@ $status = (($_POST['status'] ?? '1') === '0') ? 0 : 1;
 // Uniqueness checks (recommended)
 try {
     // Check designation exists (basic safety)
-    $chk = $pdo->prepare("SELECT id FROM designations WHERE id = ? LIMIT 1");
+    $chk = $pdo->prepare("SELECT id, department_id FROM designations WHERE id = ? LIMIT 1");
     $chk->execute([$designation_id]);
-    if (!$chk->fetchColumn()) {
+    $designation = $chk->fetch(PDO::FETCH_ASSOC);
+    if (!$designation) {
         respond(['success' => false, 'message' => 'Selected designation not found.'], 422);
     }
 
@@ -170,8 +171,14 @@ try {
         respond(['success' => false, 'message' => 'This mobile number already exists for another staff.'], 422);
     }
 
+    // The form picks a designation inside its department: keep the staff row's own department
+    // the same, because attendance, penalties, payroll and exports filter by it.
+    $dep = $pdo->prepare('SELECT id FROM departments WHERE id = ?');
+    $dep->execute([(int) $designation['department_id']]);
+
     $values = [
         ':designation_id' => $designation_id,
+        ':department_id' => $dep->fetchColumn() ?: null,
         ':employment_date' => $employment_date,
         ':first_name' => $first_name,
         ':last_name' => $last_name,
@@ -194,7 +201,7 @@ try {
 
     if ($staff_id > 0) {
         $sql = "UPDATE staffs SET
-            designation_id = :designation_id, employment_date = :employment_date, first_name = :first_name,
+            designation_id = :designation_id, department_id = :department_id, employment_date = :employment_date, first_name = :first_name,
             last_name = :last_name, gender = :gender, dob = :dob, marital_status = :marital_status, email = :email,
             mobile_number = :mobile_number, emergency_contact = :emergency_contact, current_address = :current_address,
             permanent_address = :permanent_address, qualifications = :qualifications, experience = :experience,
@@ -202,16 +209,24 @@ try {
             account_number = :account_number, status = :status
             WHERE id = :id";
         $pdo->prepare($sql)->execute($values + [':status' => $status, ':id' => $staff_id]);
-        respond(['success' => true, 'message' => 'Staff details updated.' . save_staff_files($pdo, $staff_id)], 200);
+        // Nothing is taken from a disabled teacher automatically: say what needs a new teacher.
+        $duties = '';
+        if ($status === 0) {
+            require_once __DIR__ . '/../../includes/hr.php';
+            $duties = hr_staff_duties($pdo, $staff_id);
+        }
+        respond(['success' => true, 'message' => 'Staff details updated.'
+            . ($duties !== '' ? " This account is disabled but is still: $duties. Please give these to someone else in Academics." : '')
+            . save_staff_files($pdo, $staff_id)], 200);
     }
 
     // Insert
     $sql = "INSERT INTO staffs
-    (designation_id, employment_date, first_name, last_name, gender, dob, marital_status, email, mobile_number,
+    (designation_id, department_id, employment_date, first_name, last_name, gender, dob, marital_status, email, mobile_number,
      emergency_contact, current_address, permanent_address, qualifications, experience, salary, contract_type,
      bank_name, account_name, account_number, status)
     VALUES
-    (:designation_id, :employment_date, :first_name, :last_name, :gender, :dob, :marital_status, :email, :mobile_number,
+    (:designation_id, :department_id, :employment_date, :first_name, :last_name, :gender, :dob, :marital_status, :email, :mobile_number,
      :emergency_contact, :current_address, :permanent_address, :qualifications, :experience, :salary, :contract_type,
      :bank_name, :account_name, :account_number, 1)";
 
@@ -233,7 +248,7 @@ try {
     }
     if (!empty($_POST['send_login'])) {
         try {
-            $st = $pdo->prepare('SELECT id, first_name, last_name, email FROM staffs WHERE id = ?');
+            $st = $pdo->prepare('SELECT id, first_name, last_name, email, admin, privilege FROM staffs WHERE id = ?');
             $st->execute([$newId]);
             $f['sent'] = staff_send_login_email($SCH, $st->fetch(PDO::FETCH_ASSOC), $f['password'], false);
         } catch (Throwable $e) {

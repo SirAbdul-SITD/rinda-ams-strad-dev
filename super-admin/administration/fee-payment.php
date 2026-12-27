@@ -138,7 +138,9 @@ if ($action === 'void') {
         $total = (float) $inv['amount'];
         $oldPaid = (float) ($inv['paid_amount'] ?? 0);
         $newPaid = max(0, round($oldPaid - (float) $pay['amount'], 2));
-        $newStatus = fee_status_for($total, $newPaid, (string) $inv['status'], fee_invoice_discounted($pdo, (int) $inv['id']));
+        // Not the old status: a discounted invoice whose payment is cancelled is owed again, so it must
+        // not stay "Paid (Discounted)" (every page counts that as settled).
+        $newStatus = fee_status_for($total, $newPaid, '', $inv['status'] === 'Paid (Discounted)' || fee_invoice_discounted($pdo, (int) $inv['id']));
         $pdo->prepare('UPDATE fee_payments SET voided_at = NOW(), voided_by_name = ?, void_reason = ? WHERE id = ?')
             ->execute([(string) $full_name, $reason, $paymentId]);
         $pdo->prepare('UPDATE fees_invoices SET paid_amount = ?, status = ?, updated_by = ? WHERE id = ?')
@@ -180,7 +182,8 @@ if ($action === 'void') {
             error_log('fee-payment email: ' . $e->getMessage());
         }
     }
-    pay_respond(true, 'Payment voided. Status: ' . $newStatus . '.');
+    pay_respond(true, 'Payment voided. Status: ' . $newStatus . '.' . ($inv['status'] === 'Paid (Discounted)' && $left > 0
+        ? ' This invoice had been settled with a discount and now has ' . $n($left) . ' to pay. If the discount still stands, enter it again.' : ''));
 }
 
 if ($action === 'discount' || $action === 'charge') {

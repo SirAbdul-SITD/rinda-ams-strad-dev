@@ -3,6 +3,7 @@
 require_once '../settings.php'; // Make sure settings.php contains your PDO connection
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
+header('Content-Type: application/json; charset=utf-8');
 
 // Initialize response array
 $response = ['success' => false, 'message' => ''];
@@ -56,6 +57,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       exit;
     }
 
+    // The applicant may already be a pupil: admitted from another application, or added by
+    // hand. Ask before making a second record for the same child.
+    $app = $pdo->query("SELECT * FROM applications WHERE id = $applicationId")->fetch(PDO::FETCH_ASSOC) ?: [];
+    if (empty($_POST['allow_duplicate']) && $app) {
+      $same = $pdo->prepare("SELECT admission_no FROM students WHERE LOWER(TRIM(firstName)) = LOWER(TRIM(?)) AND LOWER(TRIM(lastName)) = LOWER(TRIM(?)) AND dob = ? LIMIT 1");
+      $same->execute([(string) ($app['student_firstName'] ?? ''), (string) ($app['student_lastName'] ?? ''), (string) ($app['student_dob'] ?? '')]);
+      $sameNo = $same->fetchColumn();
+      if ($sameNo !== false) {
+        $pdo->rollBack();
+        echo json_encode(['success' => false, 'code' => 'possible_duplicate',
+          'message' => "A pupil with the same name and date of birth is already on the student list (admission number $sameNo). Admit this applicant as a second record?"]);
+        exit;
+      }
+    }
+
     // The name and class come from what the applicant typed: show them as text in the email.
     $nameHtml = htmlspecialchars((string) $name, ENT_QUOTES, 'UTF-8');
     $classHtml = htmlspecialchars((string) $class, ENT_QUOTES, 'UTF-8');
@@ -82,14 +98,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Prepare the SQL query
     $sql = "
         INSERT INTO students (
-            admission_no, session, term, firstName, lastName, gender, dob, class_id, address, state, country, bloodGroup, 
+            admission_no, session, term, firstName, lastName, gender, dob, init_class_id, class_id, address, state, country, bloodGroup, 
             likes, dislikes, allergies, disorder, health_info, join_date,
             pickup_name1, pickup_relationship1, pickup_number1, 
             pickup_name2, pickup_relationship2, pickup_number2, 
             pickup_name3, pickup_relationship3, pickup_number3
         )
         SELECT 
-            :admission, :session, :term, student_firstName, student_lastName, student_gender, student_dob, class_id, student_address, student_state, student_country, student_bloodGroup,
+            :admission, :session, :term, student_firstName, student_lastName, student_gender, student_dob, class_id, class_id, student_address, student_state, student_country, student_bloodGroup,
             student_likes, student_dislikes, student_allergies, student_learning_disorder, student_health_info, apply_datetime,
             pickup_name1, pickup_relationship1, pickup_number1, 
             pickup_name2, pickup_relationship2, pickup_number2, 
@@ -117,6 +133,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $insertQ->bindParam(':modified_by', $user_id, PDO::PARAM_INT);
 
         if ($insertQ->execute()) {
+          // Link the parent account that made this application, so the child shows in the
+          // parent portal at once. Only an account that has shown the application is its own
+          // (parent/includes/own-application.php): a matching email alone is not proof.
+          $linkNote = '';
+          $appEmail = trim((string) ($app['email'] ?? ''));
+          if ($appEmail !== '') {
+            require_once __DIR__ . '/../../parent/includes/own-application.php';
+            $ps = $pdo->prepare('SELECT id, role FROM parents WHERE email = ? AND status = 1');
+            $ps->execute([$appEmail]);
+            $accounts = $ps->fetchAll(PDO::FETCH_ASSOC);
+            $parentAccount = count($accounts) === 1 ? $accounts[0] : null;
+            if ($parentAccount && parent_app_can_open($pdo, (int) $parentAccount['id'], $app)) {
+              $relationship = in_array($parentAccount['role'], ['Father', 'Mother', 'Guardian'], true) ? $parentAccount['role'] : 'Guardian';
+              $pdo->prepare('INSERT INTO parent_student (parent_id, student_id, relationship_type, modified_by) VALUES (?, ?, ?, ?)')
+                ->execute([(int) $parentAccount['id'], (int) $studentId, $relationship, (int) $user_id]);
+              $linkNote = ' The parent account that applied is now linked to the pupil.';
+            } elseif ($accounts) {
+              $linkNote = ' A parent account uses the same email address. If it is the family, link it under Parents.';
+            } else {
+              $linkNote = ' No parent account is linked yet: add or link one under Parents.';
+            }
+          }
+
           // Send email
           $subject = "Admission Granted";
           $message = "
@@ -199,12 +238,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
           $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
-          // Send email
-          app_mail($email, $subject, $message, $headers);
 
 
 
-          if (($admission_exist['section_id'] ?? null) != 3) {
+          $feeNote = '';
+          $isIslamiyyah = $pdo->prepare("SELECT ? = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3)");
+          $isIslamiyyah->execute([(int) ($admission_exist['section_id'] ?? 0)]);
+          if ($isIslamiyyah->fetchColumn()) {
+            $feeNote = ' Islamiyyah fees are not invoiced yet: use Enroll into Islamiyyah.';
+          } else {
             $query = "SELECT 
             s.id, 
             s.class_id, 
@@ -223,6 +265,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt->execute();
             $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+            // $term is reused below, so keep the school's current term.
+            $firstTerm = max(1, min(3, (int) $term));
             foreach ($students as $student) {
               $student_id = $student['id'];
               $student_name = $student['full_name'];
@@ -243,6 +287,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $amount = $term;
 
                 $payment_term = $index + 1;
+
+                // Nothing for terms that are over, and no empty invoices (as in Create invoices).
+                if ($payment_term < $firstTerm || (float) $amount <= 0) {
+                  continue;
+                }
 
                 $invoice_ref = 'GHA_inv' . time() . bin2hex(random_bytes(3));
 
@@ -271,7 +320,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           // Commit transaction
           $pdo->commit();
 
-          $response = ['success' => true, 'message' => 'New student admitted successfully.'];
+          // The letter goes out once the admission is saved, not before.
+          app_mail($email, $subject, $message, $headers);
+
+          $response = ['success' => true, 'message' => "New student admitted with admission number $admission_no." . $linkNote . $feeNote, 'admission_no' => $admission_no, 'id' => (int) $studentId];
         } else {
           // Rollback on failure to update
           $pdo->rollBack();
@@ -292,6 +344,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($pdo->inTransaction()) {
       $pdo->rollBack();
     }
+    error_log('grant-admission: ' . $e->getMessage());
     $response = ['success' => false, 'message' => 'An error occurred. Please try again.'];
   }
 } else {
@@ -300,5 +353,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 
 // Send JSON response
-header('Content-Type: application/json');
 echo json_encode($response);

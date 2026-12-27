@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/grading.php';
+require_once __DIR__ . '/../../includes/result-class.php';
 
 /**
  * @return array{subjects: array<int,string>, students: list<array>, class: ?string}
@@ -19,10 +20,8 @@ function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): a
     $cls->execute([$classId]);
     $className = $cls->fetchColumn();
 
-    $st = $pdo->prepare('SELECT id, subject FROM subjects WHERE class_id = ? ORDER BY subject');
-    $st->execute([(string) $classId]);
     $subjects = [];
-    foreach ($st as $r) {
+    foreach (result_subjects($pdo, $classId, $session, $term) as $r) {
         $subjects[(int) $r['id']] = trim($r['subject']);
     }
 
@@ -30,7 +29,7 @@ function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): a
     $st = $pdo->prepare("SELECT DISTINCT s.id, s.admission_no, TRIM(CONCAT(s.firstName, ' ', s.lastName)) AS name
         FROM students s
         WHERE s.id IN (SELECT m.student_id FROM assessment_marks m WHERE m.class_id = ? AND m.session = ? AND m.term = ?)
-           OR (s.status = 1 AND (s.class_id = ? OR (s.multiClass = 1 AND s.`2ndClass_id` = ?))
+           OR (s.status = 1 AND (s.class_id = ? OR s.`2ndClass_id` = ?)
                AND ? = (SELECT curr_session FROM general_settings LIMIT 1))
         ORDER BY name");
     $st->execute([$classId, $session, $term, $classId, $classId, $session]);

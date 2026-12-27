@@ -41,15 +41,19 @@ $students = [];
 $attendance_records = [];
 if ($class_id) {
     // Fetch students in class
-    $stmt = $pdo->prepare('SELECT id, firstName, lastName FROM students WHERE class_id = ? AND status = 1');
-    $stmt->execute([$class_id]);
+    $stmt = $pdo->prepare('SELECT id, firstName, lastName FROM students WHERE (class_id = ? OR `2ndClass_id` = ?) AND status = 1 ORDER BY firstName, lastName');
+    $stmt->execute([$class_id, $class_id]);
     $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
     // Fetch attendance records for students in class
     $student_ids = array_column($students, 'id');
     if ($student_ids) {
         $in = str_repeat('?,', count($student_ids) - 1) . '?';
-        $stmt = $pdo->prepare("SELECT student_id, date, status FROM attendance WHERE student_id IN ($in) GROUP BY student_id, date, status ORDER BY date DESC, student_id ASC");
-        $stmt->execute($student_ids);
+        // Marks for this class, plus those from a class the pupil was in before a move. Marks from
+        // the pupil's other current class (Islamiyyah) belong to that class's own list.
+        $stmt = $pdo->prepare("SELECT DISTINCT a.student_id, a.date, a.status FROM attendance a INNER JOIN students s ON s.id = a.student_id
+            WHERE a.student_id IN ($in) AND (a.class_id = ? OR (s.class_id = ? AND a.class_id <> COALESCE(s.`2ndClass_id`, 0)))
+            ORDER BY a.date DESC, a.student_id ASC");
+        $stmt->execute(array_merge($student_ids, [$class_id, $class_id]));
         $attendance_records = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }

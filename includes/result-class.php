@@ -66,11 +66,20 @@ function result_term_classes(PDO $pdo, array $student, $session, $term): array
 
     // The second (e.g. Islamiyya) class is told apart from the main one by its section.
     $secondSection = null;
-    if ((int) ($student['multiClass'] ?? 0) === 1 && !empty($student['2ndClass_id'])) {
+    if (!empty($student['2ndClass_id'])) {
         $s = $pdo->prepare('SELECT section_id FROM classes WHERE id = ?');
         $s->execute([$student['2ndClass_id']]);
         $secondSection = $s->fetchColumn();
         $secondSection = $secondSection === false ? null : (string) $secondSection;
+    } else {
+        // A pupil who has left Islamiyyah since then keeps both parts of the old report cards.
+        $s = $pdo->query("SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1")->fetchColumn();
+        $islamiyyah = (string) ($s === false ? 3 : $s);
+        $s = $pdo->prepare('SELECT section_id FROM classes WHERE id = ?');
+        $s->execute([(int) ($student['class_id'] ?? 0)]);
+        if ((string) $s->fetchColumn() !== $islamiyyah || count(array_unique(array_column($rows, 'section_id'))) > 1) {
+            $secondSection = $islamiyyah;
+        }
     }
 
     $out['from_marks'] = true;
@@ -105,7 +114,7 @@ function result_apply_term_classes(array $student, array $rc): array
 }
 
 /**
- * "Number in class". Current term: students in the class today (as before).
+ * "Number in class". Current term: active students in the class today.
  * Past term: students who had marks in that class's subjects that term.
  */
 function result_class_size(PDO $pdo, $classId, $session, $term, bool $past): int
@@ -120,9 +129,31 @@ function result_class_size(PDO $pdo, $classId, $session, $term, bool $past): int
             return $n;
         }
     }
-    $st = $pdo->prepare('SELECT COUNT(*) FROM students WHERE class_id = ?');
+    $st = $pdo->prepare('SELECT COUNT(*) FROM students WHERE class_id = ? AND status = 1');
     $st->execute([$classId]);
     return (int) $st->fetchColumn();
+}
+
+/**
+ * The subjects of $classId to list for one session and term, the same on every
+ * result page, marks page and broadsheet: the class's subjects in use now, plus
+ * any removed since that still hold marks for that term (of $studentId, or of
+ * anyone when it is null), so those marks are never hidden.
+ */
+function result_subjects(PDO $pdo, $classId, $session, $term, $studentId = null): array
+{
+    $sql = 'SELECT s.*, s.id AS subject_id, c.class FROM subjects s INNER JOIN classes c ON c.id = s.class_id
+             WHERE s.class_id = ?
+               AND (s.status = 1 OR s.id IN (SELECT m.subject_id FROM assessment_marks m WHERE m.session = ? AND m.term = ?'
+        . ($studentId === null ? '' : ' AND m.student_id = ?') . '))
+             ORDER BY s.subject ASC';
+    $params = [(string) $classId, (string) $session, (int) $term];
+    if ($studentId !== null) {
+        $params[] = (int) $studentId;
+    }
+    $st = $pdo->prepare($sql);
+    $st->execute($params);
+    return $st->fetchAll(PDO::FETCH_ASSOC);
 }
 
 /**
@@ -198,4 +229,49 @@ function past_term_student_class(PDO $pdo, array $student, $session, $term, $pic
     }
     $rc = result_term_classes($pdo, $student, $session, $term);
     return $rc['class_id'];
+}
+
+/**
+ * What the attendance register holds for a student in one term, to help whoever
+ * fills in "Days Present" on the result (nothing is filled in for them). Needs the
+ * term's dates from the academic calendar. Null when there is nothing to show.
+ * @return array{present: int, marked: int}|null
+ */
+function result_register_days(PDO $pdo, $studentId, $session, $term): ?array
+{
+    try {
+        $st = $pdo->prepare("SELECT COUNT(DISTINCT IF(a.status = 'Present', a.date, NULL)) AS present, COUNT(DISTINCT a.date) AS marked
+                               FROM attendance a
+                              INNER JOIN academic_terms t ON a.date BETWEEN t.start_date AND t.end_date
+                              WHERE a.student_id = ? AND t.session = ? AND t.term_id = ?");
+        $st->execute([(int) $studentId, (string) $session, (int) $term]);
+        $r = $st->fetch(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        return null; // Table not there yet.
+    }
+    return $r && (int) $r['marked'] > 0 ? ['present' => (int) $r['present'], 'marked' => (int) $r['marked']] : null;
+}
+
+/**
+ * The remarks form sends all five remarks at once, and a teacher and a head can
+ * have it open together. $was holds the remarks as they were when the form was
+ * opened: one the sender did not touch keeps what is saved now, so nobody wipes
+ * a remark someone else has just written.
+ * @param array<string, string> $values column => posted remark
+ */
+function result_remarks_merge(PDO $pdo, $studentId, $session, $term, array $values, $was): array
+{
+    if (!is_array($was)) {
+        return $values;
+    }
+    $st = $pdo->prepare('SELECT * FROM result_info WHERE student_id = ? AND session = ? AND term = ? LIMIT 1');
+    $st->execute([(int) $studentId, (string) $session, (string) $term]);
+    $now = $st->fetch(PDO::FETCH_ASSOC) ?: [];
+    $norm = static fn($v) => trim(str_replace("\r\n", "\n", (string) $v));
+    foreach ($values as $col => $v) {
+        if (isset($was[$col]) && is_string($was[$col]) && $norm($was[$col]) === $norm($v)) {
+            $values[$col] = (string) ($now[$col] ?? '');
+        }
+    }
+    return $values;
 }

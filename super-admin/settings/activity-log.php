@@ -36,6 +36,8 @@ if ($f['kind'] === 'signin') {
     $where[] = "action IN ('Signed in', 'Sign-in failed')";
 } elseif ($f['kind'] === 'failed') {
     $where[] = "action = 'Sign-in failed'";
+} elseif ($f['kind'] === 'failed24') {
+    $where[] = "action = 'Sign-in failed' AND created_at > NOW() - INTERVAL 1 DAY";
 } elseif ($f['kind'] === 'changes') {
     $where[] = "action NOT IN ('Signed in', 'Sign-in failed')";
 } else {
@@ -101,7 +103,7 @@ require_once __DIR__ . '/sidebar.php';
         </div>
         <?php if ($failed24 >= 5): ?>
           <div class="alert alert-warning"><span class="fe fe-alert-triangle mr-2"></span><?= $failed24 ?> failed sign-ins in the last 24 hours.
-            <a href="<?= $h('?kind=failed') ?>">Review them</a>.</div>
+            <a href="<?= $h('?kind=failed24') ?>">Review them</a>.</div>
         <?php endif; ?>
 
         <form method="get" class="card shadow mb-3">
@@ -121,6 +123,7 @@ require_once __DIR__ . '/sidebar.php';
                   <option value="changes" <?= $f['kind'] === 'changes' ? 'selected' : '' ?>>Changes</option>
                   <option value="signin" <?= $f['kind'] === 'signin' ? 'selected' : '' ?>>Sign-ins</option>
                   <option value="failed" <?= $f['kind'] === 'failed' ? 'selected' : '' ?>>Failed sign-ins</option>
+                  <option value="failed24" <?= $f['kind'] === 'failed24' ? 'selected' : '' ?>>Failed sign-ins, last 24 hours</option>
                 </select>
               </div>
               <div class="form-group col-md-3">

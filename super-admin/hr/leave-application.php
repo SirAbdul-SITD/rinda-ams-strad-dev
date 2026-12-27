@@ -56,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     hr_leave_save($pdo, $sid, $cat, $start, $end, $chk['days'], $note, $approve ? (int) $user_id : null);
                     $span = hr_leave_span($start, $end, $chk['days']);
                     if ($approve) {
+                        hr_notify_staff($pdo, $sid, 'Leave approved', "The school has recorded approved {$chk['category']} for you ($span).");
                         hr_mail($SCH, [(string) $staff['email']], 'Leave approved',
                             'Dear ' . $staff['first_name'] . ",\n\nThe school has recorded approved {$chk['category']} for you ($span).\n\n" . $SCH['name']);
                     }

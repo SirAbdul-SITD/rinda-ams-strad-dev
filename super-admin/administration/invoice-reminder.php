@@ -1,10 +1,12 @@
 <?php
 // Administration > Invoices / Islamiyyah: "Send Reminder" emails the parent a list of
-// the student's unpaid invoices, then returns to the page the button was on.
+// the student's unpaid invoices and puts the reminder in the bell of the student's
+// parents, then returns to the page the button was on.
 declare(strict_types=1);
 
 require_once '../settings.php';
 require_once __DIR__ . '/../csrf-check.php';
+require_once __DIR__ . '/../../includes/fee-ledger.php';
 
 $parent_id = (int) ($_POST['parent'] ?? 0);
 $student_id = (int) ($_POST['student'] ?? 0);
@@ -33,13 +35,13 @@ if ($parent_id <= 0 || $student_id <= 0) {
 }
 
 try {
-    $stmt = $pdo->prepare('SELECT ps.parent_id FROM parent_student ps WHERE ps.parent_id = ? AND ps.student_id = ?');
+    $stmt = $pdo->prepare('SELECT ps.parent_id FROM parent_student ps WHERE ps.parent_id = ? AND ps.student_id = ? AND ps.status = 1');
     $stmt->execute([$parent_id, $student_id]);
     if (!$stmt->fetchColumn()) {
         reminder_done('error', 'That parent is not linked to this student.', $back);
     }
 
-    $stmt = $pdo->prepare("SELECT CONCAT(firstName, ' ', lastName) AS name, email FROM parents WHERE id = ?");
+    $stmt = $pdo->prepare("SELECT CONCAT(firstName, ' ', lastName) AS name, email FROM parents WHERE id = ? AND status = 1");
     $stmt->execute([$parent_id]);
     $parent = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -49,7 +51,7 @@ try {
 
     $stmt = $pdo->prepare("SELECT type, amount, IFNULL(paid_amount, 0) AS paid_amount, session, term
         FROM fees_invoices
-        WHERE student_id = ? AND status NOT LIKE 'Paid%'
+        WHERE student_id = ? AND status NOT LIKE 'Paid%' AND amount - IFNULL(paid_amount, 0) > 0.004
         ORDER BY session, term, id");
     $stmt->execute([$student_id]);
     $unpaid = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -58,8 +60,8 @@ try {
     reminder_done('error', 'Could not load the invoices. Please try again.', $back);
 }
 
-if (!$parent || empty($parent['email']) || !filter_var($parent['email'], FILTER_VALIDATE_EMAIL)) {
-    reminder_done('error', 'The parent has no valid email address on file. Update it under Academics > Parents.', $back);
+if (!$parent) {
+    reminder_done('error', 'That parent account is not active, so no reminder was sent.', $back);
 }
 if (!$unpaid) {
     reminder_done('success', "$student has no unpaid invoices, so no reminder was needed.", $back);
@@ -74,6 +76,18 @@ foreach ($unpaid as $inv) {
     $lines[] = sprintf('- %s (%s, %s): NGN %s', $inv['type'], $inv['session'], $terms[(int) $inv['term']] ?? 'Term ' . $inv['term'], number_format($balance, 2));
 }
 
+// In the parents' bell on their portal, also when there is no email address to write to.
+$told = fee_notice_parents($pdo, $student_id, null, 'reminder', 'Fee reminder',
+    "$student: " . count($unpaid) . (count($unpaid) === 1 ? ' invoice' : ' invoices') . ' still to be paid. Total outstanding ₦' . number_format($total, 2) . '.');
+
+activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'Fee reminder sent', 'administration/invoices.php',
+    sprintf('Student #%d %s: %d unpaid, ₦%s outstanding', $student_id, $student, count($unpaid), number_format($total, 2)));
+
+if (empty($parent['email']) || !filter_var($parent['email'], FILTER_VALIDATE_EMAIL)) {
+    reminder_done($told ? 'success' : 'error', ($told ? "Reminder shown in the parents' notifications on their portal. No email was sent: the parent" : 'The parent')
+        . ' has no valid email address on file. Update it under Academics > Parents.', $back);
+}
+
 $school = $school_name ?: 'the school';
 $body = "Dear {$parent['name']},\n\n"
     . "This is a friendly reminder that the following fees for $student are still outstanding:\n\n"
@@ -86,4 +100,5 @@ if (app_mail($parent['email'], "Fee reminder for $student", $body, $headers)) {
     reminder_done('success', "Reminder sent to {$parent['name']} ({$parent['email']}).", $back);
 }
 error_log('invoice-reminder.php: mail() failed for parent ' . $parent_id);
-reminder_done('error', 'The reminder could not be sent. Please check the server email settings and try again.', $back);
+reminder_done('error', ($told ? "The reminder is in the parents' notifications on their portal, but the email could not be sent." : 'The reminder could not be sent.')
+    . ' Please check the server email settings and try again.', $back);

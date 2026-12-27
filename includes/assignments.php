@@ -157,7 +157,7 @@ if (!function_exists('asg_ensure')) {
         }
         $st = $pdo->prepare("SELECT a.*, s.subject, c.class, CONCAT(t.first_name, ' ', t.last_name) AS teacher,
                     (SELECT COUNT(*) FROM students st WHERE st.class_id = a.class_id AND st.status = 1) AS pupils,
-                    (SELECT COUNT(*) FROM assignment_scores x WHERE x.assignment_id = a.id AND (x.marked_at IS NOT NULL OR x.score IS NOT NULL)) AS marked,
+                    (SELECT COUNT(*) FROM assignment_scores x WHERE x.assignment_id = a.id AND (x.score IS NOT NULL OR (x.marked_at IS NOT NULL AND (x.status IS NOT NULL OR x.comment IS NOT NULL)))) AS marked,
                     (SELECT COUNT(*) FROM assignment_submissions u WHERE u.assignment_id = a.id) AS handed_in
                FROM assignments a JOIN subjects s ON s.id = a.subject_id JOIN classes c ON c.id = a.class_id
                LEFT JOIN staffs t ON t.id = a.teacher_id
@@ -221,6 +221,19 @@ if (!function_exists('asg_ensure')) {
             throw new RuntimeException($staffId !== null ? 'Choose one of the subjects you teach.' : 'Choose a subject.');
         }
         $classId = (int) $subject['class_id'];
+        if ($existing) {
+            $st = $pdo->prepare('SELECT MAX(score) AS top, COUNT(score) AS marked, (SELECT COUNT(*) FROM assignment_submissions u WHERE u.assignment_id = ?) AS handed
+                                   FROM assignment_scores WHERE assignment_id = ?');
+            $st->execute([(int) $existing['id'], (int) $existing['id']]);
+            $work = $st->fetch(PDO::FETCH_ASSOC);
+            // Moving it to another class would hide work and scores the pupils already have.
+            if ($classId !== (int) $existing['class_id'] && ((int) $work['marked'] || (int) $work['handed'])) {
+                throw new RuntimeException('Pupils have already handed in work or been marked for this, so its class cannot be changed. Set a new assignment for ' . $subject['class'] . ' instead.');
+            }
+            if ($work['top'] !== null && (float) $work['top'] > $max) {
+                throw new RuntimeException('A pupil already has ' . (float) $work['top'] . ' for this, so "Marked out of" cannot be lower than that.');
+            }
+        }
         $ca = (int) ($post['ca_assessment_id'] ?? 0);
         if ($ca && !isset(asg_ca_columns($pdo, $classId)[$ca])) {
             throw new RuntimeException('That C.A. column does not belong to ' . $subject['class'] . '.');
@@ -356,7 +369,7 @@ if (!function_exists('asg_ensure')) {
             $rows[$sid] = [$status, $score, $comment];
         }
         $before = [];
-        $st = $pdo->prepare('SELECT student_id, score, comment FROM assignment_scores WHERE assignment_id = ?');
+        $st = $pdo->prepare('SELECT student_id, status, score, comment, marked_by FROM assignment_scores WHERE assignment_id = ?');
         $st->execute([(int) $row['id']]);
         foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $b) {
             $before[(int) $b['student_id']] = $b;
@@ -375,7 +388,15 @@ if (!function_exists('asg_ensure')) {
         $pdo->beginTransaction();
         try {
             foreach ($rows as $sid => [$status, $score, $comment]) {
-                $up->execute([(int) $row['id'], $sid, $status, $score, $comment !== '' ? $comment : null, $markedBy]);
+                // A row nobody touched stays as it is: it must not count as marked, and a pupil
+                // whose work came in after this page was opened keeps their "Handed in".
+                $b = $before[$sid] ?? null;
+                $sameScore = $score === null ? ($b['score'] ?? null) === null : (($b['score'] ?? null) !== null && round((float) $b['score'], 2) == $score);
+                $untouched = $sameScore && (string) ($b['comment'] ?? '') === $comment
+                    && ($status === ($b['status'] ?? null) || ($status === null && !empty($b) && $b['marked_by'] === null));
+                if (!$untouched) {
+                    $up->execute([(int) $row['id'], $sid, $status, $score, $comment !== '' ? $comment : null, $markedBy]);
+                }
                 if ($status !== null || $score !== null || $comment !== '') {
                     $saved++;
                 }
@@ -570,9 +591,12 @@ if (!function_exists('asg_ensure')) {
                FROM assignments a JOIN subjects sb ON sb.id = a.subject_id LEFT JOIN staffs t ON t.id = a.teacher_id
                LEFT JOIN assignment_scores x ON x.assignment_id = a.id AND x.student_id = ?
                LEFT JOIN assignment_submissions u ON u.assignment_id = a.id AND u.student_id = ?
-              WHERE a.class_id = ? ORDER BY a.due_date < CURDATE(), CASE WHEN a.due_date < CURDATE() THEN NULL ELSE a.due_date END, a.due_date DESC, a.id DESC");
+              WHERE a.class_id = ? AND (a.session IS NULL OR a.session = '' OR a.session = ? OR a.due_date >= CURDATE() OR x.id IS NOT NULL OR u.id IS NOT NULL)
+              ORDER BY a.due_date < CURDATE(), CASE WHEN a.due_date < CURDATE() THEN NULL ELSE a.due_date END, a.due_date DESC, a.id DESC");
+        // Homework set in an earlier year for last year's pupils of the class is not this child's.
+        [$session] = asg_current_term($pdo);
         foreach ($kids as &$k) {
-            $q->execute([(int) $k['id'], (int) $k['id'], (int) $k['class_id']]);
+            $q->execute([(int) $k['id'], (int) $k['id'], (int) $k['class_id'], $session]);
             $k['assignments'] = $q->fetchAll(PDO::FETCH_ASSOC);
         }
         return $kids;

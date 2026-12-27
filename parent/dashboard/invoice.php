@@ -9,9 +9,19 @@ if (isset($_POST['student_id'])) {
 } elseif (isset($_GET['notice'])) {
   try {
     fee_ledger_ensure($pdo);
-    $st = $pdo->prepare('SELECT student_id, invoice_id FROM parent_fee_notices WHERE id = ? AND parent_id = ?');
+    $st = $pdo->prepare('SELECT student_id, invoice_id, kind FROM parent_fee_notices WHERE id = ? AND parent_id = ?');
     $st->execute([(int) $_GET['notice'], (int) $user_id]);
     if ($nt = $st->fetch(PDO::FETCH_ASSOC)) {
+      // A notice about a school service or a shop order opens that page instead.
+      $opens = ['breakfast' => 'breakfast.php', 'lunch' => 'lunch.php', 'shuttle' => 'shuttle.php', 'iep' => 'iep.php',
+        'shadow' => 'shadow.php', 'order' => 'orders.php'][$nt['kind']] ?? '';
+      if ($opens !== '') {
+        $pdo->prepare('UPDATE parent_fee_notices SET read_at = NOW() WHERE id = ? AND parent_id = ? AND read_at IS NULL')
+          ->execute([(int) $_GET['notice'], (int) $user_id]);
+        unset($_SESSION['parent_notif_cache']);
+        header('Location: ' . $opens);
+        exit();
+      }
       $student_id = (int) $nt['student_id'];
       $noticeInvoice = (int) $nt['invoice_id'];
     }
@@ -31,7 +41,8 @@ $name = htmlspecialchars((string) $name, ENT_QUOTES, 'UTF-8');
 // Seeing this child's invoices clears their fee notices from the bell.
 try {
   fee_ledger_ensure($pdo);
-  $pdo->prepare('UPDATE parent_fee_notices SET read_at = NOW() WHERE parent_id = ? AND student_id = ? AND read_at IS NULL')
+  $pdo->prepare("UPDATE parent_fee_notices SET read_at = NOW() WHERE parent_id = ? AND student_id = ? AND read_at IS NULL
+      AND kind NOT IN ('breakfast', 'lunch', 'shuttle', 'iep', 'shadow', 'order')")
     ->execute([(int) $user_id, $student_id]);
   unset($_SESSION['parent_notif_cache']);
 } catch (Throwable $e) {
@@ -129,6 +140,7 @@ try {
                 <div class="card shadow">
                   <div class="card-body">
                     <!-- table -->
+                    <div class="table-responsive">
                     <table class="table datatables" id="dataTable-1">
                       <thead>
                         <tr>
@@ -137,6 +149,8 @@ try {
                           <th>Class</th>
                           <th>Type</th>
                           <th>Amount</th>
+                          <th>Paid</th>
+                          <th>Balance</th>
                           <th>Status</th>
                           <th>Receipt</th>
                         </tr>
@@ -164,8 +178,8 @@ try {
                           FROM students s  
                           INNER JOIN  fees_invoices i ON i.student_id = s.id 
                           INNER JOIN classes c ON i.class_id =  c.id
-                          INNER JOIN parent_student p ON p.student_id = s.id 
-                          WHERE s.status = 1 AND i.amount != 0 AND p.parent_id = :user AND s.id = :student_id AND (i.session = :session OR i.status != :status) ORDER BY i.term ASC";
+                          INNER JOIN (SELECT DISTINCT parent_id, student_id, status FROM parent_student) p ON p.student_id = s.id 
+                          WHERE s.status = 1 AND i.amount != 0 AND p.status = 1 AND p.parent_id = :user AND s.id = :student_id AND (i.session = :session OR i.status != :status) ORDER BY i.session DESC, i.term ASC, i.id ASC";
 
                           $stmt = $pdo->prepare($sql);
                           $stmt->bindParam(':user', $user_id);
@@ -181,6 +195,7 @@ try {
                           die();
                         }
 
+                        $owing = 0.0;
                         foreach ($invoices as $index => $invoice) : ?>
                           <tr id="inv-<?= (int) $invoice['invoice_id'] ?>"<?= (int) $invoice['invoice_id'] === $noticeInvoice ? ' class="table-warning"' : '' ?>>
                             <td>
@@ -189,6 +204,7 @@ try {
 
                             <td>
                               <?= htmlspecialchars((string) $invoice['term'], ENT_QUOTES, 'UTF-8') ?>
+                              <small class="d-block text-muted"><?= htmlspecialchars((string) $invoice['session'], ENT_QUOTES, 'UTF-8') ?></small>
                             </td>
                             <td>
                               <?= htmlspecialchars((string) $invoice['class'], ENT_QUOTES, 'UTF-8') ?>
@@ -198,11 +214,16 @@ try {
                             </td>
                             <td>
                               <?php
-                              $formatted_amount = '₦' . number_format($invoice['amount'], 2);
-                              echo
-                              $formatted_amount;
+                              // Same rule as the school's own list: a settled invoice owes nothing.
+                              $settled = in_array($invoice['status'], ['Paid', 'Paid (Discounted)'], true);
+                              $paid = $invoice['status'] === 'Paid' && (float) $invoice['paid_amount'] <= 0 ? (float) $invoice['amount'] : (float) $invoice['paid_amount'];
+                              $balance = $settled ? 0.0 : max(0, (float) $invoice['amount'] - $paid);
+                              $owing += $balance;
+                              echo '₦' . number_format((float) $invoice['amount'], 2);
                               ?>
                             </td>
+                            <td>₦<?= number_format($paid, 2) ?></td>
+                            <td class="<?= $balance > 0 ? 'text-danger' : 'text-success' ?>">₦<?= number_format($balance, 2) ?></td>
 
                             <td>
                               <?= htmlspecialchars((string) $invoice['status']) ?>
@@ -219,6 +240,16 @@ try {
 
                       </tbody>
                     </table>
+                    </div>
+                    <?php if ($owing > 0): ?>
+                      <div class="alert alert-light border mt-3 mb-0">
+                        <strong>To pay: ₦<?= number_format($owing, 2) ?></strong><br>
+                        Pay to <?= htmlspecialchars((string) $SCH['bank_sentence'], ENT_QUOTES, 'UTF-8') ?>. Use your child's name as the payment reference, then send the proof of payment to the school.
+                        <?php if (trim((string) ($SCH['address'] ?? '')) !== ''): ?>
+                          <div class="small text-muted mt-1"><?= htmlspecialchars($SCH['name'] . ', ' . $SCH['address'], ENT_QUOTES, 'UTF-8') ?></div>
+                        <?php endif; ?>
+                      </div>
+                    <?php endif; ?>
                   </div>
                 </div>
               </div> <!-- simple table -->

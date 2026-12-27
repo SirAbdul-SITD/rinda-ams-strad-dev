@@ -107,7 +107,7 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'close') {
         $id = (int) ($_POST['ticket_id'] ?? 0);
         if ($own($id)) {
-            $pdo->prepare("UPDATE support_tickets SET status = 'resolved' WHERE id = ?")->execute([$id]);
+            $pdo->prepare("UPDATE support_tickets SET status = 'resolved', last_reply_by = 'requester' WHERE id = ?")->execute([$id]);
             $back('success', 'Glad we could help! The request is marked resolved.', $id);
         }
         $back('danger', 'That request could not be found.');

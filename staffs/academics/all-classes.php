@@ -193,17 +193,11 @@
                               <td>
                                 <?php
                                 $class_id = $class['id'];
-                                $query = "SELECT * FROM students where `class_id` = :class";
-                                $stmt = $pdo->prepare($query);
-                                $stmt->bindParam(':class', $class_id, PDO::PARAM_STR);
-                                $stmt->execute();
-                                $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                                if (count($classes) < 1) {
-                                  echo 'Empty';
-                                } else {
-                                  echo count($classes);
-                                }
+                                // Active pupils, by main or second (Islamiyyah) class: the same pupils the class list shows.
+                                $stmt = $pdo->prepare("SELECT COUNT(*) FROM students WHERE status = 1 AND (class_id = ? OR `2ndClass_id` = ?)");
+                                $stmt->execute([$class_id, $class_id]);
+                                $studentCount = (int) $stmt->fetchColumn();
+                                echo $studentCount < 1 ? 'Empty' : $studentCount;
                                 ?>
                               </td>
                               <td>

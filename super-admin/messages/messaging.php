@@ -12,6 +12,7 @@ const MESSAGE_AUDIENCES = [
 function message_teacher_condition(): string
 {
     return "(d.designation LIKE '%teach%'
+             OR s.id IN (SELECT assigned FROM subjects WHERE status = 1 AND assigned IS NOT NULL)
              OR s.id IN (SELECT teacher_id FROM assigned_subjects)
              OR s.id IN (SELECT teacher_id FROM assigned_classes))";
 }

@@ -279,11 +279,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       // Fetch subjects for the student's class
                       // The class picked in the list, or the class the student was in that term.
                       $class_id = past_term_student_class($pdo, $student, $session, $term, $_POST['class_id'] ?? 0);
-                      $query_subjects = "SELECT s.id AS subject_id, s.subject, c.class FROM subjects s INNER JOIN classes c ON s.class_id = c.id WHERE s.class_id = :class_id";
-                      $stmt_subjects = $pdo->prepare($query_subjects);
-                      $stmt_subjects->bindParam(':class_id', $class_id, PDO::PARAM_INT);
-                      $stmt_subjects->execute();
-                      $subjects = $stmt_subjects->fetchAll(PDO::FETCH_ASSOC);
+                      $subjects = result_subjects($pdo, $class_id, $session, $term);
 
                       // Same rule as Mark by Student: only the class teacher (or assistant).
                       $sAssigned = $pdo->prepare("SELECT 1 FROM assigned_classes WHERE teacher_id = :tid AND class_id = :cid LIMIT 1");

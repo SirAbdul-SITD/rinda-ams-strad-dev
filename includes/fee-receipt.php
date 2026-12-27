@@ -166,6 +166,9 @@ if (!function_exists('fee_receipt_load')) {
             <tr><td style="color:#6b7280">Payment <?= $h(date('j M Y', strtotime((string) $p['paid_on']))) ?><?= $p['method'] !== '' ? ' &middot; ' . $h($p['method']) : '' ?><?= $p['reference'] !== '' ? ' &middot; ref ' . $h($p['reference']) : '' ?></td>
               <td class="n"><?= $naira($p['amount']) ?></td></tr>
           <?php endforeach; ?>
+          <?php if ($earlier < -0.004): /* the paid amount was corrected by hand after these payments */ ?>
+            <tr><td style="color:#6b7280">Correction by the school</td><td class="n">&minus;<?= $naira(-$earlier) ?></td></tr>
+          <?php endif; ?>
         <?php endif; ?>
         <tr class="total"><td>Amount paid</td><td class="n"><?= $naira($paid) ?></td></tr>
         <tr><td>Balance outstanding</td><td class="n"><?= $naira($balance) ?></td></tr>

@@ -1,5 +1,6 @@
 <?php
 require '../settings.php';
+require_once __DIR__ . '/../../includes/service-plans.php';
 
 ?>
 
@@ -246,19 +247,15 @@ require '../settings.php';
                                 $stmt->execute();
                                 $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                                if (count($students) > !0) {
-                                  echo '<option value="" selected disabled>You  Have No Dependant</option>';
-                                } else {
-                                  echo "<option value='' selected disabled>Select Dependant</option>";
-                                  foreach ($students as $student) :
-                                    $dependant = htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8');
-                                    $dependant_id = (int) $student['id'];
-                                    if (in_array($student['section_id'], [2, 4, 5])) {
-                                      echo "<option value='$dependant_id'>$dependant</option>";
-                                    } else {
-                                      echo "<option value='$dependant_id' disabled>$dependant (Not Application)</option>";
-                                    }
-                                  endforeach;
+                                // Plans come from the school's own list; a child with no plan for its class can't be chosen.
+                                $childPlans = service_plans_by_child($pdo, 'breakfast', array_column($students, 'id'));
+                                echo '<option value="" selected disabled>' . ($students ? 'Select Dependant' : 'You Have No Dependant') . '</option>';
+                                foreach ($students as $student) {
+                                  $dependant = htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8');
+                                  $dependant_id = (int) $student['id'];
+                                  echo empty($childPlans[$dependant_id])
+                                    ? "<option value='$dependant_id' disabled>$dependant (no plan for this class)</option>"
+                                    : "<option value='$dependant_id'>$dependant</option>";
                                 }
                                 ?>
                               </select>
@@ -267,12 +264,20 @@ require '../settings.php';
                           </div> <!-- /.col -->
                           <div class="col-md-6">
                             <div class="form-group mb-3">
-                              <label for="duration">Duration</label>
-                              <select class="form-control select1" required name="duration">
-                                <option value='6'>Meal/Day</option>
-                                <option value='7'>Weekly</option>
-                                <option value='8'>Fridays Only</option>
-                                <option value='1'>Whole Term</option>
+                              <label for="plan_id">Plan</label>
+                              <select class="form-control" required name="plan_id" id="plan_id">
+                                <option value="" selected disabled>Select Dependant first</option>
+                                <?php
+                                $planRows = $planFor = [];
+                                foreach ($childPlans as $cid => $list) {
+                                  foreach ($list as $p) {
+                                    $planRows[(int) $p['id']] = $p;
+                                    $planFor[(int) $p['id']][] = $cid;
+                                  }
+                                }
+                                foreach ($planRows as $pid => $p): ?>
+                                  <option value="<?= $pid ?>" data-children=",<?= implode(',', $planFor[$pid]) ?>,"><?= htmlspecialchars(trim((string) $p['category']) . ' (' . trim((string) $p['duration']) . ') - ₦' . number_format((float) $p['amount'], 2), ENT_QUOTES, 'UTF-8') ?></option>
+                                <?php endforeach; ?>
                               </select>
                             </div>
                           </div> <!-- /.col -->
@@ -426,6 +431,16 @@ require '../settings.php';
     }
 
 
+    // Only the plans the school offers for the chosen child (the server checks this too).
+    var planOptions = $('#plan_id option[data-children]').detach();
+    $('#results [name=id]').on('change', function() {
+      var child = ',' + this.value + ',';
+      var fits = planOptions.filter(function() { return $(this).attr('data-children').indexOf(child) !== -1; });
+      $('#plan_id').find('option[data-children]').detach();
+      $('#plan_id').find('option').first().text('Select Plan');
+      $('#plan_id').append(fits).prop('selectedIndex', fits.length === 1 ? 1 : 0);
+    });
+
     $(document).ready(function() {
       $('#results').submit(function(event) {
         event.preventDefault(); // Prevent the default form submission
@@ -473,7 +488,7 @@ require '../settings.php';
           },
           error: function(xhr, status, error) {
             $('#loadingModal').modal('hide');
-            displayPopup(response.message, false);
+            displayPopup('Something went wrong. Please try again.', false);
             console.error(xhr, status, error);
             // Handle errors if any
           }

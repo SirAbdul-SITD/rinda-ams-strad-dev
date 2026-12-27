@@ -11,6 +11,7 @@
  */
 
 require_once __DIR__ . '/assignments.php';
+require_once __DIR__ . '/upload-limit.php';
 
 if (!function_exists('asg_ui_post')) {
     function asg_ui_csrf(): string
@@ -56,6 +57,13 @@ if (!function_exists('asg_ui_post')) {
     function asg_ui_post(PDO $pdo, array $viewer): void
     {
         asg_ensure($pdo);
+        $tooLarge = upload_too_large((string) $viewer['kind']);
+        if ($tooLarge !== '') {
+            asg_ui_flash($tooLarge, 'danger');
+            $from = (string) parse_url((string) ($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_QUERY);
+            header('Location: ' . $viewer['self'] . (preg_match('/^(new=1|edit=\d+)$/', $from) ? '?' . $from : ''));
+            exit;
+        }
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['asg_action'])) {
             return;
         }
@@ -355,7 +363,7 @@ if (!function_exists('asg_ui_post')) {
         $max = (float) $row['max_score'];
         $fmt = fn($n) => rtrim(rtrim(number_format((float) $n, 2, '.', ''), '0'), '.');
         $scores = array_filter(array_column($sheet, 'score'), fn($s) => $s !== null);
-        $marked = count(array_filter($sheet, fn($p) => $p['marked_at'] !== null || $p['score'] !== null));
+        $marked = count(array_filter($sheet, fn($p) => $p['score'] !== null || ($p['marked_at'] !== null && ($p['status'] !== null || (string) $p['comment'] !== ''))));
         $csrf = asg_ui_csrf();
         ob_start(); ?>
 <div class="container-fluid">

@@ -2,21 +2,13 @@
 // Staff portal: the signed-in staff member's own payslips and loan balances.
 declare(strict_types=1);
 require '../settings.php';
-require_once __DIR__ . '/../../includes/hr.php';
+require_once __DIR__ . '/../../includes/hr-self.php';
 hr_ensure($pdo);
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $money = fn($v) => '₦' . number_format((float) $v, 2);
 $me = (int) $user_id;
-$st = $pdo->prepare("SELECT p.id, DATE_FORMAT(p.month, '%Y-%m') AS ym, p.basic_salary + p.total_allowances AS gross,
-        p.total_deductions, p.net_salary, p.status, COALESCE(pp.payment_date, p.payment_date) AS paid_on
-    FROM payroll p LEFT JOIN payroll_payments pp ON pp.payroll_id = p.id
-    WHERE p.staff_id = ? AND p.status = 'paid' ORDER BY p.month DESC");
-$st->execute([$me]);
-$slips = $st->fetchAll(PDO::FETCH_ASSOC);
-$st = $pdo->prepare("SELECT l.*, (SELECT COALESCE(SUM(r.amount), 0) FROM staff_loan_repayments r WHERE r.loan_id = l.id) AS repaid
-    FROM staff_loans l WHERE l.staff_id = ? AND l.status = 'active' ORDER BY l.start_month");
-$st->execute([$me]);
-$loans = $st->fetchAll(PDO::FETCH_ASSOC);
+$slips = hr_self_payslips($pdo, $me);
+$loans = hr_self_loans($pdo, $me);
 $year = date('Y');
 $ytd = array_sum(array_map(fn($s) => substr($s['ym'], 0, 4) === $year ? (float) $s['net_salary'] : 0, $slips));
 ?>

@@ -21,6 +21,7 @@ if (isset($_GET['search'])) {
     exit();
 } else {
     // No search query provided
+    header('Content-Type: application/json');
     echo json_encode([]);
 }
 ?>

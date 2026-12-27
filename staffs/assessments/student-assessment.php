@@ -1,4 +1,5 @@
 <?php require '../settings.php'; ?>
+<?php require_once __DIR__ . '/../../includes/result-class.php'; ?>
 <!doctype html>
 <html lang="en">
 
@@ -358,16 +359,7 @@
                           $className = $classRow ? $classRow['class'] : '';
 
                           // Subjects
-                          $qSubjects = "
-                            SELECT s.id AS subject_id, s.subject
-                            FROM subjects s
-                            WHERE s.class_id = :cid
-                            ORDER BY s.subject ASC
-                          ";
-                          $stSubjects = $pdo->prepare($qSubjects);
-                          $stSubjects->bindValue(':cid', $class_id, PDO::PARAM_INT);
-                          $stSubjects->execute();
-                          $subjects = $stSubjects->fetchAll(PDO::FETCH_ASSOC);
+                          $subjects = result_subjects($pdo, $class_id, $session, $term);
 
                           if (!$subjects) {
                             echo "<div class='alert alert-danger'>No subjects found for the student's class.</div>";

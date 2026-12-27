@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once '../settings.php';
 require_once __DIR__ . '/staff-lookup.php';
 require_once __DIR__ . '/../../includes/account-security.php';
+require_once __DIR__ . '/../../includes/hr.php';
 require_once __DIR__ . '/../../includes/staff-files-ui.php';
 acct_ensure($pdo);
 
@@ -46,7 +47,8 @@ $sections = [
         'Contract Type' => $staff['contract_type'], 'Qualifications' => $staff['qualifications'], 'Experience' => $staff['experience'],
     ],
     'Payroll & Bank' => [
-        'Salary' => $staff['salary'] !== null ? '₦' . number_format((float) $staff['salary'], 2) : null,
+        'Salary' => $staff['salary'] !== null ? '₦' . number_format((float) $staff['salary'], 2)
+            : (hr_basic_salary($pdo, (int) $staff['id']) > 0 ? '₦' . number_format(hr_basic_salary($pdo, (int) $staff['id']), 2) . ' (from the designation)' : null),
         'Bank Name' => $staff['bank_name'], 'Account Name' => $staff['account_name'], 'Account Number' => $staff['account_number'],
     ],
 ];
@@ -101,6 +103,9 @@ require_once __DIR__ . '/sidebar.php';
         </div>
 
         <?= $loginFlash ?>
+        <?php if ((int) $staff['status'] !== 1 && ($duties = hr_staff_duties($pdo, (int) $staff['id'])) !== ''): ?>
+          <div class="alert alert-warning">This account is disabled but is still: <?= $h($duties) ?>. Nothing was removed; please give these to someone else in Academics.</div>
+        <?php endif; ?>
         <?php if ($loginError): ?><div class="alert alert-danger"><?= $h($loginError) ?></div><?php endif; ?>
         <?= staff_files_flash_html() ?>
         <div class="row">

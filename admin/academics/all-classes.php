@@ -255,10 +255,8 @@
                               <td>
                                 <?php
                                 $class_id = $class['id'];
-                                $query = "SELECT COUNT(*) FROM students WHERE `class_id` = :class";
-                                $stmt = $pdo->prepare($query);
-                                $stmt->bindParam(':class', $class_id, PDO::PARAM_INT);
-                                $stmt->execute();
+                                $stmt = $pdo->prepare("SELECT COUNT(*) FROM students WHERE status = 1 AND (class_id = ? OR `2ndClass_id` = ?)");
+                                $stmt->execute([$class_id, $class_id]);
                                 $studentCount = (int) $stmt->fetchColumn();
 
                                 echo $studentCount < 1 ? 'Empty' : $studentCount;

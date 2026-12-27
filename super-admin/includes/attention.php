@@ -29,19 +29,25 @@ if (!function_exists('attention_items')) {
 
         $n = (int) $one("SELECT COUNT(*) FROM applications WHERE status = 'Submitted'");
         if ($n > 0) {
-            $items[] = ['level' => 'warning', 'icon' => 'file-plus', 'count' => $n, 'href' => 'academics/applications.php',
+            $items[] = ['level' => 'warning', 'icon' => 'file-plus', 'count' => $n, 'href' => 'academics/applications.php?status=Submitted',
                 'text' => "$n admission application" . ($n === 1 ? ' is' : 's are') . ' waiting for review'];
         }
 
         $n = (int) $one("SELECT COUNT(*) FROM support_tickets WHERE status IN ('open','in_progress') AND last_reply_by = 'requester'");
         if ($n > 0) {
-            $items[] = ['level' => 'warning', 'icon' => 'life-buoy', 'count' => $n, 'href' => 'messages/support-tickets.php',
+            $items[] = ['level' => 'warning', 'icon' => 'life-buoy', 'count' => $n, 'href' => 'messages/support-tickets.php?status=waiting',
                 'text' => "$n help request" . ($n === 1 ? '' : 's') . ' from parents or staff awaiting a reply'];
+        }
+
+        $n = (int) $one("SELECT COUNT(*) FROM leave_applications la JOIN staffs s ON s.id = la.staff_id WHERE LOWER(la.status) = 'pending'");
+        if ($n > 0) {
+            $items[] = ['level' => 'warning', 'icon' => 'clock', 'count' => $n, 'href' => 'hr/pending-leave.php',
+                'text' => "$n staff leave request" . ($n === 1 ? ' is' : 's are') . ' waiting for a decision'];
         }
 
         $n = (int) $one("SELECT COUNT(*) FROM activity_log WHERE action = 'Sign-in failed' AND created_at > NOW() - INTERVAL 1 DAY");
         if ($n >= 5) {
-            $items[] = ['level' => 'danger', 'icon' => 'alert-triangle', 'count' => $n, 'href' => 'settings/activity-log.php?kind=failed',
+            $items[] = ['level' => 'danger', 'icon' => 'alert-triangle', 'count' => $n, 'href' => 'settings/activity-log.php?kind=failed24',
                 'text' => "$n failed sign-in attempts in the last 24 hours"];
         }
 
@@ -59,7 +65,7 @@ if (!function_exists('attention_items')) {
 
         $n = (int) $one('SELECT COUNT(*) FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.status = 1 AND c.id IS NULL');
         if ($n > 0) {
-            $items[] = ['level' => 'info', 'icon' => 'users', 'count' => $n, 'href' => 'academics/class_management.php',
+            $items[] = ['level' => 'info', 'icon' => 'users', 'count' => $n, 'href' => 'academics/class_management.php?no_class=1',
                 'text' => "$n active student" . ($n === 1 ? ' has' : 's have') . ' no class'];
         }
 

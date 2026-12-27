@@ -3,6 +3,7 @@
 require('../settings.php');
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
+header('Content-Type: application/json; charset=utf-8');
 
 $user = (int) ($user_id ?? 0); // the logged-in admin, recorded as modified_by
 

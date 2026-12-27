@@ -11,11 +11,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
 
     // Price and name come from the products table, not the browser, so a
     // parent can't change what they pay.
-    $prod = $pdo->prepare('SELECT name, price FROM products WHERE id = ?');
+    $prod = $pdo->prepare('SELECT name, price, quantity_available FROM products WHERE id = ?');
     $prod->execute([$productId]);
     $product = $prod->fetch(PDO::FETCH_ASSOC);
     if (!$product) {
+        http_response_code(422);
         echo 'That item is no longer available. Please refresh the store and try again.';
+        exit;
+    }
+    // The school sets a product's stock to 0 to stop selling it (Shop > Products).
+    if ((int) $product['quantity_available'] <= 0) {
+        http_response_code(422);
+        echo 'Sorry, ' . $product['name'] . ' is out of stock.';
         exit;
     }
     $productPrice = (float) $product['price'];
@@ -28,14 +35,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
     // A sane ceiling: absurd quantities used to overflow the total column and
     // come back as a raw database error.
     if ($productQuantity > 1000 || $total > 99999999.99) {
+        http_response_code(422);
         echo 'That quantity is too large. Please enter a smaller number or contact the school for bulk orders.';
         exit;
     }
     $ref = '#' . time();
+    // Two orders in the same second would share a reference: the later one gets "-2", "-3"...
+    // The named lock (freed after the order is saved, or when this request ends) keeps two requests apart.
+    $pdo->query("SELECT GET_LOCK('shop_order_ref', 5)");
+    $st = $pdo->prepare('SELECT COUNT(*) FROM orders WHERE order_ref = ? OR order_ref LIKE ?');
+    $st->execute([$ref, $ref . '-%']);
+    if (($n = (int) $st->fetchColumn()) > 0) {
+        $ref .= '-' . ($n + 1);
+    }
     $payment = 'Cash';
     $status = 'Processing';
 
     try {
+        $pdo->beginTransaction(); // the order and its item are saved together
         // Prepare and execute SQL statement to insert a new order
         $sql = "INSERT INTO orders (name, phone, email, total, total_amount, order_ref, parent_id, status, payment) 
                 VALUES (:name, :phone, :email, :total, :total_amount, :order_ref, :parent_id, :status, :payment)";
@@ -68,8 +85,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
 
             // Execute the statement
             if ($stmt->execute()) {
-
-
+                $pdo->commit();
+                $pdo->query("SELECT RELEASE_LOCK('shop_order_ref')");
 
                 $subject = "Order Confirmation";
 
@@ -251,11 +268,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
             echo 'Error occurred while placing your order';
         }
     } catch (PDOException $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
         // The details go to the server log; the parent sees a plain message.
         error_log('parent place-order: ' . $e->getMessage());
+        http_response_code(500);
         echo 'Your order could not be saved. Please try again.';
     }
 } else {
-    // If the request is not AJAX or product ID is not provided
-    echo 'Invalid request';
+    // Not a store form, or the page was open too long.
+    http_response_code(422);
+    echo 'This page is out of date. Reload it and try again.';
 }

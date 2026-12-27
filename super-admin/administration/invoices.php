@@ -88,11 +88,12 @@ $sql = "
     COALESCE(ps.parent_id, NULL) AS parent_id
   FROM students s
   INNER JOIN fees_invoices i ON i.student_id = s.id
-  INNER JOIN classes c ON i.class_id = c.id
+  LEFT JOIN classes c ON i.class_id = c.id
   LEFT JOIN (
-    SELECT student_id, MIN(parent_id) AS parent_id
-    FROM parent_student
-    GROUP BY student_id
+    SELECT l.student_id, MIN(l.parent_id) AS parent_id
+    FROM parent_student l INNER JOIN parents p ON p.id = l.parent_id AND p.status = 1
+    WHERE l.status = 1
+    GROUP BY l.student_id
   ) ps ON ps.student_id = s.id
   WHERE s.status = 1
     AND i.amount != 0
@@ -124,23 +125,26 @@ $totalInvoicesUnpaid = 0;
 $totalAmountPaid = 0.0;
 $totalAmount = 0.0;
 
-foreach ($invoices as $inv) {
+// Same rules as the Administration dashboard: "Paid" with no amount recorded counts as
+// paid in full, and nothing is owed on Paid or Paid (Discounted).
+$totalAmountUnpaid = 0.0;
+foreach ($invoices as $k => $inv) {
   $totalInvoices++;
+  $status = (string) ($inv['status'] ?? '');
   $amt = (float) ($inv['amount'] ?? 0);
-  $paid = (float) ($inv['paid_amount'] ?? 0);
+  $paid = $inv['paid_amount'] !== null ? (float) $inv['paid_amount'] : ($status === 'Paid' ? $amt : 0.0);
+  $invoices[$k]['paid_amount'] = $paid;
 
   $totalAmount += $amt;
   $totalAmountPaid += $paid;
 
-  $status = (string) ($inv['status'] ?? '');
   if ($status === 'Paid' || $status === 'Paid (Discounted)') {
     $totalInvoicesPaid++;
   } else {
     $totalInvoicesUnpaid++;
+    $totalAmountUnpaid += max(0, $amt - $paid);
   }
 }
-
-$totalAmountUnpaid = max(0, $totalAmount - $totalAmountPaid);
 
 $percentagePaid = $totalAmount > 0 ? ($totalAmountPaid / $totalAmount) * 100 : 0;
 $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100 : 0;

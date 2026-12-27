@@ -18,7 +18,7 @@ function membership_parent_id(PDO $pdo, int $student_id): ?int
 /**
  * Enroll a student for the current session (and term, where the table has one).
  * $cfg: table, plan_col (e.g. 'iep_id'), fee_col ('fee' or 'fare'), per_term (bool),
- *       extra (column => value, optional), label (for messages).
+ *       extra (column => value, optional), whole (durations that last the session, optional), label (for messages).
  * Returns ['type' => 'success'|'error', 'message' => ...].
  */
 function membership_enroll(PDO $pdo, array $cfg, int $plan_id, int $student_id, float $fee, string $session, int $term): array
@@ -35,8 +35,14 @@ function membership_enroll(PDO $pdo, array $cfg, int $plan_id, int $student_id, 
 
     try {
         $sql = "SELECT id FROM `$table` WHERE student_id = ? AND session = ?" . ($per_term ? ' AND term = ?' : '');
+        $args = $per_term ? [$student_id, $session, $term] : [$student_id, $session];
+        if ($per_term && !empty($cfg['whole'])) {
+            // Bought for the whole session in an earlier term.
+            $sql = str_replace(' AND term = ?', ' AND (term = ? OR (term < ? AND duration IN (' . implode(', ', array_fill(0, count($cfg['whole']), '?')) . ')))', $sql);
+            $args = array_merge($args, [$term], $cfg['whole']);
+        }
         $check = $pdo->prepare($sql);
-        $check->execute($per_term ? [$student_id, $session, $term] : [$student_id, $session]);
+        $check->execute($args);
         if ($check->fetchColumn()) {
             return ['type' => 'error', 'message' => 'That student is already enrolled for this ' . ($per_term ? 'term' : 'session') . '.'];
         }

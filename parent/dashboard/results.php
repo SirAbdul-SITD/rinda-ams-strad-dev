@@ -4,6 +4,7 @@ require_once __DIR__ . '/../../includes/grading.php';
 require_once __DIR__ . '/../../includes/result-highest.php';
 require_once __DIR__ . '/../../includes/result-class.php';
 require_once __DIR__ . '/../../includes/result-teacher.php';
+require_once __DIR__ . '/../../includes/result-print.php';
 $GRADING = grading_scale($pdo);
 $GRADE_BEST_CA = grading_best_ca($pdo);
 
@@ -22,8 +23,12 @@ if (!$own->fetchColumn()) {
   exit;
 }
 
-if (isset($_POST['session']) && isset($_POST['term'])) {
-  $session = (string) $_POST['session'];
+// Without a session and term there is no result to show: let the parent pick them.
+if (!is_string($_POST['session'] ?? null) || !in_array((int) ($_POST['term'] ?? 0), [1, 2, 3], true)) {
+  header("Location: past-results.php");
+  exit;
+} else {
+  $session = $_POST['session'];
   $term = (int) $_POST['term'];
 
   if ($term == 1) {
@@ -48,7 +53,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Compile Results - Assessment | Rinda AMS</title>
+  <title>Results | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Fonts CSS -->
@@ -110,6 +115,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
       }
     }
   </style>
+  <?= result_print_css() ?>
 </head>
 
 <body class="vertical  light  ">
@@ -118,11 +124,12 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
     <?php include('../includes/sidebar.php'); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
+        <?= result_print_heading($school_name, $term_name, $session) ?>
         <div class="row justify-content-center">
           <div class="col-12">
             <div class="row align-items-center">
               <div class="col">
-                <h2 class="page-title">Result</h2>
+                <h2 class="page-title no-print">Result</h2>
               </div>
             </div>
             <?php
@@ -365,6 +372,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                               <span class="m-1">
                                 <button href="./#" data-toggle="modal" data-target=".resultComment" class="btn mb-2 btn-outline-success">Facilitators Remarks</button>
                               </span>
+                              <?= result_print_button() ?>
 
                             </div>
                           </div>
@@ -406,7 +414,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       $stmt_check_assessment_type->bindParam(':exams', $exams);
                       $stmt_check_assessment_type->execute();
                       $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                      echo ($assessment_type ? "<td style='color: black'>" . $assessment_type['assessment_type']  . "</td>" : '');
+                      echo "<td style='color: black'>" . htmlspecialchars((string) ($assessment_type['assessment_type'] ?? $exams), ENT_QUOTES, 'UTF-8') . "</td>";
 
                       ?>
                       <th style='color: black'>TOTAL MARKS</th>
@@ -418,11 +426,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                     <?php
                     $class_id = $student['class_id'];
                     // Query to fetch subjects for the class
-                    $query_subjects = "SELECT * FROM subjects WHERE class_id = :class_id AND status = 1 ORDER BY subject ASC";
-                    $stmt_subjects = $pdo->prepare($query_subjects);
-                    $stmt_subjects->bindParam(':class_id', $previousClassId, PDO::PARAM_INT);
-                    $stmt_subjects->execute();
-                    $subjects = $stmt_subjects->fetchAll(PDO::FETCH_ASSOC);
+                    $subjects = result_subjects($pdo, $previousClassId, $session, $term, $id);
 
                     // Loop through subjects
                     foreach ($subjects as $subject) {
@@ -478,15 +482,17 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       $exam_mark = $stmt_exam_mark->fetch(PDO::FETCH_ASSOC);
 
                       $exam_mark_value = $exam_mark ? $exam_mark['mark'] : 0;
-                      echo "<td>" . $exam_mark_value . "</td>";
+                      // A subject with no marks yet is left blank, as on the broadsheet, not graded as zero.
+                      $no_marks = !$ca_marks && !$exam_mark;
+                      echo "<td>" . ($no_marks ? '' : $exam_mark_value) . "</td>";
 
                       // Calculate and display the total marks
                       $total_marks = $total_ca_marks + $exam_mark_value;
-                      echo "<td>" . $total_marks . "</td>";
+                      echo "<td>" . ($no_marks ? '' : $total_marks) . "</td>";
 
                       // 			// Determine and display subject grade based on total marks
                       echo "<td class='text-left'>";
-                      echo grade_label($total_marks, $GRADING);
+                      echo $no_marks ? '&mdash;' : grade_label($total_marks, $GRADING);
                       echo "</td>";
 
 
@@ -506,7 +512,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
           <!--</div>-->
 
           <?php
-          if ($student['multiClass'] == 1) {
+          if (!empty($student['2ndClass_id'])) {
 
             if ($session === '2023/2024' && empty($RC['from_marks'])) {
               $currentClassId = $student['2ndClass_id'];
@@ -565,7 +571,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         $stmt_check_assessment_type->bindParam(':exams', $exams);
                         $stmt_check_assessment_type->execute();
                         $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                        echo ($assessment_type ? "<td style='color: black'>" . $assessment_type['assessment_type']  . "</td>" : '');
+                        echo "<td style='color: black'>" . htmlspecialchars((string) ($assessment_type['assessment_type'] ?? $exams), ENT_QUOTES, 'UTF-8') . "</td>";
 
                         ?>
                         <th style='color: black'>TOTAL MARKS</th>
@@ -577,11 +583,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                       <?php
 
                       // Query to fetch subjects for the class
-                      $query_subjects = "SELECT * FROM subjects WHERE class_id = :class_id ORDER BY subject ASC";
-                      $stmt_subjects = $pdo->prepare($query_subjects);
-                      $stmt_subjects->bindParam(':class_id', $islamiyyaClass_id, PDO::PARAM_INT);
-                      $stmt_subjects->execute();
-                      $subjects = $stmt_subjects->fetchAll(PDO::FETCH_ASSOC);
+                      $subjects = result_subjects($pdo, $islamiyyaClass_id, $session, $term, $id);
 
                       // Loop through subjects
                       foreach ($subjects as $subject) {
@@ -637,15 +639,17 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
                         $exam_mark = $stmt_exam_mark->fetch(PDO::FETCH_ASSOC);
 
                         $exam_mark_value = $exam_mark ? $exam_mark['mark'] : 0;
-                        echo "<td>" . $exam_mark_value . "</td>";
+                        // A subject with no marks yet is left blank, as on the broadsheet, not graded as zero.
+                        $no_marks = !$ca_marks && !$exam_mark;
+                        echo "<td>" . ($no_marks ? '' : $exam_mark_value) . "</td>";
 
                         // Calculate and display the total marks
                         $total_marks = $total_ca_marks + $exam_mark_value;
-                        echo "<td>" . $total_marks . "</td>";
+                        echo "<td>" . ($no_marks ? '' : $total_marks) . "</td>";
 
                         // 			// Determine and display subject grade based on total marks
                         echo "<td class='text-left'>";
-                        echo grade_label($total_marks, $GRADING);
+                        echo $no_marks ? '&mdash;' : grade_label($total_marks, $GRADING);
                         echo "</td>";
 
 
@@ -669,6 +673,7 @@ if (isset($_POST['session']) && isset($_POST['term'])) {
 
 
 
+          <?= $student ? result_print_remarks($result_info) : '' ?>
         </div> <!-- .col-12 -->
       </div> <!-- .row -->
   </div> <!-- .container-fluid -->

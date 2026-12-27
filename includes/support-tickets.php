@@ -118,3 +118,36 @@ function ticket_mail(array $SCH, array $to, string $subject, string $body, strin
         error_log('mail failed: ' . $e->getMessage());
     }
 }
+
+/**
+ * Where the person who asked reads the answer: ['label' => "the parent portal", 'url' => '' or full address].
+ * A teacher's request lives in the staff portal, an admin's in the admin portal.
+ */
+function ticket_asker_portal(PDO $pdo, array $SCH, array $ticket): array
+{
+    $id = (int) $ticket['id'];
+    if ($ticket['requester_type'] !== 'staff') {
+        $u = rtrim((string) ($SCH['parent_portal_url'] ?? ''), '/');
+        return ['label' => 'the parent portal', 'url' => $u !== '' ? $u . '/dashboard/support.php?id=' . $id : ''];
+    }
+    $st = $pdo->prepare('SELECT admin FROM staffs WHERE id = ?');
+    $st->execute([(int) $ticket['requester_id']]);
+    $admin = (int) $st->fetchColumn() === 1;
+    $u = rtrim((string) ($SCH['site_url'] ?? ''), '/');
+    return ['label' => $admin ? 'the admin portal' : 'the staff portal',
+        'url' => $u !== '' ? $u . ($admin ? '/admin/profile/support.php?id=' : '/staffs/academics/support.php?id=') . $id : ''];
+}
+
+/** Staff follow their requests through their inbox (and its bell): put the news there. Never fails the request. */
+function ticket_staff_inbox(PDO $pdo, array $ticket, string $subject, string $body): void
+{
+    if ($ticket['requester_type'] !== 'staff') {
+        return;
+    }
+    try {
+        $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)')
+            ->execute([(int) $ticket['requester_id'], mb_substr($subject, 0, 255), $body]);
+    } catch (PDOException $e) {
+        error_log('ticket_staff_inbox: ' . $e->getMessage());
+    }
+}

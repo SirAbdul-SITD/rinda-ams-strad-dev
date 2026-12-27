@@ -244,10 +244,10 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
                   <p class="text-muted mb-0">No notices yet.</p>
                 <?php else: ?>
                   <table class="table table-hover mb-0">
-                    <thead><tr><th>Subject</th><th>From</th><th>To</th><th>Notify</th><th>Posted by</th><th></th></tr></thead>
+                    <thead><tr><th>Subject</th><th>From</th><th>To</th><th>Who can see it</th><th>Posted by</th><th></th></tr></thead>
                     <tbody>
                       <?php foreach ($allNotices as $n):
-                        $notify = array_filter([$n['notify_parents'] ? 'Parents' : '', $n['notify_staff'] ? 'Staff' : '']); ?>
+                        $notify = array_filter([$n['parents'] ? 'Parents' : '', $n['staffs'] ? 'Staff' : '']); ?>
                         <tr>
                           <td><?= htmlspecialchars((string) ($n['subject'] ?: $n['title'])) ?></td>
                           <td class="text-muted"><?= $n['start_date'] ? date('d/m/Y', strtotime($n['start_date'])) : '' ?></td>
@@ -444,7 +444,7 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
         f[0].reset(); f.find('[name=id]').val(n.id);
         $('#subject').val(n.subject || n.title); $('#content').val(n.content); $('#start_date').val(n.start_date);
         setToggle('toggleEndDate', n.end_date ? 1 : 0); $('#end_date').val(n.end_date || '');
-        setToggle('toggleParents', n.notify_parents); setToggle('toggleStaffs', n.notify_staff);
+        setToggle('toggleParents', n.parents); setToggle('toggleStaffs', n.staffs);
         $('#parentEmail').prop('checked', !!Number(n.notify_parents_email));
         $('#parentWhatsApp').prop('checked', !!Number(n.notify_parents_whatsapp));
         $('#parentSMS').prop('checked', !!Number(n.notify_parents_sms));

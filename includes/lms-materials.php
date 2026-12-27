@@ -542,6 +542,17 @@ if (!function_exists('lms_ensure')) {
         if ($audience === 'parents' && $class === '') {
             throw new RuntimeException('Choose the class whose parents should see this.');
         }
+        // Check the address or the text first, so a mistake there changes nothing.
+        $st = $pdo->prepare('SELECT type FROM files WHERE id = ?');
+        $st->execute([$id]);
+        $type = $st->fetchColumn();
+        $url = trim((string) ($post['url'] ?? ''));
+        if ($type === 'link' && isset($post['url']) && (!preg_match('#^https?://#i', $url) || !filter_var($url, FILTER_VALIDATE_URL))) {
+            throw new RuntimeException('Enter a full web address starting with https://.');
+        }
+        if ($type === 'note' && isset($post['content']) && trim((string) $post['content']) === '') {
+            throw new RuntimeException('The note cannot be empty.');
+        }
         $legacy = lms_legacy_columns($audience);
         [$term, $week] = lms_term_week($post);
         $pdo->prepare('UPDATE files SET title = ?, class = ?, subject = ?, audience = ?, permission = ?, for_teachers = ?, for_parents = ?, for_students = 0,
@@ -549,16 +560,9 @@ if (!function_exists('lms_ensure')) {
             ->execute([$title, $class ?: null, mb_substr(trim((string) ($post['subject'] ?? '')), 0, 255) ?: null, $audience,
                 $legacy['permission'], $legacy['for_teachers'], $legacy['for_parents'],
                 lms_field($post, 'topic', 255), $term, $week, lms_field($post, 'description', 2000), $id]);
-        $st = $pdo->prepare('SELECT type FROM files WHERE id = ?');
-        $st->execute([$id]);
-        $type = $st->fetchColumn();
         if ($type === 'link' && isset($post['url'])) {
-            $url = trim((string) $post['url']);
-            if (!preg_match('#^https?://#i', $url) || !filter_var($url, FILTER_VALIDATE_URL)) {
-                throw new RuntimeException('Enter a full web address starting with https://.');
-            }
             $pdo->prepare('UPDATE files SET file_path = ? WHERE id = ?')->execute([mb_substr($url, 0, 2000), $id]);
-        } elseif ($type === 'note' && isset($post['content']) && trim((string) $post['content']) !== '') {
+        } elseif ($type === 'note' && isset($post['content'])) {
             $pdo->prepare('UPDATE files SET content = ? WHERE id = ?')->execute([trim((string) $post['content']), $id]);
         }
     }

@@ -17,7 +17,7 @@ $staffTotal = dash_int($pdo, 'SELECT COUNT(*) FROM staffs WHERE status = 1');
 $genderRows = dash_rows($pdo, "SELECT COALESCE(NULLIF(gender, ''), 'Not set') AS g, COUNT(*) AS n FROM staffs WHERE status = 1 GROUP BY g ORDER BY n DESC");
 $departments = dash_rows($pdo,
     "SELECT COALESCE(d.department, 'No department') AS name, COUNT(*) AS n
-       FROM staffs s LEFT JOIN departments d ON d.id = s.department_id
+       FROM staffs s LEFT JOIN departments d ON d.id = COALESCE(s.department_id, (SELECT dz.department_id FROM designations dz WHERE dz.id = s.designation_id))
       WHERE s.status = 1 GROUP BY 1 ORDER BY n DESC");
 $ageRows = dash_rows($pdo,
     "SELECT CASE WHEN TIMESTAMPDIFF(YEAR, dob, CURDATE()) < 26 THEN 'Under 26'
@@ -32,7 +32,8 @@ $ages = array_fill_keys($ageOrder, 0);
 foreach ($ageRows as $r) $ages[$r['band']] = (int) $r['n'];
 
 // ---- Attendance today and over the last 14 days
-$todayRows = dash_rows($pdo, 'SELECT status, COUNT(*) AS n FROM staffs_attendance WHERE date = CURDATE() GROUP BY status');
+$todayRows = dash_rows($pdo, 'SELECT a.status, COUNT(DISTINCT a.staff_id) AS n FROM staffs_attendance a JOIN staffs s ON s.id = a.staff_id AND s.status = 1
+    WHERE a.date = CURDATE() GROUP BY a.status');
 $today = ['present' => 0, 'late' => 0, 'half-day' => 0, 'absent' => 0];
 foreach ($todayRows as $r) $today[$r['status']] = (int) $r['n'];
 $marked = array_sum($today);
@@ -76,7 +77,7 @@ $payCount = (int) $pay['n'];
 $payPaid = (int) $pay['paid'];
 
 // ---- Records missing details
-$noDept = dash_int($pdo, 'SELECT COUNT(*) FROM staffs s LEFT JOIN departments d ON d.id = s.department_id WHERE s.status = 1 AND d.id IS NULL');
+$noDept = dash_int($pdo, 'SELECT COUNT(*) FROM staffs s LEFT JOIN departments d ON d.id = COALESCE(s.department_id, (SELECT dz.department_id FROM designations dz WHERE dz.id = s.designation_id)) WHERE s.status = 1 AND d.id IS NULL');
 $noBank = dash_int($pdo, "SELECT COUNT(*) FROM staffs WHERE status = 1 AND (COALESCE(account_number, '') = '' OR COALESCE(bank_name, '') = '')");
 $noFinger = dash_val($pdo, 'SELECT COUNT(*) FROM staffs s WHERE s.status = 1 AND NOT EXISTS (SELECT 1 FROM staff_fingerprints f WHERE f.staff_id = s.id)');
 $penalties = dash_int($pdo, "SELECT COUNT(*) FROM penalties WHERE status IN ('active','pending')");

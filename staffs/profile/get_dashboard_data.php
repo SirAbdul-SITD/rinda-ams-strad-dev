@@ -47,18 +47,9 @@ try {
     $pending_assignments = $stmt->fetchColumn();
 
     // Attendance Percentage (last 30 days)
-    $attendance_query = "SELECT 
-                           COUNT(CASE WHEN status = 'present' THEN 1 END) as present_days,
-                           COUNT(*) as total_days
-                         FROM staffs_attendance 
-                         WHERE staff_id = :user_id 
-                         AND date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)";
-    $stmt = $pdo->prepare($attendance_query);
-    $stmt->bindParam(':user_id', $user_id);
-    $stmt->execute();
-    $attendance_data = $stmt->fetch(PDO::FETCH_ASSOC);
-    $attendance_percentage = $attendance_data['total_days'] > 0 ? 
-        round(($attendance_data['present_days'] / $attendance_data['total_days']) * 100) : 0;
+    // Same rules as My Attendance: late and half days were attended, approved leave does not count against them.
+    require_once __DIR__ . '/../../includes/hr-self.php';
+    $attendance_percentage = round(hr_self_attendance($pdo, (int) $user_id, date('Y-m-d', strtotime('-30 days')))['percentage']);
 
     // Leave Balance
     $leave_balance_query = "SELECT 
@@ -106,11 +97,9 @@ try {
     }
 
     // Pending Penalties
-    $penalties_query = "SELECT COUNT(*) as count FROM penalties WHERE staff_id = :user_id AND status = 'pending'";
-    $stmt = $pdo->prepare($penalties_query);
-    $stmt->bindParam(':user_id', $user_id);
-    $stmt->execute();
-    $pending_penalties = $stmt->fetchColumn();
+    // Not settled yet, as listed on My Penalties
+    $pending_penalties = count(array_filter(hr_self_penalties($pdo, (int) $user_id),
+        fn($p) => in_array($p['status'], ['active', 'pending'], true)));
 
     // Total Subjects
     // Same subjects as the My Subjects list: the teacher set on the subject itself or in assigned_subjects.

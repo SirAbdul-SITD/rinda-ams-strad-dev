@@ -24,7 +24,7 @@ $classes = [];
 try {
     $rows = $pdo->query("SELECT c.id, c.class, s.section,
             (SELECT COUNT(*) FROM students st WHERE st.class_id = c.id AND st.status = 1) AS main_count,
-            (SELECT COUNT(*) FROM students st WHERE st.`2ndClass_id` = c.id AND st.multiClass = 1 AND st.status = 1) AS second_count
+            (SELECT COUNT(*) FROM students st WHERE st.`2ndClass_id` = c.id AND st.status = 1) AS second_count
         FROM classes c INNER JOIN sections s ON s.id = c.section_id
         WHERE c.status = 1
         ORDER BY c.section_id, c.class")->fetchAll(PDO::FETCH_ASSOC);
@@ -71,7 +71,7 @@ $planChanges = function (array $moves, bool $include2nd, bool $lock) use ($pdo):
         foreach ($fields as $field) {
             $where = $field === 'class_id'
                 ? 'class_id = ? AND status = 1'
-                : '`2ndClass_id` = ? AND multiClass = 1 AND status = 1';
+                : '`2ndClass_id` = ? AND status = 1';
             $stmt = $pdo->prepare("SELECT id, firstName, lastName, admission_no, status, multiClass
                 FROM students WHERE $where ORDER BY firstName, lastName$forUpdate");
             $stmt->execute([$source]);
@@ -99,6 +99,9 @@ $planChanges = function (array $moves, bool $include2nd, bool $lock) use ($pdo):
                     }
                 } else {
                     $change['new_class_id'] = (int) substr($target, 2);
+                    if ($field === '2ndClass_id') {
+                        $change['new_multi'] = 1;             // report cards and lists read it
+                    }
                 }
                 $changes[] = $change;
             }
@@ -280,7 +283,7 @@ if ($mode === 'class' && isset($classes[$singleSource])) {
             WHERE class_id = ? AND status = 1
         UNION ALL
         SELECT id, admission_no, firstName, lastName, '2ndClass_id' AS field FROM students
-            WHERE `2ndClass_id` = ? AND multiClass = 1 AND status = 1
+            WHERE `2ndClass_id` = ? AND status = 1
         ORDER BY firstName, lastName");
     $st->execute([$singleSource, $singleSource]);
     $classStudents = $st->fetchAll(PDO::FETCH_ASSOC);

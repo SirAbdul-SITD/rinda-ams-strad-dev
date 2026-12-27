@@ -1,112 +1,41 @@
 <?php
+// Subscribe > IEP, first step: price the chosen plan for one of the parent's own children (JSON).
+// The plans and prices are the school's own list (includes/service-plans.php).
 require '../settings.php';
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
 require_once __DIR__ . '/../includes/own-child.php';
+require_once __DIR__ . '/../../includes/service-plans.php';
+header('Content-Type: application/json; charset=utf-8');
 
 try {
-    if (isset($_POST['id']) && isset($_POST['duration'])) {
-        $id = $_POST['id'];
-        $duration = $_POST['duration'];
-        // The page offers 1 or 2 only; anything else is not a real option
-        // (it used to be priced as the long option and saved as typed).
-        if (!is_string($duration) || !in_array($duration, ['1', '2'], true)) {
-            echo json_encode(['success' => false, 'message' => 'Please choose a duration.']);
-            exit();
-        }
-
-        // Only this parent's own children (parent_student link).
-        if (!parent_owns_student($pdo, $user_id, $id)) {
-            echo json_encode(['success' => false, 'message' => 'Student not found']);
-            exit();
-        }
-
-        // Fetch the student details
-        $query = "SELECT s.id, s.class_id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.section_id, t.section 
-                  FROM students s 
-                  INNER JOIN classes c ON s.class_id = c.id 
-                  INNER JOIN sections t ON c.section_id = t.id 
-                  WHERE s.id = :id";
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-        $stmt->execute();
-        $student = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if (!$student) {
-            echo json_encode(['success' => false, 'message' => 'Student not found']);
-            exit();
-        }
-
-        // Determine iep based on the class_id and section_id
-        $iep = null;
-
-        if ($student['class_id'] == 1) {
-            echo json_encode(['success' => false, 'message' => 'Not applicable to student class']);
-            exit();
-        } elseif (in_array($student['class_id'], [2, 19, 20])) {
-            $iep = 1;
-        } elseif ($student['section_id'] == 4) {
-            $iep = 2;
-        } elseif ($student['section_id'] == 5) {
-            $iep = 3;
-        }
-
-        if (!$iep) {
-            echo json_encode(['success' => false, 'message' => 'Invalid duration or class/section: ']);
-            exit();
-        }
-
-        // Fetch the iep amount
-        $query = "SELECT amount FROM iep_fees WHERE id = :iep";
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':iep', $iep, PDO::PARAM_INT);
-        $stmt->execute();
-        $iepes = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if (!$iepes) {
-            echo json_encode(['success' => false, 'message' => 'IEP amount not found']);
-            exit();
-        }
-
-        $amount = ($duration == '1') ? $iepes['amount'] : $iepes['amount'] * 3;
-
-        // Check if the subscription already exists
-        $query = "
-            SELECT status 
-            FROM iep_members 
-            WHERE iep_id = :iep AND student_id = :student_id AND session = :session AND term = :term AND duration = :duration";
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':iep', $iep, PDO::PARAM_INT);
-        $stmt->bindParam(':student_id', $id, PDO::PARAM_INT);
-        $stmt->bindParam(':session', $curr_session, PDO::PARAM_STR);
-        $stmt->bindParam(':term', $term, PDO::PARAM_INT);
-        $stmt->bindParam(':duration', $duration, PDO::PARAM_STR);
-        $stmt->execute();
-        $member_available = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        if (count($member_available) > 0) {
-            echo json_encode(['success' => false, 'message' => 'A subscription like this already exists']);
-            exit();
-        }
-
-
-        // Format the amount with the Naira sign
-        $formatted_amount = '₦ ' . number_format($amount, 2);
-
-        // Keep the server's price; the save step uses it, not the browser's.
-        sub_quote_set('iep', $student['id'], ['id' => (int) $iep, 'amount' => $amount, 'duration' => (string) $duration]);
-        echo json_encode([
-            'success' => true,
-            'formatted_amount' => $formatted_amount,
-            'duration' => $duration,
-            'amount' => $amount,
-            'iep_id' => $iep,
-            'student_id' => $student['id'],
-            'student_name' => $student['full_name']
-        ]);
-    } else {
+    if (!isset($_POST['id']) || (!isset($_POST['plan_id']) && !isset($_POST['duration']))) {
         echo json_encode(['success' => false, 'message' => 'Invalid Request']);
+        exit();
     }
+    // Only this parent's own children (parent_student link).
+    if (!parent_owns_student($pdo, $user_id, $_POST['id'])) {
+        echo json_encode(['success' => false, 'message' => 'Student not found']);
+        exit();
+    }
+    $choice = is_string($_POST['duration'] ?? '') ? (string) ($_POST['duration'] ?? '') : '';
+    $offer = service_subscription_offer($pdo, 'iep', (int) $_POST['id'], (int) ($_POST['plan_id'] ?? 0), $choice, (string) $curr_session, (int) $term);
+    if (isset($offer['error'])) {
+        echo json_encode(['success' => false, 'message' => $offer['error']]);
+        exit();
+    }
+
+    // Keep the server's price; the save step uses it, not the browser's.
+    sub_quote_set('iep', $offer['student_id'], ['id' => $offer['plan_id'], 'amount' => $offer['amount'], 'duration' => $offer['duration']]);
+    echo json_encode([
+        'success' => true,
+        'formatted_amount' => '₦ ' . number_format((float) $offer['amount'], 2),
+        'amount' => $offer['amount'],
+        'duration' => $offer['duration'],
+        'iep_id' => $offer['plan_id'],
+        'student_id' => $offer['student_id'],
+        'student_name' => $offer['student_name'],
+    ]);
 } catch (Exception $e) {
     // The details go to the server log; the page gets a plain message.
     error_log('parent subscribe iep: ' . $e->getMessage());

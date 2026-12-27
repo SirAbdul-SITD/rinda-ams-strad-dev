@@ -69,7 +69,7 @@ try {
     $from = "
     FROM staffs_attendance a
     JOIN staffs s ON a.staff_id = s.id
-    LEFT JOIN departments dp ON s.department_id = dp.id
+    LEFT JOIN departments dp ON dp.id = COALESCE(s.department_id, (SELECT dz.department_id FROM designations dz WHERE dz.id = s.designation_id))
   ";
 
     // Filters
@@ -95,7 +95,7 @@ try {
     }
 
     if ($department_id > 0) {
-        $where .= " AND s.department_id = ?";
+        $where .= " AND dp.id = ?";
         $params[] = $department_id;
     }
 

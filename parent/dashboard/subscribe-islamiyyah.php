@@ -490,7 +490,7 @@ require '../settings.php';
           },
           error: function(xhr, status, error) {
             $('#loadingModal').modal('hide');
-            displayPopup(response.message, false);
+            displayPopup('The enrolment did not go through. Please try again.', false);
             console.error(xhr, status, error);
             // Handle errors if any
           }

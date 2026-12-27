@@ -1,43 +1,18 @@
 <?php
 require_once('../settings.php');
 require_once __DIR__ . '/../includes/own-child.php';
+require_once __DIR__ . '/../../includes/service-plans.php';
 $page_title = "Breakfast | " . ($SCH['name'] ?? 'Rinda');
 
 // Subscribe only this parent's own children (the student id comes from the form).
 if (isset($_POST['breakfast_id'], $_POST['student_id'], $_POST['amount_fare']) && parent_owns_student($pdo, $user_id, $_POST['student_id'])
   && hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
 
-    $student_id = $_POST['student_id'];
     // Price and option come from the server's quote (subscribe-breakfast-proccess.php),
     // not from the browser, so the amount can't be edited.
-    $quote = sub_quote_get('breakfast', $student_id);
-    $breakfast_id = $quote ? $quote['id'] : null;
-    $fee = $quote ? $quote['amount'] : null;
-
-    // Check if the subscription already exists
-    $query = "SELECT status 
-            FROM breakfast_members 
-            WHERE breakfast_id = :breakfast_id AND student_id = :student_id AND session = :session AND term = :term";
-    $stmt = $pdo->prepare($query);
-    $stmt->bindParam(':breakfast_id', $breakfast_id);
-    $stmt->bindParam(':student_id', $student_id);
-    $stmt->bindParam(':session', $curr_session);
-    $stmt->bindParam(':term', $term);
-    $stmt->execute();
-    $member_available = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-    if (!$quote || count($member_available) > 0) {
-    } else {
-
-        $insertQuery = "INSERT INTO `breakfast_members` (`breakfast_id`, `parent_id`, `student_id`, `fee`, session, term) VALUES (:breakfast_id, :parent_id, :student_id, :fee, :session, :term)";
-        $insertQ = $pdo->prepare($insertQuery);
-        $insertQ->bindParam(':breakfast_id', $breakfast_id, PDO::PARAM_INT);
-        $insertQ->bindParam(':parent_id', $user_id, PDO::PARAM_INT);
-        $insertQ->bindParam(':student_id', $student_id, PDO::PARAM_INT);
-        $insertQ->bindParam(':session', $curr_session);
-        $insertQ->bindParam(':term', $term);
-        $insertQ->bindParam(':fee', $fee);
-        $insertQ->execute();
+    $quote = sub_quote_get('breakfast', $_POST['student_id']);
+    if ($quote) {
+      service_subscribe($pdo, 'breakfast', $quote, (int) $_POST['student_id'], (int) $user_id, (string) $curr_session, (int) $term);
     }
 }
 ?>
@@ -75,21 +50,16 @@ if (isset($_POST['breakfast_id'], $_POST['student_id'], $_POST['amount_fare']) &
 
                                                     <th>#</th>
                                                     <th>Dependant</th>
-                                                    <th>Duration</th>
-                                                    <th>fee</th>
+                                                    <th>Plan</th>
+                                                    <th>Fee</th>
                                                     <th>Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <?php
 
-                                                $query = "SELECT s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, m.student_id, m.parent_id, m.breakfast_id, m.status, m.paid_amount, m.payment_date, r.id, r.duration, r.amount, p.student_id, p.parent_id FROM students s INNER JOIN parent_student p ON s.id = p.student_id INNER JOIN breakfast_members m ON m.student_id = s.id INNER JOIN breakfast_fees r ON r.id = m.breakfast_id WHERE s.status = 1 AND p.status = 1 AND p.parent_id = :user AND m.session = :session AND m.term = :term";
-                                                $stmt = $pdo->prepare($query);
-                                                $stmt->bindParam(':user', $user_id);
-                                                $stmt->bindParam(':session', $curr_session);
-                                                $stmt->bindParam(':term', $term);
-                                                $stmt->execute();
-                                                $breakfasts = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                                                // The price shown is the one agreed when subscribing (the school's list shows the same).
+                        $breakfasts = service_subscriptions($pdo, 'breakfast', (int) $user_id, (string) $curr_session, (int) $term);
 
 
 
@@ -99,8 +69,8 @@ if (isset($_POST['breakfast_id'], $_POST['student_id'], $_POST['amount_fare']) &
                                                         echo "<tr>";
                                                         echo "<td>" . ($index + 1) . "</td>";
                                                         echo "<td>" . htmlspecialchars((string) $breakfast['full_name'], ENT_QUOTES, 'UTF-8') . "</td>";
-                                                        echo "<td>" . htmlspecialchars((string) $breakfast['duration'], ENT_QUOTES, 'UTF-8') . "</td>";
-                                                        $formatted_amount = '₦ ' . number_format($breakfast['amount'], 2);
+                                                        echo "<td>" . htmlspecialchars(trim($breakfast['category'] . ' (' . $breakfast['duration'] . ')', ' ()') . ((string) $breakfast['duration'] !== '' ? ')' : ''), ENT_QUOTES, 'UTF-8') . "</td>";
+                                                        $formatted_amount = '₦ ' . number_format((float) $breakfast['fee'], 2);
                                                         echo "<td>" . $formatted_amount . "</td>";
                                                         if ($breakfast['status'] == 'Unpaid') {
                                                             echo "<td class='text-danger'>" . htmlspecialchars((string) $breakfast['status'], ENT_QUOTES, 'UTF-8') . "</td>";

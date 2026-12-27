@@ -25,7 +25,7 @@ if (isset($_POST['class']) && isset($_POST['subject'])) {
     }
 
     // Check if the subject with the same name already exists for the selected class
-    $query = "SELECT * FROM subjects WHERE class_id = :class AND subject = :subject";
+    $query = "SELECT * FROM subjects WHERE class_id = :class AND status <> 3 AND LOWER(TRIM(subject)) = LOWER(TRIM(:subject))";
     $stmt = $pdo->prepare($query);
     $stmt->bindParam(':class', $class, PDO::PARAM_STR);
     $stmt->bindParam(':subject', $subject, PDO::PARAM_STR);

@@ -49,7 +49,8 @@ if (!function_exists('parent_notif_items')) {
 
         // Help requests the school has replied to.
         foreach ($rows("SELECT id, subject, updated_at FROM support_tickets
-                         WHERE requester_type = 'parent' AND requester_id = ? AND status IN ('open','in_progress') AND last_reply_by = 'school'
+                         WHERE requester_type = 'parent' AND requester_id = ? AND last_reply_by = 'school'
+                           AND (status IN ('open','in_progress') OR (status IN ('resolved','closed') AND updated_at > NOW() - INTERVAL 7 DAY))
                          ORDER BY updated_at DESC LIMIT 5", [$parentId]) as $t) {
             if (($_SESSION['parent_seen_tickets'][(int) $t['id']] ?? '') === (string) $t['updated_at']) {
                 continue;
@@ -60,7 +61,8 @@ if (!function_exists('parent_notif_items')) {
 
         // Fee news: payment received or cancelled, discount, extra charge, status, new invoice.
         $feeIcon = ['payment' => 'check-circle', 'void' => 'alert-triangle', 'discount' => 'percent', 'charge' => 'plus-circle',
-            'status' => 'file-text', 'invoice' => 'file-plus'];
+            'status' => 'file-text', 'invoice' => 'file-plus', 'reminder' => 'clock', 'order' => 'shopping-bag',
+            'breakfast' => 'coffee', 'lunch' => 'coffee', 'shuttle' => 'truck', 'iep' => 'book', 'shadow' => 'users'];
         foreach ($rows('SELECT id, kind, title, body, created_at FROM parent_fee_notices
                          WHERE parent_id = ? AND read_at IS NULL ORDER BY created_at DESC, id DESC LIMIT 8', [$parentId]) as $f) {
             $items[] = ['level' => in_array($f['kind'], ['void', 'charge'], true) ? 'danger' : 'info',

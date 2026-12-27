@@ -34,10 +34,11 @@ if (isset($_POST['id']) && isset($_POST['newName'])) {
         $classId = $result['class_id'];
 
         // Check if a subject with the new name exists in the same class
-        $query = "SELECT id FROM subjects WHERE subject = :newName AND class_id = :classId";
+        $query = "SELECT id FROM subjects WHERE class_id = :classId AND id <> :subjectId AND status <> 3 AND LOWER(TRIM(subject)) = LOWER(TRIM(:newName))";
         $stmt = $pdo->prepare($query);
         $stmt->bindParam(':newName', $newName, PDO::PARAM_STR);
         $stmt->bindParam(':classId', $classId, PDO::PARAM_INT);
+        $stmt->bindParam(':subjectId', $subjectId, PDO::PARAM_INT);
         $stmt->execute();
         $existingSubject = $stmt->fetchAll(PDO::FETCH_ASSOC);
 

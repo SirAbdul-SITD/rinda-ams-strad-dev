@@ -1,6 +1,7 @@
 <?php
 // Include your database connection code or any necessary dependencies
 require('../settings.php');
+header('Content-Type: application/json; charset=utf-8');
 
 // Check if the student ID is provided and is a valid integer
 if (isset($_POST['student']) && is_numeric($_POST['student'])) {

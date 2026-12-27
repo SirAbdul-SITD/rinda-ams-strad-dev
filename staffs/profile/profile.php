@@ -1,15 +1,11 @@
 <?php
 require_once '../settings.php';
+require_once __DIR__ . '/../../includes/hr-self.php';
 if (!isset($_SESSION['user_id'])) {
   die('Session user_id not set');
 }
 $staff_id = $_SESSION['user_id'];
-$stmt = $pdo->prepare('SELECT s.*, d.name AS department, g.name AS designation FROM staffs s 
-    LEFT JOIN departments d ON s.department_id = d.id 
-    LEFT JOIN designations g ON s.designation_id = g.id 
-    WHERE s.id = ?');
-$stmt->execute([$staff_id]);
-$staff = $stmt->fetch(PDO::FETCH_ASSOC);
+$staff = hr_self_record($pdo, (int) $staff_id);
 if (!$staff) {
   die('Staff profile not found.');
 }
@@ -316,7 +312,7 @@ $gender = $staff['gender'];
                   <div class="mt-2">
                     <span class="badge badge-pill badge-primary">Status:
                       <?= $staff['status'] == 1 ? 'Active' : 'Inactive' ?></span>
-                    <span class="badge badge-pill badge-secondary">Type: <?= htmlspecialchars($staff['type']) ?></span>
+                    <span class="badge badge-pill badge-secondary">Type: <?= htmlspecialchars((string) $staff['type']) ?></span>
                   </div>
                 </div>
                 <a href="edit_profile.php" class="btn btn-sm btn-outline-primary edit-btn"><i class="fe fe-edit"></i>
@@ -331,29 +327,29 @@ $gender = $staff['gender'];
                     <div class="row">
                       <div class="col">
                         <div class="label">Gender</div>
-                        <div class="value"><?= htmlspecialchars($staff['gender']) ?></div>
+                        <div class="value"><?= htmlspecialchars((string) $staff['gender']) ?></div>
                       </div>
                       <div class="col">
                         <div class="label">Date of Birth</div>
-                        <div class="value"><?= htmlspecialchars($staff['dob']) ?></div>
+                        <div class="value"><?= htmlspecialchars((string) $staff['dob']) ?></div>
                       </div>
                       <div class="col">
                         <div class="label">Marital Status</div>
-                        <div class="value"><?= htmlspecialchars($staff['marital_status']) ?></div>
+                        <div class="value"><?= htmlspecialchars((string) $staff['marital_status']) ?></div>
                       </div>
                     </div>
                     <div class="row">
                       <div class="col">
                         <div class="label">Email</div>
-                        <div class="value"><?= htmlspecialchars($staff['email']) ?></div>
+                        <div class="value"><?= htmlspecialchars((string) $staff['email']) ?></div>
                       </div>
                       <div class="col">
                         <div class="label">Mobile Number</div>
-                        <div class="value"><?= htmlspecialchars($staff['mobile_number']) ?></div>
+                        <div class="value"><?= htmlspecialchars((string) $staff['mobile_number']) ?></div>
                       </div>
                       <div class="col">
                         <div class="label">Emergency Contact</div>
-                        <div class="value"><?= htmlspecialchars($staff['emergency_contact']) ?></div>
+                        <div class="value"><?= htmlspecialchars((string) $staff['emergency_contact']) ?></div>
                       </div>
                     </div>
                   </div>
@@ -363,11 +359,11 @@ $gender = $staff['gender'];
                     <div class="row">
                       <div class="col">
                         <div class="label">Current Address</div>
-                        <div class="value"><?= nl2br(htmlspecialchars($staff['current_address'])) ?></div>
+                        <div class="value"><?= nl2br(htmlspecialchars((string) $staff['current_address'])) ?></div>
                       </div>
                       <div class="col">
                         <div class="label">Permanent Address</div>
-                        <div class="value"><?= nl2br(htmlspecialchars($staff['permanent_address'])) ?></div>
+                        <div class="value"><?= nl2br(htmlspecialchars((string) $staff['permanent_address'])) ?></div>
                       </div>
                     </div>
                   </div>
@@ -380,25 +376,25 @@ $gender = $staff['gender'];
                     <div class="row">
                       <div class="col">
                         <div class="label">Employment Date</div>
-                        <div class="value"><?= htmlspecialchars($staff['employment_date']) ?></div>
+                        <div class="value"><?= htmlspecialchars((string) $staff['employment_date']) ?></div>
                       </div>
                       <div class="col">
                         <div class="label">Contract Type</div>
-                        <div class="value"><?= htmlspecialchars($staff['contract_type']) ?></div>
+                        <div class="value"><?= htmlspecialchars((string) $staff['contract_type']) ?></div>
                       </div>
                       <div class="col">
                         <div class="label">Salary</div>
-                        <div class="value"><?= htmlspecialchars($staff['salary']) ?></div>
+                        <div class="value"><?php $pay = $staff['salary'] ?? $staff['designation_salary']; echo $pay !== null ? '&#8358;' . number_format((float) $pay, 2) : ''; ?></div>
                       </div>
                     </div>
                     <div class="row">
                       <div class="col">
                         <div class="label">Qualifications</div>
-                        <div class="value"><?= nl2br(htmlspecialchars($staff['qualifications'])) ?></div>
+                        <div class="value"><?= nl2br(htmlspecialchars((string) $staff['qualifications'])) ?></div>
                       </div>
                       <div class="col">
                         <div class="label">Experience</div>
-                        <div class="value"><?= nl2br(htmlspecialchars($staff['experience'])) ?></div>
+                        <div class="value"><?= nl2br(htmlspecialchars((string) $staff['experience'])) ?></div>
                       </div>
                     </div>
                   </div>
@@ -408,15 +404,15 @@ $gender = $staff['gender'];
                     <div class="row">
                       <div class="col">
                         <div class="label">Bank Name</div>
-                        <div class="value"><?= htmlspecialchars($staff['bank_name']) ?></div>
+                        <div class="value"><?= htmlspecialchars((string) $staff['bank_name']) ?></div>
                       </div>
                       <div class="col">
                         <div class="label">Account Name</div>
-                        <div class="value"><?= htmlspecialchars($staff['account_name']) ?></div>
+                        <div class="value"><?= htmlspecialchars((string) $staff['account_name']) ?></div>
                       </div>
                       <div class="col">
                         <div class="label">Account Number</div>
-                        <div class="value"><?= htmlspecialchars($staff['account_number']) ?></div>
+                        <div class="value"><?= htmlspecialchars((string) $staff['account_number']) ?></div>
                       </div>
                     </div>
                   </div>
@@ -425,11 +421,11 @@ $gender = $staff['gender'];
                     <div class="row">
                       <div class="col">
                         <div class="label">Created At</div>
-                        <div class="value"><?= htmlspecialchars($staff['created_at']) ?></div>
+                        <div class="value"><?= htmlspecialchars((string) $staff['created_at']) ?></div>
                       </div>
                       <div class="col">
                         <div class="label">Last Updated</div>
-                        <div class="value"><?= htmlspecialchars($staff['updated_at']) ?></div>
+                        <div class="value"><?= htmlspecialchars((string) $staff['updated_at']) ?></div>
                       </div>
                     </div>
                   </div>

@@ -3,6 +3,7 @@ require '../settings.php';
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
 require_once __DIR__ . '/../includes/own-child.php';
+header('Content-Type: application/json; charset=utf-8');
 
 try {
     if (isset($_POST['route'], $_POST['type'], $_POST['category'], $_POST['id'])) {

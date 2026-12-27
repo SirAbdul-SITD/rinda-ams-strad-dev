@@ -163,7 +163,7 @@
 
                         // Class lists are loaded once, not per student.
                         $allClasses = $pdo->query("SELECT id, class FROM classes WHERE status = 1 ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
-                        $islamiyyahClasses = $pdo->query("SELECT id, class FROM classes WHERE status = 1 AND section_id = 3 ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
+                        $islamiyyahClasses = $pdo->query("SELECT id, class FROM classes WHERE status = 1 AND section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3) ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
 
                         // <option> list with the student's current class pre-selected.
                         function class_options(array $classes, $currentId): string
@@ -202,6 +202,7 @@
                             <td>
                               <select class="form-control" required name="class_id" form="<?= $islForm ?>">
                                 <?= class_options($islamiyyahClasses, $student['2ndClass_id'] ?? null) ?>
+                                <?php if (!empty($student['2ndClass_id'])): ?><option value="0">None (leaves Islamiyyah)</option><?php endif; ?>
                               </select>
                             </td>
                             <td>
@@ -273,7 +274,8 @@
 
 
     $(document).ready(function () {
-      $('.update_form').submit(function (event) {
+      // Bound on the document: rows on the other pages of the list are not in the page yet.
+      $(document).on('submit', '.update_form', function (event) {
         event.preventDefault(); // Prevent the default form submission
 
         // Serialize form data

@@ -26,13 +26,13 @@ try {
                 a.working_hours
               FROM staffs_attendance a
               JOIN staffs s ON a.staff_id = s.id
-              LEFT JOIN departments dp ON s.department_id = dp.id
+              LEFT JOIN departments dp ON dp.id = COALESCE(s.department_id, (SELECT dz.department_id FROM designations dz WHERE dz.id = s.designation_id))
               WHERE a.date BETWEEN ? AND ?";
 
     $params = [$start_date, $end_date];
 
     if ($department_id > 0) {
-        $query .= " AND s.department_id = ?";
+        $query .= " AND dp.id = ?";
         $params[] = $department_id;
     }
 

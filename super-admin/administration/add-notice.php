@@ -18,6 +18,16 @@ try {
         throw new Exception("Subject, content, and start date are required.");
     }
 
+    foreach (array_filter([$startDate, $endDate]) as $d) {
+        $dt = DateTime::createFromFormat('Y-m-d', (string) $d);
+        if (!$dt || $dt->format('Y-m-d') !== $d) {
+            throw new Exception('Please choose valid dates.');
+        }
+    }
+    if ($endDate !== null && $endDate < $startDate) {
+        throw new Exception('The end date is before the start date.');
+    }
+
     // Convert checkboxes to booleans (1 or 0)
     $notifyParents = isset($_POST['toggleParents']) ? 1 : 0;
     $notifyParentsEmail = isset($_POST['parentEmail']) ? 1 : 0;
@@ -52,6 +62,14 @@ try {
         $stmt->execute(['title' => $subject, 'subject' => $subject, 'content' => $content,
             'start_date' => $startDate, 'end_date' => $endDate, 'audience_parents' => $notifyParents,
             'audience_staffs' => $notifyStaff, 'id' => $id] + $flags);
+        // A notice made from a calendar event: keep the event the same.
+        try {
+            $pdo->prepare('UPDATE academic_calendar c INNER JOIN notices n ON n.event_id = c.id
+                SET c.title = n.title, c.subject = n.subject, c.description = n.content, c.start_date = n.start_date, c.end_date = n.end_date
+                WHERE n.id = ?')->execute([$id]);
+        } catch (PDOException $e) { // the notice itself is saved
+            error_log('add-notice.php calendar: ' . $e->getMessage());
+        }
         echo json_encode(['success' => true, 'message' => 'Notice updated.']);
         exit;
     }

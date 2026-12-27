@@ -275,7 +275,7 @@ require '../settings.php';
                                 } else {
                                   echo "<option value='' selected disabled>Select Route</option>";
                                   foreach ($routes as $route) :
-                                    $shuttle_route = $route['route'];
+                                    $shuttle_route = htmlspecialchars((string) $route['route'], ENT_QUOTES, 'UTF-8');
                                     echo "<option value='$shuttle_route'>$shuttle_route</option>";
                                   endforeach;
                                 }
@@ -301,7 +301,7 @@ require '../settings.php';
                                 } else {
                                   echo "<option value='' selected disabled>Select Type</option>";
                                   foreach ($types as $type) :
-                                    $shuttle_type = $type['type'];
+                                    $shuttle_type = htmlspecialchars((string) $type['type'], ENT_QUOTES, 'UTF-8');
                                     echo "<option value='$shuttle_type'>$shuttle_type</option>";
                                   endforeach;
                                 }
@@ -324,7 +324,7 @@ require '../settings.php';
                                 } else {
                                   echo "<option value='' selected disabled>Select category</option>";
                                   foreach ($categories as $category) :
-                                    $shuttle_category = $category['category'];
+                                    $shuttle_category = htmlspecialchars((string) $category['category'], ENT_QUOTES, 'UTF-8');
                                     echo "<option value='$shuttle_category'>$shuttle_category</option>";
                                   endforeach;
                                 }
@@ -529,7 +529,7 @@ require '../settings.php';
           },
           error: function(xhr, status, error) {
             $('#loadingModal').modal('hide');
-            displayPopup(response.message, false);
+            displayPopup('Something went wrong. Please try again.', false);
             console.error(xhr, status, error);
             // Handle errors if any
           }

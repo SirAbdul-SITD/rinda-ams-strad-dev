@@ -1,14 +1,9 @@
 <?php
-// Admin portal > My Profile: the signed-in admin's own staff record (read-only).
+// Admin portal > My Profile: the signed-in admin's own staff record, with links to what they can do for themselves.
 require('../settings.php');
+require_once __DIR__ . '/../../includes/hr-self.php';
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
-$st = $pdo->prepare("SELECT s.*, d.designation, dp.name AS department
-    FROM staffs s
-    LEFT JOIN designations d ON d.id = s.designation_id
-    LEFT JOIN departments dp ON dp.id = s.department_id
-    WHERE s.id = ?");
-$st->execute([(int) $user_id]);
-$me = $st->fetch(PDO::FETCH_ASSOC);
+$me = hr_self_record($pdo, (int) $user_id);
 $rows = [];
 if ($me) {
   $rows = [
@@ -20,6 +15,7 @@ if ($me) {
     'Designation' => (string) ($me['designation'] ?? ''),
     'Employment date' => !empty($me['employment_date']) && strtotime((string) $me['employment_date']) ? date('j M Y', strtotime((string) $me['employment_date'])) : '',
     'Address' => (string) ($me['current_address'] ?? ''),
+    'Bank' => trim(($me['bank_name'] ?? '') . ' ' . ($me['account_number'] ?? '')),
   ];
 }
 ?>
@@ -114,6 +110,7 @@ if ($me) {
         <div class="row justify-content-center">
           <div class="col-12 col-lg-8">
             <h2 class="h4 mb-3 page-title">My Profile</h2>
+            <?php if (!empty($_SESSION['profile_saved'])): unset($_SESSION['profile_saved']); ?><div class="alert alert-success">Profile updated successfully.</div><?php endif; ?>
             <?php if (!$me): ?>
               <div class="alert alert-warning">Your account could not be found. Please log out and sign in again.</div>
             <?php else: ?>
@@ -127,11 +124,18 @@ if ($me) {
                       </div>
                     <?php endforeach; ?>
                   </div>
-                  <p class="text-muted small mb-0">To change your name, email or other details, ask the super admin to update your staff record in HR.</p>
+                  <p class="text-muted small mb-0">Your department, designation, dates and salary are kept by the super admin in HR.</p>
                 </div>
                 <div class="card-footer text-right">
-                  <a href="../change-password.php" class="btn btn-primary">Change password</a>
+                  <a href="../change-password.php" class="btn btn-secondary">Change password</a>
+                  <a href="edit_profile.php" class="btn btn-primary">Edit profile</a>
                 </div>
+              </div>
+              <div class="row">
+                <?php foreach ([['request_leave.php', 'clock', 'Request leave'], ['my_attendance.php', 'calendar', 'My attendance'],
+                  ['payslips.php', 'file-text', 'My payslips'], ['penalties.php', 'alert-triangle', 'My penalties']] as [$href, $icon, $label]): ?>
+                  <div class="col-6 col-md-3 mb-4"><a class="card shadow-sm text-center p-3 h-100" href="<?= $href ?>"><span class="fe fe-<?= $icon ?> fe-24 mb-2"></span><?= $h($label) ?></a></div>
+                <?php endforeach; ?>
               </div>
             <?php endif; ?>
           </div>

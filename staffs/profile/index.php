@@ -429,7 +429,7 @@
               html += '<strong>' + escHtml(record.date) + '</strong><br>';
               html += '<small class="text-muted">' + escHtml(record.status) + '</small>';
               html += '</div>';
-              html += '<span class="badge badge-' + (record.status === 'present' ? 'success' : (record.status === 'late' || record.status === 'half-day' ? 'warning' : 'danger')) + '">' + escHtml(record.status) + '</span>';
+              html += '<span class="badge badge-' + (record.status === 'present' ? 'success' : (record.status === 'late' || record.status === 'half-day' ? 'warning' : (record.status === 'on leave' ? 'info' : 'danger'))) + '">' + escHtml(record.status) + '</span>';
               html += '</div>';
             });
             $('#recentAttendance').html(html);

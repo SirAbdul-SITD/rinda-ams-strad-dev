@@ -38,6 +38,10 @@ try {
     $count = $stmt->fetchColumn();
 
     if ($count > 0) {
+        // A remark the sender did not change keeps what is saved now.
+        require_once __DIR__ . '/../../includes/result-class.php';
+        extract(result_remarks_merge($pdo, $student_id, $session, $term,
+            compact('class_teacher', 'islamiyya_teacher', 'islamiyya_head', 'primary_head', 'school_head'), $_POST['was'] ?? null));
         // Update existing record
         $query = "UPDATE result_info SET class_teacher = :class_teacher, islamiyya_teacher = :islamiyya_teacher, islamiyya_head = :islamiyya_head, primary_head = :primary_head, school_head = :school_head WHERE session = :session AND term = :term AND student_id = :student_id";
     } else {

@@ -176,7 +176,7 @@
                             $sql = "SELECT s.*, c.class
                               FROM students s
                               LEFT JOIN classes c ON s.class_id = c.id
-                              WHERE s.status = 1";
+                              WHERE s.status = 1" . (!empty($_GET['no_class']) ? ' AND c.id IS NULL' : ''); // ?no_class=1 comes from the bell
 
                             $stmt = $pdo->prepare($sql);
                             $stmt->execute();
@@ -189,7 +189,7 @@
 
                         // Class lists and names, loaded once for the whole table
                         $cmAllClasses = $pdo->query("SELECT * FROM classes WHERE status = 1 ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
-                        $cmIslClasses = $pdo->query("SELECT * FROM classes WHERE status = 1 AND section_id = 3 ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
+                        $cmIslClasses = $pdo->query("SELECT * FROM classes WHERE status = 1 AND section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3) ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
                         $cmClassName = [];
                         foreach ($cmAllClasses as $c) {
                           $cmClassName[(int) $c['id']] = $c['class'];
@@ -202,9 +202,9 @@
                             <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8') ?></td>
 
                             <!-- Conventional -->
-                            <form action="class_update.php" class="update_form" method="POST">
+                            
                               <td>
-                                <select class="form-control select1" required name="class_id">
+                                <select class="form-control select1" required name="class_id" form="cm-main-<?= (int) $student['id'] ?>">
                                   <?php
                                   $Class = (int) ($student['class_id'] ?? 0);
 
@@ -227,16 +227,18 @@
                                   ?>
                                 </select>
                               </td>
-
-                              <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
-                              <input type="hidden" name="section" value="1">
-                              <td><button type="submit" class="btn btn-sm w-100 btn-success">Save</button></td>
-                            </form>
+                            <td>
+                              <form id="cm-main-<?= (int) $student['id'] ?>" action="class_update.php" class="update_form" method="POST">
+                                <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
+                                <input type="hidden" name="section" value="1">
+                                <button type="submit" class="btn btn-sm w-100 btn-success">Save</button>
+                              </form>
+                            </td>
 
                             <!-- Islamiyyah -->
-                            <form action="class_update.php" class="update_form" method="POST">
+                            
                               <td>
-                                <select class="form-control select1" required name="class_id">
+                                <select class="form-control select1" required name="class_id" form="cm-isl-<?= (int) $student['id'] ?>">
                                   <?php
                                   $secondClass = (int) ($student['2ndClass_id'] ?? 0);
 
@@ -250,6 +252,9 @@
                                     echo '<option value="" selected disabled>No class added Yet!</option>';
                                   } else {
                                     echo "<option disabled selected value=''>" . htmlspecialchars((string) $twoClass, ENT_QUOTES, 'UTF-8') . "</option>";
+                                    if ($secondClass > 0) {
+                                      echo "<option value='0'>None (leaves Islamiyyah)</option>";
+                                    }
                                     foreach ($classes as $class) {
                                       $x = (int) $class['id'];
                                       $y = $class['class'];
@@ -259,11 +264,13 @@
                                   ?>
                                 </select>
                               </td>
-
-                              <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
-                              <input type="hidden" name="section" value="2">
-                              <td><button type="submit" class="btn btn-sm w-100 btn-success">Save</button></td>
-                            </form>
+                            <td>
+                              <form id="cm-isl-<?= (int) $student['id'] ?>" action="class_update.php" class="update_form" method="POST">
+                                <input type="hidden" name="id" value="<?= (int) $student['id'] ?>">
+                                <input type="hidden" name="section" value="2">
+                                <button type="submit" class="btn btn-sm w-100 btn-success">Save</button>
+                              </form>
+                            </td>
                           </tr>
                         <?php endforeach; ?>
                       </tbody>
@@ -294,6 +301,7 @@
   <script src='../js/jquery.stickOnScroll.js'></script>
   <script src="../js/tinycolor-min.js"></script>
   <script src="../js/config.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
 
@@ -319,7 +327,8 @@
     }
 
     $(document).ready(function () {
-      $('.update_form').submit(function (event) {
+      // Bound on the document: rows on the other pages of the list are not in the page yet.
+      $(document).on('submit', '.update_form', function (event) {
         event.preventDefault();
         var formData = $(this).serialize();
 

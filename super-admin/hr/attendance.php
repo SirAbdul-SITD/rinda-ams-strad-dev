@@ -213,7 +213,7 @@ function e($v): string
               <div class="card-header d-flex justify-content-between align-items-center">
                 <h3 class="card-title mb-0">Attendance Management</h3>
                 <div class="card-tools">
-                  <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#markAttendanceModal">
+                  <button type="button" class="btn btn-primary mark-attendance">
                     Mark Attendance
                   </button>
                   <button type="button" class="btn btn-success" id="syncTomprintBtn">
@@ -285,20 +285,41 @@ function e($v): string
                 </thead>
                 <tbody id="attendanceStaffList">
                   <?php
-                  $staff_query = "SELECT s.id, s.first_name, s.last_name, dp.department
+                  // Everyone, because an old record of someone who has left can still be edited; the
+                  // script shows only active staff when marking, and who is on approved leave that day.
+                  require_once __DIR__ . '/../../includes/hr.php';
+                  $leave_days = [];
+                  try {
+                    hr_ensure($pdo);
+                  } catch (Throwable $e) {
+                    error_log('hr attendance: ' . $e->getMessage());
+                  }
+                  $staff_query = "SELECT s.id, s.first_name, s.last_name, s.status, dp.department
                                  FROM staffs s
-                                 LEFT JOIN departments dp ON s.department_id = dp.id
+                                 LEFT JOIN departments dp ON dp.id = COALESCE(s.department_id, (SELECT dz.department_id FROM designations dz WHERE dz.id = s.designation_id))
                                  ORDER BY s.first_name, s.last_name";
                   $staff_stmt = $pdo->query($staff_query);
                   while ($staff = $staff_stmt->fetch(PDO::FETCH_ASSOC)) {
                     $staff_id = (int) $staff['id'];
                     $staff_name = trim(($staff['first_name'] ?? '') . ' ' . ($staff['last_name'] ?? ''));
                     $department = $staff['department'] ?? '';
+                    if ((int) $staff['status'] === 1) {
+                      try {
+                        $dates = array_keys(hr_leave_dates($pdo, $staff_id, date('Y-m-d', strtotime('-6 months')), date('Y-m-d', strtotime('+1 month'))));
+                      } catch (Throwable $e) {
+                        error_log('hr attendance leave: ' . $e->getMessage());
+                        $dates = [];
+                      }
+                      if ($dates) {
+                        $leave_days[$staff_id] = $dates;
+                      }
+                    }
                     ?>
-                    <tr data-staff-row="<?= $staff_id ?>">
+                    <tr data-staff-row="<?= $staff_id ?>" data-active="<?= (int) $staff['status'] === 1 ? 1 : 0 ?>">
                       <td>
                         <?= e($staff_name) ?>
                         <input type="hidden" name="staff_ids[]" value="<?= $staff_id ?>">
+                        <div class="small text-info on-leave" style="display:none">On approved leave &middot; <a href="#" class="mark-anyway">mark anyway</a></div>
                       </td>
                       <td><?= e($department) ?></td>
                       <td>
@@ -432,11 +453,35 @@ function e($v): string
         $('#attendanceStaffList select[name^="status["]').val('present').trigger('change');
         $('#attendanceStaffList input[type="time"]').val('');
         $('#markAttendanceModalLabel').text('Mark Attendance');
+        showStaffFor('');
       }
 
-      $('#markAttendanceBtn').click(function () {
+      // While marking a day: only active staff, and staff on approved leave that day are left out
+      // (nothing is sent for them) unless "mark anyway" is pressed. While editing: just the one row.
+      var leaveDays = <?= json_encode((object) $leave_days) ?>;
+      function showStaffFor(date) {
+        $('#attendanceStaffList tr').each(function () {
+          var $r = $(this), id = String($r.data('staff-row')), active = String($r.data('active')) === '1';
+          var away = active && $.inArray(date, leaveDays[id] || []) >= 0;
+          $r.toggle(active);
+          $r.find('.on-leave').toggle(away);
+          $r.find('input[name="staff_ids[]"]').prop('disabled', !active || away);
+          $r.find('select').prop('disabled', !active || away);
+          $r.find('input[type="time"]').prop('disabled', !active || away || $r.find('select').val() === 'absent');
+        });
+      }
+      function enableRow($r) {
+        $r.find('.on-leave').hide();
+        $r.find('input[name="staff_ids[]"], select').prop('disabled', false);
+        $r.find('select').trigger('change');
+      }
+      $(document).on('click', '.mark-anyway', function (e) { e.preventDefault(); enableRow($(this).closest('tr')); });
+      $('#attendance_date').on('change', function () { if (!$('#attendance_id').val()) showStaffFor(this.value); });
+
+      $('#markAttendanceBtn, .mark-attendance').click(function () {
         resetAttendanceForm();
         $('#attendance_date').val(moment().format('YYYY-MM-DD'));
+        showStaffFor($('#attendance_date').val());
         $('#markAttendanceModal').modal('show');
       });
 
@@ -459,6 +504,8 @@ function e($v): string
           var $row = $('#attendanceStaffList').find('tr[data-staff-row="' + staffId + '"]');
           $('#attendanceStaffList tr').not($row).hide();
           if ($row.length) {
+            $row.show();
+            enableRow($row);
             $row.find('select[name="status[' + staffId + ']"]').val(status || 'present').trigger('change');
             $row.find('input[name="check_in[' + staffId + ']"]').val(String(checkin || '').slice(0, 5));
             $row.find('input[name="check_out[' + staffId + ']"]').val(String(checkout || '').slice(0, 5));

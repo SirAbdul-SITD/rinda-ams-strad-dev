@@ -117,7 +117,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $setValues = [];
       foreach ($Fields as $field) {
         $setValues[] = $field . ' = :' . $field;
-        $updateValues[':' . $field] = $_POST[$field];
+        $updateValues[':' . $field] = $_POST[$field] ?? null; // optional fields may be missing
       }
 
       // Update the status field in the fields to be updated

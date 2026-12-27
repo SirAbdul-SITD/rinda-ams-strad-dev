@@ -305,12 +305,13 @@
                       <tbody>
                         <?php
                         try {
-                          // Prepare SQL statement to fetch student data
+                          // ?status=Submitted (from the bell) lists only the applications waiting for review.
+                          $onlyStatus = ($_GET['status'] ?? '') === 'Submitted' ? 'Submitted' : '';
                           $sql = "SELECT a.*, CONCAT(a.student_firstName, ' ', a.student_lastName) AS student_name, CONCAT(a.father_firstName, ' ', a.father_lastName) AS father_name, CONCAT(a.mother_firstName, ' ', a.mother_lastName) AS mother_name, c.class
             FROM applications a
-            INNER JOIN classes c ON a.class_id = c.id";
+            INNER JOIN classes c ON a.class_id = c.id" . ($onlyStatus !== '' ? ' WHERE a.status = :only' : '');
                           $stmt = $pdo->prepare($sql);
-                          $stmt->execute();
+                          $stmt->execute($onlyStatus !== '' ? [':only' => $onlyStatus] : []);
                           $applications = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (PDOException $e) {
                           // Handle database error
@@ -791,7 +792,7 @@
         $('#warningModel').modal('show');
 
         // Add click event listener to the confirmation button
-        $('#link_button').off('click').on('click', function () {
+        $('#link_button').off('click').on('click', function grantAdmission() {
           // Submit form data via AJAX
           $.ajax({
             url: 'grant-admission.php',
@@ -815,6 +816,11 @@
                   setTimeout(function () {
                     location.reload();
                   }, 3000);
+                } else if (response.code === 'possible_duplicate') {
+                  if (confirm(response.message)) {
+                    formData += '&allow_duplicate=1';
+                    grantAdmission();
+                  }
                 } else {
                   displayPopup(response.message, false);
                 }
@@ -822,7 +828,8 @@
             },
             error: function (xhr, status, error) {
               console.error(xhr.responseText);
-              // Handle errors if any
+              setTimeout(function () { $('#loadingModal').modal('hide'); }, 500);
+              displayPopup((xhr.responseJSON && xhr.responseJSON.message) || 'The request did not go through. Please try again.', false);
             }
           });
 

@@ -22,8 +22,8 @@ $hostelRecount = function (array $hostelIds) use ($pdo, $curr_session, $term): v
         WHERE m.room_id = r.id AND m.status = 'active' AND m.session = ? AND m.term = ?)")->execute([$curr_session, $term]);
     $st = $pdo->prepare("UPDATE hostels h SET current_students = (SELECT COUNT(*) FROM hostel_members m
         WHERE m.hostel_id = h.id AND m.status = 'active' AND m.session = ? AND m.term = ?),
-        occupancy_percentage = IF(h.capacity > 0, 100 * (SELECT COUNT(*) FROM hostel_members m2
-        WHERE m2.hostel_id = h.id AND m2.status = 'active' AND m2.session = ? AND m2.term = ?) / h.capacity, 0) WHERE h.id = ?");
+        occupancy_percentage = IF(h.capacity > 0, LEAST(255, 100 * (SELECT COUNT(*) FROM hostel_members m2
+        WHERE m2.hostel_id = h.id AND m2.status = 'active' AND m2.session = ? AND m2.term = ?) / h.capacity), 0) WHERE h.id = ?");
     foreach (array_unique(array_filter($hostelIds)) as $hid) {
         $st->execute([$curr_session, $term, $curr_session, $term, (int) $hid]);
     }
@@ -72,12 +72,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $st = $pdo->prepare('SELECT id, status, hostel_id FROM hostel_members WHERE student_id = ? AND session = ? AND term = ?');
                 $st->execute([$studentId, $curr_session, $term]);
                 $existing = $st->fetch(PDO::FETCH_ASSOC) ?: null;
-                if ($roomId && (!$room || (int) $room['hostel_id'] !== $hostelId)) {
+                $st = $pdo->prepare("SELECT h.hostel_name, h.hostel_type, h.capacity, s.gender, (SELECT COUNT(*) FROM hostel_members m
+                    WHERE m.hostel_id = h.id AND m.status = 'active' AND m.session = ? AND m.term = ?) AS used
+                    FROM hostels h INNER JOIN students s ON s.id = ? WHERE h.id = ?");
+                $st->execute([$curr_session, $term, $studentId, $hostelId]);
+                $hostel = $st->fetch(PDO::FETCH_ASSOC) ?: null;
+                $wrongType = $hostel && in_array([strtolower((string) $hostel['gender']), $hostel['hostel_type']], [['male', 'Girls'], ['female', 'Boys']], true);
+                if (!$hostel) {
+                    $flash = ['type' => 'error', 'message' => 'That student or hostel was not found.'];
+                } elseif ($roomId && (!$room || (int) $room['hostel_id'] !== $hostelId)) {
                     $flash = ['type' => 'error', 'message' => 'That room is not in the chosen hostel.'];
                 } elseif ($room && (int) $room['capacity'] > 0 && (int) $room['used'] >= (int) $room['capacity']) {
                     $flash = ['type' => 'error', 'message' => 'Room ' . $room['room_number'] . ' is full.'];
                 } elseif ($existing && $existing['status'] === 'active') {
                     $flash = ['type' => 'error', 'message' => 'This student is already assigned to a hostel for the current term. Check them out first to move them.'];
+                } elseif ($wrongType) {
+                    $flash = ['type' => 'error', 'message' => $hostel['hostel_name'] . ' is a ' . strtolower($hostel['hostel_type']) . "' hostel. Choose another hostel, or correct the student's gender."];
+                } elseif ((int) $hostel['capacity'] > 0 && (int) $hostel['used'] >= (int) $hostel['capacity']) {
+                    $flash = ['type' => 'error', 'message' => $hostel['hostel_name'] . ' is full (' . (int) $hostel['capacity'] . ' places). Raise its capacity under Hostels to add more students.'];
                 } elseif ($existing) {
                     // Checked out earlier this term: check them back in (the record is reused).
                     $pdo->prepare("UPDATE hostel_members SET hostel_id = ?, room_id = ?, check_in = ?, check_out = NULL, status = 'active' WHERE id = ?")

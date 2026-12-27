@@ -2,6 +2,16 @@
 require('../settings.php');
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
+header('Content-Type: application/json; charset=utf-8');
+
+/** Is there a pupil record for this applicant? The same check as grant-admission.php (name and date of birth). An older
+ *  application may be marked Admitted without one; its status can then be put back so that admission can be granted. */
+function application_has_pupil(PDO $pdo, array $app): bool
+{
+    $st = $pdo->prepare('SELECT 1 FROM students WHERE LOWER(TRIM(firstName)) = LOWER(TRIM(?)) AND LOWER(TRIM(lastName)) = LOWER(TRIM(?)) AND dob <=> ? LIMIT 1');
+    $st->execute([(string) ($app['student_firstName'] ?? ''), (string) ($app['student_lastName'] ?? ''), ($app['student_dob'] ?? '') ?: null]);
+    return (bool) $st->fetchColumn();
+}
 
 if (isset($_POST['ref']) && isset($_POST['status'])) {
 
@@ -20,6 +30,14 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
 
         if (!$exist) {
             $response = ['success' => false, 'message' => 'Application reference number does not exist'];
+        } elseif ($status === 'Admitted') {
+            // Setting the word alone left the applicant "Admitted" with no pupil record, and
+            // Grant Admission then refused them as already admitted.
+            $response = ['success' => false, 'message' => 'To admit this applicant use Grant Admission on the Applications list: it also creates the pupil record and the invoices.'];
+        } elseif (!in_array($status, ['Initiated', 'Submitted', 'Paid', 'Interviewed', 'Rejected'], true)) {
+            $response = ['success' => false, 'message' => 'Please choose a status.'];
+        } elseif ($exist['status'] === 'Admitted' && application_has_pupil($pdo, $exist)) {
+            $response = ['success' => false, 'message' => 'This applicant has already been admitted. Manage the pupil under Students.'];
         } else {
             // Add class
             $insertQuery = "UPDATE `applications` SET `status` = :status, `modified_by` = :modified_by WHERE `ref` = :ref";
@@ -75,7 +93,15 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
                 $stmt->execute();
                 $parent_exist = $stmt->fetch(PDO::FETCH_ASSOC);
 
-                if ($parent_exist) {
+                // A family without a parent account follows the application on the admissions
+                // page, with the reference number and this email address.
+                if ($email !== '') {
+                    if ($parent_exist) {
+                        $trackHtml = "You can follow <a href='{$SCH['parent_portal_url']}/dashboard/application-status.php?ref=$refUrl'>this link</a> to view the progress of your application";
+                    } else {
+                        $refHtml = htmlspecialchars((string) $ref, ENT_QUOTES, 'UTF-8');
+                        $trackHtml = "Your application reference number is <b>$refHtml</b>. You can view the progress of your application on the <a href='{$SCH['application_portal_url']}/index.php'>admissions page</a> with this number and your email address.";
+                    }
 
                     $message = "<!DOCTYPE html>
                             <html lang='en'>
@@ -129,7 +155,7 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
         
                                     
                                     <p>
-                                    You can follow <a a href='{$SCH['parent_portal_url']}/dashboard/application-status.php?ref=$refUrl'>this link</a> to view the progress of your application
+                                    $trackHtml
                                     </p>
                                 </div>
                                 <div class='footer'>
@@ -160,7 +186,8 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
             }
         }
     } catch (PDOException $e) {
-        $response = ['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()];
+        error_log('change_application_status: ' . $e->getMessage());
+        $response = ['success' => false, 'message' => 'An error occurred. Please try again.'];
     }
 } else {
     $response = ['success' => false, 'message' => 'Invalid request'];

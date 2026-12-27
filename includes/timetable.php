@@ -55,13 +55,13 @@ if (!function_exists('timetable_ensure')) {
     {
         timetable_ensure($pdo);
         $col = $column === 'teacher' ? 'e.teacher_id' : 'e.class_id';
-        $st = $pdo->prepare("SELECT e.*, TRIM(s.subject) AS subject, TRIM(c.class) AS class,
+        $st = $pdo->prepare("SELECT e.*, TRIM(s.subject) AS subject, s.status AS subject_status, TRIM(c.class) AS class,
                 TRIM(CONCAT(t.first_name, ' ', t.last_name)) AS teacher
             FROM timetable_entries e
             LEFT JOIN subjects s ON s.id = e.subject_id
             LEFT JOIN classes c ON c.id = e.class_id
             LEFT JOIN staffs t ON t.id = e.teacher_id
-            WHERE $col = ?");
+            WHERE $col = ?" . ($column === 'teacher' ? ' AND c.status = 1' : ''));
         $st->execute([$id]);
         $grid = [];
         foreach ($st as $r) {
@@ -104,7 +104,7 @@ if (!function_exists('timetable_ensure')) {
                 $attrs = '';
                 if ($editable) {
                     $attrs = ' tabindex="0" role="button" data-day="' . $d . '" data-period="' . $pid . '" data-subject="' . (int) ($e['subject_id'] ?? 0)
-                        . '" data-teacher="' . (int) ($e['teacher_id'] ?? 0) . '" data-note="' . $h($e['note'] ?? '') . '"'
+                        . '" data-teacher="' . (int) ($e['teacher_id'] ?? 0) . '" data-teacher-name="' . $h($e['teacher'] ?? '') . '" data-note="' . $h($e['note'] ?? '') . '"'
                         . ' data-label="' . $h($day . ', ' . $p['label']) . '"';
                 }
                 echo '<td class="tt-cell' . ($editable ? ' tt-edit' : '') . ($e ? ' tt-filled' : '') . '"' . $attrs . '>';

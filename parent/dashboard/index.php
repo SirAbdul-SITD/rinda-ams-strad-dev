@@ -42,7 +42,9 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
                         <p class="small text-muted mb-0">Dependants</p>
                         <span class="h3 mb-0 text-white">
                           <?php
-                          $query = "SELECT * FROM parent_student WHERE parent_id = :user AND status = 1";
+                          // The same children as the list below: pupils who left are not counted.
+                          $query = "SELECT DISTINCT s.id FROM parent_student p INNER JOIN students s ON s.id = p.student_id
+                                    INNER JOIN classes c ON c.id = s.class_id WHERE p.parent_id = :user AND p.status = 1 AND s.status = 1";
                           $stmt = $pdo->prepare($query);
                           $stmt->bindParam(':user', $user_id);
                           $stmt->execute();
@@ -92,7 +94,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
                           p.student_id 
                           FROM students s INNER JOIN classes c ON c.id = s.class_id 
                           INNER JOIN  fees_invoices i ON i.student_id = s.id 
-                          INNER JOIN parent_student p ON p.student_id = s.id 
+                          INNER JOIN (SELECT DISTINCT student_id, parent_id, status FROM parent_student) p ON p.student_id = s.id 
                           WHERE s.status = 1 AND i.amount != 0 AND p.status = 1 AND p.parent_id = :user AND (i.session = :session OR i.status != :status) ORDER BY i.term ASC";
 
                           $stmt = $pdo->prepare($sql);
@@ -217,52 +219,12 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
                     <a class="float-right small text-muted" href="timeline.php">View all</a>
                   </div>
                   <div class="card-body" data-simplebar>
-                    <div class="pb-3 timeline-item item-success">
-                      <div class="pl-5">
-                        <div class="mb-2 small"><strong>Stories of the sahabas</strong></div>
-                        <div class="card d-inline-flex mb-2">
-                          <div class="card-body bg-light small py-2 px-3 text-container" style="border-radius: 8px;">
-                            <span class="visible-text1"></span>
-                            <span class="hidden-text1 collapse"></span>
-                            <a href="#" style="text-decoration: none;" class="read-more" data-toggle="collapse" data-target=".hidden-text1">Toggle Text</a>
-                          </div>
-                        </div>
-                        <p class="small text-muted">5th - 30th Aug</p>
-                      </div>
-                    </div>
-
-                    <!-- <div class="pb-3 timeline-item item-success">
-                      <div class="pl-5">
-                        <div class="mb-2 small"><strong>Summer lesson</strong></div>
-                        <div class="card d-inline-flex mb-2">
-                          <div class="card-body bg-light small py-2 px-3 text-container" style="border-radius: 8px;">
-                            <span class="visible-text2"></span>
-                            <span class="hidden-text2 collapse"></span>
-                            <a href="#" style="text-decoration: none;" class="read-more" data-toggle="collapse" data-target=".hidden-text2">Toggle Text</a>
-                          </div>
-                        </div>
-                        <p class="small text-muted">5th - 30th Aug</p>
-                      </div>
-                    </div> -->
-
-
-                    <script>
-                      document.addEventListener('DOMContentLoaded', function() {
-                        $('.read-more').on('click', function(event) {
-                          event.preventDefault();
-                          var $this = $(this);
-                          var target = $($this.data('target'));
-
-                          if (target.hasClass('show')) {
-                            target.removeClass('show');
-                            $this.text('Toggle');
-                          } else {
-                            target.addClass('show');
-                            $this.text('Toggle');
-                          }
-                        });
-                      });
-                    </script>
+                    <?php
+                    // Coming events from the school calendar that are for parents (own-timeline.php).
+                    require_once __DIR__ . '/../includes/own-timeline.php';
+                    $timelineEvents = parent_calendar_events($pdo, date('Y-m-d'), 5);
+                    echo $timelineEvents ? parent_timeline_html($timelineEvents) : '<p class="text-muted small mb-0">Nothing is planned yet.</p>';
+                    ?>
                   </div>
                   <!-- / .card-body -->
                 </div> <!-- / .card -->

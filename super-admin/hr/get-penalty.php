@@ -18,7 +18,7 @@ try {
                d.department, COALESCE(pt.type_name, p.type) AS type_name
         FROM penalties p
         JOIN staffs s ON p.staff_id = s.id
-        LEFT JOIN departments d ON s.department_id = d.id
+        LEFT JOIN departments d ON d.id = COALESCE(s.department_id, (SELECT dz.department_id FROM designations dz WHERE dz.id = s.designation_id))
         LEFT JOIN penalty_types pt ON p.penalty_type_id = pt.id
         WHERE p.id = ?
     ");

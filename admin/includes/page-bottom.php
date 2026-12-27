@@ -1,4 +1,13 @@
-<?php // Closes admin/includes/page-top.php ?>
+<?php // Closes admin/includes/page-top.php
+$bellUnread = [];
+try {
+    $bellSt = $pdo->prepare('SELECT id, subject, created_at FROM staff_messages WHERE staff_id = ? AND is_read = 0 ORDER BY created_at DESC, id DESC LIMIT 8');
+    $bellSt->execute([(int) ($user_id ?? 0)]);
+    $bellUnread = $bellSt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    error_log('admin bell: ' . $e->getMessage());
+}
+?>
     </main> <!-- main -->
       <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
         aria-hidden="true">
@@ -12,6 +21,13 @@
             </div>
             <div class="modal-body">
               <div class="list-group list-group-flush my-n3">
+                <?php foreach ($bellUnread as $bellMsg): ?>
+                  <a class="list-group-item bg-transparent" href="../profile/messages.php?id=<?= (int) $bellMsg['id'] ?>">
+                    <small><strong><?= htmlspecialchars((string) $bellMsg['subject'], ENT_QUOTES, 'UTF-8') ?></strong></small>
+                    <div class="my-0 text-muted small"><?= htmlspecialchars(date('j M Y, g:i a', strtotime((string) $bellMsg['created_at'])), ENT_QUOTES, 'UTF-8') ?></div>
+                  </a>
+                <?php endforeach; ?>
+                <?php if (!$bellUnread): ?>
                 <div class="list-group-item bg-transparent">
                   <div class="row align-items-center">
 
@@ -21,6 +37,7 @@
                     </div>
                   </div>
                 </div>
+                <?php endif; ?>
               </div> <!-- / .list-group -->
             </div>
             <div class="modal-footer">

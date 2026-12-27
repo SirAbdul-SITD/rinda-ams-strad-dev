@@ -264,8 +264,8 @@
                               </p>
 
                             </div>
-                            <button class="btn btn-primary mt-auto w-100 edit-product-btn" data-product-id="<?= (int) $product['id'] ?>" data-product-name="<?= htmlspecialchars((string) $product['name'], ENT_QUOTES, 'UTF-8') ?>" data-product-description="<?= htmlspecialchars((string) $product['description'], ENT_QUOTES, 'UTF-8') ?>" data-product-category-id="<?= htmlspecialchars((string) $product['category_id'], ENT_QUOTES, 'UTF-8') ?>" data-category-name="<?= htmlspecialchars((string) $product['category_name'], ENT_QUOTES, 'UTF-8') ?>" data-available-quantity="<?php echo $product['quantity_available']; ?>" data-product-price="<?php echo $product['price']; ?>" data-product-image="<?= htmlspecialchars((string) $product['image_url'], ENT_QUOTES, 'UTF-8') ?>">
-                              Purchase
+                            <button class="btn btn-primary mt-auto w-100 edit-product-btn" data-product-id="<?= (int) $product['id'] ?>" data-product-name="<?= htmlspecialchars((string) $product['name'], ENT_QUOTES, 'UTF-8') ?>" data-product-description="<?= htmlspecialchars((string) $product['description'], ENT_QUOTES, 'UTF-8') ?>" data-product-category-id="<?= htmlspecialchars((string) $product['category_id'], ENT_QUOTES, 'UTF-8') ?>" data-category-name="<?= htmlspecialchars((string) $product['category_name'], ENT_QUOTES, 'UTF-8') ?>" data-available-quantity="<?php echo $product['quantity_available']; ?>" data-product-price="<?php echo $product['price']; ?>" data-product-image="<?= htmlspecialchars((string) $product['image_url'], ENT_QUOTES, 'UTF-8') ?>"<?= (int) $product['quantity_available'] <= 0 ? ' disabled' : '' ?>>
+                              <?= (int) $product['quantity_available'] <= 0 ? 'Out of stock' : 'Purchase' ?>
                             </button>
                           </div>
                         </div>
@@ -758,7 +758,7 @@
           $('#editModel').modal('hide');
         } else {
           // Error
-          displayPopup('Error occurred while updating product', false);
+          displayPopup(xhr.responseText || 'The order could not be placed. Please try again.', false);
         }
       };
 

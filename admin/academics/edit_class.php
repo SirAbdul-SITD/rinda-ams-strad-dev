@@ -1,6 +1,7 @@
 <?php
 
 require('../settings.php');
+require_once __DIR__ . '/../../includes/class-rename.php';
 
 
 header('Content-Type: application/json; charset=utf-8');
@@ -24,7 +25,7 @@ if (isset($_POST['id']) && isset($_POST['newName'])) {
     }
 
     // Fetch the class's section
-    $query = "SELECT section_id FROM classes WHERE id = :classId";
+    $query = "SELECT section_id, class FROM classes WHERE id = :classId";
     $stmt = $pdo->prepare($query);
     $stmt->bindParam(':classId', $classId, PDO::PARAM_INT);
     $stmt->execute();
@@ -46,13 +47,16 @@ if (isset($_POST['id']) && isset($_POST['newName'])) {
         if ($existingClass) {
             $response = ['success' => false, 'message' => 'A class with the same name already exists in this section.'];
         } else {
-            // Update the class's name
+            // Update the class's name (materials are filed under the class name, so they follow it)
+            $pdo->beginTransaction();
+            class_rename_files($pdo, $classId, (string) $result['class'], $newName);
             $updateQuery = "UPDATE classes SET class = :newName, modified_by = :user WHERE id = :classId";
             $updateStmt = $pdo->prepare($updateQuery);
             $updateStmt->bindParam(':newName', $newName, PDO::PARAM_STR);
             $updateStmt->bindParam(':user', $user, PDO::PARAM_INT);
             $updateStmt->bindParam(':classId', $classId, PDO::PARAM_INT);
             $updateStmt->execute();
+            $pdo->commit();
 
             $response = ['success' => true, 'message' => 'Class name updated successfully.'];
         }

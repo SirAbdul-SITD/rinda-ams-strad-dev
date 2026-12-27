@@ -82,7 +82,8 @@ if (isset($_POST['route_id'], $_POST['student_id'], $_POST['amount_fare']) && pa
                       <tbody>
                         <?php
 
-                        $query = "SELECT s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, m.student_id, m.parent_id, m.route_id, m.status, m.paid_amount, m.payment_date, r.route, r.type, r.category, r.fare, p.student_id, p.parent_id FROM students s INNER JOIN parent_student p ON s.id = p.student_id INNER JOIN shuttle_members m ON m.student_id = s.id INNER JOIN routes r ON r.id = m.route_id WHERE s.status = 1 AND p.status = 1 AND p.parent_id = :user AND m.session = :session AND m.term = :term";
+                        // m.fare is the fare agreed when subscribing (the school's list shows the same).
+                        $query = "SELECT s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, m.student_id, m.parent_id, m.route_id, m.status, m.paid_amount, m.payment_date, r.route, r.type, r.category, m.fare, p.student_id, p.parent_id FROM students s INNER JOIN parent_student p ON s.id = p.student_id INNER JOIN shuttle_members m ON m.student_id = s.id LEFT JOIN routes r ON r.id = m.route_id WHERE s.status = 1 AND p.status = 1 AND p.parent_id = :user AND m.session = :session AND m.term = :term";
                         $stmt = $pdo->prepare($query);
                         $stmt->bindParam(':user', $user_id);
                         $stmt->bindParam(':session', $curr_session);
@@ -102,7 +103,7 @@ if (isset($_POST['route_id'], $_POST['student_id'], $_POST['amount_fare']) && pa
                             echo "<td>" . htmlspecialchars((string) $route['type'], ENT_QUOTES, 'UTF-8') . "</td>";
                             echo "<td>" . htmlspecialchars((string) $route['category'], ENT_QUOTES, 'UTF-8') . "</td>";
 
-                            $formatted_amount = '₦ ' . number_format($route['fare'], 2);
+                            $formatted_amount = '₦ ' . number_format((float) $route['fare'], 2);
 
 
                             echo "<td>" . $formatted_amount . "</td>";

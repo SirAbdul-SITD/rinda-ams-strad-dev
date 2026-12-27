@@ -1,10 +1,11 @@
 <?php
 // Messages > Support Tickets.
 //
-// Parents open tickets from the parent portal ("Help & Support"). Here the
-// school sees every ticket, replies, and moves it through
-// open → in progress → resolved / closed. The parent is emailed when the
-// school replies or changes the status.
+// Parents open tickets from the parent portal ("Help & Support"), teachers and
+// admins from "Help requests" in theirs. Here the school sees every ticket,
+// replies, and moves it through open → in progress → resolved / closed. The
+// person who asked is emailed when the school replies or closes it; staff also
+// get it in their portal messages.
 declare(strict_types=1);
 
 $pageTitle  = 'Support Tickets';
@@ -46,7 +47,8 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $action = (string) ($_POST['action'] ?? '');
     $ref = ticket_ref($id);
-    $portal = $SCH['parent_portal_url'] ? rtrim($SCH['parent_portal_url'], '/') . '/dashboard/support.php?id=' . $id : '';
+    ['label' => $portalName, 'url' => $portal] = ticket_asker_portal($pdo, $SCH, $ticket);
+    unset($_SESSION['attention_cache']); // the bell counts what is waiting: refresh it
 
     if ($action === 'reply') {
         $body = ticket_clean((string) ($_POST['body'] ?? ''), 5000, true);
@@ -64,12 +66,14 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo->commit();
         ticket_mail($SCH, [(string) $ticket['requester_email']],
             "Re: [$ref] " . $ticket['subject'],
-            "Dear " . ($ticket['requester_name'] ?: 'parent') . ",\n\n"
+            "Dear " . ($ticket['requester_name'] ?: ($ticket['requester_type'] === 'staff' ? 'colleague' : 'parent')) . ",\n\n"
             . $SCH['name'] . " has replied to your support request $ref:\n\n"
             . $body . "\n\n"
             . 'Status: ' . TICKET_STATUSES[$status][0] . "\n"
             . ($portal ? "\nView or reply: $portal\n" : '')
             . "\nThe " . $SCH['name'] . " Team\n");
+        ticket_staff_inbox($pdo, $ticket, "Reply to your help request $ref: " . $ticket['subject'],
+            $body . "\n\nStatus: " . TICKET_STATUSES[$status][0] . ".\nTo write back, open Help requests ($ref).");
         // Tickets that came from WhatsApp: answer on WhatsApp too while Meta allows free text (24 hours)
         $waNote = '';
         $wa = $ticket['category'] === 'whatsapp' ? msg_ticket_wa_last($pdo, $id) : null;
@@ -81,7 +85,7 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 $waNote = ' Not sent on WhatsApp: more than 24 hours have passed since their last WhatsApp message, so only email and the parent portal carry it.';
             }
         }
-        $back('success', 'Reply sent' . ($ticket['requester_email'] ? ' and the parent was emailed.' : '.') . $waNote, $id);
+        $back('success', 'Reply sent' . ($ticket['requester_email'] ? ' and ' . ($ticket['requester_type'] === 'staff' ? 'they were' : 'the parent was') . ' emailed.' : '.') . $waNote, $id);
     }
 
     if ($action === 'status') {
@@ -94,11 +98,13 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
             if (in_array($status, ['resolved', 'closed'], true)) {
                 ticket_mail($SCH, [(string) $ticket['requester_email']],
                     "[$ref] " . $ticket['subject'] . ' — ' . TICKET_STATUSES[$status][0],
-                    "Dear " . ($ticket['requester_name'] ?: 'parent') . ",\n\n"
+                    "Dear " . ($ticket['requester_name'] ?: ($ticket['requester_type'] === 'staff' ? 'colleague' : 'parent')) . ",\n\n"
                     . "Your support request $ref has been marked " . strtolower(TICKET_STATUSES[$status][0]) . ".\n"
-                    . "If you still need help, reply in the parent portal and we'll pick it up again.\n"
+                    . "If you still need help, reply in $portalName and we'll pick it up again.\n"
                     . ($portal ? "\n$portal\n" : '')
                     . "\nThe " . $SCH['name'] . " Team\n");
+                ticket_staff_inbox($pdo, $ticket, "Help request $ref: " . strtolower(TICKET_STATUSES[$status][0]),
+                    'Your help request "' . $ticket['subject'] . "\" ($ref) was marked " . strtolower(TICKET_STATUSES[$status][0]) . ".\nIf you still need help, open Help requests and write back.");
             }
         }
         $back('success', 'Status changed to ' . TICKET_STATUSES[$status][0] . '.', $id);
@@ -132,7 +138,7 @@ $replies = $ticket ? ticket_replies($pdo, $viewId) : [];
 $waFiles = $ticket && $ticket['category'] === 'whatsapp' ? msg_ticket_files($pdo, $viewId) : []; // photos / documents sent on WhatsApp
 
 $filter = (string) ($_GET['status'] ?? 'active');
-$counts = ['active' => 0, 'all' => 0] + array_fill_keys(array_keys(TICKET_STATUSES), 0);
+$counts = ['active' => 0, 'waiting' => 0, 'all' => 0] + array_fill_keys(array_keys(TICKET_STATUSES), 0);
 $list = [];
 if (!$dbError && !$ticket) {
     foreach ($pdo->query('SELECT status, COUNT(*) n FROM support_tickets GROUP BY status') as $r) {
@@ -142,7 +148,9 @@ if (!$dbError && !$ticket) {
             $counts['active'] += (int) $r['n'];
         }
     }
+    $counts['waiting'] = (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE status IN ('open','in_progress') AND last_reply_by = 'requester'")->fetchColumn();
     $where = match (true) {
+        $filter === 'waiting' => "t.status IN ('open','in_progress') AND t.last_reply_by = 'requester'",
         $filter === 'all' => '1',
         $filter === 'active' => "t.status IN ('open','in_progress')",
         isset(TICKET_STATUSES[$filter]) => 't.status = ' . $pdo->quote($filter),
@@ -202,7 +210,7 @@ require_once __DIR__ . '/sidebar.php';
                   <?php foreach ($replies as $r):
                       $school = $r['author_type'] === 'school'; ?>
                     <div class="ticket-msg <?= $school ? 'from-school' : 'from-parent' ?>">
-                      <div class="meta"><strong><?= $h($r['author_name'] ?: ($school ? 'School' : 'Parent')) ?></strong>
+                      <div class="meta"><strong><?= $h($r['author_name'] ?: ($school ? 'School' : ucfirst((string) $r['author_type']))) ?></strong>
                         <?= $school ? '<span class="badge badge-primary ml-1">School</span>' : '' ?> · <?= $h($fmtDate($r['created_at'])) ?></div>
                       <div class="body"><?= $h($r['body']) ?></div>
                       <?= msg_attachments_html($waFiles[(int) $r['id']] ?? [], 'attachment.php?id=') ?>
@@ -222,7 +230,7 @@ require_once __DIR__ . '/sidebar.php';
                   <div class="form-group">
                     <label for="replyBody" class="sr-only">Your reply</label>
                     <textarea class="form-control" id="replyBody" name="body" rows="5" maxlength="5000" required
-                      placeholder="Write your reply to <?= $h($ticket['requester_name'] ?: 'the parent') ?>…"></textarea>
+                      placeholder="Write your reply to <?= $h($ticket['requester_name'] ?: ($ticket['requester_type'] === 'staff' ? 'them' : 'the parent')) ?>…"></textarea>
                     <?php if ($ticket['category'] === 'whatsapp'): $waLast = msg_ticket_wa_last($pdo, (int) $ticket['id']); ?>
                       <small class="text-muted d-block mt-1"><span class="fe fe-message-circle"></span> This came in on WhatsApp. <?= $waLast && time() - $waLast['at'] < 86400 ? 'Your reply also goes back on WhatsApp (allowed until ' . $h(date('D g:ia', $waLast['at'] + 86400)) . ').' : 'More than 24 hours have passed since their last WhatsApp message, so WhatsApp will not carry your reply; email and the parent portal will.' ?></small>
                     <?php endif; ?>
@@ -241,7 +249,7 @@ require_once __DIR__ . '/sidebar.php';
                     </div>
                   </div>
                   <?php if ($ticket['requester_email']): ?>
-                    <p class="small text-muted mt-2 mb-0">The parent will be emailed at <?= $h($ticket['requester_email']) ?>.</p>
+                    <p class="small text-muted mt-2 mb-0"><?= $ticket['requester_type'] === 'staff' ? 'They' : 'The parent' ?> will be emailed at <?= $h($ticket['requester_email']) ?>.</p>
                   <?php endif; ?>
                 </form>
               </div>
@@ -306,13 +314,13 @@ require_once __DIR__ . '/sidebar.php';
           <div class="row align-items-center my-3">
             <div class="col">
               <h2 class="page-title mb-1">Support Tickets</h2>
-              <p class="text-muted mb-0">Questions and problems parents send from <strong>Help &amp; Support</strong> in the parent portal.</p>
+              <p class="text-muted mb-0">Questions and problems parents send from <strong>Help &amp; Support</strong>, and teachers and admins from <strong>Help requests</strong>, in their portals.</p>
             </div>
           </div>
           <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
 
           <ul class="nav nav-pills mb-3">
-            <?php foreach (['active' => 'Needs attention', 'open' => 'Open', 'in_progress' => 'In progress', 'resolved' => 'Resolved', 'closed' => 'Closed', 'all' => 'All'] as $k => $label): ?>
+            <?php foreach (['active' => 'Needs attention', 'waiting' => 'Awaiting our reply', 'open' => 'Open', 'in_progress' => 'In progress', 'resolved' => 'Resolved', 'closed' => 'Closed', 'all' => 'All'] as $k => $label): ?>
               <li class="nav-item"><a class="nav-link<?= $filter === $k ? ' active' : '' ?>" href="?status=<?= $k ?>"><?= $h($label) ?>
                 <span class="badge badge-<?= $filter === $k ? 'light' : 'secondary' ?> ml-1"><?= (int) ($counts[$k] ?? 0) ?></span></a></li>
             <?php endforeach; ?>
@@ -323,7 +331,7 @@ require_once __DIR__ . '/sidebar.php';
               <?php if (!$list): ?>
                 <div class="text-center text-muted py-5">
                   <span class="fe fe-life-buoy fe-32 d-block mb-2"></span>
-                  <?= $counts['all'] ? 'No tickets here.' : 'No support tickets yet. When a parent asks for help from the parent portal, it will appear here.' ?>
+                  <?= $counts['all'] ? 'No tickets here.' : 'No support tickets yet. When a parent or a member of staff asks for help in their portal, it will appear here.' ?>
                 </div>
               <?php else: ?>
                 <div class="table-responsive">
@@ -338,7 +346,7 @@ require_once __DIR__ . '/sidebar.php';
                               <span class="badge badge-pill badge-danger ml-1">Awaiting reply</span>
                             <?php endif; ?>
                             <div class="small text-muted"><?= (int) $t['reply_count'] ?> message(s)</div></td>
-                          <td><?= $h($t['requester_name'] ?: '—') ?></td>
+                          <td><?= $h($t['requester_name'] ?: '—') ?><?= $t['requester_type'] === 'staff' ? ' <span class="badge badge-light">Staff</span>' : '' ?></td>
                           <td class="small"><?= $h(TICKET_CATEGORIES[$t['category']] ?? $t['category']) ?></td>
                           <td class="small <?= $t['priority'] === 'high' ? 'prio-high' : '' ?>"><?= $h(TICKET_PRIORITIES[$t['priority']] ?? $t['priority']) ?></td>
                           <td><?= ticket_status_badge($t['status']) ?></td>

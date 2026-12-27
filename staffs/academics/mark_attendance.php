@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['class_id'], $_POST['a
         $in->execute([$class_id, $class_id]);
         $classStudents = array_map('intval', $in->fetchAll(PDO::FETCH_COLUMN));
         $find = $pdo->prepare('SELECT id FROM attendance WHERE student_id = ? AND class_id = ? AND date = ? ORDER BY id LIMIT 1');
-        $upd = $pdo->prepare('UPDATE attendance SET status = ?, marked_by = ? WHERE id = ?');
+        $upd = $pdo->prepare('UPDATE attendance SET status = ?, marked_by = ? WHERE student_id = ? AND class_id = ? AND date = ?');
         $ins = $pdo->prepare('INSERT INTO attendance (student_id, class_id, date, status, marked_by) VALUES (?, ?, ?, ?, ?)');
         $saved = 0; $skipped = 0;
         try {
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['class_id'], $_POST['a
                 $find->execute([$student_id, $class_id, $attendance_date]);
                 $existing = $find->fetchColumn();
                 if ($existing) {
-                    $upd->execute([$status, $user_id, $existing]);
+                    $upd->execute([$status, $user_id, $student_id, $class_id, $attendance_date]); // every row of that day, should it have been saved twice
                 } else {
                     $ins->execute([$student_id, $class_id, $attendance_date, $status, $user_id]);
                 }
@@ -82,6 +82,16 @@ if ($selClass && in_array($selClass, $classIds, true)) {
     $stmt = $pdo->prepare('SELECT id, firstName, lastName FROM students WHERE (class_id = ? OR `2ndClass_id` = ?) AND status = 1 ORDER BY firstName, lastName');
     $stmt->execute([$selClass, $selClass]);
     $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+// Marks already saved for this class and day: the form starts from them. (It used to start
+// with everyone Present, so opening a marked day and saving turned the absents into Present.)
+$marked = [];
+if ($students) {
+    $stmt = $pdo->prepare('SELECT student_id, status FROM attendance WHERE class_id = ? AND date = ? ORDER BY id');
+    $stmt->execute([$selClass, $selDate]);
+    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
+        $marked[(int) $r['student_id']] = $r['status'];
+    }
 }
 ?>
 <main role="main" class="main-content">
@@ -115,7 +125,7 @@ if ($selClass && in_array($selClass, $classIds, true)) {
           <input type="hidden" name="class_id" value="<?= $selClass ?>">
           <input type="hidden" name="attendance_date" value="<?= htmlspecialchars($selDate) ?>">
           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
-          <p class="text-muted">Marking attendance for <strong><?= htmlspecialchars(date('l, j F Y', strtotime($selDate))) ?></strong>.</p>
+          <p class="text-muted">Marking attendance for <strong><?= htmlspecialchars(date('l, j F Y', strtotime($selDate))) ?></strong>.<?php if ($marked): ?> This day has already been marked: the saved marks are shown, and saving again updates them.<?php endif; ?></p>
           <table class="table table-bordered">
             <thead>
               <tr>
@@ -130,7 +140,7 @@ if ($selClass && in_array($selClass, $classIds, true)) {
                   <td>
                     <select name="attendance[<?= (int) $student['id'] ?>]" class="form-control" required>
                       <option value="Present">Present</option>
-                      <option value="Absent">Absent</option>
+                      <option value="Absent"<?= ($marked[(int) $student['id']] ?? '') === 'Absent' ? ' selected' : '' ?>>Absent</option>
                     </select>
                   </td>
                 </tr>

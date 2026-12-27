@@ -5,8 +5,10 @@ require_once __DIR__ . '/../../includes/timetable.php';
 $page_title = 'Timetable | ' . ($SCH['name'] ?? 'Rinda');
 
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
-$st = $pdo->prepare("SELECT s.id, TRIM(CONCAT(s.firstName, ' ', s.lastName)) AS name, s.class_id, TRIM(c.class) AS class
+$st = $pdo->prepare("SELECT s.id, TRIM(CONCAT(s.firstName, ' ', s.lastName)) AS name, s.class_id, TRIM(c.class) AS class,
+        NULLIF(s.`2ndClass_id`, 0) AS second_id, TRIM(c2.class) AS second_class
     FROM parent_student p INNER JOIN students s ON s.id = p.student_id LEFT JOIN classes c ON c.id = s.class_id
+    LEFT JOIN classes c2 ON c2.id = s.`2ndClass_id`
     WHERE p.parent_id = ? AND p.status = 1 AND s.status = 1 ORDER BY s.firstName");
 $st->execute([$user_id]);
 $children = $st->fetchAll(PDO::FETCH_ASSOC);
@@ -41,6 +43,10 @@ $periods = timetable_periods($pdo);
                 <h5 class="mb-3"><?= $h($c['name']) ?> <small class="text-muted">&middot; <?= $h($c['class'] ?? '') ?></small></h5>
                 <?php if ($c['class_id']): timetable_render($periods, timetable_grid($pdo, 'class', (int) $c['class_id']), 'class');
                 else: ?><p class="text-muted mb-0">No class yet.</p><?php endif; ?>
+                <?php if ($c['second_id']): // the child's second (e.g. Islamiyya) class ?>
+                  <h6 class="mt-4 mb-3"><?= $h($c['second_class'] ?? '') ?></h6>
+                  <?php timetable_render($periods, timetable_grid($pdo, 'class', (int) $c['second_id']), 'class'); ?>
+                <?php endif; ?>
               </div>
             </div>
           <?php endforeach; ?>

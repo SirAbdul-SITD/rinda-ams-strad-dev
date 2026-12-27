@@ -9,6 +9,7 @@ $activePage = 'settings';
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/school-logo.php';
 require_once __DIR__ . '/../../includes/result-teacher.php';
+require_once __DIR__ . '/../academics/admission-number.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -47,6 +48,8 @@ foreach ($feeSections as $sec) {
     $feeIn[(int) $sec['id']] = isset($appFees[(int) $sec['id']]) ? (string) $appFees[(int) $sec['id']] : '';
 }
 $feeShow = fn($v) => $v === '' ? '' : rtrim(rtrim(number_format((float) $v, 2, '.', ''), '0'), '.');
+// Admission number prefix (app_settings). Blank = the automatic one.
+$admPrefixIn = admission_prefix_saved($pdo);
 $sessionRows = $pdo->query('SELECT session, status FROM sessions ORDER BY session DESC')->fetchAll(PDO::FETCH_ASSOC);
 $sessionNames = array_column($sessionRows, 'session');
 
@@ -112,6 +115,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
                 }
             }
+        }
+    }
+    if (is_string($_POST['admission_prefix'] ?? null)) {
+        $admPrefixIn = trim($_POST['admission_prefix']);
+        $admError = admission_prefix_error($admPrefixIn);
+        if ($admError !== '') {
+            $errors[] = $admError;
         }
     }
     $appFeesJson = null;
@@ -186,7 +196,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             class_teacher_record_term($pdo, $oldSession, $oldTerm, null, true);
         }
         try {
+            if ($admPrefixIn !== admission_prefix_saved($pdo)) {
+                // Made here, before the transaction: creating a table ends an open one.
+                $pdo->exec('CREATE TABLE IF NOT EXISTS app_settings (
+                    name VARCHAR(64) NOT NULL PRIMARY KEY,
+                    value TEXT NULL,
+                    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
+            }
             $pdo->beginTransaction();
+            if ($admPrefixIn !== admission_prefix_saved($pdo)) {
+                $pdo->prepare('INSERT INTO app_settings (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)')
+                    ->execute([ADMISSION_PREFIX_SETTING, $admPrefixIn]);
+            }
             $fields = [
                 'school_name' => $in['school_name'], 'email' => $in['email'], 'address' => $in['address'],
                 'curr_session' => $in['curr_session'], 'curr_term' => TERM_NAMES[$in['term_id']],
@@ -466,6 +487,21 @@ require_once __DIR__ . '/sidebar.php';
                   <?php endforeach; ?>
                 </div>
               <?php endif; ?>
+            </div>
+          </div>
+
+          <div class="card shadow mb-4" id="admissionNumbers">
+            <div class="card-header"><strong>Admission numbers</strong> <span class="text-muted small">for pupils admitted from now on</span></div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group col-md-6 mb-0">
+                  <label for="admission_prefix">Prefix</label>
+                  <input type="text" class="form-control" id="admission_prefix" name="admission_prefix" maxlength="20"
+                    pattern="[A-Za-z0-9][A-Za-z0-9\/._\-]*" title="Letters, numbers, and / - . _"
+                    placeholder="<?= $h(admission_prefix_default($pdo)) ?>" value="<?= $h($admPrefixIn) ?>">
+                  <small class="form-text text-muted">The next pupil gets <strong><?= $h(next_admission_no($pdo)) ?></strong>. Leave blank to use <?= $h(admission_prefix_default($pdo)) ?>. Pupils who already have a number keep it.</small>
+                </div>
+              </div>
             </div>
           </div>
 

@@ -12,9 +12,9 @@ $user_id = $_SESSION['user_id'];
 try {
     // Get recent leave requests (last 5) - with fallback if join fails
     try {
-        $sql = "SELECT la.explanatory_note, la.start_date, la.end_date, la.status, lc.category 
+        $sql = "SELECT la.explanatory_note, la.start_date, la.end_date, la.days, la.status, COALESCE(lc.category, 'Leave') AS category, lc.days AS cat_days 
                 FROM leave_applications la
-                INNER JOIN leave_categories lc ON la.category_id = lc.id
+                LEFT JOIN leave_categories lc ON la.category_id = lc.id
                 WHERE la.staff_id = ? 
                 ORDER BY la.id DESC 
                 LIMIT 5";
@@ -34,18 +34,12 @@ try {
     }
 
     // Format dates
+    require_once __DIR__ . '/../../includes/hr-self.php';
     foreach ($leaves as &$leave) {
+        $end = hr_self_leave_end($leave) ?? $leave['start_date']; // requests without a last day end after the category's days
         $leave['start_date'] = date('M d, Y', strtotime($leave['start_date']));
-        // Use end_date if it exists, otherwise calculate based on start date
-        if (!empty($leave['end_date'])) {
-            $leave['end_date'] = date('M d, Y', strtotime($leave['end_date']));
-        } else {
-            // For leave applications without end_date, we'll use the category days to calculate end date
-            $start_date = new DateTime($leave['start_date']);
-            $end_date = clone $start_date;
-            $end_date->add(new DateInterval('P1D')); // Default to 1 day
-            $leave['end_date'] = $end_date->format('M d, Y');
-        }
+        $leave['end_date'] = date('M d, Y', strtotime($end));
+        unset($leave['days'], $leave['cat_days']);
     }
 
     echo json_encode([

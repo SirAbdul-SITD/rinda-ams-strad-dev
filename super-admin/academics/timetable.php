@@ -77,10 +77,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($id > 0) {
                     $pdo->prepare('UPDATE timetable_periods SET label = ?, start_time = ?, end_time = ?, is_break = ? WHERE id = ?')
                         ->execute([$label, $start, $end, $isBreak, $id]);
+                    // Lessons already placed in a period that becomes a break are kept but not
+                    // shown, so they come back if it is made a lesson again.
+                    $kept = 0;
                     if ($isBreak) {
-                        $pdo->prepare('DELETE FROM timetable_entries WHERE period_id = ?')->execute([$id]);
+                        $c = $pdo->prepare('SELECT COUNT(*) FROM timetable_entries WHERE period_id = ?');
+                        $c->execute([$id]);
+                        $kept = (int) $c->fetchColumn();
                     }
-                    $result = ['type' => 'success', 'message' => "$label saved."];
+                    $result = ['type' => 'success', 'message' => "$label saved."
+                        . ($kept ? " It is now a break, so its $kept lesson" . ($kept === 1 ? ' is' : 's are') . ' hidden from the timetables.' : '')];
                 } else {
                     $pdo->prepare('INSERT INTO timetable_periods (label, start_time, end_time, is_break) VALUES (?, ?, ?, ?)')
                         ->execute([$label, $start, $end, $isBreak]);
@@ -124,9 +130,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 if ($tid !== null) {
                     if (!isset($teachers[$tid])) {
+                        // A teacher whose account was disabled may stay in the slot they already hold.
+                        $k = $pdo->prepare("SELECT TRIM(CONCAT(s.first_name, ' ', s.last_name)) FROM timetable_entries e JOIN staffs s ON s.id = e.teacher_id
+                                WHERE e.class_id = ? AND e.day = ? AND e.period_id = ? AND e.teacher_id = ?");
+                        $k->execute([$cid, $day, $pid, $tid]);
+                        if (($kept = $k->fetchColumn()) !== false) {
+                            $teachers[$tid] = (string) $kept;
+                        }
+                    }
+                    if (!isset($teachers[$tid])) {
                         throw new RuntimeException('Choose an active member of staff.');
                     }
-                    $c = $pdo->prepare('SELECT class_id FROM timetable_entries WHERE teacher_id = ? AND day = ? AND period_id = ? AND class_id <> ? LIMIT 1');
+                    $c = $pdo->prepare('SELECT e.class_id FROM timetable_entries e INNER JOIN classes k ON k.id = e.class_id AND k.status = 1
+                            WHERE e.teacher_id = ? AND e.day = ? AND e.period_id = ? AND e.class_id <> ? LIMIT 1');
                     $c->execute([$tid, $day, $pid, $cid]);
                     if (($busy = $c->fetchColumn()) !== false) {
                         throw new RuntimeException("{$teachers[$tid]} already teaches " . ($classes[(int) $busy] ?? 'another class') . " on $slot.");
@@ -170,14 +186,17 @@ $periods = timetable_periods($pdo);
 $subjects = [];
 $subjectTeacher = [];
 if ($view === 'class' && $classId) {
-    $st = $pdo->prepare('SELECT id, TRIM(subject) AS subject FROM subjects WHERE class_id = ? ORDER BY subject');
-    $st->execute([(string) $classId]);
+    $st = $pdo->prepare('SELECT id, TRIM(subject) AS subject FROM subjects WHERE class_id = ?
+        AND (status = 1 OR id IN (SELECT subject_id FROM timetable_entries WHERE class_id = ? AND subject_id IS NOT NULL)) ORDER BY subject');
+    $st->execute([(string) $classId, $classId]);
     $subjects = $st->fetchAll(PDO::FETCH_KEY_PAIR);
     if ($subjects) {
-        // The teacher assigned to each subject, to pre-fill the editor.
+        // The teacher assigned to each subject, to pre-fill the editor (kept in
+        // either of two places, see includes/subject-teacher.php).
         $in = implode(',', array_fill(0, count($subjects), '?'));
-        $st = $pdo->prepare("SELECT subject_id, teacher_id FROM assigned_subjects WHERE subject_id IN ($in) ORDER BY id");
-        $st->execute(array_keys($subjects));
+        $st = $pdo->prepare("SELECT subject_id, teacher_id FROM assigned_subjects WHERE subject_id IN ($in)
+            UNION ALL SELECT id, assigned FROM subjects WHERE id IN ($in) AND assigned > 0");
+        $st->execute(array_merge(array_keys($subjects), array_keys($subjects)));
         foreach ($st as $r) {
             $subjectTeacher[(int) $r['subject_id']] = (int) $r['teacher_id'];
         }
@@ -189,7 +208,24 @@ if ($view === 'class' && $classId) {
 } elseif ($view === 'teacher' && $teacherId) {
     $grid = timetable_grid($pdo, 'teacher', $teacherId);
 }
-$lessonCount = count(array_filter($periods, fn($p) => !$p['is_break']));
+// Lessons that still name a teacher who has left or a subject that was removed.
+$outdated = [];
+if ($view === 'class' && $classId) {
+    foreach ($periods as $p) {
+        foreach (TIMETABLE_DAYS as $d => $dayName) {
+            $e = $p['is_break'] ? null : ($grid[$d][(int) $p['id']] ?? null);
+            if (!$e) {
+                continue;
+            }
+            if ($e['teacher_id'] && !isset($teachers[(int) $e['teacher_id']])) {
+                $outdated[] = "$dayName, {$p['label']}: " . ($e['teacher'] ?: 'the teacher') . ' is no longer active';
+            }
+            if ($e['subject_id'] && (int) ($e['subject_status'] ?? 0) !== 1) {
+                $outdated[] = "$dayName, {$p['label']}: " . ($e['subject'] ?: 'the subject') . ' was removed from this class';
+            }
+        }
+    }
+}
 
 require_once __DIR__ . '/../includes/head.php';
 require_once __DIR__ . '/../includes/topbar.php';
@@ -334,6 +370,11 @@ echo timetable_css();
                 <span class="text-muted small no-print">This class has no subjects yet; add them under Subjects. Activities can still be added.</span>
               <?php endif; ?>
             </div>
+            <?php if ($outdated): ?>
+              <div class="alert alert-warning no-print">These lessons need a change:
+                <ul class="mb-0 pl-3"><?php foreach ($outdated as $o): ?><li><?= $h($o) ?></li><?php endforeach; ?></ul>
+              </div>
+            <?php endif; ?>
             <?php timetable_render($periods, $grid, 'class', true); ?>
           </div>
         </div>
@@ -423,6 +464,11 @@ $(function () {
     var d = $(td).data(), f = $('#slotForm');
     f.find('[name=day]').val(d.day); f.find('[name=period_id]').val(d.period);
     $('#s_subject').val(d.subject ? String(d.subject) : '');
+    // The slot's own teacher stays selectable even when that account is disabled.
+    $('#s_teacher option.js-kept').remove();
+    if (d.teacher && !$('#s_teacher option[value="' + d.teacher + '"]').length) {
+      $('#s_teacher').append($('<option class="js-kept"></option>').val(String(d.teacher)).text((d.teacherName || 'Current teacher') + ' (inactive)'));
+    }
     $('#s_teacher').val(d.teacher ? String(d.teacher) : '');
     $('#s_note').val(d.note || '');
     $('#slotClear').toggle(!!(d.subject || d.note));

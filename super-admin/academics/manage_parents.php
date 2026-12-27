@@ -154,7 +154,7 @@ if (isset($_POST['id'])) {
 
       try {
         // Query the parent_student table to get parent IDs associated with the student ID
-        $sql = "SELECT parent_id FROM parent_student WHERE student_id = :student_id AND status = 1";
+        $sql = "SELECT DISTINCT parent_id FROM parent_student WHERE student_id = :student_id AND status = 1";
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':student_id', $student_id);
         $stmt->execute();
@@ -166,10 +166,11 @@ if (isset($_POST['id'])) {
           $parent_id = $row['parent_id'];
           $sql_parent = "SELECT p.id, p.firstName, p.lastName, p.email, p.phoneNumber, p.occupation, ps.relationship_type
                            FROM parents p
-                           INNER JOIN parent_student ps ON p.id = ps.parent_id
+                           INNER JOIN parent_student ps ON p.id = ps.parent_id AND ps.student_id = :student_id AND ps.status = 1
                            WHERE p.id = :parent_id AND p.status = 1";
           $stmt_parent = $pdo->prepare($sql_parent);
           $stmt_parent->bindParam(':parent_id', $parent_id);
+          $stmt_parent->bindParam(':student_id', $student_id);
           $stmt_parent->execute();
           $parent = $stmt_parent->fetch(PDO::FETCH_ASSOC);
           if ($parent) {

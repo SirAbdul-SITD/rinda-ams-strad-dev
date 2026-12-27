@@ -1,5 +1,6 @@
 <?php require '../settings.php'; ?>
 <?php require_once __DIR__ . '/../../includes/marks-lookup.php'; ?>
+<?php require_once __DIR__ . '/../../includes/result-class.php'; ?>
 <!doctype html>
 <html lang="en">
 
@@ -183,11 +184,7 @@
 
                     if ($student) {
 
-                      $query_subjects = "SELECT s.id AS subject_id, s.subject, c.class FROM subjects s INNER JOIN classes c ON s.class_id = c.id WHERE s.class_id = :class_id";
-                      $stmt_subjects = $pdo->prepare($query_subjects);
-                      $stmt_subjects->bindParam(':class_id', $class_id, PDO::PARAM_INT);
-                      $stmt_subjects->execute();
-                      $subjects = $stmt_subjects->fetchAll(PDO::FETCH_ASSOC);
+                      $subjects = result_subjects($pdo, $class_id, $session, $term);
 
                       if ($subjects) {
                         ?>

@@ -10,14 +10,10 @@ if (!isset($_SESSION['user_id'])) {
 $user_id = $_SESSION['user_id'];
 
 try {
-    // Get recent attendance records (last 5 days)
-    $sql = "SELECT date, status FROM staffs_attendance 
-            WHERE staff_id = ? 
-            ORDER BY date DESC 
-            LIMIT 5";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([$user_id]);
-    $attendance = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    // The last 5 days with attendance or approved leave
+    require_once __DIR__ . '/../../includes/hr-self.php';
+    $attendance = array_map(fn($r) => ['date' => $r['date'], 'status' => $r['leave'] ? 'on leave' : $r['status']],
+        array_slice(hr_self_attendance($pdo, (int) $user_id)['days'], 0, 5));
 
     // Format dates
     foreach ($attendance as &$record) {

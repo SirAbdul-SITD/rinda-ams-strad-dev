@@ -41,7 +41,7 @@ require_once __DIR__ . '/sidebar.php';
         <?= dash_header('Messages', 'Help requests, notices and messages to parents and staff') ?>
 
         <div class="row">
-          <?= dash_kpi('Help requests', number_format($awaiting), $awaiting ? 'Waiting for your reply · ' . count($ticketRows) . ' open' : count($ticketRows) . ' open, all answered', 'life-buoy', $awaiting ? 'warning' : 'success', 'support-tickets.php') ?>
+          <?= dash_kpi('Help requests', number_format($awaiting), $awaiting ? 'Waiting for your reply · ' . count($ticketRows) . ' open' : count($ticketRows) . ' open, all answered', 'life-buoy', $awaiting ? 'warning' : 'success', $awaiting ? 'support-tickets.php?status=waiting' : 'support-tickets.php') ?>
           <?= dash_kpi('Parents by email', $parentsTotal ? round($parentsEmail / $parentsTotal * 100) . '%' : '—', "$parentsEmail of $parentsTotal have an email address", 'mail', 'primary', 'parent-contacts.php', $parentsTotal ? round($parentsEmail / $parentsTotal * 100) : null) ?>
           <?= dash_kpi('Parents by phone', $parentsTotal ? round($parentsPhone / $parentsTotal * 100) . '%' : '—', "$parentsPhone of $parentsTotal have a phone number", 'phone', 'info', 'parent-contacts.php', $parentsTotal ? round($parentsPhone / $parentsTotal * 100) : null) ?>
           <?= dash_kpi('Staff messages', number_format($staffMsgs), 'Sent in the last 30 days', 'send', 'success', 'staff-contacts.php') ?>

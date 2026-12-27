@@ -151,7 +151,7 @@
                     <div class=\"dropdown-menu dropdown-menu-right\">
                       <a class=\"dropdown-item view-items-link\" data-order-id=\"{$order['id']}\" href=\"#\">View Items</a>
                       <a class=\"dropdown-item change-status-link\" data-order-id=\"{$order['id']}\" href=\"#\">Change label</a>
-                      <a class=\"dropdown-item\" href=\"#\">Send Receipt</a>
+                      <a class=\"dropdown-item send-receipt-link\" data-order-id=\"{$order['id']}\" href=\"#\">Send Receipt</a>
                     </div>
                   </div>
                 </td>";
@@ -500,7 +500,7 @@
                     <div class="dropdown-menu dropdown-menu-right">
                         <a class="dropdown-item view-items-link" data-order-id="${esc(order.id)}" href="#">View Items</a>
                         <a class="dropdown-item change-status-link" data-order-id="${esc(order.id)}" href="#">Change label</a>
-                        <a class="dropdown-item" href="#">Send Receipt</a>
+                        <a class="dropdown-item send-receipt-link" data-order-id="${esc(order.id)}" href="#">Send Receipt</a>
                     </div>
                 </div>
             </td>
@@ -552,6 +552,15 @@
           console.error('Error fetching order items:', error);
         }
       });
+    });
+
+
+    // "Send Receipt": completed orders only (the server checks)
+    $(document).on('click', '.send-receipt-link', function (e) {
+      e.preventDefault();
+      $.post('send-receipt.php', { order_id: $(this).data('order-id') }, function (r) {
+        displayPopup(r.message, r.success);
+      }, 'json').fail(function () { displayPopup('The receipt could not be sent.', false); });
     });
 
 

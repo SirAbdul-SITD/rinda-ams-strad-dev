@@ -24,6 +24,7 @@
 
 require_once __DIR__ . '/messages.php';
 require_once __DIR__ . '/channels.php';
+require_once __DIR__ . '/upload-limit.php';
 require_once __DIR__ . '/../super-admin/messages/messaging.php';
 
 if (!function_exists('msg_dispatch')) {
@@ -534,6 +535,10 @@ if (!function_exists('msg_dispatch')) {
             return null;
         }
         $next = (new DateTime($runAt))->modify($step);
+        if ($every === 'monthly' && (int) $next->format('n') !== (int) (new DateTime($runAt))->format('n') % 12 + 1) {
+            // 31 January + 1 month would land in March: use the last day of the next month instead
+            $next->modify('last day of previous month');
+        }
         if ($until && $next->format('Y-m-d') > $until) {
             return null;
         }
@@ -687,6 +692,10 @@ if (!function_exists('msg_dispatch')) {
             header('Location: message-class.php', true, 303);
             exit;
         };
+        $tooLarge = upload_too_large((string) $sender['type']);
+        if ($tooLarge !== '') {
+            $back('danger', $tooLarge);
+        }
         $mine = 'sender_type = ? AND sender_id = ?';
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cancel_schedule'])) {
             if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {

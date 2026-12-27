@@ -1,5 +1,6 @@
 <?php
 require '../settings.php';
+header('Content-Type: application/json; charset=utf-8');
 
 // Check if the section value is set and not empty
 if (isset($_POST['section_id']) && !empty($_POST['section_id'])) {

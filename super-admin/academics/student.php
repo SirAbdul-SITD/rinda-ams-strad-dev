@@ -450,6 +450,10 @@ try {
                         <div class="alert alert-warning mb-0">Student data not found.</div>
                       </div>
                     <?php endif; ?>
+                    <?php if (!empty($student['id'])) {
+                      require_once __DIR__ . '/../../includes/student-fees.php';
+                      echo '<div class="col-12 mt-3">' . student_fees_card($pdo, (int) $student['id'], (string) $curr_session, (int) $term) . '</div>';
+                    } ?>
 
                   </div>
                 </div>

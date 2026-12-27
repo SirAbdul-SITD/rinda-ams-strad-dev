@@ -148,7 +148,7 @@ if (isset($_GET['print'])) {
 $students = [];
 if ($classId) {
     $st = $pdo->prepare("SELECT id, TRIM(CONCAT(firstName, ' ', lastName)) AS name, admission_no, photo
-        FROM students WHERE status = 1 AND (class_id = ? OR (multiClass = 1 AND `2ndClass_id` = ?)) ORDER BY firstName, lastName");
+        FROM students WHERE status = 1 AND (class_id = ? OR `2ndClass_id` = ?) ORDER BY firstName, lastName");
     $st->execute([$classId, $classId]);
     $students = $st->fetchAll(PDO::FETCH_ASSOC);
 }

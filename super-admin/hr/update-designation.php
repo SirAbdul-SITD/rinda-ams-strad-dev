@@ -33,6 +33,9 @@ if (!isset($designationId) || $_SERVER['REQUEST_METHOD'] !== 'POST' || $designat
         $response = ['success' => false, 'message' => 'Designation with the same name already exists!'];
     } else {
         // Update the designation
+        $old = $pdo->prepare('SELECT department_id FROM designations WHERE id = ?');
+        $old->execute([$designationId]);
+        $oldDepartment = (int) $old->fetchColumn();
         $query = "UPDATE designations SET `designation` = :name, `salary` = :salary, `department_id` = :departmentId, `modified_by` = :user WHERE `id` = :id";
         $stmt = $pdo->prepare($query);
         $stmt->bindParam(':name', $name, PDO::PARAM_STR);
@@ -41,6 +44,12 @@ if (!isset($designationId) || $_SERVER['REQUEST_METHOD'] !== 'POST' || $designat
         $stmt->bindParam(':user', $user, PDO::PARAM_INT);
         $stmt->bindParam(':id', $designationId, PDO::PARAM_INT);
         $stmt->execute();
+
+        // A designation moved to another department takes the staff who hold it along.
+        if ($oldDepartment !== $departmentId) {
+            $pdo->prepare('UPDATE staffs SET department_id = ? WHERE designation_id = ? AND (department_id = ? OR department_id IS NULL)')
+                ->execute([$departmentId, $designationId, $oldDepartment]);
+        }
 
         // Success message
         $response = ['success' => true, 'message' => 'Designation updated successfully.'];

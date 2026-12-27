@@ -259,6 +259,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $dt2 = DateTime::createFromFormat('Y-m-d', $end_date);
             if (!$dt2 || $dt2->format('Y-m-d') !== $end_date)
                 throw new Exception('Invalid end date');
+            if ($end_date < $start_date)
+                throw new Exception('The end date is before the start date');
         }
 
         $pdo->beginTransaction();

@@ -306,7 +306,7 @@
                   try {
                     $query = "SELECT s.id, s.first_name, s.last_name, s.email, d.department 
                               FROM staffs s 
-                              LEFT JOIN departments d ON s.department_id = d.id 
+                              LEFT JOIN departments d ON d.id = COALESCE(s.department_id, (SELECT dz.department_id FROM designations dz WHERE dz.id = s.designation_id)) 
                               WHERE s.status = 1
                               ORDER BY s.first_name, s.last_name";
                     $stmt = $pdo->query($query);
@@ -418,7 +418,7 @@
                   try {
                     $query = "SELECT s.id, s.first_name, s.last_name, s.email, d.department 
                               FROM staffs s 
-                              LEFT JOIN departments d ON s.department_id = d.id 
+                              LEFT JOIN departments d ON d.id = COALESCE(s.department_id, (SELECT dz.department_id FROM designations dz WHERE dz.id = s.designation_id)) 
                               WHERE s.status = 1
                               ORDER BY s.first_name, s.last_name";
                     $stmt = $pdo->query($query);

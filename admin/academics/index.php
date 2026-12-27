@@ -51,7 +51,7 @@ $subjectsNoTeacher = dash_int($pdo,
 $staff = dash_int($pdo, 'SELECT COUNT(*) FROM staffs WHERE status = 1');
 $parents = dash_int($pdo, 'SELECT COUNT(*) FROM parents WHERE status = 1');
 $noParent = dash_int($pdo,
-    'SELECT COUNT(*) FROM students s WHERE s.status = 1 AND NOT EXISTS (SELECT 1 FROM parent_student ps WHERE ps.student_id = s.id)');
+    'SELECT COUNT(*) FROM students s WHERE s.status = 1 AND NOT EXISTS (SELECT 1 FROM parent_student ps WHERE ps.student_id = s.id AND ps.status = 1)');
 $noClass = dash_int($pdo, 'SELECT COUNT(*) FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.status = 1 AND c.id IS NULL');
 
 // ---- Attendance today (marked by class teachers in the staff portal)
@@ -101,6 +101,7 @@ require __DIR__ . '/../includes/page-top.php';
     <div class="col-12">
       <?= dash_header('Academics', date('l, j F Y') . ' · ' . dash_term_label((int) ($term ?? 1), (string) ($curr_session ?? ''))) ?>
 
+      <?php require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'staffs'); ?>
       <div class="row">
         <?= dash_kpi('Students', number_format($students), $genderNote, 'users', 'info', 'all-students.php') ?>
         <?= dash_kpi('Classes', number_format($classes), $noTeacher ? dash_plural($noTeacher, 'class', 'classes') . ' without a teacher' : 'All have a class teacher', 'layers', 'success', 'all-classes.php') ?>

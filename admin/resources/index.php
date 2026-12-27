@@ -19,22 +19,22 @@ foreach (dash_rows($pdo, 'SELECT status, COUNT(*) AS n FROM lesson_notes GROUP B
     $noteCounts[(string) $r['status']] = (int) $r['n'];
 }
 $byType = [];
-foreach (dash_rows($pdo, 'SELECT type, COUNT(*) AS n FROM files GROUP BY type') as $r) {
+foreach (dash_rows($pdo, 'SELECT type, COUNT(*) AS n FROM files WHERE type <> \'other\' GROUP BY type') as $r) {
     $byType[(string) $r['type']] = (int) $r['n'];
 }
 $total = array_sum($byType);
 $byAudience = ['management' => 0, 'teachers' => 0, 'parents' => 0];
-foreach (dash_rows($pdo, "SELECT COALESCE(audience, 'teachers') AS a, COUNT(*) AS n FROM files GROUP BY a") as $r) {
+foreach (dash_rows($pdo, "SELECT COALESCE(audience, 'teachers') AS a, COUNT(*) AS n FROM files WHERE type <> 'other' GROUP BY a") as $r) {
     $byAudience[(string) $r['a']] = (int) $r['n'];
 }
-$new30 = dash_int($pdo, 'SELECT COUNT(*) FROM files WHERE uploaded_at >= CURDATE() - INTERVAL 30 DAY');
-$noClass = dash_int($pdo, "SELECT COUNT(*) FROM files WHERE audience = 'parents' AND (class IS NULL OR class = '')");
-$recent = dash_rows($pdo, 'SELECT id, title, type, class, subject, topic, audience, uploaded_at FROM files ORDER BY uploaded_at DESC, id DESC LIMIT 8');
+$new30 = dash_int($pdo, "SELECT COUNT(*) FROM files WHERE type <> 'other' AND uploaded_at >= CURDATE() - INTERVAL 30 DAY");
+$noClass = dash_int($pdo, "SELECT COUNT(*) FROM files WHERE type <> 'other' AND audience = 'parents' AND (class IS NULL OR class = '')");
+$recent = dash_rows($pdo, 'SELECT id, title, type, class, subject, topic, audience, uploaded_at FROM files WHERE type <> \'other\' ORDER BY uploaded_at DESC, id DESC LIMIT 8');
 $asgOpen = dash_int($pdo, 'SELECT COUNT(*) FROM assignments WHERE due_date IS NULL OR due_date >= CURDATE()');
 
 $attention = [];
 if ($noClass > 0) {
-    $attention[] = ['level' => 'warning', 'icon' => 'users', 'href' => 'materials.php?audience=parents', 'text' => dash_plural($noClass, 'parent material') . ' with no class set (no parent can see them)'];
+    $attention[] = ['level' => 'warning', 'icon' => 'users', 'href' => 'materials.php?audience=parents', 'text' => dash_plural($noClass, 'parent material') . ' with no class set (every parent can see them)'];
 }
 if ($waitingNotes) {
     $attention[] = ['level' => 'warning', 'icon' => 'book-open', 'href' => $ac . 'lesson-notes.php?tab=review', 'text' => dash_plural(count($waitingNotes), 'lesson note') . ' waiting for approval'];

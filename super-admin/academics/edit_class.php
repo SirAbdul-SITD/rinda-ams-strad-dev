@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require('../settings.php');
+require_once __DIR__ . '/../../includes/class-rename.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -71,15 +72,22 @@ try {
         respond(['success' => false, 'message' => 'A class with the same name already exists in this section.'], 409);
     }
 
-    // Update
+    // Update (materials are filed under the class name, so they follow the new name)
+    $pdo->beginTransaction();
+    class_rename_files($pdo, $classId, (string) $row['class'], $newName);
     $upd = $pdo->prepare("UPDATE classes SET class = :class, modified_by = :user WHERE id = :id");
     $upd->execute([
         ':class' => $newName,
         ':user' => $user,
         ':id' => $classId,
     ]);
+    $pdo->commit();
 
     respond(['success' => true, 'message' => 'Class name updated successfully.']);
 } catch (Throwable $e) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+    error_log('edit_class: ' . $e->getMessage());
     respond(['success' => false, 'message' => 'Error occurred. Please contact Admin.'], 500);
 }

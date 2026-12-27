@@ -486,13 +486,19 @@ if (!function_exists('hr_ensure')) {
         ];
     }
 
-    /** Removes unpaid payroll rows (and undoes their penalty / loan links). Paid rows are never touched. */
-    function hr_discard_pending(PDO $pdo, string $month, ?int $departmentId = null): int
+    /**
+     * Removes unpaid payroll rows (and undoes their penalty / loan links). Paid rows are never touched.
+     * $activeOnly leaves the payslips of disabled staff alone (a recalculation would not make them again).
+     */
+    function hr_discard_pending(PDO $pdo, string $month, ?int $departmentId = null, bool $activeOnly = false): int
     {
         $sql = "SELECT p.id FROM payroll p JOIN staffs s ON s.id = p.staff_id
                 LEFT JOIN designations ds ON ds.id = s.designation_id
                 WHERE p.month = ? AND p.status = 'pending'";
         $args = [$month . '-01'];
+        if ($activeOnly) {
+            $sql .= ' AND s.status = 1';
+        }
         if ($departmentId) {
             $sql .= ' AND COALESCE(s.department_id, ds.department_id) = ?';
             $args[] = $departmentId;
@@ -541,7 +547,7 @@ if (!function_exists('hr_ensure')) {
         $pdo->beginTransaction();
         try {
             if ($recalculate) {
-                hr_discard_pending($pdo, $month, $departmentId);
+                hr_discard_pending($pdo, $month, $departmentId, true);
             }
             $sql = "SELECT s.id, CONCAT(s.first_name, ' ', s.last_name) AS name FROM staffs s
                     LEFT JOIN designations ds ON ds.id = s.designation_id
@@ -610,9 +616,10 @@ if (!function_exists('hr_ensure')) {
             return 0;
         }
         $n = 0;
+        $paid = [];
         $pdo->beginTransaction();
         try {
-            $get = $pdo->prepare("SELECT id, net_salary FROM payroll WHERE id = ? AND status = 'pending' FOR UPDATE");
+            $get = $pdo->prepare("SELECT id, staff_id, month, net_salary FROM payroll WHERE id = ? AND status = 'pending' FOR UPDATE");
             $upd = $pdo->prepare("UPDATE payroll SET status = 'paid', payment_date = ? WHERE id = ?");
             $pay = $pdo->prepare("INSERT INTO payroll_payments (payroll_id, amount, payment_date, payment_method, reference_number, status)
                                   VALUES (?, ?, ?, ?, ?, 'completed')");
@@ -632,6 +639,7 @@ if (!function_exists('hr_ensure')) {
                 $upd->execute([$date, $id]);
                 $pay->execute([$id, $row['net_salary'], $date, $method, $reference !== '' ? $reference : null]);
                 $pen->execute([$id]);
+                $paid[] = $row;
                 $n++;
             }
             $pdo->commit();
@@ -639,7 +647,52 @@ if (!function_exists('hr_ensure')) {
             $pdo->rollBack();
             throw $e;
         }
+        foreach ($paid as $row) {
+            $m = date('F Y', strtotime((string) $row['month']));
+            hr_notify_staff($pdo, (int) $row['staff_id'], "Your $m payslip is ready",
+                "Your pay for $m has been marked as paid. Open Profile > My Payslips to see the details.");
+        }
         return $n;
+    }
+
+    /**
+     * What a staff member is still responsible for, in words ('' when nothing): shown when their
+     * account is disabled, because classes, subjects and timetable stay theirs until reassigned.
+     */
+    function hr_staff_duties(PDO $pdo, int $staffId): string
+    {
+        $names = function (string $sql) use ($pdo, $staffId): array {
+            try {
+                $st = $pdo->prepare($sql);
+                $st->execute([$staffId]);
+                return $st->fetchAll(PDO::FETCH_COLUMN);
+            } catch (Throwable $e) {
+                return []; // a table this school does not have yet
+            }
+        };
+        $out = [];
+        if ($v = $names('SELECT DISTINCT c.class FROM assigned_classes a JOIN classes c ON c.id = a.class_id AND c.status = 1 WHERE a.teacher_id = ? ORDER BY 1')) {
+            $out[] = 'class teacher of ' . implode(', ', $v);
+        }
+        if ($v = $names('SELECT DISTINCT sb.subject FROM subjects sb WHERE ? IN (sb.assigned, (SELECT x.teacher_id FROM assigned_subjects x WHERE x.subject_id = sb.id ORDER BY x.id DESC LIMIT 1)) AND sb.status = 1 ORDER BY 1')) {
+            $out[] = 'teacher of ' . count($v) . (count($v) === 1 ? ' subject (' : ' subjects (') . implode(', ', array_slice($v, 0, 6)) . (count($v) > 6 ? ', ...' : '') . ')';
+        }
+        $n = (int) ($names('SELECT COUNT(*) FROM timetable_entries WHERE teacher_id = ?')[0] ?? 0);
+        if ($n) {
+            $out[] = "$n timetable " . ($n === 1 ? 'period' : 'periods');
+        }
+        return implode('; ', $out);
+    }
+
+    /** A notice in the staff member's own inbox (the bell). Never stops the action that caused it. */
+    function hr_notify_staff(PDO $pdo, int $staffId, string $subject, string $message): void
+    {
+        try {
+            $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)')
+                ->execute([$staffId, mb_substr($subject, 0, 255), $message]);
+        } catch (Throwable $e) {
+            error_log('hr_notify_staff: ' . $e->getMessage());
+        }
     }
 
     /** One saved payslip with its lines, or null. */
@@ -907,10 +960,12 @@ if (!function_exists('hr_ensure')) {
         $days = hr_leave_row_days($r);
         $end = hr_leave_end($r['start_date'], $r['end_date'] ?: null, $r['days'] !== null ? (int) $r['days'] : null, $r['cat_days'] !== null ? (int) $r['cat_days'] : null);
         $what = ($r['category'] ?: 'Leave') . ' (' . hr_leave_span($r['start_date'], $end, $days) . ')';
+        hr_notify_staff($pdo, (int) $r['staff_id'], 'Your leave request has been ' . $decision,
+            "Your request for $what has been $decision." . ($note !== '' ? "\n\nNote from the school: $note" : ''));
         hr_mail($school, [(string) $r['email']], 'Your leave request has been ' . $decision,
             'Dear ' . $r['first_name'] . ",\n\nYour request for $what has been $decision."
             . ($note !== '' ? "\n\nNote from the school: $note" : '')
-            . "\n\nYou can see your requests in the staff portal under Request Leave.\n\n" . ($school['name'] ?? ''));
+            . "\n\nYou can see your requests in your portal under Profile > Request Leave.\n\n" . ($school['name'] ?? ''));
         return [true, $r['first_name'] . ' ' . $r['last_name'] . "'s $what was $decision."];
     }
     // ------------------------------------------------------------- Attendance
@@ -923,7 +978,7 @@ if (!function_exists('hr_ensure')) {
      * Where a payroll already exists for the month, its late/absence line decides
      * whether (and how much) was deducted, so the list matches the payslips.
      */
-    function hr_attendance_penalties(PDO $pdo, array $settings, int $months = 12): array
+    function hr_attendance_penalties(PDO $pdo, array $settings, int $months = 12, ?int $onlyStaff = null): array
     {
         $from = date('Y-m-01', strtotime('-' . max(0, $months - 1) . ' months'));
         try {
@@ -931,8 +986,9 @@ if (!function_exists('hr_ensure')) {
                        CONCAT(s.first_name, ' ', s.last_name) AS staff_name, d.department
                 FROM staffs_attendance a
                 JOIN staffs s ON s.id = a.staff_id
-                LEFT JOIN departments d ON d.id = s.department_id
-                WHERE a.status IN ('late', 'absent') AND a.date >= ?
+                LEFT JOIN designations ds ON ds.id = s.designation_id
+                LEFT JOIN departments d ON d.id = COALESCE(s.department_id, ds.department_id)
+                WHERE a.status IN ('late', 'absent') AND a.date >= ?" . ($onlyStaff !== null ? ' AND a.staff_id = ' . $onlyStaff : '') . "
                 GROUP BY a.staff_id, a.date, a.status
                 ORDER BY a.staff_id, a.date");
             $st->execute([$from]);
@@ -1039,8 +1095,9 @@ if (!function_exists('hr_ensure')) {
      * Every penalty for the Penalties page: the ones recorded by hand (penalties table)
      * plus lateness/absence taken from attendance. Attendance rows are display-only;
      * payroll charges them through its own late/absence lines, never through penalties.
+     * $onlyStaff: just that staff member's (My Penalties in the staff and admin portals).
      */
-    function hr_all_penalties(PDO $pdo): array
+    function hr_all_penalties(PDO $pdo, ?int $onlyStaff = null): array
     {
         hr_ensure($pdo);
         $rows = $pdo->query("SELECT p.id, 'manual' AS source, p.staff_id,
@@ -1049,9 +1106,10 @@ if (!function_exists('hr_ensure')) {
                    DATE_FORMAT(pr.month, '%b %Y') AS payroll_month, pr.status AS payroll_status
             FROM penalties p
             JOIN staffs s ON p.staff_id = s.id
-            LEFT JOIN departments d ON s.department_id = d.id
-            LEFT JOIN payroll pr ON pr.id = p.payroll_id")->fetchAll(PDO::FETCH_ASSOC);
-        return array_merge($rows, hr_attendance_penalties($pdo, hr_settings($pdo)));
+            LEFT JOIN designations ds ON ds.id = s.designation_id
+            LEFT JOIN departments d ON d.id = COALESCE(s.department_id, ds.department_id)
+            LEFT JOIN payroll pr ON pr.id = p.payroll_id" . ($onlyStaff !== null ? ' WHERE p.staff_id = ' . $onlyStaff : ''))->fetchAll(PDO::FETCH_ASSOC);
+        return array_merge($rows, hr_attendance_penalties($pdo, hr_settings($pdo), 12, $onlyStaff));
     }
 
     /**
@@ -1252,9 +1310,26 @@ if (!function_exists('hr_ensure')) {
                 AND a.id = (SELECT MAX(a2.id) FROM staffs_attendance a2 WHERE a2.staff_id = a.staff_id AND a2.date = a.date)
             WHERE s.status = 1 GROUP BY s.id ORDER BY s.first_name, s.last_name");
         $st->execute([$from, $to]);
+        // Days on approved leave that also have attendance: an absence is the leave itself (counted
+        // once, as leave); a day they came in anyway counts as attended, not as leave.
+        $day = $pdo->prepare('SELECT date, status FROM staffs_attendance WHERE staff_id = ? AND date BETWEEN ? AND ? ORDER BY id');
         $rows = [];
         foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
             $leave = $lastCounted >= $from ? hr_leave_dates($pdo, (int) $r['id'], $from, $lastCounted) : [];
+            if ($leave && (int) $r['marked']) {
+                $day->execute([(int) $r['id'], $from, $lastCounted]);
+                foreach ($day->fetchAll(PDO::FETCH_KEY_PAIR) as $d => $dayStatus) {
+                    if (!isset($leave[$d])) {
+                        continue;
+                    }
+                    if ($dayStatus === 'absent') {
+                        $r['absent']--;
+                        $r['marked']--;
+                    } else {
+                        unset($leave[$d]);
+                    }
+                }
+            }
             $leaveDays = count(array_filter(array_keys($leave), fn($d) => (int) date('N', strtotime($d)) <= 5));
             $r['leave'] = $leaveDays;
             $r['working'] = $working;

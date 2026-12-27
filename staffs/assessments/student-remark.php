@@ -4,6 +4,7 @@ require_once __DIR__ . '/../../includes/grading.php';
 require_once __DIR__ . '/../../includes/result-highest.php';
 require_once __DIR__ . '/../../includes/result-class.php';
 require_once __DIR__ . '/../../includes/result-teacher.php';
+require_once __DIR__ . '/../../includes/result-print.php';
 $GRADING = grading_scale($pdo);
 $GRADE_BEST_CA = grading_best_ca($pdo);
 
@@ -112,6 +113,7 @@ if ($REMARK_DENIED) {
       }
     }
   </style>
+  <?= result_print_css() ?>
 </head>
 
 <body class="vertical  light  ">
@@ -249,11 +251,12 @@ if ($REMARK_DENIED) {
     </aside>
     <main role="main" class="main-content">
       <div class="container-fluid">
+        <?= result_print_heading($school_name, $term_name, $session) ?>
         <div class="row justify-content-center">
           <div class="col-12">
             <div class="row align-items-center">
               <div class="col">
-                <h2 class="page-title">Update Result Info</h2>
+                <h2 class="page-title no-print">Update Result Info</h2>
               </div>
             </div>
             <?php
@@ -478,6 +481,7 @@ if ($REMARK_DENIED) {
                                 <button href="./#" data-toggle="modal" data-target=".resultComment"
                                   class="btn mb-2 btn-outline-success">Facilitators Remarks</button>
                               </span>
+                              <?= result_print_button() ?>
 
                             </div>
                           </div>
@@ -519,7 +523,7 @@ if ($REMARK_DENIED) {
                       $stmt_check_assessment_type->bindParam(':exams', $exams);
                       $stmt_check_assessment_type->execute();
                       $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                      echo ($assessment_type ? "<td style='color: black'>" . htmlspecialchars((string) $assessment_type['assessment_type'], ENT_QUOTES, 'UTF-8') . "</td>" : '');
+                      echo "<td style='color: black'>" . htmlspecialchars((string) ($assessment_type['assessment_type'] ?? $exams), ENT_QUOTES, 'UTF-8') . "</td>";
 
                       ?>
                       <th style='color: black'>TOTAL MARKS</th>
@@ -531,12 +535,7 @@ if ($REMARK_DENIED) {
                     <?php
                     $class_id = $student['class_id'] ?? 0;
                     // Query to fetch subjects for the class
-                    // Past terms also list subjects switched off since, so their marks still show.
-                    $query_subjects = "SELECT * FROM subjects WHERE class_id = :class_id" . ($RESULT_PAST ? "" : " AND status = 1") . " ORDER BY subject ASC";
-                    $stmt_subjects = $pdo->prepare($query_subjects);
-                    $stmt_subjects->bindParam(':class_id', $class_id, PDO::PARAM_INT);
-                    $stmt_subjects->execute();
-                    $subjects = $stmt_subjects->fetchAll(PDO::FETCH_ASSOC);
+                    $subjects = result_subjects($pdo, $class_id, $session, $term, $id);
 
                     // Loop through subjects
                     foreach ($subjects as $subject) {
@@ -592,15 +591,17 @@ if ($REMARK_DENIED) {
                       $exam_mark = $stmt_exam_mark->fetch(PDO::FETCH_ASSOC);
 
                       $exam_mark_value = $exam_mark ? $exam_mark['mark'] : 0;
-                      echo "<td>" . $exam_mark_value . "</td>";
+                      // A subject with no marks yet is left blank, as on the broadsheet, not graded as zero.
+                      $no_marks = !$ca_marks && !$exam_mark;
+                      echo "<td>" . ($no_marks ? '' : $exam_mark_value) . "</td>";
 
                       // Calculate and display the total marks
                       $total_marks = $total_ca_marks + $exam_mark_value;
-                      echo "<td>" . $total_marks . "</td>";
+                      echo "<td>" . ($no_marks ? '' : $total_marks) . "</td>";
 
                       // 			// Determine and display subject grade based on total marks
                       echo "<td class='text-left'>";
-                      echo grade_label($total_marks, $GRADING);
+                      echo $no_marks ? '&mdash;' : grade_label($total_marks, $GRADING);
                       echo "</td>";
 
 
@@ -620,7 +621,7 @@ if ($REMARK_DENIED) {
           <!--</div>-->
 
           <?php
-          if (($student['multiClass'] ?? 0) == 1) {
+          if (!empty($student['2ndClass_id'])) {
             $islamiyyaClass_id = $student['2ndClass_id'];
             ?>
 
@@ -645,7 +646,7 @@ if ($REMARK_DENIED) {
                         $stmt_check_assessment_type->bindParam(':exams', $exams);
                         $stmt_check_assessment_type->execute();
                         $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                        echo ($assessment_type ? "<td style='color: black'>" . htmlspecialchars((string) $assessment_type['assessment_type'], ENT_QUOTES, 'UTF-8') . "</td>" : '');
+                        echo "<td style='color: black'>" . htmlspecialchars((string) ($assessment_type['assessment_type'] ?? $exams), ENT_QUOTES, 'UTF-8') . "</td>";
 
                         ?>
                         <th style='color: black'>TOTAL MARKS</th>
@@ -657,11 +658,7 @@ if ($REMARK_DENIED) {
                       <?php
 
                       // Query to fetch subjects for the class
-                      $query_subjects = "SELECT * FROM subjects WHERE class_id = :class_id ORDER BY subject ASC";
-                      $stmt_subjects = $pdo->prepare($query_subjects);
-                      $stmt_subjects->bindParam(':class_id', $islamiyyaClass_id, PDO::PARAM_INT);
-                      $stmt_subjects->execute();
-                      $subjects = $stmt_subjects->fetchAll(PDO::FETCH_ASSOC);
+                      $subjects = result_subjects($pdo, $islamiyyaClass_id, $session, $term, $id);
 
                       // Loop through subjects
                       foreach ($subjects as $subject) {
@@ -717,15 +714,17 @@ if ($REMARK_DENIED) {
                         $exam_mark = $stmt_exam_mark->fetch(PDO::FETCH_ASSOC);
 
                         $exam_mark_value = $exam_mark ? $exam_mark['mark'] : 0;
-                        echo "<td>" . $exam_mark_value . "</td>";
+                        // A subject with no marks yet is left blank, as on the broadsheet, not graded as zero.
+                        $no_marks = !$ca_marks && !$exam_mark;
+                        echo "<td>" . ($no_marks ? '' : $exam_mark_value) . "</td>";
 
                         // Calculate and display the total marks
                         $total_marks = $total_ca_marks + $exam_mark_value;
-                        echo "<td>" . $total_marks . "</td>";
+                        echo "<td>" . ($no_marks ? '' : $total_marks) . "</td>";
 
                         // 			// Determine and display subject grade based on total marks
                         echo "<td class='text-left'>";
-                        echo grade_label($total_marks, $GRADING);
+                        echo $no_marks ? '&mdash;' : grade_label($total_marks, $GRADING);
                         echo "</td>";
 
 
@@ -749,6 +748,7 @@ if ($REMARK_DENIED) {
 
 
 
+          <?= $student ? result_print_remarks($result_info) : '' ?>
         </div> <!-- .col-12 -->
       </div> <!-- .row -->
   </div> <!-- .container-fluid -->
@@ -861,6 +861,9 @@ if ($REMARK_DENIED) {
           </button>
         </div>
         <form id="update-result-remarks">
+          <?php foreach (['class_teacher', 'islamiyya_teacher', 'primary_head', 'islamiyya_head', 'school_head'] as $rk): // as opened, see result_remarks_merge() ?>
+            <input type="hidden" name="was[<?= $rk ?>]" value="<?= htmlspecialchars((string) ($result_info[$rk] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+          <?php endforeach; ?>
           <div class="modal-body">
             <div class="row">
               <div class="col-md-12">
@@ -940,6 +943,9 @@ if ($REMARK_DENIED) {
                   <label for="daysOpened">Days Present</label>
                   <input type="number" id="daysPresent" name="daysPresent" value="<?= htmlspecialchars((string) ($result_info['days_present'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                     class="form-control" placeholder="Days present in school">
+                  <?php if ($student && ($register = result_register_days($pdo, $id, $session, $term))): ?>
+                    <small class="form-text text-muted">Attendance register: present on <?= $register['present'] ?> of <?= $register['marked'] ?> days marked this term.</small>
+                  <?php endif; ?>
                 </div>
                 <div class="form-group mb-3">
                   <label for="startHeight">Begining Of Term Height:</label>

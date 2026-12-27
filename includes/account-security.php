@@ -228,18 +228,21 @@ if (!function_exists('acct_ensure')) {
     function staff_send_login_email(array $school, array $staff, string $plain, bool $isReset): bool
     {
         $name = trim(($staff['first_name'] ?? '') . ' ' . ($staff['last_name'] ?? '')) ?: 'there';
+        // Someone who only has the admin portal must be sent there.
+        $adminOnly = (int) ($staff['admin'] ?? 0) === 1 && (int) ($staff['privilege'] ?? 3) !== 3;
+        $portal = $adminOnly ? 'admin portal' : 'staff portal';
         $parts = [
-            'title' => $isReset ? 'Your staff portal password was reset' : 'Welcome to the staff portal',
-            'preheader' => $isReset ? 'Here is your new temporary password.' : 'Your sign-in details for the ' . $school['name'] . ' staff portal.',
+            'title' => $isReset ? "Your $portal password was reset" : "Welcome to the $portal",
+            'preheader' => $isReset ? 'Here is your new temporary password.' : 'Your sign-in details for the ' . $school['name'] . " $portal.",
             'greeting' => 'Dear ' . $name . ',',
             'text' => $isReset
-                ? 'Your password for the ' . $school['name'] . ' staff portal has been reset. Use the details below to sign in.'
-                : 'An account has been created for you on the ' . $school['name'] . ' staff portal. Use the details below to sign in.',
+                ? 'Your password for the ' . $school['name'] . " $portal has been reset. Use the details below to sign in."
+                : 'An account has been created for you on the ' . $school['name'] . " $portal. Use the details below to sign in.",
             'rows' => [['Email', (string) $staff['email']], ['Temporary password', $plain]],
-            'button' => ['label' => 'Sign in to the staff portal', 'url' => acct_app_url('staffs') . 'login.php'],
+            'button' => ['label' => "Sign in to the $portal", 'url' => acct_app_url($adminOnly ? 'admin' : 'staffs') . 'login.php'],
             'note' => "You will be asked to choose your own password when you sign in.\nIf you did not expect this email, please contact the school office.",
         ];
-        return acct_mail($school, (string) $staff['email'], $school['name'] . ': your staff portal sign-in', $parts);
+        return acct_mail($school, (string) $staff['email'], $school['name'] . ": your $portal sign-in", $parts);
     }
 
     /**
@@ -248,7 +251,7 @@ if (!function_exists('acct_ensure')) {
      */
     function staff_issue_and_flash(PDO $pdo, array $school, int $staffId, bool $email, bool $isReset): array
     {
-        $st = $pdo->prepare('SELECT id, first_name, last_name, email FROM staffs WHERE id = ?');
+        $st = $pdo->prepare('SELECT id, first_name, last_name, email, admin, privilege FROM staffs WHERE id = ?');
         $st->execute([$staffId]);
         $staff = $st->fetch(PDO::FETCH_ASSOC);
         if (!$staff) {

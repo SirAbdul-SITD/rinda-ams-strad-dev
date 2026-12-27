@@ -3,6 +3,7 @@
 require('../settings.php');
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
+header('Content-Type: application/json');
 
 
 if (isset($_POST['edit-shadow-id']) && isset($_POST['edit-shadow-category']) && isset($_POST['edit-shadow-duration'])) {

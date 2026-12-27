@@ -52,10 +52,11 @@ if (isset($terms[$chosen])) {
 
 $records = [];
 try {
-    $stmt = $pdo->prepare('SELECT date, status FROM attendance WHERE student_id = ? AND date BETWEEN ? AND ? ORDER BY date');
+    $stmt = $pdo->prepare('SELECT a.date, a.status FROM attendance a INNER JOIN students s ON s.id = a.student_id
+        WHERE a.student_id = ? AND a.date BETWEEN ? AND ? ORDER BY a.date, (a.class_id = s.class_id)');
     $stmt->execute([(int) $student['id'], $from, $to]);
     foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
-        $records[$r['date']] = $r['status'];
+        $records[$r['date']] = $r['status']; // a pupil in two classes: the main class's mark is shown
     }
 } catch (PDOException $e) {
     error_log('academics/attendance.php records: ' . $e->getMessage());
@@ -64,18 +65,19 @@ $present = count(array_filter($records, fn($s) => $s === 'Present'));
 $absent = count($records) - $present;
 $rate = $records ? round($present / count($records) * 100) : null;
 
-// Weeks (Monday to Friday) covering the range
+// Weeks (Monday to Friday, and the weekend when it was marked) covering the range
+$dayCount = array_filter(array_keys($records), fn($d) => (int) date('N', strtotime($d)) > 5) ? 7 : 5;
 $weeks = [];
 $monday = strtotime('monday this week', strtotime($from));
 $end = strtotime($to);
 for ($w = $monday, $n = 1; $w <= $end && $n <= 20; $w = strtotime('+1 week', $w), $n++) {
     $days = [];
-    for ($d = 0; $d < 5; $d++) {
+    for ($d = 0; $d < $dayCount; $d++) {
         $days[] = date('Y-m-d', strtotime("+$d day", $w));
     }
     $weeks[$n] = $days;
 }
-$dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+$dayNames = array_slice(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 0, $dayCount);
 $termNames = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
 
 require_once __DIR__ . '/../includes/head.php';
