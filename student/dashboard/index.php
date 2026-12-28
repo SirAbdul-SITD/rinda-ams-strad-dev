@@ -5,6 +5,7 @@ require_once __DIR__ . '/../../includes/student-bell.php';
 require_once __DIR__ . '/../../includes/student-page.php';
 require_once __DIR__ . '/../../includes/assignments.php';
 require_once __DIR__ . '/../../includes/timetable.php';
+require_once __DIR__ . '/../../includes/student-progress.php';
 require_once __DIR__ . '/../../super-admin/includes/dash.php';
 
 $news = student_news($pdo, $user_id);
@@ -60,6 +61,7 @@ echo ui_hero(ui_greeting() . ', ' . trim((string) $student['firstName']), date('
   <?= dash_kpi('Homework to hand in', (string) count($hw), $hw ? asg_due($hw[0]['due_date'])[0] : 'Nothing waiting', 'clipboard', 'info', 'homework.php') ?>
   <?php if ($tests): ?><?= dash_kpi('Tests open now', (string) count($news['tests']), $news['tests'] ? $news['tests'][0]['title'] : 'None at the moment', 'edit-3', 'info', 'tests.php') ?><?php endif; ?>
   <?= dash_kpi('In school', ($att['days'] ?? 0) ? round($att['present'] / $att['days'] * 100) . '%' : '–', ($att['days'] ?? 0) ? (int) $att['present'] . ' of the last ' . (int) $att['days'] . ' days marked' : 'No attendance marked yet', 'check-square', 'info', 'attendance.php') ?>
+  <?php if (sp_feature($pdo, 'progress')): $badges = sp_badge_count($pdo, $student); ?><?= dash_kpi('Badges', (string) $badges, $badges ? 'See what you have earned' : 'See how to earn one', 'award', 'info', 'progress.php#badges') ?><?php endif; ?>
 </div>
 <?php if ($elsewhere): ?>
   <div class="alert alert-warning" role="status">Someone also signed in to this account on another device: <strong><?= sp_h(date('l j F, g:ia', strtotime($before))) ?></strong>. Not you? <a href="../change-pin.php">Change your PIN</a> and tell your teacher.</div>
