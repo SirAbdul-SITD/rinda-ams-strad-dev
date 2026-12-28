@@ -96,11 +96,10 @@ if (!isset($csrf) || !is_string($csrf) || $csrf === '') {
                               <th>#</th>
                               <th>Name</th>
                               <th>Gender</th>
-                              <th>Mobile Number</th>
-                              <th>Email Address</th>
+                              <th>Phone and email</th>
                               <th>Designation</th>
                               <th>Department</th>
-                              <th>Employment Date</th>
+                              <th>Employed</th>
                               <th>Action</th>
                             </tr>
                           </thead>
@@ -110,11 +109,10 @@ if (!isset($csrf) || !is_string($csrf) || $csrf === '') {
                                 <td><?= (int) $key + 1; ?></td>
                                 <td><?= e(($staff['first_name'] ?? '') . ' ' . ($staff['last_name'] ?? '')); ?><?php if ((int) ($staff['status'] ?? 1) !== 1): ?> <span class="badge badge-secondary">Inactive</span><?php endif; ?></td>
                                 <td><?= e($staff['gender'] ?? ''); ?></td>
-                                <td><?= e($staff['mobile_number'] ?? ''); ?></td>
-                                <td><?= e($staff['email'] ?? ''); ?></td>
+                                <td><?= e($staff['mobile_number'] ?? ''); ?><br><small><?= str_replace('@', '<wbr>@', e($staff['email'] ?? '')); ?></small></td>
                                 <td><?= e($staff['designation'] ?? ''); ?></td>
                                 <td><?= e($staff['department'] ?? ''); ?></td>
-                                <td><?= e($staff['employment_date'] ?? ''); ?></td>
+                                <td data-order="<?= e($staff['employment_date'] ?? ''); ?>"><?= ($d = strtotime((string) ($staff['employment_date'] ?? ''))) ? date('j M Y', $d) : ''; ?></td>
                                 <td>
                                   <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
                                     data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">

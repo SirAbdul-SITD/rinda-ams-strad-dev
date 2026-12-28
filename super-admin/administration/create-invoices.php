@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/fee-ledger.php';
+require_once __DIR__ . '/../../includes/school-refs.php';
 
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $csrf = (string) ($_SESSION['csrf_token'] ?? '');
@@ -85,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'creat
                 $pdo->beginTransaction();
                 $total = 0.0;
                 foreach ($p['create'] as $r) {
-                    $ins->execute([(int) $r['fee_id'], 'GHA_inv' . time() . bin2hex(random_bytes(3)), (int) $r['student_id'], (int) $r['class_id'],
+                    $ins->execute([(int) $r['fee_id'], new_invoice_ref($pdo), (int) $r['student_id'], (int) $r['class_id'],
                         $r['type'], (float) $r['amount'], $year, $term, (int) $user_id]);
                     $total += (float) $r['amount'];
                 }

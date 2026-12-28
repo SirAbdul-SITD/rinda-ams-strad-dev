@@ -6,6 +6,7 @@ if (PHP_SAPI !== 'cli') {
   exit('This script is disabled.');
 }
 require_once 'db.php';
+require_once __DIR__ . '/../includes/school-refs.php';
 
 $id = '1292';
 $class_id = '10';
@@ -66,7 +67,7 @@ try {
         $third_term = $student['third_term'];
         $annual = $student['annual'];
 
-        $invoice_ref = 'GHA_inv' . time();
+        $invoice_ref = new_invoice_ref($pdo);
 
         $terms = [
             1 => $first_term,

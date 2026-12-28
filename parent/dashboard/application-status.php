@@ -81,14 +81,7 @@ if ($application_info['status'] == 'Initiated') {
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
-  <link rel="stylesheet" href="../css/select2.css">
-  <link rel="stylesheet" href="../css/dropzone.css">
-  <link rel="stylesheet" href="../css/uppy.min.css">
-  <link rel="stylesheet" href="../css/jquery.steps.css">
-  <link rel="stylesheet" href="../css/jquery.timepicker.css">
-  <link rel="stylesheet" href="../css/quill.snow.css">
   <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
   <link rel="stylesheet" href="../css/app-light.css">
   <style>
@@ -161,7 +154,7 @@ if ($application_info['status'] == 'Initiated') {
                   <div class="row align-items-center">
                     <div class="col-md-3 text-center mb-5">
                       <strong>
-                        <h1><?= htmlspecialchars((string) $application_info['status'], ENT_QUOTES, 'UTF-8') ?></h1>
+                        <h2 class="h1"><?= htmlspecialchars((string) $application_info['status'], ENT_QUOTES, 'UTF-8') ?></h2>
                       </strong>
                       <div class="col">
                         <div class="small mb-2 d-flex">
@@ -187,10 +180,10 @@ if ($application_info['status'] == 'Initiated') {
                           <p class="text-muted h5 mb-2"> <?= $comment; ?> </p>
                           <div class="col">
                             <?php if ($application_info['status'] == 'Initiated') { ?>
-                              <a href="application.php" class=" w-100">
+                              <a href="apply.php?ref=<?= htmlspecialchars(rawurlencode((string) $application_info['ref']), ENT_QUOTES, 'UTF-8') ?>" class=" w-100">
                                 <button type="button" class="btn mb-2 btn-primary w-100">Fill Application Form</button>
                               </a> <?php } else { ?>
-                              <button type="button" class="btn btn-primary w-100" id="reveal">Reveal Fees Invoice</button>
+                              <button type="button" class="btn btn-primary w-100" id="reveal" aria-expanded="false" aria-controls="revealDetails">Show the fees</button>
                             <?php  } ?>
                           </div>
                         </div>
@@ -215,20 +208,21 @@ if ($application_info['status'] == 'Initiated') {
 
             <div class="card my-4" id="revealDetails" style="display: none;">
               <div class="card-header">
-                <strong><?= htmlspecialchars((string) $ap_class, ENT_QUOTES, 'UTF-8') ?> Invoices</strong>
+                <strong><?= htmlspecialchars((string) $ap_class, ENT_QUOTES, 'UTF-8') ?> fees</strong>
               </div>
               <div class="card-body">
 
 
+                <div class="table-responsive">
                 <table class="table datatables" id="dataTable-1">
                   <thead>
                     <tr>
                       <th>#</th>
-                      <th>Type</th>
-                      <th>First Term Amount</th>
-                      <th>Second Term Amount</th>
-                      <th>Third Term Amount</th>
-                      <th>Annual Amount</th>
+                      <th>Fee</th>
+                      <th>First Term</th>
+                      <th>Second Term</th>
+                      <th>Third Term</th>
+                      <th>Whole year</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -309,6 +303,7 @@ if ($application_info['status'] == 'Initiated') {
                     ?>
                   </tbody>
                 </table>
+                </div>
 
 
 
@@ -326,318 +321,15 @@ if ($application_info['status'] == 'Initiated') {
   <script src="../js/jquery.min.js"></script>
 <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
   <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/d3.min.js"></script>
-  <script src="../js/topojson.min.js"></script>
-  <script src="../js/datamaps.all.min.js"></script>
-  <script src="../js/datamaps-zoomto.js"></script>
-  <script src="../js/datamaps.custom.js"></script>
-  <script src="../js/Chart.min.js"></script>
-  <script>
-    /* defind global options */
-    Chart.defaults.global.defaultFontFamily = base.defaultFontFamily;
-    Chart.defaults.global.defaultFontColor = colors.mutedColor;
-  </script>
-  <script src="../js/gauge.min.js"></script>
-  <script src="../js/jquery.sparkline.min.js"></script>
-  <script src="../js/apexcharts.min.js"></script>
-  <script src="../js/apexcharts.custom.js"></script>
-  <script src='../js/jquery.mask.min.js'></script>
-  <script src='../js/select2.min.js'></script>
-  <!-- <script src='../js/jquery.step.min.js'></script> -->
-  <script src='../js/jquery.validate.min.js'></script>
-  <script src='../js/jquery.timepicker.js'></script>
-  <script src='../js/dropzone.min.js'></script>
-  <script src='../js/uppy.min.js'></script>
-  <script src='../js/quill.min.js'></script>
-
-  <script>
-    function toggleClassInfo(type) {
-      var classInfo = document.getElementById(type + 'Info');
-      var checkbox = document.getElementById('customSwitch4');
-      var label = document.getElementById(type + 'Label');
-
-      if (checkbox.checked) {
-        // Add animation to slide down the parent info section
-        $(classInfo).slideDown();
-        label.innerText = 'No';
-      } else {
-        // Add animation to slide up the parent info section
-        $(classInfo).slideUp();
-        label.innerText = 'Yes';
-      }
-    }
-  </script>
-  <script>
-    $('.select2').select2({
-      theme: 'bootstrap4',
-    });
-    $('.select2-multi').select2({
-      multiple: true,
-      theme: 'bootstrap4',
-    });
-    $('.drgpicker').daterangepicker({
-      singleDatePicker: true,
-      timePicker: false,
-      showDropdowns: true,
-      locale: {
-        format: 'MM/DD/YYYY'
-      }
-    });
-    $('.time-input').timepicker({
-      'scrollDefault': 'now',
-      'zindex': '9999' /* fix modal open */
-    });
-    /** date range picker */
-    if ($('.datetimes').length) {
-      $('.datetimes').daterangepicker({
-        timePicker: true,
-        startDate: moment().startOf('hour'),
-        endDate: moment().startOf('hour').add(32, 'hour'),
-        locale: {
-          format: 'M/DD hh:mm A'
-        }
-      });
-    }
-    var start = moment().subtract(29, 'days');
-    var end = moment();
-
-    function cb(start, end) {
-      $('#reportrange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
-    }
-    $('#reportrange').daterangepicker({
-      startDate: start,
-      endDate: end,
-      ranges: {
-        'Today': [moment(), moment()],
-        'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-        'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-        'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-        'This Month': [moment().startOf('month'), moment().endOf('month')],
-        'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
-      }
-    }, cb);
-    cb(start, end);
-    $('.input-placeholder').mask("00/00/0000", {
-      placeholder: "__/__/____"
-    });
-    $('.input-zip').mask('00000-000', {
-      placeholder: "____-___"
-    });
-    $('.input-money').mask("#.##0,00", {
-      reverse: true
-    });
-    $('.input-phoneus').mask('(000) 000-0000');
-    $('.input-mixed').mask('AAA 000-S0S');
-    $('.input-ip').mask('0ZZ.0ZZ.0ZZ.0ZZ', {
-      translation: {
-        'Z': {
-          pattern: /[0-9]/,
-          optional: true
-        }
-      },
-      placeholder: "___.___.___.___"
-    });
-    // editor
-    var editor = document.getElementById('editor');
-    if (editor) {
-      var toolbarOptions = [
-        [{
-          'font': []
-        }],
-        [{
-          'header': [1, 2, 3, 4, 5, 6, false]
-        }],
-        ['bold', 'italic', 'underline', 'strike'],
-        ['blockquote', 'code-block'],
-        [{
-            'header': 1
-          },
-          {
-            'header': 2
-          }
-        ],
-        [{
-            'list': 'ordered'
-          },
-          {
-            'list': 'bullet'
-          }
-        ],
-        [{
-            'script': 'sub'
-          },
-          {
-            'script': 'super'
-          }
-        ],
-        [{
-            'indent': '-1'
-          },
-          {
-            'indent': '+1'
-          }
-        ], // outdent/indent
-        [{
-          'direction': 'rtl'
-        }], // text direction
-        [{
-            'color': []
-          },
-          {
-            'background': []
-          }
-        ], // dropdown with defaults from theme
-        [{
-          'align': []
-        }],
-        ['clean'] // remove formatting button
-      ];
-      var quill = new Quill(editor, {
-        modules: {
-          toolbar: toolbarOptions
-        },
-        theme: 'snow'
-      });
-    }
-    // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function() {
-      'use strict';
-      window.addEventListener('load', function() {
-        // Fetch all the forms we want to apply custom Bootstrap validation styles to
-        var forms = document.getElementsByClassName('needs-validation');
-        // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function(form) {
-          form.addEventListener('submit', function(event) {
-            if (form.checkValidity() === false) {
-              event.preventDefault();
-              event.stopPropagation();
-            }
-            form.classList.add('was-validated');
-          }, false);
-        });
-      }, false);
-    })();
-  </script>
-
+  <script src="../js/jquery.stickOnScroll.js"></script>
   <script src="../js/apps.js"></script>
-
-  <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
   <script>
-    $(document).ready(function() {
-      // Define citiesByState object
-
-      //Function to display a popup message
-      function displayPopup(message, success) {
-        var popup = document.createElement('div');
-        popup.className = 'popup ' + (success ? 'success' : 'error');
-
-        var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
-        var icon = document.createElement('i');
-        icon.className = iconClass;
-        popup.appendChild(icon);
-
-        var text = document.createElement('span');
-        text.textContent = message;
-        popup.appendChild(text);
-
-        document.body.appendChild(popup);
-
-        setTimeout(function() {
-          popup.remove();
-        }, 5000);
-      }
-
-
-
-      // Function to populate city dropdown based on selected state
-      function populateCities(stateSelect, citySelect) {
-        if (!stateSelect || !citySelect) return;
-        const selectedState = stateSelect.value;
-        // Clear previous options
-        citySelect.innerHTML = "<option value=''>Select City</option>";
-        // Populate with cities based on selected state
-        if (selectedState && citiesByState[selectedState]) {
-          citiesByState[selectedState].forEach(city => {
-            const option = document.createElement("option");
-            option.text = city;
-            option.value = city;
-            citySelect.appendChild(option);
-          });
-        }
-      }
-      // Initialize wizard after event listener
-      $("#wizard").steps({
-        headerTag: "h3",
-        bodyTag: "section",
-        transitionEffect: "slideLeft",
-        onStepChanging: function(event, currentIndex, newIndex) {
-          form.validate().settings.ignore = ":disabled,:hidden";
-          return form.valid();
-        },
-        onFinishing: function(event, currentIndex) {
-          form.validate().ignore;
-          return form.valid();
-        },
-
-      });
-
-      // Event listener for student state dropdown change
-      $('#student_state').on('change', function() {
-        populateCities(this, document.getElementById("student_city"));
-      });
-
-      // Event listener for father state dropdown change
-      $('#father_state').on('change', function() {
-        populateCities(this, document.getElementById("father_city"));
-      });
-
-      // Event listener for mother state dropdown change
-      $('#mother_state').on('change', function() {
-        populateCities(this, document.getElementById("mother_city"));
-      });
-
-      // Event listener for guardian state dropdown change
-      $('#guardian_state').on('change', function() {
-        populateCities(this, document.getElementById("guardian_city"));
-      });
-
-      // Initially populate cities based on default state selection
-      populateCities(document.getElementById("student_state"), document.getElementById("student_city"));
-    });
-  </script>
-  <!-- <script>
-    Dropzone.autoDiscover = false; // Disable auto initialization
-
-    $(document).ready(function() {
-      // Initialize Dropzone on the specific element
-      $("#my-dropzone").dropzone({
-        url: "upload.php",
-        paramName: "file", // Name of the file parameter to be sent to the server
-        maxFilesize: 10, // Maximum file size in MB
-        // Add more Dropzone options as needed
-      });
-    });
-  </script> -->
-  <script>
-    const reveal = $('#reveal');
-    const revealDetails = $('#revealDetails');
-
-    reveal.click(function() {
-      if (revealDetails.is(':hidden')) {
-        // Show the add class form
-        revealDetails.slideDown();
-        reveal.text('Hide Fees Invoice'); // Change button text to 'Hide Form'
-      } else {
-        // Hide the add class form
-        revealDetails.slideUp();
-        reveal.text('Reveal Fees Invoice'); // Change button text back to 'Add class'
-      }
+    $('#reveal').on('click', function() {
+      var box = $('#revealDetails'), show = box.is(':hidden');
+      box.slideToggle();
+      $(this).text(show ? 'Hide the fees' : 'Show the fees').attr('aria-expanded', show);
     });
   </script>
 <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>

@@ -305,7 +305,7 @@ return static function (DemoBuilder $d): void {
     // ---- Admission applications ----
     $year = (int) substr($d->session, 0, 4);
     $phone = 5100;
-    $ref = static fn(string $at, bool $portal) => 'GHA_' . strtotime($at) . '_' . ($portal ? 'P' : '') . sprintf('%06X', mt_rand(0, 0xFFFFFF));
+    $ref = static fn(string $at, bool $portal) => 'RMS_' . strtotime($at) . '_' . ($portal ? 'P' : '') . sprintf('%06X', mt_rand(0, 0xFFFFFF));
     $langs = ['English', 'English and Yoruba', 'English and Igbo', 'English and Hausa'];
     $heard = ['A friend whose child is a pupil here', 'The school website', 'The signboard on the main road', 'A family member', 'Social media'];
     $why = ['We like the small classes and the friendly teachers.', 'It is close to our home and has good results.', 'We are moving house and want one school until SS 3.',
@@ -328,6 +328,8 @@ return static function (DemoBuilder $d): void {
             'student_dislikes' => $d->pick(['Loud noise', 'Vegetables', 'Waiting']), 'student_allergies' => $d->chance(20) ? 'Dust' : 'None', 'student_learning_disorder' => 'None',
             'student_health_info' => $d->chance(20) ? 'Mild asthma, uses an inhaler' : 'No known condition',
         ];
+        // The form asks these only in a school with Islamiyyah classes, and the demo school has none.
+        $row = array_merge($row, ['student_juz_memorised' => null, 'student_kyh' => null, 'student_quran' => null]);
         foreach (['father' => [$a['dad'], $dadPhone], 'mother' => [$a['mum'], $mumPhone]] as $k => [$name, $tel]) {
             $row += ["{$k}_firstName" => $name, "{$k}_lastName" => $a['last'], "{$k}_number" => $tel, "{$k}_email" => $name === ($a['who'] ?? '') ? $a['email'] : $mail($name), "{$k}_state" => $state,
                 "{$k}_job" => $d->pick(['Trader', 'Engineer', 'Civil servant', 'Banker', 'Nurse', 'Architect', 'Caterer', 'Lecturer']), "{$k}_office" => mt_rand(1, 60) . ' Market Street, Ikeja, Lagos',
