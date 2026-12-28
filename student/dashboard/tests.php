@@ -32,7 +32,7 @@ require __DIR__ . '/../includes/page-top.php';
 <section class="block">
   <header class="block-head"><h2>Coming</h2></header>
   <div class="rows"><?php foreach ($tests['upcoming'] as $t) {
-      echo student_row('calendar', $t['title'], $about($t), '<span class="row-end">' . sp_h(ucfirst(cbt_when($t['opens_at']))) . '</span>');
+      echo student_row('calendar', $t['title'], 'Opens ' . cbt_when($t['opens_at']) . ' · ' . $about($t));
   } ?></div>
 </section>
 <?php endif; ?>

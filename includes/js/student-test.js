@@ -77,7 +77,7 @@
     cell.setAttribute('aria-label', 'Question ' + (q.i + 1) + (done ? ', answered' : ', not answered') + (flag ? ', to check later' : ''));
     if (q.i === at) { cell.setAttribute('aria-current', 'true'); } else { cell.removeAttribute('aria-current'); }
     each(qs, function (x) { n += read(x) !== null ? 1 : 0; });
-    el('qzGridOpen').textContent = n + ' of ' + qs.length;
+    el('qzGridOpen').textContent = n + ' of ' + qs.length + ' done';
     el('qzGridOpen').setAttribute('aria-label', 'All questions: ' + n + ' of ' + qs.length + ' answered');
   }
   function show(i, focus) {

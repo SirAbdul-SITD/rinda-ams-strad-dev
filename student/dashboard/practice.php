@@ -108,7 +108,7 @@ require __DIR__ . '/../includes/page-top.php';
 <div class="row">
 <div class="col-lg-7">
 <section class="block">
-  <header class="block-head"><h2>Start a round</h2></header>
+  <header class="block-head"><h2>Start a round</h2><?= count($exams) === 1 ? '<p>' . sp_h($exam) . ' style</p>' : '' ?></header>
   <div class="block-body">
     <form method="post" action="practice.php" id="prForm" class="pr-form" autocomplete="off">
       <input type="hidden" name="csrf_token" value="<?= sp_h($_SESSION['csrf_token']) ?>">

@@ -353,7 +353,7 @@ const QUIZ_REVIEW_CSS = <<<'CSS'
   .qr-text,.qr dd,.qr-note{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch}.qr-text{font-size:1rem}
   .qr img{display:block;max-width:100%;height:auto;margin-top:.75rem;border-radius:var(--r-md);background:#fff}
   .qr-options{list-style:none;margin:.75rem 0 0;padding:0;max-width:70ch}
-  .qr-options li{display:flex;gap:.75rem;padding:.5rem .75rem;border:1px solid transparent;border-radius:var(--r-md);overflow-wrap:anywhere}.qr-options li>span{min-width:0}
+  .qr-options li{display:flex;margin-bottom:.25rem;gap:.75rem;padding:.5rem .75rem;border:1px solid transparent;border-radius:var(--r-md);overflow-wrap:anywhere}.qr-options li>span{min-width:0}
   .qr-options .fe{flex:none;line-height:1.5;color:var(--text-3)}.qr-options small{display:block;font-weight:500;color:inherit}
   .qr-options .is-right{border-color:var(--ok-line);background:var(--ok-bg);color:var(--ok-text)}.qr-options .is-right .fe{color:inherit}
   .qr-options .is-wrong{border-color:var(--bad-line);background:var(--bad-bg);color:var(--bad-text)}.qr-options .is-wrong .fe{color:inherit}
@@ -395,14 +395,14 @@ function quiz_page(array $o): void
     .qz-name{flex:1 1 9rem;min-width:0}.qz-name h1{margin:0;font-size:1rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qz-name small{display:block;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .qz-time{flex:none;padding:.25rem .75rem;border-radius:var(--r-full);background:var(--surface-2);font-size:1.125rem;font-weight:600;font-variant-numeric:tabular-nums}
     .qz-time.is-low{background:var(--warn-bg);color:var(--warn-text)}.qz-time.is-last{background:var(--bad-bg);color:var(--bad-text)}
-    .qz-state{flex:1 0 100%;display:flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--text-2)}
+    .qz-state{order:3;flex:1 0 100%;display:flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--text-2)}
     .qz-state.is-bad{margin:.25rem 0 0;padding:.5rem .75rem;border-radius:var(--r-md);background:var(--warn-bg);color:var(--warn-text);font-weight:500}
     .qz-in{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;max-width:1120px;margin:0 auto;padding:1rem}
     .qz-card{padding:1.25rem 1rem;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface)}
     .qz-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem}
     .qz-head h2{margin:0;font-size:.875rem;color:var(--text-2);outline:0}.qz-head h2 span{font-weight:400}
     .qz-body{margin-bottom:1rem;font-size:1.125rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-    .qz-card img{display:block;max-width:100%;height:auto;margin-bottom:1rem;border-radius:var(--r-md);background:#fff}
+    .qz-card img{display:block;max-width:100%;max-height:70vh;width:auto;height:auto;margin-bottom:1rem;border-radius:var(--r-md);background:#fff}
     .qz-hint{margin:0 0 .5rem;color:var(--text-2)}
     .qz-opt{position:relative;display:flex;align-items:center;min-height:56px;margin:0 0 .625rem;padding:.75rem 1rem;border:1px solid var(--border-2);border-radius:var(--r-md);background:var(--surface);font-size:1rem;cursor:pointer}
     .qz-opt:hover{background:var(--surface-2)}
@@ -411,8 +411,10 @@ function quiz_page(array $o): void
     .qz-opt input:focus{outline:0}.qz-opt.is-focus{outline:2px solid var(--accent);outline-offset:2px}
     .qz .form-control{font-size:1rem}.qz textarea.form-control{min-height:14rem}
     .qz-flag[aria-pressed=true]{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-text)}.qz-flag[aria-pressed=true]>.fe{color:inherit}
-    .qz-nav{position:sticky;bottom:0;z-index:4;display:flex;gap:.5rem;margin:0 -1rem;padding:.75rem 1rem calc(.75rem + var(--safe-b));background:var(--bg);border-top:1px solid var(--border)}
-    .qz-nav .btn{flex:1 1 0;min-width:0;min-height:48px;padding-left:.5rem;padding-right:.5rem}
+    .qz-nav{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:.5rem;margin:0 -1rem;padding:.75rem 1rem calc(.75rem + var(--safe-b));background:var(--bg);border-top:1px solid var(--border)}
+    .qz-nav .btn{flex:1 1 auto;white-space:nowrap;min-height:48px;padding-left:.5rem;padding-right:.5rem}
+    #qzBack:disabled{visibility:hidden}
+    @media (max-height:500px),(max-width:20em){.qz .qz-top,.qz .qz-nav{position:static}} /* little room: a phone on its side, very large text */
     .qz .btn{min-height:44px}
     .qz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(3rem,1fr));gap:.5rem;margin:0 0 1rem;padding:0;list-style:none}
     .qz-grid button{position:relative;width:100%;min-height:48px;padding:0;border:1px solid var(--control);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:500;font-variant-numeric:tabular-nums}
