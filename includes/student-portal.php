@@ -393,7 +393,11 @@ if (!function_exists('sp_ready')) {
     function sp_push(PDO $pdo, $to, string $title, $body, string $url, string $kind = '', string $ref = ''): void
     {
         try {
-            $ids = is_array($to) ? $to : sp_class_students($pdo, (int) $to);
+            $ids = is_array($to) ? array_filter(array_map('intval', $to)) : sp_class_students($pdo, (int) $to);
+            if ($ids && is_array($to)) { // only those whose class still has the portal
+                $open = sp_classes($pdo);
+                $ids = $open ? $pdo->query('SELECT id FROM students WHERE id IN (' . implode(',', $ids) . ') AND class_id IN (' . implode(',', $open) . ')')->fetchAll(PDO::FETCH_COLUMN) : [];
+            }
             if ($ids) {
                 require_once __DIR__ . '/notices.php';
                 notice($pdo, $kind, 'student', $ids, $title, $body, $url, $ref);

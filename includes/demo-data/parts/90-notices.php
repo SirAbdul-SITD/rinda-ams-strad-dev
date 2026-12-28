@@ -16,9 +16,10 @@ return static function (DemoBuilder $d): void {
     // the demo teacher is a librarian (sp_librarians); the office sees the number of requests in its bell
     $add('staff', $d->demoStaff, 'library_ask', 'all', 'Library request', $name($sister) . ' asked for Purple Hibiscus. 3 requests are waiting.',
         ['staffs' => 'academics/library.php?view=asked', 'admin' => 'academics/library.php?view=asked'], 35);
-    $add('student', $me, 'library_answer', 'demo', 'New return date', 'Your library book can stay with you a little longer. See the new date.', 'dashboard/library.php', 90);
+    $add('student', $me, 'library_answer', 'demo', 'Your book is ready', 'Collect Things Fall Apart from the library. Bring it back by ' . $d->now->modify('+1 day')->format('D j M') . '.', 'dashboard/library.php', 13 * 1440);
     $add('student', $me, 'homework_marked', 'demo', 'Homework marked', 'Mathematics: your teacher marked your homework.', 'dashboard/homework.php', 1500, true);
     $add('parent', $d->demoParent, 'child_linked', 'demo', 'A child was added to your account', $name($me) . ' is now in your account.', 'dashboard/students.php', 4000, true);
     $add('staff', $d->demoStaff, 'duty', 'demo', 'New subject', 'You now teach a new subject. See your subjects.', ['staffs' => 'academics/subjects.php'], 300);
     $d->insert('app_notices', $rows);
+    $d->pdo->exec('UPDATE `' . DEMO_NEW . 'app_notices` SET created_at = (SELECT MAX(asked_at) FROM `' . DEMO_NEW . "library_loans` WHERE status = 'asked') WHERE kind = 'library_ask'");
 };

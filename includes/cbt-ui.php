@@ -106,6 +106,10 @@ function cbt_ui_post(PDO $pdo, array $viewer): void
                 if ($to === 'open' && $t['status'] !== 'open') {
                     cbt_ui_tell_open($pdo, $t, $now);
                 }
+                if ($to !== 'open') {
+                    require_once __DIR__ . '/notices.php';
+                    notice_drop($pdo, 'test_change', 't' . $id); // it says when to write the test
+                }
                 $drafts = count(array_filter(cbt_questions($pdo, $id, false), static fn($x) => !(int) $x['approved']));
                 sp_back($url($to === 'draft' ? [] : ['tab' => 'students']), $to === 'open'
                     ? (cbt_state($now) === 'upcoming' ? 'Ready. Students can start ' . cbt_when($now['opens_at']) . '.' : 'The test is open. Students can start now.') . ($drafts ? ' Left out: ' . cbt_ui_n($drafts, 'question') . ' you have not checked yet.' : '')
@@ -113,6 +117,11 @@ function cbt_ui_post(PDO $pdo, array $viewer): void
                 // no break: sp_back ends the page
             case 'delete':
                 cbt_delete_test($pdo, $id);
+                require_once __DIR__ . '/notices.php';
+                foreach (['test_change', 'test_scores', 'test_done'] as $kind) {
+                    notice_drop($pdo, $kind, 't' . $id);
+                }
+                notice_drop($pdo, 'test_change', 'again' . $id);
                 sp_log($pdo, $viewer, 'Online test deleted', $what);
                 sp_back($viewer['self'], $what . ' was deleted.');
             case 'copy':

@@ -52,9 +52,20 @@ if (!function_exists('notice_tick')) {
     {
         require_once __DIR__ . '/online-classes.php';
         require_once __DIR__ . '/school-life.php';
-        $jobs = ['notice_tick_online', 'notice_tick_votes'];
+        try { // the cron job and a page view at the same moment: only one of them
+            if ((string) $pdo->query("SELECT GET_LOCK(LEFT(CONCAT('notices_', DATABASE()), 64), 0)")->fetchColumn() === '0') {
+                return;
+            }
+        } catch (Throwable $e) {
+            // no locks on this server: go on
+        }
+        $jobs = ['notice_tick_online'];
         $hour = (int) date('G');
-        if ($hour >= 7 && $hour < 21 && notice_once($pdo, 'daily', date('Y-m-d'))) {
+        $day = $hour >= 7 && $hour < 21; // no phone rings at night
+        if ($day) {
+            $jobs[] = 'notice_tick_votes';
+        }
+        if ($day && notice_once($pdo, 'daily', date('Y-m-d'))) {
             array_push($jobs, 'notice_tick_books', 'notice_tick_homework', 'notice_tick_events');
         }
         foreach ($jobs as $job) {
@@ -63,6 +74,11 @@ if (!function_exists('notice_tick')) {
             } catch (Throwable $e) {
                 error_log($job . ': ' . $e->getMessage()); // e.g. a part this school has no tables for
             }
+        }
+        try {
+            $pdo->query("SELECT RELEASE_LOCK(LEFT(CONCAT('notices_', DATABASE()), 64))")->fetchColumn();
+        } catch (Throwable $e) {
+            // it goes with the connection
         }
     }
 
@@ -82,8 +98,10 @@ if (!function_exists('notice_tick')) {
             sp_push($pdo, $c, 'Online class soon', $text, 'dashboard/online-classes.php', 'online_class_soon', $tag);
             notice($pdo, 'online_class_soon', 'parent', notice_parents($pdo, $kids), 'Online class soon', $text, 'dashboard/online-classes.php', $tag);
             if ($r['teacher_id']) {
-                notice($pdo, 'online_class_soon', 'staff', [(int) $r['teacher_id']], 'Your online class is soon', ($r['subject'] ?: 'Online class') . ', ' . $r['class'] . ': starts at ' . date('g:ia', (int) $r['starts_at']) . '.',
-                    ['staffs' => 'academics/online-classes.php', 'admin' => 'academics/online-classes.php'], $tag);
+                $mine = ($r['subject'] ?: 'Online class') . ', ' . $r['class'] . ': starts at ' . date('g:ia', (int) $r['starts_at']) . '.';
+                $page = ['staffs' => 'academics/online-classes.php', 'admin' => 'academics/online-classes.php'];
+                notice($pdo, 'online_class_soon', 'staff', [(int) $r['teacher_id']], 'Your online class is soon', $mine, $page, $tag);
+                notice_keep($pdo, 'staff', [(int) $r['teacher_id']], 'online_class_soon', $tag, 'Your online class is soon', $mine, (string) json_encode($page, JSON_UNESCAPED_SLASHES)); // the staff bell has no list of online classes
             }
         }
     }
@@ -95,14 +113,14 @@ if (!function_exists('notice_tick')) {
         }
         $now = time();
         $st = $pdo->prepare("SELECT id, title, classes, opens_at, closes_at FROM elections WHERE status = 'open' AND opens_at <= ? AND opens_at > ? AND closes_at > ?");
-        $st->execute([$now, $now - 21600, $now]);
+        $st->execute([$now, $now - 86400, $now]);
         foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $e) {
             if (notice_once($pdo, 'vote_open', $e['id'] . '-' . $e['opens_at'])) {
-                $ids = [];
-                foreach (life_classes($e['classes']) ?? sp_classes($pdo) as $c) {
-                    $ids = array_merge($ids, sp_class_students($pdo, (int) $c));
-                }
-                sp_push($pdo, array_values(array_unique($ids)), 'Voting is open', $e['title'] . ': vote before ' . life_when((int) $e['closes_at']) . '.', 'dashboard/elections.php?vote=' . (int) $e['id'], 'vote_open', 'vote' . (int) $e['id']);
+                // By their own class, as the vote itself does, and not those who voted already.
+                $in = array_map('intval', array_intersect(life_classes($e['classes']) ?? sp_classes($pdo), sp_classes($pdo))) ?: [0];
+                $ids = $pdo->query('SELECT s.id FROM students s JOIN student_accounts a ON a.student_id = s.id AND a.blocked = 0 WHERE s.status = 1 AND s.class_id IN (' . implode(',', $in) . ')
+                    AND NOT EXISTS (SELECT 1 FROM election_voters v WHERE v.election_id = ' . (int) $e['id'] . ' AND v.student_id = s.id)')->fetchAll(PDO::FETCH_COLUMN);
+                sp_push($pdo, $ids, 'Voting is open', $e['title'] . ': vote before ' . life_when((int) $e['closes_at']) . '.', 'dashboard/elections.php?vote=' . (int) $e['id'], 'vote_open', 'e' . (int) $e['id']);
             }
         }
         $st = $pdo->prepare("SELECT id, title, closes_at FROM elections WHERE status = 'open' AND closes_at <= ? AND closes_at > ?");
@@ -148,6 +166,9 @@ if (!function_exists('notice_tick')) {
 
     function notice_tick_homework(PDO $pdo): void
     {
+        // The parents' bell lists homework by itself from 3 days before (parent-notify.php).
+        $pdo->prepare("DELETE n FROM app_notices n JOIN assignments a ON n.ref = CONCAT('hw', a.id) WHERE n.kind = 'homework_parent' AND n.title = 'New homework' AND n.read_at IS NULL AND a.due_date <= ?")
+            ->execute([date('Y-m-d', strtotime('+3 days'))]);
         if (!sp_ready($pdo)) {
             return;
         }
@@ -188,19 +209,20 @@ if (!function_exists('notice_tick')) {
                 }
             }
         }
+        $day = date('D j M', strtotime('+1 day')) . ': '; // not "tomorrow": it may be read later
         if ($for['staffs']) {
-            notice($pdo, 'school_event_soon', 'staff', $pdo->query('SELECT id FROM staffs WHERE status = 1')->fetchAll(PDO::FETCH_COLUMN), 'Tomorrow at school', implode('. ', $for['staffs']), ['staffs' => 'academics/index.php', 'admin' => 'academics/index.php'], 'day');
+            notice($pdo, 'school_event_soon', 'staff', $pdo->query('SELECT id FROM staffs WHERE status = 1')->fetchAll(PDO::FETCH_COLUMN), 'Coming up at school', $day . implode('. ', $for['staffs']), ['staffs' => 'academics/index.php', 'admin' => 'academics/index.php'], 'day');
         }
         if ($for['parents']) {
             notice($pdo, 'school_event_soon', 'parent', $pdo->query('SELECT DISTINCT p.parent_id FROM parent_student p JOIN students s ON s.id = p.student_id AND s.status = 1 WHERE p.status = 1')->fetchAll(PDO::FETCH_COLUMN),
-                'Tomorrow at school', implode('. ', $for['parents']), 'dashboard/timeline.php', 'day');
+                'Coming up at school', $day . implode('. ', $for['parents']), 'dashboard/timeline.php', 'day');
         }
         if ($for['students'] && sp_ready($pdo)) {
             $ids = [];
             foreach (sp_classes($pdo) as $c) {
                 $ids = array_merge($ids, sp_class_students($pdo, $c));
             }
-            sp_push($pdo, array_values(array_unique($ids)), 'Tomorrow at school', implode('. ', $for['students']), 'dashboard/events.php', 'school_event_soon', 'day');
+            sp_push($pdo, array_values(array_unique($ids)), 'Coming up at school', $day . implode('. ', $for['students']), 'dashboard/events.php', 'school_event_soon', 'day');
         }
     }
 }

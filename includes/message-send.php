@@ -1185,6 +1185,8 @@ if (!function_exists('msg_dispatch')) {
         if (!$parentId) {
             require_once __DIR__ . '/notices.php';
             notice_owners($pdo, 'help_new', 'WhatsApp message', 'Someone whose number is not known wrote to the school.', 'messages/whatsapp-replies.php?show=unknown', 'unknown');
+            notice_keep($pdo, 'owner', $pdo->query('SELECT id FROM super_admin WHERE status = 1')->fetchAll(PDO::FETCH_COLUMN),
+                'help_new', 'unknown', 'WhatsApp message', 'Someone whose number is not known wrote to the school.', 'messages/whatsapp-replies.php?show=unknown'); // no waiting list shows it
             ticket_mail($SCH, $SCH['notify_list'] ?? [], 'WhatsApp message from an unknown number',
                 "Someone whose number is not on a parent's record wrote to the school on WhatsApp.\n\n"
                 . 'From: +' . $from . ($profile !== '' ? " ($profile)" : '') . "\n\n" . $text . "\n\nReply to them or link the number to a parent in Rinda: Messages > WhatsApp replies.\n");

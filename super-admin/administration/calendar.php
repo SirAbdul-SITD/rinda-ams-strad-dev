@@ -62,6 +62,11 @@ function eventTell(PDO $pdo, int $id, array $was, array $now): void
     $old = $was['to'] ?? [];
     $to = $now['to'] ?? [];
     if (!$now) {
+        try { // the reminder about tomorrow
+            $pdo->prepare("DELETE FROM app_notices WHERE kind = 'school_event_soon' AND read_at IS NULL AND LOCATE(?, body) > 0")->execute([$e['title']]);
+        } catch (Throwable $x) {
+            // no table yet
+        }
         msg_tell_school($pdo, 'school_event', $old, $name . ' cancelled', $e['title'] . ' (' . $when . ') is cancelled.', 'event' . $id);
         return;
     }
@@ -72,9 +77,7 @@ function eventTell(PDO $pdo, int $id, array $was, array $now): void
     if ($changed) {
         msg_tell_school($pdo, 'school_event', array_intersect($to, $old), $name . ' changed', $text, 'event' . $id);
     }
-    if (!$to && $old) {
-        notice_drop($pdo, 'school_event', 'event' . $id); // no longer published
-    }
+    notice_withdraw($pdo, 'school_event', 'event' . $id, array_diff($old, $to));
 }
 
 function ensureCsrf(): void

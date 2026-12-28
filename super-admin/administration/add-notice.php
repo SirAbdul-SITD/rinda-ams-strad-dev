@@ -91,6 +91,10 @@ try {
         }
         // Tell people again only when the words or the dates changed; people it is new to always hear of it.
         $is = $now($id);
+        if ($was && $is) {
+            require_once __DIR__ . '/../../includes/notices.php';
+            notice_withdraw($pdo, 'school_notice', 'notice' . $id, array_diff($to($was), $to($is)));
+        }
         if ($was && $is && !$over) {
             $text = trim($subject . ': ' . $content);
             msg_tell_school($pdo, 'school_notice', array_diff($to($is), $to($was)), 'School notice', [$text, $newText], 'notice' . $id);

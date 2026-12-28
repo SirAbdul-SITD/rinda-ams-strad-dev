@@ -158,11 +158,26 @@ if (!function_exists('notice')) {
         }
     }
 
-    /** Takes back unread notices, e.g. when a request was cancelled before anyone answered. */
-    function notice_drop(PDO $pdo, string $kind, string $ref): void
+    /** Takes back unread notices, e.g. when a request was cancelled before anyone answered. $who, $ids: only of these people. */
+    function notice_drop(PDO $pdo, string $kind, string $ref, string $who = '', ?array $ids = null): void
     {
         try {
-            $pdo->prepare('DELETE FROM app_notices WHERE kind = ? AND ref = ? AND read_at IS NULL')->execute([$kind, $ref]);
+            if ($ids === null || $ids) {
+                $pdo->prepare('DELETE FROM app_notices WHERE kind = ? AND ref = ? AND read_at IS NULL' . ($who !== '' ? ' AND who = ?' : '')
+                    . ($ids !== null ? ' AND user_id IN (' . implode(',', array_map('intval', $ids)) . ')' : ''))->execute($who !== '' ? [$kind, $ref, $who] : [$kind, $ref]);
+            }
+        } catch (Throwable $e) {
+            // no table yet: nothing to take back
+        }
+    }
+
+    /** The notice is no longer meant for these readers ('students', 'parents', 'staffs'): it goes, read or not. */
+    function notice_withdraw(PDO $pdo, string $kind, string $ref, array $groups): void
+    {
+        try {
+            foreach ($groups as $g) {
+                $pdo->prepare('DELETE FROM app_notices WHERE kind = ? AND ref = ? AND who = ?')->execute([$kind, $ref, ['students' => 'student', 'parents' => 'parent', 'staffs' => 'staff'][$g]]);
+            }
         } catch (Throwable $e) {
             // no table yet: nothing to take back
         }
@@ -278,6 +293,7 @@ if (!function_exists('notice')) {
     /** The first lines of a bell panel. */
     function notice_bell_rows($pdo, string $portal, int $userId, int $max = 8): string
     {
+        require_once __DIR__ . '/ui.php';
         $all = $pdo instanceof PDO ? notice_unread($pdo, $portal, $userId) : [];
         $prefix = ui_here()['prefix'];
         $html = '';

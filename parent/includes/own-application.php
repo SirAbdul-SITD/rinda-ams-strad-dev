@@ -38,6 +38,10 @@ if (!function_exists('parent_app_new_ref')) {
             $a = $st->fetch(PDO::FETCH_ASSOC);
             if ($a && !in_array($a['status'], ['Initiated', 'Admitted', 'Rejected'], true) && (int) $a['today'] === 1 && !$a['fresh']) {
                 notice_owners($pdo, 'application_new', 'Admission application', 'A family added a document to their application.', 'academics/application-status.php?ref=' . rawurlencode($ref), $ref);
+                if ($a['status'] !== 'Submitted') { // the waiting list has only those
+                    notice_keep($pdo, 'owner', $pdo->query('SELECT id FROM super_admin WHERE status = 1')->fetchAll(PDO::FETCH_COLUMN),
+                        'application_new', $ref, 'Admission application', 'A family added a document to their application.', 'academics/application-status.php?ref=' . rawurlencode($ref));
+                }
             }
         } catch (Throwable $e) {
             error_log('application_document_notice: ' . $e->getMessage());

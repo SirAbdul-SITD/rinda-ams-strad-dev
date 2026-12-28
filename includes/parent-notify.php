@@ -64,6 +64,14 @@ if (!function_exists('parent_notif_items')) {
     /** A link was taken away: the child's page no longer opens, so it goes to Help & Support. */
     function child_unlinked_notice(PDO $pdo, int $studentId, int $parentId): void
     {
+        try { // what the bell still says about the child
+            $no = $pdo->prepare('SELECT admission_no FROM students WHERE id = ?');
+            $no->execute([$studentId]);
+            $pdo->prepare("DELETE FROM app_notices WHERE who = 'parent' AND user_id = ? AND (url IN (?, ?) OR (kind = 'library_late' AND ref = ?))")
+                ->execute([$parentId, 'dashboard/student.php?admission_no=' . rawurlencode((string) $no->fetchColumn()), 'dashboard/attendance.php?child=' . $studentId, 'kid' . $studentId]);
+        } catch (Throwable $e) {
+            // no notice was ever made here
+        }
         try {
             $st = $pdo->prepare('SELECT 1 FROM parents WHERE id = ? AND COALESCE(status, 1) = 1');
             $st->execute([$parentId]);
@@ -124,7 +132,7 @@ if (!function_exists('parent_notif_items')) {
                 // A line about a child who left or was taken off the account leads here instead of to the child's page: it is read too.
                 $st = $pdo->prepare("UPDATE app_notices SET read_at = ? WHERE who = 'parent' AND user_id = ? AND read_at IS NULL AND url LIKE 'dashboard/student.php?admission\\_no=%'
                     AND NOT EXISTS (SELECT 1 FROM parent_student ps INNER JOIN students s ON s.id = ps.student_id AND s.status = 1 WHERE ps.parent_id = app_notices.user_id AND ps.status = 1
-                        AND app_notices.url = CONCAT('dashboard/student.php?admission_no=', REPLACE(s.admission_no, '/', '%2F')))");
+                        AND app_notices.url = CONCAT('dashboard/student.php?admission_no=', REPLACE(REPLACE(REPLACE(REPLACE(s.admission_no, '%', '%25'), '/', '%2F'), ' ', '%20'), '&', '%26')))");
                 $st->execute([date('Y-m-d H:i:s'), $parentId]);
                 return;
             }

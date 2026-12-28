@@ -164,7 +164,9 @@ function elections_ui_post(PDO $pdo, array $viewer): void
                 $now = $e['opens_at'] <= time();
                 $done = $now ? 'Voting is open.' : 'Voting opens by itself on ' . life_when((int) $e['opens_at']) . '.';
                 $log = 'Election opened';
+                require_once __DIR__ . '/notices.php';
                 if ($now) {
+                    notice_once($pdo, 'vote_open', $id . '-' . $e['opens_at']); // told here, so the reminders do not say it again
                     elections_tell($pdo, $e, 'Voting is open', $e['title'] . ': vote before ' . life_when((int) $e['closes_at']) . '.', 'dashboard/elections.php?vote=' . $id, 'vote_open', 'e' . $id);
                 }
                 foreach (life_posts($pdo, $id) as $p) {
@@ -212,6 +214,10 @@ function elections_ui_post(PDO $pdo, array $viewer): void
             });
             $done = $do === 'publish' ? 'The results are out: the classes that voted can see them.' : 'Students no longer see the results.';
             $log = $do === 'publish' ? 'Election results published' : 'Election results hidden';
+            if ($why === '' && $do === 'hide') {
+                require_once __DIR__ . '/notices.php';
+                notice_drop($pdo, 'vote_results', 'e' . $id);
+            }
             if ($why === '' && $do === 'publish') {
                 elections_tell($pdo, $e, 'Election results', 'The results of ' . $e['title'] . ' are out.', 'dashboard/elections.php?results=' . $id, 'vote_results', 'e' . $id);
             }

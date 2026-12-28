@@ -175,7 +175,7 @@ if (!function_exists('push_note')) {
     function push_send_queue(PDO $pdo): void
     {
         $queue = $GLOBALS['rinda_push_queue'] ?? [];
-        $GLOBALS['rinda_push_queue'] = [];
+        unset($GLOBALS['rinda_push_queue']); // a notice added later in this request registers its own sending
         if (demo_quiet()) {
             return; // a demo visitor's actions never reach anyone's phone
         }

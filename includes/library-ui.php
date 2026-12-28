@@ -19,9 +19,20 @@ function library_allowed(PDO $pdo, array $viewer): bool
 }
 
 /** Tells students about their book or request. $text also goes to phones: a title is not private. */
-function library_tell(PDO $pdo, array $studentIds, string $title, string $text, string $ref): void
+function library_tell(PDO $pdo, array $studentIds, string $title, $text, string $ref): void
 {
     sp_push($pdo, $studentIds, $title, $text, 'dashboard/library.php', 'library_answer', $ref);
+}
+
+/** A book is back or may stay longer: unread lines that ask for it go away. */
+function library_not_late(PDO $pdo, array $loan): void
+{
+    require_once __DIR__ . '/notices.php';
+    $st = $pdo->prepare("SELECT 1 FROM library_loans WHERE student_id = ? AND status = 'out' AND due_on < ? LIMIT 1");
+    $st->execute([(int) $loan['student_id'], date('Y-m-d')]);
+    if (!$st->fetchColumn()) {
+        notice_drop($pdo, 'library_late', 'kid' . (int) $loan['student_id']);
+    }
 }
 
 function library_book(PDO $pdo, int $id): ?array
@@ -186,6 +197,8 @@ function library_ui_post(PDO $pdo, array $viewer): void
             $st = $pdo->prepare("SELECT COUNT(*) FROM library_loans WHERE book_id = ? AND status = 'asked'");
             $st->execute([(int) $l['book_id']]);
             $wait = (int) $st->fetchColumn();
+            library_not_late($pdo, $l);
+            notice_drop($pdo, 'library_answer', 'book' . (int) $l['book_id'], 'student', [$l['student_id']]);
             sp_log($pdo, $viewer, 'Library book returned', $l['title'] . ', student #' . $l['student_id']);
             sp_back($here, $l['title'] . ' is back.' . ($wait ? ' ' . life_n($wait, 'student is', 'students are') . ' waiting for it: see Requests.' : ''));
         }
@@ -196,6 +209,7 @@ function library_ui_post(PDO $pdo, array $viewer): void
                 $st->execute([$due, $id]);
                 if ($st->rowCount() && ($l = library_loans($pdo, 'l.id = ?', [$id], 'l.id')[0] ?? null)) {
                     library_tell($pdo, [$l['student_id']], 'New return date', 'Bring ' . $l['title'] . ' back by ' . date('D j M', strtotime($due)) . '.', 'book' . $l['book_id']);
+                    library_not_late($pdo, $l);
                 }
             }
             sp_back($here, !$due ? 'Choose a return date from today up to a year ahead.' : 'The book is due ' . date('D j M', strtotime($due)) . '.', $due ? 'success' : 'danger');
@@ -204,7 +218,7 @@ function library_ui_post(PDO $pdo, array $viewer): void
             $st = $pdo->prepare("UPDATE library_loans SET status = 'cancelled', handled_by = ? WHERE id = ? AND status = 'asked'");
             $st->execute([mb_substr($viewer['name'], 0, 150), $id]);
             if ($st->rowCount() && ($l = library_loans($pdo, 'l.id = ?', [$id], 'l.id')[0] ?? null)) {
-                library_tell($pdo, [$l['student_id']], 'Library request', 'You cannot have ' . $l['title'] . ' this time. Ask the library if you want to know more.', 'book' . $l['book_id']);
+                library_tell($pdo, [$l['student_id']], 'Library request', ['You cannot have ' . $l['title'] . ' this time. Ask the library if you want to know more.', 'There is an answer to your library request.'], 'book' . $l['book_id']);
                 library_asked_none($pdo);
             }
             sp_back($here, $st->rowCount() ? 'The request was cancelled. The student is told.' : 'That request is no longer waiting.', $st->rowCount() ? 'success' : 'warning');

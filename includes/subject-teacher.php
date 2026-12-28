@@ -90,7 +90,11 @@ if (!function_exists('subject_teacher_names_sql')) {
                 $st = $pdo->prepare('SELECT COUNT(*) FROM subjects s WHERE s.status = 1 AND (s.assigned = ? OR s.id IN (SELECT a.subject_id FROM assigned_subjects a WHERE a.teacher_id = ?))');
                 $st->execute([$new, $new]);
                 $n = (int) $st->fetchColumn();
+                notice_drop($pdo, 'duty', 'off' . $subjectId, 'staff', [$new]); // given back
                 notice($pdo, 'duty', 'staff', [$new], 'New subject', "You now teach $what." . ($n > 1 ? " You have $n subjects in all." : ''), $page, 'subjects');
+            }
+            foreach (array_diff($old, [$new, $me]) as $x) { // the line that said the opposite
+                $pdo->prepare("DELETE FROM app_notices WHERE who = 'staff' AND user_id = ? AND kind = 'duty' AND ref = 'subjects' AND read_at IS NULL AND LOCATE(?, body) = 1")->execute([$x, "You now teach $what."]);
             }
             notice($pdo, 'duty', 'staff', array_diff($old, [$new, $me]), 'Subject change', "You no longer teach $what.", $page, 'off' . $subjectId);
         } catch (Throwable $e) {

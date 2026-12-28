@@ -69,7 +69,11 @@ if (!function_exists('staff_inbox_page')) {
         header('Content-Type: application/json; charset=utf-8');
         try {
             require_once __DIR__ . '/notices.php';
-            notice_mark_all($pdo, 'staffs', $userId); // the bell shows both
+            try { // only the lines the bell showed (notice_bell_rows)
+                $pdo->prepare("UPDATE app_notices SET read_at = ? WHERE who = 'staff' AND user_id = ? AND read_at IS NULL ORDER BY created_at DESC, id DESC LIMIT 8")->execute([date('Y-m-d H:i:s'), $userId]);
+            } catch (Throwable $e) {
+                // no notices yet
+            }
             $pdo->prepare('UPDATE staff_messages SET is_read = 1 WHERE staff_id = ? AND is_read = 0')->execute([$userId]);
             echo json_encode(['success' => true, 'message' => 'Your messages are marked as read.']);
         } catch (Throwable $e) {

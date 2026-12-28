@@ -48,8 +48,8 @@ if (!function_exists('attention_items')) {
         }
 
         // With a librarian chosen, the request goes to them; the office still sees that something waits.
-        $n = (string) $one("SELECT value FROM app_settings WHERE name = 'sp_on'") === '1' && !in_array((string) $one("SELECT value FROM app_settings WHERE name = 'sp_librarians'"), ['', '[]'], true)
-            ? (int) $one("SELECT COUNT(*) FROM library_loans WHERE status = 'asked'") : 0;
+        require_once __DIR__ . '/../../includes/student-portal.php';
+        $n = sp_feature($pdo, 'library') && sp_list($pdo, 'sp_librarians') ? (int) $one("SELECT COUNT(*) FROM library_loans WHERE status = 'asked'") : 0;
         if ($n > 0) {
             $items[] = ['level' => 'warning', 'icon' => 'book', 'count' => $n, 'href' => 'lms/library.php?view=asked',
                 'text' => "$n library request" . ($n === 1 ? ' is' : 's are') . ' waiting for an answer'];

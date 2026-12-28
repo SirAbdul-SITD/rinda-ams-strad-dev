@@ -243,7 +243,14 @@ if (!function_exists('release_hold')) {
     {
         $st = $pdo->prepare('UPDATE result_releases SET released_at = NULL WHERE class_id = ? AND session = ? AND term = ? AND released_at IS NOT NULL');
         $st->execute([$classId, $session, $term]);
-        return $st->rowCount() > 0;
+        if (!$st->rowCount()) {
+            return false;
+        }
+        require_once __DIR__ . '/notices.php';
+        $kids = $pdo->prepare('SELECT id FROM students WHERE class_id = ?');
+        $kids->execute([$classId]);
+        notice_drop($pdo, 'results_student', $session . '-' . $term, 'student', $kids->fetchAll(PDO::FETCH_COLUMN));
+        return true;
     }
 
     /**

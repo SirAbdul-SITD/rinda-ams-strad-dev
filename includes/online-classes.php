@@ -621,7 +621,7 @@ if (!function_exists('oc_ready')) {
             oc_tell($pdo, $new, 'link', 1, $staffId, $admin); // some may already be waiting in the old meeting
         }
         if ($old && $staffId === null && (int) $old['teacher_id'] && $teacher !== (int) $old['teacher_id'] && $admin !== (int) $old['teacher_id']) {
-            oc_tell_teacher($pdo, $id, (int) $old['teacher_id'], 'Another teacher takes your online class now.', ($old['subject'] ?: 'Online class') . ", {$old['class']}, " . oc_when($old['starts_at']) . ': another teacher takes it now.');
+            oc_tell_teacher($pdo, $id, (int) $old['teacher_id'], 'Another teacher takes your online class now.', ($old['subject'] ?: 'Online class') . ", {$old['class']}, " . date('D j M, g:ia', (int) $old['starts_at']) . ': another teacher takes it now.');
         }
         return ['id' => $id, 'n' => count($starts), 'clash' => []];
     }
@@ -678,7 +678,8 @@ if (!function_exists('oc_ready')) {
             $subject = $r['subject'] ?: 'Online class';
             $title = ['set' => 'New online class', 'changed' => 'Online class changed', 'cancelled' => 'Online class cancelled', 'link' => 'Online class: join again'][$what];
             $text = $what === 'link' ? "$subject, {$r['class']}: the teacher changed the meeting. Press Join again."
-                : "$subject, {$r['class']}: " . oc_when($r['starts_at']) . ($n > 1 ? ($what === 'cancelled' ? ' and the following weeks' : ', then every week') : '');
+                : "$subject, {$r['class']}: " . date('D j M, g:ia', (int) $r['starts_at']) // not "today": it may be read tomorrow
+                     . ($n > 1 ? ($what === 'cancelled' ? ' and the following weeks' : ', then every week') : '');
             $ref = 'oc' . (int) $r['id'];
             sp_push($pdo, (int) $r['class_id'], $title, $text, 'dashboard/online-classes.php', 'online_class', $ref);
             notice($pdo, 'online_class', 'parent', oc_parents($pdo, (int) $r['class_id']), $title, $text, 'dashboard/online-classes.php', $ref);
