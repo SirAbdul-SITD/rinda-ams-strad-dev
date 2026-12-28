@@ -245,9 +245,15 @@ if (!function_exists('sp_ready')) {
         $st = $pdo->prepare('INSERT INTO student_accounts (student_id, pin_hash, must_change, blocked, set_by, set_at) VALUES (?, ?, 1, 0, ?, ?)
             ON DUPLICATE KEY UPDATE pin_hash = VALUES(pin_hash), must_change = 1, set_by = VALUES(set_by), set_at = VALUES(set_at)');
         $out = [];
+        // The demo's sign-in page shows the PIN of the demo student: it stays as it is.
+        $shared = demo_on() ? (int) $pdo->query("SELECT student_id FROM student_accounts WHERE set_by = 'Demo login' LIMIT 1")->fetchColumn() : 0;
         $pdo->beginTransaction();
         try {
             foreach (array_unique(array_map('intval', $studentIds)) as $id) {
+                if ($id === $shared) {
+                    $out[$id] = DEMO_PIN;
+                    continue;
+                }
                 $pin = sp_new_pin();
                 // Cost 9: a class of 60 is done in a few seconds. Guessing is stopped by the sign-in limit, not by the cost.
                 $st->execute([$id, password_hash($pin, PASSWORD_BCRYPT, ['cost' => 9]), mb_substr($by, 0, 150), date('Y-m-d H:i:s')]);
@@ -286,7 +292,13 @@ if (!function_exists('sp_ready')) {
         if (!$found) {
             password_verify($pin, '$2y$09$Igrdq8WXdqbcdaBDnp8LBeY.HXrPP2q4THa8hSI2Z/sZhJd9p8FXu'); // the same time whether the number exists or not
         }
-        return count($found) === 1 ? $found[0] : null;
+        return count($found) === 1 ? sp_demo_pin($found[0]) : null;
+    }
+
+    /** In the demo school nobody has to choose their own PIN first: PINs cannot be changed there. */
+    function sp_demo_pin(array $row): array
+    {
+        return demo_on() ? ['must_change' => 0] + $row : $row;
     }
 
     /** Why this student may not use the portal now, or ''. $row: students joined with student_accounts. */
@@ -311,7 +323,8 @@ if (!function_exists('sp_ready')) {
                 s.init_class_id, TRIM(c.class) AS class, c.section_id, a.pin_hash, a.must_change, a.blocked, a.last_login
             FROM students s JOIN student_accounts a ON a.student_id = s.id LEFT JOIN classes c ON c.id = s.class_id WHERE s.id = ?");
         $st->execute([$id]);
-        return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+        $row = $st->fetch(PDO::FETCH_ASSOC);
+        return $row ? sp_demo_pin($row) : null;
     }
 
     /** The student's photo as an address from the page being shown, or ''. */
