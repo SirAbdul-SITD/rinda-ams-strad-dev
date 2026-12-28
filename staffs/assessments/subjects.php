@@ -121,7 +121,7 @@ require_once __DIR__ . '/../../includes/mark-limit.php'; ?>
 
 
                     if (count($subjects) === 0) {
-                      echo '<p class="text-center">None added Yet!</p>';
+                      echo '<p class="text-center">You have no subjects yet.</p>';
                     } else {
                       ?>
                       <!-- table -->

@@ -106,7 +106,7 @@
                     $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                     if (count($classes) === 0) {
-                      echo '<p class="text-center">None added Yet!</p>';
+                      echo '<p class="text-center">There are no classes yet.</p>';
                     } else {
                       ?>
 
