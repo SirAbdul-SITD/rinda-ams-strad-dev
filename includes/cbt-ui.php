@@ -638,7 +638,8 @@ function cbt_ui_question(PDO $pdo, array $viewer, array $t): string
     if (!$started) {
         $GLOBALS['spScripts'] = ($GLOBALS['spScripts'] ?? '') . '<script>(function(){var f=document.getElementById("qForm"),t=document.getElementById("qType"),more=document.getElementById("qMore");'
             . 'function rows(){return [].slice.call(f.querySelectorAll(".cbt-edit"))}function kind(){f.querySelectorAll("[data-for]").forEach(function(d){d.hidden=d.dataset.for.split(" ").indexOf(t.value)<0});'
-            . 'var multi=t.value==="multi",first=true;rows().forEach(function(r){var i=r.querySelector("[name=\'right[]\']"),on=i.checked&&(multi||first);if(i.checked)first=false;i.type=multi?"checkbox":"radio";i.checked=on});'
+            . 'if(t.value!=="multi"&&t.value!=="single")return;var multi=t.value==="multi",all=rows().map(function(r){return r.querySelector("[name=\'right[]\']")}),on=all.filter(function(i){return i.checked}).slice(0,multi?8:1);'
+            . 'all.forEach(function(i){i.checked=false;i.type=multi?"checkbox":"radio"});on.forEach(function(i){i.checked=true});'
             . 'document.getElementById("qHow").textContent="Mark the right "+(multi?"ones":"one")+" on the left."}'
             . 'function add(){var h=rows().filter(function(r){return r.hidden});if(h.length){h[0].hidden=false;h[0].querySelector(".form-control").focus()}more.hidden=h.length<2}'
             . 't.addEventListener("change",kind);more.addEventListener("click",add);more.hidden=!rows().some(function(r){return r.hidden});kind()})();</script>';
