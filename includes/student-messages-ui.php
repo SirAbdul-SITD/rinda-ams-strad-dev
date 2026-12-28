@@ -175,7 +175,7 @@ function smsg_staff_inbox(PDO $pdo, array $viewer): string
         $out .= '<section class="block" id="groups"><header class="block-head"><h2>Sent to a whole class</h2>' . ($more ? '<a href="' . sp_h($self) . '?groups=1#groups">Show all</a>' : '') . '</header>';
         foreach ($more ? array_slice($sent, 0, 10) : $sent as $b) {
             $out .= '<details class="fold px-4"><summary><span class="row-main"><strong>' . sp_h((string) $b['class']) . '</strong><small class="d-block text-muted">' . sp_h(mb_strimwidth((string) preg_replace('/\s+/u', ' ', $b['body']), 0, 90, '…'))
-                . '</small><small class="d-block text-muted">' . sp_h(smsg_when($b['created_at'])) . '</small></span><span class="badge badge-' . ((int) $b['seen'] === (int) $b['n'] ? 'success' : 'secondary') . ' ml-auto">Read by ' . (int) $b['seen'] . ' of ' . (int) $b['n'] . '</span></summary><div class="smsg-text pb-2">'
+                . '</small><small class="d-block text-muted">' . sp_h(smsg_when($b['created_at'])) . ' · Read by ' . (int) $b['seen'] . ' of ' . (int) $b['n'] . '</small></span></summary><div class="smsg-text pb-2">'
                 . sp_h($b['body']) . '</div></details>';
         }
         $out .= '</section>';

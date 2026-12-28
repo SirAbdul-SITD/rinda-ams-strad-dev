@@ -212,7 +212,7 @@ if (!function_exists('smsg_teachers')) {
 .smsg-right{display:flex;flex:none;flex-direction:column;align-items:flex-end;gap:.25rem}
 .smsg-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.75rem 1rem;align-items:end}
 .smsg-filter .form-group{margin:0}
-@media (max-width:767.98px){.smsg-thread,.smsg-form,.smsg-note{padding-left:1rem;padding-right:1rem}.smsg{max-width:88%}.smsg-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.smsg-filter .is-wide{grid-column:1/-1}}
+@media (max-width:767.98px){.smsg-thread{max-height:44vh}.smsg-thread,.smsg-form,.smsg-note{padding-left:1rem;padding-right:1rem}.smsg{max-width:88%}.smsg-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.smsg-filter .is-wide{grid-column:1/-1}}
 </style>';
     }
 
