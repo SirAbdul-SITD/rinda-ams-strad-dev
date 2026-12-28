@@ -26,6 +26,10 @@ $raw = (string) ($d['delivery_status'] ?? '');
 $n = 0;
 if ($mid !== '' && $phone !== '' && $raw !== '') {
     try {
+        if (demo_site() && demo_on()) { // the school's own data is set aside
+            http_response_code(503);
+            exit;
+        }
         $status = sms_status_map($raw);
         if ($status !== 'accepted') {
             $n = msg_delivery_update(create_pdo(), 'sms', $mid, $phone, $status, $status === 'failed' ? $raw : '');

@@ -9,10 +9,10 @@
  * Emails, SMS, WhatsApp and phone notices look sent to them, but nothing leaves the server.
  *
  * demo_guard() runs from create_pdo() in config.php, so it covers every page and every script a page
- * calls, not only the buttons. On the demo website (see demo_site) the same limits apply to every parent,
- * staff and admin session, because a visitor could find another sample account's first password there.
+ * calls, not only the buttons. While the demo school is on, the same limits apply to every parent, staff
+ * and admin session.
  *
- * The accounts are made in super-admin > Settings > Demo logins, which only exists on the demo website.
+ * The accounts are part of the made-up school that Settings > Demo school puts in place (demo website only; includes/demo-data).
  */
 declare(strict_types=1);
 
@@ -26,6 +26,8 @@ if (!function_exists('demo_active')) {
     ]);
     /** Not a secret: the demo website shows it on its sign-in pages. */
     define('DEMO_PASSWORD', 'RindaDemo1');
+    /** Seconds given to pages that are still saving something before the data is swapped. */
+    define('DEMO_PAUSE', 3);
 
     /** Is this copy of Rinda the public demo? It is when its folder is called demo, or with DEMO_SITE=1 in .env. */
     function demo_site(): bool
@@ -36,6 +38,91 @@ if (!function_exists('demo_active')) {
         }
         return basename(dirname(__DIR__)) === 'demo'
             || strpos((string) ($_SERVER['SCRIPT_NAME'] ?? ''), '/demo/') === 0; // never by the address: a visitor chooses that
+    }
+
+    /** Is the demo school in place of this website's own data right now? (Settings > Demo school) */
+    function demo_on(): bool
+    {
+        if (!isset($GLOBALS['demo_on'])) {
+            if (!demo_site()) {
+                return false;
+            }
+            create_pdo(); // looks: demo_attach()
+        }
+        return $GLOBALS['demo_on'];
+    }
+
+    /** From create_pdo(): sees whether the demo is on, waits out a switch, starts the nightly reset, then guards the request. */
+    function demo_attach(PDO $pdo): void
+    {
+        if (demo_site()) {
+            $made = 0;
+            try {
+                $made = (int) $pdo->query('SELECT made_at FROM demo_info')->fetchColumn(); // only the demo school has this table
+            } catch (PDOException $e) {
+            }
+            $GLOBALS['demo_on'] = $made > 0;
+            if (PHP_SAPI !== 'cli') {
+                $busy = 0;
+                try {
+                    $busy = (int) $pdo->query('SELECT busy_until FROM demo_switch')->fetchColumn();
+                } catch (PDOException $e) {
+                }
+                if ($busy > time()) {
+                    demo_say(503, 'One moment', 'The demo school is being set up. This page opens by itself in a few seconds.', true);
+                }
+                if ($busy > 0 && $made === 0) { // the server stopped in the middle of a switch
+                    require_once __DIR__ . '/demo-data/swap.php';
+                    try {
+                        demo_swap_recover($pdo);
+                    } catch (Throwable $e) {
+                        error_log('demo recover: ' . $e->getMessage());
+                    }
+                }
+                if ($made > 0 && $made < demo_reset_due()) {
+                    demo_reset_later($pdo);
+                }
+            }
+        }
+        demo_guard();
+    }
+
+    /** The last time it was 2 in the morning: a demo school older than this is replaced. */
+    function demo_reset_due(): int
+    {
+        $t = strtotime('today 02:00');
+        return $t <= time() ? $t : strtotime('yesterday 02:00');
+    }
+
+    /** Resets the demo after this page has been sent, so no scheduled job is needed. Tried at most every 15 minutes. */
+    function demo_reset_later(PDO $pdo): void
+    {
+        static $once = false;
+        if ($once) {
+            return;
+        }
+        $once = true;
+        register_shutdown_function(static function () use ($pdo): void {
+            try {
+                if (session_status() === PHP_SESSION_ACTIVE) {
+                    session_write_close();
+                }
+                foreach (['fastcgi_finish_request', 'litespeed_finish_request'] as $f) {
+                    if (function_exists($f)) {
+                        $f();
+                    }
+                }
+                // made_at again: someone else may have reset it while this page was loading
+                $st = $pdo->prepare('UPDATE demo_info SET tried_at = ? WHERE tried_at < ? AND made_at < ?');
+                $st->execute([time(), time() - 900, demo_reset_due()]);
+                if ($st->rowCount() === 1) {
+                    require_once __DIR__ . '/demo-data/swap.php';
+                    demo_reset($pdo, 0);
+                }
+            } catch (Throwable $e) {
+                error_log('demo reset: ' . $e->getMessage());
+            }
+        });
     }
 
     function demo_email(?string $email): bool
@@ -53,23 +140,23 @@ if (!function_exists('demo_active')) {
             return false;
         }
         return demo_email($_SESSION['email'])
-            || (($_SESSION['portal'] ?? '') !== 'super-admin' && demo_site());
+            || (($_SESSION['portal'] ?? '') !== 'super-admin' && demo_on());
     }
 
-    /** Should messages only look sent? Demo visitors, and on the demo website anyone who is not signed in. */
+    /** Should messages only look sent? Demo visitors always, and everyone while the demo school is on: its people are made up. */
     function demo_quiet(): bool
     {
         if (!empty($GLOBALS['demo_real_send'])) { // the main account's own password reset
             return false;
         }
-        return demo_active() || (PHP_SAPI !== 'cli' && empty($_SESSION['user_id']) && demo_site());
+        return demo_active() || demo_on();
     }
 
     /** Was this message written by a demo visitor? ($type and $id as kept in message_schedule.) */
     function demo_sender(PDO $pdo, string $type, int $id): bool
     {
         if ($type !== 'super-admin') {
-            if (demo_site()) {
+            if (demo_on()) {
                 return true;
             }
             $table = 'staffs';
@@ -168,7 +255,7 @@ if (!function_exists('demo_active')) {
     function demo_login_offer(string $folder): ?array
     {
         $portal = $folder === 'staffs' ? 'staff' : $folder;
-        if (!demo_site() || !isset(DEMO_LOGINS[$portal])) {
+        if (!isset(DEMO_LOGINS[$portal]) || !demo_on()) {
             return null;
         }
         try {
@@ -193,7 +280,7 @@ if (!function_exists('demo_active')) {
     function demo_guard(): void
     {
         static $done = false;
-        if ($done || PHP_SAPI === 'cli' || !(demo_active() || (empty($_SESSION['user_id']) && demo_site()))) {
+        if ($done || PHP_SAPI === 'cli' || !(demo_active() || (empty($_SESSION['user_id']) && demo_on()))) {
             return;
         }
         $done = true;
@@ -210,17 +297,37 @@ if (!function_exists('demo_active')) {
             echo json_encode(['success' => false, 'ok' => false, 'status' => 'error', 'message' => $why, 'error' => $why]);
             exit;
         }
+        demo_say(403, 'Not in the demo', $why);
+    }
+
+    /** A small page of its own (or JSON for a page's script), then stops. $wait: opens again by itself. */
+    function demo_say(int $status, string $title, string $text, bool $wait = false): void
+    {
+        require_once __DIR__ . '/session-check.php';
+        http_response_code($status);
+        header('Cache-Control: no-store');
+        if ($wait) {
+            header('Retry-After: 5');
+        }
+        if (account_request_is_ajax()) {
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['success' => false, 'ok' => false, 'message' => $text, 'error' => $text]);
+            exit;
+        }
         header('Content-Type: text/html; charset=utf-8');
         $home = ['super-admin' => 'administration/', 'admin' => 'academics/', 'staff' => 'academics/', 'parent' => 'dashboard/'][$_SESSION['portal'] ?? ''] ?? '';
         $home = str_repeat('../', max(0, substr_count(demo_page(), '/') - 1)) . $home;
         $h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
-        echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not in the demo</title>'
+        // A page that was being saved is not sent again by itself: it goes back to the page's address.
+        $again = $wait ? '<script>setTimeout(function(){location.replace(location.href)},5000)</script>' : '';
+        echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . $h($title) . '</title>'
             . '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F8F4;color:#4C5246;font:400 1.0625rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'
             . 'main{width:min(440px,100% - 40px);box-sizing:border-box;background:#fff;border:1px solid #E1E5D9;border-radius:24px;padding:32px}i{display:block;width:14px;height:14px;border-radius:50%;background:#A4D93A}'
-            . 'h1{margin:16px 0 8px;font-size:1.75rem;line-height:1.15;letter-spacing:-.02em;color:#12150F}p{margin:0 0 24px}'
-            . 'a{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none;color:#12150F}a.go{background:#12150F;color:#fff}</style></head><body><main><i></i>'
-            . '<h1>Not in the demo</h1><p>' . $h($why) . '</p><a class="go" href="' . $h($home) . '" onclick="if(history.length>1){history.back();return false}">Go back</a>'
-            . '<a href="' . $h($home) . '">Home</a></main></body></html>';
+            . 'h1{margin:16px 0 8px;font-size:1.75rem;line-height:1.15;letter-spacing:-.02em;color:#12150F}p{margin:0}'
+            . 'a{display:inline-block;margin-top:24px;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none;color:#12150F}a.go{background:#12150F;color:#fff}</style></head><body><main><i></i>'
+            . '<h1>' . $h($title) . '</h1><p>' . $h($text) . '</p>'
+            . ($wait ? '' : '<a class="go" href="' . $h($home) . '" onclick="if(history.length>1){history.back();return false}">Go back</a><a href="' . $h($home) . '">Home</a>')
+            . '</main>' . $again . '</body></html>';
         exit;
     }
 

@@ -16,7 +16,7 @@ function reg_reply(bool $ok, string $message, ?int $step = null, int $status = 2
     exit;
 }
 
-demo_guard(); // no new accounts on the public demo website
+if (demo_site()) create_pdo(); // no new accounts on the public demo website
 
 const REG_IP_MAX = 60;      // accounts made (or "already registered" answers) per internet connection ...
 const REG_IP_WINDOW = 3600; // ... in this many seconds

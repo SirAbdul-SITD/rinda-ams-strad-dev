@@ -69,6 +69,9 @@ if (!function_exists('activity_log')) {
             return;
         }
         activity_log_ensure($pdo);
+        if ($portal === 'super-admin' && $userName !== null && demo_site() && demo_on() && !demo_email($_SESSION['email'] ?? null)) {
+            $userName = 'Main Account'; // demo visitors can read this list
+        }
         try {
             $pdo->prepare('INSERT INTO activity_log (portal, user_id, user_name, action, page, summary, status, ip) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
                 ->execute([

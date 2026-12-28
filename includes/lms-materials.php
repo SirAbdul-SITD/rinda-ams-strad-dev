@@ -586,7 +586,7 @@ if (!function_exists('lms_ensure')) {
             return;
         }
         $abs = lms_file_abs($row);
-        if ($abs !== '') {
+        if ($abs !== '' && strpos((string) realpath($abs), DIRECTORY_SEPARATOR . 'demo-files' . DIRECTORY_SEPARATOR) === false) { // the demo school's samples stay
             @unlink($abs);
         }
     }

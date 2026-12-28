@@ -25,6 +25,9 @@ if (!function_exists('account_session_problem')) {
         $disabled = $portal === 'super-admin'
             ? 'Your account is disabled. Please contact the main school account.'
             : 'Your account is disabled. Please contact the school administrator.';
+        if (function_exists('demo_email') && demo_email((string) ($_SESSION['email'] ?? '')) && !demo_on()) {
+            return 'The demo is switched off at the moment.';
+        }
         try {
             if ($portal === 'super-admin') {
                 $st = $pdo->prepare('SELECT status, password FROM super_admin WHERE id = ? LIMIT 1');

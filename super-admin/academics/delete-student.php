@@ -81,7 +81,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
 
                     $photo = basename((string) ($student['photo'] ?? ''));
                     $path = __DIR__ . '/../../uploads/student-profiles/' . $photo;
-                    if ($photo !== '' && is_file($path)) {
+                    $st = $pdo->prepare('SELECT COUNT(*) FROM students WHERE photo = ?');
+                    $st->execute([$photo]);
+                    if ($photo !== '' && (int) $st->fetchColumn() === 0 && is_file($path)) { // no one else uses this picture
                         @unlink($path);
                     }
                     $result = ['type' => 'success', 'message' => "$name has been deleted."];

@@ -20,7 +20,7 @@ $n = msg_run_scheduled($pdo, $SCH, 20);
 if ($n) {
     echo date('c') . " sent $n scheduled message(s)\n";
 }
-if (bounce_configured() && ((int) date('i') % 30 < 5 || in_array('--bounces', $argv ?? [], true))) {
+if (bounce_configured() && !demo_on() && ((int) date('i') % 30 < 5 || in_array('--bounces', $argv ?? [], true))) {
     $b = bounce_check($pdo);
     if (!$b['ok']) {
         echo date('c') . ' bounce check: ' . $b['error'] . "\n";

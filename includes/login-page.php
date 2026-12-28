@@ -69,6 +69,7 @@ if (!function_exists('render_login_page')) {
 
     function render_login_page(array $o): void
     {
+    $demoLogin = demo_login_offer((string) ($o['csrf'] ?? '') !== '' ? basename(dirname((string) ($_SERVER['SCRIPT_NAME'] ?? ''))) : ''); // before any output: it may show the "One moment" page instead
         $e = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
         $school = trim((string) ($o['school'] ?? '')) ?: 'Rinda AMS';
         [$c1, $c2, $c3] = array_map(
@@ -481,7 +482,7 @@ if (!function_exists('render_login_page')) {
           <div class="caps" id="capsHint">Caps Lock is on.</div>
         </div>
       </div>
-      <?php $demoLogin = demo_login_offer((string) ($o['csrf'] ?? '') !== '' ? basename(dirname((string) ($_SERVER['SCRIPT_NAME'] ?? ''))) : ''); if ($demoLogin): ?>
+      <?php if ($demoLogin): ?>
         <button type="button" id="demoFill" data-email="<?= $e($demoLogin[0]) ?>" data-password="<?= $e($demoLogin[1]) ?>"
           style="width:100%;margin:0 0 14px;padding:12px 14px;border:1.5px dashed currentColor;border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;line-height:1.45">
           <b>Try the demo</b><br><span style="overflow-wrap:anywhere"><?= $e($demoLogin[0]) ?></span><br>Password: <?= $e($demoLogin[1]) ?>

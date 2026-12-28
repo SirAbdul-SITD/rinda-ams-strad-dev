@@ -129,7 +129,6 @@ unset($appTimezone);
  */
 function create_pdo(): PDO
 {
-    demo_guard(); // public demo logins: what they may not do stops here (includes/demo.php)
     try {
         $pdo = new PDO(
             'mysql:host=' . DB_HOST . ';dbname=' . DB_DATABASE . ';charset=utf8mb4',
@@ -150,12 +149,13 @@ function create_pdo(): PDO
                 error_log('APP_TIMEZONE: the database did not accept the time zone: ' . $e->getMessage());
             }
         }
-        return $pdo;
     } catch (PDOException $e) {
         error_log('Database Connection Error: ' . $e->getMessage());
         http_response_code(500);
         exit('Server error. Please try again later.');
     }
+    demo_attach($pdo); // the public demo: what its visitors may not do stops here (includes/demo.php)
+    return $pdo;
 }
 
 /**

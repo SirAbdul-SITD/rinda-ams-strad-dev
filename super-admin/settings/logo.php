@@ -23,6 +23,14 @@ if (!hash_equals($_SESSION['csrf_token'], (string) ($_POST['csrf_token'] ?? ''))
     $back('danger', csrf_post_too_large() !== '' ? 'The image is too large. Please use one under 5 MB.' : 'Your session expired. Please try again.');
 }
 
+if (demo_on()) {
+    $back('danger', 'Turn the demo school off first. Your own logo is set aside while it is on.');
+}
+if (demo_site()) { // a switch-off that was cut short may have left the demo crest in place
+    require_once __DIR__ . '/../../includes/demo-data/swap.php';
+    demo_logo_swap(false);
+}
+
 $root = school_logo_root();
 $backup = $root . '/uploads/school/logo-original.jpg';
 

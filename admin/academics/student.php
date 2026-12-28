@@ -138,6 +138,10 @@ if ($admission_no === '') {
                         $stmt->bindParam(':sessionId', $sessionId, PDO::PARAM_INT);
                         $stmt->execute();
                         $result = $stmt->fetch(PDO::FETCH_ASSOC);
+                        // Some pages saved the year itself ("2025/2026"), not its id.
+                        if (preg_match('#^\d{4}/\d{4}$#', trim((string) $sessionId))) {
+                          return trim((string) $sessionId);
+                        }
                         return ($result) ? $result['session'] : "Unknown Session";
                       }
 

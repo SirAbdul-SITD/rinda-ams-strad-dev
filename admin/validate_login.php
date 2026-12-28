@@ -107,7 +107,7 @@ try {
     // Successful login: regenerate session ID to prevent fixation
     session_regenerate_id(true);
     login_guard_clear('staff', $email);
-    app_remember_host(); // a real address of this school (used for password-reset links)
+    if (!demo_email($email)) app_remember_host(); // a real address of this school (used for password-reset links)
 
     // "Stay logged in": keep the session cookie for 7 days instead of until the browser closes.
     if ($rememberMe) {

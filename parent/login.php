@@ -33,6 +33,6 @@ render_login_page([
   'redirect'     => 'dashboard/',
   'links'        => [
     ['href' => 'forgot-password.php', 'label' => 'Forgot password?', 'inline' => true],
-    ...(demo_site() ? [] : [['href' => 'register.php', 'label' => 'New here? Create an account']]),
+    ...(demo_on() ? [] : [['href' => 'register.php', 'label' => 'New here? Create an account']]),
   ],
 ]);

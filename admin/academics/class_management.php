@@ -178,7 +178,7 @@
                                   $classes = $cmIslClasses;
 
                                   if (count($classes) === 0) {
-                                    echo '<option value="" selected disabled>No class added Yet!</option>';
+                                    echo '<option value="" selected disabled>No Islamiyyah class</option>';
                                   } else {
                                     echo "<option disabled selected value=''>" . htmlspecialchars((string) $twoClass, ENT_QUOTES, 'UTF-8') . "</option>";
                                     if ($secondClass > 0) {

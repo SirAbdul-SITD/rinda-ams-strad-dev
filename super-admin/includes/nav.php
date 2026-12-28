@@ -213,7 +213,7 @@ return [
             ['label' => 'Backup', 'href' => 'settings/backup.php', 'icon' => 'database', 'locked' => $locked],
             ['label' => 'Student photos', 'href' => 'settings/photos.php', 'icon' => 'image', 'locked' => $locked],
             ['label' => 'Database update', 'href' => 'settings/db-update.php', 'icon' => 'refresh-cw', 'locked' => $locked],
-            ...(demo_site() ? [['label' => 'Demo logins', 'href' => 'settings/demo-logins.php', 'icon' => 'play', 'locked' => $locked]] : []),
+            ...(demo_site() ? [['label' => 'Demo school', 'href' => 'settings/demo-logins.php', 'icon' => 'play', 'locked' => $locked]] : []),
         ]],
 
         // Not in the Control Panel: opened from the user menu at the top right.

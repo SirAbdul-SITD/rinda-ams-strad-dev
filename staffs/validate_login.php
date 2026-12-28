@@ -179,7 +179,7 @@ try {
     // Successful login: regenerate session ID
     session_regenerate_id(true);
     login_guard_clear('staff', $emailNormalized);
-    app_remember_host(); // a real address of this school (used for password-reset links)
+    if (!demo_email($emailNormalized)) app_remember_host(); // a real address of this school (used for password-reset links)
 
     // Optional: remember-me (simple approach)
     // NOTE: "Real" remember-me should be a persistent token stored hashed in DB.

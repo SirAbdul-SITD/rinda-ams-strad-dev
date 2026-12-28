@@ -37,6 +37,10 @@ if ($secret === '' || !hash_equals('sha256=' . hash_hmac('sha256', $body, $secre
 $in = json_decode($body, true);
 try {
     $pdo = create_pdo();
+    if (demo_on()) { // the school's own data is set aside: Meta tries again later
+        http_response_code(503);
+        exit;
+    }
     foreach ((array) ($in['entry'] ?? []) as $entry) {
         foreach ((array) ($entry['changes'] ?? []) as $change) {
             if (!empty($change['value']['messages'])) {

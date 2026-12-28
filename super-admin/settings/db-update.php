@@ -345,6 +345,10 @@ try {
     $marksRows = null;
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && demo_on()) {
+    // It would update the demo school's tables, not the website's own ones set aside.
+    demo_say(409, 'Turn the demo off first', 'The update is for your own data, which is set aside while the demo school is on.');
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array($_POST['dbu_action'] ?? '', ['marks_index_add', 'marks_index_drop'], true)) {
     $add = $_POST['dbu_action'] === 'marks_index_add';
     if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
