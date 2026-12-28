@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once '../settings.php';
+require_once __DIR__ . '/../../includes/fee-totals.php';
 $activePage = 'invoices';
 
 
@@ -50,14 +51,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['session']) || isset(
   if (!in_array($term, [1, 2, 3, 4], true))
     $term = 4;
   $_SESSION['invoice_term'] = $term;
+  $_SESSION['invoice_who'] = isset(fee_who_options()[$_POST['who'] ?? '']) ? $_POST['who'] : 'all';
 
   header("Location: invoices.php"); // avoid resubmission
   exit();
 }
 
+// Opened from the dashboard for one term (?session=2026/2027&term=1&who=left)
+if (in_array($_GET['session'] ?? '', $sessions, true)) {
+  $_SESSION['invoice_session'] = $_GET['session'];
+}
+if (in_array((int) ($_GET['term'] ?? 0), [1, 2, 3, 4], true)) {
+  $_SESSION['invoice_term'] = (int) $_GET['term'];
+}
+if (is_string($_GET['who'] ?? null) && isset(fee_who_options()[$_GET['who']])) {
+  $_SESSION['invoice_who'] = $_GET['who'];
+}
+
 // --------------------------
 // Read current filter values
 // --------------------------
+$who = isset(fee_who_options()[$_SESSION['invoice_who'] ?? '']) ? $_SESSION['invoice_who'] : 'all';
 $selectedSession = $_SESSION['invoice_session'] ?? ($curr_session ?? '');
 $selectedTerm = (int) ($_SESSION['invoice_term'] ?? 4); // default full year
 
@@ -75,6 +89,7 @@ $sql = "
   SELECT
     s.id,
     CONCAT(s.firstName, ' ', s.lastName) AS full_name,
+    s.status AS student_status,
     c.class,
     i.id AS invoice_id,
     i.invoice_ref,
@@ -95,8 +110,8 @@ $sql = "
     WHERE l.status = 1
     GROUP BY l.student_id
   ) ps ON ps.student_id = s.id
-  WHERE s.status = 1
-    AND i.amount != 0
+  WHERE " . fee_who_sql($who) . "
+    AND " . fee_invoice_shown_sql($pdo) . "
     AND i.session = :session
 ";
 
@@ -125,31 +140,30 @@ $totalInvoicesUnpaid = 0;
 $totalAmountPaid = 0.0;
 $totalAmount = 0.0;
 
-// Same rules as the Administration dashboard: "Paid" with no amount recorded counts as
-// paid in full, and nothing is owed on Paid or Paid (Discounted).
+// Same rules as the Administration dashboard (includes/fee-totals.php).
 $totalAmountUnpaid = 0.0;
 foreach ($invoices as $k => $inv) {
   $totalInvoices++;
-  $status = (string) ($inv['status'] ?? '');
   $amt = (float) ($inv['amount'] ?? 0);
-  $paid = $inv['paid_amount'] !== null ? (float) $inv['paid_amount'] : ($status === 'Paid' ? $amt : 0.0);
+  $paid = fee_invoice_paid($inv);
   $invoices[$k]['paid_amount'] = $paid;
+  $invoices[$k]['owed'] = fee_invoice_owed($inv);
 
   $totalAmount += $amt;
   $totalAmountPaid += $paid;
 
-  if ($status === 'Paid' || $status === 'Paid (Discounted)') {
+  if (fee_invoice_settled($inv)) {
     $totalInvoicesPaid++;
   } else {
     $totalInvoicesUnpaid++;
-    $totalAmountUnpaid += max(0, $amt - $paid);
+    $totalAmountUnpaid += $invoices[$k]['owed'];
   }
 }
 
 // School services are charged outside the invoices: shown under the totals, never mixed into them.
 require_once __DIR__ . '/../../includes/service-plans.php';
 $svcTotal = $svcOwed = 0.0;
-foreach (service_charges($pdo, ['session' => (string) $selectedSession] + (in_array($selectedTerm, [1, 2, 3], true) ? ['term' => $selectedTerm] : [])) as $c) {
+foreach (service_charges($pdo, ['session' => (string) $selectedSession] + (in_array($selectedTerm, [1, 2, 3], true) ? ['term' => $selectedTerm] : []) + ['who' => $who]) as $c) {
   $svcTotal += $c['amount'];
   $svcOwed += $c['owed'];
 }
@@ -208,16 +222,17 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
               <div class="col">
                 <h3 class="page-title">Student Invoices</h3>
                 <div class="text-muted small">
-                  Session: <strong><?= e($selectedSession) ?></strong>
+                  Academic year: <strong><?= e($selectedSession) ?></strong>
                   • Term:
                   <strong>
                     <?= $selectedTerm === 4 ? 'Full Year' : e($termNames[$selectedTerm] ?? '') ?>
                   </strong>
+                  • <strong id="whoShown"><?= e(fee_who_options()[$who]) ?></strong>
                 </div>
               </div>
               <div class="col-auto">
                 <a class="btn btn-outline-primary mr-2" href="create-invoices.php?<?= e(http_build_query(['session' => $selectedSession, 'term' => in_array($selectedTerm, [1, 2, 3], true) ? $selectedTerm : 1])) ?>"><span class="fe fe-plus fe-16 mr-2"></span>Create invoices</a>
-                <a class="btn btn-outline-success mr-2" href="../export.php?<?= e(http_build_query(['type' => 'invoices', 'session' => $selectedSession, 'term' => $selectedTerm])) ?>"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
+                <a class="btn btn-outline-success mr-2" href="../export.php?<?= e(http_build_query(['type' => 'invoices', 'session' => $selectedSession, 'term' => $selectedTerm, 'who' => $who])) ?>"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
                 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#filterModal">
                   <span class="fe fe-filter fe-16 mr-2"></span>Filter
                 </button>
@@ -294,16 +309,12 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                       $amount = (float) $inv['amount'];
                       $paid = (float) $inv['paid_amount'];
                       $status = (string) $inv['status'];
-                      $outstanding = 0.0;
-
-                      if ($status !== 'Paid' && $status !== 'Paid (Discounted)') {
-                        $outstanding = max(0, $amount - $paid);
-                      }
+                      $outstanding = $inv['owed'];
                       $termLabel = $termNames[(int) $inv['term']] ?? '';
                       ?>
                       <tr>
                         <td><?= (int) $index + 1 ?></td>
-                        <td><?= e($inv['full_name'] ?? '') ?></td>
+                        <td><?= e($inv['full_name'] ?? '') ?><?= fee_left_badge($inv['student_status']) ?></td>
                         <td><?= e($inv['class'] ?? '') ?></td>
                         <td><?= e($inv['type'] ?? '') ?></td>
                         <td><?= e($termLabel) ?></td>
@@ -412,6 +423,13 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                   <option value="1" <?= ($selectedTerm === 1) ? 'selected' : '' ?>>First Term</option>
                   <option value="2" <?= ($selectedTerm === 2) ? 'selected' : '' ?>>Second Term</option>
                   <option value="3" <?= ($selectedTerm === 3) ? 'selected' : '' ?>>Third Term</option>
+                </select>
+              </div>
+
+              <div class="form-group col-12">
+                <label for="who">Students</label>
+                <select class="custom-select" id="who" name="who">
+                  <?php foreach (fee_who_options() as $k => $label): ?><option value="<?= $k ?>" <?= $k === $who ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
                 </select>
               </div>
             </div>

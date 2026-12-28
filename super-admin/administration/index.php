@@ -10,10 +10,11 @@ require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../includes/attention.php';
 require_once __DIR__ . '/../includes/dash.php';
 require_once __DIR__ . '/../../includes/service-plans.php';
+require_once __DIR__ . '/../../includes/fee-totals.php';
 
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
-$money = fn($v) => '₦' . number_format((float) $v, 2);
-$money0 = fn($v) => '₦' . number_format((float) $v, 0);
+$money = fn($v) => fee_money($v);
+$money0 = fn($v) => fee_money($v, 0);
 $moneyShort = function ($v): string {
     $v = (float) $v;
     if (abs($v) >= 1e9) return '₦' . rtrim(rtrim(number_format($v / 1e9, 2), '0'), '.') . 'bn';
@@ -45,7 +46,7 @@ $currTerm = (int) ($term ?? 1);
 // Every term of every academic year (up to the current term), plus any term that
 // has invoices; terms without invoices are marked so an empty year is easy to spot.
 $withInvoices = [];
-foreach ($q('SELECT DISTINCT session, term FROM fees_invoices WHERE amount != 0') as $r) {
+foreach ($q('SELECT DISTINCT session, term FROM fees_invoices i WHERE ' . fee_invoice_shown_sql($pdo)) as $r) {
     $withInvoices[$r['session'] . '|' . (int) $r['term']] = true;
 }
 $all = $withInvoices;
@@ -78,16 +79,15 @@ if (!in_array($pick, $termKeys, true)) {
 $viewTerm = (int) $viewTerm;
 
 // ---------------------------------------------------------------- Fees for the chosen term
-// Same rules as Student Invoices: active students, non-zero invoices; a "Paid"
-// invoice with no amount recorded counts as paid in full; nothing is owed on
-// Paid or Paid (Discounted).
+// Same rules as Student Invoices (includes/fee-totals.php). Students who have left count as well: what
+// was charged and paid stays in the term. Only head counts leave them out.
 $invoiceRows = $q(
     "SELECT i.student_id, CONCAT(s.firstName, ' ', s.lastName) AS student, c.id AS class_id, c.class,
-            i.amount, i.paid_amount, i.status
+            i.amount, i.paid_amount, i.status, s.status AS student_status
        FROM fees_invoices i
-       JOIN students s ON s.id = i.student_id AND s.status = 1
+       JOIN students s ON s.id = i.student_id
        LEFT JOIN classes c ON c.id = i.class_id
-      WHERE i.amount != 0 AND i.session = ? AND i.term = ?",
+      WHERE " . fee_invoice_shown_sql($pdo) . " AND i.session = ? AND i.term = ?",
     [$viewSession, $viewTerm]
 );
 // School services (meals, shuttle, IEP, shadow teacher) are charged outside the invoices: they are
@@ -103,7 +103,7 @@ foreach ($serviceRows as $r) {
     if ($r['session'] === $viewSession && $r['term'] === $viewTerm) {
         [$cid, $cname] = $classThen[$r['student_id']] ?? [$r['class_id'], $r['class']];
         $invoiceRows[] = ['student_id' => $r['student_id'], 'student' => $r['student'], 'class_id' => $cid, 'class' => $cname,
-            'amount' => $r['amount'], 'paid_amount' => $r['paid'], 'status' => $r['owed'] > 0 ? 'Unpaid' : 'Paid', 'service' => true];
+            'amount' => $r['amount'], 'paid_amount' => $r['paid'], 'status' => $r['owed'] > 0 ? 'Unpaid' : 'Paid', 'student_status' => $r['student_status'], 'service' => true];
         $svc['expected'] += $r['amount'];
         $svc['collected'] += $r['paid'];
         $svc['outstanding'] += $r['owed'];
@@ -111,12 +111,12 @@ foreach ($serviceRows as $r) {
 }
 $statusCount = ['Paid in full' => 0, 'Part paid' => 0, 'Unpaid' => 0, 'Discounted' => 0];
 $byClass = [];
-$byStudent = [];
+$owing = []; // who owes for this term: student id => status
 foreach ($invoiceRows as $r) {
     $amount = (float) $r['amount'];
     $status = (string) $r['status'];
-    $paid = $r['paid_amount'] !== null ? (float) $r['paid_amount'] : ($status === 'Paid' ? $amount : 0.0);
-    $owed = ($status === 'Paid' || $status === 'Paid (Discounted)') ? 0.0 : max(0.0, $amount - $paid);
+    $paid = fee_invoice_paid($r);
+    $owed = fee_invoice_owed($r);
 
     if (empty($r['service'])) $fees['count']++;
     $fees['expected'] += $amount;
@@ -133,18 +133,22 @@ foreach ($invoiceRows as $r) {
     $byClass[$ck]['expected'] += $amount;
     $byClass[$ck]['collected'] += $paid;
     $byClass[$ck]['outstanding'] += $owed;
-    $byClass[$ck]['students'][$r['student_id']] = true;
+    if ((int) $r['student_status'] === 1) $byClass[$ck]['students'][$r['student_id']] = true;
 
-    if ($owed > 0) {
-        $sk = (int) $r['student_id'];
-        $byStudent[$sk] ??= ['student' => $r['student'], 'class' => $r['class'] ?? '', 'owed' => 0.0];
-        $byStudent[$sk]['owed'] += $owed;
-    }
+    if ($owed > 0) $owing[(int) $r['student_id']] = (int) $r['student_status'];
 }
 uasort($byClass, fn($a, $b) => strnatcasecmp((string) $a['class'], (string) $b['class']));
-uasort($byStudent, fn($a, $b) => $b['owed'] <=> $a['owed']);
-$topOwing = array_slice($byStudent, 0, 6, true);
-$admissionNos = $topOwing ? array_column($q('SELECT id, admission_no FROM students WHERE id IN (' . implode(',', array_keys($topOwing)) . ')'), 'admission_no', 'id') : [];
+// The full balance of each student, over all terms, and what of it is from before the chosen term.
+$balances = [];
+try {
+    $balances = fee_balances($pdo, $viewSession, $viewTerm, $currSession);
+} catch (Throwable $e) {
+    error_log('Admin dashboard: ' . $e->getMessage());
+}
+uasort($balances, fn($a, $b) => $b['total'] <=> $a['total']);
+$topOwing = array_slice($balances, 0, 6, true);
+$earlier = array_filter($balances, fn($b) => $b['earlier'] > 0);
+$earlierSum = array_sum(array_column($earlier, 'earlier'));
 $collectedPct = $fees['expected'] > 0 ? round($fees['collected'] / $fees['expected'] * 100, 1) : 0;
 
 // Expenses are stored by session/term; older rows without them are matched by date to the term's dates.
@@ -161,9 +165,8 @@ foreach (array_reverse(array_slice($terms, 0, 6)) as $t) {
     $n = (int) $t['term'];
     $row = $q(
         "SELECT COALESCE(SUM(i.amount), 0) AS expected,
-                COALESCE(SUM(CASE WHEN i.paid_amount IS NOT NULL THEN i.paid_amount
-                                  WHEN i.status = 'Paid' THEN i.amount ELSE 0 END), 0) AS collected
-           FROM fees_invoices i JOIN students st ON st.id = i.student_id AND st.status = 1
+                COALESCE(SUM(" . fee_invoice_paid_sql() . "), 0) AS collected
+           FROM fees_invoices i JOIN students st ON st.id = i.student_id
           WHERE i.amount != 0 AND i.session = ? AND i.term = ?",
         [$s, $n]
     )[0] ?? ['expected' => 0, 'collected' => 0];
@@ -241,12 +244,26 @@ rinda_ui_menu();
 
         <!-- Money -->
         <div class="stats is-4">
-          <?php $owingCount = count($byStudent); ?>
-          <?= dash_kpi('Fees expected', $money0($fees['expected']), dash_plural($fees['count'], 'invoice') . ($svc['expected'] > 0 ? ' · services ' . $moneyShort($svc['expected']) : ''), 'file-text', 'primary', 'invoices.php') ?>
-          <?= dash_kpi('Collected', $money0($fees['collected']), $collectedPct . '% of expected' . ($svc['collected'] > 0 ? ' · services ' . $moneyShort($svc['collected']) : ''), 'check-circle', 'success', 'invoices.php', (float) $collectedPct) ?>
-          <?= dash_kpi('Outstanding', $money0($fees['outstanding']), dash_plural($owingCount, 'student') . ' owing' . ($svc['outstanding'] > 0 ? ' · services ' . $moneyShort($svc['outstanding']) : ''), 'alert-circle', 'warning', 'invoices.php') ?>
+          <?php $owingCount = count($owing);
+          $owingLeft = count(array_filter($owing, fn($s) => $s !== 1));
+          $invoicesUrl = 'invoices.php?' . http_build_query(['session' => $viewSession, 'term' => $viewTerm, 'who' => 'all']); ?>
+          <?= dash_kpi('Fees expected', $money0($fees['expected']), dash_plural($fees['count'], 'invoice') . ($svc['expected'] > 0 ? ' · services ' . $moneyShort($svc['expected']) : ''), 'file-text', 'primary', $invoicesUrl) ?>
+          <?= dash_kpi('Collected', $money0($fees['collected']), $collectedPct . '% of expected' . ($svc['collected'] > 0 ? ' · services ' . $moneyShort($svc['collected']) : ''), 'check-circle', 'success', $invoicesUrl, (float) $collectedPct) ?>
+          <?= dash_kpi('Outstanding', $money0($fees['outstanding']), dash_plural($owingCount, 'student') . ' owing' . ($owingLeft ? " ($owingLeft left)" : '') . ($svc['outstanding'] > 0 ? ' · services ' . $moneyShort($svc['outstanding']) : ''), 'alert-circle', 'warning', $invoicesUrl) ?>
           <?= dash_kpi('Expenses', $money0($termExpenses), 'Net ' . $money0($fees['collected'] - $termExpenses), 'credit-card', 'danger', 'expenses.php') ?>
         </div>
+
+        <?php if ($earlierSum > 0): ?>
+          <section class="block mb-4" id="earlierTerms"><div class="rows">
+            <a href="owed.php?<?= $h(http_build_query(['t' => $pick])) ?>">
+              <i class="fe fe-clock text-warning" aria-hidden="true"></i>
+              <span class="row-main"><strong>Owed from earlier terms</strong>
+                <small><?= $h(dash_plural(count($earlier), 'student')) ?>, not counted in Outstanding above</small></span>
+              <span class="row-end"><strong class="text-nowrap"><?= $h($money0($earlierSum)) ?></strong></span>
+              <i class="fe fe-chevron-right text-muted" aria-hidden="true"></i>
+            </a>
+          </div></section>
+        <?php endif; ?>
 
         <!-- School -->
         <div class="stats is-4">
@@ -335,14 +352,14 @@ rinda_ui_menu();
           </div>
           <div class="col-lg-5 mb-4">
             <section class="block h-100">
-              <header class="block-head"><h2>Largest balances</h2><a href="invoices.php">All invoices</a></header>
+              <header class="block-head"><h2>Largest balances <small class="text-muted">all terms</small></h2><a href="<?= $h($invoicesUrl) ?>">All invoices</a></header>
               <div class="list-group list-group-flush">
                 <?php if (!$topOwing): ?>
-                  <div class="list-group-item text-muted text-center py-3">No outstanding balances for this term.</div>
+                  <div class="list-group-item text-muted text-center py-3">Nobody owes anything.</div>
                 <?php endif; ?>
                 <?php foreach ($topOwing as $sid => $s):
-                    echo dash_row($s['student'], (string) $s['class'], '<strong>' . $h($money($s['owed'])) . '</strong><i class="fe fe-chevron-right text-muted ml-2" aria-hidden="true"></i>',
-                        ($admissionNos[$sid] ?? '') !== '' ? '../academics/student.php?admission_no=' . rawurlencode((string) $admissionNos[$sid]) . '#studentFees' : '');
+                    echo dash_row($s['student'], $s['class'] . ($s['status'] === 1 ? '' : ' · Left'), '<strong>' . $h($money($s['total'])) . '</strong><i class="fe fe-chevron-right text-muted ml-2" aria-hidden="true"></i>',
+                        $s['admission_no'] !== '' ? '../academics/student.php?admission_no=' . rawurlencode($s['admission_no']) . '#studentFees' : '');
                 endforeach; ?>
               </div>
             </section>

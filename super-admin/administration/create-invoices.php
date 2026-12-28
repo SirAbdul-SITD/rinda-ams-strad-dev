@@ -2,14 +2,16 @@
 // Administration > Student Invoices > Create invoices.
 // Creates the term's fee invoices from General Fees (compulsory_fees) for every
 // active student, by class. It only ever ADDS invoices: a student who already
-// has an invoice of that fee type for the same year and term is skipped, so
-// running it twice (or after admissions already created some) adds nothing twice.
+// has an invoice of that fee for the same year and term is skipped, also when the
+// fee was renamed since, so running it twice (or after admissions already created
+// some) adds nothing twice.
 // Nothing is created until the preview has been confirmed.
 declare(strict_types=1);
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/fee-ledger.php';
 require_once __DIR__ . '/../../includes/school-refs.php';
+require_once __DIR__ . '/../../includes/fee-totals.php';
 
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $csrf = (string) ($_SESSION['csrf_token'] ?? '');
@@ -37,37 +39,63 @@ $termCol = [1 => 'first_term', 2 => 'second_term', 3 => 'third_term'][$term] ?? 
 
 /**
  * Invoices that would be created now: active students x their class's fees,
- * minus those that already exist (same student, year, term and fee type).
+ * minus those that already exist (same student, year, term and fee).
+ * An invoice keeps the name its fee had. It belongs to a fee when it has that name, or when the fee it
+ * was made from (fee_id, of the same class) has that name now. Islamiyyah and hostel invoices use
+ * fee_id for other lists; their class or number never fits a General Fee.
  */
 $plan = function () use ($pdo, $year, $term, $classId, $types, $termCol): array {
     $in = implode(',', array_fill(0, count($types), '?'));
-    $sql = "SELECT s.id AS student_id, CONCAT(s.firstName, ' ', s.lastName) AS student, s.class_id, f.id AS fee_id, f.type, f.$termCol AS amount,
-            EXISTS(SELECT 1 FROM fees_invoices i WHERE i.student_id = s.id AND i.session = ? AND i.term = ? AND i.type = f.type) AS has_invoice
+    $st = $pdo->prepare('SELECT i.student_id, i.type, f.type AS type_now FROM fees_invoices i
+        LEFT JOIN compulsory_fees f ON f.id = i.fee_id AND f.class_id = i.class_id WHERE i.session = ? AND i.term = ?');
+    $st->execute([$year, $term]);
+    $billed = []; // "student|fee name" => '' or, for a fee renamed since, the name on the invoice
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+        $billed[$r['student_id'] . '|' . fee_name_key($r['type'])] = '';
+        if ($r['type_now'] !== null) {
+            $billed[$r['student_id'] . '|' . fee_name_key($r['type_now'])] ??= (string) $r['type'];
+        }
+    }
+    $sql = "SELECT s.id AS student_id, CONCAT(s.firstName, ' ', s.lastName) AS student, s.class_id, f.id AS fee_id, f.type, f.$termCol AS amount
         FROM students s
         INNER JOIN compulsory_fees f ON f.class_id = s.class_id
         WHERE s.status = 1 AND f.type IN ($in)" . ($classId ? ' AND s.class_id = ?' : '') . '
         ORDER BY s.class_id, student, f.id';
-    $params = array_merge([$year, $term], $types, $classId ? [$classId] : []);
+    $params = array_merge($types, $classId ? [$classId] : []);
     $st = $pdo->prepare($sql);
     $st->execute($params);
-    $out = ['create' => [], 'existing' => 0, 'zero' => 0];
+    // renamed: "old name|name now" => students. twice: "class id|fee name" => the fees listed twice for that class
+    $out = ['create' => [], 'existing' => 0, 'zero' => 0, 'renamed' => [], 'twice' => []];
     $seen = [];
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
-        $key = $r['student_id'] . '|' . $r['type'];
-        if ($r['has_invoice'] || isset($seen[$key])) {
-            $out['existing']++; // a class with the same fee type listed twice only gets one
+        $key = $r['student_id'] . '|' . fee_name_key($r['type']);
+        if (isset($seen[$key])) { // the same fee listed twice for the class: only the first is used
+            $twice = $r['class_id'] . '|' . fee_name_key($r['type']);
+            if ($seen[$key]['amount'] !== null || !isset($out['twice'][$twice])) { // rather a child who is charged now, to show the amount
+                $out['twice'][$twice] = $seen[$key] + ['also' => (float) $r['amount']];
+            }
+            continue;
+        }
+        if (isset($billed[$key])) {
+            $out['existing']++;
+            $seen[$key] = ['type' => $r['type'], 'class_id' => (int) $r['class_id'], 'amount' => null];
+            if ($billed[$key] !== '') {
+                $name = $billed[$key] . '|' . $r['type'];
+                $out['renamed'][$name] = ($out['renamed'][$name] ?? 0) + 1;
+            }
             continue;
         }
         if ((float) $r['amount'] <= 0) {
             $out['zero']++;
             continue;
         }
-        $seen[$key] = true;
+        $seen[$key] = ['type' => $r['type'], 'class_id' => (int) $r['class_id'], 'amount' => (float) $r['amount']];
         $out['create'][] = $r;
     }
     return $out;
 };
 
+$count = fn(int $n) => number_format($n) . ($n === 1 ? ' invoice' : ' invoices');
 $flash = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'create') {
     if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
@@ -93,12 +121,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'creat
                 $pdo->commit();
                 $made = count($p['create']);
                 activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'Invoices created', 'administration/create-invoices.php',
-                    sprintf('%d invoices (₦%s) for %s, %s, %s; fees: %s; %d already had one', $made, number_format($total, 2), $year, fee_term_name($term),
+                    sprintf('%d invoices (₦%s) for %s, %s, %s; fees: %s; %d already existed', $made, number_format($total, 2), $year, fee_term_name($term),
                         $classId ? $classes[$classId] : 'all classes', implode(', ', $types), $p['existing']));
                 $_SESSION['invoice_session'] = $year;
                 $_SESSION['invoice_term'] = $term;
                 $_SESSION['invoice_flash'] = ['type' => 'success', 'message' => $made
-                    ? sprintf('%d invoices created for %s, %s (₦%s). %d students already had theirs and were skipped.', $made, fee_term_name($term), $year, number_format($total, 2), $p['existing'])
+                    ? sprintf('%s created for %s, %s (₦%s).', $count($made), fee_term_name($term), $year, number_format($total, 2))
+                        . ($p['existing'] ? ' ' . $count($p['existing']) . ' already existed and ' . ($p['existing'] === 1 ? 'was' : 'were') . ' skipped.' : '')
                     : 'No new invoices were needed: every student already has these invoices.'];
                 $pdo->query("SELECT RELEASE_LOCK('rinda_create_invoices')");
 
@@ -239,16 +268,25 @@ rinda_ui_menu();
           </div>
         </form>
 
-        <?php if ($preview): $count = count($preview['create']); $sum = array_sum(array_map(fn($r) => (float) $r['amount'], $preview['create'])); ?>
+        <?php if ($preview): $new = count($preview['create']); $sum = array_sum(array_map(fn($r) => (float) $r['amount'], $preview['create'])); ?>
           <div class="card shadow-sm mb-4" id="ciPreview">
             <div class="card-header"><strong>Preview: <?= $h(fee_term_name($term)) ?>, <?= $h($year) ?><?= $classId ? ', ' . $h($classes[$classId]) : '' ?></strong></div>
             <div class="card-body">
               <div class="row text-center mb-3">
-                <div class="col-6 col-md-3"><div class="h4 mb-0" id="ciCount"><?= number_format($count) ?></div><small class="text-muted">invoices to create</small></div>
+                <div class="col-6 col-md-3"><div class="h4 mb-0" id="ciCount"><?= number_format($new) ?></div><small class="text-muted">invoices to create</small></div>
                 <div class="col-6 col-md-3"><div class="h4 mb-0">₦<?= number_format($sum, 2) ?></div><small class="text-muted">total</small></div>
                 <div class="col-6 col-md-3"><div class="h4 mb-0" id="ciExisting"><?= number_format($preview['existing']) ?></div><small class="text-muted">already exist (skipped)</small></div>
                 <div class="col-6 col-md-3"><div class="h4 mb-0"><?= number_format($preview['zero']) ?></div><small class="text-muted">₦0 fees (skipped)</small></div>
               </div>
+              <?php foreach ($preview['twice'] as $t): ?>
+                <div class="alert alert-warning mb-2"><?= $h(trim($t['type'])) ?> is listed twice for <?= $h($classes[$t['class_id']] ?? 'this class') ?>.
+                  <?= $t['amount'] !== null ? 'Only the first one, ' . $h(fee_money($t['amount'])) . ', is used, not ' . $h(fee_money($t['also'])) . '.' : 'Each child is only charged for one of them.' ?>
+                  Correct or delete one under <a href="fees.php">General Fees</a>.</div>
+              <?php endforeach; ?>
+              <?php foreach ($preview['renamed'] as $names => $n): [$was, $is] = explode('|', $names, 2) + ['', '']; ?>
+                <div class="alert alert-info mb-2"><?= $h($is) ?> was called <?= $h($was) ?> when <?= $n === 1 ? '1 student was' : number_format($n) . ' students were' ?> charged for it,
+                  so <?= $n === 1 ? 'this student is' : 'they are' ?> skipped. If it is a different fee, add it as a new fee under <a href="fees.php">General Fees</a>.</div>
+              <?php endforeach; ?>
               <?php if ($byClass): ?>
                 <table class="table table-sm">
                   <thead><tr><th>Class</th><th class="text-right">Students</th><th class="text-right">Invoices</th><th class="text-right">Total</th></tr></thead>
@@ -274,7 +312,7 @@ rinda_ui_menu();
                     <input type="checkbox" class="custom-control-input" id="ciEmail" name="notify_email" value="1">
                     <label class="custom-control-label" for="ciEmail">Also email the parents (one email per child, listing the fees and total)</label>
                   </div>
-                  <button type="submit" class="btn btn-success" id="ciCreate">Create <?= number_format($count) ?> invoices</button>
+                  <button type="submit" class="btn btn-success" id="ciCreate">Create <?= $count($new) ?></button>
                 </form>
               <?php else: ?>
                 <p class="mb-0 text-success">Nothing to create: every active student already has these invoices.</p>

@@ -7,6 +7,7 @@ $activePage = 'hostel-membership';
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/fee-ledger.php';
 require_once __DIR__ . '/../../includes/school-refs.php';
+require_once __DIR__ . '/../../includes/fee-totals.php';
 
 // ---- CSRF ----
 if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
@@ -48,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
                 $st = $pdo->prepare("SELECT s.id, s.class_id FROM hostel_members m INNER JOIN students s ON s.id = m.student_id
                     WHERE m.status = 'active' AND m.session = ? AND m.term = ? AND s.status = 1" . ($hostelId ? ' AND m.hostel_id = ?' : '') . "
-                      AND NOT EXISTS (SELECT 1 FROM fees_invoices i WHERE i.student_id = s.id AND i.session = m.session AND i.term = m.term AND i.amount != 0
+                      AND NOT EXISTS (SELECT 1 FROM fees_invoices i WHERE i.student_id = s.id AND i.session = m.session AND i.term = m.term AND " . fee_invoice_shown_sql($pdo) . "
                                       AND (i.type LIKE '%hostel%' OR i.type LIKE '%boarding%'))");
                 $st->execute(array_merge([$curr_session, $term], $hostelId ? [$hostelId] : []));
                 $due = $st->fetchAll(PDO::FETCH_ASSOC);
@@ -211,8 +212,11 @@ try {
 }
 
 try {
-    $rooms = $pdo->query('SELECT id, hostel_id, room_number, capacity, occupied FROM hostel_rooms WHERE status = 1 ORDER BY room_number')
-                 ->fetchAll(PDO::FETCH_ASSOC);
+    // Counted from the students in the room this term, not from the number kept with the room.
+    $rooms = $pdo->prepare("SELECT r.id, r.hostel_id, r.room_number, r.capacity, (SELECT COUNT(*) FROM hostel_members m
+        WHERE m.room_id = r.id AND m.status = 'active' AND m.session = ? AND m.term = ?) AS occupied FROM hostel_rooms r WHERE r.status = 1 ORDER BY r.room_number");
+    $rooms->execute([$curr_session, $term]);
+    $rooms = $rooms->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     // hostel_rooms may not yet exist; degrade gracefully
     $rooms = [];
@@ -221,7 +225,7 @@ try {
 // Which of them have been charged for the hostel this term
 $hostelInvoice = [];
 try {
-    $st = $pdo->prepare("SELECT student_id, status FROM fees_invoices WHERE session = ? AND term = ? AND amount != 0 AND (type LIKE '%hostel%' OR type LIKE '%boarding%')");
+    $st = $pdo->prepare("SELECT i.student_id, i.status FROM fees_invoices i WHERE i.session = ? AND i.term = ? AND " . fee_invoice_shown_sql($pdo) . " AND (i.type LIKE '%hostel%' OR i.type LIKE '%boarding%')");
     $st->execute([$curr_session, $term]);
     $hostelInvoice = $st->fetchAll(PDO::FETCH_KEY_PAIR);
 } catch (PDOException $e) {
@@ -398,9 +402,10 @@ rinda_ui_menu();
                 <select class="custom-select" id="room_id" name="room_id">
                   <option value="">No specific room</option>
                   <?php foreach ($rooms as $r): ?>
-                    <option value="<?= (int) $r['id'] ?>" data-hostel="<?= (int) $r['hostel_id'] ?>">
+                    <?php $full = (int) $r['capacity'] > 0 && (int) $r['occupied'] >= (int) $r['capacity']; ?>
+                    <option value="<?= (int) $r['id'] ?>" data-hostel="<?= (int) $r['hostel_id'] ?>"<?= $full ? ' disabled' : '' ?>>
                       <?= htmlspecialchars((string) $r['room_number'], ENT_QUOTES, 'UTF-8') ?>
-                      (<?= (int) $r['occupied'] ?>/<?= (int) $r['capacity'] ?>)
+                      (<?= (int) $r['occupied'] ?>/<?= (int) $r['capacity'] ?><?= $full ? ', full' : '' ?>)
                     </option>
                   <?php endforeach; ?>
                 </select>

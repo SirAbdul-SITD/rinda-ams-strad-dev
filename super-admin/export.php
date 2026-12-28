@@ -3,7 +3,7 @@
 //   export.php?type=students[&class_id=]
 //   export.php?type=parents
 //   export.php?type=staff
-//   export.php?type=invoices&session=2025/2026[&term=1-3]
+//   export.php?type=invoices&session=2025/2026[&term=1-3][&who=current|left]
 //   export.php?type=results&class_id=&session=&term=
 declare(strict_types=1);
 
@@ -71,29 +71,27 @@ try {
         case 'invoices':
             $session = (string) ($_GET['session'] ?? $curr_session);
             $term = (int) ($_GET['term'] ?? 0);
+            require_once __DIR__ . '/../includes/fee-totals.php';
             $sql = "SELECT i.invoice_ref, s.admission_no, TRIM(CONCAT(s.firstName, ' ', s.lastName)), TRIM(c.class), i.type, i.session, i.term,
-                    i.amount, COALESCE(i.paid_amount, 0), i.status
+                    i.amount, " . fee_invoice_paid_sql() . ", i.status, s.status
                 FROM fees_invoices i
                 INNER JOIN students s ON s.id = i.student_id
                 LEFT JOIN classes c ON c.id = i.class_id
-                WHERE s.status = 1 AND i.amount != 0 AND i.session = ?" . ($term >= 1 && $term <= 3 ? ' AND i.term = ?' : '') . "
+                WHERE " . fee_who_sql((string) ($_GET['who'] ?? 'all')) . ' AND ' . fee_invoice_shown_sql($pdo) . ' AND i.session = ?' . ($term >= 1 && $term <= 3 ? ' AND i.term = ?' : '') . "
                 ORDER BY i.term, c.class, s.firstName";
             $st = $pdo->prepare($sql);
             $st->execute($term >= 1 && $term <= 3 ? [$session, $term] : [$session]);
             $rows = [];
             foreach ($st->fetchAll(PDO::FETCH_NUM) as $r) {
                 $settled = in_array($r[9], ['Paid', 'Paid (Discounted)'], true);
-                if ($r[9] === 'Paid' && (float) $r[8] <= 0) {
-                    $r[8] = $r[7];
-                }
                 $r[6] = $termNames[(int) $r[6]] ?? $r[6];
                 $balance = $settled ? 0 : max(0, (float) $r[7] - (float) $r[8]);
                 $rows[] = [$r[0], $r[1], $r[2], $r[3], $r[4], $r[5], $r[6],
-                    number_format((float) $r[7], 2, '.', ''), number_format((float) $r[8], 2, '.', ''), number_format($balance, 2, '.', ''), $r[9]];
+                    number_format((float) $r[7], 2, '.', ''), number_format((float) $r[8], 2, '.', ''), number_format($balance, 2, '.', ''), $r[9], (int) $r[10] === 1 ? 'Current' : 'Left'];
             }
             $suffix = str_replace('/', '-', $session) . ($term ? "-term$term" : '');
             sheet_download("invoices-$suffix.csv",
-                ['Invoice ref', 'Admission no', 'Student', 'Class', 'Fee', 'Session', 'Term', 'Amount (NGN)', 'Paid (NGN)', 'Balance (NGN)', 'Status'],
+                ['Invoice ref', 'Admission no', 'Student', 'Class', 'Fee', 'Session', 'Term', 'Amount (NGN)', 'Paid (NGN)', 'Balance (NGN)', 'Status', 'Current or left'],
                 $rows);
 
         case 'results':

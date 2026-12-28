@@ -2,6 +2,7 @@
 
 require('../settings.php');
 require_once __DIR__ . '/../csrf-check.php';
+require_once __DIR__ . '/../../includes/fee-totals.php';
 csrf_require_json();
 header('Content-Type: application/json');
 
@@ -37,9 +38,10 @@ if (isset($_POST['type']) && isset($_POST['class'])) {
     try {
 
         if (empty($first_term) && empty($second_term) && empty($third_term)) {
-            $response = ['success' => false, 'message' => "All Three Terms Can't Be Null"];
+            $response = ['success' => false, 'message' => 'Enter an amount for at least one term.'];
+        } elseif ($problem = fee_setup_problem($pdo, $type, $class, compact('first_term', 'second_term', 'third_term', 'annual'), !empty($_POST['amount_ok']))) {
+            $response = $problem;
         } else {
-             // Add the new subject
         $insertQuery = "INSERT INTO `compulsory_fees` (`type`, `class_id`, `first_term`, `second_term`, `third_term`, `annual`, `updated_by`) VALUES (:type, :class_id, :first_term, :second_term, :third_term, :annual, :updated_by)";
         $insertQ = $pdo->prepare($insertQuery);
         $insertQ->bindParam(':type', $type, PDO::PARAM_STR);

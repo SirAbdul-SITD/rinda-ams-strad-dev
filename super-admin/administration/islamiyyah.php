@@ -1,4 +1,5 @@
-<?php require '../settings.php'; ?>
+<?php require '../settings.php';
+require_once __DIR__ . '/../../includes/fee-totals.php'; ?>
 <!doctype html>
 <html lang="en">
 
@@ -138,7 +139,7 @@
                               $sql = "SELECT
             s.id, 
             i.id AS invoice_id,
-            CONCAT(s.firstName, ' ', s.lastName) AS full_name, 
+            CONCAT(s.firstName, ' ', s.lastName) AS full_name, s.status AS student_status,
             c.class, 
             i.invoice_ref, 
             i.type, 
@@ -159,9 +160,8 @@
         INNER JOIN fees_invoices i ON i.student_id = s.id 
         INNER JOIN classes c ON i.class_id = c.id
         LEFT JOIN (SELECT l.student_id, MIN(l.parent_id) AS parent_id FROM parent_student l INNER JOIN parents p ON p.id = l.parent_id AND COALESCE(p.status, 1) = 1 WHERE l.status = 1 GROUP BY l.student_id) ps ON ps.student_id = s.id
-        WHERE s.status = 1 
-        AND c.section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3)
-        AND i.amount != 0 
+        WHERE c.section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3)
+        AND " . fee_invoice_shown_sql($pdo) . "
         AND (i.session = :session OR i.status != :status) 
         ORDER BY i.term ASC, full_name ASC";
 
@@ -184,7 +184,7 @@
                                 </td>
 
                                 <td>
-                                  <?= htmlspecialchars((string) $invoice['full_name'], ENT_QUOTES, 'UTF-8') ?>
+                                  <?= htmlspecialchars((string) $invoice['full_name'], ENT_QUOTES, 'UTF-8') . fee_left_badge($invoice['student_status']) ?>
                                 </td>
                                 <td>
                                   <?= htmlspecialchars((string) $invoice['class'], ENT_QUOTES, 'UTF-8') ?>
@@ -204,7 +204,7 @@
                                 </td>
                                 <td>
                                   <?php
-                                  $formatted_amount = '₦' . number_format((float) $invoice['paid_amount'], 2);
+                                  $formatted_amount = '₦' . number_format(fee_invoice_paid($invoice), 2);
                                   echo
                                     $formatted_amount;
                                   ?>
@@ -213,7 +213,7 @@
                                   <?php
                                   $defaulting_balance = null;
                                   if ($invoice['status'] !== 'Paid' && $invoice['status'] !== 'Paid (Discounted)') {
-                                    $defaulting_balance = $invoice['amount'] - $invoice['paid_amount'];
+                                    $defaulting_balance = fee_invoice_owed($invoice);
                                     if ($defaulting_balance == 0) {
                                       echo "<p class='text-success'>₦ " . number_format($defaulting_balance, 2) . "</p>";
                                     } else {

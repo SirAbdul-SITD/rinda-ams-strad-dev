@@ -21,8 +21,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $flash = ['type' => 'error', 'message' => 'Invalid session. Please refresh and try again.'];
     } else {
         $action = $_POST['action'] ?? '';
+        $phone = trim((string) ($_POST['phone'] ?? ''));
+        // A phone number typed now must look like one; a number saved earlier can stay as it is.
+        $phoneOk = $phone === '' || (preg_match('/^[0-9+() .,\/-]+$/', $phone) && strlen((string) preg_replace('/\D/', '', $phone)) >= 7);
         try {
-            if ($action === 'create') {
+            if (!$phoneOk && $action === 'update') {
+                $st = $pdo->prepare('SELECT phone FROM drivers WHERE id = ?');
+                $st->execute([(int) ($_POST['id'] ?? 0)]);
+                $phoneOk = trim((string) $st->fetchColumn()) === $phone;
+            }
+            if (!$phoneOk && in_array($action, ['create', 'update'], true)) {
+                $flash = ['type' => 'error', 'message' => 'Enter the phone number in digits, for example 0803 123 4567. Nothing was saved.'];
+            } elseif ($action === 'create') {
                 $stmt = $pdo->prepare(
                     'INSERT INTO drivers (first_name, last_name, phone, license_no, address, status)
                      VALUES (:first_name, :last_name, :phone, :license_no, :address, 1)'

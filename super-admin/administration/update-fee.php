@@ -2,6 +2,7 @@
 
 require('../settings.php');
 require_once __DIR__ . '/../csrf-check.php';
+require_once __DIR__ . '/../../includes/fee-totals.php';
 csrf_require_json();
 header('Content-Type: application/json');
 
@@ -32,14 +33,15 @@ if (isset($_POST['edit-fee-id']) && isset($_POST['edit-fee-type'])) {
         ? (float) $first_term + (float) $second_term + (float) $third_term
         : (float) $_POST['edit-fee-annual'];
 
-    // Fetch the class's section
-    $query = "SELECT id FROM compulsory_fees WHERE id = :id";
+    $query = "SELECT * FROM compulsory_fees WHERE id = :id";
     $stmt = $pdo->prepare($query);
     $stmt->bindParam(':id', $id, PDO::PARAM_INT);
     $stmt->execute();
     $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($result) {
+    if ($result && ($problem = fee_setup_problem($pdo, $type, (int) $result['class_id'], compact('first_term', 'second_term', 'third_term', 'annual'), !empty($_POST['amount_ok']), $result))) {
+        $response = $problem;
+    } elseif ($result) {
 
         $updateQuery = "UPDATE compulsory_fees SET type = :type, first_term = :first_term, second_term = :second_term, third_term = :third_term, annual = :annual, updated_by = :user_id WHERE id = :id";
         $updateStmt = $pdo->prepare($updateQuery);

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once '../settings.php';
+require_once __DIR__ . '/../../includes/fee-totals.php';
 $activePage = 'expenses';
 
 
@@ -40,11 +41,21 @@ if ($end_date !== '') {
 $where = [];
 $params = [];
 
-if ($validStart && $validEnd) {
-  $where[] = "`date` BETWEEN :start_date AND :end_date";
+$datesTurned = $validStart && $validEnd && $start_date > $end_date;
+if ($datesTurned) { // the wrong way round: use them the right way and say so
+  [$start_date, $end_date] = [$end_date, $start_date];
+}
+if ($validStart) {
+  $where[] = "`date` >= :start_date";
   $params[':start_date'] = $start_date;
+}
+if ($validEnd) {
+  $where[] = "`date` <= :end_date";
   $params[':end_date'] = $end_date;
 }
+$showDate = fn(string $d): string => ($t = strtotime($d)) ? date('j M Y', $t) : $d;
+$datesShown = $validStart && $validEnd ? $showDate($start_date) . ' to ' . $showDate($end_date)
+  : ($validStart ? 'from ' . $showDate($start_date) : ($validEnd ? 'until ' . $showDate($end_date) : ''));
 
 if ($sessionF !== '') {
   $where[] = "`session` = :session";
@@ -121,8 +132,10 @@ try {
 $chartWhere = $where;
 $chartParams = $params;
 
-// last 6 months window
-$chartWhere[] = "`date` >= DATE_SUB(CURRENT_DATE(), INTERVAL 5 MONTH)";
+// last 6 months window: whole months, from the first day of the oldest one to the end of this one
+$chartWhere[] = "`date` >= :chart_from AND `date` < :chart_to";
+$chartParams[':chart_from'] = date('Y-m-d', mktime(0, 0, 0, $currentMonth - 5, 1, $currentYear));
+$chartParams[':chart_to'] = date('Y-m-d', mktime(0, 0, 0, $currentMonth + 1, 1, $currentYear));
 $chartWhereSql = ' WHERE ' . implode(' AND ', $chartWhere);
 
 $chartLabels = [];
@@ -226,13 +239,12 @@ try {
               <div class="col">
                 <h3 class="page-title">School Expenses</h3>
                 <div class="text-muted small">
-                  <?php if ($sessionF !== '' || in_array($termF, [1, 2, 3], true) || ($validStart && $validEnd)): ?>
+                  <?php if ($sessionF !== '' || in_array($termF, [1, 2, 3], true) || $datesShown !== ''): ?>
                     Showing filtered results
                     <?php if ($sessionF !== ''): ?> • Session: <strong><?= e($sessionF) ?></strong><?php endif; ?>
                     <?php if (in_array($termF, [1, 2, 3], true)): ?> • Term:
                       <strong><?= e($termNames[$termF]) ?></strong><?php endif; ?>
-                    <?php if ($validStart && $validEnd): ?> • Dates: <strong><?= e($start_date) ?></strong> →
-                      <strong><?= e($end_date) ?></strong><?php endif; ?>
+                    <?php if ($datesShown !== ''): ?> • Dates: <strong id="datesShown"><?= e($datesShown) ?></strong><?php endif; ?>
                   <?php else: ?>
                     Showing all expenses
                   <?php endif; ?>
@@ -248,6 +260,10 @@ try {
                 </button>
               </div>
             </div>
+
+            <?php if ($datesTurned): ?>
+              <div class="alert alert-info" role="status">The start date was after the end date, so they were changed round: <?= e($datesShown) ?>.</div>
+            <?php endif; ?>
 
             <!-- Summary + Chart -->
             <div class="row align-items-center my-3">
@@ -267,7 +283,7 @@ try {
 
                         <div class="mb-3">
                           <p class="small text-muted mb-2">Total amount</p>
-                          <p class="h1 mb-0">₦<?= number_format($totalExpenses, 2) ?></p>
+                          <p class="h1 mb-0 text-nowrap"><?= fee_money($totalExpenses) ?></p>
                         </div>
 
                         <div>
@@ -295,7 +311,7 @@ try {
                           </span>
                           <div class="mb-3">
                             <p class="small text-muted mb-0">This Month</p>
-                            <p class="h4 mb-0">₦<?= number_format($monthlyExpenses, 2) ?></p>
+                            <p class="h5 mb-0 text-nowrap"><?= fee_money($monthlyExpenses) ?></p>
                           </div>
                           <div>
                             <p class="small text-muted mb-0">Transactions</p>
@@ -335,7 +351,7 @@ try {
                             <td>
                               <p class="mb-0"><strong><?= e($expense['description'] ?? '') ?></strong></p>
                             </td>
-                            <td class="text-muted">₦<?= number_format((float) ($expense['amount'] ?? 0), 2) ?></td>
+                            <td class="text-muted text-nowrap"><?= fee_money($expense['amount'] ?? 0) ?></td>
                             <td class="text-muted"><?= e($expense['session'] ?? '') ?></td>
                             <td class="text-muted">
                               <?php
@@ -343,7 +359,7 @@ try {
                               echo e($termNames[$t] ?? '');
                               ?>
                             </td>
-                            <td class="text-muted"><?= e($expense['date'] ?? '') ?></td>
+                            <td class="text-muted" data-order="<?= e($expense['date'] ?? '') ?>"><?= e($showDate((string) ($expense['date'] ?? ''))) ?></td>
                             <td class="text-muted"><?= e($expense['note'] ?? '') ?></td>
                             <td>
                               <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown"
@@ -397,7 +413,7 @@ try {
                         </div>
                         <div class="form-group col-6">
                           <label class="col-form-label">Date:*</label>
-                          <input type="date" class="form-control" name="date" required>
+                          <input type="date" class="form-control" name="date" max="<?= date('Y-m-d') ?>" required>
                         </div>
                       </div>
 
@@ -495,7 +511,7 @@ try {
                       </div>
 
                       <div class="text-muted small">
-                        Tip: You can filter by session/term only, date range only, or combine both.
+                        Tip: You can filter by session/term only, date range only, or combine both. One date alone works as from or until.
                       </div>
                     </form>
                   </div>
@@ -594,6 +610,7 @@ try {
     // New expense: empty form
     $('[data-target="#newModal"]').on('click', function () {
       var f = $('#newForm')[0]; f.reset(); $(f).find('[name=id]').val('');
+      $(f).find('[name=date]').attr('max', <?= json_encode(date('Y-m-d')) ?>);
       $('#newModalLabel').text('Add New Expense'); $('#saveBtn').text('Add Expense');
     });
 
@@ -604,7 +621,8 @@ try {
       f.find('[name=id]').val(d.id);
       f.find('[name=description]').val(d.description);
       f.find('[name=amount]').val(d.amount);
-      f.find('[name=date]').val(d.date);
+      var day = f.find('[name=date]'), today = <?= json_encode(date('Y-m-d')) ?>;
+      day.attr('max', d.date > today ? d.date : today).val(d.date); // a later date saved before can stay
       f.find('[name=session]').val(String(d.session));
       f.find('[name=term]').val(String(d.term));
       f.find('[name=note]').val(d.note);
