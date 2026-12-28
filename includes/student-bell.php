@@ -62,6 +62,10 @@ if (!function_exists('student_news')) {
             $text = trim(preg_replace('/\s+/', ' ', (string) $m['body']));
             $out['items'][] = ['mail', 'info', $m['sender_name'] ?: 'Your teacher', mb_strlen($text) > 80 ? mb_substr($text, 0, 79) . '…' : $text, 'messages.php?teacher=' . (int) $m['staff_id']];
         }
+        array_push($out['items'], ...$try(static function () use ($pdo, $me) {
+            require_once __DIR__ . '/school-life.php';
+            return life_news($pdo, $me);
+        }));
         return $kept[$id] = $out;
     }
 

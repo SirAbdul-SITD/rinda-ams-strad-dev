@@ -151,7 +151,7 @@ return [
   created_at DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci",
 
-    // status: asked | member | left
+    // status: asked | member | declined | left
     'club_members' => "CREATE TABLE IF NOT EXISTS club_members (
   id INT AUTO_INCREMENT PRIMARY KEY,
   club_id INT NOT NULL,
