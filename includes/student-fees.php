@@ -5,14 +5,15 @@
  *   student_fees_summary($pdo, $studentId, $session, $term)   the figures (array)
  *   student_fees_card($pdo, $studentId, $session, $term)      the same as a card (HTML), links relative to super-admin/<module>/
  *
- * Same rules as Student Invoices and the Administration dashboard: a "Paid" invoice with no
- * amount recorded counts as paid in full, and nothing is owed on Paid or Paid (Discounted).
+ * Same rules as Student Invoices and the Administration dashboard (includes/fee-totals.php): a "Paid" invoice
+ * with no amount recorded counts as paid in full, and nothing is owed on Paid or Paid (Discounted).
  * School services (meals, shuttle, IEP, shadow teacher) are kept outside the invoices, so they are added
  * on their own line; unpaid ones from earlier years are only pointed out, not added.
  * Read-only.
  */
 
 require_once __DIR__ . '/service-plans.php';
+require_once __DIR__ . '/fee-totals.php';
 
 if (!function_exists('student_fees_summary')) {
     function student_fees_summary(PDO $pdo, int $studentId, string $session, int $term): array
@@ -29,11 +30,11 @@ if (!function_exists('student_fees_summary')) {
         };
         $out = ['invoices' => [], 'total' => 0.0, 'paid' => 0.0, 'owed' => 0.0, 'services' => [], 'hostel' => null,
             'svc' => ['total' => 0.0, 'paid' => 0.0, 'owed' => 0.0], 'older' => []];
-        foreach ($rows('SELECT id, invoice_ref, type, session, term, amount, paid_amount, status FROM fees_invoices
-                         WHERE student_id = ? AND amount != 0 ORDER BY session DESC, term DESC, id', [$studentId]) as $r) {
+        foreach ($rows('SELECT i.id, i.invoice_ref, i.type, i.session, i.term, i.amount, i.paid_amount, i.status FROM fees_invoices i
+                         WHERE i.student_id = ? AND ' . fee_invoice_shown_sql($pdo) . ' ORDER BY i.session DESC, i.term DESC, i.id', [$studentId]) as $r) {
             $amount = (float) $r['amount'];
-            $paid = $r['paid_amount'] !== null ? (float) $r['paid_amount'] : ($r['status'] === 'Paid' ? $amount : 0.0);
-            $owed = in_array($r['status'], ['Paid', 'Paid (Discounted)'], true) ? 0.0 : max(0.0, $amount - $paid);
+            $paid = fee_invoice_paid($r);
+            $owed = fee_invoice_owed($r);
             $out['total'] += $amount;
             $out['paid'] += $paid;
             $out['owed'] += $owed;

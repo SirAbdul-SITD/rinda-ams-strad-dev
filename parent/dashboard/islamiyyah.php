@@ -1,6 +1,7 @@
 <?php
 require_once('../settings.php');
 require_once __DIR__ . '/../includes/own-islamiyyah.php';
+require_once __DIR__ . '/../../includes/fee-totals.php';
 
 
 ?>
@@ -78,7 +79,7 @@ require_once __DIR__ . '/../includes/own-islamiyyah.php';
                                 INNER JOIN classes c ON c.id = i.class_id
                                 WHERE s.status = 1
                                   AND (i.type = :type1 OR i.type = :type2)
-                                  AND i.amount != 0
+                                  AND " . fee_invoice_shown_sql($pdo) . "
                                   AND EXISTS (SELECT 1 FROM parent_student p WHERE p.student_id = s.id AND p.parent_id = :user AND p.status = 1)
                                   AND (i.session = :session OR i.status != :status)
                                 GROUP BY s.id, s.firstName, s.lastName, c.class, i.type

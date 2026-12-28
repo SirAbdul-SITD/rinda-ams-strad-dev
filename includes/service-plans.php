@@ -103,6 +103,20 @@ if (!function_exists('service_plans_by_child')) {
         return ['amount' => $amount, 'duration' => (string) $plan['duration']];
     }
 
+    /** The durations a parent can choose for a plan, as [saved choice => shown name]. One entry: the plan has its own duration. */
+    function service_duration_choices(string $kind, array $plan): array
+    {
+        if (!in_array($kind, ['iep', 'shadow'], true)) {
+            return [];
+        }
+        $all = ['iep' => ['1' => 'A Term', '2' => 'Whole Session'], 'shadow' => ['1' => 'A Month', '2' => 'Whole Term']][$kind];
+        $len = mb_strtolower(trim((string) $plan['duration']), 'UTF-8');
+        if (strpos($len, 'session') !== false) {
+            return ['2' => 'Whole Session'];
+        }
+        return $kind === 'shadow' && $len === 'term' ? ['2' => 'Whole Term'] : $all;
+    }
+
     /** Shown duration of a subscription: parents' choices are saved as 1 or 2, the school's as the plan's own words. */
     function service_duration_label(string $kind, $duration): string
     {
@@ -116,33 +130,64 @@ if (!function_exists('service_plans_by_child')) {
         return $kind === 'iep' ? ['2', 'Whole Session'] : ['Whole Session'];
     }
 
+    /** How long a subscription lasts, whatever words it was saved with: 'session', 'term' or something shorter ('one week', 'fridays'). */
+    function service_length(string $kind, $duration): string
+    {
+        $label = mb_strtolower(trim(service_duration_label($kind, $duration)), 'UTF-8');
+        return strpos($label, 'session') !== false ? 'session' : (strpos($label, 'term') !== false ? 'term' : $label);
+    }
+
+    /** Does the child already have breakfast or lunch for the whole of this term, on any plan? */
+    function service_term_covered(PDO $pdo, string $kind, int $studentId, string $session, int $term): bool
+    {
+        if (!in_array($kind, ['breakfast', 'lunch'], true)) {
+            return false;
+        }
+        [$plans, $table, $col] = service_kinds()[$kind];
+        $st = $pdo->prepare("SELECT m.term, p.duration FROM `$table` m INNER JOIN `$plans` p ON p.id = m.`$col` WHERE m.student_id = ? AND m.session = ? AND m.term <= ?");
+        $st->execute([$studentId, $session, $term]);
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $m) {
+            $len = service_length($kind, $m['duration']);
+            if ($len === 'session' || ($len === 'term' && (int) $m['term'] === $term)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * Is the child already on this plan now? Plans shorter than a term can be taken again
      * once the earlier one is paid; a whole-session one counts for the rest of the session.
+     * Breakfast and lunch paid for the whole term also leave nothing to add on another plan.
+     * The parents' portal and the office (membership-page.php) both ask here.
      */
     function service_already_subscribed(PDO $pdo, string $kind, int $planId, int $studentId, string $session, int $term, string $duration): bool
     {
+        if (service_term_covered($pdo, $kind, $studentId, $session, $term)) {
+            return true;
+        }
         [, $table, $col] = service_kinds()[$kind];
         $long = in_array($kind, ['iep', 'shadow'], true);
         $st = $pdo->prepare("SELECT status, term, " . ($long ? 'duration' : "'' AS duration") . " FROM `$table`
             WHERE `$col` = ? AND student_id = ? AND session = ? AND term <= ?");
         $st->execute([$planId, $studentId, $session, $term]);
-        $label = mb_strtolower(service_duration_label($kind, $duration), 'UTF-8');
+        $label = service_length($kind, $duration); // the office saves "Term", a parent's choice is saved as 1
         if (!$long) {
             $d = $pdo->prepare('SELECT duration FROM `' . service_kinds()[$kind][0] . '` WHERE id = ?');
             $d->execute([$planId]);
-            $label = mb_strtolower((string) $d->fetchColumn(), 'UTF-8');
+            $label = service_length($kind, (string) $d->fetchColumn());
         }
         $short = !preg_match('/term|session/', $label);
         foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $m) {
-            $whole = $long && in_array((string) $m['duration'], service_session_durations($kind), true);
+            $length = $long ? service_length($kind, $m['duration']) : $label;
+            $whole = $long && $length === 'session';
             if ((int) $m['term'] !== $term && !$whole) {
                 continue;
             }
-            if (!$whole && $long && mb_strtolower(service_duration_label($kind, $m['duration']), 'UTF-8') !== $label) {
+            if ($long && !$whole && $length !== $label && !($short && $length === 'term')) { // a whole term covers its months
                 continue;
             }
-            if ($short && !$whole && $m['status'] === 'Paid') {
+            if ($short && !$whole && $length === $label && $m['status'] === 'Paid') {
                 continue;
             }
             return true;
@@ -188,7 +233,9 @@ if (!function_exists('service_plans_by_child')) {
             return $quote;
         }
         if (service_already_subscribed($pdo, $kind, (int) $plan['id'], $studentId, $session, $term, $quote['duration'])) {
-            return ['error' => 'A subscription like this already exists'];
+            $what = ['breakfast' => 'breakfast', 'lunch' => 'lunch'][$kind] ?? 'this plan';
+            return ['error' => trim((string) $name) . (service_term_covered($pdo, $kind, $studentId, $session, $term)
+                ? " already has $what for this term." : ' already has this plan.')];
         }
         return ['plan_id' => (int) $plan['id'], 'amount' => $quote['amount'], 'duration' => $quote['duration'],
             'student_id' => $studentId, 'student_name' => (string) $name];
@@ -213,17 +260,18 @@ if (!function_exists('service_plans_by_child')) {
     }
 
     /**
-     * What active students were charged for school services (breakfast, lunch, IEP, shadow teacher, shuttle),
+     * What students were charged for school services (breakfast, lunch, IEP, shadow teacher, shuttle),
      * one row per subscription in the term it was taken. These are kept apart from fees_invoices, so every
      * page that adds up fees adds them from here. Read only.
      * Paid means settled; otherwise the fee less anything recorded as paid is still owed.
      * Islamiyyah is not here: enrolling creates ordinary fee invoices.
-     * $only: any of session, term, students (list of ids).
-     * Rows: student_id, student, class_id, class, service, plan, session, term, amount, paid, owed, status.
+     * $only: any of session, term, students (list of ids), who ('current' or 'left'). Students who left are
+     * counted as well: the money was charged and paid all the same.
+     * Rows: student_id, student, admission_no, student_status, class_id, class, service, plan, session, term, amount, paid, owed, status.
      */
     function service_charges(PDO $pdo, array $only = []): array
     {
-        $where = 's.status = 1';
+        $where = ['current' => 's.status = 1', 'left' => 'COALESCE(s.status, 0) != 1'][$only['who'] ?? ''] ?? '1 = 1';
         $args = [];
         foreach (['session', 'term'] as $k) {
             if (isset($only[$k])) {
@@ -248,7 +296,7 @@ if (!function_exists('service_plans_by_child')) {
                 $cols = 'm.fee, p.category, ' . (in_array($kind, ['iep', 'shadow'], true) ? 'm.duration' : 'p.duration');
             }
             try {
-                $st = $pdo->prepare("SELECT m.id, m.student_id, CONCAT(s.firstName, ' ', s.lastName) AS student, s.class_id, c.class,
+                $st = $pdo->prepare("SELECT m.id, m.student_id, CONCAT(s.firstName, ' ', s.lastName) AS student, s.admission_no, s.status AS student_status, s.class_id, c.class,
                         m.session, m.term, m.status, m.paid_amount, $cols
                     FROM `$table` m INNER JOIN students s ON s.id = m.student_id LEFT JOIN classes c ON c.id = s.class_id
                     LEFT JOIN `$plans` p ON p.id = m.`$col` WHERE $where ORDER BY m.id");
@@ -265,7 +313,8 @@ if (!function_exists('service_plans_by_child')) {
                 }
                 $settled = strncasecmp(trim((string) $r['status']), 'Paid', 4) === 0;
                 $paid = (float) $r['paid_amount'] > 0 ? (float) $r['paid_amount'] : ($settled ? $amount : 0.0);
-                $out[] = ['student_id' => (int) $r['student_id'], 'student' => $r['student'], 'class_id' => $r['class_id'], 'class' => $r['class'],
+                $out[] = ['student_id' => (int) $r['student_id'], 'student' => $r['student'], 'admission_no' => $r['admission_no'],
+                    'student_status' => (int) $r['student_status'], 'class_id' => $r['class_id'], 'class' => $r['class'],
                     'kind' => $kind, 'service' => $name, 'plan' => implode(', ', array_filter([trim((string) $r['category']), trim(service_duration_label($kind, $r['duration']))])),
                     'session' => (string) $r['session'], 'term' => (int) $r['term'], 'amount' => $amount, 'paid' => $paid,
                     'owed' => $settled ? 0.0 : max(0.0, $amount - $paid), 'status' => (string) $r['status']];

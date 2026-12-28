@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 require '../settings.php';
 require_once __DIR__ . '/../../includes/fee-ledger.php';
+require_once __DIR__ . '/../../includes/fee-totals.php';
 header('Content-Type: application/json');
 
 function invoice_respond(bool $ok, string $message): void
@@ -62,7 +63,7 @@ try {
     }
 
     $oldAmount = (float) $invoice['amount'];
-    $oldPaid = (float) ($invoice['paid_amount'] ?? 0);
+    $oldPaid = fee_invoice_paid($invoice);
     $amount = $oldAmount;
     $paid = $oldPaid;
     $additional = 0.0;
