@@ -88,8 +88,8 @@ function oc_page_css(): string
     return '<style>.oc-row{flex-wrap:wrap}.oc-row .row-main strong,.oc-row .row-main small{overflow-wrap:anywhere}.oc-row .oc-time{color:var(--text)}.oc-badges{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.25rem}'
         . '.oc-join,.oc-after{flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0;padding-left:calc(36px + 1rem)}.oc-join .btn,.oc-after .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}'
         . '.oc-join small,.oc-after small{color:var(--text-2);overflow-wrap:anywhere}.oc-after>div,.oc-after>details{flex:0 0 100%}.oc-after summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent-text)}.oc-notes{white-space:pre-line;overflow-wrap:anywhere}'
-        . '.oc-row:target{background:var(--accent-subtle)}.oc-more>summary{padding:.5rem 1.5rem}.oc-more[open]{padding-bottom:0}'
-        . '@media(max-width:767.98px){.oc-join,.oc-after{padding-left:0}.oc-join .btn,.oc-after .btn{width:100%}.oc-join small,.oc-after small{flex:0 0 100%}.oc-more>summary{padding:.5rem 1rem}}</style>';
+        . '.oc-row:target{background:var(--accent-subtle)}.fold.oc-more>summary{padding:.5rem 1.5rem}.fold.oc-more[open]{padding-bottom:0}'
+        . '@media(max-width:767.98px){.oc-join,.oc-after{padding-left:0}.oc-join .btn,.oc-after .btn{width:100%}.oc-join small,.oc-after small{flex:0 0 100%}.fold.oc-more>summary{padding:.5rem 1rem}}</style>';
 }
 
 /**
