@@ -6,6 +6,7 @@ require_once __DIR__ . '/../../includes/student-page.php';
 require_once __DIR__ . '/../../includes/assignments.php';
 require_once __DIR__ . '/../../includes/timetable.php';
 require_once __DIR__ . '/../../includes/student-progress.php';
+require_once __DIR__ . '/../../includes/online-classes-page.php';
 require_once __DIR__ . '/../../super-admin/includes/dash.php';
 
 $news = student_news($pdo, $user_id);
@@ -44,6 +45,12 @@ $att = dash_rows($pdo, "SELECT SUM(status = 'Present') AS present, COUNT(*) AS d
 $notices = student_notices($pdo);
 $events = student_events($pdo, date('Y-m-d'), 4);
 $tests = sp_feature($pdo, 'tests');
+$online = [];
+try {
+    $online = oc_page_home(oc_for_student($pdo, $student));
+} catch (Throwable $e) {
+    error_log('student home online classes: ' . $e->getMessage());
+}
 
 // So a student notices when someone else has been in: the sign-in before this one, or a newer one elsewhere.
 $mine = (string) ($_SESSION['student_login'] ?? '');
@@ -51,6 +58,10 @@ $elsewhere = $mine !== '' && (string) $student['last_login'] > $mine && !demo_ac
 $before = $elsewhere ? (string) $student['last_login'] : (string) ($_SESSION['student_login_before'] ?? '');
 
 $pageTitle = 'Home';
+if ($online) {
+    $extraHead = oc_page_css();
+    $extraScripts = oc_page_script();
+}
 require __DIR__ . '/../includes/page-top.php';
 $hw = $news['homework'];
 echo ui_hero(ui_greeting() . ', ' . trim((string) $student['firstName']), date('l, j F Y') . ' · ' . $student['class'],
@@ -63,6 +74,12 @@ echo ui_hero(ui_greeting() . ', ' . trim((string) $student['firstName']), date('
   <?= dash_kpi('In school', ($att['days'] ?? 0) ? round($att['present'] / $att['days'] * 100) . '%' : '–', ($att['days'] ?? 0) ? (int) $att['present'] . ' of the last ' . (int) $att['days'] . ' days marked' : 'No attendance marked yet', 'check-square', 'info', 'attendance.php') ?>
   <?php if (sp_feature($pdo, 'progress')): $badges = sp_badge_count($pdo, $student); ?><?= dash_kpi('Badges', (string) $badges, $badges ? 'See what you have earned' : 'See how to earn one', 'award', 'info', 'progress.php#badges') ?><?php endif; ?>
 </div>
+<?php if ($online): ?>
+<section class="block">
+  <header class="block-head"><h2>Online classes</h2><a href="online-classes.php">All online classes</a></header>
+  <ul class="rows"><?php foreach ($online as $r) { echo oc_page_row($r, $student); } ?></ul>
+</section>
+<?php endif; ?>
 <?php if ($elsewhere): ?>
   <div class="alert alert-warning" role="status">Someone also signed in to this account on another device: <strong><?= sp_h(date('l j F, g:ia', strtotime($before))) ?></strong>. Not you? <a href="../change-pin.php">Change your PIN</a> and tell your teacher.</div>
 <?php endif; ?>

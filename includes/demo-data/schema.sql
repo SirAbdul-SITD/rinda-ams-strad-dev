@@ -1478,6 +1478,43 @@ CREATE TABLE `notices` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `online_class_joins` (
+  `online_class_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `parent_id` int(11) NOT NULL DEFAULT 0,
+  `first_at` int(11) NOT NULL,
+  `last_at` int(11) NOT NULL,
+  `times` int(11) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`online_class_id`,`student_id`,`parent_id`),
+  KEY `idx_student` (`student_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `online_classes` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `series_id` int(11) DEFAULT NULL,
+  `class_id` int(11) NOT NULL,
+  `subject_id` int(11) NOT NULL,
+  `teacher_id` int(11) DEFAULT NULL,
+  `title` varchar(200) NOT NULL,
+  `starts_at` int(11) NOT NULL,
+  `ends_at` int(11) NOT NULL,
+  `minutes` int(11) NOT NULL,
+  `link` varchar(500) NOT NULL,
+  `status` varchar(10) NOT NULL DEFAULT 'on',
+  `recording` varchar(500) DEFAULT NULL,
+  `notes` text DEFAULT NULL,
+  `roster` text DEFAULT NULL,
+  `session` varchar(20) DEFAULT NULL,
+  `created_by` varchar(150) DEFAULT NULL,
+  `created_at` datetime NOT NULL,
+  `updated_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_class` (`class_id`,`starts_at`),
+  KEY `idx_teacher` (`teacher_id`,`starts_at`),
+  KEY `idx_series` (`series_id`),
+  KEY `idx_ends` (`ends_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `order_items` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `order_id` int(11) DEFAULT NULL,

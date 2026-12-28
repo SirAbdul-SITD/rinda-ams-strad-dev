@@ -36,14 +36,14 @@ if (!function_exists('sp_ready')) {
         return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
     }
 
-    /** All sp_ settings, read once for each page. */
+    /** All sp_ settings (and oc_, of online classes), read once for each page. */
     function sp_settings(PDO $pdo, bool $again = false): array
     {
         static $s = null;
         if ($s === null || $again) {
             $s = [];
             try {
-                foreach ($pdo->query("SELECT name, value FROM app_settings WHERE name LIKE 'sp\\_%'") as $r) {
+                foreach ($pdo->query("SELECT name, value FROM app_settings WHERE name LIKE 'sp\\_%' OR name LIKE 'oc\\_%'") as $r) {
                     $s[$r['name']] = (string) $r['value'];
                 }
             } catch (Throwable $e) {
@@ -206,6 +206,12 @@ if (!function_exists('sp_ready')) {
     function sp_in_test(PDO $pdo, int $studentId): bool
     {
         try {
+            if (!empty($_SESSION['oc_page'])) { // opened Online classes in this sign-in: waiting for a class, or in the meeting
+                require_once __DIR__ . '/online-classes.php';
+                if (oc_soon($pdo, sp_student($pdo, $studentId) ?? [])) {
+                    return true;
+                }
+            }
             $st = $pdo->prepare('SELECT (SELECT COUNT(*) FROM cbt_attempts WHERE student_id = ? AND submitted_at IS NULL AND ends_at > ?)
                 + (SELECT COUNT(*) FROM practice_rounds WHERE student_id = ? AND finished_at IS NULL AND ends_at > ?)');
             $st->execute([$studentId, time() - 120, $studentId, time() - 120]);

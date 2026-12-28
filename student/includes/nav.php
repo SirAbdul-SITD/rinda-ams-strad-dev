@@ -6,6 +6,7 @@
 $on = static fn(string $f): bool => ($GLOBALS['pdo'] ?? null) instanceof PDO && sp_feature($GLOBALS['pdo'], $f);
 $level = sp_level((string) ($GLOBALS['student']['class'] ?? '')) ?? 0;
 $if = static fn(bool $show, array $item): array => $show ? [$item] : [];
+require_once __DIR__ . '/../../includes/online-classes.php';
 $practice = $on('practice') && $level >= 7;
 
 return [
@@ -36,6 +37,7 @@ return [
              ['label' => 'Homework', 'href' => 'dashboard/homework.php', 'icon' => 'clipboard', 'badge' => 'homework'],
              ['label' => 'Learning materials', 'href' => 'dashboard/materials.php', 'icon' => 'folder', 'match' => ['dashboard/material.php']]],
             $if($on('tests'), ['label' => 'Tests', 'href' => 'dashboard/tests.php', 'icon' => 'edit-3', 'match' => ['dashboard/test.php', 'dashboard/test-result.php'], 'badge' => 'tests']),
+            oc_menu($GLOBALS['pdo'] ?? null, 'dashboard/online-classes.php', ['badge' => 'online']),
             $if($practice, ['label' => 'Exam practice', 'href' => 'dashboard/practice.php', 'icon' => 'target', 'match' => ['dashboard/practice-round.php']]),
             [['heading' => 'How I am doing'],
              ['label' => 'Results', 'href' => 'dashboard/results.php', 'icon' => 'award', 'match' => ['dashboard/result.php']]],

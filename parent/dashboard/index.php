@@ -19,6 +19,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
         require_once __DIR__ . '/../../includes/student-photo.php';
         require_once __DIR__ . '/../includes/own-timeline.php';
         require_once __DIR__ . '/../includes/children.php';
+        require_once __DIR__ . '/../../includes/online-classes-page.php';
 
         // Own, active children (parent_student link)
         $kids = dash_rows($pdo, "SELECT DISTINCT s.id, s.firstName, s.lastName, s.admission_no, s.photo, s.gender, c.class
@@ -62,6 +63,18 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
                   . '<a class="btn" href="messages.php"><i class="fe fe-mail" aria-hidden="true"></i> Messages</a>');
         $calendar = parent_calendar_events($pdo, date('Y-m-d'), 5);
         $next = $calendar[0] ?? null;
+        // Today's online classes of each child, else the next one
+        $online = [];
+        try {
+            foreach (oc_for_parent($pdo, (int) $user_id) as $k) {
+                foreach (oc_page_home($k['classes']) as $r) {
+                    $online[] = ['r' => $r, 'child' => $k['child']];
+                }
+            }
+            usort($online, fn($a, $b) => $a['r']['starts_at'] <=> $b['r']['starts_at']);
+        } catch (Throwable $e) {
+            error_log('parent dashboard online classes: ' . $e->getMessage());
+        }
         ?>
 
         <div class="stats">
@@ -74,6 +87,13 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
           <?php endif; ?>
         </div>
 
+<?php if ($online): ?>
+        <?= oc_page_css() ?>
+        <section class="block">
+          <header class="block-head"><h2>Online classes</h2><a href="online-classes.php">All online classes</a></header>
+          <ul class="rows"><?php foreach (array_slice($online, 0, 6) as $o) { echo oc_page_row($o['r'], $o['child'], true, trim((string) $o['child']['firstName'])); } ?></ul>
+        </section>
+<?php endif; ?>
         <h2 class="h5 mb-3">My children</h2>
         <?php if (!$kids): ?>
           <section class="block"><?= ui_empty('No child linked yet', 'The school links your children to your account. If yours are missing, send the school a message.', 'users', '<a class="btn btn-primary" href="support.php">Ask the school</a>') ?></section>
@@ -140,6 +160,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
   </div> <!-- .wrapper -->
   
   <?php include('../includes/footer.php'); ?>
+<?php if ($online) { echo oc_page_script(); } ?>
 
   <script>
     //Function to display a popup message

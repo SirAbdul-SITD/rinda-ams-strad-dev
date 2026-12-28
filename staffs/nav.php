@@ -3,7 +3,7 @@
  * The whole menu of the staff (teacher) portal, in one place (see includes/ui.php).
  * Addresses are written from the staffs/ folder.
  */
-require_once __DIR__ . '/../includes/student-portal.php';
+require_once __DIR__ . '/../includes/online-classes.php';
 return [
     'home' => 'academics/index.php',
 
@@ -63,6 +63,7 @@ return [
             ['label' => 'Curriculum', 'href' => 'academics/curriculum.php', 'icon' => 'layers',
              'match' => ['academics/nigerian-curriculum.php', 'academics/view-plan.php', 'academics/view-content.php', 'curriculum/',
                          'resources/curriculum.php', 'resources/nigerian-curriculum.php', 'resources/view-plan.php', 'resources/view-content.php']],
+            ...oc_menu($GLOBALS['pdo'] ?? null, 'academics/online-classes.php'),
             ['heading' => 'Materials'],
             ['label' => 'Learning materials', 'href' => 'resources/index.php', 'icon' => 'folder', 'match' => ['assessments/materials.php', 'resources/file.php']],
             ['label' => 'Add material', 'href' => 'resources/upload.php', 'icon' => 'plus'],

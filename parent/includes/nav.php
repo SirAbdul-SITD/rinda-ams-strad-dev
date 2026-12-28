@@ -4,6 +4,7 @@
  * Addresses are written from the parent/ folder. Parents get one simple list, no module strip.
  */
 require_once __DIR__ . '/own-islamiyyah.php';
+require_once __DIR__ . '/../../includes/online-classes.php';
 // Islamiyyah shows only at schools that offer it.
 $islamiyyahMenu = islamiyyah_in_menu($GLOBALS['pdo'] ?? null, (int) ($GLOBALS['user_id'] ?? 0))
     ? [['label' => 'Islamiyyah', 'href' => 'dashboard/islamiyyah.php', 'icon' => 'moon', 'match' => ['dashboard/subscribe-islamiyyah.php']]]
@@ -38,6 +39,7 @@ return [
             ['label' => 'Results', 'href' => 'dashboard/past-results.php', 'icon' => 'award', 'match' => ['dashboard/results.php', 'dashboard/perfomance.php']],
             ['label' => 'Homework', 'href' => 'dashboard/assignments.php', 'icon' => 'clipboard'],
             ['label' => 'Learning Materials', 'href' => 'dashboard/materials.php', 'icon' => 'folder'],
+            ...oc_menu($GLOBALS['pdo'] ?? null, 'dashboard/online-classes.php'),
             ['label' => 'Timetable', 'href' => 'dashboard/timetable.php', 'icon' => 'clock'],
             ['label' => 'Attendance', 'href' => 'dashboard/attendance.php', 'icon' => 'check-square'],
             ['label' => 'School events', 'href' => 'dashboard/timeline.php', 'icon' => 'calendar'],

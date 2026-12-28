@@ -1487,3 +1487,41 @@ CREATE TABLE IF NOT EXISTS library_loans (
   KEY idx_book (book_id, status),
   KEY idx_student (student_id, status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Online classes (the same tables as in includes/online-classes.php). They stay empty until the school turns it on in Settings.
+
+CREATE TABLE IF NOT EXISTS online_classes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  series_id INT NULL,
+  class_id INT NOT NULL,
+  subject_id INT NOT NULL,
+  teacher_id INT NULL,
+  title VARCHAR(200) NOT NULL,
+  starts_at INT NOT NULL,
+  ends_at INT NOT NULL,
+  minutes INT NOT NULL,
+  link VARCHAR(500) NOT NULL,
+  status VARCHAR(10) NOT NULL DEFAULT 'on',
+  recording VARCHAR(500) NULL,
+  notes TEXT NULL,
+  roster TEXT NULL,
+  session VARCHAR(20) NULL,
+  created_by VARCHAR(150) NULL,
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL,
+  KEY idx_class (class_id, starts_at),
+  KEY idx_teacher (teacher_id, starts_at),
+  KEY idx_series (series_id),
+  KEY idx_ends (ends_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS online_class_joins (
+  online_class_id INT NOT NULL,
+  student_id INT NOT NULL,
+  parent_id INT NOT NULL DEFAULT 0,
+  first_at INT NOT NULL,
+  last_at INT NOT NULL,
+  times INT NOT NULL DEFAULT 1,
+  PRIMARY KEY (online_class_id, student_id, parent_id),
+  KEY idx_student (student_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
