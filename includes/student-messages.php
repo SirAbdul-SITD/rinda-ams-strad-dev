@@ -26,8 +26,9 @@ if (!function_exists('smsg_teachers')) {
         if (!$all) {
             return [];
         }
-        $ok = $pdo->query('SELECT id FROM staffs WHERE status = 1 AND privilege = 3 AND id IN (' . implode(',', array_keys($all)) . ')')->fetchAll(PDO::FETCH_COLUMN);
-        return array_intersect_key($all, array_flip($ok));
+        $ok = array_filter($pdo->query('SELECT * FROM staffs WHERE status = 1 AND id IN (' . implode(',', array_keys($all)) . ')')->fetchAll(PDO::FETCH_ASSOC),
+            static fn($t) => (int) ($t['privilege'] ?? 0) === 3); // the rule of the staff sign-in; no such column before Settings > Database update
+        return array_intersect_key($all, array_flip(array_column($ok, 'id')));
     }
 
     /**

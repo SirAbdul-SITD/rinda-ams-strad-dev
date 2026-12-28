@@ -103,6 +103,11 @@ if (!function_exists('app_private_dir')) {
     function login_guard_wait(string $portal, string $email): int
     {
         [$ka, $ki] = login_guard_keys($portal, $email);
+        // One try at a time for each account, until this page ends: many tries sent together would all pass before the first wrong one is counted.
+        static $turn = null;
+        if ($turn === null && ($turn = @fopen(app_private_dir() . '/turn-' . substr($ka, 1, 2) . '.lock', 'c'))) {
+            flock($turn, LOCK_EX);
+        }
         return (int) app_private_update('login-guard.json', static function (array $d) use ($ka, $ki) {
             $now = time();
             $wait = 0;

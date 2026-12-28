@@ -16,11 +16,11 @@ try {
         quiz_answer(['ok' => false, 'message' => 'This test was not found.'], 404);
     }
     if ($a['submitted_at'] === null && (int) (is_scalar($_POST['left'] ?? null) ? $_POST['left'] : 0) > 0) {
-        cbt_left_page($pdo, $a);
+        cbt_left_page($pdo, $a, (int) $_POST['left']);
     }
     $lost = 0;
     try {
-        $saved = cbt_save_answers($pdo, $a, $answers);
+        $saved = cbt_save_answers($pdo, $a, $answers, preg_match('/^p[a-z0-9]{1,12}$/', $p = is_string($_POST['page'] ?? null) ? $_POST['page'] : '') ? $p : '', (int) (is_scalar($_POST['n'] ?? null) ? $_POST['n'] : 0));
     } catch (CbtError $e) {
         // Handed in or over. Answers that are stored already (the reply was lost on the way) are not lost.
         $questions = cbt_questions($pdo, (int) $a['test_id']);

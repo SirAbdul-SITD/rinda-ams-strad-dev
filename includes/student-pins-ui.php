@@ -139,7 +139,7 @@ function pins_ui_html(PDO $pdo, array $viewer): string
             . ($s['last_login'] ? ' · last signed in ' . date('j M, g:ia', strtotime($s['last_login'])) : '') . '</small></span><span class="badge badge-' . $state[0] . ' ml-auto">' . $state[1] . '</span></summary><div class="pb-3">'
             . (trim((string) $s['admission_no']) === '' ? '<p class="text-muted mb-0">Add an admission number first.</p>'
                 : $form('one', '<button class="btn btn-sm btn-primary">' . ($s['has_pin'] ? 'New PIN' : 'Make a PIN') . '</button>', $sid, $s['has_pin'] ? "Give $name a new PIN? The one they use now stops working." : '') . ' '
-                . ($s['has_pin'] ? $form($s['blocked'] ? 'open' : 'block', '<button class="btn btn-sm btn-secondary">' . ($s['blocked'] ? 'Open the account' : 'Close the account') . '</button>', $sid) : '')) . '</div></details>';
+                . ($s['has_pin'] ? $form($s['blocked'] ? 'open' : 'block', '<button class="btn btn-sm btn-secondary">' . ($s['blocked'] ? 'Open the account' : 'Close the account') . '</button>', $sid, $s['blocked'] ? '' : 'Close the account of ' . trim($s['firstName'] . ' ' . $s['lastName']) . '? They can no longer sign in.') : '')) . '</div></details>';
     }
     return $out . '</section><section class="block"><header class="block-head"><h2>Start again for the whole class</h2></header><div class="block-body"><p>Gives every student of ' . sp_h($class['class'])
         . ' a new PIN, for example at the start of a year. The PINs they use now stop working.</p>' . $form('all', '<button class="btn btn-secondary">New PINs for the whole class</button>', '', 'Replace the PIN of every student in ' . $class['class'] . '? The ones they use now stop working.') . '</div></section>';
@@ -159,7 +159,7 @@ function pins_print(array $viewer, string $class, array $rows, array $pins): voi
         . '.slip{padding:16px 18px;border:1px dashed #9ca3af;break-inside:avoid}.slip h2{margin:0 0 2px;font-size:13px;color:#4b5563}.slip h3{margin:0 0 8px;font-size:17px}.slip dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 8px}'
         . '.slip dt{color:#6b7280}.slip dd{margin:0;font-weight:700;overflow-wrap:anywhere}.slip .pin{font-size:20px;letter-spacing:.18em}.slip p{margin:0;font-size:12px;color:#4b5563}'
         . '@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;max-width:none;grid-template-columns:1fr 1fr}@page{size:A4;margin:10mm}}</style></head><body>'
-        . '<div class="bar"><button type="button" onclick="print()">Print</button>' . count($rows) . ' slip' . (count($rows) === 1 ? '' : 's') . '. Give each student only their own.</div><div class="sheet">';
+        . '<div class="bar"><button type="button" style="min-height:44px" onclick="print()">Print</button>' . count($rows) . ' slip' . (count($rows) === 1 ? '' : 's') . '. Give each student only their own.</div><div class="sheet">';
     foreach ($rows as $s) {
         echo '<div class="slip"><h2>' . sp_h($school) . ' · Student portal</h2><h3>' . sp_h(trim($s['firstName'] . ' ' . $s['lastName'])) . '</h3><dl><dt>Class</dt><dd>' . sp_h($class) . '</dd><dt>Open</dt><dd>' . sp_h($url) . '</dd><dt>Admission number</dt><dd>'
             . sp_h($s['admission_no']) . '</dd><dt>PIN</dt><dd class="pin">' . sp_h($pins[$s['id']]) . '</dd></dl><p>You choose your own PIN the first time you sign in. Do not show it to anyone.</p></div>';

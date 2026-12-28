@@ -33,7 +33,7 @@ if (!function_exists('life_tx')) {
 
     function life_id(array $from, string $key): int
     {
-        return is_scalar($from[$key] ?? null) ? max(0, (int) $from[$key]) : 0;
+        return is_scalar($from[$key] ?? null) ? min(2147483647, max(0, (int) $from[$key])) : 0;
     }
 
     /** A form of one or more buttons. $hidden: [name => value]. $ask: a question before it is sent. */
@@ -98,7 +98,7 @@ if (!function_exists('life_tx')) {
     function life_class_boxes(PDO $pdo, ?string $json, string $label): string
     {
         $chosen = life_classes($json) ?? [];
-        $out = '<fieldset class="form-group"><legend class="h6">' . sp_h($label) . '</legend><p class="form-text mt-0">Tick none for every class.</p><div class="life-boxes">';
+        $out = '<fieldset class="form-group"><legend class="h6">' . sp_h($label) . '</legend><p class="form-text mt-0">Leave all empty for every class.</p><div class="life-boxes">';
         foreach (sp_all_classes($pdo) as $c) {
             if ($c['on'] || in_array($c['id'], $chosen, true)) {
                 $out .= '<div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="class' . $c['id'] . '" name="classes[]" value="' . $c['id'] . '"' . (in_array($c['id'], $chosen, true) ? ' checked' : '')

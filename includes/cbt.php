@@ -402,10 +402,11 @@ function cbt_clean(string $s): string
     return trim((string) preg_replace('/[^\P{C}\n\t\x{200C}\x{200D}]/u', '', str_replace(["\r\n", "\r"], "\n", mb_scrub($s, 'UTF-8'))));
 }
 
-function cbt_save_answers(PDO $pdo, array $attempt, array $answers): array
+/** $page and $n: which open page sent this, and its how-manieth message. One that was overtaken on the way must not put an old answer back. */
+function cbt_save_answers(PDO $pdo, array $attempt, array $answers, string $page = '', int $n = 0): array
 {
     $questions = cbt_questions($pdo, (int) $attempt['test_id']);
-    return cbt_tx($pdo, static function () use ($pdo, $attempt, $answers, $questions) {
+    return cbt_tx($pdo, static function () use ($pdo, $attempt, $answers, $questions, $page, $n) {
         $a = cbt_rows($pdo, 'SELECT * FROM cbt_attempts WHERE id = ? FOR UPDATE', [(int) $attempt['id']])[0] ?? null;
         if (!$a || $a['submitted_at'] !== null) {
             throw new CbtError('This test has already been handed in.', 409);
@@ -415,6 +416,15 @@ function cbt_save_answers(PDO $pdo, array $attempt, array $answers): array
             throw new CbtError('The time is over. What you had saved is handed in.', 410);
         }
         $layout = cbt_layout_of($a);
+        if ($page !== '' && $answers) {
+            $sent = (array) ($layout['sent'] ?? []);
+            if ($n <= (int) ($sent[$page] ?? 0)) {
+                return ['saved' => 0, 'refused' => [], 'left' => max(0, (int) $a['ends_at'] - $now)];
+            }
+            unset($sent[$page]);
+            $keep = ['o' => (object) $layout['o'], 'sent' => array_slice($sent, -4, null, true) + [$page => $n]] + $layout;
+            $pdo->prepare('UPDATE cbt_attempts SET layout = ? WHERE id = ?')->execute([json_encode($keep), (int) $a['id']]);
+        }
         $have = cbt_stored($pdo, (int) $a['id']);
         // An answer that changes loses the mark and the comment it had: they belonged to the old one.
         $put = $pdo->prepare('INSERT INTO cbt_answers (attempt_id, question_id, answer, saved_at) VALUES (?, ?, ?, ?)
@@ -484,9 +494,9 @@ function cbt_close_due(PDO $pdo, ?int $testId = null, ?int $studentId = null): v
     }
 }
 
-function cbt_left_page(PDO $pdo, array $attempt): void
+function cbt_left_page(PDO $pdo, array $attempt, int $times = 1): void
 {
-    $pdo->prepare('UPDATE cbt_attempts SET left_page = left_page + 1 WHERE id = ? AND submitted_at IS NULL AND left_page < 999')->execute([(int) $attempt['id']]);
+    $pdo->prepare('UPDATE cbt_attempts SET left_page = LEAST(999, left_page + ?) WHERE id = ? AND submitted_at IS NULL')->execute([max(1, min(50, $times)), (int) $attempt['id']]);
 }
 
 // ---------- Marking ----------
@@ -515,6 +525,7 @@ function cbt_norm(string $s): string
     $t = (string) preg_replace('/\s*([-+*\/=.,:×÷])\s*(?=\d)/u', '$1', $t); // "x - 1" is "x-1"
     $t = (string) preg_replace('/(?<=\p{L}\p{L})-(?=\d)/u', '', $t); // "covid-19" is "covid 19"
     $t = (string) preg_replace('/(?<!\d)\s|\s(?!\d)/u', '', $t);
+    $t = (string) preg_replace_callback('/(?<!\p{L})(\p{L}?)([-\/*])(?=\p{L}(?!\p{L}))/u', static fn($m) => $m[1] . ['-' => "\u{2212}", '/' => "\u{2215}", '*' => "\u{2217}"][$m[2]], $t); // "-x", "a/b": algebra, not punctuation
     $t = (string) preg_replace('/(?<!\d)\p{P}(?!\d)/u', '', $t);
     return $t !== '' ? $t : $s;
 }
@@ -570,8 +581,12 @@ function cbt_grade(PDO $pdo, array $attempt, array $questions): void
         if (!($a = $answers[$id] ?? null)) {
             continue;
         }
-        $m = (int) $a['by_teacher'] && $a['marks'] !== null ? min($q['marks'], (float) $a['marks']) : cbt_mark($q, $a['answer']);
-        $put->execute([$m, (int) $attempt['id'], $id]);
+        if ((int) $a['by_teacher'] && $a['marks'] !== null) {
+            $m = min($q['marks'], (float) $a['marks']); // what the teacher typed stays stored: the question's marks may go up again
+        } else {
+            $m = cbt_mark($q, $a['answer']);
+            $put->execute([$m, (int) $attempt['id'], $id]);
+        }
         $score += (float) $m;
         $toMark += $m === null ? 1 : 0;
     }
@@ -614,7 +629,7 @@ function cbt_review_rows(PDO $pdo, array $attempt): array
         $a = $answers[$id] ?? null;
         $own = $a['answer'] ?? null;
         $row = ['id' => $id, 'n' => count($out) + 1, 'type' => $q['type'], 'body' => $q['body'], 'image' => (string) $q['image'] !== '', 'marks' => $q['marks'],
-            'got' => $a ? ($a['marks'] !== null ? (float) $a['marks'] : null) : 0.0, 'by_teacher' => (bool) ($a['by_teacher'] ?? 0), 'comment' => (string) ($a['comment'] ?? ''),
+            'got' => $a ? ($a['marks'] !== null ? min($q['marks'], (float) $a['marks']) : null) : 0.0, 'by_teacher' => (bool) ($a['by_teacher'] ?? 0), 'comment' => (string) ($a['comment'] ?? ''),
             'explanation' => (string) $q['explanation'], 'options' => [], 'own' => $own, 'right' => []];
         if ($q['type'] === 'single' || $q['type'] === 'multi') {
             $chosen = $own !== null ? (array) json_decode($own, true) : [];

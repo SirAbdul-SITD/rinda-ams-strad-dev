@@ -226,6 +226,7 @@ $extraScripts = <<<'JS'
           if (f !== file) {
             try { var t = new DataTransfer(); t.items.add(f); input.files = t.files; } catch (e) { f = file; }
           }
+          said.classList.remove('text-danger');
           said.textContent = f.name + ' (' + (f.size < 1048576 ? Math.max(1, Math.round(f.size / 1024)) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB') + ')';
           if (/^image\/(jpeg|png|webp|gif)$/.test(f.type)) {
             var i = new Image(); i.alt = 'The photo you chose'; i.src = URL.createObjectURL(f); said.appendChild(i);
@@ -236,7 +237,7 @@ $extraScripts = <<<'JS'
     form.addEventListener('submit', function (e) {
       if (form.querySelector('[name=how]:checked').value === 'file' && !form.querySelector('[name=work]').value) {
         e.preventDefault(); e.stopImmediatePropagation();
-        said.textContent = 'Take a photo or choose a file first.';
+        said.textContent = 'Take a photo or choose a file first.'; said.classList.add('text-danger'); said.setAttribute('role', 'alert');
       }
     });
   });

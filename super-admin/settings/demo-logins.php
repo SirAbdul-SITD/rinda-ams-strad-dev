@@ -104,7 +104,7 @@ rinda_ui_menu();
             <?php if ($pupil = demo_login_offer('student')): ?>
               <div class="py-2"><strong>Student</strong><br><span class="text-muted">Admission number <?= $h($pupil[0]) ?>, PIN <?= $h($pupil[1]) ?></span></div>
             <?php endif; ?>
-            <p class="mt-3 mb-0">Password for the other four: <strong><?= $h(DEMO_PASSWORD) ?></strong></p>
+            <p class="mt-3 mb-0">Password for the others: <strong><?= $h(DEMO_PASSWORD) ?></strong></p>
           </div></div>
 
           <div class="card shadow mb-4"><div class="card-body">

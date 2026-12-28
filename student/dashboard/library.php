@@ -112,7 +112,7 @@ $cancel = static fn(array $l): string => life_form('cancel', ['loan' => (int) $l
       ?>
     <details class="fold life-in">
       <summary><span class="row-main"><strong><?= sp_h($b['title']) ?></strong><?php if ($b['author']): ?><small class="d-block text-muted"><?= sp_h($b['author']) ?></small><?php endif; ?></span>
-        <?= $l ? '<span class="badge badge-info ml-auto">' . ($l['status'] === 'out' ? 'You have it' : 'You asked') . '</span>' : ($free ? '<span class="badge badge-success ml-auto">' . $free . ' in</span>' : '<span class="badge badge-secondary ml-auto">All out</span>') ?></summary>
+        <?= $l ? '<span class="badge badge-info ml-auto">' . ($l['status'] === 'out' ? 'You have it' : 'You asked') . '</span>' : ($free ? '<span class="badge badge-success ml-auto">' . $free . ' here</span>' : '<span class="badge badge-secondary ml-auto">All out</span>') ?></summary>
       <?php if ($b['about']): ?><p class="life-text"><?= sp_h($b['about']) ?></p><?php endif; ?>
       <?php if ($facts): ?><dl class="kv mb-3"><?php foreach ($facts as $k => $v): ?><dt><?= $k ?></dt><dd><?= sp_h($v) ?></dd><?php endforeach; ?></dl><?php endif; ?>
       <?php if ($l): ?>

@@ -377,7 +377,7 @@ function library_ui_html(PDO $pdo, array $viewer): string
     }
     if (isset($_GET['example'])) {
         require_once __DIR__ . '/spreadsheet.php';
-        sheet_download('library-books.csv', ['Title', 'Author', 'Category', 'ISBN', 'Shelf', 'Copies', 'About'], [['Things Fall Apart', 'Chinua Achebe', 'Novels', '', 'B2', '4', 'Okonkwo and his village as the world around them changes.']]);
+        sheet_download('library-books.csv', ['Title', 'Author', 'Kind', 'ISBN', 'Shelf', 'Copies', 'About'], [['Things Fall Apart', 'Chinua Achebe', 'Novels', '', 'B2', '4', 'Okonkwo and his village as the world around them changes.']]);
         exit;
     }
     $css = life_css();
@@ -641,7 +641,7 @@ function library_form(PDO $pdo, array $viewer, ?array $b): string
     return '<div class="phead"><div><h1 class="page-title">' . ($b ? 'Edit the book' : 'Add a book') . '</h1></div></div><section class="block"><div class="block-body pt-4">'
         . life_form('save', ['id' => (int) $v['id']], '<div class="form-row">' . $f('title', 'Title', 255, ' required') . $f('author', 'Author', 200) . $f('category', 'Kind', 80, ' list="kinds" placeholder="For example Novels"') . $f('isbn', 'ISBN (may be empty)', 20) . $f('shelf', 'Shelf', 40)
             . $f('copies', 'Copies the school has', 5, ' type="number" inputmode="numeric" min="0" max="10000" required') . '</div><datalist id="kinds">' . $kinds . '</datalist><div class="form-group"><label for="about">About the book (may be empty)</label><textarea class="form-control" id="about" name="about" maxlength="3000" rows="3">' . sp_h($v['about']) . '</textarea></div>'
-            . '<div class="form-actions"><a class="btn btn-secondary" href="' . sp_h($viewer['self'] . ($b ? '?book=' . (int) $b['id'] : '')) . '">Cancel</a>' . ($b ? '' : '<button class="btn btn-secondary" name="another" value="1">Save, then another</button>') . '<button class="btn btn-primary">Save</button></div>', '', 'd-block') . '</div></section>';
+            . '<div class="form-actions"><a class="btn btn-secondary" href="' . sp_h($viewer['self'] . ($b ? '?book=' . (int) $b['id'] : '')) . '">Cancel</a>' . ($b ? '' : '<button class="btn btn-secondary" name="another" value="1">Save and add</button>') . '<button class="btn btn-primary">Save</button></div>', '', 'd-block') . '</div></section>';
 }
 
 function library_import_page(array $viewer): string
@@ -651,7 +651,7 @@ function library_import_page(array $viewer): string
     $out = '<div class="phead"><div><h1 class="page-title">Import books</h1><p>Bring in a list from Excel. You see every book before it is added.</p></div><div class="phead-actions"><a class="btn btn-secondary" href="' . $self . '">All books</a></div></div>';
     if (!is_array($kept) || $kept['at'] < time() - 3600) {
         unset($_SESSION['library_import']);
-        return $out . '<section class="block"><header class="block-head"><h2>Choose the file</h2><a href="' . $self . '?example=1">Example file</a></header><div class="block-body"><p>A .csv or .xlsx file with one book on each line. The first line names the columns: Title, Author, Category, ISBN, Shelf, Copies, About. Only Title is needed.</p>'
+        return $out . '<section class="block"><header class="block-head"><h2>Choose the file</h2><a href="' . $self . '?example=1">Example file</a></header><div class="block-body"><p>A .csv or .xlsx file with one book on each line. The first line names the columns: Title, Author, Kind, ISBN, Shelf, Copies, About. Only Title is needed.</p>'
             . '<form method="post" enctype="multipart/form-data">' . sp_token() . '<input type="hidden" name="do" value="read_file"><input type="hidden" name="back" value="import=1"><div class="form-group" style="max-width:30rem"><label for="file">File</label><input class="form-control" type="file" id="file" name="file" accept=".csv,.xlsx" required></div><button class="btn btn-primary">Check the file</button></form></div></section>';
     }
     $n = count($kept['good']);

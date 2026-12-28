@@ -24,6 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $back('danger', 'Your session expired. Please try again.');
     }
     $on = !empty($_POST['on']);
+    $wasOn = sp_ready($pdo);
     $ids = array_values(array_intersect(array_keys($classes), array_map('intval', is_array($_POST['classes'] ?? null) ? $_POST['classes'] : [])));
     if ($on && !$ids) {
         $back('danger', 'Choose at least one class before turning the portal on.');
@@ -49,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Student portal settings changed', 'settings/student-portal.php',
         ($on ? 'On' : 'Off') . ', classes: ' . (implode(', ', array_map(static fn($i) => $classes[$i]['class'], $ids)) ?: 'none'));
-    $back('success', $on ? 'Saved. The student portal is on. Next: make PINs for the classes and give out the slips.' : 'Saved. The student portal is off: nobody can sign in to it. Everything students did is kept.');
+    $back('success', $on ? 'Saved. The student portal is on.' . ($wasOn ? '' : ' Next: make PINs for the classes and give out the slips.') : 'Saved. The student portal is off: nobody can sign in to it. Everything students did is kept.');
 }
 
 $flash = $_SESSION['sp_settings_flash'] ?? null;

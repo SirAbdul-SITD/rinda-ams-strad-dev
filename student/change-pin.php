@@ -35,13 +35,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $problem = 'Your session expired. Please try again.';
     } elseif (demo_site() && demo_on()) {
         $problem = 'The PIN of the demo student cannot be changed.';
-    } elseif (($wait = login_guard_wait('student', 'pin-of-' . $id)) > 0) {
+    } elseif (($wait = login_guard_wait('student', 'pin of ' . $id)) > 0) {
         $problem = login_guard_message($wait, 'or ask your parent or teacher for a new PIN');
     } elseif (!$forced && !password_verify($old, (string) $me['pin_hash'])) {
-        login_guard_fail('student', 'pin-of-' . $id); // someone at an open computer cannot try PINs without limit
+        login_guard_fail('student', 'pin of ' . $id); // someone at an open computer cannot try PINs without limit
         $problem = 'Your current PIN is not correct.';
     } elseif ($dob && !in_array($typed, $dob, true)) {
-        login_guard_fail('student', 'pin-of-' . $id);
+        login_guard_fail('student', 'pin of ' . $id);
         $problem = 'That is not the date of birth the school has for ' . $me['firstName'] . '. If this is not your name, give the slip back to your teacher. If it is, ask the school office to check the date.';
     } elseif (password_verify($new, (string) $me['pin_hash'])) {
         $problem = 'Choose a PIN different from the one you have now.';

@@ -243,7 +243,7 @@ if (!function_exists('asg_ui_post')) {
   <div class="row justify-content-center"><div class="col-12">
     <div class="d-flex flex-wrap align-items-center my-3">
       <div class="mr-auto"><h2 class="page-title mb-0">Assignments</h2>
-        <p class="text-muted mb-0 small"><?= $admin ? 'Homework set by every teacher. Parents see these in the parent portal.' : 'Homework you have set. Parents of the class see it in the parent portal.' ?></p></div>
+        <p class="text-muted mb-0 small"><?= $admin ? (sp_ready($pdo) ? 'Homework set by every teacher. Students and parents see it in their portals.' : 'Homework set by every teacher. Parents see these in the parent portal.') : (sp_ready($pdo) ? 'Homework you have set. Students and parents of the class see it in their portals.' : 'Homework you have set. Parents of the class see it in the parent portal.') ?></p></div>
       <a class="btn btn-primary mt-2 mt-md-0" href="<?= asg_h(asg_ui_url($viewer, 'new=1')) ?>"><span class="fe fe-plus mr-1"></span>New assignment</a>
     </div>
     <?= asg_ui_flash() ?>
@@ -267,7 +267,7 @@ if (!function_exists('asg_ui_post')) {
               <strong><?= asg_h($r['title']) ?></strong>
               <div class="small text-muted"><?= asg_h($r['subject'] . ' · ' . $r['class'] . ($admin ? ' · ' . ($r['teacher'] ?: 'No teacher') : '')) ?><?= $r['file_path'] ? ' · <span class="fe fe-paperclip"></span>' : '' ?></div>
             </div>
-            <div class="text-nowrap mt-2 mt-md-0">
+            <div class="mt-2 mt-md-0">
               <span class="badge badge-<?= $dueClass ?>"><?= asg_h($dueText) ?></span>
               <?php if ((int) ($r['handed_in'] ?? 0)): ?><span class="small text-primary ml-2"><span class="fe fe-upload"></span> <?= (int) $r['handed_in'] ?> handed in</span><?php endif; ?>
               <span class="small text-muted ml-2"><?= $marked ?>/<?= $pupils ?> marked</span>
@@ -376,7 +376,7 @@ if (!function_exists('asg_ui_post')) {
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12">
-<style>.asg-answer>td{border-top:0!important;padding-top:0}.asg-answer summary{padding:.5rem 0;color:var(--accent-text);cursor:pointer}.asg-answer div{max-width:80ch;max-height:60vh;overflow:auto;padding:.75rem 1rem;border-radius:var(--r-md);background:var(--surface-2);white-space:pre-wrap;overflow-wrap:anywhere}
+<style>@media(max-width:767px){#asgSheet .mark-cards{padding:0 1rem}}.asg-answer>td{border-top:0!important;padding-top:0}.asg-answer summary{padding:.5rem 0;color:var(--accent-text);cursor:pointer}.asg-answer div{max-width:80ch;max-height:60vh;overflow:auto;padding:.75rem 1rem;border-radius:var(--r-md);background:var(--surface-2);white-space:pre-wrap;overflow-wrap:anywhere}
 @media print{.sidebar-left,.topnav,.asg-noprint,.alert{display:none!important}.main-content{margin:0!important;padding:0!important}}</style>
     <div class="d-flex flex-wrap align-items-center my-3 asg-noprint">
       <div class="mr-auto"><a class="small" href="<?= asg_h($viewer['self']) ?>"><span class="fe fe-arrow-left"></span> All assignments</a>
@@ -428,16 +428,16 @@ if (!function_exists('asg_ui_post')) {
                 <tr>
                   <td class="align-middle"><?= asg_h($p['name']) ?><div class="small text-muted"><?= asg_h($p['admission_no']) ?></div>
                     <?php if (isset($subs[$sid])): $u = $subs[$sid]; ?>
-                      <div class="small mt-1"><a href="<?= asg_h($viewer['file'] . '?id=' . $id . '&student=' . $sid) ?>" target="_blank" rel="noopener"><span class="fe fe-paperclip mr-1"></span>Handed in online</a>
+                      <div class="small mt-1"><a href="<?= asg_h($viewer['file'] . '?id=' . $id . '&student=' . $sid) ?>" target="_blank" rel="noopener" class="d-inline-block py-2"><span class="fe fe-paperclip mr-1"></span>Handed in online</a>
                         <span class="text-muted"><?= asg_h(date('j M, H:i', strtotime((string) $u['submitted_at']))) ?></span>
                         <?= $u['note'] ? '<div class="text-muted" style="white-space:pre-wrap">"' . asg_h($u['note']) . '"</div>' : '' ?></div>
                     <?php endif; ?></td>
                   <td><select class="custom-select custom-select-sm asg-status" name="status[<?= $sid ?>]" aria-label="Status for <?= asg_h($p['name']) ?>"><option value="">–</option>
                     <?php foreach (ASG_STATUSES as $k => $label): ?><option value="<?= $k ?>"<?= $p['status'] === $k ? ' selected' : '' ?>><?= asg_h($label) ?></option><?php endforeach; ?></select></td>
-                  <td><input class="form-control form-control-sm" name="score[<?= $sid ?>]" placeholder="Score" inputmode="decimal" value="<?= $p['score'] !== null ? $fmt($p['score']) : '' ?>" aria-label="Score for <?= asg_h($p['name']) ?>"></td>
+                  <td><input class="form-control form-control-sm" name="score[<?= $sid ?>]" placeholder="Score" type="number" min="0" max="<?= $fmt($max) ?>" step="any" inputmode="decimal" value="<?= $p['score'] !== null ? $fmt($p['score']) : '' ?>" aria-label="Score for <?= asg_h($p['name']) ?>"></td>
                   <td style="min-width:180px"><input class="form-control form-control-sm" name="comment[<?= $sid ?>]" placeholder="<?= $forWhom ?>" maxlength="500" value="<?= asg_h($p['comment'] ?? '') ?>" aria-label="Comment for <?= asg_h($p['name']) ?>"></td>
                 </tr>
-                <?php if (isset($subs[$sid]) && ($typed = asg_typed_text($subs[$sid])) !== null): ?>
+                <?php if (sp_ready($pdo) && isset($subs[$sid]) && ($typed = asg_typed_text($subs[$sid])) !== null): ?>
                   <tr class="asg-answer"><td colspan="4"><details><summary>Read <?= asg_h($p['name']) ?>'s answer</summary><div><?= asg_h($typed) ?></div></details></td></tr>
                 <?php endif; ?>
               <?php endforeach; ?>

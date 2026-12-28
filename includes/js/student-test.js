@@ -53,7 +53,8 @@
   function read(q) {
     if (q.type === 'multi') { var a = []; each(q.fields, function (f) { if (f.checked) { a.push(f.value); } }); return a.length ? a : null; }
     if (q.type === 'single' || q.type === 'truefalse') { var v = null; each(q.fields, function (f) { if (f.checked) { v = f.value; } }); return v; }
-    return /\S/.test(q.fields[0].value) ? q.fields[0].value : null;
+    var s = q.fields[0].value.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g, function (m) { return m.length > 1 ? m : ''; }); // half an emoji would make the whole message unreadable
+    return /\S/.test(s) ? s : null;
   }
   function write(q, v) {
     if (q.type === 'blank' || q.type === 'written') { if (read(q) !== v) { q.fields[0].value = v === null ? '' : v; } return; }
@@ -154,7 +155,7 @@
   }
 
   // ---------- Sending ----------
-  var token = C.token, xhr = null, timer = 0, due = 0, since = 0, tries = 0, failing = false, handing = false, left = 0, full = false, out = '';
+  var token = C.token, xhr = null, timer = 0, due = 0, since = 0, tries = 0, failing = false, handing = false, left = 0, full = false, out = '', page = 'p' + Math.random().toString(36).slice(2, 12), number = 0;
   function later(ms) {
     var t = Date.now() + ms;
     if (timer && due <= t && !(ms > 300 && ms < 2000 && !failing && Date.now() - since < 8000)) { return; } // while typing: a moment after the last letter, but at least every 8 seconds
@@ -175,7 +176,8 @@
     if (handing || over) { each(qs, function (q) { var v = get('a' + q.id); if (v !== null && !has(dirty, q.id)) { dirty[q.id] = v; } }); } // what another tab could not send
     for (k in dirty) { if (has(dirty, k)) { batch[k] = dirty[k]; answers[k] = JSON.parse(dirty[k]); } }
     body = 'id=' + C.id + '&do=' + (handing ? 'submit' : over ? 'time' : 'save') + '&csrf_token=' + encodeURIComponent(token)
-      + '&answers=' + encodeURIComponent(JSON.stringify(answers)) + (leaving ? '&left=' + leaving : '') + (wantFull ? '&full=1' : '');
+      + '&answers=' + encodeURIComponent(JSON.stringify(answers)) + (leaving ? '&left=' + leaving : '') + (wantFull ? '&full=1' : '')
+      + '&page=' + page + '&n=' + (++number); // the server passes over a message that comes after a later one
     xhr = x;
     function end(d) { // d: the server's answer, or null when there was none
       if (ended) { return; }
@@ -195,7 +197,7 @@
       if (d.left !== undefined && d.left !== null) { clock(d.left); }
       if (d.values && wantFull) { full = false; take(d.values); }
       state('');
-      if (over || handing) { later(1000); } else if (size(dirty)) { later(300); } else { later(30000); } // the time may have been changed by the teacher
+      if (over || handing) { later(1000); } else if (size(dirty)) { later(300); } else if (C.left !== null) { later(30000); } // the time may have been changed by the teacher
     }
     x.open('POST', C.url, true);
     x.timeout = 15000;

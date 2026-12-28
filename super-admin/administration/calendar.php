@@ -263,6 +263,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 throw new Exception('The end date is before the start date');
         }
 
+        require_once __DIR__ . '/../../includes/student-portal.php';
+        $portalOn = sp_ready($pdo); // before the transaction: it may make a new table, which would end it
         $pdo->beginTransaction();
 
         if ($data['action'] === 'add_event') {
@@ -391,8 +393,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                         $staffs,
                         $parents
                     ];
-                    require_once __DIR__ . '/../../includes/student-portal.php';
-                    if (sp_ready($pdo)) { // only then the form offers Students
+                    if ($portalOn) { // only then the form offers Students
                         $nSet .= ", students = ?";
                         $nArgs[] = $students;
                     }

@@ -47,7 +47,7 @@ $tests = sp_feature($pdo, 'tests');
 
 // So a student notices when someone else has been in: the sign-in before this one, or a newer one elsewhere.
 $mine = (string) ($_SESSION['student_login'] ?? '');
-$elsewhere = $mine !== '' && (string) $student['last_login'] > $mine;
+$elsewhere = $mine !== '' && (string) $student['last_login'] > $mine && !demo_active(); // visitors share the demo student
 $before = $elsewhere ? (string) $student['last_login'] : (string) ($_SESSION['student_login_before'] ?? '');
 
 $pageTitle = 'Home';

@@ -92,8 +92,8 @@ function cbt_ui_post(PDO $pdo, array $viewer): void
         $q = (int) ($_POST['q'] ?? 0);
         $student = (int) ($_POST['student'] ?? 0);
         $tab = static fn(string $name) => $url(['tab' => $name]);
-        $name = static function () use ($pdo, $student): string {
-            return cbt_rows($pdo, "SELECT TRIM(CONCAT(firstName, ' ', lastName)) AS n FROM students WHERE id = ?", [$student])[0]['n'] ?? 'The student';
+        $name = static function (int $who = 0) use ($pdo, $student): string {
+            return cbt_rows($pdo, "SELECT TRIM(CONCAT(firstName, ' ', lastName)) AS n FROM students WHERE id = ?", [$who ?: $student])[0]['n'] ?? 'The student';
         };
         switch ($do) {
             case 'status':
@@ -173,10 +173,12 @@ function cbt_ui_post(PDO $pdo, array $viewer): void
             case 'mark':
                 $attempt = (int) ($_POST['attempt'] ?? 0);
                 $back = $url(['attempt' => $attempt]);
+                cbt_ui_keep('mark' . $attempt);
                 $a = cbt_save_marks($pdo, $id, $attempt, (int) ($_POST['seen'] ?? 0), (array) ($_POST['m'] ?? []), (array) ($_POST['was'] ?? []), (array) ($_POST['c'] ?? []), $by);
+                unset($_SESSION['cbt_form']);
                 sp_log($pdo, $viewer, 'Online test marked', $what . ', student #' . (int) $a['student_id'] . ': ' . cbt_num($a['score']) . ' of ' . cbt_num($a['max_score']));
                 $next = (int) ($_POST['next'] ?? 0);
-                sp_back($next ? $url(['attempt' => $next]) : (isset($_POST['next']) ? $tab('results') : $back), 'Saved: ' . cbt_num($a['score']) . ' of ' . cbt_num($a['max_score']) . '.');
+                sp_back($next ? $url(['attempt' => $next]) : (isset($_POST['next']) ? $tab('results') : $back), 'Saved, ' . $name((int) $a['student_id']) . ': ' . cbt_num($a['score']) . ' of ' . cbt_num($a['max_score']) . '.');
             case 'release':
                 $back = $tab('results');
                 $on = !empty($_POST['on']);
@@ -305,7 +307,7 @@ function cbt_ui_html(PDO $pdo, array $viewer): string
         $q = cbt_rows($pdo, 'SELECT * FROM cbt_questions WHERE id = ?', [(int) $_GET['image']])[0] ?? null;
         cbt_image_send($q && cbt_ui_test($pdo, $viewer, (int) $q['test_id']) ? $q : null);
     }
-    $css = '<style>.cbt-text{white-space:pre-line;overflow-wrap:anywhere}.cbt-pic{display:block;max-width:100%;max-height:320px;margin:.5rem 0;border:1px solid var(--border);border-radius:var(--r-md);background:#fff}'
+    $css = '<style>@media(max-width:767px){.cbt-tabs{gap:0;justify-content:space-between}.cbt-tabs .nav-link{margin-right:0;padding-left:.5rem;padding-right:.5rem}}.cbt-text{white-space:pre-line;overflow-wrap:anywhere}.cbt-pic{display:block;max-width:100%;max-height:320px;margin:.5rem 0;border:1px solid var(--border);border-radius:var(--r-md);background:#fff}'
         . '.cbt-opts{list-style:none;margin:.5rem 0;padding:0}.cbt-opts li{display:flex;gap:.625rem;align-items:baseline;padding:.375rem .75rem;margin-bottom:.25rem;border:1px solid var(--border);border-radius:var(--r-md);overflow-wrap:anywhere}'
         . '.cbt-opts li.is-right{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-text)}.cbt-opts li.is-wrong{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad-text)}.cbt-opts small{margin-left:auto;flex:none}'
         . '.cbt-edit{display:flex;align-items:center;gap:.25rem;margin-bottom:.5rem}.cbt-edit label{flex:none;display:flex;align-items:center;justify-content:center;gap:.5rem;min-width:56px;min-height:44px;margin:0}.cbt-edit input[type=radio],.cbt-edit input[type=checkbox]{width:20px;height:20px}'
@@ -431,7 +433,7 @@ function cbt_ui_form(PDO $pdo, array $viewer, ?array $t): string
     $v = $kept + ($t ?? []) + ['title' => '', 'kind' => 'test', 'subject_id' => '', 'instructions' => '', 'minutes' => 30, 'opens_at' => null, 'closes_at' => null, 'shuffle_questions' => 1, 'shuffle_options' => 1, 'show_answers' => 1, 'ca_assessment_id' => ''];
     $out = '';
     if (!$t) {
-        $out = '<div class="phead"><div><h1 class="page-title">New test</h1><p>First the frame. On the next page you add the questions.</p></div><div class="phead-actions"><a class="btn btn-secondary" href="' . sp_h($viewer['self']) . '">Cancel</a></div></div>';
+        $out = '<div class="phead"><div><h1 class="page-title">New test</h1><p>Give the test a name and a time. On the next page you add the questions.</p></div><div class="phead-actions"><a class="btn btn-secondary" href="' . sp_h($viewer['self']) . '">Cancel</a></div></div>';
         if (!$subjects) {
             return $out . '<section class="block">' . ui_empty('No subject to set a test for', $viewer['office'] ? 'Choose which classes use the student portal, and check that they have subjects.' : 'None of your subjects are in a class that uses the student portal. Please ask the school office.', 'book') . '</section>';
         }
@@ -500,7 +502,7 @@ function cbt_ui_detail(PDO $pdo, array $viewer, array $t): string
     $out = '<div class="phead"><div><p class="mb-1 mt-0"><a href="' . sp_h($viewer['self']) . '"><i class="fe fe-arrow-left mr-1" aria-hidden="true"></i>All tests</a></p><h1 class="page-title">' . sp_h($t['title']) . '</h1><p>' . sp_h(implode(' · ', array_filter([$t['subject'], $t['class'], $viewer['office'] ? $t['teacher'] : '', $t['kind'] === 'practice' ? 'Practice' : '',
         cbt_ui_n((int) $t['minutes'], 'minute'), cbt_ui_n(count($ready), 'question') . ' (' . cbt_marks_text(array_sum(array_column($ready, 'marks'))) . ')']))) . '</p><p>' . cbt_ui_badge($t)
         . ($state === 'upcoming' ? ' <span class="text-muted">' . sp_h(date('g:ia', (int) $t['opens_at'])) . '</span>' : '') . ($state === 'open' && $t['closes_at'] !== null ? ' <span class="text-muted">Closes ' . sp_h(cbt_when($t['closes_at'])) . '</span>' : '') . '</p></div><div class="phead-actions">' . $act
-        . ($ready ? '<a class="btn btn-secondary" href="' . sp_h(cbt_ui_url($viewer, ['id' => $id, 'preview' => 1])) . '">See it as a student</a>' : '') . '</div></div><nav class="nav nav-tabs mb-3" aria-label="Parts of this test">';
+        . ($ready ? '<a class="btn btn-secondary" href="' . sp_h(cbt_ui_url($viewer, ['id' => $id, 'preview' => 1])) . '">See it as a student</a>' : '') . '</div></div><nav class="nav nav-tabs mb-3 cbt-tabs" aria-label="Parts of this test">';
     foreach ($tabs as $k => $label) {
         $out .= '<a class="nav-link' . ($k === $tab ? ' active" aria-current="page' : '') . '" href="' . sp_h(cbt_ui_url($viewer, ['id' => $id, 'tab' => $k])) . '">' . $label . '</a>';
     }
@@ -749,7 +751,7 @@ function cbt_ui_live(PDO $pdo, array $viewer, array $t): string
     $all = array_sum(array_map('count', $groups));
     $state = cbt_state($t);
     $out = '<div class="stats" data-cbt-live="1">' . dash_kpi('Not started', (string) count($groups['Not started']), $state === 'closed' ? 'did not take the test' : 'of ' . cbt_ui_n($all, 'student'), 'clock', 'warning')
-        . dash_kpi('Writing now', (string) count($groups['Writing now']), $t['closes_at'] !== null && $state === 'open' ? 'closes ' . cbt_when($t['closes_at']) : 'this list renews itself', 'edit-3', 'info')
+        . dash_kpi('Writing now', (string) count($groups['Writing now']), $state === 'closed' ? 'the test is closed' : ($t['closes_at'] !== null && $state === 'open' ? 'closes ' . cbt_when($t['closes_at']) : 'this list renews itself'), 'edit-3', 'info')
         . dash_kpi('Handed in', (string) count($groups['Handed in']), 'of ' . cbt_ui_n($all, 'student'), 'check-circle', 'success', '', $all ? 100 * count($groups['Handed in']) / $all : null) . '</div>';
     if (!$all) {
         return $out . '<section class="block">' . ui_empty('No students in this class', '', 'users') . '</section>';
@@ -780,6 +782,7 @@ function cbt_ui_live(PDO $pdo, array $viewer, array $t): string
                 $facts[] = 'handed in ' . cbt_when($s['submitted_at']) . ['time' => ' when the time was over', 'teacher' => ' when you closed the test', 'student' => ''][(string) $s['how']];
             }
             if ((int) $s['left_page']) {
+                $away = true;
                 $facts[] = 'was on another page or app ' . cbt_ui_n((int) $s['left_page'], 'time');
             }
             if ((int) $s['number'] > 1) {
@@ -800,7 +803,7 @@ function cbt_ui_live(PDO $pdo, array $viewer, array $t): string
         }
         $out .= '</section>';
     }
-    return $out . '<p class="text-muted">A phone also leaves the test page for a call or a message, so "another page or app" does not prove anything by itself.</p>';
+    return $out . (empty($away) ? '' : '<p class="text-muted">A phone also leaves the test page for a call or a message, so "another page or app" does not prove anything by itself.</p>');
 }
 
 function cbt_ui_results(PDO $pdo, array $viewer, array $t): string
@@ -817,12 +820,12 @@ function cbt_ui_results(PDO $pdo, array $viewer, array $t): string
     $avg = $marked ? array_sum(array_map($percent, $marked)) / count($marked) : null;
     $writing = count(array_filter($sheet, static fn($s) => $s['id'] !== null && $s['submitted_at'] === null));
     $out = '<div class="stats">' . dash_kpi('Handed in', (string) count($done), 'of ' . cbt_ui_n(count($sheet), 'student'), 'check-circle', 'success') . dash_kpi('Average', $avg === null ? '-' : round($avg) . '%', $avg === null ? 'nothing marked yet' : 'highest ' . round(max(array_map($percent, $marked))) . '%, lowest ' . round(min(array_map($percent, $marked))) . '%', 'bar-chart-2', 'info')
-        . dash_kpi('To mark', (string) $waiting, $waiting ? 'written answers are waiting' : 'everything is marked', 'edit-3', $waiting ? 'warning' : 'success') . '</div>';
+        . dash_kpi('To mark', (string) $waiting, $waiting ? ($waiting === 1 ? 'written answer is waiting' : 'written answers are waiting') : 'everything is marked', 'edit-3', $waiting ? 'warning' : 'success') . '</div>';
     $act = '';
     $say = '';
     if ($t['kind'] === 'test') {
         if ($t['released_at'] !== null) {
-            $say = 'Students can see their scores since ' . date('j M, g:ia', strtotime($t['released_at'])) . ((int) $t['show_answers'] ? ', with the right answers.' : '.');
+            $say = 'Students have been able to see their scores since ' . date('j M, g:ia', strtotime($t['released_at'])) . ((int) $t['show_answers'] ? ', with the right answers.' : '.');
             $act = cbt_ui_button($id, 'release', 'Hide the scores again', 'btn-secondary', ['on' => 0], 'Hide the scores from the students again?' . ((int) $t['show_answers'] ? ' Some may have seen the right answers already.' : ''));
         } elseif (cbt_state($t) !== 'closed' || $writing) {
             $say = 'Students do not see scores yet. You can release them when the test is closed and everyone has handed in.';
@@ -895,6 +898,8 @@ function cbt_ui_marking(PDO $pdo, array $viewer, array $t): string
         $out .= '</div>' . ($latest['id'] !== $a['id'] ? '<p class="text-muted">The latest try is the one that counts.</p>' : '');
     }
     $out .= '<form method="post" class="block" autocomplete="off">' . sp_token() . '<input type="hidden" name="do" value="mark"><input type="hidden" name="id" value="' . $id . '"><input type="hidden" name="attempt" value="' . (int) $a['id'] . '"><input type="hidden" name="seen" value="' . (int) $a['submitted_at'] . '">';
+    $kept = cbt_ui_kept('mark' . (int) $a['id']);
+    $kept = (string) ($kept['seen'] ?? '') === (string) $a['submitted_at'] ? $kept : []; // the student has written since: read again
     foreach (cbt_review_rows($pdo, $a) as $q) {
         $qid = $q['id'];
         $wait = $q['got'] === null;
@@ -915,10 +920,12 @@ function cbt_ui_marking(PDO $pdo, array $viewer, array $t): string
         if (!$q['options'] && $q['right']) {
             $out .= '<p class="cbt-text text-muted mb-2">' . ($q['type'] === 'written' ? 'Model answer: ' : 'Right answer: ') . sp_h(implode(' / ', $q['right'])) . '</p>';
         }
-        $fold = $q['type'] !== 'written' && !$q['by_teacher'] && $q['comment'] === '';
+        $typed = is_string($kept['m'][$qid] ?? null) ? $kept['m'][$qid] : $was;
+        $said = is_string($kept['c'][$qid] ?? null) ? $kept['c'][$qid] : $q['comment'];
+        $fold = $typed === $was && $said === $q['comment'] && $q['type'] !== 'written' && !$q['by_teacher'] && $q['comment'] === '';
         $out .= $fold ? '<details class="fold border-0 pb-0"><summary>' . $was . ' of ' . cbt_marks_text($q['marks']) . '<span class="text-muted ml-auto">Change</span></summary>' : '';
-        $out .= '<div class="cbt-mark"><div><label for="m' . $qid . '">Marks <span class="text-muted">/ ' . cbt_num($q['marks']) . '</span></label><input class="form-control" id="m' . $qid . '" name="m[' . $qid . ']" inputmode="decimal" value="' . $was . '"' . ($wait ? ' placeholder="?"' : '') . '><input type="hidden" name="was[' . $qid . ']" value="' . $was . '">' . ($q['by_teacher'] ? '<small class="form-text">Given by hand</small>' : '') . '</div>'
-            . '<div><label for="c' . $qid . '">Comment <span class="text-muted">(optional)</span></label><input class="form-control" id="c' . $qid . '" name="c[' . $qid . ']" maxlength="500" value="' . sp_h($q['comment']) . '"></div></div>' . ($fold ? '</details>' : '') . '</div>';
+        $out .= '<div class="cbt-mark"><div><label for="m' . $qid . '">Marks <span class="text-muted">/ ' . cbt_num($q['marks']) . '</span></label><input class="form-control" id="m' . $qid . '" name="m[' . $qid . ']" type="number" min="0" max="' . cbt_num($q['marks']) . '" step="any" inputmode="decimal" value="' . sp_h($typed) . '"' . ($wait ? ' placeholder="?"' : '') . '><input type="hidden" name="was[' . $qid . ']" value="' . $was . '">' . ($q['by_teacher'] ? '<small class="form-text">Given by hand</small>' : '') . '</div>'
+            . '<div><label for="c' . $qid . '">Comment <span class="text-muted">(optional)</span></label><input class="form-control" id="c' . $qid . '" name="c[' . $qid . ']" maxlength="500" value="' . sp_h($said) . '"></div></div>' . ($fold ? '</details>' : '') . '</div>';
     }
     return $out . '<div class="block-body border-top pt-3"><p class="text-muted">The computer marked all but the written answers. Type another mark to change one; clear it to go back.</p><div class="form-actions mt-0 border-0 pt-0"><button class="btn btn-secondary">Save</button><button class="btn btn-primary" name="next" value="' . (int) ($queue[0]['id'] ?? 0) . '">'
         . ($queue ? 'Save, next student to mark' : 'Save and go to the results') . '</button></div></div></form>';
@@ -938,7 +945,7 @@ function cbt_ui_export(PDO $pdo, array $t): void
         array_push($row, ...($done ? [cbt_num($s['score']), cbt_num($s['max_score']), (float) $s['max_score'] > 0 ? (string) round(100 * (float) $s['score'] / (float) $s['max_score']) : '', $s['number'], (string) round(((int) $s['submitted_at'] - (int) $s['started_at']) / 60), date('Y-m-d H:i', (int) $s['submitted_at'])] : ['', '', '', '', '', '']));
         $got = $done ? array_column(cbt_rows($pdo, 'SELECT question_id, marks FROM cbt_answers WHERE attempt_id = ?', [(int) $s['id']]), 'marks', 'question_id') : [];
         foreach (array_keys($questions) as $q) {
-            $row[] = !$done ? '' : (array_key_exists($q, $got) ? ($got[$q] === null ? '' : cbt_num($got[$q])) : '0');
+            $row[] = !$done ? '' : (array_key_exists($q, $got) ? ($got[$q] === null ? '' : cbt_num(min($questions[$q]['marks'], (float) $got[$q]))) : '0');
         }
         $rows[] = $row;
     }
