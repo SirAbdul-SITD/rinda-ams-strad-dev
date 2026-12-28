@@ -28,23 +28,7 @@ if (!release_open($pdo, result_term_classes($pdo, $kid, $session, $term)['class_
     $_SESSION['results_wait'] = "No marks have been entered for $when yet for " . trim((string) $kid['firstName']) . '.';
 } elseif (rf_ready($pdo)) {
     $o = rf_options($pdo, 'parent');
-    $set = rc_print_set($pdo, [$id], $session, $term, $o);
-    // Earlier terms the school has not released stay out: their totals, and anything worked out from them.
-    $closed = array_filter(range(1, $term), fn($t) => $t < $term && !release_open($pdo, result_term_classes($pdo, $kid, $session, $t)['class_id'], $session, $t));
-    if ($closed) {
-        foreach ($set['cards'] as &$c) {
-            $c['f']['cum_average'] = $c['f']['cum_position'] = '';
-            foreach (['main', 'second'] as $k) {
-                foreach ($c[$k] ?? [] as $i => $_) {
-                    $c[$k][$i]['cum'] = $c[$k][$i]['cum_grade'] = '';
-                    foreach ($closed as $t) {
-                        $c[$k][$i]["t$t"] = '';
-                    }
-                }
-            }
-        }
-        unset($c);
-    }
+    $set = parent_report_card_set($pdo, $kid, $session, $term, $o);
     if ($set['cards']) {
         rc_print_page($set, rc_meta($pdo), $o['image'], $set['cards'][0]['f']['student_name'] . ', ' . $when, $back);
     }
