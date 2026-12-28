@@ -26,7 +26,7 @@ if (!function_exists('rf_page')) {
         return ['school' => $sch, 'school_name' => (string) ($row['school_name'] ?? $sch['name'] ?? ''), 'school_address' => (string) ($row['address'] ?? ''),
             'session' => (string) ($row['curr_session'] ?? ''), 'term' => (int) ($row['term_id'] ?? 1) ?: 1,
             'photos' => ($portal === 'parent' && !empty($sch['site_url']) ? rtrim($sch['site_url'], '/') . '/' : '../../') . 'uploads/student-profiles/',
-            'logo' => '../assets/images/logo.jpg?v=' . school_logo_version(), 'image' => 'result-image.php?f='];
+            'logo' => school_logo_src('../assets/images/logo.jpg?v=' . school_logo_version()), 'image' => 'result-image.php?f='];
     }
 
     function rf_csrf_ok(): bool
@@ -733,7 +733,7 @@ if (!function_exists('rf_page')) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title><?= $h($title) ?></title>
-  <link rel="icon" href="../assets/images/logo.jpg">
+  <link rel="icon" href="<?= school_logo_src('../assets/images/logo.jpg') ?>">
   <style>
     @page { size: <?= $first[0] ?>mm <?= $first[1] ?>mm; margin: 0; }
     <?php foreach ($papers as $id => [$w, $hh]): ?>@page rc<?= (int) $id ?> { size: <?= $w ?>mm <?= $hh ?>mm; margin: 0; } .rc<?= (int) $id ?> { page: rc<?= (int) $id ?>; width: <?= $w ?>mm; height: <?= $hh ?>mm; }

@@ -1,5 +1,13 @@
 <?php
 require('../settings.php');
+// Asked before the Remove window opens: what is kept under this subject.
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    require_once __DIR__ . '/../../includes/class-list.php';
+    header('Content-Type: application/json; charset=utf-8');
+    $question = subject_remove_question($pdo, (int) ($_GET['id'] ?? 0));
+    echo json_encode(['success' => $question !== null, 'message' => $question ?? 'Subject not found or already removed.']);
+    exit;
+}
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
 header('Content-Type: application/json; charset=utf-8');

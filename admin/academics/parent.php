@@ -274,19 +274,7 @@ $canEditParent = admin_can($pdo, 'edit_parents'); ?>
                         <div class="row align-items-center">
                           <div class="col-auto pr-1">
                             <span class="avatar avatar-sm mt-2">
-                              <?php
-                              if (empty($dependent['photo'])) {
-                                if (strtolower((string) $dependent['gender']) == 'female') { ?>
-                                  <img src="../../uploads/student-profiles/2.jpeg" alt="Profile picture"
-                                    class="avatar-img rounded-circle">
-                                <?php } else { ?>
-                                  <img src="../../uploads/student-profiles/1.jpeg" alt="Profile picture"
-                                    class="avatar-img rounded-circle">
-                                <?php }
-                              } else { ?>
-                                <img src="../../uploads/student-profiles/<?= htmlspecialchars((string) $dependent['photo'], ENT_QUOTES, 'UTF-8') ?>" alt="Profile picture"
-                                  class="avatar-img rounded-circle">
-                              <?php } ?>
+                              <img src="<?= htmlspecialchars(person_picture($dependent['photo'] ?? '', $dependent['gender'] ?? '', '../../uploads/student-profiles/'), ENT_QUOTES, 'UTF-8') ?>" alt="Profile picture" class="avatar-img rounded-circle">
                             </span>
                             </span>
                           </div>

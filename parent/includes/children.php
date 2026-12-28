@@ -56,7 +56,7 @@ if (!function_exists('parent_children')) {
 
     function parent_child_avatar(array $kid, string $size = ''): string
     {
-        $photo = trim((string) ($kid['photo'] ?? ''));
+        $photo = person_photo($kid['photo'] ?? '');
         return ui_avatar(parent_child_name($kid), $photo !== '' ? ($GLOBALS['SCH']['site_url'] ?? '') . '/uploads/student-profiles/' . rawurlencode($photo) : '', $size);
     }
 

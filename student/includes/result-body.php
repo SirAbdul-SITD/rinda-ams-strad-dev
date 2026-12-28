@@ -148,16 +148,7 @@ $days_opened = term_days_opened($pdo, $session, $term); // of the card's own ter
                           <?= ui_avatar($student['firstName'] . ' ' . $student['lastName'], sp_photo($student), 'xl') ?>
                           <?php else: ?>
                           <span class="avatar avatar-xl mb-2">
-                            <?php
-                            if ($student['photo'] == null) {
-                              if ($student['gender'] == 'female') { ?>
-                                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/2.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
-                              <?php } else { ?>
-                                <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/1.jpeg" alt="Profile picture" class="avatar-img rounded-circle">
-                              <?php }
-                            } else { ?>
-                              <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/<?= htmlspecialchars(rawurlencode((string) $student['photo']), ENT_QUOTES, 'UTF-8') ?>" alt="Profile picture" class="avatar-img rounded-circle">
-                            <?php } ?>
+                            <img src="<?= htmlspecialchars(person_picture($student['photo'] ?? '', $student['gender'] ?? '', $SCH['site_url'] . '/uploads/student-profiles/'), ENT_QUOTES, 'UTF-8') ?>" alt="Profile picture" class="avatar-img rounded-circle">
                           </span>
                           <?php endif; ?>
                           <div class="col-12">

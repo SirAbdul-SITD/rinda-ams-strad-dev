@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require('../settings.php');
 require_once __DIR__ . '/../../includes/class-rename.php';
+require_once __DIR__ . '/../../includes/class-list.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -52,23 +53,8 @@ try {
 
     $sectionId = (int) $row['section_id'];
 
-    // Duplicate check within same section (exclude the same class id)
-    $dupSql = "
-        SELECT 1
-        FROM classes
-        WHERE section_id = :section_id
-          AND id <> :id
-          AND LOWER(TRIM(class)) = LOWER(TRIM(:class))
-        LIMIT 1
-    ";
-    $dup = $pdo->prepare($dupSql);
-    $dup->execute([
-        ':section_id' => $sectionId,
-        ':id' => $classId,
-        ':class' => $newName,
-    ]);
-
-    if ($dup->fetchColumn()) {
+    // Duplicate check within same section (not this class itself, and not removed ones)
+    if (class_name_taken($pdo, $sectionId, $newName, $classId)) {
         respond(['success' => false, 'message' => 'A class with the same name already exists in this section.'], 409);
     }
 

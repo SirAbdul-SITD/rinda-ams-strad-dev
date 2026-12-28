@@ -25,13 +25,14 @@ if (!$class) {
 
 // Set CSV headers
 $filename = 'attendance_export_' . date('Ymd_His') . '.csv';
-header('Content-Type: text/csv');
+header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment; filename="' . $filename . '"');
 header('Cache-Control: no-cache, must-revalidate');
 
 require_once __DIR__ . '/../../includes/spreadsheet.php';
 
-// Start CSV output
+// Start CSV output (the first three bytes tell Excel the names are UTF-8, so accents show correctly)
+echo "\xEF\xBB\xBF";
 echo "Student Name,Date,Status\n";
 
 try {

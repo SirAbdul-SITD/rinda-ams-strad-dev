@@ -21,7 +21,7 @@ function app_names(string $portal): array
 function app_logo(string $portal): string
 {
     $portal = $portal === 'student' ? 'super-admin' : $portal; // the student portal has no copy of its own
-    $f = dirname(__DIR__) . "/$portal/assets/images/logo.jpg";
+    $f = school_logo_path($portal);
     return is_file($f) ? $f : '';
 }
 
@@ -72,7 +72,7 @@ function app_file(string $portal): void
             return;
         case 'logo': // the student portal shows the school's one logo from here
             $f = app_logo($portal);
-            header('Content-Type: image/jpeg');
+            header('Content-Type: image/' . (substr($f, -4) === '.png' ? 'png' : 'jpeg'));
             header('Cache-Control: public, max-age=604800');
             if ($f !== '') {
                 readfile($f);

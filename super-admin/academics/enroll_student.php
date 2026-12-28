@@ -152,7 +152,7 @@ require '../settings.php';
                               <select class="form-control select1" required name="class">
                                 <?php
                                 $query = "SELECT c.id, c.class FROM classes c
-                                  WHERE c.section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3)
+                                  WHERE c.status = 1 AND c.section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3)
                                   ORDER BY c.class";
                                 $classes = $pdo->query($query)->fetchAll(PDO::FETCH_ASSOC);
                                 if (count($classes) === 0) {
@@ -196,68 +196,6 @@ require '../settings.php';
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
-
-      <!-- success Modal -->
-      <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalTitle"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-          <div class="modal-content">
-            <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="successModalTitle">Route Fare</h5>
-            </div>
-            <form id="proceed-new" method="GET" action="../administration/islamiyyah.php">
-              <div class="modal-body">
-                <p class="text-center">Below is the fare for your route configuration, please make this payment to the
-                  below account to enroll <span id="student_name"></span> on school islamiyyah</p>
-
-                <?php $bankSet = !isset($SCH['bank_set']) || $SCH['bank_set']; // false until the school saves its own account in Settings ?>
-                <?php if (!$bankSet) { ?>
-                  <p class="text-center"><strong>Pay into <?= htmlspecialchars((string) ($SCH['bank_sentence'] ?? ''), ENT_QUOTES, 'UTF-8') ?>.</strong></p>
-                <?php } ?>
-                <div class="row"<?= $bankSet ? '' : ' style="display:none"' ?>>
-                  <div class="col-md-6">
-                    <div class="form-group mb-3">
-                      <label for="bank_name">Bank Name:</label>
-                      <input type="text" name="bank_name" disabled class="form-control" required value="<?= htmlspecialchars($SCH['bank_name']) ?>">
-                    </div>
-
-                  </div> <!-- /.col -->
-                  <div class="col-md-6">
-                    <div class="form-group mb-3">
-                      <label for="account_name">Account Name:</label>
-                      <input type="text" name="account_name" disabled class="form-control" required
-                        value="<?= htmlspecialchars($SCH['bank_account_name']) ?>">
-                    </div>
-                  </div> <!-- /.col -->
-                </div>
-                <div class="row">
-                  <div class="col-md-6"<?= $bankSet ? '' : ' style="display:none"' ?>>
-                    <div class="form-group mb-3">
-                      <label for="account_number">Account Number:</label>
-                      <input type="text" name="account_number" disabled class="form-control" required
-                        value="<?= htmlspecialchars($SCH['bank_account_number']) ?>">
-                    </div>
-
-                  </div> <!-- /.col -->
-                  <div class="col-md-6">
-                    <div class="form-group mb-3">
-                      <label for="payment_amount">Payment Amount:</label>
-                      <input type="text" disabled name="payment_amount" id="amount" class="form-control" required>
-                    </div>
-                  </div> <!-- /.col -->
-                </div>
-              </div>
-              <input type="hidden" name="student_id" id="student_id" class="form-control" required>
-              <input type="hidden" name="route_id" id="route_id" class="form-control" required>
-              <input type="hidden" name="amount_fare" id="amount_fare" class="form-control" required>
-              <div class="modal-footer">
-                <button type="submit" class="btn mb-2 btn-success w-100">Click to subscribe</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-
 
       <!-- Loading Modal -->
       <div class="modal fade" id="loadingModal" tabindex="-1" role="dialog" aria-labelledby="loadingModalTitle"

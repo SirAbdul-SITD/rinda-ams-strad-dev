@@ -1298,12 +1298,12 @@ if (!function_exists('msg_dispatch')) {
     function msg_classes(PDO $pdo, ?int $staffId): array
     {
         if ($staffId === null) {
-            $rows = $pdo->query('SELECT id, class FROM classes ORDER BY class')->fetchAll(PDO::FETCH_ASSOC);
+            $rows = $pdo->query('SELECT id, class FROM classes WHERE status = 1 ORDER BY section_id + 0, class')->fetchAll(PDO::FETCH_ASSOC);
         } else {
-            $st = $pdo->prepare('SELECT c.id, c.class FROM classes c WHERE c.id IN (SELECT class_id FROM assigned_classes WHERE teacher_id = ?)
+            $st = $pdo->prepare('SELECT c.id, c.class FROM classes c WHERE c.status = 1 AND (c.id IN (SELECT class_id FROM assigned_classes WHERE teacher_id = ?)
                 OR c.id IN (SELECT CAST(s.class_id AS UNSIGNED) FROM subjects s WHERE s.status = 1
-                    AND (s.assigned = ? OR EXISTS (SELECT 1 FROM assigned_subjects a WHERE a.subject_id = s.id AND a.teacher_id = ?)))
-                ORDER BY c.class');
+                    AND (s.assigned = ? OR EXISTS (SELECT 1 FROM assigned_subjects a WHERE a.subject_id = s.id AND a.teacher_id = ?))))
+                ORDER BY c.section_id + 0, c.class');
             $st->execute([$staffId, $staffId, $staffId]);
             $rows = $st->fetchAll(PDO::FETCH_ASSOC);
         }

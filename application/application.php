@@ -13,7 +13,7 @@ if (empty($ref)) {
   <meta name="viewport" content="width=device-width, initial-scale=0.1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="logo.jpg">
+  <link rel="icon" href="<?php require_once __DIR__ . '/../includes/school-logo.php'; echo school_logo_src('logo.jpg'); ?>">
   <title>Application form | <?= htmlspecialchars((string) ($SCH['name'] ?? 'Rinda AMS')) ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="css/simplebar.css">

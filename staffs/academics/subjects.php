@@ -10,7 +10,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>All Subjects - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>My Subjects - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -104,7 +104,7 @@
                     INNER JOIN classes c ON s.class_id = c.id 
                     LEFT JOIN staffs u ON u.id = :me
                     WHERE s.status = 1 AND c.status = 1 AND (s.assigned = :me2 OR s.id IN (SELECT asub.subject_id FROM assigned_subjects asub WHERE asub.teacher_id = :me3))
-                    ORDER BY s.class_id ASC, s.subject ASC";
+                    ORDER BY c.section_id + 0, c.class, s.subject";
 
                     $stmt = $pdo->prepare($query);
                     // Subjects this teacher teaches: set on the subject (super-admin/admin) or in assigned_subjects.

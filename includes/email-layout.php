@@ -145,7 +145,8 @@ if (!function_exists('email_designs')) {
             return $bytes;
         }
         $bytes = null;
-        $file = dirname(__DIR__) . '/super-admin/assets/images/logo.jpg';
+        require_once __DIR__ . '/school-logo.php';
+        $file = school_logo_path('super-admin');
         if (!is_file($file) || filesize($file) > 5 * 1024 * 1024) {
             return null;
         }

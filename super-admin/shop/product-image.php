@@ -43,7 +43,8 @@ function shop_image_url(?string $name): string
     $name = basename((string) $name);
     // Missing file (deleted or never uploaded): show the logo, not a broken image.
     if ($name === '' || !is_file(SHOP_IMAGE_DIR . $name)) {
-        return '../assets/images/logo.jpg';
+        require_once __DIR__ . '/../../includes/school-logo.php';
+        return school_logo_src('../assets/images/logo.jpg');
     }
     return '../../uploads/shop/' . rawurlencode($name);
 }

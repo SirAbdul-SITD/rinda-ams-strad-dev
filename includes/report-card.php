@@ -610,8 +610,8 @@ if (!function_exists('rf_ready')) {
         }
 
         $img = ['logo' => (string) ($o['logo'] ?? '')];
-        $photo = trim((string) ($student['photo'] ?? ''));
-        $img['photo'] = ($o['photos'] ?? '') . rawurlencode($photo !== '' ? basename($photo) : (strtolower((string) $student['gender']) === 'female' ? '2.jpeg' : '1.jpeg'));
+        require_once __DIR__ . '/person-picture.php';
+        $img['photo'] = person_card_picture(trim(($student['firstName'] ?? '') . ' ' . ($student['lastName'] ?? '')), $student['photo'] ?? '', $student['gender'] ?? '', (string) ($o['photos'] ?? ''));
         foreach (rf_signatures($pdo) as $kind => $refs) {
             $file = $kind === 'teacher' ? ($refs[$class] ?? '') : ($refs[0] ?? '');
             $img[$kind] = $file !== '' ? ($o['image'] ?? '') . $file : '';
@@ -811,7 +811,8 @@ if (!function_exists('rf_ready')) {
             'cum_average' => '78.75', 'cum_position' => '4th', 'class_teacher_name' => 'Mrs. Sample Teacher', 'assistant_name' => 'Mr. Sample Assistant', 'office_held' => 'Class prefect', 'award' => 'Best in Mathematics',
             'contributions' => 'Helped to run the reading club', 'start_height' => '128', 'end_height' => '130', 'start_weight' => '27', 'end_weight' => '28',
             'school_name' => (string) ($o['school_name'] ?? 'Your school'), 'school_address' => (string) ($o['school_address'] ?? ''), 'school_email' => (string) ($o['school']['email'] ?? ''), 'today' => date('j F Y')];
-        $img = ['logo' => (string) ($o['logo'] ?? ''), 'photo' => ($o['photos'] ?? '') . '2.jpeg'];
+        require_once __DIR__ . '/person-picture.php';
+        $img = ['logo' => (string) ($o['logo'] ?? ''), 'photo' => person_picture('', 'female', (string) ($o['photos'] ?? ''))];
         foreach (rf_ready($pdo) ? rf_signatures($pdo) : [] as $kind => $refs) {
             $img[$kind] = $refs ? ($o['image'] ?? '') . reset($refs) : '';
         }

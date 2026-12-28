@@ -126,7 +126,7 @@ try {
                                 (SELECT COUNT(DISTINCT a.student_id) FROM attendance a WHERE a.class_id = c.id AND a.date = ? AND a.status = 'Present') AS present
                            FROM classes c
                           WHERE c.status = 1 AND c.id IN (SELECT ac.class_id FROM assigned_classes ac WHERE ac.teacher_id = ?)
-                          ORDER BY c.class");
+                          ORDER BY c.section_id + 0, c.class");
   $stmt->execute([date('Y-m-d'), date('Y-m-d'), (int) $user_id]);
   $my_classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (Throwable $e) {
@@ -234,7 +234,7 @@ try {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Professional Teacher Dashboard - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Home - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->

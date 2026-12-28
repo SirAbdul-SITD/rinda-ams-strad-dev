@@ -35,12 +35,11 @@ foreach (dash_rows($pdo, "SELECT a.class_id, GROUP_CONCAT(CONCAT(st.first_name, 
     $teachersBy[(string) $r['class_id']] = $r['t'];
 }
 $classRows = [];
-foreach (dash_rows($pdo, 'SELECT id, class FROM classes WHERE status = 1') as $c) {
+foreach (dash_rows($pdo, 'SELECT id, class FROM classes WHERE status = 1 ORDER BY section_id + 0, class') as $c) {
     $k = (string) $c['id'];
     $classRows[] = ['id' => $c['id'], 'class' => $c['class'], 'students' => (int) ($sizes[$k]['n'] ?? 0),
         'boys' => (int) ($sizes[$k]['boys'] ?? 0), 'girls' => (int) ($sizes[$k]['girls'] ?? 0), 'teachers' => $teachersBy[$k] ?? ''];
 }
-usort($classRows, fn($a, $b) => strnatcasecmp((string) $a['class'], (string) $b['class']));
 $classes = count($classRows);
 $noTeacher = count(array_filter($classRows, fn($c) => !$c['teachers']));
 

@@ -1,5 +1,5 @@
 <?php require('../settings.php');
-require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
+require_once __DIR__ . '/../../includes/subject-teacher.php'; require_once __DIR__ . '/../../includes/class-list.php'; ?>
 <!doctype html>
 <html lang="en">
 
@@ -111,7 +111,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
                         <label for="classSelect">Select Class</label>
                         <select id="classSelect" class="form-control" name="class" required>
                           <?php
-                          $query = "SELECT c.*, s.id AS section_id, s.section FROM classes c INNER JOIN sections s ON c.section_id = s.id WHERE c.status = 1 ORDER BY c.class ASC";
+                          $query = "SELECT c.*, s.id AS section_id, s.section FROM classes c INNER JOIN sections s ON c.section_id = s.id WHERE c.status = 1 ORDER BY " . class_order_sql();
                           $stmt = $pdo->prepare($query);
                           $stmt->execute();
                           $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -148,7 +148,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
                     FROM subjects s
                     INNER JOIN classes c ON s.class_id = c.id
                     WHERE s.status = 1 AND c.status = 1
-                    ORDER BY s.class_id ASC";
+                    ORDER BY " . class_order_sql() . ", s.subject";
 
                     $stmt = $pdo->prepare($query);
                     $stmt->execute();
@@ -248,11 +248,11 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
                     <select id="class" class="form-control select1" required name="subject">
                       <?php
                       $query = "
-                          SELECT DISTINCT s.id, s.subject, c.class 
+                          SELECT s.id, s.subject, c.class 
                           FROM subjects s 
                           INNER JOIN classes c ON s.class_id = c.id 
                           WHERE s.status = 1 AND c.status = 1 
-                          ORDER BY s.subject ASC";
+                          ORDER BY s.subject ASC, " . class_order_sql();
                       $stmt = $pdo->prepare($query);
                       $stmt->execute();
                       $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -414,7 +414,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
               // Refresh the page after 2 seconds
               setTimeout(function () {
                 location.reload();
-              }, 2000);
+              }, response.back ? 5000 : 2000);
             } else {
               displayPopup(response.message, false);
             }
@@ -594,8 +594,12 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
           const parentTr = removeLink.closest('tr');
           const subjectId = parentTr.dataset.id;
 
-          // Show confirmation modal
-          $('#confirmationModal').modal('show');
+          // Show confirmation modal, with the name of the subject and what is kept under it
+          $.getJSON('remove_subject.php', { id: subjectId }).done(function (r) {
+            if (!r.success) { displayPopup(r.message, false); return; }
+            $('#confirmationModal .modal-body').text(r.message);
+            $('#confirmationModal').modal('show');
+          }).fail(function () { displayPopup('Could not open the subject. Please try again.', false); });
 
           // Add click event listener to the confirmation button
           $('.confirm-remove').off('click').on('click', function () {
