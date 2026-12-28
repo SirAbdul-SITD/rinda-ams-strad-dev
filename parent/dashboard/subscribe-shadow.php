@@ -214,7 +214,7 @@ require_once __DIR__ . '/../includes/own-service.php';
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="phead"><div><h1 class="page-title">Subscribe to a support teacher (Shadow)</h1><p>Choose your child, a plan and how long to see the price.</p></div></div>
+            <div class="phead"><div><h1 class="page-title">Subscribe to a support teacher (Shadow)</h1><p>Choose your child and a plan to see the price.</p></div></div>
             <div class="row">
 
               <div class="col-12">
@@ -269,12 +269,12 @@ require_once __DIR__ . '/../includes/own-service.php';
                                   }
                                 }
                                 foreach ($planRows as $pid => $p): ?>
-                                  <option value="<?= $pid ?>" data-children=",<?= implode(',', $planFor[$pid]) ?>,"><?= htmlspecialchars(trim((string) $p['category']) . ' (' . trim((string) $p['duration']) . ') - ₦' . number_format((float) $p['amount'], 2), ENT_QUOTES, 'UTF-8') ?></option>
+                                  <option value="<?= $pid ?>" data-children=",<?= implode(',', $planFor[$pid]) ?>," data-durations="<?= htmlspecialchars(json_encode(service_duration_choices('shadow', $p)), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(trim((string) $p['category']) . ' (' . trim((string) $p['duration']) . ') - ₦' . number_format((float) $p['amount'], 2), ENT_QUOTES, 'UTF-8') ?></option>
                                 <?php endforeach; ?>
                               </select>
                             </div>
                           </div> <!-- /.col -->
-                          <div class="col-md-6">
+                          <div class="col-md-6" id="durationBox">
                             <div class="form-group mb-3">
                               <label for="pick_duration">Duration</label>
                               <select class="form-control select1" required name="duration" id="pick_duration">
@@ -376,8 +376,16 @@ require_once __DIR__ . '/../includes/own-service.php';
       var fits = planOptions.filter(function() { return $(this).attr('data-children').indexOf(child) !== -1; });
       $('#plan_id').find('option[data-children]').detach();
       $('#plan_id').find('option').first().text('Select Plan');
-      $('#plan_id').append(fits).prop('selectedIndex', fits.length === 1 ? 1 : 0);
+      $('#plan_id').append(fits).prop('selectedIndex', fits.length === 1 ? 1 : 0).trigger('change');
     });
+    // A plan with its own length is not asked again: the choice is only there when there is one.
+    $('#plan_id').on('change', function() {
+      var choices = $(this).find(':selected').data('durations');
+      if (!choices) { $('#durationBox').hide(); return; }
+      var pick = $('#pick_duration').empty();
+      Object.keys(choices).forEach(function(k) { $('<option>').val(k).text(choices[k]).appendTo(pick); });
+      $('#durationBox').toggle(Object.keys(choices).length > 1);
+    }).trigger('change');
 
     $(document).ready(function() {
       $('#results').submit(function(event) {

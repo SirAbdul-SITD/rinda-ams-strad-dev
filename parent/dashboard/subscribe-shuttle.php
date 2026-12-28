@@ -260,18 +260,12 @@ require_once __DIR__ . '/../includes/own-service.php';
                               <label for="pick_route">Routes</label>
                               <select class="form-control select1" required name="route" id="pick_route">
                                 <?php
-                                $query = "SELECT DISTINCT route FROM routes";
-                                $stmt = $pdo->query($query);
-                                $routes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                                if (count($routes) === 0) {
-                                  echo '<option value="" selected disabled>None</option>';
-                                } else {
-                                  echo "<option value='' selected disabled>Select Route</option>";
-                                  foreach ($routes as $route) :
-                                    $shuttle_route = htmlspecialchars((string) $route['route'], ENT_QUOTES, 'UTF-8');
-                                    echo "<option value='$shuttle_route'>$shuttle_route</option>";
-                                  endforeach;
+                                // Only what the school's own list has: the type and the days follow from the route.
+                                $routes = $pdo->query('SELECT route, type, category FROM routes ORDER BY route, type, category')->fetchAll(PDO::FETCH_ASSOC);
+                                echo '<option value="" selected disabled>' . ($routes ? 'Select Route' : 'None') . '</option>';
+                                foreach (array_unique(array_column($routes, 'route')) as $route) {
+                                  $shuttle_route = htmlspecialchars((string) $route, ENT_QUOTES, 'UTF-8');
+                                  echo "<option value='$shuttle_route'>$shuttle_route</option>";
                                 }
                                 ?>
                               </select>
@@ -284,44 +278,16 @@ require_once __DIR__ . '/../includes/own-service.php';
                             <div class="form-group mb-3">
                               <label for="pick_type">Type</label>
                               <select class="form-control select1" required name="type" id="pick_type">
-                                <?php
-                                $query = "SELECT DISTINCT type FROM routes";
-                                $stmt = $pdo->query($query);
-                                $types = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                                if (count($types) === 0) {
-                                  echo '<option value="" selected disabled>None</option>';
-                                } else {
-                                  echo "<option value='' selected disabled>Select Type</option>";
-                                  foreach ($types as $type) :
-                                    $shuttle_type = htmlspecialchars((string) $type['type'], ENT_QUOTES, 'UTF-8');
-                                    echo "<option value='$shuttle_type'>$shuttle_type</option>";
-                                  endforeach;
-                                }
-                                ?>
+                                <option value="" selected disabled>Choose a route first</option>
                               </select>
                             </div>
 
                           </div> <!-- /.col -->
                           <div class="col-md-6">
                             <div class="form-group mb-3">
-                              <label for="pick_category">Category</label>
+                              <label for="pick_category">Days</label>
                               <select class="form-control select1" required name="category" id="pick_category">
-                                <?php
-                                $query = "SELECT DISTINCT category FROM routes";
-                                $stmt = $pdo->query($query);
-                                $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                                if (count($categories) === 0) {
-                                  echo '<option value="" selected disabled>None</option>';
-                                } else {
-                                  echo "<option value='' selected disabled>Select category</option>";
-                                  foreach ($categories as $category) :
-                                    $shuttle_category = htmlspecialchars((string) $category['category'], ENT_QUOTES, 'UTF-8');
-                                    echo "<option value='$shuttle_category'>$shuttle_category</option>";
-                                  endforeach;
-                                }
-                                ?>
+                                <option value="" selected disabled>Choose a route first</option>
                               </select>
                             </div>
                           </div> <!-- /.col -->
@@ -411,6 +377,24 @@ require_once __DIR__ . '/../includes/own-service.php';
       }, 7000);
     }
 
+
+    // The types of the chosen route, then the days of that type. A single choice is made already.
+    var shuttleRoutes = <?= json_encode($routes, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+    function shuttleFill(select, values, ask) {
+      var all = values.filter(function(v, i) { return values.indexOf(v) === i; });
+      select.empty();
+      if (all.length !== 1) $('<option>').val('').text(ask).prop({ disabled: true, selected: true }).appendTo(select);
+      all.forEach(function(v) { $('<option>').val(v).text(v).appendTo(select); });
+      select.trigger('change');
+    }
+    $('#pick_route').on('change', function() {
+      var route = this.value;
+      shuttleFill($('#pick_type'), shuttleRoutes.filter(function(r) { return r.route === route; }).map(function(r) { return r.type; }), 'Select Type');
+    });
+    $('#pick_type').on('change', function() {
+      var route = $('#pick_route').val(), type = $(this).val();
+      shuttleFill($('#pick_category'), shuttleRoutes.filter(function(r) { return r.route === route && r.type === type; }).map(function(r) { return r.category; }), type ? 'Select days' : 'Choose a type first');
+    });
 
     $(document).ready(function() {
       $('#results').submit(function(event) {
