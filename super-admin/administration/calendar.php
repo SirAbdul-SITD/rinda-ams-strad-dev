@@ -967,9 +967,9 @@ foreach ($allEvents as $ev) {
                             <div class="modal-body">
                                 <div class="alert alert-danger d-none" role="alert" id="eventError"></div>
                                 <div class="alert alert-light small mb-3">
-                                    This calendar is scoped to <strong><?= e($ACTIVE_SESSION) ?></strong> •
+                                    This calendar shows <strong><?= e($ACTIVE_SESSION) ?></strong> •
                                     <strong><?= e($term_name ?? ('Term ' . $ACTIVE_TERM)) ?></strong>.
-                                    New events will be saved into the current session/term.
+                                    New events will be saved into the current academic year and term.
                                 </div>
 
                                 <div class="form-row">
@@ -1049,7 +1049,7 @@ foreach ($allEvents as $ev) {
                                         <div class="form-check mr-4">
                                             <input type="checkbox" class="form-check-input" name="readers[]"
                                                 value="staffs" id="staffsCheck">
-                                            <label class="form-check-label" for="staffsCheck">Staffs</label>
+                                            <label class="form-check-label" for="staffsCheck">Staff</label>
                                         </div>
                                         <div class="form-check">
                                             <input type="checkbox" class="form-check-input" name="readers[]"

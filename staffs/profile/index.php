@@ -64,7 +64,7 @@
             <div class="row align-items-center my-3">
               <div class="col">
                 <h2 class="mb-2 page-title">Overview</h2>
-                <p class="text-muted">Welcome back, <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>!</p>
+                <p class="text-muted">Welcome, <?= htmlspecialchars((string) $full_name, ENT_QUOTES, 'UTF-8') ?>!</p>
               </div>
             </div>
 
@@ -77,7 +77,7 @@
                     <div class="d-flex align-items-center">
                       <div class="flex-grow-1">
                         <h4 class="mb-0" id="attendancePercentage">--</h4>
-                        <p class="mb-0">Attendance Rate</p>
+                        <p class="mb-0">Attendance, last 30 days</p>
                       </div>
                       <div class="ml-3">
                         <i class="fe fe-calendar fe-24"></i>
@@ -258,7 +258,6 @@
               html += '<div class="d-flex justify-content-between align-items-center mb-2">';
               html += '<div>';
               html += '<strong>' + escHtml(record.date) + '</strong><br>';
-              html += '<small class="text-muted">' + escHtml(record.status) + '</small>';
               html += '</div>';
               html += '<span class="badge badge-' + (record.status === 'present' ? 'success' : (record.status === 'late' || record.status === 'half-day' ? 'warning' : (record.status === 'on leave' ? 'info' : 'danger'))) + '">' + escHtml(record.status) + '</span>';
               html += '</div>';

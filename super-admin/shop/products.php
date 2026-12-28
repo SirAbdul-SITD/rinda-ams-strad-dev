@@ -200,7 +200,7 @@
                       $stmt->execute();
                       $product_categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
                       if (count($product_categories) === 0) {
-                        echo '<option value="" selected disabled>None added Yet!</option>';
+                        echo '<option value="" selected disabled>Nothing added yet</option>';
                       } else {
                         echo "<option value='' id='add-product-category' selected>Change Category</option>";
                         foreach ($product_categories as $category):
@@ -291,7 +291,7 @@
                       $stmt->execute();
                       $product_categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
                       if (count($product_categories) === 0) {
-                        echo '<option value="" selected disabled>None added Yet!</option>';
+                        echo '<option value="" selected disabled>Nothing added yet</option>';
                       } else {
                         echo "<option value='' id='edit-product-category' selected>Change Category</option>";
                         foreach ($product_categories as $category):

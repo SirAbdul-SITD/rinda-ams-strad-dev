@@ -189,7 +189,7 @@ rinda_ui_menu();
 <main role="main" class="main-content">
   <div class="container-fluid">
     <div class="row">
-      <div class="col-12 col-xl-10">
+      <div class="col-12">
         <?php if ($error): ?>
           <div class="alert alert-danger"><?= $h($error) ?></div>
         <?php endif; ?>

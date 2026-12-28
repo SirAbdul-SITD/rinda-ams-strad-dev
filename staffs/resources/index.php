@@ -15,7 +15,7 @@ lms_portal_post($pdo, $lmsViewer, 'index.php' . (($_SERVER['QUERY_STRING'] ?? ''
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>All Files - Resources | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Learning Materials | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->

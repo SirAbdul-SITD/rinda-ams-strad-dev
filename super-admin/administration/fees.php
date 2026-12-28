@@ -139,7 +139,6 @@
 
                         if (!$fees_type) {
                           implode($fees_type);
-                          echo '<p class="text-center">None added Yet!</p>';
                         } else {
                           foreach ($fees_type as $index => $fees): ?>
                             <tr>

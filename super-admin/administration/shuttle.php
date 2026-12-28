@@ -131,7 +131,6 @@
                             $fees_type = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                             if (count($fees_type) === 0) {
-                              echo '<p class="text-center">None added Yet!</p>';
                             } else {
                               foreach ($fees_type as $index => $route): ?>
                                 <tr>

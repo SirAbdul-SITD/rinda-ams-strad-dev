@@ -163,7 +163,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             f.annual 
           FROM students s 
           INNER JOIN compulsory_fees f ON s.class_id = f.class_id 
-          WHERE s.status = 1 AND s.id = :sid";
+          WHERE s.status = 1 AND s.id = :sid ORDER BY f.id";
             $stmt = $pdo->prepare($query);
             $stmt->bindParam(':sid', $studentId, PDO::PARAM_STR);
             $stmt->execute();
@@ -171,7 +171,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             // $term is reused below, so keep the school's current term.
             $firstTerm = max(1, min(3, (int) $term));
+            require_once __DIR__ . '/../../includes/fee-totals.php';
+            $doneTypes = []; // a fee that is listed twice for the class is charged once, as in Create Invoices
             foreach ($students as $student) {
+              $typeKey = fee_name_key((string) $student['type']);
+              if (isset($doneTypes[$typeKey])) {
+                continue;
+              }
+              $doneTypes[$typeKey] = true;
               $student_id = $student['id'];
               $student_name = $student['full_name'];
               $class_id = $student['class_id'];

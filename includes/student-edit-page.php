@@ -26,7 +26,7 @@ if (!$student) {
 $admission_no = (string) $student['admission_no'];
 $_SESSION['photo_id'] = (int) $student['id'];
 $classes = $pdo->query('SELECT c.id, c.class FROM classes c INNER JOIN sections s ON c.section_id = s.id
-    WHERE s.status = 1 AND c.status = 1 ORDER BY c.section_id, c.id')->fetchAll(PDO::FETCH_KEY_PAIR);
+    WHERE s.status = 1 AND c.status = 1 ORDER BY c.section_id + 0, c.class')->fetchAll(PDO::FETCH_KEY_PAIR);
 $classNow = (int) $student['class_id'];
 if ($classNow > 0 && !isset($classes[$classNow])) { // a class no longer in use stays chosen until another one is picked
   $st = $pdo->prepare('SELECT class FROM classes WHERE id = ?');

@@ -112,7 +112,6 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
 
 
                     if (count($subjects) === 0) {
-                      echo '<p class="text-center">None added Yet!</p>';
                     } else {
                       ?>
                       <!-- table -->

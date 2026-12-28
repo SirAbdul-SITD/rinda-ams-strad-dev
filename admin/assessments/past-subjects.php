@@ -113,7 +113,7 @@ if (!$past) {
                     INNER JOIN classes c ON s.class_id = c.id
                     WHERE c.status = 1
                       AND (s.status = 1 OR s.id IN (SELECT m.subject_id FROM assessment_marks m WHERE m.session = :psession AND m.term = :pterm))
-                    ORDER BY s.class_id ASC";
+                    ORDER BY c.section_id + 0, c.class, s.subject";
 
                     $stmt = $pdo->prepare($query);
                     // $stmt->bindParam(':user', $user_id);
@@ -125,7 +125,6 @@ if (!$past) {
 
 
                     if (count($subjects) === 0) {
-                      echo '<p class="text-center">None added Yet!</p>';
                     } else {
                       ?>
                       <!-- table -->

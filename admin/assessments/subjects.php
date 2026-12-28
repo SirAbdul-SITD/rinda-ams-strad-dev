@@ -102,7 +102,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
                     FROM subjects s
                     INNER JOIN classes c ON s.class_id = c.id
                     WHERE s.status = 1 AND c.status = 1
-                    ORDER BY s.class_id ASC";
+                    ORDER BY c.section_id + 0, c.class, s.subject";
 
                     $stmt = $pdo->prepare($query);
                     // $stmt->bindParam(':user', $user_id);
@@ -111,7 +111,6 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
 
 
                     if (count($subjects) === 0) {
-                      echo '<p class="text-center">None added Yet!</p>';
                     } else {
                       ?>
                       <!-- table -->

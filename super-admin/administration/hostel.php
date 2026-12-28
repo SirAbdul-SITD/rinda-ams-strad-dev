@@ -14,10 +14,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['add_hostel']) || iss
   }
   try {
     $was = null;
+    $places = $full = 0;
     if ($editId) {
       $st = $pdo->prepare('SELECT hostel_name FROM hostels WHERE id = ?');
       $st->execute([$editId]);
       $was = $st->fetchColumn();
+      // Fewer places than children is refused only when the number is being lowered, so an old record can still be edited.
+      $st = $pdo->prepare("SELECT h.capacity, (SELECT COUNT(*) FROM hostel_members m INNER JOIN students s ON s.id = m.student_id AND s.status = 1
+          WHERE m.hostel_id = h.id AND m.status = 'active' AND m.session = ? AND m.term = ?) FROM hostels h WHERE h.id = ?");
+      $st->execute([$curr_session, $term, $editId]);
+      [$places, $full] = array_map('intval', $st->fetch(PDO::FETCH_NUM) ?: [0, 0]);
     }
     // Two hostels with one name cannot be told apart; an old pair may still be edited in its other fields.
     $same = $pdo->prepare('SELECT 1 FROM hostels WHERE TRIM(hostel_name) = ? AND id <> ? LIMIT 1');
@@ -31,6 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['add_hostel']) || iss
       $error_msg = 'Enter a hostel name, choose Boys or Girls, and use numbers of 0 or more.';
     } elseif ((!$editId || trim((string) $was) !== $typed['hostel_name']) && $same->fetchColumn()) {
       $error_msg = 'There is already a hostel called ' . $typed['hostel_name'] . '. Choose another name.';
+    } elseif ($editId && (int) $typed['capacity'] < min($places, $full)) {
+      $error_msg = $full . ' children live in this hostel, so it cannot have fewer places than that.';
     } else {
       $args = [$typed['hostel_name'], $typed['hostel_type'], (int) $typed['capacity'], $typed['description']];
       if ($editId) {

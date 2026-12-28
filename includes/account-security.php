@@ -107,6 +107,7 @@ if (!function_exists('acct_ensure')) {
             }
             throw $e;
         }
+        acct_unlock($pdo, 'staff', $staffId);
         return $plain;
     }
 
@@ -145,6 +146,19 @@ if (!function_exists('acct_ensure')) {
     }
 
     /** Sets a new password for an account and ends any pending reset links. */
+    /** A new password works at once, also after too many wrong tries. */
+    function acct_unlock(PDO $pdo, string $type, int $id): void
+    {
+        try {
+            require_once __DIR__ . '/login-guard.php';
+            $st = $pdo->prepare('SELECT email FROM ' . ACCT_TABLES[$type] . ' WHERE id = ?');
+            $st->execute([$id]);
+            login_guard_clear($type, mb_strtolower(trim((string) $st->fetchColumn())));
+        } catch (Throwable $e) {
+            error_log('Sign-in lock: ' . $e->getMessage());
+        }
+    }
+
     function acct_set_password(PDO $pdo, string $type, int $id, string $pw): void
     {
         acct_ensure($pdo);
@@ -154,6 +168,7 @@ if (!function_exists('acct_ensure')) {
         $pdo->prepare("UPDATE $table SET password = ?$extra WHERE id = ?")->execute([$hash, $id]);
         $pdo->prepare('UPDATE account_password_resets SET used_at = NOW() WHERE account_type = ? AND account_id = ? AND used_at IS NULL')
             ->execute([$type, $id]);
+        acct_unlock($pdo, $type, $id);
         // Every other device signed in to this account is signed out at its next page
         // (includes/session-check.php). The one that made the change stays signed in.
         $portal = (string) ($_SESSION['portal'] ?? '');

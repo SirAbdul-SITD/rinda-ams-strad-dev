@@ -307,7 +307,7 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
                     <div class="form-group col-6">
                       <div class="custom-control custom-switch mb-2">
                         <input type="checkbox" class="custom-control-input" id="toggleStaffs" name="toggleStaffs" value="1">
-                        <label class="custom-control-label" for="toggleStaffs">Staffs</label>
+                        <label class="custom-control-label" for="toggleStaffs">Staff</label>
                       </div>
                       <div>
                         <div class="custom-control custom-checkbox">

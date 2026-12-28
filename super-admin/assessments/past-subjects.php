@@ -125,7 +125,6 @@ if (!$past) {
 
 
                     if (count($subjects) === 0) {
-                      echo '<p class="text-center">None added Yet!</p>';
                     } else {
                       ?>
                       <!-- table -->

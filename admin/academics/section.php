@@ -96,7 +96,7 @@
                     $classList = class_list($pdo);
 
                     if (count($sections) === 0) {
-                      echo '<p class="text-center">None added Yet!</p>';
+                      echo '<p class="text-center">Nothing added yet.</p>';
                     } else {
                       ?>
                       <div class="card-title">

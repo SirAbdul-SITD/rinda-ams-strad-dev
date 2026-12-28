@@ -113,6 +113,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             $hash = password_hash($pass, PASSWORD_DEFAULT);
             $pdo->prepare('UPDATE super_admin SET password = ? WHERE id = ?')->execute([$hash, $id]);
+            require_once __DIR__ . '/../../includes/account-security.php';
+            acct_unlock($pdo, 'super-admin', (int) $id);
             if ((int) $id === (int) ($_SESSION['user_id'] ?? 0)) {
                 account_password_mark($hash); // the account holder's other devices are signed out; this one stays
             }

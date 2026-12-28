@@ -168,6 +168,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
                         <div class="form-group col-md-6">
                           <label for="custom-select">Gender *</label>
                           <select class="custom-select required" id="custom-select" name="gender" required>
+                            <option value="">Select</option>
                             <option value="Male"<?= $fsel('gender', 'Male') ?>>Male</option>
                             <option value="Female"<?= $fsel('gender', 'Female') ?>>Female</option>
                           </select>
@@ -184,6 +185,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
                         <div class="form-group col-md-6">
                           <label for="marital-status">Marital Status</label>
                           <select class="custom-select" id="marital-status" name="marital_status">
+                            <option value="">Select</option>
                             <option value="Single"<?= $fsel('marital_status', 'Single') ?>>Single</option>
                             <option value="Married"<?= $fsel('marital_status', 'Married') ?>>Married</option>
                             <option value="Divorced"<?= $fsel('marital_status', 'Divorced') ?>>Divorced</option>

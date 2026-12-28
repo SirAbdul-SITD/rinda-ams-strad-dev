@@ -115,7 +115,7 @@ if (!$past) {
                       AND (s.status = 1 OR s.id IN (SELECT m.subject_id FROM assessment_marks m WHERE m.session = :psession AND m.term = :pterm)) AND (s.class_id IN (SELECT ac.class_id FROM assigned_classes ac WHERE ac.teacher_id = :me)
                            OR s.assigned = :me2
                            OR s.id IN (SELECT asub.subject_id FROM assigned_subjects asub WHERE asub.teacher_id = :me3))
-                    ORDER BY s.class_id ASC";
+                    ORDER BY c.section_id + 0, c.class, s.subject";
 
                     $stmt = $pdo->prepare($query);
                     // Class teachers see every subject of their class; other teachers only the

@@ -52,7 +52,7 @@
                     // An amount shows as money; anything else saved long ago shows as it was typed.
                     $feeText = fn($f) => is_numeric($f) && $f >= 0 ? ((float) $f > 0 ? '₦' . number_format((float) $f, floor((float) $f) == (float) $f ? 0 : 2) : 'none') : $f;
                     if (count($groups) === 0) {
-                      echo '<p class="text-center">None added Yet!</p>';
+                      echo '<p class="text-center">Nothing added yet.</p>';
                     } else {
                       ?>
                       <div class="card-title">

@@ -34,7 +34,7 @@ try {
         if ($wasLinked) {
             child_unlinked_notice($pdo, $id, $parent_id);
         }
-        $response = ['success' => true, 'message' => 'Dependant unlinked successfully.'];
+        $response = ['success' => true, 'message' => 'Child unlinked.'];
     } else {
         $response = ['success' => false, 'message' => 'Link not found or already removed.'];
     }

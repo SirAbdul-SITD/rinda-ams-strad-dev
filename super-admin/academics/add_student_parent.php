@@ -187,8 +187,8 @@ if (isset($_POST['id'])) {
                                         }
                                         ?>
                                         <small class="badge badge-light text-muted">
-                                          <?= $numDependants ?> dependant
-                                          <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
+                                          <?= $numDependants ?>
+                                          <?= $numDependants != 1 ? 'children' : 'child' ?> under this parent now
                                         </small>
                                       </div>
                                       <div class="col-auto">
@@ -256,8 +256,8 @@ if (isset($_POST['id'])) {
                                         }
                                         ?>
                                         <small class="badge badge-light text-muted">
-                                          <?= $numDependants ?> dependant
-                                          <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
+                                          <?= $numDependants ?>
+                                          <?= $numDependants != 1 ? 'children' : 'child' ?> under this parent now
                                         </small>
                                       </div>
                                       <div class="col-auto">
@@ -327,8 +327,8 @@ if (isset($_POST['id'])) {
                                         }
                                         ?>
                                         <small class="badge badge-light text-muted">
-                                          <?= $numDependants ?> dependant
-                                          <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
+                                          <?= $numDependants ?>
+                                          <?= $numDependants != 1 ? 'children' : 'child' ?> under this parent now
                                         </small>
                                       </div>
                                       <div class="col-auto">
