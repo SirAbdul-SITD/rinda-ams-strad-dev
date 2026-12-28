@@ -186,7 +186,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
 
     // Check for login success session flag
     <?php if (isset($_SESSION['login_success']) && $_SESSION['login_success']): ?>
-      displayPopup('Welcome back, <?php echo htmlspecialchars($full_name); ?>! You have successfully logged in.', true);
+      displayPopup(<?= json_encode('Welcome, ' . $full_name . '.', JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE) ?>, true);
       <?php unset($_SESSION['login_success']); ?>
     <?php endif; ?>
   </script>

@@ -175,7 +175,7 @@ rinda_ui_menu();
               <li>The file is a compressed SQL dump (<code>.sql.gz</code>) and is usually much smaller than the size above.</li>
               <li><strong>Keep it safe.</strong> It holds children's and parents' personal details and everyone's (encrypted) passwords.
                 Store it somewhere private, such as an encrypted drive, never in a shared folder or email.</li>
-              <li>Download one at least weekly, and before big changes such as promoting students or the start of a new session.</li>
+              <li>Download one at least weekly, and before big changes such as promoting students or the start of a new academic year.</li>
               <li>Uploaded files (photos, documents) are not in the database backup; your hosting provider's file backup covers those.</li>
               <li>To restore, use phpMyAdmin &rsaquo; Import with this file, or ask your developer. Restoring replaces the current data.</li>
             </ul>

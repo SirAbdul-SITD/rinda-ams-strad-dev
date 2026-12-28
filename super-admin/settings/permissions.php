@@ -68,8 +68,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 throw new RuntimeException('Enter a valid email address.');
             }
-            if (strlen($pass) < 8) {
-                throw new RuntimeException('The password must be at least 8 characters.');
+            if (($weak = acct_password_problem($pass, $pass, $email)) !== null) { // the same rule as everywhere else
+                throw new RuntimeException($weak);
             }
             $dup = $pdo->prepare('SELECT COUNT(*) FROM super_admin WHERE email = ?');
             $dup->execute([$email]);
@@ -108,8 +108,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $result = ['type' => 'success', 'message' => $status ? 'Super admin enabled.' : 'Super admin disabled. They can no longer sign in.'];
         } elseif ($action === 'admin_password') {
             $pass = (string) ($_POST['password'] ?? '');
-            if (strlen($pass) < 8) {
-                throw new RuntimeException('The password must be at least 8 characters.');
+            if (($weak = acct_password_problem($pass, $pass)) !== null) {
+                throw new RuntimeException($weak);
             }
             $hash = password_hash($pass, PASSWORD_DEFAULT);
             $pdo->prepare('UPDATE super_admin SET password = ? WHERE id = ?')->execute([$hash, $id]);
@@ -155,7 +155,7 @@ rinda_ui_menu();
 <main role="main" class="main-content">
   <div class="container-fluid">
     <div class="row">
-      <div class="col-12 col-xl-10">
+      <div class="col-12">
         <div class="phead"><h1 class="page-title">Permissions</h1></div>
         <?php if ($flash): ?>
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
@@ -176,7 +176,7 @@ rinda_ui_menu();
                     <td><?= $h(trim($s['first_name'] . ' ' . $s['last_name'])) ?>
                       <?= (int) $s['status'] === 1 ? '' : '<span class="badge badge-secondary ml-1">Disabled</span>' ?>
                       <?= (int) $s['no_password'] === 1 ? '<span class="badge badge-danger ml-1">No password</span>' : ((int) $s['must_change_password'] === 1 ? '<span class="badge badge-info ml-1">Temporary password</span>' : '') ?></td>
-                    <td><?= $h($s['email']) ?></td>
+                    <td class="text-break"><?= $h($s['email']) ?></td>
                     <td><?= $h($s['designation'] ?? '') ?></td>
                     <td><div class="custom-control custom-switch">
                       <input type="checkbox" class="custom-control-input" id="sp_<?= $sid ?>" name="staff_portal" value="1" form="access_<?= $sid ?>" <?= (int) $s['privilege'] === 3 ? 'checked' : '' ?>>

@@ -142,7 +142,7 @@ rinda_ui_menu();
             <p class="text-muted small"><?= number_format($total) ?> entr<?= $total === 1 ? 'y' : 'ies' ?><?= $where ? ' match' : '' ?>.
               <?php if ($where): ?><a href="activity-log.php">Clear filters</a><?php endif; ?></p>
             <?php if (!$rows): ?>
-              <p class="text-muted mb-0">Nothing recorded yet.</p>
+              <p class="text-muted mb-0"><?= $where ? 'Nothing matches these filters.' : 'Nothing recorded yet.' ?></p>
             <?php else: ?>
               <div class="table-responsive">
                 <table class="table table-sm table-hover" data-title="Who" data-sum="Action,Time">

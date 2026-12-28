@@ -34,7 +34,8 @@
   --shadow-3:0 16px 40px -8px rgba(16,24,40,.18),0 4px 12px -4px rgba(16,24,40,.08);
   --font:"Inter","Inter fb Roboto","Inter fb Arial",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --hand:"Rinda Hand","Segoe Print","Bradley Hand",cursive;
-  --control-h:40px;--top-h:64px;--nav-w:256px;--tabbar-h:64px;
+  --control-h:2.5rem;--top-h:64px;--nav-w:256px;--tabbar-h:clamp(64px,4rem,80px); /* rem: fields grow with large text */
+ 
   --safe-b:env(safe-area-inset-bottom,0px);--sab-max:env(safe-area-max-inset-bottom,36px);
   color-scheme:light;
 }
@@ -54,7 +55,7 @@ html[data-theme="dark"]{
 /* the menu strip: "Campus" (the portal's colour, above), "Calm" (light) or "Graphite" (dark) */
 html[data-menu="mini"]{--nav-w:72px}
 @media screen and (max-width:991.98px){:root,html[data-menu="mini"]{--nav-w:0px}}
-@media screen and (max-width:767.98px){:root{--control-h:48px;--top-h:56px}}
+@media screen and (max-width:767.98px){:root{--control-h:3rem;--top-h:56px}}
 
 /* ------------------------------------------------------------------- 3. Base */
 html{scroll-padding-top:calc(var(--top-h) + 12px)}
@@ -125,7 +126,7 @@ kbd{background:var(--surface-2);color:var(--text-2);border:1px solid var(--borde
 .rtop-mode-item{display:none!important}
 .rtop-mode .fe-sun,html[data-theme="dark"] .rtop-mode .fe-moon,.when-dark,html[data-theme="dark"] .when-light{display:none}
 html[data-theme="dark"] .rtop-mode .fe-sun,html[data-theme="dark"] .when-dark{display:inline}
-.rtop-skip{position:absolute;left:.5rem;top:-60px;z-index:5;padding:.5rem 1rem;border-radius:var(--r-md);background:var(--accent);color:var(--on-accent)!important;font-weight:500}
+.rtop-skip{position:absolute;left:.5rem;top:-6rem;z-index:5;padding:.5rem 1rem;border-radius:var(--r-md);background:var(--accent);color:var(--on-accent)!important;font-weight:500}
 .rtop-skip:focus{top:9px}
 
 /* menu: the pages of the open section; the sections themselves are in the Control Panel */
@@ -152,7 +153,7 @@ html[data-theme="dark"] .rnav-link:hover{background:rgba(255,255,255,.06)}
 .rnav-sub{margin:1px 0 .25rem 1rem;padding-left:.75rem;border-left:1px solid var(--border-2)}
 .rnav-sub .rnav-link{min-height:32px;padding:.25rem .5rem;font-weight:450}
 .rnav-sub .rnav-link.active{font-weight:600}
-.nav-count{flex:none;min-width:18px;height:18px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-full);background:var(--bad);color:#fff;font-size:.75rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.nav-count{flex:none;min-width:18px;min-height:18px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-full);background:var(--bad);color:#fff;font-size:.75rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
 /* one-list menu (parent portal) */
 .rpanel-school{display:flex;align-items:center;gap:.5rem;min-height:var(--top-h);margin:.25rem 0 .75rem;padding:.5rem .5rem;color:var(--text);font-weight:600;line-height:1.25;text-decoration:none;border-radius:var(--r-md)}
 .rpanel-school:hover{color:var(--text);text-decoration:none}
@@ -269,7 +270,7 @@ select.form-control[multiple],.custom-select[multiple],select.form-control[size]
 textarea.form-control{height:auto;min-height:96px}
 input[type=file].form-control{padding:.25rem}
 input[type=file]::file-selector-button{margin-right:.75rem;padding:.25rem .75rem;border:1px solid var(--border-2);border-radius:var(--r-sm);background:var(--surface-2);color:var(--text);font:inherit;font-weight:500}
-.form-control-sm,.custom-select-sm{height:32px;padding:.25rem .5rem;font-size:.875rem;border-radius:var(--r-md)}
+.form-control-sm,.custom-select-sm{height:2rem;padding:.25rem .5rem;font-size:.875rem;border-radius:var(--r-md)}
 select.form-control-sm,.custom-select-sm{padding-right:2rem;background-position:right .5rem center}
 .form-control::placeholder{color:var(--text-3);opacity:1}
 .form-control:hover:not(:disabled):not(:focus),.custom-select:hover:not(:disabled):not(:focus){border-color:var(--text-3)}
@@ -556,7 +557,7 @@ html[data-theme="dark"] .hero .btn-primary{color:#16181e}
 .calendar-title,.month-title{font-weight:600;color:var(--text)}.term-info{font-size:.875rem;color:var(--text-2)}
 
 /* a parent's children */
-.kids{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(18.5rem,1fr));margin-bottom:1.5rem}
+.kids{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,18.5rem),1fr));margin-bottom:1.5rem}
 .kid{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
 .kid-top{display:flex;align-items:center;gap:1rem;padding:1rem 1rem;color:var(--text);text-decoration:none}
 .kid-top:hover{background:var(--surface-2);color:var(--text);text-decoration:none}
@@ -569,12 +570,18 @@ html[data-theme="dark"] .hero .btn-primary{color:#16181e}
 /* a list wider than its card scrolls inside the card */
 .is-wide{overflow-x:auto;-webkit-overflow-scrolling:touch}
 /* its last column (the row's menu) stays in sight */
-.is-wide table.dataTable th:last-child:not(:only-child),.is-wide table.dataTable td:last-child:not(:only-child):not([colspan]){position:sticky;right:calc(-1*var(--wide-pad,0px));z-index:1;background:var(--surface);box-shadow:-1px 0 0 var(--border)}
-.is-wide table.dataTable td:last-child:has(.dropdown-menu.show){z-index:3}
-.is-wide table.dataTable thead th:last-child:not(:only-child){background:var(--surface-2)}
+.is-wide :is(table.dataTable,table.keep-last) th:last-child:not(:only-child),.is-wide :is(table.dataTable,table.keep-last) td:last-child:not(:only-child):not([colspan]){position:sticky;right:calc(-1*var(--wide-pad,0px));z-index:1;background:var(--surface);box-shadow:-1px 0 0 var(--border)}
+.is-wide :is(table.dataTable,table.keep-last) td:last-child:has(.dropdown-menu.show){z-index:3}
+.is-wide :is(table.dataTable,table.keep-last) thead th:last-child:not(:only-child){background:var(--surface-2)}
 /* while there are more columns to scroll to, a shadow falls on what goes under it */
-.is-wide.has-more table.dataTable th:last-child:not(:only-child),.is-wide.has-more table.dataTable td:last-child:not(:only-child):not([colspan]){box-shadow:-1px 0 0 var(--border),-10px 0 12px -6px rgba(0,0,0,.18)}
-html[data-theme="dark"] .is-wide.has-more table.dataTable th:last-child:not(:only-child),html[data-theme="dark"] .is-wide.has-more table.dataTable td:last-child:not(:only-child):not([colspan]){box-shadow:-1px 0 0 var(--border-2),-10px 0 12px -6px rgba(0,0,0,.7)}
+.is-wide.has-more :is(table.dataTable,table.keep-last) th:last-child:not(:only-child),.is-wide.has-more :is(table.dataTable,table.keep-last) td:last-child:not(:only-child):not([colspan]){box-shadow:-1px 0 0 var(--border),-10px 0 12px -6px rgba(0,0,0,.18)}
+html[data-theme="dark"] .is-wide.has-more :is(table.dataTable,table.keep-last) th:last-child:not(:only-child),html[data-theme="dark"] .is-wide.has-more :is(table.dataTable,table.keep-last) td:last-child:not(:only-child):not([colspan]){box-shadow:-1px 0 0 var(--border-2),-10px 0 12px -6px rgba(0,0,0,.7)}
+/* and a list without such a column shows that there is more to the right */
+.is-wide.has-more:not(:has(.dataTable,.keep-last)),.table-responsive.has-more{box-shadow:inset -14px 0 12px -10px rgba(0,0,0,.22)}
+html[data-theme="dark"] :is(.is-wide.has-more:not(:has(.dataTable,.keep-last)),.table-responsive.has-more){box-shadow:inset -14px 0 12px -10px rgba(0,0,0,.8)}
+/* "All classes" beside the search box of a list */
+div.dataTables_wrapper div.dataTables_filter.has-pick{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.5rem}
+.dataTables_filter .class-pick{width:auto;max-width:12rem}
 .main-content .row>p.text-muted:first-child{margin-right:.5rem}
 .editable-field .input-group{min-width:14rem}
 .grade-key td:first-child{white-space:nowrap}
@@ -689,9 +696,9 @@ html[data-theme="dark"] .is-wide.has-more table.dataTable th:last-child:not(:onl
   .rtop-me{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0}
   body .main-content,.vertical .main-content,.vertical.hover .main-content,.vertical.narrow .main-content{padding:calc(var(--top-h) + 1rem) 1rem calc(var(--tabbar-h) + var(--sab-max) + 1.5rem)}
   .tabbar{display:flex;position:fixed;left:0;right:0;z-index:1030;height:var(--tabbar-h);box-sizing:content-box;padding:0 .25rem var(--sab-max);bottom:calc(var(--safe-b) - var(--sab-max));background:var(--surface);border-top:1px solid var(--border)}
-  .tabbar-item{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;border:0;background:transparent;color:var(--text-2);font-size:.75rem;line-height:1.2;font-weight:500;text-decoration:none}
+  .tabbar-item{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;border:0;background:transparent;color:var(--text-2);font-size:min(.75rem,13px);line-height:1.2;font-weight:500;text-decoration:none}
   .tabbar-ico{position:relative;display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:var(--r-full);font-size:20px;transition:background-color .15s}
-  .tabbar-ico .nav-count{position:absolute;top:-2px;right:8px;box-shadow:0 0 0 2px var(--surface)}
+  .tabbar-ico .nav-count{font-size:min(.75rem,13px);position:absolute;top:-2px;right:8px;box-shadow:0 0 0 2px var(--surface)}
   .tabbar-item:hover{text-decoration:none;color:var(--text)}
   .tabbar-item.active{color:var(--accent-text);font-weight:600}.tabbar-item.active .tabbar-ico{background:var(--accent-subtle-2)}
   .toasts{left:16px;right:16px;bottom:calc(var(--tabbar-h) + var(--safe-b) + 12px);width:auto}
@@ -719,7 +726,9 @@ html[data-theme="dark"] .is-wide.has-more table.dataTable th:last-child:not(:onl
   .event-title,.event-time{white-space:normal}.event-item{padding:.5rem .5rem .5rem .75rem;font-size:.875rem}
   .main-content .btn-group{max-width:100%;flex-wrap:wrap;gap:.5rem}.main-content .btn-group>.btn{border-radius:var(--r-md)!important;margin-left:0}
   .block-head{padding:1rem 1rem .5rem}.block-head>a:not(.btn){display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:flex-end;margin:-.75rem -.5rem;padding:0 .5rem}.block-body{padding:.25rem 1rem 1rem}
-  .rows>li,.rows>a,.rows>div{padding:.75rem 1rem;gap:.75rem}
+  /* what stands beside the words goes below them when there is no room (large text) */
+  .rows>li,.rows>a,.rows>div{flex-wrap:wrap;padding:.75rem 1rem;gap:.75rem}.rows>*>.row-main{flex:1 1 6rem}
+  .kid-links{flex-wrap:wrap}.kid-links a{flex:1 1 3.9rem}
   .rows .badge{font-size:.75rem}
   .hero{margin:-1rem -1rem 1rem;padding:1rem 1rem 1.5rem;border-radius:0 0 20px 20px}
   .hero-title{font-size:1.5rem}.hero-school{font-size:1.25rem}.hero-sub{font-size:1rem}
@@ -727,11 +736,12 @@ html[data-theme="dark"] .is-wide.has-more table.dataTable th:last-child:not(:onl
   .doodles{height:120%;right:-70px;top:44%;opacity:.12}
   .row>.col:has(>.page-title),.row>.col:has(>h1),.row>.col:has(>h2){flex:0 0 100%;max-width:100%;margin-bottom:.5rem}
   .phead{margin-bottom:1rem}.phead-actions{width:100%}.phead-actions .btn{flex:1 1 auto}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats>*,.stat{padding:.75rem 1rem}
+  /* two beside each other; one below the other when the text is large */
+  .stats,.hero + .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7.75rem,40%)),1fr))}.stats>*,.stat{padding:.75rem 1rem}
   .stats>:last-child:nth-child(odd){grid-column:1/-1}
   .stat-value{font-size:1.5rem;line-height:1.75rem}
-  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
-  .quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick>a,.quick>.is-off{gap:.5rem;padding:.5rem;font-size:.875rem;overflow-wrap:break-word;hyphens:auto}.quick .row-ico{width:28px;height:28px;font-size:16px}
+  .stat-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7.75rem,40%)),1fr));gap:.75rem}
+  .quick{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7.75rem,40%)),1fr))}.quick>a,.quick>.is-off{gap:.5rem;padding:.5rem;font-size:.875rem;overflow-wrap:break-word;hyphens:auto}.quick .row-ico{width:28px;height:28px;font-size:16px}
   .filters>*{flex:1 1 45%}.filters>.btn{flex:1 1 100%}
   .chips{flex-wrap:nowrap;overflow-x:auto;margin-left:-1rem;margin-right:-1rem;padding:0 1rem;scrollbar-width:none}.chip{flex:none;min-height:40px;font-size:.875rem}
   .nav-tabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav-tabs .nav-link{white-space:nowrap;padding:.75rem}
@@ -758,6 +768,10 @@ html[data-theme="dark"] .is-wide.has-more table.dataTable th:last-child:not(:onl
   .main-content .card>div.list-group-flush>.list-group-item{margin:0 0 .5rem;border:1px solid var(--border)!important;border-radius:var(--r-lg);background:var(--surface);padding:.75rem 1rem}
   .main-content .card:has(>div.list-group-flush)>.card-header{padding:.25rem 0 .75rem;border:0;background:transparent}
   .main-content .list-group-item .text-nowrap:has(.btn){display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;white-space:normal!important}.main-content .list-group-item .text-nowrap .btn{margin:0!important}
+  /* a title with its date: beside each other, or below when the text is large */
+  .main-content .list-group-item>.d-flex:has(>small.text-nowrap){flex-wrap:wrap}
+  .main-content .list-group-item>.d-flex:has(>small.text-nowrap)>:not(small){flex:1 1 9rem}
+  .main-content .list-group-item>.d-flex>small.text-nowrap{white-space:normal!important;max-width:100%}
   /* marking a class's homework: one card per pupil */
   .mark-cards,.mark-cards tbody{display:block}.mark-cards thead{display:none}
   .mark-cards tbody tr{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem;gap:.5rem;padding:.75rem 0;border-bottom:1px solid var(--border)}
@@ -769,7 +783,7 @@ html[data-theme="dark"] .is-wide.has-more table.dataTable th:last-child:not(:onl
   html{scroll-padding-bottom:calc(var(--tabbar-h) + var(--safe-b) + 12px)}
   html:has(.main-content .form-actions){scroll-padding-bottom:calc(var(--tabbar-h) + var(--safe-b) + 5.5rem)}
   /* lists */
-  div.dataTables_wrapper div.dataTables_filter label{display:block}
+  div.dataTables_wrapper div.dataTables_filter label{display:block}div.dataTables_wrapper div.dataTables_filter.has-pick label{flex:1 1 11rem}.dataTables_filter .class-pick{flex:0 1 8.5rem}
   div.dataTables_wrapper div.dataTables_filter input{width:100%;font-size:1rem}
   div.dataTables_wrapper div.dataTables_length{display:none}
   div.dataTables_wrapper>.row{margin-left:0;margin-right:0}div.dataTables_wrapper>.row>[class*="col"]{padding-left:0;padding-right:0}
@@ -850,9 +864,9 @@ html[data-theme="dark"] .is-wide.has-more table.dataTable th:last-child:not(:onl
   .table-stack tr.is-line{display:flex;align-items:center;gap:.75rem}
   .table-stack tr.is-line>.cell-title{flex:1 1 0;min-width:0}.table-stack tr.is-line>.cell-buttons{flex:none;padding:0!important}
   /* a name with one choice beside it (attendance) */
-  .table-stack.is-pairs tbody tr{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:.75rem;padding:.5rem .5rem .5rem 1rem}
-  .table-stack.is-pairs tr>.cell-title{flex:1 1 0!important;min-width:0}
-  .table-stack.is-pairs tr>td:not(.cell-title){display:block;flex:0 0 8.5rem!important;padding:0!important}
+  .table-stack.is-pairs tbody tr{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:.75rem;padding:.5rem .5rem .5rem 1rem}
+  .table-stack.is-pairs tr>.cell-title{flex:1 1 5rem!important;min-width:0}
+  .table-stack.is-pairs tr>td:not(.cell-title){display:block;max-width:100%;flex:0 0 8.5rem!important;padding:0!important}
   .table-stack.is-pairs td::before{display:none!important}.table-stack.is-pairs td>*{width:100%}
   div.dataTables_paginate ul.pagination:has(.previous.disabled):has(.next.disabled){display:none}
   .is-stacked.card,.is-stacked.block{background:transparent;border:0;border-radius:0;overflow:visible}
@@ -936,7 +950,7 @@ body .main-content{overflow-x:clip;background:radial-gradient(56rem 28rem at 88%
 .hero-sub{margin-top:.5rem;font-size:1rem;color:rgba(255,255,255,.86)}
 .hero .btn{min-height:48px;padding:.5rem 1.5rem;display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--r-full);background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32)}
 .hero .btn-primary,.hero .btn-primary:hover{background:#fff;border-color:#fff}
-.hero-form .custom-select{height:48px;border-radius:var(--r-full);padding-left:1.5rem}
+.hero-form .custom-select{height:3rem;border-radius:var(--r-full);padding-left:1.5rem}
 .doodles{right:2rem;height:120%;top:46%;opacity:.12}
 
 /* the first figures lie half on the band: glass */
@@ -974,7 +988,7 @@ html[data-theme="dark"].on-hero .rtop .dropdown-menu{--text:#edeef0;--text-2:#a8
   .hero:has(+ .stats){padding-bottom:4rem}
   .hero-title{font-size:1.5rem;line-height:2rem}.hero-school{margin-bottom:0;font-size:1.25rem;line-height:1.5rem}
   .hero-sub{margin-top:0;font-size:.875rem;line-height:1.5rem}
-  .hero .btn,.hero-form .custom-select{min-height:44px;height:44px}
+  .hero .btn,.hero-form .custom-select{min-height:44px;height:auto}.hero-form .custom-select{height:2.75rem}
   .hero-actions .btn{padding:.5rem 1rem;justify-content:center}
   .doodles{height:100%;right:-12rem;opacity:.08}
   .hero + .stats{margin-top:-3rem;gap:.5rem}
@@ -995,7 +1009,7 @@ html[data-theme="dark"].on-hero .rtop .dropdown-menu{--text:#edeef0;--text-2:#a8
 
 /* >> teacher */
 /* attendance: Present or Absent beside each name */
-.att-switch{display:inline-flex;width:11rem;border:1px solid var(--control);border-radius:var(--r-md);background:var(--surface);overflow:hidden}
+.att-switch{display:inline-flex;width:11rem;max-width:100%;border:1px solid var(--control);border-radius:var(--r-md);background:var(--surface);overflow:hidden}
 .att-switch label{position:relative;flex:1 1 0;margin:0;cursor:pointer}
 .att-switch label+label{border-left:1px solid var(--control)}
 .att-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
