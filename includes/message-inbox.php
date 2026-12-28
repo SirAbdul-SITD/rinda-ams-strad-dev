@@ -68,6 +68,8 @@ if (!function_exists('staff_inbox_page')) {
     {
         header('Content-Type: application/json; charset=utf-8');
         try {
+            require_once __DIR__ . '/notices.php';
+            notice_mark_all($pdo, 'staffs', $userId); // the bell shows both
             $pdo->prepare('UPDATE staff_messages SET is_read = 1 WHERE staff_id = ? AND is_read = 0')->execute([$userId]);
             echo json_encode(['success' => true, 'message' => 'Your messages are marked as read.']);
         } catch (Throwable $e) {

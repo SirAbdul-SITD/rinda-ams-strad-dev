@@ -209,6 +209,7 @@ return [
             ['label' => 'Look & colours', 'href' => 'settings/appearance.php', 'icon' => 'droplet'],
             ['label' => 'Student portal', 'href' => 'settings/student-portal.php', 'icon' => 'smartphone'],
             ['label' => 'Online classes', 'href' => 'settings/online-classes.php', 'icon' => 'video'],
+            ['label' => 'Notifications', 'href' => 'settings/notifications.php', 'icon' => 'bell'],
             ['label' => 'Email design', 'href' => 'settings/email-design.php', 'icon' => 'mail'],
             ['label' => 'AI drafting', 'href' => 'settings/ai.php', 'icon' => 'zap', 'locked' => $locked],
             ['label' => 'SMS & WhatsApp', 'href' => 'settings/messaging.php', 'icon' => 'message-square', 'locked' => $locked],

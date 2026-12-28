@@ -1,8 +1,10 @@
 <?php
 /**
  * The bell panel for people who work at the school (staff and admin portals): the latest
- * messages the school sent them. Opening it marks them as read.
+ * messages the school sent them and what is new (includes/notices.php). Opening it marks them as read.
  */
+require_once __DIR__ . '/notices.php';
+
 if (!function_exists('staff_bell_html')) {
     /**
      * @param string $openUrl page that shows one message, ending in "id="
@@ -26,7 +28,9 @@ if (!function_exists('staff_bell_html')) {
                 error_log('staff bell: ' . $e->getMessage());
             }
         }
-        $list = '';
+        $portal = ui_here()['portal'];
+        $list = notice_bell_rows($pdo, $portal, $staffId);
+        $unread += $pdo instanceof PDO ? count(notice_unread($pdo, $portal, $staffId)) : 0;
         foreach ($msgs as $m) {
             $list .= '<a class="list-group-item list-group-item-action bg-transparent" href="' . $h($openUrl . (int) $m['id']) . '"><div class="d-flex" style="gap:.75rem">'
                 . '<span class="row-ico' . ($m['is_read'] ? '' : ' is-accent') . '"><i class="fe fe-mail" aria-hidden="true"></i></span><div class="row-main">'
@@ -41,6 +45,6 @@ if (!function_exists('staff_bell_html')) {
             . '<div class="modal-dialog modal-sm" role="document"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="staffNotifLabel">Notifications</h5>'
             . '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>'
             . '<div class="modal-body"><div class="list-group list-group-flush my-n3">' . $list . '</div></div>'
-            . '<div class="modal-footer"><a href="' . $h($allUrl) . '" class="btn btn-secondary btn-block">See all messages</a></div></div></div></div>';
+            . '<div class="modal-footer"><a href="' . $h($allUrl) . '" class="btn btn-secondary btn-block">See all messages</a><a href="' . $h(ui_here()['prefix'] . notice_page($portal)) . '" class="btn btn-link btn-block">All notifications</a></div></div></div></div>';
     }
 }

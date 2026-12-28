@@ -11,6 +11,7 @@
  */
 
 require_once __DIR__ . '/online-classes.php';
+require_once __DIR__ . '/notices.php';
 
 if (!function_exists('parent_notif_items')) {
     function parent_notif_items(PDO $pdo, int $parentId, bool $fresh = false): array
@@ -109,7 +110,7 @@ if (!function_exists('parent_notif_items')) {
     /** Red dot (with a count) inside the bell link. */
     function parent_notif_dot_html($pdo, $parentId): string
     {
-        $n = $pdo instanceof PDO ? count(parent_notif_items($pdo, (int) $parentId)['items']) : 0;
+        $n = $pdo instanceof PDO ? count(parent_notif_items($pdo, (int) $parentId)['items']) + count(notice_unread($pdo, 'parent', (int) $parentId)) : 0;
         if ($n <= 0) {
             return '';
         }
@@ -127,7 +128,7 @@ if (!function_exists('parent_notif_items')) {
         $data = $pdo instanceof PDO ? parent_notif_items($pdo, (int) $parentId) : ['items' => [], 'unread' => 0];
         $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
         $colour = ['danger' => 'text-danger', 'warning' => 'text-warning', 'info' => 'text-primary'];
-        $list = '';
+        $list = notice_bell_rows($pdo, 'parent', (int) $parentId);
         foreach ($data['items'] as $i) {
             $when = $i['when'] ? '<small class="text-muted d-block">' . $h(date('j M, g:ia', strtotime((string) $i['when']))) . '</small>' : '';
             $list .= '<a class="list-group-item list-group-item-action bg-transparent" href="' . $h($i['href']) . '">'
@@ -157,7 +158,7 @@ if (!function_exists('parent_notif_items')) {
             . '<div class="modal-header"><h5 class="modal-title" id="parentNotifLabel">Notifications</h5>'
             . '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>'
             . '<div class="modal-body"><div class="list-group list-group-flush my-n3">' . $list . '</div></div>'
-            . '<div class="modal-footer"><a class="btn btn-secondary btn-block" href="messages.php">All messages</a></div>'
+            . '<div class="modal-footer"><a class="btn btn-secondary btn-block" href="' . $h(ui_here()['prefix'] . 'dashboard/messages.php') . '">All messages</a><a class="btn btn-link btn-block" href="' . $h(ui_here()['prefix'] . notice_page('parent')) . '">All notifications</a></div>'
             . '</div></div></div>';
     }
 }
