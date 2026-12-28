@@ -56,12 +56,12 @@ return static function (DemoBuilder $d): void {
         $add($other[7] ?? null, $name, 0, $time, $minutes, [], 75, 70);
     }
     // Weekly classes: three weeks behind, five to come.
-    foreach ([[$own[10] ?? null, 'Mathematics revision', 1, '17:00', 45, 80, 10], [$other[7] ?? null, 'Reading together', 2, '16:30', 30, 70, 80], [$own[14] ?? null, 'WAEC preparation', 3, '18:00', 60, 85, 0]] as [$s, $title, $day, $time, $minutes, $come, $byParent]) {
+    foreach ([[$own[10] ?? null, 'Mathematics revision', 1, '17:00', 45, 80, 10], [$other[7] ?? null, 'Computer practice', 2, '16:30', 30, 70, 80], [$own[14] ?? null, 'WAEC preparation', 3, '18:00', 60, 85, 0]] as [$s, $title, $day, $time, $minutes, $come, $byParent]) {
         $first = 0;
         for ($w = -3; $w <= 5; $w++) {
             $more = $first ? ['series_id' => $first] : ['series_id' => count($classes) + 1];
             if ($w === -1) {
-                $more += ['recording' => OC_DEMO_LINK, 'notes' => ['Mathematics revision' => "We solved simple equations step by step.\nBefore next week: exercise 4, questions 1 to 6.", 'Reading together' => 'We read chapter 3 together. Please read chapter 4 at home and write down three new words.',
+                $more += ['recording' => OC_DEMO_LINK, 'notes' => ['Mathematics revision' => "We solved simple equations step by step.\nBefore next week: exercise 4, questions 1 to 6.", 'Computer practice' => 'We typed a short letter. Please try it again at home, or on paper: where is each key?',
                     'WAEC preparation' => 'Past questions on probability. Try the ones we did not finish.'][$title]];
             } elseif ($w === 1 && $title === 'WAEC preparation') {
                 $more['status'] = 'cancelled';

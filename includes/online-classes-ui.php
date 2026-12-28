@@ -290,11 +290,11 @@ function oc_ui_form(PDO $pdo, array $viewer, ?array $r): string
     return $out;
 }
 
-/** The website's clock, with a warning when the person's phone or computer shows another time. Also on the settings page. */
+/** The website's clock, with a warning when the person's phone or computer shows another time. Also on the settings page. Demo visitors may be in any country, so they get no warning. */
 function oc_clock(string $do = 'tell the school office before you set a class.'): string
 {
     return '<p class="form-text mt-0 mb-3" id="ocClock" data-now="' . time() . '" data-min="' . (60 * (int) date('G') + (int) date('i')) . '">Rinda\'s clock says ' . date('g:ia') . '. Classes open and close by this clock.</p>'
-        . '<script>(function(){var p=document.getElementById("ocClock"),n=new Date(),d=Math.abs(n.getHours()*60+n.getMinutes()-p.dataset.min);if(Math.min(d,1440-d)>10){p.className="alert alert-warning";p.textContent+=" Your own clock shows another time: ' . sp_h($do) . '"}})()</script>';
+        . (oc_demo() ? '' : '<script>(function(){var p=document.getElementById("ocClock"),n=new Date(),d=Math.abs(n.getHours()*60+n.getMinutes()-p.dataset.min);if(Math.min(d,1440-d)>10){p.className="alert alert-warning";p.textContent+=" Your own clock shows another time: ' . sp_h($do) . '"}})()</script>');
 }
 
 function oc_ui_detail(PDO $pdo, array $viewer, array $r): string
