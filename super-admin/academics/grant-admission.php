@@ -57,6 +57,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       exit;
     }
 
+    if (($lockedStatuses[0] ?? '') === 'Initiated') {
+      $pdo->rollBack();
+      echo json_encode(['success' => false, 'message' => 'The family has not finished this form yet. If you have all their details, change the status to Submitted first.']);
+      exit;
+    }
+
     // The applicant may already be a pupil: admitted from another application, or added by
     // hand. Ask before making a second record for the same child.
     $app = $pdo->query("SELECT * FROM applications WHERE id = $applicationId")->fetch(PDO::FETCH_ASSOC) ?: [];
@@ -72,27 +78,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       }
     }
 
-    // The name and class come from what the applicant typed: show them as text in the email.
-    $nameHtml = htmlspecialchars((string) $name, ENT_QUOTES, 'UTF-8');
-    $classHtml = htmlspecialchars((string) $class, ENT_QUOTES, 'UTF-8');
-
-    // The letter's resumption date and signature were written for the first school and stay
-    // exactly as they are for it. Any other school signs with its own name instead of
-    // sending out the first school's head teacher's name.
-    $firstSchoolLetter = !function_exists('school_info_is_first_school') || school_info_is_first_school($SCH['name'] ?? '');
-    $resumptionText = $firstSchoolLetter ? " on the 16th of September, 2024" : "";
-    $signatureName = $firstSchoolLetter ? 'Z. A BANKOLE' : 'Head of School';
-    $signatureTitle = $firstSchoolLetter ? 'GHA HEAD OF SCHOOL' : htmlspecialchars((string) ($SCH['name_upper'] ?? ''), ENT_QUOTES, 'UTF-8');
-
-    if ($gender === 'Male') {
-      $pronounB = 'HE';
-      $pronoun = 'his';
-    } else {
-      $pronounB = 'SHE';
-      $pronoun = 'her';
-    }
-
-    require_once __DIR__ . '/admission-number.php';
+    require_once __DIR__ . '/../../includes/school-refs.php';
+    require_once __DIR__ . '/../../includes/admission-letter.php';
     $admission_no = next_admission_no($pdo);
 
     // Prepare the SQL query
@@ -157,92 +144,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
           }
 
-          // Send email
-          $subject = "Admission Granted";
-          $message = "
-                    <!DOCTYPE html>
-                    <html lang='en'>
-                    <head>
-                        <meta charset='UTF-8' />
-                        <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-                        <style>
-                        body {
-                            font-family: Arial, sans-serif;
-                            background-color: #f4f4f4;
-                            color: #333;
-                        }
-                        .container {
-                            background-color: #ffffff;
-                            padding: 20px;
-                            margin: 20px auto;
-                            border-radius: 8px;
-                            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-                            max-width: 600px;
-                        }
-                        .header {
-                            text-align: center;
-                            padding-bottom: 20px;
-                            border-bottom: 1px solid #dddddd;
-                        }
-                        .content {
-                            margin-top: 20px;
-                        }
-                        .content p {
-                            line-height: 1.6;
-                        }
-                        .footer {
-                            margin-top: 30px;
-                            padding-top: 20px;
-                            border-top: 1px solid #dddddd;
-                            text-align: center;
-                            font-size: 0.9em;
-                            color: #666666;
-                        }
-                        </style>
-                    </head>
-                    <body>
-                    <div class='container'>
-                        <div class='header'>
-                            <h2>Acceptance Letter</h2>
-                        </div>
-                        <div class='content'>
-                            <p>Assalamu Alaikum</p>
-                            <p>
-                            On behalf of {$SCH['name']}, I am pleased to inform you that your ward, $nameHtml, has been given a space as a pupil at our school ON PROBATION, PROVIDED THAT $pronounB FULFILLS ALL REQUIREMENTS FOR THE CLASS AT THE END OF THE SESSION.
-                            </p>
-                            <p>
-                            Based on $pronoun age and the assessment done, your ward is considered for placement into the $classHtml class for the $curr_session $term_name of the $curr_session academic session, BI'ITHNILLAH.
-                            </p>
-                            <p>
-                            Kindly meet the Administrative Officer for other necessary procedures before the school's resumption$resumptionText.
-                            </p>
-                            <p>
-                            We look forward to your ward having a beneficial and successful stay with us at {$SCH['name_upper']}.
-                            </p>
-                            <p>
-                            Bismillah, to great heights together, In Shaa Allah.
-                            </p>
-                            <p>
-                            Please accept my congratulations.
-                            </p>
-                        </div>
-                        <div class='footer'>
-                            <p>Yours faithfully,</p>
-                            <p>$signatureName</p>
-                            <p>$signatureTitle</p>
-                        </div>
-                    </div>
-                    </body>
-                    </html>";
-
-          // Additional headers
-          $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
-          $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-
-
-
-
           $feeNote = '';
+          $feesNow = 0.0; // invoiced for the current term: {fees} in the letter
           $isIslamiyyah = $pdo->prepare("SELECT ? = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3)");
           $isIslamiyyah->execute([(int) ($admission_exist['section_id'] ?? 0)]);
           if ($isIslamiyyah->fetchColumn()) {
@@ -279,8 +182,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
               $third_term = $student['third_term'];
               $annual = $student['annual'];
 
-              // $invoice_ref = 'GHA_inv' . time();
-
               $terms = [$first_term, $second_term, $third_term];
               $validity = 'Per Term';
 
@@ -294,7 +195,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                   continue;
                 }
 
-                $invoice_ref = 'GHA_inv' . time() . bin2hex(random_bytes(3));
+                $invoice_ref = new_invoice_ref($pdo);
 
                 $insertQuery = "INSERT INTO fees_invoices (fee_id, invoice_ref, student_id, class_id, type, amount, validity, session, term) 
             VALUES (:fee_id, :invoice_ref, :student_id, :class_id, :type, :amount, :validity, :session, :term)";
@@ -309,14 +210,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $insertQ->bindParam(':term', $payment_term, PDO::PARAM_INT);
                 $insertQ->bindParam(':fee_id', $fee_id, PDO::PARAM_INT);
                 $insertQ->execute();
+                if ($payment_term === $firstTerm) {
+                  $feesNow += (float) $amount;
+                }
               }
             }
           }
-
-
-
-
-
 
           // Commit transaction
           $pdo->commit();
@@ -327,7 +226,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           }
 
           // The letter goes out once the admission is saved, not before.
-          app_mail($email, $subject, $message, $headers);
+          // Its words: Settings > Admissions.
+          [$letter, $sign] = admission_letter($pdo, $SCH);
+          $values = admission_letter_values($SCH, trim((string) $name), (string) $class, (string) $gender, $admission_no, $term_name, $curr_session, $feesNow);
+          app_mail($email, 'Admission Granted', admission_letter_email($letter, $sign, $values),
+            'From: ' . $SCH['mail_from'] . "\r\nContent-Type: text/html; charset=UTF-8\r\n");
 
           $response = ['success' => true, 'message' => "New student admitted with admission number $admission_no." . $linkNote . $feeNote, 'admission_no' => $admission_no, 'id' => (int) $studentId];
         } else {
