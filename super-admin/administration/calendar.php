@@ -91,9 +91,30 @@ function requireCsrf(): void
 {
     $posted = (string) ($_POST['csrf'] ?? '');
     if ($posted === '' || empty($_SESSION['csrf']) || !hash_equals((string) $_SESSION['csrf'], $posted)) {
-        http_response_code(419);
-        die('Invalid session token');
+        $_SESSION['message'] = ['type' => 'error', 'text' => 'Your session expired. Please try again.'];
+        keepTyped();
+        header('Location: ' . $_SERVER['PHP_SELF']);
+        exit();
     }
+}
+
+/** Not saved: the form opens again with what was typed (in the same shape as edit_event gives an event). */
+function keepTyped(): void
+{
+    if (!in_array($_POST['action'] ?? '', ['add_event', 'update_event'], true)) {
+        return;
+    }
+    $e = ['error' => null];
+    foreach (['id', 'title', 'subject', 'event_type', 'start_date', 'end_date', 'start_time', 'end_time', 'location', 'meeting_link', 'description'] as $f) {
+        $e[$f] = is_string($_POST[$f] ?? null) ? $_POST[$f] : '';
+    }
+    foreach (['all_day', 'is_online', 'is_notice'] as $f) {
+        $e[$f] = isset($_POST[$f]) ? 1 : 0;
+    }
+    foreach (['staffs', 'parents', 'students'] as $f) {
+        $e[$f] = in_array($f, (array) ($_POST['readers'] ?? []), true) ? 1 : 0;
+    }
+    $_SESSION['calendar_typed'] = $e;
 }
 
 function hasColumn(PDO $pdo, string $table, string $column): bool
@@ -305,17 +326,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         // Dates only matter when adding or editing; delete posts just the id.
         $isDelete = ($data['action'] ?? '') === 'delete_event';
         if (!$isDelete && $start_date === '')
-            throw new Exception('Start date is required');
+            throw new Exception('Choose a start date.');
         // Basic date validation
         $dt = DateTime::createFromFormat('Y-m-d', $start_date);
         if (!$isDelete && (!$dt || $dt->format('Y-m-d') !== $start_date))
-            throw new Exception('Invalid start date');
+            throw new Exception('Choose a valid start date.');
         if (!$isDelete && $end_date !== '') {
             $dt2 = DateTime::createFromFormat('Y-m-d', $end_date);
             if (!$dt2 || $dt2->format('Y-m-d') !== $end_date)
-                throw new Exception('Invalid end date');
-            if ($end_date < $start_date)
-                throw new Exception('The end date is before the start date');
+                throw new Exception('Choose a valid end date.');
+        }
+        if (!$isDelete) {
+            // An old event that already holds an odd value can still be edited in its other fields.
+            $old = ($data['action'] ?? '') === 'update_event' ? eventNow($pdo, (int) ($data['id'] ?? 0)) : [];
+            $hm = static fn($t): string => substr((string) $t, 0, 5);
+            $from = $allDay ? '' : $hm($data['start_time'] ?? '');
+            $till = $allDay ? '' : $hm($data['end_time'] ?? '');
+            $sameDates = $old && $old['start_date'] === $start_date && $old['end_date'] === $end_date;
+            if (($data['title'] ?? '') === '' && (!$old || $old['title'] !== ''))
+                throw new Exception('Write a title for the event.');
+            if ($end_date < $start_date && !$sameDates)
+                throw new Exception('The end date is before the start date.');
+            if ($start_date === $end_date && $from !== '' && $till !== '' && $till <= $from
+                && !($sameDates && !$old['all_day'] && $hm($old['start_time']) === $from && $hm($old['end_time']) === $till))
+                throw new Exception('The end time must be after the start time.');
+            if ($isNotice && !$students && !$staffs && !$parents && !($old && !$old['to'] && !empty($pdo->query('SELECT is_notice FROM academic_calendar WHERE id = ' . (int) $data['id'])->fetchColumn())))
+                throw new Exception('Choose who can see the notice.');
         }
 
         require_once __DIR__ . '/../../includes/student-portal.php';
@@ -528,7 +564,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         if ($pdo->inTransaction())
             $pdo->rollBack();
         error_log("Calendar POST error: " . $e->getMessage());
-        $_SESSION['message'] = ['type' => 'error', 'text' => $e instanceof PDOException ? 'Could not save the event. Please try again.' : 'Error: ' . $e->getMessage()];
+        $_SESSION['message'] = ['type' => 'error', 'text' => $e instanceof PDOException ? 'Could not save the event. Please try again.' : $e->getMessage()];
+        keepTyped();
     }
 
     header("Location: " . $_SERVER['PHP_SELF']);
@@ -605,8 +642,27 @@ $gridEnd = clone $firstDayOfWeek;
 $gridEnd->modify('+13 days');
 $periodEvents = getEvents($pdo, $firstDayOfWeek->format('Y-m-d'), $gridEnd->format('Y-m-d'), $SCOPED_SESSION, $SCOPED_TERM, $AC_HAS_SESSION, $AC_HAS_TERM);
 
-// “All Events” (CURRENT VIEWING term only)
-$allEvents = getEvents($pdo, null, null, $SCOPED_SESSION, $SCOPED_TERM, $AC_HAS_SESSION, $AC_HAS_TERM);
+// "All Events": the term being viewed, by its dates (or by the event's own term, where the table has one).
+// ?show=all, or a term without dates in Settings: every event there is, and the title says so.
+$showAll = ($_GET['show'] ?? '') === 'all';
+$allFrom = $allTo = null;
+if (!$showAll && !$AC_HAS_TERM) {
+    [$allFrom, $allTo] = [$termStartDate, $termEndDate];
+    if (!$allFrom) { // the day being viewed is between two terms: the running term's dates
+        try {
+            $st = $pdo->prepare('SELECT start_date, end_date FROM academic_terms WHERE `session` = ? AND term_id = ? LIMIT 1');
+            $st->execute([$viewSession, $viewTermId]);
+            [$allFrom, $allTo] = $st->fetch(PDO::FETCH_NUM) ?: [null, null];
+        } catch (PDOException $e) {
+            // no table of terms yet
+        }
+    }
+    $showAll = !$allFrom || !$allTo;
+}
+$allTitle = $showAll ? 'every date' : $viewSession . ' • ' . $viewTermLabel;
+$allEvents = getEvents($pdo, $allFrom, $allTo, $SCOPED_SESSION, $SCOPED_TERM, $AC_HAS_SESSION && !$showAll, $AC_HAS_TERM && !$showAll);
+$allLink = '?' . http_build_query(array_filter(['week' => $_GET['week'] ?? null, 'month' => $_GET['month'] ?? null], 'is_numeric')
+    + (($_GET['show'] ?? '') === 'all' ? [] : ['show' => 'all']));
 
 /**
  * IMPLEMENTATION:
@@ -660,6 +716,14 @@ foreach ($allEvents as $ev) {
         <main role="main" class="main-content">
             <div class="container-fluid">
 
+                <?php
+                $typedEvent = $_SESSION['calendar_typed'] ?? null;
+                unset($_SESSION['calendar_typed']);
+                if ($typedEvent) { // said in the form, which opens again
+                    $typedEvent['error'] = (string) ($_SESSION['message']['text'] ?? '');
+                    unset($_SESSION['message']);
+                }
+                ?>
                 <?php if (isset($_SESSION['message'])): ?>
                     <div class="alert alert-<?= e($_SESSION['message']['type'] === 'error' ? 'danger' : $_SESSION['message']['type']) ?> alert-dismissible fade show"
                         role="alert">
@@ -795,7 +859,10 @@ foreach ($allEvents as $ev) {
 
                         <!-- All Events summary (CURRENT VIEWING TERM ONLY) -->
                         <div class="calendar-container">
-                            <h3 class="month-title">All Events (<?= e($viewSession) ?> • <?= e($viewTermLabel) ?>)</h3>
+                            <h3 class="month-title">All Events (<?= e($allTitle) ?>)</h3>
+                            <?php if (!$showAll || ($_GET['show'] ?? '') === 'all'): ?>
+                                <p class="small mb-2"><a href="<?= e($allLink) ?>"><?= $showAll ? 'Show only this term' : 'Show every date' ?></a></p>
+                            <?php endif; ?>
 
                             <div
                                 class="event-kinds">
@@ -869,7 +936,7 @@ foreach ($allEvents as $ev) {
                         </div>
                         <div class="modal-body">
                             <div class="text-muted small mb-3">
-                                <?= e($viewSession) ?> • <?= e($viewTermLabel) ?>
+                                <?= e(ucfirst($allTitle)) ?>
                             </div>
                             <div id="typeModalList" class="list-group"></div>
                         </div>
@@ -898,6 +965,7 @@ foreach ($allEvents as $ev) {
                             <input type="hidden" name="id" id="eventId" value="">
 
                             <div class="modal-body">
+                                <div class="alert alert-danger d-none" role="alert" id="eventError"></div>
                                 <div class="alert alert-light small mb-3">
                                     This calendar is scoped to <strong><?= e($ACTIVE_SESSION) ?></strong> •
                                     <strong><?= e($term_name ?? ('Term ' . $ACTIVE_TERM)) ?></strong>.
@@ -1135,12 +1203,29 @@ foreach ($allEvents as $ev) {
                 }
             });
 
-            // Form submission (validate notice readers)
+            // Form submission: say what is wrong while everything typed is still there
+            let loaded = null; // the times and dates an old event already had
+            function wrong(text) {
+                $('#eventError').text(text).toggleClass('d-none', !text);
+                if (text) $('#eventError')[0].scrollIntoView({ block: 'nearest' });
+            }
+            function when() {
+                return [$('#startDate').val(), $('#endDate').val() || $('#startDate').val(), $('#allDayEvent').is(':checked') ? '' : $('#startTime').val().slice(0, 5),
+                    $('#allDayEvent').is(':checked') ? '' : $('#endTime').val().slice(0, 5)];
+            }
             $('#eventForm').on('submit', function (e) {
+                const [sd, ed, st, et] = when();
+                let text = '';
+                if (JSON.stringify([sd, ed, st, et]) !== loaded) {
+                    if (ed < sd) text = 'The end date is before the start date.';
+                    else if (ed === sd && st && et && et <= st) text = 'The end time must be after the start time.';
+                }
+                wrong(text);
+                if (text) { e.preventDefault(); return false; }
                 if ($('#isNotice').is(':checked')) {
                     const selectedReaders = $('input[name="readers[]"]:checked').length;
                     if (selectedReaders === 0) {
-                        alert('Please select at least one notice reader');
+                        wrong('Choose who can see the notice.');
                         e.preventDefault();
                         return false;
                     }
@@ -1152,6 +1237,8 @@ foreach ($allEvents as $ev) {
             $('#eventModal').on('hidden.bs.modal', function () {
                 document.activeElement && document.activeElement.blur();
                 $('#eventForm')[0].reset();
+                wrong('');
+                loaded = null;
                 $('#formAction').val('add_event');
                 $('#eventId').val('');
                 $('#eventModalLabel').text('Add New Event');
@@ -1172,8 +1259,8 @@ foreach ($allEvents as $ev) {
             $('#startDate').val(moment().format('YYYY-MM-DD'));
 
             // Edit event
-            $(document).on('click', '.edit-event', function () {
-                const eventId = $(this).data('id');
+            $(document).on('click', '.edit-event', function () { openEvent($(this).data('id')); });
+            function openEvent(eventId) {
                 $('#eventModalLabel').text('Loading...');
                 $('#eventModal').modal('show');
 
@@ -1188,50 +1275,8 @@ foreach ($allEvents as $ev) {
                             return;
                         }
 
-                        $('#eventId').val(event.id);
-                        $('#eventTitle').val(event.title);
-                        $('#eventSubject').val(event.subject);
-                        $('#eventType').val(event.event_type);
-                        $('#startDate').val(event.start_date);
-                        $('#endDate').val(event.end_date);
-                        $('#startTime').val(event.start_time);
-                        $('#endTime').val(event.end_time);
-                        $('#eventLocation').val(event.location);
-                        $('#meetingLink').val(event.meeting_link);
-                        $('#eventDescription').val(event.description);
-
-                        if (parseInt(event.all_day) === 1) {
-                            $('#allDayEvent').prop('checked', true);
-                            $('#timeFields').hide();
-                        } else {
-                            $('#allDayEvent').prop('checked', false);
-                            $('#timeFields').show();
-                        }
-
-                        if (parseInt(event.is_online) === 1) {
-                            $('#isOnlineEvent').prop('checked', true);
-                            $('#meetingLinkGroup').show();
-                            $('#meetingLink').prop('required', true);
-                            $('#locationGroup').hide();
-                        } else {
-                            $('#isOnlineEvent').prop('checked', false);
-                            $('#meetingLinkGroup').hide();
-                            $('#meetingLink').prop('required', false);
-                            $('#locationGroup').show();
-                        }
-
-                        if (parseInt(event.is_notice) === 1) {
-                            $('#isNotice').prop('checked', true);
-                            $('#noticeReadersGroup').show();
-                            $('#staffsCheck').prop('checked', parseInt(event.staffs) === 1);
-                            $('#parentsCheck').prop('checked', parseInt(event.parents) === 1);
-                            $('#studentsCheck').prop('checked', parseInt(event.students) === 1);
-                        } else {
-                            $('#isNotice').prop('checked', false);
-                            $('#noticeReadersGroup').hide();
-                            $('#staffsCheck,#parentsCheck,#studentsCheck').prop('checked', false);
-                        }
-
+                        fillEvent(event);
+                        loaded = JSON.stringify(when());
                         $('#formAction').val('update_event');
                         $('#eventModalLabel').text('Edit Event');
                     },
@@ -1240,7 +1285,65 @@ foreach ($allEvents as $ev) {
                         $('#eventModal').modal('hide');
                     }
                 });
-            });
+            }
+
+            function fillEvent(event) {
+                $('#eventId').val(event.id);
+                $('#eventTitle').val(event.title);
+                $('#eventSubject').val(event.subject);
+                $('#eventType').val(event.event_type);
+                $('#startDate').val(event.start_date);
+                $('#endDate').val(event.end_date);
+                $('#startTime').val(event.start_time);
+                $('#endTime').val(event.end_time);
+                $('#eventLocation').val(event.location);
+                $('#meetingLink').val(event.meeting_link);
+                $('#eventDescription').val(event.description);
+
+                if (parseInt(event.all_day) === 1) {
+                    $('#allDayEvent').prop('checked', true);
+                    $('#timeFields').hide();
+                } else {
+                    $('#allDayEvent').prop('checked', false);
+                    $('#timeFields').show();
+                }
+
+                if (parseInt(event.is_online) === 1) {
+                    $('#isOnlineEvent').prop('checked', true);
+                    $('#meetingLinkGroup').show();
+                    $('#meetingLink').prop('required', true);
+                    $('#locationGroup').hide();
+                } else {
+                    $('#isOnlineEvent').prop('checked', false);
+                    $('#meetingLinkGroup').hide();
+                    $('#meetingLink').prop('required', false);
+                    $('#locationGroup').show();
+                }
+
+                if (parseInt(event.is_notice) === 1) {
+                    $('#isNotice').prop('checked', true);
+                    $('#noticeReadersGroup').show();
+                    $('#staffsCheck').prop('checked', parseInt(event.staffs) === 1);
+                    $('#parentsCheck').prop('checked', parseInt(event.parents) === 1);
+                    $('#studentsCheck').prop('checked', parseInt(event.students) === 1);
+                } else {
+                    $('#isNotice').prop('checked', false);
+                    $('#noticeReadersGroup').hide();
+                    $('#staffsCheck,#parentsCheck,#studentsCheck').prop('checked', false);
+                }
+            }
+
+            // Not saved: open the form again as it was typed
+            const TYPED = <?= json_encode($typedEvent, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+            if (TYPED) {
+                fillEvent(TYPED);
+                if (TYPED.id) {
+                    loaded = JSON.stringify(when()); // the server knows what the old event held
+                    $('#formAction').val('update_event');
+                    $('#eventModalLabel').text('Edit Event');
+                }
+                $('#eventModal').modal('show').one('shown.bs.modal', function () { wrong(TYPED.error); });
+            }
 
             // Delete event
             $(document).on('click', '.delete-event', function () {
@@ -1289,8 +1392,7 @@ foreach ($allEvents as $ev) {
             $(document).on('click', '.type-modal-edit', function () {
                 const id = $(this).data('id');
                 $('#typeModal').modal('hide');
-                // trigger existing edit flow
-                $('.edit-event[data-id="' + id + '"]').trigger('click');
+                openEvent(id); // also an event of another month
             });
 
             // Week navigation
