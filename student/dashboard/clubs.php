@@ -92,7 +92,7 @@ $club = static function (array $c) use ($roles): string {
         $facts[] = [$r['role'], $r['name'] . ', ' . $r['class']];
     }
     $facts = array_filter($facts, static fn($f) => (string) $f[1] !== '');
-    $out = '<details class="fold px-4" id="club' . $id . '"' . ($c['my'] === 'member' ? ' open' : '') . '><summary><span class="row-ico is-accent"><i class="fe fe-' . life_club_icon($c) . '" aria-hidden="true"></i></span><span class="row-main"><strong>' . sp_h($c['name']) . '</strong>'
+    $out = '<details class="fold life-in" id="club' . $id . '"' . ($c['my'] === 'member' ? ' open' : '') . '><summary><span class="row-ico is-accent"><i class="fe fe-' . life_club_icon($c) . '" aria-hidden="true"></i></span><span class="row-main"><strong>' . sp_h($c['name']) . '</strong>'
         . ($c['meets'] ? '<small class="d-block text-muted">' . sp_h($c['meets']) . '</small>' : '') . '</span>' . $badge . '</summary>' . ($c['about'] ? '<p class="life-text">' . sp_h($c['about']) . '</p>' : '');
     if ($facts) {
         $out .= '<dl class="kv mb-3">';

@@ -375,7 +375,7 @@ function elections_page(PDO $pdo, array $viewer, array $e, string $state): strin
             $n = (int) ($voted[$c['id']] ?? 0);
             $out .= '<li><span class="row-main"><strong>' . sp_h($c['class']) . '</strong><span class="meter mt-2 d-block"><span style="width:' . ($c['students'] ? min(100, round($n / $c['students'] * 100)) : 0) . '%"></span></span></span><span class="row-end"><strong>' . $n . '</strong> of ' . $c['students'] . '</span></li>';
         }
-        $out .= '</ul>' . ($counted ? '' : '<p class="text-muted px-4 pt-3 mb-3 border-top">The counts show here after the vote is closed.</p>') . '</section>';
+        $out .= '</ul>' . ($counted ? '' : '<p class="text-muted life-in pt-3 mb-3 border-top">The counts show here after the vote is closed.</p>') . '</section>';
     }
     if ($state === 'open' || $state === 'soon') {
         $out .= '<section class="block"><header class="block-head"><h2>Closing time</h2></header><div class="block-body">'
@@ -395,18 +395,18 @@ function elections_page(PDO $pdo, array $viewer, array $e, string $state): strin
         $pid = (int) $p['id'];
         $out .= '<section class="block"><header class="block-head"><h2>' . sp_h($p['title']) . '</h2>' . ($state === 'draft' ? '<a class="btn btn-sm btn-secondary" href="' . $self . '?election=' . $id . '&amp;post=' . $pid . '">Add a candidate</a>' : '') . '</header>';
         if (!$p['candidates']) {
-            $out .= '<p class="text-muted px-4">No candidates yet.</p>';
+            $out .= '<p class="text-muted life-in">No candidates yet.</p>';
         } elseif ($state !== 'draft') {
             $out .= '<ul class="rows">';
         }
         foreach ($p['candidates'] as $k) {
             $main = ui_avatar((string) $k['name'], sp_photo($k)) . '<span class="row-main"><strong>' . sp_h($k['name'] ?: 'Former student') . '</strong><small class="d-block text-muted">' . sp_h($k['class'] . ($k['motto'] ? ' · ' . $k['motto'] : '')) . '</small></span>';
-            $out .= $state !== 'draft' ? '<li>' . $main . '</li>' : '<details class="fold px-4"><summary>' . $main . '</summary>'
+            $out .= $state !== 'draft' ? '<li>' . $main . '</li>' : '<details class="fold life-in"><summary>' . $main . '</summary>'
                 . life_form('motto', $h + ['candidate' => (int) $k['id']], '<label for="motto' . (int) $k['id'] . '">Motto</label><div class="d-flex mb-3" style="gap:.5rem"><input class="form-control" id="motto' . (int) $k['id'] . '" name="motto" maxlength="300" value="' . sp_h($k['motto']) . '"><button class="btn btn-primary">Save</button></div>', '', 'd-block')
                 . life_form('drop', $h + ['candidate' => (int) $k['id']], '<button class="btn btn-sm btn-secondary">Remove the candidate</button>', 'Remove ' . $k['name'] . ' from ' . $p['title'] . '?') . '</details>';
         }
         if ($state === 'draft') {
-            $out .= '<details class="fold px-4"><summary class="text-muted">Rename or remove this post</summary>'
+            $out .= '<details class="fold life-in"><summary class="text-muted">Rename or remove this post</summary>'
                 . life_form('post_save', $h + ['post' => $pid], '<label for="post' . $pid . '">Name of the post</label><div class="d-flex mb-3" style="gap:.5rem"><input class="form-control" id="post' . $pid . '" name="title" maxlength="120" required value="' . sp_h($p['title']) . '"><button class="btn btn-primary">Save</button></div>', '', 'd-block')
                 . life_form('post_delete', $h + ['post' => $pid], '<button class="btn btn-sm btn-secondary">Remove the post</button>', 'Remove ' . $p['title'] . ' and its candidates?') . '</details>';
         } elseif ($p['candidates']) {
@@ -430,7 +430,7 @@ function elections_pick(PDO $pdo, array $viewer, array $e, array $post): string
     $classId = life_id($_GET, 'class');
     $classes = sp_all_classes($pdo);
     $out = '<div class="phead"><div><h1 class="page-title">Candidate for ' . sp_h($post['title']) . '</h1><p>Choose the class, then the student.</p></div><div class="phead-actions"><a class="btn btn-secondary" href="' . sp_h($url) . '">Back</a></div></div><div class="chips">';
-    foreach ($classes as $c) {
+    foreach (array_reverse($classes) as $c) { // the oldest first: they are usually the candidates
         if ($c['students']) {
             $out .= '<a class="chip"' . ($c['id'] === $classId ? ' aria-current="true"' : '') . ' href="' . sp_h($url . '&post=' . (int) $post['id'] . '&class=' . $c['id']) . '">' . sp_h($c['class']) . '</a>';
         }
@@ -448,7 +448,7 @@ function elections_pick(PDO $pdo, array $viewer, array $e, array $post): string
             $list .= '<label class="life-pick"><input type="radio" name="student" value="' . (int) $s['id'] . '" required>' . ui_avatar($s['name'], sp_photo($s)) . '<span class="row-main"><strong>' . sp_h($s['name']) . '</strong><small>' . sp_h($s['admission_no']) . '</small></span></label>';
         }
     }
-    return $out . '<section class="block"><header class="block-head"><h2>' . sp_h($classes[$classId]['class']) . '</h2></header>' . ($list === '' ? '<p class="text-muted px-4">Every student of this class is already a candidate.</p></section>'
+    return $out . '<section class="block"><header class="block-head"><h2>' . sp_h($classes[$classId]['class']) . '</h2></header>' . ($list === '' ? '<p class="text-muted life-in">Every student of this class is already a candidate.</p></section>'
         : life_form('add', ['election' => (int) $e['id'], 'post' => (int) $post['id'], 'class' => $classId], $list . '<div class="block-body border-top pt-3"><label for="motto">Motto (may be empty)</label><input class="form-control mb-3" id="motto" name="motto" maxlength="300"><button class="btn btn-primary">Add the candidate</button></div>', '', 'd-block') . '</section>');
 }
 

@@ -44,7 +44,7 @@ function library_loans(PDO $pdo, string $where, array $args, string $order, int 
     return $st->fetchAll(PDO::FETCH_ASSOC);
 }
 
-/** A posted day (Y-m-d) from tomorrow... to a year ahead, or null. Today is allowed too, for books read in the library. */
+/** A posted day (Y-m-d) from today to a year ahead, or null. */
 function library_day(string $key): ?string
 {
     $v = is_string($_POST[$key] ?? null) ? $_POST[$key] : '';
@@ -147,6 +147,9 @@ function library_ui_post(PDO $pdo, array $viewer): void
         }
         if ($do === 'lend' || $do === 'approve') {
             $due = library_day('due');
+            if ($do === 'lend') {
+                $here = $viewer['self'] . '?lend=1&book=' . life_id($_POST, 'book') . '&student=' . life_id($_POST, 'student');
+            }
             if (!$due) {
                 sp_back($here, 'Choose a return date from today up to a year ahead.', 'danger');
             }
@@ -443,7 +446,7 @@ function library_out_row(array $viewer, array $l, string $by): string
     $name = $by === 'student' ? $who : $l['title'];
     $sub = $by === 'student' ? implode(' · ', array_filter([$l['class'], $by === 'student' && !isset($_GET['book']) ? $l['title'] : ''])) : 'Since ' . date('j M', strtotime((string) $l['borrowed_on']));
     $later = date('Y-m-d', max(strtotime('today'), strtotime((string) $l['due_on'])) + LIFE_LOAN_DAYS * 86400 + 7200);
-    return '<details class="fold px-4"><summary><span class="row-main"><strong>' . sp_h($name) . '</strong><small class="d-block text-muted">' . sp_h($sub) . '</small></span><span class="badge badge-' . $tone . ' ml-auto">' . $text . '</span></summary>'
+    return '<details class="fold life-in"><summary><span class="row-main"><strong>' . sp_h($name) . '</strong><small class="d-block text-muted">' . sp_h($sub) . '</small></span><span class="badge badge-' . $tone . ' ml-auto">' . $text . '</span></summary>'
         . '<p class="text-muted">Lent ' . date('j M Y', strtotime((string) $l['borrowed_on'])) . ', due ' . date('j M Y', strtotime((string) $l['due_on'])) . ' · <a href="' . $self . ($by === 'student' ? '?student=' . (int) $l['student_id'] . '">All books of this student' : '?book=' . (int) $l['book_id'] . '">About the book') . '</a></p>'
         . '<div class="d-flex flex-wrap align-items-end" style="gap:.75rem 1.5rem">' . life_form('return', ['id' => $id], library_back_field() . '<button class="btn btn-primary">Book is back</button>')
         . life_form('extend', ['id' => $id], library_back_field() . '<label for="due' . $id . '">New return date</label><div class="d-flex" style="gap:.5rem"><input class="form-control" type="date" id="due' . $id . '" name="due" required min="' . date('Y-m-d') . '" value="' . $later . '"><button class="btn btn-secondary">Extend</button></div>') . '</div></details>';
@@ -453,7 +456,7 @@ function library_asked_row(array $viewer, array $l): string
 {
     $id = (int) $l['id'];
     $free = max(0, (int) $l['copies'] - (int) $l['lent']);
-    return '<details class="fold px-4"><summary><span class="row-main"><strong>' . sp_h($l['title']) . '</strong><small class="d-block text-muted">' . sp_h($l['name'] . ' · ' . $l['class']) . ' · asked ' . date('j M', strtotime((string) $l['asked_at'])) . '</small></span><span class="badge badge-'
+    return '<details class="fold life-in"><summary><span class="row-main"><strong>' . sp_h($l['title']) . '</strong><small class="d-block text-muted">' . sp_h($l['name'] . ' · ' . $l['class']) . ' · asked ' . date('j M', strtotime((string) $l['asked_at'])) . '</small></span><span class="badge badge-'
         . ($free ? 'success ml-auto">' . $free . ' in the library' : 'secondary ml-auto">All out') . '</span></summary><p class="text-muted">' . ($l['shelf'] ? 'Shelf ' . sp_h($l['shelf']) . ' · ' : '') . '<a href="' . sp_h($viewer['self']) . '?student=' . (int) $l['student_id'] . '">All books of this student</a></p>'
         . '<div class="d-flex flex-wrap align-items-end" style="gap:.75rem 1.5rem">' . ($free ? life_form('approve', ['id' => $id], library_back_field() . '<label for="due' . $id . '">Return date</label><div class="d-flex" style="gap:.5rem"><input class="form-control" type="date" id="due' . $id . '" name="due" required min="' . date('Y-m-d')
             . '" value="' . date('Y-m-d', strtotime('+' . LIFE_LOAN_DAYS . ' days')) . '"><button class="btn btn-primary">Approve</button></div>') : '<p class="mb-0">It can be approved when a copy comes back.</p>')
@@ -537,10 +540,10 @@ function library_book_page(PDO $pdo, array $viewer, array $b): string
     if ($asked) {
         $out .= '<section class="block"><header class="block-head"><h2>Requests</h2></header>' . implode('', array_map(static fn($l) => library_asked_row($viewer, $l), $asked)) . '</section>';
     }
-    $out .= '<section class="block"><header class="block-head"><h2>Who has it</h2></header>' . ($lent ? implode('', array_map(static fn($l) => library_out_row($viewer, $l, 'student'), $lent)) : '<p class="text-muted px-4">No copy is out.</p>') . '</section>';
+    $out .= '<section class="block"><header class="block-head"><h2>Who has it</h2></header>' . ($lent ? implode('', array_map(static fn($l) => library_out_row($viewer, $l, 'student'), $lent)) : '<p class="text-muted life-in">No copy is out.</p>') . '</section>';
     $facts = array_filter(['Kind' => $b['category'], 'Shelf' => $b['shelf'], 'ISBN' => $b['isbn'], 'About' => $b['about']]);
     if ($facts) {
-        $out .= '<section class="block"><header class="block-head"><h2>About the book</h2></header><dl class="kv px-4 pb-3">';
+        $out .= '<section class="block"><header class="block-head"><h2>About the book</h2></header><dl class="kv life-in pb-3">';
         foreach ($facts as $k => $v) {
             $out .= '<dt>' . $k . '</dt><dd class="life-text font-weight-normal">' . sp_h($v) . '</dd>';
         }
@@ -592,9 +595,10 @@ function library_lend_page(PDO $pdo, array $viewer): string
 <script>
 document.querySelectorAll('[data-find]').forEach(function (box) {
   var of = box.dataset.find, input = box.querySelector('input[type=search]'), id = box.querySelector('input[type=hidden]'), list = box.querySelector('.life-found'), wait, asked = 0;
+  function check() { input.setCustomValidity(+id.value ? '' : 'Search, then choose one from the list.'); }
   function say(t) { list.textContent = ''; var p = document.createElement('p'); p.textContent = t; list.appendChild(p); }
   input.addEventListener('input', function () {
-    id.value = 0; input.setCustomValidity(''); clearTimeout(wait);
+    id.value = 0; check(); clearTimeout(wait);
     var q = input.value.trim(), n = ++asked;
     if (q.length < 2) { list.textContent = ''; return; }
     wait = setTimeout(function () {
@@ -605,27 +609,21 @@ document.querySelectorAll('[data-find]').forEach(function (box) {
         rows.forEach(function (x) {
           var b = document.createElement('button'), s = document.createElement('small');
           b.type = 'button'; b.textContent = x.name; s.textContent = x.sub; b.appendChild(s);
-          b.addEventListener('click', function () { asked++; id.value = x.id; input.value = x.name + (x.sub ? ' (' + x.sub + ')' : ''); list.textContent = ''; input.setCustomValidity(''); });
+          b.addEventListener('click', function () { asked++; id.value = x.id; input.value = x.name + (x.sub ? ' (' + x.sub + ')' : ''); list.textContent = ''; check(); });
           list.appendChild(b);
         });
       }).catch(function () { if (n === asked) { say('The search did not work. Please try again.'); } });
     }, 250);
   });
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !+id.value) { e.preventDefault(); var first = list.querySelector('button'); if (first) { first.click(); } } });
+  check();
 });
-var lend = document.getElementById('lend');
-lend.closest('form').addEventListener('submit', function (e) {
-  document.querySelectorAll('[data-find]').forEach(function (box) {
-    var i = box.querySelector('input[type=search]');
-    if (!e.defaultPrevented && !+box.querySelector('input[type=hidden]').value) { e.preventDefault(); i.setCustomValidity('Search, then choose one from the list.'); i.reportValidity(); }
-  });
-}, true);
 </script>
 JS;
-    return '<div class="phead"><div><h1 class="page-title">Lend a book</h1></div></div><section class="block" style="overflow:visible"><div class="block-body pt-4">'
+    return '<div class="phead"><div><h1 class="page-title">Lend a book</h1></div></div><section class="block"><div class="block-body pt-4">'
         . life_form('lend', [], library_back_field() . $box('student', 'Student', 'Name or admission number', $s, $s ? $s['name'] . ' (' . $s['class'] . ')' : '') . $box('book', 'Book', 'Title, author or ISBN', $b, $b ? $b['title'] : '')
             . '<div class="form-group" style="max-width:16rem"><label for="due">Return date</label><input class="form-control" type="date" id="due" name="due" required min="' . date('Y-m-d') . '" value="' . date('Y-m-d', strtotime('+' . LIFE_LOAN_DAYS . ' days')) . '"></div>'
-            . '<div class="form-actions"><a class="btn btn-secondary" href="' . sp_h($viewer['self']) . '">Cancel</a><button class="btn btn-primary" id="lend">Lend it</button></div>', '', 'd-block') . '</div></section>';
+            . '<div class="form-actions"><a class="btn btn-secondary" href="' . sp_h($viewer['self']) . '">Cancel</a><button class="btn btn-primary">Lend it</button></div>', '', 'd-block') . '</div></section>';
 }
 
 function library_form(PDO $pdo, array $viewer, ?array $b): string
@@ -643,7 +641,7 @@ function library_form(PDO $pdo, array $viewer, ?array $b): string
     return '<div class="phead"><div><h1 class="page-title">' . ($b ? 'Edit the book' : 'Add a book') . '</h1></div></div><section class="block"><div class="block-body pt-4">'
         . life_form('save', ['id' => (int) $v['id']], '<div class="form-row">' . $f('title', 'Title', 255, ' required') . $f('author', 'Author', 200) . $f('category', 'Kind', 80, ' list="kinds" placeholder="For example Novels"') . $f('isbn', 'ISBN (may be empty)', 20) . $f('shelf', 'Shelf', 40)
             . $f('copies', 'Copies the school has', 5, ' type="number" inputmode="numeric" min="0" max="10000" required') . '</div><datalist id="kinds">' . $kinds . '</datalist><div class="form-group"><label for="about">About the book (may be empty)</label><textarea class="form-control" id="about" name="about" maxlength="3000" rows="3">' . sp_h($v['about']) . '</textarea></div>'
-            . '<div class="form-actions"><a class="btn btn-secondary" href="' . sp_h($viewer['self'] . ($b ? '?book=' . (int) $b['id'] : '')) . '">Cancel</a>' . ($b ? '' : '<button class="btn btn-secondary" name="another" value="1">Save and add another</button>') . '<button class="btn btn-primary">Save</button></div>', '', 'd-block') . '</div></section>';
+            . '<div class="form-actions"><a class="btn btn-secondary" href="' . sp_h($viewer['self'] . ($b ? '?book=' . (int) $b['id'] : '')) . '">Cancel</a>' . ($b ? '' : '<button class="btn btn-secondary" name="another" value="1">Save, then another</button>') . '<button class="btn btn-primary">Save</button></div>', '', 'd-block') . '</div></section>';
 }
 
 function library_import_page(array $viewer): string
@@ -665,7 +663,7 @@ function library_import_page(array $viewer): string
             $out .= '<li><span class="row-main"><strong>' . sp_h($b['title']) . '</strong><small>' . sp_h(implode(' · ', array_filter([$b['author'], $b['category'], $b['shelf'] !== '' ? 'Shelf ' . $b['shelf'] : '', $b['isbn'] !== '' ? 'ISBN ' . $b['isbn'] : '']))) . '</small>'
                 . ($b['odd'] ? '<small class="text-warning">The ISBN could not be read and is left out.</small>' : '') . '</span><span class="row-end">' . life_n($b['copies'], 'copy', 'copies') . '</span></li>';
         }
-        $out .= '</ul>' . ($n > 200 ? '<p class="text-muted px-4 pt-3 border-top">and ' . ($n - 200) . ' more</p>' : '');
+        $out .= '</ul>' . ($n > 200 ? '<p class="text-muted life-in pt-3 border-top">and ' . ($n - 200) . ' more</p>' : '');
     }
     $out .= '</section>';
     if ($kept['bad']) {
@@ -674,7 +672,7 @@ function library_import_page(array $viewer): string
         foreach (array_slice($kept['bad'], 0, 200) as [$line, $title, $why]) {
             $out .= '<li><span class="row-main"><strong>' . sp_h($title !== '' ? $title : 'Line ' . $line) . '</strong><small>Line ' . (int) $line . ' · ' . sp_h($why) . '</small></span></li>';
         }
-        $out .= '</ul>' . ($m > 200 ? '<p class="text-muted px-4 pt-3 border-top">and ' . ($m - 200) . ' more</p>' : '') . '</section>';
+        $out .= '</ul>' . ($m > 200 ? '<p class="text-muted life-in pt-3 border-top">and ' . ($m - 200) . ' more</p>' : '') . '</section>';
     }
     return $out;
 }

@@ -108,7 +108,7 @@ if ($vote) {
                 $hidden['pick[' . (int) $p['id'] . ']'] = (int) $k['id'];
             }
         }
-        $out .= '</ul></section><div class="btn-row">' . life_form('cast', $hidden, '<button class="btn btn-primary">Cast my vote</button>') . life_form('change', $hidden, '<button class="btn btn-secondary">Change my choices</button>') . '</div>';
+        $out .= '</ul></section><div class="btn-row">' . life_form('cast', $hidden, '<button class="btn btn-primary">Cast my vote</button>') . life_form('change', $hidden, '<button class="btn btn-secondary">Change</button>') . '</div>';
     } else {
         $in = $vote['about'] ? '<div class="note"><i class="fe fe-info" aria-hidden="true"></i><p class="life-text mb-0">' . sp_h($vote['about']) . '</p></div>' : '';
         foreach ($posts as $p) {
@@ -126,7 +126,7 @@ if ($vote) {
     $out .= '<div class="phead"><div><h1 class="page-title">' . sp_h($e['title']) . '</h1><p>Results. Voting closed ' . sp_h(life_when((int) $e['closes_at'])) . '.</p></div><div class="phead-actions"><a class="btn btn-secondary" href="elections.php">All elections</a></div></div>' . life_results_html(life_posts($pdo, $id, true));
 } else {
     $rows = '';
-    $st = $pdo->prepare("SELECT e.*, EXISTS (SELECT 1 FROM election_voters v WHERE v.election_id = e.id AND v.student_id = ?) AS voted FROM elections e WHERE e.status != 'draft' ORDER BY e.id DESC LIMIT 100");
+    $st = $pdo->prepare("SELECT e.*, EXISTS (SELECT 1 FROM election_voters v WHERE v.election_id = e.id AND v.student_id = ?) AS voted FROM elections e WHERE e.status != 'draft' ORDER BY e.closes_at DESC, e.id DESC LIMIT 100");
     $st->execute([$user_id]);
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $e) {
         if (!life_for_class($e['classes'], $classId)) {

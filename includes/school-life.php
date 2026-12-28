@@ -119,11 +119,11 @@ if (!function_exists('life_tx')) {
     /** Small styles of these pages, printed with the page. */
     function life_css(): string
     {
-        return '<style>.life-boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.25rem 1rem}.life-pick{display:flex;align-items:center;gap:.75rem;min-height:56px;margin:0;padding:.5rem 1.5rem;border-top:1px solid var(--border);font-weight:400;cursor:pointer}'
+        return '<style>.life-in{padding-left:1.5rem;padding-right:1.5rem}.life-out{margin:0 -1.5rem}.life-boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.25rem 1rem}.life-pick{display:flex;align-items:center;gap:.75rem;min-height:56px;margin:0;padding:.5rem 1.5rem;border-top:1px solid var(--border);font-weight:400;cursor:pointer}'
             . '.life-pick:hover{background:var(--surface-2)}.life-pick:has(input:checked){background:var(--accent-subtle)}.life-pick input{flex:none;width:20px;height:20px;margin:0}.life-found{margin-top:.5rem;border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}'
             . '.life-found:empty{display:none}.life-found button{display:block;width:100%;min-height:48px;padding:.5rem .75rem;border:0;border-top:1px solid var(--border);background:var(--surface);color:var(--text);text-align:left}'
             . '.life-found button:first-child{border-top:0}.life-found button:hover,.life-found button:focus{background:var(--surface-2)}.life-found small{display:block;color:var(--text-2)}.life-found p{margin:0;padding:.75rem;color:var(--text-2)}.life-text{white-space:pre-line;overflow-wrap:anywhere}'
-            . '@media (max-width:767.98px){.life-pick{padding:.5rem 1rem}}</style>';
+            . '@media (max-width:767.98px){.life-pick{padding:.5rem 1rem}.life-in{padding-left:1rem;padding-right:1rem}.life-out{margin:0 -1rem}}</style>';
     }
 
     // ---------- Clubs ----------

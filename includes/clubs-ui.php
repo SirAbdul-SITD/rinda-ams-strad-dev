@@ -249,13 +249,13 @@ function clubs_page(PDO $pdo, array $viewer, array $c): string
         $out .= ui_empty('No members yet', $open && $c['joining'] ? 'Students of its classes can ask to join in the student portal.' : 'Joining is closed at the moment.', 'users');
     }
     foreach ($members as $m) {
-        $out .= '<details class="fold px-4"><summary>' . ui_avatar($m['name'], sp_photo($m)) . '<span class="row-main"><strong>' . sp_h($m['name']) . '</strong><small class="d-block text-muted">' . sp_h($m['class']) . '</small></span>'
+        $out .= '<details class="fold life-in"><summary>' . ui_avatar($m['name'], sp_photo($m)) . '<span class="row-main"><strong>' . sp_h($m['name']) . '</strong><small class="d-block text-muted">' . sp_h($m['class']) . '</small></span>'
             . ($m['role'] ? '<span class="badge badge-info ml-auto">' . sp_h($m['role']) . '</span>' : '') . '</summary>'
             . life_form('role', $hid($m), '<label for="role' . (int) $m['id'] . '">Role in the club</label><div class="d-flex mb-3" style="gap:.5rem;max-width:26rem"><input class="form-control" id="role' . (int) $m['id'] . '" name="role" maxlength="60" list="roles" placeholder="For example President" value="' . sp_h($m['role'])
                 . '"><button class="btn btn-primary">Save</button></div>', '', 'd-block')
             . life_form('remove', $hid($m), '<button class="btn btn-sm btn-secondary">Take off the club</button>', 'Take ' . $m['name'] . ' off ' . $c['name'] . '?') . '</details>';
     }
-    $out .= ($members ? '<p class="text-muted px-4 pt-3 mb-3 border-top">Other students see only the names of members with a role.</p>' : '') . '</section><datalist id="roles"><option>President</option><option>Vice president</option><option>Secretary</option><option>Treasurer</option><option>Captain</option></datalist>'
+    $out .= ($members ? '<p class="text-muted life-in pt-3 mb-3 border-top">Other students see only the names of members with a role.</p>' : '') . '</section><datalist id="roles"><option>President</option><option>Vice president</option><option>Secretary</option><option>Treasurer</option><option>Captain</option></datalist>'
         . '<section class="block"><header class="block-head"><h2>When it meets</h2></header><div class="block-body">'
         . life_form('meets', ['club' => $id], '<div class="form-row"><div class="form-group col-md-6"><label for="meets">Day and time</label><input class="form-control" id="meets" name="meets" maxlength="150" placeholder="For example Thursdays, 2:30pm" value="' . sp_h($c['meets'])
             . '"></div><div class="form-group col-md-6"><label for="place">Place</label><input class="form-control" id="place" name="place" maxlength="120" value="' . sp_h($c['place']) . '"></div></div><button class="btn btn-primary">Save</button>', '', 'd-block') . '</div></section>';

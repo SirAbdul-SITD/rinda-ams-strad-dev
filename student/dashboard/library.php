@@ -110,7 +110,7 @@ $cancel = static fn(array $l): string => life_form('cancel', ['loan' => (int) $l
       $l = $have[$id] ?? null;
       $facts = array_filter(['Kind' => $b['category'], 'Shelf' => $b['shelf'], 'Waiting' => $b['waiting'] ? life_n((int) $b['waiting'], 'request') : '']);
       ?>
-    <details class="fold px-4">
+    <details class="fold life-in">
       <summary><span class="row-main"><strong><?= sp_h($b['title']) ?></strong><?php if ($b['author']): ?><small class="d-block text-muted"><?= sp_h($b['author']) ?></small><?php endif; ?></span>
         <?= $l ? '<span class="badge badge-info ml-auto">' . ($l['status'] === 'out' ? 'You have it' : 'You asked') . '</span>' : ($free ? '<span class="badge badge-success ml-auto">' . $free . ' in</span>' : '<span class="badge badge-secondary ml-auto">All out</span>') ?></summary>
       <?php if ($b['about']): ?><p class="life-text"><?= sp_h($b['about']) ?></p><?php endif; ?>
@@ -126,7 +126,7 @@ $cancel = static fn(array $l): string => life_form('cancel', ['loan' => (int) $l
 </section>
 <?= life_pager($page, $total, $per, array_filter(['q' => $q, 'category' => $category])) ?>
 <?php if ($past): ?>
-  <section class="block"><details class="fold border-0 px-4"><summary>Books I returned (<?= count($past) ?>)</summary><ul class="rows mx-n4">
+  <section class="block"><details class="fold border-0 life-in"><summary>Books I returned (<?= count($past) ?>)</summary><ul class="rows life-out">
     <?php foreach (array_slice($past, 0, 100) as $l): ?>
       <li><span class="row-main"><strong><?= sp_h($l['title']) ?></strong><small><?= sp_h($l['author']) ?></small></span><small class="text-muted"><?= date('j M Y', strtotime((string) $l['returned_on'])) ?></small></li>
     <?php endforeach; ?>
