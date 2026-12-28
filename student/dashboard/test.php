@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 if ($a = cbt_resume($pdo, $student, $id)) {
     $paper = cbt_paper($pdo, $a);
     quiz_page(['title' => $paper['title'], 'sub' => $test['subject'] . ' · ' . $full_name, 'key' => 't' . (int) $a['id'] . '-' . $user_id . '-' . (int) $a['started_at'], 'id' => (int) $a['id'],
-        'url' => 'test-save.php', 'page' => 'test.php?id=' . $id, 'left' => $paper['left'], 'questions' => $paper['questions'], 'count_leaving' => true, 'instructions' => $paper['instructions'],
+        'url' => 'test-save.php', 'page' => 'test.php?id=' . $id, 'left' => $paper['left'], 'questions' => $paper['questions'], 'count_leaving' => $test['kind'] !== 'practice', 'instructions' => $paper['instructions'],
         'words' => ['hand' => 'Hand in', 'ask' => 'Hand in your test?']]);
     exit;
 }
