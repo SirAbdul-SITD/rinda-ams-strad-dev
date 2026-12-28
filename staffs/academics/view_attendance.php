@@ -5,7 +5,7 @@ $page_title = 'View Student Attendance - Rinda AMS';
 // Only the classes this teacher is assigned to (the list the Class box shows).
 // Checked here, before the page and the export links below read class_id.
 $user_id = $_SESSION['user_id'];
-$stmt = $pdo->prepare('SELECT DISTINCT c.id, c.class FROM classes c INNER JOIN assigned_classes a ON c.id = a.class_id WHERE a.teacher_id = ? ORDER BY c.class');
+$stmt = $pdo->prepare('SELECT DISTINCT c.id, c.class, c.section_id + 0 AS sec FROM classes c INNER JOIN assigned_classes a ON c.id = a.class_id WHERE a.teacher_id = ? AND c.status = 1 ORDER BY sec, c.class');
 $stmt->execute([$user_id]);
 $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $notOwnClass = false;
