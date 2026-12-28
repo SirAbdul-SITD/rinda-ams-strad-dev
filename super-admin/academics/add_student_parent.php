@@ -674,7 +674,7 @@ if (isset($_POST['id'])) {
   <script src="../js/apps.js"></script>
 
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
+  <script src="../js/jquery.steps.min.js"></script>
   <script>
     $(document).ready(function () {
       // Define citiesByState object

@@ -102,6 +102,10 @@ try {
       s.height,
       s.weight,
       s.disorder,
+      s.allergies, s.health_info,
+      s.pickup_name1, s.pickup_relationship1, s.pickup_number1,
+      s.pickup_name2, s.pickup_relationship2, s.pickup_number2,
+      s.pickup_name3, s.pickup_relationship3, s.pickup_number3,
       s.status,
       c.class AS class_name
     FROM students s
@@ -123,6 +127,7 @@ $fees = null;
 $name = $photo = '';
 $owed = 0.0;
 if ($student) {
+  require_once __DIR__ . '/../../includes/student-record.php';
   require_once __DIR__ . '/../../includes/student-fees.php';
   $fees = student_fees_summary($pdo, (int) $student['id'], (string) $curr_session, (int) $term);
   $owed = $fees['owed'] + $fees['svc']['owed'];
@@ -266,6 +271,7 @@ if ($student) {
                   <h1 class="page-title mb-1"><?= e($name) ?></h1>
                   <span class="text-muted"><?= e((string) ($student['class_name'] ?? '') ?: 'No class') ?> &middot; <?= e((string) $student['admission_no']) ?></span>
                   <?php if ((int) $student['status'] !== 1): ?><span class="badge badge-danger ml-1">Disabled</span><?php endif; ?>
+                  <?= student_allergy_badge($student) ?>
                 </div>
               </div>
 
@@ -320,11 +326,13 @@ if ($student) {
 
               <?= student_fees_card($pdo, (int) $student['id'], (string) $curr_session, (int) $term, $fees) ?>
 
+              <?= student_health_card($student, $csrf) ?>
+
               <section class="block" id="studentDetails">
                 <header class="block-head"><h2>Personal details</h2></header>
                 <div class="block-body">
                   <dl class="kv">
-                    <?php foreach ($details as $label => $value): ?><dt><?= e($label) ?></dt><dd><?= e($value) ?></dd><?php endforeach; ?>
+                    <?php foreach ($details as $label => $value): ?><dt><?= e($label) ?></dt><dd><?= nl2br(e($value)) ?></dd><?php endforeach; ?>
                   </dl>
                   <?php if ($missing): ?>
                     <form class="mt-3" action="edit_student.php" method="post">

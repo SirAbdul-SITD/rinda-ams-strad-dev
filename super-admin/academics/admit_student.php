@@ -1,4 +1,5 @@
 <?php require('../settings.php');
+require_once __DIR__ . '/../../includes/student-record.php';
 $nowYear = (string) ($curr_session ?? '');
 $nowTerm = (int) ($term ?? 0);
 ?>
@@ -138,9 +139,7 @@ $nowTerm = (int) ($term ?? 0);
                           <div class="form-group">
                             <label for="student_gender">Gender *</label>
                             <select id="student_gender" name="student_gender" class="form-control required">
-                              <option value="">Select Gender</option>
-                              <option value="Male">Male</option>
-                              <option value="Female">Female</option>
+                              <?= student_options(STUDENT_GENDERS, '', 'Select Gender') ?>
                             </select>
                           </div>
                         </div>
@@ -158,10 +157,7 @@ $nowTerm = (int) ($term ?? 0);
                           <div class="form-group">
                             <label for="student_religion">Religion</label>
                             <select id="student_religion" name="student_religion" class="form-control">
-                              <option value="">Select Religion</option>
-                              <option value="Muslim">Muslim</option>
-                              <option value="Christian">Christian</option>
-                              <option value="Other">Other</option>
+                              <?= student_options(STUDENT_RELIGIONS, '', 'Select Religion') ?>
                             </select>
                           </div>
                         </div>
@@ -195,8 +191,7 @@ $nowTerm = (int) ($term ?? 0);
                           <div class="form-group">
                             <label for="student_country">Country</label>
                             <select id="student_country" name="student_country" class="form-control">
-                              <option value="Nigeria" selected>Nigerian</option>
-                              <!-- <option value="other">Other</option> -->
+                              <?= student_options(STUDENT_COUNTRIES, 'Nigeria', null) ?>
                             </select>
                           </div>
                         </div>
@@ -207,44 +202,7 @@ $nowTerm = (int) ($term ?? 0);
                           <div class="form-group">
                             <label for="student_state">State</label>
                             <select id="student_state" name="student_state" class="form-control">
-                              <option value="">Select State</option>
-                              <option value="FCT">FCT</option>
-                              <option value="Abia">Abia</option>
-                              <option value="Adamawa">Adamawa</option>
-                              <option value="Akwa Ibom">Akwa Ibom</option>
-                              <option value="Anambra">Anambra</option>
-                              <option value="Bauchi">Bauchi</option>
-                              <option value="Bayelsa">Bayelsa</option>
-                              <option value="Benue">Benue</option>
-                              <option value="Borno">Borno</option>
-                              <option value="Cross River">Cross River</option>
-                              <option value="Delta">Delta</option>
-                              <option value="Ebonyi">Ebonyi</option>
-                              <option value="Edo">Edo</option>
-                              <option value="Ekiti">Ekiti</option>
-                              <option value="Enugu">Enugu</option>
-                              <option value="Gombe">Gombe</option>
-                              <option value="Imo">Imo</option>
-                              <option value="Jigawa">Jigawa</option>
-                              <option value="Kaduna">Kaduna</option>
-                              <option value="Kano">Kano</option>
-                              <option value="Katsina">Katsina</option>
-                              <option value="Kebbi">Kebbi</option>
-                              <option value="Kogi">Kogi</option>
-                              <option value="Kwara">Kwara</option>
-                              <option value="Lagos">Lagos</option>
-                              <option value="Nasarawa">Nasarawa</option>
-                              <option value="Niger">Niger</option>
-                              <option value="Ogun">Ogun</option>
-                              <option value="Ondo">Ondo</option>
-                              <option value="Osun">Osun</option>
-                              <option value="Oyo">Oyo</option>
-                              <option value="Plateau">Plateau</option>
-                              <option value="Rivers">Rivers</option>
-                              <option value="Sokoto">Sokoto</option>
-                              <option value="Taraba">Taraba</option>
-                              <option value="Yobe">Yobe</option>
-                              <option value="Zamfara">Zamfara</option>
+                              <?= student_options(STUDENT_STATES, '', 'Select State') ?>
                             </select>
 
                           </div>
@@ -264,15 +222,7 @@ $nowTerm = (int) ($term ?? 0);
                           <div class="form-group">
                             <label for="student_bloodGroup">Blood Group</label>
                             <select id="student_bloodGroup" name="student_bloodGroup" class="form-control">
-                              <option value="">Select Blood Group</option>
-                              <option value="A+">A+</option>
-                              <option value="A-">A-</option>
-                              <option value="B+">B+</option>
-                              <option value="B-">B-</option>
-                              <option value="AB+">AB+</option>
-                              <option value="AB-">AB-</option>
-                              <option value="O+">O+</option>
-                              <option value="O-">O-</option>
+                              <?= student_options(STUDENT_BLOOD_GROUPS, '', 'Select Blood Group') ?>
                             </select>
                           </div>
 
@@ -280,7 +230,8 @@ $nowTerm = (int) ($term ?? 0);
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="student_height">Height (cm)</label>
-                            <input id="student_height" name="student_height" type="number" class="form-control">
+                            <input id="student_height" name="student_height" type="number" class="form-control" min="30" max="250" step="any"
+                              data-msg="Height must be from 30 to 250 cm.">
                           </div>
                         </div>
                       </div>
@@ -289,7 +240,8 @@ $nowTerm = (int) ($term ?? 0);
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="student_weight">Weight (kg)</label>
-                            <input id="student_weight" name="student_weight" type="number" class="form-control">
+                            <input id="student_weight" name="student_weight" type="number" class="form-control" min="2" max="250" step="any"
+                              data-msg="Weight must be from 2 to 250 kg.">
                           </div>
                         </div>
                       </div>
@@ -502,12 +454,30 @@ $nowTerm = (int) ($term ?? 0);
 
                   <input type="hidden" value="<?= htmlspecialchars($new_admission_no) ?>" name="admission_no">
                   <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+                  <input type="hidden" name="allow_duplicate" id="allowDuplicate" value="">
                 </form>
               </div> <!-- .card-body -->
             </div> <!-- .card -->
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
+
+      <!-- The same child again? -->
+      <div class="modal fade" id="twinModal" tabindex="-1" role="dialog" aria-labelledby="twinTitle" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="twinTitle">This child may already be on the list</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body" id="twinText"></div>
+            <div class="modal-footer">
+              <a class="btn btn-secondary" id="twinOpen" target="_blank" rel="noopener">Open that student</a>
+              <button type="button" class="btn btn-primary" id="twinAnyway">Admit anyway</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- Notifications modal -->
       <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
@@ -599,6 +569,19 @@ $nowTerm = (int) ($term ?? 0);
         window.scrollTo(0, 0);
       }
 
+      // The child may be on the list already: the office decides, on the last step.
+      function askTwin(r) {
+        $('#twinText').text(r.message);
+        $('#twinOpen').attr('href', 'student.php?admission_no=' + encodeURIComponent(r.twin));
+        $('#twinModal').modal('show');
+      }
+      $('#twinAnyway').on('click', function () {
+        $('#twinModal').modal('hide');
+        $('#allowDuplicate').val('1');
+        $('#wizard').steps('finish');
+        $('#allowDuplicate').val('');
+      });
+
       $("#wizard").steps({
         headerTag: "h3",
         bodyTag: "section",
@@ -629,6 +612,7 @@ $nowTerm = (int) ($term ?? 0);
             dataType: 'json',
             success: function (response) {
               if (response.success) { done(response); return; }
+              if (response.code === 'possible_duplicate') { askTwin(response); return; }
               displayPopup(response.message, false);
             },
             error: function (xhr) {

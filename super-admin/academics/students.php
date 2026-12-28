@@ -34,7 +34,7 @@ try {
       s.address,
       c.class AS class_name
     FROM students s
-    INNER JOIN classes c ON s.class_id = c.id
+    LEFT JOIN classes c ON s.class_id = c.id
     WHERE s.status = :status
     ORDER BY s.id ASC
   ";
@@ -172,7 +172,7 @@ try {
                           $last = (string) ($student['lastName'] ?? '');
                           $name = trim($first . ' ' . $last);
 
-                          $class_name = (string) ($student['class_name'] ?? '');
+                          $class_name = (string) ($student['class_name'] ?? 'No class');
                           $stu_gender = (string) ($student['gender'] ?? '');
                           $religion = (string) ($student['religion'] ?? '');
                           $address = (string) ($student['address'] ?? '');
