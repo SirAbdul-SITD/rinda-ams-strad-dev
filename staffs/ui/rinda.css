@@ -726,7 +726,9 @@ div.dataTables_wrapper div.dataTables_filter.has-pick{display:flex;flex-wrap:wra
   .event-title,.event-time{white-space:normal}.event-item{padding:.5rem .5rem .5rem .75rem;font-size:.875rem}
   .main-content .btn-group{max-width:100%;flex-wrap:wrap;gap:.5rem}.main-content .btn-group>.btn{border-radius:var(--r-md)!important;margin-left:0}
   .block-head{padding:1rem 1rem .5rem}.block-head>a:not(.btn){display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:flex-end;margin:-.75rem -.5rem;padding:0 .5rem}.block-body{padding:.25rem 1rem 1rem}
-  .rows>li,.rows>a,.rows>div{padding:.75rem 1rem;gap:.75rem}
+  /* what stands beside the words goes below them when there is no room (large text) */
+  .rows>li,.rows>a,.rows>div{flex-wrap:wrap;padding:.75rem 1rem;gap:.75rem}.rows>*>.row-main{flex:1 1 6rem}
+  .kid-links{flex-wrap:wrap}.kid-links a{flex:1 1 3.9rem}
   .rows .badge{font-size:.75rem}
   .hero{margin:-1rem -1rem 1rem;padding:1rem 1rem 1.5rem;border-radius:0 0 20px 20px}
   .hero-title{font-size:1.5rem}.hero-school{font-size:1.25rem}.hero-sub{font-size:1rem}
