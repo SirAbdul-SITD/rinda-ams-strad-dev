@@ -397,13 +397,14 @@ if (!function_exists('msg_ensure')) {
      * WhatsApps it if asked, logs it and redirects back (POST/redirect/GET).
      * $sender: ['type' => 'staff'|'admin'|'super-admin', 'id' => int, 'name' => string]
      * $teacherOnly: limit to parents of the sender's own pupils.
-     * Returns ['parent' => row|null, 'flash' => ['type','message']|null, 'csrf' => token].
+     * Returns ['parent' => row|null, 'flash' => ['type','message']|null, 'csrf' => token, 'typed' => fields|null].
      */
     function msg_parent_page(PDO $pdo, array $sender, bool $teacherOnly, string $school, string $mailFrom = ''): array
     {
         $csrf = (string) ($_SESSION['csrf_token'] ?? '');
         $flash = $_SESSION['mp_flash'] ?? null;
-        unset($_SESSION['mp_flash']);
+        $typed = is_array($_SESSION['mp_typed'] ?? null) ? $_SESSION['mp_typed'] : null;
+        unset($_SESSION['mp_flash'], $_SESSION['mp_typed']);
         $pid = (int) ($_POST['parent_id'] ?? $_GET['parent_id'] ?? 0);
         $parent = null;
         if ($pid > 0) {
@@ -420,10 +421,15 @@ if (!function_exists('msg_ensure')) {
         if (!$parent || !isset($_POST['send_message'])) {
             require_once __DIR__ . '/channels.php';
             return ['parent' => $parent, 'flash' => $flash, 'csrf' => $csrf, 'sms' => sms_configured(), 'whatsapp' => wa_configured(),
+                    // what was typed when the last try to this parent was refused, or null
+                    'typed' => $typed && (int) ($typed['parent_id'] ?? 0) === $pid ? array_filter($typed, 'is_string') : null,
                     'phone' => $parent ? chan_phone((string) $parent['phoneNumber']) !== '' : false];
         }
 
         $back = function (string $type, string $msg) use ($pid) {
+            if ($type !== 'success') { // not sent: the form comes back as it was typed
+                $_SESSION['mp_typed'] = array_intersect_key($_POST, array_flip(['parent_id', 'subject', 'message', 'email', 'sms', 'whatsapp']));
+            }
             $_SESSION['mp_flash'] = ['type' => $type, 'message' => $msg];
             header('Location: message-parent.php?parent_id=' . $pid, true, 303);
             exit;
@@ -438,6 +444,16 @@ if (!function_exists('msg_ensure')) {
         }
         $subject = mb_substr($subject, 0, 255);
         $body = mb_substr($body, 0, 10000);
+        // Words in braces are filled in here too, as in a message to a class
+        require_once __DIR__ . '/message-send.php';
+        if (($bad = msg_unknown_error($subject . "\n" . $body, 'parents', 'Take the word out.')) !== '') {
+            $back('danger', $bad);
+        }
+        if (msg_has_fields($subject . ' ' . $body)) {
+            [$one] = msg_people_fields($pdo, 'parents', [['id' => $pid, 'name' => trim($parent['firstName'] . ' ' . $parent['lastName'])]]);
+            $subject = mb_substr(msg_merge($subject, $one, $school), 0, 255);
+            $body = msg_merge($body, $one, $school);
+        }
         $wantEmail = !empty($_POST['email']);
         $wantSms = !empty($_POST['sms']);
         $wantWa = !empty($_POST['whatsapp']);

@@ -81,6 +81,9 @@ if (!isset(MESSAGE_AUDIENCES[$audience])) {
 if (trim($req['subject']) === '' || trim($req['body']) === '') {
     send_json(false, 'Subject and message are required.');
 }
+if (($bad = msg_unknown_error($req['subject'] . "\n" . $req['body'], $audience)) !== '') {
+    send_json(false, $bad);
+}
 
 [$files, $err] = msg_attachments_store($_FILES['attachments'] ?? []);
 if ($err !== '') {

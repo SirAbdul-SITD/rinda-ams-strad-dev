@@ -14,7 +14,8 @@ msg_ensure($pdo);
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $flash = $_SESSION['war_flash'] ?? null;
-unset($_SESSION['war_flash']);
+$draft = $_SESSION['war_draft'] ?? ['phone' => '', 'body' => ''];
+unset($_SESSION['war_flash'], $_SESSION['war_draft']);
 $unknownOnly = ($_GET['show'] ?? '') === 'unknown';
 $SCH['name'] = ($SCH['name'] ?? '') ?: ($school_name ?: 'the school');
 
@@ -41,6 +42,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'create', 'messages/whatsapp-replies', 'Replied on WhatsApp to an unknown number');
         }
         $set($res['ok'] ? 'success' : 'danger', $res['message']);
+        if (!$res['ok']) { // not sent: keep what was typed
+            $_SESSION['war_draft'] = ['phone' => $phone, 'body' => (string) ($_POST['body'] ?? '')];
+        }
     } elseif ($action === 'link') {
         $res = msg_wa_link_parent($pdo, $SCH, $phone, (int) ($_POST['parent_id'] ?? 0), !empty($_POST['save_number']), !empty($_POST['replace_number']));
         if ($res['ok']) {
@@ -131,7 +135,7 @@ rinda_ui_menu();
                       <input type="hidden" name="phone" value="<?= $h($phone) ?>">
                       <label class="small font-weight-bold" for="reply<?= $key ?>">Reply on WhatsApp</label>
                       <?php if ($open && wa_configured()): ?>
-                        <textarea class="form-control form-control-sm mb-2" id="reply<?= $key ?>" name="body" rows="2" maxlength="4000" required></textarea>
+                        <textarea class="form-control form-control-sm mb-2" id="reply<?= $key ?>" name="body" rows="2" maxlength="4000" required><?= $draft['phone'] === (string) $phone ? $h($draft['body']) : '' ?></textarea>
                         <button class="btn btn-sm btn-primary">Send reply</button>
                         <small class="text-muted d-block mt-1">Allowed until <?= $h(date('D g:ia', strtotime($t['last_in']) + 86400)) ?> (24 hours after their last message).</small>
                       <?php else: ?>
