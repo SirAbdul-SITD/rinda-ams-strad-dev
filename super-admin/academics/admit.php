@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once '../settings.php';
 require_once __DIR__ . '/admission-number.php';
+require_once __DIR__ . '/../../includes/student-record.php';
 
 header('Content-Type: application/json');
 
@@ -49,6 +50,23 @@ if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     admit_respond(false, 'Please enter a valid email address.', 422);
 }
 
+foreach ($fields as $input => $column) {
+    $label = STUDENT_FIELDS[$column] ?? null;
+    if ($label && $column !== 'class_id' && mb_strlen($post($input)) > $label[1]) {
+        admit_respond(false, "$label[0] is too long: at most $label[1] letters.", 422);
+    }
+}
+[$phone, $wrong] = phone_tidy($post('student_phoneNumber'));
+if ($wrong !== '') {
+    admit_respond(false, $wrong, 422);
+}
+[$height, $wrongHeight] = student_measure('height', $post('student_height'));
+[$weight, $wrongWeight] = student_measure('weight', $post('student_weight'));
+if ($wrongHeight . $wrongWeight !== '') {
+    admit_respond(false, $wrongHeight ?: $wrongWeight, 422);
+}
+$checked = ['student_phoneNumber' => $phone, 'student_height' => $height, 'student_weight' => $weight];
+
 $classId = (int) $post('class_id');
 $check = $pdo->prepare('SELECT COUNT(*) FROM classes WHERE id = ? AND status = 1');
 $check->execute([$classId]);
@@ -59,7 +77,7 @@ if (!$check->fetchColumn()) {
 $columns = [];
 $values = [];
 foreach ($fields as $input => $column) {
-    $v = $post($input);
+    $v = $checked[$input] ?? $post($input);
     $columns[] = "`$column`";
     $values[] = $v === '' ? null : $v;
 }
@@ -78,6 +96,14 @@ if (!empty($_POST['class']) && $second['2ndClass_id'] !== '') {
     }
     $columns[] = '`multiClass`';
     $values[] = 1;
+}
+
+// Ask before making a second record for the same child.
+if (empty($_POST['allow_duplicate']) && ($twin = student_twin($pdo, $post('student_firstName'), $post('student_lastName'), $post('student_dob')))) {
+    $sameDay = student_dob_iso($twin['dob']) === $post('student_dob');
+    admit_respond(false, student_twin_text($twin) . ' is already on the student list with the same name'
+        . ($sameDay ? ' and date of birth' : ', and no date of birth is recorded there') . '. Admit this child as a new student?', 200,
+        ['code' => 'possible_duplicate', 'twin' => (string) $twin['admission_no']]);
 }
 
 // Use the number shown on the form unless someone else has taken it meanwhile.
