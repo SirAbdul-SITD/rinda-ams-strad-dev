@@ -403,10 +403,10 @@ function cbt_clean(string $s): string
 }
 
 /** $page and $n: which open page sent this, and its how-manieth message. One that was overtaken on the way must not put an old answer back. */
-function cbt_save_answers(PDO $pdo, array $attempt, array $answers, string $page = '', int $n = 0): array
+function cbt_save_answers(PDO $pdo, array $attempt, array $answers, string $page = '', int $n = 0, array $ages = []): array
 {
     $questions = cbt_questions($pdo, (int) $attempt['test_id']);
-    return cbt_tx($pdo, static function () use ($pdo, $attempt, $answers, $questions, $page, $n) {
+    return cbt_tx($pdo, static function () use ($pdo, $attempt, $answers, $questions, $page, $n, $ages) {
         $a = cbt_rows($pdo, 'SELECT * FROM cbt_attempts WHERE id = ? FOR UPDATE', [(int) $attempt['id']])[0] ?? null;
         if (!$a || $a['submitted_at'] !== null) {
             throw new CbtError('This test has already been handed in.', 409);
@@ -429,7 +429,8 @@ function cbt_save_answers(PDO $pdo, array $attempt, array $answers, string $page
         // An answer that changes loses the mark and the comment it had: they belonged to the old one.
         $put = $pdo->prepare('INSERT INTO cbt_answers (attempt_id, question_id, answer, saved_at) VALUES (?, ?, ?, ?)
             ON DUPLICATE KEY UPDATE answer = VALUES(answer), saved_at = VALUES(saved_at), marks = NULL, by_teacher = 0, comment = NULL');
-        $saved = 0;
+        $times = array_column(cbt_rows($pdo, 'SELECT question_id, saved_at FROM cbt_answers WHERE attempt_id = ?', [(int) $a['id']]), 'saved_at', 'question_id');
+        $saved = $older = 0;
         $refused = [];
         foreach ($answers as $id => $value) {
             [$ok, $text] = in_array($id, $layout['q'], true) && isset($questions[$id]) ? cbt_answer_in($questions[$id], (array) ($layout['o'][$id] ?? []), $value) : [false, null];
@@ -437,12 +438,16 @@ function cbt_save_answers(PDO $pdo, array $attempt, array $answers, string $page
                 $refused[] = $id;
                 continue;
             }
+            if (isset($times[$id]) && is_int($ages[$id] ?? null) && (int) $times[$id] > $now - $ages[$id] + 30) { // kept on a device without network, and answered again on another one since
+                $older++;
+                continue;
+            }
             if (!array_key_exists($id, $have) ? $text !== null : $have[$id] !== $text) {
                 $put->execute([(int) $a['id'], $id, $text, $now]);
             }
             $saved++;
         }
-        return ['saved' => $saved, 'refused' => $refused, 'left' => max(0, (int) $a['ends_at'] - $now)];
+        return ['saved' => $saved, 'older' => $older, 'refused' => $refused, 'left' => max(0, (int) $a['ends_at'] - $now)];
     });
 }
 
@@ -520,12 +525,12 @@ function cbt_norm(string $s): string
     if (class_exists('Normalizer')) { // the same Yoruba, Igbo or French letter can be typed in two ways
         $s = Normalizer::normalize($s, Normalizer::FORM_C) ?: $s;
     }
-    $s = mb_strtolower(trim((string) preg_replace('/\s+/u', ' ', str_replace("\u{2212}", '-', $s))));
+    $s = mb_strtolower(trim((string) preg_replace('/\s+/u', ' ', strtr($s, ["\u{2212}" => '-', "\u{2013}" => '-', '*' => '×', '₀' => '0', '₁' => '1', '₂' => '2', '₃' => '3', '₄' => '4', '₅' => '5', '₆' => '6', '₇' => '7', '₈' => '8', '₉' => '9']))));
     $t = (string) preg_replace('/^[\s"\'“”‘’(\[]+(?=\S)|(?<=\S)[\s.,;:!?"\'“”‘’)\]]+$/u', '', $s);
     $t = (string) preg_replace('/\s*([-+*\/=.,:×÷])\s*(?=\d)/u', '$1', $t); // "x - 1" is "x-1"
-    $t = (string) preg_replace('/(?<=\p{L}\p{L})-(?=\d)/u', '', $t); // "covid-19" is "covid 19"
+    $t = (string) preg_replace('/(?<=\p{L}\p{L})[-,.](?=\d)|(?<=\d),(?=\d{3}(?!\d))/u', '', $t); // "covid-19" is "covid 19"
     $t = (string) preg_replace('/(?<!\d)\s|\s(?!\d)/u', '', $t);
-    $t = (string) preg_replace_callback('/(?<!\p{L})(\p{L}?)([-\/*])(?=\p{L}(?!\p{L}))/u', static fn($m) => $m[1] . ['-' => "\u{2212}", '/' => "\u{2215}", '*' => "\u{2217}"][$m[2]], $t); // "-x", "a/b": algebra, not punctuation
+    $t = (string) preg_replace_callback('/(?<!\p{L})(\p{L}?)([-\/])(?=\p{L}(?!\p{L})|\()/u', static fn($m) => $m[1] . ['-' => "\u{2212}", '/' => "\u{2215}"][$m[2]], $t); // "-x", "a/b": algebra, not punctuation
     $t = (string) preg_replace('/(?<!\d)\p{P}(?!\d)/u', '', $t);
     return $t !== '' ? $t : $s;
 }

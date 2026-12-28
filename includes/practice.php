@@ -147,27 +147,35 @@ function pr_open(PDO $pdo, array $student): ?array
 }
 
 /** Saves [place => option number as text, or null]. Returns the places that were refused. */
-function pr_save(PDO $pdo, array $round, array $answers): array
+function pr_save(PDO $pdo, array $round, array $answers, string $page = '', int $n = 0): array
 {
-    return cbt_tx($pdo, static function () use ($pdo, $round, $answers) {
+    return cbt_tx($pdo, static function () use ($pdo, $round, $answers, $page, $n) {
         $r = cbt_rows($pdo, 'SELECT * FROM practice_rounds WHERE id = ? FOR UPDATE', [(int) $round['id']])[0] ?? null;
         if (!$r || $r['finished_at'] !== null || ($r['ends_at'] !== null && (int) $r['ends_at'] + CBT_GRACE < time())) {
             throw new CbtError('This round is over.', 409);
         }
         $items = pr_items($r);
         $have = pr_answers($r);
+        $sent = (array) (json_decode((string) $r['answers'], true)['sent'] ?? []); // as in cbt_save_answers()
+        if ($page !== '' && $answers) {
+            if ($n <= (int) ($sent[$page] ?? 0)) {
+                return [];
+            }
+            unset($sent[$page]);
+            $sent = array_slice($sent, -4, null, true) + [$page => $n];
+        }
         $refused = [];
-        foreach ($answers as $n => $v) {
-            $order = $items[(int) $n - 1][2] ?? [];
+        foreach ($answers as $place => $v) {
+            $order = $items[(int) $place - 1][2] ?? [];
             if ($v === null || $v === '') {
-                unset($have[$n]);
+                unset($have[$place]);
             } elseif (is_string($v) && ctype_digit($v) && in_array((int) $v, $order, true)) {
-                $have[$n] = (int) $v;
+                $have[$place] = (int) $v;
             } else {
-                $refused[] = $n;
+                $refused[] = $place;
             }
         }
-        $pdo->prepare('UPDATE practice_rounds SET answers = ? WHERE id = ?')->execute([json_encode((object) $have), (int) $r['id']]);
+        $pdo->prepare('UPDATE practice_rounds SET answers = ? WHERE id = ?')->execute([json_encode((object) ($have + ($sent ? ['sent' => $sent] : []))), (int) $r['id']]);
         return $refused;
     });
 }
@@ -361,6 +369,7 @@ const QUIZ_REVIEW_CSS = <<<'CSS'
   .qr-note{margin:.75rem 0 0;padding:.75rem 1rem;border-radius:var(--r-md);background:var(--surface-2)}
   .quiz-score{padding:1.5rem;text-align:center}.quiz-score strong{display:block;font-size:2.5rem;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .quiz-score p{margin:.25rem 0 0;color:var(--text-2)}.quiz-score progress{display:block;width:100%;max-width:20rem;height:10px;margin:1rem auto 0;accent-color:var(--accent)}
+.quiz-score progress{appearance:none;border:0;border-radius:5px;overflow:hidden;background:var(--surface-3)}.quiz-score progress::-webkit-progress-bar{background:var(--surface-3)}.quiz-score progress::-webkit-progress-value{background:var(--accent)}.quiz-score progress::-moz-progress-bar{background:var(--accent)}
   .quiz-rules{margin:0 0 1.25rem;padding:0;list-style:none}.quiz-rules li{display:flex;gap:.75rem;padding:.5rem 0}.quiz-rules .fe{flex:none;margin-top:.2rem;color:var(--text-3)}
   .quiz-text{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch}
   @media (max-width:767.98px){.qr{padding:1.25rem 1rem}}

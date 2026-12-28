@@ -49,7 +49,7 @@ if (isset($_GET['print'])) {
     require_once __DIR__ . '/../../includes/report-card-ui.php';
     require_once __DIR__ . '/../includes/result-print.php';
     if (rf_ready($pdo)) {
-        $o = ['logo' => '../app.php?f=logo', 'image' => 'result.php?f='] + rf_options($pdo, 'student');
+        $o = ['logo' => '../app.php?f=logo', 'photos' => '../photo.php?f=', 'image' => 'result.php?f='] + rf_options($pdo, 'student');
         $set = student_card_clean(parent_report_card_set($pdo, $student, $year, $t, $o));
         if ($set['cards']) {
             ob_start(static fn(string $html): string => str_replace('../assets/images/logo.jpg', '../app.php?f=logo', $html)); // the tab icon

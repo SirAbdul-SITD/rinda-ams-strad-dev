@@ -20,7 +20,8 @@ try {
     }
     $lost = 0;
     try {
-        $saved = cbt_save_answers($pdo, $a, $answers, preg_match('/^p[a-z0-9]{1,12}$/', $p = is_string($_POST['page'] ?? null) ? $_POST['page'] : '') ? $p : '', (int) (is_scalar($_POST['n'] ?? null) ? $_POST['n'] : 0));
+        $saved = cbt_save_answers($pdo, $a, $answers, preg_match('/^p[a-z0-9]{1,12}$/', $p = is_string($_POST['page'] ?? null) ? $_POST['page'] : '') ? $p : '', (int) (is_scalar($_POST['n'] ?? null) ? $_POST['n'] : 0),
+            (array) json_decode(is_string($_POST['ages'] ?? null) ? $_POST['ages'] : '', true));
     } catch (CbtError $e) {
         // Handed in or over. Answers that are stored already (the reply was lost on the way) are not lost.
         $questions = cbt_questions($pdo, (int) $a['test_id']);
@@ -36,7 +37,7 @@ try {
         quiz_answer(['ok' => true, 'done' => true, 'lost' => $lost, 'message' => 'This test is handed in already', 'to' => 'test-result.php?id=' . (int) $a['id']]);
     }
     $out = ['ok' => true, 'left' => $saved['left'], 'refused' => array_map('strval', $saved['refused'])];
-    if (!empty($_POST['full'])) {
+    if (!empty($_POST['full']) || !empty($saved['older'])) {
         $out['values'] = (object) array_column(cbt_paper($pdo, $a)['questions'], 'value', 'id');
     }
     quiz_answer($out);

@@ -434,7 +434,7 @@ if (!function_exists('asg_ui_post')) {
                     <?php endif; ?></td>
                   <td><select class="custom-select custom-select-sm asg-status" name="status[<?= $sid ?>]" aria-label="Status for <?= asg_h($p['name']) ?>"><option value="">–</option>
                     <?php foreach (ASG_STATUSES as $k => $label): ?><option value="<?= $k ?>"<?= $p['status'] === $k ? ' selected' : '' ?>><?= asg_h($label) ?></option><?php endforeach; ?></select></td>
-                  <td><input class="form-control form-control-sm" name="score[<?= $sid ?>]" placeholder="Score" type="number" min="0" max="<?= $fmt($max) ?>" step="any" inputmode="decimal" value="<?= $p['score'] !== null ? $fmt($p['score']) : '' ?>" aria-label="Score for <?= asg_h($p['name']) ?>"></td>
+                  <td><input class="form-control form-control-sm" name="score[<?= $sid ?>]" placeholder="Score" inputmode="decimal" oninput="var v=this.value.trim().replace(',','.');this.setCustomValidity(v===''||/^\d*\.?\d*$/.test(v)&&v<=<?= $fmt($max) ?>?'':'Type a score from 0 to <?= $fmt($max) ?>.')" value="<?= $p['score'] !== null ? $fmt($p['score']) : '' ?>" aria-label="Score for <?= asg_h($p['name']) ?>"></td>
                   <td style="min-width:180px"><input class="form-control form-control-sm" name="comment[<?= $sid ?>]" placeholder="<?= $forWhom ?>" maxlength="500" value="<?= asg_h($p['comment'] ?? '') ?>" aria-label="Comment for <?= asg_h($p['name']) ?>"></td>
                 </tr>
                 <?php if (sp_ready($pdo) && isset($subs[$sid]) && ($typed = asg_typed_text($subs[$sid])) !== null): ?>

@@ -29,7 +29,10 @@ function cbt_image_save(?array $file): ?string
         throw new CbtError('The picture has too many dots. Please make it smaller first.');
     }
     @ini_set('memory_limit', '256M'); // a phone photo opened up takes about 100 MB
-    if (!function_exists('imagecreatefromstring') || !($img = @imagecreatefromstring((string) file_get_contents($file['tmp_name'])))) {
+    if (!function_exists('imagecreatefromstring')) {
+        throw new CbtError('This server cannot take pictures yet: ask your web host to switch on the PHP extension "gd". Save the question without the picture for now.');
+    }
+    if (!($img = @imagecreatefromstring((string) file_get_contents($file['tmp_name'])))) {
         throw new CbtError('This picture could not be read. Please try another one.');
     }
     $jpg = $info[2] === IMAGETYPE_JPEG;

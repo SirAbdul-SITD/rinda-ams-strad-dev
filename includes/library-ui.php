@@ -456,7 +456,7 @@ function library_asked_row(array $viewer, array $l): string
 {
     $id = (int) $l['id'];
     $free = max(0, (int) $l['copies'] - (int) $l['lent']);
-    return '<details class="fold life-in"><summary><span class="row-main"><strong>' . sp_h($l['title']) . '</strong><small class="d-block text-muted">' . sp_h($l['name'] . ' · ' . $l['class']) . ' · asked ' . date('j M', strtotime((string) $l['asked_at'])) . '</small></span><span class="badge badge-'
+    return '<details class="fold life-in"><summary><span class="row-main"><strong>' . sp_h($l['title']) . '</strong><small class="d-block text-muted">' . sp_h($l['name'] ? $l['name'] . ' · ' . $l['class'] : 'Former student') . ' · asked ' . date('j M', strtotime((string) $l['asked_at'])) . '</small></span><span class="badge badge-'
         . ($free ? 'success ml-auto">' . $free . ' in the library' : 'secondary ml-auto">All out') . '</span></summary><p class="text-muted">' . ($l['shelf'] ? 'Shelf ' . sp_h($l['shelf']) . ' · ' : '') . '<a href="' . sp_h($viewer['self']) . '?student=' . (int) $l['student_id'] . '">All books of this student</a></p>'
         . '<div class="d-flex flex-wrap align-items-end" style="gap:.75rem 1.5rem">' . ($free ? life_form('approve', ['id' => $id], library_back_field() . '<label for="due' . $id . '">Return date</label><div class="d-flex" style="gap:.5rem"><input class="form-control" type="date" id="due' . $id . '" name="due" required min="' . date('Y-m-d')
             . '" value="' . date('Y-m-d', strtotime('+' . LIFE_LOAN_DAYS . ' days')) . '"><button class="btn btn-primary">Approve</button></div>') : '<p class="mb-0">It can be approved when a copy comes back.</p>')

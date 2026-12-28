@@ -24,12 +24,12 @@ function pins_students(PDO $pdo, int $classId): array
 /** PINs made in the last 15 minutes by this person: [student id => PIN]. */
 function pins_fresh(int $classId): array
 {
-    $f = $_SESSION['sp_slips'] ?? null;
+    $f = $_SESSION['sp_slips'][$classId] ?? null;
     if (!is_array($f) || $f['at'] < time() - 900) {
-        unset($_SESSION['sp_slips']);
+        unset($_SESSION['sp_slips'][$classId]);
         return [];
     }
-    return $f['class'] === $classId ? $f['pins'] : [];
+    return $f['pins'];
 }
 
 function pins_ui_post(PDO $pdo, array $viewer): void
@@ -70,7 +70,7 @@ function pins_ui_post(PDO $pdo, array $viewer): void
         error_log('student pins: ' . $e->getMessage());
         sp_back($here, 'The PINs could not be saved. Please try again.', 'danger');
     }
-    $_SESSION['sp_slips'] = ['at' => time(), 'class' => $classId, 'pins' => $new + pins_fresh($classId)];
+    $_SESSION['sp_slips'][$classId] = ['at' => time(), 'pins' => $new + pins_fresh($classId)];
     sp_log($pdo, $viewer, 'Student PINs made', $classes[$classId]['class'] . ': ' . count($new) . (count($new) === 1 ? ' (student #' . array_key_first($new) . ')' : ' students'));
     sp_back($here . '&slips=1', count($new) === 1 ? 'The new PIN is below. The old one no longer works.' : count($new) . ' PINs are ready. Print the slips now: they can be read only for the next 15 minutes.');
 }
@@ -103,6 +103,11 @@ function pins_ui_html(PDO $pdo, array $viewer): string
     $class = $classes[$classId];
     $rows = pins_students($pdo, $classId);
     $fresh = pins_fresh($classId);
+    foreach ($rows as $s) { // replaced or changed since: that PIN no longer works
+        if (isset($fresh[$s['id']]) && (!$s['must_change'] || strtotime((string) $s['set_at']) > $_SESSION['sp_slips'][$classId]['at'])) {
+            unset($fresh[$s['id']]);
+        }
+    }
     if (isset($_GET['print']) && $fresh) {
         pins_print($viewer, $class['class'], array_filter($rows, static fn($s) => isset($fresh[$s['id']])), $fresh);
         exit;

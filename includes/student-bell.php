@@ -30,9 +30,9 @@ if (!function_exists('student_news')) {
         $out['homework'] = $try(static function () use ($pdo, $me, $today) {
             require_once __DIR__ . '/assignments.php';
             asg_ensure($pdo);
-            $due = array_filter(asg_for_student($pdo, $me), static fn($a) => $a['due_date'] && $a['due_date'] >= $today && !$a['sub_id'] && $a['my_score'] === null
+            $due = array_filter(asg_for_student($pdo, $me), static fn($a) => $a['due_date'] && !$a['sub_id'] && $a['my_score'] === null
                 && !in_array($a['my_status'], ['done', 'late', 'excused'], true));
-            usort($due, static fn($x, $y) => strcmp($x['due_date'], $y['due_date']));
+            usort($due, static fn($x, $y) => [$x['due_date'] < $today, $x['due_date']] <=> [$y['due_date'] < $today, $y['due_date']]); // late ones last
             return $due;
         });
         if (sp_feature($pdo, 'tests')) {

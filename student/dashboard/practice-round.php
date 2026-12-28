@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $refused = [];
         $lost = 0;
         try {
-            $refused = pr_save($pdo, $mine, $answers);
+            $refused = pr_save($pdo, $mine, $answers, preg_match('/^p[a-z0-9]{1,12}$/', $p = is_string($_POST['page'] ?? null) ? $_POST['page'] : '') ? $p : '', (int) (is_scalar($_POST['n'] ?? null) ? $_POST['n'] : 0));
         } catch (CbtError $e) {
             $have = pr_answers($mine);
             foreach ($answers as $n => $v) {

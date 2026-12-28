@@ -727,7 +727,10 @@ if (!function_exists('asg_ensure')) {
         if (!in_array($ext, $images, true) && !in_array($ext, ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt'], true)) {
             return $msg;
         }
-        $mime = (string) ((new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']) ?: '');
+        $mime = (string) (@(new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']) ?: '');
+        if ($mime === '') { // the web host's open_basedir leaves out the folder where uploads arrive
+            $msg = 'The server of the school cannot read photos and PDF files at the moment. Please tell the school. Nothing was handed in.';
+        }
         if (in_array($ext, $images, true)) {
             $isPicture = strpos($mime, 'image/') === 0 && $mime !== 'image/svg+xml';
             // Some servers do not recognise iPhone HEIC photos.

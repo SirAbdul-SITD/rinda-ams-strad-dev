@@ -313,7 +313,7 @@ if (!function_exists('sp_ready')) {
     {
         $p = (string) ($student['photo'] ?? '');
         return $p !== '' && basename($p) === $p && preg_match('/\.(jpe?g|png|gif|webp)$/i', $p) && is_file(dirname(__DIR__) . '/uploads/student-profiles/' . $p)
-            ? $toRoot . 'uploads/student-profiles/' . rawurlencode($p) : '';
+            ? (($_SESSION['portal'] ?? '') === 'student' ? substr($toRoot, 3) . 'photo.php?f=' : $toRoot . 'uploads/student-profiles/') . rawurlencode($p) : '';
     }
 
     // ---------- Who teaches whom ----------

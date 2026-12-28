@@ -30,7 +30,7 @@
   clean(false);
 
   // ---------- Questions ----------
-  var qs = [], byId = {}, saved = {}, dirty = {}, flags = {}, at = 0, over = false, gone = false;
+  var qs = [], byId = {}, saved = {}, dirty = {}, when = {}, flags = {}, at = 0, over = false, gone = false;
   each(box.querySelectorAll('[data-q]'), function (sec, i) {
     var q = { id: sec.getAttribute('data-q'), type: sec.getAttribute('data-type'), el: sec, i: i, fields: sec.querySelectorAll('.qz-opt input, input.form-control, textarea') };
     qs.push(q); byId[q.id] = q;
@@ -64,7 +64,7 @@
     var v = JSON.stringify(read(q));
     if (v === saved[q.id] && !has(dirty, q.id)) { return; }
     if (!size(dirty)) { since = Date.now(); }
-    if (dirty[q.id] !== v) { dirty[q.id] = v; put('a' + q.id, v); }
+    if (dirty[q.id] !== v) { dirty[q.id] = v; put('a' + q.id, v); when[q.id] = [Date.now(), steady()]; put('t' + q.id, String(Date.now())); }
     paint(q);
     if (!failing) { state(''); }
     later(wait);
@@ -169,14 +169,18 @@
     if (s.textContent !== t) { s.textContent = t; }
     s.className = 'qz-state' + (bad ? ' is-bad' : '');
   }
+  function age(k) { // seconds since this answer was given; the smaller of two clocks, because the clock of a phone can jump
+    var w = when[k], t = Date.now() - (w ? w[0] : +get('t' + k) || Date.now());
+    return Math.max(0, Math.round((w ? Math.min(t, steady() - w[1]) : t) / 1000));
+  }
   function send() {
     if (xhr || gone) { return; }
     clearTimeout(timer); timer = 0;
-    var batch = {}, answers = {}, k, leaving = left, body, x = new XMLHttpRequest(), ended = false, wantFull = full;
+    var batch = {}, answers = {}, ages = {}, k, leaving = left, body, x = new XMLHttpRequest(), ended = false, wantFull = full;
     if (handing || over) { each(qs, function (q) { var v = get('a' + q.id); if (v !== null && !has(dirty, q.id)) { dirty[q.id] = v; } }); } // what another tab could not send
-    for (k in dirty) { if (has(dirty, k)) { batch[k] = dirty[k]; answers[k] = JSON.parse(dirty[k]); } }
+    for (k in dirty) { if (has(dirty, k)) { batch[k] = dirty[k]; answers[k] = JSON.parse(dirty[k]); ages[k] = age(k); } }
     body = 'id=' + C.id + '&do=' + (handing ? 'submit' : over ? 'time' : 'save') + '&csrf_token=' + encodeURIComponent(token)
-      + '&answers=' + encodeURIComponent(JSON.stringify(answers)) + (leaving ? '&left=' + leaving : '') + (wantFull ? '&full=1' : '')
+      + '&answers=' + encodeURIComponent(JSON.stringify(answers)) + '&ages=' + encodeURIComponent(JSON.stringify(ages)) + (leaving ? '&left=' + leaving : '') + (wantFull ? '&full=1' : '')
       + '&page=' + page + '&n=' + (++number); // the server passes over a message that comes after a later one
     xhr = x;
     function end(d) { // d: the server's answer, or null when there was none
@@ -195,7 +199,7 @@
       if (d.done) { finished(d, size(dirty) + (d.lost || 0)); return; }
       each(d.refused || [], function (id) { if (byId[id]) { note('Your answer to question ' + (byId[id].i + 1) + ' could not be saved. Please answer it again.'); write(byId[id], null); saved[id] = 'null'; paint(byId[id]); } });
       if (d.left !== undefined && d.left !== null) { clock(d.left); }
-      if (d.values && wantFull) { full = false; take(d.values); }
+      if (d.values) { if (wantFull) { full = false; } take(d.values); } // also when a newer answer came from another device
       state('');
       if (over || handing) { later(1000); } else if (size(dirty)) { later(300); } else if (C.left !== null) { later(30000); } // the time may have been changed by the teacher
     }

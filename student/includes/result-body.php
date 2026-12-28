@@ -145,6 +145,9 @@ $gradeText = fn($total) => preg_replace('/^&#0?39;(.*?)&#0?39;/', '$1', grade_la
 
                       <div class="row align-items-center">
                         <div class="col-12 col-md-3 text-center mb-5">
+                          <?php if (($_SESSION['portal'] ?? '') === 'student'): ?>
+                          <?= ui_avatar($student['firstName'] . ' ' . $student['lastName'], sp_photo($student), 'xl') ?>
+                          <?php else: ?>
                           <span class="avatar avatar-xl mb-2">
                             <?php
                             if ($student['photo'] == null) {
@@ -157,6 +160,7 @@ $gradeText = fn($total) => preg_replace('/^&#0?39;(.*?)&#0?39;/', '$1', grade_la
                               <img src="<?= htmlspecialchars($SCH['site_url']) ?>/uploads/student-profiles/<?= htmlspecialchars(rawurlencode((string) $student['photo']), ENT_QUOTES, 'UTF-8') ?>" alt="Profile picture" class="avatar-img rounded-circle">
                             <?php } ?>
                           </span>
+                          <?php endif; ?>
                           <div class="col-12">
                             <h5 class="mt-3 student-name">
                               <?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8') ?>
