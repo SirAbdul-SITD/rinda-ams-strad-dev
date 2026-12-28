@@ -100,11 +100,13 @@ return [
   KEY idx_student (student_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci",
 
+    // answer: single and multi keep the numbers of the chosen options as JSON ([0,2]). by_teacher 1 = the marks were given by the teacher.
     'cbt_answers' => "CREATE TABLE IF NOT EXISTS cbt_answers (
   attempt_id INT NOT NULL,
   question_id INT NOT NULL,
   answer TEXT NULL,
   marks DECIMAL(6,2) NULL,
+  by_teacher TINYINT(1) NOT NULL DEFAULT 0,
   comment VARCHAR(500) NULL,
   saved_at INT NOT NULL,
   PRIMARY KEY (attempt_id, question_id)

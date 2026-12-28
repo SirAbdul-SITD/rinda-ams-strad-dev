@@ -1369,6 +1369,7 @@ CREATE TABLE IF NOT EXISTS cbt_answers (
   question_id INT NOT NULL,
   answer TEXT NULL,
   marks DECIMAL(6,2) NULL,
+  by_teacher TINYINT(1) NOT NULL DEFAULT 0,
   comment VARCHAR(500) NULL,
   saved_at INT NOT NULL,
   PRIMARY KEY (attempt_id, question_id)
