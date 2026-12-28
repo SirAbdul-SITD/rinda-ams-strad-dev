@@ -1,14 +1,65 @@
 <?php require('db.php');
 
+// The status page opens for the reference number AND the email it was started
+// with, so nobody can look up a family's application by guessing numbers.
 if (isset($_POST['ref'])) {
-  $ref = $_POST['ref'];
-  $_SESSION['ref'] = $ref;
-} elseif (isset($_SESSION['ref'])) {
-  $ref = $_SESSION['ref'];
-} else {
-  header('Location: index.php');
+  $lookupEmail = trim((string) ($_POST['email'] ?? ''));
+  // Wrong guesses are counted on the server, per email and per address
+  // (includes/login-guard.php), and in this browser's session. Older
+  // references are just GHA_<time>, so without a limit somebody who knows a
+  // family's email could try numbers until one opens their application.
+  $guardFile = __DIR__ . '/../includes/login-guard.php';
+  if (is_file($guardFile)) {
+    require_once $guardFile;
+  }
+  $useGuard = function_exists('login_guard_wait') && function_exists('login_guard_fail');
+  // The database compares emails without regard to capitals or accents ("é" is
+  // "e"), so wrong tries are counted against the address as it is stored.
+  // Counted against what was typed, every spelling of a family's email had its
+  // own 8 tries.
+  $guardEmail = $lookupEmail;
+  try {
+    $ge = $pdo->prepare('SELECT MIN(LOWER(email)) FROM applications WHERE LOWER(email) = LOWER(?)');
+    $ge->execute([$lookupEmail]);
+    $storedEmail = $ge->fetchColumn();
+    if (is_string($storedEmail) && $storedEmail !== '') {
+      $guardEmail = $storedEmail;
+    }
+  } catch (Throwable $e) {
+    error_log('application status guard: ' . $e->getMessage());
+  }
+  $_SESSION['status_misses'] = array_values(array_filter((array) ($_SESSION['status_misses'] ?? []), fn($t) => $t > time() - 900));
+  // The count kept in this browser only decides when the server-side guard is
+  // missing: a shared computer at the admissions desk must not be locked for
+  // everybody after a few families mistype their numbers.
+  if ($useGuard ? login_guard_wait('application', $guardEmail) > 0 : count($_SESSION['status_misses']) >= 8) {
+    $_SESSION['status_error'] = 'Too many wrong attempts. Please wait 15 minutes and try again, or contact the school.';
+    header('Location: index.php');
+    exit;
+  }
+  $st = $pdo->prepare('SELECT ref FROM applications WHERE ref = ? AND LOWER(email) = LOWER(?) LIMIT 1');
+  $st->execute([trim((string) $_POST['ref']), $lookupEmail]);
+  $found = $st->fetchColumn();
+  if ($found === false) {
+    $_SESSION['status_misses'][] = time();
+    if ($useGuard) {
+      login_guard_fail('application', $guardEmail);
+    }
+    $_SESSION['status_error'] = 'We could not find an application with that reference number and email. Please check both and try again.';
+    header('Location: index.php');
+    exit;
+  }
+  session_regenerate_id(true);
+  $_SESSION['ref'] = $found;
+  // Opened with a normal address, so Back and refresh never ask to send the form again.
+  header('Location: application-status.php');
+  exit;
 }
-
+$ref = (string) ($_SESSION['ref'] ?? '');
+if ($ref === '') {
+  header('Location: index.php');
+  exit;
+}
 
 $query = "SELECT * FROM applications WHERE ref = ?";
 $stmt = $pdo->prepare($query);
@@ -16,8 +67,9 @@ $stmt->execute([$ref]);
 $application_info = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$application_info) {
-  // throw new Exception("Invalid Application Reference Number");
+  unset($_SESSION['ref']);
   header('Location: index.php');
+  exit;
 }
 
 $c_id = $application_info['class_id'];
@@ -27,21 +79,18 @@ $stmt = $pdo->prepare($query);
 $stmt->execute([$application_info['class_id']]);
 $class = $stmt->fetch(PDO::FETCH_ASSOC);
 
-$ap_class = $class['class'];
+$ap_class = $class['class'] ?? 'Not chosen yet';
 
 
 $secQuery = "SELECT section_id FROM classes WHERE id = ?";
 $sec = $pdo->prepare($secQuery);
 $sec->execute([$application_info['class_id']]);
 $section = $sec->fetch(PDO::FETCH_ASSOC);
-$section_id = $section['section_id'];
+$section_id = $section['section_id'] ?? null;
 
 
-if ($section_id == 3) {
-  $amount = '5,000';
-} else {
-  $amount = '15,000';
-}
+// Settings > School & Term > Application fee
+$amount = school_application_fee_text($SCH, $section_id);
 
 
 $comment = '';
@@ -52,7 +101,7 @@ if ($application_info['status'] == 'Initiated') {
 } elseif ($application_info['status'] == 'Submitted') {
   $progress = 40;
   $color = 'black';
-  $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of $amount to Grithall Academy Ltd, Account Number: 0003166996 at Jaiz Bank. Thank you for choosing us.";
+  $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of ₦$amount to {$SCH['bank_sentence']}. Thank you for choosing us.";
 } elseif ($application_info['status'] == 'Paid') {
   $progress = 60;
   $color = 'blue';
@@ -64,7 +113,7 @@ if ($application_info['status'] == 'Initiated') {
 } elseif ($application_info['status'] == 'Admitted') {
   $progress = 100;
   $color = 'green';
-  $comment = "Congratulations! We are thrilled to inform you that your application has been successful, and you have been admitted to our institution. Welcome to the Grithall Academy family! Please await further details on your admission status and instructions for class payment. We look forward to having you with us.";
+  $comment = "Congratulations! We are thrilled to inform you that your application has been successful, and you have been admitted to our institution. Welcome to the {$SCH['name']} family! Please await further details on your admission status and instructions for class payment. We look forward to having you with us.";
 } elseif ($application_info['status'] == 'Rejected') {
   $progress = 100;
   $color = 'red';
@@ -80,8 +129,8 @@ if ($application_info['status'] == 'Initiated') {
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Rinda AMS - Rinda AMS</title>
+  <link rel="icon" href="logo.jpg">
+  <title>Application status | <?= htmlspecialchars((string) ($SCH['name'] ?? 'Rinda AMS')) ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="css/simplebar.css">
   <!-- Fonts CSS -->
@@ -166,7 +215,7 @@ if ($application_info['status'] == 'Initiated') {
                   <div class="row align-items-center">
                     <div class="col-md-3 text-center mb-5">
                       <strong>
-                        <h1><?= $application_info['status'] ?></h1>
+                        <h1><?= htmlspecialchars((string) $application_info['status'], ENT_QUOTES, 'UTF-8') ?></h1>
                       </strong>
                       <div class="col">
                         <div class="small mb-2 d-flex">
@@ -181,8 +230,8 @@ if ($application_info['status'] == 'Initiated') {
                     <div class="col">
                       <div class="row align-items-center">
                         <div class="col-md-7">
-                          <h4 class="mb-1"><?= $application_info['student_firstName'] . ' ' . $application_info['student_lastName']; ?></h4>
-                          <p class=" mb-3"><span class="badge badge-dark"><?= $class['class'] ?></span></p>
+                          <h4 class="mb-1"><?= htmlspecialchars(trim($application_info['student_firstName'] . ' ' . $application_info['student_lastName']) ?: 'Application ' . $ref, ENT_QUOTES, 'UTF-8') ?></h4>
+                          <p class=" mb-3"><span class="badge badge-dark"><?= htmlspecialchars((string) $ap_class, ENT_QUOTES, 'UTF-8') ?></span></p>
                         </div>
                         <div class="col">
                         </div>
@@ -200,10 +249,15 @@ if ($application_info['status'] == 'Initiated') {
                           </div>
                         </div>
                         <div class="col">
+                          <?php // This address and these numbers belong to the first school; any other school shows its own saved address.
+                          if (school_info_is_first_school($SCH['name'] ?? '')): ?>
                           <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>No. 1 JD Abubakar Close, Harmony Estate, Off Panaf Drive, Dawaki Abuja</p>
                           <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+234 809 907 2019</p>
                           <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+234 905 140 9256</p>
-                          <p class="mb-2"><i class="fa fa-envelope me-3"></i>grithallacademy@gmail.com</p>
+                          <?php elseif (trim((string) ($SCH['address'] ?? '')) !== ''): ?>
+                          <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i><?= htmlspecialchars((string) $SCH['address'], ENT_QUOTES, 'UTF-8') ?></p>
+                          <?php endif; ?>
+                          <p class="mb-2"><i class="fa fa-envelope me-3"></i><?= htmlspecialchars($SCH['email']) ?></p>
                         </div>
                       </div>
 
@@ -215,7 +269,7 @@ if ($application_info['status'] == 'Initiated') {
 
             <div class="card my-4" id="revealDetails" style="display: none;">
               <div class="card-header">
-                <strong><?= $ap_class ?> Invoices</strong>
+                <strong><?= htmlspecialchars((string) $ap_class, ENT_QUOTES, 'UTF-8') ?> Invoices</strong>
               </div>
               <div class="card-body">
 
@@ -303,7 +357,9 @@ if ($application_info['status'] == 'Initiated') {
                         </tr>
                     <?php endforeach;
                     } catch (Exception $e) {
-                      echo '<tr><td colspan="7" style="color: red;">Error: ' . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . '</td></tr>';
+                      // No class chosen yet, or the school has not set this class's fees.
+                      error_log('admissions fees table: ' . $e->getMessage());
+                      echo '<tr><td colspan="6" class="text-muted">The fees for this class will show here once the school publishes them.</td></tr>';
                     }
                     ?>
                   </tbody>
@@ -525,15 +581,6 @@ if ($application_info['status'] == 'Initiated') {
   </script>
 
   <script src="js/apps.js"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 
   <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
@@ -566,6 +613,7 @@ if ($application_info['status'] == 'Initiated') {
 
       // Function to populate city dropdown based on selected state
       function populateCities(stateSelect, citySelect) {
+        if (!stateSelect || !citySelect) return; // no city list on this page
         const selectedState = stateSelect.value;
         // Clear previous options
         citySelect.innerHTML = "<option value=''>Select City</option>";

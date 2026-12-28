@@ -8,19 +8,16 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Disable Student | Rinda AMS</title>
+  <title>Active and disabled students | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
@@ -34,7 +31,6 @@
       transform: scale(1.05);
     }
 
-
     .popup {
       position: fixed;
       top: 20px;
@@ -46,7 +42,6 @@
       display: flex;
       align-items: center;
       background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
       color: #fff;
     }
 
@@ -71,7 +66,6 @@
       }
     }
 
-
     @media (min-width: 768px) {
       .mobile {
         display: none;
@@ -79,83 +73,30 @@
       }
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    <?php include 'sidebar.php'; ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
 
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="mb-2 page-title">Disable Students</h2>
+            <div class="phead">
+              <div>
+                <h1 class="page-title">Active and disabled students</h1>
+                <p>A disabled student is taken off class lists, marks and new invoices. Nothing is deleted: switch the student on again at any time.</p>
               </div>
             </div>
 
             <div class="row my-4">
-              <!-- Small table -->
               <div class="col-md-12">
                 <div class="card shadow">
                   <div class="card-body">
-                    <!-- table -->
-                    <table class="table datatables" id="dataTable-1">
+                    <table class="table datatables no-fold" id="dataTable-1">
                       <thead>
                         <tr>
                           <th>#</th>
@@ -163,182 +104,58 @@
                           <th>Name</th>
                           <th>Class</th>
                           <th>Gender</th>
-                          <th>Action</th>
+                          <th>Status</th>
                         </tr>
                       </thead>
                       <tbody>
                         <?php
-                        // Assuming you have already established a PDO connection named $pdo
-                        
-                        // SQL query to fetch student data along with class information
+                        // Only show active/non-removed students if you want:
+                        // WHERE s.status IN (0,1) (depending on your meaning). Keeping your original query logic.
                         $sql = "SELECT s.*, c.class
-                        FROM students s
-                        INNER JOIN classes c ON s.class_id = c.id";
+                          FROM students s
+                          INNER JOIN classes c ON s.class_id = c.id";
 
                         $stmt = $pdo->prepare($sql);
                         $stmt->execute();
                         $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                        // Output the student data in the table
-                        foreach ($students as $index => $student) {
-                          ?>
+                        foreach ($students as $index => $student) { ?>
                           <tr>
-                            <td>
-                              <?= $index + 1; ?>
-                            </td>
-                            <td>
-                              <?= $student['admission_no']; ?>
-                            </td>
-                            <td>
-                              <?= $student['firstName'] . ' ' . $student['lastName']; ?>
-                            </td>
-                            <td>
-                              <?= $student['class'] ?>
-                            </td>
-                            <td>
-                              <?= $student['gender']; ?>
-                            </td>
+                            <td><?= $index + 1; ?></td>
+                            <td><?= htmlspecialchars((string) $student['admission_no']); ?></td>
+                            <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName']); ?></td>
+                            <td><?= htmlspecialchars((string) $student['class']); ?></td>
+                            <td><?= htmlspecialchars((string) $student['gender']); ?></td>
                             <td>
                               <div class="custom-control custom-switch">
-                                <input type="checkbox" <?= $student['status'] == 1 ? 'checked' : ''; ?>
-                                  class="custom-control-input student-status-toggle" id="student-<?= $student['id']; ?>"
-                                  data-student-id="<?= $student['id']; ?>">
-                                <label class="custom-control-label" for="student-<?= $student['id']; ?>"></label>
+                                <input type="checkbox" <?= (int) $student['status'] === 1 ? 'checked' : '' ?>
+                                  class="custom-control-input student-status-toggle"
+                                  id="student-<?= (int) $student['id']; ?>" data-student-id="<?= (int) $student['id']; ?>"
+                                  data-name="<?= htmlspecialchars(trim($student['firstName'] . ' ' . $student['lastName']), ENT_QUOTES, 'UTF-8'); ?>"
+                                  aria-label="<?= htmlspecialchars(trim($student['firstName'] . ' ' . $student['lastName']), ENT_QUOTES, 'UTF-8'); ?> is active">
+                                <label class="custom-control-label" for="student-<?= (int) $student['id']; ?>"><?= (int) $student['status'] === 1 ? 'Active' : 'Disabled' ?></label>
                               </div>
                             </td>
                           </tr>
-                          <?php
-                        }
-                        ?>
-
+                        <?php } ?>
                       </tbody>
-
                     </table>
                   </div>
                 </div>
-              </div> <!-- simple table -->
-            </div> <!-- end section -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
 
       <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
 
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../administration/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    </main>
+  </div>
 
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
@@ -346,72 +163,50 @@
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
+
   <script>
-    //Function to display a popup message
-    function displayPopup(message, success) {
-      var popup = document.createElement('div');
-      popup.className = 'popup ' + (success ? 'success' : 'error');
+    (function () {
+      var csrf = <?= json_encode((string) ($_SESSION['csrf_token'] ?? ''), JSON_HEX_TAG | JSON_HEX_AMP) ?>;
 
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
-      var icon = document.createElement('i');
-      icon.className = iconClass;
-      popup.appendChild(icon);
+      function show(box, on) {
+        box.checked = on;
+        box.nextElementSibling.textContent = on ? 'Active' : 'Disabled';
+      }
 
-      var text = document.createElement('span');
-      text.textContent = message;
-      popup.appendChild(text);
+      function save(box, on) {
+        show(box, on);
+        box.disabled = true;
+        $.ajax({
+          type: 'POST',
+          url: 'switch_student_status.php',
+          data: { studentId: box.dataset.studentId, status: on ? 1 : 0, csrf_token: csrf },
+          dataType: 'json'
+        }).done(function (r) {
+          if (!r.success) { failed(box, on, r.message); return; }
+          var t = rindaToast(box.dataset.name + ' is now ' + (on ? 'active' : 'disabled'), 'ok');
+          var undo = document.createElement('button');
+          undo.type = 'button';
+          undo.className = 'toast-undo';
+          undo.textContent = 'Undo';
+          undo.addEventListener('click', function () { t.remove(); save(box, !on); });
+          t.insertBefore(undo, t.lastElementChild);
+        }).fail(function (x) {
+          failed(box, on, x.responseJSON && x.responseJSON.message);
+        }).always(function () { box.disabled = false; });
+      }
 
-      document.body.appendChild(popup);
+      function failed(box, on, why) {
+        show(box, !on);
+        rindaToast(box.dataset.name + ' was not changed. ' + (why || 'Check your connection and try again.'), 'bad');
+      }
 
-      setTimeout(function () {
-        popup.remove();
-      }, 5000);
-    }
-
-
-    document.addEventListener("DOMContentLoaded", function () {
-      // Use event delegation to handle dynamically added checkboxes
       document.addEventListener('change', function (event) {
-        // Check if the event target is a checkbox with the class 'student-status-toggle'
-        if (event.target.classList.contains('student-status-toggle')) {
-          const checkbox = event.target;
-          const studentId = checkbox.dataset.studentId; // Get the student ID from the data attribute
-          const status = checkbox.checked ? 1 : 0; // Get the new status of the student
-
-          // Send AJAX request to switch student status
-          $.ajax({
-            type: 'POST',
-            url: 'switch_student_status.php',
-            data: {
-              studentId: studentId,
-              status: status
-            },
-            dataType: 'json',
-            success: function (response) {
-              if (response.success) {
-                displayPopup(response.message, true);
-              } else {
-                // If the request fails, revert the checkbox to its previous state
-                checkbox.checked = !checkbox.checked;
-                displayPopup(response.message, false);
-              }
-            },
-            error: function () {
-              // If an error occurs, revert the checkbox to its previous state
-              checkbox.checked = !checkbox.checked;
-              alert('Error occurred during request. Please try again.');
-            }
-          });
-        }
+        if (event.target.classList.contains('student-status-toggle')) save(event.target, event.target.checked);
       });
-    });
-
+    })();
   </script>
-
 
   <script>
     $('#dataTable-1').DataTable({
@@ -422,18 +217,8 @@
       ]
     });
   </script>
-  <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
 
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
+  <script src="../js/apps.js"></script>
 </body>
 
 </html>

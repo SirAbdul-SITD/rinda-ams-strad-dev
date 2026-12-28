@@ -7,6 +7,7 @@ if (isset($_GET['ref'])) {
   $ref = $_SESSION['ref'];
 } else {
   header('Location: index.php');
+  exit;
 }
 
 
@@ -16,58 +17,78 @@ $stmt->execute([$ref]);
 $application_info = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$application_info) {
-  // throw new Exception("Invalid Application Reference Number");
+  // Unknown reference (e.g. a stale one left in the session): back to the list.
+  unset($_SESSION['ref']);
   header('Location: index.php');
+  exit;
 }
 
 
 $query = "SELECT class From classes WHERE id = ?";
 $stmt = $pdo->prepare($query);
 $stmt->execute([$application_info['class_id']]);
-$class = $stmt->fetch(PDO::FETCH_ASSOC);
+$class = $stmt->fetch(PDO::FETCH_ASSOC) ?: ['class' => '']; // no class chosen yet on a started application
 
 
 $secQuery = "SELECT section_id FROM classes WHERE id = ?";
 $sec = $pdo->prepare($secQuery);
 $sec->execute([$application_info['class_id']]);
 $section = $sec->fetch(PDO::FETCH_ASSOC);
-$section_id = $section['section_id'];
+$section_id = $section['section_id'] ?? null;
 
 
-if ($section_id == 3) {
-  $amount = '5,000';
-} else {
-  $amount = '15,000';
+// Settings > School & Term > Application fee
+$amount = school_application_fee_text($SCH, $section_id);
+
+$h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+$app = $application_info;
+$status = (string) $app['status'];
+$name = trim($app['student_firstName'] . ' ' . $app['student_lastName']) ?: 'Applicant';
+$applied = $app['apply_datetime'] ? date('j M Y', strtotime((string) $app['apply_datetime'])) : '';
+$tones = ['Submitted' => 'warning', 'Paid' => 'info', 'Interviewed' => 'info', 'Admitted' => 'success', 'Rejected' => 'danger'];
+$comment = [
+  'Initiated' => "Started $applied. The form is not filled in yet: the parent does that on the admissions portal, with reference {$app['ref']}.",
+  'Submitted' => "Submitted $applied. " . ($amount !== '0' ? "The application fee of ₦$amount is not confirmed yet." : 'Waiting for your review.'),
+  'Paid' => "Submitted $applied. The application fee is confirmed. The next step is the interview.",
+  'Interviewed' => "Submitted $applied. The interview is done. Grant admission, or change the status if the child was not successful.",
+  'Admitted' => "Submitted $applied. Admission has been granted and the child is on the students list.",
+  'Rejected' => "Submitted $applied. This application was not successful.",
+][$status] ?? "Submitted $applied.";
+$canAdmit = $status !== 'Admitted' && $class['class'] !== ''; // as on the Applications list: a class must have been chosen
+$schoolName = (string) ($SCH['name'] ?: 'the school');
+
+$day = fn($v) => $v && !str_starts_with((string) $v, '0000') ? date('j F Y', strtotime((string) $v)) : '';
+$person = fn(string $k) => trim($app[$k . '_firstName'] . ' ' . $app[$k . '_lastName']);
+$pickup = fn(int $i) => implode(', ', array_filter(array_map('trim', [(string) $app["pickup_name$i"], (string) $app["pickup_relationship$i"], (string) $app["pickup_number$i"]])));
+$parentAnswers = fn(string $k) => ['Name' => $person($k), 'Phone number' => $app[$k . '_number'], 'Email' => $app[$k . '_email'], 'State of origin' => $app[$k . '_state'],
+  'Job' => $app[$k . '_job'], 'Office address' => $app[$k . '_office'], 'Parenting style at home' => $app[$k . '_ps']];
+$groups = [
+  'Child' => ['Name' => $person('student'), 'Class applied for' => $class['class'], 'Gender' => $app['student_gender'], 'Date of birth' => $day($app['student_dob']),
+    'Nationality' => $app['student_country'], 'State of origin' => $app['student_state'], 'Place of origin' => $app['student_origin'], 'Home address' => $app['student_address'],
+    'Position in the family' => $app['student_pos_in_family'], 'Previous school' => $app['student_prev_school'], 'Languages' => $app['student_languages'],
+    'Juz memorised' => $app['student_juz_memorised'], 'Knows the huruf' => $app['student_kyh'], "Can blend the Qur'an" => $app['student_quran'],
+    'Likes' => $app['student_likes'], 'Dislikes' => $app['student_dislikes'], "How they heard about $schoolName" => $app['referrer'], "Why they want to join $schoolName" => $app['rfj']],
+  'Father' => $parentAnswers('father'),
+  'Mother' => $parentAnswers('mother'),
+  'Health' => ['Genotype' => $app['student_genotype'], 'Blood group' => $app['student_bloodGroup'], 'Allergies' => $app['student_allergies'],
+    'Learning difficulty' => $app['student_learning_disorder'], 'Health information' => $app['student_health_info']],
+  'Emergency and pickup' => ['Emergency contact' => implode(', ', array_filter([(string) $app['emergency_name'], (string) $app['emergency_number']])),
+    'Pickup person 1' => $pickup(1), 'Pickup person 2' => $pickup(2), 'Pickup person 3' => $pickup(3)],
+];
+foreach ($groups as $title => $answers) {
+  $groups[$title] = array_filter(array_map(fn($v) => trim((string) $v), $answers), fn($v) => $v !== '');
 }
+$groups = array_filter($groups);
 
-
-$comment = '';
-if ($application_info['status'] == 'Initiated') {
-  $progress = 20;
-  $color = 'red';
-  $comment = "Thank you for initiating your application with us. We appreciate your interest. Please proceed by filling in the form to continue the application process.";
-} elseif ($application_info['status'] == 'Submitted') {
-  $progress = 40;
-  $color = 'black';
-  $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of $amount to Grithall Academy Ltd, Account Number: 0003166996 at Jaiz Bank. Thank you for choosing us.";
-} elseif ($application_info['status'] == 'Paid') {
-  $progress = 60;
-  $color = 'blue';
-  $comment = "We are pleased to inform you that your application fee payment has been received and confirmed. Your application is now under review. Kindly await further communication from our admission team regarding the interview date.";
-} elseif ($application_info['status'] == 'Interviewed') {
-  $progress = 80;
-  $color = 'gold';
-  $comment = "Great news! Your interview has been conducted successfully. Now, please await your admission status and further instructions on the class payment process. We appreciate your participation in the interview.";
-} elseif ($application_info['status'] == 'Admitted') {
-  $progress = 100;
-  $color = 'green';
-  $comment = "Congratulations! We are thrilled to inform you that your application has been successful, and you have been admitted to our institution. Welcome to the Grithall Academy family! Please await further details on your admission status and instructions for class payment. We look forward to having you with us.";
-} elseif ($application_info['status'] == 'Rejected') {
-  $progress = 100;
-  $color = 'red';
-  $comment = "We regret to inform you that your application for admission has been unsuccessful. We appreciate your interest in our institution and wish you the best in your future endeavors.";
+// Documents the applicant uploaded on the admissions form.
+$docs = [];
+try {
+  $dq = $pdo->prepare('SELECT id, filename, create_datetime FROM application_uploads WHERE ref = ? ORDER BY id');
+  $dq->execute([$ref]);
+  $docs = $dq->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+  error_log('application documents: ' . $e->getMessage());
 }
-
 ?>
 <!doctype html>
 <html lang="en">
@@ -78,19 +99,16 @@ if ($application_info['status'] == 'Initiated') {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Student Applications | Rinda AMS</title>
+  <title>Student Applications | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
@@ -148,1193 +166,144 @@ if ($application_info['status'] == 'Initiated') {
       }
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <form class="form-inline mr-auto searchform text-muted">
-        <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"
-          placeholder="Type something..." aria-label="Search">
-      </form>
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-            <span class="dot dot-md bg-success"></span>
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/avatars/face-1.jpg" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;"><?= $full_name; ?></p>
-              <strong><?= $account_type; ?></strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item text-muted" href="#">Profile</a>
-            <a class="dropdown-item text-muted" href="#">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.html">
-            <svg version="1.1" id="logo" class="navbar-brand-img brand-sm" xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 120 120" xml:space="preserve">
-              <g>
-                <polygon class="st0" points="78,105 15,105 24,87 87,87 	" />
-                <polygon class="st0" points="96,69 33,69 42,51 105,51 	" />
-                <polygon class="st0" points="78,33 15,33 24,15 87,15 	" />
-              </g>
-            </svg>
-          </a>
-        </div>
-        <!-- <div class="btn-box w-100 mt-4 mb-1">
-          <a href="../" class="btn mb-2 btn-primary btn-lg btn-block">
-            <i class="fe fe-arrow-left fe-12 mx-2"></i><span class="small">Back To Dashboard</span>
-          </a>
-        </div> -->
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-              </i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="students.php">
-              <i class="fe fe-users fe-16"></i>
-              <span class="ml-3 item-text">Students</span>
-              </i>
-            </a>
-          </li>
-
-
-
-
-          <!-- Acadmics -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Academics</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="classes.php">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">Class</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="section.php">
-                <i class="fe fe-copy fe-16"></i>
-                <span class="ml-3 item-text">Section</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="subjects.php">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">Subject</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="class_management.php">
-                <i class="fe fe-fast-forward fe-16"></i>
-                <span class="ml-3 item-text">Class Management</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-          <!-- Admission -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Admission</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="admit_student.php">
-                <i class="fe fe-user-plus fe-16"></i>
-                <span class="ml-3 item-text">Admit New Student</span>
-                </i>
-              </a>
-            </li>
-            <!-- <li class="nav-item">
-              <a class="nav-link" href="enroll_student.php">
-                <i class="fe fe-user-plus fe-16"></i>
-                <span class="ml-3 item-text">Enroll into Islamiyyah</span>
-                </i>
-              </a>
-            </li> -->
-            <li class="nav-item active">
-              <a class="nav-link text-primary" href="applications.php">
-                <i class="fe fe-file-plus fe-16"></i>
-                <span class="ml-3 item-text">Student Applications</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="admissions.php">
-                <i class="fe fe-file-text fe-16"></i>
-                <span class="ml-3 item-text">Admitted Students</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="parents.php">
-                <i class="fe fe-zoom-in fe-16"></i>
-                <span class="ml-3 item-text">Manage Student Parents</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-
-          <!-- Extra -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extra</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-slash fe-16"></i>
-                <span class="ml-3 item-text">Disable Students</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="export-data.php">
-                <i class="fe fe-printer fe-16"></i>
-                <span class="ml-3 item-text">Students Export</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-      </nav>
-    </aside>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
 
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
-          <div class="col-10">
-            <h3 class="page-title">Application Status</h3>
-            <p>View the status of this application and form data</p>
-
-            <div class="card my-4">
-              <div class="card profile shadow">
-                <div class="card-body my-4">
-                  <div class="row align-items-center">
-                    <div class="col-md-3 text-center mb-5">
-                      <strong>
-                        <h1><?= $application_info['status'] ?></h1>
-                      </strong>
-                      <div class="col">
-                        <div class="small mb-2 d-flex">
-                          <span class="text-muted flex-fill text-left">Progress</span>
-                          <span class="text-muted"><?= $progress ?>%</span>
-                        </div>
-                        <div class="progress" style="height: 2px;">
-                          <div class="progress-bar" role="progressbar"
-                            style="width: <?= $progress ?>%; background-color: <?= $color ?>"
-                            aria-valuenow="<?= $progress ?>%" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col">
-                      <div class="row align-items-center">
-                        <div class="col-md-7">
-                          <h4 class="mb-1">
-                            <?= $application_info['student_firstName'] . ' ' . $application_info['student_lastName']; ?>
-                          </h4>
-                          <p class=" mb-3"><span class="badge badge-dark"><?= $class['class'] ?></span></p>
-                        </div>
-                        <div class="col">
-                        </div>
-                      </div>
-                      <div class="row mb-4">
-                        <div class="col-md-7">
-                          <p class="text-muted h5 mb-2"> <?= $comment; ?> </p>
-                          <div class="col">
-                            <?php if ($application_info['status'] == 'Initiated') { ?>
-                              <a href="application.php" class=" w-100">
-                                <button type="button" class="btn mb-2 btn-primary w-100">Fill Application Form</button>
-                              </a> <?php } else { ?>
-                              <button type="button" class="btn btn-primary w-100" id="reveal">Reveal Application
-                                Form</button>
-                            <?php } ?>
-                          </div>
-                        </div>
-                        <div class="col">
-                          <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>No. 1 JD Abubakar Close, Harmony
-                            Estate, Off Panaf Drive, Dawaki Abuja</p>
-                          <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+234 809 907 2019</p>
-                          <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+234 905 140 9256</p>
-                          <p class="mb-2"><i class="fa fa-envelope me-3"></i>grithallacademy@gmail.com</p>
-                        </div>
-                      </div>
-
-                    </div>
-                  </div> <!-- / .row- -->
-                </div> <!-- / .card-body - -->
-              </div> <!-- / .card- -->
-            </div> <!-- / .col- -->
-
-            <div class="card my-4" id="revealDetails" style="display: none;">
-              <div class="card-header">
-                <strong>Admission Form</strong>
+          <div class="col-12">
+            <div class="phead">
+              <div>
+                <h1 class="page-title"><?= $h($name) ?></h1>
+                <p><?= $class['class'] !== '' ? 'Applying for ' . $h($class['class']) . ' &middot; ' : '' ?><?= $h($app['ref']) ?> <span class="badge badge-<?= $tones[$status] ?? 'secondary' ?> ml-1"><?= $h($status) ?></span></p>
+                <p><?= $h($comment) ?></p>
               </div>
-              <div class="card-body">
-                <form id="application-form">
-                  <div id="wizard">
-
-
-                    <h3>Student's Info</h3>
-                    <section>
-                      <div class="row">
-                        <!-- Personal Information -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_firstName">First Name *</label>
-                            <input id="student_firstName" name="student_firstName" type="text" class="form-control"
-                              disabled required value="<?= $application_info['student_firstName'] ?>">
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_lastName">Last Name *</label>
-                            <input id="student_lastName" name="student_lastName" type="text" class="form-control"
-                              disabled required value="<?= $application_info['student_lastName'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="row">
-                        <!-- Gender and Date of Birth -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_gender">Gender *</label>
-                            <select id="student_gender" name="student_gender" class="form-control" disabled required>
-                              <option selected value="<?= $application_info['student_gender'] ?>">
-                                <?= $application_info['student_gender'] ?>
-                              </option>
-
-                            </select>
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_dob">Date of Birth *</label>
-                            <input id="student_dob" name="student_dob" type="date" class="form-control" disabled
-                              required value="<?= $application_info['student_dob'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="row">
-                        <!-- Address and City -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_country">Nationality *</label>
-                            <select id="student_country" name="student_country" class="form-control" disabled required>
-                              <option value="Nigeria" selected>Nigerian</option>
-
-                            </select>
-                          </div>
-                        </div>
-
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_state">State of origin*</label>
-                            <select id="student_state" name="student_state" class="form-control" disabled required>
-                              <option selected value="<?= $application_info['student_state'] ?>">
-                                <?= $application_info['student_state'] ?>
-                              </option>
-
-                            </select>
-
-                          </div>
-                        </div>
-
-
-                      </div>
-
-                      <div class="row">
-                        <!-- State and Country -->
-
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_origin">Place of origin *</label>
-                            <input id="student_origin" name="student_origin" type="text" class="form-control" disabled
-                              required value="<?= $application_info['student_origin'] ?>">
-                          </div>
-                        </div>
-
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_address">Residential address *</label>
-                            <input id="student_address" name="student_address" type="text" class="form-control" disabled
-                              required value="<?= $application_info['student_address'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-
-                      <div class="row">
-                        <!-- Height and Weight -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_pos_in_family">Position in the family *</label>
-                            <input id="student_pos_in_family" name="student_pos_in_family" type="number"
-                              class="form-control" disabled required
-                              value="<?= $application_info['student_pos_in_family'] ?>">
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_prev_school">Previous school</label>
-                            <input id="student_prev_school" name="student_prev_school" type="text" class="form-control"
-                              disabled value="<?= $application_info['student_prev_school'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-
-                      <div class="row">
-                        <!-- Height and Weight -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="class_id">Applying class *</label>
-                            <select id="class_id" disabled class="form-control select1" name="class_id" required>
-                              <option value="<?= $class ?>"><?= $class['class'] ?></option>
-                            </select>
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_juz_memorised">Juz memorised *</label>
-                            <input id="student_juz_memorised" name="student_juz_memorised" type="text"
-                              class="form-control" disabled required
-                              value="<?= $application_info['student_juz_memorised'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-
-                      <div class="row">
-                        <!-- Religion and Blood Group -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_kyh">Know your huruf? *</label>
-                            <select id="student_kyh" name="student_kyh" class="form-control" disabled required>
-                              <option value="<?= $application_info['student_kyh'] ?>">
-                                <?= $application_info['student_kyh'] ?>
-                              </option>
-
-                            </select>
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_quran">Can blend the Qur'an? *</label>
-                            <select id="student_quran" name="student_quran" class="form-control" disabled required>
-                              <option value="<?= $application_info['student_quran'] ?>">
-                                <?= $application_info['student_quran'] ?>
-                              </option>
-
-                            </select>
-                          </div>
-                        </div>
-                      </div>
-
-
-                      <div class="row">
-                        <!-- Height and Weight -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_languages">Language(s) child can speak *</label>
-                            <textarea id="student_languages" name="student_languages" class="form-control" disabled
-                              required><?= $application_info['student_languages'] ?></textarea>
-                          </div>
-                        </div>
-
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="referrer">How did you know about GHA? *</label>
-                            <textarea id="referrer" name="referrer" class="form-control" disabled
-                              required><?= $application_info['referrer'] ?></textarea>
-                          </div>
-                        </div>
-                      </div>
-
-
-                      <div class="row">
-                        <!-- Height and Weight -->
-                        <div class="col-md-12">
-                          <div class="form-group">
-                            <label for="rfj">Reason(s) for joining GHA *</label>
-                            <textarea id="rfj" name="rfj" class="form-control" disabled
-                              required><?= $application_info['rfj'] ?></textarea>
-                          </div>
-                        </div>
-                      </div>
-
-
-                      <div class="row">
-                        <!-- Height and Weight -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_genotype">Genotype *</label>
-                            <input id="student_genotype" name="student_genotype" type="text" class="form-control"
-                              disabled required value="<?= $application_info['student_genotype'] ?>">
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_bloodGroup">Blood Group *</label>
-                            <select id="student_bloodGroup" name="student_bloodGroup" class="form-control" disabled
-                              required>
-                              <option value="<?= $application_info['student_bloodGroup'] ?>">
-                                <?= $application_info['student_bloodGroup'] ?>
-                              </option>
-
-                            </select>
-                          </div>
-
-                        </div>
-                      </div>
-
-                      <div class="row">
-                        <!-- Height and Weight -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_likes">Likes *</label>
-                            <textarea id="student_likes" name="student_likes" class="form-control" disabled
-                              required><?= $application_info['student_likes'] ?></textarea>
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_dislikes">Dislikes *</label>
-                            <textarea id="student_dislikes" name="student_dislikes" class="form-control" disabled
-                              required><?= $application_info['student_dislikes'] ?></textarea>
-                          </div>
-                        </div>
-                      </div>
-
-
-                      <div class="row">
-                        <!-- Height and Weight -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_allergies">Allergies *</label>
-                            <textarea id="student_allergies" name="student_allergies" class="form-control" disabled
-                              required><?= $application_info['student_allergies'] ?></textarea>
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="student_learning_disorder">Any Leaning difficulty? *</label>
-                            <textarea id="student_learning_disorder" name="student_learning_disorder"
-                              class="form-control" disabled
-                              required><?= $application_info['student_learning_disorder'] ?></textarea>
-                          </div>
-                        </div>
-                      </div>
-
-
-                      <div class="row">
-                        <!-- Height and Weight -->
-                        <div class="col-md-12">
-                          <div class="form-group">
-                            <label for="student_health_info">All vital health information *</label>
-                            <textarea id="student_health_info" name="student_health_info" class="form-control" disabled
-                              required><?= $application_info['student_health_info'] ?></textarea>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Help Text -->
-                      <div class="row">
-                        <div class="col-md-12">
-                          <div class="help-text text-muted">(*) Mandatory</div>
-                        </div>
-                      </div>
-                    </section>
-
-
-                    <h3>Parents Info</h3>
-
-                    <span id="father">
-                      <b class="mb-3">Father Info</b>
-                      <div class="row">
-                        <!-- Personal Information -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="father_firstName">First Name *</label>
-                            <input id="father_firstName" name="father_firstName" type="text" class="form-control"
-                              disabled required value="<?= $application_info['father_firstName'] ?>">
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="father_lastName">Last Name *</label>
-                            <input id="father_lastName" name="father_lastName" type="text" class="form-control" disabled
-                              required value="<?= $application_info['father_lastName'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="row">
-                        <!-- Personal Information -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="father_number">Phone Number *</label>
-                            <input id="father_number" name="father_number" type="number" class="form-control" disabled
-                              required value="<?= $application_info['father_number'] ?>">
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="father_email">Email Address *</label>
-                            <input id="father_email" name="father_email" type="email" class="form-control" disabled
-                              required value="<?= $application_info['father_email'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="row">
-                        <!-- Address and City -->
-
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="father_state">State of origin *</label>
-                            <select id="father_state" name="father_state" class="form-control" disabled required>
-                              <option value="<?= $application_info['father_state'] ?>">
-                                <?= $application_info['father_state'] ?>
-                              </option>
-
-                            </select>
-
-                          </div>
-                        </div>
-
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="father_job">Job description *</label>
-                            <input id="father_job" name="father_job" type="text" class="form-control" disabled required
-                              value="<?= $application_info['father_job'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="row">
-                        <!-- Height and Weight -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="father_office">Office Address *</label>
-                            <textarea id="father_office" name="father_office" class="form-control" disabled
-                              required><?= $application_info['father_office'] ?></textarea>
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="father_ps">Parenting style adopted at home *</label>
-                            <textarea id="father_ps" name="father_ps" class="form-control" disabled
-                              required><?= $application_info['father_ps'] ?></textarea>
-                          </div>
-                        </div>
-                      </div>
-                    </span>
-
-                    <span id="mother" class="mb-3">
-                      <b class="mb-3">Mother Info</b>
-                      <div class="row">
-                        <!-- Personal Information -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="mother_firstName">First Name *</label>
-                            <input id="mother_firstName" name="mother_firstName" type="text" class="form-control"
-                              disabled required value="<?= $application_info['mother_firstName'] ?>">
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="mother_lastName">Last Name *</label>
-                            <input id="mother_lastName" name="mother_lastName" type="text" class="form-control" disabled
-                              required value="<?= $application_info['mother_lastName'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="row">
-                        <!-- Personal Information -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="mother_number">Phone Number *</label>
-                            <input id="mother_number" name="mother_number" type="number" class="form-control" disabled
-                              required value="<?= $application_info['mother_number'] ?>">
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="mother_email">Email Address *</label>
-                            <input id="mother_email" name="mother_email" type="email" class="form-control" disabled
-                              required value="<?= $application_info['mother_email'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="row">
-                        <!-- Address and City -->
-
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="mother_state">State of origin*</label>
-                            <select id="mother_state" name="mother_state" class="form-control" disabled required>
-                              <option value="<?= $application_info['mother_state'] ?>">
-                                <?= $application_info['mother_state'] ?>
-                              </option>
-
-                            </select>
-
-                          </div>
-                        </div>
-
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="mother_job">Job description *</label>
-                            <input id="mother_job" name="mother_job" type="text" class="form-control" disabled required
-                              value="<?= $application_info['mother_job'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="row">
-                        <!-- Height and Weight -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="mother_office">Office Address *</label>
-                            <textarea id="mother_office" name="mother_office" class="form-control" disabled
-                              required><?= $application_info['mother_office'] ?></textarea>
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="mother_ps">Parenting style adopted at home *</label>
-                            <textarea id="mother_ps" name="mother_ps" class="form-control" disabled
-                              required><?= $application_info['mother_ps'] ?></textarea>
-                          </div>
-                        </div>
-                      </div>
-                    </span>
-
-
-                    <span id="emegency" class="mt-5">
-                      <p class="mb-3">Emergency contact in case both parents can't be reached</p>
-
-                      <div class="row">
-                        <!-- Personal Information -->
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="emergency_name">Emergency Contact Name *</label>
-                            <input id="emergency_name" name="emergency_name" type="number" class="form-control" disabled
-                              required value="<?= $application_info['emergency_name'] ?>">
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group">
-                            <label for="emergency_number">Emergency Contact Number *</label>
-                            <input id="emergency_number" name="emergency_number" type="number" class="form-control"
-                              disabled required value="<?= $application_info['emergency_number'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-
-                    </span>
-
-
-
-                    <span id="pickup" class="mt-5">
-                      <b class="mb-3">Pickup person's info</b>
-                      <p class="mb-3">Person 1</p>
-                      <div class="row">
-                        <!-- Personal Information -->
-                        <div class="col-md-4">
-                          <div class="form-group">
-                            <label for="pickup_name1">Full Name *</label>
-                            <input id="pickup_name1" name="pickup_name1" type="number" class="form-control" disabled
-                              required value="<?= $application_info['pickup_name1'] ?>">
-                          </div>
-                        </div>
-                        <div class="col-md-4">
-                          <div class="form-group">
-                            <label for="pickup_relationship1">Relationship *</label>
-                            <input id="pickup_relationship1" name="pickup_relationship1" type="number"
-                              class="form-control" disabled required
-                              value="<?= $application_info['pickup_relationship1'] ?>">
-                          </div>
-                        </div>
-                        <div class="col-md-4">
-                          <div class="form-group">
-                            <label for="pickup_number1">Contact Number *</label>
-                            <input id="pickup_number1" name="pickup_number1" type="number" class="form-control" disabled
-                              required value="<?= $application_info['pickup_number1'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-
-
-                      <p class="mb-3">Person 2</p>
-                      <div class="row">
-                        <!-- Personal Information -->
-                        <div class="col-md-4">
-                          <div class="form-group">
-                            <label for="student_firstName">Full Name </label>
-                            <input id="student_firstName" name="pickup_name2" type="number" class="form-control"
-                              disabled value="<?= $application_info['pickup_name2'] ?>">
-                          </div>
-                        </div>
-                        <div class="col-md-4">
-                          <div class="form-group">
-                            <label for="student_firstName">Relationship </label>
-                            <input id="student_firstName" name="pickup_relationship2" type="number" class="form-control"
-                              disabled value="<?= $application_info['pickup_relationship2'] ?>">
-                          </div>
-                        </div>
-                        <div class="col-md-4">
-                          <div class="form-group">
-                            <label for="student_firstName">Contact Number </label>
-                            <input id="student_firstName" name="pickup_number2" type="number" class="form-control"
-                              disabled value="<?= $application_info['pickup_number2'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-
-                      <p class="mb-3">Person 3</p>
-                      <div class="row">
-                        <!-- Personal Information -->
-                        <div class="col-md-4">
-                          <div class="form-group">
-                            <label for="student_firstName">Full Name </label>
-                            <input id="student_firstName" name="pickup_name3" type="number" class="form-control"
-                              disabled value="<?= $application_info['pickup_name3'] ?>">
-                          </div>
-                        </div>
-                        <div class="col-md-4">
-                          <div class="form-group">
-                            <label for="student_firstName">Relationship </label>
-                            <input id="student_firstName" name="pickup_relationship3" type="number" class="form-control"
-                              disabled value="<?= $application_info['pickup_relationship3'] ?>">
-                          </div>
-                        </div>
-                        <div class="col-md-4">
-                          <div class="form-group">
-                            <label for="student_firstName">Contact Number </label>
-                            <input id="student_firstName" name="pickup_number3" type="number" class="form-control"
-                              disabled value="<?= $application_info['pickup_number3'] ?>">
-                          </div>
-                        </div>
-                      </div>
-
-
-                    </span>
-
-                    <!-- Help Text -->
-                    <div class="row">
-
-                    </div>
-                    </section>
-
-                  </div>
-                </form>
-              </div> <!-- .card-body -->
-            </div> <!-- .card -->
+              <?php if ($status !== 'Admitted'): ?>
+                <div class="phead-actions" id="appActions">
+                  <?php if ($canAdmit): ?>
+                    <form class="update_form" action="grant-admission.php" method="post">
+                      <input type="hidden" name="ref" value="<?= $h($app['ref']) ?>">
+                      <input type="hidden" name="email" value="<?= $h($app['email']) ?>">
+                      <input type="hidden" name="name" value="<?= $h($name) ?>">
+                      <input type="hidden" name="class" value="<?= $h($class['class']) ?>">
+                      <input type="hidden" name="gender" value="<?= $h($app['student_gender']) ?>">
+                      <button class="btn btn-primary" type="submit"><i class="fe fe-user-check" aria-hidden="true"></i>Grant admission</button>
+                    </form>
+                  <?php endif; ?>
+                  <a class="btn btn-outline-primary" href="update-application-status.php?ref=<?= $h(rawurlencode((string) $app['ref'])) ?>">Change status</a>
+                </div>
+              <?php endif; ?>
+            </div>
+
+            <div class="alert alert-success" id="admitDone" role="status" hidden>
+              <p class="h5 mb-2"><i class="fe fe-check-circle mr-1" aria-hidden="true"></i> <span></span></p>
+              <div class="btn-row">
+                <a class="btn btn-primary" data-to="student.php?admission_no=">Open profile</a>
+                <a class="btn btn-secondary" data-to="manage_parents.php?id=">Add or link parent</a>
+                <a class="btn btn-secondary" href="applications.php">All applications</a>
+              </div>
+            </div>
+
+            <?php foreach ($groups as $title => $answers): ?>
+              <section class="block">
+                <header class="block-head"><h2><?= $h($title) ?></h2></header>
+                <div class="block-body">
+                  <dl class="kv">
+                    <?php foreach ($answers as $label => $value): ?><dt><?= $h($label) ?></dt><dd><?= nl2br($h($value)) ?></dd><?php endforeach; ?>
+                  </dl>
+                </div>
+              </section>
+            <?php endforeach; ?>
+            <?php if (!$groups): ?>
+              <?= ui_empty('No answers yet', 'The parent has not filled in the application form.', 'file-text') ?>
+            <?php endif; ?>
+            <section class="block" id="applicationDocuments">
+              <header class="block-head"><h2>Documents</h2></header>
+              <div class="block-body">
+                <?php if (!$docs): ?>
+                  <p class="text-muted mb-0">The applicant has not uploaded any documents.</p>
+                <?php else: ?>
+                  <ul class="list-unstyled mb-0">
+                    <?php foreach ($docs as $i => $d): ?>
+                      <li class="mb-2">
+                        <span class="fe fe-file mr-2"></span>
+                        <a href="application-file.php?id=<?= (int) $d['id'] ?>" target="_blank" rel="noopener">Document <?= $i + 1 ?> (<?= htmlspecialchars(strtoupper(pathinfo((string) $d['filename'], PATHINFO_EXTENSION)), ENT_QUOTES, 'UTF-8') ?>)</a>
+                        <small class="text-muted ml-2"><?= htmlspecialchars(date('j M Y, g:ia', strtotime((string) $d['create_datetime'])), ENT_QUOTES, 'UTF-8') ?></small>
+                        <a class="small ml-2" href="application-file.php?id=<?= (int) $d['id'] ?>&amp;download=1">Download</a>
+                      </li>
+                    <?php endforeach; ?>
+                  </ul>
+                <?php endif; ?>
+              </div>
+            </section>
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
 
 
-      <!--Assign Warning Modal -->
-      <div class="modal fade" id="successModel" tabindex="-1" role="dialog" aria-labelledby="successModelTitle"
-        aria-hidden="true">
+      <div class="modal fade" id="warningModel" tabindex="-1" role="dialog" aria-labelledby="warningModelTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="modal-content">
-            <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="successModelTitle">Application Form Submimitted</h5>
+            <div class="modal-header">
+              <h5 class="modal-title" id="warningModelTitle">Grant admission to <?= $h($name) ?>?</h5>
             </div>
-            <div class="modal-body">Your Application Was Submitted Successfully, Please Make the <span
-                id='amount'></span> non-refundable application fee payment to the following account.</div>
+            <div class="modal-body">The child is added to <?= $h($class['class']) ?>, the fees set for that class are invoiced, and the acceptance letter is emailed to <?= $h($app['email'] ?: 'the parent') ?>.</div>
             <div class="modal-footer">
-              <button type="button" class="btn mb-2 btn-primary w-100" id="force_assign">View Application
-                Status</button>
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+              <button type="button" class="btn btn-primary" id="link_button">Grant admission</button>
             </div>
           </div>
         </div>
       </div>
-
-
-
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src="../js/d3.min.js"></script>
-  <script src="../js/topojson.min.js"></script>
-  <script src="../js/datamaps.all.min.js"></script>
-  <script src="../js/datamaps-zoomto.js"></script>
-  <script src="../js/datamaps.custom.js"></script>
-  <script src="../js/Chart.min.js"></script>
-  <script>
-    /* defind global options */
-    Chart.defaults.global.defaultFontFamily = base.defaultFontFamily;
-    Chart.defaults.global.defaultFontColor = colors.mutedColor;
-  </script>
-  <script src="../js/gauge.min.js"></script>
-  <script src="../js/jquery.sparkline.min.js"></script>
-  <script src="../js/apexcharts.min.js"></script>
-  <script src="../js/apexcharts.custom.js"></script>
-  <script src='../js/jquery.mask.min.js'></script>
-  <script src='../js/select2.min.js'></script>
-  <!-- <script src='../js/jquery.step.min.js'></script> -->
-  <script src='../js/jquery.validate.min.js'></script>
-  <script src='../js/jquery.timepicker.js'></script>
-  <script src='../js/dropzone.min.js'></script>
-  <script src='../js/uppy.min.js'></script>
-  <script src='../js/quill.min.js'></script>
-
-  <script>
-    function toggleClassInfo(type) {
-      var classInfo = document.getElementById(type + 'Info');
-      var checkbox = document.getElementById('customSwitch4');
-      var label = document.getElementById(type + 'Label');
-
-      if (checkbox.checked) {
-        // Add animation to slide down the parent info section
-        $(classInfo).slideDown();
-        label.innerText = 'No';
-      } else {
-        // Add animation to slide up the parent info section
-        $(classInfo).slideUp();
-        label.innerText = 'Yes';
-      }
-    }
-  </script>
-  <script>
-    $('.select2').select2({
-      theme: 'bootstrap4',
-    });
-    $('.select2-multi').select2({
-      multiple: true,
-      theme: 'bootstrap4',
-    });
-    $('.drgpicker').daterangepicker({
-      singleDatePicker: true,
-      timePicker: false,
-      showDropdowns: true,
-      locale: {
-        format: 'MM/DD/YYYY'
-      }
-    });
-    $('.time-input').timepicker({
-      'scrollDefault': 'now',
-      'zindex': '9999' /* fix modal open */
-    });
-    /** date range picker */
-    if ($('.datetimes').length) {
-      $('.datetimes').daterangepicker({
-        timePicker: true,
-        startDate: moment().startOf('hour'),
-        endDate: moment().startOf('hour').add(32, 'hour'),
-        locale: {
-          format: 'M/DD hh:mm A'
-        }
-      });
-    }
-    var start = moment().subtract(29, 'days');
-    var end = moment();
-
-    function cb(start, end) {
-      $('#reportrange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
-    }
-    $('#reportrange').daterangepicker({
-      startDate: start,
-      endDate: end,
-      ranges: {
-        'Today': [moment(), moment()],
-        'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-        'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-        'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-        'This Month': [moment().startOf('month'), moment().endOf('month')],
-        'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
-      }
-    }, cb);
-    cb(start, end);
-    $('.input-placeholder').mask("00/00/0000", {
-      placeholder: "__/__/____"
-    });
-    $('.input-zip').mask('00000-000', {
-      placeholder: "____-___"
-    });
-    $('.input-money').mask("#.##0,00", {
-      reverse: true
-    });
-    $('.input-phoneus').mask('(000) 000-0000');
-    $('.input-mixed').mask('AAA 000-S0S');
-    $('.input-ip').mask('0ZZ.0ZZ.0ZZ.0ZZ', {
-      translation: {
-        'Z': {
-          pattern: /[0-9]/,
-          optional: true
-        }
-      },
-      placeholder: "___.___.___.___"
-    });
-    // editor
-    var editor = document.getElementById('editor');
-    if (editor) {
-      var toolbarOptions = [
-        [{
-          'font': []
-        }],
-        [{
-          'header': [1, 2, 3, 4, 5, 6, false]
-        }],
-        ['bold', 'italic', 'underline', 'strike'],
-        ['blockquote', 'code-block'],
-        [{
-          'header': 1
-        },
-        {
-          'header': 2
-        }
-        ],
-        [{
-          'list': 'ordered'
-        },
-        {
-          'list': 'bullet'
-        }
-        ],
-        [{
-          'script': 'sub'
-        },
-        {
-          'script': 'super'
-        }
-        ],
-        [{
-          'indent': '-1'
-        },
-        {
-          'indent': '+1'
-        }
-        ], // outdent/indent
-        [{
-          'direction': 'rtl'
-        }], // text direction
-        [{
-          'color': []
-        },
-        {
-          'background': []
-        }
-        ], // dropdown with defaults from theme
-        [{
-          'align': []
-        }],
-        ['clean'] // remove formatting button
-      ];
-      var quill = new Quill(editor, {
-        modules: {
-          toolbar: toolbarOptions
-        },
-        theme: 'snow'
-      });
-    }
-    // Example starter JavaScript for disabling form submissions if there are invalid fields
-    (function () {
-      'use strict';
-      window.addEventListener('load', function () {
-        // Fetch all the forms we want to apply custom Bootstrap validation styles to
-        var forms = document.getElementsByClassName('needs-validation');
-        // Loop over them and prevent submission
-        var validation = Array.prototype.filter.call(forms, function (form) {
-          form.addEventListener('submit', function (event) {
-            if (form.checkValidity() === false) {
-              event.preventDefault();
-              event.stopPropagation();
-            }
-            form.classList.add('was-validated');
-          }, false);
-        });
-      }, false);
-    })();
-  </script>
-
   <script src="../js/apps.js"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
+    $('.update_form').on('submit', function (event) {
+      event.preventDefault();
+      $('#warningModel').modal('show');
+    });
+    $('#link_button').on('click', function () { grant(''); });
 
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
-
-  <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
-  <script>
-    $(document).ready(function () {
-      // Define citiesByState object
-
-      //Function to display a popup message
-      function displayPopup(message, success) {
-        var popup = document.createElement('div');
-        popup.className = 'popup ' + (success ? 'success' : 'error');
-
-        var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
-        var icon = document.createElement('i');
-        icon.className = iconClass;
-        popup.appendChild(icon);
-
-        var text = document.createElement('span');
-        text.textContent = message;
-        popup.appendChild(text);
-
-        document.body.appendChild(popup);
-
-        setTimeout(function () {
-          popup.remove();
-        }, 5000);
-      }
-
-
-
-      // Function to populate city dropdown based on selected state
-      function populateCities(stateSelect, citySelect) {
-        const selectedState = stateSelect.value;
-        // Clear previous options
-        citySelect.innerHTML = "<option value=''>Select City</option>";
-        // Populate with cities based on selected state
-        if (selectedState && citiesByState[selectedState]) {
-          citiesByState[selectedState].forEach(city => {
-            const option = document.createElement("option");
-            option.text = city;
-            option.value = city;
-            citySelect.appendChild(option);
-          });
+    function grant(extra) {
+      var button = $('#link_button').prop('disabled', true).addClass('is-busy');
+      $.ajax({ url: 'grant-admission.php', type: 'POST', data: $('.update_form').serialize() + extra, dataType: 'json' }).done(function (r) {
+        if (r.success) {
+          $('#warningModel').modal('hide');
+          $('#appActions').remove();
+          var done = $('#admitDone').prop('hidden', false);
+          done.find('p span').text(r.message);
+          done.find('[data-to^="student"]').attr('href', 'student.php?admission_no=' + encodeURIComponent(r.admission_no));
+          done.find('[data-to^="manage"]').attr('href', 'manage_parents.php?id=' + Number(r.id));
+          $('.phead .badge').attr('class', 'badge badge-success ml-1').text('Admitted');
+          $('.phead p').last().remove();
+          window.scrollTo(0, 0);
+        } else if (r.code === 'possible_duplicate') {
+          if (confirm(r.message)) { grant('&allow_duplicate=1'); return; }
+        } else {
+          rindaToast(r.message, 'bad');
         }
-      }
-      // Initialize wizard after event listener
-      $("#wizard").steps({
-        headerTag: "h3",
-        bodyTag: "section",
-        transitionEffect: "slideLeft",
-        onStepChanging: function (event, currentIndex, newIndex) {
-          form.validate().settings.ignore = ":disabled,:hidden";
-          return form.valid();
-        },
-        onFinishing: function (event, currentIndex) {
-          form.validate().ignore;
-          return form.valid();
-        },
-
+        ready();
+      }).fail(function (x) {
+        rindaToast((x.responseJSON && x.responseJSON.message) || 'The request did not go through. Check your connection and try again.', 'bad');
+        ready();
       });
-
-      // Event listener for student state dropdown change
-      $('#student_state').on('change', function () {
-        populateCities(this, document.getElementById("student_city"));
-      });
-
-      // Event listener for father state dropdown change
-      $('#father_state').on('change', function () {
-        populateCities(this, document.getElementById("father_city"));
-      });
-
-      // Event listener for mother state dropdown change
-      $('#mother_state').on('change', function () {
-        populateCities(this, document.getElementById("mother_city"));
-      });
-
-      // Event listener for guardian state dropdown change
-      $('#guardian_state').on('change', function () {
-        populateCities(this, document.getElementById("guardian_city"));
-      });
-
-      // Initially populate cities based on default state selection
-      populateCities(document.getElementById("student_state"), document.getElementById("student_city"));
-    });
-  </script>
-  <!-- <script>
-    Dropzone.autoDiscover = false; // Disable auto initialization
-
-    $(document).ready(function() {
-      // Initialize Dropzone on the specific element
-      $("#my-dropzone").dropzone({
-        url: "upload.php",
-        paramName: "file", // Name of the file parameter to be sent to the server
-        maxFilesize: 10, // Maximum file size in MB
-        // Add more Dropzone options as needed
-      });
-    });
-  </script> -->
-  <script>
-    const reveal = $('#reveal');
-    const revealDetails = $('#revealDetails');
-
-    reveal.click(function () {
-      if (revealDetails.is(':hidden')) {
-        // Show the add class form
-        revealDetails.slideDown();
-        reveal.text('Hide Application Form'); // Change button text to 'Hide Form'
-      } else {
-        // Hide the add class form
-        revealDetails.slideUp();
-        reveal.text('Reveal Application Form'); // Change button text back to 'Add class'
-      }
-    });
+      function ready() { button.prop('disabled', false).removeClass('is-busy'); }
+    }
   </script>
 </body>
 

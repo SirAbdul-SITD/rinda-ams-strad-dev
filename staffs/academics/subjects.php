@@ -10,11 +10,9 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>All Subjects - Academics | Rinda AMS</title>
+  <title>All Subjects - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
@@ -23,8 +21,7 @@
   <!-- Timepicker CSS -->
   <link rel="stylesheet" href="../css/jquery.timepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
@@ -74,117 +71,13 @@
       }
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-   
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-        </div>
-
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-              </i>
-            </a>
-          </li>
-
-
-          <!-- Acadmics -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Academics</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item active">
-              <a class="nav-link" href="students.php">
-                <i class="fe fe-users fe-16"></i>
-                <span class="ml-3 item-text">My Students</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-primary" href="#">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">My Subject</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="classes.php">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">My Classes</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-          <!-- Admission -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>General</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="all-students.php">
-                <i class="fe fe-users fe-16"></i>
-                <span class="ml-3 item-text">All Students</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="all-subjects.php">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">All Subject</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="all-classes.php">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">All Classes</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-
-          <!-- Extra -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extra</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-slash fe-16"></i>
-                <span class="ml-3 item-text">Disable Students</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-      </nav>
-    </aside>
-
-
-
-    <?php include 'header.php'; ?>
-    <?php include 'sidebar.php'; ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -209,13 +102,15 @@
                     $query = "SELECT s.*, c.class, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name 
                     FROM subjects s 
                     INNER JOIN classes c ON s.class_id = c.id 
-                    INNER JOIN assigned_subjects asub ON s.id = asub.subject_id
-                    LEFT JOIN staffs u ON asub.teacher_id = u.id
-                    WHERE s.status = 1 AND c.status = 1 AND asub.teacher_id = :user_id
+                    LEFT JOIN staffs u ON u.id = :me
+                    WHERE s.status = 1 AND c.status = 1 AND (s.assigned = :me2 OR s.id IN (SELECT asub.subject_id FROM assigned_subjects asub WHERE asub.teacher_id = :me3))
                     ORDER BY s.class_id ASC, s.subject ASC";
 
                     $stmt = $pdo->prepare($query);
-                    $stmt->bindParam(':user_id', $user_id);
+                    // Subjects this teacher teaches: set on the subject (super-admin/admin) or in assigned_subjects.
+                    $stmt->bindValue(':me', (int) $user_id, PDO::PARAM_INT);
+                    $stmt->bindValue(':me2', (int) $user_id, PDO::PARAM_INT);
+                    $stmt->bindValue(':me3', (int) $user_id, PDO::PARAM_INT);
                     $stmt->execute();
                     $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -244,10 +139,10 @@
                               </td>
                               <td class="editable-field" data-field="subject" data-id="<?= $subject['id']; ?>">
                                 <span>
-                                  <?= $subject['subject']; ?>
+                                  <?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8'); ?>
                                 </span>
                                 <div class="input-group" style="display: none;">
-                                  <input type="text" class="form-control" value="<?= $subject['subject']; ?>">
+                                  <input type="text" class="form-control" value="<?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8'); ?>">
                                   <div class="input-group-append">
                                     <button class="btn btn-danger cancel-button" type="button"><span
                                         class="fe fe-x-circle "></span></button>
@@ -257,10 +152,10 @@
                                 </div>
                               </td>
                               <td>
-                                <?= $subject['class']; ?>
+                                <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8'); ?>
                               </td>
                               <td>
-                                <?= $subject['teacher_name'] ? $subject['teacher_name'] : "No teacher"; ?>
+                                <?= $subject['teacher_name'] ? htmlspecialchars((string) $subject['teacher_name'], ENT_QUOTES, 'UTF-8') : "No teacher"; ?>
 
                               </td>
                               <td>
@@ -298,102 +193,8 @@
 
 
       <!-- Notification Modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
 
       <!-- Menu Modal -->
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-award fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Academics</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-square fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Assessments</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../curriculum" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-book-open fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Curriculum</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../resources" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-archive fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Resources</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center">
-                  <a href="../target" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trending-up fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary">Target</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="../profile" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-user fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary">Profile</p>
-                  </a>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
 
     </main> <!-- main -->
 
@@ -405,8 +206,6 @@
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script src='../js/jquery.validate.min.js'></script>
@@ -503,34 +302,35 @@
     const forceAssignBtn = document.getElementById("force_assign");
     if (forceAssignBtn) {
       forceAssignBtn.addEventListener("click", function () {
-      $.ajax({
-        type: 'POST',
-        url: 'force_assign_subject_teacher.php',
-        data: $('.assign_subject_form').serialize(),
-        dataType: 'json',
-        beforeSend: function () {
-          $('#warningModel').modal('hide');
-        },
-        success: function (response) {
-          if (response.success) {
-            displayPopup(response.message, true);
-            // Refresh the page after 2 seconds
-            setTimeout(function () {
-              location.reload();
-            }, 2000);
-          } else {
-            displayPopup(response.message, false);
-          }
-        },
-        error: function (xhr, status, error) {
-          displayPopup('Error occurred during request. Contact Admin', false);
-          // console.error('Error:', error); // Log the error to the console for debugging
-        },
+        $.ajax({
+          type: 'POST',
+          url: 'force_assign_subject_teacher.php',
+          data: $('.assign_subject_form').serialize(),
+          dataType: 'json',
+          beforeSend: function () {
+            $('#warningModel').modal('hide');
+          },
+          success: function (response) {
+            if (response.success) {
+              displayPopup(response.message, true);
+              // Refresh the page after 2 seconds
+              setTimeout(function () {
+                location.reload();
+              }, 2000);
+            } else {
+              displayPopup(response.message, false);
+            }
+          },
+          error: function (xhr, status, error) {
+            displayPopup('Error occurred during request. Contact Admin', false);
+            // console.error('Error:', error); // Log the error to the console for debugging
+          },
+        });
       });
-    });
     }
   </script>
   <script>
+    const CSRF_TOKEN = "<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8'); ?>";
     document.addEventListener("DOMContentLoaded", function () {
 
       const addSubjectBtn = $('#addSubjectBtn');
@@ -564,9 +364,9 @@
           const inputElement = inputGroup.querySelector('input');
           inputElement.focus();
 
-          // Save button
+          // Save button (onclick, so opening Edit twice does not send two saves)
           const saveButton = inputGroup.querySelector('.save-button');
-          saveButton.addEventListener('click', function () {
+          saveButton.onclick = function () {
             const newName = inputElement.value;
 
             $.ajax({
@@ -574,7 +374,8 @@
               url: 'edit_subject.php',
               data: {
                 id: subjectId,
-                newName: newName
+                newName: newName,
+                csrf_token: CSRF_TOKEN
               }, // Pass subject ID and new name
               dataType: 'json',
               success: function (response) {
@@ -590,19 +391,19 @@
                   displayPopup(response.message, false);
                 }
               },
-              error: function (error, xhr) {
-                displayPopup('Error occurred during request. Contact Admin', false);
+              error: function (xhr) {
+                displayPopup((xhr.responseJSON && xhr.responseJSON.message) || 'Error occurred during request. Contact Admin', false);
               },
             });
-          });
+          };
 
           // Cancel button
           const cancelButton = inputGroup.querySelector('.cancel-button');
-          cancelButton.addEventListener('click', function () {
+          cancelButton.onclick = function () {
             // Hide input field and show span without changing the text
             inputGroup.style.display = 'none';
             spanElement.style.display = 'inline-block';
-          });
+          };
         }
       });
 
@@ -623,7 +424,8 @@
               type: 'POST',
               url: 'remove_subject.php',
               data: {
-                id: subjectId
+                id: subjectId,
+                csrf_token: CSRF_TOKEN
               },
               dataType: 'json',
               success: function (response) {
@@ -670,7 +472,7 @@
         format: 'MM/DD/YYYY'
       }
     });
-    $('.time-input').timepicker({
+    if ($.fn.timepicker) $('.time-input').timepicker({
       'scrollDefault': 'now',
       'zindex': '9999' /* fix modal open */
     });
@@ -809,7 +611,7 @@
     })();
   </script>
   <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
       // Check if table exists and has data before initializing DataTables
       if ($('#dataTable-1').length && $('#dataTable-1 tbody tr').length > 0) {
         try {
@@ -831,17 +633,6 @@
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

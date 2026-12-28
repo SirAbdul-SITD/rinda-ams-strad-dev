@@ -1,8 +1,10 @@
 <?php
 
 require('../settings.php');
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
-$user = 1;
+$user = (int) ($_SESSION['user_id'] ?? 0);
 
 // Check if designation name and department ID are set in the POST data
 try {
@@ -10,8 +12,11 @@ try {
         throw new Exception('Please enter valid name and days for the category');
     }
 
-    $name = $_POST['name'];
-    $days = $_POST['days'];
+    $name = trim((string) $_POST['name']);
+    $days = (int) $_POST['days'];
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $name === '' || $days <= 0) {
+        throw new Exception('Please enter valid name and days for the category');
+    }
 
     // Check if the designation with the same name already exists in this department
     $query = "SELECT id FROM leave_categories WHERE category = :name";
@@ -35,6 +40,10 @@ try {
     // Success message
     $response = ['success' => true, 'message' => 'New Leave Category Added Successfully.'];
 } catch (Exception $e) {
+    if ($e instanceof PDOException) { // keep database error text out of the reply
+        error_log('add-leave-category.php: ' . $e->getMessage());
+        $e = new Exception('Something went wrong. Please try again.');
+    }
     // Error message
     $response = ['success' => false, 'message' => $e->getMessage()];
 }

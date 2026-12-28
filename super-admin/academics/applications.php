@@ -8,19 +8,16 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Students Applications- Academics | Rinda AMS</title>
+  <title>Students Applications- Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
@@ -205,65 +202,13 @@
       }
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    <?php include 'sidebar.php'; ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
 
     <main role="main" class="main-content">
       <div class="container-fluid">
@@ -293,7 +238,6 @@
                           <th>Application Ref.</th>
                           <th>Applicant Name</th>
                           <th>Class Applied</th>
-                          <th>Home Address</th>
                           <th>Fathers Name</th>
                           <th>Mothers Name</th>
                           <th>Applied Date</th>
@@ -305,16 +249,17 @@
                       <tbody>
                         <?php
                         try {
-                          // Prepare SQL statement to fetch student data
-                          $sql = "SELECT a.*, CONCAT(a.student_firstName, ' ', a.student_lastName) AS student_name, CONCAT(a.father_firstName, ' ', a.father_lastName) AS father_name, CONCAT(a.mother_firstName, ' ', a.mother_firstName) AS mother_name, c.class
+                          // ?status=Submitted (from the bell) lists only the applications waiting for review.
+                          $onlyStatus = ($_GET['status'] ?? '') === 'Submitted' ? 'Submitted' : '';
+                          $sql = "SELECT a.*, CONCAT(a.student_firstName, ' ', a.student_lastName) AS student_name, CONCAT(a.father_firstName, ' ', a.father_lastName) AS father_name, CONCAT(a.mother_firstName, ' ', a.mother_lastName) AS mother_name, c.class
             FROM applications a
-            INNER JOIN classes c ON a.class_id = c.id";
+            INNER JOIN classes c ON a.class_id = c.id" . ($onlyStatus !== '' ? ' WHERE a.status = :only' : '') . ' ORDER BY a.apply_datetime DESC, a.id DESC';
                           $stmt = $pdo->prepare($sql);
-                          $stmt->execute();
+                          $stmt->execute($onlyStatus !== '' ? [':only' => $onlyStatus] : []);
                           $applications = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (PDOException $e) {
                           // Handle database error
-                          echo 'Error: ' . $e->getMessage();
+                          error_log($e->getMessage());
                           die();
                         }
 
@@ -324,29 +269,26 @@
                               <?= $index + 1 ?>
                             </td>
                             <td>
-                              <?= $application['ref'] ?>
+                              <?= htmlspecialchars((string) ($application['ref'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $application['student_name'] ?>
+                              <?= htmlspecialchars((string) ($application['student_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $application['class'] ?>
+                              <?= htmlspecialchars((string) ($application['class'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $application['student_address'] ?>
+                              <?= htmlspecialchars((string) ($application['father_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $application['father_name'] ?>
-                            </td>
-                            <td>
-                              <?= $application['mother_name'] ?>
+                              <?= htmlspecialchars((string) ($application['mother_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </td>
 
                             <td>
-                              <?= $application['apply_datetime'] ?>
+                              <?= htmlspecialchars(substr((string) ($application['apply_datetime'] ?? ''), 0, 10), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= $application['status'] ?>
+                              <?= htmlspecialchars((string) ($application['status'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -355,17 +297,17 @@
                               <div class="dropdown-menu dropdown-menu-right">
                                 <?php if ($application['status'] != 'Admitted') { ?>
                                   <a class="dropdown-item"
-                                    href="update-application-status.php?ref=<?= $application['ref'] ?>">Change status</a>
+                                    href="update-application-status.php?ref=<?= htmlspecialchars(rawurlencode((string) ($application['ref'] ?? '')), ENT_QUOTES, 'UTF-8') ?>">Change status</a>
                                 <?php } ?>
-                                <a class="dropdown-item" href="application-status.php?ref=<?= $application['ref'] ?>">View
+                                <a class="dropdown-item" href="application-status.php?ref=<?= htmlspecialchars(rawurlencode((string) ($application['ref'] ?? '')), ENT_QUOTES, 'UTF-8') ?>">View
                                   application</a>
                                 <?php if ($application['status'] != 'Admitted') { ?>
                                   <form class='update_form' action="grant-admission.php" method="post">
-                                    <input type='hidden' name='ref' value='<?= $application['ref'] ?>'>
-                                    <input type='hidden' name='email' value='<?= $application['email'] ?>'>
-                                    <input type='hidden' name='name' value='<?= $application['student_name'] ?>'>
-                                    <input type='hidden' name='class' value='<?= $application['class'] ?>'>
-                                    <input type='hidden' name='gender' value='<?= $application['student_gender'] ?>'>
+                                    <input type='hidden' name='ref' value='<?= htmlspecialchars((string) ($application['ref'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
+                                    <input type='hidden' name='email' value='<?= htmlspecialchars((string) ($application['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
+                                    <input type='hidden' name='name' value='<?= htmlspecialchars((string) ($application['student_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
+                                    <input type='hidden' name='class' value='<?= htmlspecialchars((string) ($application['class'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
+                                    <input type='hidden' name='gender' value='<?= htmlspecialchars((string) ($application['student_gender'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
                                     <button class="dropdown-item" type="submit">Grant Admission</button>
                                   </form>
                                 <?php } ?>
@@ -589,119 +531,9 @@
       </div> <!-- .container-fluid -->
 
       <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
 
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../administration/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
 
 
 
@@ -729,7 +561,7 @@
                     <p>Paid: Paid the application fees and will?has been called in for interview. This is usually
                       handled manually by the management</p>
                     <p>Interviewed: Interview had been conducted successfully. All handled by the management</p>
-                    <p>Admitted: Admitted into te school, now a student of Grithall Academy. Handled by the managemnt
+                    <p>Admitted: Admitted into te school, now a student of <?= htmlspecialchars($SCH['name']) ?>. Handled by the managemnt
                       also</p>
                     <p>Rejected: Admission was not successful, can contact school for furtherenquiry, handled by the
                       management</p>
@@ -794,13 +626,13 @@
           <div class="card col-12 loader">
             <div class="mt-4" style="align-self: center">
               <div class="logo mb-3">
-                <img src="../logo.jpg" alt="Grit Hall Academy Logo">
+                <img src="../logo.jpg" alt="">
                 <div class="clock">
                   <div class="hand hour"></div>
                   <div class="hand minute"></div>
                 </div>
               </div>
-              <strong>Proccessing <span class="dot-flashing"></span></strong>
+              <strong>Processing <span class="dot-flashing"></span></strong>
             </div>
           </div>
         </div>
@@ -810,14 +642,13 @@
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
@@ -830,17 +661,6 @@
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 
 
 
@@ -898,7 +718,9 @@
 
 
     $(document).ready(function () {
-      $('.update_form').submit(function (event) {
+      // Bound on the document: the list shows 16 rows at a time, and rows on the other pages
+      // (or found with Search) are not in the page yet when this runs.
+      $(document).on('submit', '.update_form', function (event) {
         event.preventDefault(); // Prevent the default form submission
 
         // Serialize form data
@@ -908,7 +730,7 @@
         $('#warningModel').modal('show');
 
         // Add click event listener to the confirmation button
-        $('#link_button').off('click').on('click', function () {
+        $('#link_button').off('click').on('click', function grantAdmission() {
           // Submit form data via AJAX
           $.ajax({
             url: 'grant-admission.php',
@@ -932,6 +754,11 @@
                   setTimeout(function () {
                     location.reload();
                   }, 3000);
+                } else if (response.code === 'possible_duplicate') {
+                  if (confirm(response.message)) {
+                    formData += '&allow_duplicate=1';
+                    grantAdmission();
+                  }
                 } else {
                   displayPopup(response.message, false);
                 }
@@ -939,7 +766,8 @@
             },
             error: function (xhr, status, error) {
               console.error(xhr.responseText);
-              // Handle errors if any
+              setTimeout(function () { $('#loadingModal').modal('hide'); }, 500);
+              displayPopup((xhr.responseJSON && xhr.responseJSON.message) || 'The request did not go through. Please try again.', false);
             }
           });
 

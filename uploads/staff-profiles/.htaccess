@@ -1,0 +1,28 @@
+# Photos only: nothing in this folder is ever run as a script.
+# Every line that needs a particular server module is wrapped, so the photos
+# are served on any host (mod_php, PHP-FPM, CGI or LiteSpeed).
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php5.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_mime.c>
+  RemoveHandler .php .phtml .php3 .php4 .php5 .phar
+  AddType text/plain .php .phtml .php3 .php4 .php5 .phar
+</IfModule>
+<IfModule mod_authz_core.c>
+  <FilesMatch "(?i)(\.(php\d?|phtml|pht|phps|phar)(\.|$))|(\.(inc|cgi|pl|py|sh|asp|aspx|jsp|shtml)$)">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "(?i)(\.(php\d?|phtml|pht|phps|phar)(\.|$))|(\.(inc|cgi|pl|py|sh|asp|aspx|jsp|shtml)$)">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>
+Options -ExecCGI

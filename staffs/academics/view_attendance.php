@@ -1,149 +1,39 @@
 <?php
 require('../settings.php');
-include 'header.php';
 $page_title = 'View Student Attendance - Rinda AMS';
 
-// Debug mode - show what data would be exported
-if (isset($_GET['debug']) && isset($_GET['class_id']) && ($_GET['export_student'] ?? false || $_GET['export_all'] ?? false)) {
-    $class_id = intval($_GET['class_id']);
-    echo "<div class='container mt-4'><h3>Debug: Export Data Preview</h3>";
-    
-    try {
-        if (isset($_GET['export_student'])) {
-            $student_id = intval($_GET['export_student']);
-            $stmt = $pdo->prepare('
-                SELECT DISTINCT s.firstName, s.lastName, a.date, a.status 
-                FROM attendance a 
-                JOIN students s ON a.student_id = s.id 
-                WHERE a.class_id = ? AND a.student_id = ? 
-                ORDER BY a.date DESC
-            ');
-            $stmt->execute([$class_id, $student_id]);
-            echo "<p>Query for student ID: $student_id in class ID: $class_id</p>";
-        } else {
-            $stmt = $pdo->prepare('
-                SELECT DISTINCT s.firstName, s.lastName, a.date, a.status 
-                FROM attendance a 
-                JOIN students s ON a.student_id = s.id 
-                WHERE a.class_id = ? 
-                ORDER BY s.lastName, s.firstName, a.date DESC
-            ');
-            $stmt->execute([$class_id]);
-            echo "<p>Query for all students in class ID: $class_id</p>";
-        }
-        
-        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        echo "<p>Found " . count($rows) . " records</p>";
-        
-        // Show the actual SQL query for debugging
-        echo "<p><strong>SQL Query:</strong> " . htmlspecialchars($stmt->queryString) . "</p>";
-        echo "<p><strong>Parameters:</strong> class_id=" . $class_id;
-        if (isset($student_id)) echo ", student_id=" . $student_id;
-        echo "</p>";
-        
-        if (count($rows) > 0) {
-            echo "<table class='table table-sm'><thead><tr><th>Student Name</th><th>Date</th><th>Status</th></tr></thead><tbody>";
-            foreach ($rows as $row) {
-                echo "<tr><td>" . htmlspecialchars($row['firstName'] . ' ' . $row['lastName']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['date']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['status']) . "</td></tr>";
-            }
-            echo "</tbody></table>";
-        } else {
-            echo "<p class='text-warning'>No records found!</p>";
-        }
-        
-    } catch (Exception $e) {
-        echo "<p class='text-danger'>Error: " . htmlspecialchars($e->getMessage()) . "</p>";
-    }
-    
-    echo "<a href='?class_id=$class_id' class='btn btn-secondary'>Back to Attendance</a></div>";
-    exit;
-}
-
-// Test export - simple version
-if (isset($_GET['test']) && isset($_GET['class_id'])) {
-    $class_id = intval($_GET['class_id']);
-    
-    header('Content-Type: text/csv');
-    header('Content-Disposition: attachment; filename="test_export.csv"');
-    
-    echo "Student Name,Date,Status\n";
-    echo "Test Student,2025-11-07,Present\n";
-    echo "Another Student,2025-11-07,Absent\n";
-    exit;
-}
-
-// Export logic - simplified version like the working test
-if (isset($_GET['class_id']) && ($_GET['export_student'] ?? false || $_GET['export_all'] ?? false)) {
-    $class_id = intval($_GET['class_id']);
-    
-    // Use same headers as working test export
-    header('Content-Type: text/csv');
-    header('Content-Disposition: attachment; filename="attendance_export_' . date('Ymd_His') . '.csv"');
-    
-    // Start CSV output
-    echo "Student Name,Date,Status\n";
-    
-    try {
-        if (isset($_GET['export_student'])) {
-            // Export single student
-            $student_id = intval($_GET['export_student']);
-            $stmt = $pdo->prepare('
-                SELECT DISTINCT s.firstName, s.lastName, a.date, a.status 
-                FROM attendance a 
-                JOIN students s ON a.student_id = s.id 
-                WHERE a.class_id = ? AND a.student_id = ? 
-                ORDER BY a.date DESC
-            ');
-            $stmt->execute([$class_id, $student_id]);
-            
-        } elseif (isset($_GET['export_all'])) {
-            // Export all students
-            $stmt = $pdo->prepare('
-                SELECT DISTINCT s.firstName, s.lastName, a.date, a.status 
-                FROM attendance a 
-                JOIN students s ON a.student_id = s.id 
-                WHERE a.class_id = ? 
-                ORDER BY s.lastName, s.firstName, a.date DESC
-            ');
-            $stmt->execute([$class_id]);
-        }
-        
-        // Output each row
-        $count = 0;
-        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $studentName = $row['firstName'] . ' ' . $row['lastName'];
-            $date = $row['date'];
-            $status = $row['status'];
-            
-            // Escape commas and quotes in CSV
-            $studentName = '"' . str_replace('"', '""', $studentName) . '"';
-            $date = '"' . str_replace('"', '""', $date) . '"';
-            $status = '"' . str_replace('"', '""', $status) . '"';
-            
-            echo "$studentName,$date,$status\n";
-            $count++;
-        }
-        
-        // If no records found
-        if ($count === 0) {
-            echo '"No attendance records found","",""\n';
-        }
-        
-    } catch (Exception $e) {
-        echo '"Error: ' . str_replace('"', '""', $e->getMessage()) . '","",""\n';
-        error_log("Attendance Export Error: " . $e->getMessage());
-    }
-    
-    exit;
-}
-
-// Fetch all classes assigned to this staff
+// Only the classes this teacher is assigned to (the list the Class box shows).
+// Checked here, before the page and the export links below read class_id.
 $user_id = $_SESSION['user_id'];
-$stmt = $pdo->prepare('SELECT c.id, c.class FROM classes c INNER JOIN assigned_classes a ON c.id = a.class_id WHERE a.teacher_id = ?');
+$stmt = $pdo->prepare('SELECT DISTINCT c.id, c.class FROM classes c INNER JOIN assigned_classes a ON c.id = a.class_id WHERE a.teacher_id = ? ORDER BY c.class');
 $stmt->execute([$user_id]);
 $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$notOwnClass = false;
+if (isset($_GET['class_id']) && $_GET['class_id'] !== '') {
+    $reqClassId = is_scalar($_GET['class_id']) ? (int) $_GET['class_id'] : 0;
+    if (in_array($reqClassId, array_map('intval', array_column($classes, 'id')), true)) {
+        $_GET['class_id'] = $reqClassId;
+    } else {
+        unset($_GET['class_id']);
+        $notOwnClass = true;
+    }
+}
+
+// Export links that still point at this page (view_attendance.php?class_id=..&export_all=1) are
+// answered by the export file, which sends a clean CSV. (This page used to print the CSV after
+// its own HTML had started, so the downloaded file began with HTML.) The class was checked above.
+if (isset($_GET['class_id']) && (!empty($_GET['export_student']) || !empty($_GET['export_all']))) {
+    $to = 'export_attendance.php?class_id=' . (int) $_GET['class_id'];
+    if (!empty($_GET['export_student']) && is_scalar($_GET['export_student'])) {
+        $to .= '&export_student=' . (int) $_GET['export_student'];
+    }
+    header('Location: ' . $to);
+    exit;
+}
+
+include 'header.php';
+
+// $classes (this teacher's classes) was loaded at the top.
 
 // Handle class filter
 $class_id = isset($_GET['class_id']) ? $_GET['class_id'] : '';
@@ -151,123 +41,210 @@ $students = [];
 $attendance_records = [];
 if ($class_id) {
     // Fetch students in class
-    $stmt = $pdo->prepare('SELECT id, firstName, lastName FROM students WHERE class_id = ? AND status = 1');
-    $stmt->execute([$class_id]);
+    $stmt = $pdo->prepare('SELECT id, firstName, lastName FROM students WHERE (class_id = ? OR `2ndClass_id` = ?) AND status = 1 ORDER BY firstName, lastName');
+    $stmt->execute([$class_id, $class_id]);
     $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
     // Fetch attendance records for students in class
     $student_ids = array_column($students, 'id');
     if ($student_ids) {
         $in = str_repeat('?,', count($student_ids) - 1) . '?';
-        $stmt = $pdo->prepare("SELECT * FROM attendance WHERE student_id IN ($in) GROUP BY student_id, date, status ORDER BY date DESC, student_id ASC");
-        $stmt->execute($student_ids);
+        // Marks for this class, plus those from a class the pupil was in before a move. Marks from
+        // the pupil's other current class (Islamiyyah) belong to that class's own list.
+        $stmt = $pdo->prepare("SELECT DISTINCT a.student_id, a.date, a.status FROM attendance a INNER JOIN students s ON s.id = a.student_id
+            WHERE a.student_id IN ($in) AND (a.class_id = ? OR (s.class_id = ? AND a.class_id <> COALESCE(s.`2ndClass_id`, 0)))
+            ORDER BY a.date DESC, a.student_id ASC");
+        $stmt->execute(array_merge($student_ids, [$class_id, $class_id]));
         $attendance_records = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
+
+// What to show: one day (the latest marked one unless a day is asked for) or every day, and everyone or only the absent.
+$today = date('Y-m-d');
+$asked = is_string($_GET['date'] ?? null) ? DateTime::createFromFormat('!Y-m-d', $_GET['date']) : false;
+$asked = $asked && $asked->format('Y-m-d') === $_GET['date'] && $_GET['date'] <= $today ? $_GET['date'] : '';
+$allDays = $asked === '' && ($_GET['days'] ?? '') === 'all';
+$day = $asked ?: ($attendance_records ? (string) $attendance_records[0]['date'] : ''); // newest first
+$onlyAbsent = !empty($_GET['absent']);
+$shown = $allDays ? $attendance_records : array_filter($attendance_records, fn($r) => $r['date'] === $day);
+$statuses = array_count_values(array_map(fn($r) => (string) $r['status'], $shown));
+$absentCount = $statuses['Absent'] ?? 0;
+if ($onlyAbsent) {
+    $shown = array_filter($shown, fn($r) => $r['status'] === 'Absent');
+}
+$names = [];
+foreach ($students as $s) {
+    $names[(int) $s['id']] = $s['firstName'] . ' ' . $s['lastName'];
+}
+$className = (string) (array_column($classes, 'class', 'id')[(int) $class_id] ?? '');
+$niceDay = $day !== '' ? date('l, j F Y', strtotime($day)) : '';
+$markUrl = 'mark_attendance.php?class_id=' . (int) $class_id . ($asked ? '&attendance_date=' . $asked : '');
+$url = fn(array $change) => 'view_attendance.php?' . http_build_query(array_filter($change + [
+    'class_id' => (int) $class_id, 'date' => $asked, 'days' => $allDays ? 'all' : '', 'absent' => $onlyAbsent ? 1 : '',
+], fn($v) => $v !== '')); // the class was checked above
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
     <div class="row justify-content-center">
       <div class="col-12">
-        <h2 class="page-title">View Student Attendance</h2>
-        <form method="get" class="mb-4">
+        <div class="phead">
+          <h2 class="page-title">View Student Attendance</h2>
+          <?php if ($classes && (!$class_id || $statuses)): /* without marks, the button is in the page itself */ ?><div class="phead-actions"><a href="<?= ui_e($class_id ? $markUrl : 'mark_attendance.php') ?>" class="btn btn-secondary">Mark attendance</a></div><?php endif; ?>
+        </div>
+        <?php if ($notOwnClass): ?>
+          <div class="alert alert-danger">You can only view attendance for your own classes.</div>
+        <?php endif; ?>
+        <?php if (!$classes): ?>
+        <section class="block"><?= ui_empty('You are not a class teacher yet', 'Attendance is kept by the class teacher or assistant. Ask the school office to add you to your class.', 'users', '<a class="btn btn-primary" href="support.php">Ask the school</a>') ?></section>
+        <?php else: ?>
+        <form method="get" id="attFilter">
+          <?php if ($onlyAbsent): ?><input type="hidden" name="absent" value="1"><?php endif; ?>
+          <?php if ($allDays): ?><input type="hidden" name="days" value="all"><?php endif; ?>
           <div class="form-row align-items-end">
             <div class="form-group col-md-4">
               <label for="class_id">Class</label>
-              <select class="form-control" id="class_id" name="class_id" required onchange="this.form.submit()">
+              <select class="form-control" id="class_id" name="class_id" required>
                 <option value="">-- Select Class --</option>
                 <?php foreach ($classes as $c): ?>
-                  <option value="<?= $c['id'] ?>" <?= ($class_id == $c['id']) ? 'selected' : '' ?>><?= htmlspecialchars($c['class']) ?></option>
+                  <option value="<?= (int) $c['id'] ?>" <?= ($class_id == $c['id']) ? 'selected' : '' ?>><?= htmlspecialchars($c['class']) ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
+            <?php if ($attendance_records || $asked): ?>
+            <div class="form-group col-md-3">
+              <label for="date">Day</label>
+              <input type="date" class="form-control" id="date" name="date" value="<?= $allDays ? '' : ui_e($day) ?>" max="<?= $today ?>"<?= $asked ? ' data-asked="1"' : '' ?>>
+            </div>
+            <?php endif; ?>
           </div>
         </form>
-        <?php if ($class_id && $students): ?>
-        <div class="card shadow mb-4">
-          <div class="card-body">
-            <table id="attendanceTable" class="table table-bordered table-striped">
-              <thead>
-                <tr>
-                  <th>Student Name</th>
-                  <th>Date</th>
-                  <th>Status</th>
-                  <th>Export</th>
-                </tr>
-              </thead>
-              <tbody>
-                <?php foreach ($students as $student): ?>
-                  <?php $student_attendance = array_filter($attendance_records, function($a) use ($student) { return $a['student_id'] == $student['id']; }); ?>
-                  <?php foreach ($student_attendance as $record): ?>
-                    <tr>
-                      <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName']) ?></td>
-                      <td><?= htmlspecialchars($record['date']) ?></td>
-                      <td><?= htmlspecialchars($record['status']) ?></td>
-                      <td><a href="export_attendance.php?class_id=<?= $class_id ?>&export_student=<?= $student['id'] ?>" class="btn btn-sm btn-outline-primary">Export</a></td>
-                    </tr>
-                  <?php endforeach; ?>
-                <?php endforeach; ?>
-              </tbody>
-            </table>
-            <div class="mt-3">
-              <a href="export_attendance.php?class_id=<?= $class_id ?>" class="btn btn-success">Export All Students CSV</a>
-              <a href="?class_id=<?= $class_id ?>&export_all=1&debug=1" class="btn btn-info ml-2">Debug Export</a>
-              <button onclick="exportTableToCSV('attendance_<?= date('Ymd_His') ?>.csv')" class="btn btn-secondary ml-2">Backup Export</button>
-              <a href="?class_id=<?= $class_id ?>&export_all=1&test=1" class="btn btn-warning ml-2">Test Export</a>
+        <?php if ($class_id && !$students): ?>
+          <div class="alert alert-warning">No students found for this class.</div>
+        <?php elseif ($class_id && !$attendance_records): ?>
+          <section class="block"><?= ui_empty('No attendance marked for ' . $className . ' yet', 'Mark the class once and it shows here.', 'calendar', '<a class="btn btn-primary" href="' . ui_e($markUrl) . '">Mark attendance</a>') ?></section>
+        <?php elseif ($class_id): ?>
+          <div class="chips">
+            <a class="chip" href="<?= ui_e($url(['days' => ''])) ?>"<?= $allDays ? '' : ' aria-current="true"' ?>>One day</a>
+            <a class="chip" href="<?= ui_e($url(['days' => 'all', 'date' => ''])) ?>"<?= $allDays ? ' aria-current="true"' : '' ?>>All days</a>
+            <a class="chip" href="<?= ui_e($url(['absent' => $onlyAbsent ? '' : 1])) ?>"<?= $onlyAbsent ? ' aria-current="true"' : '' ?>><?= $onlyAbsent ? '<i class="fe fe-check" aria-hidden="true"></i>' : '' ?>Absent only</a>
+          </div>
+          <?php if (!$statuses): ?>
+          <section class="block"><?= ui_empty('No attendance marked on ' . $niceDay, $className . ' has no attendance for this day.', 'calendar', '<a class="btn btn-primary" href="' . ui_e($markUrl) . '">Mark this day</a>') ?></section>
+          <?php else: ?>
+          <div class="phead mb-3">
+            <div>
+              <h3 class="h5 mb-0"><?php
+                echo array_sum($statuses) - $absentCount, ' present, ', $absentCount, ' absent';
+              ?></h3>
+              <p class="mb-0"><?= ui_e($className) ?>, <?php $dayCount = count(array_unique(array_column($attendance_records, 'date'))); echo $allDays ? 'all days (' . $dayCount . ' day' . ($dayCount === 1 ? '' : 's') . ' marked)' : $niceDay; ?></p>
+            </div>
+            <div class="dropdown">
+              <button type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fe fe-download" aria-hidden="true"></i> Download</button>
+              <div class="dropdown-menu dropdown-menu-right">
+                <a class="dropdown-item" href="export_attendance.php?class_id=<?= (int) $class_id ?>">Whole class, all days (CSV)</a>
+                <?php if ($shown): ?>
+                <div class="dropdown-divider"></div>
+                <h6 class="dropdown-header">Only the list on this page</h6>
+                <?php foreach (['excel' => 'Excel', 'csv' => 'CSV', 'pdf' => 'PDF', 'print' => 'Print', 'copy' => 'Copy'] as $kind => $label): ?>
+                <button type="button" class="dropdown-item" data-export="<?= $kind ?>"><?= $label ?></button>
+                <?php endforeach; endif; ?>
+              </div>
             </div>
           </div>
-        </div>
-        <?php elseif($class_id): ?>
-          <div class="alert alert-warning">No students or attendance records found for this class.</div>
+          <?php if (!$shown): ?>
+          <section class="block"><?= ui_empty('Nobody was absent', $allDays ? 'No absence is recorded for ' . $className . '.' : 'Everyone marked in ' . $className . ' was present on ' . $niceDay . '.', 'check') ?></section>
+          <?php else: ?>
+          <div class="card shadow mb-4">
+            <div class="card-body">
+              <table id="attendanceTable" class="table table-bordered table-striped" data-title="Student Name">
+                <thead>
+                  <tr>
+                    <th>Student Name</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Export</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($shown as $record): ?>
+                    <tr>
+                      <td><?= htmlspecialchars($names[(int) $record['student_id']] ?? '') ?></td>
+                      <td data-order="<?= htmlspecialchars($record['date']) ?>"><?= date('D j M Y', strtotime($record['date'])) ?></td>
+                      <td><span class="badge badge-<?= ['Present' => 'success', 'Absent' => 'danger'][$record['status']] ?? 'secondary' ?>"><?= htmlspecialchars((string) $record['status']) ?></span></td>
+                      <td><a href="export_attendance.php?class_id=<?= (int) $class_id ?>&amp;export_student=<?= (int) $record['student_id'] ?>" class="btn btn-sm btn-outline-primary" title="This pupil's attendance on all days">Export</a></td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <?php endif; ?>
+          <?php endif; ?>
+        <?php endif; ?>
         <?php endif; ?>
       </div>
     </div>
   </div>
 </main>
-<link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
 <script src="../js/jquery.min.js"></script>
 <script src="../js/jquery.dataTables.min.js"></script>
 <script src="../js/dataTables.bootstrap4.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
 <script>
-$(document).ready(function() {
-  $('#attendanceTable').DataTable({
-    dom: 'Bfrtip',
-    buttons: [
-      'copy', 'csv', 'excel', 'pdf', 'print'
-    ]
+$(function () {
+  // Another class starts at its own latest day, unless the teacher chose the day.
+  $('#attFilter').on('change', 'select, input', function () {
+    var date = $('#date');
+    if (!$('#class_id').val()) return;
+    if (this.id === 'class_id' && !date.data('asked')) date.prop('disabled', true);
+    this.form.submit();
+  });
+
+  if (!$('#attendanceTable').length) return;
+  var allDays = <?= $allDays ? 'true' : 'false' ?>;
+  var table = $('#attendanceTable').DataTable({
+    pageLength: 50,
+    lengthMenu: [[50, 100, -1], [50, 100, 'All']],
+    order: allDays ? [[1, 'desc'], [0, 'asc']] : [[0, 'asc']]
+  });
+
+  // Same rule as sheet_cell() (includes/spreadsheet.php): a name that starts with = + - @
+  // must not run as a formula when the copied or downloaded rows are opened in Excel.
+  // Dates go out as 2026-12-27, so that a spreadsheet can sort them.
+  var plainCell = function (data, row, column, node) {
+    return node.getAttribute('data-order') || node.textContent.replace(/\s+/g, ' ').trim();
+  };
+  var safeCell = function (data, row, column, node) {
+    var text = plainCell(data, row, column, node);
+    return (/^[=+\-@]/.test(text) && isNaN(Number(text))) ? "'" + text : text;
+  };
+  var columns = [0, 1, 2], fileName = <?= json_encode('Attendance ' . $className . ($allDays ? '' : ' ' . $day), JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+  var kinds = {
+    copy: { extend: 'copy', exportOptions: { columns: columns, format: { body: safeCell } } },
+    csv: { extend: 'csv', filename: fileName, exportOptions: { columns: columns, format: { body: safeCell } } },
+    excel: { extend: 'excel', filename: fileName, title: fileName, exportOptions: { columns: columns, format: { body: plainCell } } },
+    pdf: { extend: 'pdf', filename: fileName, title: fileName, exportOptions: { columns: columns } },
+    print: { extend: 'print', title: fileName, exportOptions: { columns: columns } }
+  };
+  // The export tools are large, so they are fetched when a download is asked for.
+  var dt = 'https://cdn.datatables.net/buttons/2.3.6/js/', cf = 'https://cdnjs.cloudflare.com/ajax/libs/';
+  var base = [dt + 'dataTables.buttons.min.js', dt + 'buttons.html5.min.js', dt + 'buttons.print.min.js'];
+  var extra = { excel: [cf + 'jszip/3.1.3/jszip.min.js'], pdf: [cf + 'pdfmake/0.1.53/pdfmake.min.js', cf + 'pdfmake/0.1.53/vfs_fonts.js'] };
+  var got = {};
+  function load(files) {
+    return files.reduce(function (before, file) {
+      return before.then(function () {
+        return got[file] || $.ajax({ url: file, dataType: 'script', cache: true, timeout: 30000 }).then(function () { got[file] = true; });
+      });
+    }, $.when());
+  }
+  $('[data-export]').on('click', function () {
+    var kind = $(this).data('export');
+    load((extra[kind] || []).concat(base)).then(function () {
+      var group = new $.fn.dataTable.Buttons(table, { buttons: [kinds[kind]] });
+      group.s.buttons[0].node.click();
+    }, function () {
+      alert('The download could not start. Check your connection, or use "Whole class, all days (CSV)".');
+    });
   });
 });
-
-// Backup CSV export function
-function exportTableToCSV(filename) {
-  var csv = [];
-  var rows = document.querySelectorAll("#attendanceTable tr");
-  
-  for (var i = 0; i < rows.length; i++) {
-    var row = [], cols = rows[i].querySelectorAll("td, th");
-    
-    for (var j = 0; j < cols.length - 1; j++) { // Skip last column (Export button)
-      var cellText = cols[j].innerText.replace(/"/g, '""'); // Escape quotes
-      row.push('"' + cellText + '"');
-    }
-    
-    csv.push(row.join(","));
-  }
-  
-  // Download CSV file
-  var csvFile = new Blob([csv.join("\n")], {type: "text/csv"});
-  var downloadLink = document.createElement("a");
-  downloadLink.download = filename;
-  downloadLink.href = window.URL.createObjectURL(csvFile);
-  downloadLink.style.display = "none";
-  document.body.appendChild(downloadLink);
-  downloadLink.click();
-  document.body.removeChild(downloadLink);
-}
 </script>
-<?php include 'footer.php'; ?> 
+<?php include 'footer.php'; ?>

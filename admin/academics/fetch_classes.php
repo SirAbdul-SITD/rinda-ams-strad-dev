@@ -1,6 +1,9 @@
 <?php
 require '../settings.php';
 
+// The answer is data, not a page: declared as JSON so a browser never shows the names in it as HTML.
+header('Content-Type: application/json; charset=utf-8');
+
 // Check if the section value is set and not empty
 if (isset($_POST['section_id']) && !empty($_POST['section_id'])) {
     // Sanitize the section_id value

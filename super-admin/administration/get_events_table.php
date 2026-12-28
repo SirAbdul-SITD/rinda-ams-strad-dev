@@ -19,6 +19,7 @@ try {
     echo json_encode($events);
 } catch (PDOException $e) {
     http_response_code(500);
-    echo json_encode(['error' => $e->getMessage()]);
+    error_log('get_events_table.php: ' . $e->getMessage());
+    echo json_encode(['error' => 'Could not load the events.']);
 }
 ?>

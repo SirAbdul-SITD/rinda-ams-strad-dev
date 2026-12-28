@@ -1,5 +1,7 @@
 <?php
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 header('Content-Type: application/json');
 
@@ -9,6 +11,11 @@ try {
     }
 
     $penalty_id = intval($_POST['id']);
+    $linked = $pdo->prepare('SELECT payroll_id FROM penalties WHERE id = ?');
+    $linked->execute([$penalty_id]);
+    if ($linked->fetchColumn()) {
+        throw new Exception('This penalty is already on a payroll. To remove it, delete or recalculate that unpaid payroll first; a paid one cannot be changed.');
+    }
 
     // Start transaction
     $pdo->beginTransaction();
@@ -31,6 +38,10 @@ try {
     ]);
 
 } catch (Exception $e) {
+    if ($e instanceof PDOException) { // keep database error text out of the reply
+        error_log('delete-penalty.php: ' . $e->getMessage());
+        $e = new Exception('Something went wrong. Please try again.');
+    }
     // Rollback transaction on error
     if ($pdo->inTransaction()) {
         $pdo->rollBack();

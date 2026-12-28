@@ -5,9 +5,19 @@ require('../settings.php');
 $response = ['success' => false, 'message' => 'Invalid request'];
 
 if (isset($_POST['student-id']) && isset($_POST['shuttle-id']) && isset($_POST['status'])) {
-    $student_id = $_POST['student-id'];
+    $student_id = (int) ($_POST['student-id'] ?? 0);
     $fee_id = $_POST['shuttle-id'];
-    $status = $_POST['status'];
+    $status = (string) $_POST['status'];
+    $fee_id = (int) $fee_id;
+
+    // Old handler (the subscriber pages now use membership-page.php). Same checks as there:
+    // a real POST with the session's CSRF token, and only the two known statuses.
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+        || !hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))
+        || $fee_id <= 0 || !in_array($status, ['Paid', 'Unpaid'], true)) {
+        echo json_encode(['success' => false, 'message' => 'Invalid request']);
+        exit;
+    }
 
     // Check if the subscription ID exists
     $query = "SELECT m.status, m.parent_id, m.route_id, r.id FROM shuttle_members m INNER JOIN routes r ON r.id = m.route_id WHERE m.id = :id";
@@ -26,7 +36,8 @@ if (isset($_POST['student-id']) && isset($_POST['shuttle-id']) && isset($_POST['
         if ($status == 'Paid') {
             $date = date('Y-m-d');
         } else {
-            $date = '0000-00-00';
+            // No payment date, as membership-page.php saves it ('0000-00-00' is refused by MySQL 8 strict mode).
+            $date = null;
         }
 
         // Update the payment status
@@ -39,7 +50,7 @@ if (isset($_POST['student-id']) && isset($_POST['shuttle-id']) && isset($_POST['
         if ($updateQ->execute()) {
             if (!empty($parent_id)) {
                 // Fetch the parent's email
-                $sql = "SELECT email FROM parents WHERE id = :parent_id AND status = 1";
+                $sql = "SELECT email FROM parents WHERE id = :parent_id AND COALESCE(status, 1) = 1";
                 $stmt = $pdo->prepare($sql);
                 $stmt->bindParam(':parent_id', $parent_id);
                 $stmt->execute();
@@ -49,12 +60,12 @@ if (isset($_POST['student-id']) && isset($_POST['shuttle-id']) && isset($_POST['
                     $email = $parent['email'];
                     $comment = '';
                     if ($status == 'Unpaid') {
-                        $comment = "We appreciate your trust in Grithall Academy's student shuttle services. An invoice for your child/ward's shuttle subscription is currently unpaid. Kindly login to your dashboard to view the status of your subscriptions and ensure to complete payments in due time to avoid payment default.";
+                        $comment = "We appreciate your trust in {$SCH['name']}'s student shuttle services. An invoice for your child/ward's shuttle subscription is currently unpaid. Kindly login to your dashboard to view the status of your subscriptions and ensure to complete payments in due time to avoid payment default.";
                     } else {
-                        $comment = "We appreciate your trust in Grithall Academy's student shuttle services. We have received payment for your child's shuttle subscription. Kindly login to your dashboard to view the status of your subscriptions.";
+                        $comment = "We appreciate your trust in {$SCH['name']}'s student shuttle services. We have received payment for your child's shuttle subscription. Kindly login to your dashboard to view the status of your subscriptions.";
                     }
 
-                    $subject = "Student Lunch Payment Update";
+                    $subject = "Student Shuttle Payment Update";
                     $message = "<!DOCTYPE html>
                         <html lang='en'>
                         <head>
@@ -105,12 +116,12 @@ if (isset($_POST['student-id']) && isset($_POST['shuttle-id']) && isset($_POST['
                                 $comment
                                 </p>
                                 <p>
-                                You can follow <a href='https://parent.strad.africa/dashboard/shuttle.php'>this link</a> and login to your dashboard to view all invoices.
+                                You can follow <a href='{$SCH['parent_portal_url']}/dashboard/shuttle.php'>this link</a> and login to your dashboard to view all invoices.
                                 </p>
                             </div>
                             <div class='footer'>
                                 <p>Thank you,</p>
-                                <p>The GHA Rinda AMS Team</p>
+                                <p>The {$SCH['name']} Team</p>
                                 <p>This is an automated message. Please do not reply to this email.</p>
                             </div>
                         </div>
@@ -118,11 +129,11 @@ if (isset($_POST['student-id']) && isset($_POST['shuttle-id']) && isset($_POST['
                         </html>";
 
                     // Set headers for the email
-                    $headers = 'From: Grithall Academy <noreply@strad.africa>' . "\r\n";
+                    $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
                     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
                     // Send the email
-                    mail($email, $subject, $message, $headers);
+                    app_mail($email, $subject, $message, $headers);
                 }
             }
 

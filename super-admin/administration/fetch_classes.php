@@ -17,7 +17,8 @@ if (isset($_GET['section']) && !empty($_GET['section'])) {
         // Generate HTML options for the classes
         $options = '<option value="">Select Class</option>';
         foreach ($classes as $class) {
-            $options .= '<option value="' . $class['class'] . '">' . $class['class'] . '</option>';
+            $c = htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8');
+            $options .= '<option value="' . $c . '">' . $c . '</option>';
         }
         // Return the HTML options
         echo $options;

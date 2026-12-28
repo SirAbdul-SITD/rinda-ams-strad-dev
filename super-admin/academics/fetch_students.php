@@ -1,5 +1,6 @@
 <?php
 require '../settings.php';
+header('Content-Type: application/json; charset=utf-8');
 
 // Check if the class ID is provided and not empty
 if (isset($_POST['class_id']) && !empty($_POST['class_id'])) {
@@ -12,6 +13,11 @@ if (isset($_POST['class_id']) && !empty($_POST['class_id'])) {
     $stmt->bindParam(':class_id', $class_id, PDO::PARAM_INT);
     $stmt->execute();
     $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    // The pick-lists only need names and ids: never send sign-in secrets to the browser.
+    foreach ($students as &$studentRow) {
+        unset($studentRow['password'], $studentRow['otp']);
+    }
+    unset($studentRow);
 
     // Check if any students are found
     if ($students) {

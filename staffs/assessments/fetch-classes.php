@@ -1,6 +1,7 @@
 <?php
 // Include database connection
-require('settings.php');
+require('../settings.php');
+header('Content-Type: application/json; charset=utf-8');
 
 // Query to select all departments
 $query = "SELECT * FROM classes";

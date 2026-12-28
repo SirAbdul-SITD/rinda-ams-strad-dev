@@ -13,7 +13,7 @@ try {
     $query = "SELECT p.*, s.first_name, s.last_name, s.email, d.department 
               FROM penalties p 
               JOIN staffs s ON p.staff_id = s.id 
-              LEFT JOIN departments d ON s.department_id = d.id 
+              LEFT JOIN departments d ON d.id = COALESCE(s.department_id, (SELECT dz.department_id FROM designations dz WHERE dz.id = s.designation_id)) 
               WHERE p.id = ?";
     
     $stmt = $pdo->prepare($query);
@@ -24,7 +24,8 @@ try {
         die('Penalty not found');
     }
 } catch (PDOException $e) {
-    die('Error fetching penalty details: ' . $e->getMessage());
+    error_log('view-penalty.php: ' . $e->getMessage());
+    die('Could not load the penalty. Please try again.');
 }
 ?>
 
@@ -33,9 +34,10 @@ try {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>View Penalty | Rinda AMS</title>
+    <title>View Penalty | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <link rel="icon" href="../assets/images/logo.jpg">
     <link rel="stylesheet" href="../css/simplebar.css">
-    <link href="overpass-font.css" rel="stylesheet">
+    <link href="../overpass-font.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/feather.css">
     <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
     <style>
@@ -90,7 +92,7 @@ try {
                             </div>
                             <div class="col-md-6">
                                 <h6 class="text-muted">Amount</h6>
-                                <p class="mb-0">$<?= number_format($penalty['amount'], 2) ?></p>
+                                <p class="mb-0">&#8358;<?= number_format((float) $penalty['amount'], 2) ?></p>
                             </div>
                         </div>
                         <div class="row mb-3">
@@ -100,8 +102,8 @@ try {
                             </div>
                             <div class="col-md-6">
                                 <h6 class="text-muted">Status</h6>
-                                <span class="status-badge status-<?= $penalty['status'] ?>">
-                                    <?= ucfirst($penalty['status']) ?>
+                                <span class="status-badge status-<?= htmlspecialchars((string) $penalty['status'], ENT_QUOTES, 'UTF-8') ?>">
+                                    <?= htmlspecialchars(ucfirst((string) $penalty['status']), ENT_QUOTES, 'UTF-8') ?>
                                 </span>
                             </div>
                         </div>
@@ -124,6 +126,7 @@ try {
     </div>
 
     <script src="../js/jquery.min.js"></script>
+<?php include __DIR__ . '/../csrf-js.php'; ?>
     <script src="../js/bootstrap.min.js"></script>
     <script>
         function resolvePenalty(id) {

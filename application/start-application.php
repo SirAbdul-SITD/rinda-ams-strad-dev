@@ -2,26 +2,60 @@
 
 require 'db.php';
 
-// Get the email from the AJAX request
-$email = $_POST['email'];
+header('Content-Type: application/json; charset=utf-8');
 
-// Generate the application reference number using the current time
-$ref = 'GHA_' . time();
-$_SESSION['ref'] = $ref;
+$email = trim((string) ($_POST['email'] ?? ''));
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 200) {
+  echo json_encode(['success' => false, 'message' => 'Please enter a valid email address.']);
+  exit;
+}
+// A small guard against one browser starting applications in a loop. 30 an
+// hour, not fewer: on an open day the admissions desk starts one family after
+// another on the same computer. (Flooding one inbox is stopped below, per email.)
+$_SESSION['app_starts'] = array_values(array_filter((array) ($_SESSION['app_starts'] ?? []), fn($t) => $t > time() - 3600));
+if (count($_SESSION['app_starts']) >= 30) {
+  echo json_encode(['success' => false, 'message' => 'You have started several applications in the last hour. Please check your email for the reference numbers.']);
+  exit;
+}
 
-// Save the email and reference number to the database
+// The same kind of limit counted on the server for the email address, because
+// a script simply drops the cookie: every start sends an email, so without it
+// the form could be looped to flood somebody's inbox. name+anything@ counts as
+// name@ (those all arrive in the same inbox).
+try {
+  $at = (int) strrpos($email, '@');
+  $local = substr($email, 0, $at);
+  $domain = substr($email, $at);
+  $plus = strpos($local, '+');
+  $base = $plus === false ? $local : substr($local, 0, $plus);
+  $recent = $pdo->prepare('SELECT COUNT(*) FROM applications WHERE (email = ? OR email LIKE ?) AND apply_datetime >= (NOW() - INTERVAL 1 HOUR)');
+  $recent->execute([$base . $domain, addcslashes($base, '\\%_') . '+%' . addcslashes($domain, '\\%_')]);
+  if ((int) $recent->fetchColumn() >= 6) {
+    echo json_encode(['success' => false, 'message' => 'Several applications were started for this email address in the last hour. Please check your email for the reference numbers, or try again later.']);
+    exit;
+  }
+} catch (Throwable $e) {
+  error_log('application start limit: ' . $e->getMessage());
+}
+
+// Reference number: the usual GHA_<time> with a random part, so two families
+// starting in the same second get different numbers and nobody can guess one.
+$ref = 'GHA_' . time() . '_' . strtoupper(bin2hex(random_bytes(3)));
+
 $application_status = 'Initiated';
-$query = 'INSERT INTO applications (email, ref, status) VALUES (:email, :ref, :status)';
-$insertQuery = $pdo->prepare($query);
-$insertQuery->bindParam(':ref', $ref, PDO::PARAM_STR);
-$insertQuery->bindParam(':email', $email, PDO::PARAM_STR);
-$insertQuery->bindParam(':status', $application_status, PDO::PARAM_STR);
-$insertQuery->execute();
+$insertQuery = $pdo->prepare('INSERT INTO applications (email, ref, status) VALUES (:email, :ref, :status)');
+$ok = $insertQuery->execute([':email' => $email, ':ref' => $ref, ':status' => $application_status]);
+if ($ok) {
+  $_SESSION['ref'] = $ref;
+  $_SESSION['app_starts'][] = time();
+}
+$insertQuery = $ok;
 
 if ($insertQuery) {
 
 
   $subject = "Student Application";
+  $SCH_NAME = htmlspecialchars((string) $SCH['name'], ENT_QUOTES, 'UTF-8');
 
   $message = "<!DOCTYPE html>
 <html lang='en'>
@@ -66,12 +100,12 @@ if ($insertQuery) {
   <body>
     <div class='container'>
       <div class='header'>
-        <h2>Grithall Academy Student Application</h2>
+        <h2>{$SCH_NAME} Student Application</h2>
       </div>
       <div class='content'>
         <p>
           We are delighted to confirm the successful initialisation of your
-          child's application into Grithall Academy.
+          child's application into {$SCH['name']}.
         </p>
         <p>Your application reference number is: <b>$ref</b></p>
 
@@ -81,8 +115,8 @@ if ($insertQuery) {
         </p>
       </div>
       <div class='footer'>
-        <p>Thank you for choosing Grithal Academy,</p>
-        <p>The GHA Rinda AMS Team</p>
+        <p>Thank you for choosing {$SCH['name']},</p>
+        <p>The {$SCH['name']} Team</p>
         <p>This is an automated message. Please do not reply to this email.</p>
       </div>
     </div>
@@ -91,12 +125,12 @@ if ($insertQuery) {
 ";
 
   // Additional headers
-  $headers .= 'From: Grithall Academy <noreply@strad.africa>' . "\r\n";
+  $headers = 'From: ' . $SCH['mail_from'] . "\r\n";
   $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 
   // Send email
-  mail($email, $subject, $message, $headers);
+  app_mail($email, $subject, $message, $headers);
 
   $response = array(
     'success' => true,

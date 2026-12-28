@@ -1,31 +1,45 @@
 <?php
-// Check if the form is submitted via POST
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Include database configuration
-    include_once '../settings.php';
+// Shop > Orders > Change status.
+require_once '../settings.php';
 
-    // Retrieve form data
-    $orderId = $_POST['order_id'];
-    $status = $_POST['status'];
-
-    // Prepare and execute SQL statement to update the status
-    $sql = "UPDATE orders SET status = :status WHERE id = :order_id";
-    $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':status', $status);
-    $stmt->bindParam(':order_id', $orderId);
-
-
-    if ($stmt->execute()) {
-
-
-        // Return success message
-        echo "Status updated successfully";
-    } else {
-        // Return error message
-        echo "Error occurred while updating status";
-    }
-} else {
-    // If the request method is not POST, return an error message
-    echo "Invalid request method";
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    echo 'Invalid request method';
+    exit;
 }
-?>
+if (!hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
+    http_response_code(403);
+    echo 'Your session expired. Reload the page and try again.';
+    exit;
+}
+$orderId = (int) ($_POST['order_id'] ?? 0);
+$status = (string) ($_POST['status'] ?? '');
+if ($orderId <= 0 || !in_array($status, ['Processing', 'Completed', 'Cancelled'], true)) {
+    http_response_code(422);
+    echo 'Choose a valid status.';
+    exit;
+}
+try {
+    $st = $pdo->prepare('SELECT * FROM orders WHERE id = ?');
+    $st->execute([$orderId]);
+    $order = $st->fetch(PDO::FETCH_ASSOC);
+    if (!$order) {
+        http_response_code(404);
+        echo 'Order not found.';
+        exit;
+    }
+    require_once __DIR__ . '/../../includes/shop-stock.php';
+    $done = shop_set_status($pdo, $orderId, $status);
+    if ($done['old'] !== $status) { // the order confirmation promises the parent this news
+        require_once __DIR__ . '/order-notify.php';
+        shop_order_notify($pdo, $order, $SCH, 'Order ' . $order['order_ref'] . ': ' . $status,
+            'Your order ' . $order['order_ref'] . (['Completed' => ' is completed.', 'Cancelled' => ' was cancelled. Contact the school if you have already paid.'][$status] ?? ' is being processed.'));
+    }
+    echo trim('Status updated successfully. ' . $done['note']);
+} catch (PDOException $e) {
+    error_log('shop update_status: ' . $e->getMessage());
+    http_response_code(500);
+    echo 'Error occurred while updating status';
+} catch (RuntimeException $e) {
+    http_response_code(422);
+    echo $e->getMessage();
+}

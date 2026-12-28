@@ -1,38 +1,58 @@
 <?php
+declare(strict_types=1);
+
 require '../settings.php';
 
-// Check if the request method is POST
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Check if the required parameters are present in the POST data
-    if (isset($_POST['studentId']) && isset($_POST['status'])) {
-        // Sanitize and validate the input
-        $studentId = filter_var($_POST['studentId'], FILTER_SANITIZE_NUMBER_INT);
-        $status = filter_var($_POST['status'], FILTER_VALIDATE_INT);
+header('Content-Type: application/json; charset=utf-8');
 
-        // Update the student status in the database
-        $sql = "UPDATE students SET status = :status WHERE id = :studentId";
-
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':status', $status, PDO::PARAM_INT);
-        $stmt->bindParam(':studentId', $studentId, PDO::PARAM_INT);
-
-        if ($stmt->execute()) {
-            // Return success response
-            echo json_encode(['success' => true, 'message' => 'Student status updated successfully']);
-            exit();
-        } else {
-            // Return error response if the query fails
-            echo json_encode(['success' => false, 'message' => 'Failed to update student status']);
-            exit();
-        }
-    } else {
-        // Return error response if required parameters are missing
-        echo json_encode(['success' => false, 'message' => 'Missing parameters']);
-        exit();
-    }
-} else {
-    // Return error response if the request method is not POST
-    echo json_encode(['success' => false, 'message' => 'Invalid request method']);
+function respond(array $payload, int $statusCode = 200): void
+{
+    http_response_code($statusCode);
+    echo json_encode($payload);
     exit();
 }
-?>
+
+// Only POST
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    respond(['success' => false, 'message' => 'Invalid request method'], 405);
+}
+
+// CSRF
+$csrf = $_POST['csrf_token'] ?? '';
+if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    respond(['success' => false, 'message' => 'Invalid session. Please refresh and try again.'], 419);
+}
+
+// Required params
+if (!isset($_POST['studentId'], $_POST['status'])) {
+    respond(['success' => false, 'message' => 'Missing parameters'], 400);
+}
+
+// Validate studentId (positive integer)
+$studentId = filter_var($_POST['studentId'], FILTER_VALIDATE_INT, [
+    'options' => ['min_range' => 1]
+]);
+if ($studentId === false) {
+    respond(['success' => false, 'message' => 'Invalid studentId'], 422);
+}
+
+// Validate status strictly (only 0 or 1)
+$status = filter_var($_POST['status'], FILTER_VALIDATE_INT);
+if ($status === false || !in_array($status, [0, 1], true)) {
+    respond(['success' => false, 'message' => 'Invalid status'], 422);
+}
+
+try {
+    $sql = "UPDATE students SET status = :status WHERE id = :studentId LIMIT 1";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        ':status' => $status,
+        ':studentId' => $studentId,
+    ]);
+
+    // rowCount can be 0 if the value is already the same — treat as success
+    respond(['success' => true, 'message' => 'Student status updated successfully']);
+} catch (Throwable $e) {
+    error_log('[switch_student_status.php] Update failed: ' . $e->getMessage());
+    respond(['success' => false, 'message' => 'Failed to update student status'], 500);
+}

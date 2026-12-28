@@ -1,0 +1,352 @@
+# 7 | Mathematics | 1 | Addition and subtraction of fractions | Fractions with unlike denominators | 40 minutes
+[objectives]
+By the end of the lesson, pupils should be able to:
+1. find the LCM of the denominators of two fractions;
+2. add two fractions with unlike denominators;
+3. subtract one fraction from another with unlike denominators;
+4. solve simple word problems on fractions.
+[materials]
+Fraction strips cut from coloured cardboard, a fraction chart, an orange and a knife, the class mathematics textbook.
+[previous_knowledge]
+Pupils can find the LCM of two numbers and can add fractions that have the same denominator, such as 2/7 + 3/7.
+[introduction]
+The teacher cuts an orange into 4 equal parts and gives one part to a pupil and two parts to another. Pupils say the fraction each person has (1/4 and 2/4) and the fraction given out altogether (3/4). The teacher then asks: "What if the parts were not the same size?"
+[presentation]
+Step 1: Pupils place a 1/2 strip and a 1/3 strip side by side. They see that the parts are different sizes, so they cannot simply be counted together.
+Step 2: The teacher shows that 1/2 and 1/3 can both be changed to sixths, because the LCM of 2 and 3 is 6.
+1/2 = 3/6 and 1/3 = 2/6, so 1/2 + 1/3 = 3/6 + 2/6 = 5/6.
+Step 3: Subtraction. Work 3/4 - 1/6 on the board. The LCM of 4 and 6 is 12.
+3/4 = 9/12 and 1/6 = 2/12, so 3/4 - 1/6 = 9/12 - 2/12 = 7/12.
+Step 4: Word problem. Ada drank 1/4 litre of water in the morning and 2/5 litre in the afternoon. How much did she drink altogether?
+The LCM of 4 and 5 is 20. 5/20 + 8/20 = 13/20 litre.
+Step 5: Pupils work in pairs on 2/3 + 1/4 and 5/6 - 3/8 while the teacher goes round to help.
+[evaluation]
+1. 1/2 + 1/5
+2. 2/3 + 1/6
+3. 7/8 - 1/4
+4. A farmer planted maize on 1/3 of his land and yam on 2/5 of it. What fraction of the land did he plant?
+[conclusion]
+The teacher goes over the three steps again: find the LCM, change each fraction, then add or subtract the numerators only. Common mistakes seen in the pair work are corrected on the board.
+[assignment]
+Fractions worksheet, questions 1 to 5. Show all working.
+
+# 7 | Basic Science | 1 | Reproduction in plants | Parts of a flower and pollination | 40 minutes
+[objectives]
+By the end of the lesson, pupils should be able to:
+1. name the main parts of a flower;
+2. say what the stamen and the pistil do;
+3. explain what pollination means;
+4. mention three agents of pollination.
+[materials]
+Fresh hibiscus flowers (one for each group), a hand lens, a chart of a flower, plain paper and crayons.
+[previous_knowledge]
+Pupils know that a plant has roots, a stem, leaves and flowers, and that many plants grow from seeds.
+[introduction]
+Pupils look at the hibiscus flowers brought to class. The teacher asks: "Why do you think the flower is bright red? Who is it calling?"
+[presentation]
+Step 1: In groups, pupils pull the flower apart gently and place the parts on paper: sepals, petals, stamens and pistil.
+Step 2: The teacher names each part on the chart and explains its work.
+- Sepals protect the flower when it is a bud.
+- Petals attract insects with colour and scent.
+- Stamens are the male parts. They make pollen.
+- The pistil is the female part. It holds the ovules, which become seeds.
+Step 3: Pupils touch the top of a stamen and look at the pollen on their fingers with the hand lens.
+Step 4: The teacher explains that pollination is the movement of pollen from a stamen to the top of a pistil. Insects, birds, wind and people can carry it.
+Step 5: Pupils draw and label a flower in their notebooks.
+[evaluation]
+1. Which part of a flower makes pollen?
+2. What is pollination?
+3. Name three things that can carry pollen.
+4. Why do many flowers have bright petals?
+[conclusion]
+A flower is the part of the plant that makes seeds. Pollen must reach the pistil before seeds can form. Next lesson: how a seed grows into a new plant.
+[assignment]
+Find two different flowers near your home. Draw them and label the petals, sepals and stem.
+
+# 7 | English Language | 1 | Informal letters | Writing a letter to a friend | 40 minutes
+[objectives]
+By the end of the lesson, pupils should be able to:
+1. mention the parts of an informal letter;
+2. place each part correctly on the page;
+3. write a short letter to a friend in a friendly tone.
+[materials]
+A sample letter on cardboard, strips of paper with the parts of a letter, an envelope.
+[previous_knowledge]
+Pupils can write a paragraph of five sentences and have sent messages to family members by phone.
+[introduction]
+The teacher takes a letter out of an envelope and reads it aloud. Pupils guess who wrote it, to whom, and how they can tell that the two are friends.
+[presentation]
+Step 1: The teacher displays the sample letter and points out its parts: the writer's address and date, the salutation, the body, the closing and the writer's name.
+Step 2: Pupils come out in turn to fix the strips of paper beside the right part of the letter.
+Step 3: The class discusses the tone. We may write "How are you?" and "I miss you", because the reader is a friend.
+Step 4: The class builds a letter together on the board, telling a friend about the inter-house sports practice. The first paragraph greets, the second gives the news and the last says goodbye.
+Step 5: Pupils copy the outline and fill in their own news.
+[evaluation]
+1. Where do we write the address in an informal letter?
+2. Give two suitable salutations for a letter to a friend.
+3. What goes at the end of the letter, after the body?
+[conclusion]
+The teacher reads two pupils' letters to the class and praises the friendly tone. Pupils check that their own letters have all five parts.
+[assignment]
+Write a letter to a friend who has moved to another town. Tell your friend three things that have changed in your school.
+
+# 10 | Mathematics | 1 | Ratio, proportion and rate | Sharing in a given ratio and direct proportion | 40 minutes
+[objectives]
+By the end of the lesson, students should be able to:
+1. write a ratio in its simplest form;
+2. share a quantity in a given ratio;
+3. solve problems on direct proportion using the unitary method.
+[materials]
+Red and blue counters, a price list from the school shop, a chart of worked examples.
+[previous_knowledge]
+Students can simplify fractions and find the HCF of two numbers.
+[introduction]
+The teacher puts 6 red and 9 blue counters on the table. Students compare them as a fraction, 6/9, and reduce it to 2/3. The teacher explains that we can also say "the ratio of red to blue is 2 : 3".
+[presentation]
+Step 1: Simplest form. Divide both sides by the HCF. 24 : 36 = 2 : 3, because the HCF is 12.
+The units must be the same before we compare: 50 kobo : 2 naira = 50 : 200 = 1 : 4.
+Step 2: Sharing. Share 4,500 naira between Bola and Chike in the ratio 4 : 5.
+Total parts = 4 + 5 = 9. One part = 4,500 ÷ 9 = 500.
+Bola gets 4 × 500 = 2,000 naira and Chike gets 5 × 500 = 2,500 naira. Check: 2,000 + 2,500 = 4,500.
+Step 3: Direct proportion. If 6 exercise books cost 1,800 naira, find the cost of 10.
+1 book costs 1,800 ÷ 6 = 300 naira. 10 books cost 10 × 300 = 3,000 naira.
+Step 4: Rate. A car uses 8 litres of petrol to travel 96 km. The rate is 96 ÷ 8 = 12 km per litre.
+Step 5: Students solve two questions on the board and explain each step to the class.
+[evaluation]
+1. Write 45 : 60 in its simplest form.
+2. Share 84 oranges in the ratio 3 : 4.
+3. 5 bags of rice weigh 125 kg. What do 8 bags weigh?
+4. A printer prints 180 pages in 6 minutes. What is its rate per minute?
+[conclusion]
+A ratio compares quantities measured in the same unit. To share in a ratio, first add the parts. To solve proportion problems, find the value of one.
+[assignment]
+Ratio homework, questions 1 to 5. Show all working.
+
+# 7 | Mathematics | 2 | Percentages of quantities | Percentage of an amount of money | 40 minutes
+[objectives]
+By the end of the lesson, pupils should be able to:
+1. change a percentage to a fraction in its lowest terms;
+2. find a percentage of a quantity;
+3. solve word problems on percentages of money.
+[materials]
+A hundred square chart, pretend money, price tags with "10% off" and "25% off".
+[previous_knowledge]
+Pupils know that per cent means "out of one hundred" and can multiply a fraction by a whole number.
+[introduction]
+The teacher shows a price tag: "School bag, 8,000 naira, 10% off". Pupils say what they think they would pay and why.
+[presentation]
+Step 1: Pupils shade 25 squares on the hundred square. 25% = 25/100 = 1/4.
+Step 2: To find a percentage of a quantity, write it over 100 and multiply.
+10% of 8,000 naira = 10/100 × 8,000 = 800 naira. The new price is 8,000 - 800 = 7,200 naira.
+Step 3: Second example. 35% of the 40 pupils in a class walk to school. How many is that?
+35/100 × 40 = 14 pupils.
+Step 4: Pupils play "shop" in groups. They take turns to pick a price tag, work out the discount and give the correct change.
+Step 5: The teacher writes on the board a short way for easy percentages: 50% is half, 25% is a quarter and 10% is one tenth.
+[evaluation]
+1. Find 20% of 600 naira.
+2. Find 15% of 80 kg.
+3. There are 50 eggs in a crate and 6% are broken. How many are broken?
+[conclusion]
+The teacher repeats that "of" means multiply, and that a percentage is always out of 100. Pupils correct their work.
+[assignment]
+Percentages worksheet, questions 1 to 5. Show all working.
+
+# 7 | Basic Science | 2 | The water cycle | Evaporation, condensation and rainfall | 40 minutes
+[objectives]
+By the end of the lesson, pupils should be able to:
+1. explain evaporation and condensation;
+2. describe the water cycle in the right order;
+3. draw and label the water cycle.
+[materials]
+A kettle of hot water (handled by the teacher only), a cold metal plate, a chart of the water cycle, a clear plastic bag, water.
+[previous_knowledge]
+Pupils know the three states of water and have seen puddles dry up after rain.
+[introduction]
+The teacher asks: "It rained yesterday and there was a puddle at the gate. Today it is gone. Where did the water go?"
+[presentation]
+Step 1: The teacher holds the cold plate above the steam from the kettle, with pupils standing well back. Pupils see drops of water form under the plate.
+Step 2: The teacher explains the two changes. Water changing to vapour is evaporation. Vapour changing back to water is condensation.
+Step 3: Using the chart, the class follows the water: the sun heats rivers and the sea; vapour rises; it cools and forms clouds; the drops join and fall as rain; the rain flows back to the rivers and the sea.
+Step 4: Each group puts a little water in a clear bag, ties it and hangs it on a sunny window. They will watch it for two days and write down what they see.
+Step 5: Pupils draw and label the water cycle.
+[evaluation]
+1. What is evaporation?
+2. What are clouds made of?
+3. Arrange in order: rainfall, evaporation, condensation.
+[conclusion]
+The same water moves round and round between the earth and the sky. This is why we must keep rivers and the sea clean.
+[assignment]
+Look at your hanging bag at home for two days. Draw what you see each day and write one sentence about it.
+
+# 7 | English Language | 2 | Adverbs | Adverbs of manner, time and place | 40 minutes
+[objectives]
+By the end of the lesson, pupils should be able to:
+1. say what an adverb does in a sentence;
+2. pick out adverbs of manner, time and place;
+3. use adverbs in sentences of their own.
+[materials]
+Action cards, word cards with adverbs, a short passage on cardboard.
+[previous_knowledge]
+Pupils can identify verbs and adjectives in simple sentences.
+[introduction]
+A pupil picks an action card ("walk") and a word card ("slowly") and acts them out. The class guesses the two words. Three more pupils take a turn.
+[presentation]
+Step 1: The teacher writes: "Sadiq walked slowly." Pupils find the verb. The word "slowly" tells us how he walked. It is an adverb.
+Step 2: The teacher explains three kinds.
+- Manner tells how: quietly, well, carefully.
+- Time tells when: today, soon, yesterday.
+- Place tells where: here, outside, upstairs.
+Step 3: Many adverbs of manner are made by adding -ly to an adjective: quick, quickly; happy, happily. Some do not follow the rule: good, well; fast, fast.
+Step 4: Pupils read the passage in pairs and underline six adverbs. They write each one under the right heading.
+[evaluation]
+Underline the adverb and say what kind it is.
+1. The choir sang beautifully.
+2. We shall visit the museum tomorrow.
+3. The children are playing outside.
+4. Please write neatly.
+[conclusion]
+An adverb tells us more about a verb. Ask "How? When? Where?" to find it.
+[assignment]
+Write six sentences about what you do before school. Use two adverbs of manner, two of time and two of place.
+
+# 10 | Mathematics | 2 | Simple equations | Equations with brackets and fractions | 40 minutes
+[objectives]
+By the end of the lesson, students should be able to:
+1. solve simple equations that contain brackets;
+2. solve simple equations that contain fractions;
+3. check a solution by putting it back into the equation.
+[materials]
+A balance scale with weights, a chart of worked examples.
+[previous_knowledge]
+Students can expand brackets, collect like terms and find the LCM of two numbers.
+[introduction]
+The teacher places equal weights on the two sides of a balance, then removes one from the left only. Students see that it tips. The class agrees on the rule: whatever we do to one side, we must do to the other.
+[presentation]
+Step 1: Brackets. Solve 3(x + 2) = 21.
+3x + 6 = 21, so 3x = 15 and x = 5. Check: 3(5 + 2) = 21.
+Step 2: Letters on both sides. Solve 5x - 4 = 2x + 11.
+5x - 2x = 11 + 4, so 3x = 15 and x = 5.
+Step 3: Fractions. Solve x/2 + x/3 = 10.
+Multiply every term by the LCM, 6: 3x + 2x = 60, so 5x = 60 and x = 12. Check: 6 + 4 = 10.
+Step 4: Students solve 2(x - 3) = 8 and x/4 + 1 = 6 in pairs and swap books to check each other's work.
+[evaluation]
+1. Solve 4(x - 1) = 20.
+2. Solve 7x + 3 = 4x + 18.
+3. Solve x/3 + x/4 = 7.
+[conclusion]
+Clear the fractions first, then remove the brackets, collect like terms and divide. Always check the answer in the first equation.
+[assignment]
+Equations homework, questions 1 to 5. Check each answer.
+
+# 7 | Mathematics | 3 | Average speed | Distance, time and speed | 40 minutes
+[objectives]
+By the end of the lesson, pupils should be able to:
+1. explain average speed;
+2. calculate average speed, distance or time when the other two are known;
+3. solve word problems on journeys.
+[materials]
+A stopwatch, a measuring tape, chalk to mark a track, a table for recording results.
+[previous_knowledge]
+Pupils can measure length in metres, tell the time and divide whole numbers.
+[introduction]
+Pupils go outside. Three volunteers run along a 40 metre track while others record the time. The class discusses who was fastest and how we can tell.
+[presentation]
+Step 1: Back in class, pupils enter the results in the table. A pupil who ran 40 metres in 8 seconds covered 40 ÷ 8 = 5 metres every second.
+Step 2: The teacher writes: average speed = distance ÷ time.
+Step 3: Example. A bus travels 180 km from one town to another in 3 hours. Average speed = 180 ÷ 3 = 60 km per hour.
+Step 4: To find the distance, multiply. A cyclist rides at 15 km per hour for 4 hours. Distance = 15 × 4 = 60 km.
+Step 5: To find the time, divide the distance by the speed. A train covers 240 km at 80 km per hour. Time = 240 ÷ 80 = 3 hours.
+[evaluation]
+1. A car covers 150 km in 2 hours. Find its average speed.
+2. How far does a lorry go in 5 hours at 50 km per hour?
+3. How long does it take to walk 12 km at 4 km per hour?
+[conclusion]
+The teacher repeats the three rules and reminds pupils to write the unit, km per hour or metres per second, in every answer.
+[assignment]
+Average speed worksheet, questions 1 to 5. Show all working.
+
+# 7 | Basic Science | 3 | Simple machines | Levers, pulleys and inclined planes | 40 minutes
+[objectives]
+By the end of the lesson, pupils should be able to:
+1. say what a simple machine is;
+2. give examples of a lever, a pulley and an inclined plane;
+3. explain how each one makes work easier.
+[materials]
+A ruler and an eraser, a bottle opener, scissors, a small pulley and string, a plank and some books.
+[previous_knowledge]
+Pupils know that a force is a push or a pull.
+[introduction]
+A pupil tries to open a bottle by hand and then with an opener. The class says which was easier.
+[presentation]
+Step 1: The teacher explains that a simple machine is a tool that makes work easier.
+Step 2: Levers. Pupils rest a ruler on an eraser and lift a book by pressing the other end. They name the parts: effort, load and fulcrum. Scissors, a bottle opener and a seesaw are levers.
+Step 3: Pulleys. A group lifts a small bag with string over the pulley. Pulling down is easier than lifting up. We find pulleys on flagpoles and wells.
+Step 4: Inclined planes. Pupils slide a pile of books up the plank and then lift it straight up. The plank needs less force. Ramps and staircases work this way.
+Step 5: Pupils make a table with three columns and add two more examples to each.
+[evaluation]
+1. What is a simple machine?
+2. Name the three parts of a lever.
+3. Which simple machine is used to raise a flag?
+4. Why do loaders use a plank to put drums into a lorry?
+[conclusion]
+Simple machines do not do the work for us. They let us use less force or push in an easier direction.
+[assignment]
+List five simple machines used in your home. Say which kind each one is.
+
+# 7 | English Language | 3 | Active and passive sentences | The doer and the receiver of the action | 40 minutes
+[objectives]
+By the end of the lesson, pupils should be able to:
+1. tell an active sentence from a passive one;
+2. change an active sentence to a passive one in the simple past tense;
+3. say when we may leave out the doer.
+[materials]
+Sentence strips, a picture of a football match, a table of verbs with their past participles.
+[previous_knowledge]
+Pupils can name the subject, verb and object of a sentence and know the past tense of common verbs.
+[introduction]
+The teacher shows the picture and writes two sentences: "Musa kicked the ball." and "The ball was kicked by Musa." Pupils say what is the same and what is different.
+[presentation]
+Step 1: In the first sentence the doer comes first. It is active. In the second, the receiver comes first. It is passive.
+Step 2: Pupils follow three steps to change a sentence.
+- Move the receiver to the front.
+- Use was or were and the past participle.
+- Add "by" and the doer.
+"Chioma wrote the poem" becomes "The poem was written by Chioma."
+Step 3: We may leave out the doer when we do not know who it is or it is not important: "The window was broken last night."
+Step 4: In groups, pupils arrange sentence strips to form pairs of active and passive sentences and read them aloud.
+[evaluation]
+Change to the passive.
+1. The nurse washed the wound.
+2. The pupils painted the walls.
+3. Aisha won the prize.
+[conclusion]
+Active: the doer comes first. Passive: the receiver comes first. The meaning stays the same.
+[assignment]
+Write three active sentences about your family and change each one to the passive.
+
+# 10 | Mathematics | 3 | Angles in a polygon | Sum of interior and exterior angles | 40 minutes
+[objectives]
+By the end of the lesson, students should be able to:
+1. divide a polygon into triangles from one vertex;
+2. use (n - 2) × 180° to find the sum of the interior angles;
+3. find each angle of a regular polygon.
+[materials]
+Cardboard polygons, protractors, rulers, coloured chalk.
+[previous_knowledge]
+Students know that the angles of a triangle add up to 180° and can measure angles with a protractor.
+[introduction]
+Students measure the three angles of a cardboard triangle and add them. The teacher asks whether a pentagon will also add up to 180°.
+[presentation]
+Step 1: Students draw a quadrilateral, a pentagon and a hexagon and draw all the diagonals from one vertex. They count 2, 3 and 4 triangles.
+Step 2: They see that the number of triangles is always 2 less than the number of sides. So the sum of the interior angles is (n - 2) × 180°.
+Step 3: Example. For a pentagon, n = 5, so the sum is 3 × 180° = 540°. Each angle of a regular pentagon is 540° ÷ 5 = 108°.
+Step 4: The exterior angles of any polygon add up to 360°. Each exterior angle of a regular hexagon is 360° ÷ 6 = 60°.
+Step 5: Example. Four angles of a pentagon are 100°, 110°, 120° and 90°. The fifth is 540° - 420° = 120°.
+[evaluation]
+1. Find the sum of the interior angles of an octagon.
+2. Find each interior angle of a regular hexagon.
+3. Each exterior angle of a regular polygon is 40°. How many sides has it?
+[conclusion]
+The class states the two results together: interior angles add up to (n - 2) × 180° and exterior angles add up to 360°.
+[assignment]
+Polygons homework, questions 1 to 5. Draw a sketch for each question.

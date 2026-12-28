@@ -1,25 +1,14 @@
 <?php
+// Portal home: go to the dashboard when signed in to this portal, otherwise to sign-in.
+declare(strict_types=1);
+require_once __DIR__ . '/../includes/session.php';
+secure_session_start();
 
-// Check if user ID and email session variables are not set
-if (!isset($_SESSION['user_id']) || !isset($_SESSION['email'])) {
-
-  
-
-$_SESSION['redirect_url'] = $_SERVER['REQUEST_URI'];
-	// Redirect to login page
-	header("Location: ../login.php");
-	exit();
-
+if (empty($_SESSION['user_id']) || empty($_SESSION['email']) || ($_SESSION['portal'] ?? '') !== 'admin') {
+    header('Location: login.php');
+} elseif ((int) ($_SESSION['admin_rights'] ?? 0) !== 1) {
+    header('Location: access-denied.php');
 } else {
-    if ($_SESSION['admin_rights'] != 1) {
-                // Unset all of the session variables
-               header("Location: ../access-denied.php");
-               exit();
-            } else {
-
-header("Location: academics/", true, 301);
+    header('Location: academics/');
+}
 exit();
-
-}}
-
-?>

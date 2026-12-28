@@ -47,18 +47,9 @@ try {
     $pending_assignments = $stmt->fetchColumn();
 
     // Attendance Percentage (last 30 days)
-    $attendance_query = "SELECT 
-                           COUNT(CASE WHEN status = 'present' THEN 1 END) as present_days,
-                           COUNT(*) as total_days
-                         FROM staffs_attendance 
-                         WHERE staff_id = :user_id 
-                         AND date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)";
-    $stmt = $pdo->prepare($attendance_query);
-    $stmt->bindParam(':user_id', $user_id);
-    $stmt->execute();
-    $attendance_data = $stmt->fetch(PDO::FETCH_ASSOC);
-    $attendance_percentage = $attendance_data['total_days'] > 0 ? 
-        round(($attendance_data['present_days'] / $attendance_data['total_days']) * 100) : 0;
+    // Same rules as My Attendance: late and half days were attended, approved leave does not count against them.
+    require_once __DIR__ . '/../../includes/hr-self.php';
+    $attendance_percentage = round(hr_self_attendance($pdo, (int) $user_id, date('Y-m-d', strtotime('-30 days')))['percentage']);
 
     // Leave Balance
     $leave_balance_query = "SELECT 
@@ -76,19 +67,48 @@ try {
     $stmt->bindParam(':user_id', $user_id);
     $stmt->execute();
     $used_leaves = $stmt->fetchColumn();
-    $leave_balance = max(0, 30 - $used_leaves); // Assuming 30 days annual leave
+    $leave_balance = max(0, 30 - $used_leaves); // Old estimate (30 days a year): only used if the figures below cannot be read
+    $leave_label = 'Leave Balance';
+    // Days left this year, by the same rules as the Request Leave page (includes/hr.php).
+    // The card shows the ordinary yearly leave (a leave type named annual, vacation or holiday,
+    // in that order): adding maternity, sick or marriage days to it would promise days nobody
+    // can simply take. Without such a type it is the total over the school's leave types.
+    try {
+        require_once __DIR__ . '/../../includes/hr.php';
+        $left = 0;
+        $yearly = [];
+        foreach (hr_leave_balances($pdo, (int) date('Y'), (int) $user_id) as $b) {
+            $days = max(0, (int) $b['remaining']);
+            $left += $days;
+            foreach (['annual', 'vacation', 'holiday'] as $rank => $word) {
+                if (preg_match('/\b' . $word . 's?\b/i', (string) $b['category'])) {
+                    $yearly[$rank] ??= [$days, trim((string) $b['category'])];
+                }
+            }
+        }
+        $leave_balance = $left;
+        if ($yearly) {
+            ksort($yearly);
+            [$leave_balance, $name] = reset($yearly);
+            $leave_label = $name . ' days left';
+        }
+    } catch (Throwable $e) {
+        error_log('[staffs get_dashboard_data.php] leave balance: ' . $e->getMessage());
+    }
 
     // Pending Penalties
-    $penalties_query = "SELECT COUNT(*) as count FROM penalties WHERE staff_id = :user_id AND status = 'pending'";
-    $stmt = $pdo->prepare($penalties_query);
-    $stmt->bindParam(':user_id', $user_id);
-    $stmt->execute();
-    $pending_penalties = $stmt->fetchColumn();
+    // Not settled yet, as listed on My Penalties
+    $pending_penalties = count(array_filter(hr_self_penalties($pdo, (int) $user_id),
+        fn($p) => in_array($p['status'], ['active', 'pending'], true)));
 
     // Total Subjects
-    $total_subjects_query = "SELECT COUNT(*) as count FROM subjects WHERE assigned = :user_id AND status = 1";
+    // Same subjects as the My Subjects list: the teacher set on the subject itself or in assigned_subjects.
+    $total_subjects_query = "SELECT COUNT(*) as count FROM subjects s INNER JOIN classes c ON s.class_id = c.id
+                             WHERE s.status = 1 AND c.status = 1
+                               AND (s.assigned = :user_id OR s.id IN (SELECT asub.subject_id FROM assigned_subjects asub WHERE asub.teacher_id = :user_id2))";
     $stmt = $pdo->prepare($total_subjects_query);
-    $stmt->bindParam(':user_id', $user_id);
+    $stmt->bindValue(':user_id', $user_id);
+    $stmt->bindValue(':user_id2', $user_id);
     $stmt->execute();
     $total_subjects = $stmt->fetchColumn();
 
@@ -96,14 +116,16 @@ try {
         'success' => true,
         'attendance_percentage' => $attendance_percentage,
         'leave_balance' => $leave_balance,
+        'leave_label' => $leave_label,
         'pending_penalties' => $pending_penalties,
         'total_subjects' => $total_subjects
     ]);
 
 } catch (Exception $e) {
+    error_log('[staffs get_dashboard_data.php] ' . $e->getMessage());
     echo json_encode([
         'success' => false,
-        'error' => $e->getMessage(),
+        'error' => 'Could not load the dashboard figures.',
         'my_students' => 0,
         'my_subjects' => 0,
         'my_classes' => 0,

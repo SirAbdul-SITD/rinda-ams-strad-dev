@@ -1,10 +1,26 @@
 <?php require('../settings.php');
 
-if (!isset($_POST['admission_no'])) {
+if (!function_exists('e')) {
+  function e(string $v): string
+  {
+    return htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+  }
+}
+
+$admission_no = trim((string) ($_POST['admission_no'] ?? ''));
+if ($admission_no === '') {
   header("Location: students.php");
   exit;
-} else {
-  $admission_no = $_POST['admission_no'];
+}
+
+// Load the student up front so a wrong admission number goes back to the list
+// instead of rendering an empty form full of PHP warnings.
+$stmt = $pdo->prepare("SELECT * FROM students WHERE admission_no = :admission_no LIMIT 1");
+$stmt->execute([':admission_no' => $admission_no]);
+$student = $stmt->fetch(PDO::FETCH_ASSOC);
+if (!$student) {
+  header("Location: students.php");
+  exit;
 }
 ?>
 <!doctype html>
@@ -15,12 +31,10 @@ if (!isset($_POST['admission_no'])) {
   <meta name="viewport" content="width=device-width, initial-scale=0.1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Rinda AMS - Rinda AMS</title>
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Rinda AMS - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/select2.css">
@@ -32,8 +46,7 @@ if (!isset($_POST['admission_no'])) {
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
@@ -83,10 +96,13 @@ if (!isset($_POST['admission_no'])) {
       }
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
-<body class=" light  ">
+<body class="vertical  light  ">
   <div class="wrapper">
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
 
     <main role="main" class="main-content">
       <div class="container-fluid">
@@ -100,13 +116,7 @@ if (!isset($_POST['admission_no'])) {
                 <strong>Update Form</strong>
               </div>
               <?php
-              // Fetch student data based on the admission number
-              $sql = "SELECT * FROM students WHERE admission_no = :admission_no";
-              $stmt = $pdo->prepare($sql);
-              $stmt->bindParam(':admission_no', $_POST['admission_no']);
-              $stmt->execute();
-              $student = $stmt->fetch(PDO::FETCH_ASSOC);
-
+              // $student was loaded at the top of the page
               // Check if student data exists
               if ($student) {
                 // Assign student data to variables for easier access
@@ -146,13 +156,13 @@ if (!isset($_POST['admission_no'])) {
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="firstName">First Name *</label>
-                            <input id="firstName" name="firstName" value="<?= $firstName ?>" type="text" class="form-control ">
+                            <input id="firstName" name="firstName" value="<?= e((string) $firstName) ?>" type="text" class="form-control ">
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="lastName">Last Name *</label>
-                            <input id="lastName" name="lastName" value="<?= $lastName ?>" type="text" class="form-control ">
+                            <input id="lastName" name="lastName" value="<?= e((string) $lastName) ?>" type="text" class="form-control ">
                           </div>
                         </div>
                       </div>
@@ -162,13 +172,13 @@ if (!isset($_POST['admission_no'])) {
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="phoneNumber">Phone Number *</label>
-                            <input id="phoneNumber" name="phoneNumber" value="<?= $phoneNumber ?>" type="tel" class="form-control">
+                            <input id="phoneNumber" name="phoneNumber" value="<?= e((string) $phoneNumber) ?>" type="tel" class="form-control">
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="email">Email *</label>
-                            <input id="email" name="email" value="<?= $email ?>" type="email" class="form-control">
+                            <input id="email" name="email" value="<?= e((string) $email) ?>" type="email" class="form-control">
                           </div>
                         </div>
                       </div>
@@ -193,7 +203,7 @@ if (!isset($_POST['admission_no'])) {
                                   $x = $class['id'];
                                   $y = $class['class'];
                                   $z = $class['section'];
-                                  echo '<option value="' . $x . '" ' . ($x == $class_id ? 'selected' : '') . '>' . $y . '</option>';
+                                  echo '<option value="' . (int) $x . '" ' . ($x == $class_id ? 'selected' : '') . '>' . e((string) $y) . '</option>';
 
                                 endforeach;
                               }
@@ -248,7 +258,7 @@ if (!isset($_POST['admission_no'])) {
                                 "Zamfara"
                               );
                               foreach ($states as $state) {
-                                echo '<option value="' . $state . '" ' . ($state == $studentState ? 'selected' : '') . '>' . $state . '</option>';
+                                echo '<option value="' . e($state) . '" ' . ($state == $studentState ? 'selected' : '') . '>' . e($state) . '</option>';
                               }
                               ?>
                             </select>
@@ -263,7 +273,7 @@ if (!isset($_POST['admission_no'])) {
                         <div class="col-md-12">
                           <div class="form-group">
                             <label for="address">Residential Address *</label>
-                            <textarea id="address" name="address" class="form-control "><?= $address ?></textarea>
+                            <textarea id="address" name="address" class="form-control "><?= e((string) $address) ?></textarea>
                           </div>
                         </div>
                       </div>
@@ -273,13 +283,13 @@ if (!isset($_POST['admission_no'])) {
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="likes">Likes *</label>
-                            <textarea id="likes" name="likes" class="form-control "><?= $likes ?></textarea>
+                            <textarea id="likes" name="likes" class="form-control "><?= e((string) $likes) ?></textarea>
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="dislikes">Dislikes *</label>
-                            <textarea id="dislikes" name="dislikes" class="form-control "><?= $dislikes ?></textarea>
+                            <textarea id="dislikes" name="dislikes" class="form-control "><?= e((string) $dislikes) ?></textarea>
                           </div>
                         </div>
                       </div>
@@ -290,13 +300,13 @@ if (!isset($_POST['admission_no'])) {
                         <div class="col-md-6">
                           <div class="form-group">
                             <label for="allergies">Allergies *</label>
-                            <textarea id="allergies" name="allergies" class="form-control "><?= $allergies ?></textarea>
+                            <textarea id="allergies" name="allergies" class="form-control "><?= e((string) $allergies) ?></textarea>
                           </div>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
-                            <label for="disorder">Any Leaning difficulty? *</label>
-                            <textarea id="disorder" name="disorder" class="form-control "><?= $disorder ?></textarea>
+                            <label for="disorder">Any learning difficulty? *</label>
+                            <textarea id="disorder" name="disorder" class="form-control "><?= e((string) $disorder) ?></textarea>
                           </div>
                         </div>
                       </div>
@@ -307,7 +317,7 @@ if (!isset($_POST['admission_no'])) {
                         <div class="col-md-12">
                           <div class="form-group">
                             <label for="health_info">All vital health information *</label>
-                            <textarea id="health_info" name="health_info" class="form-control "><?= $health_info ?></textarea>
+                            <textarea id="health_info" name="health_info" class="form-control "><?= e((string) $health_info) ?></textarea>
                           </div>
                         </div>
                       </div>
@@ -325,19 +335,19 @@ if (!isset($_POST['admission_no'])) {
                           <div class="col-md-4">
                             <div class="form-group">
                               <label for="pickup_name1">Full Name *</label>
-                              <input id="pickup_name1" name="pickup_name1" value="<?= $pickup_name1 ?>" type="text" class="form-control ">
+                              <input id="pickup_name1" name="pickup_name1" value="<?= e((string) $pickup_name1) ?>" type="text" class="form-control ">
                             </div>
                           </div>
                           <div class="col-md-4">
                             <div class="form-group">
                               <label for="pickup_relationship1">Relationship *</label>
-                              <input id="pickup_relationship1" name="pickup_relationship1" value="<?= $pickup_relationship1 ?>" type="text" class="form-control ">
+                              <input id="pickup_relationship1" name="pickup_relationship1" value="<?= e((string) $pickup_relationship1) ?>" type="text" class="form-control ">
                             </div>
                           </div>
                           <div class="col-md-4">
                             <div class="form-group">
                               <label for="pickup_number1">Contact Number *</label>
-                              <input id="pickup_number1" name="pickup_number1" type="tel" value="<?= $pickup_number1 ?>" class="form-control ">
+                              <input id="pickup_number1" name="pickup_number1" type="tel" value="<?= e((string) $pickup_number1) ?>" class="form-control ">
                             </div>
                           </div>
                         </div>
@@ -350,19 +360,19 @@ if (!isset($_POST['admission_no'])) {
                           <div class="col-md-4">
                             <div class="form-group">
                               <label for="pickup_name2">Full Name </label>
-                              <input id="pickup_name2" name="pickup_name2" value="<?= $pickup_name2 ?>" type="text" class="form-control">
+                              <input id="pickup_name2" name="pickup_name2" value="<?= e((string) $pickup_name2) ?>" type="text" class="form-control">
                             </div>
                           </div>
                           <div class="col-md-4">
                             <div class="form-group">
                               <label for="pickup_relationship2">Relationship </label>
-                              <input id="pickup_relationship2" name="pickup_relationship2" value="<?= $pickup_relationship2 ?>" type="text" class="form-control">
+                              <input id="pickup_relationship2" name="pickup_relationship2" value="<?= e((string) $pickup_relationship2) ?>" type="text" class="form-control">
                             </div>
                           </div>
                           <div class="col-md-4">
                             <div class="form-group">
                               <label for="pickup_number2">Contact Number </label>
-                              <input id="pickup_number2" name="pickup_number2" value="<?= $pickup_number2 ?>" type="tel" class="form-control">
+                              <input id="pickup_number2" name="pickup_number2" value="<?= e((string) $pickup_number2) ?>" type="tel" class="form-control">
                             </div>
                           </div>
                         </div>
@@ -374,19 +384,19 @@ if (!isset($_POST['admission_no'])) {
                           <div class="col-md-4">
                             <div class="form-group">
                               <label for="pickup_name3">Full Name </label>
-                              <input id="pickup_name3" name="pickup_name3" value="<?= $pickup_name3 ?>" type="text" class="form-control">
+                              <input id="pickup_name3" name="pickup_name3" value="<?= e((string) $pickup_name3) ?>" type="text" class="form-control">
                             </div>
                           </div>
                           <div class="col-md-4">
                             <div class="form-group">
                               <label for="pickup_relationship3">Relationship </label>
-                              <input id="pickup_relationship3" name="pickup_relationship3" value="<?= $pickup_relationship3 ?>" type="text" class="form-control">
+                              <input id="pickup_relationship3" name="pickup_relationship3" value="<?= e((string) $pickup_relationship3) ?>" type="text" class="form-control">
                             </div>
                           </div>
                           <div class="col-md-4">
                             <div class="form-group">
                               <label for="pickup_number3">Contact Number </label>
-                              <input id="pickup_number3" name="pickup_number3" value="<?= $pickup_number3 ?>" type="tel" class="form-control">
+                              <input id="pickup_number3" name="pickup_number3" value="<?= e((string) $pickup_number3) ?>" type="tel" class="form-control">
                             </div>
                           </div>
                         </div>
@@ -451,7 +461,7 @@ if (!isset($_POST['admission_no'])) {
                       </div>
 
 
-                      <input type="hidden" name="admission_no" id="admission_no" value="<?= $admission_no; ?>">
+                      <input type="hidden" name="admission_no" id="admission_no" value="<?= e((string) $admission_no) ?>">
                     </section>
 
 
@@ -465,36 +475,14 @@ if (!isset($_POST['admission_no'])) {
       </div> <!-- .container-fluid -->
 
       <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal" disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Application Form Submimitted -->
+      <!-- Application Form Submitted -->
       <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="modal-content">
             <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="successModalTitle">Application Form Submimitted</h5>
+              <h5 class="modal-title text-center" id="successModalTitle">Application Form Submitted</h5>
             </div>
-            <div class="modal-body">Your Application Was Submitted Successfully, Please Make the <span id='amount'></span> non-refundable application fee payment to the following account.</div>
+            <div class="modal-body">Your Application Was Submitted Successfully, Please Make the <span id='amount'></span> non-refundable application fee payment to <?= htmlspecialchars((string) ($SCH['bank_sentence'] ?? ''), ENT_QUOTES, 'UTF-8') ?>.</div>
             <div class="modal-footer">
               <a href="application-status.php" class=" w-100">
                 <button type="button" class="btn mb-2 btn-primary w-100">View Application Status</button>
@@ -505,12 +493,12 @@ if (!isset($_POST['admission_no'])) {
       </div>
 
 
-      <!-- Application Form A;ready Submimitted -->
+      <!-- Application Form Already Submitted -->
       <div class="modal fade" id="errorModal" tabindex="-1" role="dialog" aria-labelledby="errorModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="modal-content">
             <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="errorModalTitle">Application Already Submimitted</h5>
+              <h5 class="modal-title text-center" id="errorModalTitle">Application Already Submitted</h5>
             </div>
             <div class="modal-body">You have already submitted this application before. Please make sure to pay the application fee. Use the button below to check your application status</div>
             <div class="modal-footer">
@@ -526,14 +514,13 @@ if (!isset($_POST['admission_no'])) {
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src="../js/d3.min.js"></script>
   <script src="../js/topojson.min.js"></script>
   <script src="../js/datamaps.all.min.js"></script>
@@ -551,10 +538,10 @@ if (!isset($_POST['admission_no'])) {
   <script src="../js/apexcharts.custom.js"></script>
   <script src='../js/jquery.mask.min.js'></script>
   <script src='../js/select2.min.js'></script>
-  <!-- <script src='../js/jquery.step.min.js'></script> -->
   <script src='../js/jquery.validate.min.js'></script>
   <script src='../js/jquery.timepicker.js'></script>
   <script src='../js/dropzone.min.js'></script>
+  <script src='../../includes/js/photo-dropzone.js'></script>
   <script src='../js/uppy.min.js'></script>
   <script src='../js/quill.min.js'></script>
 
@@ -728,18 +715,9 @@ if (!isset($_POST['admission_no'])) {
   </script>
 
   <script src="../js/apps.js"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 
   <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
+  <script src="../js/jquery.steps.min.js"></script>
   <script>
     $(document).ready(function() {
       // Define citiesByState object
@@ -1351,6 +1329,7 @@ if (!isset($_POST['admission_no'])) {
 
       // Function to populate city dropdown based on selected state
       function populateCities(stateSelect, citySelect) {
+        if (!stateSelect || !citySelect) return;
         const selectedState = stateSelect.value;
         // Clear previous options
         citySelect.innerHTML = "<option value=''>Select City</option>";
@@ -1364,6 +1343,8 @@ if (!isset($_POST['admission_no'])) {
           });
         }
       }
+      var form = $("#example-form");
+
       // Initialize wizard after event listener
       $("#wizard").steps({
         headerTag: "h3",
@@ -1383,6 +1364,7 @@ if (!isset($_POST['admission_no'])) {
             type: form.attr('method'),
             url: form.attr('action'),
             data: form.serialize(),
+            dataType: 'json',
             // beforeSend: function () {
             // $('#warningModel').modal('hide');
             // },
@@ -1396,9 +1378,8 @@ if (!isset($_POST['admission_no'])) {
 
               }
             },
-            error: function(xhr, status, error) {
-              // Handle error
-              console.error(xhr.responseText);
+            error: function(xhr) {
+              displayPopup((xhr.responseJSON && xhr.responseJSON.message) || 'Error occurred during request. Contact Admin', false);
             }
 
           });
@@ -1434,11 +1415,12 @@ if (!isset($_POST['admission_no'])) {
 
     $(document).ready(function() {
       // Initialize Dropzone on the specific element
-      $("#my-dropzone").dropzone({
-        url: "upload.php",
-        paramName: "file", // Name of the file parameter to be sent to the server
-        maxFilesize: 50, // Maximum file size in MB
-        // Add more Dropzone options as needed
+      // Photo upload (iPhone HEIC photos are converted to JPG)
+      rindaPhotoDropzone('#my-dropzone', {
+        params: {
+          csrf_token: <?= json_encode($_SESSION['csrf_token'] ?? '') ?>,
+          student_id: <?= json_encode((int) $id) ?>
+        }
       });
     });
   </script>
@@ -1466,11 +1448,7 @@ if (!isset($_POST['admission_no'])) {
             // Handle the response
             if (response.success) {
               displayPopup(response.message, true);
-              if (response.section == 3) {
-                document.getElementById("amount").innerText = '5,000';
-              } else {
-                document.getElementById("amount").innerText = '15,000';
-              }
+              document.getElementById("amount").innerText = response.amount || ''; // Settings > School & Term > Application fee
 
               $('#successModal').modal({
                 backdrop: 'static',

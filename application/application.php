@@ -1,5 +1,10 @@
 <?php require('db.php');
-$ref = $_SESSION['ref']; ?>
+$ref = $_SESSION['ref'] ?? '';
+if (empty($ref)) {
+    header('Location: index.php');
+    exit;
+}
+?>
 <!doctype html>
 <html lang="en">
 
@@ -8,8 +13,8 @@ $ref = $_SESSION['ref']; ?>
   <meta name="viewport" content="width=device-width, initial-scale=0.1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="favicon.ico">
-  <title>Rinda AMS - Rinda AMS</title>
+  <link rel="icon" href="logo.jpg">
+  <title>Application form | <?= htmlspecialchars((string) ($SCH['name'] ?? 'Rinda AMS')) ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="css/simplebar.css">
   <!-- Fonts CSS -->
@@ -86,7 +91,7 @@ $ref = $_SESSION['ref']; ?>
         <div class="row justify-content-center">
           <div class="col-12 ">
             <h3 class="page-title mt-5">New Student Admission</h3>
-            <p>Fill the form below to sbmit a new student application. all field marked by astrix (*) most be filled</p>
+            <p>Fill the form below to submit a new student application. All fields marked by asterisk (*) must be filled</p>
             <div class="card my-4">
               <div class="card-header">
                 <strong>Admission Form</strong>
@@ -216,8 +221,8 @@ $ref = $_SESSION['ref']; ?>
                         <!-- Height and Weight -->
                         <div class="col-md-6">
                           <div class="form-group">
-                            <label for="student_pos_in_family">Position in the family *</label>
-                            <input id="student_pos_in_family" name="student_pos_in_family" type="number" class="form-control required">
+                            <label for="student_pos_in_family">Position in the family</label>
+                            <input id="student_pos_in_family" name="student_pos_in_family" type="number" min="1" class="form-control">
                           </div>
                         </div>
                         <div class="col-md-6">
@@ -246,9 +251,10 @@ $ref = $_SESSION['ref']; ?>
                               } else {
                                 echo "<option value=''>Select Class</option>";
                                 foreach ($classes as $class) :
-                                  $x = $class['id'];
-                                  $y = $class['class'];
-                                  $z = $class['section'];
+                                  // Class and section names are typed by the school: escape them for the page.
+                                  $x = (int) $class['id'];
+                                  $y = htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8');
+                                  $z = htmlspecialchars((string) $class['section'], ENT_QUOTES, 'UTF-8');
                                   echo "<option value=$x>$y - $z Section</option>";
                                 endforeach;
                               }
@@ -303,7 +309,7 @@ $ref = $_SESSION['ref']; ?>
 
                         <div class="col-md-6">
                           <div class="form-group">
-                            <label for="referrer">How did you know about GHA? *</label>
+                            <label for="referrer">How did you hear about <?= htmlspecialchars((string) $SCH['name'], ENT_QUOTES, 'UTF-8') ?>? *</label>
                             <textarea id="referrer" name="referrer" class="form-control required"></textarea>
                           </div>
                         </div>
@@ -311,10 +317,10 @@ $ref = $_SESSION['ref']; ?>
 
 
                       <div class="row">
-                        <!-- Reason(s) for joining GHA  -->
+                        <!-- Reason(s) for joining the school -->
                         <div class="col-md-12">
                           <div class="form-group">
-                            <label for="rfj">Reason(s) for joining GHA *</label>
+                            <label for="rfj">Reason(s) for joining <?= htmlspecialchars((string) $SCH['name'], ENT_QUOTES, 'UTF-8') ?> *</label>
                             <textarea id="rfj" name="rfj" class="form-control required"></textarea>
                           </div>
                         </div>
@@ -375,7 +381,7 @@ $ref = $_SESSION['ref']; ?>
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
-                            <label for="student_learning_disorder">Any Leaning difficulty? *</label>
+                            <label for="student_learning_disorder">Any learning difficulty? *</label>
                             <textarea id="student_learning_disorder" name="student_learning_disorder" class="form-control required"></textarea>
                           </div>
                         </div>
@@ -805,7 +811,7 @@ $ref = $_SESSION['ref']; ?>
                           the rejection of your application or termination of enrollment if discovered at a later date.
                         </li>
                         <li>
-                          <strong>Application Fee:</strong> A non-refundable application fee will be upon
+                          <strong>Application Fee:</strong> A non-refundable application fee is due upon
                           submission of this application. Payment details will be provided upon completion of the form.
                         </li>
                         <li>
@@ -851,7 +857,7 @@ $ref = $_SESSION['ref']; ?>
                       </ol>
 
                       <p>Kindly review and confirm the accuracy of the provided information, ensuring it is free from
-                        errors. Select "Finish" to proceed with adding a new student or "Previous" to review the input.
+                        errors. Select "Finish" to send the application or "Previous" to review the input.
                       </p>
 
                       <input id="acceptTerms" name="acceptTerms" type="checkbox" class="required"> <label for="acceptTerms">Information is accurate.</label>
@@ -891,14 +897,14 @@ $ref = $_SESSION['ref']; ?>
         </div>
       </div>
 
-      <!-- Application Form Submimitted -->
+      <!-- Application Form Submitted -->
       <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="modal-content">
             <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="successModalTitle">Application Form Submimitted</h5>
+              <h5 class="modal-title text-center" id="successModalTitle">Application Form Submitted</h5>
             </div>
-            <div class="modal-body">Your Application Was Submitted Successfully, Please Make the <span id='amount'></span> non-refundable application fee payment to the following account.</div>
+            <div class="modal-body">Your Application Was Submitted Successfully, Please Make the &#8358;<span id='amount'></span> non-refundable application fee payment to <?= htmlspecialchars((string) $SCH['bank_sentence'], ENT_QUOTES, 'UTF-8') ?>.</div>
             <div class="modal-footer">
               <a href="application-status.php" class=" w-100">
                 <button type="button" class="btn mb-2 btn-primary w-100">View Application Status</button>
@@ -909,12 +915,12 @@ $ref = $_SESSION['ref']; ?>
       </div>
 
 
-      <!-- Application Form A;ready Submimitted -->
+      <!-- Application Form Already Submitted -->
       <div class="modal fade" id="errorModal" tabindex="-1" role="dialog" aria-labelledby="errorModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="modal-content">
             <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="errorModalTitle">Application Already Submimitted</h5>
+              <h5 class="modal-title text-center" id="errorModalTitle">Application Already Submitted</h5>
             </div>
             <div class="modal-body">You have already submitted this application before. Please make sure to pay the application fee. Use the button below to check your application status</div>
             <div class="modal-footer">
@@ -1132,15 +1138,6 @@ $ref = $_SESSION['ref']; ?>
   </script>
 
   <script src="js/apps.js"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 
   <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
@@ -1755,6 +1752,7 @@ $ref = $_SESSION['ref']; ?>
 
       // Function to populate city dropdown based on selected state
       function populateCities(stateSelect, citySelect) {
+        if (!stateSelect || !citySelect) return; // this form has no city list for that person
         const selectedState = stateSelect.value;
         // Clear previous options
         citySelect.innerHTML = "<option value=''>Select City</option>";
@@ -1792,28 +1790,24 @@ $ref = $_SESSION['ref']; ?>
             // },
             success: function(response) {
               if (response.success) {
-                displayPopup(response.message, true);
-                if (response.section == 3) {
-                  document.getElementById("amount").innerText = '5,000';
-                } else {
-                  document.getElementById("amount").innerText = '15,000';
-                }
+                document.getElementById("amount").innerText = response.amount || ''; // Settings > School & Term > Application fee
                 $('#successModal').modal({
                   backdrop: 'static',
                   keyboard: false
                 });
 
-              } else {
-                displayPopup(response.message, false);
+              } else if (response.code === 'already_submitted') {
                 $('#errorModal').modal({
                   backdrop: 'static',
                   keyboard: false
                 });
+              } else {
+                // Something to fix on the form (e.g. a missing field): say what, and stay on the form.
+                displayPopup(response.message || 'Your application could not be submitted. Please try again.', false);
               }
             },
-            error: function(xhr, status, error) {
-              // Handle error
-              console.error(xhr.responseText);
+            error: function() {
+              displayPopup('Your application could not be submitted. Please check your connection and try again.', false);
             }
           });
         }
@@ -1851,7 +1845,7 @@ $ref = $_SESSION['ref']; ?>
       $("#my-dropzone").dropzone({
         url: "upload.php",
         paramName: "file", // Name of the file parameter to be sent to the server
-        maxFilesize: 10, // Maximum file size in MB
+        maxFilesize: 15, // Maximum file size in MB (upload.php allows 15MB)
         // Add more Dropzone options as needed
       });
     });
@@ -1880,11 +1874,7 @@ $ref = $_SESSION['ref']; ?>
             // Handle the response
             if (response.success) {
               displayPopup(response.message, true);
-              if (response.section == 3) {
-                document.getElementById("amount").innerText = '5,000';
-              } else {
-                document.getElementById("amount").innerText = '15,000';
-              }
+              document.getElementById("amount").innerText = response.amount || ''; // Settings > School & Term > Application fee
 
               $('#successModal').modal({
                 backdrop: 'static',

@@ -1,0 +1,9 @@
+# Applicants' documents: never served or run directly. The school opens them
+# from the application page (super-admin/academics/application-file.php).
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

@@ -1,12 +1,16 @@
 <?php require('../settings.php');
 
-if (isset($_POST['id'])) {
-  $student_id = $_POST['id'];
-} else {
-  echo '<script>alert("Please select a student.");</script>';
+// Opened from the student's profile (POST) or by address, to come back to it after adding a parent.
+$student_id = (int) ($_POST['id'] ?? $_GET['id'] ?? 0);
+$st = $pdo->prepare("SELECT s.id, s.admission_no, TRIM(CONCAT(COALESCE(s.firstName, ''), ' ', COALESCE(s.lastName, ''))) AS name, c.class
+    FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.id = ?");
+$st->execute([$student_id]);
+$student = $st->fetch(PDO::FETCH_ASSOC);
+if (!$student) {
   header("Location: students.php");
   exit;
 }
+$h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 ?>
 <!doctype html>
 <html lang="en">
@@ -17,19 +21,17 @@ if (isset($_POST['id'])) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Manage Parent | Rinda AMS</title>
+  <title>Parents of <?= $h($student['name']) ?> | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
-  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
+  <link rel="stylesheet" href="../css/select2.css">
+  <link rel="stylesheet" href="../css/select2-bootstrap4.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
@@ -87,188 +89,19 @@ if (isset($_POST['id'])) {
       }
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
-                    <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                    <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    <aside class="sidebar-left border-right bg-white shadow" id="leftSidebar" data-simplebar>
-      <a href="#" class="btn collapseSidebar toggle-btn d-lg-none text-muted ml-2 mt-3" data-toggle="toggle">
-        <i class="fe fe-x"><span class="sr-only"></span></i>
-      </a>
-      <nav class="vertnav navbar navbar-light">
-        <!-- nav bar -->
-        <div class="w-100 mb-4 d-flex">
-          <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="./index.php">
-            <span class="avatar avatar-sm mt-2">
-              <img src="../assets/images/logo.jpg" size="20" alt="..." class="avatar-img rounded-circle">
-            </span>
-          </a>
-        </div>
-
-        <!-- Dashboard -->
-        <p class="text-muted nav-heading mt-4 mb-1">
-          <span>Dashboard</span>
-        </p>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="index.php">
-              <i class="fe fe-codesandbox fe-16"></i>
-              <span class="ml-3 item-text">Dashboard</span>
-              </i>
-            </a>
-          </li>
-
-
-          <!-- Acadmics -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Academics</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item active">
-              <a class="nav-link text-primary" href="students.php">
-                <i class="fe fe-users fe-16"></i>
-                <span class="ml-3 item-text">My Students</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="subjects.php">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">My Subject</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="classes.php">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">My Classes</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-          <!-- Admission -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>General</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="all-students.php">
-                <i class="fe fe-users fe-16"></i>
-                <span class="ml-3 item-text">All Students</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="all-subjects.php">
-                <i class="fe fe-server fe-16"></i>
-                <span class="ml-3 item-text">All Subject</span>
-                </i>
-              </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="all-classes.php">
-                <i class="fe fe-home fe-16"></i>
-                <span class="ml-3 item-text">All Classes</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="class_management.php">
-                <i class="fe fe-fast-forward fe-16"></i>
-                <span class="ml-3 item-text">Class Management</span>
-                </i>
-              </a>
-            </li>
-          </ul>
-
-          <!-- Extra -->
-          <p class="text-muted nav-heading mt-4 mb-1">
-            <span>Extra</span>
-          </p>
-          <ul class="navbar-nav flex-fill w-100 mb-2">
-            <li class="nav-item">
-              <a class="nav-link" href="disable-student.php">
-                <i class="fe fe-slash fe-16"></i>
-                <span class="ml-3 item-text">Disable Students</span>
-                </i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="parents.php">
-                <i class="fe fe-zoom-in fe-16"></i>
-                <span class="ml-3 item-text">Manage Parents</span>
-                </i>
-              </a>
-            </li>
-
-          </ul>
-      </nav>
-    </aside>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
 
 
     <?php
-    if (isset($_POST['id'])) {
-      $student_id = $_POST['id'];
-
       try {
         // Query the parent_student table to get parent IDs associated with the student ID
-        $sql = "SELECT parent_id FROM parent_student WHERE student_id = :student_id AND status = 1";
+        $sql = "SELECT DISTINCT parent_id FROM parent_student WHERE student_id = :student_id AND status = 1";
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':student_id', $student_id);
         $stmt->execute();
@@ -280,10 +113,11 @@ if (isset($_POST['id'])) {
           $parent_id = $row['parent_id'];
           $sql_parent = "SELECT p.id, p.firstName, p.lastName, p.email, p.phoneNumber, p.occupation, ps.relationship_type
                            FROM parents p
-                           INNER JOIN parent_student ps ON p.id = ps.parent_id
-                           WHERE p.id = :parent_id AND p.status = 1";
+                           INNER JOIN parent_student ps ON p.id = ps.parent_id AND ps.student_id = :student_id AND ps.status = 1
+                           WHERE p.id = :parent_id AND COALESCE(p.status, 1) = 1";
           $stmt_parent = $pdo->prepare($sql_parent);
           $stmt_parent->bindParam(':parent_id', $parent_id);
+          $stmt_parent->bindParam(':student_id', $student_id);
           $stmt_parent->execute();
           $parent = $stmt_parent->fetch(PDO::FETCH_ASSOC);
           if ($parent) {
@@ -292,12 +126,13 @@ if (isset($_POST['id'])) {
         }
       } catch (PDOException $e) {
         // Handle database error
-        echo 'Error: ' . $e->getMessage();
+        error_log($e->getMessage());
         die();
       }
-    } else {
-      $parents = [];
-    }
+      // For "Link existing parent": every parent account in use that is not linked to this child yet
+      $linked = array_map(static fn($p) => (int) $p['id'], $parents);
+      $others = array_filter($pdo->query("SELECT id, firstName, lastName, phoneNumber FROM parents WHERE COALESCE(status, 1) = 1 ORDER BY firstName, lastName")->fetchAll(PDO::FETCH_ASSOC),
+        static fn($p) => !in_array((int) $p['id'], $linked, true));
     ?>
 
 
@@ -305,11 +140,48 @@ if (isset($_POST['id'])) {
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="mb-2 page-title">Parents List</h2>
+            <div class="phead">
+              <div>
+                <h1 class="page-title">Parents of <?= $h($student['name']) ?><?= $student['class'] ? ' (' . $h($student['class']) . ')' : '' ?></h1>
+                <p><a href="student.php?admission_no=<?= $h(rawurlencode((string) $student['admission_no'])) ?>">Back to the student's profile</a></p>
               </div>
+              <div class="phead-actions">
+                <button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#linkParent" aria-controls="linkParent" aria-expanded="<?= $parents ? 'false' : 'true' ?>"><i class="fe fe-link" aria-hidden="true"></i>Link existing parent</button>
+                <a class="btn btn-outline-primary" href="add_parent.php?student_id=<?= $student_id ?>"><i class="fe fe-user-plus" aria-hidden="true"></i>Add new parent</a>
+              </div>
+            </div>
 
+            <div class="collapse<?= $parents ? '' : ' show' ?>" id="linkParent">
+              <section class="block">
+                <header class="block-head"><h2>Link existing parent</h2></header>
+                <form class="block-body" id="linkForm">
+                  <input type="hidden" name="id" value="<?= $student_id ?>">
+                  <div class="form-row">
+                    <div class="form-group col-md-6">
+                      <label for="linkWho">Parent</label>
+                      <select class="form-control" id="linkWho" name="parent_id" required>
+                        <option value="">Search by name or phone</option>
+                        <?php foreach ($others as $p): ?>
+                          <option value="<?= (int) $p['id'] ?>"><?= $h(trim($p['firstName'] . ' ' . $p['lastName']) . ($p['phoneNumber'] ? ', ' . $p['phoneNumber'] : '')) ?></option>
+                        <?php endforeach; ?>
+                      </select>
+                    </div>
+                    <div class="form-group col-md-3">
+                      <label for="linkAs">Relationship</label>
+                      <select class="form-control" id="linkAs" name="relationship" required>
+                        <option value="">Choose</option>
+                        <option>Father</option>
+                        <option>Mother</option>
+                        <option>Guardian</option>
+                      </select>
+                    </div>
+                    <div class="form-group col-md-3 d-flex align-items-end">
+                      <button type="submit" class="btn btn-primary btn-block">Link parent</button>
+                    </div>
+                  </div>
+                  <p class="text-muted mb-0">A linked parent sees this child's results, fees and messages in the parent portal.</p>
+                </form>
+              </section>
             </div>
             <div class="row my-4">
               <div class="col-md-12">
@@ -329,42 +201,43 @@ if (isset($_POST['id'])) {
                       </thead>
                       <tbody>
                         <?php if (!empty($parents)): ?>
-                              <?php foreach ($parents as $index => $parent): ?>
-                                    <tr>
-                                      <td>
-                                        <?= $index + 1 ?>
-                                      </td>
-                                      <td>
-                                        <?= $parent['firstName'] . ' ' . $parent['lastName'] ?>
-                                      </td>
-                                      <td>
-                                        <?= $parent['relationship_type'] ?>
-                                      </td>
-                                      <td>
-                                        <?= $parent['email'] ?>
-                                      </td>
-                                      <td>
-                                        <?= $parent['phoneNumber'] ?>
-                                      </td>
-                                      <td>
-                                        <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
-                                          data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                          <span class="text-muted sr-only">Action</span>
-                                        </button>
-                                        <div class="dropdown-menu dropdown-menu-right">
-                                          <form action="message-parent.php" method="post">
-                                            <input type="hidden" name="parent_id" value="<?= $parent['id'] ?>">
-                                            <button type="submit" class="dropdown-item">Send Message</button>
-                                          </form>
+                          <?php foreach ($parents as $index => $parent): ?>
+                            <tr>
+                              <td>
+                                <?= $index + 1 ?>
+                              </td>
+                              <td>
+                                <?= htmlspecialchars($parent['firstName'] . ' ' . $parent['lastName'], ENT_QUOTES, 'UTF-8') ?>
+                              </td>
+                              <td>
+                                <?= htmlspecialchars((string) $parent['relationship_type'], ENT_QUOTES, 'UTF-8') ?>
+                              </td>
+                              <td>
+                                <?= htmlspecialchars((string) $parent['email'], ENT_QUOTES, 'UTF-8') ?>
+                              </td>
+                              <td>
+                                <?= htmlspecialchars((string) $parent['phoneNumber'], ENT_QUOTES, 'UTF-8') ?>
+                              </td>
+                              <td>
+                                <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
+                                  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                  <span class="text-muted sr-only">Action</span>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                  <a class="dropdown-item" href="parent.php?parent_id=<?= (int) $parent['id'] ?>">Open profile</a>
+                                  <form action="message-parent.php" method="post">
+                                    <input type="hidden" name="parent_id" value="<?= (int) $parent['id'] ?>">
+                                    <button type="submit" class="dropdown-item">Send Message</button>
+                                  </form>
 
-                                        </div>
-                                      </td>
-                                    </tr>
-                              <?php endforeach; ?>
+                                </div>
+                              </td>
+                            </tr>
+                          <?php endforeach; ?>
                         <?php else: ?>
-                              <tr>
-                                <td colspan="6" class="text-center">No parents found for this student.</td>
-                              </tr>
+                          <tr>
+                            <td colspan="6" class="text-center">No parent is linked to this student yet.</td>
+                          </tr>
                         <?php endif; ?>
                       </tbody>
                     </table>
@@ -379,154 +252,38 @@ if (isset($_POST['id'])) {
       </div>
 
       <!-- Notifications modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
 
 
 
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../administration/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
 
     </main> <!-- main -->
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+  <?php include __DIR__ . '/../csrf-js.php'; ?>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src='../js/jquery.dataTables.min.js'></script>
-  <script src='../js/dataTables.bootstrap4.min.js'></script>
-  <script>
-    $('#dataTable-1').DataTable({
-      autoWidth: true,
-      "lengthMenu": [
-        [16, 32, 64, -1],
-        [16, 32, 64, "All"]
-      ]
-    });
-  </script>
+  <script src='../js/select2.min.js'></script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
+    $('#linkWho').select2({ theme: 'bootstrap4', width: '100%' });
+    $('#linkForm').on('submit', function (e) {
+      e.preventDefault();
+      var btn = $(this).find('button[type=submit]').prop('disabled', true);
+      $.post('proccess_link.php', $(this).serialize(), null, 'json').done(function (r) {
+        if (r.success) {
+          rindaToast('Parent linked', 'ok');
+          location.href = 'manage_parents.php?id=<?= $student_id ?>';
+        } else { rindaToast(r.message, 'bad'); btn.prop('disabled', false); }
+      }).fail(function (x) {
+        rindaToast((x.responseJSON && x.responseJSON.message) || 'The parent was not linked. Check your connection and try again.', 'bad');
+        btn.prop('disabled', false);
+      });
+    });
   </script>
 </body>
 

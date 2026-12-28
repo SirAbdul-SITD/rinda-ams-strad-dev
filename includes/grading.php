@@ -1,0 +1,144 @@
+<?php
+/**
+ * Report-card grading rules, shared by every portal (super-admin, admin,
+ * staff report cards and the parent results page).
+ *
+ * Settings > Grading edits them:
+ *   - grading_scale: one row per band (min_score, max_score, grade, remark)
+ *   - general_settings.ca_best_count: how many of the best C.A. marks count
+ *     towards the subject total (the exam is always added on top).
+ *
+ * Until the school changes anything, the bands and the "best 4 C.A.s" rule the
+ * school has always used apply.
+ *
+ *   require_once __DIR__ . '/../../includes/grading.php';
+ *   $GRADING = grading_scale($pdo);
+ *   $GRADE_BEST_CA = grading_best_ca($pdo);
+ *   echo grade_label($total, $GRADING);      // 'A+' (EXCELLENT)
+ */
+
+if (!function_exists('grading_scale')) {
+    function grading_default_scale(): array
+    {
+        return [
+            ['min_score' => 90, 'max_score' => 100, 'grade' => 'A+', 'remark' => 'Excellent'],
+            ['min_score' => 80, 'max_score' => 89, 'grade' => 'A-', 'remark' => 'Very Good'],
+            ['min_score' => 70, 'max_score' => 79, 'grade' => 'B+', 'remark' => 'Good Show'],
+            ['min_score' => 60, 'max_score' => 69, 'grade' => 'B-', 'remark' => 'Good'],
+            ['min_score' => 50, 'max_score' => 59, 'grade' => 'C', 'remark' => 'Pass'],
+            ['min_score' => 41, 'max_score' => 49, 'grade' => 'D', 'remark' => 'Fair'],
+            ['min_score' => 0, 'max_score' => 40, 'grade' => 'E', 'remark' => 'Retake'],
+        ];
+    }
+
+    /** Creates the table/column if missing and seeds the default bands once. */
+    function grading_ensure(PDO $pdo): void
+    {
+        static $done = false;
+        if ($done) {
+            return;
+        }
+        $done = true;
+        try {
+            $pdo->exec("CREATE TABLE IF NOT EXISTS grading_scale (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                min_score DECIMAL(6,2) NOT NULL,
+                max_score DECIMAL(6,2) NOT NULL,
+                grade VARCHAR(10) NOT NULL,
+                remark VARCHAR(60) NOT NULL DEFAULT '',
+                created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+            $n = (int) $pdo->query("SELECT COUNT(*) FROM grading_scale")->fetchColumn();
+            if ($n === 0) {
+                $ins = $pdo->prepare("INSERT INTO grading_scale (min_score, max_score, grade, remark) VALUES (?, ?, ?, ?)");
+                foreach (grading_default_scale() as $b) {
+                    $ins->execute([$b['min_score'], $b['max_score'], $b['grade'], $b['remark']]);
+                }
+            }
+            $col = $pdo->query("SHOW COLUMNS FROM general_settings LIKE 'ca_best_count'")->fetch();
+            if (!$col) {
+                $pdo->exec("ALTER TABLE general_settings ADD COLUMN ca_best_count TINYINT UNSIGNED NOT NULL DEFAULT 4");
+            }
+        } catch (Throwable $e) {
+            // No rights to change the schema: fall back to the defaults below.
+        }
+    }
+
+    /** Bands, highest first. */
+    function grading_scale(PDO $pdo): array
+    {
+        static $cache = null;
+        if ($cache !== null) {
+            return $cache;
+        }
+        grading_ensure($pdo);
+        try {
+            $rows = $pdo->query("SELECT id, min_score, max_score, grade, remark FROM grading_scale ORDER BY min_score DESC")
+                ->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable $e) {
+            $rows = [];
+        }
+        return $cache = ($rows ?: grading_default_scale());
+    }
+
+    /** How many of the best C.A. marks count (1-20, default 4). */
+    function grading_best_ca(PDO $pdo): int
+    {
+        static $cache = null;
+        if ($cache !== null) {
+            return $cache;
+        }
+        grading_ensure($pdo);
+        $n = 4;
+        try {
+            $v = $pdo->query("SELECT ca_best_count FROM general_settings LIMIT 1")->fetchColumn();
+            if ($v !== false && $v !== null) {
+                $n = (int) $v;
+            }
+        } catch (Throwable $e) {
+        }
+        return $cache = max(1, min(20, $n));
+    }
+
+    /** The band a total falls in, or null. Totals above the top band take the top band. */
+    function grade_for($total, array $scale): ?array
+    {
+        $t = (float) $total;
+        foreach ($scale as $b) {
+            if ($t >= (float) $b['min_score'] && $t <= (float) $b['max_score']) {
+                return $b;
+            }
+        }
+        // Gaps from decimals (e.g. 89.5 with bands ...-89 / 90-...): take the highest band whose min is reached.
+        foreach ($scale as $b) {
+            if ($t >= (float) $b['min_score']) {
+                return $b;
+            }
+        }
+        return null;
+    }
+
+    /** "'A+' (EXCELLENT)" as the report cards have always shown it; HTML-escaped. */
+    function grade_label($total, array $scale): string
+    {
+        $b = grade_for($total, $scale);
+        if (!$b) {
+            return '&mdash;';
+        }
+        $out = "'" . $b['grade'] . "'";
+        if (trim((string) $b['remark']) !== '') {
+            $out .= ' (' . strtoupper((string) $b['remark']) . ')';
+        }
+        return htmlspecialchars($out, ENT_QUOTES, 'UTF-8');
+    }
+
+    /** "90 - 100" for a band, without trailing .00. */
+    function grade_range_label(array $b): string
+    {
+        $fmt = static function ($v): string {
+            $v = (float) $v;
+            return rtrim(rtrim(number_format($v, 2, '.', ''), '0'), '.');
+        };
+        return $fmt($b['min_score']) . ' - ' . $fmt($b['max_score']);
+    }
+}

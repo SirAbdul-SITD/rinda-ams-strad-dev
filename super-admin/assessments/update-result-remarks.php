@@ -3,20 +3,33 @@
 header('Content-Type: application/json');
 
 require_once '../settings.php';
+require_once __DIR__ . '/../csrf-check.php';
+csrf_require_json();
 
 function checkEmpty($input)
 {
     return empty($input) ? "" : $input;
 }
 
-$student_id = checkEmpty($_POST['student_id']);
-$session = checkEmpty($_POST['session']);
-$term = checkEmpty($_POST['term']);
-$class_teacher = checkEmpty($_POST['class_teacher']);
-$primary_head = checkEmpty($_POST['primary_head']);
-$islamiyya_teacher = checkEmpty($_POST['islamiyya_teacher']);
-$islamiyya_head = checkEmpty($_POST['islamiyya_head']);
-$school_head = checkEmpty($_POST['school_head']);
+$student_id = checkEmpty($_POST['student_id'] ?? '');
+$session = checkEmpty($_POST['session'] ?? '');
+$term = checkEmpty($_POST['term'] ?? '');
+$class_teacher = checkEmpty($_POST['class_teacher'] ?? '');
+$primary_head = checkEmpty($_POST['primary_head'] ?? '');
+$islamiyya_teacher = checkEmpty($_POST['islamiyya_teacher'] ?? '');
+$islamiyya_head = checkEmpty($_POST['islamiyya_head'] ?? '');
+$school_head = checkEmpty($_POST['school_head'] ?? '');
+
+// The ids come from the form and can be changed: the student must exist and the
+// session and term must be real ones, or the record is saved where no report
+// card reads it (it used to answer "saved" for those too).
+$stmt_check_student = $pdo->prepare('SELECT COUNT(*) FROM students WHERE id = ?');
+$stmt_check_student->execute([(int) $student_id]);
+if (!ctype_digit((string) $student_id) || !(int) $stmt_check_student->fetchColumn()
+    || trim((string) $session) === '' || mb_strlen((string) $session) > 50 || !in_array((string) $term, ['1', '2', '3'], true)) {
+    echo json_encode(['success' => false, 'message' => 'Some details are missing. Reload the page and try again.']);
+    exit;
+}
 
 try {
     // Check if entry exists
@@ -29,6 +42,10 @@ try {
     $count = $stmt->fetchColumn();
 
     if ($count > 0) {
+        // A remark the sender did not change keeps what is saved now.
+        require_once __DIR__ . '/../../includes/result-class.php';
+        extract(result_remarks_merge($pdo, $student_id, $session, $term,
+            compact('class_teacher', 'islamiyya_teacher', 'islamiyya_head', 'primary_head', 'school_head'), $_POST['was'] ?? null));
         // Update existing record
         $query = "UPDATE result_info SET class_teacher = :class_teacher, islamiyya_teacher = :islamiyya_teacher, islamiyya_head = :islamiyya_head, primary_head = :primary_head, school_head = :school_head WHERE session = :session AND term = :term AND student_id = :student_id";
     } else {
@@ -49,5 +66,5 @@ try {
 
     echo json_encode(['success' => true, 'message' => 'Record saved successfully']);
 } catch (Exception $e) {
-    echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
+    echo json_encode(['success' => false, 'message' => 'An error occurred. Please try again.']);
 }

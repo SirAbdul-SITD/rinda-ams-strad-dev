@@ -1,4 +1,5 @@
-<?php require('../settings.php'); ?>
+<?php require('../settings.php');
+require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
 <!doctype html>
 <html lang="en">
 
@@ -8,19 +9,17 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>All Subjects - Academics | Rinda AMS</title>
+  <title>All Subjects - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Fonts CSS -->
-  <link href="../overpass-font.css" rel="stylesheet">
   <!-- Icons CSS -->
   <link rel="stylesheet" href="../css/feather.css">
+  <link rel="stylesheet" href="../css/select2.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
   <!-- Date Range Picker CSS -->
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="../css/app-dark.css" id="darkTheme" disabled>
+  <link rel="stylesheet" href="../css/app-light.css">
   <style>
     .card {
       border-radius: 8px;
@@ -78,65 +77,13 @@
       }
     }
   </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <nav class="topnav navbar navbar-light">
-      <button type="button" class="navbar-toggler text-muted mt-2 p-0 mr-3 collapseSidebar">
-        <i class="fe fe-menu navbar-toggler-icon"></i>
-      </button>
-      <!--<form class="form-inline mr-auto searchform text-muted">-->
-      <!--  <input class="form-control mr-sm-2 bg-transparent border-0 pl-4 text-muted" type="search"-->
-      <!--    placeholder="Type something..." aria-label="Search">-->
-      <!--</form>-->
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="#" id="modeSwitcher" data-mode="light">
-            <i class="fe fe-sun fe-16"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-shortcut">
-            <span class="fe fe-grid fe-16"></span>
-          </a>
-        </li>
-        <li class="nav-item nav-notif">
-          <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
-            <span class="fe fe-bell fe-16"></span>
-
-          </a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-muted pr-0" href="#" id="navbarDropdownMenuLink" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="avatar avatar-sm mt-2">
-              <?php
-              if ($gender == 'Female') { ?>
-                <img src="../../uploads/staff-profiles/2.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } else { ?>
-                <img src="../../uploads/staff-profiles/1.jpeg" alt="..." class="avatar-img rounded-circle">
-              <?php } ?>
-            </span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <div class=" col-12 text-left">
-              <p style="padding: 0%; margin: 0%;">
-                <?= $full_name; ?>
-              </p>
-              <strong>
-                <?= $account_type; ?>
-              </strong>
-            </div>
-            <hr width="80%">
-            <a class="dropdown-item" href="../profile">Profile</a>
-            <a class="dropdown-item" href="../profile/settings.php">Settings</a>
-            <a class="dropdown-item" href="../logout.php">Log out</a>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    <?php include 'sidebar.php'; ?>
+    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_menu(); ?>
 
 
     <main role="main" class="main-content">
@@ -184,9 +131,9 @@
                           } else {
                             echo '<option value="" selected disabled>Select Class</option>';
                             foreach ($classes as $class) {
-                              $classId = $class['id'];
-                              $className = $class['class'];
-                              $classSection = $class['section'];
+                              $classId = (int) $class['id'];
+                              $className = htmlspecialchars((string) $class['class'], ENT_QUOTES, 'UTF-8');
+                              $classSection = htmlspecialchars((string) $class['section'], ENT_QUOTES, 'UTF-8');
                               echo "<option value='$classId'>$className - $classSection Section</option>";
                             }
                           }
@@ -207,10 +154,9 @@
                 <div class="card shadow">
                   <div class="card-body">
                     <?php
-                    $query = "SELECT s.*, c.class, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name 
-                    FROM subjects s 
-                    INNER JOIN classes c ON s.class_id = c.id 
-                    LEFT JOIN staffs u ON s.assigned = u.id 
+                    $query = "SELECT s.*, c.class, " . subject_teacher_names_sql('s') . " AS teacher_name
+                    FROM subjects s
+                    INNER JOIN classes c ON s.class_id = c.id
                     WHERE s.status = 1 AND c.status = 1
                     ORDER BY s.class_id ASC";
 
@@ -237,16 +183,16 @@
                         <tbody>
                           <?php
                           foreach ($subjects as $index => $subject): ?>
-                            <tr data-id="<?= $subject['id']; ?>">
+                            <tr data-id="<?= (int) $subject['id']; ?>">
                               <td>
                                 <?= $index + 1; ?>
                               </td>
-                              <td class="editable-field" data-field="subject" data-id="<?= $subject['id']; ?>">
+                              <td class="editable-field" data-field="subject" data-id="<?= (int) $subject['id']; ?>">
                                 <span>
-                                  <?= $subject['subject']; ?>
+                                  <?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8'); ?>
                                 </span>
                                 <div class="input-group" style="display: none;">
-                                  <input type="text" class="form-control" value="<?= $subject['subject']; ?>">
+                                  <input type="text" class="form-control" value="<?= htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8'); ?>">
                                   <div class="input-group-append">
                                     <button class="btn btn-danger cancel-button" type="button"><span
                                         class="fe fe-x-circle "></span></button>
@@ -256,10 +202,10 @@
                                 </div>
                               </td>
                               <td>
-                                <?= $subject['class']; ?>
+                                <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8'); ?>
                               </td>
                               <td>
-                                <?= $subject['teacher_name'] ? $subject['teacher_name'] : "No teacher"; ?>
+                                <?= $subject['teacher_name'] ? htmlspecialchars((string) $subject['teacher_name'], ENT_QUOTES, 'UTF-8') : "No teacher"; ?>
 
                               </td>
                               <td>
@@ -270,6 +216,7 @@
                                 <div class="dropdown-menu dropdown-menu-right">
                                   <a class="dropdown-item edit-action" href="#">Edit</a>
                                   <a class="dropdown-item remove-action" href="#">Remove</a>
+                                  <?php if (!empty($subject['teacher_name'])): ?><a class="dropdown-item remove-subject-teacher" data-name="<?= htmlspecialchars((string) $subject['teacher_name'], ENT_QUOTES, 'UTF-8') ?>" href="#">Remove teacher</a><?php endif; ?>
                                 </div>
                               </td>
                             </tr>
@@ -341,7 +288,7 @@
                     <label for="teacher">Teacher</label>
                     <select id="teacher" class="form-control select2" required name="teacher">
                       <?php
-                      $query = "SELECT * FROM staffs ORDER BY `staffs`.`first_name` ASC";
+                      $query = "SELECT * FROM staffs WHERE status = 1 ORDER BY `staffs`.`first_name` ASC";
                       $stmt = $pdo->prepare($query);
                       $stmt->execute();
                       $teachers = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -350,10 +297,10 @@
                       } else {
                         echo "<option value=''>Select Teacher</option>";
                         foreach ($teachers as $teacher):
-                          $x = $teacher['id'];
-                          $y = $teacher['first_name'] . ' ' . $teacher['last_name'];
-                          $z = $teacher['email'];
-                          echo "<option value=$x>$y - $z</option>";
+                          $x = (int) $teacher['id'];
+                          $y = htmlspecialchars($teacher['first_name'] . ' ' . $teacher['last_name'], ENT_QUOTES, 'UTF-8');
+                          $z = htmlspecialchars((string) $teacher['email'], ENT_QUOTES, 'UTF-8');
+                          echo "<option value='$x'>$y - $z</option>";
                         endforeach;
                       }
                       ?>
@@ -416,132 +363,25 @@
 
 
       <!-- Notification Modal -->
-      <div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Notifications</h5> <button type="button" class="close"
-                data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
-            </div>
-            <div class="modal-body">
-              <div class="list-group list-group-flush my-n3">
-                <div class="list-group-item bg-transparent">
-                  <div class="row align-items-center">
-                    <div class="col text-center"> <small><strong>You're well up to date</strong></small>
-                      <div class="my-0 text-muted small">No notifications available</div>
-                    </div>
-                  </div>
-                </div>
-              </div> <!-- / .list-group -->
-            </div>
-            <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-block" data-dismiss="modal"
-                disabled>Clear All</button> </div>
-          </div>
-        </div>
-      </div>
+      <?php require_once __DIR__ . '/../includes/attention.php'; echo attention_modal_html($pdo ?? null); ?>
 
       <!-- Menu Modal -->
-      <div class="modal fade modal-shortcut modal-slide" tabindex="-1" role="dialog" aria-labelledby="defaultModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="defaultModalLabel">Control Panel</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body px-5">
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../administration/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-cpu fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Dashboard</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-success justify-content-center">
-                      <i class="fe fe-user-plus fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-success">Academics</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../lms" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-trello fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">E-Learning</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../messages" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-mail fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Messages</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../shop" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-shopping-bag fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Shop</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center con-item">
-                  <a href="../hr/" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center text-white">
-                      <i class="fe fe-users fe-32 align-self-center"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">HR</p>
-                  </a>
-                </div>
-              </div>
-              <div class="row align-items-center">
-                <div class="col-6 text-center con-item">
-                  <a href="../assessments" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-check-circle fe-32 align-self-center text-white"></i>
-                    </div>
-                    <p class="text-secondary control-panel-text">Assessments</p>
-                  </a>
-                </div>
-                <div class="col-6 text-center">
-                  <a href="#" style="text-decoration: none;">
-                    <div class="squircle bg-secondary justify-content-center">
-                      <i class="fe fe-settings fe-32 align-self-center text-muted"></i>
-                    </div>
-                    <p class="text-muted">Settings</p>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
 
     </main> <!-- main -->
 
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
+<?php include __DIR__ . '/../csrf-js.php'; ?>
+  <script src="../js/select2.min.js"></script>
+    <script src="../js/jquery.timepicker.js"></script>
+    <script src="../js/jquery.mask.min.js"></script>
+    <script src="../js/quill.min.js"></script>
   <script src="../js/popper.min.js"></script>
   <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
   <script src="../js/simplebar.min.js"></script>
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
-  <script src="../js/tinycolor-min.js"></script>
-  <script src="../js/config.js"></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script src='../js/jquery.validate.min.js'></script>
@@ -552,7 +392,7 @@
       var popup = document.createElement('div');
       popup.className = 'popup ' + (success ? 'success' : 'error');
 
-      var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
+      var iconClass = success ? 'fe fe-check-circle' : 'fe fe-x-octagon';
       var icon = document.createElement('i');
       icon.className = iconClass;
       popup.appendChild(icon);
@@ -601,6 +441,29 @@
     });
 
 
+    // Remove the subject's teacher (marks and past results are not touched)
+    document.body.addEventListener('click', function (event) {
+      const link = event.target.closest('.remove-subject-teacher');
+      if (!link) return;
+      event.preventDefault();
+      const subjectId = link.closest('tr').dataset.id;
+      if (!confirm('Remove ' + link.dataset.name + ' as teacher of this subject?')) return;
+      $.ajax({
+        type: 'POST',
+        url: 'remove_subject_teacher.php',
+        data: { subject: subjectId },
+        dataType: 'json',
+        success: function (response) {
+          displayPopup(response.message, !!response.success);
+          if (response.success) setTimeout(function () { location.reload(); }, 1500);
+        },
+        error: function (xhr) {
+          const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Error occurred during request. Contact Admin';
+          displayPopup(msg, false);
+        },
+      });
+    });
+
     // Assign Class Teacher js
     document.querySelectorAll(".assign_subject_form").forEach(function (form) {
       form.addEventListener("submit", function (event) {
@@ -619,6 +482,8 @@
               setTimeout(function () {
                 location.reload();
               }, 2000);
+            } else if (response.invalid) {
+              displayPopup(response.message, false);
             } else {
               $('#warningModel').modal('show');
             }
@@ -678,9 +543,10 @@
 
       // Event delegation for edit action
       document.body.addEventListener('click', function (event) {
-        if (event.target.classList.contains('edit-action')) {
+        const editLink = event.target.closest('.edit-action');
+        if (editLink) {
           event.preventDefault();
-          const parentTr = event.target.closest('tr');
+          const parentTr = editLink.closest('tr');
           const editableField = parentTr.querySelector('.editable-field');
           const spanElement = editableField.querySelector('span');
           const inputGroup = editableField.querySelector('.input-group');
@@ -694,7 +560,8 @@
 
           // Save button
           const saveButton = inputGroup.querySelector('.save-button');
-          saveButton.addEventListener('click', function () {
+          // onclick (not addEventListener) so repeated Edit clicks don't stack duplicate saves
+          saveButton.onclick = function () {
             const newName = inputElement.value;
 
             $.ajax({
@@ -722,23 +589,24 @@
                 displayPopup('Error occurred during request. Contact Admin', false);
               },
             });
-          });
+          };
 
           // Cancel button
           const cancelButton = inputGroup.querySelector('.cancel-button');
-          cancelButton.addEventListener('click', function () {
+          cancelButton.onclick = function () {
             // Hide input field and show span without changing the text
             inputGroup.style.display = 'none';
             spanElement.style.display = 'inline-block';
-          });
+          };
         }
       });
 
       // Event delegation for remove action
       document.body.addEventListener('click', function (event) {
-        if (event.target.classList.contains('remove-action')) {
+        const removeLink = event.target.closest('.remove-action');
+        if (removeLink) {
           event.preventDefault();
-          const parentTr = event.target.closest('tr');
+          const parentTr = removeLink.closest('tr');
           const subjectId = parentTr.dataset.id;
 
           // Show confirmation modal
@@ -941,17 +809,6 @@
     });
   </script>
   <script src="../js/apps.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-56159088-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-56159088-1');
-  </script>
 </body>
 
 </html>

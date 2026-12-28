@@ -17,7 +17,7 @@ if (isset($_GET['class']) && !empty($_GET['class'])) {
         // Generate HTML options for the students
         $options = '<option value="">Select Student</option>';
         foreach ($students as $student) {
-            $options .= '<option value="' . $student['id'] . '">' . $student['fullname'] . '</option>';
+            $options .= '<option value="' . (int) $student['id'] . '">' . htmlspecialchars((string) $student['fullname'], ENT_QUOTES, 'UTF-8') . '</option>';
         }
         // Return the HTML options
         echo $options;

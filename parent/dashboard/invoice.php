@@ -1,0 +1,352 @@
+<?php require('../settings.php');
+require_once __DIR__ . '/../../includes/fee-ledger.php';
+require_once __DIR__ . '/../../includes/service-plans.php';
+
+// Opened from Home or the list of children (GET child, or POST student_id) or from a fee notice in the bell (GET notice).
+$student_id = 0;
+$noticeInvoice = 0;
+if (isset($_POST['student_id'])) {
+  $student_id = (int) $_POST['student_id'];
+} elseif (isset($_GET['notice'])) {
+  try {
+    fee_ledger_ensure($pdo);
+    $st = $pdo->prepare('SELECT student_id, invoice_id, kind FROM parent_fee_notices WHERE id = ? AND parent_id = ?');
+    $st->execute([(int) $_GET['notice'], (int) $user_id]);
+    if ($nt = $st->fetch(PDO::FETCH_ASSOC)) {
+      // A notice about a school service or a shop order opens that page instead.
+      $opens = ['breakfast' => 'breakfast.php', 'lunch' => 'lunch.php', 'shuttle' => 'shuttle.php', 'iep' => 'iep.php',
+        'shadow' => 'shadow.php', 'order' => 'orders.php'][$nt['kind']] ?? '';
+      if ($opens !== '') {
+        $pdo->prepare('UPDATE parent_fee_notices SET read_at = NOW() WHERE id = ? AND parent_id = ? AND read_at IS NULL')
+          ->execute([(int) $_GET['notice'], (int) $user_id]);
+        unset($_SESSION['parent_notif_cache']);
+        header('Location: ' . $opens);
+        exit();
+      }
+      $student_id = (int) $nt['student_id'];
+      $noticeInvoice = (int) $nt['invoice_id'];
+    }
+  } catch (Throwable $e) {
+  }
+} elseif (is_scalar($_GET['child'] ?? null)) {
+  $student_id = (int) $_GET['child'];
+}
+// Only this parent's own children (same rule as the list on invoices.php).
+$st = $pdo->prepare("SELECT CONCAT(s.firstName, ' ', s.lastName) FROM parent_student ps INNER JOIN students s ON s.id = ps.student_id
+  WHERE ps.parent_id = ? AND ps.student_id = ? AND ps.status = 1 AND s.status = 1 LIMIT 1");
+$st->execute([(int) $user_id, $student_id]);
+$name = $st->fetchColumn();
+if ($student_id <= 0 || $name === false) {
+  header('Location: invoices.php');
+  exit();
+}
+$childName = (string) $name;
+$name = htmlspecialchars($childName, ENT_QUOTES, 'UTF-8');
+// Seeing this child's invoices clears their fee notices from the bell.
+try {
+  fee_ledger_ensure($pdo);
+  $pdo->prepare("UPDATE parent_fee_notices SET read_at = NOW() WHERE parent_id = ? AND student_id = ? AND read_at IS NULL
+      AND kind NOT IN ('breakfast', 'lunch', 'shuttle', 'iep', 'shadow', 'order')")
+    ->execute([(int) $user_id, $student_id]);
+  unset($_SESSION['parent_notif_cache']);
+} catch (Throwable $e) {
+}
+try {
+  $status = 'Paid';
+
+  $sql = "SELECT
+  s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, i.id AS invoice_id, i.paid_amount,
+  c.class, 
+  i.invoice_ref, 
+  i.type, 
+  i.amount, 
+  i.validity, 
+  i.session, 
+  i.status,
+  CASE WHEN i.term = 1 THEN 'First Term' 
+  WHEN i.term = 2 THEN 'Second Term' 
+  WHEN i.term = 3 THEN 'Third Term' 
+  ELSE '' END AS term, 
+  p.student_id 
+  FROM students s  
+  INNER JOIN  fees_invoices i ON i.student_id = s.id 
+  LEFT JOIN classes c ON i.class_id =  c.id
+  INNER JOIN (SELECT DISTINCT parent_id, student_id, status FROM parent_student) p ON p.student_id = s.id 
+  WHERE s.status = 1 AND i.amount != 0 AND p.status = 1 AND p.parent_id = :user AND s.id = :student_id AND (i.session = :session OR i.status != :status) ORDER BY i.session DESC, i.term ASC, i.id ASC";
+
+  $stmt = $pdo->prepare($sql);
+  $stmt->bindParam(':user', $user_id);
+  $stmt->bindParam(':session', $curr_session);
+  $stmt->bindParam(':status', $status);
+  $stmt->bindParam(':student_id', $student_id);
+  $stmt->execute();
+  $invoices = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+  // The details go to the server log, not to the page.
+  error_log('parent invoice: ' . $e->getMessage());
+  http_response_code(500);
+  echo 'This information could not be loaded. Please try again later.';
+  die();
+}
+
+// Paid and balance of each invoice. Same rule as the school's own list: a settled invoice owes nothing.
+$owing = 0.0;
+foreach ($invoices as $i => $invoice) {
+  $settled = in_array($invoice['status'], ['Paid', 'Paid (Discounted)'], true);
+  $paid = $invoice['status'] === 'Paid' && (float) $invoice['paid_amount'] <= 0 ? (float) $invoice['amount'] : (float) $invoice['paid_amount'];
+  $invoices[$i]['paid'] = $paid;
+  $invoices[$i]['balance'] = $settled ? 0.0 : max(0, (float) $invoice['amount'] - $paid);
+  $owing += $invoices[$i]['balance'];
+}
+// School services are charged outside the invoices: this year's unpaid ones are listed and added.
+$svcOpen = array_filter(service_charges($pdo, ['students' => [$student_id], 'session' => (string) $curr_session]), fn($c) => $c['owed'] > 0);
+$svcOwing = array_sum(array_column($svcOpen, 'owed'));
+$toPay = $owing + $svcOwing;
+
+// A parent with one child comes here straight from the menu, so Back leads Home.
+$st = $pdo->prepare('SELECT COUNT(DISTINCT s.id) FROM parent_student ps INNER JOIN students s ON s.id = ps.student_id WHERE ps.parent_id = ? AND ps.status = 1 AND s.status = 1');
+$st->execute([(int) $user_id]);
+$back = (int) $st->fetchColumn() > 1 ? 'dashboard/invoices.php' : 'dashboard/index.php';
+$hv = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+// One line of the payment details; the ones a parent has to type at the bank can be copied.
+$payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? '' : '<li><span class="row-main"><small>' . $hv($label) . '</small><strong>' . $hv($value) . '</strong></span>'
+  . ($copy ? '<button type="button" class="btn btn-sm btn-outline-primary" data-copy="' . $hv($value) . '" aria-label="Copy ' . $hv(strtolower($label)) . '"><i class="fe fe-copy" aria-hidden="true"></i><span>Copy</span></button>' : '') . '</li>';
+?>
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <link rel="icon" href="../assets/images/logo.jpg">
+  <title>Fees for <?= $name ?> | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
+  <!-- Simple bar CSS -->
+  <link rel="stylesheet" href="../css/simplebar.css">
+  <!-- Icons CSS -->
+  <link rel="stylesheet" href="../css/feather.css">
+  <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
+  <!-- Date Range Picker CSS -->
+  <link rel="stylesheet" href="../css/daterangepicker.css">
+  <!-- App CSS -->
+  <link rel="stylesheet" href="../css/app-light.css">
+  <style>
+    .card {
+      border-radius: 8px;
+    }
+
+    .popup {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 14px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      background-color: rgba(0, 10, 5, 0.8);
+      /* Background color with opacity */
+      color: #fff;
+    }
+
+    .popup.success {
+      background-color: #4CAF50;
+      color: #fff;
+    }
+
+    .popup.error {
+      background-color: #F44336;
+      color: white;
+    }
+
+    .popup i {
+      margin-right: 5px;
+    }
+
+    @media (max-width: 768px) {
+      .desktop {
+        display: none;
+        min-width: 720px;
+      }
+    }
+
+
+    @media (min-width: 768px) {
+      .mobile {
+        display: none;
+        min-width: 720px;
+      }
+    }
+  </style>
+  <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
+</head>
+
+<body class="vertical  light  ">
+  <div class="wrapper">
+    <?php rinda_ui_top(['back' => $back]); ?>
+    <?php rinda_ui_menu(); ?>
+    <main role="main" class="main-content">
+      <div class="container-fluid">
+        <div class="phead"><div>
+          <h1 class="page-title">Fees for <?= $name ?></h1>
+          <p>What is left to pay, how to pay, and every invoice with its receipt.</p>
+        </div></div>
+
+        <div class="<?= $svcOpen ? 'grid-2 is-wide' : 'mb-4' ?>">
+          <section class="block">
+            <div class="block-head"><div>
+              <span class="stat-label">To pay</span>
+              <strong class="stat-value">₦<?= number_format($toPay, 2) ?></strong>
+              <?php if ($toPay <= 0): ?><span class="stat-meta">Everything is paid. Thank you.</span>
+              <?php elseif ($svcOwing > 0): ?><span class="stat-meta">Fee invoices ₦<?= number_format($owing, 2) ?> · School services ₦<?= number_format($svcOwing, 2) ?></span><?php endif; ?>
+            </div></div>
+            <?php if ($toPay > 0): ?>
+              <?php if (!empty($SCH['bank_set'])): ?>
+                <ul class="rows">
+                  <?= $payRow('Bank', $SCH['bank_name']) ?>
+                  <?= $payRow('Account name', $SCH['bank_account_name']) ?>
+                  <?= $payRow('Account number', $SCH['bank_account_number'], true) ?>
+                  <?= $payRow('Payment reference', $childName, true) ?>
+                </ul>
+              <?php else: ?>
+                <div class="block-body"><p class="mb-0">Pay to <?= $hv($SCH['bank_sentence']) ?>. Use your child's name as the payment reference.</p></div>
+              <?php endif; ?>
+              <div class="block-body pt-3">
+                <p>After paying, tell the school the amount and the date, and keep your proof of payment to show them. Your receipt will be here once the school has recorded it.</p>
+                <a class="btn btn-primary btn-block" href="support.php?<?= $hv(http_build_query(['subject' => 'I have paid fees for ' . $childName, 'category' => 'fees'])) ?>">I have paid: tell the school</a>
+                <?php if (trim((string) ($SCH['address'] ?? '')) !== ''): ?>
+                  <p class="small text-muted mt-3 mb-0"><?= $hv($SCH['name'] . ', ' . $SCH['address']) ?></p>
+                <?php endif; ?>
+              </div>
+            <?php endif; ?>
+          </section>
+
+          <?php if ($svcOpen): ?>
+            <section class="block">
+              <header class="block-head"><h2>School services to pay</h2></header>
+              <div class="rows">
+                <?php foreach ($svcOpen as $c): ?>
+                  <a href="<?= $c['kind'] ?>.php">
+                    <span class="row-main"><strong><?= $hv($c['service']) ?></strong>
+                      <small><?= $hv(implode(' · ', array_filter([$c['plan'], [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'][$c['term']] ?? '', $c['session']]))) ?></small></span>
+                    <span class="row-end"><strong>₦<?= number_format($c['owed'], 2) ?></strong></span>
+                  </a>
+                <?php endforeach; ?>
+              </div>
+            </section>
+          <?php endif; ?>
+        </div>
+
+        <h2 class="h5 mb-3">Invoices</h2>
+        <?php if (!$invoices): ?>
+          <section class="block"><?= ui_empty('No invoices yet', 'Invoices from the school for this child will show here.', 'file-text') ?></section>
+        <?php else: ?>
+        <div class="card shadow">
+          <div class="card-body">
+                    <div class="table-responsive">
+                    <table class="table datatables" id="dataTable-1" data-title="Type" data-sum="Term,Balance,Status">
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Term</th>
+                          <th>Class</th>
+                          <th>Type</th>
+                          <th>Amount</th>
+                          <th>Paid</th>
+                          <th>Balance</th>
+                          <th>Status</th>
+                          <th>Receipt</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <?php
+                        foreach ($invoices as $index => $invoice) : ?>
+                          <tr id="inv-<?= (int) $invoice['invoice_id'] ?>"<?= (int) $invoice['invoice_id'] === $noticeInvoice ? ' class="table-warning"' : '' ?>>
+                            <td>
+                              <?= $index + 1 ?>
+                            </td>
+
+                            <td>
+                              <?= htmlspecialchars((string) $invoice['term'], ENT_QUOTES, 'UTF-8') ?>
+                              <small class="d-block text-muted"><?= htmlspecialchars((string) $invoice['session'], ENT_QUOTES, 'UTF-8') ?></small>
+                            </td>
+                            <td>
+                              <?= htmlspecialchars((string) $invoice['class'], ENT_QUOTES, 'UTF-8') ?>
+                            </td>
+                            <td>
+                              <?= htmlspecialchars((string) $invoice['type'], ENT_QUOTES, 'UTF-8') ?>
+                            </td>
+                            <td>
+                              ₦<?= number_format((float) $invoice['amount'], 2) ?>
+                            </td>
+                            <td>₦<?= number_format($invoice['paid'], 2) ?></td>
+                            <td class="<?= $invoice['balance'] > 0 ? 'text-danger' : 'text-success' ?>">₦<?= number_format($invoice['balance'], 2) ?></td>
+
+                            <td>
+                              <?= htmlspecialchars((string) $invoice['status']) ?>
+                            </td>
+                            <td>
+                              <?php if ((float) $invoice['paid_amount'] > 0 || $invoice['status'] === 'Paid'): ?>
+                                <a class="btn btn-sm btn-outline-primary" href="receipt.php?id=<?= (int) $invoice['invoice_id'] ?>" target="_blank" rel="noopener"><span class="fe fe-printer mr-1"></span>Receipt</a>
+                              <?php else: ?>
+                                <span class="text-muted">&mdash;</span>
+                              <?php endif; ?>
+                            </td>
+                          </tr>
+                        <?php endforeach; ?>
+
+                      </tbody>
+                    </table>
+                    </div>
+          </div>
+        </div>
+        <?php endif; ?>
+      </div> <!-- .container-fluid -->
+
+
+      <!-- Notifications modal -->
+      <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>
+
+
+
+    </main> <!-- main -->
+  </div> <!-- .wrapper -->
+  <script src="../js/jquery.min.js"></script>
+  <script src="../js/popper.min.js"></script>
+  <script src="../js/moment.min.js"></script>
+  <script src="../js/bootstrap.min.js"></script>
+  <script src="../js/simplebar.min.js"></script>
+  <script src='../js/daterangepicker.js'></script>
+  <script src='../js/jquery.stickOnScroll.js'></script>
+  <script src='../js/jquery.dataTables.min.js'></script>
+  <script src='../js/dataTables.bootstrap4.min.js'></script>
+  <script>
+    // Every invoice on one page, so that what is seen adds up to the total. The search box only helps in a long list.
+    $('#dataTable-1').DataTable({ autoWidth: true, paging: false, info: false, searching: <?= count($invoices) > 12 ? 'true' : 'false' ?> });
+
+    // Copy the account number. On an address without https the browser has no clipboard, so the text is selected and copied.
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-copy]');
+      if (!b) return;
+      var text = b.getAttribute('data-copy'), word = b.querySelector('span');
+      function done(ok) {
+        if (!ok) { rindaToast('Could not copy. Press and hold the number to copy it.', 'bad'); return; }
+        word.textContent = 'Copied';
+        setTimeout(function () { word.textContent = 'Copy'; }, 2500);
+      }
+      function old() {
+        var t = document.createElement('textarea'), ok = false;
+        t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+        document.body.appendChild(t); t.select();
+        try { ok = document.execCommand('copy'); } catch (x) { /* not allowed */ }
+        t.remove(); b.focus(); done(ok);
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done(true); }, old); else old();
+    });
+  </script>
+  <script src="../js/apps.js"></script>
+</body>
+
+</html>

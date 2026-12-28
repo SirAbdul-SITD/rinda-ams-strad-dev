@@ -29,6 +29,8 @@ header('Content-Type: text/csv');
 header('Content-Disposition: attachment; filename="' . $filename . '"');
 header('Cache-Control: no-cache, must-revalidate');
 
+require_once __DIR__ . '/../../includes/spreadsheet.php';
+
 // Start CSV output
 echo "Student Name,Date,Status\n";
 
@@ -60,9 +62,11 @@ try {
     // Output each row
     $count = 0;
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        $studentName = $row['firstName'] . ' ' . $row['lastName'];
+        // Names are typed by parents and staff: sheet_cell() stops Excel running
+        // a cell that starts with = + - @ as a formula (includes/spreadsheet.php).
+        $studentName = sheet_cell($row['firstName'] . ' ' . $row['lastName']);
         $date = $row['date'];
-        $status = $row['status'];
+        $status = sheet_cell($row['status']);
         
         // Escape commas and quotes in CSV
         $studentName = '"' . str_replace('"', '""', $studentName) . '"';
@@ -75,11 +79,11 @@ try {
     
     // If no records found
     if ($count === 0) {
-        echo '"No attendance records found","",""\n';
+        echo '"No attendance records found","",""' . "\n";
     }
     
 } catch (Exception $e) {
-    echo '"Error: ' . str_replace('"', '""', $e->getMessage()) . '","",""\n';
+    echo '"Error: could not export the attendance.","",""' . "\n";
     error_log("Attendance Export Error: " . $e->getMessage());
 }
 ?>

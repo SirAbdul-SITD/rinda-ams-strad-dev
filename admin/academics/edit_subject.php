@@ -2,11 +2,26 @@
 
 require('../settings.php');
 
-$user = 1;
+
+header('Content-Type: application/json; charset=utf-8');
+
+// CSRF validation
+$csrf = $_POST['csrf_token'] ?? '';
+if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $csrf)) {
+    echo json_encode(['success' => false, 'message' => 'Invalid session. Please refresh and try again.']);
+    exit;
+}
+
+$user = (int) ($_SESSION['user_id'] ?? $_SESSION['staff_id'] ?? 1);
 
 if (isset($_POST['id']) && isset($_POST['newName'])) {
-    $subjectId = $_POST['id'];
-    $newName = $_POST['newName'];
+    $subjectId = (int) $_POST['id'];
+    $newName = trim($_POST['newName']);
+
+    if ($subjectId <= 0 || strlen($newName) > 100 || $newName === '') {
+        echo json_encode(['success' => false, 'message' => 'Invalid subject ID or name.']);
+        exit;
+    }
 
     // Fetch the subject's class
     $query = "SELECT class_id FROM subjects WHERE id = :subjectId";
@@ -19,10 +34,11 @@ if (isset($_POST['id']) && isset($_POST['newName'])) {
         $classId = $result['class_id'];
 
         // Check if a subject with the new name exists in the same class
-        $query = "SELECT id FROM subjects WHERE subject = :newName AND class_id = :classId";
+        $query = "SELECT id FROM subjects WHERE class_id = :classId AND id <> :subjectId AND status <> 3 AND LOWER(TRIM(subject)) = LOWER(TRIM(:newName))";
         $stmt = $pdo->prepare($query);
         $stmt->bindParam(':newName', $newName, PDO::PARAM_STR);
         $stmt->bindParam(':classId', $classId, PDO::PARAM_INT);
+        $stmt->bindParam(':subjectId', $subjectId, PDO::PARAM_INT);
         $stmt->execute();
         $existingSubject = $stmt->fetchAll(PDO::FETCH_ASSOC);
 

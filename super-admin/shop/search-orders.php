@@ -2,8 +2,8 @@
 require_once '../settings.php';
 
 if (isset($_GET['search'])) {
-    // Sanitize the search input to prevent SQL injection
-    $search = htmlspecialchars($_GET['search']);
+    // The query below is prepared; the page escapes the results when it shows them.
+    $search = trim((string) $_GET['search']);
 
     // Prepare SQL statement to search for orders
     $sql = "SELECT * FROM orders WHERE order_ref LIKE ? OR purchase_date LIKE ? OR name LIKE ? OR phone LIKE ? OR total LIKE ?  OR payment LIKE ?  OR status LIKE ? ORDER BY id DESC";
@@ -21,6 +21,7 @@ if (isset($_GET['search'])) {
     exit();
 } else {
     // No search query provided
+    header('Content-Type: application/json');
     echo json_encode([]);
 }
 ?>

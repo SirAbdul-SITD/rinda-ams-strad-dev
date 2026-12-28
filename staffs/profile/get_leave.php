@@ -1,45 +1,13 @@
 <?php
-require('../settings.php');
-
+// Staff portal: details of one of the signed-in staff member's own leave requests.
+declare(strict_types=1);
+require '../settings.php';
 header('Content-Type: application/json');
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    echo json_encode(['success' => false, 'message' => 'Invalid request method']);
-    exit;
-}
-
-try {
-    if (empty($_POST['id'])) {
-        echo json_encode(['success' => false, 'message' => 'Leave ID is required']);
-        exit;
-    }
-
-    $leave_id = $_POST['id'];
-    $user_id = $_POST['user_id'] ?? $user_id;
-
-    // Fetch leave request details - match super-admin structure
-    $sql = "SELECT la.*, lc.category as category_name 
-            FROM leave_applications la 
-            LEFT JOIN leave_categories lc ON la.category_id = lc.id 
-            WHERE la.id = :id AND la.staff_id = :staff_id";
-    $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':id', $leave_id);
-    $stmt->bindParam(':staff_id', $user_id);
-    $stmt->execute();
-    
-    $leave = $stmt->fetch(PDO::FETCH_ASSOC);
-    
-    if ($leave) {
-        echo json_encode(['success' => true, 'leave' => $leave]);
-    } else {
-        echo json_encode(['success' => false, 'message' => 'Leave request not found']);
-    }
-
-} catch (PDOException $e) {
-    error_log("Database error in get_leave.php: " . $e->getMessage());
-    echo json_encode(['success' => false, 'message' => 'Database error occurred']);
-} catch (Exception $e) {
-    error_log("Error in get_leave.php: " . $e->getMessage());
-    echo json_encode(['success' => false, 'message' => 'An error occurred']);
-}
-?> 
+$st = $pdo->prepare("SELECT la.id, la.start_date, la.end_date, la.days, la.explanatory_note, LOWER(la.status) AS status,
+        la.create_datetime AS created_at, la.decided_at, la.decision_note, lc.category AS category_name
+    FROM leave_applications la LEFT JOIN leave_categories lc ON la.category_id = lc.id
+    WHERE la.id = ? AND la.staff_id = ?");
+$st->execute([(int) ($_POST['id'] ?? $_GET['id'] ?? 0), (int) $user_id]);
+$leave = $st->fetch(PDO::FETCH_ASSOC);
+echo json_encode($leave ? ['success' => true, 'leave' => $leave] : ['success' => false, 'message' => 'Leave request not found.']);
