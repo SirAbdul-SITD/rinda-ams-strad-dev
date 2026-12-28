@@ -44,43 +44,20 @@
               <div class="col-12 col-md-8">
                 <h1 class="mb-3 page-title">Orders</h1>
 
-                <div class="col-md">
-                  <ul class="nav nav-pills justify-content-start">
-                    <?php
-                    // Prepare and execute SQL query to count all orders
-                    $stmt_all = $pdo->prepare("SELECT COUNT(*) AS all_count FROM orders WHERE parent_id = ?");
-                    $stmt_all->execute([(int) $user_id]);
-                    $all_count = $stmt_all->fetch(PDO::FETCH_ASSOC)['all_count'];
-
-
-
-                    // Count orders with "Processing" status
-                    $stmt_processing = $pdo->prepare("SELECT COUNT(*) AS processing_count FROM orders WHERE parent_id = ? AND status = 'Processing'");
-                    $stmt_processing->execute([(int) $user_id]);
-                    $processing_count = $stmt_processing->fetch(PDO::FETCH_ASSOC)['processing_count'];
-
-                    // Count orders with "Completed" status
-                    $stmt_completed = $pdo->prepare("SELECT COUNT(*) AS completed_count FROM orders WHERE parent_id = ? AND status = 'Completed'");
-                    $stmt_completed->execute([(int) $user_id]);
-                    $completed_count = $stmt_completed->fetch(PDO::FETCH_ASSOC)['completed_count'];
-                    ?>
-                    <!-- Display counts in the navigation -->
-                    <li class="nav-item">
-                      <a class="nav-link active bg-transparent pr-2 pl-0 text-primary" href="#">All <span class="badge badge-pill bg-primary text-white ml-2"><?php echo $all_count; ?></span></a>
-                    </li>
-
-                    <li class="nav-item">
-                      <a class="nav-link text-muted px-2" href="#">Processing <span class="badge badge-pill bg-white border text-muted ml-2">
-                          <?php echo $processing_count; ?>
-                        </span></a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link text-muted px-2" href="#">Completed <span class="badge badge-pill bg-white border text-muted ml-2">
-                          <?php echo $completed_count; ?>
-                        </span></a>
-                    </li>
-                  </ul>
-                </div>
+                <ul class="nav nav-pills justify-content-start">
+                  <?php
+                  // One tab for each status, with its count; the chosen one filters the list.
+                  $st = $pdo->prepare("SELECT COALESCE(status, '') AS s, COUNT(*) AS n FROM orders WHERE parent_id = ? GROUP BY COALESCE(status, '')");
+                  $st->execute([(int) $user_id]);
+                  $found = $st->fetchAll(PDO::FETCH_KEY_PAIR);
+                  $counts = array_replace(['Processing' => 0, 'Completed' => 0, 'Cancelled' => 0], $found);
+                  $show = isset($_GET['status']) && is_string($_GET['status']) && isset($counts[$_GET['status']]) ? $_GET['status'] : '';
+                  foreach (['' => array_sum($counts)] + array_diff_key($counts, ['' => 1]) as $__s => $__n): $on = (string) $__s === $show; ?>
+                  <li class="nav-item">
+                    <a class="nav-link<?= $on ? ' active' : '' ?>"<?= $on ? ' aria-current="page"' : '' ?> href="orders.php<?= $__s === '' ? '' : '?status=' . rawurlencode((string) $__s) ?>"><?= $__s === '' ? 'All' : htmlspecialchars((string) $__s, ENT_QUOTES, 'UTF-8') ?> <span class="badge badge-pill badge-secondary ml-2"><?= (int) $__n ?></span></a>
+                  </li>
+                  <?php endforeach; ?>
+                </ul>
 
               </div>
 
@@ -90,7 +67,7 @@
 
 
             </div>
-            <div class="col-md-12">
+            <div>
               <div class="card shadow">
                 <div class="card-body">
                   <!-- table -->
@@ -101,8 +78,7 @@
                         <th>Order Ref</th>
                         <th>Date</th>
                         <th>Name</th>
-                        <th>Email</th>
-                        <th>Phone</th>
+                        <th>Email and phone</th>
                         <th>Total</th>
                         <th>Payment</th>
                         <th>Status</th>
@@ -114,9 +90,13 @@
                       <?php
 
                       // Prepare the SQL query
-                      $sql = "SELECT * FROM orders WHERE parent_id = :user_id ORDER BY id DESC";
+                      require_once __DIR__ . '/../../includes/shop-orders.php';
+                      $sql = "SELECT * FROM orders WHERE parent_id = :user_id" . ($show !== '' ? ' AND status = :status' : '') . " ORDER BY id DESC";
                       $stmt = $pdo->prepare($sql);
                       $stmt->bindParam(':user_id', $user_id);
+                      if ($show !== '') {
+                        $stmt->bindValue(':status', $show);
+                      }
 
                       // Execute the query
                       $stmt->execute();
@@ -130,17 +110,16 @@
                         echo "<td>" . ($index + 1) . "</td>";
                         echo "<td>{$order['order_ref']}</td>";
                         $when = strtotime((string) $order['purchase_date']);
-                        echo '<td data-order="' . $order['purchase_date'] . '">' . ($when ? date('j M Y', $when) : $order['purchase_date']) . '</td>';
+                        echo '<td class="text-nowrap" data-order="' . $order['purchase_date'] . '">' . ($when ? date('j M Y', $when) : $order['purchase_date']) . '</td>';
                         echo "<td>{$order['name']}</td>";
-                        echo "<td>" . ($order['email'] !== '' ? $order['email'] : 'Not Provided') . "</td>";
-                        echo "<td>" . ($order['phone'] !== '' ? $order['phone'] : 'Not Provided') . "</td>";
+                        echo "<td>" . (trim($order['email'] . $order['phone']) !== '' ? '<div>' . $order['email'] . '</div><div>' . $order['phone'] . '</div>' : 'Not Provided') . "</td>";
                         echo "<td>₦" . number_format((float) $order['total'], 2) . "</td>";
-                        echo "<td>{$order['payment']}</td>";
+                        echo '<td>' . (shop_payment_unpaid($order['payment']) ? '<span class="badge badge-pill badge-warning">Not paid yet</span>' : $order['payment']) . '</td>';
                         // Check the status and set the corresponding indicator
                         if ($order['status'] === 'Completed') {
-                          echo "<td><span><span class=\"dot dot-lg bg-success mr-2\"></span> {$order['status']}</span></td>";
+                          echo "<td class=\"text-nowrap\"><span><span class=\"dot dot-lg bg-success mr-2\"></span> {$order['status']}</span></td>";
                         } else {
-                          echo "<td><span><span class=\"dot dot-lg bg-warning mr-2\"></span> {$order['status']}</span></td>";
+                          echo "<td class=\"text-nowrap\"><span><span class=\"dot dot-lg bg-warning mr-2\"></span> {$order['status']}</span></td>";
                         }
 
                         echo "<td>
@@ -156,6 +135,9 @@
                 </td>";
 
                         echo "</tr>";
+                      }
+                      if (!$orders) {
+                        echo '<tr><td colspan="9" class="text-center text-muted py-4">' . ($show === '' ? 'No orders yet. What you buy in the <a href="store.php">Store</a> is listed here.' : 'No ' . htmlspecialchars(strtolower($show), ENT_QUOTES, 'UTF-8') . ' orders.') . '</td></tr>';
                       }
                       ?>
 
