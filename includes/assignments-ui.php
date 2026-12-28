@@ -12,6 +12,7 @@
 
 require_once __DIR__ . '/assignments.php';
 require_once __DIR__ . '/upload-limit.php';
+require_once __DIR__ . '/student-portal.php';
 
 if (!function_exists('asg_ui_post')) {
     function asg_ui_csrf(): string
@@ -90,6 +91,9 @@ if (!function_exists('asg_ui_post')) {
                 if (!$row && !empty($_POST['email_parents'])) {
                     $msg .= ' ' . asg_ui_email_summary(asg_email_parents($pdo, $saved, (string) ($GLOBALS['school_name'] ?? '') ?: 'The school'));
                 }
+                if (!$row) {
+                    asg_push_students($pdo, $saved, 'New homework: ' . trim((string) $saved['subject']), $saved['title'] . '. ' . asg_due($saved['due_date'])[0] . '.');
+                }
                 asg_ui_log($pdo, $viewer, $row ? 'update' : 'create', ($row ? 'Edited' : 'Set') . " assignment \"{$saved['title']}\" ({$saved['subject']}, {$saved['class']})");
                 asg_ui_flash($msg);
                 unset($_SESSION['asg_draft']);
@@ -114,6 +118,9 @@ if (!function_exists('asg_ui_post')) {
                 if (!empty($_POST['email_marks']) && $changed) {
                     $msg .= ' New scores for ' . count($changed) . ' pupil' . (count($changed) === 1 ? '' : 's') . ': '
                         . asg_ui_email_summary(asg_email_marks($pdo, $row, $changed, (string) ($GLOBALS['school_name'] ?? '') ?: 'The school'));
+                }
+                if ($changed) {
+                    asg_push_students($pdo, $row, 'Homework marked', trim((string) $row['subject']) . ': ' . $row['title'], array_keys($changed));
                 }
                 if (!empty($_POST['to_ca'])) {
                     $caName = asg_ca_columns($pdo, (int) $row['class_id'])[(int) $row['ca_assessment_id']]['name'] ?? 'C.A.';
@@ -365,6 +372,7 @@ if (!function_exists('asg_ui_post')) {
         $scores = array_filter(array_column($sheet, 'score'), fn($s) => $s !== null);
         $marked = count(array_filter($sheet, fn($p) => $p['score'] !== null || ($p['marked_at'] !== null && ($p['status'] !== null || (string) $p['comment'] !== ''))));
         $csrf = asg_ui_csrf();
+        $forWhom = in_array((int) $row['class_id'], sp_classes($pdo), true) ? 'Comment for parents and student' : 'Comment for parents';
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12">
@@ -413,7 +421,7 @@ if (!function_exists('asg_ui_post')) {
           <div class="card-header d-flex align-items-center"><strong class="mr-auto">Marking</strong>
             <button type="button" class="btn btn-sm btn-link" id="asgAllDone">Mark all blank as handed in</button></div>
           <div class="table-responsive"><table class="table table-sm mb-0 mark-cards no-stack">
-            <thead><tr><th>Pupil</th><th style="width:170px">Status</th><th style="width:110px">Score /<?= $fmt($max) ?></th><th>Comment for parents</th></tr></thead>
+            <thead><tr><th>Pupil</th><th style="width:170px">Status</th><th style="width:110px">Score /<?= $fmt($max) ?></th><th><?= $forWhom ?></th></tr></thead>
             <tbody>
               <?php foreach ($sheet as $p): $sid = (int) $p['id']; ?>
                 <tr>
@@ -422,11 +430,15 @@ if (!function_exists('asg_ui_post')) {
                       <div class="small mt-1"><a href="<?= asg_h($viewer['file'] . '?id=' . $id . '&student=' . $sid) ?>" target="_blank" rel="noopener"><span class="fe fe-paperclip mr-1"></span>Handed in online</a>
                         <span class="text-muted"><?= asg_h(date('j M, H:i', strtotime((string) $u['submitted_at']))) ?></span>
                         <?= $u['note'] ? '<div class="text-muted" style="white-space:pre-wrap">"' . asg_h($u['note']) . '"</div>' : '' ?></div>
+                      <?php if (($typed = asg_typed_text($u)) !== null): ?>
+                        <details class="mt-1"><summary class="small" style="cursor:pointer">Read the answer</summary>
+                          <div class="border rounded p-2 mt-1" style="white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch;max-height:60vh;overflow:auto"><?= asg_h($typed) ?></div></details>
+                      <?php endif; ?>
                     <?php endif; ?></td>
                   <td><select class="custom-select custom-select-sm asg-status" name="status[<?= $sid ?>]" aria-label="Status for <?= asg_h($p['name']) ?>"><option value="">–</option>
                     <?php foreach (ASG_STATUSES as $k => $label): ?><option value="<?= $k ?>"<?= $p['status'] === $k ? ' selected' : '' ?>><?= asg_h($label) ?></option><?php endforeach; ?></select></td>
                   <td><input class="form-control form-control-sm" name="score[<?= $sid ?>]" placeholder="Score" inputmode="decimal" value="<?= $p['score'] !== null ? $fmt($p['score']) : '' ?>" aria-label="Score for <?= asg_h($p['name']) ?>"></td>
-                  <td style="min-width:180px"><input class="form-control form-control-sm" name="comment[<?= $sid ?>]" placeholder="Comment for parents" maxlength="500" value="<?= asg_h($p['comment'] ?? '') ?>" aria-label="Comment for <?= asg_h($p['name']) ?>"></td>
+                  <td style="min-width:180px"><input class="form-control form-control-sm" name="comment[<?= $sid ?>]" placeholder="<?= $forWhom ?>" maxlength="500" value="<?= asg_h($p['comment'] ?? '') ?>" aria-label="Comment for <?= asg_h($p['name']) ?>"></td>
                 </tr>
               <?php endforeach; ?>
               <?php if (!$sheet): ?><tr><td colspan="4" class="text-center text-muted py-4">No active pupils in <?= asg_h($row['class']) ?>.</td></tr><?php endif; ?>

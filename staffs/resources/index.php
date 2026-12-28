@@ -58,7 +58,7 @@ lms_portal_post($pdo, $lmsViewer, 'index.php' . (($_SERVER['QUERY_STRING'] ?? ''
     <?php rinda_ui_top(); ?>
     <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
-      <?= lms_portal_list_html($pdo, $lmsViewer) ?>
+      <?= lms_students_field($pdo, lms_portal_list_html($pdo, $lmsViewer)) ?>
     </main> <!-- main -->
   </div> <!-- .wrapper -->
 

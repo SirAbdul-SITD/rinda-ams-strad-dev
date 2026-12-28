@@ -43,7 +43,7 @@ lms_portal_post($pdo, $lmsViewer, 'upload.php');
     <?php rinda_ui_top(); ?>
     <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
-      <?= lms_portal_upload_html($pdo, $lmsViewer) ?>
+      <?= lms_students_field($pdo, lms_portal_upload_html($pdo, $lmsViewer)) ?>
     </main> <!-- main -->
 
   </div> <!-- .wrapper -->
