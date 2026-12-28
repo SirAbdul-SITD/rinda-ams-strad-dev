@@ -20,6 +20,7 @@
  */
 
 require_once __DIR__ . '/../super-admin/lms/upload-paths.php';
+require_once __DIR__ . '/form-tools.php';
 
 if (!function_exists('lms_ensure')) {
     define('LMS_AUDIENCES', ['management', 'teachers', 'parents']);
@@ -471,14 +472,11 @@ if (!function_exists('lms_ensure')) {
         if (!$file || $file['error'] === UPLOAD_ERR_NO_FILE) {
             throw new RuntimeException('Please choose a file to upload.');
         }
-        if ($file['error'] === UPLOAD_ERR_INI_SIZE || $file['error'] === UPLOAD_ERR_FORM_SIZE) {
-            throw new RuntimeException("The file is larger than the server's upload limit.");
+        if (($problem = upload_problem($file, LMS_MAX_BYTES)) !== null) {
+            throw new RuntimeException($problem);
         }
         if ($file['error'] !== UPLOAD_ERR_OK) {
             throw new RuntimeException('The file could not be uploaded (error ' . (int) $file['error'] . '). Please try again.');
-        }
-        if ($file['size'] > LMS_MAX_BYTES) {
-            throw new RuntimeException('File is too large. Maximum size is 100MB.');
         }
         try {
             $ext = lms_check_upload_name((string) $file['name']);

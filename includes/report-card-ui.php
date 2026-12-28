@@ -957,7 +957,7 @@ if (!function_exists('rf_page')) {
     <?php if ($p['class'] && !$p['items']): ?><div class="alert alert-info"><?= $canDesign ? 'Choose what teachers rate first, at <a href="result-format.php?tab=ratings">Result format &gt; Behaviour and skills</a>.' : 'The school has not chosen what to rate yet.' ?></div>
     <?php elseif ($p['class'] && !$p['pupils']): ?><div class="alert alert-info">No pupils in this class for that term.</div>
     <?php elseif ($p['class']): ?>
-    <form method="post" class="card mb-4" id="rr" action="ratings.php?<?= $h(http_build_query(['class_id' => $p['class'], 'session' => $p['session'], 'term' => $p['term']])) ?>"><div class="card-body">
+    <form method="post" class="card mb-4" id="rr" data-guard action="ratings.php?<?= $h(http_build_query(['class_id' => $p['class'], 'session' => $p['session'], 'term' => $p['term']])) ?>"><div class="card-body">
       <?= rf_field() ?><input type="hidden" name="changes">
       <p class="text-muted"><?= $h(implode(', ', array_map(fn($k, $v) => $k . ($v !== '' ? " = $v" : ''), array_keys($p['scale']), $p['scale']))) ?>. Use the top row to give the whole class the same rating, then change the ones that differ.</p>
       <div class="rr-wrap" tabindex="0" role="region" aria-label="Ratings"><table class="rr no-stack">
@@ -982,6 +982,7 @@ if (!function_exists('rf_page')) {
       f.addEventListener('submit', function () { f.elements.changes.value = JSON.stringify(changed().map(function (s) { return [+s.dataset.s, +s.dataset.i, s.value]; })); });
     })();
     </script>
+    <script defer src="../ui/form-guard.js?v=<?= (int) @filemtime(__DIR__ . '/../super-admin/ui/form-guard.js') ?>"></script>
     <?php endif; ?>
   </div>
         <?php

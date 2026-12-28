@@ -381,7 +381,7 @@ if (!function_exists('lms_portal_post')) {
   <div class="row justify-content-center"><div class="col-12 col-lg-9">
     <div class="d-flex align-items-center my-3"><h2 class="page-title mb-0 mr-auto">Add material</h2><a class="btn btn-outline-secondary" href="<?= $h(lms_portal_url($viewer, 'list')) ?>">Back to materials</a></div>
     <?= lms_portal_flash() ?>
-    <form method="post" enctype="multipart/form-data" class="card shadow-sm" id="lmsAddForm" action="<?= $h(lms_portal_url($viewer, 'add')) ?>">
+    <form method="post" enctype="multipart/form-data" class="card shadow-sm" id="lmsAddForm" data-guard="<?= $d ? 'unsaved' : '' ?>" action="<?= $h(lms_portal_url($viewer, 'add')) ?>">
       <input type="hidden" name="csrf_token" value="<?= $h(lms_portal_csrf()) ?>"><input type="hidden" name="lms_action" value="upload">
       <div class="card-body">
         <div class="form-group">
@@ -394,9 +394,9 @@ if (!function_exists('lms_portal_post')) {
         </div>
         <div class="form-group"><label for="upTitle">Title</label><input class="form-control" id="upTitle" name="name" maxlength="255" required value="<?= $h($d['name'] ?? '') ?>" placeholder="e.g. Fractions – worksheet 2"></div>
 
-        <div class="form-group lms-kind" data-kind="file"><label for="upFile">File</label><input type="file" class="form-control-file" id="upFile" name="file"
+        <div class="form-group lms-kind" data-kind="file"><label for="upFile">File</label><input type="file" class="form-control-file" id="upFile" name="file"<?= upload_attrs(LMS_MAX_BYTES) ?>
           accept="<?= $h('.' . implode(',.', array_merge(...array_values(LMS_EXTENSIONS)))) ?>">
-          <small class="form-text text-muted">Document (PDF, Word, PowerPoint, Excel…), picture, audio or video. Up to 100MB, or the server's limit if lower.</small></div>
+          <small class="form-text text-muted">Document (PDF, Word, PowerPoint, Excel…), picture, audio or video. Up to <?= upload_words(upload_most(LMS_MAX_BYTES)) ?>. For a long video, use a link.</small></div>
         <div class="form-group lms-kind" data-kind="link"><label for="upUrl">Web address</label><input type="url" class="form-control" id="upUrl" name="url" value="<?= $h($d['url'] ?? '') ?>" placeholder="https://www.youtube.com/watch?v=…">
           <small class="form-text text-muted">A YouTube video, a website or a shared document. People open it in a new tab.</small></div>
         <div class="form-group lms-kind" data-kind="note"><label for="upContent">Note</label><textarea class="form-control" id="upContent" name="content" rows="8" placeholder="Type or paste the note"><?= $h($d['content'] ?? '') ?></textarea></div>
@@ -408,6 +408,7 @@ if (!function_exists('lms_portal_post')) {
     </form>
   </div></div>
 </div>
+<?= form_script('form-guard') . form_script('file-check') ?>
 <script>
 (function () {
   var form = document.getElementById('lmsAddForm');
@@ -416,7 +417,7 @@ if (!function_exists('lms_portal_post')) {
     form.querySelectorAll('.lms-kind').forEach(function (el) {
       var on = el.getAttribute('data-kind') === k;
       el.style.display = on ? '' : 'none';
-      el.querySelectorAll('input,textarea').forEach(function (i) { i.required = on; });
+      el.querySelectorAll('input,textarea').forEach(function (i) { i.required = on; i.disabled = !on; });
     });
   }
   form.querySelectorAll('input[name=kind]').forEach(function (r) { r.addEventListener('change', show); });
