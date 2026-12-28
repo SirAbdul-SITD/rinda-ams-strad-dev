@@ -309,7 +309,7 @@ if (!function_exists('asg_ui_post')) {
     <?php if (!$subjects): ?>
       <div class="alert alert-warning"><?= $staffId !== null ? 'You have no subjects or class yet. Ask the school office to add you to a subject or a class.' : 'There are no active subjects yet.' ?></div>
     <?php endif; ?>
-    <form method="post" enctype="multipart/form-data" class="card shadow-sm" id="asgForm" action="<?= asg_h($viewer['self']) ?>">
+    <form method="post" enctype="multipart/form-data" class="card shadow-sm" id="asgForm" data-guard="<?= $d ? 'unsaved' : '' ?>" action="<?= asg_h($viewer['self']) ?>">
       <input type="hidden" name="csrf_token" value="<?= asg_h(asg_ui_csrf()) ?>"><input type="hidden" name="asg_action" value="save">
       <?php if ($row): ?><input type="hidden" name="id" value="<?= (int) $row['id'] ?>"><?php endif; ?>
       <div class="card-body">
@@ -323,7 +323,7 @@ if (!function_exists('asg_ui_post')) {
                 <option value="<?= (int) $s['id'] ?>" data-class="<?= (int) $s['class_id'] ?>"<?= (int) ($v['subject_id'] ?? 0) === (int) $s['id'] ? ' selected' : '' ?>><?= asg_h($s['subject'] . ' – ' . $s['class']) ?></option>
               <?php endforeach; ?>
             </select></div>
-          <div class="form-group col-6 col-md-3"><label for="asgDue">Due date</label><input type="date" class="form-control" id="asgDue" name="due_date" required value="<?= asg_h($v['due_date'] ?? '') ?>"></div>
+          <div class="form-group col-6 col-md-3"><label for="asgDue">Due date</label><input type="date" class="form-control" id="asgDue" name="due_date" required min="<?= min(date('Y-m-d'), substr((string) ($row['due_date'] ?? ''), 0, 10) ?: date('Y-m-d')) ?>" value="<?= asg_h($v['due_date'] ?? '') ?>"></div>
           <div class="form-group col-6 col-md-3"><label for="asgMax">Marked out of</label><input type="number" class="form-control" id="asgMax" name="max_score" min="1" max="1000" required value="<?= (int) $v['max_score'] ?>"></div>
         </div>
         <div class="form-group"><label for="asgCa">Count towards C.A. <span class="text-muted small">(optional)</span></label>
@@ -334,7 +334,7 @@ if (!function_exists('asg_ui_post')) {
             <div class="small mb-1">Current: <a href="<?= asg_h($viewer['file'] . '?id=' . (int) $row['id']) ?>" target="_blank" rel="noopener"><?= asg_h($row['attachment_name'] ?: 'attachment') ?></a>
               <label class="ml-3 mb-0"><input type="checkbox" name="remove_attachment" value="1"> Remove</label></div>
           <?php endif; ?>
-          <input type="file" class="form-control-file" id="asgFile" name="attachment"><small class="form-text text-muted">Up to 20MB<?= !empty($row['file_path']) ? '. Choosing a file replaces the current one.' : '.' ?></small></div>
+          <input type="file" class="form-control-file" id="asgFile" name="attachment"<?= upload_attrs(ASG_MAX_BYTES) ?>><small class="form-text text-muted">Up to <?= upload_words(upload_most(ASG_MAX_BYTES)) ?><?= !empty($row['file_path']) ? '. Choosing a file replaces the current one.' : '.' ?></small></div>
         <?php if (!$row): ?>
           <div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="asgEmail" name="email_parents" value="1"<?= !empty($v['email_parents']) ? ' checked' : '' ?>><label class="custom-control-label" for="asgEmail">Email the parents of this class</label></div>
         <?php endif; ?>
@@ -343,6 +343,7 @@ if (!function_exists('asg_ui_post')) {
     </form>
   </div></div>
 </div>
+<?= form_script('form-guard') . form_script('file-check') ?>
 <script>
 (function () {
   var ca = <?= json_encode($ca, JSON_HEX_TAG | JSON_HEX_AMP) ?>;
@@ -420,7 +421,7 @@ if (!function_exists('asg_ui_post')) {
         <div class="small text-muted">Marked: <?= $marked ?> of <?= count($sheet) ?><?= $scores ? ' · average ' . $fmt(array_sum($scores) / count($scores)) . ' / ' . $fmt($max) : '' ?></div>
       </div></div></div>
       <div class="col-lg-8 mb-4">
-        <form method="post" class="card shadow-sm" id="asgSheet">
+        <form method="post" class="card shadow-sm" id="asgSheet" data-guard>
           <input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="id" value="<?= $id ?>"><input type="hidden" name="asg_action" value="scores">
           <div class="card-header d-flex align-items-center"><strong class="mr-auto">Marking</strong>
             <button type="button" class="btn btn-sm btn-link" id="asgAllDone">Mark all blank as handed in</button></div>
@@ -479,6 +480,7 @@ if (!function_exists('asg_ui_post')) {
     </div>
   </div></div>
 </div>
+<?= form_script('form-guard') ?>
 <script>
 document.getElementById('asgAllDone').addEventListener('click', function () {
   document.querySelectorAll('#asgSheet .asg-status').forEach(function (s) { if (!s.value) s.value = 'done'; });

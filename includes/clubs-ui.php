@@ -136,6 +136,9 @@ function clubs_ui_post(PDO $pdo, array $viewer): void
             clubs_save($pdo, $viewer, $club);
         }
         if (($do === 'close' || $do === 'open') && $viewer['office']) {
+            if ($do === 'open' && !(int) $club['status'] && ($why = clubs_same_name($pdo, (string) $club['name'], $id)) !== '') {
+                sp_back($here, $why . ' Give this one another name before you open it.', 'danger');
+            }
             $pdo->prepare('UPDATE clubs SET status = ? WHERE id = ?')->execute([$do === 'open' ? 1 : 0, $id]);
             sp_log($pdo, $viewer, $do === 'open' ? 'Club opened' : 'Club closed', $club['name']);
             if ((int) $club['status'] !== ($do === 'open' ? 1 : 0)) {
@@ -192,6 +195,23 @@ function clubs_ui_post(PDO $pdo, array $viewer): void
     sp_back($here, 'Nothing was changed.', 'warning');
 }
 
+/** "Coding  club" and "coding club" are the same name. */
+function clubs_key(string $name): string
+{
+    return mb_strtolower(trim((string) preg_replace('/\s+/u', ' ', $name)));
+}
+
+/** Says so when another open club has this name; '' when it is free. */
+function clubs_same_name(PDO $pdo, string $name, int $not): string
+{
+    foreach ($pdo->query('SELECT id, name FROM clubs WHERE status = 1') as $c) {
+        if ((int) $c['id'] !== $not && clubs_key((string) $c['name']) === clubs_key($name)) {
+            return 'There is already a club with the name ' . $c['name'] . '.';
+        }
+    }
+    return '';
+}
+
 function clubs_save(PDO $pdo, array $viewer, ?array $club): void
 {
     $form = $viewer['self'] . ($club ? '?club=' . $club['id'] . '&edit=1' : '?new=1');
@@ -211,6 +231,9 @@ function clubs_save(PDO $pdo, array $viewer, ?array $club): void
         $st = $pdo->prepare('SELECT 1 FROM staffs WHERE id = ? AND status = 1');
         $st->execute([$teacher]);
         $wrong = $st->fetchColumn() ? '' : 'Choose the teacher again.';
+    }
+    if ($wrong === '' && (!$club || ((int) $club['status'] && clubs_key($name) !== clubs_key((string) $club['name'])))) {
+        $wrong = clubs_same_name($pdo, $name, (int) ($club['id'] ?? 0));
     }
     if ($wrong !== '') {
         $_SESSION['clubs_typed'] = ['at' => time()] + array_intersect_key($_POST, array_flip(['name', 'about', 'meets', 'place', 'places', 'teacher', 'icon', 'joining', 'classes']));

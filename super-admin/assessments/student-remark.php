@@ -474,7 +474,7 @@ $days_opened = term_days_opened($pdo, $session, $term); // of the card's own ter
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form id="update-result-remarks">
+        <form id="update-result-remarks" data-guard>
           <?php foreach (['class_teacher', 'islamiyya_teacher', 'primary_head', 'islamiyya_head', 'school_head'] as $rk): // as opened, see result_remarks_merge() ?>
             <input type="hidden" name="was[<?= $rk ?>]" value="<?= htmlspecialchars((string) ($result_info[$rk] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
           <?php endforeach; ?>
@@ -549,7 +549,7 @@ $days_opened = term_days_opened($pdo, $session, $term); // of the card's own ter
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form id="update-result-info">
+        <form id="update-result-info" data-guard>
           <div class="modal-body">
             <div class="row col-12">
               <div class="col-md-6">
@@ -901,6 +901,7 @@ $days_opened = term_days_opened($pdo, $session, $term); // of the card's own ter
   </script>
   <?= marks_empty_details_script() ?>
   <script src="../js/apps.js"></script>
+  <script defer src="../ui/form-guard.js?v=<?= (int) @filemtime(__DIR__ . '/../ui/form-guard.js') ?>"></script>
 </body>
 
 </html>

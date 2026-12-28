@@ -92,7 +92,7 @@ $typeNames = ['' => 'All types'] + LMS_TYPE_NAMES;
                               <div class="small mt-1"><?= nl2br($h($f['description'])) ?></div>
                             <?php endif; ?>
                           </div>
-                          <div class="col-auto">
+                          <div class="col-12 col-sm-auto mt-2 mt-sm-0">
                             <a class="btn btn-sm btn-outline-primary" href="material-file.php?id=<?= (int) $f['id'] ?>" target="_blank" rel="noopener">
                               <span class="fe fe-<?= $isLink ? 'external-link' : 'eye' ?> mr-1"></span><?= $isLink ? 'Visit' : ($isNote ? 'Read' : 'Open') ?></a>
                             <?php if (!$isLink && !$isNote): ?>

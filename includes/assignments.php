@@ -26,6 +26,7 @@ require_once __DIR__ . '/lms-materials.php';
 if (!function_exists('asg_ensure')) {
     /** Longest answer a student may type, in letters. */
     define('ASG_TYPED_MAX', 20000);
+    define('ASG_MAX_BYTES', 20 * 1024 * 1024);
     define('ASG_STATUSES', ['done' => 'Handed in', 'late' => 'Handed in late', 'missing' => 'Not handed in', 'excused' => 'Excused']);
 
     function asg_ensure(PDO $pdo): void
@@ -217,6 +218,10 @@ if (!function_exists('asg_ensure')) {
         if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $due) || !strtotime($due)) {
             throw new RuntimeException('Please choose the due date.');
         }
+        // Parents are emailed at once. An old assignment keeps its own date when only something else is changed.
+        if ($due < date('Y-m-d') && $due !== substr((string) ($existing['due_date'] ?? ''), 0, 10)) {
+            throw new RuntimeException('The due date, ' . date('j M Y', strtotime($due)) . ', has passed. Please choose today or a later date. Nothing was saved.');
+        }
         if ($max < 1 || $max > 1000) {
             throw new RuntimeException('Maximum score must be between 1 and 1000.');
         }
@@ -255,11 +260,11 @@ if (!function_exists('asg_ensure')) {
             $path = $name = null;
         }
         if ($file && $file['error'] !== UPLOAD_ERR_NO_FILE) {
-            if ($file['error'] !== UPLOAD_ERR_OK) {
-                throw new RuntimeException($file['error'] === UPLOAD_ERR_INI_SIZE ? "The file is larger than the server's upload limit." : 'The file could not be uploaded. Please try again.');
+            if (($problem = upload_problem($file, ASG_MAX_BYTES)) !== null) {
+                throw new RuntimeException($problem);
             }
-            if ($file['size'] > 20 * 1024 * 1024) {
-                throw new RuntimeException('The attachment is too large (20MB at most).');
+            if ($file['error'] !== UPLOAD_ERR_OK) {
+                throw new RuntimeException('The file could not be uploaded. Please try again.');
             }
             try {
                 $ext = lms_check_upload_name((string) $file['name']);
@@ -898,15 +903,13 @@ if (!function_exists('asg_ensure')) {
     {
         if ($f && in_array($f['error'] ?? -1, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
             // Bigger than this server takes for one file (php.ini): say so, with the limit.
-            $raw = trim((string) ini_get('upload_max_filesize'));
-            $unit = strtoupper(substr($raw, -1));
-            $bytes = (float) $raw * ($unit === 'G' ? 1073741824 : ($unit === 'M' ? 1048576 : ($unit === 'K' ? 1024 : 1)));
-            return 'That file is too large: this server accepts files up to '
-                . ($bytes >= 1048576 ? round($bytes / 1048576, 1) . ' MB' : max(1, (int) round($bytes / 1024)) . ' KB')
-                . '. Please choose a smaller file. Nothing was handed in.';
+            return 'That file is too large. The limit is ' . upload_words(upload_most(ASG_MAX_BYTES)) . '. Please choose a smaller file. Nothing was handed in.';
         }
         if (!$f || ($f['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file((string) ($f['tmp_name'] ?? ''))) {
             return null; // asg_submit() reports a missing or failed upload
+        }
+        if ((int) $f['size'] === 0) {
+            return 'This file is empty. Please choose another one. Nothing was handed in.';
         }
         $msg = 'Please hand in a photo, a PDF, or a Word, Excel, PowerPoint or text file.';
         $ext = strtolower(pathinfo((string) ($f['name'] ?? ''), PATHINFO_EXTENSION));
@@ -963,9 +966,9 @@ if (!function_exists('asg_ensure')) {
         } elseif ($noFile) {
             throw new RuntimeException('Choose the file to hand in (a photo of the work, a PDF or a document).');
         } elseif ($file['error'] !== UPLOAD_ERR_OK) {
-            throw new RuntimeException($file['error'] === UPLOAD_ERR_INI_SIZE ? "The file is larger than the server's upload limit." : 'The file could not be uploaded. Please try again.');
-        } elseif ($file['size'] > 20 * 1024 * 1024) {
-            throw new RuntimeException('The file is too large (20MB at most).');
+            throw new RuntimeException('The file could not be uploaded. Please try again.');
+        } elseif ($file['size'] > ASG_MAX_BYTES) {
+            throw new RuntimeException('The file is too large. The limit is ' . upload_words(upload_most(ASG_MAX_BYTES)) . '.');
         }
         try {
             $ext = $typed !== '' ? 'txt' : lms_check_upload_name((string) $file['name']);

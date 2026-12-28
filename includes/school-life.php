@@ -195,9 +195,10 @@ if (!function_exists('life_tx')) {
             foreach ($p['candidates'] as $k) {
                 $n = (int) $k['votes'];
                 $won = $top > 0 && $n === $top;
-                $out .= '<li>' . ui_avatar((string) $k['name'], sp_photo($k)) . '<span class="row-main"><strong>' . sp_h($k['name'] ?: 'Former student') . '</strong><small>' . sp_h($k['class']) . '</small>'
+                $out .= '<li>' . ui_avatar((string) $k['name'], sp_photo($k)) . '<span class="row-main"><strong>' . sp_h($k['name'] ?: 'Former student')
+                    . ($won ? ' <span class="badge badge-' . ($first > 1 ? 'warning">Tie' : 'success">Elected') . '</span>' : '') . '</strong><small>' . sp_h($k['class']) . '</small>'
                     . '<span class="meter mt-2 d-block"><span style="width:' . ($all ? round($n / $all * 100) : 0) . '%"></span></span></span>'
-                    . ($won ? '<span class="badge badge-' . ($first > 1 ? 'warning">Tie' : 'success">Elected') . '</span>' : '') . '<span class="row-end"><strong>' . $n . '</strong> ' . ($n === 1 ? 'vote' : 'votes') . '</span></li>';
+                    . '<span class="row-end" style="min-width:5.5rem"><strong>' . $n . '</strong> ' . ($n === 1 ? 'vote' : 'votes') . '</span></li>';
             }
             $out .= '</ul></section>';
         }

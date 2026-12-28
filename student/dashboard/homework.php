@@ -13,6 +13,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $say = 'Something went wrong. Please try again.';
     $limit = csrf_post_too_large();
     $row = daily_homework($pdo, $student, $id);
+    // What was written stays in the form until it is handed in: also after an error, and when work is taken back.
+    $keep = static function (array $new) use ($id): void {
+        $_SESSION['hw_draft'][$id] = $new + ($_SESSION['hw_draft'][$id] ?? []);
+    };
     if ($limit !== '') {
         $say = 'That file is too large: this server accepts at most ' . $limit . '. Please choose a smaller file. Nothing was handed in.';
     } elseif (!csrf_ok()) {
@@ -22,10 +26,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             if ($text('action') === 'take-back') {
+                $old = asg_submission($pdo, $id, $user_id);
+                $oldText = $old ? asg_typed_text($old) : null; // read first: the file goes
                 asg_unsubmit($pdo, $row, $user_id);
-                $say = 'You took your work back. Hand it in again before ' . ($row['due_date'] ? date('l j F', strtotime($row['due_date'])) . ' ends.' : 'your teacher marks it.');
+                if ($old) {
+                    $keep(['how' => $oldText !== null ? 'type' : 'file', 'note' => (string) $old['note']] + ($oldText !== null ? ['answer' => $oldText] : []));
+                }
+                $say = 'You took your work back. ' . ($oldText !== null ? 'Your answer is still in the box below. ' : '') . 'Hand it in again before ' . ($row['due_date'] ? date('l j F', strtotime($row['due_date'])) . ' ends.' : 'your teacher marks it.');
                 if ($row['due_date'] && $row['due_date'] < date('Y-m-d')) {
-                    $say = 'You took your work back. The due date has passed, so hand it in again soon.';
+                    $say = 'You took your work back. ' . ($oldText !== null ? 'Your answer is still in the box below. ' : '') . 'The due date has passed, so hand it in again soon.';
                 }
             } else {
                 if ($text('how') === 'type' && trim($typed) === '') {
@@ -35,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     throw new RuntimeException($problem);
                 }
                 asg_submit($pdo, $row, $user_id, null, $_FILES['work'] ?? null, $text('note'), $typed);
-                $typed = '';
+                unset($_SESSION['hw_draft'][$id]);
                 $say = 'Handed in. Your teacher can see it now.';
             }
             $kind = 'success';
@@ -47,8 +56,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             error_log('student hand-in: ' . $e->getMessage());
         }
     }
-    if ($row) { // shown at that homework, with what was typed when it could not be handed in
-        $_SESSION['hw_said'] = [$id, $say, $kind, $kind === 'danger' ? mb_substr($typed, 0, ASG_TYPED_MAX * 2) : ''];
+    if ($row) { // shown at that homework
+        if ($kind === 'danger' && $limit === '' && $text('action') !== 'take-back') {
+            $keep($text('how') === 'type' ? ['how' => 'type', 'answer' => mb_substr($typed, 0, ASG_TYPED_MAX * 2)] : ['how' => 'file', 'note' => mb_substr($text('note'), 0, 500)]);
+        }
+        $_SESSION['hw_said'] = [$id, $say, $kind];
     } else {
         student_flash($say, $kind);
     }
@@ -64,7 +76,7 @@ foreach (asg_for_student($pdo, $student) as $a) {
 }
 $fmt = static fn($n): string => rtrim(rtrim(number_format((float) $n, 2, '.', ''), '0'), '.');
 $noFiles = demo_active(); // the demo refuses uploads: offer typing first
-$limit = daily_file_limit();
+$limit = upload_words(upload_most(ASG_MAX_BYTES));
 
 /** One homework: the line to tap, and under it the instructions, the mark and the form to hand in. */
 $item = static function (array $a, string $group) use ($pdo, $user_id, $said, $fmt, $noFiles, $limit): string {
@@ -82,8 +94,9 @@ $item = static function (array $a, string $group) use ($pdo, $user_id, $said, $f
     $sub = $a['sub_id'] ? asg_submission($pdo, $id, $user_id) : null;
     $typed = $sub ? asg_typed_text($sub) : null;
     $byMe = $sub && !$sub['parent_id'];
-    $draft = $mine && $mine[3] !== '' ? $mine[3] : (string) $typed;
-    $type = $draft !== '' || $noFiles;
+    $kept = $_SESSION['hw_draft'][$id] ?? [];
+    $draft = (string) ($kept['answer'] ?? $typed);
+    $type = isset($kept['how']) ? $kept['how'] === 'type' : $draft !== '' || $noFiles;
     $hidden = '<input type="hidden" name="csrf_token" value="' . sp_h($_SESSION['csrf_token']) . '"><input type="hidden" name="id" value="' . $id . '">';
     ob_start(); ?>
 <details class="fold hw" id="hw<?= $id ?>"<?= $mine ? ' open' : '' ?>>
@@ -108,7 +121,7 @@ $item = static function (array $a, string $group) use ($pdo, $user_id, $said, $f
       <?php else: ?><a class="hw-open" href="homework-file.php?id=<?= $id ?>&amp;mine=1" target="_blank" rel="noopener"><?= sp_h($sub['file_name'] ?: 'Open the file') ?></a><?php endif; ?>
       <?php if ((string) $sub['note'] !== ''): ?><div class="text-muted hw-text">Note: <?= sp_h($sub['note']) ?></div><?php endif; ?>
       <?php if ($group !== 'marked'): ?>
-        <form method="post" action="homework.php?hw=<?= $id ?>" autocomplete="off" class="mt-2" onsubmit="return confirm('Take this work back? Your teacher will no longer see it.')"><?= $hidden ?><button class="btn btn-secondary" name="action" value="take-back">Take back</button></form>
+        <form method="post" action="homework.php?hw=<?= $id ?>" autocomplete="off" class="mt-2" onsubmit="return confirm('<?= $typed !== null ? 'Take this work back? Your teacher will no longer see it. Your answer stays here, so that you can change it and hand it in again.' : 'Take this file back? Your teacher will no longer see it, and it is removed from here. You will need to choose it again.' ?>')"><?= $hidden ?><button class="btn btn-secondary" name="action" value="take-back">Take back</button></form>
       <?php endif; ?>
     </div>
   <?php elseif ($group === 'handed'): ?>
@@ -116,8 +129,8 @@ $item = static function (array $a, string $group) use ($pdo, $user_id, $said, $f
   <?php endif; ?>
   <?php if ($group !== 'marked' && $a['my_status'] !== 'excused'): ?>
     <?php if ($group === 'todo' && $late): ?><p class="mt-3 mb-0">The due date has passed. You can still hand it in, and your teacher will see that it is late.</p><?php endif; ?>
-    <?php if ($group === 'handed'): ?><details class="fold mt-3"<?= $mine && $mine[2] === 'danger' ? ' open' : '' ?>><summary><?= $sub ? 'Change what you handed in' : 'Hand in online too' ?></summary><?php endif; ?>
-    <form method="post" action="homework.php?hw=<?= $id ?>" enctype="multipart/form-data" autocomplete="off" class="hw-form">
+    <?php if ($group === 'handed'): ?><details class="fold mt-3"<?= $kept || ($mine && $mine[2] === 'danger') ? ' open' : '' ?>><summary><?= $sub ? 'Change what you handed in' : 'Hand in online too' ?></summary><?php endif; ?>
+    <form method="post" action="homework.php?hw=<?= $id ?>" enctype="multipart/form-data" autocomplete="off" class="hw-form" data-guard="links">
       <?= $hidden ?>
       <div class="hw-how" role="radiogroup" aria-label="How do you want to hand in?">
         <label><input type="radio" name="how" value="file"<?= $type ? '' : ' checked' ?>><span><i class="fe fe-camera" aria-hidden="true"></i> Photo or file</span></label>
@@ -129,8 +142,8 @@ $item = static function (array $a, string $group) use ($pdo, $user_id, $said, $f
           <label class="btn btn-secondary hw-camera" hidden><i class="fe fe-camera" aria-hidden="true"></i> Take a photo<input type="file" class="sr-only" accept="image/*" capture="environment"></label>
           <label class="btn btn-secondary"><i class="fe fe-upload" aria-hidden="true"></i> Choose a file<input type="file" class="sr-only" name="work" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt"></label>
         </div>
-        <p class="hw-chosen" aria-live="polite">No file chosen. One photo, PDF or document, up to <?= sp_h($limit) ?>.</p>
-        <div class="form-group"><label for="note<?= $id ?>">Note for your teacher <span class="text-muted">(optional)</span></label><input class="form-control" id="note<?= $id ?>" name="note" maxlength="500"></div>
+        <p class="hw-chosen" aria-live="polite"<?= upload_attrs(ASG_MAX_BYTES) ?>>No file chosen. One photo, PDF or document, up to <?= sp_h($limit) ?>.</p>
+        <div class="form-group"><label for="note<?= $id ?>">Note for your teacher <span class="text-muted">(optional)</span></label><input class="form-control" id="note<?= $id ?>" name="note" maxlength="500" value="<?= sp_h($kept['note'] ?? '') ?>"></div>
       </div>
       <div class="form-group" data-how="type"><label for="answer<?= $id ?>">Your answer</label>
         <textarea class="form-control" id="answer<?= $id ?>" name="answer" rows="8" maxlength="<?= ASG_TYPED_MAX ?>"><?= "\n" . sp_h($draft) ?></textarea></div>
@@ -166,7 +179,7 @@ $extraHead = <<<'CSS'
   .hw-chosen{margin:.75rem 0 1rem;color:var(--text-2);overflow-wrap:anywhere}.hw-chosen img{display:block;max-width:160px;max-height:160px;margin-top:.5rem;border-radius:var(--r-md)}
 </style>
 CSS;
-$extraScripts = <<<'JS'
+$extraScripts = form_script('form-guard') . form_script('file-check', false) . <<<'JS'
 <script>
 (function () {
   function show() { // a link to one homework opens it
@@ -175,25 +188,6 @@ $extraScripts = <<<'JS'
   }
   window.addEventListener('hashchange', show);
   show();
-
-  // Phone photos are often 5 MB and more: a copy of at most 2000 dots is still easy to read. If anything fails, the photo is sent as it is.
-  function shrink(file) {
-    return new Promise(function (done) {
-      if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size < 900000) { return done(file); }
-      var img = new Image(), url = URL.createObjectURL(file), timer = setTimeout(function () { done(file); }, 15000);
-      function end(f) { clearTimeout(timer); URL.revokeObjectURL(url); done(f); }
-      img.onerror = function () { end(file); };
-      img.onload = function () {
-        try {
-          var k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas'), x = c.getContext('2d');
-          c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
-          x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
-          c.toBlob(function (b) { end(b && b.size < file.size ? new File([b], file.name.replace(/\.\w+$/, '') + '.jpg', {type: 'image/jpeg'}) : file); }, 'image/jpeg', 0.85);
-        } catch (e) { end(file); }
-      };
-      img.src = url;
-    });
-  }
 
   document.querySelectorAll('.hw-form').forEach(function (form) {
     var files = form.querySelectorAll('input[type=file]'), answer = form.querySelector('textarea'), said = form.querySelector('.hw-chosen'),
@@ -220,14 +214,14 @@ $extraScripts = <<<'JS'
         if (!file) { return; }
         said.textContent = 'Getting it ready…';
         busy++; mode();
-        shrink(file).then(function (f) {
+        rindaFile.shrink(file, +said.dataset.max).then(function (f) {
           busy--; mode();
           if (input.files[0] !== file) { return; } // another one was chosen meanwhile
-          if (f !== file) {
-            try { var t = new DataTransfer(); t.items.add(f); input.files = t.files; } catch (e) { f = file; }
-          }
-          said.classList.remove('text-danger');
-          said.textContent = f.name + ' (' + (f.size < 1048576 ? Math.max(1, Math.round(f.size / 1024)) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB') + ')';
+          if (f !== file && !rindaFile.put(input, f)) { f = file; }
+          var why = rindaFile.problem(f, +said.dataset.max, said.dataset.most);
+          said.classList.toggle('text-danger', !!why);
+          if (why) { said.textContent = why; input.value = ''; return; } // refused here, before minutes of sending
+          said.textContent = f.name + ' (' + rindaFile.words(f.size) + ')';
           if (/^image\/(jpeg|png|webp|gif)$/.test(f.type)) {
             var i = new Image(); i.alt = 'The photo you chose'; i.src = URL.createObjectURL(f); said.appendChild(i);
           }
