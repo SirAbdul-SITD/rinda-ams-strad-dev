@@ -250,6 +250,13 @@ function library_save(PDO $pdo, array $viewer, int $id): void
     $isbn = life_text('isbn', 30);
     $row = [life_text('title', 255), life_text('author', 200) ?: null, life_text('category', 80) ?: null, library_isbn($isbn) ?: null, life_text('shelf', 40) ?: null, life_text('about', 3000, true) ?: null, (int) $copies];
     $wrong = $row[0] === '' ? 'Write the title of the book.' : (!ctype_digit($copies) || (int) $copies > 10000 ? 'Copies must be a number.' : ($isbn !== '' && !$row[3] ? 'An ISBN has 10 or 13 figures. Leave it empty if you are not sure.' : ''));
+    if ($wrong === '' && $row[6] < 1) {
+        $st = $pdo->prepare('SELECT copies FROM library_books WHERE id = ?'); // an old book with 0 copies can still be edited
+        $st->execute([$id]);
+        if (($had = $st->fetchColumn()) === false || (int) $had !== 0) {
+            $wrong = 'The school needs at least 1 copy.' . ($id ? ' For a book that is lost, open the book and choose "Hide".' : '');
+        }
+    }
     if ($wrong === '' && !$id) {
         $pdo->prepare('INSERT INTO library_books (title, author, category, isbn, shelf, about, copies, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)')->execute(array_merge($row, [date('Y-m-d H:i:s')]));
         $id = (int) $pdo->lastInsertId();
@@ -673,7 +680,7 @@ function library_form(PDO $pdo, array $viewer, ?array $b): string
     $kinds = implode('', array_map(static fn($c) => '<option>' . sp_h($c) . '</option>', life_categories($pdo)));
     return '<div class="phead"><div><h1 class="page-title">' . ($b ? 'Edit the book' : 'Add a book') . '</h1></div></div><section class="block"><div class="block-body pt-4">'
         . life_form('save', ['id' => (int) $v['id']], '<div class="form-row">' . $f('title', 'Title', 255, ' required') . $f('author', 'Author', 200) . $f('category', 'Kind', 80, ' list="kinds" placeholder="For example Novels"') . $f('isbn', 'ISBN (may be empty)', 20) . $f('shelf', 'Shelf', 40)
-            . $f('copies', 'Copies the school has', 5, ' type="number" inputmode="numeric" min="0" max="10000" required') . '</div><datalist id="kinds">' . $kinds . '</datalist><div class="form-group"><label for="about">About the book (may be empty)</label><textarea class="form-control" id="about" name="about" maxlength="3000" rows="3">' . sp_h($v['about']) . '</textarea></div>'
+            . $f('copies', 'Copies the school has', 5, ' type="number" inputmode="numeric" min="' . ($b && (int) $b['copies'] === 0 ? 0 : 1) . '" max="10000" required') . '</div><datalist id="kinds">' . $kinds . '</datalist><div class="form-group"><label for="about">About the book (may be empty)</label><textarea class="form-control" id="about" name="about" maxlength="3000" rows="3">' . sp_h($v['about']) . '</textarea></div>'
             . '<div class="form-actions"><a class="btn btn-secondary" href="' . sp_h($viewer['self'] . ($b ? '?book=' . (int) $b['id'] : '')) . '">Cancel</a>' . ($b ? '' : '<button class="btn btn-secondary" name="another" value="1">Save and add</button>') . '<button class="btn btn-primary">Save</button></div>', '', 'd-block') . '</div></section>';
 }
 
