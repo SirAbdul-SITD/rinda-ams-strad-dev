@@ -111,7 +111,7 @@
                           // Prepare SQL statement to fetch student data
                           $sql = "SELECT s.*, c.class
             FROM students s
-            INNER JOIN classes c ON s.class_id = c.id
+            LEFT JOIN classes c ON s.class_id = c.id
              WHERE s.status = 1";
                           $stmt = $pdo->prepare($sql);
                           $stmt->execute();
@@ -135,7 +135,7 @@
                               <?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= htmlspecialchars((string) $student['class'], ENT_QUOTES, 'UTF-8') ?>
+                              <?= htmlspecialchars((string) ($student['class'] ?? 'No class'), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
                               <?= htmlspecialchars((string) $student['gender'], ENT_QUOTES, 'UTF-8') ?>

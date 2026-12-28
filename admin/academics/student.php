@@ -112,7 +112,7 @@ if ($admission_no === '') {
                     // SQL query to fetch student data based on admission number
                     $sql = "SELECT s.*, c.class
                     FROM students s
-                    INNER JOIN classes c ON s.class_id = c.id
+                    LEFT JOIN classes c ON s.class_id = c.id
                     WHERE s.admission_no = :admission_no";
 
                     $stmt = $pdo->prepare($sql);
