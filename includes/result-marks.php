@@ -145,14 +145,14 @@ if (!function_exists('result_ca_pick')) {
         foreach ($rows as $r) {
             $total = $r['pick']['sum'] + ($r['exam'] ?? 0);
             $high = result_highest_score($pdo, $past ? 'subjects' : $who, $highClass ?? $classId, $r['subject']['id'], $session, $term, 'Exams', $best);
-            $out .= '<tr class="text-center"><td class="text-left">' . $h($r['subject']['subject']) . '</td>';
+            $out .= '<tr class="text-center"><td class="text-left">' . $h($r['subject']['subject']) . ($r['has'] && $r['exam'] === null && $exam !== null ? ' ' . result_no_exam_note() : '') . '</td>';
             foreach (result_ca_cells($r['pick']['marks'], $columns) as $c) {
                 $out .= '<td>' . $h($c) . '</td>';
             }
             // A subject with no marks yet is left blank, as on the broadsheet, not graded as zero.
             $out .= '<td>' . (!$r['has'] ? '' : ($r['exam'] === null ? '&mdash;' : result_mark_text($r['exam']))) . '</td>'
                 . '<td>' . ($r['has'] ? result_mark_text($total) : '') . '</td>'
-                . '<td class="text-left">' . ($r['has'] ? grade_label($total, $scale) . ($r['exam'] === null && $exam !== null ? ' ' . result_no_exam_note() : '') : '&mdash;') . '</td>'
+                . '<td class="text-left">' . ($r['has'] ? grade_label($total, $scale) : '&mdash;') . '</td>'
                 . '<td>' . ($r['has'] || $high > 0 ? result_mark_text($high) : '') . '</td></tr>';
         }
         return $out . '</tbody></table>';

@@ -757,6 +757,7 @@ if (!function_exists('rf_page')) {
 </head>
 <body>
   <div class="bar"><a href="<?= $h($back) ?>">Back</a><b><?= $h($title) ?> <span><?= $n === 1 ? '1 report card' : $n . ' report cards' ?>, <?= $sheets === 1 ? '1 page' : $sheets . ' pages' ?></span></b><button type="button" id="go" disabled>Preparing…</button></div>
+  <?php if (array_filter(array_column($set['cards'], 'no_exam'))): ?><p class="note">Exam not entered: a dash under the exam means its mark has not been typed yet. The total there is the C.A. alone.</p><?php endif; ?>
   <?php if ($set['partly']): ?><p class="note"><?= $h($set['partly'][0]) ?>: only the second class's card is here. The main class uses the standard printout: press Print on the results page for it.</p><?php endif; ?>
   <?php if ($set['standard']): ?><p class="note"><?= $h(count($set['standard']) === 1 ? $set['standard'][0] . ' is' : count($set['standard']) . ' pupils are') ?> left out: their class still uses the standard printout. Open the pupil under Remarks and results to print it.</p><?php endif; ?>
   <main id="out"></main>

@@ -479,6 +479,7 @@ if (!function_exists('rf_ready')) {
         $rows = [];
         $sum = 0.0;
         $n = 0;
+        $noExam = false; // C.A. marks without the exam mark, in a class that has an exam
         $subjects = result_subjects($pdo, $classId, $session, $term, $studentId);
         $picks = [];
         foreach ($subjects as $s) {
@@ -490,6 +491,7 @@ if (!function_exists('rf_ready')) {
             $c = $picks[$sid];
             $has = $c['marks'] || isset($exam[$sid]);
             $total = $c['sum'] + ($exam[$sid] ?? 0);
+            $noExam = $noExam || ($has && !isset($exam[$sid]) && result_types($pdo, $classId)['exam'] !== null);
             $g = $has ? grade_for($total, $scale) : null;
             $cum = $stats['cum'][$studentId][$sid] ?? null;
             $cg = $cum === null ? null : grade_for($cum, $scale);
@@ -510,7 +512,7 @@ if (!function_exists('rf_ready')) {
         }
         $avg = $n ? $sum / $n : null;
         $g = $avg === null ? null : grade_for($avg, $scale);
-        return ['rows' => $rows, 'heads' => $columns['heads'], 'f' => [
+        return ['rows' => $rows, 'heads' => $columns['heads'], 'no_exam' => $noExam, 'f' => [
             'total' => $n ? rc_num($sum) : '', 'total_possible' => $n ? (string) ($n * 100) : '', 'average' => $avg === null ? '' : rc_num(round($avg, 2)),
             'position' => rc_ordinal($stats['pos'][$studentId] ?? null), 'grade' => (string) ($g['grade'] ?? ''), 'grade_remark' => (string) ($g['remark'] ?? ''), 'subjects' => $n ? (string) $n : '',
             'class_average' => $stats['avg'] ? rc_num(round(array_sum($stats['avg']) / count($stats['avg']), 2)) : '',
@@ -578,7 +580,7 @@ if (!function_exists('rf_ready')) {
             'class_size' => (string) ($view === 'second' && !$past ? rc_second_size($pdo, $class) : result_class_size($pdo, $class, $session, $term, $past)),
             'term' => [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'][$term] ?? '', 'session' => $session,
             'term_ends' => rc_date($dates['end_date'] ?? ''), 'next_term' => rc_date($dates['next_start'] ?? ''),
-            'days_opened' => $opened ? (string) $opened : '', 'days_present' => $present,
+            'days_opened' => $opened ? (string) $opened : '—', 'days_present' => $present,
             'days_absent' => $opened && is_numeric($present) && $present <= $opened ? rc_num($opened - $present) : '',
             'class_teacher_name' => $class ? result_class_teacher_name($pdo, $class, 1, $session, $term, $past) : '',
             'assistant_name' => $class ? result_class_teacher_name($pdo, $class, 2, $session, $term, $past) : '',
@@ -614,7 +616,7 @@ if (!function_exists('rf_ready')) {
             $file = $kind === 'teacher' ? ($refs[$class] ?? '') : ($refs[0] ?? '');
             $img[$kind] = $file !== '' ? ($o['image'] ?? '') . $file : '';
         }
-        return ['id' => $id, 'f' => $f, 'notes' => $notes, 'main' => $main['rows'], 'second' => $other ? $other['rows'] : null, 'heads' => ['main' => $main['heads'], 'second' => $other['heads'] ?? []], 'ratings' => $ratings, 'img' => $img];
+        return ['id' => $id, 'f' => $f, 'notes' => $notes, 'main' => $main['rows'], 'second' => $other ? $other['rows'] : null, 'no_exam' => !empty($main['no_exam']) || !empty($other['no_exam']), 'heads' => ['main' => $main['heads'], 'second' => $other['heads'] ?? []], 'ratings' => $ratings, 'img' => $img];
     }
 
     /**
