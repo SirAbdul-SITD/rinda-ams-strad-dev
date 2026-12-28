@@ -18,7 +18,7 @@ function sa_type_is_owner(?string $type): bool
 function sa_is_owner(PDO $pdo, int $accountId): bool
 {
     static $cache = [];
-    if ($accountId <= 0) {
+    if ($accountId <= 0 || demo_active()) {
         return false;
     }
     if (!array_key_exists($accountId, $cache)) {

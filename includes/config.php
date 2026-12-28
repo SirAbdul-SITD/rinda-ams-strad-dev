@@ -46,10 +46,14 @@ $_ENV_CONFIG = load_env(__DIR__ . '/../.env');
  * includes/smtp-mail.php), and otherwise logs the email and reports it as not
  * sent, so pages carry on and say "email could not be sent" instead of crashing.
  */
+require_once __DIR__ . '/demo.php';
 require_once __DIR__ . '/smtp-mail.php';
 if (!function_exists('mail')) {
     function mail($to, $subject, $message, $additional_headers = [], $additional_params = ''): bool
     {
+        if (demo_quiet()) {
+            return true; // looks sent, nothing leaves
+        }
         if (smtp_configured()) {
             try {
                 return smtp_send((string) $to, (string) $subject, (string) $message, $additional_headers);
@@ -125,6 +129,7 @@ unset($appTimezone);
  */
 function create_pdo(): PDO
 {
+    demo_guard(); // public demo logins: what they may not do stops here (includes/demo.php)
     try {
         $pdo = new PDO(
             'mysql:host=' . DB_HOST . ';dbname=' . DB_DATABASE . ';charset=utf8mb4',

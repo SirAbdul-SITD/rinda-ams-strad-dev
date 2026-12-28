@@ -93,6 +93,9 @@ if (!function_exists('ai_providers')) {
     /** True when a service is chosen and its keys are in .env. */
     function ai_ready(PDO $pdo): bool
     {
+        if (demo_quiet()) {
+            return false; // each draft costs the school money
+        }
         $c = ai_config($pdo);
         return $c['provider'] !== '' && !ai_missing_keys($c['provider']) && function_exists('curl_init');
     }
@@ -157,6 +160,9 @@ if (!function_exists('ai_providers')) {
      */
     function ai_complete_json(PDO $pdo, string $system, string $user, array $fields): array
     {
+        if (demo_quiet()) {
+            throw new RuntimeException('AI drafting is switched off in the demo.');
+        }
         $c = ai_config($pdo);
         if ($c['provider'] === '') {
             throw new RuntimeException('AI drafting is switched off. The school can switch it on in Settings > AI drafting.');

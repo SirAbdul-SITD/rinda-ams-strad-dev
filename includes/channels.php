@@ -174,6 +174,11 @@ if (!function_exists('chan_env')) {
             }
             return $out;
         }
+        if (demo_quiet()) { // looks sent, nothing leaves (includes/demo.php)
+            $out['sent'] = count($numbers);
+            $out['items'] = array_fill_keys($numbers, ['provider_id' => '', 'status' => 'accepted', 'error' => '']);
+            return $out;
+        }
         $unicode = (bool) preg_match('/[^\x00-\x7F]/', $text);
         foreach (array_chunk($numbers, 100) as $chunk) {
             $req = ['from' => $c['sender'], 'to' => implode(',', $chunk), 'body' => $text, 'gateway' => $c['gateway'], 'unicode' => $unicode];
@@ -270,6 +275,10 @@ if (!function_exists('chan_env')) {
     /** Account balance (₦) from BulkSMSNigeria, or null with $err set. */
     function sms_balance(?string &$err = null): ?float
     {
+        if (demo_quiet()) {
+            $err = 'The balance is not shown in the demo.';
+            return null;
+        }
         $c = sms_config();
         if (!sms_configured()) {
             $err = 'SMS is not set up.';
@@ -312,6 +321,11 @@ if (!function_exists('chan_env')) {
             foreach ($people as $p) {
                 $out['items'][$p['phone']] = ['provider_id' => '', 'status' => 'failed', 'error' => $out['error']];
             }
+            return $out;
+        }
+        if (demo_quiet()) { // looks sent, nothing leaves (includes/demo.php)
+            $out['sent'] = count($people);
+            $out['items'] = array_fill_keys(array_column($people, 'phone'), ['provider_id' => '', 'status' => 'accepted', 'error' => '']);
             return $out;
         }
         $url = $c['base'] . '/' . rawurlencode($c['phone_id']) . '/messages';
@@ -374,6 +388,9 @@ if (!function_exists('chan_env')) {
         $c = wa_config();
         if (!wa_configured() || $phone === '') {
             return ['ok' => false, 'provider_id' => '', 'error' => 'WhatsApp is not set up.'];
+        }
+        if (demo_quiet()) {
+            return ['ok' => true, 'provider_id' => '', 'error' => '']; // looks sent, nothing leaves
         }
         $r = chan_http('POST', $c['base'] . '/' . rawurlencode($c['phone_id']) . '/messages',
             ['Authorization: Bearer ' . $c['token'], 'Content-Type: application/json'],

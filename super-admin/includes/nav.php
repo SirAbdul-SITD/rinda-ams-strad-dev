@@ -207,12 +207,13 @@ return [
             ['label' => 'AI drafting', 'href' => 'settings/ai.php', 'icon' => 'zap', 'locked' => $locked],
             ['label' => 'SMS & WhatsApp', 'href' => 'settings/messaging.php', 'icon' => 'message-square', 'locked' => $locked],
             ['heading' => 'Access'],
-            ['label' => 'Permissions', 'href' => 'settings/permissions.php', 'icon' => 'shield'],
-            ['label' => 'Activity Log', 'href' => 'settings/activity-log.php', 'icon' => 'activity'],
+            ['label' => 'Permissions', 'href' => 'settings/permissions.php', 'icon' => 'shield', 'no_demo' => true],
+            ['label' => 'Activity Log', 'href' => 'settings/activity-log.php', 'icon' => 'activity', 'no_demo' => true],
             ['heading' => 'Data'],
             ['label' => 'Backup', 'href' => 'settings/backup.php', 'icon' => 'database', 'locked' => $locked],
             ['label' => 'Student photos', 'href' => 'settings/photos.php', 'icon' => 'image', 'locked' => $locked],
             ['label' => 'Database update', 'href' => 'settings/db-update.php', 'icon' => 'refresh-cw', 'locked' => $locked],
+            ...(demo_site() ? [['label' => 'Demo logins', 'href' => 'settings/demo-logins.php', 'icon' => 'play', 'locked' => $locked]] : []),
         ]],
 
         // Not in the Control Panel: opened from the user menu at the top right.

@@ -18,6 +18,7 @@
  */
 
 require_once __DIR__ . '/ui-colors.php';
+require_once __DIR__ . '/demo.php';
 
 if (!function_exists('rinda_ui_head')) {
 
@@ -123,6 +124,7 @@ if (!function_exists('rinda_ui_head')) {
             . '<style id="rinda-look">' . ui_look_css($look['accent'] ?: ui_portal_seed($here['portal'])) . '</style>' . "\n"
             . '<script src="' . $p . 'theme.js?v=' . $v . '"></script>' . "\n"
             . '<script defer src="' . $p . 'rinda.js?v=' . $v . '"></script>' . "\n"
+            . (demo_active() ? demo_head_script() : '')
             . ui_app_head($here['prefix'], (int) ($_SESSION['user_id'] ?? 0));
     }
 
@@ -159,6 +161,14 @@ if (!function_exists('rinda_ui_head')) {
                       'staffs' => 'staffs/nav.php', 'parent' => 'parent/includes/nav.php'];
             $f = $files[ui_here()['portal']] ?? '';
             $nav = $f !== '' ? require dirname(__DIR__) . '/' . $f : [];
+            if ($nav && demo_active()) { // demo visitors do not see the pages kept for the main account
+                foreach ($nav['modules'] as &$mod) {
+                    $menu = array_values(array_filter($mod['menu'], static fn($i) => empty($i['locked']) && empty($i['no_demo'])));
+                    // and no heading left with nothing under it
+                    $mod['menu'] = array_values(array_filter($menu, static fn($i, $k) => !isset($i['heading']) || (isset($menu[$k + 1]) && !isset($menu[$k + 1]['heading'])), ARRAY_FILTER_USE_BOTH));
+                }
+                unset($mod);
+            }
             $nav += ['home' => 'index.php', 'tabs' => [], 'modules' => [], 'user' => [], 'logout' => 'logout.php'];
         }
         return $nav;

@@ -130,7 +130,7 @@ $e = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 
     <p class="more">New family? <a href="application/index.php"><?= $demo ? 'See the online admission form' : 'Apply for admission' ?></a></p>
     <?php if ($demoFolder): ?>
-      <p class="more">Each one asks you to sign in. No demo login yet? <a href="../contact.php?topic=demo">Ask us for one</a></p>
+      <p class="more">Each sign-in page has a demo login ready to use. Emails and texts are not really sent. <a href="../contact.php?topic=demo">Ask us anything</a></p>
     <?php elseif (!$demo): ?>
       <p class="more">Just installed Rinda? <a href="signup/">Create the first super admin account</a></p>
     <?php endif; ?>

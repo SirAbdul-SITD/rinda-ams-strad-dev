@@ -25,6 +25,9 @@ if (!function_exists('push_note')) {
 
     function push_ready(PDO $pdo): bool
     {
+        if (demo_quiet()) {
+            return false; // shared account: visitors' phones are not signed up for its notices
+        }
         static $ok = null;
         if ($ok === null) {
             $ok = false;
@@ -130,7 +133,7 @@ if (!function_exists('push_note')) {
     function push_note(PDO $pdo, string $who, array $ids, string $title, string $body, $url = './', string $tag = ''): void
     {
         $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
-        if (!$ids) {
+        if (!$ids || demo_quiet()) {
             return;
         }
         $cut = static fn(string $s, int $n): string => mb_strimwidth(trim((string) preg_replace('/\s+/u', ' ', $s)), 0, $n, '…', 'UTF-8');
@@ -170,6 +173,9 @@ if (!function_exists('push_note')) {
     {
         $queue = $GLOBALS['rinda_push_queue'] ?? [];
         $GLOBALS['rinda_push_queue'] = [];
+        if (demo_quiet()) {
+            return; // a demo visitor's actions never reach anyone's phone
+        }
         $from = ['parent' => 'parents', 'staff' => 'staffs', 'owner' => 'super_admin'];
         $jobs = [];
         $gone = [];

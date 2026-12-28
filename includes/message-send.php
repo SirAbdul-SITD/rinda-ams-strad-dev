@@ -580,6 +580,9 @@ if (!function_exists('msg_dispatch')) {
         if ($id) {
             $pdo->prepare("UPDATE message_schedule SET run_at = ?, audience = ?, subject = ?, payload = ?, repeat_every = ?, repeat_until = ?, updated_at = NOW() WHERE id = ? AND status = 'pending'")
                 ->execute([$runAt, $r['audience'], mb_substr((string) $r['subject'], 0, 255), $payload, $every, $until, $id]);
+            if (demo_active()) { // edited by a demo visitor: from now on it only looks sent
+                $pdo->prepare('UPDATE message_schedule SET sender_type = ?, sender_id = ? WHERE id = ?')->execute([$sender['type'], $sender['id'] ?? null, $id]);
+            }
         } else {
             $pdo->prepare('INSERT INTO message_schedule (run_at, audience, subject, payload, sender_type, sender_id, sender_name, repeat_every, repeat_until) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
                 ->execute([$runAt, $r['audience'], mb_substr((string) $r['subject'], 0, 255), $payload, $sender['type'], $sender['id'] ?? null, mb_substr((string) ($sender['name'] ?? ''), 0, 150), $every, $until]);
@@ -598,9 +601,15 @@ if (!function_exists('msg_dispatch')) {
     function msg_run_scheduled(PDO $pdo, array $SCH, int $limit = 5): int
     {
         msg_ensure($pdo);
-        $due = $pdo->query("SELECT id FROM message_schedule WHERE status = 'pending' AND run_at <= NOW() ORDER BY run_at LIMIT " . max(1, $limit))->fetchAll(PDO::FETCH_COLUMN);
+        $due = $pdo->query("SELECT id, sender_type, sender_id FROM message_schedule WHERE status = 'pending' AND run_at <= NOW() ORDER BY run_at LIMIT " . max(1, $limit))->fetchAll(PDO::FETCH_ASSOC);
         $n = 0;
-        foreach ($due as $id) {
+        $visitor = demo_active();
+        foreach ($due as $d) {
+            $id = $d['id'];
+            $demo = demo_sender($pdo, (string) $d['sender_type'], (int) $d['sender_id']);
+            if ($visitor && !$demo) {
+                continue; // a real message: not from a demo visitor's page, where nothing really goes out
+            }
             $claim = $pdo->prepare("UPDATE message_schedule SET status = 'sending', updated_at = NOW() WHERE id = ? AND status = 'pending'");
             $claim->execute([$id]);
             if ($claim->rowCount() !== 1) {
@@ -631,11 +640,14 @@ if (!function_exists('msg_dispatch')) {
                     $cp->execute([$nextId, $f['file_path'], $f['file_name'], $f['mime'], (int) $f['size']]);
                 }
             }
+            $GLOBALS['demo_sending'] = $demo;
             try {
                 $res = msg_dispatch($pdo, $r, ['type' => $row['sender_type'], 'id' => $row['sender_id'], 'name' => $row['sender_name']], $SCH);
             } catch (Throwable $e) {
                 error_log('msg_run_scheduled: ' . $e->getMessage());
                 $res = ['ok' => false, 'message' => 'Error while sending.', 'log_id' => 0];
+            } finally {
+                $GLOBALS['demo_sending'] = false;
             }
             if ($res['log_id'] && $r['attachments']) {
                 // The log got its own copies of the attachment rows; drop the schedule's.

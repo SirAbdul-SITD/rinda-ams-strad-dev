@@ -285,12 +285,15 @@ try {
 } catch (PDOException $e) {
     error_log('settings all terms: ' . $e->getMessage());
 }
+if (demo_active()) { // private addresses are not for demo visitors
+    $in['notify_emails'] = $in['mail_from_email'] = '';
+}
 $savedSession = (string) ($row['curr_session'] ?? '');
 $savedTerm = (int) ($row['term_id'] ?? 0);
 // Payment details and web addresses this school has not filled in yet (the first school has its
 // built-in ones). Shown as a prompt at the top of the page.
 $notFilled = [];
-if ($hasLinks && !$isFirstSchool) {
+if ($hasLinks && !$isFirstSchool && !demo_active()) {
     foreach (['bank_account_number', 'site_url', 'parent_portal_url', 'application_portal_url', 'mail_from_email'] as $k) {
         if (trim($in[$k]) === '') {
             $notFilled[$k] = LINK_FIELDS[$k][0];
@@ -329,7 +332,7 @@ rinda_ui_menu();
           <?php if ($hasLinks): ?><a class="chip" href="#payments">Payments &amp; links</a><?php endif; ?>
           <a class="chip" href="#applicationFee">Application fee</a>
           <a class="chip" href="#admissionNumbers">Admission numbers</a>
-          <a class="chip" href="#emailSending">Email</a>
+          <?php if (!demo_active()): ?><a class="chip" href="#emailSending">Email</a><?php endif; ?>
           <a class="chip" href="#logo">Logo</a>
         </nav>
 
@@ -499,6 +502,7 @@ rinda_ui_menu();
           $smtpOn = smtp_configured();
           $nativeMail = !$smtpOn && !in_array('mail', array_map('trim', explode(',', (string) ini_get('disable_functions'))), true);
         ?>
+        <?php if (!demo_active()): // the server's mail set-up is not for demo visitors ?>
         <div class="card shadow mb-4" id="emailSending">
           <div class="card-header"><strong>Email sending</strong> <span class="text-muted small">receipts, password resets, messages and notices</span></div>
           <div class="card-body">
@@ -525,6 +529,7 @@ rinda_ui_menu();
             <p class="small mb-0"><span class="fe fe-mail mr-1"></span>To change how emails look (design, colour, footer line), open <a href="email-design.php">Email design</a>.</p>
           </div>
         </div>
+        <?php endif; ?>
 
         <div class="card shadow mb-4" id="logo">
           <div class="card-header"><strong>School logo</strong> <span class="text-muted small">sidebars, login pages, report cards and the browser tab, in every portal</span></div>

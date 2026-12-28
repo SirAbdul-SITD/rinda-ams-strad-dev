@@ -316,8 +316,8 @@ if (!function_exists('acct_ensure')) {
     {
         acct_ensure($pdo);
         $email = mb_strtolower(trim($email));
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            return;
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || demo_email($email)) {
+            return; // demo logins are shared: their password is never reset by email
         }
         $table = ACCT_TABLES[$type];
         $st = $pdo->prepare("SELECT * FROM $table WHERE LOWER(email) = ? AND COALESCE(status, 1) = 1 LIMIT 1");
@@ -344,7 +344,12 @@ if (!function_exists('acct_ensure')) {
             'button' => ['label' => 'Choose a new password', 'url' => $resetPageUrl . '?token=' . $token],
             'note' => 'If you did not ask for this, you can ignore this email. Your password has not changed.',
         ];
-        acct_mail($school, (string) $acct['email'], $school['name'] . ': reset your password', $body);
+        $GLOBALS['demo_real_send'] = ($acct['type'] ?? '') === 'super_admin'; // works on the demo website too
+        try {
+            acct_mail($school, (string) $acct['email'], $school['name'] . ': reset your password', $body);
+        } finally {
+            unset($GLOBALS['demo_real_send']);
+        }
     }
 
     /** The account a reset token belongs to, or null if it is wrong, used or expired. */

@@ -86,7 +86,8 @@ if (!function_exists('app_private_dir')) {
     {
         $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
         return [
-            'a' . hash('sha256', $portal . '|' . mb_strtolower(trim($email))),
+            // A demo login is counted per visitor, so nobody can lock it for everyone else.
+            'a' . hash('sha256', $portal . '|' . mb_strtolower(trim($email)) . (function_exists('demo_email') && demo_email($email) ? '|' . $ip : '')),
             // Per portal: wrong passwords on one sign-in page do not lock the other portals for this address.
             'i' . hash('sha256', $portal . '|' . $ip),
         ];

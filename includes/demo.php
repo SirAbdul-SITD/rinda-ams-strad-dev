@@ -1,0 +1,241 @@
+<?php
+/**
+ * Public demo logins: four accounts anyone may use to try Rinda.
+ *
+ * They can use the school's pages, but the server refuses, for them:
+ *  - saving anything in Settings, and opening the settings pages kept for the main account;
+ *  - adding, approving, disabling or deleting people, and changing any sign-in details;
+ *  - uploading files (strangers would otherwise publish them on this website).
+ * Emails, SMS, WhatsApp and phone notices look sent to them, but nothing leaves the server.
+ *
+ * demo_guard() runs from create_pdo() in config.php, so it covers every page and every script a page
+ * calls, not only the buttons. On the demo website (see demo_site) the same limits apply to every parent,
+ * staff and admin session, because a visitor could find another sample account's first password there.
+ *
+ * The accounts are made in super-admin > Settings > Demo logins, which only exists on the demo website.
+ */
+declare(strict_types=1);
+
+if (!function_exists('demo_active')) {
+    /** Portal marker (as in $_SESSION['portal']) => sign-in email. */
+    define('DEMO_LOGINS', [
+        'parent' => 'parent@rinda.strad.africa',
+        'staff' => 'staff@rinda.strad.africa',
+        'admin' => 'admin@rinda.strad.africa',
+        'super-admin' => 'superadmin@rinda.strad.africa',
+    ]);
+    /** Not a secret: the demo website shows it on its sign-in pages. */
+    define('DEMO_PASSWORD', 'RindaDemo1');
+
+    /** Is this copy of Rinda the public demo? It is when its folder is called demo, or with DEMO_SITE=1 in .env. */
+    function demo_site(): bool
+    {
+        $set = strtolower(trim((string) ($GLOBALS['_ENV_CONFIG']['DEMO_SITE'] ?? '')));
+        if ($set !== '') {
+            return in_array($set, ['1', 'true', 'yes', 'on'], true);
+        }
+        return basename(dirname(__DIR__)) === 'demo'
+            || strpos((string) ($_SERVER['SCRIPT_NAME'] ?? ''), '/demo/') === 0; // never by the address: a visitor chooses that
+    }
+
+    function demo_email(?string $email): bool
+    {
+        return in_array(strtolower(trim((string) $email)), DEMO_LOGINS, true);
+    }
+
+    /** Is the signed-in person limited to what a demo visitor may do? */
+    function demo_active(): bool
+    {
+        if (!empty($GLOBALS['demo_sending'])) { // a message a demo visitor scheduled, sent later by the server
+            return true;
+        }
+        if (empty($_SESSION['user_id']) || !is_string($_SESSION['email'] ?? null)) {
+            return false;
+        }
+        return demo_email($_SESSION['email'])
+            || (($_SESSION['portal'] ?? '') !== 'super-admin' && demo_site());
+    }
+
+    /** Should messages only look sent? Demo visitors, and on the demo website anyone who is not signed in. */
+    function demo_quiet(): bool
+    {
+        if (!empty($GLOBALS['demo_real_send'])) { // the main account's own password reset
+            return false;
+        }
+        return demo_active() || (PHP_SAPI !== 'cli' && empty($_SESSION['user_id']) && demo_site());
+    }
+
+    /** Was this message written by a demo visitor? ($type and $id as kept in message_schedule.) */
+    function demo_sender(PDO $pdo, string $type, int $id): bool
+    {
+        if ($type !== 'super-admin') {
+            if (demo_site()) {
+                return true;
+            }
+            $table = 'staffs';
+        } else {
+            $table = 'super_admin';
+        }
+        $st = $pdo->prepare("SELECT email FROM $table WHERE id = ?");
+        $st->execute([$id]);
+        return demo_email((string) $st->fetchColumn());
+    }
+
+    /** This request's page, from the top folder, e.g. "super-admin/hr/save-staff.php". */
+    function demo_page(): string
+    {
+        $file = str_replace('\\', '/', (string) realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')));
+        $root = str_replace('\\', '/', (string) realpath(dirname(__DIR__))) . '/';
+        return strncmp($file, $root, strlen($root)) === 0 ? substr($file, strlen($root)) : '';
+    }
+
+    /** Why a demo visitor may not make this request, or ''. */
+    function demo_refusal(): string
+    {
+        $page = demo_page();
+        // Public pages, signed in or not.
+        if ($page === 'parent/register_parent.php') {
+            return 'New accounts cannot be made in the demo. Use the demo login on the sign-in page.';
+        }
+        if ($page === 'application/upload.php') {
+            return 'Files cannot be uploaded in the demo.';
+        }
+        if (!demo_active()) {
+            return ''; // not signed in: the portals ask for that themselves
+        }
+        if (!preg_match('#^(super-admin|admin|staffs|parent)/(.+)$#', $page, $m)) {
+            return '';
+        }
+        [, $portal, $path] = $m;
+        // Signing in and out always works.
+        if (in_array($path, ['login.php', 'validate_login.php', 'logout.php', 'app.php'], true)) {
+            return '';
+        }
+
+        // Closed completely.
+        if ($portal === 'super-admin'
+            && preg_match('#^settings/(messaging|ai|backup|photos|db-update|permissions|activity-log|email-test|demo-logins)\.php$#', $path)) {
+            return 'This page is only for the main super admin account.';
+        }
+        if (preg_match('#^(hr/(add-staff|save-staff|staff-login)|academics/(add_parent|register_parent|admit_student|admit|import-students|grant-admission'
+            . '|change_application_status|update-application-status|switch_student_status|disable-student|delete-student|add_student_parent_dump|proccess_link|unlink-student))\.php$#', $path)) {
+            return 'The demo cannot add, approve, disable or remove people. Everything else is yours to try.';
+        }
+
+        if (in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+            return '';
+        }
+
+        // May be looked at, not saved.
+        if (strncmp($path, 'settings/', 9) === 0 || $path === 'hr/payroll-settings.php' || $path === 'assessments/grading.php') {
+            return 'Settings cannot be changed in the demo.';
+        }
+        if (preg_match('#^((change|forgot|reset)[-_]password\.php|profile/(index|settings|edit_profile|profile)\.php|push\.php)$#', $path)) {
+            return 'This demo account is shared, so its details and password cannot be changed.';
+        }
+        if ($path === 'academics/edit_parent.php' && array_diff(array_keys($_POST), ['parent_id', 'csrf_token'])) {
+            return 'Account details cannot be changed in the demo.';
+        }
+        if ($path === 'academics/update-student-info.php' && array_key_exists('status', $_POST)) {
+            return 'The demo cannot disable people.';
+        }
+        if ($path === 'academics/promotion.php' && in_array($_POST['action'] ?? '', ['promote', 'undo'], true)) {
+            return 'The demo shows the promotion preview, but does not move the whole school.';
+        }
+        if ($path === 'messages/whatsapp-replies.php' && !empty($_POST['save_number'])) {
+            return 'Account details cannot be changed in the demo.';
+        }
+        // Report cards: design one and save the draft, but not change what the school uses.
+        if (($path === 'assessments/result-format.php' && !in_array($_POST['action'] ?? '', ['create', 'copy'], true))
+            || ($path === 'assessments/draft-result-format.php' && !in_array($_POST['action'] ?? '', ['card', 'save'], true))
+            || ($path === 'assessments/release-results.php' && isset($_POST['hold']))) {
+            return 'In the demo you can design a report card and save the draft. How the school uses it cannot be changed.';
+        }
+        if (preg_match('#(^|/)staff-files\.php$#', $path)) {
+            return 'Staff files cannot be changed in the demo.';
+        }
+        foreach ($_FILES as $f) {
+            foreach ((array) ($f['error'] ?? []) as $err) {
+                if (is_array($err) || (int) $err !== UPLOAD_ERR_NO_FILE) {
+                    return 'Files cannot be uploaded in the demo. Everything else on this page works without one.';
+                }
+            }
+        }
+        return '';
+    }
+
+    /** [email, password] to show on a portal's sign-in page ($folder: parent, staffs, admin, super-admin), or null. */
+    function demo_login_offer(string $folder): ?array
+    {
+        $portal = $folder === 'staffs' ? 'staff' : $folder;
+        if (!demo_site() || !isset(DEMO_LOGINS[$portal])) {
+            return null;
+        }
+        try {
+            $row = demo_login_row(create_pdo(), $portal);
+        } catch (Throwable $e) {
+            return null;
+        }
+        return $row && (int) $row['status'] === 1 && password_verify(DEMO_PASSWORD, (string) $row['password'])
+            ? [DEMO_LOGINS[$portal], DEMO_PASSWORD] : null;
+    }
+
+    /** The account behind a demo login, or null when it has not been made. */
+    function demo_login_row(PDO $pdo, string $portal): ?array
+    {
+        $table = ['parent' => 'parents', 'super-admin' => 'super_admin'][$portal] ?? 'staffs';
+        $st = $pdo->prepare("SELECT * FROM $table WHERE email = ? LIMIT 1");
+        $st->execute([DEMO_LOGINS[$portal]]);
+        return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
+
+    /** Stops a request a demo visitor may not make. */
+    function demo_guard(): void
+    {
+        static $done = false;
+        if ($done || PHP_SAPI === 'cli' || !(demo_active() || (empty($_SESSION['user_id']) && demo_site()))) {
+            return;
+        }
+        $done = true;
+        $why = demo_refusal();
+        if ($why === '') {
+            return;
+        }
+        require_once __DIR__ . '/session-check.php';
+        http_response_code(403);
+        header('Cache-Control: no-store');
+        if (account_request_is_ajax() || !preg_match('#^(super-admin|admin|staffs|parent)/(?!register_parent)#', demo_page())) {
+            header('Content-Type: application/json; charset=utf-8');
+            header('X-Rinda-Demo: ' . $why);
+            echo json_encode(['success' => false, 'ok' => false, 'status' => 'error', 'message' => $why, 'error' => $why]);
+            exit;
+        }
+        header('Content-Type: text/html; charset=utf-8');
+        $home = ['super-admin' => 'administration/', 'admin' => 'academics/', 'staff' => 'academics/', 'parent' => 'dashboard/'][$_SESSION['portal'] ?? ''] ?? '';
+        $home = str_repeat('../', max(0, substr_count(demo_page(), '/') - 1)) . $home;
+        $h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+        echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not in the demo</title>'
+            . '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F8F4;color:#4C5246;font:400 1.0625rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'
+            . 'main{width:min(440px,100% - 40px);box-sizing:border-box;background:#fff;border:1px solid #E1E5D9;border-radius:24px;padding:32px}i{display:block;width:14px;height:14px;border-radius:50%;background:#A4D93A}'
+            . 'h1{margin:16px 0 8px;font-size:1.75rem;line-height:1.15;letter-spacing:-.02em;color:#12150F}p{margin:0 0 24px}'
+            . 'a{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none;color:#12150F}a.go{background:#12150F;color:#fff}</style></head><body><main><i></i>'
+            . '<h1>Not in the demo</h1><p>' . $h($why) . '</p><a class="go" href="' . $h($home) . '" onclick="if(history.length>1){history.back();return false}">Go back</a>'
+            . '<a href="' . $h($home) . '">Home</a></main></body></html>';
+        exit;
+    }
+
+    /** For <head> on a demo visitor's pages: says why when the server refuses, and labels the settings pages. */
+    function demo_head_script(): string
+    {
+        return <<<'HTML'
+<script>(function(){
+var last=0;function say(w){if(!w||Date.now()-last<800)return;last=Date.now();(window.rindaToast||window.alert)(w,"bad")}
+var send=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.send=function(){this.addEventListener("load",function(){if(this.status===403)say(this.getResponseHeader("X-Rinda-Demo"))});return send.apply(this,arguments)};
+var f=window.fetch;if(f)window.fetch=function(){return f.apply(this,arguments).then(function(r){if(r.status===403)say(r.headers.get("X-Rinda-Demo"));return r})};
+document.addEventListener("DOMContentLoaded",function(){if(!/\/settings\/[^\/]*$|\/payroll-settings\.php$|\/assessments\/grading\.php$/.test(location.pathname))return;var h=document.querySelector(".phead");if(!h)return;
+var d=document.createElement("div");d.className="alert alert-info";d.setAttribute("role","note");d.textContent="You are in the demo. Look around these settings; changes are not saved.";h.parentNode.insertBefore(d,h.nextSibling)})
+})()</script>
+
+HTML;
+    }
+}

@@ -82,6 +82,9 @@ if (!function_exists('smtp_configured')) {
     {
         $c = smtp_config();
         $GLOBALS['smtp_last_error'] = null;
+        if (function_exists('demo_quiet') && demo_quiet()) {
+            return true; // looks sent, nothing leaves (includes/demo.php)
+        }
         if (!smtp_configured()) {
             $GLOBALS['smtp_last_error'] = 'SMTP is not set up in .env.';
             return false;
@@ -259,6 +262,9 @@ if (!function_exists('smtp_configured')) {
         $headers = $headers ?? [];
         if ($to === '') {
             return false;
+        }
+        if (function_exists('demo_quiet') && demo_quiet()) {
+            return true; // a demo visitor: looks sent, nothing leaves (includes/demo.php)
         }
         // Every email gets the school's design (Settings > Email design); designed ones pass through.
         try {

@@ -481,6 +481,12 @@ if (!function_exists('render_login_page')) {
           <div class="caps" id="capsHint">Caps Lock is on.</div>
         </div>
       </div>
+      <?php $demoLogin = demo_login_offer((string) ($o['csrf'] ?? '') !== '' ? basename(dirname((string) ($_SERVER['SCRIPT_NAME'] ?? ''))) : ''); if ($demoLogin): ?>
+        <button type="button" id="demoFill" data-email="<?= $e($demoLogin[0]) ?>" data-password="<?= $e($demoLogin[1]) ?>"
+          style="width:100%;margin:0 0 14px;padding:12px 14px;border:1.5px dashed currentColor;border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;line-height:1.45">
+          <b>Try the demo</b><br><span style="overflow-wrap:anywhere"><?= $e($demoLogin[0]) ?></span><br>Password: <?= $e($demoLogin[1]) ?>
+        </button>
+      <?php endif; ?>
       <div class="row">
         <label class="toggle"><input type="checkbox" id="rememberMe" name="remember_me" value="1"><span class="t"></span>Stay logged in</label>
         <?php foreach ($links as $l): if (!empty($l['inline'])): ?>
@@ -587,6 +593,12 @@ if (!function_exists('render_login_page')) {
       if (t - t0 < 1800) requestAnimationFrame(frame); else ctx.clearRect(0, 0, W, H);
     })(t0);
   }
+
+  var demo = document.getElementById('demoFill');
+  if (demo) demo.addEventListener('click', function () {
+    document.getElementById('inputEmail').value = demo.dataset.email; pw.value = demo.dataset.password;
+    document.getElementById('loginBtn').click();
+  });
 
   // Sign in
   var form = document.getElementById('loginForm'), btn = document.getElementById('loginBtn'),
