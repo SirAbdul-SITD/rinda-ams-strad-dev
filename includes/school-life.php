@@ -266,6 +266,41 @@ if (!function_exists('life_tx')) {
         return '<nav class="d-flex align-items-center justify-content-between mb-4" aria-label="Pages"><span>' . $a($page - 1, 'Previous') . '</span><span class="text-muted">Page ' . $page . ' of ' . $last . '</span><span>' . $a($page + 1, 'Next') . '</span></nav>';
     }
 
+    /** A student asked for a book: tells the librarians, or the whole office when none is chosen. */
+    function library_asked(PDO $pdo, int $bookId, string $student): void
+    {
+        try {
+            require_once __DIR__ . '/notices.php';
+            $st = $pdo->prepare('SELECT title FROM library_books WHERE id = ?');
+            $st->execute([$bookId]);
+            $n = (int) $pdo->query("SELECT COUNT(*) FROM library_loans WHERE status = 'asked'")->fetchColumn();
+            $text = [$student . ' asked for ' . $st->fetchColumn() . '.' . ($n > 1 ? ' ' . $n . ' requests are waiting.' : ''), $n > 1 ? $n . ' requests are waiting.' : 'A student asked for a book.'];
+            $ids = sp_list($pdo, 'sp_librarians');
+            if ($ids) { // only those who still work here
+                $ids = $pdo->query('SELECT id FROM staffs WHERE status = 1 AND id IN (' . implode(',', $ids) . ')')->fetchAll(PDO::FETCH_COLUMN);
+            }
+            notice($pdo, 'library_ask', 'staff', $ids ?: notice_admins($pdo), 'Library request', $text, ['staffs' => 'academics/library.php?view=asked', 'admin' => 'academics/library.php?view=asked'], 'all');
+            if (!$ids) { // with a librarian, the super admins see the number of requests in their bell and their phones stay quiet
+                notice_owners($pdo, 'library_ask', 'Library request', $text, 'lms/library.php?view=asked', 'all');
+            }
+        } catch (Throwable $e) {
+            error_log('library_asked: ' . $e->getMessage());
+        }
+    }
+
+    /** The bell line about waiting requests goes away once none is left. */
+    function library_asked_none(PDO $pdo): void
+    {
+        try {
+            if (!$pdo->query("SELECT 1 FROM library_loans WHERE status = 'asked' LIMIT 1")->fetchColumn()) {
+                require_once __DIR__ . '/notices.php';
+                notice_drop($pdo, 'library_ask', 'all');
+            }
+        } catch (Throwable $e) {
+            error_log('library_asked_none: ' . $e->getMessage());
+        }
+    }
+
     // ---------- The student's bell ----------
 
     /** An open vote not yet used, and library books due tomorrow or late: [icon, tone, title, text, href] each. */

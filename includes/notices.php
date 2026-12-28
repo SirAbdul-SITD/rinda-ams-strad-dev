@@ -165,6 +165,24 @@ if (!function_exists('notice')) {
         }
     }
 
+    /** True only the first time it is asked about $what; for things that a clock sets off (includes/notice-reminders.php). */
+    function notice_once(PDO $pdo, string $kind, string $what): bool
+    {
+        try {
+            $pdo->exec(NOTICE_TABLE);
+            $st = $pdo->prepare("SELECT 1 FROM app_notices WHERE who = 'once' AND kind = ? AND ref = ? LIMIT 1");
+            $st->execute([$kind, $what]);
+            if ($st->fetchColumn()) {
+                return false;
+            }
+            $now = date('Y-m-d H:i:s');
+            return $pdo->prepare("INSERT INTO app_notices (who, user_id, kind, ref, title, created_at, read_at) VALUES ('once', 0, ?, ?, '', ?, ?)")->execute([$kind, $what, $now, $now]);
+        } catch (Throwable $e) {
+            error_log('notice_once: ' . $e->getMessage());
+            return false; // it cannot be remembered, so better not at all than again and again
+        }
+    }
+
     // ---------- Showing them ----------
 
     /** The page a notice opens in this portal ('' = none), from the portal's folder. */

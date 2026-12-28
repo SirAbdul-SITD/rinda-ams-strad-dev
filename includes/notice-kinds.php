@@ -12,7 +12,7 @@ $k = static fn(string $group, string $label, string $icon, $bell = true, bool $p
 return [
     // ---------- Students
     'library_answer' => $k('Students', 'Library: a book is ready, a request was refused, or a new return date', 'book'),
-    'library_due' => $k('Students', 'Library: a book is due tomorrow or late (parents hear about late books)', 'book', $waiting),
+    'library_due' => $k('Students', 'Library: a book is due tomorrow or late', 'book', $waiting),
     'homework_new' => $k('Students', 'New homework', 'clipboard', $waiting),
     'homework_change' => $k('Students', 'Homework changed or cancelled', 'clipboard'),
     'homework_due' => $k('Students', 'Homework due tomorrow and not handed in', 'clipboard', $waiting),
@@ -42,6 +42,7 @@ return [
     'fees' => $k('Parents', 'Fees: new invoice, payment, discount, charge, reminder', 'credit-card', $waiting),
     'service' => $k('Parents', 'Meals, shuttle and other services: signed up, removed, paid', 'coffee', $waiting),
     'order' => $k('Parents', 'Shop order: news and receipt', 'shopping-bag', $waiting),
+    'library_late' => $k('Parents', 'Library: a child has a late book', 'book'),
     'child_club' => $k('Parents', 'Child joined or left a club', 'users', true, false),
     'child_class' => $k('Parents', 'Child moved to another class', 'fast-forward', true, false),
     'child_linked' => $k('Parents', 'Child linked to or removed from the account', 'user-plus'),

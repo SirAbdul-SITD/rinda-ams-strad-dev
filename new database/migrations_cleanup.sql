@@ -1525,3 +1525,20 @@ CREATE TABLE IF NOT EXISTS online_class_joins (
   PRIMARY KEY (online_class_id, student_id, parent_id),
   KEY idx_student (student_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Notifications in the bell (the same table as in includes/notices.php).
+
+CREATE TABLE IF NOT EXISTS app_notices (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  who VARCHAR(10) NOT NULL,
+  user_id INT NOT NULL,
+  kind VARCHAR(40) NOT NULL,
+  ref VARCHAR(80) NOT NULL DEFAULT '',
+  title VARCHAR(150) NOT NULL,
+  body VARCHAR(300) NOT NULL DEFAULT '',
+  url VARCHAR(400) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL,
+  read_at DATETIME NULL,
+  KEY idx_person (who, user_id, read_at),
+  KEY idx_made (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

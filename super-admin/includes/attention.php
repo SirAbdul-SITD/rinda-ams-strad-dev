@@ -47,6 +47,14 @@ if (!function_exists('attention_items')) {
                 'text' => "$n staff leave request" . ($n === 1 ? ' is' : 's are') . ' waiting for a decision'];
         }
 
+        // With a librarian chosen, the request goes to them; the office still sees that something waits.
+        $n = (string) $one("SELECT value FROM app_settings WHERE name = 'sp_on'") === '1' && !in_array((string) $one("SELECT value FROM app_settings WHERE name = 'sp_librarians'"), ['', '[]'], true)
+            ? (int) $one("SELECT COUNT(*) FROM library_loans WHERE status = 'asked'") : 0;
+        if ($n > 0) {
+            $items[] = ['level' => 'warning', 'icon' => 'book', 'count' => $n, 'href' => 'lms/library.php?view=asked',
+                'text' => "$n library request" . ($n === 1 ? ' is' : 's are') . ' waiting for an answer'];
+        }
+
         $n = (int) $one("SELECT COUNT(*) FROM activity_log WHERE action = 'Sign-in failed' AND created_at > NOW() - INTERVAL 1 DAY");
         if ($n >= 5) {
             $items[] = ['level' => 'danger', 'icon' => 'alert-triangle', 'count' => $n, 'href' => 'settings/activity-log.php?kind=failed24',

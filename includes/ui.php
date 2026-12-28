@@ -518,6 +518,10 @@ if (!function_exists('rinda_ui_head')) {
         if (ui_here()['portal'] === 'super-admin' && $a['module'] === 'messages') {
             ui_send_due_messages();
         }
+        if (($GLOBALS['pdo'] ?? null) instanceof PDO) { // reminders, for schools without a cron job
+            require_once __DIR__ . '/notice-reminders.php';
+            notice_tick_after_page($GLOBALS['pdo']);
+        }
     }
 
     /** Opening a Messages page also sends scheduled messages that are due, once the page has gone to the browser

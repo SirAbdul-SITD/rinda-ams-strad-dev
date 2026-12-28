@@ -68,7 +68,7 @@ $switch = static fn(string $key, string $where, bool $on, string $label): string
     . ($on ? ' checked' : '') . '><label class="custom-control-label" for="n-' . $key . '-' . $where . '"><span class="ntf-word">' . ($where === 'bell' ? 'Bell' : 'Phone') . '</span><span class="sr-only">: ' . sp_h($label) . '</span></label></div>';
 ?>
 <style>
-  .ntf-row{display:grid;grid-template-columns:minmax(0,1fr) 11rem 6rem;gap:.25rem 1rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--line)}
+  .ntf-row{display:grid;grid-template-columns:minmax(0,1fr) 11rem 6rem;gap:.25rem 1rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--border)}
   .ntf-row:last-child{border-bottom:0}
   .ntf-row small{color:var(--text-2)}
   @media (max-width:640px){.ntf-row{grid-template-columns:1fr 1fr}.ntf-row>:first-child{grid-column:1/-1}}
