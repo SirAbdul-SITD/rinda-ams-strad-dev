@@ -68,6 +68,11 @@ return static function (DemoBuilder $d): void {
         $count += count($one);
     }
     $d->insert('attendance', array_merge(...array_reverse($sets)));
+    foreach (array_merge(...$sets) as $r) { // for their badges (80-student-portal.php)
+        if ($d->students[$r['student_id']]['parent_id'] === $d->demoParent) {
+            $d->students[$r['student_id']]['days'][$r['date']] = $r['status'] === 'Present';
+        }
+    }
 
     // Report cards count the same days: up to today for this term. A term kept open longer counts as 13 weeks.
     $soFar = count($d->schoolDays($cur['start'], min($today, $add($cur['start'], 88))));
@@ -215,14 +220,14 @@ return static function (DemoBuilder $d): void {
 
     // ---- Calendar and notice board ----
     $events = $notices = [];
-    $board = static function (string $title, string $text, string $from, ?string $to, bool $staff, bool $parents, string $posted, ?int $event = null) use (&$notices): void {
+    $board = static function (string $title, string $text, string $from, ?string $to, bool $staff, bool $parents, bool $students, string $posted, ?int $event = null) use (&$notices): void {
         $own = $event === null; // written on the Notice Board, so also sent as a message
         $notices[] = ['title' => $title, 'subject' => $title, 'content' => $text, 'posted_by' => $own ? 'Ade Bankole' : 'Admin', 'date_posted' => $posted, 'update_datetime' => $posted, 'event_id' => $event,
-            'start_date' => $from, 'end_date' => $to, 'students' => 0, 'staffs' => (int) $staff, 'parents' => (int) $parents,
+            'start_date' => $from, 'end_date' => $to, 'students' => (int) $students, 'staffs' => (int) $staff, 'parents' => (int) $parents,
             'notify_parents' => (int) ($own && $parents), 'notify_parents_email' => (int) ($own && $parents), 'notify_parents_whatsapp' => 0, 'notify_parents_sms' => 0,
             'notify_staff' => (int) ($own && $staff), 'notify_staff_email' => (int) ($own && $staff), 'notify_staff_whatsapp' => 0, 'notify_staff_sms' => 0];
     };
-    /** $time: [from, to] or null for all day. $where: a place, or a web address for an online event. $who: '' (not a notice), 's' staff, 'p' parents. */
+    /** $time: [from, to] or null for all day. $where: a place, or a web address for an online event. $who: '' (not a notice), 's' staff, 'p' parents, 'k' students. */
     $event = static function (string $title, string $type, string $from, ?string $to, ?array $time, ?string $where, string $text, string $who = '') use (&$events, $board, $add, $stamp, $today): void {
         $id = count($events) + 1;
         $online = $type === 'online';
@@ -232,7 +237,7 @@ return static function (DemoBuilder $d): void {
             'location' => $online ? null : $where, 'description' => $text, 'is_online' => (int) $online, 'meeting_link' => $online ? $where : null, 'is_notice' => (int) ($who !== ''),
             'created_at' => $made, 'updated_at' => $made];
         if ($who !== '') {
-            $board($title, $text, $from, $to ?? $from, str_contains($who, 's'), str_contains($who, 'p'), $made, $id);
+            $board($title, $text, $from, $to ?? $from, str_contains($who, 's'), str_contains($who, 'p'), str_contains($who, 'k'), $made, $id);
         }
     };
 
@@ -255,18 +260,18 @@ return static function (DemoBuilder $d): void {
         $label = $names[$t['term']];
         $now = $t['current'];
         $in = static fn(int $week, int $day) => $school($add($t['start'], ($week - 1) * 7 + $day - 1));
-        $event("$label begins", 'other', $school($t['start']), null, ['07:45', '14:30'], 'School premises', "Welcome back! Classes start on the first day. Pupils should come in full uniform with their books.", 'sp');
+        $event("$label begins", 'other', $school($t['start']), null, ['07:45', '14:30'], 'School premises', "Welcome back! Classes start on the first day. Pupils should come in full uniform with their books.", 'spk');
         $list = [
             [$in(1, 5), null, 'Staff meeting', 'meeting', ['14:45', '16:00'], 'Staff room', 'Plans for the term, duty rota and lesson note deadlines.', 's'],
             [$in(3, 4), null, 'Parent forum', 'meeting', ['16:00', '17:30'], 'School hall', 'Parents meet the class teachers and hear the plans for the term.', 'p'],
-            [$in(6, 1), $in(6, 5), 'Mid-term tests', 'exam', null, 'Classrooms', 'Short tests in every subject. They count towards the continuous assessment.', 'sp'],
+            [$in(6, 1), $in(6, 5), 'Mid-term tests', 'exam', null, 'Classrooms', 'Short tests in every subject. They count towards the continuous assessment.', 'spk'],
         ];
         $list = array_merge($list, [
-            1 => [[$in(4, 3), null, 'Reading week opening', 'class', ['10:45', '12:15'], 'Library', 'Every class reads for thirty minutes and shares a favourite story.', ''],
-                [$in(9, 5), null, 'Cultural day', 'other', ['09:00', '14:00'], 'School field', 'Pupils come in traditional dress. There will be food, music and dance from around Nigeria.', 'sp']],
-            2 => [[$in(4, 4), null, 'Career talk for senior classes', 'class', ['11:30', '13:00'], 'School hall', 'Visiting parents talk about their work in medicine, law, farming and technology.', ''],
-                [$in(8, 5), null, 'Inter-house sports', 'other', ['09:00', '15:00'], 'School field', 'All four houses compete in track and field events. Parents are welcome.', 'sp']],
-            3 => [[$in(4, 3), null, 'Science and coding fair', 'class', ['10:00', '13:00'], 'Science laboratory', 'Class projects are on show for the whole school.', ''],
+            1 => [[$in(4, 3), null, 'Reading week opening', 'class', ['10:45', '12:15'], 'Library', 'Every class reads for thirty minutes and shares a favourite story.', 'k'],
+                [$in(9, 5), null, 'Cultural day', 'other', ['09:00', '14:00'], 'School field', 'Pupils come in traditional dress. There will be food, music and dance from around Nigeria.', 'spk']],
+            2 => [[$in(4, 4), null, 'Career talk for senior classes', 'class', ['11:30', '13:00'], 'School hall', 'Visiting parents talk about their work in medicine, law, farming and technology.', 'k'],
+                [$in(8, 5), null, 'Inter-house sports', 'other', ['09:00', '15:00'], 'School field', 'All four houses compete in track and field events. Parents are welcome.', 'spk']],
+            3 => [[$in(4, 3), null, 'Science and coding fair', 'class', ['10:00', '13:00'], 'Science laboratory', 'Class projects are on show for the whole school.', 'k'],
                 [$in(11, 5), null, 'Prize-giving rehearsal', 'other', ['13:00', '14:30'], 'School hall', 'Choir, drama group and prize winners only.', '']],
         ][$t['term']]);
         foreach ($list as [$from, $to, $title, $type, $time, $where, $text, $who]) {
@@ -287,9 +292,9 @@ return static function (DemoBuilder $d): void {
         // This term's papers are nearly done, so that some classes have results and others are still being marked.
         $exam = $school($add($now ? $today : $t['end'], $now ? -9 : -11));
         $lastExam = $now ? $school($add($today, 2)) : $lastExam;
-        $event("$label examinations", 'exam', $exam, $lastExam, null, 'Classrooms', 'Examinations in all subjects. Pupils should be seated by 8:00 am each day.', 'sp');
+        $event("$label examinations", 'exam', $exam, $lastExam, null, 'Classrooms', 'Examinations in all subjects. Pupils should be seated by 8:00 am each day.', 'spk');
         $event($t['term'] === 3 ? 'Prize-giving day and end of session' : "End of $label and report cards", 'other', $close, null, ['09:00', '12:00'], 'School hall',
-            $t['term'] === 3 ? 'Prizes for every class, songs and drama. School closes at noon.' : 'Report cards will be on the parent portal. School closes at noon.', 'sp');
+            $t['term'] === 3 ? 'Prizes for every class, songs and drama. School closes at noon.' : 'Report cards will be on the parent portal. School closes at noon.', 'spk');
         foreach ($start as $day => $next) {
             if ($day > $t['end']) {
                 $event("$label holiday", 'holiday', $add($t['end'], 1), $add($day, -1), null, null, "School is closed. $next begins on " . (new DateTimeImmutable($day))->format('l, j F Y') . '.');
@@ -314,18 +319,21 @@ return static function (DemoBuilder $d): void {
     $d->insert('academic_calendar', $events);
 
     foreach ([
-        ['Drop-off and pick-up times', "The gate opens at 7:15 am and closes at 7:45 am. Pupils should be picked up by 3:00 pm.\nOnly the people named on a child's record may collect them.", -40, 45, 1, 1],
-        ['Please check your contact details', 'Kindly open your profile on the parent portal and make sure your phone number and address are correct.', -21, 9, 0, 1],
-        ['Healthy lunch boxes', 'Please send water and fruit instead of fizzy drinks and sweets. Tell the school nurse about any allergy.', -12, 12, 0, 1],
-        ['Lesson notes for next week', 'Teachers should send in their lesson notes for approval before 3:00 pm on Friday.', -6, 6, 1, 0],
-        ['Lost property', 'Sweaters, water bottles and lunch boxes left at school are in a box at the front desk. Please label your child\'s things.', -3, 11, 1, 1],
-        ['New books in the library', 'Over a hundred new story books have arrived. Pupils may borrow two at a time.', -75, -45, 1, 1],
-        ['Staff photographs', 'The photographer will be in the staff room from 1:00 pm. Please dress formally.', -58, -58, 1, 0],
-        ['Water supply repairs', 'The borehole pump will be repaired. Pupils should bring extra drinking water.', -31, -30, 1, 1],
-        ['First aid training', 'A short first aid course for all staff, led by the school nurse.', 4, 4, 1, 0],
-    ] as [$title, $text, $from, $to, $staff, $parents]) {
+        ['Drop-off and pick-up times', "The gate opens at 7:15 am and closes at 7:45 am. Pupils should be picked up by 3:00 pm.\nOnly the people named on a child's record may collect them.", -40, 45, 1, 1, 0],
+        ['Please check your contact details', 'Kindly open your profile on the parent portal and make sure your phone number and address are correct.', -21, 9, 0, 1, 0],
+        ['Healthy lunch boxes', 'Please send water and fruit instead of fizzy drinks and sweets. Tell the school nurse about any allergy.', -12, 12, 0, 1, 0],
+        ['Lesson notes for next week', 'Teachers should send in their lesson notes for approval before 3:00 pm on Friday.', -6, 6, 1, 0, 0],
+        ['Lost property', 'Sweaters, water bottles and lunch boxes left at school are in a box at the front desk. Please label your child\'s things.', -3, 11, 1, 1, 0],
+        ['Library books', 'Books borrowed this term come back to the library before the term ends. Look under your bed and in your bag.', -2, 12, 0, 0, 1],
+        ['Lost something?', 'Sweaters, water bottles and maths sets are in the box at the front desk. Come at break time and look.', -4, 9, 0, 0, 1],
+        ['Clubs meet every Friday', 'Clubs meet in period 7 on Friday. To join one, open Clubs in the menu and ask the teacher in charge.', -30, 30, 0, 0, 1],
+        ['New books in the library', 'Over a hundred new story books have arrived. Pupils may borrow two at a time.', -75, -45, 1, 1, 1],
+        ['Staff photographs', 'The photographer will be in the staff room from 1:00 pm. Please dress formally.', -58, -58, 1, 0, 0],
+        ['Water supply repairs', 'The borehole pump will be repaired. Pupils should bring extra drinking water.', -31, -30, 1, 1, 1],
+        ['First aid training', 'A short first aid course for all staff, led by the school nurse.', 4, 4, 1, 0, 0],
+    ] as [$title, $text, $from, $to, $staff, $parents, $students]) {
         $day = $school($add($today, $from));
-        $board($title, $text, $day, max($day, $add($today, $to)), (bool) $staff, (bool) $parents, $stamp($workday(min($add($day, -1), $add($today, -4))), sprintf('12:%02d:00', mt_rand(0, 59))));
+        $board($title, $text, $day, max($day, $add($today, $to)), (bool) $staff, (bool) $parents, (bool) $students, $stamp($workday(min($add($day, -1), $add($today, -4))), sprintf('12:%02d:00', mt_rand(0, 59))));
     }
     usort($notices, static fn($a, $b) => $a['date_posted'] <=> $b['date_posted']);
     $d->insert('notices', $notices);

@@ -17,7 +17,8 @@ return static function (DemoBuilder $d): void {
 
     $years = [];
     foreach ([$d->prevSession, $d->session] as $i => $s) {
-        $years[] = ['id' => $i + 1, 'session' => $s, 'status' => 1, 'start_date' => null, 'end_date' => null, 'create_datetime' => substr($s, 0, 4) . '-08-10 09:00:00'];
+        $of = array_values(array_filter($d->terms, static fn($t) => $t['session'] === $s));
+        $years[] = ['id' => $i + 1, 'session' => $s, 'status' => 1, 'start_date' => $of[0]['start'], 'end_date' => (new DateTimeImmutable(substr($s, 5) . '-07-23'))->modify('friday this week')->format('Y-m-d'), 'create_datetime' => substr($s, 0, 4) . '-08-10 09:00:00'];
     }
     $d->insert('sessions', $years);
     $terms = [];

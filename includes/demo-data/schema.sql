@@ -362,6 +362,84 @@ CREATE TABLE `calendar_events` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `cbt_answers` (
+  `attempt_id` int(11) NOT NULL,
+  `question_id` int(11) NOT NULL,
+  `answer` text DEFAULT NULL,
+  `marks` decimal(6,2) DEFAULT NULL,
+  `by_teacher` tinyint(1) NOT NULL DEFAULT 0,
+  `comment` varchar(500) DEFAULT NULL,
+  `saved_at` int(11) NOT NULL,
+  PRIMARY KEY (`attempt_id`,`question_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `cbt_attempts` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `test_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `number` int(11) NOT NULL DEFAULT 1,
+  `started_at` int(11) NOT NULL,
+  `ends_at` int(11) NOT NULL,
+  `submitted_at` int(11) DEFAULT NULL,
+  `how` varchar(10) DEFAULT NULL,
+  `layout` mediumtext NOT NULL,
+  `again` tinyint(1) NOT NULL DEFAULT 0,
+  `left_page` int(11) NOT NULL DEFAULT 0,
+  `score` decimal(8,2) DEFAULT NULL,
+  `max_score` decimal(8,2) DEFAULT NULL,
+  `to_mark` int(11) NOT NULL DEFAULT 0,
+  `checked_at` datetime DEFAULT NULL,
+  `checked_by` varchar(150) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_attempt` (`test_id`,`student_id`,`number`),
+  KEY `idx_student` (`student_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `cbt_questions` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `test_id` int(11) NOT NULL,
+  `position` int(11) NOT NULL DEFAULT 0,
+  `type` varchar(12) NOT NULL DEFAULT 'single',
+  `body` text NOT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `options` text DEFAULT NULL,
+  `answer` text DEFAULT NULL,
+  `explanation` text DEFAULT NULL,
+  `marks` decimal(6,2) NOT NULL DEFAULT 1.00,
+  `approved` tinyint(1) NOT NULL DEFAULT 1,
+  `source` varchar(10) NOT NULL DEFAULT 'teacher',
+  `created_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_test` (`test_id`,`position`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `cbt_tests` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(200) NOT NULL,
+  `kind` varchar(10) NOT NULL DEFAULT 'test',
+  `class_id` int(11) NOT NULL,
+  `subject_id` int(11) NOT NULL,
+  `teacher_id` int(11) DEFAULT NULL,
+  `instructions` text DEFAULT NULL,
+  `minutes` int(11) NOT NULL DEFAULT 30,
+  `opens_at` int(11) DEFAULT NULL,
+  `closes_at` int(11) DEFAULT NULL,
+  `shuffle_questions` tinyint(1) NOT NULL DEFAULT 1,
+  `shuffle_options` tinyint(1) NOT NULL DEFAULT 1,
+  `show_answers` tinyint(1) NOT NULL DEFAULT 1,
+  `status` varchar(10) NOT NULL DEFAULT 'draft',
+  `released_at` datetime DEFAULT NULL,
+  `ca_assessment_id` int(11) DEFAULT NULL,
+  `session` varchar(16) DEFAULT NULL,
+  `term` int(11) DEFAULT NULL,
+  `created_by` varchar(150) NOT NULL DEFAULT '',
+  `created_at` datetime NOT NULL,
+  `updated_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_class` (`class_id`,`status`),
+  KEY `idx_teacher` (`teacher_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `class_promotion_map` (
   `class_id` int(11) NOT NULL,
   `target` varchar(20) NOT NULL,
@@ -392,6 +470,34 @@ CREATE TABLE `classes` (
   `marks` int(11) DEFAULT NULL,
   `status` int(11) NOT NULL DEFAULT 1,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `club_members` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `club_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `status` varchar(10) NOT NULL DEFAULT 'asked',
+  `role` varchar(60) DEFAULT NULL,
+  `updated_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_member` (`club_id`,`student_id`),
+  KEY `idx_student` (`student_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `clubs` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(120) NOT NULL,
+  `about` text DEFAULT NULL,
+  `meets` varchar(150) DEFAULT NULL,
+  `place` varchar(120) DEFAULT NULL,
+  `icon` varchar(30) NOT NULL DEFAULT 'star',
+  `teacher_id` int(11) DEFAULT NULL,
+  `classes` text DEFAULT NULL,
+  `places` int(11) DEFAULT NULL,
+  `joining` tinyint(1) NOT NULL DEFAULT 1,
+  `status` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` datetime NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -572,6 +678,43 @@ CREATE TABLE `drivers` (
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `license_no_unique` (`license_no`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `election_candidates` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `post_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `motto` varchar(300) DEFAULT NULL,
+  `votes` int(11) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_candidate` (`post_id`,`student_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `election_posts` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `election_id` int(11) NOT NULL,
+  `title` varchar(120) NOT NULL,
+  `position` int(11) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `idx_election` (`election_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `election_voters` (
+  `election_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  PRIMARY KEY (`election_id`,`student_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `elections` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(150) NOT NULL,
+  `about` text DEFAULT NULL,
+  `classes` text DEFAULT NULL,
+  `opens_at` int(11) DEFAULT NULL,
+  `closes_at` int(11) DEFAULT NULL,
+  `status` varchar(10) NOT NULL DEFAULT 'draft',
+  `created_at` datetime NOT NULL,
+  PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `expenses` (
@@ -1021,6 +1164,36 @@ CREATE TABLE `lessons` (
   PRIMARY KEY (`lesson_id`),
   KEY `course_id` (`course_id`),
   KEY `created_by` (`created_by`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `library_books` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) NOT NULL,
+  `author` varchar(200) DEFAULT NULL,
+  `category` varchar(80) DEFAULT NULL,
+  `isbn` varchar(20) DEFAULT NULL,
+  `shelf` varchar(40) DEFAULT NULL,
+  `about` text DEFAULT NULL,
+  `copies` int(11) NOT NULL DEFAULT 1,
+  `status` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_title` (`title`(60))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `library_loans` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `book_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `status` varchar(10) NOT NULL DEFAULT 'asked',
+  `asked_at` datetime DEFAULT NULL,
+  `borrowed_on` date DEFAULT NULL,
+  `due_on` date DEFAULT NULL,
+  `returned_on` date DEFAULT NULL,
+  `handled_by` varchar(150) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_book` (`book_id`,`status`),
+  KEY `idx_student` (`student_id`,`status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `lms_audio` (
@@ -1513,6 +1686,23 @@ CREATE TABLE `permissions` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `practice_rounds` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `student_id` int(11) NOT NULL,
+  `exam` varchar(20) NOT NULL,
+  `subject` varchar(60) NOT NULL,
+  `topic` varchar(120) DEFAULT NULL,
+  `questions` text NOT NULL,
+  `answers` text DEFAULT NULL,
+  `score` int(11) DEFAULT NULL,
+  `total` int(11) NOT NULL,
+  `started_at` int(11) NOT NULL,
+  `ends_at` int(11) DEFAULT NULL,
+  `finished_at` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_student` (`student_id`,`finished_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `product_categories` (
   `category_id` int(11) NOT NULL AUTO_INCREMENT,
   `category_name` varchar(255) NOT NULL,
@@ -1902,6 +2092,18 @@ CREATE TABLE `store_activity` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `student_accounts` (
+  `student_id` int(11) NOT NULL,
+  `pin_hash` varchar(255) NOT NULL,
+  `must_change` tinyint(1) NOT NULL DEFAULT 1,
+  `blocked` tinyint(1) NOT NULL DEFAULT 0,
+  `set_by` varchar(150) NOT NULL DEFAULT '',
+  `set_at` datetime NOT NULL,
+  `last_login` datetime DEFAULT NULL,
+  PRIMARY KEY (`student_id`),
+  KEY `idx_last_login` (`last_login`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `student_assessment_submissions` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `assessment_id` int(11) NOT NULL,
@@ -1924,6 +2126,16 @@ CREATE TABLE `student_assessment_submissions` (
   KEY `idx_status` (`status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `student_badges` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `student_id` int(11) NOT NULL,
+  `badge` varchar(30) NOT NULL,
+  `period` varchar(30) NOT NULL DEFAULT '',
+  `earned_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_badge` (`student_id`,`badge`,`period`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `student_courses` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `student_id` int(11) NOT NULL,
@@ -1934,6 +2146,21 @@ CREATE TABLE `student_courses` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `student_course` (`student_id`,`course_id`),
   KEY `course_id` (`course_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `student_messages` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `student_id` int(11) NOT NULL,
+  `staff_id` int(11) NOT NULL,
+  `from_student` tinyint(1) NOT NULL DEFAULT 0,
+  `sender_name` varchar(150) NOT NULL DEFAULT '',
+  `body` text NOT NULL,
+  `batch` varchar(20) DEFAULT NULL,
+  `read_at` datetime DEFAULT NULL,
+  `created_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_student` (`student_id`,`staff_id`,`id`),
+  KEY `idx_staff` (`staff_id`,`from_student`,`read_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `student_promotion_batches` (

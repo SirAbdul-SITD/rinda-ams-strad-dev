@@ -78,13 +78,17 @@ Choose one Nigerian you admire. Write eight sentences: who the person is, what t
 3. Draw one warning sign and say what it means.
 # 10 | English Studies | 1 | 20 | An unforgettable journey
 Write a story of about 250 words on "An Unforgettable Journey". Plan it first: beginning, middle and end. Hand in the plan with the story.
+# 10 | Basic Science | 1 | 10 | Energy at home | | -
+1. List four things at home that use energy.
+2. For each one, name the energy that goes in and the energy that comes out.
+3. Give two ways your family can save electricity.
 # 10 | Mathematics | 1 | 20 | Ratio and proportion | | demo-jss2-ratio-work.pdf
 1. Write 48 : 72 in its simplest form.
 2. Share 6,000 naira in the ratio 2 : 3.
 3. 4 pens cost 600 naira. What do 7 pens cost?
 4. A car uses 9 litres of petrol for 108 km. Find the rate in km per litre.
 5. The ratio of boys to girls in a club is 5 : 4. There are 20 boys. How many girls are there?
-# 10 | Business Studies | 1 | 10 | From the farm to my plate
+# 10 | Business Studies | 1 | 10 | From the farm to my plate | | demo-jss2-farm-answer.txt
 Choose one food item. Draw a chart to show how it moves from the producer to the consumer. Write two sentences on the work of the wholesaler and two on the work of the retailer.
 # 10 | Mathematics | 1 | 20 | Profit, loss and simple interest
 1. A radio bought for 8,000 naira is sold for 9,200 naira. Find the percentage profit.
@@ -95,6 +99,10 @@ Choose one food item. Draw a chart to show how it moves from the producer to the
 Draw the front view, the plan and the end view of a matchbox. Use a ruler and write the length of each side in millimetres.
 # 10 | English Studies | 2 | 20 | My home town
 Write a description of your home town or any town you know well, in about 250 words. Use at least three of the five senses and one simile.
+# 10 | Basic Science | 2 | 10 | A healthy plate | | -
+1. Draw a plate with food from every group: energy, body building and protective food.
+2. Label each food with its group.
+3. Say in two sentences what happens to a child who eats only one group.
 # 10 | Mathematics | 2 | 20 | Simple equations | | demo-jss2-equations-work.pdf
 Solve each equation and check your answer.
 1. 4(x - 1) = 20
@@ -102,7 +110,7 @@ Solve each equation and check your answer.
 3. x/3 + x/4 = 7
 4. 2(x + 5) = 3x + 4
 5. I think of a number, double it and add 9. The answer is 31. What is the number?
-# 10 | Business Studies | 2 | 10 | A smart shopper
+# 10 | Business Studies | 2 | 10 | A smart shopper | | demo-jss2-shopper-answer.txt
 Visit a shop with a grown-up. Compare the prices of two brands of the same item. Write which one you would buy and give two reasons. Write the expiry date of each.
 # 10 | Mathematics | 2 | 20 | Straight line graphs
 1. Make a table of values for y = 2x + 1 from x = -2 to x = 3.
@@ -112,6 +120,10 @@ Visit a shop with a grown-up. Compare the prices of two brands of the same item.
 Draw a circuit with two cells, a switch and a bulb. Use the correct symbols. Explain what happens when the switch is open and when it is closed.
 # 10 | English Studies | 3 | 20 | Teachers and farmers
 Write an argument of about 250 words for or against the topic "Teachers Are Better Than Farmers". Give at least three reasons.
+# 10 | Basic Science | 3 | 10 | Water we can drink | | -
+1. Name three places water comes from in your area.
+2. Describe two ways to make water safe to drink.
+3. Say why clear water is not always clean water.
 # 10 | Mathematics | 3 | 20 | Angles in a polygon | | demo-jss2-polygons-work.pdf
 Draw a sketch for each question.
 1. Find the sum of the interior angles of an octagon.
@@ -119,7 +131,7 @@ Draw a sketch for each question.
 3. Each exterior angle of a regular polygon is 40°. How many sides has it?
 4. Four angles of a pentagon are 95°, 105°, 115° and 125°. Find the fifth.
 5. Find each interior angle of a regular decagon.
-# 10 | Business Studies | 3 | 10 | A petty cash book
+# 10 | Business Studies | 3 | 10 | A petty cash book | | demo-jss2-cash-answer.txt
 The imprest is 10,000 naira. The office spent 1,200 on tea, 2,500 on transport, 900 on stamps and 1,850 on cleaning. Draw the petty cash book and find the balance.
 # 10 | Mathematics | 3 | 20 | Pythagoras' rule
 1. Find the hypotenuse of a right-angled triangle with sides 6 cm and 8 cm.
