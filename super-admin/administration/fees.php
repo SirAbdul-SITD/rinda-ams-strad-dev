@@ -129,10 +129,10 @@
                       <tbody>
 
                         <?php
-                        $query = "SELECT c.*, x.class, CONCAT(a.first_name, ' ', a.last_name) AS full_name, a.id, c.id AS fee_id
+                        $query = "SELECT c.*, x.class, CONCAT(a.first_name, ' ', a.last_name) AS full_name, c.id AS fee_id
                         FROM compulsory_fees c 
                         INNER JOIN classes x ON c.class_id = x.id
-                        LEFT JOIN admin a ON c.updated_by = a.id ORDER BY `type` ASC";
+                        LEFT JOIN super_admin a ON c.updated_by = a.id ORDER BY `type` ASC";
                         $stmt = $pdo->prepare($query);
                         $stmt->execute();
                         $fees_type = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -186,10 +186,11 @@
                               </td>
 
                               <td class="text-muted">
-                                <?= htmlspecialchars((string) $fees['full_name'], ENT_QUOTES, 'UTF-8') ?>
+                                <?= trim((string) $fees['full_name']) !== '' ? htmlspecialchars((string) $fees['full_name'], ENT_QUOTES, 'UTF-8') : '&mdash;' ?>
                               </td>
                               <td class="text-muted">
-                                <?= htmlspecialchars((string) $fees['updated_on'], ENT_QUOTES, 'UTF-8') ?>
+                                <?php $on = strtotime((string) $fees['updated_on']); ?>
+                                <span class="d-none"><?= $on ? date('Y-m-d H:i', $on) : '' ?></span><?= $on ? date('j M Y', $on) : '' ?>
                               </td>
                               <td>
                                 <button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
@@ -234,7 +235,8 @@
               <form id="editForm">
                 <div class="form-group">
                   <label for="edit-fee-type" class="col-form-label">Fee Category:</label>
-                  <input type="text" class="form-control" name="edit-fee-type" id="edit-fee-type">
+                  <input type="text" class="form-control" name="edit-fee-type" id="edit-fee-type" maxlength="255">
+                  <small class="text-muted">Invoices already made keep the old name. A child who has one is not charged again under the new name.</small>
                 </div>
 
                 <div class="form-group">
@@ -284,11 +286,13 @@
               </button>
             </div>
             <div class="modal-body">
+              <div class="alert alert-warning d-none" id="newFeeProblem" role="alert"><span></span>
+                <button type="button" class="btn btn-sm btn-outline-primary d-block mt-2">Edit that fee</button></div>
               <form id="newForm">
                 <div class="form-row">
                   <div class="form-group col-6">
                     <label for="fee-name" class="col-form-label">Fees Type:</label>
-                    <input type="text" class="form-control" name="type" required>
+                    <input type="text" class="form-control" name="type" id="fee-name" maxlength="100" required>
                   </div>
                   <div class="form-group col-6">
                     <label for="class" class="col-form-label">Class</label>
@@ -421,12 +425,24 @@
       }, 5000);
     }
 
+    // Save a fee. A very large amount is asked again before it is sent a second time.
+    function saveFee(url, form, done, refused) {
+      $.ajax({ url: url, type: 'POST', data: form, dataType: 'json' }).done(function (response) {
+        if (response.success) { done(response); return; }
+        if (response.confirm) {
+          if (confirm(response.confirm)) { saveFee(url, form + '&amount_ok=1', done, refused); }
+          return;
+        }
+        refused(response);
+      }).fail(function () { displayPopup('Could not save the fee. Please try again.', false); });
+    }
+
     $(document).ready(function () {
       // Event listener for the edit option
       $('.table').on('click', '.dropdown-item.edit', function () {
-        // $('').on('click'
-
-        var row = $(this).closest('tr');
+        openFee($(this).closest('tr'));
+      });
+      window.openFee = function (row) {
         var feeId = row.find('.edit-fee-id').val();
         var feeName = row.find('.edit-fee-type').val();
         var first_term = row.find('.edit-fee-first_term').val();
@@ -444,34 +460,21 @@
 
         // Show the edit modal
         $('#editModal').modal('show');
-      });
+      };
     });
   </script>
   <script>
     // Event listener for saving changes
     $('#saveChangesBtn').on('click', function () {
 
-      form = $('#editForm');
-
-      // Perform AJAX request to update fee information in the database
-      $.ajax({
-        url: 'update-fee.php',
-        type: 'POST',
-        data: form.serialize(),
-        dataType: 'json',
-        success: function (response) {
-          if (!response.success) { displayPopup(response.message || 'Could not update the fee.', false); return; }
-          displayPopup(response.message, true);
-          // Optionally update the UI to reflect the changes
-          // For example, update the title of the fee row
-          $('#editModal').modal('hide');
-          setTimeout(function () {
-            location.reload();
-          }, 1000);
-        },
-        error: function () {
-          displayPopup('Could not update the fee. Please try again.', false);
-        }
+      saveFee('update-fee.php', $('#editForm').serialize(), function (response) {
+        displayPopup(response.message, true);
+        $('#editModal').modal('hide');
+        setTimeout(function () {
+          location.reload();
+        }, 1000);
+      }, function (response) {
+        displayPopup(response.message || 'Could not update the fee.', false);
       });
     });
   </script>
@@ -483,29 +486,21 @@
       // Event listener for saving changes
       $('#saveBtn').on('click', function () {
 
-        form = $('#newForm');
-        // Perform AJAX request to update fee information in the database
-        $.ajax({
-          url: 'add-fee.php',
-          type: 'POST',
-          data: form.serialize(),
-          dataType: 'json',
-          success: function (response) {
-            if (response.success) {
-              displayPopup(response.message, true);
-              // Remove the row from the table
-              $('#newModal').modal('hide');
-              setTimeout(function () {
-                location.reload();
-              }, 1000);
-            } else {
-              displayPopup(response.message, false);
-            }
-          },
-          error: function (xhr, status, error) {
-            // Handle error
-            console.error(xhr.responseText);
-          }
+        $('#newFeeProblem').addClass('d-none');
+        saveFee('add-fee.php', $('#newForm').serialize(), function (response) {
+          displayPopup(response.message, true);
+          $('#newModal').modal('hide');
+          setTimeout(function () {
+            location.reload();
+          }, 1000);
+        }, function (response) {
+          if (!response.fee_id) { displayPopup(response.message, false); return; }
+          // This fee is already there: say so, with the way to change it.
+          var row = $('#dataTable-1').DataTable().rows().nodes().to$().filter(function () { return $(this).find('.edit-fee-id').val() == response.fee_id; });
+          $('#newFeeProblem').removeClass('d-none').find('span').text(response.message);
+          $('#newFeeProblem button').off('click').on('click', function () {
+            $('#newModal').one('hidden.bs.modal', function () { openFee(row); }).modal('hide');
+          }).toggleClass('d-none', !row.length).toggleClass('d-block', !!row.length);
         });
       });
     });
