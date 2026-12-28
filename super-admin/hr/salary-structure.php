@@ -104,6 +104,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
                     $pdo->commit();
                     $flash = ['type' => 'success', 'message' => "Salary structure for $name saved. Recalculate any unpaid payslips on the Payroll page to apply it."];
+                    $now = hr_compute($pdo, $sid, date('Y-m'), hr_settings($pdo));
+                    if ($now['gross'] > 0 && $now['short'] > 0) {
+                        $flash = ['type' => 'warning', 'message' => "Saved, but the deductions of $name are more than the pay of " . $money($now['gross']) . ' a month: '
+                            . $money($now['short']) . ' does not fit, and the net pay is ₦0. Payroll takes only what fits. Please check the amounts.'];
+                        $back .= '?staff=' . $sid;
+                    }
                     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Salary changed', 'hr/salary-structure.php', "staff=$sid");
                 }
             }
@@ -227,6 +233,7 @@ rinda_ui_menu();
                   <strong><?= $h(date('F Y', strtotime($previewMonth . '-01'))) ?> with the saved structure:</strong>
                   gross <?= $h($money($preview['gross'])) ?> · deductions <?= $h($money($preview['deductions_total'])) ?> · <strong>net <?= $h($money($preview['net'])) ?></strong>
                   <?php if ($preview['deductions']): ?><div class="small text-muted mt-1"><?= $h(implode(' · ', array_map(fn($d) => $d['label'] . ' ' . $money($d['amount']), $preview['deductions']))) ?></div><?php endif; ?>
+                  <?php if ($preview['notes']): ?><div class="small text-danger mt-1"><?= $h(implode(' · ', $preview['notes'])) ?></div><?php endif; ?>
                 </div>
               <?php endif; ?>
             </div>
@@ -252,7 +259,7 @@ rinda_ui_menu();
                     <td class="text-right"><?= $basic > 0 ? $h($money($basic)) . ($s['salary'] === null ? ' <small class="text-muted">(designation)</small>' : '') : '<span class="text-danger">Not set</span>' ?></td>
                     <td class="text-right"><?= $h($money($s['allowances'])) ?></td>
                     <td class="text-right"><strong><?= $h($money($basic + (float) $s['allowances'])) ?></strong></td>
-                    <td class="text-right"><?= $h($money($s['deductions'])) ?></td>
+                    <td class="text-right"><?= $h($money($s['deductions'])) ?><?php if ($basic > 0 && (float) $s['deductions'] > $basic + (float) $s['allowances']): ?><div class="small text-danger">More than the pay</div><?php endif; ?></td>
                     <td class="text-right"><a class="btn btn-sm btn-outline-primary" href="?staff=<?= (int) $s['id'] ?>">Edit</a></td>
                   </tr>
                 <?php endforeach; ?>

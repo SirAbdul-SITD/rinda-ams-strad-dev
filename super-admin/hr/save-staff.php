@@ -91,45 +91,78 @@ function save_staff_files(PDO $pdo, int $staffId): string
 
 $staff_id = (int) ($_POST['staff_id'] ?? 0);
 
+/** Refuses the form; the page opens the step that holds $field. */
+function refuse(string $field, string $message): void
+{
+    respond(['success' => false, 'message' => $message, 'field' => $field], 422);
+}
+
+// What the record holds now. The rules below are for what is typed now: an old record with an
+// odd value (a short account number, say) can still be saved while that value stays the same.
+$old = [];
+if ($staff_id > 0) {
+    $st = $pdo->prepare('SELECT * FROM staffs WHERE id = ?');
+    $st->execute([$staff_id]);
+    $old = $st->fetch(PDO::FETCH_ASSOC) ?: [];
+}
+$changed = fn(string $f, string $typed): bool => !$old || $typed !== trim((string) ($old[$f] ?? ''));
+
 // Required
 $designation_id = (int) ($_POST['designation_id'] ?? 0);
 $first_name = post_str('first_name');
 $last_name = post_str('last_name');
 $gender = post_str('gender', 10);
 $email = post_str('email');
+$email_new = $changed('email', $email);
 // Accept common phone formats (spaces, dashes, brackets, leading +) and store the digits
-$mobile_number = preg_replace('/(?!^\+)[^\d]/', '', post_str('mobile_number', 30));
-
-if ($designation_id <= 0)
-    respond(['success' => false, 'message' => 'Please select designation.'], 422);
-if ($first_name === '' || $last_name === '')
-    respond(['success' => false, 'message' => 'First name and last name are required.'], 422);
-if (!in_array($gender, ['Male', 'Female'], true))
-    respond(['success' => false, 'message' => 'Invalid gender.'], 422);
-
-if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    respond(['success' => false, 'message' => 'A valid email is required.'], 422);
+$mobile_number = post_str('mobile_number', 30);
+$mobile_new = $changed('mobile_number', $mobile_number);
+if ($mobile_new) {
+    $mobile_number = preg_replace('/(?!^\+)[^\d]/', '', $mobile_number);
 }
 
-if ($mobile_number === '' || !preg_match('/^\+?\d{10,15}$/', $mobile_number)) {
-    respond(['success' => false, 'message' => 'Enter a valid mobile number (10 to 15 digits).'], 422);
+if ($designation_id <= 0)
+    refuse('designation_id', 'Please select designation.');
+if ($first_name === '' || $last_name === '')
+    refuse($first_name === '' ? 'first_name' : 'last_name', 'First name and last name are required.');
+if (!in_array($gender, ['Male', 'Female'], true))
+    refuse('gender', 'Invalid gender.');
+
+if ($email === '' || ($email_new && !filter_var($email, FILTER_VALIDATE_EMAIL))) {
+    refuse('email', 'A valid email is required.');
+}
+
+if ($mobile_number === '' || ($mobile_new && !preg_match('/^\+?\d{10,15}$/D', $mobile_number))) {
+    refuse('mobile_number', 'Enter a valid mobile number (10 to 15 digits).');
 }
 
 // Optional
 $employment_date = post_date('employment_date');
 $dob = post_date('dob');
+if ($dob !== null && $dob > date('Y-m-d') && $changed('dob', $dob)) {
+    refuse('dob', 'The date of birth cannot be after today.');
+}
 
 $marital_status = post_str('marital_status', 20);
 if ($marital_status !== '' && !in_array($marital_status, ['Single', 'Married', 'Divorced'], true))
     $marital_status = null;
 
-$emergency_contact = preg_replace('/(?!^\+)[^\d]/', '', post_str('emergency_contact', 30));
+$emergency_contact = post_str('emergency_contact', 30);
+if ($emergency_contact !== '' && $changed('emergency_contact', $emergency_contact)) {
+    $emergency_contact = preg_replace('/(?!^\+)[^\d]/', '', $emergency_contact);
+    if (!preg_match('/^\+?\d{10,15}$/D', $emergency_contact)) {
+        refuse('emergency_contact', 'Enter a valid emergency contact number (10 to 15 digits), or leave it empty.');
+    }
+}
 $current_address = post_str('current_address', 5000);
 $permanent_address = post_str('permanent_address', 5000);
 $qualifications = post_str('qualifications', 5000);
 $experience = post_str('experience', 5000);
 
-$salary_raw = post_str('salary', 50);
+$salary_raw = str_replace([',', '₦', ' '], '', post_str('salary', 50));
+if ($salary_raw !== '' && (!is_numeric($salary_raw) || (float) $salary_raw < 0) && $changed('salary', $salary_raw)) {
+    refuse('salary', 'The salary must be a number of zero or more.');
+}
 $salary = ($salary_raw === '') ? null : (float) $salary_raw;
 
 $contract_type = post_str('contract_type', 20);
@@ -139,6 +172,13 @@ if ($contract_type !== '' && !in_array($contract_type, ['Permanent', 'Contract']
 $bank_name = post_str('bank_name');
 $account_name = post_str('account_name');
 $account_number = post_str('account_number', 50);
+if ($account_number !== '' && $changed('account_number', $account_number)) { // pay goes here
+    require_once __DIR__ . '/../../includes/hr-self.php';
+    $account_number = hr_account_number($account_number);
+    if ($account_number === null) {
+        refuse('account_number', 'An account number has 10 digits. Please check it, or leave it empty for now.');
+    }
+}
 $status = (($_POST['status'] ?? '1') === '0') ? 0 : 1;
 
 // Uniqueness checks (recommended)
@@ -161,14 +201,14 @@ try {
 
     $chkEmail = $pdo->prepare("SELECT id FROM staffs WHERE email = ? AND id <> ? LIMIT 1");
     $chkEmail->execute([$email, $staff_id]);
-    if ($chkEmail->fetchColumn()) {
-        respond(['success' => false, 'message' => 'This email already exists for another staff.'], 422);
+    if ($email_new && $chkEmail->fetchColumn()) {
+        refuse('email', 'This email already exists for another staff.');
     }
 
     $chkPhone = $pdo->prepare("SELECT id FROM staffs WHERE mobile_number = ? AND id <> ? LIMIT 1");
     $chkPhone->execute([$mobile_number, $staff_id]);
-    if ($chkPhone->fetchColumn()) {
-        respond(['success' => false, 'message' => 'This mobile number already exists for another staff.'], 422);
+    if ($mobile_new && $chkPhone->fetchColumn()) {
+        refuse('mobile_number', 'This mobile number already exists for another staff.');
     }
 
     // The form picks a designation inside its department: keep the staff row's own department
