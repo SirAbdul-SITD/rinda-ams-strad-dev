@@ -44,7 +44,7 @@ if (!function_exists('rinda_ui_head')) {
     /** The colour each portal starts with: the same family as its sign-in page. */
     function ui_portal_seed(string $portal): string
     {
-        return ['super-admin' => '#2456d3', 'admin' => '#0b6e99', 'staffs' => '#0f766e', 'parent' => '#7a3fc4',
+        return ['super-admin' => '#2456d3', 'admin' => '#0b6e99', 'staffs' => '#0f766e', 'parent' => '#7a3fc4', 'student' => '#4f46e5',
                 'application' => '#7a3fc4', 'signup' => '#2456d3'][$portal] ?? '#2456d3';
     }
 
@@ -132,7 +132,7 @@ if (!function_exists('rinda_ui_head')) {
     function ui_app_head(string $prefix, int $user = 0): string
     {
         $portal = ui_here()['portal'];
-        if (!in_array($portal, ['super-admin', 'admin', 'staffs', 'parent'], true)) {
+        if (!in_array($portal, ['super-admin', 'admin', 'staffs', 'parent', 'student'], true)) {
             return '';
         }
         $p = ui_e($prefix);
@@ -158,7 +158,7 @@ if (!function_exists('rinda_ui_head')) {
         static $nav = null;
         if ($nav === null) {
             $files = ['super-admin' => 'super-admin/includes/nav.php', 'admin' => 'admin/includes/nav.php',
-                      'staffs' => 'staffs/nav.php', 'parent' => 'parent/includes/nav.php'];
+                      'staffs' => 'staffs/nav.php', 'parent' => 'parent/includes/nav.php', 'student' => 'student/includes/nav.php'];
             $f = $files[ui_here()['portal']] ?? '';
             $nav = $f !== '' ? require dirname(__DIR__) . '/' . $f : [];
             if ($nav && demo_active()) { // demo visitors do not see the pages kept for the main account
@@ -236,6 +236,19 @@ if (!function_exists('rinda_ui_head')) {
                 } elseif ($portal === 'parent') {
                     require_once __DIR__ . '/messages.php';
                     $c['messages'] = (int) msg_parent_unread($pdo, $uid);
+                } elseif ($portal === 'student') {
+                    require_once __DIR__ . '/student-bell.php';
+                    $c = student_counts($pdo, $uid);
+                }
+                if ($portal === 'staffs') { // messages from students, when the school uses the student portal
+                    $c['all_messages'] = $c['messages'];
+                    require_once __DIR__ . '/student-portal.php';
+                    if (sp_feature($pdo, 'messages')) {
+                        $st = $pdo->prepare('SELECT COUNT(DISTINCT student_id) FROM student_messages WHERE staff_id = ? AND from_student = 1 AND read_at IS NULL');
+                        $st->execute([$uid]);
+                        $c['student_messages'] = (int) $st->fetchColumn();
+                        $c['all_messages'] += $c['student_messages'];
+                    }
                 }
             } catch (Throwable $e) {
                 error_log('ui_counts: ' . $e->getMessage());
@@ -286,6 +299,9 @@ if (!function_exists('rinda_ui_head')) {
         if ($portal === 'parent' && !empty($GLOBALS['photo'])) {
             return rtrim((string) ($GLOBALS['SCH']['site_url'] ?? ''), '/') . '/uploads/parent-profiles/' . rawurlencode(basename((string) $GLOBALS['photo']));
         }
+        if ($portal === 'student' && !empty($GLOBALS['student'])) {
+            return sp_photo($GLOBALS['student'], $p . '../');
+        }
         return '';
     }
 
@@ -297,7 +313,7 @@ if (!function_exists('rinda_ui_head')) {
     function ui_logo_url(): string
     {
         require_once __DIR__ . '/school-logo.php';
-        return ui_here()['prefix'] . 'assets/images/logo.jpg?v=' . rawurlencode((string) school_logo_version());
+        return ui_here()['prefix'] . (ui_here()['portal'] === 'student' ? 'app.php?f=logo&v=' : 'assets/images/logo.jpg?v=') . rawurlencode((string) school_logo_version());
     }
 
     /** The small red dot on the bell, worked out by each portal. */
@@ -311,6 +327,9 @@ if (!function_exists('rinda_ui_head')) {
             case 'parent':
                 require_once __DIR__ . '/parent-notify.php';
                 return parent_notif_dot_html($pdo, (int) ($GLOBALS['user_id'] ?? 0));
+            case 'student':
+                require_once __DIR__ . '/student-bell.php';
+                return student_bell_dot($pdo, (int) ($GLOBALS['user_id'] ?? 0));
             case 'staffs':
             case 'admin':
                 $n = ui_counts()['messages'] ?? 0;
@@ -329,6 +348,10 @@ if (!function_exists('rinda_ui_head')) {
                 break;
             case 'parent':
                 echo parent_notif_modal_html($pdo, (int) ($GLOBALS['user_id'] ?? 0));
+                break;
+            case 'student':
+                require_once __DIR__ . '/student-bell.php';
+                echo student_bell_panel($pdo, (int) ($GLOBALS['user_id'] ?? 0));
                 break;
             case 'staffs':
             case 'admin':

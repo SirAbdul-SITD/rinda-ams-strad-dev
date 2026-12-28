@@ -12,7 +12,7 @@ if (PHP_SAPI !== 'cli') {
 $root = dirname(__DIR__);
 $check = in_array('--check', $argv, true);
 $old = 0;
-foreach (['admin', 'staffs', 'parent'] as $portal) {
+foreach (['admin', 'staffs', 'parent', 'student'] as $portal) {
     $to = "$root/$portal/ui";
     if (!$check && !is_dir($to)) {
         mkdir($to, 0755, true);

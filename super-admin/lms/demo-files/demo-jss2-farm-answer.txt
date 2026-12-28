@@ -1,0 +1,8 @@
+Food item: tomatoes
+
+Farmer -> wholesaler -> retailer -> my family
+
+1. The farmer grows the tomatoes and picks them early in the morning.
+2. The wholesaler buys many baskets from different farmers. He carries them by lorry to the big market in the city.
+3. The retailer buys two or three baskets from the wholesaler. She sells them in small heaps, so we can buy what we need.
+4. We are the consumers. My mother cooks stew with them.

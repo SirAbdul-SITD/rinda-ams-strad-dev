@@ -8,45 +8,6 @@ $page_title = 'Homework | ' . ($SCH['name'] ?? 'Rinda');
 $h = 'asg_h';
 $csrf = $_SESSION['csrf_token'];
 
-/**
- * Homework may only be a picture, a PDF or an office/text document (what the
- * form offers). The shared upload check only refuses web scripts, so a parent
- * could hand in a program (.scr, .vbs, .jar ...) which the teacher then
- * downloaded under the assignment's name. Returns the message to show, or null.
- */
-function hw_file_problem(?array $f): ?string
-{
-    if ($f && in_array($f['error'] ?? -1, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
-        // Bigger than this server takes for one file (php.ini): say so, with the limit.
-        $raw = trim((string) ini_get('upload_max_filesize'));
-        $unit = strtoupper(substr($raw, -1));
-        $bytes = (float) $raw * ($unit === 'G' ? 1073741824 : ($unit === 'M' ? 1048576 : ($unit === 'K' ? 1024 : 1)));
-        return 'That file is too large: this server accepts files up to '
-            . ($bytes >= 1048576 ? round($bytes / 1048576, 1) . ' MB' : max(1, (int) round($bytes / 1024)) . ' KB')
-            . '. Please choose a smaller file. Nothing was handed in.';
-    }
-    if (!$f || ($f['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file((string) ($f['tmp_name'] ?? ''))) {
-        return null; // asg_submit() reports a missing or failed upload
-    }
-    $msg = 'Please hand in a photo, a PDF, or a Word, Excel, PowerPoint or text file.';
-    $ext = strtolower(pathinfo((string) ($f['name'] ?? ''), PATHINFO_EXTENSION));
-    $images = ['jpg', 'jpeg', 'jfif', 'png', 'gif', 'webp', 'bmp', 'tif', 'tiff', 'heic', 'heif', 'avif'];
-    if (!in_array($ext, $images, true) && !in_array($ext, ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt'], true)) {
-        return $msg;
-    }
-    $mime = (string) ((new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']) ?: '');
-    if (in_array($ext, $images, true)) {
-        $isPicture = strpos($mime, 'image/') === 0 && $mime !== 'image/svg+xml';
-        // Some servers do not recognise iPhone HEIC photos.
-        return ($isPicture || (in_array($ext, ['heic', 'heif', 'avif'], true) && $mime === 'application/octet-stream')) ? null : $msg;
-    }
-    if ($ext === 'pdf') {
-        return $mime === 'application/pdf' ? null : $msg;
-    }
-    // Office and text files: never a program under a document's name.
-    return preg_match('#^application/(x-dosexec|x-executable|x-sharedlib|x-mach-binary|x-msdownload)#', $mime) ? $msg : null;
-}
-
 // Hand in (or take back) a child's work.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $flash = ['danger', 'Something went wrong. Please try again.'];
@@ -65,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 asg_unsubmit($pdo, $row, (int) $child['id']);
                 $flash = ['success', 'Removed what you handed in for ' . $child['firstName'] . '.'];
             } else {
-                $hwProblem = hw_file_problem($_FILES['work'] ?? null);
+                $hwProblem = asg_file_problem($_FILES['work'] ?? null);
                 if ($hwProblem !== null) {
                     throw new RuntimeException($hwProblem);
                 }

@@ -51,6 +51,13 @@ try {
         'notify_staff_sms' => $notifyStaffSMS,
     ];
 
+    // Asked only while the student portal is on; otherwise the notice's value stays as it is.
+    $forStudents = static function (int $id) use ($pdo): void {
+        if (isset($_POST['studentsAsked'])) {
+            $pdo->prepare('UPDATE notices SET students = ? WHERE id = ?')->execute([isset($_POST['toggleStudents']) ? 1 : 0, $id]);
+        }
+    };
+
     if ($id > 0) {
         $stmt = $pdo->prepare('UPDATE notices SET title = :title, subject = :subject, content = :content,
             start_date = :start_date, end_date = :end_date, parents = :audience_parents, staffs = :audience_staffs,
@@ -62,6 +69,7 @@ try {
         $stmt->execute(['title' => $subject, 'subject' => $subject, 'content' => $content,
             'start_date' => $startDate, 'end_date' => $endDate, 'audience_parents' => $notifyParents,
             'audience_staffs' => $notifyStaff, 'id' => $id] + $flags);
+        $forStudents($id);
         // A notice made from a calendar event: keep the event the same.
         try {
             $pdo->prepare('UPDATE academic_calendar c INNER JOIN notices n ON n.event_id = c.id
@@ -106,6 +114,7 @@ try {
         'notify_staff_sms' => $notifyStaffSMS,
     ]);
 
+    $forStudents((int) $pdo->lastInsertId());
     $response = ['success' => true, 'message' => 'Notice added successfully!'];
 
     // Notify the chosen groups through the school's one sender (as Messages > compose):

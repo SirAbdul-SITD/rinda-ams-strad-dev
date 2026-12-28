@@ -78,6 +78,9 @@ return static function (DemoBuilder $d): void {
                             continue;
                         }
                         $mark = (int) round($max * $clamp($base + ($k < 2 ? 0.05 : 0.0) + $wobble($k < 2 ? 0.20 : 0.10), 0.18, $k < 2 ? 0.98 : 0.88 + mt_rand(0, 9) / 100));
+                        if ($t['current'] && $k === 1 && $cid === 11 && $subject === 'Mathematics' && $n % 4 === 1) {
+                            continue; // to be filled from the online test (80-student-portal.php)
+                        }
                         $sum += $mark;
                         $marks[] = ['student_id' => $id, 'class_id' => $cid, 'subject_id' => $sid, 'session' => $t['session'], 'term' => $t['term'], 'assessment_id' => $types[$cid][$k],
                             'mark' => $mark, 'created_at' => $when[$k], 'updated_at' => $when[$k]];

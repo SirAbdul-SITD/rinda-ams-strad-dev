@@ -20,7 +20,7 @@ if (!function_exists('push_note')) {
     /** Which accounts a portal's phones belong to. */
     function push_people(string $portal): string
     {
-        return ['parent' => 'parent', 'staffs' => 'staff', 'admin' => 'staff', 'super-admin' => 'owner'][$portal] ?? '';
+        return ['parent' => 'parent', 'student' => 'student', 'staffs' => 'staff', 'admin' => 'staff', 'super-admin' => 'owner'][$portal] ?? '';
     }
 
     function push_ready(PDO $pdo): bool
@@ -176,7 +176,8 @@ if (!function_exists('push_note')) {
         if (demo_quiet()) {
             return; // a demo visitor's actions never reach anyone's phone
         }
-        $from = ['parent' => 'parents', 'staff' => 'staffs', 'owner' => 'super_admin'];
+        $from = ['parent' => 'parents', 'staff' => 'staffs', 'owner' => 'super_admin',
+            'student' => "(SELECT s.id, s.status, x.pin_hash AS password FROM students s JOIN student_accounts x ON x.student_id = s.id AND x.blocked = 0)"];
         $jobs = [];
         $gone = [];
         foreach ($queue as $n) {
@@ -384,7 +385,7 @@ if (!function_exists('push_note')) {
      */
     function push_forget_this_phone(): void
     {
-        $mine = array_filter(['super-admin' => push_cookie_get('super-admin'), 'admin' => push_cookie_get('admin'), 'staffs' => push_cookie_get('staffs'), 'parent' => push_cookie_get('parent')]);
+        $mine = array_filter(['super-admin' => push_cookie_get('super-admin'), 'admin' => push_cookie_get('admin'), 'staffs' => push_cookie_get('staffs'), 'parent' => push_cookie_get('parent'), 'student' => push_cookie_get('student')]);
         if (!$mine) {
             return;
         }

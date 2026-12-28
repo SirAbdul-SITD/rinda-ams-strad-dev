@@ -1,7 +1,7 @@
 <?php
 // Settings > Demo school (only on the public demo website, main super admin account only): sets this website's
-// own data aside and puts a complete made-up school in its place, with four logins anyone may use; and back again.
-// How the swap works: includes/demo-data/swap.php. What the four logins may not do: includes/demo.php.
+// own data aside and puts a complete made-up school in its place, with five logins anyone may use; and back again.
+// How the swap works: includes/demo-data/swap.php. What the five logins may not do: includes/demo.php.
 declare(strict_types=1);
 
 $pageTitle  = 'Demo school';
@@ -101,7 +101,10 @@ rinda_ui_menu();
             <?php foreach (['parent' => 'Parent', 'staff' => 'Staff', 'admin' => 'Admin', 'super-admin' => 'Super admin'] as $p => $label): ?>
               <div class="py-2"><strong><?= $label ?></strong><br><span class="text-muted" style="overflow-wrap:anywhere"><?= $h(DEMO_LOGINS[$p]) ?></span></div>
             <?php endforeach; ?>
-            <p class="mt-3 mb-0">Password for all four: <strong><?= $h(DEMO_PASSWORD) ?></strong></p>
+            <?php if ($pupil = demo_login_offer('student')): ?>
+              <div class="py-2"><strong>Student</strong><br><span class="text-muted">Admission number <?= $h($pupil[0]) ?>, PIN <?= $h($pupil[1]) ?></span></div>
+            <?php endif; ?>
+            <p class="mt-3 mb-0">Password for the others: <strong><?= $h(DEMO_PASSWORD) ?></strong></p>
           </div></div>
 
           <div class="card shadow mb-4"><div class="card-body">
@@ -123,8 +126,8 @@ rinda_ui_menu();
             <p>When you turn it on:</p>
             <ul class="pl-3">
               <li>this website's own pupils, parents, staff, marks, fees and settings are set aside, not copied or changed;</li>
-              <li>a made-up school takes their place, with a parent, staff, admin and super admin login for visitors;</li>
-              <li>only you and those four logins can sign in until you turn it off.</li>
+              <li>a made-up school takes their place, with a parent, student, staff, admin and super admin login for visitors;</li>
+              <li>only you and those logins can sign in until you turn it off.</li>
             </ul>
             <p>Your own login stays the same. If you would like a copy to keep first, <a href="backup.php">download a backup</a>.</p>
             <form method="post" data-demo-wait>

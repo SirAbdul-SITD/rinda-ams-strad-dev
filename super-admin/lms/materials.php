@@ -18,6 +18,6 @@ rinda_ui_top();
 rinda_ui_menu();
 ?>
 <main role="main" class="main-content">
-  <?= lms_portal_list_html($pdo, $lmsViewer) ?>
+  <?= lms_students_field($pdo, lms_portal_list_html($pdo, $lmsViewer)) ?>
 </main>
 <?php require_once __DIR__ . '/../includes/foot.php';

@@ -294,7 +294,7 @@ return static function (DemoBuilder $d): void {
             foreach ($items as $i => $h) {
                 if ($term['current']) {
                     // Newest first: due next week, due in two days, just past, then a week apart.
-                    $days = $many > 1 ? [6, 2, -1, -8, -13][$many - 1 - $i] : [-6, 3, -1, -9][($class + $term['term']) % 4];
+                    $days = $many > 1 ? ($many > 5 ? [6, 2, -1, -4, -8, -13] : [6, 2, -1, -8, -13])[$many - 1 - $i] : [-6, 3, -1, -9][($class + $term['term']) % 4];
                     $due = $weekday($d->today->modify("$days days"));
                     if ($days < 0 && $due >= $today) {
                         $due = $weekday($d->today->modify('-1 day'), '-1 day');
@@ -317,22 +317,34 @@ return static function (DemoBuilder $d): void {
             'file_path' => $h['file'] === '' ? null : 'demo-files/' . $h['file'], 'attachment_name' => $h['file'] === '' ? null : substr($h['file'], 5), 'created_at' => $h['set'], 'updated_at' => $h['set'], 'date_created' => $h['set'],
             'max_score' => $h['max'], 'session' => $h['term']['session'], 'term' => $h['term']['term'], 'ca_assessment_id' => null, 'notified_at' => $d->chance(75) ? substr($h['set'], 0, 17) . '30' : null];
         $age = (int) (new DateTimeImmutable($h['due']))->diff($d->today)->format('%r%a');
+        // In homework.txt: a .txt file is an answer the demo student typed in the student portal, "-" is work the demo student has not handed in yet.
+        $typed = substr($h['work'], -4) === '.txt';
         if ($age <= 0) {
+            foreach ($typed ? $room[$h['class']] : [] as $kid) {
+                if ($kid['parent_id'] === $d->demoParent) {
+                    $handed[] = ['assignment_id' => $id, 'student_id' => $kid['id'], 'parent_id' => null, 'file_path' => 'demo-files/' . $h['work'], 'file_name' => 'Typed answer.txt',
+                        'note' => null, 'submitted_at' => $d->moment('-1 day', '18:' . mt_rand(10, 50))];
+                    $marks[] = ['assignment_id' => $id, 'student_id' => $kid['id'], 'status' => 'done', 'score' => null, 'comment' => null, 'marked_by' => null, 'marked_at' => null];
+                }
+            }
             continue;
         }
         // Just past: the Primary 5 work waits for a mark, half of the JSS 2 work is marked. Older work is marked.
         $fresh = $age <= 5 && $h['many'] > 1;
         foreach ($room[$h['class']] as $n => $kid) {
             $ours = $kid['parent_id'] === $d->demoParent;
+            if ($ours && $h['work'] === '-' && $h['term']['current']) {
+                continue;
+            }
             $scored = !$fresh || ($h['class'] !== 7 && ($ours || $n % 2 === 0));
             $r = mt_rand(1, 100);
             $status = $ours || $r <= 84 ? 'done' : ($r <= 92 ? 'late' : ($r <= 97 ? 'missing' : 'excused'));
-            $online = $h['work'] !== '' && in_array($status, ['done', 'late'], true) && ($ours || $d->chance(55));
+            $online = strlen($h['work']) > 1 && in_array($status, ['done', 'late'], true) && ($ours || (!$typed && $d->chance(55)));
             $dueAt = new DateTimeImmutable($h['due'] . sprintf(' %02d:%02d:%02d', mt_rand(16, 21), mt_rand(0, 59), mt_rand(0, 59)));
             if ($online) {
                 $at = $status === 'late' ? $dueAt->modify('+1 day') : $dueAt->modify('-' . mt_rand(0, 2) . ' days');
-                $handed[] = ['assignment_id' => $id, 'student_id' => $kid['id'], 'parent_id' => $kid['parent_id'], 'file_path' => 'demo-files/' . $h['work'],
-                    'file_name' => strtolower($kid['firstName']) . '-' . substr($h['work'], 5), 'note' => $ours ? 'Ready for marking, thank you.' : ($d->pick(array_merge($words, [''])) ?: null),
+                $handed[] = ['assignment_id' => $id, 'student_id' => $kid['id'], 'parent_id' => $typed ? null : $kid['parent_id'], 'file_path' => 'demo-files/' . $h['work'],
+                    'file_name' => $typed ? 'Typed answer.txt' : strtolower($kid['firstName']) . '-' . substr($h['work'], 5), 'note' => $typed ? null : ($ours ? 'Ready for marking, thank you.' : ($d->pick(array_merge($words, [''])) ?: null)),
                     'submitted_at' => min($at->format('Y-m-d H:i:s'), $now)];
             }
             if (!$scored && !$online) {
@@ -366,6 +378,7 @@ return static function (DemoBuilder $d): void {
         ['The Honest Taxi Driver', 'demo-p5-reading-passage.pdf', 7, 'English Language', 'parents', 1, 2, 'Reading at home', 'A short story with new words and five questions.', 1],
         ['Sol-fa scale: d r m f s l t d', 'demo-solfa-scale.wav', 7, 'Creative Arts', 'parents', null, null, 'Tonic sol-fa', 'Play it and sing along.', 1],
         ['Algebra revision sheet', 'demo-jss2-algebra-notes.pdf', 10, 'Mathematics', 'parents', 2, 1, 'Algebraic expressions', 'Rules, short examples and practice with answers.', 1],
+        ['Fraction wall for the study table', 'demo-fraction-wall.png', 10, 'Mathematics', 'parents', 1, 3, 'Fractions', 'See at a glance which fractions are equal.', 1],
         ['Number practice at home', 'demo-p1-number-practice.pdf', 3, 'Mathematics', 'parents', null, null, 'Number practice', 'Ten minutes a day is enough.', 1],
         ['The hundred square', 'demo-hundred-square.png', 3, 'Mathematics', 'parents', 1, 2, 'Counting and writing 51 to 100', 'For counting on and back, and finding patterns.', 1],
         ['The cell: summary notes', 'demo-ss1-cell-notes.pdf', 12, 'Biology', 'parents', 1, 5, 'The cell', 'Read before the practical lesson.', 1],
@@ -376,6 +389,12 @@ return static function (DemoBuilder $d): void {
             '<p>Ten minutes of reading every day does more than one hour on Saturday.</p><ul><li>Sit side by side so you can both see the page.</li><li>Let your child point to each word.</li><li>If a word is hard, say the first sound and wait.</li><li>Talk about the pictures. Ask: "What do you think will happen next?"</li><li>Praise the effort, not only the right answers.</li></ul><p>Any language you speak at home is good for telling stories.</p>'],
         ['Words to know: fractions', '', 7, 'Mathematics', 'parents', 1, 8, 'Fractions', null, 1,
             '<table><tr><th>Word</th><th>Meaning</th></tr><tr><td>Numerator</td><td>The top number. How many parts we have.</td></tr><tr><td>Denominator</td><td>The bottom number. How many equal parts make a whole.</td></tr><tr><td>Improper fraction</td><td>The top number is bigger than the bottom one, such as 7/4.</td></tr><tr><td>Mixed number</td><td>A whole number and a fraction, such as 1 3/4.</td></tr><tr><td>LCM</td><td>The smallest number that two numbers divide into. We need it to add unlike fractions.</td></tr></table>'],
+        ['How to plan a story', '', 10, 'English Studies', 'parents', 1, 4, 'Essay writing', null, 1,
+            '<ol><li><strong>Beginning:</strong> who is in the story, where are they and when?</li><li><strong>Middle:</strong> what goes wrong? What do they try first?</li><li><strong>End:</strong> how is it solved, and what did they learn?</li></ol><p>Write one line for each part before you start. Read the story aloud when you finish: your ear finds mistakes that your eye misses.</p>'],
+        ['Living and non-living things: summary', '', 10, 'Basic Science', 'parents', 1, 2, 'Living things', null, 1,
+            '<p>All living things do these seven things:</p><ul><li><strong>M</strong>ovement</li><li><strong>R</strong>espiration: they get energy from food</li><li><strong>S</strong>ensitivity: they notice light, sound or touch</li><li><strong>G</strong>rowth</li><li><strong>R</strong>eproduction: they make young ones</li><li><strong>E</strong>xcretion: they get rid of waste</li><li><strong>N</strong>utrition: they feed</li></ul><p>The first letters spell MRS GREN. A car moves and uses fuel. Which of the seven can it not do?</p>'],
+        ['Words to know in Business Studies', '', 10, 'Business Studies', 'parents', 1, 6, 'Trade', null, 1,
+            '<table><tr><th>Word</th><th>Meaning</th></tr><tr><td>Producer</td><td>Grows or makes the goods.</td></tr><tr><td>Wholesaler</td><td>Buys in large amounts and sells to shops.</td></tr><tr><td>Retailer</td><td>Sells to people in small amounts.</td></tr><tr><td>Consumer</td><td>Uses the goods.</td></tr></table>'],
         ['Study plan for JSS 2', '', 10, null, 'parents', null, null, 'Study skills', null, null,
             '<h3>One week at a glance</h3><ul><li><strong>Monday and Thursday:</strong> Mathematics and Basic Science, 30 minutes each.</li><li><strong>Tuesday:</strong> English Studies and Social Studies.</li><li><strong>Wednesday:</strong> Business Studies and Basic Technology.</li><li><strong>Friday:</strong> finish homework, pack the bag, rest.</li></ul><p>Take a five minute break after every 25 minutes. Sleep for at least nine hours.</p>'],
         ['Ideas for the first ten minutes of a lesson', '', null, null, 'teachers', null, null, 'Teaching ideas', null, 1,
@@ -399,7 +418,7 @@ return static function (DemoBuilder $d): void {
         $by = $teacher === null ? $d->demoSuper : ($name === null ? $d->demoStaff : $subject[$class][$name]['teacher_id']);
         $rows[] = ['title' => $title, 'file_name' => $file === '' ? $title : substr($file, 5), 'file_path' => $file === '' ? '' : 'demo-files/' . $file, 'type' => $file === '' ? 'note' : $kinds[substr($file, -3)],
             'size' => $file === '' ? null : (int) @filesize($samples . $file), 'folder' => null, 'uploaded_by' => $by, 'permission' => $who === 'management' ? 'private' : 'public', 'uploaded_at' => $when,
-            'class' => $class ? $d->classes[$class]['class'] : null, 'subject' => $name, 'for_teachers' => $who === 'management' ? 0 : 1, 'for_parents' => $who === 'parents' ? 1 : 0, 'for_students' => 0,
+            'class' => $class ? $d->classes[$class]['class'] : null, 'subject' => $name, 'for_teachers' => $who === 'management' ? 0 : 1, 'for_parents' => $who === 'parents' ? 1 : 0, 'for_students' => $who === 'parents' ? 1 : 0,
             'audience' => $who, 'uploader_type' => $teacher === null ? 'super-admin' : 'staff', 'description' => $about, 'content' => $m[10] ?? null, 'topic' => $topic, 'term' => $t, 'week' => $w];
     }
     usort($rows, static fn($a, $b) => strcmp($a['uploaded_at'], $b['uploaded_at']));

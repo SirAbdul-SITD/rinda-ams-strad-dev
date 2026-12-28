@@ -7,6 +7,7 @@
  * Addresses are written from the super-admin/ folder. 'match' lists other pages that
  * belong to an item, so the right item is highlighted on them.
  */
+require_once __DIR__ . '/../../includes/student-portal.php';
 $locked = empty($GLOBALS['is_owner']); // system pages: main super admin account only
 
 return [
@@ -100,6 +101,7 @@ return [
             ['label' => 'Admitted Students', 'href' => 'academics/admissions.php', 'icon' => 'file-text'],
             ['label' => 'Admit New Student', 'href' => 'academics/admit_student.php', 'icon' => 'user-plus'],
             ['label' => 'Enroll into Islamiyyah', 'href' => 'academics/enroll_student.php', 'icon' => 'book-open'],
+            ...sp_school_menu($GLOBALS['pdo'] ?? null, 'super-admin', 'academics'),
             ['heading' => 'Leavers'],
             ['label' => 'Disable Students', 'href' => 'academics/disable-student.php', 'icon' => 'slash'],
             ['label' => 'Delete Students', 'href' => 'academics/delete-student.php', 'icon' => 'trash-2'],
@@ -139,6 +141,7 @@ return [
             ['label' => 'Add material', 'href' => 'lms/upload.php', 'icon' => 'plus'],
             ['heading' => 'Homework'],
             ['label' => 'Assignments', 'href' => 'lms/assignments.php', 'icon' => 'clipboard'],
+            ...sp_school_menu($GLOBALS['pdo'] ?? null, 'super-admin', 'learning'),
         ]],
 
         'messages' => ['label' => 'Messages', 'icon' => 'mail', 'menu' => [
@@ -203,6 +206,7 @@ return [
             ['label' => 'Academic Years', 'href' => 'settings/sessions.php', 'icon' => 'calendar'],
             ['label' => 'Grading', 'href' => 'settings/grading.php', 'icon' => 'award'],
             ['label' => 'Look & colours', 'href' => 'settings/appearance.php', 'icon' => 'droplet'],
+            ['label' => 'Student portal', 'href' => 'settings/student-portal.php', 'icon' => 'smartphone'],
             ['label' => 'Email design', 'href' => 'settings/email-design.php', 'icon' => 'mail'],
             ['label' => 'AI drafting', 'href' => 'settings/ai.php', 'icon' => 'zap', 'locked' => $locked],
             ['label' => 'SMS & WhatsApp', 'href' => 'settings/messaging.php', 'icon' => 'message-square', 'locked' => $locked],

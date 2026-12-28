@@ -55,7 +55,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
                 // Homework marks, handed-in work and fee notices sent to the parents are history
                 // too. These tables only exist once Assignments or the fee ledger has been used,
                 // so a missing table means none.
-                foreach (['assignment_scores' => 'homework marks', 'assignment_submissions' => 'homework handed in', 'parent_fee_notices' => 'fee notices sent to parents'] as $table => $label) {
+                foreach (['assignment_scores' => 'homework marks', 'assignment_submissions' => 'homework handed in', 'parent_fee_notices' => 'fee notices sent to parents',
+                    'cbt_attempts' => 'online tests', 'student_messages' => 'messages with teachers', 'library_loans' => 'library books', 'election_candidates' => 'a place in an election'] as $table => $label) {
                     try {
                         $c = $pdo->prepare("SELECT COUNT(*) FROM `$table` WHERE student_id = ?");
                         $c->execute([$id]);
@@ -72,8 +73,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
                     $result = ['type' => 'warning', 'message' => "$name has " . implode(', ', $found)
                         . ' on record, so they cannot be deleted. Use Disable Students instead to keep their history.'];
                 } else {
+                    require_once __DIR__ . '/../../includes/student-portal.php';
+                    $portalTables = !empty(sp_settings($pdo)['sp_tables']); // also when the portal is off again
                     $pdo->beginTransaction();
                     foreach (STUDENT_LINK_TABLES as $table) {
+                        $pdo->prepare("DELETE FROM `$table` WHERE student_id = ?")->execute([$id]);
+                    }
+                    // The sign-in and practice go too: a later student who gets the same number must not find them.
+                    foreach ($portalTables ? ['student_accounts', 'practice_rounds', 'student_badges', 'club_members'] : [] as $table) {
                         $pdo->prepare("DELETE FROM `$table` WHERE student_id = ?")->execute([$id]);
                     }
                     $pdo->prepare('DELETE FROM students WHERE id = ?')->execute([$id]);

@@ -1,7 +1,7 @@
 <?php
 // Which terms a parent can open for one of their children: only terms the school has released
-// (includes/result-release.php) that have marks or remarks. Read only.
-// The page that calls this has already checked that the child is the parent's own.
+// (includes/result-release.php) that have marks or remarks. Read only. The student portal uses the same rules (student/dashboard/results.php).
+// The page that calls this has already checked that the child is the parent's own, or the student who is signed in.
 require_once __DIR__ . '/../../includes/result-release.php';
 
 if (!function_exists('parent_result_terms')) {
@@ -50,5 +50,28 @@ if (!function_exists('parent_result_terms')) {
         }
         krsort($terms, SORT_STRING);
         return array_values($terms);
+    }
+
+    /** The report card in the school's own format, for a child and a term the page has already checked. Needs report-card-ui.php; $o is rf_options(). */
+    function parent_report_card_set(PDO $pdo, array $kid, string $session, int $term, array $o): array
+    {
+        $set = rc_print_set($pdo, [(int) $kid['id']], $session, $term, $o);
+        // Earlier terms the school has not released stay out: their totals, and anything worked out from them.
+        $closed = array_filter(range(1, $term), fn($t) => $t < $term && !release_open($pdo, result_term_classes($pdo, $kid, $session, $t)['class_id'], $session, $t));
+        if ($closed) {
+            foreach ($set['cards'] as &$c) {
+                $c['f']['cum_average'] = $c['f']['cum_position'] = '';
+                foreach (['main', 'second'] as $k) {
+                    foreach ($c[$k] ?? [] as $i => $_) {
+                        $c[$k][$i]['cum'] = $c[$k][$i]['cum_grade'] = '';
+                        foreach ($closed as $t) {
+                            $c[$k][$i]["t$t"] = '';
+                        }
+                    }
+                }
+            }
+            unset($c);
+        }
+        return $set;
     }
 }

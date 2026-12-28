@@ -400,6 +400,7 @@ if (!function_exists('acct_ensure')) {
             'Staff portal' => [['#0f766e', '#0ea5e9', '#6366f1'], 'Ready to', 'inspire today?'],
             'Admin portal' => [['#1e40af', '#0891b2', '#10b981'], 'Welcome back,', 'Admin'],
             'Super admin portal' => [['#3730a3', '#1A66E0', '#06b6d4'], 'Lead the', 'whole school'],
+            'Student portal' => [['#1d4ed8', '#7c3aed', '#db2777'], 'Your school,', 'in your pocket'],
             'Parent portal' => [['#c2410c', '#ec4899', '#8b5cf6'], 'Follow the', 'learning journey'],
         ];
         [$palette, $pre, $headline] = $looks[$portal] ?? [['#1A66E0', '#06b6d4', '#6366f1'], 'Welcome to', $portal];
@@ -416,14 +417,14 @@ if (!function_exists('acct_ensure')) {
                 .acct p { margin: 0 0 16px; line-height: 1.5; color: #374151; }
                 .acct p.muted { color: var(--muted); font-size: .95rem; }
                 .acct label { display: block; margin: 14px 0 6px; font-size: .85rem; font-weight: 700; color: #374151; }
-                .acct input[type=email], .acct input[type=password] { width: 100%; height: 52px; padding: 0 16px; border: 2px solid var(--line);
+                .acct input[type=email], .acct input[type=password], .acct input[type=text] { width: 100%; height: 52px; padding: 0 16px; border: 2px solid var(--line);
                   border-radius: 14px; font: inherit; font-size: 1rem; color: var(--ink); background: #fafbfc; transition: border-color .2s, box-shadow .2s; }
                 .acct input:focus { outline: none; border-color: var(--c2); background: #fff; box-shadow: 0 0 0 5px color-mix(in srgb, var(--c2) 16%, transparent); }
                 .acct form .btn { margin-top: 22px; }
                 .acct .msg { min-height: 0; margin: 0 0 14px; padding: 11px 14px; border-radius: 12px; text-align: left; font-size: .92rem; }
                 .acct .msg.ok { background: #ecfdf5; color: #047857; } .acct .msg.bad { background: #fef2f2; color: #b91c1c; }
                 .acct .links { margin-top: 18px; text-align: center; font-size: .92rem; color: var(--muted); }
-                .acct .links a { margin: 0 6px; color: var(--c1); font-weight: 700; text-decoration: none; } .acct .links a:hover { text-decoration: underline; }
+                .acct .links a { display: inline-block; padding: 10px 6px; margin: 0 2px; color: var(--c1); font-weight: 700; text-decoration: none; } .acct .links a:hover { text-decoration: underline; }
               </style>';
         render_login_page([
             'school' => $school,
@@ -433,6 +434,7 @@ if (!function_exists('acct_ensure')) {
             'headline' => $headline,
             'palette' => $palette,
             'card' => $card,
+            'logo' => $portal === 'Student portal' ? 'app.php?f=logo&v=' : null,
         ]);
     }
 

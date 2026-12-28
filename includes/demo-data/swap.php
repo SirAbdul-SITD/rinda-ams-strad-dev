@@ -64,9 +64,49 @@ function demo_swap_sweep(PDO $pdo): void
 {
     foreach (demo_swap_tables($pdo) as $t => $demo) {
         if ($demo && (demo_has_prefix($t, DEMO_NEW) || demo_has_prefix($t, DEMO_USED))) {
+            demo_swap_files($pdo, $t);
             $pdo->exec("DROP TABLE `$t`");
         }
     }
+}
+
+/**
+ * Deletes the files visitors made through this demo table, just before it is dropped: homework typed in a portal.
+ * Only names the app gives to such files, only from a table with the demo mark, and never one that another table still points to.
+ */
+function demo_swap_files(PDO $pdo, string $table): void
+{
+    [$name, $column, $like] = ['assignment_submissions' => ['assignment_submissions', 'file_path', '#^assignments/handed-in/hw_[0-9a-f]+\.[0-9]+\.\w{1,5}$#D'],
+        'cbt_questions' => ['cbt_questions', 'image', '#^cbt/q_[0-9a-f]{32}\.(jpg|png)$#D']][substr($table, strlen(DEMO_NEW))] ?? ['', '', ''];
+    if ($name === '') {
+        return;
+    }
+    try {
+        $files = preg_grep($like, $pdo->query("SELECT DISTINCT `$column` FROM `$table` WHERE `$column` IS NOT NULL")->fetchAll(PDO::FETCH_COLUMN));
+        foreach ($files ? array_diff_key(demo_swap_tables($pdo), [$table => 1]) : [] as $t => $demo) {
+            if (in_array($t, [$name, DEMO_REAL . $name, DEMO_NEW . $name, DEMO_USED . $name], true)) {
+                $files = array_diff($files, $pdo->query("SELECT `$column` FROM `$t` WHERE `$column` IS NOT NULL")->fetchAll(PDO::FETCH_COLUMN));
+            }
+        }
+        foreach ($files as $f) {
+            @unlink(__DIR__ . '/../../super-admin/lms/uploads/' . $f);
+        }
+    } catch (PDOException $e) {
+        error_log('demo files: ' . $e->getMessage()); // the files stay; the tables matter more
+    }
+}
+
+/** Takes the copies of the sample files (60-learning.php) out of the uploads again. A copy that is not the same as the sample stays. */
+function demo_samples_remove(): void
+{
+    $copies = __DIR__ . '/../../super-admin/lms/uploads/demo-files/';
+    foreach (is_dir($copies) ? glob(__DIR__ . '/../../super-admin/lms/demo-files/demo-*') : [] as $f) {
+        $copy = $copies . basename($f);
+        if (is_file($copy) && md5_file($copy) === md5_file($f)) {
+            @unlink($copy);
+        }
+    }
+    @rmdir($copies); // only when it is empty
 }
 
 /** Holds everyone else off for a few seconds, so that no page is halfway through a save during the swap. */
@@ -296,7 +336,7 @@ function demo_turn_off(PDO $pdo): int
         $GLOBALS['demo_on'] = false;
         // The own data is back. Nothing below may make that look like a failure.
         $missed = 0;
-        foreach (['demo_logo_swap' => [false], 'demo_missed_messages' => [$pdo], 'demo_swap_sweep' => [$pdo]] as $f => $args) {
+        foreach (['demo_logo_swap' => [false], 'demo_missed_messages' => [$pdo], 'demo_swap_sweep' => [$pdo], 'demo_samples_remove' => []] as $f => $args) {
             try {
                 $r = $f(...$args);
                 $missed = $f === 'demo_missed_messages' ? $r : $missed;

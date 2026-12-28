@@ -13,8 +13,9 @@
  *                      optional C.A. column (assessment_types.assessment_id)
  *   assignment_scores  one row per pupil: status (done/late/missing/excused),
  *                      score, comment
- *   assignment_submissions  work a parent handed in online for a pupil: one
- *                      file (and note) per pupil, replaceable until it is marked
+ *   assignment_submissions  work a parent or the student handed in online: one
+ *                      file (and note) per pupil, replaceable until it is marked;
+ *                      an answer typed on the page is kept as a .txt file
  *
  * Attachments are stored under super-admin/lms/uploads/assignments/ and are
  * only served through pages that check who is asking (asg_stream).
@@ -23,6 +24,8 @@
 require_once __DIR__ . '/lms-materials.php';
 
 if (!function_exists('asg_ensure')) {
+    /** Longest answer a student may type, in letters. */
+    define('ASG_TYPED_MAX', 20000);
     define('ASG_STATUSES', ['done' => 'Handed in', 'late' => 'Handed in late', 'missing' => 'Not handed in', 'excused' => 'Excused']);
 
     function asg_ensure(PDO $pdo): void
@@ -583,6 +586,32 @@ if (!function_exists('asg_ensure')) {
         return [$ok, $fail, $none];
     }
 
+    /**
+     * A notice on the phones of the students who have this homework, or only of those in $ids. Nothing happens while
+     * the student portal is off. Never put a mark in it.
+     */
+    function asg_push_students(PDO $pdo, array $row, string $title, string $body, ?array $ids = null): void
+    {
+        try {
+            require_once __DIR__ . '/student-portal.php';
+            if (!($classes = sp_classes($pdo))) {
+                return;
+            }
+            $st = $pdo->prepare('SELECT s.id, s.class_id FROM students s JOIN student_accounts a ON a.student_id = s.id AND a.blocked = 0
+                                  WHERE s.status = 1 AND ? IN (s.class_id, s.`2ndClass_id`)');
+            $st->execute([(int) $row['class_id']]);
+            $to = [];
+            foreach ($st->fetchAll(PDO::FETCH_KEY_PAIR) as $id => $class) {
+                if (in_array((int) $class, $classes, true) && ($ids === null || in_array((int) $id, $ids, true))) {
+                    $to[] = (int) $id;
+                }
+            }
+            sp_push($pdo, $to, $title, $body, 'dashboard/homework.php');
+        } catch (Throwable $e) {
+            error_log('homework notice to students: ' . $e->getMessage()); // the homework itself is saved
+        }
+    }
+
     /** A parent's children (active, with a class), each with their assignments and scores. */
     function asg_parent_children(PDO $pdo, int $parentId): array
     {
@@ -591,6 +620,15 @@ if (!function_exists('asg_ensure')) {
               WHERE ps.parent_id = ? AND ps.status = 1 AND s.status = 1 ORDER BY s.firstName");
         $st->execute([$parentId]);
         $kids = $st->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($kids as &$k) {
+            $k['assignments'] = asg_for_student($pdo, $k);
+        }
+        return $kids;
+    }
+
+    /** The homework of one pupil ($k: id, class_id, 2ndClass_id), with their mark and what they handed in. */
+    function asg_for_student(PDO $pdo, array $k): array
+    {
         $q = $pdo->prepare("SELECT a.*, sb.subject, CONCAT(t.first_name, ' ', t.last_name) AS teacher, x.status AS my_status, x.score AS my_score, x.comment AS my_comment,
                     u.id AS sub_id, u.file_name AS sub_name, u.note AS sub_note, u.submitted_at AS sub_at
                FROM assignments a JOIN subjects sb ON sb.id = a.subject_id LEFT JOIN staffs t ON t.id = a.teacher_id
@@ -600,11 +638,8 @@ if (!function_exists('asg_ensure')) {
               ORDER BY a.due_date < CURDATE(), CASE WHEN a.due_date < CURDATE() THEN NULL ELSE a.due_date END, a.due_date DESC, a.id DESC");
         // Homework set in an earlier year for last year's pupils of the class is not this child's.
         [$session] = asg_current_term($pdo);
-        foreach ($kids as &$k) {
-            $q->execute([(int) $k['id'], (int) $k['id'], (int) $k['class_id'], (int) $k['2ndClass_id'], $session]);
-            $k['assignments'] = $q->fetchAll(PDO::FETCH_ASSOC);
-        }
-        return $kids;
+        $q->execute([(int) $k['id'], (int) $k['id'], (int) $k['class_id'], (int) $k['2ndClass_id'], $session]);
+        return $q->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /** True if the parent has an active child in the assignment's class. */
@@ -657,7 +692,7 @@ if (!function_exists('asg_ensure')) {
         return $st->fetch(PDO::FETCH_ASSOC) ?: null;
     }
 
-    /** True once the teacher has given a score; the parent can no longer change what was handed in. */
+    /** True once the teacher has given a score; the family can no longer change what was handed in. */
     function asg_is_marked(PDO $pdo, int $assignmentId, int $studentId): bool
     {
         $st = $pdo->prepare('SELECT score FROM assignment_scores WHERE assignment_id = ? AND student_id = ?');
@@ -667,25 +702,86 @@ if (!function_exists('asg_ensure')) {
     }
 
     /**
-     * A parent hands in (or replaces) a pupil's work. Ticks "Handed in" (or "late")
-     * on the marking sheet when the teacher has not set a status yet.
+     * Homework may only be a picture, a PDF or an office/text document (what the
+     * forms offer). The shared upload check only refuses web scripts, so a family
+     * could hand in a program (.scr, .vbs, .jar ...) which the teacher then
+     * downloaded under the assignment's name. Returns the message to show, or null.
      */
-    function asg_submit(PDO $pdo, array $row, int $studentId, int $parentId, ?array $file, string $note): void
+    function asg_file_problem(?array $f): ?string
     {
+        if ($f && in_array($f['error'] ?? -1, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+            // Bigger than this server takes for one file (php.ini): say so, with the limit.
+            $raw = trim((string) ini_get('upload_max_filesize'));
+            $unit = strtoupper(substr($raw, -1));
+            $bytes = (float) $raw * ($unit === 'G' ? 1073741824 : ($unit === 'M' ? 1048576 : ($unit === 'K' ? 1024 : 1)));
+            return 'That file is too large: this server accepts files up to '
+                . ($bytes >= 1048576 ? round($bytes / 1048576, 1) . ' MB' : max(1, (int) round($bytes / 1024)) . ' KB')
+                . '. Please choose a smaller file. Nothing was handed in.';
+        }
+        if (!$f || ($f['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file((string) ($f['tmp_name'] ?? ''))) {
+            return null; // asg_submit() reports a missing or failed upload
+        }
+        $msg = 'Please hand in a photo, a PDF, or a Word, Excel, PowerPoint or text file.';
+        $ext = strtolower(pathinfo((string) ($f['name'] ?? ''), PATHINFO_EXTENSION));
+        $images = ['jpg', 'jpeg', 'jfif', 'png', 'gif', 'webp', 'bmp', 'tif', 'tiff', 'heic', 'heif', 'avif'];
+        if (!in_array($ext, $images, true) && !in_array($ext, ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt'], true)) {
+            return $msg;
+        }
+        $mime = (string) (@(new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']) ?: '');
+        if ($mime === '') { // the web host's open_basedir leaves out the folder where uploads arrive
+            $msg = 'The server of the school cannot read photos and PDF files at the moment. Please tell the school. Nothing was handed in.';
+        }
+        if (in_array($ext, $images, true)) {
+            $isPicture = strpos($mime, 'image/') === 0 && $mime !== 'image/svg+xml';
+            // Some servers do not recognise iPhone HEIC photos.
+            return ($isPicture || (in_array($ext, ['heic', 'heif', 'avif'], true) && $mime === 'application/octet-stream')) ? null : $msg;
+        }
+        if ($ext === 'pdf') {
+            return $mime === 'application/pdf' ? null : $msg;
+        }
+        // Office and text files: never a program under a document's name.
+        return preg_match('#^application/(x-dosexec|x-executable|x-sharedlib|x-mach-binary|x-msdownload)#', $mime) ? $msg : null;
+    }
+
+    /** A written answer (.txt) as text to show on the page, or null when the work is another kind of file. */
+    function asg_typed_text(array $sub): ?string
+    {
+        $path = (string) ($sub['file_path'] ?? '');
+        if (!preg_match('/\.txt$/i', $path) || ($abs = lms_file_abs(['file_path' => $path])) === '' || filesize($abs) > ASG_TYPED_MAX * 4) {
+            return null;
+        }
+        $text = (string) file_get_contents($abs);
+        return mb_check_encoding($text, 'UTF-8') ? $text : null;
+    }
+
+    /**
+     * A parent (or the student: $parentId null) hands in or replaces a pupil's work: a file, or with $typed an
+     * answer written on the page. Ticks "Handed in" (or "late") on the marking sheet when the teacher has not
+     * set a status yet.
+     */
+    function asg_submit(PDO $pdo, array $row, int $studentId, ?int $parentId, ?array $file, string $note, string $typed = ''): void
+    {
+        $typed = trim(str_replace(["\r\n", "\r"], "\n", $typed));
         if (asg_is_marked($pdo, (int) $row['id'], $studentId)) {
             throw new RuntimeException('This has already been marked, so it can no longer be changed.');
         }
-        if (!$file || $file['error'] === UPLOAD_ERR_NO_FILE) {
+        $noFile = !$file || $file['error'] === UPLOAD_ERR_NO_FILE;
+        if ($typed !== '') {
+            if (!$noFile) {
+                throw new RuntimeException('Choose a file or type the answer, not both.');
+            }
+            if (!mb_check_encoding($typed, 'UTF-8') || mb_strlen($typed) > ASG_TYPED_MAX) {
+                throw new RuntimeException('The answer is too long. Use ' . number_format(ASG_TYPED_MAX) . ' letters at most.');
+            }
+        } elseif ($noFile) {
             throw new RuntimeException('Choose the file to hand in (a photo of the work, a PDF or a document).');
-        }
-        if ($file['error'] !== UPLOAD_ERR_OK) {
+        } elseif ($file['error'] !== UPLOAD_ERR_OK) {
             throw new RuntimeException($file['error'] === UPLOAD_ERR_INI_SIZE ? "The file is larger than the server's upload limit." : 'The file could not be uploaded. Please try again.');
-        }
-        if ($file['size'] > 20 * 1024 * 1024) {
+        } elseif ($file['size'] > 20 * 1024 * 1024) {
             throw new RuntimeException('The file is too large (20MB at most).');
         }
         try {
-            $ext = lms_check_upload_name((string) $file['name']);
+            $ext = $typed !== '' ? 'txt' : lms_check_upload_name((string) $file['name']);
             $dir = lms_ensure_dir('assignments/handed-in');
             // Pupils' work is only served through pages that check who is asking.
             if (!is_file($dir . '.htaccess')) {
@@ -695,10 +791,12 @@ if (!function_exists('asg_ensure')) {
             throw new RuntimeException($e->getMessage());
         }
         $path = 'assignments/handed-in/' . uniqid('hw_', true) . '.' . $ext;
-        if (!move_uploaded_file($file['tmp_name'], $dir . basename($path))) {
+        $saved = $typed !== '' ? file_put_contents($dir . basename($path), $typed) === strlen($typed) : move_uploaded_file($file['tmp_name'], $dir . basename($path));
+        if (!$saved) {
+            lms_delete_file($path); // half a file, when the disk is full
             throw new RuntimeException('Failed to save the file on the server.');
         }
-        $name = mb_substr(basename(str_replace('\\', '/', (string) $file['name'])), 0, 255);
+        $name = $typed !== '' ? 'Typed answer.txt' : mb_substr(basename(str_replace('\\', '/', (string) $file['name'])), 0, 255);
         $note = mb_substr(trim($note), 0, 500);
         $old = asg_submission($pdo, (int) $row['id'], $studentId);
         if ($note === '' && $old) {
@@ -729,7 +827,7 @@ if (!function_exists('asg_ensure')) {
                 $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)')
                     ->execute([(int) $row['teacher_id'], 'Homework handed in: ' . $row['title'],
                         $who . ' (' . trim((string) $row['class']) . ') ' . ($old ? 'replaced their work' : 'handed in work') . ' for "' . $row['title'] . '" (' . trim((string) $row['subject']) . "):\n"
-                        . $name . ($note !== '' ? "\n\nNote from the parent: " . $note : '') . "\n\nOpen Assignments to see it and give a score."]);
+                        . $name . ($note !== '' ? "\n\nNote from the " . ($parentId ? 'parent' : 'student') . ': ' . $note : '') . "\n\nOpen Assignments to see it and give a score."]);
                 require_once __DIR__ . '/push.php';
                 push_staff_inbox($pdo, [$row['teacher_id']]);
             } catch (PDOException $e) {
@@ -748,7 +846,7 @@ if (!function_exists('asg_ensure')) {
         }
     }
 
-    /** A parent takes back what they handed in (only before it is marked). */
+    /** Takes back what was handed in (only before it is marked). */
     function asg_unsubmit(PDO $pdo, array $row, int $studentId): void
     {
         if (asg_is_marked($pdo, (int) $row['id'], $studentId)) {
@@ -782,7 +880,7 @@ if (!function_exists('asg_ensure')) {
                 exit;
             }
             lms_stream(['file_path' => $sub['file_path'], 'file_name' => $sub['file_name'] ?: basename((string) $sub['file_path']),
-                'title' => $row['title'], 'type' => 'document'], $download);
+                'title' => $row['title'], 'type' => 'document'], $download, true);
             return;
         }
         asg_stream($row, $download);

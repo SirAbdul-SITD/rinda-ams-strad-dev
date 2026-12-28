@@ -10,6 +10,9 @@
  *   - dates are worked out from $d->today, so the school always looks lived-in.
  *   - nobody is real: names are common ones put together at random, emails end in example.com,
  *     phone numbers start 0800 000 or 0800 001.
+ *   - files: only samples from super-admin/lms/demo-files/, named demo-* (60-learning.php copies them to the uploads). Nothing else is written.
+ *   - a part may use functions of the app that work on what they are given, never one that takes the database: it would read and
+ *     change the website's own tables.
  */
 declare(strict_types=1);
 
@@ -18,6 +21,9 @@ final class DemoBuilder
     /** Password hashes: the public demo password, and one nobody knows (everyone else in the school). */
     const HASH_DEMO = '$2y$10$rajBXPGI1dQYTlsbFiHwoOrRF9qWC642yvvx.0j646q3nB6Vmdr6y';
     const HASH_NONE = '$2y$10$d7GhucQSOOtX2PdqC3PcPOzqrOaFOg4kb0K105uhJcFJGloYX4x9.';
+
+    /** Of DEMO_PIN, the demo student's PIN. */
+    const HASH_PIN = '$2y$10$D8fBE6sE00xapiZMzZHhj.AWvWihEubjTnWxocliEGG6xLbpFXnjS';
 
     // Real uploads are named after ids (uploads/student-profiles/1039.jpg), so demo people start far above them.
     const STAFF_BASE = 90000;

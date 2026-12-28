@@ -13,6 +13,7 @@
  * their own materials. Management (admin, super admin) sees and manages all.
  */
 
+require_once __DIR__ . '/student-portal.php';
 require_once __DIR__ . '/lms-materials.php';
 require_once __DIR__ . '/upload-limit.php';
 
@@ -126,7 +127,7 @@ if (!function_exists('lms_portal_post')) {
     {
         // A plain list uses each item as its value; a keyed array (terms, weeks:
         // keys "1".."15", which PHP stores as ints) uses the key.
-        $list = array_is_list($items);
+        $list = $items === [] || array_keys($items) === range(0, count($items) - 1);
         $html = '<option value="">' . lms_portal_h($blank) . '</option>';
         foreach ($items as $k => $i) {
             $v = $list ? (string) $i : (string) $k;
@@ -283,6 +284,7 @@ if (!function_exists('lms_portal_post')) {
               </div>
               <div class="mt-2 mt-md-0 text-nowrap">
                 <?= lms_audience_badge($r['audience'] ?? null) ?>
+<?php if (!empty($r['for_students']) && sp_ready($pdo)): ?><span class="badge badge-success"><span class="fe fe-book-open mr-1"></span>Students</span><?php endif; ?>
                 <a class="btn btn-sm btn-outline-secondary ml-2" href="<?= $h($open) ?>" target="_blank" rel="noopener"><?= $r['type'] === 'link' ? 'Visit' : 'Open' ?></a>
                 <?php if ($isFile): ?><a class="btn btn-sm btn-outline-secondary" href="<?= $h($open) ?>&amp;download=1">Download</a><?php endif; ?>
                 <?php if ($can): ?><button type="button" class="btn btn-sm btn-outline-primary" onclick="var e=document.getElementById('lmsEdit<?= $id ?>');e.hidden=!e.hidden">Edit</button><?php endif; ?>

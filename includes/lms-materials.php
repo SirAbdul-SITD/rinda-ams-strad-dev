@@ -8,6 +8,10 @@
  *   teachers    management and every teacher in the staff portal
  *   parents     the above, plus parents whose child is in the file's class
  *               (parent portal > Learning Materials)
+ * Beside that, the uploader may tick "Also show to students" (files.for_students):
+ * the students of the file's class then see it in the student portal, whatever
+ * the audience is. The tick is only offered while the student portal is on.
+ *
  * Rows from before this column existed have audience NULL and are treated as
  * "teachers", which is what teachers could already see.
  *
@@ -192,14 +196,13 @@ if (!function_exists('lms_ensure')) {
         return '<span class="badge badge-' . $tone . '"><span class="fe fe-' . $icon . ' mr-1"></span>' . lms_audience_label($a) . '</span>';
     }
 
-    /** Old columns kept in step for anything that still reads them. */
+    /** Old columns kept in step for anything that still reads them. (for_students is the uploader's own choice: lms_students_choice) */
     function lms_legacy_columns(string $a): array
     {
         return [
             'permission' => $a === 'management' ? 'private' : 'public',
             'for_teachers' => $a === 'management' ? 0 : 1,
             'for_parents' => $a === 'parents' ? 1 : 0,
-            'for_students' => 0,
         ];
     }
 
@@ -224,6 +227,48 @@ if (!function_exists('lms_ensure')) {
                 . '<span class="d-block small text-muted">' . htmlspecialchars($help) . '</span></label></div>';
         }
         return $html . '</fieldset>';
+    }
+
+    /** 1 or 0 as ticked in "Also show to students", or $now when the form did not offer it (student portal off). */
+    function lms_students_choice(array $post, int $now = 0): int
+    {
+        return isset($post['students_asked']) ? (int) !empty($post['for_students']) : $now;
+    }
+
+    /**
+     * Adds "Also show to students" after each "Who can see this?" of the add and edit forms, which are made by
+     * includes/lms-portal.php. Changes nothing while the student portal is off.
+     */
+    function lms_students_field(PDO $pdo, string $html): string
+    {
+        require_once __DIR__ . '/student-portal.php';
+        if (!sp_ready($pdo)) {
+            return $html;
+        }
+        $on = array_flip($pdo->query('SELECT id FROM files WHERE for_students = 1')->fetchAll(PDO::FETCH_COLUMN));
+        $draft = !empty($_SESSION['lms_draft_students']); // the add form comes back after a mistake in it
+        unset($_SESSION['lms_draft_students']);
+        $id = 0; // of the material whose edit form this is; 0 in the add form
+        return preg_replace_callback('#<input type="hidden" name="id" value="(\d+)">|<legend[^>]*>Who can see this\?</legend>.*?</fieldset>#s', static function (array $m) use (&$id, $on, $draft): string {
+            if (isset($m[1])) {
+                $id = (int) $m[1];
+                return $m[0];
+            }
+            return $m[0] . '<div class="form-group mb-3"><input type="hidden" name="students_asked" value="1"><div class="custom-control custom-checkbox">'
+                . '<input type="checkbox" class="custom-control-input" id="forStudents' . $id . '" name="for_students" value="1"' . (($id ? isset($on[$id]) : $draft) ? ' checked' : '') . '>'
+                . '<label class="custom-control-label" for="forStudents' . $id . '"><strong>Also show to students</strong>'
+                . '<span class="d-block small text-muted">Students of the selected class see it in the student portal. With no class selected, every student sees it.</span></label></div></div>';
+        }, $html) ?? $html;
+    }
+
+    /** Files a student may see: those shown to students, of the student's own classes or of no class (whole school). */
+    function lms_student_files(PDO $pdo, array $student, ?int $onlyId = null): array
+    {
+        $st = $pdo->prepare("SELECT f.* FROM files f WHERE f.for_students = 1
+                AND (f.class IS NULL OR TRIM(f.class) = '' OR TRIM(f.class) IN (SELECT TRIM(c.class) FROM classes c WHERE c.id IN (?, ?)))"
+            . ($onlyId !== null ? ' AND f.id = ?' : '') . ' ORDER BY f.subject, f.uploaded_at DESC, f.id DESC');
+        $st->execute(array_merge([(int) $student['class_id'], (int) $student['2ndClass_id']], $onlyId !== null ? [$onlyId] : []));
+        return $st->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /** SQL condition (on alias f) for what a teacher may see; bind the staff id once. */
@@ -321,8 +366,9 @@ if (!function_exists('lms_ensure')) {
      * Sends a file the caller has already checked access to. Pictures, PDFs,
      * audio, video and plain text open in the browser unless $download; other
      * types always download. Supports byte ranges so videos can be scrubbed.
+     * $private: the browser keeps no copy (a student's own work on a shared computer).
      */
-    function lms_stream(array $row, bool $download = false): void
+    function lms_stream(array $row, bool $download = false, bool $private = false): void
     {
         $path = (string) ($row['file_path'] ?? '');
         if (($row['type'] ?? '') === 'note') {
@@ -355,6 +401,11 @@ if (!function_exists('lms_ensure')) {
         $inlineOk = preg_match('#^(image/(jpeg|png|gif|webp|bmp)|video/|audio/|application/pdf$|text/plain$)#', $mime);
         $name = (string) ($row['file_name'] ?? '') ?: basename($abs);
         $ext = strtolower(pathinfo($abs, PATHINFO_EXTENSION));
+        if ($ext === 'txt' && filesize($abs) <= 1048576 && mb_check_encoding((string) file_get_contents($abs), 'UTF-8')) {
+            // Always plain text, also when an answer about HTML looks like a web page; and letters like ọ come out right.
+            $inlineOk = true;
+            $mime = 'text/plain; charset=utf-8';
+        }
         if (!preg_match('/\.' . preg_quote($ext, '/') . '$/i', $name) && $ext !== '') {
             $name .= '.' . $ext;
         }
@@ -385,7 +436,7 @@ if (!function_exists('lms_ensure')) {
         header('X-Content-Type-Options: nosniff');
         header('Accept-Ranges: bytes');
         header('Content-Length: ' . ($end - $start + 1));
-        header('Cache-Control: private, max-age=3600');
+        header('Cache-Control: ' . ($private ? 'private, no-store' : 'private, max-age=3600'));
         header('Content-Disposition: ' . ($download || !$inlineOk ? 'attachment' : 'inline') . '; filename="' . addcslashes($nice, '"\\') . '"; filename*=UTF-8\'\'' . rawurlencode($nice));
         $fh = fopen($abs, 'rb');
         fseek($fh, $start);
@@ -408,6 +459,7 @@ if (!function_exists('lms_ensure')) {
     function lms_save_upload(PDO $pdo, ?array $file, array $post, string $uploaderType, int $uploaderId): int
     {
         lms_ensure($pdo);
+        $_SESSION['lms_draft_students'] = lms_students_choice($post); // for lms_students_field when the form comes back
         $title = mb_substr(trim((string) ($post['name'] ?? '')), 0, 255);
         if ($title === '') {
             throw new RuntimeException('Please enter a title.');
@@ -483,12 +535,13 @@ if (!function_exists('lms_ensure')) {
                     class, subject, audience, for_teachers, for_parents, for_students, topic, term, week, description)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
                 ->execute([$title, basename((string) $file['name']), $rel, $category, (int) $file['size'], $folderId, $uploaderId, $uploaderType,
-                    $legacy['permission'], $class ?: null, $subject ?: null, $audience, $legacy['for_teachers'], $legacy['for_parents'], 0,
+                    $legacy['permission'], $class ?: null, $subject ?: null, $audience, $legacy['for_teachers'], $legacy['for_parents'], lms_students_choice($post),
                     lms_field($post, 'topic', 255), $term, $week, lms_field($post, 'description', 2000)]);
         } catch (Throwable $e) {
             lms_delete_file($rel);
             throw $e;
         }
+        unset($_SESSION['lms_draft_students']);
         return (int) $pdo->lastInsertId();
     }
 
@@ -523,14 +576,15 @@ if (!function_exists('lms_ensure')) {
         [$term, $week] = lms_term_week($post);
         $pdo->prepare('INSERT INTO files (title, file_name, file_path, type, size, uploaded_by, uploader_type, permission, class, subject,
                 audience, for_teachers, for_parents, for_students, topic, term, week, description, content)
-                VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?)')
+                VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
             ->execute([$title, $title, mb_substr($url, 0, 2000), $kind, $uploaderId, $uploaderType, $legacy['permission'], $class,
-                lms_field($post, 'subject', 255), $audience, $legacy['for_teachers'], $legacy['for_parents'],
+                lms_field($post, 'subject', 255), $audience, $legacy['for_teachers'], $legacy['for_parents'], lms_students_choice($post),
                 lms_field($post, 'topic', 255), $term, $week, lms_field($post, 'description', 2000), $content]);
+        unset($_SESSION['lms_draft_students']);
         return (int) $pdo->lastInsertId();
     }
 
-    /** Change title / class / subject / audience. */
+    /** Change title / class / subject / audience / shown to students. */
     function lms_update(PDO $pdo, int $id, array $post): void
     {
         $title = mb_substr(trim((string) ($post['title'] ?? '')), 0, 255);
@@ -543,9 +597,9 @@ if (!function_exists('lms_ensure')) {
             throw new RuntimeException('Choose the class whose parents should see this.');
         }
         // Check the address or the text first, so a mistake there changes nothing.
-        $st = $pdo->prepare('SELECT type FROM files WHERE id = ?');
+        $st = $pdo->prepare('SELECT type, for_students FROM files WHERE id = ?');
         $st->execute([$id]);
-        $type = $st->fetchColumn();
+        [$type, $students] = $st->fetch(PDO::FETCH_NUM) ?: ['', 0];
         $url = trim((string) ($post['url'] ?? ''));
         if ($type === 'link' && isset($post['url']) && (!preg_match('#^https?://#i', $url) || !filter_var($url, FILTER_VALIDATE_URL))) {
             throw new RuntimeException('Enter a full web address starting with https://.');
@@ -555,10 +609,10 @@ if (!function_exists('lms_ensure')) {
         }
         $legacy = lms_legacy_columns($audience);
         [$term, $week] = lms_term_week($post);
-        $pdo->prepare('UPDATE files SET title = ?, class = ?, subject = ?, audience = ?, permission = ?, for_teachers = ?, for_parents = ?, for_students = 0,
+        $pdo->prepare('UPDATE files SET title = ?, class = ?, subject = ?, audience = ?, permission = ?, for_teachers = ?, for_parents = ?, for_students = ?,
                 topic = ?, term = ?, week = ?, description = ? WHERE id = ?')
             ->execute([$title, $class ?: null, mb_substr(trim((string) ($post['subject'] ?? '')), 0, 255) ?: null, $audience,
-                $legacy['permission'], $legacy['for_teachers'], $legacy['for_parents'],
+                $legacy['permission'], $legacy['for_teachers'], $legacy['for_parents'], lms_students_choice($post, (int) $students),
                 lms_field($post, 'topic', 255), $term, $week, lms_field($post, 'description', 2000), $id]);
         if ($type === 'link' && isset($post['url'])) {
             $pdo->prepare('UPDATE files SET file_path = ? WHERE id = ?')->execute([mb_substr($url, 0, 2000), $id]);
