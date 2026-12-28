@@ -121,7 +121,7 @@ $item = static function (array $a, string $group) use ($pdo, $user_id, $said, $f
       <?= $hidden ?>
       <div class="hw-how" role="radiogroup" aria-label="How do you want to hand in?">
         <label><input type="radio" name="how" value="file"<?= $type ? '' : ' checked' ?>><span><i class="fe fe-camera" aria-hidden="true"></i> Photo or file</span></label>
-        <label><input type="radio" name="how" value="type"<?= $type ? ' checked' : '' ?>><span><i class="fe fe-type" aria-hidden="true"></i> Type the answer</span></label>
+        <label><input type="radio" name="how" value="type"<?= $type ? ' checked' : '' ?>><span><i class="fe fe-type" aria-hidden="true"></i> Type answer</span></label>
       </div>
       <div data-how="file">
         <?php if ($noFiles): ?><p class="text-muted">Files cannot be uploaded in the demo. Type an answer to try it.</p><?php endif; ?>

@@ -35,7 +35,8 @@ $extraHead = timetable_css() . '<style>
   .tt-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:.375rem;margin-bottom:1rem}
   .tt-tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;border:1px solid var(--border-2);border-radius:var(--r-md);background:var(--surface);color:var(--text-2);font-weight:500;line-height:1.25;text-decoration:none}
   .tt-tabs a[aria-current]{background:var(--accent-subtle-2);border-color:var(--accent-line);color:var(--accent-text)}
-  .tt-tabs small{min-height:1.1em}.tt-day-list .is-break{padding-top:.375rem;padding-bottom:.375rem;color:var(--text-2)}
+  .tt-day-list .is-break{padding-top:.375rem;padding-bottom:.375rem;color:var(--text-2)}
+  .block .tt-table th,.block .tt-table td{min-width:0;padding:.625rem .375rem;font-size:.8125rem}.tt-table small,.tt-table .small{font-size:.75rem}.block .tt-table .tt-day{min-width:0;padding-left:.75rem}.tt-table th small{display:block;white-space:normal}
   .tt-table tbody tr:nth-child(' . $today . ') .tt-day{color:var(--accent-text)}'
     . ($col && isset(TIMETABLE_DAYS[$today]) ? '.tt-table tbody tr:nth-child(' . $today . ')>:nth-child(' . $col . '){background:var(--accent-subtle);box-shadow:inset 0 0 0 2px var(--accent)}' : '') . '</style>';
 $extraScripts = <<<'JS'

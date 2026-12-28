@@ -376,7 +376,8 @@ if (!function_exists('asg_ui_post')) {
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12">
-<style>@media print{.sidebar-left,.topnav,.asg-noprint,.alert{display:none!important}.main-content{margin:0!important;padding:0!important}}</style>
+<style>.asg-answer>td{border-top:0!important;padding-top:0}.asg-answer summary{padding:.5rem 0;color:var(--accent-text);cursor:pointer}.asg-answer div{max-width:80ch;max-height:60vh;overflow:auto;padding:.75rem 1rem;border-radius:var(--r-md);background:var(--surface-2);white-space:pre-wrap;overflow-wrap:anywhere}
+@media print{.sidebar-left,.topnav,.asg-noprint,.alert{display:none!important}.main-content{margin:0!important;padding:0!important}}</style>
     <div class="d-flex flex-wrap align-items-center my-3 asg-noprint">
       <div class="mr-auto"><a class="small" href="<?= asg_h($viewer['self']) ?>"><span class="fe fe-arrow-left"></span> All assignments</a>
         <h2 class="page-title mb-0"><?= asg_h($row['title']) ?></h2>
@@ -430,16 +431,15 @@ if (!function_exists('asg_ui_post')) {
                       <div class="small mt-1"><a href="<?= asg_h($viewer['file'] . '?id=' . $id . '&student=' . $sid) ?>" target="_blank" rel="noopener"><span class="fe fe-paperclip mr-1"></span>Handed in online</a>
                         <span class="text-muted"><?= asg_h(date('j M, H:i', strtotime((string) $u['submitted_at']))) ?></span>
                         <?= $u['note'] ? '<div class="text-muted" style="white-space:pre-wrap">"' . asg_h($u['note']) . '"</div>' : '' ?></div>
-                      <?php if (($typed = asg_typed_text($u)) !== null): ?>
-                        <details class="mt-1"><summary class="small" style="cursor:pointer">Read the answer</summary>
-                          <div class="border rounded p-2 mt-1" style="white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch;max-height:60vh;overflow:auto"><?= asg_h($typed) ?></div></details>
-                      <?php endif; ?>
                     <?php endif; ?></td>
                   <td><select class="custom-select custom-select-sm asg-status" name="status[<?= $sid ?>]" aria-label="Status for <?= asg_h($p['name']) ?>"><option value="">–</option>
                     <?php foreach (ASG_STATUSES as $k => $label): ?><option value="<?= $k ?>"<?= $p['status'] === $k ? ' selected' : '' ?>><?= asg_h($label) ?></option><?php endforeach; ?></select></td>
                   <td><input class="form-control form-control-sm" name="score[<?= $sid ?>]" placeholder="Score" inputmode="decimal" value="<?= $p['score'] !== null ? $fmt($p['score']) : '' ?>" aria-label="Score for <?= asg_h($p['name']) ?>"></td>
                   <td style="min-width:180px"><input class="form-control form-control-sm" name="comment[<?= $sid ?>]" placeholder="<?= $forWhom ?>" maxlength="500" value="<?= asg_h($p['comment'] ?? '') ?>" aria-label="Comment for <?= asg_h($p['name']) ?>"></td>
                 </tr>
+                <?php if (isset($subs[$sid]) && ($typed = asg_typed_text($subs[$sid])) !== null): ?>
+                  <tr class="asg-answer"><td colspan="4"><details><summary>Read <?= asg_h($p['name']) ?>'s answer</summary><div><?= asg_h($typed) ?></div></details></td></tr>
+                <?php endif; ?>
               <?php endforeach; ?>
               <?php if (!$sheet): ?><tr><td colspan="4" class="text-center text-muted py-4">No active pupils in <?= asg_h($row['class']) ?>.</td></tr><?php endif; ?>
             </tbody>

@@ -18,7 +18,6 @@ $extraHead = <<<'CSS'
   .idc-photo{display:block;margin:-3.25rem auto 0;width:128px}
   .idc-photo .ava{width:128px;height:128px;border:4px solid var(--surface);font-size:2.5rem}
   .idc h2{margin:.75rem 1.25rem 0;font-size:1.5rem;line-height:1.2;text-align:center;overflow-wrap:anywhere}
-  .idc-kind{margin:.25rem 0 0;text-align:center;color:var(--text-2)}
   .idc dl{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.25rem;margin:1.25rem 0 0;padding:1.25rem;border-top:1px solid var(--border)}
   .idc dt{color:var(--text-2);font-size:.8125rem;font-weight:400}.idc dd{margin:0;font-size:1.0625rem;font-weight:600;overflow-wrap:anywhere}
 </style>
@@ -30,7 +29,6 @@ require __DIR__ . '/../includes/page-top.php';
   <div class="idc-top"><img src="../app.php?f=logo" alt="" onerror="this.remove()"><div><strong><?= sp_h($school_name ?: $SCH['name']) ?></strong><small>Student ID card</small></div></div>
   <div class="idc-photo"><?= ui_avatar($full_name, $photo) ?></div>
   <h2><?= sp_h($full_name) ?></h2>
-  <p class="idc-kind">Student</p>
   <dl>
     <div><dt>Admission no</dt><dd><?= sp_h($student['admission_no'] ?: '-') ?></dd></div>
     <div><dt>Class</dt><dd><?= sp_h($student['class'] ?: '-') ?></dd></div>

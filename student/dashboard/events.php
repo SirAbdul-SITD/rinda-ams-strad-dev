@@ -29,7 +29,7 @@ $list = static function (array $rows) use ($icons, $today): string {
 };
 
 $pageTitle = 'School events';
-$extraHead = '<style>.ev>li{align-items:flex-start}.ev-text{display:block;margin-top:.25rem;max-width:70ch;white-space:pre-line;overflow-wrap:anywhere}</style>';
+$extraHead = '<style>.rows.ev>li{align-items:flex-start}.ev-text{display:block;margin-top:.25rem;max-width:70ch;white-space:pre-line;overflow-wrap:anywhere}</style>';
 require __DIR__ . '/../includes/page-top.php';
 ?>
 <div class="phead"><div><h1 class="page-title">School events</h1><p>Events, exams, holidays and notices.</p></div></div>
