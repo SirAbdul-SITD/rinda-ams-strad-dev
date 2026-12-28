@@ -218,6 +218,10 @@ html[data-menu="mini"] .rnav .rpanel-group{height:1px;margin:.5rem .5rem;padding
 .modal.fade.modal-slide .modal-dialog{max-width:400px}
 .modal.modal-slide .modal-dialog,.modal.modal-slide .modal-content{background:var(--surface)!important;color:var(--text)}
 .modal.modal-slide .modal-content{border-radius:var(--r-xl) 0 0 var(--r-xl);border-width:0 0 0 1px}
+/* as tall as the screen: only the list scrolls, the title and the button stay */
+.modal.modal-slide .modal-content{max-height:100%;overflow:hidden}
+.modal.modal-slide .modal-header,.modal.modal-slide .modal-footer{flex:0 0 auto}
+.modal.modal-slide .modal-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .modal-notif .list-group-item{padding:1rem .25rem}
 
 /* ---------------------------------------------------------------- 6. Buttons */
@@ -778,6 +782,7 @@ html[data-theme="dark"] .is-wide.has-more table.dataTable th:last-child:not(:onl
   .modal-body{padding:.5rem 1rem 1.5rem}
   .modal-footer{padding:.75rem 1rem}.modal-footer>.btn{flex:1 1 auto}
   .modal.fade.modal-slide .modal-dialog{max-width:none;width:min(100vw,420px)}
+  .modal.modal-slide .modal-content{padding-bottom:var(--safe-b)}
   .close{width:44px;height:44px;margin:-.5rem -.5rem -.5rem auto!important}
   .pal{padding:0}.pal-box{width:100%;height:100%;max-height:none;border:0;border-radius:0}.pal-item{min-height:48px}
 }
