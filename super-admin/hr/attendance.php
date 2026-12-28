@@ -218,7 +218,7 @@ function e($v): string
 
             <div class="form-group">
               <label>Date</label>
-              <input type="date" class="form-control" id="attendance_date" name="date" required>
+              <input type="date" class="form-control" id="attendance_date" name="date" max="<?= date('Y-m-d') ?>" required>
             </div>
 
             <div class="table-responsive">
@@ -430,7 +430,7 @@ function e($v): string
 
       $('#markAttendanceBtn').click(function () {
         resetAttendanceForm();
-        $('#attendance_date').val(moment().format('YYYY-MM-DD'));
+        $('#attendance_date').val('<?= date('Y-m-d') ?>');
         showStaffFor($('#attendance_date').val());
         $('#markAttendanceModal').modal('show');
       });

@@ -40,7 +40,8 @@ function shop_order_notify(PDO $pdo, array $order, array $SCH, string $title, st
                     . number_format((int) $i['quantity'] * (float) $i['price_at_purchase'], 2) . '</td></tr>';
             }
             $list = '<table>' . $list . '<tr><td style="padding:4px 12px 4px 0"><strong>Total</strong></td><td style="text-align:right"><strong>₦'
-                . number_format((float) $order['total'], 2) . '</strong></td></tr></table>';
+                . number_format((float) $order['total'], 2) . '</strong></td></tr><tr><td style="padding:4px 12px 4px 0">Paid by</td><td style="text-align:right">'
+                . $h($order['payment']) . '</td></tr></table>';
         }
         $told['email'] = (bool) app_mail((string) $order['email'], $title,
             '<p>Dear ' . $h($order['name']) . ',</p><p>' . $h($text) . '</p>' . $list . '<p>Thank you,<br>' . $h($SCH['name'] ?? 'the school') . '</p>',

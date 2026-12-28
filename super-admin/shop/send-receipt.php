@@ -18,6 +18,11 @@ try {
         echo json_encode(['success' => false, 'message' => 'Mark the order as Completed first, then send the receipt.']);
         exit;
     }
+    require_once __DIR__ . '/../../includes/shop-orders.php';
+    if (shop_payment_unpaid($order['payment'])) { // a receipt says that the money was received
+        echo json_encode(['success' => false, 'message' => 'This order is not paid yet. Mark it as paid first, then send the receipt.']);
+        exit;
+    }
     $told = shop_order_notify($pdo, $order, $SCH, 'Receipt for order ' . $order['order_ref'],
         'Your order ' . $order['order_ref'] . ' is completed. Total: ₦' . number_format((float) $order['total'], 2) . '.', true);
     echo json_encode($told['email']

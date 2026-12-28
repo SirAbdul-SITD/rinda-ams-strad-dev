@@ -52,15 +52,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif ($action === 'pay') {
                 $ids = array_map('intval', (array) ($_POST['ids'] ?? []));
                 $date = (string) ($_POST['paid_on'] ?? date('Y-m-d'));
-                if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+                if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $date, $dm) || !checkdate((int) $dm[2], (int) $dm[3], (int) $dm[1])) {
                     $date = date('Y-m-d');
                 }
                 $method = in_array($_POST['method'] ?? '', ['bank_transfer', 'cash', 'cheque'], true) ? (string) $_POST['method'] : 'bank_transfer';
                 $ref = mb_substr(trim((string) ($_POST['reference'] ?? '')), 0, 100);
-                $n = hr_mark_paid($pdo, $ids, $date, $method, $ref);
-                $flash = $n ? ['type' => 'success', 'message' => 'Marked ' . dash_plural($n, 'payslip') . ' as paid.']
-                            : ['type' => 'warning', 'message' => 'Select at least one unpaid payslip.'];
-                activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Payroll paid', 'hr/payroll.php', "$month: $n payslips ref=$ref");
+                if ($date > date('Y-m-d')) {
+                    $flash = ['type' => 'danger', 'message' => 'The date paid cannot be after today. Nothing was changed.'];
+                } else {
+                    $n = hr_mark_paid($pdo, $ids, $date, $method, $ref);
+                    $flash = $n ? ['type' => 'success', 'message' => 'Marked ' . dash_plural($n, 'payslip') . ' as paid.']
+                                : ['type' => 'warning', 'message' => 'Tick the staff you have paid first.'];
+                    if ($n) {
+                        activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Payroll paid', 'hr/payroll.php', "$month: $n payslips ref=$ref");
+                    }
+                }
+            } elseif ($action === 'unpay') {
+                $undone = hr_unmark_paid($pdo, (int) ($_POST['id'] ?? 0));
+                $flash = $undone ? ['type' => 'success', 'message' => 'The payment of ' . $undone['name'] . ' was undone. The payslip is unpaid again, and they were told.']
+                                 : ['type' => 'warning', 'message' => 'That payslip is not marked as paid.'];
+                if ($undone) {
+                    activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Payment undone', 'hr/payroll.php',
+                        date('F Y', strtotime((string) $undone['month'])) . ": {$undone['name']}, " . $money($undone['net_salary']) . ', was paid on ' . date('j M Y', strtotime((string) ($undone['payment_date'] ?: 'today'))));
+                }
             }
         } catch (Throwable $e) {
             if ($pdo->inTransaction()) {
@@ -79,7 +93,7 @@ unset($_SESSION['payroll_flash']);
 
 // ---------------------------------------------------------------- Data
 $rows = dash_rows($pdo,
-    "SELECT p.*, CONCAT(s.first_name, ' ', s.last_name) AS name, d.department,
+    "SELECT p.*, CONCAT(s.first_name, ' ', s.last_name) AS name, s.status AS staff_status, d.department,
             (s.account_number IS NULL OR s.account_number = '' OR s.bank_name IS NULL OR s.bank_name = '') AS no_bank
        FROM payroll p JOIN staffs s ON s.id = p.staff_id
        LEFT JOIN designations ds ON ds.id = s.designation_id
@@ -100,6 +114,7 @@ foreach ($rows as $r) {
 }
 $activeStaff = dash_int($pdo, 'SELECT COUNT(*) FROM staffs WHERE status = 1');
 $withoutSlip = dash_int($pdo, 'SELECT COUNT(*) FROM staffs s WHERE s.status = 1 AND NOT EXISTS (SELECT 1 FROM payroll p WHERE p.staff_id = s.id AND p.month = ?)', [$first]);
+$goneSlips = count(array_filter($rows, fn($r) => (int) $r['staff_status'] !== 1)); // payslips of staff who have left since
 $noBank = count(array_filter($rows, fn($r) => (int) $r['no_bank'] === 1));
 $departments = dash_rows($pdo, 'SELECT id, department FROM departments ORDER BY department');
 $history = dash_rows($pdo,
@@ -142,7 +157,8 @@ $next = date('Y-m', strtotime("$first +1 month"));
         <?php if ($flash): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
 
         <div class="stats is-4">
-          <?= dash_kpi('Payslips · ' . $monthName, count($rows) . ' of ' . $activeStaff, $withoutSlip ? dash_plural($withoutSlip, 'active staff member') . ' without one' : 'All active staff included', 'file-text', 'primary', '', $activeStaff ? round(count($rows) / $activeStaff * 100) : null) ?>
+          <?= dash_kpi('Payslips · ' . $monthName, (count($rows) - $goneSlips) . ' of ' . $activeStaff, ($withoutSlip ? dash_plural($withoutSlip, 'active staff member') . ' without one' : 'All active staff included')
+              . ($goneSlips ? ', and ' . $goneSlips . ' for staff who left' : ''), 'file-text', 'primary', '', $activeStaff ? round((count($rows) - $goneSlips) / $activeStaff * 100) : null) ?>
           <?= dash_kpi('Gross pay', $figure($tot['gross']), 'Deductions ' . $figure($tot['ded']), 'trending-up', 'info') ?>
           <?= dash_kpi('Net pay', $figure($tot['net']), $tot['employer'] > 0 ? 'Employer pension ' . $figure($tot['employer']) : 'To be paid to staff', 'dollar-sign', 'success') ?>
           <?= dash_kpi('Still to pay', $figure($tot['net_pending']), $tot['paid'] . ' of ' . count($rows) . ' paid', 'clock', $tot['pending'] ? 'warning' : 'success', '', count($rows) ? round($tot['paid'] / count($rows) * 100) : null) ?>
@@ -210,7 +226,7 @@ $next = date('Y-m', strtotime("$first +1 month"));
                       <?php foreach ($rows as $r): $gross = (float) $r['basic_salary'] + (float) $r['total_allowances']; ?>
                         <tr>
                           <td><?php if ($r['status'] === 'pending'): ?><input type="checkbox" name="ids[]" value="<?= (int) $r['id'] ?>" class="pick" aria-label="Select"><?php endif; ?></td>
-                          <td><?= $h($r['name']) ?><?php if ((int) $r['no_bank']): ?> <span class="fe fe-alert-triangle text-warning" title="No bank details"></span><?php endif; ?>
+                          <td><?= $h($r['name']) ?><?php if ((int) $r['no_bank']): ?> <span class="fe fe-alert-triangle text-warning" title="No bank details"></span><?php endif; ?><?php if ((int) $r['staff_status'] !== 1): ?> <span class="badge badge-secondary">Has left</span><?php endif; ?>
                             <?php if ($r['notes']): ?><div class="small text-muted"><?= $h($r['notes']) ?></div><?php endif; ?></td>
                           <td><?= $h($r['department'] ?? '') ?></td>
                           <td class="text-right"><?= $h($money($gross)) ?></td>
@@ -219,12 +235,15 @@ $next = date('Y-m', strtotime("$first +1 month"));
                           <td><?= $r['status'] === 'paid'
                               ? '<span class="badge badge-pill badge-success">Paid</span><div class="small text-muted">' . $h($r['payment_date'] ? date('j M', strtotime((string) $r['payment_date'])) : '') . '</div>'
                               : '<span class="badge badge-pill badge-warning">Unpaid</span>' ?></td>
-                          <td class="text-right"><a class="btn btn-sm btn-outline-primary" href="view-payslip.php?id=<?= (int) $r['id'] ?>" target="_blank" rel="noopener">View</a></td>
+                          <td class="text-right text-nowrap"><?php if ($r['status'] === 'paid'): ?><button type="button" class="btn btn-sm btn-outline-secondary js-unpay" data-id="<?= (int) $r['id'] ?>" data-name="<?= $h($r['name']) ?>">Undo payment</button> <?php endif; ?><a class="btn btn-sm btn-outline-primary" href="view-payslip.php?id=<?= (int) $r['id'] ?>" target="_blank" rel="noopener">View</a></td>
                         </tr>
                       <?php endforeach; ?>
                     </tbody>
                   </table>
                 </div>
+              </form>
+              <form method="post" id="unpayForm">
+                <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="action" value="unpay"><input type="hidden" name="m" value="<?= $h($month) ?>"><input type="hidden" name="id" id="unpayId">
               </form>
             <?php endif; ?>
           </div>
@@ -287,7 +306,7 @@ $next = date('Y-m', strtotime("$first +1 month"));
           <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button></div>
         <div class="modal-body">
           <p id="payCount" class="mb-3"></p>
-          <div class="form-group"><label for="p_date">Date paid</label><input type="date" class="form-control" id="p_date" value="<?= date('Y-m-d') ?>"></div>
+          <div class="form-group"><label for="p_date">Date paid</label><input type="date" class="form-control" id="p_date" value="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d') ?>"></div>
           <div class="form-group"><label for="p_method">Method</label>
             <select class="custom-select" id="p_method"><option value="bank_transfer">Bank transfer</option><option value="cash">Cash</option><option value="cheque">Cheque</option></select></div>
           <div class="form-group mb-0"><label for="p_ref">Reference (optional)</label><input type="text" class="form-control" id="p_ref" maxlength="100" placeholder="e.g. bank batch number"></div>
@@ -304,14 +323,25 @@ $(function () {
   $('#checkAll').on('change', function () { $('.pick').prop('checked', this.checked); });
   $('#payBtn').on('click', function () {
     var n = $('.pick:checked').length;
-    if (!n) { $('.pick').prop('checked', true); $('#checkAll').prop('checked', true); n = $('.pick:checked').length; }
-    if (!n) return;
+    if (!n) {
+      var ask = 'Tick the staff you have paid first. The box at the top of the list ticks everyone.';
+      if (window.rindaToast) rindaToast(ask, 'bad'); else alert(ask);
+      return;
+    }
     $('#payCount').text(n + ' payslip' + (n === 1 ? '' : 's') + ' will be marked as paid.');
     $('#payModal').modal('show');
   });
   $('#payConfirm').on('click', function () {
+    var day = document.getElementById('p_date');
+    if (!day.value) day.value = day.max;
+    if (!day.reportValidity()) return; // after today
     $('#f_paid_on').val($('#p_date').val()); $('#f_method').val($('#p_method').val()); $('#f_reference').val($('#p_ref').val());
     $('#payForm').submit();
+  });
+  $('.js-unpay').on('click', function () {
+    if (!confirm('Undo the payment of ' + $(this).data('name') + '? The payslip becomes unpaid again and they are told. Do this only when it was marked by mistake.')) return;
+    $('#unpayId').val($(this).data('id'));
+    $('#unpayForm').submit();
   });
 });
 </script>

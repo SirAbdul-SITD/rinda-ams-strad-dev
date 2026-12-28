@@ -54,7 +54,7 @@ require __DIR__ . '/../includes/page-top.php';
                     <tbody>
                       <?php foreach ($loans as $l): ?>
                         <tr>
-                          <td><?= $l['kind'] === 'advance' ? 'Salary advance' : 'Loan' ?></td>
+                          <td><?= $l['kind'] === 'advance' ? 'Salary advance' : 'Loan' ?><?php if ($l['waiting_text'] !== ''): ?><div class="small text-muted"><?= $h($l['waiting_text']) ?></div><?php endif; ?></td>
                           <td class="text-right"><?= $h($money($l['amount'])) ?></td>
                           <td class="text-right"><?= $h($money($l['monthly'])) ?></td>
                           <td class="text-right"><?= $h($money($l['repaid'])) ?></td>

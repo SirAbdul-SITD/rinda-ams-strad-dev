@@ -86,6 +86,8 @@
 
                 <?php
 
+                require_once __DIR__ . '/../../includes/shop-orders.php';
+
                 // Prepare the SQL query
                 $sql = "SELECT * FROM orders" . ($show !== '' ? " WHERE status = ?" : '') . " ORDER BY id DESC";
 
@@ -99,16 +101,17 @@
                 foreach ($orders as $order) {
                   // Name, phone etc. come from the parent's order form: escape them.
                   $order['id'] = (int) $order['id'];
+                  $unpaid = shop_payment_unpaid($order['payment']);
                   foreach (['order_ref', 'purchase_date', 'name', 'phone', 'total', 'payment', 'status'] as $__k) {
                     $order[$__k . '_h'] = htmlspecialchars((string) ($order[$__k] ?? ''), ENT_QUOTES, 'UTF-8');
                   }
                   echo "<tr>";
                   echo "<td>{$order['order_ref_h']}</td>";
-                  echo "<td>{$order['purchase_date_h']}</td>";
+                  echo "<td class=\"text-nowrap\" title=\"{$order['purchase_date_h']}\">" . date('j M Y', strtotime((string) $order['purchase_date'])) . "</td>";
                   echo "<td>{$order['name_h']}</td>";
                   echo "<td>{$order['phone_h']}</td>";
-                  echo "<td>{$order['total_h']}</td>";
-                  echo "<td>{$order['payment_h']}</td>";
+                  echo "<td class=\"text-nowrap\">₦" . number_format((float) $order['total'], 2) . "</td>";
+                  echo "<td>" . ($unpaid ? '<span class="badge badge-pill badge-warning">Not paid yet</span>' : $order['payment_h']) . "</td>";
                   // Check the status and set the corresponding indicator
                   if ($order['status'] === 'Completed') {
                     echo "<td class=\"text-nowrap\"><span class=\"dot dot-lg bg-success mr-2\"></span> {$order['status_h']}</td>";
@@ -124,13 +127,17 @@
                     </button>
                     <div class=\"dropdown-menu dropdown-menu-right\">
                       <a class=\"dropdown-item view-items-link\" data-order-id=\"{$order['id']}\" href=\"#\">View Items</a>
-                      <a class=\"dropdown-item change-status-link\" data-order-id=\"{$order['id']}\" href=\"#\">Change label</a>
+                      <a class=\"dropdown-item change-status-link\" data-order-id=\"{$order['id']}\" data-status=\"{$order['status_h']}\" href=\"#\">Change status</a>
+                      <a class=\"dropdown-item change-payment-link\" data-order-id=\"{$order['id']}\" data-payment=\"{$order['payment_h']}\" href=\"#\">" . ($unpaid ? 'Mark as paid' : 'Change payment') . "</a>
                       <a class=\"dropdown-item send-receipt-link\" data-order-id=\"{$order['id']}\" href=\"#\">Send Receipt</a>
                     </div>
                   </div>
                 </td>";
 
                   echo "</tr>";
+                }
+                if (!$orders) {
+                  echo '<tr><td colspan="8" class="text-center text-muted py-4">No orders yet.</td></tr>';
                 }
                 ?>
 
@@ -176,6 +183,31 @@
       </div>
 
 
+
+      <!-- How the order was paid -->
+      <div class="modal fade" id="paymentModal" tabindex="-1" role="dialog" aria-labelledby="paymentModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="paymentModalLabel">Payment</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+              <div class="form-group mb-0">
+                <label for="paymentSelect">Paid by</label>
+                <select class="form-control" id="paymentSelect">
+                  <?php foreach (array_merge([SHOP_NOT_PAID], SHOP_PAID_BY) as $__p): ?><option value="<?= htmlspecialchars($__p) ?>"><?= htmlspecialchars(shop_payment_text($__p)) ?></option><?php endforeach; ?>
+                </select>
+                <small class="form-text text-muted">When an unpaid order is marked as paid, the parent is told that the payment was received.</small>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-primary" id="savePaymentBtn">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- Modal for displaying order items -->
       <div class="modal fade" id="orderItemsModal" tabindex="-1" role="dialog" aria-labelledby="orderItemsModalLabel"
@@ -426,11 +458,12 @@
       var xhr = new XMLHttpRequest();
       xhr.onreadystatechange = function () {
         if (this.readyState == 4 && this.status == 200) {
+          if (searchValue !== document.getElementById('searchInput').value.trim()) return; // an older search
           // Update the table with the search results
           updateTable(JSON.parse(this.responseText));
         }
       };
-      xhr.open("GET", "search-orders.php?search=" + encodeURIComponent(searchValue), true);
+      xhr.open("GET", "search-orders.php?status=<?= rawurlencode($show) ?>&search=" + encodeURIComponent(searchValue), true);
       xhr.send();
     }
 
@@ -444,15 +477,18 @@
           return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
         });
       };
+      if (!data.length) {
+        tableBody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">No orders found.</td></tr>';
+      }
       data.forEach(function (order) {
         var newRow = document.createElement('tr');
         newRow.innerHTML = `
             <td>${esc(order.order_ref)}</td>
-            <td>${esc(order.purchase_date)}</td>
+            <td class="text-nowrap" title="${esc(order.purchase_date)}">${esc(order.date_text)}</td>
             <td>${esc(order.name)}</td>
             <td>${esc(order.phone)}</td>
-            <td>${esc(order.total)}</td>
-            <td>${esc(order.payment)}</td>
+            <td class="text-nowrap">${esc(order.total_text)}</td>
+            <td>${order.unpaid ? '<span class="badge badge-pill badge-warning">Not paid yet</span>' : esc(order.payment_text)}</td>
             <td><span class="dot dot-lg bg-${order.status === 'Completed' ? 'success' : 'warning'} mr-2"></span> ${esc(order.status)}</td>
             <td>
                 <div class="dropdown">
@@ -461,7 +497,8 @@
                     </button>
                     <div class="dropdown-menu dropdown-menu-right">
                         <a class="dropdown-item view-items-link" data-order-id="${esc(order.id)}" href="#">View Items</a>
-                        <a class="dropdown-item change-status-link" data-order-id="${esc(order.id)}" href="#">Change label</a>
+                        <a class="dropdown-item change-status-link" data-order-id="${esc(order.id)}" data-status="${esc(order.status)}" href="#">Change status</a>
+                        <a class="dropdown-item change-payment-link" data-order-id="${esc(order.id)}" data-payment="${esc(order.payment)}" href="#">${order.unpaid ? 'Mark as paid' : 'Change payment'}</a>
                         <a class="dropdown-item send-receipt-link" data-order-id="${esc(order.id)}" href="#">Send Receipt</a>
                     </div>
                 </div>
@@ -491,7 +528,7 @@
 
       setTimeout(function () {
         popup.remove();
-      }, 1000);
+      }, 5000);
     }
 
 
@@ -520,9 +557,38 @@
     // "Send Receipt": completed orders only (the server checks)
     $(document).on('click', '.send-receipt-link', function (e) {
       e.preventDefault();
-      $.post('send-receipt.php', { order_id: $(this).data('order-id') }, function (r) {
+      $.post('send-receipt.php', { order_id: $(this).data('order-id'), csrf_token: orderToken() }, function (r) {
         displayPopup(r.message, r.success);
-      }, 'json').fail(function () { displayPopup('The receipt could not be sent.', false); });
+      }, 'json').fail(function (xhr) { displayPopup((xhr.responseJSON && xhr.responseJSON.message) || 'The receipt could not be sent.', false); });
+    });
+
+    function orderToken() { return $('#changeStatusForm [name=csrf_token]').val(); }
+
+    // "Mark as paid" / "Change payment"
+    var paymentOrder = 0;
+    $(document).on('click', '.change-payment-link', function (e) {
+      e.preventDefault();
+      paymentOrder = $(this).attr('data-order-id');
+      var now = $(this).attr('data-payment'), unpaid = $(this).text() === 'Mark as paid', $s = $('#paymentSelect');
+      $('#paymentModalLabel').text($(this).text());
+      $s.find('.kept').remove();
+      // An older order may hold another word: keep it as a choice.
+      if (now && !$s.find('option').filter(function () { return this.value === now; }).length) {
+        $s.prepend($('<option class="kept">').val(now).text(now));
+      }
+      $s.val(unpaid ? 'Bank transfer' : now);
+      $('#paymentModal').modal('show');
+    });
+    $('#savePaymentBtn').click(function () {
+      var $b = $(this).prop('disabled', true);
+      $.post('update_payment.php', { order_id: paymentOrder, payment: $('#paymentSelect').val(), csrf_token: orderToken() }, function (r) {
+        displayPopup(r.message, r.success);
+        $('#paymentModal').modal('hide');
+        setTimeout(function () { location.reload(); }, 1500);
+      }, 'json').fail(function (xhr) {
+        $b.prop('disabled', false);
+        displayPopup((xhr.responseJSON && xhr.responseJSON.message) || 'The payment could not be saved.', false);
+      });
     });
 
 
@@ -534,6 +600,8 @@
 
       // Set the order ID in the modal form
       $('#orderIdInput').val(orderId);
+      var status = $(this).attr('data-status');
+      if ($('#statusSelect option').filter(function () { return this.value === status; }).length) $('#statusSelect').val(status);
 
       // Show the modal
       $('#changeStatusModal').modal('show');

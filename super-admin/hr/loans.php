@@ -85,6 +85,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $flash = ['type' => 'danger', 'message' => 'Loan not found.'];
                 } elseif ($amt <= 0 || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
                     $flash = ['type' => 'danger', 'message' => 'Enter the amount and date of the repayment.'];
+                } elseif ($date > date('Y-m-d')) {
+                    $flash = ['type' => 'danger', 'message' => 'The repayment date cannot be after today.'];
                 } else {
                     $bal = hr_loan_balance($pdo, $id, (float) $loan['amount']);
                     if ($amt > $bal) {
@@ -152,7 +154,7 @@ unset($_SESSION['loans_flash']);
 
 $showAll = ($_GET['show'] ?? '') === 'all';
 $loans = dash_rows($pdo,
-    "SELECT l.*, CONCAT(s.first_name, ' ', s.last_name) AS name,
+    "SELECT l.*, CONCAT(s.first_name, ' ', s.last_name) AS name, s.status AS staff_status,
             (SELECT COALESCE(SUM(r.amount), 0) FROM staff_loan_repayments r WHERE r.loan_id = l.id) AS repaid,
             (SELECT MAX(r.paid_on) FROM staff_loan_repayments r WHERE r.loan_id = l.id) AS last_paid
        FROM staff_loans l JOIN staffs s ON s.id = l.staff_id
@@ -164,7 +166,8 @@ $monthlyTotal = 0.0;
 foreach ($loans as $l) {
     if ($l['status'] === 'active') {
         $outstanding += max(0, (float) $l['amount'] - (float) $l['repaid']);
-        $monthlyTotal += min((float) $l['monthly'], max(0, (float) $l['amount'] - (float) $l['repaid']));
+        // Someone who has left gets no payslip, so nothing comes off for them.
+        $monthlyTotal += (int) $l['staff_status'] !== 1 ? 0 : min((float) $l['monthly'], max(0, (float) $l['amount'] - (float) $l['repaid']));
     }
 }
 $history = [];
@@ -208,8 +211,8 @@ rinda_ui_menu();
                     <td class="text-right"><?= $h($money($l['monthly'])) ?></td>
                     <td><?= $h(date('M Y', strtotime($l['start_month']))) ?></td>
                     <td class="text-right"><?= $h($money($l['repaid'])) ?></td>
-                    <td class="text-right"><strong><?= $h($money($bal)) ?></strong><?php if ($l['status'] === 'active' && $bal > 0): ?><div class="small text-muted">~<?= (int) ceil($bal / max(0.01, (float) $l['monthly'])) ?> more month<?= ceil($bal / max(0.01, (float) $l['monthly'])) == 1 ? '' : 's' ?></div><?php endif; ?></td>
-                    <td><span class="badge badge-<?= $l['status'] === 'active' ? 'warning' : 'success' ?>"><?= $l['status'] === 'active' ? 'Repaying' : 'Closed' ?></span></td>
+                    <td class="text-right"><strong><?= $h($money($bal)) ?></strong><?php if ($l['status'] === 'active' && $bal > 0 && (int) $l['staff_status'] === 1): ?><div class="small text-muted">~<?= (int) ceil($bal / max(0.01, (float) $l['monthly'])) ?> more month<?= ceil($bal / max(0.01, (float) $l['monthly'])) == 1 ? '' : 's' ?></div><?php endif; ?></td>
+                    <td><?php if ($l['status'] === 'active' && (int) $l['staff_status'] !== 1): ?><span class="badge badge-secondary">Has left</span><div class="small text-muted">Not taken by payroll</div><?php else: ?><span class="badge badge-<?= $l['status'] === 'active' ? 'warning' : 'success' ?>"><?= $l['status'] === 'active' ? 'Repaying' : 'Closed' ?></span><?php endif; ?></td>
                     <td class="text-right text-nowrap">
                       <div class="dropdown">
                         <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-toggle="dropdown" aria-label="Actions">Actions</button>
@@ -278,7 +281,7 @@ rinda_ui_menu();
     <p class="small text-muted">For money paid back directly (cash or transfer), not through payroll. Balance: <strong id="rBal"></strong></p>
     <div class="form-row">
       <div class="form-group col-6"><label for="rAmt">Amount (₦)</label><input class="form-control" id="rAmt" name="amount" inputmode="decimal" required></div>
-      <div class="form-group col-6"><label for="rDate">Date</label><input type="date" class="form-control" id="rDate" name="paid_on" value="<?= date('Y-m-d') ?>" required></div>
+      <div class="form-group col-6"><label for="rDate">Date</label><input type="date" class="form-control" id="rDate" name="paid_on" value="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d') ?>" required></div>
     </div>
     <div class="form-group mb-0"><label for="rNote">Note</label><input class="form-control" id="rNote" name="note" maxlength="255" placeholder="e.g. Cash to bursar"></div>
   </div>

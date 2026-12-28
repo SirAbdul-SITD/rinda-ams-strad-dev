@@ -302,7 +302,7 @@ $gender = $staff['gender'];
                       </div>
                       <div class="form-group">
                         <label>Account Number</label>
-                        <input type="text" name="account_number" class="form-control"
+                        <input type="text" name="account_number" class="form-control" inputmode="numeric" placeholder="10 digits"
                           value="<?= htmlspecialchars((string) ($typed['account_number'] ?? $staff['account_number'])) ?>">
                       </div>
                     </div>

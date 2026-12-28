@@ -57,7 +57,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
     if (($n = (int) $st->fetchColumn()) > 0) {
         $ref .= '-' . ($n + 1);
     }
-    $payment = 'Cash';
+    require_once __DIR__ . '/../../includes/shop-orders.php';
+    $payment = shop_payment_new($pdo); // "Not paid" until the office marks it paid
+    $totalText = number_format($total, 2);
     $status = 'Processing';
 
     try {
@@ -177,7 +179,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
                         <p><strong>Order Reference:</strong> $ref</p>
                         <p><strong>Item Name:</strong> {$e($product_name)}</p>
                         <p><strong>Item Quantity:</strong> {$e($productQuantity)}</p>
-                        <p><strong>Total Amount:</strong> ₦{$e($total)}</p>
+                        <p><strong>Total Amount:</strong> ₦{$totalText}</p>
                         {$bankLines}
                         <p>Once your payment is confirmed, we will process your order and notify you accordingly.</p>
                         <p>If you have any questions or need further assistance, feel free to contact us.</p>
@@ -259,7 +261,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
                             <p><strong>Parent's Email:</strong> {$e($user_email)}</p>
                             <p><strong>Item Name:</strong> {$e($product_name)}</p>
                             <p><strong>Item Quantity:</strong> {$e($productQuantity)}</p>
-                            <p><strong>Total Amount:</strong> ₦{$e($total)}</p>
+                            <p><strong>Total Amount:</strong> ₦{$totalText}</p>
                             </div>
                         <div class='footer'>
                             <p>Thank you for choosing {$SCH['name']},</p>
@@ -286,7 +288,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
 
 
                 // Success response
-                echo 'Your order has been placed successfully. Please make the payment to ' . $SCH['bank_sentence'] . '.';
+                echo 'Your order has been placed successfully. Please pay ₦' . $totalText . ' to ' . $SCH['bank_sentence'] . '.';
             } else {
                 // Error response for order items
                 echo 'Error occurred while placing your order items';

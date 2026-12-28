@@ -63,7 +63,7 @@ require __DIR__ . '/../includes/page-top.php';
                       <div class="form-group col-md-6">
                         <label for="<?= $f ?>"><?= $h($label) ?></label>
                         <?php if ($type === 'area'): ?><textarea class="form-control" id="<?= $f ?>" name="<?= $f ?>" rows="3"><?= $val($f) ?></textarea>
-                        <?php else: ?><input type="<?= $type ?>" class="form-control" id="<?= $f ?>" name="<?= $f ?>" value="<?= $val($f) ?>"<?= in_array($f, $required, true) ? ' required' : '' ?>><?php endif; ?>
+                        <?php else: ?><input type="<?= $type ?>" class="form-control" id="<?= $f ?>" name="<?= $f ?>" value="<?= $val($f) ?>"<?= in_array($f, $required, true) ? ' required' : '' ?><?= $f === 'account_number' ? ' inputmode="numeric" placeholder="10 digits"' : '' ?>><?php endif; ?>
                       </div>
                     <?php endforeach; ?>
                   </div></div>
