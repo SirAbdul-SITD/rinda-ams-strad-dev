@@ -352,7 +352,7 @@ function cbt_ui_button(int $id, string $do, string $label, string $class = 'btn-
 function cbt_ui_badge(array $t): string
 {
     $state = cbt_state($t);
-    [$tone, $text] = ['draft' => ['secondary', 'Draft'], 'upcoming' => ['info', 'Opens ' . ($t['opens_at'] !== null ? cbt_when($t['opens_at']) : '')], 'open' => ['success', 'Open'], 'closed' => $t['released_at'] !== null ? ['secondary', 'Scores released'] : ['warning', 'Closed']][$state];
+    [$tone, $text] = ['draft' => ['secondary', 'Draft'], 'upcoming' => ['info', 'Opens ' . ($t['opens_at'] !== null ? explode(',', cbt_when($t['opens_at']))[0] : 'later')], 'open' => ['success', 'Open'], 'closed' => $t['released_at'] !== null ? ['secondary', 'Scores released'] : ['warning', 'Closed']][$state];
     return '<span class="badge badge-' . $tone . '">' . sp_h($text) . '</span>';
 }
 
@@ -410,7 +410,7 @@ function cbt_ui_list(PDO $pdo, array $viewer): string
         foreach ($list as $t) {
             $bits = array_filter([$t['subject'], $t['class'], $office ? ($t['teacher'] ?: 'No teacher') : '', $t['kind'] === 'practice' ? 'Practice' : '', cbt_ui_n((int) $t['minutes'], 'minute'), cbt_ui_n((int) $t['questions'], 'question')]);
             $more = array_filter([(int) $t['drafts'] ? (int) $t['drafts'] . ' to check' : '', (int) $t['writing'] ? (int) $t['writing'] . ' writing now' : '', (int) $t['started'] ? (int) $t['started'] . ' started' : '',
-                $name === 'Open now' && $t['closes_at'] !== null && (int) $t['closes_at'] > time() ? 'closes ' . cbt_when($t['closes_at']) : '']);
+                $name === 'Opens later' ? 'opens ' . cbt_when($t['opens_at']) : '', $name === 'Open now' && $t['closes_at'] !== null && (int) $t['closes_at'] > time() ? 'closes ' . cbt_when($t['closes_at']) : '']);
             $out .= '<li class="is-link"><span class="row-ico"><i class="fe fe-' . ($t['kind'] === 'practice' ? 'repeat' : 'edit-3') . '" aria-hidden="true"></i></span><span class="row-main"><a class="stretched-link text-reset" href="' . sp_h(cbt_ui_url($viewer, ['id' => (int) $t['id']])) . '"><strong>' . sp_h($t['title']) . '</strong></a><small>'
                 . sp_h(implode(' · ', $bits)) . '</small>' . ($more ? '<small>' . sp_h(implode(' · ', $more)) . '</small>' : '') . '</span>' . ((int) $t['to_mark'] ? '<span class="badge badge-warning">' . (int) $t['to_mark'] . ' to mark</span>' : cbt_ui_badge($t)) . '</li>';
         }
@@ -499,7 +499,7 @@ function cbt_ui_detail(PDO $pdo, array $viewer, array $t): string
     }
     $out = '<div class="phead"><div><p class="mb-1 mt-0"><a href="' . sp_h($viewer['self']) . '"><i class="fe fe-arrow-left mr-1" aria-hidden="true"></i>All tests</a></p><h1 class="page-title">' . sp_h($t['title']) . '</h1><p>' . sp_h(implode(' · ', array_filter([$t['subject'], $t['class'], $viewer['office'] ? $t['teacher'] : '', $t['kind'] === 'practice' ? 'Practice' : '',
         cbt_ui_n((int) $t['minutes'], 'minute'), cbt_ui_n(count($ready), 'question') . ' (' . cbt_marks_text(array_sum(array_column($ready, 'marks'))) . ')']))) . '</p><p>' . cbt_ui_badge($t)
-        . ($state === 'open' && $t['closes_at'] !== null ? ' <span class="text-muted">Closes ' . sp_h(cbt_when($t['closes_at'])) . '</span>' : '') . '</p></div><div class="phead-actions">' . $act
+        . ($state === 'upcoming' ? ' <span class="text-muted">' . sp_h(date('g:ia', (int) $t['opens_at'])) . '</span>' : '') . ($state === 'open' && $t['closes_at'] !== null ? ' <span class="text-muted">Closes ' . sp_h(cbt_when($t['closes_at'])) . '</span>' : '') . '</p></div><div class="phead-actions">' . $act
         . ($ready ? '<a class="btn btn-secondary" href="' . sp_h(cbt_ui_url($viewer, ['id' => $id, 'preview' => 1])) . '">See it as a student</a>' : '') . '</div></div><nav class="nav nav-tabs mb-3" aria-label="Parts of this test">';
     foreach ($tabs as $k => $label) {
         $out .= '<a class="nav-link' . ($k === $tab ? ' active" aria-current="page' : '') . '" href="' . sp_h(cbt_ui_url($viewer, ['id' => $id, 'tab' => $k])) . '">' . $label . '</a>';
@@ -914,8 +914,10 @@ function cbt_ui_marking(PDO $pdo, array $viewer, array $t): string
         if (!$q['options'] && $q['right']) {
             $out .= '<p class="cbt-text text-muted mb-2">' . ($q['type'] === 'written' ? 'Model answer: ' : 'Right answer: ') . sp_h(implode(' / ', $q['right'])) . '</p>';
         }
+        $fold = $q['type'] !== 'written' && !$q['by_teacher'] && $q['comment'] === '';
+        $out .= $fold ? '<details class="fold border-0 pb-0"><summary>' . $was . ' of ' . cbt_marks_text($q['marks']) . '<span class="text-muted ml-auto">Change</span></summary>' : '';
         $out .= '<div class="cbt-mark"><div><label for="m' . $qid . '">Marks <span class="text-muted">/ ' . cbt_num($q['marks']) . '</span></label><input class="form-control" id="m' . $qid . '" name="m[' . $qid . ']" inputmode="decimal" value="' . $was . '"' . ($wait ? ' placeholder="?"' : '') . '><input type="hidden" name="was[' . $qid . ']" value="' . $was . '">' . ($q['by_teacher'] ? '<small class="form-text">Given by hand</small>' : '') . '</div>'
-            . '<div><label for="c' . $qid . '">Comment <span class="text-muted">(optional)</span></label><input class="form-control" id="c' . $qid . '" name="c[' . $qid . ']" maxlength="500" value="' . sp_h($q['comment']) . '"></div></div></div>';
+            . '<div><label for="c' . $qid . '">Comment <span class="text-muted">(optional)</span></label><input class="form-control" id="c' . $qid . '" name="c[' . $qid . ']" maxlength="500" value="' . sp_h($q['comment']) . '"></div></div>' . ($fold ? '</details>' : '') . '</div>';
     }
     return $out . '<div class="block-body border-top pt-3"><p class="text-muted">The computer marked all but the written answers. Type another mark to change one; clear it to go back.</p><div class="form-actions mt-0 border-0 pt-0"><button class="btn btn-secondary">Save</button><button class="btn btn-primary" name="next" value="' . (int) ($queue[0]['id'] ?? 0) . '">'
         . ($queue ? 'Save, next student to mark' : 'Save and go to the results') . '</button></div></div></form>';
