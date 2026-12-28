@@ -156,6 +156,7 @@ if (!$past) {
                     <h4 class="card-title">Marks Entry for
                       <?= htmlspecialchars((string) $subject_name, ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars((string) $class_name, ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars((string) $term_name, ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?> Session
                     </h4>
+                    <?php if ($none = mark_no_types($pdo, $class, false)) { echo $none; } else { ?>
                     <div class="marks-wrap">
 <table class="table table-hover">
                       <thead>
@@ -197,7 +198,7 @@ if (!$past) {
                             echo "<input type='hidden' name='assessment_id' value='" . htmlspecialchars((string) $assessment_id, ENT_QUOTES, 'UTF-8') . "'>";
                             echo "<input type='hidden' name='session' value='" . htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') . "'>";
                             echo "<input type='hidden' name='term' value='" . htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') . "'>";
-                            echo "<input type='number' step='any' min='0' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $marks['mark'] ?? '', $student['firstName'] . ' ' . $student['lastName']) . " style='width: 70px; margin-bottom: 3px;'>";
+                            echo "<input type='text' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $marks['mark'] ?? '', $student['firstName'] . ' ' . $student['lastName']) . " style='width: 70px; margin-bottom: 3px;'>";
                             echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px'>Save</button>";
                             echo "</form>";
                             echo "</td>";
@@ -208,6 +209,7 @@ if (!$past) {
                       </tbody>
                     </table>
 </div>
+                    <?php } ?>
 
                   <?php } ?>
                   <?php } else { ?>
