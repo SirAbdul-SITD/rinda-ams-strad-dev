@@ -264,7 +264,26 @@ if (!function_exists('sp_ready')) {
             $pdo->rollBack();
             throw $e;
         }
+        sp_unlock($pdo, array_keys($out));
         return $out;
+    }
+
+    /** A new PIN works at once: wrong tries with the old one no longer lock these students out. Nobody else's lock is touched. */
+    function sp_unlock(PDO $pdo, array $studentIds): void
+    {
+        if (!$studentIds) {
+            return;
+        }
+        try {
+            require_once __DIR__ . '/login-guard.php';
+            $st = $pdo->query('SELECT id, admission_no FROM students WHERE id IN (' . implode(',', array_map('intval', $studentIds)) . ')');
+            foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $s) {
+                login_guard_clear('student', sp_admission_key((string) $s['admission_no'])); // sign-in page
+                login_guard_clear('student', 'pin of ' . (int) $s['id']); // "Change PIN"
+            }
+        } catch (Throwable $e) {
+            error_log('sp_unlock: ' . $e->getMessage()); // the PINs are saved
+        }
     }
 
     /** Admission numbers are typed in many ways: capitals and spaces do not count. */
