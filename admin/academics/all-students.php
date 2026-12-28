@@ -108,7 +108,7 @@
                           // Prepare SQL statement to fetch student data
                           $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, s.religion, s.address, s.gender, c.class, s.join_date 
             FROM students s
-            INNER JOIN classes c ON s.class_id = c.id";
+            LEFT JOIN classes c ON s.class_id = c.id";
                           $stmt = $pdo->prepare($sql);
                           $stmt->execute();
                           $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -130,7 +130,7 @@
                               <?= htmlspecialchars((string) $student['full_name'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= htmlspecialchars((string) $student['class'], ENT_QUOTES, 'UTF-8') ?>
+                              <?= htmlspecialchars((string) ($student['class'] ?? 'No class'), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
                               <?= htmlspecialchars((string) $student['gender'], ENT_QUOTES, 'UTF-8') ?>

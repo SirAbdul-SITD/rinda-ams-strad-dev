@@ -69,7 +69,8 @@
       if (!rows) return o.edit ? [el('div', 'gap', 'This pupil has no second class, so nothing is printed here.')] : null;
       if (p.skip) rows = rows.filter(function (r) { return r.has; });
       p.cols.forEach(function (k) {
-        if (k.k === 'ca') for (var i = 0; i < m.ca; i++) { var l = k.label || COL.ca; cols.push({ k: 'ca', i: i, label: l.indexOf('#') < 0 ? l + ' ' + (i + 1) : l.replace('#', i + 1), w: k.w ? k.w / m.ca : 0 }); }
+        // The C.A.s have their own names; a heading the school typed itself stays.
+        if (k.k === 'ca') for (var i = 0, h = c.heads && c.heads[p.src], n = h ? h.length : m.ca; i < n; i++) { var l = k.label || COL.ca; cols.push({ k: 'ca', i: i, label: h && l === COL.ca ? h[i] : l.indexOf('#') < 0 ? l + ' ' + (i + 1) : l.replace('#', i + 1), w: k.w ? k.w / n : 0 }); }
         else cols.push({ k: k.k, label: k.label || COL[k.k] || k.k.slice(5), w: k.w });
       });
       var t = el('table', 'g-' + p.grid + (p.fill ? ' fill' : '')), cg = el('colgroup');
@@ -93,7 +94,7 @@
         tr.style.fontWeight = 700;
         cols.forEach(function (k) {
           var v = '';
-          if (sums[k.k]) { var s = 0, any = false; rows.forEach(function (r) { if (r[k.k] !== '' && r[k.k] != null) { s += parseFloat(r[k.k]); any = true; } }); v = any ? String(Math.round(s * 100) / 100) : ''; }
+          if (sums[k.k]) { var s = 0, any = false; rows.forEach(function (r) { if (!isNaN(parseFloat(r[k.k]))) { s += parseFloat(r[k.k]); any = true; } }); v = any ? String(Math.round(s * 100) / 100) : ''; }
           else if (k.k === 'subject' && first) { v = 'Total'; first = false; }
           tr.appendChild(el('td', k.k === 'subject' ? 'l' : '', v));
         });

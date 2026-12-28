@@ -164,7 +164,7 @@ if (isset($_POST['id'])) {
                                       <div class="col-auto">
                                         <div class="avatar avatar-sm mt-2">
                                           <!-- Placeholder image for avatar -->
-                                          <img src="../../uploads/staff-profiles/1.jpeg" alt="Avatar"
+                                          <img src="<?= person_picture('', '', '../../uploads/staff-profiles/', 'staff') ?>" alt="Avatar"
                                             class="avatar-img rounded-circle">
                                         </div>
                                       </div>
@@ -187,8 +187,8 @@ if (isset($_POST['id'])) {
                                         }
                                         ?>
                                         <small class="badge badge-light text-muted">
-                                          <?= $numDependants ?> dependant
-                                          <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
+                                          <?= $numDependants ?>
+                                          <?= $numDependants != 1 ? 'children' : 'child' ?> under this parent now
                                         </small>
                                       </div>
                                       <div class="col-auto">
@@ -234,7 +234,7 @@ if (isset($_POST['id'])) {
                                       <div class="col-auto">
                                         <div class="avatar avatar-sm mt-2">
                                           <!-- Placeholder image for avatar -->
-                                          <img src="../../uploads/staff-profiles/1.jpeg" alt="Avatar"
+                                          <img src="<?= person_picture('', '', '../../uploads/staff-profiles/', 'staff') ?>" alt="Avatar"
                                             class="avatar-img rounded-circle">
                                         </div>
                                       </div>
@@ -256,8 +256,8 @@ if (isset($_POST['id'])) {
                                         }
                                         ?>
                                         <small class="badge badge-light text-muted">
-                                          <?= $numDependants ?> dependant
-                                          <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
+                                          <?= $numDependants ?>
+                                          <?= $numDependants != 1 ? 'children' : 'child' ?> under this parent now
                                         </small>
                                       </div>
                                       <div class="col-auto">
@@ -305,7 +305,7 @@ if (isset($_POST['id'])) {
                                       <div class="col-auto">
                                         <div class="avatar avatar-sm mt-2">
                                           <!-- Placeholder image for avatar -->
-                                          <img src="../../uploads/staff-profiles/1.jpeg" alt="Avatar"
+                                          <img src="<?= person_picture('', '', '../../uploads/staff-profiles/', 'staff') ?>" alt="Avatar"
                                             class="avatar-img rounded-circle">
                                         </div>
                                       </div>
@@ -327,8 +327,8 @@ if (isset($_POST['id'])) {
                                         }
                                         ?>
                                         <small class="badge badge-light text-muted">
-                                          <?= $numDependants ?> dependant
-                                          <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
+                                          <?= $numDependants ?>
+                                          <?= $numDependants != 1 ? 'children' : 'child' ?> under this parent now
                                         </small>
                                       </div>
                                       <div class="col-auto">
@@ -674,7 +674,7 @@ if (isset($_POST['id'])) {
   <script src="../js/apps.js"></script>
 
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js"></script>
+  <script src="../js/jquery.steps.min.js"></script>
   <script>
     $(document).ready(function () {
       // Define citiesByState object

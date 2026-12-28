@@ -21,6 +21,7 @@ $states = ['FCT', 'Abia', 'Adamawa', 'Akwa Ibom', 'Anambra', 'Bauchi', 'Bayelsa'
     'Delta', 'Ebonyi', 'Edo', 'Ekiti', 'Enugu', 'Gombe', 'Imo', 'Jigawa', 'Kaduna', 'Kano', 'Katsina', 'Kebbi', 'Kogi',
     'Kwara', 'Lagos', 'Nasarawa', 'Niger', 'Ogun', 'Ondo', 'Osun', 'Oyo', 'Plateau', 'Rivers', 'Sokoto', 'Taraba',
     'Yobe', 'Zamfara'];
+require_once __DIR__ . '/../../includes/parent-record.php';
 $roles = ['Father', 'Mother', 'Guardian', 'Parent'];
 
 $parent_id = (int) ($_POST['parent_id'] ?? $_GET['parent_id'] ?? 0);
@@ -30,35 +31,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save'])) {
     if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
         $errors[] = 'Invalid session. Please refresh and try again.';
     }
-    $in = [];
+    $st = $pdo->prepare('SELECT * FROM parents WHERE id = ?');
+    $st->execute([$parent_id]);
+    $old = $st->fetch(PDO::FETCH_ASSOC) ?: [];
+    $in = []; // a box the form does not send keeps what is saved
     foreach (['firstName' => 100, 'lastName' => 100, 'email' => 255, 'phoneNumber' => 200, 'address' => 5000, 'state' => 100,
               'city' => 255, 'state_of_origin' => 100, 'occupation' => 255, 'office_address' => 2500, 'ps' => 5000, 'role' => 50] as $k => $max) {
-        $in[$k] = mb_substr(trim((string) ($_POST[$k] ?? '')), 0, $max);
+        $in[$k] = mb_substr(trim((string) ($_POST[$k] ?? $old[$k] ?? '')), 0, $max);
     }
-    $in['status'] = ($_POST['status'] ?? '1') === '0' ? 0 : 1;
+    $in['status'] = (string) ($_POST['status'] ?? $old['status'] ?? '1') === '0' ? 0 : 1;
 
-    if ($in['firstName'] === '' || $in['lastName'] === '') {
-        $errors[] = 'First name and last name are required.';
+    if ($old) {
+        $errors = array_merge($errors, parent_edit_errors($pdo, $old, $in));
     }
-    if ($in['email'] !== '' && !filter_var($in['email'], FILTER_VALIDATE_EMAIL)) {
-        $errors[] = 'Enter a valid email address.';
-    }
-    if ($in['phoneNumber'] === '') {
-        $errors[] = 'Phone number is required.';
-    }
-    if ($in['role'] !== '' && !in_array($in['role'], $roles, true)) {
+    if ($in['role'] !== '' && !in_array($in['role'], $roles, true) && $in['role'] !== trim((string) ($old['role'] ?? ''))) {
         $in['role'] = 'Parent';
     }
 
     if (!$errors) {
         try {
-            if ($in['email'] !== '') {
-                $dup = $pdo->prepare('SELECT id FROM parents WHERE email = ? AND id <> ? LIMIT 1');
-                $dup->execute([$in['email'], $parent_id]);
-                if ($dup->fetchColumn()) {
-                    $errors[] = 'Another parent already uses this email address.';
-                }
-            }
             if (!$errors) {
                 $stmt = $pdo->prepare('UPDATE parents SET firstName = ?, lastName = ?, email = ?, phoneNumber = ?, address = ?,
                     state = ?, city = ?, state_of_origin = ?, occupation = ?, office_address = ?, ps = ?, role = ?, status = ?
@@ -68,8 +59,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save'])) {
                     $in['office_address'] ?: null, $in['ps'] ?: null, $in['role'] ?: null, $in['status'], $parent_id]);
                 $_SESSION['parent_flash'] = $in['status'] === 1
                     ? 'Parent details updated.'
-                    : 'Parent marked inactive. They no longer appear in the parents list.';
-                header('Location: ' . ($in['status'] === 1 ? 'parent.php?parent_id=' . $parent_id : 'parents.php'));
+                    : 'Parent marked inactive. They are kept under Inactive, where you can open them and switch them on again.';
+                header('Location: ' . ($in['status'] === 1 ? 'parent.php?parent_id=' . $parent_id : 'parents.php?show=inactive'));
                 exit;
             }
         } catch (PDOException $e) {
@@ -94,6 +85,7 @@ if ($errors && isset($in)) {
     $parent = array_merge($parent, $in);
 }
 $v = fn($k) => $h($parent[$k] ?? '');
+$need = fn($k) => trim((string) ($parent[$k] ?? '')) !== '' ? ' required' : ''; // empty on an old record: the rest can still be saved
 
 ?>
 <!doctype html>
@@ -196,22 +188,22 @@ $v = fn($k) => $h($parent[$k] ?? '');
             <div class="form-row">
               <div class="form-group col-md-6">
                 <label for="firstName">First Name *</label>
-                <input class="form-control" id="firstName" name="firstName" required maxlength="100" value="<?= $v('firstName') ?>">
+                <input class="form-control" id="firstName" name="firstName"<?= $need('firstName') ?> maxlength="100" value="<?= $v('firstName') ?>">
               </div>
               <div class="form-group col-md-6">
                 <label for="lastName">Last Name *</label>
-                <input class="form-control" id="lastName" name="lastName" required maxlength="100" value="<?= $v('lastName') ?>">
+                <input class="form-control" id="lastName" name="lastName"<?= $need('lastName') ?> maxlength="100" value="<?= $v('lastName') ?>">
               </div>
             </div>
             <div class="form-row">
               <div class="form-group col-md-6">
                 <label for="email">Email</label>
-                <input type="email" class="form-control" id="email" name="email" maxlength="255" value="<?= $v('email') ?>">
+                <input type="<?= $v('email') === '' || filter_var($parent['email'], FILTER_VALIDATE_EMAIL) ? 'email' : 'text' ?>" class="form-control" id="email" name="email" maxlength="255" value="<?= $v('email') ?>">
                 <small class="form-text text-muted">Used for the parent portal login and fee reminders.</small>
               </div>
               <div class="form-group col-md-6">
                 <label for="phoneNumber">Phone Number *</label>
-                <input class="form-control" id="phoneNumber" name="phoneNumber" required maxlength="200" value="<?= $v('phoneNumber') ?>">
+                <input class="form-control" id="phoneNumber" name="phoneNumber" type="tel"<?= $need('phoneNumber') ?> maxlength="200" value="<?= $v('phoneNumber') ?>">
               </div>
             </div>
             <div class="form-row">
@@ -219,6 +211,9 @@ $v = fn($k) => $h($parent[$k] ?? '');
                 <label for="role">Relationship</label>
                 <select class="custom-select" id="role" name="role">
                   <option value="">—</option>
+                  <?php if (!empty($parent['role']) && !in_array($parent['role'], $roles, true)): ?>
+                    <option value="<?= $v('role') ?>" selected><?= $v('role') ?></option>
+                  <?php endif; ?>
                   <?php foreach ($roles as $r): ?>
                     <option value="<?= $h($r) ?>"<?= ($parent['role'] ?? '') === $r ? ' selected' : '' ?>><?= $h($r) ?></option>
                   <?php endforeach; ?>
@@ -232,7 +227,7 @@ $v = fn($k) => $h($parent[$k] ?? '');
                 <label for="status">Status</label>
                 <select class="custom-select" id="status" name="status">
                   <option value="1"<?= (int) ($parent['status'] ?? 1) === 1 ? ' selected' : '' ?>>Active</option>
-                  <option value="0"<?= (int) ($parent['status'] ?? 1) !== 1 ? ' selected' : '' ?>>Inactive (hide from parents list)</option>
+                  <option value="0"<?= (int) ($parent['status'] ?? 1) !== 1 ? ' selected' : '' ?>>Inactive (cannot sign in)</option>
                 </select>
               </div>
             </div>

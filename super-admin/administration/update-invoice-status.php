@@ -1,5 +1,6 @@
 <?php require_once '../settings.php';
 require_once __DIR__ . '/../../includes/fee-ledger.php';
+require_once __DIR__ . '/../../includes/fee-totals.php';
 
 // Opened from Student Invoices (POST invoice_id) or Islamiyyah Invoices (GET id, or an old ?ref= link).
 $invoiceId = (int) ($_POST['invoice_id'] ?? $_GET['id'] ?? 0);
@@ -15,7 +16,7 @@ if ($invoiceId <= 0 && ($ref = trim((string) ($_POST['ref'] ?? $_GET['ref'] ?? '
 }
 $inv = null;
 if ($invoiceId > 0) {
-  $st = $pdo->prepare("SELECT i.*, CONCAT(s.firstName, ' ', s.lastName) AS student, c.class
+  $st = $pdo->prepare("SELECT i.*, CONCAT(s.firstName, ' ', s.lastName) AS student, s.status AS student_status, c.class
       FROM fees_invoices i LEFT JOIN students s ON s.id = i.student_id LEFT JOIN classes c ON c.id = i.class_id WHERE i.id = ?");
   $st->execute([$invoiceId]);
   $inv = $st->fetch(PDO::FETCH_ASSOC) ?: null;
@@ -27,13 +28,13 @@ if (!$inv) {
 }
 $termNames = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
 $invAmount = (float) $inv['amount'];
-$invPaid = (float) ($inv['paid_amount'] ?? 0);
+$invPaid = fee_invoice_paid($inv);
 $hv = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $payments = fee_payments_for($pdo, (int) $inv['id']);
 $charges = fee_charges_for($pdo, (int) $inv['id']);
 $paymentsTotal = fee_payments_total($payments);
 $earlierPaid = round($invPaid - $paymentsTotal, 2); // paid before history was kept, or corrected with Change status
-$invBalance = max(0, round($invAmount - $invPaid, 2));
+$invBalance = fee_invoice_owed($inv);
 require_once __DIR__ . '/../../includes/fee-receipt.php';
 $canPrint = fee_receipt_available($inv) && $inv['student'] !== null; // a receipt needs the student's record
 $paid = $_SESSION['payment_flash'] ?? null; // set by fee-payment.php, shown once
@@ -143,12 +144,12 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
             <div class="card shadow-sm mb-3">
               <div class="card-body">
                 <div class="row">
-                  <div class="col-md-4 mb-2"><small class="text-muted d-block">Student</small><strong><?= $hv($inv['student'] ?? '') ?></strong> <span class="text-muted"><?= $hv($inv['class'] ?? '') ?></span></div>
+                  <div class="col-md-4 mb-2"><small class="text-muted d-block">Student</small><strong><?= $hv($inv['student'] ?? '') ?></strong><?= $inv['student'] !== null ? fee_left_badge($inv['student_status']) : '' ?> <span class="text-muted"><?= $hv($inv['class'] ?? '') ?></span></div>
                   <div class="col-md-4 mb-2"><small class="text-muted d-block">Fee</small><strong><?= $hv($inv['type']) ?></strong>, <?= $hv($termNames[(int) $inv['term']] ?? '') ?> <?= $hv($inv['session']) ?></div>
                   <div class="col-md-4 mb-2"><small class="text-muted d-block">Reference</small><?= $hv($inv['invoice_ref']) ?></div>
                   <div class="col-md-3 col-6"><small class="text-muted d-block">Amount</small><strong>₦<?= number_format($invAmount, 2) ?></strong></div>
                   <div class="col-md-3 col-6"><small class="text-muted d-block">Paid so far</small><strong>₦<?= number_format($invPaid, 2) ?></strong></div>
-                  <div class="col-md-3 col-6"><small class="text-muted d-block">Balance</small><strong class="<?= $invAmount - $invPaid > 0 ? 'text-danger' : 'text-success' ?>">₦<?= number_format(max(0, $invAmount - $invPaid), 2) ?></strong></div>
+                  <div class="col-md-3 col-6"><small class="text-muted d-block">Balance</small><strong class="<?= $invBalance > 0 ? 'text-danger' : 'text-success' ?>">₦<?= number_format($invBalance, 2) ?></strong></div>
                   <div class="col-md-3 col-6"><small class="text-muted d-block">Current status</small><strong><?= $hv($inv['status']) ?></strong></div>
                 </div>
                 <?php if ($canPrint && $paidNow === ''): ?>
@@ -176,7 +177,7 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
                   <div class="card-header"><strong>Record a payment</strong></div>
                   <div class="card-body">
                     <?php if ($invBalance <= 0): ?>
-                      <p class="text-success mb-0">This invoice is fully paid.</p>
+                      <p class="text-success mb-0"><?= $invAmount > 0 ? 'This invoice is fully paid.' : 'The whole amount was waived. To undo that, add the amount again as an extra charge below.' ?></p>
                     <?php else: ?>
                       <form id="payForm" autocomplete="off">
                         <input type="hidden" name="action" value="record">

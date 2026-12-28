@@ -41,7 +41,7 @@ if ($now) {
     $work = array_reverse(array_slice($list, count($list) - $k, $k)); // lowest first
 }
 $handed = $hw['time'] + $hw['late'];
-$counted = $handed + $hw['missing'];
+$counted = $handed + $hw['missing'] + $hw['left']; // past its date and not handed in is not on time, once the teacher has recorded the class
 $running = $now && !result_is_past_term($pdo, $now['session'], $now['term']);
 
 $pageTitle = 'Progress and badges';

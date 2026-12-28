@@ -1,6 +1,8 @@
 <?php
 require_once '../settings.php'; // your PDO connection
 $today = date('Y-m-d');
+$flash = (string) ($_SESSION['notice_flash'] ?? '');
+unset($_SESSION['notice_flash']);
 
 // Get the latest updated notice
 $latestNotice = $pdo->query("
@@ -127,6 +129,12 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
                     class="fe fe-plus fe-16 mr-3"></span>New</button>
               </div>
             </div>
+            <?php if ($flash !== ''): ?>
+              <div class="alert alert-success alert-dismissible" role="alert" id="noticeFlash">
+                <?= htmlspecialchars($flash) ?>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+              </div>
+            <?php endif; ?>
             <div class="row">
               <div class="col-md-8 mb-4">
                 <div class="col-12 mb-4">
@@ -234,6 +242,7 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
                 </button>
               </div>
               <div class="modal-body">
+                <div class="alert alert-danger d-none" role="alert" id="noticeError"></div>
                 <form id="newForm" class="needs-validation" novalidate>
                   <input type="hidden" name="id" value="">
                   <div class="form-group">
@@ -267,7 +276,9 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
 
 
                   <hr>
-                  <p><strong>Notification Settings</strong></p>
+                  <p class="mb-1"><strong>Who can see it*</strong></p>
+                  <p class="small text-muted" id="waysNew">Choose at least one group. Tick a box to send the notice that way too, as soon as you save.</p>
+                  <p class="small text-muted d-none" id="waysEdit">Tick a box to send the notice that way too, once, when you save. Boxes that are already ticked are not sent again.</p>
 
                   <div class="form-row">
                     <!-- Parents Group -->
@@ -296,7 +307,7 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
                     <div class="form-group col-6">
                       <div class="custom-control custom-switch mb-2">
                         <input type="checkbox" class="custom-control-input" id="toggleStaffs" name="toggleStaffs" value="1">
-                        <label class="custom-control-label" for="toggleStaffs">Staffs</label>
+                        <label class="custom-control-label" for="toggleStaffs">Staff</label>
                       </div>
                       <div>
                         <div class="custom-control custom-checkbox">
@@ -379,6 +390,10 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
         el.checked = !!Number(on);
         el.dispatchEvent(new Event('change')); // the page's toggles listen natively
       }
+      function mode(edit) {
+        $('#noticeError').addClass('d-none');
+        $('#waysNew').toggleClass('d-none', edit); $('#waysEdit').toggleClass('d-none', !edit);
+      }
       function popup(msg, ok) {
         var d = $('<div class="popup"></div>').addClass(ok ? 'success' : 'error').text(msg).appendTo('body');
         setTimeout(function () { d.remove(); }, 4000);
@@ -386,6 +401,7 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
       $('[data-target="#newModal"]').on('click', function () {
         var f = $('#newForm'); f[0].reset(); f.find('[name=id]').val('');
         ['toggleEndDate', 'toggleParents', 'toggleStaffs'].forEach(function (id) { setToggle(id, 0); });
+        mode(false);
         $('#newModalLabel').text('Add New Notice'); $('#saveBtn').text('Add Notice');
       });
       $(document).on('click', '.edit-notice', function (e) {
@@ -401,6 +417,7 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
         $('#staffEmail').prop('checked', !!Number(n.notify_staff_email));
         $('#staffWhatsApp').prop('checked', !!Number(n.notify_staff_whatsapp));
         $('#staffSMS').prop('checked', !!Number(n.notify_staff_sms));
+        mode(true);
         $('#newModalLabel').text('Edit Notice'); $('#saveBtn').text('Save Changes');
         $('#newModal').modal('show');
       });
@@ -445,32 +462,19 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
   <script>
     $(document).ready(function () {
 
-      //Function to display a popup message
-      function displayPopup(message, success) {
-        var popup = document.createElement('div');
-        popup.className = 'popup ' + (success ? 'success' : 'error');
-
-        var iconClass = success ? 'fa fa-check-circle' : 'fa fa-times-circle';
-        var icon = document.createElement('i');
-        icon.className = iconClass;
-        popup.appendChild(icon);
-
-        var text = document.createElement('span');
-        text.textContent = message;
-        popup.appendChild(text);
-
-        document.body.appendChild(popup);
-
-        setTimeout(function () {
-          popup.remove();
-        }, 5000);
-      }
-
       // Event listener for saving changes
+      var busy = false;
       $('#saveBtn').on('click', function () {
-
-        form = $('#newForm');
-        // Perform AJAX request to update fee information in the database
+        if (busy) return; // one press saves (and sends) once
+        var form = $('#newForm'), btn = $(this), label = btn.text();
+        function failed(message) {
+          busy = false;
+          btn.prop('disabled', false).text(label);
+          $('#noticeError').text(message).removeClass('d-none')[0].scrollIntoView({ block: 'nearest' });
+        }
+        busy = true;
+        btn.prop('disabled', true).text('Saving…');
+        $('#noticeError').addClass('d-none');
         $.ajax({
           url: 'add-notice.php',
           type: 'POST',
@@ -478,18 +482,13 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
           dataType: 'json',
           success: function (response) {
             if (response.success) {
-              displayPopup(response.message, true);
-              // Remove the row from the table
-              $('#newModal').modal('hide');
-              setTimeout(function () {
-                location.reload();
-              }, 1000);
+              location.reload(); // the page then says what was sent, until it is closed
             } else {
-              displayPopup(response.message, false);
+              failed(response.message);
             }
           },
-          error: function () {
-            displayPopup('Could not save the notice. Please try again.', false);
+          error: function (xhr) {
+            failed((xhr.responseJSON && xhr.responseJSON.message) || 'Could not save the notice. Please try again.');
           }
         });
       });

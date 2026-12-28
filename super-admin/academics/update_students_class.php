@@ -112,8 +112,8 @@
                         }
 
                         // Class lists are loaded once, not per student.
-                        $allClasses = $pdo->query("SELECT id, class FROM classes WHERE status = 1 ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
-                        $islamiyyahClasses = $pdo->query("SELECT id, class FROM classes WHERE status = 1 AND section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3) ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
+                        $allClasses = $pdo->query("SELECT id, class FROM classes WHERE status = 1 ORDER BY section_id + 0, class")->fetchAll(PDO::FETCH_ASSOC);
+                        $islamiyyahClasses = $pdo->query("SELECT id, class FROM classes WHERE status = 1 AND section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3) ORDER BY class")->fetchAll(PDO::FETCH_ASSOC);
 
                         // <option> list with the student's current class pre-selected.
                         function class_options(array $classes, $currentId): string

@@ -28,7 +28,7 @@ try {
         $stmt->execute();
         $routes = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$routes) {
-            echo json_encode(['success' => false, 'message' => 'No match found']);
+            echo json_encode(['success' => false, 'message' => 'This route does not run on those days or in that way. Please choose another.']);
             exit();
         }
 
@@ -47,7 +47,7 @@ try {
 
 
         if (count($routes_available) > 0) {
-            echo json_encode(['success' => false, 'message' => 'A subscription like this already exist']);
+            echo json_encode(['success' => false, 'message' => 'Your child already uses this route this term.']);
             exit();
         }
 
@@ -61,14 +61,10 @@ try {
         $student = $stmt->fetch(PDO::FETCH_ASSOC);
 
 
-        if (!$routes) {
-            echo json_encode(['success' => false, 'message' => 'No match found']);
-        } else {
-            $formatted_amount = '₦ ' . number_format($routes['fare'], 2);
-            // Keep the server's price; the save step uses it, not the browser's.
-            sub_quote_set('shuttle', $student['id'], ['id' => (int) $routes['id'], 'amount' => $routes['fare']]);
-            echo json_encode(['success' => true, 'amount' => $formatted_amount,  'route_id' => $routes['id'],  'student_id' => $student['id'], 'student_name' => $student['full_name'],]);
-        }
+        $formatted_amount = '₦ ' . number_format($routes['fare'], 2);
+        // Keep the server's price; the save step uses it, not the browser's.
+        sub_quote_set('shuttle', $student['id'], ['id' => (int) $routes['id'], 'amount' => $routes['fare']]);
+        echo json_encode(['success' => true, 'amount' => $formatted_amount,  'route_id' => $routes['id'],  'student_id' => $student['id'], 'student_name' => $student['full_name'],]);
     } else {
         echo json_encode(['success' => false, 'message' => 'Invalid Request']);
     }

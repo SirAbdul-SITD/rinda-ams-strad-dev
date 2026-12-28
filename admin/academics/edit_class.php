@@ -2,6 +2,7 @@
 
 require('../settings.php');
 require_once __DIR__ . '/../../includes/class-rename.php';
+require_once __DIR__ . '/../../includes/class-list.php';
 
 
 header('Content-Type: application/json; charset=utf-8');
@@ -36,15 +37,7 @@ if (isset($_POST['id']) && isset($_POST['newName'])) {
 
         // Check if a class with the new name exists in the same section
         // (excluding this class itself, so a case/spacing correction of its own name is allowed)
-        $query = "SELECT id FROM classes WHERE section_id = :classSection AND id <> :classId AND LOWER(TRIM(class)) = LOWER(TRIM(:newName)) LIMIT 1";
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':newName', $newName, PDO::PARAM_STR);
-        $stmt->bindParam(':classSection', $classSection, PDO::PARAM_INT);
-        $stmt->bindParam(':classId', $classId, PDO::PARAM_INT);
-        $stmt->execute();
-        $existingClass = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if ($existingClass) {
+        if (class_name_taken($pdo, (int) $classSection, $newName, $classId)) {
             $response = ['success' => false, 'message' => 'A class with the same name already exists in this section.'];
         } else {
             // Update the class's name (materials are filed under the class name, so they follow it)

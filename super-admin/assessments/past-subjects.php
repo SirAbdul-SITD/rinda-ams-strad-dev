@@ -125,7 +125,7 @@ if (!$past) {
 
 
                     if (count($subjects) === 0) {
-                      echo '<p class="text-center">None added Yet!</p>';
+                      echo '<p class="text-center text-muted py-3 mb-0">No subjects yet. Add them under Academics &gt; Subjects.</p>';
                     } else {
                       ?>
                       <!-- table -->

@@ -1,6 +1,7 @@
 <?php require('../settings.php');
 require_once __DIR__ . '/../../includes/fee-ledger.php';
 require_once __DIR__ . '/../../includes/service-plans.php';
+require_once __DIR__ . '/../../includes/fee-totals.php';
 
 // Opened from Home or the list of children (GET child, or POST student_id) or from a fee notice in the bell (GET notice).
 $student_id = 0;
@@ -68,8 +69,6 @@ try {
 } catch (Throwable $e) {
 }
 try {
-  $status = 'Paid';
-
   $sql = "SELECT
   s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, i.id AS invoice_id, i.paid_amount,
   c.class, 
@@ -88,12 +87,10 @@ try {
   INNER JOIN  fees_invoices i ON i.student_id = s.id 
   LEFT JOIN classes c ON i.class_id =  c.id
   INNER JOIN (SELECT DISTINCT parent_id, student_id, status FROM parent_student) p ON p.student_id = s.id 
-  WHERE s.status = 1 AND i.amount != 0 AND p.status = 1 AND p.parent_id = :user AND s.id = :student_id AND (i.session = :session OR i.status != :status) ORDER BY i.session DESC, i.term ASC, i.id ASC";
+  WHERE s.status = 1 AND " . fee_invoice_shown_sql($pdo) . " AND p.status = 1 AND p.parent_id = :user AND s.id = :student_id ORDER BY i.session DESC, i.term ASC, i.id ASC";
 
   $stmt = $pdo->prepare($sql);
   $stmt->bindParam(':user', $user_id);
-  $stmt->bindParam(':session', $curr_session);
-  $stmt->bindParam(':status', $status);
   $stmt->bindParam(':student_id', $student_id);
   $stmt->execute();
   $invoices = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -106,13 +103,18 @@ try {
 }
 
 // Paid and balance of each invoice. Same rule as the school's own list: a settled invoice owes nothing.
+// What was paid in earlier years goes in a closed block of its own, so that a receipt can still be printed.
 $owing = 0.0;
-foreach ($invoices as $i => $invoice) {
-  $settled = in_array($invoice['status'], ['Paid', 'Paid (Discounted)'], true);
-  $paid = $invoice['status'] === 'Paid' && (float) $invoice['paid_amount'] <= 0 ? (float) $invoice['amount'] : (float) $invoice['paid_amount'];
-  $invoices[$i]['paid'] = $paid;
-  $invoices[$i]['balance'] = $settled ? 0.0 : max(0, (float) $invoice['amount'] - $paid);
-  $owing += $invoices[$i]['balance'];
+$now = $before = [];
+foreach ($invoices as $invoice) {
+  $invoice['paid'] = fee_invoice_paid($invoice);
+  $invoice['balance'] = fee_invoice_owed($invoice);
+  $owing += $invoice['balance'];
+  if ($invoice['balance'] <= 0 && strcmp((string) $invoice['session'], (string) $curr_session) < 0) {
+    $before[] = $invoice;
+  } else {
+    $now[] = $invoice;
+  }
 }
 // School services are charged outside the invoices: this year's unpaid ones are listed and added.
 $svcOpen = array_filter(service_charges($pdo, ['students' => [$student_id], 'session' => (string) $curr_session]), fn($c) => $c['owed'] > 0);
@@ -256,13 +258,18 @@ $payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? ''
         </div>
 
         <h2 class="h5 mb-3">Invoices</h2>
-        <?php if (!$invoices): ?>
-          <section class="block"><?= ui_empty('No invoices yet', 'Invoices from the school for this child will show here.', 'file-text') ?></section>
-        <?php else: ?>
-        <div class="card shadow">
-          <div class="card-body">
+        <?php if (!$now): ?>
+          <section class="block"><?= ui_empty($before ? 'No invoices this year yet' : 'No invoices yet', 'Invoices from the school for this child will show here.', 'file-text') ?></section>
+        <?php endif; ?>
+        <?php foreach (array_filter(['dataTable-1' => $now, 'earlierYears' => $before]) as $tableId => $list): $old = $tableId === 'earlierYears'; ?>
+        <div class="card shadow<?= $old ? ' mt-4' : '' ?>">
+          <div class="card-body<?= $old ? ' py-2' : '' ?>">
+                    <?php if ($old): ?>
+                    <details class="fold border-0"<?= in_array($noticeInvoice, array_map('intval', array_column($before, 'invoice_id')), true) ? ' open' : '' ?>>
+                      <summary><span class="row-main">Earlier academic years, all paid</span><span class="row-end"><?= count($before) ?> <?= count($before) === 1 ? 'invoice' : 'invoices' ?></span></summary>
+                    <?php endif; ?>
                     <div class="table-responsive">
-                    <table class="table datatables" id="dataTable-1" data-title="Type" data-sum="Term,Balance,Status">
+                    <table class="table datatables" id="<?= $tableId ?>" data-title="Type" data-sum="Term,<?= $old ? 'Amount' : 'Balance' ?>,Status">
                       <thead>
                         <tr>
                           <th>#</th>
@@ -278,7 +285,7 @@ $payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? ''
                       </thead>
                       <tbody>
                         <?php
-                        foreach ($invoices as $index => $invoice) : ?>
+                        foreach ($list as $index => $invoice) : ?>
                           <tr id="inv-<?= (int) $invoice['invoice_id'] ?>"<?= (int) $invoice['invoice_id'] === $noticeInvoice ? ' class="table-warning"' : '' ?>>
                             <td>
                               <?= $index + 1 ?>
@@ -316,9 +323,10 @@ $payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? ''
                       </tbody>
                     </table>
                     </div>
+                    <?php if ($old): ?></details><?php endif; ?>
           </div>
         </div>
-        <?php endif; ?>
+        <?php endforeach; ?>
       </div> <!-- .container-fluid -->
 
 
@@ -340,7 +348,7 @@ $payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? ''
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
     // Every invoice on one page, so that what is seen adds up to the total. The search box only helps in a long list.
-    $('#dataTable-1').DataTable({ autoWidth: true, paging: false, info: false, searching: <?= count($invoices) > 12 ? 'true' : 'false' ?> });
+    if (document.getElementById('dataTable-1')) $('#dataTable-1').DataTable({ autoWidth: true, paging: false, info: false, searching: <?= count($now) > 12 ? 'true' : 'false' ?> });
 
     // Copy the account number. On an address without https the browser has no clipboard, so the text is selected and copied.
     document.addEventListener('click', function (e) {

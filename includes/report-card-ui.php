@@ -22,11 +22,11 @@ if (!function_exists('rf_page')) {
     function rf_options(PDO $pdo, string $portal): array
     {
         $sch = school_info($pdo);
-        $row = $pdo->query('SELECT curr_session, term_id, school_name, address, days_opened FROM general_settings LIMIT 1')->fetch(PDO::FETCH_ASSOC) ?: [];
-        return ['school' => $sch, 'school_name' => (string) ($row['school_name'] ?? $sch['name'] ?? ''), 'school_address' => (string) ($row['address'] ?? ''), 'days_opened' => (int) ($row['days_opened'] ?? 0),
+        $row = $pdo->query('SELECT curr_session, term_id, school_name, address FROM general_settings LIMIT 1')->fetch(PDO::FETCH_ASSOC) ?: [];
+        return ['school' => $sch, 'school_name' => (string) ($row['school_name'] ?? $sch['name'] ?? ''), 'school_address' => (string) ($row['address'] ?? ''),
             'session' => (string) ($row['curr_session'] ?? ''), 'term' => (int) ($row['term_id'] ?? 1) ?: 1,
             'photos' => ($portal === 'parent' && !empty($sch['site_url']) ? rtrim($sch['site_url'], '/') . '/' : '../../') . 'uploads/student-profiles/',
-            'logo' => '../assets/images/logo.jpg?v=' . school_logo_version(), 'image' => 'result-image.php?f='];
+            'logo' => school_logo_src('../assets/images/logo.jpg?v=' . school_logo_version()), 'image' => 'result-image.php?f='];
     }
 
     function rf_csrf_ok(): bool
@@ -733,7 +733,7 @@ if (!function_exists('rf_page')) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title><?= $h($title) ?></title>
-  <link rel="icon" href="../assets/images/logo.jpg">
+  <link rel="icon" href="<?= school_logo_src('../assets/images/logo.jpg') ?>">
   <style>
     @page { size: <?= $first[0] ?>mm <?= $first[1] ?>mm; margin: 0; }
     <?php foreach ($papers as $id => [$w, $hh]): ?>@page rc<?= (int) $id ?> { size: <?= $w ?>mm <?= $hh ?>mm; margin: 0; } .rc<?= (int) $id ?> { page: rc<?= (int) $id ?>; width: <?= $w ?>mm; height: <?= $hh ?>mm; }
@@ -757,6 +757,7 @@ if (!function_exists('rf_page')) {
 </head>
 <body>
   <div class="bar"><a href="<?= $h($back) ?>">Back</a><b><?= $h($title) ?> <span><?= $n === 1 ? '1 report card' : $n . ' report cards' ?>, <?= $sheets === 1 ? '1 page' : $sheets . ' pages' ?></span></b><button type="button" id="go" disabled>Preparing…</button></div>
+  <?php if (array_filter(array_column($set['cards'], 'no_exam'))): ?><p class="note">Exam not entered: a dash under the exam means its mark has not been typed yet. The total there is the C.A. alone<?= array_filter(array_column($set['cards'], 'waits')) ? ', and the subject is left out of the average and position until the exam mark is typed. Type 0 for a pupil who scored 0' : '' ?>.</p><?php endif; ?>
   <?php if ($set['partly']): ?><p class="note"><?= $h($set['partly'][0]) ?>: only the second class's card is here. The main class uses the standard printout: press Print on the results page for it.</p><?php endif; ?>
   <?php if ($set['standard']): ?><p class="note"><?= $h(count($set['standard']) === 1 ? $set['standard'][0] . ' is' : count($set['standard']) . ' pupils are') ?> left out: their class still uses the standard printout. Open the pupil under Remarks and results to print it.</p><?php endif; ?>
   <main id="out"></main>
@@ -957,7 +958,7 @@ if (!function_exists('rf_page')) {
     <?php if ($p['class'] && !$p['items']): ?><div class="alert alert-info"><?= $canDesign ? 'Choose what teachers rate first, at <a href="result-format.php?tab=ratings">Result format &gt; Behaviour and skills</a>.' : 'The school has not chosen what to rate yet.' ?></div>
     <?php elseif ($p['class'] && !$p['pupils']): ?><div class="alert alert-info">No pupils in this class for that term.</div>
     <?php elseif ($p['class']): ?>
-    <form method="post" class="card mb-4" id="rr" action="ratings.php?<?= $h(http_build_query(['class_id' => $p['class'], 'session' => $p['session'], 'term' => $p['term']])) ?>"><div class="card-body">
+    <form method="post" class="card mb-4" id="rr" data-guard action="ratings.php?<?= $h(http_build_query(['class_id' => $p['class'], 'session' => $p['session'], 'term' => $p['term']])) ?>"><div class="card-body">
       <?= rf_field() ?><input type="hidden" name="changes">
       <p class="text-muted"><?= $h(implode(', ', array_map(fn($k, $v) => $k . ($v !== '' ? " = $v" : ''), array_keys($p['scale']), $p['scale']))) ?>. Use the top row to give the whole class the same rating, then change the ones that differ.</p>
       <div class="rr-wrap" tabindex="0" role="region" aria-label="Ratings"><table class="rr no-stack">
@@ -982,6 +983,7 @@ if (!function_exists('rf_page')) {
       f.addEventListener('submit', function () { f.elements.changes.value = JSON.stringify(changed().map(function (s) { return [+s.dataset.s, +s.dataset.i, s.value]; })); });
     })();
     </script>
+    <script defer src="../ui/form-guard.js?v=<?= (int) @filemtime(__DIR__ . '/../super-admin/ui/form-guard.js') ?>"></script>
     <?php endif; ?>
   </div>
         <?php

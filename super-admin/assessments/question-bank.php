@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $questions = $pdo->query('SELECT * FROM question_bank ORDER BY subject, class, id DESC')->fetchAll(PDO::FETCH_ASSOC);
 $subjects = $pdo->query('SELECT DISTINCT subject FROM subjects WHERE subject IS NOT NULL AND subject <> "" ORDER BY subject')->fetchAll(PDO::FETCH_COLUMN);
-$classes = $pdo->query('SELECT class FROM classes ORDER BY section_id, class')->fetchAll(PDO::FETCH_COLUMN);
+$classes = $pdo->query('SELECT class FROM classes WHERE status = 1 ORDER BY section_id + 0, class')->fetchAll(PDO::FETCH_COLUMN);
 
 require_once __DIR__ . '/../includes/head.php';
 rinda_ui_top();

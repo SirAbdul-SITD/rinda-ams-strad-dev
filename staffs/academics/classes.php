@@ -100,7 +100,7 @@
                     FROM classes c
                     INNER JOIN sections s ON c.section_id = s.id LEFT JOIN assigned_classes a ON c.id = a.class_id
                     WHERE c.status = 1 AND a.teacher_id = :user
-                    ORDER BY c.class ASC";
+                    ORDER BY c.section_id + 0, c.class";
 
                     $stmt = $pdo->prepare($sql);
                     $stmt->bindParam(':user', $user_id);

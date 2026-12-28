@@ -1,4 +1,4 @@
-<?php require('../settings.php'); ?>
+<?php require('../settings.php'); require_once __DIR__ . '/../../includes/class-list.php'; ?>
 <!doctype html>
 <html lang="en">
 
@@ -144,14 +144,14 @@
                     FROM classes c
                     INNER JOIN sections s ON c.section_id = s.id
                     WHERE c.status = 1
-                    ORDER BY c.class ASC";
+                    ORDER BY " . class_order_sql();
 
                     $stmt = $pdo->prepare($sql);
                     $stmt->execute();
                     $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                     if (count($classes) === 0) {
-                      echo '<p class="text-center">None added Yet!</p>';
+                      echo '<p class="text-center text-muted py-3 mb-0">No classes yet.</p>';
                     } else {
                       ?>
 
@@ -255,7 +255,7 @@
                     <label for="class">Classes</label>
                     <select id="class" class="form-control select1" required name="class">
                       <?php
-                      $query = "SELECT DISTINCT c.id, c.class, s.section FROM classes c INNER JOIN sections s ON c.section_id = s.id WHERE c.status = 1 ORDER BY c.class ASC";
+                      $query = "SELECT c.id, c.class, s.section FROM classes c INNER JOIN sections s ON c.section_id = s.id WHERE c.status = 1 ORDER BY " . class_order_sql();
                       $stmt = $pdo->prepare($query);
                       $stmt->execute();
                       $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -357,9 +357,7 @@
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
-            <div class="modal-body">
-              Are you sure you want to delete this class?
-            </div>
+            <div class="modal-body"></div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
               <button type="button" class="btn btn-danger confirm-remove">Remove</button>
@@ -462,6 +460,7 @@
           const classId = parentTr.dataset.id;
 
           // Show confirmation modal
+          $('#confirmationModal .modal-body').text('Remove ' + parentTr.querySelector('.editable-field > span').textContent.trim() + '? It leaves every list. Past records are kept. To bring it back later, add a class with the same name to the same section.');
           $('#confirmationModal').modal('show');
 
           // Add click event listener to the confirmation button
@@ -555,7 +554,7 @@
               // Refresh the page after 2 seconds
               setTimeout(function () {
                 location.reload();
-              }, 2000);
+              }, response.back ? 5000 : 2000);
             } else {
               displayPopup(response.message, false);
             }

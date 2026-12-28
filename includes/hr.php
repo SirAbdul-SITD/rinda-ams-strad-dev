@@ -16,7 +16,8 @@
  *              loan / salary-advance instalments
  *
  * Penalties and loan instalments that would push net pay below zero are left
- * for the next month instead of producing a negative payslip.
+ * for the next month instead of producing a negative payslip. The other lines are
+ * cut to the pay that is left, with a note, so gross - deductions is always the net.
  *
  * Every line is stored (payroll_allowances / payroll_deductions), so a payslip
  * shows exactly what was paid even if salaries or settings change later.
@@ -322,7 +323,8 @@ if (!function_exists('hr_ensure')) {
 
     /**
      * Works out one payslip without saving it.
-     * $month is 'Y-m'. Returns basic, earnings[], deductions[], gross, deductions_total, net, employer_pension, notes[].
+     * $month is 'Y-m'. Returns basic, earnings[], deductions[], gross, deductions_total, net, employer_pension, notes[],
+     * and short: how much of the fixed deductions did not fit in the pay (0 on a normal payslip).
      * Each deduction: ['type' => pension|nhf|paye|recurring|absence|late|penalty|loan, 'label' => ..., 'amount' => ..., 'ref' => id|null]
      */
     function hr_compute(PDO $pdo, int $staffId, string $month, array $settings): array
@@ -413,6 +415,25 @@ if (!function_exists('hr_ensure')) {
             }
         }
 
+        // Nobody can have more taken than they earn: lines that do not fit are cut to the pay that is left.
+        $short = 0.0;
+        if (round(array_sum(array_column($ded, 'amount')), 2) > $gross) {
+            $left = $gross;
+            foreach ($ded as $i => $d) {
+                $take = round(min((float) $d['amount'], max(0.0, $left)), 2);
+                $miss = round((float) $d['amount'] - $take, 2);
+                $left -= $take;
+                if ($miss <= 0) {
+                    continue;
+                }
+                $short += $miss;
+                $notes[] = $d['label'] . ': ' . ($take > 0 ? 'only ₦' . number_format($take, 2) . ' of ₦' . number_format((float) $d['amount'], 2) . ' fitted in the pay; ' : 'no pay left; ')
+                    . '₦' . number_format($miss, 2) . ' was not taken';
+                $ded[$i]['amount'] = $take;
+            }
+            $ded = array_values(array_filter($ded, fn($d) => $d['amount'] > 0));
+        }
+
         // Fixed items first; penalties and loans only while net pay stays above zero.
         $room = $gross - array_sum(array_column($ded, 'amount'));
         if ($settings['penalties_to_payroll'] === '1') {
@@ -483,6 +504,7 @@ if (!function_exists('hr_ensure')) {
             'net' => round(max(0.0, $gross - $dedTotal), 2),
             'employer_pension' => $employerPension,
             'notes' => $notes,
+            'short' => round($short, 2),
         ];
     }
 
@@ -654,6 +676,47 @@ if (!function_exists('hr_ensure')) {
                 'payslip', 'Payslip ready', "Your payslip for $m is ready.");
         }
         return $n;
+    }
+
+    /**
+     * Takes back "paid" on one payslip that was marked by mistake: it is unpaid again. The payment row
+     * is kept and marked failed, fines this payslip had settled are open again, and its loan
+     * instalments stay with it (as on any unpaid payslip). Returns the payslip, or null when it is not paid.
+     */
+    function hr_unmark_paid(PDO $pdo, int $id): ?array
+    {
+        $pdo->beginTransaction();
+        try {
+            $st = $pdo->prepare("SELECT p.id, p.staff_id, p.month, p.net_salary, p.payment_date, CONCAT(s.first_name, ' ', s.last_name) AS name
+                FROM payroll p JOIN staffs s ON s.id = p.staff_id WHERE p.id = ? AND p.status = 'paid' FOR UPDATE");
+            $st->execute([$id]);
+            $row = $st->fetch(PDO::FETCH_ASSOC);
+            if (!$row) {
+                $pdo->rollBack();
+                return null;
+            }
+            // Only fines that paid payslips had taken in full; one that HR resolved by hand stays resolved.
+            $pdo->prepare("UPDATE penalties p SET p.status = 'pending', p.resolved_at = NULL
+                WHERE p.status = 'resolved'
+                  AND p.id IN (SELECT d.penalty_id FROM penalty_deductions d WHERE d.payroll_id = ?)
+                  AND p.amount <= (SELECT COALESCE(SUM(d2.amount), 0) FROM penalty_deductions d2
+                                     JOIN payroll pr ON pr.id = d2.payroll_id AND pr.status = 'paid'
+                                    WHERE d2.penalty_id = p.id)")->execute([$id]);
+            $pdo->prepare("UPDATE payroll SET status = 'pending', payment_date = NULL WHERE id = ?")->execute([$id]);
+            $pdo->prepare("UPDATE payroll_payments SET status = 'failed', notes = ? WHERE payroll_id = ? AND status <> 'failed'")
+                ->execute(['Payment undone on ' . date('j M Y'), $id]);
+            $pdo->commit();
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
+        $m = date('F Y', strtotime((string) $row['month']));
+        hr_notify_staff($pdo, (int) $row['staff_id'], "Your $m payslip is not paid yet",
+            "Your payslip for $m was marked as paid by mistake, so it is waiting for payment again. You will hear from us when it is paid.",
+            'payslip', 'Payslip changed', 'There is news about your payslip.');
+        return $row;
     }
 
     /**

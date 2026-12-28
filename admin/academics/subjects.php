@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Subjects - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>My Subjects - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -98,7 +98,7 @@
                     INNER JOIN classes c ON s.class_id = c.id 
                     LEFT JOIN staffs u ON s.assigned = u.id 
                     WHERE s.status = 1 AND c.status = 1 AND (s.assigned = :user OR s.id IN (SELECT ast.subject_id FROM assigned_subjects ast WHERE ast.teacher_id = :user2))
-                    ORDER BY s.class_id ASC";
+                    ORDER BY c.section_id + 0, c.class, s.subject";
 
                     $stmt = $pdo->prepare($query);
                     $stmt->bindParam(':user', $user_id);
@@ -108,7 +108,7 @@
 
 
                     if (count($subjects) === 0) {
-                      echo '<p class="text-center">None added Yet!</p>';
+                      echo '<p class="text-center">You have no subjects yet.</p>';
                     } else {
                       ?>
                       <!-- table -->
@@ -156,7 +156,7 @@
                                 $stmt_assessment_count->execute();
                                 $assessment_counts = $stmt_assessment_count->fetchAll(PDO::FETCH_ASSOC);
 
-                                echo count($assessment_counts) . ' assessmensts';
+                                echo count($assessment_counts) . (count($assessment_counts) === 1 ? ' assessment' : ' assessments');
                                 ?>
 
                               </td>

@@ -20,6 +20,7 @@
  */
 
 require_once __DIR__ . '/../super-admin/lms/upload-paths.php';
+require_once __DIR__ . '/form-tools.php';
 
 if (!function_exists('lms_ensure')) {
     define('LMS_AUDIENCES', ['management', 'teachers', 'parents']);
@@ -376,7 +377,7 @@ if (!function_exists('lms_ensure')) {
             $body = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                 . "<title>$t</title><style>body{font-family:system-ui,Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.6;color:#222}"
                 . 'h1{font-size:1.5rem}.meta{color:#777;font-size:.9rem;margin-bottom:1.5rem}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px}</style></head><body>'
-                . "<h1>$t</h1><div class=\"meta\">" . htmlspecialchars(trim(($row['class'] ?? '') . ' · ' . ($row['subject'] ?? '') . ' · ' . ($row['topic'] ?? ''), ' ·'), ENT_QUOTES, 'UTF-8') . '</div>'
+                . "<h1>$t</h1><div class=\"meta\">" . htmlspecialchars(implode(' · ', array_filter([trim((string) ($row['class'] ?? '')), trim((string) ($row['subject'] ?? '')), trim((string) ($row['topic'] ?? ''))], fn($x) => $x !== '')), ENT_QUOTES, 'UTF-8') . '</div>'
                 . lms_safe_html($row['content'] ?? '') . '</body></html>';
             header('Content-Type: text/html; charset=UTF-8');
             header('X-Content-Type-Options: nosniff');
@@ -471,14 +472,11 @@ if (!function_exists('lms_ensure')) {
         if (!$file || $file['error'] === UPLOAD_ERR_NO_FILE) {
             throw new RuntimeException('Please choose a file to upload.');
         }
-        if ($file['error'] === UPLOAD_ERR_INI_SIZE || $file['error'] === UPLOAD_ERR_FORM_SIZE) {
-            throw new RuntimeException("The file is larger than the server's upload limit.");
+        if (($problem = upload_problem($file, LMS_MAX_BYTES)) !== null) {
+            throw new RuntimeException($problem);
         }
         if ($file['error'] !== UPLOAD_ERR_OK) {
             throw new RuntimeException('The file could not be uploaded (error ' . (int) $file['error'] . '). Please try again.');
-        }
-        if ($file['size'] > LMS_MAX_BYTES) {
-            throw new RuntimeException('File is too large. Maximum size is 100MB.');
         }
         try {
             $ext = lms_check_upload_name((string) $file['name']);

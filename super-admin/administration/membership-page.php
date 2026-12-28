@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = membership_enroll($pdo, [
             'table' => $table, 'plan_col' => $planCol, 'fee_col' => $feeCol,
             'label' => $cfg['service'], 'extra' => $extra,
-            'whole' => !empty($cfg['plan_duration']) ? service_session_durations($kind) : [],
+            'kind' => $kind,
         ], $planId, (int) ($_POST['student_id'] ?? 0), (float) ($_POST['fee'] ?? 0), (string) $curr_session, (int) $term);
         if ($result['type'] === 'success') {
             $sid = (int) $_POST['student_id'];

@@ -6,6 +6,7 @@ if (PHP_SAPI !== 'cli') {
   exit('This script is disabled.');
 }
 require_once 'settings.php';
+require_once __DIR__ . '/../includes/school-refs.php';
 
 $curr_session = '2023/2024';
 
@@ -37,8 +38,6 @@ foreach ($students as $student) {
     $third_term = $student['third_term'];
     $annual = $student['annual'];
 
-    // $invoice_ref = 'GHA_inv' . time();
-
     $terms = [$first_term, $second_term, $third_term];
     $validity = 'Per Term';
 
@@ -47,8 +46,7 @@ foreach ($students as $student) {
 
         $payment_term = $index + 1;
 
-        $invoice_ref = $invoice_ref = 'GHA_inv' . bin2hex(random_bytes(4));
-        ;
+        $invoice_ref = new_invoice_ref($pdo);
 
 
         $insertQuery = "INSERT INTO fees_invoices (fee_id, invoice_ref, student_id, class_id, type, amount, validity, session, term) 

@@ -108,7 +108,7 @@
         items.push(a); list.appendChild(a);
       });
     });
-    if (!items.length) { var none = make("div", "pal-none"); none.textContent = waiting ? "Searching…" : "Nothing matches that. Try a name, an admission number or a page."; list.appendChild(none); }
+    if (!items.length) { var none = make("div", "pal-none"); none.textContent = waiting ? "Searching…" : "Nothing matches that. " + (doc.querySelector("[data-palette]").getAttribute("data-none") || "Try a name, an admission number or a page."); list.appendChild(none); }
     at = 0; mark(0);
   }
   function mark(i, mouse) {
@@ -155,10 +155,10 @@
     if (!h) return;
     var brief = all("thead th", table).map(function (th) { return th.getAttribute("data-short"); });   /* a heading's name in the closed row: <th data-short="marks"> */
     var body0 = all("tbody tr", table), title = -1;
-    // a "Students" column that only counts them is not a name
-    var counts = function (i) { var r = body0, n = 0; for (var k = 0; k < r.length && k < 5; k++) { var c = r[k].cells; if (c.length === h.length && !/^\s*\d*\s*$/.test(c[i].textContent)) n++; } return !n; };
+    // a "Students" column that only counts them ("4", "Empty") is not a name
+    var counts = function (i) { return body0.slice(0, 12).every(function (tr) { return tr.cells.length !== h.length || /^\W*(\d[\d,]*|empty|none|nobody|no \w+)?\W*$/i.test(tr.cells[i].textContent); }); };
     h.forEach(function (t, i) { if (title < 0 && WHO.test(t) && !INDEX.test(t) && !counts(i)) title = i; });
-    h.forEach(function (t, i) { if (title < 0 && TITLE.test(t) && !INDEX.test(t)) title = i; });
+    h.forEach(function (t, i) { if (title < 0 && TITLE.test(t) && !INDEX.test(t) && !(WHO.test(t) && counts(i))) title = i; });
     if (title < 0) h.forEach(function (t, i) { if (title < 0 && t && !INDEX.test(t) && !ACTION.test(t)) title = i; });
     if (table.dataset.title && h.indexOf(table.dataset.title) >= 0) title = h.indexOf(table.dataset.title); /* the page says which column names a row */
     if (body0[0] && body0[0].children[0] && body0[0].children[0].tagName === "TH") title = 0; /* the row says itself what it is about: a day in a timetable */
@@ -274,12 +274,174 @@
     });
   }
   stackAll(doc);
+
+  /* ---------- lists with "Search this list" ----------
+     Letters with marks are found without them (Olatunji finds Ọlátúnjí), the row numbers and the buttons
+     are not searched, "JSS 1" finds that class and not every JSS with a 1 somewhere in the row, and
+     naira amounts and dates are put in order by their value. Lists that ask the server for each page
+     (HR attendance) do their own searching and ordering. */
+  var DT = $ && $.fn.dataTable, MONTHS = "janfebmaraprmayjunjulaugsepoctnovdec", HOOKED = { "\u0253": "b", "\u0257": "d", "\u0199": "k", "\u01b4": "y", "\u0181": "B", "\u018a": "D", "\u0198": "K", "\u01b3": "Y", "\u2019": "'", "\u2018": "'", "\u02bc": "'" };
+  function plain(t) { t = String(t); return (t.normalize ? t.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : t).replace(/[\u0253\u0257\u0199\u01b4\u0181\u018a\u0198\u01b3\u2019\u2018\u02bc]/g, function (c) { return HOOKED[c]; }); }
+  function cellText(v) { return v === null || v === undefined ? "" : String(v).replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ").replace(/&nbsp;|\u00a0/g, " ").replace(/&#8358;/g, "\u20a6").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim(); }
+  function noValue(t) { return !t || /^([-\u2013\u2014.]+|n\/?a|nil|none|not set|not yet|free)$/i.test(t); }
+  function naira(t) {   /* "₦160,000.00 per term" to 160000 */
+    var m = /^(\()?([-\u2212])? ?(?:\u20a6|NGN|N(?= ?\d)) ?([-\u2212])? ?(\d[\d,]*(?:\.\d+)?)(?![\w\/])/.exec(t);
+    return m ? (m[1] || m[2] || m[3] ? -1 : 1) * parseFloat(m[4].replace(/,/g, "")) : null;
+  }
+  function dayValue(t) {   /* "25 Nov 2026, 5:54pm", "Nov 25, 2026", "2026-11-25", "25/11/2026", "7 Dec – 11 Dec 2026" to one number */
+    var m, y, mo, d, rest;
+    t = t.replace(/^(mon|tue|wed|thu|fri|sat|sun)[a-z]*,? /i, "");
+    if ((m = /^(\d{4})-(\d\d?)-(\d\d?)(?!\d)(.*)$/.exec(t))) { y = +m[1]; mo = +m[2]; d = +m[3]; rest = m[4]; }
+    else if ((m = /^(\d\d?)\/(\d\d?)\/(\d{4})(?!\d)(.*)$/.exec(t))) { y = +m[3]; mo = +m[2]; d = +m[1]; rest = m[4]; }
+    else {
+      var word = function (w) { var i = MONTHS.indexOf(w.slice(0, 3).toLowerCase()); return i >= 0 && i % 3 === 0 ? i / 3 + 1 : 0; };
+      if ((m = /^(\d\d?)(?:st|nd|rd|th)? ([a-z]{3,9})\.?,? (\d{4})(?!\d)(.*)$/i.exec(t))) { d = +m[1]; mo = word(m[2]); y = +m[3]; rest = m[4]; }
+      else if ((m = /^([a-z]{3,9})\.? (\d\d?)(?:st|nd|rd|th)?,? (\d{4})(?!\d)(.*)$/i.exec(t))) { d = +m[2]; mo = word(m[1]); y = +m[3]; rest = m[4]; }
+      else if ((m = /^([a-z]{3,9}) (\d{4})$/i.exec(t))) { d = 1; mo = word(m[1]); y = +m[2]; rest = ""; }
+      else if ((m = /^(\d\d?) ([a-z]{3,9}) ?(?:-|\u2013|to) ?\d\d? ([a-z]{3,9}) (\d{4})$/i.exec(t))) { d = +m[1]; mo = word(m[2]); y = +m[4] - (word(m[3]) < mo ? 1 : 0); rest = ""; }
+      else return null;
+    }
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var c = /^\W*(?:at )?(\d\d?):(\d\d) ?(am|pm)?/i.exec(rest), min = c ? (c[3] ? +c[1] % 12 + (/pm/i.test(c[3]) ? 12 : 0) : +c[1]) * 60 + +c[2] : 0;
+    return ((y * 12 + mo) * 31 + d) * 1440 + min;
+  }
+  function tuneList(s) {
+    var all0 = s.oLanguage, old = s.aaSorting.map(function (o) { var c = s.aoColumns[o[0]]; return c && c.sType; });
+    if (all0.sEmptyTable === "No data available in table") all0.sEmptyTable = "Nothing here yet";
+    if (all0.sZeroRecords === "No matching records found") all0.sZeroRecords = "Nothing matches your search";
+    if (!s.aoData.length) all(".dataTables_empty", s.nTable).forEach(function (x) { if (x.textContent === "No data available in table") x.textContent = "Nothing here yet"; });
+    if (s.oFeatures.bServerSide || s.rindaTuned) return;
+    s.rindaTuned = true;
+    s.aoColumns.forEach(function (c) {
+      if (c.nTh && /^(#|s\/?n|s\.n\.?|sn|actions?|options?)$/i.test(label(c.nTh))) c.bSearchable = false;
+      c.sType = null;   /* looked at again, now with naira and dates */
+    });
+    s.aoData.forEach(function (r) { if (r) r._aSortData = r._aFilterData = null; });
+    var api = new DT.Api(s);
+    if (s.oPreviousSearch.sSearch) api.draw(false);
+    else if (s.aoData.length) { s.oApi._fnColumnTypes(s); if (s.aaSorting.some(function (o, i) { var c = s.aoColumns[o[0]]; return c && c.sType !== old[i] && /^rinda-/.test(c.sType); })) api.draw(false); }
+    classPick(s, api);
+  }
+  /* "All classes" beside the search box, when a long list has a column "Class" and the page offers no choice
+     of class itself. A page can leave it out with data-class-pick="no" on the table. */
+  function classRank(t) {
+    var k = [/creche|cr\u00e8che|toddler|play/i, /pre.?nur|kg|kinder/i, /nursery/i, /reception/i, /primary|basic|grade|year/i, /^j|junior/i, /^s|senior/i], i = 0;
+    while (i < k.length && !k[i].test(t)) i++;
+    return i;
+  }
+  function classPick(s, api) {
+    var at = -1, table = s.nTable, box = table.closest(".dataTables_wrapper"), found = {}, n = 0;
+    s.aoColumns.forEach(function (c, i) { if (at < 0 && c.nTh && c.bVisible && /^class$/i.test(label(c.nTh))) at = i; });
+    box = box && box.querySelector(".dataTables_filter");
+    if (at < 0 || !box || box.querySelector("select") || s.aoData.length < 20 || table.getAttribute("data-class-pick") === "no") return;
+    if (all(".main-content select").some(function (x) { return !x.closest("table, .modal") && (!x.form || /^get$/i.test(x.form.getAttribute("method") || "") || !x.required && x.form.method !== "post") && /class/i.test(x.name + " " + x.id); })) return;
+    s.aoData.forEach(function (r, i) { var t = r ? cellText(api.cell(i, at).data()) : ""; if (t && !noValue(t) && !Object.prototype.hasOwnProperty.call(found, t)) { found[t] = 1; n++; } });
+    var names = Object.keys(found);
+    if (n < 2 || n > 60 || names.some(function (t) { return t.length > 40; })) return;
+    names.sort(function (a, b) { return classRank(a) - classRank(b) || a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }); });
+    var pick = make("select", "custom-select class-pick");
+    pick.setAttribute("aria-label", "Show one class");
+    pick.add(new Option("All classes", ""));
+    names.forEach(function (t) { pick.add(new Option(t, t)); });
+    pick.addEventListener("change", function () { s.rindaClass = pick.value === "" ? null : { at: at, name: pick.value }; api.draw(); });
+    box.classList.add("has-pick"); box.insertBefore(pick, box.firstChild);
+  }
+  if (DT) {
+    DT.ext.type.detect.unshift(function (v) {   /* one answer for every cell of a column, or nothing */
+      var t = cellText(v);
+      return noValue(t) || naira(t) !== null ? "rinda-naira" : null;
+    }, function (v) {
+      var t = cellText(v);
+      return noValue(t) || dayValue(t) !== null ? "rinda-date" : null;
+    });
+    DT.ext.type.order["rinda-naira-pre"] = function (v) { var n = naira(cellText(v)); return n === null ? /^free$/i.test(cellText(v)) ? 0 : -1e15 : n; };
+    DT.ext.type.order["rinda-date-pre"] = function (v) { var n = dayValue(cellText(v)); return n === null ? 0 : n; };
+    ["string", "html", "num", "num-fmt", "html-num", "html-num-fmt", "date", "rinda-naira", "rinda-date"].forEach(function (k) {
+      DT.ext.type.search[k] = function (v) { if (v === null || v === undefined) return ""; var t = cellText(v), p = plain(t); return p === t ? t : t + " " + p; };
+    });
+    DT.ext.search.push(function (s, cells, row) {
+      if (s.rindaClass) { var r = s.aoData[row], now = r.anCells ? r.anCells[s.rindaClass.at].innerHTML : s.oApi._fnGetCellData(s, row, s.rindaClass.at); if (cellText(now).toLowerCase() !== s.rindaClass.name.toLowerCase()) return false; }
+      var q = s.oPreviousSearch.sSearch;
+      if (!s.rindaNear || s.rindaNear.q !== q) {
+        /* a word with a number after it belongs together, if any row has the two side by side */
+        var near = [];
+        plain(q).replace(/"[^"]*"?/g, " ").replace(/([^\s\d]{2,})\s+(\d{1,2}[a-z]?)(?=\s|$)/gi, function (m, w, n) { near.push(new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*0*" + n + "(?![0-9])", "i")); return m; });
+        s.rindaNear = { q: q, list: near.filter(function (re) { return s.aoData.some(function (d) { return d && d._aFilterData && d._aFilterData.some(function (t) { return re.test(t); }); }); }) };
+      }
+      return s.rindaNear.list.every(function (re) { return cells.some(function (t) { return re.test(t); }); });
+    });
+    /* marks typed in the search box are taken off as well: "Ọlatunji" */
+    ["input", "keyup", "search"].forEach(function (k) {
+      doc.addEventListener(k, function (e) {
+        var i = e.target, id = i.closest && i.closest(".dataTables_filter") && i.getAttribute("aria-controls"), t = id && doc.getElementById(id);
+        if (!t || i.tagName !== "INPUT" || plain(i.value) === i.value || !DT.isDataTable(t)) return;
+        var api = $(t).DataTable();
+        if (api.settings()[0].oFeatures.bServerSide) return;
+        e.stopPropagation();
+        if (api.search() !== plain(i.value)) api.search(plain(i.value)).draw();
+      }, true);
+    });
+    DT.tables().forEach(function (t) { tuneList($(t).DataTable().settings()[0]); });
+    $(doc).on("init.dt", function (e, s) { if (s) tuneList(s); });
+  }
+
+  /* ---------- names for buttons and boxes that show none ----------
+     Screen readers say "button" for a picture alone. The picture's meaning is used, and in a list also
+     the name of the row: "Delete Annual Leave". Names a page gives itself are never changed. */
+  var ICONS = { edit: "Edit", "edit-2": "Edit", "edit-3": "Edit", trash: "Delete", "trash-2": "Delete", eye: "View", x: "Close", plus: "Add", minus: "Less", download: "Download", printer: "Print", search: "Search", copy: "Copy", mail: "Send an email", upload: "Upload", settings: "Settings", filter: "Filter", "refresh-cw": "Refresh", "chevron-left": "Previous", "arrow-left": "Back", "chevron-right": "Next", "arrow-right": "Next", "chevron-up": "Up", "arrow-up": "Up", "chevron-down": "Down", "arrow-down": "Down", "more-horizontal": "Actions", "more-vertical": "Actions" };
+  function words1(x) { return (x.textContent || "").replace(/\s+/g, " ").trim(); }
+  function hasName(x) { return !!((x.getAttribute("aria-label") || "").trim() || x.getAttribute("aria-labelledby") || (x.title || "").trim() || x.labels && Array.prototype.some.call(x.labels, words1)); }
+  function rowName(x) {   /* what the row is about, without its buttons */
+    var tr = x.closest("tbody tr"), t = tr && tr.closest("table"), h = t && heads(t), c;
+    if (!h) return "";
+    c = tr.querySelector(".cell-title");
+    if (!c) { var i = -1; h.forEach(function (w, k) { if (i < 0 && WHO.test(w)) i = k; }); if (i < 0) h.forEach(function (w, k) { if (i < 0 && TITLE.test(w)) i = k; }); c = tr.cells.length === h.length ? tr.cells[i] : null; }
+    if (!c || c.contains(x) && !words1(c)) return "";
+    return says(c).slice(0, 60);
+  }
+  var named0 = 0;
+  function giveNames() {
+    all("button, a[href], [role=button]", main || body).forEach(function (b) {
+      if (words1(b) || hasName(b) || b.querySelector("[aria-label], [title]") || all("img", b).some(function (i) { return i.alt; })) return;
+      var i = b.querySelector("[class*='fe-']"), k = i && (/(?:^|\s)fe-([a-z][a-z0-9-]*)/.exec(i.className) || [])[1], say = ICONS[k] || (/\bmore-horizontal\b/.test(b.className) ? "Actions" : "");
+      if (k === "arrow-left" && b.closest(".btn-group, .calendar-nav, [class*=calendar]")) say = "Previous";
+      if (!say && b.tagName === "A" && b.querySelector("img")) { say = "Open"; }
+      if (!say) return;
+      var of = (b.dataset.name || rowName(b)).trim();
+      b.setAttribute("aria-label", of && !/^(Close|Previous|Next|Search|Filter|Add)$/.test(say) ? say + " " + of : say);
+    });
+    var cols = [];   /* the headings of each table, read once */
+    all("input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=reset]):not([type=image]), select, textarea", body).forEach(function (f) {
+      if (hasName(f)) return;
+      var td = f.closest("tbody td"), say = "", near;
+      if (td) {
+        var t = td.closest("table"), mine = cols.filter(function (c) { return c[0] === t; })[0];
+        if (!mine) cols.push(mine = [t, heads(t)]);
+        if (mine[1] && td.parentNode.cells.length === mine[1].length) { say = mine[1][td.cellIndex] || ""; var of = say && rowName(f); if (of) say += ", " + of; }
+      }
+      /* the only label in the same small group, and the only box in it */
+      for (var up = f.parentElement, n = 0; !say && !td && up && up !== body && n < 3; up = up.parentElement, n++) {
+        if (all("input:not([type=hidden]), select, textarea", up).filter(function (x) { return !x.closest(".select2-container"); }).length > 1) break;
+        near = all("label", up).filter(function (l) { return words1(l) && (!l.control || l.control === f); });
+        if (near.length !== 1) continue;
+        if (!near[0].id) near[0].id = "rinda-name-" + (++named0);
+        f.setAttribute("aria-labelledby", near[0].id);
+        return;
+      }
+      if (!say) say = f.placeholder && !/^[\d\s.,_-]*$/.test(f.placeholder) ? f.placeholder : f.tagName === "SELECT" && f.options[0] && !f.options[0].value ? words1(f.options[0]) : "";
+      if (say) f.setAttribute("aria-label", say.replace(/\s*[:*]\s*$/, ""));
+    });
+  }
+  giveNames();
+
   function dressFilters() { all(".dataTables_filter input").forEach(function (i) { if (!i.placeholder) { i.placeholder = "Search this list"; i.setAttribute("aria-label", "Search this list"); } }); }
   dressFilters();
   if ($) {
+    var namesLater = 0, namesSoon = function () { clearTimeout(namesLater); namesLater = setTimeout(giveNames, 120); };
     $(doc).on("init.dt", function () { dressFilters(); stackAll(doc); });
     $(doc).on("ajaxComplete", function () { setTimeout(function () { stackAll(doc); }, 0); });
     $(doc).on("shown.bs.modal", function (e) { stackAll(e.target); });
+    $(doc).on("init.dt draw.dt ajaxComplete shown.bs.modal select2:open", namesSoon); namesSoon();
   }
   all(".more-horizontal").forEach(function (b) { if (!b.getAttribute("aria-label")) b.setAttribute("aria-label", "Actions"); });
 
@@ -288,14 +450,17 @@
   function widen() {
     all(".main-content table").forEach(function (t) {
       var box = t.parentElement;
-      if (!box || t.closest(".modal, .fc") || box.classList.contains("table-responsive")) return;
+      if (!box || t.closest(".modal, .fc")) return;
+      if (box.classList.contains("table-responsive")) { more(box); return; }
       box.classList.remove("is-wide");
+      var end = t.tHead && t.tHead.rows.length === 1 && t.tHead.rows[0].lastElementChild;   /* a last column with the row's buttons stays in sight */
+      if (end && !t.classList.contains("dataTable")) t.classList.toggle("keep-last", ACTION.test(label(end)) && !!t.querySelector("tbody td:last-child .btn, tbody td:last-child button"));
       if (t.offsetWidth && t.scrollWidth > box.clientWidth + 1) { box.style.setProperty("--wide-pad", getComputedStyle(box).paddingRight); box.classList.add("is-wide"); }
       more(box);
     });
   }
-  function more(box) { box.classList.toggle("has-more", box.classList.contains("is-wide") && box.scrollLeft + box.clientWidth < box.scrollWidth - 8); }
-  doc.addEventListener("scroll", function (e) { if (e.target.classList && e.target.classList.contains("is-wide")) more(e.target); }, { capture: true, passive: true });
+  function more(box) { box.classList.toggle("has-more", box.scrollLeft + box.clientWidth < box.scrollWidth - 8); }
+  doc.addEventListener("scroll", function (e) { if (e.target.classList && /(^|\s)(is-wide|table-responsive)(\s|$)/.test(e.target.className)) more(e.target); }, { capture: true, passive: true });
   var widenLater; function widenSoon() { clearTimeout(widenLater); widenLater = setTimeout(widen, 60); }
   /* the open tab must be in sight when the tabs scroll sideways */
   all(".nav-tabs .active, .nav-pills .active, .chips .active").forEach(function (x) { var b = x.closest(".nav-tabs, .nav-pills, .chips"); if (b && b.scrollWidth > b.clientWidth + 1) b.scrollLeft += x.getBoundingClientRect().left - b.getBoundingClientRect().left - (b.clientWidth - x.offsetWidth) / 2; });

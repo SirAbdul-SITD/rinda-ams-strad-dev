@@ -486,6 +486,13 @@ rinda_ui_menu();
               <?php if (in_array('graduate', array_column($preview, 'target'), true)): ?>
                 <p class="text-muted small mt-3 mb-0">Graduating students are disabled (kept with their last class for records);
                   a graduating Islamiyyah second class is removed from the student.</p>
+                <?php
+                require_once __DIR__ . '/../../includes/fee-totals.php';
+                $leave = array_flip(array_column(array_filter($preview, fn($c) => $c['new_status'] !== 1), 'student_id'));
+                $debts = array_filter(array_intersect_key(fee_balances($pdo, (string) $curr_session, (int) $term, (string) $curr_session), $leave), fn($b) => $b['total'] > 0);
+                if ($debts): ?>
+                  <div class="alert alert-warning mt-3 mb-0"><?= count($debts) ?> of the students who leave still owe <?= fee_money(array_sum(array_column($debts, 'total'))) ?>. It stays on <a href="../administration/invoices.php?who=left">Student Invoices</a> after they leave.</div>
+                <?php endif; ?>
               <?php endif; ?>
             </div>
             <div class="card-footer">

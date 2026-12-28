@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Students Applications- Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Applications - Academics | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -218,10 +218,7 @@
               <div class="col">
                 <h2 class="mb-2 page-title">Applications</h2>
               </div>
-              <!-- <div class="col-auto">
-                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#eventModal"><span
-                    class="fe fe-filter fe-12 mr-2"></span>Load All</button>
-              </div> -->
+              <div class="col-auto"><a class="btn btn-secondary" href="../settings/admissions.php">Letter and form</a></div>
             </div>
 
             <div class="row my-4">
@@ -231,29 +228,28 @@
                   <div class="card-body">
 
                     <!-- table -->
-                    <table class="table datatables" id="dataTable-1">
+                    <table class="table datatables" id="dataTable-1" data-title="Applicant" data-sum="Class,Status">
                       <thead>
                         <tr>
                           <th>#</th>
-                          <th>Application Ref.</th>
-                          <th>Applicant Name</th>
-                          <th>Class Applied</th>
-                          <th>Fathers Name</th>
-                          <th>Mothers Name</th>
-                          <th>Applied Date</th>
-                          <th>Application Status</th>
+                          <th>Applicant</th>
+                          <th>Class</th>
+                          <th>Status</th>
+                          <th>Parents</th>
+                          <th>Applied</th>
+                          <th>Reference</th>
                           <th>Action</th>
                         </tr>
                       </thead>
 
                       <tbody>
                         <?php
+                        $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                         try {
                           // ?status=Submitted (from the bell) lists only the applications waiting for review.
                           $onlyStatus = ($_GET['status'] ?? '') === 'Submitted' ? 'Submitted' : '';
-                          $sql = "SELECT a.*, CONCAT(a.student_firstName, ' ', a.student_lastName) AS student_name, CONCAT(a.father_firstName, ' ', a.father_lastName) AS father_name, CONCAT(a.mother_firstName, ' ', a.mother_lastName) AS mother_name, c.class
-            FROM applications a
-            INNER JOIN classes c ON a.class_id = c.id" . ($onlyStatus !== '' ? ' WHERE a.status = :only' : '') . ' ORDER BY a.apply_datetime DESC, a.id DESC';
+                          $sql = "SELECT a.*, c.class FROM applications a INNER JOIN classes c ON a.class_id = c.id"
+                            . ($onlyStatus !== '' ? ' WHERE a.status = :only' : '') . ' ORDER BY a.apply_datetime DESC, a.id DESC';
                           $stmt = $pdo->prepare($sql);
                           $stmt->execute($onlyStatus !== '' ? [':only' => $onlyStatus] : []);
                           $applications = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -262,52 +258,52 @@
                           error_log($e->getMessage());
                           die();
                         }
+                        // An application from the parent portal may not name the parents: show the account that sent it.
+                        $senders = [];
+                        try {
+                          foreach (array_chunk(array_values(array_unique(array_filter(array_column($applications, 'email')))), 500) as $emails) {
+                            $ps = $pdo->prepare('SELECT email, firstName, lastName FROM parents WHERE email IN (' . implode(', ', array_fill(0, count($emails), '?')) . ')');
+                            $ps->execute($emails);
+                            foreach ($ps->fetchAll(PDO::FETCH_ASSOC) as $p) {
+                              $senders[strtolower(trim((string) $p['email']))] = trim($p['firstName'] . ' ' . $p['lastName']);
+                            }
+                          }
+                        } catch (PDOException $e) {
+                          error_log('applications, senders: ' . $e->getMessage());
+                        }
+                        $tones = ['Submitted' => 'warning', 'Paid' => 'info', 'Interviewed' => 'info', 'Admitted' => 'success', 'Rejected' => 'danger'];
 
-                        foreach ($applications as $index => $application): ?>
+                        foreach ($applications as $index => $application):
+                          $child = trim($application['student_firstName'] . ' ' . $application['student_lastName']);
+                          $parents = array_filter([trim($application['father_firstName'] . ' ' . $application['father_lastName']), trim($application['mother_firstName'] . ' ' . $application['mother_lastName'])])
+                            ?: array_filter([$senders[strtolower(trim((string) $application['email']))] ?? '']);
+                          $status = (string) $application['status'];
+                          $refUrl = $h(rawurlencode((string) ($application['ref'] ?? '')));
+                          ?>
                           <tr>
-                            <td>
-                              <?= $index + 1 ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) ($application['ref'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) ($application['student_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) ($application['class'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) ($application['father_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) ($application['mother_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td>
-                              <?= htmlspecialchars(substr((string) ($application['apply_datetime'] ?? ''), 0, 10), ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) ($application['status'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
-                            </td>
+                            <td><?= $index + 1 ?></td>
+                            <td><a href="application-status.php?ref=<?= $refUrl ?>"><?= $h($child ?: 'No name yet') ?></a></td>
+                            <td><?= $h($application['class']) ?></td>
+                            <td><span class="badge badge-<?= $tones[$status] ?? 'secondary' ?>"><?= $h($status) ?></span></td>
+                            <td><?= implode('<br>', array_map($h, $parents)) ?></td>
+                            <td data-order="<?= $h($application['apply_datetime']) ?>"><?= $application['apply_datetime'] ? date('j M Y', strtotime((string) $application['apply_datetime'])) : '' ?></td>
+                            <td><?= $h($application['ref']) ?></td>
                             <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="text-muted sr-only">Action</span>
                               </button>
                               <div class="dropdown-menu dropdown-menu-right">
-                                <?php if ($application['status'] != 'Admitted') { ?>
-                                  <a class="dropdown-item"
-                                    href="update-application-status.php?ref=<?= htmlspecialchars(rawurlencode((string) ($application['ref'] ?? '')), ENT_QUOTES, 'UTF-8') ?>">Change status</a>
+                                <?php if ($status !== 'Admitted') { ?>
+                                  <a class="dropdown-item" href="update-application-status.php?ref=<?= $refUrl ?>">Change status</a>
                                 <?php } ?>
-                                <a class="dropdown-item" href="application-status.php?ref=<?= htmlspecialchars(rawurlencode((string) ($application['ref'] ?? '')), ENT_QUOTES, 'UTF-8') ?>">View
-                                  application</a>
-                                <?php if ($application['status'] != 'Admitted') { ?>
+                                <a class="dropdown-item" href="application-status.php?ref=<?= $refUrl ?>">View application</a>
+                                <?php if (!in_array($status, ['Admitted', 'Initiated'], true)) { ?>
                                   <form class='update_form' action="grant-admission.php" method="post">
-                                    <input type='hidden' name='ref' value='<?= htmlspecialchars((string) ($application['ref'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
-                                    <input type='hidden' name='email' value='<?= htmlspecialchars((string) ($application['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
-                                    <input type='hidden' name='name' value='<?= htmlspecialchars((string) ($application['student_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
-                                    <input type='hidden' name='class' value='<?= htmlspecialchars((string) ($application['class'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
-                                    <input type='hidden' name='gender' value='<?= htmlspecialchars((string) ($application['student_gender'] ?? ''), ENT_QUOTES, 'UTF-8') ?>'>
+                                    <input type='hidden' name='ref' value='<?= $h($application['ref']) ?>'>
+                                    <input type='hidden' name='email' value='<?= $h($application['email']) ?>'>
+                                    <input type='hidden' name='name' value='<?= $h($child) ?>'>
+                                    <input type='hidden' name='class' value='<?= $h($application['class']) ?>'>
+                                    <input type='hidden' name='gender' value='<?= $h($application['student_gender']) ?>'>
                                     <button class="dropdown-item" type="submit">Grant Admission</button>
                                   </form>
                                 <?php } ?>
@@ -317,210 +313,6 @@
                         <?php endforeach; ?>
 
                       </tbody>
-
-                      <!-- <tbody>
-                        <tr>
-                          <td>1</td>
-                          <td>Imani Lara</td>
-                          <td>Grade 4</td>
-                          <td>Second</td>
-                          <td>2023/2024</td>
-                          <td>9022 Suspendisse Rd.</td>
-                          <td>Jun 8, 2019</td>
-                          <td class=" text-success">Called
-                            </td>
-                            <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="text-muted sr-only">Action</span>
-                              </button>
-                              <div class="dropdown-menu dropdown-menu-right">
-                                <a class="dropdown-item" href="#">Change label</a>
-                                <a class="dropdown-item" href="#">View application</a>
-                                <a class="dropdown-item" href="#">Grant Admission</a>
-                              </div>
-                            </td>
-                          </tr>
-
-                          <tr>
-                            <td>1</td>
-                            <td>Imani Lara</td>
-                            <td>Grade 4</td>
-                            <td>Second Term</td>
-                            <td>2023/2024</td>
-                            <td>9022 Suspendisse Rd.</td>
-                            <td>Jun 8, 2019</td>
-                            <td class="text-success">Interviewed</td>
-                            <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="text-muted sr-only">Action</span>
-                              </button>
-                              <div class="dropdown-menu dropdown-menu-right">
-                                <a class="dropdown-item" href="#">Change label</a>
-                                <a class="dropdown-item" href="#">View application</a>
-                                <a class="dropdown-item" href="#">Grant Admission</a>
-                              </div>
-                            </td>
-                          </tr>
-
-                          <tr>
-                            <td>1</td>
-                            <td>Imani Lara</td>
-                            <td>Grade 4</td>
-                            <td>Second Term</td>
-                            <td>2023/2024</td>
-                            <td>9022 Suspendisse Rd.</td>
-                            <td>Jun 8, 2019</td>
-                            <td class="text-success">Called</td>
-                            <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="text-muted sr-only">Action</span>
-                              </button>
-                              <div class="dropdown-menu dropdown-menu-right">
-                                <a class="dropdown-item" href="#">Change label</a>
-                                <a class="dropdown-item" href="#">View application</a>
-                                <a class="dropdown-item" href="#">Grant Admission</a>
-                              </div>
-                            </td>
-                          </tr>
-
-                          <tr>
-                            <td>1</td>
-                            <td>Imani Lara</td>
-                            <td>Grade 4</td>
-                            <td>Second Term</td>
-                            <td>2023/2024</td>
-                            <td>9022 Suspendisse Rd.</td>
-                            <td>Jun 8, 2019</td>
-                            <td class="text-danger">Cancelled</td>
-                            <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="text-muted sr-only">Action</span>
-                              </button>
-                              <div class="dropdown-menu dropdown-menu-right">
-                                <a class="dropdown-item" href="#">Change label</a>
-                                <a class="dropdown-item" href="#">View application</a>
-                                <a class="dropdown-item" href="#">Grant Admission</a>
-                              </div>
-                            </td>
-                          </tr>
-
-                          <tr>
-                            <td>1</td>
-                            <td>Imani Lara</td>
-                            <td>Grade 4</td>
-                            <td>Second Term</td>
-                            <td>2023/2024</td>
-                            <td>9022 Suspendisse Rd.</td>
-                            <td>Jun 8, 2019</td>
-                            <td class="text-success">Called</td>
-                            <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="text-muted sr-only">Action</span>
-                              </button>
-                              <div class="dropdown-menu dropdown-menu-right">
-                                <a class="dropdown-item" href="#">Change label</a>
-                                <a class="dropdown-item" href="#">View application</a>
-                                <a class="dropdown-item" href="#">Grant Admission</a>
-                              </div>
-                            </td>
-                          </tr>
-
-                          <tr>
-                            <td>1</td>
-                            <td>Imani Lara</td>
-                            <td>Grade 4</td>
-                            <td>Second Term</td>
-                            <td>2023/2024</td>
-                            <td>9022 Suspendisse Rd.</td>
-                            <td>Jun 8, 2019</td>
-                            <td class="text-success">Called</td>
-                            <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="text-muted sr-only">Action</span>
-                              </button>
-                              <div class="dropdown-menu dropdown-menu-right">
-                                <a class="dropdown-item" href="#">Change label</a>
-                                <a class="dropdown-item" href="#">View application</a>
-                                <a class="dropdown-item" href="#">Grant Admission</a>
-                              </div>
-                            </td>
-                          </tr>
-
-                          <tr>
-                            <td>1</td>
-                            <td>Imani Lara</td>
-                            <td>Grade 4</td>
-                            <td>Second Term</td>
-                            <td>2023/2024</td>
-                            <td>9022 Suspendisse Rd.</td>
-                            <td>Jun 8, 2019</td>
-                            <td class="text-success">Called</td>
-                            <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="text-muted sr-only">Action</span>
-                              </button>
-                              <div class="dropdown-menu dropdown-menu-right">
-                                <a class="dropdown-item" href="#">Change label</a>
-                                <a class="dropdown-item" href="#">View application</a>
-                                <a class="dropdown-item" href="#">Grant Admission</a>
-                              </div>
-                            </td>
-                          </tr>
-
-                          <tr>
-                            <td>1</td>
-                            <td>Imani Lara</td>
-                            <td>Grade 4</td>
-                            <td>Second Term</td>
-                            <td>2023/2024</td>
-                            <td>9022 Suspendisse Rd.</td>
-                            <td>Jun 8, 2019</td>
-                            <td class="text-success">Called</td>
-                            <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="text-muted sr-only">Action</span>
-                              </button>
-                              <div class="dropdown-menu dropdown-menu-right">
-                                <a class="dropdown-item" href="#">Change label</a>
-                                <a class="dropdown-item" href="#">View application</a>
-                                <a class="dropdown-item" href="#">Grant Admission</a>
-                              </div>
-                            </td>
-                          </tr>
-
-                          <tr>
-                            <td>1</td>
-                            <td>Imani Lara</td>
-                            <td>Grade 4</td>
-                            <td>Second Term</td>
-                            <td>2023/2024</td>
-                            <td>9022 Suspendisse Rd.</td>
-                            <td>Jun 8, 2019</td>
-                            <td class="text-success">Called</td>
-                            <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="text-muted sr-only">Action</span>
-                              </button>
-                              <div class="dropdown-menu dropdown-menu-right">
-                                <a class="dropdown-item" href="#">Change label</a>
-                                <a class="dropdown-item" href="#">View application</a>
-                                <a class="dropdown-item" href="#">Grant Admission</a>
-                              </div>
-                            </td>
-                          </tr>
-
-                          <tr>
-                            <td>1</td>
-                            <td>Imani Lara</td>
-                            <td>Grade 4</td>
-                            <td>Second Term</td>
-                            <td>2023/2024</td>
-                            <td>9022 Suspendisse Rd.</td>
-                            <td>Jun 8, 2019</td>
-                            <td class="text-success">Called</td>
-                            <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="text-muted sr-only">Action</span>
-                              </button>
-                              <div class="dropdown-menu dropdown-menu-right">
-                                <a class="dropdown-item" href="#">Change label</a>
-                                <a class="dropdown-item" href="#">View application</a>
-                                <a class="dropdown-item" href="#">Grant Admission</a>
-                              </div>
-                            </td>
-                          </tr>
-
-                      </tbody> -->
                     </table>
                   </div>
                 </div>
@@ -536,68 +328,6 @@
 
 
 
-
-      <!-- Assign Class Teacher Modal -->
-      <div class="modal fade" id="eventModal" tabindex="-1" role="dialog" aria-labelledby="eventModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="varyModalLabel">Change Application Status</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <form class="needs-validation change_status">
-              <div class="modal-body p-4">
-
-                <div class="form-row">
-                  <div class="form-group col-12">
-                    <p>Meanings to Application Status:</p>
-
-                    <p>Initiated: Satrted application process but not yet completely filled the form. This is usually
-                      handled by the system</p>
-                    <p>Submitted: Completed filling sand submitted the form. This is also handled by the system</p>
-                    <p>Paid: Paid the application fees and will?has been called in for interview. This is usually
-                      handled manually by the management</p>
-                    <p>Interviewed: Interview had been conducted successfully. All handled by the management</p>
-                    <p>Admitted: Admitted into te school, now a student of <?= htmlspecialchars($SCH['name']) ?>. Handled by the managemnt
-                      also</p>
-                    <p>Rejected: Admission was not successful, can contact school for furtherenquiry, handled by the
-                      management</p>
-                  </div>
-                </div>
-
-
-                <div class="form-row">
-                  <div class="form-group col-12">
-                    <label for="status">status</label>
-                    <select id="status" class="form-control select2" required name="status">
-                      <option value=''>Select status</option>
-                      <option value='Initiated'>Initiated</option>
-
-                      <option value='Submitted'>Submitted</option>
-
-                      <option value='Paid'>Paid</option>
-
-                      <option value='Interviewed'>Interviewed</option>
-
-                      <option value='Admitted'>Admitted</option>
-
-                      <option value='Rejected'>Rejected</option>
-
-                    </select>
-                  </div>
-                </div>
-
-              </div>
-              <div class="modal-footer d-flex justify-content-between">
-                <button type="submit" class="btn mb-2 btn-primary w-100">Update Application Status </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div> <!-- new event modal -->
 
       <!-- Assign Warning Modal -->
       <div class="modal fade" id="warningModel" tabindex="-1" role="dialog" aria-labelledby="warningModelTitle"
@@ -685,36 +415,6 @@
         popup.remove();
       }, 3000);
     }
-
-
-    // Assign Class Teacher js
-    document.querySelectorAll(".change_status").forEach(function (form) {
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        $.ajax({
-          type: 'POST',
-          url: 'change_application_status.php',
-          data: $(this).serialize(),
-          dataType: 'json',
-          success: function (response) {
-            $('#eventModal').modal('hide');
-            if (response.success) {
-              displayPopup(response.message, true);
-              // Refresh the page after 2 seconds
-              setTimeout(function () {
-                location.reload();
-              }, 3000);
-            } else {
-              displayPopup(response.message, false);
-            }
-          },
-          error: function (error, xhr) {
-            displayPopup('Error occurred during request. Contact Admin', false);
-          },
-        });
-      });
-    });
 
 
     $(document).ready(function () {

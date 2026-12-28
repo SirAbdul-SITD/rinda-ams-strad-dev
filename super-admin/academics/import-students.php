@@ -11,6 +11,7 @@ $activePage = 'import-students';
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/admission-number.php';
 require_once __DIR__ . '/../../includes/spreadsheet.php';
+require_once __DIR__ . '/../../includes/student-record.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -63,10 +64,11 @@ $preview = $_SESSION['import_preview'] ?? null;
 
 $norm = fn(string $s) => preg_replace('/[^a-z]/', '', mb_strtolower($s));
 
-/** Checks one row; returns [clean values, errors, notes]. */
-$checkRow = function (array $r, array &$seenAdm) use ($pdo, $classByName): array {
+/** Checks one row; returns [clean values, errors, notes, why it is probably a child already added ('' when it is new)]. */
+$checkRow = function (array $r, array &$seenAdm, array &$seenChild, int $line) use ($pdo, $classByName): array {
     $errors = [];
     $notes = [];
+    $twinNote = '';
     foreach (IMPORT_COLUMNS as $k => [$label, $req]) {
         if ($req && ($r[$k] ?? '') === '') {
             $errors[] = "$label is missing";
@@ -101,10 +103,34 @@ $checkRow = function (array $r, array &$seenAdm) use ($pdo, $classByName): array
             $r[$k] = $d;
         }
     }
+    if ($r['dob'] !== '' && ($iso = student_dob_iso($r['dob'])) !== '') {
+        if (($wrong = student_dob_error($iso)) !== '') {
+            $errors[] = $wrong === 'Please enter a correct date of birth.' ? "Date of birth $iso is not correct" : "Date of birth $iso is in the future";
+        } else {
+            $age = (new DateTimeImmutable($iso))->diff(new DateTimeImmutable('today'))->y;
+            if ($age < 1 || $age > 30) {
+                $notes[] = 'Check the date of birth: this child would be ' . ($age < 1 ? 'less than 1 year' : "$age years") . ' old';
+            }
+        }
+    }
+    // Excel drops the first 0 of a phone number kept as a number: put it back, and say so.
+    foreach (['phone' => 'Phone', 'parent_phone' => 'Parent phone'] as $k => $label) {
+        [$tidy, $wrong] = phone_tidy($r[$k]);
+        if ($wrong === '') {
+            if ($tidy !== preg_replace('/[\s-]+/', '', $r[$k])) {
+                $notes[] = "$label corrected from {$r[$k]} to $tidy";
+            }
+            $r[$k] = $tidy;
+        } elseif ($k === 'phone') {
+            $errors[] = "$label: $wrong";
+        }
+    }
     if ($r['email'] !== '' && !filter_var($r['email'], FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Student email is not valid';
     }
-    foreach (['first_name' => 200, 'last_name' => 200, 'phone' => 22, 'blood_group' => 11, 'religion' => 50, 'admission_no' => 30] as $k => $max) {
+    foreach (['first_name' => 200, 'last_name' => 200, 'phone' => 22, 'blood_group' => 11, 'religion' => 50, 'admission_no' => 30, 'email' => 225,
+        'address' => 2000, 'city' => 500, 'state' => 200, 'country' => 1000, 'parent_first_name' => 100, 'parent_last_name' => 100, 'parent_email' => 255,
+        'relationship' => 50] as $k => $max) {
         if (mb_strlen($r[$k]) > $max) {
             $errors[] = IMPORT_COLUMNS[$k][0] . " is too long ($max characters at most)";
         }
@@ -124,12 +150,14 @@ $checkRow = function (array $r, array &$seenAdm) use ($pdo, $classByName): array
         $notes[] = 'Admission no will be assigned';
     }
     if ($r['first_name'] !== '' && $r['last_name'] !== '') {
-        $st = $pdo->prepare('SELECT admission_no FROM students WHERE firstName = ? AND lastName = ? AND status = 1'
-            . ($r['dob'] !== '' ? ' AND dob = ?' : '') . ' LIMIT 1');
-        $st->execute($r['dob'] !== '' ? [$r['first_name'], $r['last_name'], $r['dob']] : [$r['first_name'], $r['last_name']]);
-        if (($dup = $st->fetchColumn()) !== false) {
-            $notes[] = 'A student with this name' . ($r['dob'] !== '' ? ' and date of birth' : '') . ' already exists (' . ($dup ?: 'no adm. no') . ')';
+        $key = mb_strtolower($r['first_name'] . '|' . $r['last_name'] . '|' . $r['dob']);
+        if ($twin = student_twin($pdo, $r['first_name'], $r['last_name'], student_dob_iso($r['dob']))) {
+            $sameDay = $r['dob'] !== '' && student_dob_iso($twin['dob']) === $r['dob'];
+            $twinNote = 'Probably on the list already: ' . student_twin_text($twin) . ' has the same name' . ($sameDay ? ' and date of birth' : '');
+        } elseif (isset($seenChild[$key])) {
+            $twinNote = 'The same child as line ' . $seenChild[$key];
         }
+        $seenChild[$key] = $seenChild[$key] ?? $line;
     }
     // Parent
     $r['parent_id'] = null;
@@ -144,23 +172,28 @@ $checkRow = function (array $r, array &$seenAdm) use ($pdo, $classByName): array
                 $st->execute([$r['parent_email']]);
                 $pid = $st->fetchColumn();
             }
-            if ($pid === false && $r['parent_phone'] !== '') {
-                $st = $pdo->prepare('SELECT id FROM parents WHERE phoneNumber = ? LIMIT 1');
-                $st->execute([$r['parent_phone']]);
-                $pid = $st->fetchColumn();
+            $byPhone = null;
+            if ($pid === false && $r['parent_phone'] !== '') { // 0803..., +234803... and 803... are one number
+                $byPhone = phone_parents($pdo, $r['parent_phone'])[0] ?? null;
+                $pid = $byPhone['id'] ?? false;
             }
             if ($pid !== false) {
                 $r['parent_id'] = (int) $pid;
-                $notes[] = 'Links to existing parent';
+                $st = $pdo->prepare("SELECT TRIM(CONCAT(firstName, ' ', COALESCE(lastName, ''))) AS name, COALESCE(status, 1) = 1 AS active FROM parents WHERE id = ?");
+                $st->execute([(int) $pid]);
+                $p = $st->fetch(PDO::FETCH_ASSOC);
+                $notes[] = 'Links to existing parent ' . $p['name'] . ($byPhone ? ', who has the same phone number' : '') . ($p['active'] ? '' : ' (inactive: switch the account on again in Parents)');
             } elseif ($r['parent_first_name'] === '' || $r['parent_phone'] === '' || $r['parent_email'] === '') {
                 $errors[] = 'Parent not found; to create one give the parent first name, email and phone';
+            } elseif (($wrong = phone_tidy($r['parent_phone'])[1]) !== '') {
+                $errors[] = "Parent phone: $wrong";
             } else {
                 $r['parent_new'] = true;
-                $notes[] = 'Creates a new parent account (password: parent phone)';
+                $notes[] = 'Creates a new parent account (first password: ' . $r['parent_phone'] . ')';
             }
         }
     }
-    return [$r, $errors, $notes];
+    return [$r, $errors, $notes, $twinNote];
 };
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -209,15 +242,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (count($rows) > IMPORT_MAX_ROWS) {
                 throw new RuntimeException('Import at most ' . IMPORT_MAX_ROWS . ' students at a time. Split the file and upload each part.');
             }
-            $seenAdm = [];
+            $seenAdm = $seenChild = [];
             $out = [];
             foreach ($rows as $n => $cells) {
                 $r = array_fill_keys(array_keys(IMPORT_COLUMNS), '');
                 foreach ($map as $i => $k) {
-                    $r[$k] = trim((string) ($cells[$i] ?? ''));
+                    $r[$k] = student_text((string) ($cells[$i] ?? ''), $k === 'address');
                 }
-                [$r, $errors, $notes] = $checkRow($r, $seenAdm);
-                $out[] = ['line' => $n + 2, 'data' => $r, 'errors' => $errors, 'notes' => $notes];
+                [$r, $errors, $notes, $twinNote] = $checkRow($r, $seenAdm, $seenChild, $n + 2);
+                if ($errors) { // a line that is not imported does not make the next one a double
+                    $seenChild = array_filter($seenChild, fn($l) => $l !== $n + 2);
+                }
+                $out[] = ['line' => $n + 2, 'data' => $r, 'errors' => $errors, 'notes' => $notes, 'twin' => $twinNote];
             }
             // Same new parent on several rows (siblings): create once.
             $newParents = [];
@@ -245,9 +281,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$preview) {
                 throw new RuntimeException('Nothing to import. Upload the file again.');
             }
-            $ok = array_values(array_filter($preview['rows'], fn($o) => !$o['errors']));
+            // The ticked lines, as one list ("2,3,7"): a box per row would pass the server's limit of fields in one form.
+            $picked = array_flip(array_filter(explode(',', (string) ($_POST['lines'] ?? '')), 'ctype_digit'));
+            $ok = array_values(array_filter($preview['rows'], fn($o) => !$o['errors'] && isset($picked[$o['line']])));
             if (!$ok) {
-                throw new RuntimeException('No rows are ready to import. Fix the file and upload it again.');
+                throw new RuntimeException('Tick at least one student to import. Rows with errors must be corrected in the file first.');
             }
             $insStudent = $pdo->prepare('INSERT INTO students (admission_no, firstName, lastName, gender, dob, class_id, init_class_id,
                 term, session, address, phoneNumber, religion, email, city, state, country, bloodGroup, join_date, status, modified_by)
@@ -260,6 +298,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $added = 0;
             $parentsCreated = 0;
             $linked = 0;
+            $newIds = [];
             $pdo->beginTransaction();
             foreach ($ok as $o) {
                 $r = $o['data'];
@@ -273,11 +312,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($pid === null && $r['parent_new']) {
                     $findParent->execute([$r['parent_email']]);
                     $pid = $findParent->fetchColumn() ?: null; // created for an earlier sibling row
+                    $pid = $pid ?? (isset($newIds[phone_key($r['parent_phone'])]) ? null : (phone_parents($pdo, $r['parent_phone'])[0]['id'] ?? null)); // added by hand since the preview
                     if ($pid === null) {
                         $insParent->execute([$r['parent_first_name'], $nul($r['parent_last_name']), $r['parent_email'], $r['parent_phone'],
                             $nul($r['relationship']), password_hash($r['parent_phone'], PASSWORD_DEFAULT)]);
                         $pid = (int) $pdo->lastInsertId();
                         $parentsCreated++;
+                        $newIds[phone_key($r['parent_phone'])] = $pid;
                     }
                 }
                 if ($pid !== null) {
@@ -287,10 +328,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             $pdo->commit();
             unset($_SESSION['import_preview']);
-            $skipped = count($preview['rows']) - count($ok);
+            $bad = count(array_filter($preview['rows'], fn($o) => (bool) $o['errors']));
+            $left = count($preview['rows']) - count($ok) - $bad;
             $_SESSION['import_flash'] = ['type' => 'success', 'message' => "$added student" . ($added === 1 ? '' : 's') . ' imported'
                 . ($linked ? ", $linked linked to a parent" : '') . ($parentsCreated ? ", $parentsCreated new parent account" . ($parentsCreated === 1 ? '' : 's') : '')
-                . ($skipped ? ". $skipped row" . ($skipped === 1 ? ' was' : 's were') . ' skipped because of errors.' : '.')];
+                . '.' . ($bad ? " $bad row" . ($bad === 1 ? ' was' : 's were') . ' skipped because of errors.' : '')
+                . ($left ? " $left row" . ($left === 1 ? ' was' : 's were') . ' left out because ' . ($left === 1 ? 'it was' : 'they were') . ' not ticked.' : '')
+                . ($parentsCreated ? ' New parents sign in with their email, and their phone number (as on their page in Parents) is the first password.' : '')];
             header('Location: import-students.php');
             exit;
         }
@@ -308,8 +352,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-$okCount = $preview ? count(array_filter($preview['rows'], fn($o) => !$o['errors'])) : 0;
-$badCount = $preview ? count($preview['rows']) - $okCount : 0;
+// Ready rows are ticked, probable doubles are not (the office may tick them), rows with errors cannot be.
+$badCount = $preview ? count(array_filter($preview['rows'], fn($o) => (bool) $o['errors'])) : 0;
+$twinCount = $preview ? count(array_filter($preview['rows'], fn($o) => !$o['errors'] && !empty($o['twin']))) : 0;
+$okCount = $preview ? count($preview['rows']) - $badCount - $twinCount : 0;
+$ticked = $preview ? implode(',', array_column(array_filter($preview['rows'], fn($o) => !$o['errors'] && empty($o['twin'])), 'line')) : '';
 
 require_once __DIR__ . '/../includes/head.php';
 rinda_ui_top();
@@ -364,6 +411,7 @@ rinda_ui_menu();
                     <li>Leave <strong>Admission no</strong> blank to have one assigned automatically.</li>
                     <li><strong>Parent:</strong> give the parent's email or phone to link an existing parent. For a new parent,
                       give their first name, email and phone; their first password is their phone number.</li>
+                    <li><strong>Phone numbers:</strong> Excel often drops the first 0. Rinda puts it back and shows you.</li>
                   </ul>
                   <details class="small">
                     <summary>Class names (<?= count($classes) ?>)</summary>
@@ -381,6 +429,7 @@ rinda_ui_menu();
                   <h5 class="card-title mb-1">2. Check and confirm</h5>
                   <div class="text-muted"><?= $h($preview['file']) ?> &middot;
                     <span class="text-success"><?= $okCount ?> ready</span>
+                    <?php if ($twinCount): ?>&middot; <?= $twinCount ?> probably on the list already (not ticked)<?php endif; ?>
                     <?php if ($badCount): ?>&middot; <span class="text-danger"><?= $badCount ?> with errors (will be skipped)</span><?php endif; ?>
                   </div>
                 </div>
@@ -393,28 +442,32 @@ rinda_ui_menu();
                   <form method="post" class="d-inline" id="confirmForm">
                     <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
                     <input type="hidden" name="action" value="confirm">
-                    <button class="btn btn-primary" <?= $okCount ? '' : 'disabled' ?>>
-                      <span class="fe fe-check mr-2"></span>Import <?= $okCount ?> student<?= $okCount === 1 ? '' : 's' ?></button>
+                    <input type="hidden" name="lines" id="lines" value="<?= $h($ticked) ?>">
+                    <button class="btn btn-primary" id="importBtn" <?= $okCount ? '' : 'disabled' ?>>
+                      <span class="fe fe-check mr-2"></span><span id="importText">Import <?= $okCount ?> student<?= $okCount === 1 ? '' : 's' ?></span></button>
                   </form>
                 </div>
               </div>
+              <p class="text-muted">Only ticked rows are imported.<?= $twinCount ? ' A child who is probably on the list already is not ticked: tick the box only if it is a different child.' : '' ?></p>
               <div class="table-responsive">
-                <table class="table table-sm table-hover">
-                  <thead><tr><th>Line</th><th>Name</th><th>Gender</th><th>Class</th><th>Date of birth</th><th>Adm. no</th><th>Parent</th><th>Check</th></tr></thead>
+                <table class="table table-sm table-hover" id="importRows">
+                  <thead><tr><th>Import</th><th>Line</th><th>Name</th><th>Gender</th><th>Class</th><th>Date of birth</th><th>Adm. no</th><th>Parent</th><th>Check</th></tr></thead>
                   <tbody>
                     <?php foreach ($preview['rows'] as $o): $d = $o['data']; ?>
                       <tr class="<?= $o['errors'] ? 'table-danger' : '' ?>">
+                        <td><input type="checkbox" class="pick" value="<?= (int) $o['line'] ?>" aria-label="Import <?= $h($d['first_name'] . ' ' . $d['last_name']) ?>, line <?= (int) $o['line'] ?>"<?= $o['errors'] ? ' disabled' : (empty($o['twin']) ? ' checked' : '') ?>></td>
                         <td><?= (int) $o['line'] ?></td>
-                        <td><?= $h($d['first_name'] . ' ' . $d['last_name']) ?></td>
+                        <td><?= $h($d['first_name'] . ' ' . $d['last_name']) ?><?php if (!$o['errors'] && !empty($o['twin'])): ?> <small class="text-warning d-block d-md-none">Probably on the list already</small><?php endif; ?></td>
                         <td><?= $h($d['gender']) ?></td>
                         <td><?= $h($d['class']) ?></td>
                         <td><?= $h($d['dob']) ?></td>
                         <td><?= $d['admission_no'] !== '' ? $h($d['admission_no']) : '<span class="text-muted">auto</span>' ?></td>
-                        <td><?= $h(trim($d['parent_first_name'] . ' ' . $d['parent_last_name']) ?: ($d['parent_email'] ?: $d['parent_phone'])) ?></td>
+                        <td><?= $h(trim($d['parent_first_name'] . ' ' . $d['parent_last_name']) ?: $d['parent_email']) ?><?php if ($d['parent_phone'] !== ''): ?> <span class="text-muted text-nowrap"><?= $h($d['parent_phone']) ?></span><?php endif; ?></td>
                         <td class="small">
                           <?php foreach ($o['errors'] as $e): ?><div class="text-danger"><span class="fe fe-x-circle mr-1"></span><?= $h($e) ?></div><?php endforeach; ?>
+                          <?php if (!empty($o['twin'])): ?><div class="text-warning"><span class="fe fe-alert-triangle mr-1"></span><?= $h($o['twin']) ?></div><?php endif; ?>
                           <?php foreach ($o['notes'] as $n): ?><div class="text-muted"><?= $h($n) ?></div><?php endforeach; ?>
-                          <?php if (!$o['errors'] && !$o['notes']): ?><span class="text-success"><span class="fe fe-check"></span> Ready</span><?php endif; ?>
+                          <?php if (!$o['errors'] && !$o['notes'] && empty($o['twin'])): ?><span class="text-success"><span class="fe fe-check"></span> Ready</span><?php endif; ?>
                         </td>
                       </tr>
                     <?php endforeach; ?>
@@ -432,6 +485,14 @@ rinda_ui_menu();
 $extraScripts = <<<'JS'
 <script>
 $(function () {
+  function count() {
+    var on = $('#importRows .pick:checked').map(function () { return this.value; }).get();
+    $('#lines').val(on.join(','));
+    $('#importText').text('Import ' + on.length + ' student' + (on.length === 1 ? '' : 's'));
+    $('#importBtn').prop('disabled', !on.length);
+  }
+  if ($('#importRows').length) { count(); }
+  $('#importRows').on('change', '.pick', count);
   $('#confirmForm').on('submit', function () {
     $(this).find('button').prop('disabled', true).text('Importing…');
   });

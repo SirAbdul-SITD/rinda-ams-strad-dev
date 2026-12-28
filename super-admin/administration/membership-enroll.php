@@ -18,7 +18,8 @@ function membership_parent_id(PDO $pdo, int $student_id): ?int
 /**
  * Enroll a student for the current session (and term, where the table has one).
  * $cfg: table, plan_col (e.g. 'iep_id'), fee_col ('fee' or 'fare'), per_term (bool),
- *       extra (column => value, optional), whole (durations that last the session, optional), label (for messages).
+ *       extra (column => value, optional), kind (breakfast, lunch, iep, shadow or shuttle: the same rule as in the
+ *       parents' portal, so another week or another plan can be added), label (for messages).
  * Returns ['type' => 'success'|'error', 'message' => ...].
  */
 function membership_enroll(PDO $pdo, array $cfg, int $plan_id, int $student_id, float $fee, string $session, int $term): array
@@ -33,18 +34,47 @@ function membership_enroll(PDO $pdo, array $cfg, int $plan_id, int $student_id, 
     $per_term = $cfg['per_term'] ?? true;
     $table = $cfg['table'];
 
+    require_once __DIR__ . '/../../includes/service-plans.php';
+    $locked = false;
     try {
-        $sql = "SELECT id FROM `$table` WHERE student_id = ? AND session = ?" . ($per_term ? ' AND term = ?' : '');
-        $args = $per_term ? [$student_id, $session, $term] : [$student_id, $session];
-        if ($per_term && !empty($cfg['whole'])) {
-            // Bought for the whole session in an earlier term.
-            $sql = str_replace(' AND term = ?', ' AND (term = ? OR (term < ? AND duration IN (' . implode(', ', array_fill(0, count($cfg['whole']), '?')) . ')))', $sql);
-            $args = array_merge($args, [$term], $cfg['whole']);
+        $locked = service_lock($pdo, $student_id); // two people enrolling the same child at once
+        if (!$locked) {
+            return ['type' => 'error', 'message' => 'Please try again in a moment.'];
         }
-        $check = $pdo->prepare($sql);
-        $check->execute($args);
-        if ($check->fetchColumn()) {
-            return ['type' => 'error', 'message' => 'That student is already enrolled for this ' . ($per_term ? 'term' : 'session') . '.'];
+        $kind = (string) ($cfg['kind'] ?? '');
+        if ($kind !== '' && $kind !== 'shuttle') {
+            $st = $pdo->prepare("SELECT TRIM(CONCAT(firstName, ' ', lastName)) FROM students WHERE id = ?");
+            $st->execute([$student_id]);
+            $name = $st->fetchColumn() ?: 'That student';
+            if (service_term_covered($pdo, $kind, $student_id, $session, $term)) {
+                return ['type' => 'error', 'message' => "$name already has " . strtolower($label) . ' for this term.'];
+            }
+            if (service_already_subscribed($pdo, $kind, $plan_id, $student_id, $session, $term, (string) ($cfg['extra']['duration'] ?? ''))) {
+                return ['type' => 'error', 'message' => "$name is already on this plan."
+                    . (in_array($kind, ['breakfast', 'lunch'], true) ? ' Mark it as paid before you add it again.' : '')];
+            }
+            if (in_array($kind, ['iep', 'shadow'], true)) { // a plan for the term and another for the year would be charged twice
+                $o = $pdo->prepare("SELECT term, duration FROM `$table` WHERE student_id = ? AND session = ? AND term <= ?");
+                $o->execute([$student_id, $session, $term]);
+                foreach ($o->fetchAll(PDO::FETCH_ASSOC) as $m) {
+                    $len = service_length($kind, $m['duration']);
+                    if ($len === 'session' || ($len === 'term' && (int) $m['term'] === $term)) {
+                        return ['type' => 'error', 'message' => "$name already has $label for this term. Remove that enrolment first if the plan is wrong."];
+                    }
+                }
+            }
+        } else {
+            $sql = "SELECT id FROM `$table` WHERE student_id = ? AND session = ?" . ($per_term ? ' AND term = ?' : '');
+            $args = $per_term ? [$student_id, $session, $term] : [$student_id, $session];
+            if ($kind === 'shuttle') { // a child can use one route on weekdays and another for Saturday lessons
+                $sql .= " AND `{$cfg['plan_col']}` = ?";
+                $args[] = $plan_id;
+            }
+            $check = $pdo->prepare($sql);
+            $check->execute($args);
+            if ($check->fetchColumn()) {
+                return ['type' => 'error', 'message' => 'That student is already enrolled ' . ($kind === 'shuttle' ? 'on this route ' : '') . 'for this ' . ($per_term ? 'term' : 'session') . '.'];
+            }
         }
 
         $cols = [$cfg['plan_col'] => $plan_id, 'parent_id' => membership_parent_id($pdo, $student_id),
@@ -61,6 +91,10 @@ function membership_enroll(PDO $pdo, array $cfg, int $plan_id, int $student_id, 
     } catch (PDOException $e) {
         error_log("membership_enroll($table): " . $e->getMessage());
         return ['type' => 'error', 'message' => 'Unable to enroll the student. Please try again.'];
+    } finally {
+        if ($locked) {
+            service_lock($pdo, $student_id, false);
+        }
     }
 }
 

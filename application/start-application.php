@@ -38,9 +38,10 @@ try {
   error_log('application start limit: ' . $e->getMessage());
 }
 
-// Reference number: the usual GHA_<time> with a random part, so two families
+// Reference number: the school's letters, the time and a random part, so two families
 // starting in the same second get different numbers and nobody can guess one.
-$ref = 'GHA_' . time() . '_' . strtoupper(bin2hex(random_bytes(3)));
+require_once __DIR__ . '/../includes/school-refs.php';
+$ref = new_application_ref($pdo);
 
 $application_status = 'Initiated';
 $insertQuery = $pdo->prepare('INSERT INTO applications (email, ref, status) VALUES (:email, :ref, :status)');
@@ -104,14 +105,13 @@ if ($insertQuery) {
       </div>
       <div class='content'>
         <p>
-          We are delighted to confirm the successful initialisation of your
-          child's application into {$SCH['name']}.
+          We are delighted to confirm that your child's application to {$SCH['name']} has been started.
         </p>
         <p>Your application reference number is: <b>$ref</b></p>
 
         <p>
-          Please keep this reference number safe for future communication
-          regarding this application status.
+          Please keep this number safe. With it and this email address you can
+          go on with the form later, and see how far your application is.
         </p>
       </div>
       <div class='footer'>

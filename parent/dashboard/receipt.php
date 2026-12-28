@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/fee-receipt.php';
+require_once __DIR__ . '/../../includes/school-logo.php';
 
 $inv = fee_receipt_load($pdo, (int) ($_GET['id'] ?? 0));
 $own = false;
@@ -16,4 +17,4 @@ if (!$inv || !$own || !fee_receipt_available($inv)) {
     header('Location: invoices.php');
     exit;
 }
-fee_receipt_render($inv, $SCH, '../assets/images/logo.jpg', 'invoices.php');
+fee_receipt_render($inv, $SCH, school_logo_src('../assets/images/logo.jpg'), 'invoices.php');

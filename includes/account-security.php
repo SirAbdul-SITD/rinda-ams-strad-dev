@@ -107,6 +107,7 @@ if (!function_exists('acct_ensure')) {
             }
             throw $e;
         }
+        acct_unlock($pdo, 'staff', $staffId);
         return $plain;
     }
 
@@ -145,6 +146,19 @@ if (!function_exists('acct_ensure')) {
     }
 
     /** Sets a new password for an account and ends any pending reset links. */
+    /** A new password works at once, also after too many wrong tries. */
+    function acct_unlock(PDO $pdo, string $type, int $id): void
+    {
+        try {
+            require_once __DIR__ . '/login-guard.php';
+            $st = $pdo->prepare('SELECT email FROM ' . ACCT_TABLES[$type] . ' WHERE id = ?');
+            $st->execute([$id]);
+            login_guard_clear($type, mb_strtolower(trim((string) $st->fetchColumn())));
+        } catch (Throwable $e) {
+            error_log('Sign-in lock: ' . $e->getMessage());
+        }
+    }
+
     function acct_set_password(PDO $pdo, string $type, int $id, string $pw): void
     {
         acct_ensure($pdo);
@@ -154,6 +168,7 @@ if (!function_exists('acct_ensure')) {
         $pdo->prepare("UPDATE $table SET password = ?$extra WHERE id = ?")->execute([$hash, $id]);
         $pdo->prepare('UPDATE account_password_resets SET used_at = NOW() WHERE account_type = ? AND account_id = ? AND used_at IS NULL')
             ->execute([$type, $id]);
+        acct_unlock($pdo, $type, $id);
         // Every other device signed in to this account is signed out at its next page
         // (includes/session-check.php). The one that made the change stays signed in.
         $portal = (string) ($_SESSION['portal'] ?? '');
@@ -443,12 +458,20 @@ if (!function_exists('acct_ensure')) {
     {
         $e = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
         $msg = '';
+        $sent = false;
+        $typed = $_SERVER['REQUEST_METHOD'] === 'POST' && is_string($_POST['email'] ?? '') ? trim((string) ($_POST['email'] ?? '')) : '';
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!acct_csrf_ok()) {
                 $msg = '<div class="msg bad">Your session expired. Please try again.</div>';
             } else {
                 $wait = (int) ($_SESSION['acct_forgot_wait'] ?? 0);
-                if ($wait <= time()) {
+                if ($typed === '') {
+                    $msg = '<div class="msg bad" role="alert">Please type your email address.</div>';
+                } elseif (!filter_var($typed, FILTER_VALIDATE_EMAIL)) {
+                    $msg = '<div class="msg bad" role="alert">That email address is not complete. It looks like name@example.com.</div>';
+                } elseif ($wait > time()) {
+                    $msg = '<div class="msg bad" role="alert">Please wait a few seconds, then press the button again.</div>';
+                } else {
                     $_SESSION['acct_forgot_wait'] = time() + 20;
                     try {
                         // Only link to an address the school really uses, so a forged Host header
@@ -457,20 +480,22 @@ if (!function_exists('acct_ensure')) {
                             throw new RuntimeException('reset link not sent: unknown web address "' . app_request_host()
                                 . '". Add it to APP_HOSTS in .env, or sign in to the staff/admin portal once at this address.');
                         }
-                        acct_reset_request($pdo, $type, (string) ($_POST['email'] ?? ''), $school, acct_here_url($resetPage));
+                        acct_reset_request($pdo, $type, $typed, $school, acct_here_url($resetPage));
                     } catch (Throwable $ex) {
                         error_log('forgot-password: ' . $ex->getMessage());
                     }
+                    // The same words whether or not an account exists, so nobody can find out who has one.
+                    $sent = true;
+                    $msg = '<div class="msg ok" role="status">If an account uses that email address, a link to reset the password is on its way. '
+                        . 'It works for one hour. Check your spam folder if it does not arrive.</div>';
                 }
-                $msg = '<div class="msg ok">If an account uses that email address, a link to reset the password is on its way. '
-                    . 'It works for one hour. Check your spam folder if it does not arrive.</div>';
             }
         }
         acct_page($school['name'], $portal, 'Forgot password', '<h2>Forgot your password?</h2>'
             . '<p class="muted">Enter the email address you sign in with and we will email you a link to choose a new password.</p>'
             . $msg
             . '<form method="post" novalidate><input type="hidden" name="csrf_token" value="' . $e(acct_csrf()) . '">'
-            . '<label for="email">Email address</label><input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" autofocus>'
+            . '<label for="email">Email address</label><input type="email" id="email" name="email" value="' . ($sent ? '' : $e($typed)) . '" placeholder="you@example.com" required autocomplete="email" autofocus>'
             . '<button type="submit" class="btn">Send reset link</button></form>'
             . '<div class="links"><a href="login.php">Back to sign in</a></div>');
     }

@@ -157,7 +157,6 @@ $ok = fn(bool $on) => $on ? '<span class="badge badge-success">Set up</span>' : 
             <p class="small text-muted mb-0">WhatsApp only lets a school start a conversation with an approved template, so each message goes out as that template with the subject and text filled in (line breaks become spaces). Meta charges per message; Utility messages cost much less than Marketing ones. When parents write back on WhatsApp, their messages arrive in <a href="../messages/support-tickets.php">Support Tickets</a> (numbers not on a parent's record: <a href="../messages/whatsapp-replies.php">WhatsApp replies</a>). Your ticket reply goes back on WhatsApp if it is within 24 hours of their last message. Parents can reply STOP to turn school WhatsApp messages off and START to turn them on again.</p>
           </div>
         </div>
-      </div>
         <div class="card shadow mb-4" id="bounces">
           <div class="card-header d-flex justify-content-between align-items-center"><strong>Email bounces</strong> <?= $ok(bounce_configured()) ?></div>
           <div class="card-body small">
@@ -182,6 +181,7 @@ $ok = fn(bool $on) => $on ? '<span class="badge badge-success">Set up</span>' : 
             <p class="mb-0">SMS cost estimates use ₦<?= $h(number_format(sms_page_price(), 2)) ?> per SMS page. Set <code>SMS_PAGE_PRICE</code> in <code>.env</code> to your BulkSMSNigeria price. Before a send, the system checks the SMS balance and warns if it looks too low.</p>
           </div>
         </div>
+      </div>
     </div>
   </div>
 </main>

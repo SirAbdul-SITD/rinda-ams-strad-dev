@@ -264,7 +264,26 @@ if (!function_exists('sp_ready')) {
             $pdo->rollBack();
             throw $e;
         }
+        sp_unlock($pdo, array_keys($out));
         return $out;
+    }
+
+    /** A new PIN works at once: wrong tries with the old one no longer lock these students out. Nobody else's lock is touched. */
+    function sp_unlock(PDO $pdo, array $studentIds): void
+    {
+        if (!$studentIds) {
+            return;
+        }
+        try {
+            require_once __DIR__ . '/login-guard.php';
+            $st = $pdo->query('SELECT id, admission_no FROM students WHERE id IN (' . implode(',', array_map('intval', $studentIds)) . ')');
+            foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $s) {
+                login_guard_clear('student', sp_admission_key((string) $s['admission_no'])); // sign-in page
+                login_guard_clear('student', 'pin of ' . (int) $s['id']); // "Change PIN"
+            }
+        } catch (Throwable $e) {
+            error_log('sp_unlock: ' . $e->getMessage()); // the PINs are saved
+        }
     }
 
     /** Admission numbers are typed in many ways: capitals and spaces do not count. */
@@ -331,7 +350,8 @@ if (!function_exists('sp_ready')) {
     function sp_photo(array $student, string $toRoot = '../../'): string
     {
         $p = (string) ($student['photo'] ?? '');
-        return $p !== '' && basename($p) === $p && preg_match('/\.(jpe?g|png|gif|webp)$/i', $p) && is_file(dirname(__DIR__) . '/uploads/student-profiles/' . $p)
+        require_once __DIR__ . '/person-picture.php';
+        return basename($p) === $p && preg_match('/\.(jpe?g|png|gif|webp)$/i', $p) && person_photo($p) !== ''
             ? (($_SESSION['portal'] ?? '') === 'student' ? substr($toRoot, 3) . 'photo.php?f=' : $toRoot . 'uploads/student-profiles/') . rawurlencode($p) : '';
     }
 

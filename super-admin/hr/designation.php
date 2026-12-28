@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Designations - Staffs | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Designations - Staff | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -204,7 +204,7 @@
                       $stmt->execute();
                       $departments = $stmt->fetchAll(PDO::FETCH_ASSOC);
                       if (count($departments) === 0) {
-                        echo '<option value="" selected disabled>None added Yet!</option>';
+                        echo '<option value="" selected disabled>Nothing added yet</option>';
                       } else {
                         echo "<option value=''>Select Department</option>";
                         foreach ($departments as $department):

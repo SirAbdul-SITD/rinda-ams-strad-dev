@@ -113,7 +113,7 @@
                         // WHERE s.status IN (0,1) (depending on your meaning). Keeping your original query logic.
                         $sql = "SELECT s.*, c.class
                           FROM students s
-                          INNER JOIN classes c ON s.class_id = c.id";
+                          LEFT JOIN classes c ON s.class_id = c.id";
 
                         $stmt = $pdo->prepare($sql);
                         $stmt->execute();
@@ -124,7 +124,7 @@
                             <td><?= $index + 1; ?></td>
                             <td><?= htmlspecialchars((string) $student['admission_no']); ?></td>
                             <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName']); ?></td>
-                            <td><?= htmlspecialchars((string) $student['class']); ?></td>
+                            <td><?= htmlspecialchars((string) ($student['class'] ?? 'No class')); ?></td>
                             <td><?= htmlspecialchars((string) $student['gender']); ?></td>
                             <td>
                               <div class="custom-control custom-switch">

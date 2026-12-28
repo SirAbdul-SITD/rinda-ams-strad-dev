@@ -9,15 +9,13 @@ $activePage = 'timetable';
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/timetable.php';
+require_once __DIR__ . '/../../includes/class-list.php';
 
 timetable_ensure($pdo);
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
-$classes = [];
-foreach ($pdo->query('SELECT id, TRIM(class) AS class FROM classes WHERE status = 1 ORDER BY section_id, class') as $c) {
-    $classes[(int) $c['id']] = $c['class'];
-}
+$classes = class_list_names($pdo);
 $teachers = [];
 foreach ($pdo->query("SELECT id, TRIM(CONCAT(first_name, ' ', last_name)) AS name FROM staffs WHERE status = 1 ORDER BY first_name, last_name") as $t) {
     $teachers[(int) $t['id']] = $t['name'];
@@ -109,6 +107,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $ov->execute([$id, $end . ':00', $start . ':00']);
                 if (($other = $ov->fetchColumn()) !== false) {
                     throw new RuntimeException("$label overlaps with $other. Periods can't overlap.");
+                }
+                // The same name twice would mix up lessons. Two breaks may share one, and so may periods saved that way long ago.
+                $old = $pdo->prepare('SELECT label, is_break FROM timetable_periods WHERE id = ?');
+                $old->execute([$id]);
+                $old = $old->fetch(PDO::FETCH_ASSOC);
+                if (!$old || mb_strtolower(trim($old['label'])) !== mb_strtolower($label) || (int) $old['is_break'] !== $isBreak) {
+                    $same = $pdo->prepare('SELECT start_time FROM timetable_periods WHERE id <> ? AND LOWER(TRIM(label)) = LOWER(?) AND NOT (is_break = 1 AND ? = 1) LIMIT 1');
+                    $same->execute([$id, $label, $isBreak]);
+                    if (($at = $same->fetchColumn()) !== false) {
+                        throw new RuntimeException("The name $label is already used for the period at " . timetable_time($at) . '. Choose another name.');
+                    }
                 }
                 if ($id > 0) {
                     $was = $periodRow($id);
@@ -229,6 +238,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $periods = timetable_periods($pdo);
+$periodUse = []; // period id => [lessons, classes], told before a period is deleted
+if ($view === 'periods') {
+    foreach ($pdo->query('SELECT period_id, COUNT(*) AS lessons, COUNT(DISTINCT class_id) AS classes FROM timetable_entries GROUP BY period_id') as $u) {
+        $periodUse[(int) $u['period_id']] = [(int) $u['lessons'], (int) $u['classes']];
+    }
+}
 $subjects = [];
 $subjectTeacher = [];
 if ($view === 'class' && $classId) {
@@ -325,7 +340,7 @@ echo timetable_css();
                       <button type="button" class="btn btn-sm btn-outline-primary edit-period" data-id="<?= (int) $p['id'] ?>"
                         data-label="<?= $h($p['label']) ?>" data-start="<?= $h(substr($p['start_time'], 0, 5)) ?>"
                         data-end="<?= $h(substr($p['end_time'], 0, 5)) ?>" data-break="<?= (int) $p['is_break'] ?>">Edit</button>
-                      <form method="post" class="d-inline delete-period-form" data-name="<?= $h($p['label']) ?>">
+                      <form method="post" class="d-inline delete-period-form" data-name="<?= $h($p['label'] . ' (' . timetable_time($p['start_time']) . ')') ?>" data-lessons="<?= $periodUse[(int) $p['id']][0] ?? 0 ?>" data-classes="<?= $periodUse[(int) $p['id']][1] ?? 0 ?>">
                         <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
                         <input type="hidden" name="action" value="period_delete">
                         <input type="hidden" name="id" value="<?= (int) $p['id'] ?>">
@@ -503,7 +518,8 @@ $(function () {
     $('#periodModalLabel').text('Edit period'); $('#periodSave').text('Save'); $('#periodModal').modal('show');
   });
   $(document).on('submit', '.delete-period-form', function () {
-    return confirm('Delete ' + $(this).data('name') + '? Its slots in every class timetable are removed too.');
+    var d = $(this).data(), n = +d.lessons, c = +d.classes;
+    return confirm('Delete ' + d.name + '? ' + (n ? 'Its ' + n + ' lesson' + (n === 1 ? '' : 's') + ' in ' + c + ' class' + (c === 1 ? '' : 'es') + ' will be deleted too, and cannot be brought back.' : 'It has no lessons.'));
   });
   // Slots
   function openSlot(td) {

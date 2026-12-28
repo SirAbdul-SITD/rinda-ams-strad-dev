@@ -22,13 +22,13 @@ if (isset($_POST['id'], $_POST['parent_id']) && is_numeric($_POST['id']) && is_n
         if ($stmt->rowCount() > 0) {
             require_once __DIR__ . '/../../includes/parent-notify.php';
             child_unlinked_notice($pdo, $id, $parent_id);
-            $response = ['success' => true, 'message' => 'Dependants Unlinked Successfully'];
+            $response = ['success' => true, 'message' => 'Child unlinked.'];
         } else {
             $response = ['success' => false, 'message' => 'Student not found or already removed.'];
         }
     } catch (PDOException $e) {
         error_log('unlink-student error: ' . $e->getMessage());
-        $response = ['success' => false, 'message' => 'An error occurred while removing dependant.'];
+        $response = ['success' => false, 'message' => 'The child could not be unlinked. Please try again.'];
     }
 } else {
     $response = ['success' => false, 'message' => 'Invalid request.'];

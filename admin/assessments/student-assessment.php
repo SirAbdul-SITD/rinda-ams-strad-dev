@@ -137,6 +137,7 @@
                           <?= htmlspecialchars((string) ($subjects[0]['class'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                         </h4>
                         <?= marks_neighbour_links($pdo, $class_id, $student_id, 'student-assessment.php', ['class_id' => (int) $class_id]) ?>
+                        <?php if ($none = mark_no_types($pdo, $class_id, true)) { echo $none; } else { ?>
                         <div class="marks-wrap">
 <table class="table table-hover">
                           <thead>
@@ -177,7 +178,7 @@
                                 echo "<input type='hidden' name='assessment_id' value='" . htmlspecialchars((string) $assessment_id, ENT_QUOTES, 'UTF-8') . "'>";
                                 echo "<input type='hidden' name='session' value='" . htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') . "'>";
                                 echo "<input type='hidden' name='term' value='" . htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') . "'>";
-                                echo "<input type='number' step='any' min='0' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $marks['mark'] ?? '', $subject['subject']) . " style='width: 70px; margin-bottom: 3px;'>";
+                                echo "<input type='text' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $marks['mark'] ?? '', $subject['subject']) . " style='width: 70px; margin-bottom: 3px;'>";
                                 echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px'>Save</button>";
                                 echo "</form>";
                                 echo "</td>";
@@ -188,6 +189,7 @@
                           </tbody>
                         </table>
 </div>
+                        <?php } ?>
                         <?php
                       } else {
                         echo "<div class='alert alert-danger'>No subjects found for the student's class.</div>";

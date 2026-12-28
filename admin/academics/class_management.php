@@ -119,8 +119,9 @@
                         }
 
                         // Class lists and names, loaded once for the whole table
-                        $cmAllClasses = $pdo->query("SELECT * FROM classes WHERE status = 1 ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
-                        $cmIslClasses = $pdo->query("SELECT * FROM classes WHERE status = 1 AND section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3) ORDER BY class DESC")->fetchAll(PDO::FETCH_ASSOC);
+                        require_once __DIR__ . '/../../includes/class-list.php';
+                        $cmAllClasses = $pdo->query("SELECT c.* FROM classes c WHERE c.status = 1 ORDER BY " . class_order_sql())->fetchAll(PDO::FETCH_ASSOC);
+                        $cmIslClasses = $pdo->query("SELECT c.* FROM classes c WHERE c.status = 1 AND c.section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3) ORDER BY " . class_order_sql())->fetchAll(PDO::FETCH_ASSOC);
                         $cmClassName = [];
                         foreach ($cmAllClasses as $c) {
                           $cmClassName[(int) $c['id']] = $c['class'];
@@ -133,7 +134,7 @@
                             <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8') ?></td>
 
                             <!-- Conventional -->
-                            <td>
+                            <td data-search="<?= htmlspecialchars((string) ($cmClassName[(int) ($student['class_id'] ?? 0)] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                                 <select class="form-control select1" required name="class_id" form="cm-main-<?= (int) $student['id'] ?>">
                                   <?php
                                   $Class = (int) ($student['class_id'] ?? 0);
@@ -166,7 +167,7 @@
                             </td>
 
                             <!-- Islamiyyah -->
-                            <td>
+                            <td data-search="<?= htmlspecialchars((string) ($cmClassName[(int) ($student['2ndClass_id'] ?? 0)] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                                 <select class="form-control select1" required name="class_id" form="cm-isl-<?= (int) $student['id'] ?>">
                                   <?php
                                   $secondClass = (int) ($student['2ndClass_id'] ?? 0);

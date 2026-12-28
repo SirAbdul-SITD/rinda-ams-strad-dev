@@ -109,7 +109,7 @@
                         // SQL query to fetch student data along with class information
                         $sql = "SELECT s.*, c.class
                         FROM students s
-                        INNER JOIN classes c ON s.class_id = c.id";
+                        LEFT JOIN classes c ON s.class_id = c.id";
 
                         $stmt = $pdo->prepare($sql);
                         $stmt->execute();
@@ -129,7 +129,7 @@
                               <?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName']); ?>
                             </td>
                             <td>
-                              <?= htmlspecialchars((string) $student['class']); ?>
+                              <?= htmlspecialchars((string) ($student['class'] ?? 'No class')); ?>
                             </td>
                             <td>
                               <?= htmlspecialchars((string) $student['gender']); ?>

@@ -8,6 +8,8 @@
 
 require_once __DIR__ . '/lesson-notes.php';
 require_once __DIR__ . '/ai-draft.php';
+require_once __DIR__ . '/form-tools.php';
+require_once __DIR__ . '/curriculum-arabic.php';
 
 if (!function_exists('ln_ui_post')) {
     function ln_ui_csrf(): string
@@ -247,7 +249,7 @@ if (!function_exists('ln_ui_post')) {
             $sections = ai_draft_lesson_note($pdo, [
                 'subject' => $subject['subject'], 'class' => $subject['class'], 'term' => $term, 'week' => $week, 'topic' => mb_substr($topic, 0, 255),
                 'subtopic' => mb_substr(trim((string) ($_POST['subtopic'] ?? '')), 0, 255), 'duration' => mb_substr(trim((string) ($_POST['duration'] ?? '')), 0, 50),
-                'scheme' => (string) ($st->fetchColumn() ?: ''),
+                'scheme' => cur_clean((string) ($st->fetchColumn() ?: '')),
             ]);
         } catch (RuntimeException $e) {
             $fail($e->getMessage(), 502);
@@ -360,6 +362,12 @@ if (!function_exists('ln_ui_post')) {
         return (string) ob_get_clean();
     }
 
+    /** Are there curriculum lines with damaged Arabic letters in this text? */
+    function ln_ui_broken(string $text): bool
+    {
+        return preg_match('/\p{Arabic}/u', $text) && array_filter(explode("\n", $text), 'cur_broken');
+    }
+
     function ln_ui_missing(array $v): string
     {
         return '<div class="container-fluid"><div class="alert alert-warning my-3">That lesson note was not found. <a href="' . asg_h($v['self']) . '">Back to lesson notes</a></div></div>';
@@ -445,7 +453,7 @@ if (!function_exists('ln_ui_post')) {
           <div class="d-flex flex-wrap align-items-center">
             <span class="fe fe-file-text fe-24 text-muted mr-3"></span>
             <div class="mr-auto" style="min-width:0;flex:1 1 240px">
-              <strong><?= asg_h($r['topic']) ?></strong><?= $r['subtopic'] ? ' <span class="text-muted">– ' . asg_h($r['subtopic']) . '</span>' : '' ?>
+              <strong><?= asg_h($r['topic']) ?></strong><?= $r['subtopic'] && !cur_broken($r['subtopic']) ? ' <span class="text-muted">– ' . asg_h($r['subtopic']) . '</span>' : '' ?>
               <div class="small text-muted"><?= asg_h($r['subject'] . ' · ' . $r['class'] . ' · Term ' . (int) $r['term'] . ', week ' . (int) $r['week'] . ($r['session'] ? ' · ' . $r['session'] : '') . ($showTeacher ? ' · ' . ($r['teacher'] ?: 'Unknown teacher') : '')) ?></div>
             </div>
             <div class="mt-2 mt-md-0"><?= ln_ui_badge($r['status']) ?></div>
@@ -470,7 +478,7 @@ if (!function_exists('ln_ui_post')) {
             // From a curriculum page's "View Plan" link: start with its topic.
             foreach (['topic', 'subtopic'] as $k) {
                 $g = trim((string) ($_GET[$k] ?? ''));
-                if ($g !== '') {
+                if ($g !== '' && !cur_broken($g)) {
                     $val[$k] = mb_substr($g, 0, 255);
                 }
             }
@@ -483,9 +491,10 @@ if (!function_exists('ln_ui_post')) {
             $st = $pdo->prepare('SELECT subject_id, term, week, topic, details FROM scheme_of_work WHERE subject_id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')');
             $st->execute($ids);
             foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
-                $scheme[$r['subject_id'] . '-' . $r['term'] . '-' . $r['week']] = [$r['topic'], (string) $r['details']];
+                $scheme[$r['subject_id'] . '-' . $r['term'] . '-' . $r['week']] = [$r['topic'], cur_clean((string) $r['details'])];
             }
         }
+        $broken = array_filter(['subtopic', ...array_keys(LN_SECTIONS)], fn($k) => ln_ui_broken((string) ($val[$k] ?? '')));
         $back = $n ? $v['self'] . '?id=' . (int) $n['id'] : $v['self'];
         $aiOn = $subjects && ai_ready($pdo);
         ob_start(); ?>
@@ -497,7 +506,8 @@ if (!function_exists('ln_ui_post')) {
       <div class="alert alert-danger"><strong>Returned by <?= asg_h($n['reviewer_name'] ?: 'the school') ?>:</strong> <?= nl2br(asg_h($n['review_comment'])) ?></div>
     <?php endif; ?>
     <?php if (!$subjects): ?><div class="alert alert-warning">You have no subjects or class yet. Ask the school office to add you to a subject or a class.</div><?php endif; ?>
-    <form method="post" class="card shadow-sm" id="lnForm" action="<?= asg_h($v['self']) ?>">
+    <?php if ($broken): ?><div class="alert alert-info">Some Arabic lines below came from the curriculum with damaged letters. They are not shown when the note is read or printed. Please replace them with your own words.</div><?php endif; ?>
+    <form method="post" class="card shadow-sm" id="lnForm" data-guard="<?= $d ? 'unsaved' : '' ?>" action="<?= asg_h($v['self']) ?>">
       <input type="hidden" name="csrf_token" value="<?= asg_h(ln_ui_csrf()) ?>">
       <?php if ($n): ?><input type="hidden" name="id" value="<?= (int) $n['id'] ?>"><?php endif; ?>
       <div class="card-body">
@@ -531,13 +541,27 @@ if (!function_exists('ln_ui_post')) {
         <?php endforeach; ?>
       </div>
       <div class="card-footer d-flex flex-wrap justify-content-end">
-        <button class="btn btn-outline-primary mr-2 mb-1" name="ln_action" value="save" formnovalidate onclick="return document.getElementById('lnSubject').value && document.getElementById('lnWeek').value && document.getElementById('lnTopic').value.trim() ? true : (alert('Choose the subject, week and topic first.'), false)"><span class="fe fe-save mr-1"></span>Save draft</button>
+        <button class="btn btn-outline-primary mr-2 mb-1" name="ln_action" value="save" formnovalidate onclick="return lnReady()"><span class="fe fe-save mr-1"></span>Save draft</button>
         <button class="btn btn-primary mb-1" name="ln_action" value="save_submit"<?= $subjects ? '' : ' disabled' ?>><span class="fe fe-send mr-1"></span>Save and submit for approval</button>
       </div>
     </form>
   </div></div>
 </div>
+<?= form_script('form-guard') ?>
 <script>
+/* "Save draft": only the subject, week and topic are needed. Says what is missing and goes there. */
+function lnReady() {
+  var need = [['lnSubject', 'Choose the subject and class first.'], ['lnWeek', 'Choose the week first.'], ['lnTopic', 'Write the topic first.']];
+  for (var i = 0; i < need.length; i++) {
+    var el = document.getElementById(need[i][0]);
+    if (el.value.trim()) continue;
+    if (window.rindaToast) rindaToast(need[i][1], 'bad'); else alert(need[i][1]);
+    el.scrollIntoView({block: 'center'});
+    el.focus({preventScroll: true});
+    return false;
+  }
+  return true;
+}
 (function () {
   var scheme = <?= json_encode($scheme, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>;
   var s = document.getElementById('lnSubject'), t = document.getElementById('lnTerm'), w = document.getElementById('lnWeek'),
@@ -588,6 +612,13 @@ if (!function_exists('ln_ui_post')) {
         $canReview = ln_ui_can_review($v, $n);
         $csrf = ln_ui_csrf();
         $hid = '<input type="hidden" name="csrf_token" value="' . asg_h($csrf) . '"><input type="hidden" name="id" value="' . $id . '">';
+        $broken = false;
+        foreach (['subtopic', ...array_keys(LN_SECTIONS)] as $k) { // only for reading; what is saved stays as it is
+            if (ln_ui_broken((string) $n[$k])) {
+                $broken = true;
+                $n[$k] = cur_clean((string) $n[$k]);
+            }
+        }
         ob_start(); ?>
 <style>@media print{.sidebar-left,.topnav,.ln-noprint,.alert{display:none!important}.main-content{margin:0!important;padding:0!important}.card{box-shadow:none!important;border:0!important}}</style>
 <div class="container-fluid">
@@ -607,6 +638,7 @@ if (!function_exists('ln_ui_post')) {
       <?php endif; ?>
     </div>
     <?= ln_ui_flash() ?>
+    <?php if ($broken): ?><div class="alert alert-info">Arabic lines that came from the curriculum with damaged letters are not shown here.<?= $owner ? ' Edit the note to write them in your own words.' : '' ?></div><?php endif; ?>
     <div class="card shadow-sm mb-4"><div class="card-body">
       <div class="d-flex flex-wrap align-items-start mb-3">
         <div class="mr-auto"><h3 class="h4 mb-1"><?= asg_h($n['topic']) ?></h3>
@@ -628,7 +660,8 @@ if (!function_exists('ln_ui_post')) {
       <?php endif; ?>
     </div></div>
     <?php if ($canReview && in_array($n['status'], ['submitted', 'returned', 'approved'], true)): ?>
-      <form method="post" class="card shadow-sm mb-4 ln-noprint" id="lnReview"><?= $hid ?>
+      <?= form_script('form-guard') ?>
+      <form method="post" class="card shadow-sm mb-4 ln-noprint" id="lnReview" data-guard><?= $hid ?>
         <div class="card-header"><strong>Review</strong></div>
         <div class="card-body">
           <label for="lnComment">Comment for the teacher <span class="text-muted small">(needed when returning)</span></label>
@@ -795,6 +828,7 @@ if (!function_exists('ln_ui_post')) {
         $canEdit = $subject && ($mine === null || in_array($subjectId, $mine, true));
         $weeks = $subject ? ln_scheme($pdo, (int) $subject['class_id'], $subjectId, $term) : [];
         $csrf = ln_ui_csrf();
+        $broken = array_filter($weeks, fn($r) => ln_ui_broken((string) ($r['details'] ?? '')));
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12">
@@ -808,24 +842,25 @@ if (!function_exists('ln_ui_post')) {
         <h3 class="mb-1"><?= asg_h((string) ($GLOBALS['SCH']['name'] ?? $GLOBALS['school_name'] ?? '')) ?></h3>
         <h4 class="mb-3">Scheme of work: <?= asg_h($subject['subject'] . ' – ' . $subject['class'] . ', term ' . $term) ?><?= $session !== '' ? ' (' . asg_h($session) . ')' : '' ?></h4>
         <table class="table table-sm table-bordered"><thead><tr><th style="width:70px">Week</th><th>Topic</th><th>Details</th></tr></thead><tbody>
-          <?php for ($w = 1; $w <= LN_WEEKS; $w++): $r = $weeks[$w] ?? null; ?><tr><td>Week <?= $w ?></td><td><?= asg_h($r['topic'] ?? '–') ?></td><td style="white-space:pre-wrap"><?= asg_h($r['details'] ?? '') ?></td></tr><?php endfor; ?>
+          <?php for ($w = 1; $w <= LN_WEEKS; $w++): $r = $weeks[$w] ?? null; ?><tr><td>Week <?= $w ?></td><td><?= asg_h($r['topic'] ?? '–') ?></td><td style="white-space:pre-wrap"><?= asg_h(cur_clean((string) ($r['details'] ?? ''))) ?></td></tr><?php endfor; ?>
         </tbody></table>
       </div>
     <?php endif; ?>
     <div class="ln-noprint">
     <form method="get" class="form-row mb-3">
-      <div class="col-md-6 mb-2"><select name="subject_id" class="custom-select" aria-label="Subject and class" onchange="this.form.submit()"><option value="">Choose a subject and class…</option>
+      <div class="col-md-6 mb-2"><select name="subject_id" class="custom-select" aria-label="Subject and class" onchange="if (!window.rindaGuard || rindaGuard.ok()) this.form.submit(); else this.form.reset()"><option value="">Choose a subject and class…</option>
         <?php if ($mine !== null): ?><optgroup label="My subjects"><?php foreach ($all as $s): if (!in_array((int) $s['id'], $mine, true)) continue; ?><option value="<?= (int) $s['id'] ?>"<?= (int) $s['id'] === $subjectId ? ' selected' : '' ?>><?= asg_h($s['subject'] . ' – ' . $s['class']) ?></option><?php endforeach; ?></optgroup><optgroup label="Other subjects (read only)"><?php endif; ?>
         <?php foreach ($all as $s): if ($mine !== null && in_array((int) $s['id'], $mine, true)) continue; ?><option value="<?= (int) $s['id'] ?>"<?= (int) $s['id'] === $subjectId ? ' selected' : '' ?>><?= asg_h($s['subject'] . ' – ' . $s['class']) ?></option><?php endforeach; ?>
         <?php if ($mine !== null): ?></optgroup><?php endif; ?>
       </select></div>
-      <div class="col-6 col-md-2 mb-2"><select name="term" class="custom-select" aria-label="Term" onchange="this.form.submit()"><?php for ($t = 1; $t <= 3; $t++): ?><option value="<?= $t ?>"<?= $term === $t ? ' selected' : '' ?>>Term <?= $t ?></option><?php endfor; ?></select></div>
+      <div class="col-6 col-md-2 mb-2"><select name="term" class="custom-select" aria-label="Term" onchange="if (!window.rindaGuard || rindaGuard.ok()) this.form.submit(); else this.form.reset()"><?php for ($t = 1; $t <= 3; $t++): ?><option value="<?= $t ?>"<?= $term === $t ? ' selected' : '' ?>>Term <?= $t ?></option><?php endfor; ?></select></div>
       <noscript><div class="col-auto"><button class="btn btn-outline-primary">Show</button></div></noscript>
     </form>
+    <?php if ($broken): ?><div class="alert alert-info">Some Arabic lines in this scheme came from the curriculum with damaged letters. They are not printed.<?= $canEdit ? ' Please replace them with your own words.' : '' ?></div><?php endif; ?>
     <?php if ($subject): ?>
       <div class="row">
         <div class="<?= $canEdit ? 'col-lg-8' : 'col-12' ?> mb-4">
-          <form method="post" class="card shadow-sm" id="schemeForm">
+          <form method="post" class="card shadow-sm" id="schemeForm"<?= $canEdit ? ' data-guard' : '' ?>>
             <input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="ln_action" value="scheme_save">
             <input type="hidden" name="subject_id" value="<?= $subjectId ?>"><input type="hidden" name="term" value="<?= $term ?>">
             <div class="card-header"><strong><?= asg_h($subject['subject'] . ' – ' . $subject['class'] . ', term ' . $term) ?></strong><?= $canEdit ? '' : ' <span class="badge badge-secondary ml-2">Read only</span>' ?></div>
@@ -839,7 +874,7 @@ if (!function_exists('ln_ui_post')) {
                       <td style="min-width:200px"><input class="form-control form-control-sm sw-topic" name="topic[<?= $w ?>]" maxlength="255" value="<?= asg_h($r['topic'] ?? '') ?>" aria-label="Week <?= $w ?> topic"></td>
                       <td style="min-width:240px"><textarea class="form-control form-control-sm sw-details" name="details[<?= $w ?>]" rows="1" aria-label="Week <?= $w ?> details"><?= asg_h($r['details'] ?? '') ?></textarea></td>
                     <?php else: ?>
-                      <td><?= asg_h($r['topic'] ?? '–') ?></td><td class="small" style="white-space:pre-wrap"><?= asg_h($r['details'] ?? '') ?></td>
+                      <td><?= asg_h($r['topic'] ?? '–') ?></td><td class="small" style="white-space:pre-wrap"><?= asg_h(cur_clean((string) ($r['details'] ?? ''))) ?></td>
                     <?php endif; ?>
                   </tr>
                 <?php endfor; ?>
@@ -903,6 +938,7 @@ if (!function_exists('ln_ui_post')) {
   </div></div>
 </div>
 <?php if ($subject && $canEdit): ?>
+<?= form_script('form-guard') ?>
 <script>
 (function () {
   var lvl = document.getElementById('nerdcLevel'), sub = document.getElementById('nerdcSubject'), list = document.getElementById('nerdcTopics'), data = {};
@@ -917,6 +953,9 @@ if (!function_exists('ln_ui_post')) {
   });
   sub.addEventListener('change', function () {
     list.innerHTML = '';
+    if ((data[sub.value] || []).some(function (t) { return t.left_out; })) {
+      var note = document.createElement('p'); note.className = 'text-muted mb-2'; note.textContent = <?= json_encode(CUR_BROKEN_NOTE) ?>; list.appendChild(note);
+    }
     (data[sub.value] || []).forEach(function (t) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'list-group-item list-group-item-action px-2';

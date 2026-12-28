@@ -72,7 +72,15 @@ if (!function_exists('smtp_configured')) {
         if (preg_match('/^[\x20-\x7E]*$/', $v) || str_starts_with($v, '=?')) {
             return $v;
         }
-        return '=?UTF-8?B?' . base64_encode($v) . '?=';
+        // Pieces of at most 75 letters (the mail standard), never cut inside a letter; mail programs join them again.
+        $parts = [''];
+        foreach (preg_split('//u', $v, -1, PREG_SPLIT_NO_EMPTY) ?: [$v] as $c) {
+            if (strlen(end($parts) . $c) > 45 && end($parts) !== '') {
+                $parts[] = '';
+            }
+            $parts[count($parts) - 1] .= $c;
+        }
+        return implode(' ', array_map(fn($p) => '=?UTF-8?B?' . base64_encode($p) . '?=', $parts));
     }
 
     /**
@@ -281,8 +289,12 @@ if (!function_exists('smtp_configured')) {
                 return false;
             }
         }
+        if (is_string($headers)) { // the school's name in From may have letters like Ọ too
+            $headers = preg_replace_callback('/^(From|Reply-To): *"?([^<"\r\n]*[^\x20-\x7E\r\n][^<"\r\n]*)"? *(?=<)/mi',
+                fn($m) => $m[1] . ': ' . smtp_encode_header(trim($m[2])) . ' ', $headers) ?? $headers;
+        }
         try {
-            return (bool) @mail($to, $subject, $message, $headers);
+            return (bool) @mail($to, smtp_encode_header(trim(preg_replace('/[\r\n]+/', ' ', $subject))), $message, $headers);
         } catch (Throwable $e) {
             error_log('mail failed: ' . $e->getMessage());
             return false;

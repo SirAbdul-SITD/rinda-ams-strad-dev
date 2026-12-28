@@ -99,14 +99,14 @@
                     FROM classes c
                     INNER JOIN sections s ON c.section_id = s.id
                     WHERE c.status = 1
-                    ORDER BY c.class ASC";
+                    ORDER BY c.section_id + 0, c.class";
 
                     $stmt = $pdo->prepare($sql);
                     $stmt->execute();
                     $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                     if (count($classes) === 0) {
-                      echo '<p class="text-center">None added Yet!</p>';
+                      echo '<p class="text-center">There are no classes yet.</p>';
                     } else {
                       ?>
 

@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 require '../settings.php';
 require_once __DIR__ . '/../../includes/fee-ledger.php';
+require_once __DIR__ . '/../../includes/fee-totals.php';
 header('Content-Type: application/json');
 
 function pay_respond(bool $ok, string $message): void
@@ -58,8 +59,8 @@ if ($action === 'record') {
             pay_respond(false, 'Invoice not found.');
         }
         $total = (float) $inv['amount'];
-        $oldPaid = (float) ($inv['paid_amount'] ?? 0);
-        $balance = round($total - $oldPaid, 2);
+        $oldPaid = fee_invoice_paid($inv);
+        $balance = fee_invoice_owed($inv);
         if ($balance <= 0) {
             $pdo->rollBack();
             pay_respond(false, 'This invoice has no balance left to pay.');
@@ -138,7 +139,7 @@ if ($action === 'void') {
             pay_respond(false, 'Invoice not found.');
         }
         $total = (float) $inv['amount'];
-        $oldPaid = (float) ($inv['paid_amount'] ?? 0);
+        $oldPaid = fee_invoice_paid($inv);
         $newPaid = max(0, round($oldPaid - (float) $pay['amount'], 2));
         // Not the old status: a discounted invoice whose payment is cancelled is owed again, so it must
         // not stay "Paid (Discounted)" (every page counts that as settled).
@@ -184,7 +185,7 @@ if ($action === 'void') {
             error_log('fee-payment email: ' . $e->getMessage());
         }
     }
-    pay_respond(true, 'Payment voided. Status: ' . $newStatus . '.' . ($inv['status'] === 'Paid (Discounted)' && $left > 0
+    pay_respond(true, 'Payment voided. Status: ' . $newStatus . '.' . ($inv['status'] === 'Paid (Discounted)' && $left > 0 && !fee_invoice_discounted($pdo, (int) $inv['id']) // an old record: the discount itself was never stored
         ? ' This invoice had been settled with a discount and now has ' . $n($left) . ' to pay. If the discount still stands, enter it again.' : ''));
 }
 
@@ -210,8 +211,15 @@ if ($action === 'discount' || $action === 'charge') {
             pay_respond(false, 'Invoice not found.');
         }
         $total = (float) $inv['amount'];
-        $paid = (float) ($inv['paid_amount'] ?? 0);
-        $balance = round($total - $paid, 2);
+        $paid = fee_invoice_paid($inv);
+        $balance = fee_invoice_owed($inv);
+        if (!$isDiscount && fee_invoice_settled($inv) && $total - $paid > 0.004) {
+            // An old record settled for less than its amount. That part was let go then: store it as
+            // the discount it was, or it would come back as a debt together with the extra charge.
+            $pdo->prepare('INSERT INTO fee_invoice_charges (invoice_id, amount_before, added_amount, reason, added_by, added_by_name) VALUES (?, ?, ?, ?, ?, ?)')
+                ->execute([$invoiceId, $total, round($paid - $total, 2), 'Settled earlier for less than the full amount', (int) $user_id, (string) $full_name]);
+            $total = $paid;
+        }
         if ($isDiscount && $change > $balance + 0.004) {
             $pdo->rollBack();
             pay_respond(false, $balance > 0 ? 'The discount cannot be more than the balance of ' . $n($balance) . '.' : 'This invoice has no balance left to discount.');
@@ -220,14 +228,15 @@ if ($action === 'discount' || $action === 'charge') {
         if ($isDiscount) {
             $newStatus = fee_status_for($newTotal, $paid, (string) $inv['status'], true);
         } else {
-            // Was settled before: say more is now needed, as schools are used to seeing.
-            $newStatus = in_array((string) $inv['status'], ['Paid', 'Paid (Discounted)'], true) || ($paid > 0 && $paid + 0.004 >= $total)
+            // Was paid before: say more is now needed, as schools are used to seeing. (After a waiver nothing was paid: Unpaid.)
+            $newStatus = ($paid > 0.004 && fee_invoice_settled($inv)) || ($paid > 0 && $paid + 0.004 >= $total)
                 ? 'Additional Payment Required' : fee_status_for($newTotal, $paid, (string) $inv['status']);
         }
         $pdo->prepare('INSERT INTO fee_invoice_charges (invoice_id, amount_before, added_amount, reason, added_by, added_by_name) VALUES (?, ?, ?, ?, ?, ?)')
             ->execute([$invoiceId, $total, $isDiscount ? -$change : $change, $reason, (int) $user_id, (string) $full_name]);
-        $pdo->prepare('UPDATE fees_invoices SET amount = ?, status = ?, updated_by = ? WHERE id = ?')
-            ->execute([$newTotal, $newStatus, (int) $user_id, $invoiceId]);
+        // The paid amount is written too: an old Paid invoice can have none, and is no longer Paid now.
+        $pdo->prepare('UPDATE fees_invoices SET amount = ?, paid_amount = ?, status = ?, updated_by = ? WHERE id = ?')
+            ->execute([$newTotal, $paid, $newStatus, (int) $user_id, $invoiceId]);
         $pdo->commit();
     } catch (PDOException $e) {
         if ($pdo->inTransaction()) {

@@ -255,13 +255,13 @@
                             <p class="card-text">
                               <?= htmlspecialchars((string) $product['description'], ENT_QUOTES, 'UTF-8') ?>
                             </p>
-                            <div class="row">
-                              <p class="col-6 h5 mb-2 card-text">
+                            <div class="d-flex flex-wrap justify-content-between align-items-baseline">
+                              <p class="h5 mb-2 mr-2 card-text text-nowrap">
                                 <?php $formatted_amount = '₦' . number_format($product['price'], 2);
                                 echo $formatted_amount; ?>
                               </p>
                               <?php if ((int) $product['quantity_available'] > 0): ?>
-                                <p class="col-6 small text-muted text-right mb-2"><?= number_format((int) $product['quantity_available']) ?> left</p>
+                                <p class="small text-muted text-nowrap mb-2"><?= number_format((int) $product['quantity_available']) ?> left</p>
                               <?php endif; ?>
 
                             </div>
@@ -272,6 +272,7 @@
                         </div>
                       </div>
                     <?php endforeach; ?>
+                    <?php if (!$products): ?><div class="col-12 text-center text-muted py-5">Nothing is for sale in the store right now.</div><?php endif; ?>
 
                     <!-- Repeat Product Cards for each product -->
                   </div>
@@ -318,7 +319,7 @@
                       $stmt->execute();
                       $product_categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
                       if (count($product_categories) === 0) {
-                        echo '<option value="" selected disabled>None added Yet!</option>';
+                        echo '<option value="" selected disabled>Nothing added yet</option>';
                       } else {
                         echo "<option value='' id='add-product-category' selected>Change Category</option>";
                         foreach ($product_categories as $category) :
@@ -389,7 +390,9 @@
                   <label for="edit-product-quantity" class="col-form-label">Quantity:</label>
                   <input type="number" class="form-control" id="product-quantity" name="product-quantity" value='1' min="1" step="1" required>
                 </div>
-                You're about to purchase <span id="edit-product-name"></span> at ₦<span id="edit-product-price"></span>/1. Click on the "Buy" button to proceed with your order.
+                You're about to buy <span id="edit-product-name"></span> at <span id="edit-product-price" class="text-nowrap"></span> each.
+                <p class="h5 mt-3 mb-1">Total <span id="order-total" class="text-nowrap" aria-live="polite"></span></p>
+                <p class="small text-muted mb-0">Press "Buy" to place your order. You pay the school afterwards.</p>
 
                 <input type="hidden" id="product-id" name="product_id">
                 <input type="hidden" id="p-price" name="p-price" required>
@@ -703,7 +706,22 @@
 
 
 
+    function naira(n) {
+      return '₦' + Number(n).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function showTotal() {
+      var n = parseInt($('#product-quantity').val(), 10);
+      $('#order-total').text(naira((n > 0 ? n : 0) * (parseFloat($('#p-price').val()) || 0)));
+    }
+
     $(document).ready(function() {
+      $('#product-quantity').on('input change', showTotal);
+      // The page was loaded again after an order, so that "left" is right: show the answer now.
+      try {
+        var placed = sessionStorage.getItem('storeOrder');
+        sessionStorage.removeItem('storeOrder');
+        if (placed) displayPopup(placed, true);
+      } catch (e) { }
       $('.edit-product-btn').click(function() {
         // Get product details from data attributes
         var productId = $(this).data('product-id');
@@ -719,8 +737,10 @@
         $('#edit-product-name').text(productName);
         $('#p-name').val(productName); // hidden input: needs a value, not text
         $('#edit-product-description').val(productDescription);
-        $('#edit-product-price').text(productPrice);
+        $('#edit-product-price').text(naira(productPrice));
         $('#p-price').val(productPrice);
+        $('#product-quantity').val(1);
+        showTotal();
         $('#edit-product-category').val(productCategory);
         $('#product-quantity').attr('max', productQuantity); // no more than what is left
         $('#edit-product-thumbnail').toggle(!!productImage);
@@ -752,10 +772,13 @@
         $('#loadingModal').modal('hide');
 
         if (xhr.status === 200) {
-          // Success
-          displayPopup(xhr.responseText, true);
-          // Optionally, close the edit modal or display a success message
           $('#editModel').modal('hide');
+          try {
+            sessionStorage.setItem('storeOrder', xhr.responseText);
+            location.reload();
+          } catch (e) { // no storage: at least the message
+            displayPopup(xhr.responseText, true);
+          }
         } else {
           // Error
           displayPopup(xhr.responseText || 'The order could not be placed. Please try again.', false);
@@ -766,7 +789,7 @@
         // Hide the loading modal in case of an error
         $('#loadingModal').modal('hide');
         console.error('AJAX request failed');
-        displayPopup('AJAX request failed', false);
+        displayPopup('The order could not be sent. Check your connection and try again.', false);
       };
 
       xhr.send(formData);

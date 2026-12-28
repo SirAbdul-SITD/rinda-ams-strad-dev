@@ -102,7 +102,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
           <?php foreach ($kids as $k): $adm = rawurlencode((string) $k['admission_no']); $due = $owed[(int) $k['id']]['sum'] ?? 0; ?>
             <article class="kid">
               <a class="kid-top" href="student.php?admission_no=<?= $adm ?>">
-                <?= ui_avatar($k['firstName'] . ' ' . $k['lastName'], trim((string) $k['photo']) !== '' ? ($SCH['site_url'] ?? '') . '/uploads/student-profiles/' . rawurlencode((string) $k['photo']) : '', 'lg') ?>
+                <?= ui_avatar($k['firstName'] . ' ' . $k['lastName'], person_photo($k['photo']) !== '' ? ($SCH['site_url'] ?? '') . '/uploads/student-profiles/' . rawurlencode((string) $k['photo']) : '', 'lg') ?>
                 <span class="kid-name"><strong><?= dash_h($k['firstName'] . ' ' . $k['lastName']) ?></strong><small><?= dash_h(trim(($k['class'] ?? 'No class') . ' · ' . $k['admission_no'], ' ·')) ?></small></span>
                 <i class="fe fe-chevron-right text-muted" aria-hidden="true"></i>
               </a>
@@ -186,7 +186,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
 
     // Check for login success session flag
     <?php if (isset($_SESSION['login_success']) && $_SESSION['login_success']): ?>
-      displayPopup('Welcome back, <?php echo htmlspecialchars($full_name); ?>! You have successfully logged in.', true);
+      displayPopup(<?= json_encode('Welcome, ' . $full_name . '.', JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE) ?>, true);
       <?php unset($_SESSION['login_success']); ?>
     <?php endif; ?>
   </script>

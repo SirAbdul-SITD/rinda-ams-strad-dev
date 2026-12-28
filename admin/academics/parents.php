@@ -2,7 +2,10 @@
 require_once __DIR__ . '/../../includes/admin-permissions.php';
 $canEditParent = admin_can($pdo, 'edit_parents');
 $parentFlash = $_SESSION['parent_flash'] ?? null;
-unset($_SESSION['parent_flash']); ?>
+unset($_SESSION['parent_flash']);
+$shows = ['active' => ['Active', 'COALESCE(status, 1) = 1'], 'inactive' => ['Inactive', 'COALESCE(status, 1) <> 1'], 'all' => ['All', '1 = 1']];
+$show = isset($_GET['show']) && is_string($_GET['show']) && isset($shows[$_GET['show']]) ? $_GET['show'] : 'active';
+$howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS active, COALESCE(SUM(COALESCE(status, 1) <> 1), 0) AS inactive, COUNT(*) AS `all` FROM parents')->fetch(PDO::FETCH_ASSOC); ?>
 <!doctype html>
 <html lang="en">
 
@@ -58,6 +61,11 @@ unset($_SESSION['parent_flash']); ?>
                     Parent</button></a>
               </div>
             </div>
+            <nav class="chips" aria-label="Which parents to show">
+              <?php foreach ($shows as $k => [$label]): ?>
+                <a class="chip" href="parents.php<?= $k === 'active' ? '' : '?show=' . $k ?>"<?= $k === $show ? ' aria-current="true"' : '' ?>><?= $label ?> (<?= number_format((int) $howMany[$k]) ?>)</a>
+              <?php endforeach; ?>
+            </nav>
             <div class="row my-4">
               <div class="col-md-12">
                 <div class="card shadow">
@@ -78,7 +86,7 @@ unset($_SESSION['parent_flash']); ?>
                         <?php
                         try {
                           // Prepare SQL statement to fetch parent records
-                          $sql = "SELECT * FROM parents WHERE COALESCE(status, 1) = 1";
+                          $sql = "SELECT * FROM parents WHERE " . $shows[$show][1] . "";
                           $stmt = $pdo->prepare($sql);
                           $stmt->execute();
                           $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -98,6 +106,7 @@ unset($_SESSION['parent_flash']); ?>
                             </td>
                             <td>
                               <?= empty($parent['firstName']) && empty($parent['lastName']) ? 'Nil' : htmlspecialchars((string) ($parent['firstName'] . ' ' . $parent['lastName']), ENT_QUOTES, 'UTF-8') ?>
+                              <?php if ((int) ($parent['status'] ?? 1) !== 1): ?> <span class="badge badge-secondary">Inactive</span><?php endif; ?>
                             </td>
                             <td>
                               <?= empty($parent['occupation']) ? 'Nil' : htmlspecialchars((string) $parent['occupation'], ENT_QUOTES, 'UTF-8') ?>
@@ -153,6 +162,7 @@ unset($_SESSION['parent_flash']); ?>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
     $('#dataTable-1').DataTable({
+      language: { emptyTable: '<?= $show === 'inactive' ? 'No inactive parents.' : 'No parents yet.' ?>' },
       autoWidth: true,
       "lengthMenu": [
         [16, 32, 64, -1],

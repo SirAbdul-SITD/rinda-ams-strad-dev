@@ -121,7 +121,7 @@ return static function (DemoBuilder $d): void {
     $info = [];
     $last = count($d->terms) - 1;
     foreach ($d->terms as $ti => $t) {
-        $opened = min($openedNow, count($d->schoolDays($t['start'], $t['end'])));
+        $opened = $t === $cur ? $openedNow : count($d->schoolDays($t['start'], $t['end']));
         $saved = $before((new DateTimeImmutable($t['end']))->modify('-1 day')->format('Y-m-d') . ' 13:25:00');
         foreach ($members[$t['session']] ?? [] as $cid => $ids) {
             $level = $d->classes[$cid]['level'];

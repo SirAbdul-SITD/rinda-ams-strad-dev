@@ -33,8 +33,7 @@ $classRows = dash_rows($pdo,
             (SELECT COUNT(*) FROM students s WHERE s.class_id = c.id AND s.status = 1 AND LOWER(s.gender) = 'female') AS girls,
             (SELECT GROUP_CONCAT(CONCAT(st.first_name, ' ', st.last_name) ORDER BY a.pos SEPARATOR ', ')
                FROM assigned_classes a JOIN staffs st ON st.id = a.teacher_id WHERE a.class_id = c.id) AS teachers
-       FROM classes c WHERE c.status = 1");
-usort($classRows, fn($a, $b) => strnatcasecmp((string) $a['class'], (string) $b['class']));
+       FROM classes c WHERE c.status = 1 ORDER BY c.section_id + 0, c.class");
 $classes = count($classRows);
 $noTeacher = count(array_filter($classRows, fn($c) => !$c['teachers']));
 

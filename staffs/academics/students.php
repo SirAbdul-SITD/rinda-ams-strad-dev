@@ -129,7 +129,7 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
                                 s.status = 1
                                 AND a.teacher_id = :user_id
                                 AND c.id = :class_id1
-                              ORDER BY c.class ASC, s.firstName ASC, s.lastName ASC, s.id ASC
+                              ORDER BY c.section_id + 0, c.class ASC, s.firstName ASC, s.lastName ASC, s.id ASC
                             ";
                             $stmt = $pdo->prepare($sql);
                             $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
@@ -150,7 +150,7 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
                               WHERE
                                 s.status = 1
                                 AND a.teacher_id = :user_id
-                              ORDER BY c.class ASC, s.firstName ASC, s.lastName ASC, s.id ASC
+                              ORDER BY c.section_id + 0, c.class ASC, s.firstName ASC, s.lastName ASC, s.id ASC
                             ";
                             $stmt = $pdo->prepare($sql);
                             $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);

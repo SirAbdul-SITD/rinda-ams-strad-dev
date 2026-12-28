@@ -58,7 +58,10 @@ if ($sched) {
 
 $preIds = $sched ? array_map('intval', (array) ($sched['p']['ids'] ?? [])) : array_values(array_filter(array_map('intval', explode(',', (string) ($_GET['ids'] ?? '')))));
 // A scheduled class message (from Message a class) keeps its classes; parents are worked out when it is sent
+// A ready-made text about one child starts with nobody chosen: it must never go to everyone by itself
+$aboutOne = !$sched && !$preIds && $prefSubject . $prefContent !== '' && msg_about_one($audience, $prefSubject . "\n" . $prefContent);
 $schedClasses = $sched && $audience === 'parents' ? array_map('intval', (array) ($sched['p']['class_ids'] ?? [])) : [];
+$chosen = $preIds || $schedClasses || $aboutOne;
 $fields = msg_fields($audience);
 $preChannels = $sched ? (array) ($sched['p']['channels'] ?? []) : ['email'];
 $preStyle = $sched ? (string) ($sched['p']['sms_style'] ?? 'short') : 'short';
@@ -103,7 +106,8 @@ $withPhone = count(array_filter($people, fn($p) => chan_phone((string) ($p['phon
 
 $pageTitle  = 'Message ' . $aud['label'];
 $activePage = 'compose';
-$extraHead  = '<link rel="stylesheet" href="../css/select2.css">';
+$extraHead  = '<link rel="stylesheet" href="../css/select2.css">'
+    . '<style>.select2-container--bootstrap4 .select2-selection--multiple .select2-selection__rendered .select2-search .select2-search__field { background: transparent; color: inherit; }</style>';
 require_once __DIR__ . '/../includes/head.php';
 rinda_ui_top();
 rinda_ui_menu();
@@ -131,7 +135,7 @@ rinda_ui_menu();
           <div class="alert alert-danger"><?= $h($loadError) ?></div>
         <?php endif; ?>
 
-        <form id="composeForm" class="card shadow mb-4" data-school="<?= $h(($SCH['name'] ?? '') ?: 'School') ?>" data-read-at="<?= $h(msg_read_at($audience, $SCH)) ?>" data-price="<?= $h(sms_page_price()) ?>" data-phones-all="<?= (int) $withPhone ?>" enctype="multipart/form-data">
+        <form id="composeForm" class="card shadow mb-4" data-school="<?= $h(($SCH['name'] ?? '') ?: 'School') ?>" data-read-at="<?= $h(msg_read_at($audience, $SCH)) ?>" data-price="<?= $h(sms_page_price()) ?>" data-phones-all="<?= (int) $withPhone ?>" data-all="<?= count($people) ?>" data-group="<?= $h(strtolower(count($people) === 1 ? $aud['singular'] : $aud['label'])) ?>" data-portal="<?= ['parents' => 'in the parent portal', 'teachers' => 'in the staff portal', 'staff' => 'in the staff portal'][$audience] ?? '' ?>" enctype="multipart/form-data">
           <div class="card-body">
             <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
             <input type="hidden" name="audience" value="<?= $h($audience) ?>">
@@ -142,17 +146,20 @@ rinda_ui_menu();
               <label>Send to</label>
               <div>
                 <div class="custom-control custom-radio custom-control-inline">
-                  <input type="radio" id="whomAll" name="whom" value="all" class="custom-control-input"<?= $preIds || $schedClasses ? '' : ' checked' ?>>
+                  <input type="radio" id="whomAll" name="whom" value="all" class="custom-control-input"<?= $chosen ? '' : ' checked' ?>>
                   <label class="custom-control-label" for="whomAll">All active <?= $h(strtolower($aud['label'])) ?> (<?= count($people) ?>)</label>
                 </div>
                 <div class="custom-control custom-radio custom-control-inline">
-                  <input type="radio" id="whomSome" name="whom" value="selected" class="custom-control-input"<?= $preIds || $schedClasses ? ' checked' : '' ?>>
+                  <input type="radio" id="whomSome" name="whom" value="selected" class="custom-control-input"<?= $chosen ? ' checked' : '' ?>>
                   <label class="custom-control-label" for="whomSome">Selected <?= $h(strtolower($aud['label'])) ?> only</label>
                 </div>
               </div>
             </div>
 
-            <div class="form-group<?= $preIds || $schedClasses ? '' : ' d-none' ?>" id="recipientsGroup">
+            <div class="form-group<?= $chosen ? '' : ' d-none' ?>" id="recipientsGroup">
+              <?php if ($aboutOne): ?>
+                <p class="small text-muted mb-2" id="aboutOne">This text is about one <?= $audience === 'students' ? 'student' : 'child' ?>, so nobody is chosen yet. Choose who gets it.</p>
+              <?php endif; ?>
               <?php if ($schedClasses): ?>
                 <div class="alert alert-light border py-2 mb-2" id="schedClasses">
                   Parents of: <strong><?= $h(implode(', ', array_map(fn($c) => $classes[$c] ?? ('class #' . $c), $schedClasses))) ?></strong>
@@ -216,9 +223,9 @@ rinda_ui_menu();
               <label>Channels</label>
               <div>
                 <?php if (in_array($audience, ['teachers', 'staff'], true)): ?>
-                  <span class="badge badge-light mr-2">Always delivered to the staff portal inbox</span>
+                  <span class="badge badge-light mr-2 text-wrap text-left">Always delivered to the staff portal inbox</span>
                 <?php elseif ($audience === 'parents'): ?>
-                  <span class="badge badge-light mr-2">Always saved in the parent portal under Messages</span>
+                  <span class="badge badge-light mr-2 text-wrap text-left">Always saved in the parent portal under Messages</span>
                 <?php endif; ?>
                 <div class="custom-control custom-checkbox custom-control-inline">
                   <input type="checkbox" class="custom-control-input" id="chEmail" name="channels[]" value="email"<?= in_array('email', $preChannels, true) ? ' checked' : '' ?>>
@@ -376,24 +383,40 @@ $(function () {
     $(el).trigger('input');
   });
   $('#repeatEvery').on('change', function () { $('#untilGroup').toggleClass('d-none', !this.value); });
+  var busy = false, sentText = '';
+  function what() { return JSON.stringify([$('#subject').val(), $('#content').val(), $('input[name=whom]:checked').val(), $sel.val()]); }
   $('#composeForm').on('submit', function (e) {
     e.preventDefault();
-    var form = this;
+    if (busy) return; // one press sends once
+    var form = this, later = $('#timeLater').is(':checked');
+    if (!$('#whomAll').is(':checked') && !($sel.val() || []).length && !$('#schedClasses').length) {
+      $('#result').removeClass('d-none alert-info alert-success alert-warning').addClass('alert-danger').text('Choose who gets the message.');
+      window.scrollTo(0, 0);
+      return;
+    }
     // Template blanks like [Date] or [Time] left in the text
     if ($('#force').val() !== '1') {
       var blanks = ($('#subject').val() + ' ' + $('#content').val()).match(/\[[A-Za-z][^\]\n]{0,40}\]/g);
       if (blanks && !window.confirm('The message still has blanks to fill in: ' + blanks.filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ') + '\n\nSend it as it is?')) return;
+      if (sentText && sentText === what() && !window.confirm('You have just sent this message. Send it again to the same people?')) return;
+      if ($('#whomAll').is(':checked')) {
+        var ways = [$f.data('portal'), $('#chEmail').is(':checked') && 'by email', $('#chWhatsapp').is(':checked') && 'on WhatsApp', $('#chSms').is(':checked') && 'by SMS'].filter(Boolean), n = Number($f.data('all'));
+        if (!window.confirm((later ? 'Schedule this for' : 'Send to') + ' all ' + n + ' ' + $f.data('group') + '?'
+          + (ways.length ? '\n\nThey get it ' + (ways.length > 1 ? ways.slice(0, -1).join(', ') + ' and ' : '') + ways[ways.length - 1] + '.' : ''))) return;
+      }
     }
+    busy = true;
+    var again = false;
     var $btn = $('#sendBtn').prop('disabled', true);
     var $res = $('#result').removeClass('d-none alert-success alert-danger alert-warning').addClass('alert-info').text($('#timeLater').is(':checked') ? 'Saving…' : 'Sending…');
     $.ajax({ url: 'send-message.php', method: 'POST', data: new FormData(form), processData: false, contentType: false, dataType: 'json' })
       .done(function (r) {
         if (!r.success && r.code === 'low_balance') {
           $res.removeClass('alert-info').addClass('alert-warning').text(r.message);
-          if (window.confirm(r.message + '\n\nSend anyway?')) { $('#force').val('1'); $btn.prop('disabled', false); $(form).trigger('submit'); return; }
+          if (window.confirm(r.message + '\n\nSend anyway?')) { $('#force').val('1'); again = true; }
           return;
         }
-        $('#force').val('0');
+        if (r.success) sentText = what();
         $res.removeClass('alert-info').addClass(r.success ? 'alert-success' : 'alert-danger').text(r.message);
         if (r.success) {
           document.cookie = 'subject=; path=/; max-age=0';
@@ -404,7 +427,13 @@ $(function () {
         }
       })
       .fail(function () { $res.removeClass('alert-info').addClass('alert-danger').text('Could not send the message. Please try again.'); })
-      .always(function () { $btn.prop('disabled', false); window.scrollTo(0, 0); });
+      .always(function () {
+        busy = false;
+        $btn.prop('disabled', false);
+        if (again) { $(form).trigger('submit'); return; }
+        $('#force').val('0');
+        window.scrollTo(0, 0);
+      });
   });
 });
 </script>

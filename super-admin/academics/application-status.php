@@ -47,14 +47,14 @@ $name = trim($app['student_firstName'] . ' ' . $app['student_lastName']) ?: 'App
 $applied = $app['apply_datetime'] ? date('j M Y', strtotime((string) $app['apply_datetime'])) : '';
 $tones = ['Submitted' => 'warning', 'Paid' => 'info', 'Interviewed' => 'info', 'Admitted' => 'success', 'Rejected' => 'danger'];
 $comment = [
-  'Initiated' => "Started $applied. The form is not filled in yet: the parent does that on the admissions portal, with reference {$app['ref']}.",
+  'Initiated' => "Started $applied. The family has not finished the form yet: they do that on the admissions page, with reference {$app['ref']}.",
   'Submitted' => "Submitted $applied. " . ($amount !== '0' ? "The application fee of ₦$amount is not confirmed yet." : 'Waiting for your review.'),
   'Paid' => "Submitted $applied. The application fee is confirmed. The next step is the interview.",
   'Interviewed' => "Submitted $applied. The interview is done. Grant admission, or change the status if the child was not successful.",
   'Admitted' => "Submitted $applied. Admission has been granted and the child is on the students list.",
   'Rejected' => "Submitted $applied. This application was not successful.",
 ][$status] ?? "Submitted $applied.";
-$canAdmit = $status !== 'Admitted' && $class['class'] !== ''; // as on the Applications list: a class must have been chosen
+$canAdmit = !in_array($status, ['Admitted', 'Initiated'], true) && $class['class'] !== ''; // as on the Applications list: a class must have been chosen
 $schoolName = (string) ($SCH['name'] ?: 'the school');
 
 $day = fn($v) => $v && !str_starts_with((string) $v, '0000') ? date('j F Y', strtotime((string) $v)) : '';
@@ -62,7 +62,16 @@ $person = fn(string $k) => trim($app[$k . '_firstName'] . ' ' . $app[$k . '_last
 $pickup = fn(int $i) => implode(', ', array_filter(array_map('trim', [(string) $app["pickup_name$i"], (string) $app["pickup_relationship$i"], (string) $app["pickup_number$i"]])));
 $parentAnswers = fn(string $k) => ['Name' => $person($k), 'Phone number' => $app[$k . '_number'], 'Email' => $app[$k . '_email'], 'State of origin' => $app[$k . '_state'],
   'Job' => $app[$k . '_job'], 'Office address' => $app[$k . '_office'], 'Parenting style at home' => $app[$k . '_ps']];
+// Who sent it: the email it was started with, and the parent account with that email, if there is one.
+$account = [];
+if (trim((string) $app['email']) !== '') {
+  $ps = $pdo->prepare('SELECT role, firstName, lastName, phoneNumber FROM parents WHERE email = ? AND COALESCE(status, 1) = 1 ORDER BY id LIMIT 1');
+  $ps->execute([$app['email']]);
+  $account = $ps->fetch(PDO::FETCH_ASSOC) ?: [];
+}
 $groups = [
+  'Applied by' => ['Email' => $app['email'], 'Parent account' => trim(($account['firstName'] ?? '') . ' ' . ($account['lastName'] ?? '')) . (($account['role'] ?? '') ? ' (' . $account['role'] . ')' : ''),
+    'Phone number of the account' => $account['phoneNumber'] ?? ''],
   'Child' => ['Name' => $person('student'), 'Class applied for' => $class['class'], 'Gender' => $app['student_gender'], 'Date of birth' => $day($app['student_dob']),
     'Nationality' => $app['student_country'], 'State of origin' => $app['student_state'], 'Place of origin' => $app['student_origin'], 'Home address' => $app['student_address'],
     'Position in the family' => $app['student_pos_in_family'], 'Previous school' => $app['student_prev_school'], 'Languages' => $app['student_languages'],
@@ -220,7 +229,7 @@ try {
                 </div>
               </section>
             <?php endforeach; ?>
-            <?php if (!$groups): ?>
+            <?php if (array_keys($groups) === ['Applied by'] || !$groups): ?>
               <?= ui_empty('No answers yet', 'The parent has not filled in the application form.', 'file-text') ?>
             <?php endif; ?>
             <section class="block" id="applicationDocuments">

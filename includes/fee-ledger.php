@@ -73,7 +73,7 @@ if (!function_exists('fee_ledger_ensure')) {
 
     function fee_term_name(int $term): string
     {
-        return [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'][$term] ?? ('Term ' . $term);
+        return [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'][$term] ?? ($term > 0 ? 'Term ' . $term : 'No term chosen yet');
     }
 
     /** Payments for one invoice, oldest first (voided ones included, flagged). */

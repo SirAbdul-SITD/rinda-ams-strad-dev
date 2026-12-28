@@ -251,6 +251,30 @@ if (!function_exists('msg_dispatch')) {
         return (bool) preg_match('/\{(name|first_name|child|class|school)\}/', $text);
     }
 
+    /** Words in braces that cannot be filled in for this audience, as typed: ['{klass}']. */
+    function msg_unknown_fields(string $text, string $audience): array
+    {
+        preg_match_all('/\{\s*[A-Za-z][^{}\n]{0,40}\}/u', $text, $m);
+        $known = array_map(fn($f) => '{' . $f . '}', array_keys(msg_fields($audience)));
+        return array_values(array_diff(array_unique($m[0]), $known));
+    }
+
+    /** What to tell the person who typed them, or '' when every word in braces is known. */
+    function msg_unknown_error(string $text, string $audience, string $buttons = 'Use the buttons under the message, or take the word out.'): string
+    {
+        $bad = msg_unknown_fields($text, $audience);
+        return $bad ? 'Rinda does not know ' . implode(', ', $bad) . ', so it cannot be filled in. ' . $buttons . ' Nothing was sent.' : '';
+    }
+
+    /**
+     * Is this ready-made text about one child (or one person), so that sending it to everybody would be wrong?
+     * Those start with nobody chosen in Messages > compose. Ready-made texts for students are nearly all about one.
+     */
+    function msg_about_one(string $audience, string $text): bool
+    {
+        return $audience === 'students' || (bool) preg_match('/\{(child|class)\}|\[(student|child|pupil|name|him|her|he|she|his)\b/i', $text);
+    }
+
     /** Add first_name / child / class to each person (for {fields}). */
     function msg_people_fields(PDO $pdo, string $audience, array $people): array
     {
@@ -742,7 +766,16 @@ if (!function_exists('msg_dispatch')) {
         $flash = $_SESSION['mc_flash'] ?? null;
         unset($_SESSION['mc_flash']);
         $classes = msg_classes($pdo, $staffId);
+        $typed = is_array($_SESSION['mc_typed'] ?? null) ? $_SESSION['mc_typed'] : null;
+        unset($_SESSION['mc_typed']);
         $back = function (string $type, string $msg) {
+            if ($type !== 'success' && isset($_POST['send_class'])) {
+                // Not sent: the form comes back as it was typed (a browser cannot be given the files again).
+                $_SESSION['mc_typed'] = array_intersect_key($_POST, array_flip(['class_ids', 'subject', 'message', 'email', 'sms', 'whatsapp', 'timing', 'send_at', 'repeat_every', 'repeat_until']));
+                if (array_filter((array) ($_FILES['attachments']['name'] ?? []), fn($n) => (string) $n !== '')) {
+                    $msg .= ' Everything you typed is still here. Choose the files again.';
+                }
+            }
             $_SESSION['mc_flash'] = ['type' => $type, 'message' => $msg];
             header('Location: message-class.php', true, 303);
             exit;
@@ -781,6 +814,9 @@ if (!function_exists('msg_dispatch')) {
             if ($subject === '' || $body === '') {
                 $back('danger', 'Subject and message are required.');
             }
+            if (($bad = msg_unknown_error($subject . "\n" . $body, 'parents')) !== '') {
+                $back('danger', $bad);
+            }
             $names = implode(', ', array_map(fn($c) => $classes[$c], $picked));
             $r = [
                 'audience' => 'parents', 'class_ids' => $picked,
@@ -794,13 +830,16 @@ if (!function_exists('msg_dispatch')) {
             if ($later && ($ts === false || $ts < time() + 60)) {
                 $back('danger', 'Choose a date and time at least a minute from now.');
             }
+            $until = (string) ($_POST['repeat_until'] ?? '');
+            if ($later && ($_POST['repeat_every'] ?? '') !== '' && $until !== '' && strtotime($until) !== false && date('Y-m-d', strtotime($until)) < date('Y-m-d', $ts)) {
+                $back('danger', 'The last day must be after the first send (' . date('j M Y', $ts) . ').');
+            }
             [$files, $err] = msg_attachments_store($_FILES['attachments'] ?? []);
             if ($err !== '') {
                 $back('danger', $err);
             }
             if ($later) {
                 $every = (string) ($_POST['repeat_every'] ?? '');
-                $until = (string) ($_POST['repeat_until'] ?? '');
                 msg_schedule_save($pdo, $r + ['repeat_every' => $every, 'repeat_until' => $until, 'attachments' => $files], $sender, date('Y-m-d H:i:00', $ts));
                 $rep = $every !== '' && isset(MSG_REPEATS[$every]) ? ', then ' . strtolower(MSG_REPEATS[$every]) . ($until !== '' && strtotime($until) ? ' until ' . date('j M Y', strtotime($until)) : '') : '';
                 $back('success', $names . ': scheduled for ' . date('D j M Y, g:ia', $ts) . $rep . '. It is listed below until it goes out.');
@@ -820,7 +859,7 @@ if (!function_exists('msg_dispatch')) {
         }
         $st = $pdo->prepare("SELECT id, run_at, subject, repeat_every, repeat_until FROM message_schedule WHERE status = 'pending' AND $mine ORDER BY run_at");
         $st->execute([$sender['type'], (int) $sender['id']]);
-        return ['classes' => $classes, 'counts' => $counts, 'flash' => $flash, 'csrf' => $csrf,
+        return ['classes' => $classes, 'counts' => $counts, 'total' => count(msg_class_parent_ids($pdo, array_keys($classes))), 'flash' => $flash, 'csrf' => $csrf, 'typed' => $typed,
                 'sms' => sms_configured(), 'whatsapp' => wa_configured(), 'pending' => $st->fetchAll(PDO::FETCH_ASSOC)];
     }
 
@@ -828,6 +867,10 @@ if (!function_exists('msg_dispatch')) {
     function msg_class_form(array $mc, string $backHref): string
     {
         $e = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+        $t = $mc['typed'] ?? null; // what was typed when the last try was refused
+        $v = fn(string $k): string => is_string($t[$k] ?? null) ? $t[$k] : '';
+        $picked = array_map('intval', (array) ($t['class_ids'] ?? []));
+        $later = $v('timing') === 'later';
         ob_start(); ?>
         <?php if ($mc['flash']): ?>
           <div class="alert alert-<?= $e($mc['flash']['type']) ?>"><?= $e($mc['flash']['message']) ?></div>
@@ -845,18 +888,18 @@ if (!function_exists('msg_dispatch')) {
                 <label>Class</label>
                 <?php foreach ($mc['classes'] as $cid => $name): ?>
                   <div class="custom-control custom-checkbox">
-                    <input type="checkbox" class="custom-control-input" id="cls<?= (int) $cid ?>" name="class_ids[]" value="<?= (int) $cid ?>"<?= count($mc['classes']) === 1 ? ' checked' : '' ?>>
+                    <input type="checkbox" class="custom-control-input" id="cls<?= (int) $cid ?>" name="class_ids[]" value="<?= (int) $cid ?>"<?= count($mc['classes']) === 1 || in_array((int) $cid, $picked, true) ? ' checked' : '' ?>>
                     <label class="custom-control-label" for="cls<?= (int) $cid ?>"><?= $e($name) ?> <span class="text-muted small">(<?= (int) $mc['counts'][$cid] ?> parent<?= $mc['counts'][$cid] === 1 ? '' : 's' ?>)</span></label>
                   </div>
                 <?php endforeach; ?>
               </div>
               <div class="form-group">
                 <label for="mcSubject">Subject</label>
-                <input type="text" class="form-control" id="mcSubject" name="subject" maxlength="255" required>
+                <input type="text" class="form-control" id="mcSubject" name="subject" maxlength="255" required value="<?= $e($v('subject')) ?>">
               </div>
               <div class="form-group">
                 <label for="mcMessage">Message</label>
-                <textarea class="form-control" id="mcMessage" name="message" rows="6" maxlength="10000" required></textarea>
+                <textarea class="form-control" id="mcMessage" name="message" rows="6" maxlength="10000" required><?= $e($v('message')) ?></textarea>
                 <div class="mt-1 small">
                   <span class="text-muted mr-1">Insert for each parent:</span>
                   <?php foreach (msg_fields('parents') as $fk => $fl): ?>
@@ -869,12 +912,12 @@ if (!function_exists('msg_dispatch')) {
                 <label>Delivery</label>
                 <p class="small text-muted mb-1">Always saved in each parent's portal under Messages. Parents reply through Help &amp; Support.</p>
                 <div class="custom-control custom-checkbox">
-                  <input type="checkbox" id="mcEmail" name="email" value="1" class="custom-control-input" checked>
+                  <input type="checkbox" id="mcEmail" name="email" value="1" class="custom-control-input"<?= !$t || !empty($t['email']) ? ' checked' : '' ?>>
                   <label class="custom-control-label" for="mcEmail">Also email it</label>
                 </div>
                 <?php foreach (['sms' => 'Also send it by SMS', 'whatsapp' => 'Also send it on WhatsApp'] as $ck => $cl): ?>
                   <div class="custom-control custom-checkbox">
-                    <input type="checkbox" id="mc_<?= $ck ?>" name="<?= $ck ?>" value="1" class="custom-control-input"<?= $mc[$ck] ? '' : ' disabled' ?>>
+                    <input type="checkbox" id="mc_<?= $ck ?>" name="<?= $ck ?>" value="1" class="custom-control-input"<?= $mc[$ck] ? (!empty($t[$ck]) ? ' checked' : '') : ' disabled' ?>>
                     <label class="custom-control-label" for="mc_<?= $ck ?>"><?= $cl ?><?= $mc[$ck] ? '' : ' (not set up yet)' ?></label>
                   </div>
                 <?php endforeach; ?>
@@ -889,26 +932,26 @@ if (!function_exists('msg_dispatch')) {
                 <label>When</label>
                 <div>
                   <div class="custom-control custom-radio custom-control-inline">
-                    <input type="radio" id="mcNow" name="timing" value="now" class="custom-control-input" checked>
+                    <input type="radio" id="mcNow" name="timing" value="now" class="custom-control-input"<?= $later ? '' : ' checked' ?>>
                     <label class="custom-control-label" for="mcNow">Send now</label>
                   </div>
                   <div class="custom-control custom-radio custom-control-inline">
-                    <input type="radio" id="mcLater" name="timing" value="later" class="custom-control-input">
+                    <input type="radio" id="mcLater" name="timing" value="later" class="custom-control-input"<?= $later ? ' checked' : '' ?>>
                     <label class="custom-control-label" for="mcLater">Send later</label>
                   </div>
                 </div>
-                <div id="mcLaterGroup" class="mt-2 d-none" style="max-width:280px">
-                  <input type="datetime-local" class="form-control" name="send_at" id="mcSendAt" aria-label="Date and time to send">
+                <div id="mcLaterGroup" class="mt-2<?= $later ? '' : ' d-none' ?>" style="max-width:280px">
+                  <input type="datetime-local" class="form-control" name="send_at" id="mcSendAt" aria-label="Date and time to send" value="<?= $e($v('send_at')) ?>">
                   <select class="custom-select mt-2" name="repeat_every" id="mcRepeat" aria-label="Repeat">
-                    <?php foreach (MSG_REPEATS as $rk => $rl): ?><option value="<?= $e($rk) ?>"><?= $e($rl) ?></option><?php endforeach; ?>
+                    <?php foreach (MSG_REPEATS as $rk => $rl): ?><option value="<?= $e($rk) ?>"<?= $rk === $v('repeat_every') ? ' selected' : '' ?>><?= $e($rl) ?></option><?php endforeach; ?>
                   </select>
-                  <div id="mcUntilGroup" class="mt-2 d-none">
+                  <div id="mcUntilGroup" class="mt-2<?= $v('repeat_every') === '' ? ' d-none' : '' ?>">
                     <label for="mcUntil" class="small mb-0">Until (optional)</label>
-                    <input type="date" class="form-control" name="repeat_until" id="mcUntil">
+                    <input type="date" class="form-control" name="repeat_until" id="mcUntil" value="<?= $e($v('repeat_until')) ?>">
                   </div>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary" id="mcSend">Send to parents</button>
+              <button type="submit" class="btn btn-primary" id="mcSend"><?= $later ? 'Schedule' : 'Send to parents' ?></button>
               <a href="<?= $e($backHref) ?>" class="btn btn-link">Cancel</a>
             </form>
           </div>
@@ -962,8 +1005,26 @@ if (!function_exists('msg_dispatch')) {
           f.addEventListener('submit', function (ev) {
             if (!f.querySelector('input[name="class_ids[]"]:checked')) { alert('Choose a class.'); ev.preventDefault(); return; }
             if (later.checked && !document.getElementById('mcSendAt').value) { alert('Choose the date and time to send it.'); ev.preventDefault(); return; }
-            var blanks = (subj.value + ' ' + document.getElementById('mcMessage').value).match(/\[[A-Za-z][^\]\n]{0,40}\]/g);
-            if (blanks && !confirm('The message still has blanks to fill in: ' + blanks.filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ') + '\n\nSend it as it is?')) { ev.preventDefault(); }
+            var at = document.getElementById('mcSendAt').value, until = document.getElementById('mcUntil').value;
+            if (later.checked && document.getElementById('mcRepeat').value && until && until < at.slice(0, 10)) { alert('The last day must be after the first send.'); ev.preventDefault(); return; }
+            // Said here already, so that nothing (files too) has to be chosen again
+            var files = document.getElementById('mcFiles').files || [], wrong = files.length > 3 ? 'Attach at most 3 files.' : '';
+            Array.prototype.forEach.call(files, function (x) {
+              if (!/\.(pdf|docx?|xlsx?|jpe?g|png)$/i.test(x.name)) { wrong = wrong || '"' + x.name + '": only PDF, Word, Excel, JPG and PNG files can be attached.'; }
+              else if (x.size > 5 * 1024 * 1024) { wrong = wrong || '"' + x.name + '" is larger than 5 MB.'; }
+            });
+            if (wrong) { alert(wrong); ev.preventDefault(); return; }
+            var text = subj.value + ' ' + document.getElementById('mcMessage').value, known = <?= json_encode(array_map(fn($k) => '{' . $k . '}', array_keys(msg_fields('parents')))) ?>;
+            var odd = (text.match(/\{\s*[A-Za-z][^{}\n]{0,40}\}/g) || []).filter(function (x, i, a) { return known.indexOf(x) < 0 && a.indexOf(x) === i; });
+            if (odd.length) { alert('Rinda does not know ' + odd.join(', ') + ', so it cannot be filled in. Use the buttons under the message, or take the word out.'); ev.preventDefault(); return; }
+            var blanks = text.match(/\[[A-Za-z][^\]\n]{0,40}\]/g);
+            if (blanks && !confirm('The message still has blanks to fill in: ' + blanks.filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ') + '\n\nSend it as it is?')) { ev.preventDefault(); return; }
+            var boxes = f.querySelectorAll('input[name="class_ids[]"]'), on = f.querySelectorAll('input[name="class_ids[]"]:checked');
+            if (boxes.length > 1 && on.length === boxes.length) {
+              var ways = ['in the parent portal'];
+              [['mcEmail', 'by email'], ['mc_whatsapp', 'on WhatsApp'], ['mc_sms', 'by SMS']].forEach(function (w) { if (document.getElementById(w[0]).checked) { ways.push(w[1]); } });
+              if (!confirm((later.checked ? 'Schedule this for' : 'Send to') + ' all <?= (int) ($mc['total'] ?? 0) ?> parents of ' + boxes.length + ' classes?\n\nThey get it ' + (ways.length > 1 ? ways.slice(0, -1).join(', ') + ' and ' : '') + ways[ways.length - 1] + '.')) { ev.preventDefault(); return; }
+            }
           });
         })();
         </script>
@@ -1298,12 +1359,12 @@ if (!function_exists('msg_dispatch')) {
     function msg_classes(PDO $pdo, ?int $staffId): array
     {
         if ($staffId === null) {
-            $rows = $pdo->query('SELECT id, class FROM classes ORDER BY class')->fetchAll(PDO::FETCH_ASSOC);
+            $rows = $pdo->query('SELECT id, class FROM classes WHERE status = 1 ORDER BY section_id + 0, class')->fetchAll(PDO::FETCH_ASSOC);
         } else {
-            $st = $pdo->prepare('SELECT c.id, c.class FROM classes c WHERE c.id IN (SELECT class_id FROM assigned_classes WHERE teacher_id = ?)
+            $st = $pdo->prepare('SELECT c.id, c.class FROM classes c WHERE c.status = 1 AND (c.id IN (SELECT class_id FROM assigned_classes WHERE teacher_id = ?)
                 OR c.id IN (SELECT CAST(s.class_id AS UNSIGNED) FROM subjects s WHERE s.status = 1
-                    AND (s.assigned = ? OR EXISTS (SELECT 1 FROM assigned_subjects a WHERE a.subject_id = s.id AND a.teacher_id = ?)))
-                ORDER BY c.class');
+                    AND (s.assigned = ? OR EXISTS (SELECT 1 FROM assigned_subjects a WHERE a.subject_id = s.id AND a.teacher_id = ?))))
+                ORDER BY c.section_id + 0, c.class');
             $st->execute([$staffId, $staffId, $staffId]);
             $rows = $st->fetchAll(PDO::FETCH_ASSOC);
         }

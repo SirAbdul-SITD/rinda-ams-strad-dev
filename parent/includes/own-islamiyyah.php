@@ -5,6 +5,8 @@
 // "already enrolled" test. Whether the caller may act on this pupil is checked
 // by the page that calls it.
 
+require_once __DIR__ . '/../../includes/school-refs.php';
+
 if (!function_exists('islamiyyah_enrol')) {
     /** Id of the Islamiyyah section. */
     function islamiyyah_section_id(PDO $pdo): int
@@ -168,7 +170,7 @@ if (!function_exists('islamiyyah_enrol')) {
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
             $total = 0.0;
             foreach (islamiyyah_bill($fees, $term) as [$fee, $amount, $validity, $t]) {
-                $insert->execute([(int) $fee['id'], 'GHA_inv' . time() . bin2hex(random_bytes(3)), $studentId, $classId,
+                $insert->execute([(int) $fee['id'], new_invoice_ref($pdo), $studentId, $classId,
                     $fee['type'], $amount, $validity, $session, $t]);
                 $total += $amount;
             }

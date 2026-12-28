@@ -69,14 +69,11 @@ if (!function_exists('staff_files_root')) {
 
     // ---------------------------------------------------------------- photos
 
-    /** Image URL for a staff member: their photo, or the male/female default. */
+    /** Image URL for a staff member: their photo, or the default picture. */
     function staff_photo_src(array $staff, string $up = '../../'): string
     {
-        $img = basename((string) ($staff['profile_image'] ?? ''));
-        if ($img !== '' && is_file(staff_files_root() . '/staff-profiles/' . $img)) {
-            return $up . 'uploads/staff-profiles/' . rawurlencode($img);
-        }
-        return $up . 'uploads/staff-profiles/' . ((($staff['gender'] ?? '') === 'Female') ? 2 : 1) . '.jpeg';
+        require_once __DIR__ . '/person-picture.php';
+        return person_picture($staff['profile_image'] ?? '', $staff['gender'] ?? '', $up . 'uploads/staff-profiles/', 'staff');
     }
 
     /** Old photo files are only deleted when they follow our own naming, never the shared defaults. */

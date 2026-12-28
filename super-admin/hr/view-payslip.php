@@ -12,4 +12,4 @@ if (!$p) {
     header('Location: payroll.php');
     exit;
 }
-echo hr_payslip_html($p, $SCH, '../assets/images/logo.jpg?v=' . school_logo_version());
+echo hr_payslip_html($p, $SCH, school_logo_src('../assets/images/logo.jpg?v=' . school_logo_version()));

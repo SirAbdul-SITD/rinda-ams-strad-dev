@@ -175,19 +175,7 @@ foreach ($ownPupil->fetchAll(PDO::FETCH_ASSOC) as $r) {
                     <div class="row align-items-center">
                       <div class="col-md-3 text-center mb-5">
                         <span class="avatar avatar-xl mb-2">
-                          <?php
-                          if ($student['photo'] == null) {
-                            if ($student['gender'] == 'female') { ?>
-                              <img src="../../uploads/student-profiles/2.jpeg" alt="Profile picture"
-                                class="avatar-img rounded-circle">
-                            <?php } else { ?>
-                              <img src="../../uploads/student-profiles/1.jpeg" alt="Profile picture"
-                                class="avatar-img rounded-circle">
-                            <?php }
-                          } else { ?>
-                            <img src="../../uploads/student-profiles/<?= htmlspecialchars((string) $student['photo'], ENT_QUOTES, 'UTF-8') ?>"
-                              alt="Profile picture" class="avatar-img rounded-circle">
-                          <?php } ?>
+                          <img src="<?= htmlspecialchars(person_picture($student['photo'] ?? '', $student['gender'] ?? '', '../../uploads/student-profiles/'), ENT_QUOTES, 'UTF-8') ?>" alt="Profile picture" class="avatar-img rounded-circle">
                         </span>
                         <div class="col-12">
                           <h5 class="mt-3 student-name">

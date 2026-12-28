@@ -158,7 +158,7 @@ if (isset($_POST['id'])) {
                                       <div class="col-auto">
                                         <div class="avatar avatar-sm mt-2">
                                           <!-- Placeholder image for avatar -->
-                                          <img src="../../uploads/staff-profiles/1.jpeg" alt="Avatar"
+                                          <img src="<?= person_picture('', '', '../../uploads/staff-profiles/', 'staff') ?>" alt="Avatar"
                                             class="avatar-img rounded-circle">
                                         </div>
                                       </div>
@@ -181,8 +181,8 @@ if (isset($_POST['id'])) {
                                         }
                                         ?>
                                         <small class="badge badge-light text-muted">
-                                          <?= $numDependants ?> dependant
-                                          <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
+                                          <?= $numDependants ?>
+                                          <?= $numDependants != 1 ? 'children' : 'child' ?> under this parent now
                                         </small>
                                       </div>
                                       <div class="col-auto">
@@ -228,7 +228,7 @@ if (isset($_POST['id'])) {
                                       <div class="col-auto">
                                         <div class="avatar avatar-sm mt-2">
                                           <!-- Placeholder image for avatar -->
-                                          <img src="../../uploads/staff-profiles/1.jpeg" alt="Avatar"
+                                          <img src="<?= person_picture('', '', '../../uploads/staff-profiles/', 'staff') ?>" alt="Avatar"
                                             class="avatar-img rounded-circle">
                                         </div>
                                       </div>
@@ -250,8 +250,8 @@ if (isset($_POST['id'])) {
                                         }
                                         ?>
                                         <small class="badge badge-light text-muted">
-                                          <?= $numDependants ?> dependant
-                                          <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
+                                          <?= $numDependants ?>
+                                          <?= $numDependants != 1 ? 'children' : 'child' ?> under this parent now
                                         </small>
                                       </div>
                                       <div class="col-auto">
@@ -299,7 +299,7 @@ if (isset($_POST['id'])) {
                                       <div class="col-auto">
                                         <div class="avatar avatar-sm mt-2">
                                           <!-- Placeholder image for avatar -->
-                                          <img src="../../uploads/staff-profiles/1.jpeg" alt="Avatar"
+                                          <img src="<?= person_picture('', '', '../../uploads/staff-profiles/', 'staff') ?>" alt="Avatar"
                                             class="avatar-img rounded-circle">
                                         </div>
                                       </div>
@@ -321,8 +321,8 @@ if (isset($_POST['id'])) {
                                         }
                                         ?>
                                         <small class="badge badge-light text-muted">
-                                          <?= $numDependants ?> dependant
-                                          <?= $numDependants != 1 ? 's' : '' ?> under this parent currently
+                                          <?= $numDependants ?>
+                                          <?= $numDependants != 1 ? 'children' : 'child' ?> under this parent now
                                         </small>
                                       </div>
                                       <div class="col-auto">

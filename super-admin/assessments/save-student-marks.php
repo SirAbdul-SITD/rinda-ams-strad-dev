@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $assessment_id = $_POST['assessment_id'];
     $subject_id = $_POST['subject_id'];
     $class_id = $_POST['class_id'];
-    $marks = $_POST['marks'];
+    $marks = $_POST['marks'] = is_string($_POST['marks']) ? str_replace(',', '.', $_POST['marks']) : ''; // 7,5 is 7.5
 
     // The ids come from the form and can be changed: they must be whole numbers,
     // the mark a number the column can hold and never negative (the page only

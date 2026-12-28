@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Subjects - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>My Students - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -112,9 +112,14 @@
                           $sql = "SELECT s.*, c.class
             FROM students s
             INNER JOIN classes c ON s.class_id = c.id
-             WHERE s.status = 1";
+             WHERE s.status = 1 AND EXISTS (SELECT 1 FROM classes m WHERE m.status = 1 AND m.id IN (s.class_id, s.`2ndClass_id`)
+               AND (m.id IN (SELECT a.class_id FROM assigned_classes a WHERE a.teacher_id = :me)
+                 OR m.id IN (SELECT b.class_id FROM subjects b WHERE b.status = 1
+                   AND (b.assigned = :me2 OR b.id IN (SELECT t.subject_id FROM assigned_subjects t WHERE t.teacher_id = :me3)))))
+             ORDER BY c.section_id + 0, c.class, s.firstName, s.lastName";
+                          // As on My Classes and My Subjects: the classes this person is class teacher of or teaches a subject in.
                           $stmt = $pdo->prepare($sql);
-                          $stmt->execute();
+                          $stmt->execute([':me' => (int) $user_id, ':me2' => (int) $user_id, ':me3' => (int) $user_id]);
                           $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         } catch (PDOException $e) {
                           // Handle database error
@@ -135,7 +140,7 @@
                               <?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                              <?= htmlspecialchars((string) $student['class'], ENT_QUOTES, 'UTF-8') ?>
+                              <?= htmlspecialchars((string) ($student['class'] ?? 'No class'), ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
                               <?= htmlspecialchars((string) $student['gender'], ENT_QUOTES, 'UTF-8') ?>
@@ -195,6 +200,7 @@
   <script>
     $('#dataTable-1').DataTable({
       autoWidth: true,
+      language: { emptyTable: 'You have no classes yet, so there are no students to show. Every student is under All Students.' },
       "lengthMenu": [
         [16, 32, 64, -1],
         [16, 32, 64, "All"]

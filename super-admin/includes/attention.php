@@ -56,7 +56,7 @@ if (!function_exists('attention_items')) {
         }
 
         $n = (int) $one("SELECT COUNT(*) FROM activity_log WHERE action = 'Sign-in failed' AND created_at > NOW() - INTERVAL 1 DAY");
-        if ($n >= 5) {
+        if ($n >= 5 && !demo_active()) { // demo visitors cannot open the activity log
             $items[] = ['level' => 'danger', 'icon' => 'alert-triangle', 'count' => $n, 'href' => 'settings/activity-log.php?kind=failed24',
                 'text' => "$n failed sign-in attempts in the last 24 hours"];
         }

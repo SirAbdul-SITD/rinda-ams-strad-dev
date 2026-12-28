@@ -10,6 +10,7 @@
  * results_hold = {"session": "2026/2027", "term": 1}. Marks are only read here, never changed.
  */
 require_once __DIR__ . '/result-class.php';
+require_once __DIR__ . '/result-marks.php';
 
 if (!function_exists('release_hold')) {
     /** The table is there (false until the school runs Settings > Database update). */
@@ -303,6 +304,53 @@ if (!function_exists('release_hold')) {
                 $sender, 0, ['Results are ready', 'Open the app to see them.', 'dashboard/past-results.php', 'results_parent']);
         }
         return $n;
+    }
+
+    /**
+     * What is still to be typed for each class of release_classes(): subjects without marks, and pupils with C.A. marks
+     * but no exam mark. Islamiyyah goes out with the main class, so what is missing there counts there.
+     * @return array<int, array{subjects: array<int, string>, pupils: int, exam: array<int, array>}> exam: subject id => [subject, names]
+     */
+    function release_missing(PDO $pdo, string $session, int $term): array
+    {
+        $gone = result_missing($pdo, $session, $term);
+        $past = result_is_past_term($pdo, $session, $term);
+        $name = $gone['subjects'] ? $pdo->query('SELECT id, TRIM(class) FROM classes')->fetchAll(PDO::FETCH_KEY_PAIR) : [];
+        $out = [];
+        foreach (release_reports($pdo, $session, $term) as $id => $s) {
+            $m = (int) $s['main'];
+            $out[$m] ??= ['subjects' => $gone['subjects'][$m] ?? [], 'pupils' => 0, 'exam' => []];
+            $second = $past ? 0 : (int) $s['2ndClass_id'];
+            if ($second && $second !== $m) {
+                foreach ($gone['subjects'][$second] ?? [] as $sid => $subject) {
+                    $out[$m]['subjects'][$sid] = $subject . ' (' . ($name[$second] ?? '') . ')';
+                }
+            }
+            if (isset($gone['exam'][$id])) {
+                $out[$m]['pupils']++;
+                foreach ($gone['exam'][$id] as $sid => $x) {
+                    $out[$m]['exam'][$sid] ??= ['subject' => $x['subject'] . ($x['class_id'] === $m ? '' : ' (' . $x['class'] . ')'), 'names' => []];
+                    $out[$m]['exam'][$sid]['names'][] = $x['name'];
+                }
+            }
+        }
+        foreach ($out as &$o) {
+            uasort($o['exam'], fn($a, $b) => strcasecmp($a['subject'], $b['subject']));
+        }
+        return $out;
+    }
+
+    /** "2 subjects without marks", "1 pupil without an exam mark": what is missing in one class, in words. */
+    function release_missing_text(?array $m): array
+    {
+        $out = [];
+        if ($n = count($m['subjects'] ?? [])) {
+            $out[] = $n === 1 ? '1 subject without marks' : "$n subjects without marks";
+        }
+        if ($n = (int) ($m['pupils'] ?? 0)) {
+            $out[] = $n === 1 ? '1 pupil without an exam mark' : "$n pupils without an exam mark";
+        }
+        return $out;
     }
 
     /** Marks above their assessment's maximum in one class and term (saved before the limit existed). */

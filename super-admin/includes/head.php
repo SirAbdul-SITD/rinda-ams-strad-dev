@@ -30,7 +30,7 @@ $__schoolName = !empty($school_name) ? $school_name : 'Rinda AMS';
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="<?= htmlspecialchars($__schoolName, ENT_QUOTES, 'UTF-8') ?> Super Admin">
   <meta name="author" content="">
-  <link rel="icon" href="<?= $hdPrefix ?>assets/images/logo.jpg?v=<?= school_logo_version() ?>">
+  <link rel="icon" href="<?= school_logo_src($hdPrefix . 'assets/images/logo.jpg?v=' . school_logo_version()) ?>">
   <title><?= htmlspecialchars($__pageTitle, ENT_QUOTES, 'UTF-8') ?> | <?= htmlspecialchars($__schoolName, ENT_QUOTES, 'UTF-8') ?></title>
 
   <link rel="stylesheet" href="<?= $hdPrefix ?>css/simplebar.css">

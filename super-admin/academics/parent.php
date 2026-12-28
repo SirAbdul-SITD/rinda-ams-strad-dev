@@ -127,7 +127,7 @@ function displayIfEmpty($value)
                     $sql = "SELECT p.*,
                               (SELECT COUNT(*) FROM parent_student WHERE parent_id = p.id AND status = 1) AS num_dependents
                             FROM parents p
-                            WHERE p.id = :parent_id AND COALESCE(p.status, 1) = 1";
+                            WHERE p.id = :parent_id";
                     $stmt = $pdo->prepare($sql);
                     $stmt->bindParam(':parent_id', $parent_id, PDO::PARAM_INT);
                     $stmt->execute();
@@ -137,6 +137,9 @@ function displayIfEmpty($value)
                       ?>
 
 
+                      <?php if ((int) ($parent['status'] ?? 1) !== 1): ?>
+                        <div class="col-12"><div class="alert alert-warning">This account is inactive: the parent cannot sign in and is left out of the parents list and of messages.<?= ' Choose Edit Details and set Status to Active to switch it on again.' ?></div></div>
+                      <?php endif; ?>
                       <div class="col-12 col-md-4">
                         <div class="row align-items-center">
                           <div class="col-md-12">
@@ -195,7 +198,7 @@ function displayIfEmpty($value)
 
                         <div class="row">
                           <div class="col-md-4 mb-2">
-                            <span class="mb-0">Number of dependant(s): <span id="parent-joined">
+                            <span class="mb-0">Children: <span id="parent-joined">
                                 <?= displayIfEmpty($parent['num_dependents'] ?? '0'); ?>
                               </span></span>
                           </div>
@@ -208,7 +211,7 @@ function displayIfEmpty($value)
                               <input type="hidden" name="parent_name"
                                 value="<?= htmlspecialchars(trim(($parent['firstName'] ?? '') . ' ' . ($parent['lastName'] ?? '')), ENT_QUOTES, 'UTF-8') ?>">
                               <input type="hidden" name="parent_id" value="<?= (int) $parent_id ?>">
-                              <button type="submit" class="btn btn-outline-success">Manage Dependents</button>
+                              <button type="submit" class="btn btn-outline-success">Manage Children</button>
                             </form>
 
                             <a href="edit_parent.php?parent_id=<?= (int) $parent_id ?>" class="btn btn-outline-secondary">Edit Details</a>
@@ -240,7 +243,7 @@ function displayIfEmpty($value)
                           c.class
                         FROM parent_student ps
                         INNER JOIN students s ON ps.student_id = s.id
-                        INNER JOIN classes c ON s.class_id = c.id
+                        LEFT JOIN classes c ON s.class_id = c.id
                         WHERE ps.parent_id = :parent_id AND ps.status = 1";
 
                 $stmt = $pdo->prepare($sql);
@@ -253,10 +256,10 @@ function displayIfEmpty($value)
               }
               ?>
 
-              <h2 class="h5" id="task-section">Dependents</h2>
+              <h2 class="h5" id="task-section">Children</h2>
 
               <?php if (!$dependents) { ?>
-                <p class="text-muted">No dependents linked yet.</p>
+                <?php if ($parent) { ?><form action="link-student.php" method="post" class="mb-3"><input type="hidden" name="parent_id" value="<?= (int) $parent_id ?>"><p class="text-muted">No children linked yet, so this parent sees nothing in the parent portal.</p><button type="submit" class="btn btn-outline-primary"><i class="fe fe-link" aria-hidden="true"></i> Link a child</button></form><?php } ?>
               <?php } else { ?>
                 <?php foreach ($dependents as $dependent) { ?>
                   <div class="row">
@@ -266,30 +269,14 @@ function displayIfEmpty($value)
                           <div class="row align-items-center">
                             <div class="col-auto pr-1">
                               <span class="avatar avatar-sm mt-2">
-                                <?php
-                                $depPhoto = $dependent['photo'] ?? null;
-                                $depGender = strtolower((string) ($dependent['gender'] ?? 'male'));
-
-                                if (empty($depPhoto)) {
-                                  if ($depGender === 'female') { ?>
-                                    <img src="../../uploads/student-profiles/2.jpeg" alt="Profile picture"
-                                      class="avatar-img rounded-circle">
-                                  <?php } else { ?>
-                                    <img src="../../uploads/student-profiles/1.jpeg" alt="Profile picture"
-                                      class="avatar-img rounded-circle">
-                                  <?php }
-                                } else { ?>
-                                  <img
-                                    src="../../uploads/student-profiles/<?= htmlspecialchars($depPhoto, ENT_QUOTES, 'UTF-8') ?>"
-                                    alt="Profile picture" class="avatar-img rounded-circle">
-                                <?php } ?>
+                                <img src="<?= htmlspecialchars(person_picture($dependent['photo'] ?? '', $dependent['gender'] ?? '', '../../uploads/student-profiles/'), ENT_QUOTES, 'UTF-8') ?>" alt="Profile picture" class="avatar-img rounded-circle">
                               </span>
                             </div>
 
                             <div class="col pr-0">
                               <strong><?= htmlspecialchars(($dependent['student_first_name'] ?? '') . ' ' . ($dependent['student_last_name'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></strong>
                               <p class="small text-muted mb-0">
-                                <?= htmlspecialchars((string) ($dependent['class'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>
+                                <?= htmlspecialchars((string) ($dependent['class'] ?? 'No class'), ENT_QUOTES, 'UTF-8'); ?>
                               </p>
                             </div>
 

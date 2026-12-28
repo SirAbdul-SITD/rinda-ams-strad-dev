@@ -168,6 +168,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
                         <div class="form-group col-md-6">
                           <label for="custom-select">Gender *</label>
                           <select class="custom-select required" id="custom-select" name="gender" required>
+                            <option value="">Select</option>
                             <option value="Male"<?= $fsel('gender', 'Male') ?>>Male</option>
                             <option value="Female"<?= $fsel('gender', 'Female') ?>>Female</option>
                           </select>
@@ -175,15 +176,16 @@ $fsel = function (string $k, string $value) use ($edit): string {
 
                         <div class="form-group col-md-6">
                           <label for="example-date">Date Of Birth </label>
-                          <input class="form-control" id="example-date" type="date" name="dob" value="<?= $fv('dob') ?>">
+                          <input class="form-control" id="example-date" type="date" name="dob"<?= (string) ($edit['dob'] ?? '') <= date('Y-m-d') ? ' max="' . date('Y-m-d') . '" data-msg-max="The date of birth cannot be after today."' : '' ?> value="<?= $fv('dob') ?>">
                         </div>
                       </div>
 
                       <!-- Marital Status &  Email-->
                       <div class="form-row">
                         <div class="form-group col-md-6">
-                          <label for="custom-select">Marital Status</label>
-                          <select class="custom-select" id="custom-select" name="marital_status">
+                          <label for="marital-status">Marital Status</label>
+                          <select class="custom-select" id="marital-status" name="marital_status">
+                            <option value="">Select</option>
                             <option value="Single"<?= $fsel('marital_status', 'Single') ?>>Single</option>
                             <option value="Married"<?= $fsel('marital_status', 'Married') ?>>Married</option>
                             <option value="Divorced"<?= $fsel('marital_status', 'Divorced') ?>>Divorced</option>
@@ -192,7 +194,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
 
                         <div class="form-group col-md-6">
                           <label for="email">Email *</label>
-                          <input id="email" name="email" type="text" class="form-control required email" required value="<?= $fv('email') ?>">
+                          <input id="email" name="email" type="text" class="form-control required" required value="<?= $fv('email') ?>">
                           <?php if (!$edit): ?>
                             <div class="custom-control custom-checkbox mt-2">
                               <input type="checkbox" class="custom-control-input" id="send_login" name="send_login" value="1" checked>
@@ -212,8 +214,8 @@ $fsel = function (string $k, string $value) use ($edit): string {
                         </div>
 
                         <div class="form-group col-md-6">
-                          <label for="custom-phone">Emergency Contact</label>
-                          <input class="form-control input-phoneus" id="custom-phone" placeholder="09012345678"
+                          <label for="emergency-phone">Emergency Contact</label>
+                          <input class="form-control input-phoneus" id="emergency-phone" placeholder="09012345678"
                             name="emergency_contact" value="<?= $fv('emergency_contact') ?>">
                         </div>
                       </div>
@@ -253,13 +255,14 @@ $fsel = function (string $k, string $value) use ($edit): string {
                     <section>
                       <div class="form-row">
                         <div class="form-group col-md-6">
-                          <label for="number">Salary Amount</label>
-                          <input id="number" name="salary" type="number" class="form-control required number" value="<?= $fv('salary') ?>">
+                          <label for="number">Salary Amount (₦ a month)</label>
+                          <input id="number" name="salary" type="number" step="any"<?= (float) ($edit['salary'] ?? 0) >= 0 ? ' min="0" data-msg-min="The salary must be zero or more."' : '' ?> class="form-control" value="<?= $fv('salary') ?>">
+                          <small class="form-text text-muted">Can be added later. Payroll leaves out staff who have no salary.</small>
                         </div>
 
                         <div class="form-group col-md-6">
-                          <label for="custom-select">Contract Type</label>
-                          <select class="custom-select required" id="custom-select" name="contract_type">
+                          <label for="contract-type">Contract Type</label>
+                          <select class="custom-select" id="contract-type" name="contract_type">
                             <option value="" <?= $edit && $edit['contract_type'] ? '' : 'selected' ?> disabled>Select</option>
                             <option value="Permanent"<?= $fsel('contract_type', 'Permanent') ?>>Permanent</option>
                             <option value="Contract"<?= $fsel('contract_type', 'Contract') ?>>Contract</option>
@@ -285,20 +288,21 @@ $fsel = function (string $k, string $value) use ($edit): string {
 
                     <h3>Bank details</h3>
                     <section>
+                      <p class="text-muted">These can be added later, before the first pay.</p>
                       <div class="form-group">
-                        <label for="text">Bank Name</label>
-                        <input id="text" name="bank_name" type="text" class="form-control required text" value="<?= $fv('bank_name') ?>">
+                        <label for="bank-name">Bank Name</label>
+                        <input id="bank-name" name="bank_name" type="text" class="form-control" value="<?= $fv('bank_name') ?>">
                       </div>
 
                       <div class="form-row">
                         <div class="form-group col-md-6">
-                          <label for="text">Account Name</label>
-                          <input id="text" name="account_name" type="text" class="form-control required text" value="<?= $fv('account_name') ?>">
+                          <label for="account-name">Account Name</label>
+                          <input id="account-name" name="account_name" type="text" class="form-control" value="<?= $fv('account_name') ?>">
                         </div>
 
                         <div class="form-group col-md-6">
-                          <label for="number">Account Number</label>
-                          <input id="account_number" name="account_number" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="20" class="form-control required" value="<?= $fv('account_number') ?>">
+                          <label for="account_number">Account Number</label>
+                          <input id="account_number" name="account_number" type="text" inputmode="numeric" maxlength="20" placeholder="10 digits" class="form-control" value="<?= $fv('account_number') ?>">
                         </div>
                       </div>
                     </section>
@@ -632,6 +636,39 @@ $fsel = function (string $k, string $value) use ($edit): string {
         populateSalary(designationId);
       });
 
+      // The rules of save-staff.php, so a mistake stops at its own step. When editing, a value that
+      // was already saved like this is left alone.
+      var editing = <?= $edit ? 'true' : 'false' ?>;
+      function rule(name, field, ok, message) {
+        $.validator.addMethod(name, function (value, el) {
+          var v = $.trim(value);
+          return v === '' || (editing && value === el.defaultValue) || ok(v);
+        }, message);
+        var o = {}; o[name] = true;
+        form.find('[name=' + field + ']').rules('add', o);
+      }
+      form.validate();
+      var isPhone = function (v) { return /^\d{10,15}$/.test(v.replace(/\D/g, '')); };
+      rule('phoneNumber', 'mobile_number', isPhone, 'Enter a valid mobile number (10 to 15 digits).');
+      rule('phoneNumber2', 'emergency_contact', isPhone, 'Enter a valid number (10 to 15 digits), or leave it empty.');
+      rule('emailAddress', 'email', function (v) { return /^\S+@\S+\.\S+$/.test(v); }, 'Please enter a valid email address.');
+      rule('bornBefore', 'dob', function (v) { return v <= '<?= date('Y-m-d') ?>'; }, 'The date of birth cannot be after today.');
+      rule('payAmount', 'salary', function (v) { return parseFloat(v) >= 0; }, 'The salary must be zero or more.');
+      rule('tenDigits', 'account_number', function (v) { return /^\d{10}$/.test(v.replace(/[\s-]+/g, '')); }, 'An account number has 10 digits.');
+
+      // After a refused save: open the step that holds the box and show why.
+      function openField(name, message) {
+        var $el = form.find('[name="' + name + '"]').first();
+        var step = $('#wizard > .content > section').index($el.closest('section'));
+        if (!$el.length || step < 0) return;
+        $('#wizard-t-' + step).trigger('click');
+        setTimeout(function () {
+          var o = {}; o[name] = message;
+          form.validate().showErrors(o);
+          $el.trigger('focus');
+        }, 500);
+      }
+
       // Initialize wizard after event listener
       $("#wizard").steps({
         headerTag: "h3",
@@ -639,6 +676,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
         transitionEffect: "slideLeft",
         titleTemplate: '<span class="step-of">Step #index# of ' + $('#wizard > h3').length + ': </span><span class="number">#index#.</span> #title#',
         onStepChanging: function (event, currentIndex, newIndex) {
+          if (newIndex < currentIndex) return true; // going back to correct something
           form.validate().settings.ignore = ":disabled,:hidden";
           return form.valid();
         },
@@ -695,6 +733,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
               }
 
               displayPopup(message, false); // false = error styling
+              if (xhr.responseJSON && xhr.responseJSON.field) openField(xhr.responseJSON.field, message);
               console.error(xhr.responseText);
             }
           });

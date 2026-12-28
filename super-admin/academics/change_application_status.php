@@ -65,7 +65,7 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
                     $secStmt = $pdo->prepare("SELECT section_id FROM classes WHERE id = ?");
                     $secStmt->execute([(int) ($exist['class_id'] ?? 0)]);
                     $amount = school_application_fee_text($SCH, $secStmt->fetchColumn() ?: null);
-                    $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of $amount to {$SCH['bank_sentence']}. Thank you for choosing us.";
+                    $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of ₦$amount to {$SCH['bank_sentence']}. Thank you for choosing us.";
                 } elseif ($status == 'Paid') {
                     $progress = 60;
                     $color = 'blue';

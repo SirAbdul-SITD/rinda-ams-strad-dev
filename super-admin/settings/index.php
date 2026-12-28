@@ -9,6 +9,9 @@ $activePage = 'settings';
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/school-logo.php';
 require_once __DIR__ . '/../../includes/result-teacher.php';
+require_once __DIR__ . '/../../includes/term-days.php';
+require_once __DIR__ . '/../../includes/result-marks.php';
+result_blank_from($pdo); // kept before the current term can be changed here
 require_once __DIR__ . '/../academics/admission-number.php';
 
 $csrf = $_SESSION['csrf_token'];
@@ -39,6 +42,7 @@ $row = $pdo->query('SELECT * FROM general_settings ORDER BY id LIMIT 1')->fetch(
 // the page still saves everything else.
 $hasDaysClosed = (bool) $pdo->query("SHOW COLUMNS FROM general_settings LIKE 'days_closed'")->fetch();
 $hasTerms = (bool) $pdo->query("SHOW TABLES LIKE 'academic_terms'")->fetch();
+$hasTermDays = $hasTerms && $hasDaysClosed && term_days_ready($pdo); // days opened and closed kept per term
 $hasLinks = (bool) $pdo->query("SHOW COLUMNS FROM general_settings LIKE 'notify_emails'")->fetch();
 $hasAppFees = (bool) $pdo->query("SHOW COLUMNS FROM general_settings LIKE 'application_fees'")->fetch();
 // Application fee: one amount per school section, plus one for any section left blank.
@@ -78,6 +82,24 @@ foreach ($copied as $k) {
         : '';
 }
 
+// Earlier terms and their days: every term before the current one with dates or results.
+$termRows = $earlier = [];
+if ($hasTermDays) {
+    foreach ($pdo->query('SELECT * FROM academic_terms') as $r) {
+        $termRows[$r['session'] . '|' . (int) $r['term_id']] = $r;
+    }
+    $now = [$in['curr_session'], $in['term_id']];
+    foreach ($pdo->query('SELECT session, term_id AS term FROM academic_terms UNION SELECT session, term FROM assessment_marks
+                          UNION SELECT session, CAST(term AS UNSIGNED) FROM result_info WHERE session IS NOT NULL') as $r) {
+        if (isset(TERM_NAMES[(int) $r['term']]) && $r['session'] !== '' && [$r['session'], (int) $r['term']] < $now) {
+            $old = $termRows[$r['session'] . '|' . (int) $r['term']] ?? null;
+            $earlier[$r['session'] . '|' . (int) $r['term']] = ['session' => $r['session'], 'term' => (int) $r['term'], 'dated' => $old !== null,
+                'opened' => (string) ($old['days_opened'] ?? ''), 'closed' => (string) ($old['days_closed'] ?? ''), 'start' => '', 'end' => ''];
+        }
+    }
+    uasort($earlier, fn($a, $b) => [$b['session'], $b['term']] <=> [$a['session'], $a['term']]);
+}
+
 $dateOk = function (string $d): bool {
     $dt = DateTime::createFromFormat('Y-m-d', $d);
     return $dt && $dt->format('Y-m-d') === $d;
@@ -98,9 +120,61 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $in[$k] = $v;
     }
+    $oldKey = (string) ($row['curr_session'] ?? '') . '|' . (int) ($row['term_id'] ?? 0);
+    $newKey = $in['curr_session'] . '|' . $in['term_id'];
+    $ending = null; // the days just typed for the term that is ending, when another term is chosen in the same save
+    if ($newKey !== $oldKey && ($_POST['days_for'] ?? '') === $oldKey) {
+        $ending = [$in['days_opened'], $in['days_closed']];
+    } elseif (is_string($_POST['days_ending'] ?? null) && preg_match('/^(\d{0,3})\|(\d{0,3})$/D', $_POST['days_ending'], $m) && max((int) $m[1], (int) $m[2]) <= 366) {
+        $ending = [$m[1], $m[2]];
+    }
+    // (A school that has not chosen its first term yet has no term that is ending.)
+    if ($hasTermDays && $newKey !== $oldKey && trim((string) ($row['curr_session'] ?? '')) !== '' && ($_POST['days_for'] ?? '') !== $newKey) {
+        // The boxes still hold the days of the term that is ending: the new term starts with its own.
+        foreach (['days_opened', 'days_closed'] as $k) {
+            $in[$k] = (string) ($termRows[$newKey][$k] ?? '');
+        }
+    }
+    $daysToSave = [];
+    foreach ($earlier as $key => $e) {
+        $p = $_POST['earlier'][$key] ?? null;
+        if (!is_array($p) || $key === $newKey) {
+            continue;
+        }
+        $label = TERM_NAMES[$e['term']] . ' ' . $e['session'];
+        foreach (['opened', 'closed', 'start', 'end'] as $k) {
+            $earlier[$key][$k] = is_string($p[$k] ?? null) ? trim($p[$k]) : $e[$k];
+        }
+        $n = $earlier[$key];
+        if ($n['opened'] === $e['opened'] && $n['closed'] === $e['closed']) {
+            continue;
+        }
+        foreach (['opened', 'closed'] as $k) {
+            if ($n[$k] !== '' && $n[$k] !== $e[$k] && (!ctype_digit($n[$k]) || (int) $n[$k] > 366)) {
+                $errors[] = "$label: days $k must be a whole number from 0 to 366.";
+            }
+        }
+        if (!$e['dated'] && $e['session'] !== $in['curr_session']) {
+            if (!$dateOk($n['start']) || !$dateOk($n['end']) || $n['end'] < $n['start']) {
+                $errors[] = "$label: enter the date it opened and the date it closed, so its days can be kept.";
+            }
+        } elseif ($e['session'] === $in['curr_session'] && (string) ($_POST['term_start'][$e['term']] ?? '') === '') {
+            $errors[] = "$label needs its term dates (above) before its days can be kept.";
+        }
+        $daysToSave[$key] = $n;
+    }
     if ($hasLinks) {
         foreach (LINK_FIELDS as $k => [$label, $max, $kind]) {
             $v = mb_substr(trim((string) ($_POST[$k] ?? '')), 0, $max);
+            if ($k === 'bank_account_number' && $v !== '' && $v !== trim((string) ($row[$k] ?? ''))) {
+                // Checked when it is typed or changed; a number saved before stays.
+                $digits = preg_replace('/[\s\-]+/', '', $v);
+                if (preg_match('/^\d{10}$/', $digits)) {
+                    $v = $digits;
+                } else {
+                    $errors[] = 'Account number must have exactly 10 digits' . (preg_match('/^\d+$/', $digits) ? ' (this one has ' . strlen($digits) . ').' : '.');
+                }
+            }
             $in[$k] = $v;
             if ($v === '') {
                 continue;
@@ -185,6 +259,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = TERM_NAMES[$t] . ' must open after the previous term closes.';
         }
         $prevEnd = $range[1] ?? $prevEnd;
+        // The days are kept with the dates, so emptied dates would lose them. The current term's are in general_settings too.
+        $was = $termRows[$in['curr_session'] . '|' . $t] ?? null;
+        if ($hasTermDays && !$range && array_key_exists($t, $terms) && $was && $in['curr_session'] . '|' . $t !== $newKey
+            && (isset($was['days_opened']) || isset($was['days_closed']) || $in['curr_session'] . '|' . $t === $oldKey)) {
+            $errors[] = TERM_NAMES[$t] . ' has its days saved, so its dates can\'t be emptied. Change them instead.';
+        }
     }
 
     if (!$errors) {
@@ -244,11 +324,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                            : $clear->execute([$in['curr_session'], $t]);
                 }
             }
+            $lost = '';
+            if ($hasTermDays) {
+                $set = $pdo->prepare('UPDATE academic_terms SET days_opened = ?, days_closed = ? WHERE session = ? AND term_id = ?');
+                if ($newKey !== $oldKey && $oldSession !== '' && $oldTerm > 0) {
+                    // Moving to another term: the days typed so far stay with the term that is ending.
+                    $had = [$row['days_opened'] ?? null, $row['days_closed'] ?? null];
+                    if ($ending) {
+                        $had = [$ending[0] === '' ? $had[0] : (int) $ending[0], $ending[1] === '' ? $had[1] : (int) $ending[1]];
+                        $pdo->prepare('UPDATE academic_terms SET days_opened = COALESCE(?, days_opened), days_closed = COALESCE(?, days_closed) WHERE session = ? AND term_id = ?')
+                            ->execute([$ending[0] === '' ? null : (int) $ending[0], $ending[1] === '' ? null : (int) $ending[1], $oldSession, $oldTerm]);
+                    }
+                    $pdo->prepare('UPDATE academic_terms SET days_opened = COALESCE(days_opened, ?), days_closed = COALESCE(days_closed, ?) WHERE session = ? AND term_id = ?')
+                        ->execute([$had[0], $had[1], $oldSession, $oldTerm]);
+                    $st = $pdo->prepare('SELECT COUNT(*) FROM academic_terms WHERE session = ? AND term_id = ?');
+                    $st->execute([$oldSession, $oldTerm]);
+                    if ((int) $had[0] > 0 && !$st->fetchColumn()) {
+                        $lost = ' ' . (TERM_NAMES[$oldTerm] ?? 'The last term') . " $oldSession has no term dates, so its " . (int) $had[0] . ' days opened could not be kept with it. Type them under Earlier terms, with its dates.';
+                    }
+                }
+                $set->execute([$fields['days_opened'], $fields['days_closed'], $in['curr_session'], $in['term_id']]);
+                foreach ($daysToSave as $n) {
+                    if (!$n['dated'] && $n['session'] !== $in['curr_session']) {
+                        $pdo->prepare('INSERT IGNORE INTO academic_terms (session, term_id, start_date, end_date) VALUES (?, ?, ?, ?)')->execute([$n['session'], $n['term'], $n['start'], $n['end']]);
+                    }
+                    $set->execute([$n['opened'] === '' ? null : (int) $n['opened'], $n['closed'] === '' ? null : (int) $n['closed'], $n['session'], $n['term']]);
+                }
+            }
             $pdo->commit();
             if ($hasLinks) {
                 school_info_mark_saved($pdo); // what is saved now is this school's own choice (school_info_not_own)
             }
-            $_SESSION['school_settings_flash'] = ['type' => 'success', 'message' => 'Settings saved.'];
+            $_SESSION['school_settings_flash'] = ['type' => $lost === '' ? 'success' : 'warning', 'message' => 'Settings saved.' . $lost];
             header('Location: index.php');
             exit;
         } catch (PDOException $e) {
@@ -393,7 +500,7 @@ rinda_ui_menu();
 
           <?php endif; ?>
           <div class="card shadow mb-4">
-            <div class="card-header"><strong>Days this term</strong> <span class="text-muted small">printed on report cards</span></div>
+            <div class="card-header"><strong>Days this term</strong> <span class="text-muted small"><?php if ($hasTermDays): ?><span id="daysTerm"><?= $h((TERM_NAMES[$in['term_id']] ?? '') . ' ' . $in['curr_session']) ?></span>, <?php endif; ?>printed on report cards</span></div>
             <div class="card-body">
               <div class="form-row">
                 <div class="form-group col-md-6">
@@ -408,6 +515,31 @@ rinda_ui_menu();
                 </div>
                 <?php endif; ?>
               </div>
+              <?php if ($hasTermDays): ?>
+              <input type="hidden" name="days_for" id="days_for" value="<?= $h($in['curr_session'] . '|' . $in['term_id']) ?>">
+              <input type="hidden" name="days_ending" id="days_ending">
+              <?php if ($earlier): ?>
+              <details class="more-info" id="earlierTerms"<?= $errors && !empty($daysToSave) ? ' open' : '' ?>>
+                <summary>Earlier terms</summary>
+                <p class="text-muted small mb-3">The report cards of an earlier term print that term's own days. A term left empty prints a dash.</p>
+                <?php foreach ($earlier as $key => $e): $f = 'earlier[' . $key . ']'; $fid = 'et' . md5($key); $name = TERM_NAMES[$e['term']] . ' ' . $e['session']; ?>
+                  <div class="form-row align-items-end">
+                    <div class="form-group col-12 col-md-4"><span class="font-weight-bold"><?= $h($name) ?></span></div>
+                    <div class="form-group col-6 col-md-4"><label class="small" for="<?= $fid ?>o">Days opened</label>
+                      <input type="number" class="form-control" id="<?= $fid ?>o" name="<?= $h($f) ?>[opened]" min="0" max="366" value="<?= $h($e['opened']) ?>" aria-label="<?= $h("$name, days school opened") ?>"></div>
+                    <div class="form-group col-6 col-md-4"><label class="small" for="<?= $fid ?>c">Days closed</label>
+                      <input type="number" class="form-control" id="<?= $fid ?>c" name="<?= $h($f) ?>[closed]" min="0" max="366" value="<?= $h($e['closed']) ?>" aria-label="<?= $h("$name, days school closed") ?>"></div>
+                    <?php if (!$e['dated'] && $e['session'] !== $savedSession): ?>
+                      <div class="form-group col-6 col-md-4 offset-md-4"><label class="small" for="<?= $fid ?>s">Opened on</label>
+                        <input type="date" class="form-control" id="<?= $fid ?>s" name="<?= $h($f) ?>[start]" value="<?= $h($e['start']) ?>"></div>
+                      <div class="form-group col-6 col-md-4"><label class="small" for="<?= $fid ?>e">Closed on</label>
+                        <input type="date" class="form-control" id="<?= $fid ?>e" name="<?= $h($f) ?>[end]" value="<?= $h($e['end']) ?>"></div>
+                    <?php endif; ?>
+                  </div>
+                <?php endforeach; ?>
+              </details>
+              <?php endif; ?>
+              <?php endif; ?>
             </div>
           </div>
 
@@ -441,7 +573,7 @@ rinda_ui_menu();
                   <div class="form-group <?= in_array($k, ['bank_name', 'bank_account_name', 'bank_account_number'], true) ? 'col-md-4' : 'col-md-6' ?>">
                     <label for="<?= $k ?>"><?= $h($label) ?></label>
                     <input type="<?= $kind === 'url' ? 'url' : ($kind === 'email' ? 'email' : 'text') ?>" class="form-control"
-                      id="<?= $k ?>" name="<?= $k ?>" maxlength="<?= $max ?>" value="<?= $h($in[$k]) ?>">
+                      id="<?= $k ?>" name="<?= $k ?>" maxlength="<?= $max ?>"<?= $k === 'bank_account_number' ? ' inputmode="numeric"' : '' ?> value="<?= $h($in[$k]) ?>">
                     <?php if ($help !== ''): ?><small class="form-text text-muted"><?= $h($help) ?></small><?php endif; ?>
                   </div>
                 <?php endforeach; ?>
@@ -536,7 +668,7 @@ rinda_ui_menu();
           <div class="card-body">
             <?php if ($flash && $flashAt === 'logo'): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
             <div class="d-flex flex-wrap align-items-center">
-              <img src="../assets/images/logo.jpg?v=<?= $h(school_logo_version()) ?>" alt="Current logo"
+              <img src="<?= $h(school_logo_src('../assets/images/logo.jpg?v=' . school_logo_version())) ?>" alt="Current logo"
                 class="rounded-circle border mr-4 mb-3" style="width:96px;height:96px;object-fit:cover">
               <form method="post" action="logo.php" enctype="multipart/form-data" class="flex-fill mb-3" id="logoForm">
                 <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
@@ -567,10 +699,15 @@ rinda_ui_menu();
   </div>
 </main>
 <?php
+$termDays = [];
+foreach ($termRows as $key => $r) {
+    $termDays[$key] = [$r['days_opened'], $r['days_closed']];
+}
+$daysJson = json_encode($hasTermDays ? (object) $termDays : null, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 $termsJson = json_encode($allTerms, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 $extraScripts = <<<JS
 <script>
-var TERM_DATES = $termsJson;
+var TERM_DATES = $termsJson, TERM_DAYS = $daysJson;
 </script>
 JS;
 $extraScripts .= <<<'JS'
@@ -584,6 +721,22 @@ $(function () {
       $('#term_end_' + t).val(d[t] ? d[t][1] : '');
     });
   });
+  // The days belong to one term: each term chosen above shows its own, and a new one starts empty.
+  if (TERM_DAYS) {
+    var typed = {};
+    $('#curr_session, #term_id').on('change', function () {
+      var was = $('#days_for').val(), key = $('#curr_session').val() + '|' + $('#term_id').val();
+      if (key === was) return;
+      typed[was] = [$('#days_opened').val(), $('#days_closed').val()];
+      var f = $('#schoolSettingsForm'), now = typed[f.data('session') + '|' + f.data('term')];
+      if (now) $('#days_ending').val(now.join('|'));
+      var d = typed[key] || TERM_DAYS[key] || ['', ''];
+      $('#days_opened').val(d[0] === null ? '' : d[0]);
+      $('#days_closed').val(d[1] === null ? '' : d[1]);
+      $('#days_for').val(key);
+      $('#daysTerm').text($('#term_id option:selected').text().trim() + ' ' + $('#curr_session').val());
+    });
+  }
   $('#schoolSettingsForm').on('submit', function () {
     var f = $(this);
     var changed = $('#curr_session').val() !== String(f.data('session')) || $('#term_id').val() !== String(f.data('term'));

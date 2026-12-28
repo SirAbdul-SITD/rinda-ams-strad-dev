@@ -17,6 +17,15 @@ $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $flash = $_SESSION['room_flash'] ?? null;
 unset($_SESSION['room_flash']);
 
+/** How many live in the room this term, when a new, lower number of beds is too few for them; otherwise 0. */
+$tooSmall = function (int $id, int $capacity) use ($pdo, $curr_session, $term): int {
+    $st = $pdo->prepare("SELECT capacity, (SELECT COUNT(*) FROM hostel_members m WHERE m.room_id = r.id AND m.status = 'active' AND m.session = ? AND m.term = ?) AS living
+        FROM hostel_rooms r WHERE r.id = ?");
+    $st->execute([$curr_session, $term, $id]);
+    $r = $st->fetch(PDO::FETCH_ASSOC);
+    return $r && $capacity !== (int) $r['capacity'] && $capacity < (int) $r['living'] ? (int) $r['living'] : 0;
+};
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
     $id = (int) ($_POST['id'] ?? 0);
@@ -51,6 +60,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $dup->execute([$hostel, $number, $id]);
                 if ($dup->fetchColumn() > 0) {
                     $result = ['type' => 'danger', 'message' => 'That hostel already has a room with this number.'];
+                } elseif ($id > 0 && ($living = $tooSmall($id, $capacity)) > 0) {
+                    $result = ['type' => 'danger', 'message' => $living . ($living === 1 ? ' student lives' : ' students live') . " in this room, so it cannot have fewer beds than that. Check students out or move them first."];
                 } elseif ($id > 0) {
                     $pdo->prepare('UPDATE hostel_rooms SET hostel_id = ?, room_number = ?, capacity = ?, status = ? WHERE id = ?')
                         ->execute([$hostel, $number, $capacity, $status, $id]);
@@ -75,13 +86,16 @@ $hostels = [];
 $rooms = [];
 try {
     $hostels = $pdo->query('SELECT id, hostel_name, hostel_type FROM hostels ORDER BY hostel_name')->fetchAll(PDO::FETCH_ASSOC);
-    // Occupancy comes from the students currently checked in
-    $rooms = $pdo->query("SELECT r.*, h.hostel_name,
-            (SELECT COUNT(*) FROM hostel_members m WHERE m.room_id = r.id AND m.status = 'active') AS in_room
+    // Occupancy comes from the students checked in this term
+    $rooms = $pdo->prepare("SELECT r.*, h.hostel_name,
+            (SELECT COUNT(*) FROM hostel_members m WHERE m.room_id = r.id AND m.status = 'active' AND m.session = ? AND m.term = ?) AS in_room
         FROM hostel_rooms r LEFT JOIN hostels h ON h.id = r.hostel_id
-        ORDER BY h.hostel_name, r.room_number")->fetchAll(PDO::FETCH_ASSOC);
+        ORDER BY h.hostel_name, r.room_number");
+    $rooms->execute([$curr_session, $term]);
+    $rooms = $rooms->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     error_log('room-types list: ' . $e->getMessage());
+    $rooms = [];
     $flash = ['type' => 'danger', 'message' => 'Could not load rooms. Has the latest database migration been run?'];
 }
 
@@ -119,9 +133,9 @@ rinda_ui_menu();
                     <td><strong><?= $h($r['room_number']) ?></strong></td>
                     <td class="text-muted"><?= $h($r['hostel_name'] ?? 'Unknown hostel') ?></td>
                     <td class="text-muted"><?= (int) $r['capacity'] ?></td>
-                    <td class="text-muted"><?= (int) $r['in_room'] ?> / <?= (int) $r['capacity'] ?>
-                      <?php if ((int) $r['in_room'] >= (int) $r['capacity']): ?><span class="badge badge-warning ml-1">Full</span><?php endif; ?></td>
-                    <td><span class="badge badge-<?= $r['status'] ? 'success' : 'secondary' ?>"><?= $r['status'] ? 'Available' : 'Closed' ?></span></td>
+                    <td class="text-muted"><?= (int) $r['in_room'] ?> / <?= (int) $r['capacity'] ?></td>
+                    <?php $full = (int) $r['in_room'] >= (int) $r['capacity']; ?>
+                    <td><span class="badge badge-<?= $r['status'] ? ($full ? 'warning' : 'success') : 'secondary' ?>"><?= $r['status'] ? ($full ? 'Full' : 'Available') : 'Closed' ?></span></td>
                     <td>
                       <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown"
                         aria-haspopup="true" aria-expanded="false"><span class="text-muted sr-only">Action</span></button>

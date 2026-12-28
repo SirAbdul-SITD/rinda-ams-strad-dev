@@ -8,6 +8,7 @@ $activePage = 'grading';
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/grading.php';
+require_once __DIR__ . '/../../includes/result-marks.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -74,6 +75,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         . 'Each score must fall in one band only.');
                 }
             }
+            // What looks like a slip is asked about once; what was already saved like that is not asked again.
+            $typed = md5(json_encode([$bands, $best]));
+            $before = array_map(fn($b) => ['min' => $b['min_score'], 'max' => $b['max_score'], 'grade' => $b['grade']], grading_scale($pdo));
+            $questions = array_diff(grading_questions($pdo, $bands, $best), grading_questions($pdo, $before, grading_best_ca($pdo)));
+            if ($questions && ($_POST['sure'] ?? '') !== $typed) {
+                $ask = $typed;
+                throw new RuntimeException('Not saved yet. ' . implode(' ', $questions) . ' Correct it, or press "Save anyway" if this is right.');
+            }
             $pdo->beginTransaction();
             $pdo->exec('DELETE FROM grading_scale');
             $ins = $pdo->prepare('INSERT INTO grading_scale (min_score, max_score, grade, remark) VALUES (?, ?, ?, ?)');
@@ -96,14 +105,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $result = ['type' => 'success', 'message' => 'Grading reset to the original bands and best 4 C.A.s.'];
         }
     } catch (RuntimeException $e) {
-        $result = ['type' => 'danger', 'message' => $e->getMessage()];
+        $result = ['type' => isset($ask) ? 'warning' : 'danger', 'message' => $e->getMessage()];
         if ($action === 'save') {
             $rows = [];
             foreach ((array) ($_POST['min'] ?? []) as $i => $v) {
                 $rows[] = ['min_score' => (string) $v, 'max_score' => (string) ($_POST['max'][$i] ?? ''),
                     'grade' => (string) ($_POST['grade'][$i] ?? ''), 'remark' => (string) ($_POST['remark'][$i] ?? '')];
             }
-            $_SESSION['grading_old'] = ['best' => (string) ($_POST['ca_best_count'] ?? ''), 'rows' => $rows];
+            $_SESSION['grading_old'] = ['best' => (string) ($_POST['ca_best_count'] ?? ''), 'rows' => $rows, 'sure' => $ask ?? ''];
         }
     } catch (PDOException $e) {
         if ($pdo->inTransaction()) {
@@ -144,11 +153,14 @@ rinda_ui_menu();
         <form method="post" id="gradingForm">
           <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
           <input type="hidden" name="action" value="save">
+          <?php if (!empty($old['sure'])): ?><input type="hidden" name="sure" value="<?= $h($old['sure']) ?>"><?php endif; ?>
 
           <div class="card shadow mb-4">
             <div class="card-body">
               <h5 class="card-title mb-1">Subject total</h5>
-              <p class="text-muted small">Each subject total is the student's best C.A. scores plus the exam.</p>
+              <p class="text-muted small">Each subject total is the student's best C.A. scores plus the exam.<?php if ($from = result_blank_from($pdo)): ?>
+                An empty exam box means the mark is not entered yet: the subject gets no grade and is left out of the average and position until it is typed. Type 0 for a student who scored 0.
+                This applies from <?= $h([1 => 'First Term', 'Second Term', 'Third Term'][$from['term']] . ' ' . $from['session']) ?>; report cards of earlier terms stay as they were.<?php endif; ?></p>
               <div class="form-inline">
                 <label for="ca_best_count" class="mr-2">Count the best</label>
                 <input type="number" class="form-control mr-2" style="width:90px" id="ca_best_count" name="ca_best_count"
@@ -186,7 +198,7 @@ rinda_ui_menu();
           </div>
 
           <div class="d-flex flex-wrap justify-content-between mb-5">
-            <button type="submit" class="btn btn-primary mb-2"><span class="fe fe-save mr-2"></span>Save grading</button>
+            <button type="submit" class="btn btn-primary mb-2"><span class="fe fe-save mr-2"></span><span id="saveWord"><?= empty($old['sure']) ? 'Save grading' : 'Save anyway' ?></span></button>
             <button type="submit" form="resetForm" class="btn btn-outline-secondary mb-2">Reset to original</button>
           </div>
         </form>
@@ -213,6 +225,8 @@ $(function () {
     $('#bandsTable tbody').append(row).find('tr:last input:first').focus();
   });
   $(document).on('click', '.remove-band', function () { $(this).closest('tr').remove(); });
+  // Changed after the question: it is a new save, checked again.
+  $('#gradingForm').on('input', function () { $(this).find('[name=sure]').remove(); $('#saveWord').text('Save grading'); });
   $('#resetForm').on('submit', function () {
     return confirm('Replace the bands with the original A+ to E scale and count the best 4 C.A.s?');
   });

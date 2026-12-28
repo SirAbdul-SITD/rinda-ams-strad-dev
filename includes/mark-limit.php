@@ -36,6 +36,24 @@ if (!function_exists('mark_max')) {
         return trim((string) ($type['assessment_type'] ?? '')) . " is out of $n. Enter $n or less. Not saved.";
     }
 
+    /** The mark as posted, with a comma for the decimals (7,5) read as a point. */
+    function mark_posted($v): string
+    {
+        return is_scalar($v) ? str_replace(',', '.', trim((string) $v)) : '';
+    }
+
+    /** Shown in place of the boxes for a class without assessment types; null when it has some. $office: this person can set them. */
+    function mark_no_types(PDO $pdo, $classId, bool $office): ?string
+    {
+        $st = $pdo->prepare('SELECT 1 FROM assessment_types WHERE class_id = ? LIMIT 1');
+        $st->execute([(int) $classId]);
+        if ($st->fetchColumn()) {
+            return null;
+        }
+        return "<div class='alert alert-info'>The C.A.s and exam of this class are not set yet, so no marks can be typed. "
+            . ($office ? "Set them in <a href='assessment-types.php'>Assessment Types</a>." : 'Ask the school office to set them (Assessments &gt; Assessment Types).') . '</div>';
+    }
+
     /** " /10" after the column's name. */
     function mark_max_html($type): string
     {
@@ -56,7 +74,7 @@ if (!function_exists('mark_max')) {
             return $all;
         }
         $n = mark_num($max);
-        return $all . " max='$n' data-max='$n'" . (is_numeric($value) && round((float) $value, 2) > $max ? " data-over='1' title='Above the maximum of $n. Please check this mark.'" : '');
+        return $all . " data-max='$n'" . (is_numeric($value) && round((float) $value, 2) > $max ? " data-over='1' title='Above the maximum of $n. Please check this mark.'" : '');
     }
 
     /**
@@ -343,7 +361,10 @@ HTML;
 
       /* ---- one box ---- */
       function box(e) { return e.target && e.target.matches && e.target.matches(FORM + ' input[name="marks"]') ? e.target : null; }
-      function num(v) { v = String(v).trim(); return v === '' ? '' : Math.round(parseFloat(v) * 100) / 100; }
+      // Text boxes, so that 7,5 is read as 7.5 on every phone and computer.
+      function plain(v) { return String(v).trim().replace(',', '.'); }
+      function right(v) { return v === '' || /^(\d+\.?\d*|\.\d+)$/.test(v); }
+      function num(v) { v = plain(v); return v === '' ? '' : right(v) ? Math.round(parseFloat(v) * 100) / 100 : NaN; }
       // was: the mark on the server; aim: the last mark sent; next: waiting to be sent; now: on its way;
       // unsure: no answer came back, so the server may or may not have it.
       function get(f) {
@@ -356,7 +377,7 @@ HTML;
         return s;
       }
       function moving(s) { return !!(s.next || s.now); }
-      function changed(s) { return s.i.validity.badInput || num(s.i.value) !== num(moving(s) ? s.aim : s.was) || (s.unsure && !moving(s)); }
+      function changed(s) { return num(s.i.value) !== num(moving(s) ? s.aim : s.was) || (s.unsure && !moving(s)); }
       function state(s) { return s.bad ? 'bad' : changed(s) ? 'edit' : moving(s) ? 'wait' : s.ok ? 'done' : ''; }
       function name(s) { return s.i.getAttribute('aria-label') || 'This box'; }
       var SAY = { bad: 'Not saved', edit: 'Not saved yet', wait: 'Saving', done: 'Saved' };
@@ -365,10 +386,15 @@ HTML;
       function limit(s) {
         var i = s.i;
         if (!i.dataset.max) return;
-        if (s.was !== '' && num(i.value) === num(s.was)) i.removeAttribute('max');
-        else i.max = i.dataset.max;
-        if (parseFloat(i.value) > parseFloat(i.dataset.max)) i.setAttribute('data-over', '1');
+        if (num(i.value) > parseFloat(i.dataset.max)) i.setAttribute('data-over', '1');
         else { i.removeAttribute('data-over'); i.removeAttribute('title'); }
+      }
+      // What is wrong with the number in the box, or ''.
+      function wrong(s) {
+        var v = plain(s.i.value), max = s.i.dataset.max;
+        if (/^-/.test(v)) return 'A mark can\'t be below 0.';
+        if (!right(v)) return 'Enter a number, like 7 or 7.5.';
+        return max && num(v) > parseFloat(max) && !(s.was !== '' && num(v) === num(s.was)) ? 'This is out of ' + max + '. Enter ' + max + ' or less.' : '';
       }
       function put(s, v) { s.i.value = v; s.i.setCustomValidity(''); s.bad = ''; limit(s); }
 
@@ -398,7 +424,7 @@ HTML;
         if (st) s.f.setAttribute('data-state', st); else s.f.removeAttribute('data-state');
         if (st && !dot) { dot = document.createElement('span'); dot.className = 'mark-dot'; s.i.insertAdjacentElement('afterend', dot); }
         if (dot) { dot.innerHTML = st ? '<span class="sr-only">' + SAY[st] + '</span>' : ''; dot.title = st ? SAY[st] : ''; }
-        if (s.b) s.b.textContent = s.again ? 'Retry' : s.i.value.trim() === '' && !s.i.validity.badInput ? 'Remove' : 'Save';
+        if (s.b) s.b.textContent = s.again ? 'Retry' : s.i.value.trim() === '' ? 'Remove' : 'Save';
         if (s.bad) s.i.setAttribute('aria-invalid', 'true'); else s.i.removeAttribute('aria-invalid');
         var p = problems(), last = p[p.length - 1], again = p.filter(function (x) { return x.again; }), t;
         bar.hidden = !p.length;
@@ -478,11 +504,14 @@ HTML;
       // Sends what is in the box through its form. False when it can't be sent as it is.
       function commit(s, enter) {
         s.bad = ''; s.again = false;
-        if (!s.i.checkValidity()) {
-          s.bad = s.i.validationMessage || 'Enter a number.';
+        s.bad = wrong(s);
+        s.i.setCustomValidity(s.bad);
+        if (s.bad) {
           paint(s);
           return false;
         }
+        var tidy = plain(s.i.value).replace(/\.$/, '').replace(/^\./, '0.'); // 7,5 -> 7.5
+        if (s.i.value !== tidy) s.i.value = tidy;
         if (!changed(s)) { paint(s); return true; }
         if (s.i.value.trim() === '' && !enter) { // never saved as empty without the question below
           s.bad = 'The box is empty but its old mark is still saved. Tap Remove to take the mark off.';
@@ -498,8 +527,9 @@ HTML;
         var f = e.target;
         if (!f.matches || !f.matches(FORM)) return;
         e.preventDefault();
-        var s = get(f), v = s.i.value.trim(), w = { v: v };
-        s.bad = ''; s.again = false;
+        var s = get(f), v = plain(s.i.value), w = { v: v };
+        s.bad = wrong(s); s.again = false;
+        if (s.bad) return paint(s);
         if (v === '') {
           var had = moving(s) ? s.aim : s.was;
           if (had === '' && !s.unsure) return paint(s);
@@ -521,12 +551,8 @@ HTML;
         var i = box(e);
         if (!i) return;
         col = i.closest('td').cellIndex; tally();
-        if (!i.validity.badInput) i.select();
+        i.select();
       });
-      document.addEventListener('invalid', function (e) {
-        var i = box(e);
-        if (i && i.validity.rangeOverflow) i.setCustomValidity('This is out of ' + i.max + '. Enter ' + i.max + ' or less.');
-      }, true);
       document.addEventListener('input', function (e) {
         var i = box(e);
         if (!i) return;
@@ -551,13 +577,11 @@ HTML;
           e.preventDefault();
           if (commit(get(i.form), true)) step(i, e.shiftKey ? -1 : 1);
           else i.form.reportValidity();
-        } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { // would change the mark by one
+        } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
           e.preventDefault();
           step(i, e.key === 'ArrowDown' ? 1 : -1);
         }
       });
-      // Scrolling with the mouse over the box would change the mark too.
-      document.addEventListener('wheel', function (e) { var i = box(e); if (i && i === document.activeElement) i.blur(); }, { passive: true });
 
       /* ---- the bar and the assessment choice ---- */
       go.addEventListener('click', function () {
@@ -578,6 +602,12 @@ HTML;
       pick.addEventListener('change', function () { show(); try { localStorage.setItem('marks-column', pick.value ? title(pick.value) : ''); } catch (e) { /* not remembered */ } });
       try { var kept = localStorage.getItem('marks-column'); all.call(pick.options).forEach(function (o) { if (o.value && o.textContent === kept) pick.value = o.value; }); } catch (e) { /* not remembered */ }
       table.classList.add('mark-grid');
+      if (all.call(table.rows[0].cells).some(function (c) { return /^exams\b/i.test(c.textContent.trim()); })) {
+        var hint = document.createElement('p');
+        hint.className = 'text-muted small mb-2';
+        hint.textContent = 'Leave the exam box empty until the mark is known. Type 0 for a score of 0.';
+        (table.closest('.table-responsive') || table).insertAdjacentElement('beforebegin', hint);
+      }
       all.call(table.querySelectorAll(FORM + ' input[data-over]')).forEach(function (i) { limit(get(i.form)); });
       show();
 

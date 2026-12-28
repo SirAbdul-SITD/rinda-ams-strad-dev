@@ -15,10 +15,11 @@ require_once __DIR__ . '/../../includes/shop-stock.php'; // SHOP_LOW_STOCK
 
 $thisMonth = date('Y-m');
 $lastMonth = date('Y-m', strtotime('first day of last month'));
+// purchase_date is when the parent ordered; order_date moves with every later change of the order.
 $monthSales = function (string $ym) use ($pdo): array {
     return dash_rows($pdo,
         "SELECT COUNT(*) AS n, COALESCE(SUM(total), 0) AS total FROM orders
-          WHERE DATE_FORMAT(order_date, '%Y-%m') = ? AND LOWER(status) <> 'cancelled'", [$ym])[0] ?? ['n' => 0, 'total' => 0];
+          WHERE DATE_FORMAT(purchase_date, '%Y-%m') = ? AND LOWER(status) <> 'cancelled'", [$ym])[0] ?? ['n' => 0, 'total' => 0];
 };
 $now = $monthSales($thisMonth);
 $prev = $monthSales($lastMonth);
@@ -46,17 +47,17 @@ for ($i = 11; $i >= 0; $i--) {
     $months[date('Y-m', strtotime("first day of -$i months"))] = ['total' => 0.0, 'n' => 0];
 }
 foreach (dash_rows($pdo,
-    "SELECT DATE_FORMAT(order_date, '%Y-%m') AS ym, COUNT(*) AS n, COALESCE(SUM(total), 0) AS total
-       FROM orders WHERE order_date >= ? AND LOWER(status) <> 'cancelled' GROUP BY ym", [array_key_first($months) . '-01']) as $r) {
+    "SELECT DATE_FORMAT(purchase_date, '%Y-%m') AS ym, COUNT(*) AS n, COALESCE(SUM(total), 0) AS total
+       FROM orders WHERE purchase_date >= ? AND LOWER(status) <> 'cancelled' GROUP BY ym", [array_key_first($months) . '-01']) as $r) {
     if (isset($months[$r['ym']])) $months[$r['ym']] = ['total' => (float) $r['total'], 'n' => (int) $r['n']];
 }
 
 $topProducts = dash_rows($pdo,
     "SELECT p.name, SUM(oi.quantity) AS qty, SUM(oi.quantity * oi.price_at_purchase) AS revenue
        FROM order_items oi JOIN products p ON p.id = oi.product_id JOIN orders o ON o.id = oi.order_id
-      WHERE o.order_date >= CURDATE() - INTERVAL 12 MONTH AND LOWER(o.status) <> 'cancelled'
+      WHERE o.purchase_date >= CURDATE() - INTERVAL 12 MONTH AND LOWER(o.status) <> 'cancelled'
       GROUP BY p.id ORDER BY qty DESC LIMIT 6");
-$recentOrders = dash_rows($pdo, 'SELECT order_ref, name, total, status, order_date FROM orders ORDER BY id DESC LIMIT 7');
+$recentOrders = dash_rows($pdo, 'SELECT order_ref, name, total, status, purchase_date FROM orders ORDER BY id DESC LIMIT 7');
 
 $attention = [];
 if ($processing) {
@@ -134,7 +135,7 @@ rinda_ui_menu();
                       <td class="text-truncate" style="max-width:180px"><?= $h($o['name']) ?></td>
                       <td class="text-right"><?= $h($money($o['total'])) ?></td>
                       <td><?= $statusBadge((string) $o['status']) ?></td>
-                      <td class="text-nowrap"><?= $o['order_date'] ? $h(date('j M Y', strtotime((string) $o['order_date']))) : '' ?></td>
+                      <td class="text-nowrap"><?= $o['purchase_date'] ? $h(date('j M Y', strtotime((string) $o['purchase_date']))) : '' ?></td>
                     </tr>
                   <?php endforeach; ?>
                 </tbody>

@@ -30,6 +30,14 @@ function is_valid_time(?string $v): bool
     return (bool) preg_match('/^([01]?\d|2[0-3]):[0-5]\d$/', $v);
 }
 
+/** What is wrong with a pair of times, or ''. Only a whole pair can be compared. */
+function times_problem(?string $in, ?string $out): string
+{
+    if (!$in || !$out)
+        return '';
+    return strtotime($out) <= strtotime($in) ? 'The check-out time must be after the check-in time' : '';
+}
+
 function calc_hours(?string $in, ?string $out): ?float
 {
     if (!$in || !$out)
@@ -60,6 +68,11 @@ try {
         respond(['success' => false, 'message' => 'Valid date is required.'], 422);
     }
 
+    // An old record that already has a later date can still be corrected (checked below).
+    if ($date > date('Y-m-d') && empty($_POST['attendance_id'])) {
+        respond(['success' => false, 'message' => 'Attendance cannot be saved for a day after today.'], 422);
+    }
+
     $attendance_id = isset($_POST['attendance_id']) && $_POST['attendance_id'] !== '' ? (int) $_POST['attendance_id'] : 0;
 
     $staff_ids = $_POST['staff_ids'] ?? [];
@@ -86,11 +99,16 @@ try {
         }
 
         // Ensure record exists and belongs to that staff
-        $chk = $pdo->prepare("SELECT id FROM staffs_attendance WHERE id = ? AND staff_id = ? LIMIT 1");
+        $chk = $pdo->prepare("SELECT id, date, check_in, check_out FROM staffs_attendance WHERE id = ? AND staff_id = ? LIMIT 1");
         $chk->execute([$attendance_id, $edit_staff_id]);
-        if (!$chk->fetchColumn()) {
+        $old = $chk->fetch(PDO::FETCH_ASSOC);
+        if (!$old) {
             $pdo->rollBack();
             respond(['success' => false, 'message' => 'Attendance record not found.'], 404);
+        }
+        if ($date > date('Y-m-d') && $date !== $old['date']) {
+            $pdo->rollBack();
+            respond(['success' => false, 'message' => 'Attendance cannot be saved for a day after today.'], 422);
         }
 
         $status = isset($statuses[$edit_staff_id]) ? strtolower(trim((string) $statuses[$edit_staff_id])) : 'absent';
@@ -105,6 +123,12 @@ try {
         if (!is_valid_time($check_in) || !is_valid_time($check_out)) {
             $pdo->rollBack();
             respond(['success' => false, 'message' => 'Invalid time format. Use HH:MM.'], 422);
+        }
+        // Times that were already saved like this may stay while something else is corrected.
+        $same = substr((string) $old['check_in'], 0, 5) === (string) $check_in && substr((string) $old['check_out'], 0, 5) === (string) $check_out;
+        if (!$same && ($wrong = times_problem($check_in, $check_out)) !== '') {
+            $pdo->rollBack();
+            respond(['success' => false, 'message' => $wrong . '.'], 422);
         }
 
         $working_hours = calc_hours($check_in, $check_out);
@@ -148,9 +172,10 @@ try {
             continue;
 
         // Ensure staff exists
-        $chkStaff = $pdo->prepare("SELECT id FROM staffs WHERE id = ? LIMIT 1");
+        $chkStaff = $pdo->prepare("SELECT CONCAT(first_name, ' ', last_name) FROM staffs WHERE id = ? LIMIT 1");
         $chkStaff->execute([$staff_id]);
-        if (!$chkStaff->fetchColumn()) {
+        $staff_name = $chkStaff->fetchColumn();
+        if ($staff_name === false) {
             $pdo->rollBack();
             respond(['success' => false, 'message' => "Staff ID {$staff_id} not found."], 422);
         }
@@ -175,6 +200,10 @@ try {
         if (!is_valid_time($check_in) || !is_valid_time($check_out)) {
             $pdo->rollBack();
             respond(['success' => false, 'message' => "Invalid time format for staff ID {$staff_id}. Use HH:MM."], 422);
+        }
+        if (($wrong = times_problem($check_in, $check_out)) !== '') {
+            $pdo->rollBack();
+            respond(['success' => false, 'message' => "$wrong for $staff_name. Nothing was saved."], 422);
         }
 
         $working_hours = calc_hours($check_in, $check_out);

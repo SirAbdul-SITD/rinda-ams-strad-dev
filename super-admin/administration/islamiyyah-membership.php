@@ -1,5 +1,6 @@
 <?php
 require_once('../settings.php');
+require_once __DIR__ . '/../../includes/fee-totals.php';
 
 
 ?>
@@ -129,11 +130,12 @@ require_once('../settings.php');
                           // Students in an Islamiyyah class this session (from their Islamiyyah invoices).
                           $sql = "SELECT s.id AS student_id, CONCAT(s.firstName, ' ', s.lastName) AS full_name,
                                 c.class, MAX(CASE WHEN i.type LIKE 'School Fees%' THEN i.type END) AS type,
-                                SUM(i.amount) AS total_amount, SUM(COALESCE(i.paid_amount, 0)) AS paid_amount
+                                SUM(i.amount) AS total_amount, SUM(" . fee_invoice_paid_sql() . ") AS paid_amount,
+                                SUM(CASE WHEN i.status IN ('Paid', 'Paid (Discounted)') THEN 0 ELSE GREATEST(0, i.amount - COALESCE(i.paid_amount, 0)) END) AS owed
                               FROM fees_invoices i
                               INNER JOIN students s ON s.id = i.student_id
                               INNER JOIN classes c ON c.id = i.class_id
-                              WHERE s.status = 1 AND i.session = :session AND i.amount != 0
+                              WHERE s.status = 1 AND i.session = :session AND " . fee_invoice_shown_sql($pdo) . "
                                 AND c.section_id = COALESCE((SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1), 3)
                               GROUP BY s.id, s.firstName, s.lastName, c.class
                               ORDER BY s.firstName, s.lastName";
@@ -176,7 +178,7 @@ require_once('../settings.php');
                               <?= '₦' . number_format((float) $invoice['total_amount'], 2) ?>
                             </td>
                             <td><?= '₦' . number_format((float) $invoice['paid_amount'], 2) ?></td>
-                            <td><?= '₦' . number_format(max(0, (float) $invoice['total_amount'] - (float) $invoice['paid_amount']), 2) ?></td>
+                            <td><?= '₦' . number_format((float) $invoice['owed'], 2) ?></td>
                           </tr>
                         <?php endforeach; ?>
                       </tbody>
