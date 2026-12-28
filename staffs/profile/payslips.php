@@ -43,7 +43,7 @@ $ytd = array_sum(array_map(fn($s) => substr($s['ym'], 0, 4) === $year ? (float) 
             <div class="row mb-4">
               <div class="col-md-4 mb-3"><div class="card shadow-sm p-3"><div class="small text-muted">Last net pay</div><div class="h4 mb-0"><?= $slips ? $h($money($slips[0]['net_salary'])) : '—' ?></div><div class="small text-muted"><?= $slips ? $h(date('F Y', strtotime($slips[0]['ym'] . '-01'))) : 'No payslips yet' ?></div></div></div>
               <div class="col-md-4 mb-3"><div class="card shadow-sm p-3"><div class="small text-muted">Net pay in <?= $h($year) ?></div><div class="h4 mb-0"><?= $h($money($ytd)) ?></div><div class="small text-muted">received so far this year</div></div></div>
-              <div class="col-md-4 mb-3"><div class="card shadow-sm p-3"><div class="small text-muted">Loans owed</div><div class="h4 mb-0"><?= $h($money(array_sum(array_map(fn($l) => max(0, (float) $l['amount'] - (float) $l['repaid']), $loans)))) ?></div><div class="small text-muted"><?= count($loans) ?> active</div></div></div>
+              <div class="col-md-4 mb-3"><div class="card shadow-sm p-3"><div class="small text-muted">Loans owed</div><div class="h4 mb-0"><?= $h($money(array_sum(array_column($loans, 'balance')))) ?></div><div class="small text-muted"><?= count($loans) ?> active</div></div></div>
             </div>
             <div class="card shadow-sm mb-4">
               <div class="card-header"><strong class="card-title mb-0">Payslips</strong></div>
@@ -75,11 +75,11 @@ $ytd = array_sum(array_map(fn($s) => substr($s['ym'], 0, 4) === $year ? (float) 
                     <tbody>
                       <?php foreach ($loans as $l): ?>
                         <tr>
-                          <td><?= $l['kind'] === 'advance' ? 'Salary advance' : 'Loan' ?></td>
+                          <td><?= $l['kind'] === 'advance' ? 'Salary advance' : 'Loan' ?><?php if ($l['waiting_text'] !== ''): ?><div class="small text-muted"><?= $h($l['waiting_text']) ?></div><?php endif; ?></td>
                           <td class="text-right"><?= $h($money($l['amount'])) ?></td>
                           <td class="text-right"><?= $h($money($l['monthly'])) ?></td>
                           <td class="text-right"><?= $h($money($l['repaid'])) ?></td>
-                          <td class="text-right"><strong><?= $h($money(max(0, (float) $l['amount'] - (float) $l['repaid']))) ?></strong></td>
+                          <td class="text-right"><strong><?= $h($money($l['balance'])) ?></strong></td>
                         </tr>
                       <?php endforeach; ?>
                     </tbody>

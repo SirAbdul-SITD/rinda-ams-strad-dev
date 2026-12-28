@@ -24,16 +24,11 @@ $late = $att['late'];
 $absent = $att['absent'];
 $on_leave = $att['leave'];
 $percentage = $att['percentage'];
-$trend = array_column($records, 'status', 'date');
 
-// Prepare trend data for last 30 days
-$trend_labels = [];
-$trend_data = [];
-for ($i = 29; $i >= 0; $i--) {
-    $date = date('Y-m-d', strtotime("-$i days"));
-    $trend_labels[] = $date;
-    $trend_data[] = (isset($trend[$date]) && in_array($trend[$date], ['present', 'late', 'half-day'], true)) ? 1 : 0;
-}
+// The last 30 days that have a record, oldest first. Days without one (weekends, holidays) are left out.
+$from = date('Y-m-d', strtotime('-29 days'));
+$recent = array_reverse(array_filter($records, fn($r) => $r['date'] >= $from && $r['date'] <= date('Y-m-d')));
+$dayLook = ['present' => ['ok', 'Present'], 'late' => ['warn', 'Late'], 'half-day' => ['warn', 'Half day'], 'absent' => ['bad', 'Absent']];
 ?>
 <!doctype html>
 <html lang="en">
@@ -50,6 +45,13 @@ for ($i = 29; $i >= 0; $i--) {
   <style>
     .card { border-radius: 8px; }
     .active-menu { background: #e9ecef; font-weight: bold; }
+    .att-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; list-style: none; margin: 8px 0 12px; padding: 0; }
+    .att-days li { border: 1px solid; border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.35; }
+    .att-days span, .att-days strong { display: block; white-space: nowrap; }
+    .att-days .is-ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-text); }
+    .att-days .is-warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-text); }
+    .att-days .is-bad { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-text); }
+    .att-days .is-info { background: var(--info-bg); border-color: var(--info-line); color: var(--info-text); }
   </style>
   <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
@@ -75,7 +77,14 @@ for ($i = 29; $i >= 0; $i--) {
             </div>
             <div class="card mb-4 p-3">
               <h5>Attendance Trend (Last 30 Days)</h5>
-              <canvas id="trendChart" height="80"></canvas>
+              <?php if (!$recent): ?><p class="text-muted mb-0">No attendance has been recorded for you in the last 30 days.</p><?php else: ?>
+              <ul class="att-days">
+                <?php foreach ($recent as $r): [$tone, $word] = $r['leave'] ? ['info', 'On leave'] : ($dayLook[$r['status']] ?? ['info', ucfirst((string) $r['status'])]); ?>
+                  <li class="is-<?= $tone ?>"><span><?= htmlspecialchars(date('D j M', strtotime((string) $r['date']))) ?></span><strong><?= htmlspecialchars($word) ?></strong></li>
+                <?php endforeach; ?>
+              </ul>
+              <p class="small text-muted mb-0">Days without a record, such as weekends and holidays, are not shown.</p>
+              <?php endif; ?>
             </div>
             <div class="card p-3">
               <h5>Attendance Records</h5>
@@ -110,36 +119,6 @@ for ($i = 29; $i >= 0; $i--) {
   <script src="../js/datamaps-zoomto.js"></script>
   <script src="../js/datamaps.custom.js"></script>
   <script src="../js/Chart.min.js"></script>
-  <script>
-    var ctx = document.getElementById('trendChart').getContext('2d');
-    var trendChart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: <?= json_encode($trend_labels) ?>,
-        datasets: [{
-          label: 'Present',
-          data: <?= json_encode($trend_data) ?>,
-          backgroundColor: 'rgba(40,167,69,0.2)',
-          borderColor: 'rgba(40,167,69,1)',
-          borderWidth: 2,
-          fill: true,
-          pointRadius: 3
-        }]
-      },
-      options: {
-        scales: {
-          yAxes: [{
-            ticks: {
-              beginAtZero: true,
-              stepSize: 1,
-              max: 1,
-              callback: function(value) { return value === 1 ? 'Present' : 'Absent'; }
-            }
-          }]
-        }
-      }
-    });
-  </script>
   <script src="../js/apps.js"></script>
 </body>
 </html> 

@@ -23,6 +23,13 @@ if (!function_exists('hr_self_record')) {
         return $st->fetch(PDO::FETCH_ASSOC) ?: null;
     }
 
+    /** A newly typed bank account number without its spaces, or null when it is not 10 digits. */
+    function hr_account_number(string $typed): ?string
+    {
+        $n = preg_replace('/[\s-]+/', '', $typed);
+        return preg_match('/^\d{10}$/D', $n) ? $n : null;
+    }
+
     /**
      * Saves the person's own profile form (same checks as HR > Staff). Only the fields below can
      * be changed here; fields missing from $post are left as they are. All or nothing: returns
@@ -72,6 +79,12 @@ if (!function_exists('hr_self_record')) {
                 $new[$f] = null;
             } elseif (!preg_match('/^\+?\d{10,15}$/', $new[$f])) {
                 return "Enter a valid $what (10 to 15 digits).";
+            }
+        }
+        if (isset($new['account_number'])) { // pay goes here: Nigerian account numbers have 10 digits
+            $new['account_number'] = hr_account_number($new['account_number']);
+            if ($new['account_number'] === null) {
+                return 'An account number has 10 digits. Please check it and try again.';
             }
         }
         if (isset($new['mobile_number'])) {
@@ -172,19 +185,39 @@ if (!function_exists('hr_self_record')) {
     {
         $st = $pdo->prepare("SELECT p.id, DATE_FORMAT(p.month, '%Y-%m') AS ym, p.basic_salary + p.total_allowances AS gross,
                 p.total_deductions, p.net_salary, p.status,
-                COALESCE((SELECT MAX(pp.payment_date) FROM payroll_payments pp WHERE pp.payroll_id = p.id), p.payment_date) AS paid_on
+                COALESCE((SELECT MAX(pp.payment_date) FROM payroll_payments pp WHERE pp.payroll_id = p.id AND pp.status <> 'failed'), p.payment_date) AS paid_on
             FROM payroll p WHERE p.staff_id = ? AND p.status = 'paid' ORDER BY p.month DESC");
         $st->execute([$staffId]);
         return $st->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    /** The person's active loans with 'repaid' and 'balance' (the same figures as HR > Loans). */
+    /**
+     * The person's loans with 'repaid' and 'balance' as on their paid payslips. What an unpaid payslip
+     * will take is apart in 'waiting' (HR > Loans already counts it) and 'waiting_text' says it in words.
+     */
     function hr_self_loans(PDO $pdo, int $staffId): array
     {
-        $st = $pdo->prepare("SELECT l.*, (SELECT COALESCE(SUM(r.amount), 0) FROM staff_loan_repayments r WHERE r.loan_id = l.id) AS repaid
-            FROM staff_loans l WHERE l.staff_id = ? AND l.status = 'active' ORDER BY l.start_month");
+        $st = $pdo->prepare("SELECT l.*, (SELECT COALESCE(SUM(r.amount), 0) FROM staff_loan_repayments r WHERE r.loan_id = l.id) AS taken
+            FROM staff_loans l WHERE l.staff_id = ? ORDER BY l.start_month, l.id");
         $st->execute([$staffId]);
-        return array_map(fn($l) => $l + ['balance' => max(0.0, round((float) $l['amount'] - (float) $l['repaid'], 2))], $st->fetchAll(PDO::FETCH_ASSOC));
+        $wait = $pdo->prepare("SELECT p.month, SUM(r.amount) AS amount FROM staff_loan_repayments r
+            JOIN payroll p ON p.id = r.payroll_id AND p.status = 'pending' WHERE r.loan_id = ? GROUP BY p.month ORDER BY p.month");
+        $out = [];
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $l) {
+            $wait->execute([$l['id']]);
+            $months = $wait->fetchAll(PDO::FETCH_ASSOC);
+            // Closed loans are over, except one whose last instalment is still on an unpaid payslip.
+            if ($l['status'] !== 'active' && (!$months || (float) $l['taken'] < (float) $l['amount'])) {
+                continue;
+            }
+            $l['waiting'] = round((float) array_sum(array_column($months, 'amount')), 2);
+            $l['waiting_text'] = implode('; ', array_map(fn($m) => date('F', strtotime((string) $m['month'])) . ': ₦' . number_format((float) $m['amount'], 2)
+                . ' will be taken when this pay is made', $months));
+            $l['repaid'] = round((float) $l['taken'] - $l['waiting'], 2);
+            $l['balance'] = max(0.0, round((float) $l['amount'] - $l['repaid'], 2));
+            $out[] = $l;
+        }
+        return $out;
     }
 
     /** Last day of a leave row as stored, or null when its dates are unusable. */
