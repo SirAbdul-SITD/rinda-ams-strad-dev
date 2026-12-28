@@ -4,7 +4,7 @@
  * Addresses are written from the admin/ folder.
  */
 require_once __DIR__ . '/../../includes/admin-permissions.php';
-require_once __DIR__ . '/../../includes/student-portal.php';
+require_once __DIR__ . '/../../includes/online-classes.php';
 $canGrade = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'grading');
 $canFormat = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'result_format');
 $canRelease = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'release_results');
@@ -19,7 +19,7 @@ return [
                      'academics/parents.php', 'academics/parent.php', 'academics/add_parent.php', 'academics/edit_parent.php']],
         ['label' => 'Results', 'icon' => 'check-circle', 'href' => 'assessments/index.php', 'match' => ['assessments/']],
         ['label' => 'Lessons', 'icon' => 'book-open', 'href' => 'resources/index.php',
-         'match' => ['resources/', 'academics/lesson-notes.php', 'academics/scheme.php', 'academics/curriculum.php', 'academics/assignments.php']],
+         'match' => ['resources/', 'academics/lesson-notes.php', 'academics/scheme.php', 'academics/curriculum.php', 'academics/assignments.php', 'academics/online-classes.php']],
     ],
 
     // The Control Panel (the grid button in the top bar): name, icon, address, section it stands for.
@@ -77,6 +77,7 @@ return [
             ['label' => 'Scheme of work', 'href' => 'academics/scheme.php', 'icon' => 'calendar'],
             ['label' => 'Curriculum', 'href' => 'academics/curriculum.php', 'icon' => 'layers',
              'match' => ['academics/nigerian-curriculum.php', 'academics/view-plan.php', 'academics/view-content.php', 'curriculum/']],
+            ...oc_menu($GLOBALS['pdo'] ?? null, 'academics/online-classes.php'),
             ['heading' => 'Materials'],
             ['label' => 'All materials', 'href' => 'resources/materials.php', 'icon' => 'folder'],
             ['label' => 'Add material', 'href' => 'resources/upload.php', 'icon' => 'plus'],

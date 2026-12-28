@@ -83,6 +83,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
                     foreach ($portalTables ? ['student_accounts', 'practice_rounds', 'student_badges', 'club_members'] : [] as $table) {
                         $pdo->prepare("DELETE FROM `$table` WHERE student_id = ?")->execute([$id]);
                     }
+                    if (!empty(sp_settings($pdo)['oc_tables'])) { // also when online classes are off again
+                        $pdo->prepare('DELETE FROM online_class_joins WHERE student_id = ?')->execute([$id]);
+                    }
                     $pdo->prepare('DELETE FROM students WHERE id = ?')->execute([$id]);
                     $pdo->commit();
 

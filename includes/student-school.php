@@ -5,17 +5,18 @@
  *   sp_school_page('staff', 'clubs');        after that portal's settings.php
  *
  * and the page itself lives once in includes/<file>.php as <x>_ui_post($pdo, $viewer) and <x>_ui_html($pdo, $viewer).
+ * Online classes ('online') use the same frame but do not need the student portal.
  * $viewer: kind 'staff' | 'admin' | 'super-admin', id, name, self (this page's file name), office (true for owner and admin).
  * The form token is checked here for every POST, before the page's own code runs.
  */
 declare(strict_types=1);
 
-require_once __DIR__ . '/student-portal.php';
+require_once __DIR__ . '/online-classes.php';
 require_once __DIR__ . '/ui.php';
 require_once __DIR__ . '/activity-log.php';
 
 if (!function_exists('sp_school_page')) {
-    /** page => [title, file, function prefix, feature it needs ('' = only the portal itself)] */
+    /** page => [title, file, function prefix, feature it needs ('' = only the portal itself, 'oc' = online classes)] */
     define('SP_SCHOOL_PAGES', [
         'pins' => ['Student PINs', 'student-pins-ui.php', 'pins', ''],
         'tests' => ['Online tests', 'cbt-ui.php', 'cbt', 'tests'],
@@ -23,6 +24,7 @@ if (!function_exists('sp_school_page')) {
         'clubs' => ['Clubs', 'clubs-ui.php', 'clubs', 'clubs'],
         'elections' => ['Elections', 'elections-ui.php', 'elections', 'elections'],
         'library' => ['Library', 'library-ui.php', 'library', 'library'],
+        'online' => ['Online classes', 'online-classes-ui.php', 'oc', 'oc'],
     ]);
 
     /** Remembers a line for the next page and goes there. */
@@ -55,7 +57,7 @@ if (!function_exists('sp_school_page')) {
     {
         global $pdo, $user_id, $full_name, $school_name;
         [$title, $file, $fn, $feature] = SP_SCHOOL_PAGES[$page];
-        if ($feature === '' ? !sp_ready($pdo) : !sp_feature($pdo, $feature)) {
+        if (!($feature === 'oc' ? oc_ready($pdo) : ($feature === '' ? sp_ready($pdo) : sp_feature($pdo, $feature)))) {
             header('Location: ../' . (ui_nav()['home'] ?? 'index.php'));
             exit;
         }

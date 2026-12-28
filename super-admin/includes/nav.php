@@ -7,7 +7,7 @@
  * Addresses are written from the super-admin/ folder. 'match' lists other pages that
  * belong to an item, so the right item is highlighted on them.
  */
-require_once __DIR__ . '/../../includes/student-portal.php';
+require_once __DIR__ . '/../../includes/online-classes.php';
 $locked = empty($GLOBALS['is_owner']); // system pages: main super admin account only
 
 return [
@@ -135,6 +135,7 @@ return [
             ['label' => 'Scheme of work', 'href' => 'lms/scheme.php', 'icon' => 'calendar'],
             ['label' => 'Curriculum', 'href' => 'lms/curriculum.php', 'icon' => 'layers',
              'match' => ['lms/nigerian-curriculum.php', 'lms/view-plan.php', 'lms/view-content.php']],
+            ...oc_menu($GLOBALS['pdo'] ?? null, 'lms/online-classes.php'),
             ['heading' => 'Materials'],
             ['label' => 'All materials', 'href' => 'lms/materials.php', 'icon' => 'folder',
              'match' => ['lms/audio.php', 'lms/videos.php', 'lms/documents.php', 'lms/file-manager.php']],
@@ -207,6 +208,7 @@ return [
             ['label' => 'Grading', 'href' => 'settings/grading.php', 'icon' => 'award'],
             ['label' => 'Look & colours', 'href' => 'settings/appearance.php', 'icon' => 'droplet'],
             ['label' => 'Student portal', 'href' => 'settings/student-portal.php', 'icon' => 'smartphone'],
+            ['label' => 'Online classes', 'href' => 'settings/online-classes.php', 'icon' => 'video'],
             ['label' => 'Email design', 'href' => 'settings/email-design.php', 'icon' => 'mail'],
             ['label' => 'AI drafting', 'href' => 'settings/ai.php', 'icon' => 'zap', 'locked' => $locked],
             ['label' => 'SMS & WhatsApp', 'href' => 'settings/messaging.php', 'icon' => 'message-square', 'locked' => $locked],
