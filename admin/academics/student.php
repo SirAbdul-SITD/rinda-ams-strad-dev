@@ -1,4 +1,5 @@
 <?php require('../settings.php');
+require_once __DIR__ . '/../../includes/student-record.php';
 
 // Opened by a form post (admission_no) or a link (?admission_no=).
 $admission_no = (string) ($_POST['admission_no'] ?? $_GET['admission_no'] ?? '');
@@ -187,6 +188,7 @@ if ($admission_no === '') {
                             <p class="mb-3"><span class="badge badge-dark student-grade">
                                 <?= displayIfEmpty($student['admission_no']); ?>
                               </span></p>
+                            <div class="mb-3"><?= student_allergy_badge($student) ?></div>
                           </div>
                           <div class="col">
                           </div>
@@ -349,6 +351,9 @@ if ($admission_no === '') {
                   </div>
                 </div> <!-- / .row- -->
               </div> <!-- / .card-body - -->
+              <?php if ($student): ?>
+                <div class="mt-4"><?= student_health_card($student, (string) ($_SESSION['csrf_token'] ?? '')) ?></div>
+              <?php endif; ?>
             </div> <!-- / .card- -->
           </div> <!-- / .col- -->
 
