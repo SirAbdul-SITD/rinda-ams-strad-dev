@@ -8,7 +8,7 @@ csrf_require_json();
 
 function checkEmpty($input)
 {
-    return empty($input) ? "" : $input;
+    return is_scalar($input) ? trim((string) $input) : ''; // a typed 0 stays 0
 }
 
 $student_id = checkEmpty($_POST['student_id'] ?? '');

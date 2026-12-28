@@ -6,22 +6,10 @@ require_once '../settings.php';
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
 
-function checkEmpty($input)
-{
-    return empty($input) ? "" : $input;
-}
-
-$student_id = checkEmpty($_POST['student_id'] ?? '');
-$daysPresent = checkEmpty($_POST['daysPresent'] ?? '');
-$startHeight = checkEmpty($_POST['startHeight'] ?? '');
-$startWeight = checkEmpty($_POST['startWeight'] ?? '');
-$officeHeld = checkEmpty($_POST['officeHeld'] ?? '');
-$award = checkEmpty($_POST['award'] ?? '');
-$endHeight = checkEmpty($_POST['endHeight'] ?? '');
-$endWeight = checkEmpty($_POST['endWeight'] ?? '');
-$contributions = checkEmpty($_POST['contributions'] ?? '');
-$session = checkEmpty($_POST['session'] ?? '');
-$term = checkEmpty($_POST['term'] ?? '');
+require_once __DIR__ . '/../../includes/result-info.php';
+[$info, $wrong] = result_info_read($pdo, $_POST);
+['student_id' => $student_id, 'session' => $session, 'term' => $term, 'daysPresent' => $daysPresent, 'startHeight' => $startHeight, 'startWeight' => $startWeight,
+    'endHeight' => $endHeight, 'endWeight' => $endWeight, 'officeHeld' => $officeHeld, 'award' => $award, 'contributions' => $contributions] = $info;
 
 // The ids come from the form and can be changed: the student must exist and the
 // session and term must be real ones, or the record is saved where no report
@@ -33,12 +21,9 @@ if (!ctype_digit((string) $student_id) || !(int) $stmt_check_student->fetchColum
     echo json_encode(['success' => false, 'message' => 'Some details are missing. Reload the page and try again.']);
     exit;
 }
-// Days present, heights and weights are numbers on the form: keep them so.
-foreach ([$daysPresent, $startHeight, $startWeight, $endHeight, $endWeight] as $number) {
-    if ($number !== '' && (!is_numeric($number) || (float) $number < 0)) {
-        echo json_encode(['success' => false, 'message' => 'Days present, height and weight must be numbers.']);
-        exit;
-    }
+if ($wrong !== null) {
+    echo json_encode(['success' => false, 'message' => $wrong]);
+    exit;
 }
 
 try {

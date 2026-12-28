@@ -22,8 +22,8 @@ if (!function_exists('rf_page')) {
     function rf_options(PDO $pdo, string $portal): array
     {
         $sch = school_info($pdo);
-        $row = $pdo->query('SELECT curr_session, term_id, school_name, address, days_opened FROM general_settings LIMIT 1')->fetch(PDO::FETCH_ASSOC) ?: [];
-        return ['school' => $sch, 'school_name' => (string) ($row['school_name'] ?? $sch['name'] ?? ''), 'school_address' => (string) ($row['address'] ?? ''), 'days_opened' => (int) ($row['days_opened'] ?? 0),
+        $row = $pdo->query('SELECT curr_session, term_id, school_name, address FROM general_settings LIMIT 1')->fetch(PDO::FETCH_ASSOC) ?: [];
+        return ['school' => $sch, 'school_name' => (string) ($row['school_name'] ?? $sch['name'] ?? ''), 'school_address' => (string) ($row['address'] ?? ''),
             'session' => (string) ($row['curr_session'] ?? ''), 'term' => (int) ($row['term_id'] ?? 1) ?: 1,
             'photos' => ($portal === 'parent' && !empty($sch['site_url']) ? rtrim($sch['site_url'], '/') . '/' : '../../') . 'uploads/student-profiles/',
             'logo' => '../assets/images/logo.jpg?v=' . school_logo_version(), 'image' => 'result-image.php?f='];
@@ -757,6 +757,7 @@ if (!function_exists('rf_page')) {
 </head>
 <body>
   <div class="bar"><a href="<?= $h($back) ?>">Back</a><b><?= $h($title) ?> <span><?= $n === 1 ? '1 report card' : $n . ' report cards' ?>, <?= $sheets === 1 ? '1 page' : $sheets . ' pages' ?></span></b><button type="button" id="go" disabled>Preparing…</button></div>
+  <?php if (array_filter(array_column($set['cards'], 'no_exam'))): ?><p class="note">Exam not entered: a dash under the exam means its mark has not been typed yet. The total there is the C.A. alone.</p><?php endif; ?>
   <?php if ($set['partly']): ?><p class="note"><?= $h($set['partly'][0]) ?>: only the second class's card is here. The main class uses the standard printout: press Print on the results page for it.</p><?php endif; ?>
   <?php if ($set['standard']): ?><p class="note"><?= $h(count($set['standard']) === 1 ? $set['standard'][0] . ' is' : count($set['standard']) . ' pupils are') ?> left out: their class still uses the standard printout. Open the pupil under Remarks and results to print it.</p><?php endif; ?>
   <main id="out"></main>

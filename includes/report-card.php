@@ -11,7 +11,8 @@
  * rf_for_class() says so and every page keeps the standard printout.
  */
 require_once __DIR__ . '/grading.php';
-require_once __DIR__ . '/result-highest.php';
+require_once __DIR__ . '/result-marks.php';
+require_once __DIR__ . '/term-days.php';
 require_once __DIR__ . '/result-class.php';
 require_once __DIR__ . '/result-teacher.php';
 
@@ -457,7 +458,7 @@ if (!function_exists('rf_ready')) {
     {
         $scale = grading_scale($pdo);
         $best = grading_best_ca($pdo);
-        $st = $pdo->prepare('SELECT m.subject_id, m.mark, t.assessment_type FROM assessment_marks m INNER JOIN assessment_types t ON t.assessment_id = m.assessment_id
+        $st = $pdo->prepare('SELECT m.subject_id, m.mark, t.assessment_id, t.assessment_type FROM assessment_marks m INNER JOIN assessment_types t ON t.assessment_id = m.assessment_id
                               WHERE m.student_id = ? AND m.session = ? AND m.term = ? ORDER BY m.id');
         $st->execute([$studentId, $session, $term]);
         $ca = $exam = $types = [];
@@ -471,25 +472,31 @@ if (!function_exists('rf_ready')) {
             if (strcasecmp($name, 'Exams') === 0) {
                 $exam[$sid] = $exam[$sid] ?? (float) $m['mark'];
             } else {
-                $ca[$sid][] = (float) $m['mark'];
+                $ca[$sid][] = ['id' => (int) $m['assessment_id'], 'name' => $name, 'mark' => (float) $m['mark']];
             }
         }
         $stats = rc_class_stats($pdo, $classId, $session, $term);
         $rows = [];
         $sum = 0.0;
         $n = 0;
-        foreach (result_subjects($pdo, $classId, $session, $term, $studentId) as $s) {
+        $noExam = false; // C.A. marks without the exam mark, in a class that has an exam
+        $subjects = result_subjects($pdo, $classId, $session, $term, $studentId);
+        $picks = [];
+        foreach ($subjects as $s) {
+            $picks[(int) $s['id']] = result_ca_pick($ca[(int) $s['id']] ?? [], $best);
+        }
+        $columns = result_ca_columns($pdo, $classId, $best, array_column($picks, 'marks'));
+        foreach ($subjects as $s) {
             $sid = (int) $s['id'];
-            $c = $ca[$sid] ?? [];
-            rsort($c, SORT_NUMERIC);
-            $c = array_slice($c, 0, $best);
-            $has = $c || isset($exam[$sid]);
-            $total = array_sum($c) + ($exam[$sid] ?? 0);
+            $c = $picks[$sid];
+            $has = $c['marks'] || isset($exam[$sid]);
+            $total = $c['sum'] + ($exam[$sid] ?? 0);
+            $noExam = $noExam || ($has && !isset($exam[$sid]) && result_types($pdo, $classId)['exam'] !== null);
             $g = $has ? grade_for($total, $scale) : null;
             $cum = $stats['cum'][$studentId][$sid] ?? null;
             $cg = $cum === null ? null : grade_for($cum, $scale);
-            $r = ['subject' => trim((string) $s['subject']), 'ca' => array_map('rc_num', $c), 'types' => (object) ($types[$sid] ?? []), 'has' => (bool) $has,
-                'ca_total' => $c ? rc_num(array_sum($c)) : '', 'exam' => isset($exam[$sid]) ? rc_num($exam[$sid]) : ($has ? '0' : ''), 'total' => $has ? rc_num($total) : '',
+            $r = ['subject' => trim((string) $s['subject']), 'ca' => result_ca_cells($c['marks'], $columns), 'types' => (object) ($types[$sid] ?? []), 'has' => (bool) $has,
+                'ca_total' => $c['marks'] ? rc_num($c['sum']) : '', 'exam' => isset($exam[$sid]) ? rc_num($exam[$sid]) : ($has ? '—' : ''), 'total' => $has ? rc_num($total) : '',
                 'grade' => (string) ($g['grade'] ?? ''), 'remark' => (string) ($g['remark'] ?? ''),
                 'high' => rc_num(result_highest_score($pdo, $past ? 'subjects' : $who, $classId, $sid, $session, $term, 'Exams', $best)),
                 'low' => rc_num($stats['sub'][$sid]['low'] ?? null), 'avg' => ($a = $stats['sub'][$sid]['avg'] ?? null) === null ? '' : rc_num(round($a, 1)),
@@ -505,7 +512,7 @@ if (!function_exists('rf_ready')) {
         }
         $avg = $n ? $sum / $n : null;
         $g = $avg === null ? null : grade_for($avg, $scale);
-        return ['rows' => $rows, 'f' => [
+        return ['rows' => $rows, 'heads' => $columns['heads'], 'no_exam' => $noExam, 'f' => [
             'total' => $n ? rc_num($sum) : '', 'total_possible' => $n ? (string) ($n * 100) : '', 'average' => $avg === null ? '' : rc_num(round($avg, 2)),
             'position' => rc_ordinal($stats['pos'][$studentId] ?? null), 'grade' => (string) ($g['grade'] ?? ''), 'grade_remark' => (string) ($g['remark'] ?? ''), 'subjects' => $n ? (string) $n : '',
             'class_average' => $stats['avg'] ? rc_num(round(array_sum($stats['avg']) / count($stats['avg']), 2)) : '',
@@ -523,7 +530,7 @@ if (!function_exists('rf_ready')) {
 
     /**
      * Everything one report card shows. $view: 'main', or 'second' for a card of the pupil's second (e.g. Islamiyyah) class.
-     * $o: school (school_info), days_opened, photos (address of the photo folder), logo (address), image (address of result-image.php)
+     * $o: school (school_info), photos (address of the photo folder), logo (address), image (address of result-image.php)
      * $student must already carry the term's classes (result_apply_term_classes).
      */
     function rc_card(PDO $pdo, array $student, string $session, int $term, bool $past, array $o, string $view = 'main'): array
@@ -539,7 +546,7 @@ if (!function_exists('rf_ready')) {
             $names[(int) $c['id']] = $c['class'];
             $section[(int) $c['id']] = (int) $c['section_id'];
         }
-        $main = $first ? rc_marks($pdo, $id, $first, $session, $term, $past, 'main') : ['rows' => [], 'f' => []];
+        $main = $first ? rc_marks($pdo, $id, $first, $session, $term, $past, 'main') : ['rows' => [], 'heads' => [], 'f' => []];
         $other = $second && $second !== $first ? rc_marks($pdo, $id, $second, $session, $term, $past, 'second') : null;
         $class = $first;
         if ($view === 'second' && $other) {
@@ -562,7 +569,7 @@ if (!function_exists('rf_ready')) {
         $bt = $born !== '' ? strtotime($born) : false;
         // Age at the end of that term; a past term without dates in the calendar leaves it out.
         $until = !empty($dates['end_date']) ? strtotime($dates['end_date']) : ($past ? 0 : time());
-        $opened = (int) ($o['days_opened'] ?? 0);
+        $opened = term_days_opened($pdo, $session, $term);
         $present = trim((string) ($info['days_present'] ?? ''));
         $sch = $o['school'] ?? [];
         $f = $main['f'] + [
@@ -573,7 +580,7 @@ if (!function_exists('rf_ready')) {
             'class_size' => (string) ($view === 'second' && !$past ? rc_second_size($pdo, $class) : result_class_size($pdo, $class, $session, $term, $past)),
             'term' => [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'][$term] ?? '', 'session' => $session,
             'term_ends' => rc_date($dates['end_date'] ?? ''), 'next_term' => rc_date($dates['next_start'] ?? ''),
-            'days_opened' => $opened ? (string) $opened : '', 'days_present' => $present,
+            'days_opened' => $opened ? (string) $opened : '—', 'days_present' => $present,
             'days_absent' => $opened && is_numeric($present) && $present <= $opened ? rc_num($opened - $present) : '',
             'class_teacher_name' => $class ? result_class_teacher_name($pdo, $class, 1, $session, $term, $past) : '',
             'assistant_name' => $class ? result_class_teacher_name($pdo, $class, 2, $session, $term, $past) : '',
@@ -609,7 +616,7 @@ if (!function_exists('rf_ready')) {
             $file = $kind === 'teacher' ? ($refs[$class] ?? '') : ($refs[0] ?? '');
             $img[$kind] = $file !== '' ? ($o['image'] ?? '') . $file : '';
         }
-        return ['id' => $id, 'f' => $f, 'notes' => $notes, 'main' => $main['rows'], 'second' => $other ? $other['rows'] : null, 'ratings' => $ratings, 'img' => $img];
+        return ['id' => $id, 'f' => $f, 'notes' => $notes, 'main' => $main['rows'], 'second' => $other ? $other['rows'] : null, 'no_exam' => !empty($main['no_exam']) || !empty($other['no_exam']), 'heads' => ['main' => $main['heads'], 'second' => $other['heads'] ?? []], 'ratings' => $ratings, 'img' => $img];
     }
 
     /**

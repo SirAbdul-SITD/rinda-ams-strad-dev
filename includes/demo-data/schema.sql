@@ -29,6 +29,8 @@ CREATE TABLE `academic_terms` (
   `term_id` tinyint(1) NOT NULL,
   `start_date` date NOT NULL,
   `end_date` date NOT NULL,
+  `days_opened` int(11) DEFAULT NULL,
+  `days_closed` int(11) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `session_term_unique` (`session`,`term_id`),

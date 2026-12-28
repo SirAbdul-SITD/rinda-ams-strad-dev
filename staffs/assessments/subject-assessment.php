@@ -70,7 +70,8 @@
     }
 
     .marks-table {
-      min-width: 1200px;
+      width: 100%;
+      min-width: calc(240px + 110px * var(--cols, 4));
       table-layout: fixed;
       border-collapse: separate;
       border-spacing: 0;
@@ -220,7 +221,7 @@
                         $assessment_types = $stmt_assessment_types->fetchAll(PDO::FETCH_ASSOC);
 
                         if (!$assessment_types) {
-                          echo "<div class='alert alert-danger'>No assessment types found for this class.</div>";
+                          echo mark_no_types($pdo, $class, false);
                         } else {
 
                           // Fetch students (FIXED precedence + backticks for `2ndClass_id`)
@@ -267,7 +268,7 @@
                             </h4>
 
                             <div class="table-responsive marks-table-wrap">
-                              <table class="table table-hover marks-table">
+                              <table class="table table-hover marks-table" style="--cols:<?= count($assessment_types) ?>">
                                 <thead>
                                   <tr>
                                     <th class="student-cell">Student Name</th>
@@ -299,7 +300,7 @@
                                       echo "<input type='hidden' name='term' value='" . htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') . "'>";
 
                                       echo "<div class='marks-cell'>";
-                                      echo "<input type='number' step='any' min='0' class='form-control marks-input' name='marks' value='" . htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $val, $student_full) . ">";
+                                      echo "<input type='text' class='form-control marks-input' name='marks' value='" . htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $val, $student_full) . ">";
                                       echo "<button type='submit' class='btn btn-sm btn-secondary marks-btn'>Save</button>";
                                       echo "</div>";
 

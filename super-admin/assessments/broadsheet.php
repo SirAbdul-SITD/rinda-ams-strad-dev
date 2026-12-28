@@ -121,7 +121,7 @@ rinda_ui_menu();
                       <td><?= $h($r['name']) ?></td>
                       <?php foreach ($data['subjects'] as $sid => $_): ?>
                         <td class="n"><?= $r['scores'][$sid] === null ? '<span class="text-muted">&ndash;</span>'
-                          : $h($num($r['scores'][$sid])) . ' <small class="text-muted">' . $h($r['grades'][$sid]) . '</small>' ?></td>
+                          : $h($num($r['scores'][$sid])) . ' <small class="text-muted">' . $h($r['grades'][$sid]) . '</small>' . (empty($r['no_exam'][$sid]) ? '' : '<sup title="Exam not entered">*</sup>') ?></td>
                       <?php endforeach; ?>
                       <td class="n"><strong><?= $h($num($r['total'])) ?></strong></td>
                       <td class="n"><?= $h($num($r['average'])) ?></td>
@@ -131,6 +131,7 @@ rinda_ui_menu();
                 </tbody>
               </table>
             </div>
+            <?php if (array_filter(array_column($data['students'], 'no_exam'))): ?><p class="text-muted mt-2 mb-0">* Exam not entered. The number is the C.A. alone.</p><?php endif; ?>
           <?php endif; ?>
         </div>
       </div>

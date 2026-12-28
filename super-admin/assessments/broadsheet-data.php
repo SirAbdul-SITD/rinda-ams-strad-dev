@@ -6,10 +6,12 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/grading.php';
 require_once __DIR__ . '/../../includes/result-class.php';
+require_once __DIR__ . '/../../includes/result-marks.php';
 
 /**
  * @return array{subjects: array<int,string>, students: list<array>, class: ?string}
- *   students[i] = [id, admission_no, name, scores => [subject_id => total|null], total, average, position, grades => [...]]
+ *   students[i] = [id, admission_no, name, scores => [subject_id => total|null], total, average, position, grades => [...],
+ *                  no_exam => [subject_id => true] where C.A. marks have no exam mark]
  */
 function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): array
 {
@@ -51,11 +53,12 @@ function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): a
         }
     }
 
+    $hasExam = result_types($pdo, $classId)['exam'] !== null;
     $out = [];
     foreach ($students as $s) {
         $sid = (int) $s['id'];
         $scores = [];
-        $grades = [];
+        $grades = $noExam = [];
         $sum = 0.0;
         $taken = 0;
         foreach ($subjects as $subId => $_) {
@@ -71,11 +74,14 @@ function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): a
             $scores[$subId] = $total;
             $band = grade_for($total, $scale);
             $grades[$subId] = $band ? $band['grade'] : '';
+            if ($hasExam && !isset($m['exam'])) {
+                $noExam[$subId] = true;
+            }
             $sum += $total;
             $taken++;
         }
         $out[] = ['id' => $sid, 'admission_no' => (string) $s['admission_no'], 'name' => $s['name'],
-            'scores' => $scores, 'grades' => $grades, 'total' => $sum, 'subjects_taken' => $taken,
+            'scores' => $scores, 'grades' => $grades, 'no_exam' => $noExam, 'total' => $sum, 'subjects_taken' => $taken,
             'average' => $taken ? $sum / $taken : null, 'position' => null];
     }
 

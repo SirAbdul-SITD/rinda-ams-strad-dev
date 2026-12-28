@@ -8,6 +8,7 @@ require_once '../settings.php';
 require_once __DIR__ . '/../../super-admin/includes/dash.php';
 require_once __DIR__ . '/../../includes/admin-permissions.php';
 require_once __DIR__ . '/../../includes/subject-teacher.php';
+require_once __DIR__ . '/../../includes/result-marks.php';
 
 if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -134,6 +135,7 @@ $markedSubjects = count(array_filter($subjects, fn($s) => (int) $s['marked_stude
 $noTeacher = count(array_filter($subjects, fn($s) => empty($s['teacher_name'])));
 $activeStudents = array_sum($studentsByClass);
 $studentsMarked = dash_int($pdo, 'SELECT COUNT(DISTINCT m.student_id) FROM assessment_marks m JOIN students s ON s.id = m.student_id AND s.status = 1 WHERE m.session = ? AND m.term = ?', [$viewSession, $viewTerm]);
+$allMarks = result_marks_done($pdo, $viewSession, $viewTerm);
 $infoDone = array_sum($infoByClass);
 $pct = fn(int $a, int $b) => $b > 0 ? round($a / $b * 100, 1) : 0.0;
 
@@ -143,6 +145,9 @@ if ($noTeacher) {
 }
 if ($totalSubjects && $markedSubjects < $totalSubjects) {
     $attention[] = ['level' => 'info', 'icon' => 'edit-3', 'href' => 'subjects.php', 'text' => dash_plural($totalSubjects - $markedSubjects, 'subject') . ' with no marks yet this term'];
+}
+if ($allMarks['no_exam']) {
+    $attention[] = ['level' => 'warning', 'icon' => 'alert-circle', 'href' => (admin_can($pdo, 'release_results') ? 'release-results.php?' : 'subjects.php?') . http_build_query(['session' => $viewSession, 'term' => $viewTerm]), 'text' => dash_plural($allMarks['no_exam'], 'student') . ' with C.A. marks but no exam mark'];
 }
 if ($activeStudents && $infoDone < $activeStudents) {
     $attention[] = ['level' => 'info', 'icon' => 'file-text', 'href' => 'add-remarks.php', 'text' => dash_plural($activeStudents - $infoDone, 'student') . ' without report-card details (attendance, remarks)'];
@@ -176,7 +181,7 @@ require __DIR__ . '/../includes/page-top.php';
 
         <div class="stats is-4">
           <?= dash_kpi('Subjects with marks', "$markedSubjects of $totalSubjects", $pct($markedSubjects, $totalSubjects) . '% started', 'edit-3', 'primary', 'subjects.php', $pct($markedSubjects, $totalSubjects)) ?>
-          <?= dash_kpi('Students with marks', "$studentsMarked of $activeStudents", $pct($studentsMarked, $activeStudents) . '% of active students', 'users', 'info', 'students.php', $pct($studentsMarked, $activeStudents)) ?>
+          <?= dash_kpi('Students with all marks', "{$allMarks['done']} of $activeStudents", $studentsMarked . ' have some marks', 'users', 'info', 'students.php', $pct($allMarks['done'], $activeStudents)) ?>
           <?= dash_kpi('Report-card details', "$infoDone of $activeStudents", 'Attendance, remarks and signatures', 'file-text', 'success', 'add-remarks.php', $pct($infoDone, $activeStudents)) ?>
           <?= dash_kpi('No teacher', number_format($noTeacher), $noTeacher ? 'Assign them below' : 'Every subject has a teacher', 'user-x', $noTeacher ? 'warning' : 'success', '#subjects') ?>
         </div>

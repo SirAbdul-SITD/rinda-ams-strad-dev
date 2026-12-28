@@ -6,27 +6,20 @@ require_once '../settings.php';
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
 
-function checkEmpty($input)
-{
-    return empty($input) ? "" : $input;
-}
-
-$student_id = checkEmpty($_POST['student_id']);
-$daysPresent = checkEmpty($_POST['daysPresent']);
-$startHeight = checkEmpty($_POST['startHeight']);
-$startWeight = checkEmpty($_POST['startWeight']);
-$officeHeld = checkEmpty($_POST['officeHeld']);
-$award = checkEmpty($_POST['award']);
-$endHeight = checkEmpty($_POST['endHeight']);
-$endWeight = checkEmpty($_POST['endWeight']);
-$contributions = checkEmpty($_POST['contributions']);
-$session = checkEmpty($_POST['session']);
-$term = checkEmpty($_POST['term']);
+require_once __DIR__ . '/../../includes/result-info.php';
+[$info, $wrong] = result_info_read($pdo, $_POST);
+['student_id' => $student_id, 'session' => $session, 'term' => $term, 'daysPresent' => $daysPresent, 'startHeight' => $startHeight, 'startWeight' => $startWeight,
+    'endHeight' => $endHeight, 'endWeight' => $endWeight, 'officeHeld' => $officeHeld, 'award' => $award, 'contributions' => $contributions] = $info;
 
 // Only a class teacher of the student's class may save its result details.
 require_once __DIR__ . '/staff-scope.php';
 if (!staff_can_remark_student($pdo, $user_id, $student_id, $session, $term)) {
     echo json_encode(['success' => false, 'message' => "You are not a class teacher of this student's class."]);
+    exit;
+}
+
+if ($wrong !== null) {
+    echo json_encode(['success' => false, 'message' => $wrong]);
     exit;
 }
 

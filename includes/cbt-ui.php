@@ -938,7 +938,7 @@ function cbt_ui_results(PDO $pdo, array $viewer, array $t): string
     $marked = array_filter($done, static fn($s) => !(int) $s['to_mark']);
     $avg = $marked ? array_sum(array_map($percent, $marked)) / count($marked) : null;
     $writing = count(array_filter($sheet, static fn($s) => $s['id'] !== null && $s['submitted_at'] === null));
-    $out = '<div class="stats">' . dash_kpi('Handed in', (string) count($done), 'of ' . cbt_ui_n(count($sheet), 'student'), 'check-circle', 'success') . dash_kpi('Average', $avg === null ? '-' : round($avg) . '%', $avg === null ? 'nothing marked yet' : 'highest ' . round(max(array_map($percent, $marked))) . '%, lowest ' . round(min(array_map($percent, $marked))) . '%', 'bar-chart-2', 'info')
+    $out = '<div class="stats">' . dash_kpi('Handed in', (string) count($done), 'of ' . cbt_ui_n(count($sheet), 'student'), 'check-circle', 'success') . dash_kpi('Average', $avg === null ? '-' : round($avg) . '%', $avg === null ? 'nothing marked yet' : ($waiting ? 'from ' . cbt_ui_n(count($marked), 'fully marked paper') . ", $waiting still to mark. Highest " : 'highest ') . round(max(array_map($percent, $marked))) . '%, lowest ' . round(min(array_map($percent, $marked))) . '%', 'bar-chart-2', 'info')
         . dash_kpi('To mark', (string) $waiting, $waiting ? ($waiting === 1 ? 'written answer is waiting' : 'written answers are waiting') : 'everything is marked', 'edit-3', $waiting ? 'warning' : 'success') . '</div>';
     $act = '';
     $say = '';
