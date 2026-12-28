@@ -383,7 +383,7 @@ return static function (DemoBuilder $d): void {
     $last = $d->terms[0]['start'];
     $lastDay = static fn(int $n): string => (new DateTimeImmutable($last))->modify('+' . (70 + $n) . ' days')->format('Y-m-d');
     $d->insert('elections', [
-        ['id' => 1, 'title' => 'Class captains ' . $d->prevSession, 'about' => null, 'classes' => null, 'opens_at' => $stamp($lastDay(0), '08:00'), 'closes_at' => $stamp($lastDay(2), '14:00'), 'status' => 'published', 'created_at' => $lastDay(-5) . ' 09:00:00'],
+        ['id' => 1, 'title' => 'Class captains ' . $d->prevSession, 'about' => null, 'classes' => json_encode([10, 11, 12, 13, 14]), 'opens_at' => $stamp($lastDay(0), '08:00'), 'closes_at' => $stamp($lastDay(2), '14:00'), 'status' => 'published', 'created_at' => $lastDay(-5) . ' 09:00:00'],
         ['id' => 2, 'title' => 'Prefects ' . $d->session, 'about' => "Read what each candidate says. Then vote for the students who will serve the school best.", 'classes' => json_encode([10, 11, 12, 13, 14]), 'opens_at' => $stamp($back(1), '08:00'),
             'closes_at' => $stamp($voteTo, '14:00'), 'status' => 'open', 'created_at' => $back(6) . ' 11:10:00'],
         ['id' => 3, 'title' => 'Sports captains', 'about' => null, 'classes' => json_encode([10, 11]), 'opens_at' => null, 'closes_at' => $stamp($next[6], '14:00'), 'status' => 'draft', 'created_at' => $back(1) . ' 12:15:00'],
