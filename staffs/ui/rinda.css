@@ -1034,7 +1034,7 @@ body:has(.att-bar) .toasts{bottom:84px}
   .btn-row>form{flex:1 1 calc(50% - .5rem)}.btn-row>.btn,.btn-row>.dropdown{flex:1 1 calc(50% - .5rem)}.btn-row>form>.btn,.btn-row>.dropdown>.btn{width:100%}
   .btn-row>.btn-primary:first-child{flex-basis:100%}
   .btn-row .btn{min-height:44px}
-  .kv{gap:.5rem 1rem}
+  .kv{gap:.5rem 1rem;grid-template-columns:minmax(0,42%) minmax(0,1fr)}.kv dt{overflow-wrap:anywhere}
   .wizard>.steps .current .step-of{display:inline}.wizard>.steps .current .number{display:none}
 }
 .rtoast .toast-undo{width:auto;min-height:32px;height:auto;margin:-5px 0;padding:0 .75rem;border:1px solid rgba(255,255,255,.4);color:#fff;font-size:.875rem;font-weight:600}

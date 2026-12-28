@@ -201,7 +201,7 @@ try {
                       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                       <input type="hidden" name="action" value="find_application">
                       <label class="sr-only" for="find-ref">Reference number</label>
-                      <input type="text" class="form-control mr-2 mb-2" id="find-ref" name="ref" required maxlength="60" autocomplete="off" placeholder="e.g. GHA_1720248555_AB12CD" style="min-width: 17em">
+                      <input type="text" class="form-control mr-2 mb-2" id="find-ref" name="ref" required maxlength="60" autocomplete="off" placeholder="Reference number" style="min-width: 17em">
                       <button type="submit" class="btn btn-outline-primary mb-2">Find application</button>
                     </form>
                   </div>

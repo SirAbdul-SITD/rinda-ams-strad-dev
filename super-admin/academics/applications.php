@@ -253,7 +253,7 @@
                           $onlyStatus = ($_GET['status'] ?? '') === 'Submitted' ? 'Submitted' : '';
                           $sql = "SELECT a.*, CONCAT(a.student_firstName, ' ', a.student_lastName) AS student_name, CONCAT(a.father_firstName, ' ', a.father_lastName) AS father_name, CONCAT(a.mother_firstName, ' ', a.mother_lastName) AS mother_name, c.class
             FROM applications a
-            INNER JOIN classes c ON a.class_id = c.id" . ($onlyStatus !== '' ? ' WHERE a.status = :only' : '');
+            INNER JOIN classes c ON a.class_id = c.id" . ($onlyStatus !== '' ? ' WHERE a.status = :only' : '') . ' ORDER BY a.apply_datetime DESC, a.id DESC';
                           $stmt = $pdo->prepare($sql);
                           $stmt->execute($onlyStatus !== '' ? [':only' => $onlyStatus] : []);
                           $applications = $stmt->fetchAll(PDO::FETCH_ASSOC);

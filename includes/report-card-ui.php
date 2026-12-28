@@ -96,7 +96,7 @@ if (!function_exists('rf_page')) {
         return $p;
     }
 
-    function rf_back(string $type, string $msg, string $to = 'result-format.php'): void
+    function rf_back(string $type, string $msg, string $to = 'result-format.php#top'): void
     {
         $_SESSION['rf_flash'] = [$type, $msg];
         header('Location: ' . $to);

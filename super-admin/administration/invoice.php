@@ -124,7 +124,6 @@ if (!$invoiceCheck->fetchColumn()) {
               </div>
               <div class="col-auto">
                 <button type="button" class="btn btn-secondary" onclick="printDiv('invoice')">Print</button>
-                <button type="button" class="btn btn-primary">Pay</button>
               </div>
             </div>
             <div class="card shadow">

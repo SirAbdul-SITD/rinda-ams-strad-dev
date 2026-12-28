@@ -303,7 +303,7 @@
 
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label for="referrer">How did you know about GHA? *</label>
+                                                        <label for="referrer">How did you hear about <?= htmlspecialchars((string) (($SCH['name'] ?? '') ?: 'the school'), ENT_QUOTES, 'UTF-8') ?>? *</label>
                                                         <textarea id="referrer" name="referrer" class="form-control required"></textarea>
                                                     </div>
                                                 </div>
@@ -311,10 +311,10 @@
 
 
                                             <div class="row">
-                                                <!-- Reason(s) for joining GHA  -->
+                                                <!-- Reason(s) for joining the school -->
                                                 <div class="col-md-12">
                                                     <div class="form-group">
-                                                        <label for="rfj">Reason(s) for joining GHA *</label>
+                                                        <label for="rfj">Reason(s) for joining <?= htmlspecialchars((string) (($SCH['name'] ?? '') ?: 'the school'), ENT_QUOTES, 'UTF-8') ?> *</label>
                                                         <textarea id="rfj" name="rfj" class="form-control required"></textarea>
                                                     </div>
                                                 </div>
@@ -375,7 +375,7 @@
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label for="student_learning_disorder">Any Leaning difficulty? *</label>
+                                                        <label for="student_learning_disorder">Any learning difficulty? *</label>
                                                         <textarea id="student_learning_disorder" name="student_learning_disorder" class="form-control required"></textarea>
                                                     </div>
                                                 </div>
@@ -527,7 +527,7 @@
                                                     the rejection of your application or termination of enrollment if discovered at a later date.
                                                 </li>
                                                 <li>
-                                                    <strong>Application Fee:</strong> A non-refundable application fee will be upon
+                                                    <strong>Application Fee:</strong> A non-refundable application fee is due upon
                                                     submission of this application. Payment details will be provided upon completion of the form.
                                                 </li>
                                                 <li>
@@ -573,7 +573,7 @@
                                             </ol>
 
                                             <p>Kindly review and confirm the accuracy of the provided information, ensuring it is free from
-                                                errors. Select "Finish" to proceed with adding a new student or "Previous" to review the input.
+                                                errors. Select "Finish" to send the application or "Previous" to review the input.
                                             </p>
 
                                             <input id="acceptTerms" name="acceptTerms" type="checkbox" class="required"> <label for="acceptTerms">Information is accurate.</label>
@@ -600,7 +600,7 @@
                         <div class="modal-header justify-content-center">
                             <h5 class="modal-title text-center" id="successModalTitle">Application Form Submitted</h5>
                         </div>
-                        <div class="modal-body">Your Application Was Submitted Successfully, Please Make the <span id='amount'></span> non-refundable application fee payment to <?= htmlspecialchars((string) ($SCH['bank_sentence'] ?? ''), ENT_QUOTES, 'UTF-8') ?>.</div>
+                        <div class="modal-body">Your Application Was Submitted Successfully, Please Make the &#8358;<span id='amount'></span> non-refundable application fee payment to <?= htmlspecialchars((string) ($SCH['bank_sentence'] ?? ''), ENT_QUOTES, 'UTF-8') ?>.</div>
                         <div class="modal-footer">
                             <a href="application-status.php" class=" w-100">
                                 <button type="button" class="btn mb-2 btn-primary w-100">View Application Status</button>
@@ -1489,7 +1489,6 @@
                         // },
                         success: function(response) {
                             if (response.success) {
-                                displayPopup(response.message, true);
                                 document.getElementById("amount").innerText = response.amount || ''; // Settings > School & Term > Application fee
                                 $('#successModal').modal({
                                     backdrop: 'static',

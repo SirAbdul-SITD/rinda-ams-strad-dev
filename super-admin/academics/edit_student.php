@@ -351,7 +351,7 @@ $pickup_number3 = (string) $student['pickup_number3'];
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
-                            <label for="disorder">Any Leaning difficulty?</label>
+                            <label for="disorder">Any learning difficulty?</label>
                             <textarea id="disorder" name="disorder" class="form-control"><?= e($disorder) ?></textarea>
                           </div>
                         </div>

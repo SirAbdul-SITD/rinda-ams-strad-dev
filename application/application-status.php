@@ -101,7 +101,7 @@ if ($application_info['status'] == 'Initiated') {
 } elseif ($application_info['status'] == 'Submitted') {
   $progress = 40;
   $color = 'black';
-  $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of $amount to {$SCH['bank_sentence']}. Thank you for choosing us.";
+  $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of ₦$amount to {$SCH['bank_sentence']}. Thank you for choosing us.";
 } elseif ($application_info['status'] == 'Paid') {
   $progress = 60;
   $color = 'blue';
@@ -249,9 +249,14 @@ if ($application_info['status'] == 'Initiated') {
                           </div>
                         </div>
                         <div class="col">
+                          <?php // This address and these numbers belong to the first school; any other school shows its own saved address.
+                          if (school_info_is_first_school($SCH['name'] ?? '')): ?>
                           <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>No. 1 JD Abubakar Close, Harmony Estate, Off Panaf Drive, Dawaki Abuja</p>
                           <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+234 809 907 2019</p>
                           <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+234 905 140 9256</p>
+                          <?php elseif (trim((string) ($SCH['address'] ?? '')) !== ''): ?>
+                          <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i><?= htmlspecialchars((string) $SCH['address'], ENT_QUOTES, 'UTF-8') ?></p>
+                          <?php endif; ?>
                           <p class="mb-2"><i class="fa fa-envelope me-3"></i><?= htmlspecialchars($SCH['email']) ?></p>
                         </div>
                       </div>

@@ -305,7 +305,7 @@ if (!$student) {
                         </div>
                         <div class="col-md-6">
                           <div class="form-group">
-                            <label for="disorder">Any Leaning difficulty? *</label>
+                            <label for="disorder">Any learning difficulty? *</label>
                             <textarea id="disorder" name="disorder" class="form-control "><?= e((string) $disorder) ?></textarea>
                           </div>
                         </div>

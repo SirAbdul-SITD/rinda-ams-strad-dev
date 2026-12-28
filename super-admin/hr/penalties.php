@@ -503,7 +503,7 @@
             data: 'amount',
             name: 'amount',
             render: function (data) {
-              return data ? '₦' + parseFloat(data).toFixed(2) : '₦0.00';
+              return '₦' + (parseFloat(data) || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             }
           },
           {
@@ -670,7 +670,7 @@
               $('#view_staff_phone').val(penalty.phone);
               $('#view_type').val(penalty.type_name);
               $('#view_description').val(penalty.description);
-              $('#view_amount').val('₦' + parseFloat(penalty.amount).toFixed(2));
+              $('#view_amount').val('₦' + (parseFloat(penalty.amount) || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
               $('#view_date').val(moment(penalty.date).format('MMM D, YYYY'));
               $('#view_status').val(penalty.status.charAt(0).toUpperCase() + penalty.status.slice(1));
 

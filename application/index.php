@@ -281,7 +281,7 @@ $schoolName = htmlspecialchars((string) ($SCH['name'] ?? 'Rinda AMS'), ENT_QUOTE
                             <div class="modal-body">
                                 <p>Enter your application reference number (sent to your email when you started the application) and the same email address.</p>
                                 <label for="ref" class="small mb-1">Reference number</label>
-                                <input type="text" name="ref" id="ref" class="form-control w-100 mb-3" required placeholder="e.g. GHA_1720248555" autocomplete="off">
+                                <input type="text" name="ref" id="ref" class="form-control w-100 mb-3" required placeholder="Reference number" autocomplete="off">
                                 <label for="status_email" class="small mb-1">Email address</label>
                                 <input type="email" name="email" id="status_email" class="form-control w-100" required placeholder="example@email.com">
                             </div>
