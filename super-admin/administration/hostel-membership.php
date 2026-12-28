@@ -6,6 +6,7 @@ $activePage = 'hostel-membership';
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/fee-ledger.php';
+require_once __DIR__ . '/../../includes/school-refs.php';
 
 // ---- CSRF ----
 if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
@@ -55,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $ins = $pdo->prepare("INSERT INTO fees_invoices (fee_id, invoice_ref, student_id, class_id, type, amount, validity, session, term, updated_by)
                     VALUES (0, ?, ?, ?, 'Hostel', ?, 'Per Term', ?, ?, ?)");
                 foreach ($due as $d) {
-                    $ins->execute(['GHA_inv' . time() . bin2hex(random_bytes(3)), (int) $d['id'], (int) $d['class_id'], $amount, $curr_session, $term, (int) $user_id]);
+                    $ins->execute([new_invoice_ref($pdo), (int) $d['id'], (int) $d['class_id'], $amount, $curr_session, $term, (int) $user_id]);
                 }
                 $pdo->commit();
                 $flash = ['type' => 'success', 'message' => $due
