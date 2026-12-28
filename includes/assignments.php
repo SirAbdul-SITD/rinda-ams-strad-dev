@@ -591,6 +591,15 @@ if (!function_exists('asg_ensure')) {
               WHERE ps.parent_id = ? AND ps.status = 1 AND s.status = 1 ORDER BY s.firstName");
         $st->execute([$parentId]);
         $kids = $st->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($kids as &$k) {
+            $k['assignments'] = asg_for_student($pdo, $k);
+        }
+        return $kids;
+    }
+
+    /** The homework of one pupil ($k: id, class_id, 2ndClass_id), with their mark and what they handed in. */
+    function asg_for_student(PDO $pdo, array $k): array
+    {
         $q = $pdo->prepare("SELECT a.*, sb.subject, CONCAT(t.first_name, ' ', t.last_name) AS teacher, x.status AS my_status, x.score AS my_score, x.comment AS my_comment,
                     u.id AS sub_id, u.file_name AS sub_name, u.note AS sub_note, u.submitted_at AS sub_at
                FROM assignments a JOIN subjects sb ON sb.id = a.subject_id LEFT JOIN staffs t ON t.id = a.teacher_id
@@ -600,11 +609,8 @@ if (!function_exists('asg_ensure')) {
               ORDER BY a.due_date < CURDATE(), CASE WHEN a.due_date < CURDATE() THEN NULL ELSE a.due_date END, a.due_date DESC, a.id DESC");
         // Homework set in an earlier year for last year's pupils of the class is not this child's.
         [$session] = asg_current_term($pdo);
-        foreach ($kids as &$k) {
-            $q->execute([(int) $k['id'], (int) $k['id'], (int) $k['class_id'], (int) $k['2ndClass_id'], $session]);
-            $k['assignments'] = $q->fetchAll(PDO::FETCH_ASSOC);
-        }
-        return $kids;
+        $q->execute([(int) $k['id'], (int) $k['id'], (int) $k['class_id'], (int) $k['2ndClass_id'], $session]);
+        return $q->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /** True if the parent has an active child in the assignment's class. */
@@ -670,7 +676,7 @@ if (!function_exists('asg_ensure')) {
      * A parent hands in (or replaces) a pupil's work. Ticks "Handed in" (or "late")
      * on the marking sheet when the teacher has not set a status yet.
      */
-    function asg_submit(PDO $pdo, array $row, int $studentId, int $parentId, ?array $file, string $note): void
+    function asg_submit(PDO $pdo, array $row, int $studentId, ?int $parentId, ?array $file, string $note): void
     {
         if (asg_is_marked($pdo, (int) $row['id'], $studentId)) {
             throw new RuntimeException('This has already been marked, so it can no longer be changed.');
@@ -729,7 +735,7 @@ if (!function_exists('asg_ensure')) {
                 $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)')
                     ->execute([(int) $row['teacher_id'], 'Homework handed in: ' . $row['title'],
                         $who . ' (' . trim((string) $row['class']) . ') ' . ($old ? 'replaced their work' : 'handed in work') . ' for "' . $row['title'] . '" (' . trim((string) $row['subject']) . "):\n"
-                        . $name . ($note !== '' ? "\n\nNote from the parent: " . $note : '') . "\n\nOpen Assignments to see it and give a score."]);
+                        . $name . ($note !== '' ? "\n\nNote from the " . ($parentId ? 'parent' : 'student') . ': ' . $note : '') . "\n\nOpen Assignments to see it and give a score."]);
                 require_once __DIR__ . '/push.php';
                 push_staff_inbox($pdo, [$row['teacher_id']]);
             } catch (PDOException $e) {

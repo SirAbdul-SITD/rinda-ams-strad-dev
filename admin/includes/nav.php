@@ -4,6 +4,7 @@
  * Addresses are written from the admin/ folder.
  */
 require_once __DIR__ . '/../../includes/admin-permissions.php';
+require_once __DIR__ . '/../../includes/student-portal.php';
 $canGrade = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'grading');
 $canFormat = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'result_format');
 $canRelease = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'release_results');
@@ -48,6 +49,7 @@ return [
              'match' => ['academics/parent.php', 'academics/add_parent.php', 'academics/edit_parent.php', 'academics/link-student.php', 'academics/manage_parents.php',
                          'academics/message-parent.php', 'academics/register_parent.php', 'academics/add_student_parent.php']],
             ['label' => 'Disable Students', 'href' => 'academics/disable-student.php', 'icon' => 'slash'],
+            ...sp_school_menu($GLOBALS['pdo'] ?? null, 'admin', 'academics'),
         ]],
 
         'assessments' => ['label' => 'Assessments', 'icon' => 'check-circle', 'menu' => array_merge([
@@ -80,6 +82,7 @@ return [
             ['label' => 'Add material', 'href' => 'resources/upload.php', 'icon' => 'plus'],
             ['heading' => 'Homework'],
             ['label' => 'Assignments', 'href' => 'academics/assignments.php', 'icon' => 'clipboard', 'match' => ['academics/assignment-file.php']],
+            ...sp_school_menu($GLOBALS['pdo'] ?? null, 'admin', 'learning'),
         ]],
 
         'profile' => ['label' => 'My account', 'short' => 'Account', 'icon' => 'user', 'foot' => true, 'menu' => [

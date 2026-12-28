@@ -3,6 +3,7 @@
  * The whole menu of the staff (teacher) portal, in one place (see includes/ui.php).
  * Addresses are written from the staffs/ folder.
  */
+require_once __DIR__ . '/../includes/student-portal.php';
 return [
     'home' => 'academics/index.php',
 
@@ -11,7 +12,7 @@ return [
         ['label' => 'Classes', 'icon' => 'users', 'href' => 'academics/classes.php',
          'match' => ['academics/students.php', 'academics/student.php', 'academics/subjects.php', 'academics/mark_attendance.php', 'academics/view_attendance.php', 'academics/timetable.php']],
         ['label' => 'Marks', 'icon' => 'check-circle', 'href' => 'assessments/index.php', 'match' => ['assessments/']],
-        ['label' => 'Messages', 'icon' => 'mail', 'href' => 'academics/messages.php', 'badge' => 'messages', 'match' => ['academics/message-class.php']],
+        ['label' => 'Messages', 'icon' => 'mail', 'href' => 'academics/messages.php', 'badge' => 'all_messages', 'match' => ['academics/message-class.php']],
     ],
 
     // The Control Panel (the grid button in the top bar): name, icon, address, section it stands for.
@@ -33,6 +34,7 @@ return [
             ['label' => 'My Classes', 'href' => 'academics/classes.php', 'icon' => 'home'],
             ['label' => 'My Timetable', 'href' => 'academics/timetable.php', 'icon' => 'clock'],
             ['label' => 'Mark Student Attendance', 'href' => 'academics/mark_attendance.php', 'icon' => 'calendar', 'match' => ['academics/view_attendance.php']],
+            ...sp_school_menu($GLOBALS['pdo'] ?? null, 'staffs', 'academics', (int) ($GLOBALS['user_id'] ?? 0)),
             ['heading' => 'Whole school'],
             ['label' => 'All Students', 'href' => 'academics/all-students.php', 'icon' => 'users'],
             ['label' => 'All Subjects', 'href' => 'academics/all-subjects.php', 'icon' => 'server'],
@@ -66,11 +68,14 @@ return [
             ['label' => 'Add material', 'href' => 'resources/upload.php', 'icon' => 'plus'],
             ['heading' => 'Homework'],
             ['label' => 'Assignments', 'href' => 'assessments/assignments.php', 'icon' => 'clipboard'],
+            ...sp_school_menu($GLOBALS['pdo'] ?? null, 'staffs', 'learning'),
         ]],
 
-        'messages' => ['label' => 'Messages', 'icon' => 'mail', 'badge' => 'messages', 'menu' => [
-            ['label' => 'Inbox', 'href' => 'academics/messages.php', 'icon' => 'inbox'],
+        'messages' => ['label' => 'Messages', 'icon' => 'mail', 'badge' => 'all_messages', 'menu' => [
+            ['label' => 'Inbox', 'href' => 'academics/messages.php', 'icon' => 'inbox']
+                + (($GLOBALS['pdo'] ?? null) instanceof PDO && sp_feature($GLOBALS['pdo'], 'messages') ? ['badge' => 'messages'] : []),
             ['label' => 'Message a class', 'href' => 'academics/message-class.php', 'icon' => 'send'],
+            ...sp_school_menu($GLOBALS['pdo'] ?? null, 'staffs', 'messages'),
             ['label' => 'Help Requests', 'href' => 'academics/support.php', 'icon' => 'life-buoy'],
         ]],
 

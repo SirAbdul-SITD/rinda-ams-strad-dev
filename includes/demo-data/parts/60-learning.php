@@ -399,7 +399,7 @@ return static function (DemoBuilder $d): void {
         $by = $teacher === null ? $d->demoSuper : ($name === null ? $d->demoStaff : $subject[$class][$name]['teacher_id']);
         $rows[] = ['title' => $title, 'file_name' => $file === '' ? $title : substr($file, 5), 'file_path' => $file === '' ? '' : 'demo-files/' . $file, 'type' => $file === '' ? 'note' : $kinds[substr($file, -3)],
             'size' => $file === '' ? null : (int) @filesize($samples . $file), 'folder' => null, 'uploaded_by' => $by, 'permission' => $who === 'management' ? 'private' : 'public', 'uploaded_at' => $when,
-            'class' => $class ? $d->classes[$class]['class'] : null, 'subject' => $name, 'for_teachers' => $who === 'management' ? 0 : 1, 'for_parents' => $who === 'parents' ? 1 : 0, 'for_students' => 0,
+            'class' => $class ? $d->classes[$class]['class'] : null, 'subject' => $name, 'for_teachers' => $who === 'management' ? 0 : 1, 'for_parents' => $who === 'parents' ? 1 : 0, 'for_students' => $who === 'parents' ? 1 : 0,
             'audience' => $who, 'uploader_type' => $teacher === null ? 'super-admin' : 'staff', 'description' => $about, 'content' => $m[10] ?? null, 'topic' => $topic, 'term' => $t, 'week' => $w];
     }
     usort($rows, static fn($a, $b) => strcmp($a['uploaded_at'], $b['uploaded_at']));

@@ -237,7 +237,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     $isOnline = isset($_POST['is_online']) ? 1 : 0;
     $isNotice = isset($_POST['is_notice']) ? 1 : 0;
 
-    // Notice readers. There is no student portal, so the form offers Staff and Parents only;
+    // Notice readers. The form offers Students only while the student portal is on;
     // editing an event leaves an existing notice's students value as it was.
     $students = (isset($_POST['readers']) && is_array($_POST['readers']) && in_array('students', $_POST['readers'], true)) ? 1 : 0;
     $staffs = (isset($_POST['readers']) && is_array($_POST['readers']) && in_array('staffs', $_POST['readers'], true)) ? 1 : 0;
@@ -391,6 +391,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                         $staffs,
                         $parents
                     ];
+                    require_once __DIR__ . '/../../includes/student-portal.php';
+                    if (sp_ready($pdo)) { // only then the form offers Students
+                        $nSet .= ", students = ?";
+                        $nArgs[] = $students;
+                    }
                     if ($N_HAS_SESSION) {
                         $nSet .= ", session = ?";
                         $nArgs[] = $ACTIVE_SESSION;
@@ -922,6 +927,13 @@ foreach ($allEvents as $ev) {
                                                 value="parents" id="parentsCheck">
                                             <label class="form-check-label" for="parentsCheck">Parents</label>
                                         </div>
+                                        <?php require_once __DIR__ . '/../../includes/student-portal.php'; if (sp_ready($pdo)): ?>
+                                        <div class="form-check ml-4">
+                                            <input type="checkbox" class="form-check-input" name="readers[]"
+                                                value="students" id="studentsCheck">
+                                            <label class="form-check-label" for="studentsCheck">Students</label>
+                                        </div>
+                                        <?php endif; ?>
                                     </div>
                                     <small class="form-text text-muted">Select at least one reader group</small>
                                 </div>
@@ -1152,10 +1164,11 @@ foreach ($allEvents as $ev) {
                             $('#noticeReadersGroup').show();
                             $('#staffsCheck').prop('checked', parseInt(event.staffs) === 1);
                             $('#parentsCheck').prop('checked', parseInt(event.parents) === 1);
+                            $('#studentsCheck').prop('checked', parseInt(event.students) === 1);
                         } else {
                             $('#isNotice').prop('checked', false);
                             $('#noticeReadersGroup').hide();
-                            $('#staffsCheck,#parentsCheck').prop('checked', false);
+                            $('#staffsCheck,#parentsCheck,#studentsCheck').prop('checked', false);
                         }
 
                         $('#formAction').val('update_event');

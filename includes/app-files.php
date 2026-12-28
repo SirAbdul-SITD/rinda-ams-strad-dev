@@ -12,7 +12,7 @@ require_once __DIR__ . '/ui.php';
 function app_names(string $portal): array
 {
     $school = trim((string) get_school_name()) ?: 'Rinda AMS';
-    $what = ['super-admin' => 'Owner', 'admin' => 'Admin', 'staffs' => 'Staff', 'parent' => 'Parents'][$portal] ?? '';
+    $what = ['super-admin' => 'Owner', 'admin' => 'Admin', 'staffs' => 'Staff', 'parent' => 'Parents', 'student' => 'Students'][$portal] ?? '';
     $words = preg_split('/\s+/', $school) ?: [$school];
     $short = mb_strlen($school) <= 12 ? $school : (mb_strlen($words[0]) >= 3 ? $words[0] : mb_substr($school, 0, 12));
     return ['name' => "$school $what", 'short' => mb_substr($short, 0, 12) . ($portal === 'parent' ? '' : " $what")];
@@ -20,6 +20,7 @@ function app_names(string $portal): array
 
 function app_logo(string $portal): string
 {
+    $portal = $portal === 'student' ? 'super-admin' : $portal; // the student portal has no copy of its own
     $f = dirname(__DIR__) . "/$portal/assets/images/logo.jpg";
     return is_file($f) ? $f : '';
 }
@@ -68,6 +69,14 @@ function app_file(string $portal): void
         case 'icon':
             $s = (int) ($_GET['s'] ?? 192);
             app_icon($portal, in_array($s, [96, 180, 192, 512], true) ? $s : 192, !empty($_GET['m']));
+            return;
+        case 'logo': // the student portal shows the school's one logo from here
+            $f = app_logo($portal);
+            header('Content-Type: image/jpeg');
+            header('Cache-Control: public, max-age=604800');
+            if ($f !== '') {
+                readfile($f);
+            }
             return;
         case 'offline':
             header('Content-Type: text/html; charset=utf-8');

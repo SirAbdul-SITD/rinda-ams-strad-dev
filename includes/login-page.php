@@ -15,6 +15,7 @@
  *     'csrf'     => $csrfToken,
  *     'redirect' => 'academics/',              // after login, if the server names none
  *     'links'    => [['href' => 'forgot-password.php', 'label' => 'Forgot password?']],
+ *     'id' => ['label' => 'Admission number', ...],   // when people do not sign in with an email (student portal)
  *     'edge'     => 'torn',                    // join between the halves: 'torn' (default) or 'wave'
  *     // Another page in the same design (e.g. parent sign-up): your own card and script
  *     // instead of the sign-in form.
@@ -76,7 +77,10 @@ if (!function_exists('render_login_page')) {
             static fn($c) => preg_match('/^#[0-9a-f]{6}$/i', (string) $c) ? $c : '#1A66E0',
             array_pad($o['palette'] ?? [], 3, '#1A66E0')
         );
-        $logo = 'assets/images/logo.jpg?v=' . rawurlencode(school_logo_version());
+        $logo = ($o['logo'] ?? 'assets/images/logo.jpg?v=') . rawurlencode(school_logo_version());
+        // What people sign in with: an email and password, unless the page says otherwise.
+        $id = ($o['id'] ?? []) + ['label' => 'Email address', 'hint' => 'you@example.com', 'type' => 'email', 'mode' => 'email', 'secret' => 'Password',
+            'secret_hint' => 'Your password', 'secret_mode' => 'text', 'keep' => 'Stay logged in', 'missing' => 'Please enter both your email and password.'];
         $links = $o['links'] ?? [];
         $redirect = (string) ($o['redirect'] ?? 'dashboard/');
         $edge = ($o['edge'] ?? 'torn') === 'wave' ? 'wave' : 'torn';
@@ -464,16 +468,16 @@ if (!function_exists('render_login_page')) {
       <div>
         <input type="hidden" name="csrf_token" id="csrf_token" value="<?= $e($o['csrf'] ?? '') ?>">
         <div class="field">
-          <label for="inputEmail">Email address</label>
+          <label for="inputEmail"><?= $e($id['label']) ?></label>
           <div class="box">
-            <input type="email" id="inputEmail" name="email" placeholder="you@example.com" autocomplete="username" inputmode="email" required autofocus>
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6l9 7 9-7"/></svg>
+            <input type="<?= $e($id['type']) ?>" id="inputEmail" name="email" placeholder="<?= $e($id['hint']) ?>" autocomplete="username" inputmode="<?= $e($id['mode']) ?>" autocapitalize="none" spellcheck="false" required autofocus>
+            <?php if ($id['type'] === 'email'): ?><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6l9 7 9-7"/></svg><?php else: ?><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8.500" cy="10.500" r="2.200"/><path d="M5 16.500a3.800 3.800 0 0 1 7 0M15 9.500h4M15 13.500h4"/></svg><?php endif; ?>
           </div>
         </div>
         <div class="field">
-          <label for="inputPassword">Password</label>
+          <label for="inputPassword"><?= $e($id['secret']) ?></label>
           <div class="box">
-            <input type="password" id="inputPassword" name="password" placeholder="Your password" autocomplete="current-password" required>
+            <input type="password" id="inputPassword" name="password" placeholder="<?= $e($id['secret_hint']) ?>" autocomplete="current-password" inputmode="<?= $e($id['secret_mode']) ?>" required>
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
             <button type="button" class="eye" id="togglePw" aria-label="Show password" aria-pressed="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="eyeShape" d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path id="eyeSlash" d="M3 3l18 18" style="display:none"/></svg>
@@ -485,11 +489,11 @@ if (!function_exists('render_login_page')) {
       <?php if ($demoLogin): ?>
         <button type="button" id="demoFill" data-email="<?= $e($demoLogin[0]) ?>" data-password="<?= $e($demoLogin[1]) ?>"
           style="width:100%;margin:0 0 14px;padding:12px 14px;border:1.5px dashed currentColor;border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;line-height:1.45">
-          <b>Try the demo</b><br><span style="overflow-wrap:anywhere"><?= $e($demoLogin[0]) ?></span><br>Password: <?= $e($demoLogin[1]) ?>
+          <b>Try the demo</b><br><span style="overflow-wrap:anywhere"><?= $e($demoLogin[0]) ?></span><br><?= $e($id['secret']) ?>: <?= $e($demoLogin[1]) ?>
         </button>
       <?php endif; ?>
       <div class="row">
-        <label class="toggle"><input type="checkbox" id="rememberMe" name="remember_me" value="1"><span class="t"></span>Stay logged in</label>
+        <label class="toggle"><input type="checkbox" id="rememberMe" name="remember_me" value="1"><span class="t"></span><?= $e($id['keep']) ?></label>
         <?php foreach ($links as $l): if (!empty($l['inline'])): ?>
           <a href="<?= $e($l['href']) ?>"><?= $e($l['label']) ?></a>
         <?php endif; endforeach; ?>
@@ -613,7 +617,7 @@ if (!function_exists('render_login_page')) {
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var email = document.getElementById('inputEmail').value.trim(), password = pw.value;
-    if (!email || !password) { say('Please enter both your email and password.'); (email ? pw : document.getElementById('inputEmail')).focus(); return; }
+    if (!email || !password) { say(<?= json_encode($id['missing'], JSON_HEX_TAG | JSON_HEX_AMP) ?>); (email ? pw : document.getElementById('inputEmail')).focus(); return; }
     busy(true); say('');
     var body = new URLSearchParams();
     body.append('email', email); body.append('password', password);

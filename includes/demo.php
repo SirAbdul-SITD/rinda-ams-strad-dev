@@ -1,6 +1,6 @@
 <?php
 /**
- * Public demo logins: four accounts anyone may use to try Rinda.
+ * Public demo logins: five accounts anyone may use to try Rinda.
  *
  * They can use the school's pages, but the server refuses, for them:
  *  - saving anything in Settings, and opening the settings pages kept for the main account;
@@ -26,6 +26,8 @@ if (!function_exists('demo_active')) {
     ]);
     /** Not a secret: the demo website shows it on its sign-in pages. */
     define('DEMO_PASSWORD', 'RindaDemo1');
+    /** The demo student signs in with an admission number and this PIN. */
+    define('DEMO_PIN', '274913');
     /** Seconds given to pages that are still saving something before the data is swapped. */
     define('DEMO_PAUSE', 3);
 
@@ -190,7 +192,7 @@ if (!function_exists('demo_active')) {
         if (!demo_active()) {
             return ''; // not signed in: the portals ask for that themselves
         }
-        if (!preg_match('#^(super-admin|admin|staffs|parent)/(.+)$#', $page, $m)) {
+        if (!preg_match('#^(super-admin|admin|staffs|parent|student)/(.+)$#', $page, $m)) {
             return '';
         }
         [, $portal, $path] = $m;
@@ -216,6 +218,9 @@ if (!function_exists('demo_active')) {
         // May be looked at, not saved.
         if (strncmp($path, 'settings/', 9) === 0 || $path === 'hr/payroll-settings.php' || $path === 'assessments/grading.php') {
             return 'Settings cannot be changed in the demo.';
+        }
+        if (preg_match('#^(academics/student-pins|dashboard/student-pin|change-pin)\.php$#', $path)) {
+            return 'Student PINs cannot be made or changed in the demo.';
         }
         if (preg_match('#^((change|forgot|reset)[-_]password\.php|profile/(index|settings|edit_profile|profile)\.php|push\.php)$#', $path)) {
             return 'This demo account is shared, so its details and password cannot be changed.';
@@ -254,6 +259,15 @@ if (!function_exists('demo_active')) {
     /** [email, password] to show on a portal's sign-in page ($folder: parent, staffs, admin, super-admin), or null. */
     function demo_login_offer(string $folder): ?array
     {
+        if ($folder === 'student') {
+            try {
+                // the account the demo school was made with (includes/demo-data/parts/80-student-portal.php)
+                $row = demo_on() ? create_pdo()->query("SELECT s.admission_no, a.pin_hash FROM student_accounts a JOIN students s ON s.id = a.student_id WHERE a.set_by = 'Demo login' LIMIT 1")->fetch(PDO::FETCH_ASSOC) : null;
+                return $row && password_verify(DEMO_PIN, (string) $row['pin_hash']) ? [(string) $row['admission_no'], DEMO_PIN] : null;
+            } catch (Throwable $e) {
+                return null;
+            }
+        }
         $portal = $folder === 'staffs' ? 'staff' : $folder;
         if (!isset(DEMO_LOGINS[$portal]) || !demo_on()) {
             return null;
@@ -291,7 +305,7 @@ if (!function_exists('demo_active')) {
         require_once __DIR__ . '/session-check.php';
         http_response_code(403);
         header('Cache-Control: no-store');
-        if (account_request_is_ajax() || !preg_match('#^(super-admin|admin|staffs|parent)/(?!register_parent)#', demo_page())) {
+        if (account_request_is_ajax() || !preg_match('#^(super-admin|admin|staffs|parent|student)/(?!register_parent)#', demo_page())) {
             header('Content-Type: application/json; charset=utf-8');
             header('X-Rinda-Demo: ' . $why);
             echo json_encode(['success' => false, 'ok' => false, 'status' => 'error', 'message' => $why, 'error' => $why]);
@@ -315,7 +329,7 @@ if (!function_exists('demo_active')) {
             exit;
         }
         header('Content-Type: text/html; charset=utf-8');
-        $home = ['super-admin' => 'administration/', 'admin' => 'academics/', 'staff' => 'academics/', 'parent' => 'dashboard/'][$_SESSION['portal'] ?? ''] ?? '';
+        $home = ['super-admin' => 'administration/', 'admin' => 'academics/', 'staff' => 'academics/', 'parent' => 'dashboard/', 'student' => 'dashboard/'][$_SESSION['portal'] ?? ''] ?? '';
         $home = str_repeat('../', max(0, substr_count(demo_page(), '/') - 1)) . $home;
         $h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
         // A page that was being saved is not sent again by itself: it goes back to the page's address.

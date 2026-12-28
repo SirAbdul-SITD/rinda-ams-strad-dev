@@ -66,6 +66,9 @@ if (!function_exists('ui_search_reply')) {
         };
         $join = static fn(array $p): string => implode(' · ', array_filter(array_map(static fn($x) => trim((string) $x), $p), 'strlen'));
         $groups = [];
+        if ($portal === 'student') {
+            return []; // pages only: a student never finds other people
+        }
 
         [$w, $a] = $where('s.firstName, s.lastName, s.admission_no');
         $mine = $portal === 'parent' ? ' AND EXISTS (SELECT 1 FROM parent_student ps WHERE ps.student_id = s.id AND ps.parent_id = ? AND ps.status = 1)' : '';

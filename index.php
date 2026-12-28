@@ -5,7 +5,7 @@ declare(strict_types=1);
  * Front page: pick a portal (parents, staff, admin, super admin).
  * Opened at an address ending in /demo/ or starting with demo. it speaks to
  * visitors trying Rinda; anywhere else it is a plain portal list for the school.
- * Self-contained: no database or session needed.
+ * No session needed; the database is only asked whether the student portal is on (no answer = its card is left out).
  *
  * If SCHOOL_WEBSITE is set in .env (e.g. https://myschool.com), visitors who
  * open the bare portal address are sent to the school's website instead.
@@ -32,9 +32,29 @@ $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
 $demoFolder = $folder === 'demo';
 $demo = $demoFolder || strncmp($host, 'demo.', 5) === 0;
 
+$students = false;
+try {
+    $env = [];
+    foreach (is_readable($envFile) ? file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] : [] as $line) {
+        if (preg_match('/^\s*(DB_\w+)\s*=\s*(.*?)\s*$/', $line, $m)) {
+            $env[$m[1]] = trim($m[2], "\"'");
+        }
+    }
+    if (isset($env['DB_DATABASE'])) {
+        $db = new PDO('mysql:host=' . ($env['DB_HOST'] ?? 'localhost') . ';dbname=' . $env['DB_DATABASE'] . ';charset=utf8mb4', $env['DB_USERNAME'] ?? 'root', $env['DB_PASSWORD'] ?? '',
+            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 2]);
+        $students = $db->query("SELECT value FROM app_settings WHERE name = 'sp_on'")->fetchColumn() === '1';
+        unset($db);
+    }
+} catch (Throwable $err) {
+    // no database or no settings yet: the page works without
+}
+
 $portals = [
     ['Parents', 'See results, pay fees, follow homework and get school messages.', 'parent/login.php',
         '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20v-.500a6.500 6.500 0 0 1 13 0v.500"/><circle cx="18" cy="11" r="2.500"/><path d="M18 16.500a4 4 0 0 1 3.500 3.500"/>'],
+    ...($students ? [['Students', 'Lessons, homework, tests and results, for each student\'s own class.', 'student/login.php',
+        '<path d="M6 21V10a6 6 0 0 1 12 0v11z"/><path d="M9 4.500V4a3 3 0 0 1 6 0v.500"/><path d="M9 21v-5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v5"/><path d="M9.500 10.500h5"/>']] : []),
     ['Staff', 'Take the register, enter marks, and write lesson notes and assignments.', 'staffs/login.php',
         '<path d="M2 8.500 12 4l10 4.500L12 13 2 8.500z"/><path d="M6 10.500V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-5.500"/><path d="M22 8.500V15"/>'],
     ['Admin', 'Run classes, students, subjects and assessments day to day.', 'admin/login.php',
@@ -72,6 +92,7 @@ $e = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1; letter-spacing: -.035em; }
     .lead { margin: 16px 0 0; font-size: clamp(1.0625rem, 1.6vw, 1.25rem); max-width: 34em; }
     .cards { list-style: none; margin: clamp(32px, 5vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .cards li:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .card { height: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 20px; padding: 28px; background: var(--card);
       border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: inherit; transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .2s, box-shadow .25s; }
     .ic { position: relative; width: 60px; height: 60px; border-radius: 18px; background: var(--ink); color: var(--lime); display: grid; place-items: center; }

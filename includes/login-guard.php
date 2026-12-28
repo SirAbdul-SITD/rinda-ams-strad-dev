@@ -8,7 +8,7 @@
  *    15 minutes locks further tries for 15 minutes.
  *    The address count is kept per portal, so mistakes on one sign-in page
  *    never lock the others. A whole school can share one address (school
- *    Wi-Fi, a phone network), so the staff and parent sign-in pages allow 200
+ *    Wi-Fi, a phone network), so the staff, parent and student sign-in pages allow 200
  *    wrong passwords per address: 100 staff who each mistype once in the same
  *    quarter of an hour are not locked out. Everything else allows 40.
  *
@@ -87,7 +87,7 @@ if (!function_exists('app_private_dir')) {
         $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
         return [
             // A demo login is counted per visitor, so nobody can lock it for everyone else.
-            'a' . hash('sha256', $portal . '|' . mb_strtolower(trim($email)) . (function_exists('demo_email') && demo_email($email) ? '|' . $ip : '')),
+            'a' . hash('sha256', $portal . '|' . mb_strtolower(trim($email)) . ((function_exists('demo_email') && demo_email($email)) || ($portal === 'student' && function_exists('demo_on') && demo_on()) ? '|' . $ip : '')),
             // Per portal: wrong passwords on one sign-in page do not lock the other portals for this address.
             'i' . hash('sha256', $portal . '|' . $ip),
         ];
@@ -96,7 +96,7 @@ if (!function_exists('app_private_dir')) {
     /** Wrong tries allowed from one address per window on this sign-in or look-up page. */
     function login_guard_ip_max(string $portal): int
     {
-        return in_array($portal, ['staff', 'parent', 'application', 'parent-application'], true) ? LOGIN_GUARD_IP_MAX_SHARED : LOGIN_GUARD_IP_MAX;
+        return in_array($portal, ['staff', 'parent', 'student', 'application', 'parent-application'], true) ? LOGIN_GUARD_IP_MAX_SHARED : LOGIN_GUARD_IP_MAX;
     }
 
     /** Seconds until this account / address may try again (0 = may try now). */
@@ -158,11 +158,11 @@ if (!function_exists('app_private_dir')) {
     }
 
     /** "Too many attempts" message with the wait in minutes. */
-    function login_guard_message(int $wait): string
+    function login_guard_message(int $wait, string $else = 'or use "Forgot password?"'): string
     {
         $m = max(1, (int) ceil($wait / 60));
         return 'Too many wrong attempts. Please wait ' . $m . ' minute' . ($m === 1 ? '' : 's')
-            . ' and try again, or use "Forgot password?".';
+            . ' and try again, ' . $else . '.';
     }
 
     // ---------- Known web addresses ----------

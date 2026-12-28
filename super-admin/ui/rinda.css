@@ -523,6 +523,7 @@ html[data-theme="dark"] .hero .btn-primary{color:#16181e}
 .rows>li,.rows>a,.rows>div{display:flex;align-items:center;gap:1rem;padding:.75rem 1.5rem;border-top:1px solid var(--border);color:var(--text);text-decoration:none}
 .block-head+.rows>:first-child{border-top-color:transparent}
 .rows>a:hover,.rows>li.is-link:hover{background:var(--surface-2);color:var(--text);text-decoration:none}
+.rows>li.is-link{position:relative}
 .row-main{flex:1;min-width:0;line-height:1.4}.row-main strong{display:block;font-weight:500}.row-main small{display:block;color:var(--text-2)}
 .row-end{flex:none;text-align:right;color:var(--text-2);font-variant-numeric:tabular-nums}.row-end strong{color:var(--text)}
 .row-ico{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:var(--surface-2);color:var(--text-2);font-size:16px}
@@ -703,6 +704,8 @@ html[data-theme="dark"] .is-wide.has-more table.dataTable th:last-child:not(:onl
   textarea.form-control{height:auto}
   .dropdown-item{padding:.75rem .75rem;font-size:1rem}
   .custom-control{min-height:2rem}.custom-control-label{line-height:1.6}
+  /* A thumb-sized area around small tick boxes, without moving anything. */
+  .block .custom-checkbox{padding-top:.4rem;padding-bottom:.4rem}.block .custom-checkbox .custom-control-label{min-width:44px}
   .main-content .row.my-4{margin-top:.25rem!important}.main-content .row.my-3{margin-top:.25rem!important;margin-bottom:.5rem!important}
   /* nested gutters cost a third of a phone's width: flatten them */
   .main-content .row{margin-left:-8px;margin-right:-8px}
@@ -1198,3 +1201,4 @@ body.is-slow .toasts{bottom:12rem}
   .sk-list{border:0;border-radius:0;background:none;overflow:visible}.sk-list .sk-row{margin-bottom:.5rem;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface)}.sk-list .sk-row>.sk{display:none}}
 @media (forced-colors:active){.skel .sk{border:1px solid}}
 @media print{.skel{display:none!important}}
+@media (pointer:coarse){.chip,a.chip{min-height:44px}}

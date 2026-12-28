@@ -17,7 +17,7 @@ declare(strict_types=1);
 if (!function_exists('account_session_problem')) {
     /**
      * Why this account may no longer use the portal, or '' if it still may.
-     * $portal is the session's portal marker: 'staff', 'admin', 'super-admin' or 'parent'.
+     * $portal is the session's portal marker: 'staff', 'admin', 'super-admin', 'parent' or 'student'.
      * A database error lets the request through (the page's own queries will fail anyway).
      */
     function account_session_problem(PDO $pdo, string $portal, int $id): string
@@ -42,6 +42,14 @@ if (!function_exists('account_session_problem')) {
                 $row = $st->fetch(PDO::FETCH_ASSOC);
                 return ($row && (int) ($row['status'] ?? 1) === 1) ? account_password_changed($portal, $id, $row)
                     : 'Your account is disabled. Please contact the school.';
+            }
+            if ($portal === 'student') {
+                require_once __DIR__ . '/student-portal.php';
+                $row = sp_ready($pdo) ? sp_student($pdo, $id) : null;
+                if (!$row) {
+                    return 'The student portal is not open for this account.';
+                }
+                return sp_refusal($pdo, $row) ?: account_password_changed($portal, $id, ['password' => $row['pin_hash']]);
             }
             $st = $pdo->prepare('SELECT * FROM staffs WHERE id = ? LIMIT 1');
             $st->execute([$id]);

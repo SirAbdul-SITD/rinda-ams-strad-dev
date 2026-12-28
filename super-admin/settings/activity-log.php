@@ -12,7 +12,7 @@ require_once __DIR__ . '/../../includes/spreadsheet.php';
 activity_log_ensure($pdo);
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
-const LOG_PORTALS = ['super-admin' => 'Super admin', 'admin' => 'Admin', 'staffs' => 'Staff', 'parent' => 'Parent'];
+const LOG_PORTALS = ['super-admin' => 'Super admin', 'admin' => 'Admin', 'staffs' => 'Staff', 'parent' => 'Parent', 'student' => 'Student'];
 const LOG_PER_PAGE = 50;
 
 $f = [
