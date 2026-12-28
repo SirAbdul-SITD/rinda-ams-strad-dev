@@ -118,7 +118,7 @@ ob_start();
     </div>
 
     <div class="step" data-name="Your password">
-      <?= $field('password', 'Password', '<input id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="At least 8 characters" required>', 'lock') ?>
+      <?= $field('password', 'Password', '<input id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="8 or more, letters and numbers" required>', 'lock') ?>
       <div class="meter" aria-hidden="true"><b id="pwMeter"></b></div>
       <div style="height:14px"></div>
       <?= $field('confirm_password', 'Type it again', '<input id="confirm_password" name="confirm_password" type="password" maxlength="128" autocomplete="new-password" required>', 'lock') ?>
@@ -178,7 +178,8 @@ $script = <<<'JS'
       if (form.number.value.replace(/\D/g, '').length < 7) { form.number.classList.add('bad'); form.number.focus(); say('Please enter a valid phone number.'); return false; }
     }
     if (n === 2) {
-      if (form.password.value.length < 8) { form.password.classList.add('bad'); form.password.focus(); say('Your password needs at least 8 characters.'); return false; }
+      if (form.password.value.length < 8) { form.password.classList.add('bad'); form.password.focus(); say('The password must be at least 8 characters.'); return false; }
+      if (!/[A-Za-z]/.test(form.password.value) || !/\d/.test(form.password.value)) { form.password.classList.add('bad'); form.password.focus(); say('The password must contain at least one letter and one number.'); return false; }
       if (form.password.value !== form.confirm_password.value) { form.confirm_password.classList.add('bad'); form.confirm_password.focus(); say('The two passwords are not the same.'); return false; }
     }
     return true;

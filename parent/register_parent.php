@@ -102,11 +102,11 @@ if (!filter_var($v['email'], FILTER_VALIDATE_EMAIL)) {
 if (strlen(preg_replace('/\D/', '', $v['number'])) < 7) {
     reg_reply(false, 'Please enter a valid phone number.', 0, 422);
 }
-if (strlen($password) < 8 || strlen($password) > 128) {
-    reg_reply(false, 'Your password needs at least 8 characters.', 2, 422);
-}
-if ($password !== (string) ($_POST['confirm_password'] ?? '')) {
-    reg_reply(false, 'The two passwords are not the same.', 2, 422);
+// The same rule as "Forgot password?" and "Change password".
+require_once __DIR__ . '/../includes/account-security.php';
+$weak = strlen($password) > 128 ? 'That password is too long.' : acct_password_problem($password, (string) ($_POST['confirm_password'] ?? ''), $v['email']);
+if ($weak !== null) {
+    reg_reply(false, $weak, 2, 422);
 }
 
 try {
