@@ -65,12 +65,12 @@ $unread = count(array_filter($list, fn($m) => !$m['read_at']));
 
 <body class="vertical  light  ">
   <style>
-    .msg-item { display: block; color: inherit; border-bottom: 1px solid #eef0f4; padding: 12px 4px; }
+    .msg-item { display: block; color: inherit; border-bottom: 1px solid var(--border); padding: 12px 4px; }
     .msg-item:last-child { border-bottom: 0; }
-    .msg-item:hover { background: #fafbfd; text-decoration: none; color: inherit; }
+    .msg-item:hover { background: var(--surface-2); text-decoration: none; color: inherit; }
     .msg-item.unread .msg-subject { font-weight: 700; }
-    .msg-item .msg-preview { color: #6c757d; font-size: .875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .msg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1b68ff; margin-right: 6px; }
+    .msg-item .msg-preview { color: var(--text-2); font-size: .875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .msg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 6px; }
     .msg-body { white-space: pre-wrap; word-wrap: break-word; }
   </style>
   <div class="wrapper">

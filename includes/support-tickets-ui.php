@@ -71,6 +71,7 @@ if (!function_exists('support_staff_page')) {
                 $st = $pdo->prepare("SELECT COUNT(*) FROM support_tickets WHERE requester_type = 'staff' AND requester_id = ? AND created_at > NOW() - INTERVAL 1 HOUR");
                 $st->execute([$me]);
                 if ((int) $st->fetchColumn() >= 5) {
+                    $_SESSION['staff_support_draft'] = compact('subject', 'body', 'category', 'priority'); // not sent: keep what was typed
                     $back('warning', 'You have opened several requests in the last hour. Please wait for a reply.');
                 }
                 $pdo->beginTransaction();

@@ -23,6 +23,10 @@ try {
 $flash = $_SESSION['support_flash'] ?? null;
 unset($_SESSION['support_flash']);
 $back = function (string $type, string $msg, int $id = 0) {
+    if ($type !== 'success' && in_array($_POST['action'] ?? '', ['new', 'reply'], true)) { // not sent: keep what was typed
+        $_SESSION[$_POST['action'] === 'new' ? 'support_draft' : 'support_reply'] = array_map(fn($v) => is_string($v) ? $v : '',
+            array_intersect_key($_POST, array_flip(['subject', 'body', 'category', 'priority', 'ticket_id']))) + ['subject' => '', 'body' => '', 'category' => 'general', 'priority' => 'normal'];
+    }
     $_SESSION['support_flash'] = ['type' => $type, 'message' => $msg];
     header('Location: support.php' . ($id ? '?id=' . $id : ''));
     exit;
@@ -35,7 +39,7 @@ $own = function (int $id) use ($pdo, $parentId): ?array {
 
 if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
-        $back('danger', 'Your session expired. Please try again.');
+        $back('danger', 'Your session expired. Please try again.', (int) ($_POST['ticket_id'] ?? 0));
     }
     $action = (string) ($_POST['action'] ?? '');
 
@@ -51,7 +55,6 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $priority = 'normal';
         }
         if ($subject === '' || $body === '') {
-            $_SESSION['support_draft'] = compact('subject', 'body', 'category', 'priority');
             $back('danger', 'Please add a subject and describe what you need help with.');
         }
         // Simple flood guard: at most 5 new tickets an hour per parent.
@@ -138,6 +141,8 @@ if (!$dbError && !$ticket) {
     $mine = $st->fetchAll(PDO::FETCH_ASSOC);
 }
 $draft = $_SESSION['support_draft'] ?? ['subject' => mb_substr(trim((string) ($_GET['subject'] ?? '')), 0, 160), 'body' => '', 'category' => (string) ($_GET['category'] ?? 'general'), 'priority' => 'normal'];
+$typed = $ticket && (int) ($_SESSION['support_reply']['ticket_id'] ?? 0) === $viewId ? (string) $_SESSION['support_reply']['body'] : '';
+unset($_SESSION['support_reply']);
 $fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
 ?>
 <!doctype html>
@@ -148,13 +153,13 @@ $fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
 <body class="vertical  light  ">
   <style>
     .ticket-msg { border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; max-width: 92%; }
-    .ticket-msg.mine { background: #e8f0fe; margin-left: auto; }
-    .ticket-msg.school { background: #f3f4f8; }
-    .ticket-msg .meta { font-size: .8rem; color: #6c757d; margin-bottom: 4px; }
+    .ticket-msg.mine { background: var(--accent-subtle-2); color: var(--text); margin-left: auto; }
+    .ticket-msg.school { background: var(--surface-2); color: var(--text); }
+    .ticket-msg .meta { font-size: .8rem; color: var(--text-2); margin-bottom: 4px; }
     .ticket-msg .body { white-space: pre-wrap; word-wrap: break-word; }
-    .ticket-item { display: block; color: inherit; border-bottom: 1px solid #eef0f4; padding: 12px 4px; }
+    .ticket-item { display: block; color: inherit; border-bottom: 1px solid var(--border); padding: 12px 4px; }
     .ticket-item:last-child { border-bottom: 0; }
-    .ticket-item:hover { background: #fafbfd; text-decoration: none; color: inherit; }
+    .ticket-item:hover { background: var(--surface-2); text-decoration: none; color: inherit; }
   </style>
   <div class="wrapper">
     <?php rinda_ui_top(); ?>
@@ -191,7 +196,7 @@ $fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
                   <input type="hidden" name="ticket_id" value="<?= (int) $ticket['id'] ?>">
                   <div class="form-group">
                     <label for="replyBody"><?= in_array($ticket['status'], ['resolved', 'closed'], true) ? 'Still need help? Send a message to re-open this request' : 'Add a message' ?></label>
-                    <textarea id="replyBody" name="body" class="form-control" rows="4" maxlength="5000" required></textarea>
+                    <textarea id="replyBody" name="body" class="form-control" rows="4" maxlength="5000" required><?= $h($typed) ?></textarea>
                   </div>
                   <button type="submit" class="btn btn-primary"><span class="fe fe-send mr-1"></span> Send</button>
                 </form>
