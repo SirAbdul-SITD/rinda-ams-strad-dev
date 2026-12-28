@@ -176,8 +176,17 @@ if (!function_exists('ln_ensure')) {
     {
         static $data = null;
         if ($data === null) {
+            require_once __DIR__ . '/curriculum-arabic.php';
             $raw = @file_get_contents(__DIR__ . '/data/nerdc-curriculum.json');
             $data = $raw ? (json_decode($raw, true) ?: []) : [];
+            foreach ($data as &$subjects) { // damaged lines are left out; 'left_out' says how many
+                foreach ($subjects['Arabic'] ?? [] as $i => $t) {
+                    $items = array_values(array_filter($t['items'] ?? [], static fn($x) => !cur_broken((string) $x)));
+                    $subjects['Arabic'][$i]['left_out'] = count($t['items'] ?? []) - count($items);
+                    $subjects['Arabic'][$i]['items'] = $items;
+                }
+            }
+            unset($subjects);
         }
         return $level === null ? array_keys($data) : ($data[$level] ?? []);
     }

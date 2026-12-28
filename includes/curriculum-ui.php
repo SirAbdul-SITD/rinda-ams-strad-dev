@@ -77,17 +77,18 @@ if (!function_exists('cur_html')) {
         <input type="search" class="form-control form-control-sm mb-2" id="curSearch" placeholder="Search topics" aria-label="Search topics" style="max-width:240px">
       </div>
       <h4 class="h5 mb-3"><?= $h($subject) ?> <span class="text-muted small"><?= $h($level) ?></span></h4>
+      <?php if (array_sum(array_column($topics, 'left_out'))): ?><div class="alert alert-info"><?= $h(CUR_BROKEN_NOTE . ($v['notes'] ? ' You can start a lesson note from a heading and type your own points.' : '')) ?></div><?php endif; ?>
       <?php foreach ($topics as $i => $t): ?>
         <div class="card shadow-sm mb-3 cur-topic">
           <div class="card-header d-flex flex-wrap align-items-center">
-            <strong class="mr-auto"><?= $i + 1 ?>. <?= $h($t['topic']) ?></strong>
+            <strong class="mr-auto"><?= $i + 1 ?>. <bdi><?= $h($t['topic']) ?></bdi></strong>
             <?php if ($v['notes']): ?><a class="btn btn-sm btn-outline-primary mt-1 mt-md-0" href="<?= $h($noteUrl($t['topic'])) ?>"><span class="fe fe-edit-3 mr-1"></span>Write lesson note</a><?php endif; ?>
           </div>
           <?php if (!empty($t['items'])): ?>
             <ul class="list-group list-group-flush">
               <?php foreach ($t['items'] as $item): ?>
                 <li class="list-group-item d-flex flex-wrap align-items-center py-2">
-                  <span class="mr-auto small" style="flex:1 1 220px"><?= $h($item) ?></span>
+                  <span class="mr-auto small" style="flex:1 1 220px" dir="auto"><?= $h($item) ?></span>
                   <?php if ($v['notes']): ?><a class="small ml-2" href="<?= $h($noteUrl($t['topic'], (string) $item)) ?>">Lesson note</a><?php endif; ?>
                 </li>
               <?php endforeach; ?>
