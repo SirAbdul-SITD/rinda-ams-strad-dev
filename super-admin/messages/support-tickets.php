@@ -30,6 +30,9 @@ try {
 $flash = $_SESSION['ticket_flash'] ?? null;
 unset($_SESSION['ticket_flash']);
 $back = function (string $type, string $msg, int $id = 0) {
+    if ($type !== 'success' && ($_POST['action'] ?? '') === 'reply') { // not sent: keep what was typed
+        $_SESSION['ticket_draft'] = ['id' => (int) ($_POST['ticket_id'] ?? 0), 'body' => (string) ($_POST['body'] ?? ''), 'status' => (string) ($_POST['status'] ?? '')];
+    }
     $_SESSION['ticket_flash'] = ['type' => $type, 'message' => $msg];
     header('Location: support-tickets.php' . ($id ? '?id=' . $id : ''));
     exit;
@@ -38,7 +41,7 @@ $back = function (string $type, string $msg, int $id = 0) {
 // ---------- Actions ----------
 if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
-        $back('danger', 'Your session expired. Please try again.');
+        $back('danger', 'Your session expired. Please try again.', (int) ($_POST['ticket_id'] ?? 0));
     }
     $id = (int) ($_POST['ticket_id'] ?? 0);
     $ticket = $id ? ticket_get($pdo, $id) : null;
@@ -143,6 +146,8 @@ if ($viewId && !$ticket && !$dbError) {
     $flash = ['type' => 'warning', 'message' => 'That ticket no longer exists.'];
 }
 $replies = $ticket ? ticket_replies($pdo, $viewId) : [];
+$draft = $ticket && (int) ($_SESSION['ticket_draft']['id'] ?? 0) === $viewId ? $_SESSION['ticket_draft'] : ['body' => '', 'status' => ''];
+unset($_SESSION['ticket_draft']);
 $waFiles = $ticket && $ticket['category'] === 'whatsapp' ? msg_ticket_files($pdo, $viewId) : []; // photos / documents sent on WhatsApp
 
 $filter = (string) ($_GET['status'] ?? 'active');
@@ -182,12 +187,12 @@ rinda_ui_menu();
 ?>
 <style>
   .ticket-msg { border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; max-width: 760px; }
-  .ticket-msg.from-parent { background: #f3f4f8; }
-  .ticket-msg.from-school { background: #e8f0fe; margin-left: auto; }
-  .ticket-msg .meta { font-size: .8rem; color: #6c757d; margin-bottom: 6px; }
+  .ticket-msg.from-parent { background: var(--surface-2); color: var(--text); }
+  .ticket-msg.from-school { background: var(--accent-subtle-2); color: var(--text); margin-left: auto; }
+  .ticket-msg .meta { font-size: .8rem; color: var(--text-2); margin-bottom: 6px; }
   .ticket-msg .body { white-space: pre-wrap; word-wrap: break-word; }
   .ticket-row { cursor: pointer; }
-  .prio-high { color: #dc3545; font-weight: 600; }
+  .prio-high { color: var(--bad-text); font-weight: 600; }
 </style>
 <main role="main" class="main-content">
   <div class="container-fluid">
@@ -238,7 +243,7 @@ rinda_ui_menu();
                   <div class="form-group">
                     <label for="replyBody" class="sr-only">Your reply</label>
                     <textarea class="form-control" id="replyBody" name="body" rows="5" maxlength="5000" required
-                      placeholder="Write your reply to <?= $h($ticket['requester_name'] ?: ($ticket['requester_type'] === 'staff' ? 'them' : 'the parent')) ?>…"></textarea>
+                      placeholder="Write your reply to <?= $h($ticket['requester_name'] ?: ($ticket['requester_type'] === 'staff' ? 'them' : 'the parent')) ?>…"><?= $h($draft['body']) ?></textarea>
                     <?php if ($ticket['category'] === 'whatsapp'): $waLast = msg_ticket_wa_last($pdo, (int) $ticket['id']); ?>
                       <small class="text-muted d-block mt-1"><span class="fe fe-message-circle"></span> This came in on WhatsApp. <?= $waLast && time() - $waLast['at'] < 86400 ? 'Your reply also goes back on WhatsApp (allowed until ' . $h(date('D g:ia', $waLast['at'] + 86400)) . ').' : 'More than 24 hours have passed since their last WhatsApp message, so WhatsApp will not carry your reply; email and the parent portal will.' ?></small>
                     <?php endif; ?>
@@ -248,7 +253,7 @@ rinda_ui_menu();
                       <label for="replyStatus" class="small text-muted">After sending, mark as</label>
                       <select class="form-control" id="replyStatus" name="status">
                         <?php foreach (TICKET_STATUSES as $k => [$label]): ?>
-                          <option value="<?= $k ?>"<?= $k === ($ticket['status'] === 'open' ? 'in_progress' : $ticket['status']) ? ' selected' : '' ?>><?= $h($label) ?></option>
+                          <option value="<?= $k ?>"<?= $k === (isset(TICKET_STATUSES[$draft['status']]) ? $draft['status'] : ($ticket['status'] === 'open' ? 'in_progress' : $ticket['status'])) ? ' selected' : '' ?>><?= $h($label) ?></option>
                         <?php endforeach; ?>
                       </select>
                     </div>

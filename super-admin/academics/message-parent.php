@@ -125,22 +125,22 @@ $mpH = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                       <input type="hidden" name="send_message" value="1">
                       <div class="form-group">
                         <label for="subject">Subject</label>
-                        <input type="text" class="form-control" id="subject" name="subject" maxlength="255" placeholder="Enter message subject" required>
+                        <input type="text" class="form-control" id="subject" name="subject" maxlength="255" placeholder="Enter message subject" required value="<?= $mpH($mp['typed']['subject'] ?? '') ?>">
                       </div>
                       <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea class="form-control" id="message" name="message" rows="6" maxlength="10000" placeholder="Type your message here..." required></textarea>
+                        <textarea class="form-control" id="message" name="message" rows="6" maxlength="10000" placeholder="Type your message here..." required><?= $mpH($mp['typed']['message'] ?? '') ?></textarea>
                       </div>
                       <div class="form-group">
                         <label>Delivery</label>
                         <p class="small text-muted mb-1">Always saved in the parent portal under Messages. The parent can reply through Help &amp; Support.</p>
                         <div class="custom-control custom-checkbox">
-                          <input type="checkbox" id="channelEmail" name="email" value="1" class="custom-control-input"<?= $parent['email'] ? ' checked' : ' disabled' ?>>
+                          <input type="checkbox" id="channelEmail" name="email" value="1" class="custom-control-input"<?= $parent['email'] ? (!empty($mp['typed']) && empty($mp['typed']['email']) ? '' : ' checked') : ' disabled' ?>>
                           <label class="custom-control-label" for="channelEmail">Also email it<?= $parent['email'] ? '' : ' (no email address on file)' ?></label>
                         </div>
                         <?php foreach (['sms' => 'Also send it by SMS', 'whatsapp' => 'Also send it on WhatsApp'] as $ck => $cl): ?>
                           <div class="custom-control custom-checkbox">
-                            <input type="checkbox" id="channel_<?= $ck ?>" name="<?= $ck ?>" value="1" class="custom-control-input"<?= $mp[$ck] && $mp['phone'] ? '' : ' disabled' ?>>
+                            <input type="checkbox" id="channel_<?= $ck ?>" name="<?= $ck ?>" value="1" class="custom-control-input"<?= $mp[$ck] && $mp['phone'] ? (!empty($mp['typed'][$ck]) ? ' checked' : '') : ' disabled' ?>>
                             <label class="custom-control-label" for="channel_<?= $ck ?>"><?= $cl ?><?= !$mp[$ck] ? ' (not set up yet)' : (!$mp['phone'] ? ' (no valid phone number on file)' : '') ?></label>
                           </div>
                         <?php endforeach; ?>
