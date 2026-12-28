@@ -6,22 +6,15 @@ require_once '../settings.php';
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
 
-function checkEmpty($input)
-{
-    return empty($input) ? "" : $input;
-}
+require_once __DIR__ . '/../../includes/result-info.php';
+[$info, $wrong] = result_info_read($pdo, $_POST);
+['student_id' => $student_id, 'session' => $session, 'term' => $term, 'daysPresent' => $daysPresent, 'startHeight' => $startHeight, 'startWeight' => $startWeight,
+    'endHeight' => $endHeight, 'endWeight' => $endWeight, 'officeHeld' => $officeHeld, 'award' => $award, 'contributions' => $contributions] = $info;
 
-$student_id = checkEmpty($_POST['student_id']);
-$daysPresent = checkEmpty($_POST['daysPresent']);
-$startHeight = checkEmpty($_POST['startHeight']);
-$startWeight = checkEmpty($_POST['startWeight']);
-$officeHeld = checkEmpty($_POST['officeHeld']);
-$award = checkEmpty($_POST['award']);
-$endHeight = checkEmpty($_POST['endHeight']);
-$endWeight = checkEmpty($_POST['endWeight']);
-$contributions = checkEmpty($_POST['contributions']);
-$session = checkEmpty($_POST['session']);
-$term = checkEmpty($_POST['term']);
+if ($wrong !== null) {
+    echo json_encode(['success' => false, 'message' => $wrong]);
+    exit;
+}
 
 try {
     // Check if entry exists

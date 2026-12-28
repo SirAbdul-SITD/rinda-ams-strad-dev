@@ -22,8 +22,8 @@ if (!function_exists('rf_page')) {
     function rf_options(PDO $pdo, string $portal): array
     {
         $sch = school_info($pdo);
-        $row = $pdo->query('SELECT curr_session, term_id, school_name, address, days_opened FROM general_settings LIMIT 1')->fetch(PDO::FETCH_ASSOC) ?: [];
-        return ['school' => $sch, 'school_name' => (string) ($row['school_name'] ?? $sch['name'] ?? ''), 'school_address' => (string) ($row['address'] ?? ''), 'days_opened' => (int) ($row['days_opened'] ?? 0),
+        $row = $pdo->query('SELECT curr_session, term_id, school_name, address FROM general_settings LIMIT 1')->fetch(PDO::FETCH_ASSOC) ?: [];
+        return ['school' => $sch, 'school_name' => (string) ($row['school_name'] ?? $sch['name'] ?? ''), 'school_address' => (string) ($row['address'] ?? ''),
             'session' => (string) ($row['curr_session'] ?? ''), 'term' => (int) ($row['term_id'] ?? 1) ?: 1,
             'photos' => ($portal === 'parent' && !empty($sch['site_url']) ? rtrim($sch['site_url'], '/') . '/' : '../../') . 'uploads/student-profiles/',
             'logo' => '../assets/images/logo.jpg?v=' . school_logo_version(), 'image' => 'result-image.php?f='];

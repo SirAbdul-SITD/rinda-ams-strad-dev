@@ -10,18 +10,17 @@ if (!isset($resultViewer, $id)) {
   exit;
 }
 require_once __DIR__ . '/../../includes/grading.php';
-require_once __DIR__ . '/../../includes/result-highest.php';
+require_once __DIR__ . '/../../includes/result-marks.php';
+require_once __DIR__ . '/../../includes/term-days.php';
 require_once __DIR__ . '/../../includes/result-class.php';
 require_once __DIR__ . '/../../includes/result-teacher.php';
 require_once __DIR__ . '/../../includes/result-print.php';
 require_once __DIR__ . '/../../includes/report-card.php';
 $GRADING = grading_scale($pdo);
-$GRADE_BEST_CA = grading_best_ca($pdo);
 $isStudent = $resultViewer !== 'parent';
-// A grade as this page shows it: A+ (EXCELLENT), without the quote marks of the shared label.
-$gradeText = fn($total) => preg_replace('/^&#0?39;(.*?)&#0?39;/', '$1', grade_label($total, $GRADING));
+$days_opened = term_days_opened($pdo, $session, $term); // of the card's own term
 ?>
-        <?= result_print_heading($school_name, $term_name, $session) ?>
+        <?= result_print_heading($school_name, $term_name, $session, result_school_address($pdo), $isStudent ? '../app.php?f=logo' : '../assets/images/logo.jpg') ?>
         <div class="row justify-content-center">
           <div class="col-12">
             <?php
@@ -96,7 +95,7 @@ $gradeText = fn($total) => preg_replace('/^&#0?39;(.*?)&#0?39;/', '$1', grade_la
 
             function displayIfEmpty($value)
             {
-              return empty($value) ? ": —" : ': ' . htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+              return trim((string) $value) === '' ? ": —" : ': ' . htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
             }
 
             // The details of the report card, for phones: they come after the marks, without the empty ones.
@@ -129,7 +128,7 @@ $gradeText = fn($total) => preg_replace('/^&#0?39;(.*?)&#0?39;/', '$1', grade_la
                 <div>
                   <h1 class="page-title"><?= ui_e($student['firstName'] . ' ' . $student['lastName']) ?></h1>
                   <p><?= ui_e(implode(' · ', array_filter([trim((string) $student['class']), "$term_name $session"]))) ?>
-                    <?php if (!empty($result_info['days_present'])): ?><span class="d-block d-md-none">Days present: <?= ui_e($result_info['days_present']) ?></span><?php endif; ?></p>
+                    <?php if (trim((string) ($result_info['days_present'] ?? '')) !== ''): ?><span class="d-block d-md-none">Days present: <?= ui_e($result_info['days_present']) ?></span><?php endif; ?></p>
                 </div>
                 <div class="phead-actions">
                   <button type="button" data-toggle="modal" data-target=".resultComment" class="btn btn-primary">Teacher's remarks</button>
@@ -191,7 +190,7 @@ $gradeText = fn($total) => preg_replace('/^&#0?39;(.*?)&#0?39;/', '$1', grade_la
                               <div class="row">
                                 <p class="text-muted">Total School Days </p>
                                 <p class="student-dob">
-                                  <?= displayIfEmpty($days_opened); ?>
+                                  <?= $days_opened ? displayIfEmpty($days_opened) : ': &mdash;' ?>
                                 </p>
                               </div>
 <?php if (!$isStudent): ?>
@@ -319,112 +318,8 @@ $gradeText = fn($total) => preg_replace('/^&#0?39;(.*?)&#0?39;/', '$1', grade_la
             <div class="card shadow">
               <div class="card-body">
 
-                <table class="table table-borderless table-hover" data-sum="TOTAL MARKS,SUBJECT GRADE" data-sum-none="No marks yet">
-                  <thead>
-                    <tr>
-                      <th>SUBJECTS</th>
-
-                      <?php for ($ci = 1; $ci <= $GRADE_BEST_CA; $ci++): ?><th>CA <?= $ci ?></th><?php endfor; ?>
-                      <?php
-                      $exams = 'Exams';
-                      $query_check_assessment_type = "SELECT * FROM assessment_types WHERE class_id = :class_id AND assessment_type = :exams";
-                      $stmt_check_assessment_type = $pdo->prepare($query_check_assessment_type);
-                      $stmt_check_assessment_type->bindParam(':class_id', $previousClassId);
-                      $stmt_check_assessment_type->bindParam(':exams', $exams);
-                      $stmt_check_assessment_type->execute();
-                      $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                      echo "<th>" . htmlspecialchars((string) ($assessment_type['assessment_type'] ?? $exams), ENT_QUOTES, 'UTF-8') . "</th>";
-
-                      ?>
-                      <th>TOTAL MARKS</th>
-                      <th>SUBJECT GRADE</th>
-                      <th>HIGHEST SCORE</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <?php
-                    $class_id = $student['class_id'];
-                    // Query to fetch subjects for the class
-                    $subjects = result_subjects($pdo, $previousClassId, $session, $term, $id);
-
-                    // Loop through subjects
-                    foreach ($subjects as $subject) {
-                      $subject_id = $subject['id'];
-                      echo "<tr class='text-center'>";
-                      echo "<td class='text-left'>" . htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') . "</td>";
-
-                      // Query to fetch the best 4 CA marks for the subject and student
-                      $query_ca_marks = "SELECT m.mark FROM assessment_marks m
-                                               INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
-                                               WHERE m.student_id = :student_id 
-                                               AND m.subject_id = :subject_id 
-                                               AND m.session = :session
-                                               AND m.term = :term
-                                               AND t.assessment_type != :exams
-                                               ORDER BY m.mark DESC LIMIT " . (int) $GRADE_BEST_CA;
-                      $stmt_ca_marks = $pdo->prepare($query_ca_marks);
-                      $stmt_ca_marks->bindParam(':student_id', $id);
-                      $stmt_ca_marks->bindParam(':subject_id', $subject_id);
-                      $stmt_ca_marks->bindParam(':session', $session);
-                      $stmt_ca_marks->bindParam(':term', $term);
-                      $stmt_ca_marks->bindParam(':exams', $exams);
-                      $stmt_ca_marks->execute();
-                      $ca_marks = $stmt_ca_marks->fetchAll(PDO::FETCH_ASSOC);
-
-                      // Display the best 4 CA marks
-                      $total_ca_marks = 0;
-                      foreach ($ca_marks as $ca_mark) {
-                        echo "<td>" . $ca_mark['mark'] . "</td>";
-                        $total_ca_marks += $ca_mark['mark'];
-                      }
-
-                      // Fill in empty cells if there are less than 4 CA marks
-                      for ($i = count($ca_marks); $i < $GRADE_BEST_CA; $i++) {
-                        echo "<td></td>";
-                      }
-
-                      // Query to fetch the exam mark for the subject and student
-                      $query_exam_mark = "SELECT m.mark FROM assessment_marks m
-                                                INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
-                                                WHERE m.student_id = :student_id 
-                                                AND m.subject_id = :subject_id 
-                                                AND m.session = :session
-                                                AND m.term = :term
-                                                AND t.assessment_type = :exams";
-                      $stmt_exam_mark = $pdo->prepare($query_exam_mark);
-                      $stmt_exam_mark->bindParam(':student_id', $id);
-                      $stmt_exam_mark->bindParam(':subject_id', $subject_id);
-                      $stmt_exam_mark->bindParam(':session', $session);
-                      $stmt_exam_mark->bindParam(':term', $term);
-                      $stmt_exam_mark->bindParam(':exams', $exams);
-                      $stmt_exam_mark->execute();
-                      $exam_mark = $stmt_exam_mark->fetch(PDO::FETCH_ASSOC);
-
-                      $exam_mark_value = $exam_mark ? $exam_mark['mark'] : 0;
-                      // A subject with no marks yet is left blank, as on the broadsheet, not graded as zero.
-                      $no_marks = !$ca_marks && !$exam_mark;
-                      echo "<td>" . ($no_marks ? '' : $exam_mark_value) . "</td>";
-
-                      // Calculate and display the total marks
-                      $total_marks = $total_ca_marks + $exam_mark_value;
-                      echo "<td>" . ($no_marks ? '' : $total_marks) . "</td>";
-
-                      // 			// Determine and display subject grade based on total marks
-                      echo "<td class='text-left'>";
-                      echo $no_marks ? '&mdash;' : $gradeText($total_marks);
-                      echo "</td>";
-
-
-
-
-
-                      // Highest total in the class for this subject (one query per class, see includes/result-highest.php).
-                      $max_total_marks = result_highest_score($pdo, $RESULT_PAST ? 'subjects' : 'main', $class_id, $subject_id, $session, $term, $exams, (int) $GRADE_BEST_CA);
-                      echo "<td>" . $max_total_marks . "</td>";
-                    }
-                    ?>
-                  </tbody>
-                </table>
+                <?= result_marks_table($pdo, $id, $previousClassId, $session, $term, $RESULT_PAST, 'main', $class_id) ?>
+                <?= result_print_summary($pdo, $student, $previousClassId, $session, $term, $RESULT_PAST, false) ?>
               </div>
             </div>
           </div>
@@ -476,113 +371,8 @@ $gradeText = fn($total) => preg_replace('/^&#0?39;(.*?)&#0?39;/', '$1', grade_la
               <div class="card shadow">
                 <div class="card-body">
 
-                  <table class="table table-borderless table-hover" data-sum="TOTAL MARKS,SUBJECT GRADE" data-sum-none="No marks yet">
-                    <thead>
-                      <tr>
-                        <th>SUBJECTS</th>
-
-                        <?php for ($ci = 1; $ci <= $GRADE_BEST_CA; $ci++): ?><th>CA <?= $ci ?></th><?php endfor; ?>
-                        <?php
-                        $exams = 'Exams';
-                        $query_check_assessment_type = "SELECT * FROM assessment_types WHERE class_id = :class_id AND assessment_type = :exams";
-                        $stmt_check_assessment_type = $pdo->prepare($query_check_assessment_type);
-                        $stmt_check_assessment_type->bindParam(':class_id', $islamiyyaClass_id);
-                        $stmt_check_assessment_type->bindParam(':exams', $exams);
-                        $stmt_check_assessment_type->execute();
-                        $assessment_type = $stmt_check_assessment_type->fetch(PDO::FETCH_ASSOC);
-                        echo "<th>" . htmlspecialchars((string) ($assessment_type['assessment_type'] ?? $exams), ENT_QUOTES, 'UTF-8') . "</th>";
-
-                        ?>
-                        <th>TOTAL MARKS</th>
-                        <th>SUBJECT GRADE</th>
-                        <th>HIGHEST SCORE</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <?php
-
-                      // Query to fetch subjects for the class
-                      $subjects = result_subjects($pdo, $islamiyyaClass_id, $session, $term, $id);
-
-                      // Loop through subjects
-                      foreach ($subjects as $subject) {
-                        $subject_id = $subject['id'];
-                        echo "<tr class='text-center'>";
-                        echo "<td class='text-left'>" . htmlspecialchars((string) $subject['subject'], ENT_QUOTES, 'UTF-8') . "</td>";
-
-                        // Query to fetch the best 4 CA marks for the subject and student
-                        $query_ca_marks = "SELECT m.mark FROM assessment_marks m
-                                               INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
-                                               WHERE m.student_id = :student_id 
-                                               AND m.subject_id = :subject_id 
-                                               AND m.session = :session
-                                               AND m.term = :term
-                                               AND t.assessment_type != :exams
-                                               ORDER BY m.mark DESC LIMIT " . (int) $GRADE_BEST_CA;
-                        $stmt_ca_marks = $pdo->prepare($query_ca_marks);
-                        $stmt_ca_marks->bindParam(':student_id', $id);
-                        $stmt_ca_marks->bindParam(':subject_id', $subject_id);
-                        $stmt_ca_marks->bindParam(':session', $session);
-                        $stmt_ca_marks->bindParam(':term', $term);
-                        $stmt_ca_marks->bindParam(':exams', $exams);
-                        $stmt_ca_marks->execute();
-                        $ca_marks = $stmt_ca_marks->fetchAll(PDO::FETCH_ASSOC);
-
-                        // Display the best 4 CA marks
-                        $total_ca_marks = 0;
-                        foreach ($ca_marks as $ca_mark) {
-                          echo "<td>" . $ca_mark['mark'] . "</td>";
-                          $total_ca_marks += $ca_mark['mark'];
-                        }
-
-                        // Fill in empty cells if there are less than 4 CA marks
-                        for ($i = count($ca_marks); $i < $GRADE_BEST_CA; $i++) {
-                          echo "<td></td>";
-                        }
-
-                        // Query to fetch the exam mark for the subject and student
-                        $query_exam_mark = "SELECT m.mark FROM assessment_marks m
-                                                INNER JOIN assessment_types t ON m.assessment_id = t.assessment_id
-                                                WHERE m.student_id = :student_id 
-                                                AND m.subject_id = :subject_id 
-                                                AND m.session = :session
-                                                AND m.term = :term
-                                                AND t.assessment_type = :exams";
-                        $stmt_exam_mark = $pdo->prepare($query_exam_mark);
-                        $stmt_exam_mark->bindParam(':student_id', $id);
-                        $stmt_exam_mark->bindParam(':subject_id', $subject_id);
-                        $stmt_exam_mark->bindParam(':session', $session);
-                        $stmt_exam_mark->bindParam(':term', $term);
-                        $stmt_exam_mark->bindParam(':exams', $exams);
-                        $stmt_exam_mark->execute();
-                        $exam_mark = $stmt_exam_mark->fetch(PDO::FETCH_ASSOC);
-
-                        $exam_mark_value = $exam_mark ? $exam_mark['mark'] : 0;
-                        // A subject with no marks yet is left blank, as on the broadsheet, not graded as zero.
-                        $no_marks = !$ca_marks && !$exam_mark;
-                        echo "<td>" . ($no_marks ? '' : $exam_mark_value) . "</td>";
-
-                        // Calculate and display the total marks
-                        $total_marks = $total_ca_marks + $exam_mark_value;
-                        echo "<td>" . ($no_marks ? '' : $total_marks) . "</td>";
-
-                        // 			// Determine and display subject grade based on total marks
-                        echo "<td class='text-left'>";
-                        echo $no_marks ? '&mdash;' : $gradeText($total_marks);
-                        echo "</td>";
-
-
-
-
-
-                        // Initialize variables for tracking the highest total marks and the student with those marks
-                        // Highest total in the class for this subject (one query per class, see includes/result-highest.php).
-                      $max_total_marks = result_highest_score($pdo, $RESULT_PAST ? 'subjects' : 'second', $islamiyyaClass_id, $subject_id, $session, $term, $exams, (int) $GRADE_BEST_CA);
-                      echo "<td>" . $max_total_marks . "</td>";
-                      }
-                      ?>
-                    </tbody>
-                  </table>
+                  <?= result_marks_table($pdo, $id, $islamiyyaClass_id, $session, $term, $RESULT_PAST, 'second') ?>
+                  <?= result_print_summary($pdo, $student, $islamiyyaClass_id, $session, $term, $RESULT_PAST, false, 'second') ?>
                 </div>
               </div>
             </div>
