@@ -96,6 +96,7 @@ if (!function_exists('release_page')) {
             $p['hold'] = release_hold($pdo);
             $p['needed'] = release_needed($pdo, $p['session'], $p['term'], $p['hold']);
             $p['classes'] = release_classes($pdo, $p['session'], $p['term']);
+            $p['missing'] = release_missing($pdo, $p['session'], $p['term']);
             $p['waiting'] = release_waiting($pdo, $p['session'], $p['term']);
             $p['over'] = is_scalar($_GET['check'] ?? null) && isset($p['classes'][(int) $_GET['check']]) ? (int) $_GET['check'] : 0;
             $p['over_rows'] = $p['over'] ? release_over_max($pdo, $p['over'], $p['session'], $p['term']) : [];
@@ -157,20 +158,35 @@ if (!function_exists('release_page')) {
       <div class="col-md-2"><button class="btn btn-outline-primary btn-block">Show</button></div>
     </div></div></form>
 
-    <?php if ($p['over']): $c = $p['classes'][$p['over']]; ?>
+    <?php if ($p['over']): $c = $p['classes'][$p['over']];
+        $open = fn($sid) => '<form method="post" action="' . ($p['past'] ? 'past-subject-assessment.php' : 'subject-assessment.php') . '">'
+            . '<input type="hidden" name="subject" value="' . (int) $sid . '"><input type="hidden" name="session" value="' . $h($p['session']) . '"><input type="hidden" name="term" value="' . (int) $p['term'] . '">'
+            . '<button class="btn btn-sm btn-outline-primary text-nowrap">Open subject</button></form>'; ?>
       <div class="card shadow mb-4" id="check"><div class="card-body">
-        <h5 class="mb-1">Marks above the maximum: <?= $h($c['class']) ?></h5>
+        <h5 class="mb-3">To check: <?= $h($c['class']) ?></h5>
+        <?php $miss = $p['missing'][$p['over']] ?? ['subjects' => [], 'exam' => []]; ?>
+        <?php if (!$miss['subjects'] && !$miss['exam'] && !$p['over_rows']): ?><p class="mb-0">Nothing. All subjects have marks and no exam mark is missing.</p><?php endif; ?>
+        <?php if ($miss['subjects']): ?>
+        <h6 class="mb-1">Subjects without marks</h6>
+        <table class="table table-hover mb-4"><thead><tr><th>Subject</th><th>Action</th></tr></thead>
+          <tbody><?php foreach ($miss['subjects'] as $sid => $name): ?><tr><td><?= $h($name) ?></td><td><?= $open($sid) ?></td></tr><?php endforeach; ?></tbody></table>
+        <?php endif; ?>
+        <?php if ($miss['exam']): ?>
+        <h6 class="mb-1">Pupils without an exam mark</h6>
+        <p class="text-muted">They have C.A. marks here. The total on the report card is the C.A. alone, and the exam shows a dash.</p>
+        <table class="table table-hover mb-4"><thead><tr><th>Subject</th><th>Pupils</th><th>Action</th></tr></thead>
+          <tbody><?php foreach ($miss['exam'] as $sid => $x): ?><tr><td><?= $h($x['subject']) ?></td><td><?= $h(implode(', ', $x['names'])) ?></td><td><?= $open($sid) ?></td></tr><?php endforeach; ?></tbody></table>
+        <?php endif; ?>
+        <?php if ($p['over_rows']): ?>
+        <h6 class="mb-1">Marks above the maximum</h6>
         <p class="text-muted">These were saved earlier. Nothing is changed for you: open the subject, type the right mark and save. If the maximum itself is wrong, change it in Assessment Types.</p>
-        <?php if (!$p['over_rows']): ?><p class="mb-0">None. All marks are within the maximum.</p><?php else: ?>
         <table class="table table-hover mb-0 table-stack" data-title="Pupil" data-sum="Subject,Mark">
           <thead><tr><th>Pupil</th><th>Subject</th><th>Assessment</th><th>Mark</th><th>Maximum</th><th>Action</th></tr></thead>
           <tbody><?php foreach ($p['over_rows'] as $r): ?>
             <tr>
               <td><?= $h($r['pupil'] ?: 'Deleted pupil') ?></td><td><?= $h($r['subject']) ?></td><td><?= $h($r['assessment_type']) ?></td>
               <td><strong class="text-danger"><?= $h($num($r['mark'])) ?></strong></td><td><?= $h($num($r['marks'])) ?></td>
-              <td><form method="post" action="<?= $p['past'] ? 'past-subject-assessment.php' : 'subject-assessment.php' ?>">
-                <input type="hidden" name="subject" value="<?= (int) $r['subject_id'] ?>"><input type="hidden" name="session" value="<?= $h($p['session']) ?>"><input type="hidden" name="term" value="<?= (int) $p['term'] ?>">
-                <button class="btn btn-sm btn-outline-primary">Open subject</button></form></td>
+              <td><?= $open($r['subject_id']) ?></td>
             </tr><?php endforeach; ?></tbody>
         </table>
         <?php if (count($p['over_rows']) >= 300): ?><p class="text-muted mt-3 mb-0">Only the first 300 are listed.</p><?php endif; ?>
@@ -178,6 +194,9 @@ if (!function_exists('release_page')) {
       </div></div>
     <?php endif; ?>
 
+    <style>
+      @media (min-width: 768px) and (max-width: 1199.98px) { #relForm .table th { white-space: normal; } #relForm .table th, #relForm .table td { padding-left: .5rem; padding-right: .5rem; } }
+    </style>
     <form method="post" class="card shadow mb-4" id="relForm"><div class="card-body">
       <?= $csrf ?>
       <h5 class="mb-1"><?= $h($when) ?></h5>
@@ -190,18 +209,21 @@ if (!function_exists('release_page')) {
           <th>Class</th><th>Pupils with results</th><th>Subjects marked</th><th>To check</th><th>Status</th><th>Action</th>
         </tr></thead>
         <tbody>
-        <?php foreach ($p['classes'] as $id => $c): $out = $c['released_at'] !== null; $can = $c['reports'] > 0 && ($p['needed'] ? !$out : $c['told_at'] === null); ?>
+        <?php foreach ($p['classes'] as $id => $c): $out = $c['released_at'] !== null; $can = $c['reports'] > 0 && ($p['needed'] ? !$out : $c['told_at'] === null);
+          $miss = $c['reports'] > 0 ? release_missing_text($p['missing'][$id] ?? null) : [];
+          $missSay = $miss ? ' ' . implode(' and ', $miss) . '. ' . ($p['needed'] ? 'Parents will see the report cards as they are.' : 'Parents see the report cards as they are.') : ''; ?>
           <tr>
-            <td><?php if ($can): ?><input type="checkbox" name="classes[]" value="<?= $id ?>" class="rel-pick" aria-label="Tick <?= $h($c['class']) ?>"><?php endif; ?></td>
+            <td><?php if ($can): ?><input type="checkbox" name="classes[]" value="<?= $id ?>" class="rel-pick" data-miss="<?= $h($miss ? $c['class'] . ': ' . implode(', ', $miss) : '') ?>" aria-label="Tick <?= $h($c['class']) ?>"><?php endif; ?></td>
             <td><strong><?= $h($c['class']) ?></strong></td>
             <td><?= (int) $c['marked'] ?><?= $p['past'] ? '' : ' of ' . (int) $c['pupils'] ?></td>
             <td><?= (int) $c['marked_subjects'] ?><?= $p['past'] ? '' : ' of ' . max((int) $c['subjects'], (int) $c['marked_subjects']) ?></td>
-            <td><?php if ($c['over']): ?><a class="text-danger" href="<?= $link($p['session'], $p['term'], ['check' => $id]) ?>#check"><?= $c['over'] === 1 ? '1 mark above the maximum' : (int) $c['over'] . ' marks above the maximum' ?></a><?php else: ?><span class="text-muted">Nothing</span><?php endif; ?></td>
-            <td class="text-nowrap"><?php if ($p['needed'] ? $out : $c['told_at'] !== null): ?><span class="badge badge-success"><?= $p['needed'] ? 'Released' : 'Parents told' ?></span> <small class="text-muted text-nowrap"><?= $h(date('j M Y', strtotime((string) ($p['needed'] ? $c['released_at'] : $c['told_at'])))) ?></small>
+            <td><?php $check = array_merge($miss, $c['over'] ? [$c['over'] === 1 ? '1 mark above the maximum' : (int) $c['over'] . ' marks above the maximum'] : []);
+              if ($check): ?><a class="text-danger" href="<?= $link($p['session'], $p['term'], ['check' => $id]) ?>#check"><?= $h(implode(', ', $check)) ?></a><?php else: ?><span class="text-muted">Nothing</span><?php endif; ?></td>
+            <td><?php if ($p['needed'] ? $out : $c['told_at'] !== null): ?><span class="badge badge-success"><?= $p['needed'] ? 'Released' : 'Parents told' ?></span> <small class="text-muted text-nowrap"><?= $h(date('j M Y', strtotime((string) ($p['needed'] ? $c['released_at'] : $c['told_at'])))) ?></small>
               <?php elseif (!$c['reports']): ?><span class="badge badge-light">Nothing yet</span>
               <?php elseif ($p['needed']): ?><span class="badge badge-warning">Hidden</span>
               <?php else: ?><span class="badge badge-light">Visible</span><?php endif; ?></td>
-            <td><?php if ($can): ?><button class="btn btn-sm btn-primary" name="one" value="<?= $id ?>" data-ask="<?= $h(($p['needed'] ? 'Release ' . $when . ' results for ' : 'Tell parents that ' . $when . ' results are ready for ') . $c['class'] . '?') ?>"><?= $p['needed'] ? 'Release' : 'Tell parents' ?></button>
+            <td><?php if ($can): ?><button class="btn btn-sm btn-primary" name="one" value="<?= $id ?>" data-ask="<?= $h(($p['needed'] ? 'Release ' . $when . ' results for ' : 'Tell parents that ' . $when . ' results are ready for ') . $c['class'] . '?' . $missSay) ?>"><?= $p['needed'] ? 'Release' : 'Tell parents' ?></button>
               <?php elseif ($out && $p['needed']): ?><button class="btn btn-sm btn-outline-secondary" name="take_back" value="<?= $id ?>" data-ask="<?= $h('Hide ' . $c['class'] . ' results from parents again?') ?>">Hide again</button><?php endif; ?></td>
           </tr>
         <?php endforeach; ?>
@@ -225,7 +247,12 @@ if (!function_exists('release_page')) {
       f.addEventListener('submit', function (e) {
         var b = e.submitter || last || document.getElementById('relGo');
         if (b.id === 'relGo' && !picks.some(function (p) { return p.checked; })) { e.preventDefault(); alert('Tick at least one class.'); return; }
-        if (!confirm(b.getAttribute('data-ask'))) e.preventDefault();
+        var ask = b.getAttribute('data-ask');
+        if (b.id === 'relGo') {
+          var miss = picks.filter(function (p) { return p.checked && p.getAttribute('data-miss'); }).map(function (p) { return p.getAttribute('data-miss'); });
+          if (miss.length) ask += '\n\nStill missing:\n' + miss.join('\n');
+        }
+        if (!confirm(ask)) e.preventDefault();
       });
     })();
   </script>

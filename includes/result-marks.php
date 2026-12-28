@@ -210,4 +210,26 @@ if (!function_exists('result_ca_pick')) {
         }
         return $cache["$session|$term"] = $out;
     }
+
+    /**
+     * Pupils (active) whose report card has all its marks: some marks, none of them a C.A. without its exam mark, and no
+     * subject without marks in their class. 'no_exam' counts those with a missing exam mark, once exams have started that term.
+     * @return array{done: int, no_exam: int}
+     */
+    function result_marks_done(PDO $pdo, string $session, int $term): array
+    {
+        $gone = result_missing($pdo, $session, $term);
+        $st = $pdo->prepare("SELECT DISTINCT m.student_id, b.class_id FROM assessment_marks m INNER JOIN subjects b ON b.id = m.subject_id
+                              INNER JOIN students s ON s.id = m.student_id AND s.status = 1 WHERE m.session = ? AND m.term = ?");
+        $st->execute([$session, $term]);
+        $done = [];
+        foreach ($st as $m) {
+            $id = (int) $m['student_id'];
+            $done[$id] = ($done[$id] ?? !isset($gone['exam'][$id])) && !isset($gone['subjects'][(int) $m['class_id']]);
+        }
+        $st = $pdo->prepare("SELECT 1 FROM assessment_marks m INNER JOIN assessment_types t ON t.assessment_id = m.assessment_id
+                              WHERE m.session = ? AND m.term = ? AND t.assessment_type = 'Exams' LIMIT 1");
+        $st->execute([$session, $term]);
+        return ['done' => count(array_filter($done)), 'no_exam' => $st->fetchColumn() ? count(array_intersect_key($gone['exam'], $done)) : 0];
+    }
 }
