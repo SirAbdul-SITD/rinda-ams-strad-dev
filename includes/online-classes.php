@@ -492,9 +492,9 @@ if (!function_exists('oc_ready')) {
      * Sets a class, or a weekly row of them, or changes one ($old) or that one and the following ($rest).
      * $in: title, subject_id, teacher_id (office only, 0 = the subject's teacher), date, time, minutes, until ('' = once), meet_link (when changing, '' = as it is).
      * Returns ['id' => 0, 'clash' => rows] and saves nothing when there is another class at that time and $anyway is false; else ['id', 'n' => how many classes, 'clash' => []].
-     * The notices go out from here.
+     * The notices go out from here. $admin: staff id of the admin who does it, who is not told about it.
      */
-    function oc_save(PDO $pdo, array $in, ?int $staffId, string $by, ?array $old = null, bool $rest = false, bool $anyway = false): array
+    function oc_save(PDO $pdo, array $in, ?int $staffId, string $by, ?array $old = null, bool $rest = false, bool $anyway = false, int $admin = 0): array
     {
         $now = time();
         if ($old && ($old['status'] !== 'on' || $now >= (int) $old['ends_at'])) {
@@ -616,25 +616,25 @@ if (!function_exists('oc_ready')) {
         }
         $new = oc_get($pdo, $id);
         if (!$old || $moved || $title !== $old['title'] || $subjectId !== (int) $old['subject_id']) {
-            oc_tell($pdo, $new, $old ? 'changed' : 'set', count($starts), $staffId);
+            oc_tell($pdo, $new, $old ? 'changed' : 'set', count($starts), $staffId, $admin);
         } elseif ($link !== null && $link !== $old['link'] && in_array(oc_state($new), ['open', 'live'], true)) {
-            oc_tell($pdo, $new, 'link', 1, $staffId); // some may already be waiting in the old meeting
+            oc_tell($pdo, $new, 'link', 1, $staffId, $admin); // some may already be waiting in the old meeting
         }
-        if ($old && $staffId === null && (int) $old['teacher_id'] && $teacher !== (int) $old['teacher_id']) {
-            oc_tell_teacher($pdo, (int) $old['teacher_id'], 'Another teacher takes your online class now.');
+        if ($old && $staffId === null && (int) $old['teacher_id'] && $teacher !== (int) $old['teacher_id'] && $admin !== (int) $old['teacher_id']) {
+            oc_tell_teacher($pdo, $id, (int) $old['teacher_id'], 'Another teacher takes your online class now.', ($old['subject'] ?: 'Online class') . ", {$old['class']}, " . oc_when($old['starts_at']) . ': another teacher takes it now.');
         }
         return ['id' => $id, 'n' => count($starts), 'clash' => []];
     }
 
     /** Cancels a class, or that one and the following. Returns how many. */
-    function oc_cancel(PDO $pdo, array $r, bool $rest, ?int $staffId): int
+    function oc_cancel(PDO $pdo, array $r, bool $rest, ?int $staffId, int $admin = 0): int
     {
         if ($r['status'] !== 'on' || time() >= (int) $r['ends_at']) {
             throw new OcError($r['status'] !== 'on' ? 'This class is already cancelled.' : 'This class is over.');
         }
         $ids = array_map('intval', array_column($rest ? oc_following($pdo, $r) : [$r], 'id'));
         $pdo->prepare("UPDATE online_classes SET status = 'cancelled', updated_at = ? WHERE status = 'on' AND id IN (" . oc_marks($ids) . ')')->execute(array_merge([date('Y-m-d H:i:s')], $ids));
-        oc_tell($pdo, $r, 'cancelled', count($ids), $staffId);
+        oc_tell($pdo, $r, 'cancelled', count($ids), $staffId, $admin);
         return count($ids);
     }
 
@@ -650,36 +650,55 @@ if (!function_exists('oc_ready')) {
             $rec = is_string($in['recording_link'] ?? null) && trim($in['recording_link']) !== '' ? oc_link($in['recording_link'], 'recording') : null;
         }
         $pdo->prepare('UPDATE online_classes SET recording = ?, notes = ?, updated_at = ? WHERE id = ?')->execute([$rec, $notes !== '' ? $notes : null, date('Y-m-d H:i:s'), (int) $r['id']]);
+        $new = array_filter(['recording' => $rec && (string) $r['recording'] === '', 'notes' => $notes !== '' && trim((string) $r['notes']) === '']);
+        if ($new) { // the first time only; parents where the students have no portal of their own
+            try {
+                require_once __DIR__ . '/notices.php';
+                $text = ($r['subject'] ?: $r['title']) . ", {$r['class']}, " . date('D j M', (int) $r['starts_at']) . ': the ' . implode(' and the ', array_keys($new)) . (count($new) > 1 || isset($new['notes']) ? ' are' : ' is') . ' ready.';
+                $students = sp_class_students($pdo, (int) $r['class_id']);
+                notice($pdo, 'online_class_after', $students ? 'student' : 'parent', $students ?: oc_parents($pdo, (int) $r['class_id']), 'After the online class', $text, 'dashboard/online-classes.php', 'oc' . (int) $r['id']);
+            } catch (Throwable $e) {
+                error_log('oc_after notice: ' . $e->getMessage());
+            }
+        }
     }
 
-    /** Phone notices to the students who can sign in, to the parents, and to the teacher when the office did it. Never the link or a name. */
-    function oc_tell(PDO $pdo, array $r, string $what, int $n, ?int $staffId): void
+    /** Active parents of the class's active students. */
+    function oc_parents(PDO $pdo, int $classId): array
+    {
+        return array_column(oc_rows($pdo, 'SELECT DISTINCT p.parent_id FROM parent_student p JOIN students s ON s.id = p.student_id AND s.status = 1 JOIN parents x ON x.id = p.parent_id AND COALESCE(x.status, 1) = 1
+            WHERE p.status = 1 AND (s.class_id = ? OR s.`2ndClass_id` = ?)', [$classId, $classId]), 'parent_id');
+    }
+
+    /** A notice to the students who can sign in, to the parents, and to the teacher when the office did it ($admin: not to themself). Never the link or a name. */
+    function oc_tell(PDO $pdo, array $r, string $what, int $n, ?int $staffId, int $admin = 0): void
     {
         try {
-            require_once __DIR__ . '/push.php';
-            $c = (int) $r['class_id'];
-            $open = sp_classes($pdo);
-            $students = $open ? array_column(oc_rows($pdo, 'SELECT s.id FROM students s JOIN student_accounts a ON a.student_id = s.id AND a.blocked = 0
-                WHERE s.status = 1 AND (s.class_id = ? OR s.`2ndClass_id` = ?) AND s.class_id IN (' . oc_marks($open) . ')', array_merge([$c, $c], $open)), 'id') : [];
-            $parents = array_column(oc_rows($pdo, 'SELECT DISTINCT p.parent_id FROM parent_student p JOIN students s ON s.id = p.student_id AND s.status = 1 WHERE p.status = 1 AND (s.class_id = ? OR s.`2ndClass_id` = ?)', [$c, $c]), 'parent_id');
+            require_once __DIR__ . '/notices.php';
             $subject = $r['subject'] ?: 'Online class';
             $title = ['set' => 'New online class', 'changed' => 'Online class changed', 'cancelled' => 'Online class cancelled', 'link' => 'Online class: join again'][$what];
             $text = $what === 'link' ? "$subject, {$r['class']}: the teacher changed the meeting. Press Join again."
                 : "$subject, {$r['class']}: " . oc_when($r['starts_at']) . ($n > 1 ? ($what === 'cancelled' ? ' and the following weeks' : ', then every week') : '');
-            $tag = 'online-class-' . (int) $r['id'];
-            push_note($pdo, 'student', $students, $title, $text, 'dashboard/online-classes.php', $tag);
-            push_note($pdo, 'parent', $parents, $title, $text, 'dashboard/online-classes.php', $tag);
-            if ($staffId === null && (int) $r['teacher_id']) {
-                oc_tell_teacher($pdo, (int) $r['teacher_id'], $text, $title);
+            $ref = 'oc' . (int) $r['id'];
+            sp_push($pdo, (int) $r['class_id'], $title, $text, 'dashboard/online-classes.php', 'online_class', $ref);
+            notice($pdo, 'online_class', 'parent', oc_parents($pdo, (int) $r['class_id']), $title, $text, 'dashboard/online-classes.php', $ref);
+            if ($staffId === null && (int) $r['teacher_id'] && (int) $r['teacher_id'] !== $admin) {
+                oc_tell_teacher($pdo, (int) $r['id'], (int) $r['teacher_id'], $text, $text, $title);
             }
         } catch (Throwable $e) {
             error_log('oc_tell: ' . $e->getMessage()); // a notice never stops the page that sends it
         }
     }
 
-    function oc_tell_teacher(PDO $pdo, int $teacherId, string $text, string $title = 'Online class changed'): void
+    function oc_tell_teacher(PDO $pdo, int $id, int $teacherId, string $phone, string $bell, string $title = 'Online class changed'): void
     {
-        require_once __DIR__ . '/push.php';
-        push_note($pdo, 'staff', [$teacherId], $title, $text, ['staffs' => 'academics/online-classes.php', 'admin' => 'academics/online-classes.php']);
+        try {
+            require_once __DIR__ . '/notices.php';
+            if (oc_rows($pdo, 'SELECT 1 FROM staffs WHERE id = ? AND status = 1', [$teacherId])) {
+                notice($pdo, 'online_class', 'staff', [$teacherId], $title, [$bell, $phone], ['staffs' => 'academics/online-classes.php', 'admin' => 'academics/online-classes.php'], 'oc' . $id);
+            }
+        } catch (Throwable $e) {
+            error_log('oc_tell_teacher: ' . $e->getMessage());
+        }
     }
 }

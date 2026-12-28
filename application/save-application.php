@@ -189,6 +189,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $class_name = $section['class'];
     // Commit the transaction
     $pdo->commit();
+    require_once __DIR__ . '/../includes/notices.php';
+    notice_owners($pdo, 'application_new', 'New application', 'A family applied for a place.', 'academics/application-status.php?ref=' . rawurlencode((string) $ref), (string) $ref);
 
 
     $esc = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');

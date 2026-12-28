@@ -82,8 +82,8 @@ if (!function_exists('support_staff_page')) {
                 $pdo->commit();
                 unset($_SESSION['staff_support_draft']);
                 $ref = ticket_ref($id);
-                require_once __DIR__ . '/push.php';
-                push_owners($pdo, 'Help request', 'Someone wrote to the school for help.', 'messages/support-tickets.php?id=' . $id);
+                require_once __DIR__ . '/notices.php';
+                notice_owners($pdo, 'help_new', 'Help request', 'Someone wrote to the school for help.', 'messages/support-tickets.php?id=' . $id, (string) $id);
                 ticket_mail($SCH, $SCH['notify_list'] ?? [], "[$ref] New help request from staff: $subject",
                     "A member of staff has asked for help.\n\nTicket:   $ref\nFrom:     $name" . ($email !== '' ? " ($email)" : '') . "\n"
                     . 'Category: ' . TICKET_CATEGORIES[$category] . "\nPriority: " . TICKET_PRIORITIES[$priority] . "\n\n"
@@ -107,8 +107,8 @@ if (!function_exists('support_staff_page')) {
                         status = IF(status IN ('resolved','closed'), 'open', status) WHERE id = ?")->execute([$id]);
                 $pdo->commit();
                 $ref = ticket_ref($id);
-                require_once __DIR__ . '/push.php';
-                push_owners($pdo, 'Help request', 'Someone wrote to the school for help.', 'messages/support-tickets.php?id=' . $id);
+                require_once __DIR__ . '/notices.php';
+                notice_owners($pdo, 'help_new', 'Help request', 'Someone wrote to the school for help.', 'messages/support-tickets.php?id=' . $id, (string) $id);
                 ticket_mail($SCH, $SCH['notify_list'] ?? [], "Re: [$ref] " . $t['subject'],
                     "$name replied to help request $ref:\n\n$body\n\nAnswer it in Rinda: Messages > Help requests.\n", $email);
                 $back('success', 'Message sent.', $id);

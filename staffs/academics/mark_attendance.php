@@ -49,6 +49,49 @@ function attendance_saved_html(PDO $pdo, array $classes, int $classId, string $d
     return $html . '</div>';
 }
 
+/** Students marked absent on this day: id => class. A child in two classes is absent when one of them says so. Null: not known, so nobody is told. */
+function attendance_absent_today(PDO $pdo, array $ids, string $day): ?array
+{
+    if (!$ids) {
+        return [];
+    }
+    try {
+        $st = $pdo->prepare('SELECT a.student_id, a.class_id, a.status, TRIM(c.class) AS class FROM attendance a LEFT JOIN classes c ON c.id = a.class_id
+            WHERE a.date = ? AND a.student_id IN (' . implode(',', array_map('intval', $ids)) . ') ORDER BY a.id');
+        $st->execute([$day]);
+    } catch (Throwable $e) {
+        error_log('attendance_absent_today: ' . $e->getMessage());
+        return null;
+    }
+    $last = [];
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+        $last[(int) $r['student_id']][(int) $r['class_id']] = $r; // the newest mark of a class, as the pages show it
+    }
+    $out = [];
+    foreach ($last as $sid => $marks) {
+        foreach ($marks as $r) {
+            if ($r['status'] === 'Absent') {
+                $out[$sid] = (string) $r['class'];
+            }
+        }
+    }
+    return $out;
+}
+
+/** Parents hear when a child became absent today, and when that was put right. Saving the same marks again says nothing. */
+function attendance_tell_parents(PDO $pdo, array $before, array $now, string $day): void
+{
+    require_once __DIR__ . '/../../includes/parent-notify.php';
+    $tell = static fn(int $sid, string $title, string $text) => child_notice($pdo, 'child_absent', $sid, $title, $text, 'There is attendance news from the school.',
+        'dashboard/attendance.php?child=' . $sid, $sid . '-' . $day);
+    foreach (array_diff_key($now, $before) as $sid => $class) {
+        $tell($sid, 'Attendance', '{name} was marked absent today' . ($class !== '' ? ' in ' . $class : '') . '. If this is a surprise, call the school.');
+    }
+    foreach (array_diff_key($before, $now) as $sid => $class) {
+        $tell($sid, 'Attendance corrected', '{name} was marked present today. The earlier mark was a mistake.');
+    }
+}
+
 // Handle attendance submission
 $message = '';
 $unsaved = []; // what was ticked, when it could not be saved
@@ -72,6 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['class_id'], $_POST['a
         $ins = $pdo->prepare('INSERT INTO attendance (student_id, class_id, date, status, marked_by) VALUES (?, ?, ?, ?, ?)');
         $saved = 0; $skipped = 0; $absentIds = [];
         try {
+            $before = $attendance_date === $today ? attendance_absent_today($pdo, $classStudents, $today) : null;
             $pdo->beginTransaction();
             foreach ($attendance as $student_id => $status) {
                 $student_id = (int) $student_id;
@@ -93,6 +137,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['class_id'], $_POST['a
                 }
             }
             $pdo->commit();
+            if ($before !== null && ($now = attendance_absent_today($pdo, $classStudents, $today)) !== null) {
+                attendance_tell_parents($pdo, $before, $now, $today);
+            }
             $message = attendance_saved_html($pdo, $classes, $class_id, $attendance_date, $saved, $skipped, $absentIds);
         } catch (Throwable $e) {
             if ($pdo->inTransaction()) {

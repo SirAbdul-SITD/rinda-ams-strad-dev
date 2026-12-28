@@ -2,6 +2,7 @@
 require_once '../settings.php';
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
+require_once __DIR__ . '/../../includes/hr.php';
 
 header('Content-Type: application/json');
 
@@ -16,7 +17,7 @@ try {
     $pdo->beginTransaction();
 
     // First check if the penalty exists and is pending
-    $check_query = "SELECT p.id, p.status, pr.status AS payroll_status, DATE_FORMAT(pr.month, '%M %Y') AS payroll_month
+    $check_query = "SELECT p.id, p.status, p.staff_id, p.type, p.date, pr.status AS payroll_status, DATE_FORMAT(pr.month, '%M %Y') AS payroll_month
         FROM penalties p LEFT JOIN payroll pr ON pr.id = p.payroll_id WHERE p.id = ?";
     $check_stmt = $pdo->prepare($check_query);
     $check_stmt->execute([$penalty_id]);
@@ -35,7 +36,7 @@ try {
     }
 
     // Update the penalty status to resolved
-    $update_query = "UPDATE penalties SET status = 'resolved', resolved_at = CURRENT_TIMESTAMP WHERE id = ?";
+    $update_query = "UPDATE penalties SET status = 'resolved', resolved_at = CURRENT_TIMESTAMP WHERE id = ? AND status = 'pending'";
     $update_stmt = $pdo->prepare($update_query);
     $result = $update_stmt->execute([$penalty_id]);
 
@@ -45,6 +46,9 @@ try {
 
     // Commit transaction
     $pdo->commit();
+    if ($update_stmt->rowCount()) {
+        hr_record_notice($pdo, [(int) $penalty['staff_id']], "A penalty on your record is settled: {$penalty['type']}, " . date('j M Y', strtotime($penalty['date'])) . '.', 'p' . $penalty_id);
+    }
 
     echo json_encode([
         'success' => true,

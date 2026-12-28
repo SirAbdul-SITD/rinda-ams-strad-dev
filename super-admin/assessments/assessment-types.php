@@ -95,6 +95,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         return (int) $st->fetchColumn() > 0;
     };
 
+    // The teachers of these classes hear of it once; what is saved stays as it was.
+    $tellTeachers = function (array $classIds, string $text) use ($pdo): void {
+        try {
+            require_once __DIR__ . '/../../includes/notices.php';
+            $in = implode(',', array_map('intval', $classIds)) ?: '0';
+            $ids = $pdo->query("SELECT DISTINCT t.id FROM staffs t WHERE t.status = 1 AND (t.id IN (SELECT teacher_id FROM assigned_classes WHERE class_id IN ($in))
+                OR t.id IN (SELECT assigned FROM subjects WHERE status = 1 AND class_id IN ($in))
+                OR t.id IN (SELECT a.teacher_id FROM assigned_subjects a JOIN subjects s ON s.id = a.subject_id AND s.status = 1 WHERE s.class_id IN ($in)))")->fetchAll(PDO::FETCH_COLUMN);
+            notice($pdo, 'marks_week', 'staff', $ids, 'Assessments', $text, ['staffs' => 'assessments/subjects.php', 'admin' => 'assessments/subjects.php'], 'types');
+        } catch (Throwable $e) {
+            error_log('assessment-types notice: ' . $e->getMessage());
+        }
+    };
+    $marksDue = fn(?int $week): string => $week ? " Marks are due by week $week." : '';
+
     if ($action === 'add') {
         [$kind, $name, $marks, $start, $end, $err] = $readFields();
         $targets = array_values(array_unique(array_filter(array_map('intval', (array) ($_POST['also'] ?? [])),
@@ -109,7 +124,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($err) {
             $back('danger', $err, $classId);
         }
-        $added = [];
+        $added = $addedIds = [];
         $skipped = [];
         $ins = $pdo->prepare('INSERT INTO assessment_types (class_id, assessment_type, marks, start, deadline) VALUES (?, ?, ?, ?, ?)');
         $pdo->beginTransaction();
@@ -120,8 +135,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             $ins->execute([$cid, $name, $marks, $weekText($start), $weekText($end)]);
             $added[] = $className($cid);
+            $addedIds[] = $cid;
         }
         $pdo->commit();
+        if ($added) {
+            $tellTeachers($addedIds, "New: $name for " . implode(', ', $added) . '.' . $marksDue($end));
+        }
         $msg = $added ? '"' . $name . '" added to ' . implode(', ', $added) . '.' : 'Nothing was added.';
         if ($skipped) {
             $msg .= ' Skipped ' . implode(', ', $skipped) . ': ' . (count($skipped) === 1 ? 'it already has' : 'they already have') . ' "' . $name . '".';
@@ -149,6 +168,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $pdo->prepare('UPDATE assessment_types SET assessment_type = ?, marks = ?, start = ?, deadline = ? WHERE assessment_id = ?')
             ->execute([$name, $marks, $weekText($start), $weekText($end), $id]);
+        if ($weekNum($row['deadline']) !== $end || $weekNum($row['start']) !== $start || abs((float) $row['marks'] - $marks) > 0.004) {
+            $tellTeachers([$cid], "Changed: $name for " . $className($cid) . '.' . $marksDue($end));
+        }
         $note = '';
         $used = $pdo->prepare('SELECT COUNT(*) FROM assessment_marks WHERE assessment_id = ? AND mark > ?');
         $used->execute([$id, $marks]);
@@ -195,6 +217,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $n++;
         }
         $pdo->commit();
+        if ($n) {
+            $tellTeachers([$classId], 'The assessments of ' . $className($classId) . ' were set up.');
+        }
         $back($n ? 'success' : 'warning', $n
             ? "Copied $n assessment type(s) from " . $className($from) . '.'
             : 'Nothing copied: this class already has every type ' . $className($from) . ' has.', $classId);

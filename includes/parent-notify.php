@@ -5,6 +5,7 @@
  * invoices; cleared when the parent opens that child's invoices), online classes on now or soon, and homework due in the next few days that hasn't been
  * handed in. Each check fails quietly (a missing table just skips it) and the
  * result is cached in the session for a minute.
+ * Also here: news about one child for all their parents (child_for_notice, child_notice).
  *
  * Item: ['level' => 'danger'|'warning'|'info', 'icon' => feather name,
  *        'title' => short line, 'text' => detail, 'href' => page in parent/dashboard/, 'when' => datetime|null]
@@ -14,11 +15,135 @@ require_once __DIR__ . '/online-classes.php';
 require_once __DIR__ . '/notices.php';
 
 if (!function_exists('parent_notif_items')) {
+    /** An active child with the parents who may open their pages: name, admission_no, class, second (class), parents (ids). Null: nobody to tell. */
+    function child_for_notice(PDO $pdo, int $studentId): ?array
+    {
+        $st = $pdo->prepare("SELECT TRIM(CONCAT(s.firstName, ' ', s.lastName)) AS name, s.admission_no, TRIM(c.class) AS class, TRIM(c2.class) AS second
+            FROM students s LEFT JOIN classes c ON c.id = s.class_id LEFT JOIN classes c2 ON c2.id = s.`2ndClass_id` WHERE s.id = ? AND s.status = 1");
+        $st->execute([$studentId]);
+        $child = $st->fetch(PDO::FETCH_ASSOC);
+        if (!$child) {
+            return null;
+        }
+        $st = $pdo->prepare('SELECT DISTINCT p.id FROM parent_student ps INNER JOIN parents p ON p.id = ps.parent_id
+            WHERE ps.student_id = ? AND ps.status = 1 AND COALESCE(p.status, 1) = 1');
+        $st->execute([$studentId]);
+        $child['parents'] = $st->fetchAll(PDO::FETCH_COLUMN);
+        return $child['parents'] ? $child : null;
+    }
+
+    /** Tells a child's parents. In $text and $url {name}, {class}, {second} and {no} are filled in; $phone is read on locked phones, so it names nobody. $only: these parents. */
+    function child_notice(PDO $pdo, string $kind, int $studentId, string $title, string $text, string $phone, string $url, string $ref = '', ?array $only = null): void
+    {
+        try {
+            if ($child = child_for_notice($pdo, $studentId)) {
+                $put = ['{name}' => $child['name'], '{class}' => (string) $child['class'], '{second}' => (string) $child['second']];
+                notice($pdo, $kind, 'parent', $only === null ? $child['parents'] : array_intersect($child['parents'], $only), $title, [strtr($text, $put), $phone],
+                    strtr($url, ['{no}' => rawurlencode((string) $child['admission_no'])]), $ref);
+            }
+        } catch (Throwable $e) {
+            error_log('child_notice: ' . $e->getMessage());
+        }
+    }
+
+    /** A child's two classes, read before they are changed. */
+    function child_old_classes(PDO $pdo, int $studentId): ?array
+    {
+        $st = $pdo->prepare('SELECT class_id, `2ndClass_id` FROM students WHERE id = ?');
+        $st->execute([$studentId]);
+        return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
+
+    /** A parent was linked to a child just now. */
+    function child_linked_notice(PDO $pdo, int $studentId, int $parentId): void
+    {
+        child_notice($pdo, 'child_linked', $studentId, 'Your account', '{name} is now on your account.', 'The school added a child to your account.',
+            'dashboard/student.php?admission_no={no}', 'child' . $studentId, [$parentId]);
+    }
+
+    /** A link was taken away: the child's page no longer opens, so it goes to Help & Support. */
+    function child_unlinked_notice(PDO $pdo, int $studentId, int $parentId): void
+    {
+        try {
+            $st = $pdo->prepare('SELECT 1 FROM parents WHERE id = ? AND COALESCE(status, 1) = 1');
+            $st->execute([$parentId]);
+            if ($st->fetchColumn()) {
+                notice($pdo, 'child_linked', 'parent', [$parentId], 'Your account', ['A child was removed from your account. If you did not expect this, ask the school.', 'The school changed your account. Open the app to see it.'],
+                    'dashboard/support.php', 'child' . $studentId);
+            }
+        } catch (Throwable $e) {
+            error_log('child_unlinked_notice: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Help requests are marked as seen in app_notices: a read line for the school's latest reply,
+     * so signing in again does not bring an old answer back.
+     */
+    function parent_ticket_seen(PDO $pdo, int $parentId, int $ticketId): void
+    {
+        try {
+            $st = $pdo->prepare("SELECT MAX(id) FROM support_ticket_replies WHERE ticket_id = ? AND author_type = 'school'");
+            $st->execute([$ticketId]);
+            $ref = 't' . $ticketId . '-' . (int) $st->fetchColumn();
+            if (substr($ref, -2) === '-0') {
+                return; // no answer yet
+            }
+            $_SESSION['parent_seen_tickets'][$ref] = true;
+            unset($_SESSION['parent_notif_cache']);
+            $pdo->exec(NOTICE_TABLE);
+            $now = date('Y-m-d H:i:s');
+            $pdo->prepare("INSERT INTO app_notices (who, user_id, kind, ref, title, body, url, created_at, read_at)
+                SELECT 'parent', ?, 'help_answer', ?, 'Help request answered', LEFT(subject, 160), ?, ?, ? FROM support_tickets
+                WHERE id = ? AND NOT EXISTS (SELECT 1 FROM app_notices n WHERE n.who = 'parent' AND n.user_id = ? AND n.kind = 'help_answer' AND n.ref = ?)")
+                ->execute([$parentId, $ref, 'dashboard/support.php?id=' . $ticketId, $now, $now, $ticketId, $parentId, $ref]);
+        } catch (Throwable $e) {
+            error_log('parent_ticket_seen: ' . $e->getMessage());
+        }
+    }
+
+    /** The page of a school service, My orders or a child (hostel news) was opened: its lines are read. */
+    function parent_notif_here(PDO $pdo, int $parentId): void
+    {
+        $path = function_exists('ui_here') ? (string) ui_here()['path'] : '';
+        $kind = ['dashboard/breakfast.php' => 'breakfast', 'dashboard/lunch.php' => 'lunch', 'dashboard/shuttle.php' => 'shuttle', 'dashboard/iep.php' => 'iep',
+            'dashboard/shadow.php' => 'shadow', 'dashboard/orders.php' => 'order'][$path] ?? '';
+        if ($kind === '' && !in_array($path, ['dashboard/students.php', 'dashboard/student.php'], true)) {
+            return;
+        }
+        try {
+            if ($path === 'dashboard/student.php') {
+                $st = $pdo->prepare("UPDATE parent_fee_notices SET read_at = NOW() WHERE parent_id = ? AND kind = 'hostel' AND read_at IS NULL AND student_id IN (SELECT id FROM students WHERE admission_no = ?)");
+                $st->execute([$parentId, is_string($_GET['admission_no'] ?? null) ? $_GET['admission_no'] : '']);
+                if ($st->rowCount()) {
+                    unset($_SESSION['parent_notif_cache']);
+                }
+                return;
+            }
+            if ($kind === '') {
+                // A line about a child who left or was taken off the account leads here instead of to the child's page: it is read too.
+                $st = $pdo->prepare("UPDATE app_notices SET read_at = ? WHERE who = 'parent' AND user_id = ? AND read_at IS NULL AND url LIKE 'dashboard/student.php?admission\\_no=%'
+                    AND NOT EXISTS (SELECT 1 FROM parent_student ps INNER JOIN students s ON s.id = ps.student_id AND s.status = 1 WHERE ps.parent_id = app_notices.user_id AND ps.status = 1
+                        AND app_notices.url = CONCAT('dashboard/student.php?admission_no=', REPLACE(s.admission_no, '/', '%2F')))");
+                $st->execute([date('Y-m-d H:i:s'), $parentId]);
+                return;
+            }
+            $st = $pdo->prepare('UPDATE parent_fee_notices SET read_at = NOW() WHERE parent_id = ? AND kind = ? AND read_at IS NULL');
+            $st->execute([$parentId, $kind]);
+            if ($st->rowCount()) {
+                unset($_SESSION['parent_notif_cache']);
+            }
+        } catch (Throwable $e) {
+            // no fee notices were ever made here
+        }
+    }
+
     function parent_notif_items(PDO $pdo, int $parentId, bool $fresh = false): array
     {
         if ($parentId <= 0) {
             return [];
         }
+        parent_notif_here($pdo, $parentId);
         $cache = $_SESSION['parent_notif_cache'] ?? null;
         if (!$fresh && is_array($cache) && ($cache['pid'] ?? 0) === $parentId && ($cache['at'] ?? 0) > time() - 60) {
             return $cache['items'];
@@ -45,29 +170,37 @@ if (!function_exists('parent_notif_items')) {
                 'title' => $cut(trim((string) $m['subject']) ?: 'Message from the school', 70),
                 'text' => ($from !== '' ? $from . ': ' : '') . $cut($body, 90)];
         }
-        $feeMore = $rows('SELECT COUNT(*) AS n FROM parent_fee_notices WHERE parent_id = ? AND read_at IS NULL', [$parentId]);
+        // Not for a child who left or was taken off the account: that page no longer opens. A shop order belongs to no child.
+        $feeShown = 'parent_id = ? AND read_at IS NULL AND (student_id = 0 OR EXISTS (SELECT 1 FROM parent_student ps INNER JOIN students s ON s.id = ps.student_id AND s.status = 1
+            WHERE ps.parent_id = parent_fee_notices.parent_id AND ps.student_id = parent_fee_notices.student_id AND ps.status = 1))';
+        $feeMore = $rows("SELECT COUNT(*) AS n FROM parent_fee_notices WHERE $feeShown", [$parentId]);
         $feeUnread = (int) ($feeMore[0]['n'] ?? 0);
         $more = $rows('SELECT COUNT(*) AS n FROM parent_messages WHERE parent_id = ? AND read_at IS NULL', [$parentId]);
         $unread = (int) ($more[0]['n'] ?? 0);
 
-        // Help requests the school has replied to.
-        foreach ($rows("SELECT id, subject, updated_at FROM support_tickets
-                         WHERE requester_type = 'parent' AND requester_id = ? AND last_reply_by = 'school'
-                           AND (status IN ('open','in_progress') OR (status IN ('resolved','closed') AND updated_at > NOW() - INTERVAL 7 DAY))
-                         ORDER BY updated_at DESC LIMIT 5", [$parentId]) as $t) {
-            if (($_SESSION['parent_seen_tickets'][(int) $t['id']] ?? '') === (string) $t['updated_at']) {
+        // Help requests the school has replied to. The time is that of the reply itself: a new status or priority is no answer.
+        // What was seen is kept as long as app_notices keeps its lines, so older answers are not shown.
+        $seen = ($_SESSION['parent_seen_tickets'] ?? [])
+            + array_column($rows("SELECT ref FROM app_notices WHERE who = 'parent' AND user_id = ? AND kind = 'help_answer'", [$parentId]), 'ref', 'ref');
+        $shown = 0;
+        foreach ($rows("SELECT t.id, t.subject, r.id AS reply, r.created_at FROM support_tickets t
+                         INNER JOIN support_ticket_replies r ON r.id = (SELECT MAX(x.id) FROM support_ticket_replies x WHERE x.ticket_id = t.id AND x.author_type = 'school')
+                         WHERE t.requester_type = 'parent' AND t.requester_id = ? AND t.last_reply_by = 'school'
+                           AND r.created_at > NOW() - INTERVAL IF(t.status IN ('open','in_progress'), " . (NOTICE_KEEP_DAYS - 1) . ", 7) DAY
+                         ORDER BY r.id DESC LIMIT 50", [$parentId]) as $t) {
+            if (isset($seen['t' . $t['id'] . '-' . $t['reply']]) || ++$shown > 5) {
                 continue;
             }
-            $items[] = ['level' => 'warning', 'icon' => 'life-buoy', 'href' => 'support.php?id=' . (int) $t['id'], 'when' => $t['updated_at'],
+            $items[] = ['level' => 'warning', 'icon' => 'life-buoy', 'href' => 'support.php?id=' . (int) $t['id'], 'when' => $t['created_at'],
                 'title' => 'The school replied to your help request', 'text' => $cut((string) $t['subject'], 90)];
         }
 
         // Fee news: payment received or cancelled, discount, extra charge, status, new invoice.
         $feeIcon = ['payment' => 'check-circle', 'void' => 'alert-triangle', 'discount' => 'percent', 'charge' => 'plus-circle',
             'status' => 'file-text', 'invoice' => 'file-plus', 'reminder' => 'clock', 'order' => 'shopping-bag',
-            'breakfast' => 'coffee', 'lunch' => 'coffee', 'shuttle' => 'truck', 'iep' => 'book', 'shadow' => 'users'];
-        foreach ($rows('SELECT id, kind, title, body, created_at FROM parent_fee_notices
-                         WHERE parent_id = ? AND read_at IS NULL ORDER BY created_at DESC, id DESC LIMIT 8', [$parentId]) as $f) {
+            'breakfast' => 'coffee', 'lunch' => 'coffee', 'shuttle' => 'truck', 'iep' => 'book', 'shadow' => 'users', 'hostel' => 'home'];
+        foreach ($rows("SELECT id, kind, title, body, created_at FROM parent_fee_notices
+                         WHERE $feeShown ORDER BY created_at DESC, id DESC LIMIT 8", [$parentId]) as $f) {
             $items[] = ['level' => in_array($f['kind'], ['void', 'charge'], true) ? 'danger' : 'info',
                 'icon' => $feeIcon[$f['kind']] ?? 'credit-card', 'href' => 'invoice.php?notice=' . (int) $f['id'], 'when' => $f['created_at'],
                 'title' => $cut((string) $f['title'], 70), 'text' => $cut((string) $f['body'], 120)];

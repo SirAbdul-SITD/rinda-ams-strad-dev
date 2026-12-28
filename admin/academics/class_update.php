@@ -8,6 +8,7 @@
 require_once '../settings.php';
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
+require_once __DIR__ . '/../../includes/parent-notify.php';
 
 header('Content-Type: application/json');
 
@@ -23,7 +24,11 @@ $section   = filter_input(INPUT_POST, 'section', FILTER_VALIDATE_INT);
 // Leaving Islamiyyah: only the class membership goes, nothing else is touched.
 if ($section === 2 && $classId === 0 && $studentId) {
     try {
+        $old = child_old_classes($pdo, $studentId);
         $pdo->prepare('UPDATE students SET `2ndClass_id` = NULL, multiClass = 0 WHERE id = ?')->execute([$studentId]);
+        if ($old && $old['2ndClass_id']) {
+            child_notice($pdo, 'child_class', $studentId, 'Class changed', '{name} is no longer in the Islamiyyah class.', 'Your child\'s class has changed.', 'dashboard/student.php?admission_no={no}', 'isl' . $studentId);
+        }
         echo json_encode(['success' => true, 'message' => 'Removed from the Islamiyyah class. Invoices already issued are kept.']);
     } catch (PDOException $e) {
         error_log('class_update: ' . $e->getMessage());
@@ -56,8 +61,13 @@ try {
         ? 'UPDATE students SET class_id = :class WHERE id = :id'
         : 'UPDATE students SET `2ndClass_id` = :class, multiClass = 1 WHERE id = :id';
 
+    $old = child_old_classes($pdo, $studentId);
     $stmt = $pdo->prepare($sql);
     $stmt->execute([':class' => $classId, ':id' => $studentId]);
+    if ($old && (int) $old[$section === 1 ? 'class_id' : '2ndClass_id'] !== $classId) {
+        child_notice($pdo, 'child_class', $studentId, 'Class changed', $section === 1 ? '{name} is now in {class}.' : '{name} is now in {second} (Islamiyyah).', 'Your child\'s class has changed.',
+            'dashboard/student.php?admission_no={no}', ($section === 1 ? 'class' : 'isl') . $studentId);
+    }
 
     echo json_encode(['success' => true, 'message' => 'Student class updated successfully.']);
 } catch (PDOException $e) {

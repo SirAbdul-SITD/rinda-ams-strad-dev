@@ -89,4 +89,6 @@ if (!move_uploaded_file($f['tmp_name'], __DIR__ . '/uploads/' . $name)) {
 }
 @chmod(__DIR__ . '/uploads/' . $name, 0644);
 $pdo->prepare('INSERT INTO application_uploads (ref, filename) VALUES (?, ?)')->execute([$ref, $name]);
+require_once __DIR__ . '/../parent/includes/own-application.php';
+application_document_notice($pdo, $ref);
 upload_reply(true, 'File uploaded.');

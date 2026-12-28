@@ -185,7 +185,7 @@ if (!function_exists('release_hold')) {
     }
 
     /**
-     * Release classes, and tell the parents when asked. Pressing twice releases and tells once.
+     * Release classes, and tell the parents when asked; students hear it as soon as the class is out. Pressing twice releases and tells once.
      * When results are not held there is nothing to release: parents are only told, so switching
      * hold on later still hides the class.
      * @return array{released: string[], empty: string[], unknown: int, tell: string[], told: int, tell_failed: bool}
@@ -195,7 +195,7 @@ if (!function_exists('release_hold')) {
         $all = release_classes($pdo, $session, $term);
         $out = ['released' => [], 'empty' => [], 'unknown' => 0, 'tell' => [], 'told' => 0, 'tell_failed' => false];
         $held = release_needed($pdo, $session, $term);
-        $tellFor = [];
+        $tellFor = $outNow = [];
         foreach (array_unique(array_map('intval', $classIds)) as $cid) {
             if (!isset($all[$cid])) {
                 $out['unknown']++;
@@ -212,7 +212,7 @@ if (!function_exists('release_hold')) {
                 $up->execute([mb_substr($by, 0, 150), $cid, $session, $term]);
                 $won = $up->rowCount() > 0;
                 if ($won) {
-                    $out['released'][] = $all[$cid]['class'];
+                    $out['released'][] = $outNow[$cid] = $all[$cid]['class'];
                 }
             }
             if ($tell) {
@@ -220,10 +220,14 @@ if (!function_exists('release_hold')) {
                 $up->execute([$cid, $session, $term]);
                 if ($up->rowCount() > 0) {
                     $tellFor[$cid] = $all[$cid]['class'];
+                    if (!$held) {
+                        $outNow[$cid] = $all[$cid]['class'];
+                    }
                 }
             }
         }
         $out['tell'] = array_values($tellFor);
+        release_tell_students($pdo, $outNow, $session, $term);
         if ($tellFor) {
             try {
                 $out['told'] = release_tell($pdo, $tellFor, $session, $term, $sender);
@@ -240,6 +244,32 @@ if (!function_exists('release_hold')) {
         $st = $pdo->prepare('UPDATE result_releases SET released_at = NULL WHERE class_id = ? AND session = ? AND term = ? AND released_at IS NOT NULL');
         $st->execute([$classId, $session, $term]);
         return $st->rowCount() > 0;
+    }
+
+    /**
+     * A notice to the students of these classes whose own portal shows the report card now. One whose results are held back
+     * is left out without a word.
+     */
+    function release_tell_students(PDO $pdo, array $classes, string $session, int $term): void
+    {
+        try {
+            require_once __DIR__ . '/student-portal.php';
+            if (!$classes || !($open = sp_classes($pdo))) {
+                return;
+            }
+            require_once __DIR__ . '/../parent/includes/own-results.php'; // the rules of student/dashboard/results.php
+            $can = array_flip($pdo->query('SELECT student_id FROM student_accounts WHERE blocked = 0')->fetchAll(PDO::FETCH_COLUMN));
+            $to = [];
+            foreach (release_reports($pdo, $session, $term) as $id => $s) {
+                if ((int) $s['status'] === 1 && isset($classes[$s['main']], $can[$id]) && in_array((int) $s['class_id'], $open, true)
+                    && parent_term_has_results($pdo, $id, $session, $term) && sp_results_allowed($pdo, $id)) {
+                    $to[] = $id;
+                }
+            }
+            sp_push($pdo, $to, 'Results are out', release_term_name($term) . ' ' . $session . '. Open Results to see your report card.', 'dashboard/results.php', 'results_student', $session . '-' . $term);
+        } catch (Throwable $e) {
+            error_log('release_tell_students: ' . $e->getMessage()); // the results are out all the same
+        }
     }
 
     /** One portal message (and phone notice) for each parent, naming their children. Returns how many parents. */
@@ -263,7 +293,7 @@ if (!function_exists('release_hold')) {
         foreach ($children as $pid => $names) {
             $n += msg_to_parent_inbox($pdo, [$pid], $when . ' results are ready',
                 $when . " results are ready for:\n\n" . implode("\n", array_unique($names)) . "\n\nTo see them, open Results in the menu, choose the child, then the year and the term.",
-                $sender, 0, ['Results are ready', 'Open the app to see them.', 'dashboard/past-results.php']);
+                $sender, 0, ['Results are ready', 'Open the app to see them.', 'dashboard/past-results.php', 'results_parent']);
         }
         return $n;
     }

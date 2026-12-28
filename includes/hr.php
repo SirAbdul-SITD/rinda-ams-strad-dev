@@ -650,7 +650,8 @@ if (!function_exists('hr_ensure')) {
         foreach ($paid as $row) {
             $m = date('F Y', strtotime((string) $row['month']));
             hr_notify_staff($pdo, (int) $row['staff_id'], "Your $m payslip is ready",
-                "Your pay for $m has been marked as paid. Open Profile > My Payslips to see the details.");
+                "Your pay for $m has been marked as paid. Open Profile > My Payslips to see the details.",
+                'payslip', 'Payslip ready', "Your payslip for $m is ready.");
         }
         return $n;
     }
@@ -684,17 +685,27 @@ if (!function_exists('hr_ensure')) {
         return implode('; ', $out);
     }
 
-    /** A notice in the staff member's own inbox (the bell). Never stops the action that caused it. */
-    function hr_notify_staff(PDO $pdo, int $staffId, string $subject, string $message): void
+    /**
+     * A notice in the staff member's own inbox (the bell) and on their phone. $title and $text are for
+     * the phone, which others may see: no reasons, no amounts. Never stops the action that caused it.
+     */
+    function hr_notify_staff(PDO $pdo, int $staffId, string $subject, string $message, string $kind, string $title, string $text): void
     {
         try {
             $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)')
                 ->execute([$staffId, mb_substr($subject, 0, 255), $message]);
             require_once __DIR__ . '/push.php';
-            push_staff_inbox($pdo, [$staffId]);
+            push_staff_inbox($pdo, [$staffId], $kind, $title, $text);
         } catch (Throwable $e) {
             error_log('hr_notify_staff: ' . $e->getMessage());
         }
+    }
+
+    /** News on someone's HR record (penalties, loans): the bell says what, the phone only that there is news. */
+    function hr_record_notice(PDO $pdo, array $staffIds, string $text, string $ref, string $page = 'profile/penalties.php'): void
+    {
+        require_once __DIR__ . '/notices.php';
+        notice($pdo, 'penalty', 'staff', $staffIds, 'HR notice', [$text, 'There is news on your HR record. Open the app to see it.'], ['staffs' => $page, 'admin' => $page], $ref);
     }
 
     /** One saved payslip with its lines, or null. */
@@ -900,18 +911,19 @@ if (!function_exists('hr_ensure')) {
         return ['errors' => $errors, 'days' => $days, 'remaining' => $remaining, 'over' => $over, 'category' => $cat['category'] ?? ''];
     }
 
-    /** Plain-text email to one or more addresses (silently skips bad addresses). */
-    function hr_mail(array $school, array $to, string $subject, string $body): void
+    /** Plain-text email to one or more addresses (skips bad addresses). Was it sent? */
+    function hr_mail(array $school, array $to, string $subject, string $body): bool
     {
         $to = array_values(array_filter($to, fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL)));
         if (!$to || empty($school['mail_from'])) {
-            return;
+            return false;
         }
         $headers = 'From: ' . $school['mail_from'] . "\r\nContent-Type: text/plain; charset=UTF-8\r\n";
         try {
-            app_mail(implode(', ', $to), '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
+            return (bool) app_mail(implode(', ', $to), '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
         } catch (Throwable $e) {
             error_log('mail failed: ' . $e->getMessage());
+            return false;
         }
     }
 
@@ -937,7 +949,7 @@ if (!function_exists('hr_ensure')) {
 
     /**
      * Approve or reject a pending request, record who decided and why, and
-     * email the staff member. Returns [ok, message].
+     * tell the staff member. Returns [ok, message, was the email sent].
      */
     function hr_leave_decide(PDO $pdo, int $id, string $decision, int $byId, string $note, array $school): array
     {
@@ -957,18 +969,22 @@ if (!function_exists('hr_ensure')) {
             return [false, 'This request has already been ' . $current . '.'];
         }
         $note = mb_substr(trim($note), 0, 500);
-        $pdo->prepare('UPDATE leave_applications SET status = ?, decided_by = ?, decided_at = NOW(), decision_note = ? WHERE id = ?')
-            ->execute([ucfirst($decision), $byId, $note !== '' ? $note : null, $id]);
+        $st = $pdo->prepare('UPDATE leave_applications SET status = ?, decided_by = ?, decided_at = NOW(), decision_note = ? WHERE id = ? AND LOWER(status) = ?');
+        $st->execute([ucfirst($decision), $byId, $note !== '' ? $note : null, $id, $current]);
+        if (!$st->rowCount()) { // pressed twice, or two people at the same moment: the first one counts
+            return [false, 'This request has just been decided already.'];
+        }
         $days = hr_leave_row_days($r);
         $end = hr_leave_end($r['start_date'], $r['end_date'] ?: null, $r['days'] !== null ? (int) $r['days'] : null, $r['cat_days'] !== null ? (int) $r['cat_days'] : null);
         $what = ($r['category'] ?: 'Leave') . ' (' . hr_leave_span($r['start_date'], $end, $days) . ')';
         hr_notify_staff($pdo, (int) $r['staff_id'], 'Your leave request has been ' . $decision,
-            "Your request for $what has been $decision." . ($note !== '' ? "\n\nNote from the school: $note" : ''));
-        hr_mail($school, [(string) $r['email']], 'Your leave request has been ' . $decision,
+            "Your request for $what has been $decision." . ($note !== '' ? "\n\nNote from the school: $note" : ''),
+            'leave_answer', 'Leave request answered', 'Open the app to see the answer.');
+        $emailed = hr_mail($school, [(string) $r['email']], 'Your leave request has been ' . $decision,
             'Dear ' . $r['first_name'] . ",\n\nYour request for $what has been $decision."
             . ($note !== '' ? "\n\nNote from the school: $note" : '')
             . "\n\nYou can see your requests in your portal under Profile > Request Leave.\n\n" . ($school['name'] ?? ''));
-        return [true, $r['first_name'] . ' ' . $r['last_name'] . "'s $what was $decision."];
+        return [true, $r['first_name'] . ' ' . $r['last_name'] . "'s $what was $decision.", $emailed];
     }
     // ------------------------------------------------------------- Attendance
 

@@ -11,7 +11,7 @@ require_once __DIR__ . '/../includes/dash.php';
 
 $h = 'dash_h';
 $money = fn($v) => '₦' . number_format((float) $v, 0);
-const SHOP_LOW_STOCK = 5;
+require_once __DIR__ . '/../../includes/shop-stock.php'; // SHOP_LOW_STOCK
 
 $thisMonth = date('Y-m');
 $lastMonth = date('Y-m', strtotime('first day of last month'));

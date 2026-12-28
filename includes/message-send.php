@@ -309,6 +309,36 @@ if (!function_exists('msg_dispatch')) {
         ]);
     }
 
+    /**
+     * Tells students, parents and staff about a school event or a notice (bell and phone).
+     * $to: which of 'students', 'parents', 'staffs'. Staff have no page with every event (the dashboard card
+     * has only the next few), so their link opens the line itself in full.
+     */
+    function msg_tell_school(PDO $pdo, string $kind, array $to, string $title, $body, string $ref): void
+    {
+        try {
+            require_once __DIR__ . '/notices.php';
+            require_once __DIR__ . '/student-portal.php';
+            if (in_array('students', $to, true) && sp_ready($pdo)) {
+                $ids = [];
+                foreach (sp_classes($pdo) as $class) {
+                    array_push($ids, ...sp_class_students($pdo, $class));
+                }
+                sp_push($pdo, $ids, $title, $body, 'dashboard/events.php', $kind, $ref);
+            }
+            if (in_array('parents', $to, true)) {
+                notice($pdo, $kind, 'parent', $pdo->query('SELECT DISTINCT p.id FROM parents p JOIN parent_student ps ON ps.parent_id = p.id AND ps.status = 1
+                    JOIN students s ON s.id = ps.student_id AND s.status = 1 WHERE COALESCE(p.status, 1) = 1')->fetchAll(PDO::FETCH_COLUMN), $title, $body, 'dashboard/timeline.php', $ref);
+            }
+            if (in_array('staffs', $to, true)) {
+                notice($pdo, $kind, 'staff', $pdo->query('SELECT id FROM staffs WHERE status = 1 AND (privilege = 3 OR admin = 1)')->fetchAll(PDO::FETCH_COLUMN), $title, $body,
+                    ['staffs' => 'academics/notifications.php?news=' . $ref, 'admin' => 'profile/notifications.php?news=' . $ref], $ref);
+            }
+        } catch (Throwable $e) {
+            error_log('msg_tell_school: ' . $e->getMessage());
+        }
+    }
+
     function msg_dispatch(PDO $pdo, array $r, array $sender, array $SCH): array
     {
         $fail = fn(string $m, string $code = '') => ['ok' => false, 'message' => $m, 'log_id' => 0, 'code' => $code];
@@ -318,6 +348,7 @@ if (!function_exists('msg_dispatch')) {
         $channels = array_values(array_intersect((array) ($r['channels'] ?? []), ['email', 'whatsapp', 'sms']));
         $files = (array) ($r['attachments'] ?? []);
         $noInbox = !empty($r['no_inbox']);
+        $push = $r['push'] ?? null; // [title, text, kind] for the phones, when it is not an ordinary message
         if (!isset(MESSAGE_AUDIENCES[$audience])) {
             return $fail('Choose who the message is for.');
         }
@@ -422,10 +453,10 @@ if (!function_exists('msg_dispatch')) {
                 $from = (string) (($r['inbox_from'] ?? '') ?: $school);
                 if ($personal) {
                     foreach ($people as $p) {
-                        $inbox += msg_to_parent_inbox($pdo, [(int) $p['id']], $mine($p, $subject), $mine($p, $body), $from, $logId);
+                        $inbox += msg_to_parent_inbox($pdo, [(int) $p['id']], $mine($p, $subject), $mine($p, $body), $from, $logId, $push ? [$push[0], $push[1], 'dashboard/messages.php', $push[2]] : null);
                     }
                 } else {
-                    $inbox = msg_to_parent_inbox($pdo, array_column($people, 'id'), $subject, $body, $from, $logId);
+                    $inbox = msg_to_parent_inbox($pdo, array_column($people, 'id'), $subject, $body, $from, $logId, $push ? [$push[0], $push[1], 'dashboard/messages.php', $push[2]] : null);
                 }
             } catch (PDOException $e) {
                 error_log('msg_dispatch parent_messages: ' . $e->getMessage());
@@ -437,7 +468,8 @@ if (!function_exists('msg_dispatch')) {
                     $ins->execute([(int) $p['id'], $mine($p, $subject), $mine($p, $body), in_array('email', $channels, true) ? 1 : 0, $logId ?: null]);
                     $inbox++;
                 }
-                push_staff_inbox($pdo, array_column($people, 'id'));
+                $ids = array_column($people, 'id');
+                $push ? push_staff_inbox($pdo, $ids, $push[2], $push[0], $push[1]) : push_staff_inbox($pdo, $ids, 'staff_message', 'Message from the school', 'Open the app to read it.');
             } catch (PDOException $e) {
                 error_log('msg_dispatch staff_messages: ' . $e->getMessage());
             }
@@ -655,6 +687,15 @@ if (!function_exists('msg_dispatch')) {
             }
             $pdo->prepare('UPDATE message_schedule SET status = ?, log_id = ?, result = ?, updated_at = NOW() WHERE id = ?')
                 ->execute([$res['ok'] ? 'sent' : 'failed', $res['log_id'] ?: null, mb_substr($res['message'], 0, 500), $id]);
+            if (!$res['ok'] && !$demo) { // nobody was looking when it ran
+                require_once __DIR__ . '/notices.php';
+                $text = ['The planned message "' . $row['subject'] . '" was not sent to anyone.', 'Open the app to see why.'];
+                notice_owners($pdo, 'send_failed', 'A planned message was not sent', $text, 'messages/sent.php#scheduled', 'plan' . $id);
+                if ($row['sender_type'] !== 'super-admin' && (int) $row['sender_id'] > 0) {
+                    notice($pdo, 'send_failed', 'staff', [(int) $row['sender_id']], 'A planned message was not sent', $text,
+                        ['staffs' => 'academics/message-class.php', 'admin' => 'academics/message-class.php'], 'plan' . $id);
+                }
+            }
             $n++;
         }
         return $n;
@@ -1069,6 +1110,8 @@ if (!function_exists('msg_dispatch')) {
         $pdo->prepare('UPDATE message_inbound SET ticket_id = ?, reply_id = ? WHERE id = ?')->execute([$tid, $replyId, $inboundId]);
         $pdo->commit();
         if ($notify) {
+            require_once __DIR__ . '/notices.php';
+            notice_owners($pdo, 'help_new', 'Help request', 'Someone wrote to the school for help.', 'messages/support-tickets.php?id=' . $tid, (string) $tid);
             $ref = ticket_ref($tid);
             ticket_mail($SCH, $SCH['notify_list'] ?? [], "[$ref] " . ($new ? 'New WhatsApp message' : 'WhatsApp reply') . " from $name",
                 "$name wrote to the school on WhatsApp (+$from).\n\n$text\n\nAnswer it in Rinda: Messages > Help requests ($ref). Your answer goes back on WhatsApp if it is within 24 hours of their message.\n");
@@ -1140,6 +1183,8 @@ if (!function_exists('msg_dispatch')) {
             return;
         }
         if (!$parentId) {
+            require_once __DIR__ . '/notices.php';
+            notice_owners($pdo, 'help_new', 'WhatsApp message', 'Someone whose number is not known wrote to the school.', 'messages/whatsapp-replies.php?show=unknown', 'unknown');
             ticket_mail($SCH, $SCH['notify_list'] ?? [], 'WhatsApp message from an unknown number',
                 "Someone whose number is not on a parent's record wrote to the school on WhatsApp.\n\n"
                 . 'From: +' . $from . ($profile !== '' ? " ($profile)" : '') . "\n\n" . $text . "\n\nReply to them or link the number to a parent in Rinda: Messages > WhatsApp replies.\n");

@@ -460,7 +460,11 @@ function cbt_submit(PDO $pdo, array $attempt, array $answers = []): array
             // handed in or over: what was saved counts
         }
     }
-    return cbt_hand_in($pdo, (int) $attempt['test_id'], (int) $attempt['id'], 'student');
+    $a = cbt_hand_in($pdo, (int) $attempt['test_id'], (int) $attempt['id'], 'student');
+    if ($attempt['submitted_at'] === null && (int) $a['to_mark'] > 0) {
+        cbt_tell_teacher($pdo, (int) $attempt['test_id']);
+    }
+    return $a;
 }
 
 /** Hands in and marks one attempt. how: student | time | teacher. */
@@ -486,6 +490,7 @@ function cbt_hand_in(PDO $pdo, int $testId, int $attemptId, string $how): array
 /** Hands in every attempt whose time is over: of one test, one student, or all. */
 function cbt_close_due(PDO $pdo, ?int $testId = null, ?int $studentId = null): void
 {
+    $tell = [];
     $w = 'submitted_at IS NULL AND ends_at < ?';
     $p = [time() - CBT_GRACE];
     foreach (['test_id' => $testId, 'student_id' => $studentId] as $col => $v) {
@@ -495,7 +500,30 @@ function cbt_close_due(PDO $pdo, ?int $testId = null, ?int $studentId = null): v
         }
     }
     foreach (cbt_rows($pdo, "SELECT id, test_id FROM cbt_attempts WHERE $w LIMIT 1000", $p) as $a) {
-        cbt_hand_in($pdo, (int) $a['test_id'], (int) $a['id'], 'time');
+        if ((int) cbt_hand_in($pdo, (int) $a['test_id'], (int) $a['id'], 'time')['to_mark'] > 0) {
+            $tell[(int) $a['test_id']] = true;
+        }
+    }
+    foreach (array_keys($tell) as $id) {
+        cbt_tell_teacher($pdo, $id);
+    }
+}
+
+/** Answers wait to be marked: one line in the teacher's bell for each test, with how many. */
+function cbt_tell_teacher(PDO $pdo, int $testId): void
+{
+    try {
+        $t = cbt_rows($pdo, "SELECT t.title, t.teacher_id, TRIM(c.class) AS class,
+                (SELECT COUNT(*) FROM cbt_attempts a WHERE a.test_id = t.id AND a.to_mark > 0 AND a.submitted_at IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cbt_attempts b WHERE b.test_id = a.test_id AND b.student_id = a.student_id AND b.number > a.number)) AS to_mark
+            FROM cbt_tests t JOIN staffs x ON x.id = t.teacher_id AND x.status = 1 LEFT JOIN classes c ON c.id = t.class_id WHERE t.id = ? AND t.kind = 'test'", [$testId])[0] ?? null;
+        if ($t && (int) $t['to_mark']) {
+            require_once __DIR__ . '/notices.php';
+            $q = 'tests.php?id=' . $testId . '&tab=results';
+            notice($pdo, 'test_done', 'staff', [(int) $t['teacher_id']], 'Online test to mark', $t['title'] . ', ' . $t['class'] . ': ' . (int) $t['to_mark'] . ((int) $t['to_mark'] === 1 ? ' student waits' : ' students wait') . ' for marks.',
+                ['staffs' => 'assessments/' . $q, 'admin' => 'academics/' . $q], 't' . $testId);
+        }
+    } catch (Throwable $e) {
+        error_log('cbt_tell_teacher: ' . $e->getMessage()); // a notice never stops the test
     }
 }
 
@@ -1119,11 +1147,11 @@ function cbt_add_time(PDO $pdo, int $testId, ?int $studentId, int $minutes): int
     }, '');
 }
 
-/** Lets a student take the test once more from the beginning (or takes that back). The first attempt stays on record. */
-function cbt_allow_again(PDO $pdo, int $testId, int $studentId, bool $on): void
+/** Lets a student take the test once more from the beginning (or takes that back). The first attempt stays on record. Returns false when it was so already. */
+function cbt_allow_again(PDO $pdo, int $testId, int $studentId, bool $on): bool
 {
     cbt_close_due($pdo, $testId, $studentId);
-    cbt_edit($pdo, $testId, static function (array $t) use ($pdo, $testId, $studentId, $on) {
+    return cbt_edit($pdo, $testId, static function (array $t) use ($pdo, $testId, $studentId, $on) {
         if ($on && $t['released_at'] !== null) {
             throw new CbtError('The scores are with the students already. Hide them first.');
         }
@@ -1132,6 +1160,7 @@ function cbt_allow_again(PDO $pdo, int $testId, int $studentId, bool $on): void
             throw new CbtError('This student is still writing.');
         }
         $pdo->prepare('UPDATE cbt_attempts SET again = ? WHERE id = ?')->execute([$on ? 1 : 0, (int) $a['id']]);
+        return (bool) (int) $a['again'] !== $on;
     }, '');
 }
 
@@ -1178,12 +1207,15 @@ function cbt_save_marks(PDO $pdo, int $testId, int $attemptId, int $seen, array 
     }, '');
 }
 
-/** Shows the scores to the students (or hides them again). Returns the ids of the students who took the test. */
+/** Shows the scores to the students (or hides them again). Returns the ids of the students who took the test; none when they were shown already. */
 function cbt_release(PDO $pdo, int $testId, bool $on): array
 {
     cbt_close_due($pdo, $testId);
     return cbt_edit($pdo, $testId, static function (array $t) use ($pdo, $testId, $on) {
         if ($on) {
+            if ($t['released_at'] !== null) {
+                return []; // a second click
+            }
             if ($t['kind'] === 'practice') {
                 throw new CbtError('Students see the score of a practice test at once.');
             }

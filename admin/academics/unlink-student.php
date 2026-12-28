@@ -20,6 +20,8 @@ if (isset($_POST['id'], $_POST['parent_id']) && is_numeric($_POST['id']) && is_n
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
+            require_once __DIR__ . '/../../includes/parent-notify.php';
+            child_unlinked_notice($pdo, $id, $parent_id);
             $response = ['success' => true, 'message' => 'Dependants Unlinked Successfully'];
         } else {
             $response = ['success' => false, 'message' => 'Student not found or already removed.'];

@@ -1,6 +1,7 @@
 <?php
 
 require('../settings.php');
+require_once __DIR__ . '/../../includes/subject-teacher.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -38,6 +39,7 @@ try {
         exit;
     }
 
+    $old = class_teacher_ids($pdo, $class, $pos);
     $updateQuery = "UPDATE assigned_classes SET teacher_id = :teacher_id, modified_by = :user WHERE class_id = :class_id AND pos = :pos";
     $updateQ = $pdo->prepare($updateQuery);
     $updateQ->bindParam(':class_id', $class, PDO::PARAM_INT);
@@ -45,6 +47,7 @@ try {
     $updateQ->bindParam(':pos', $pos, PDO::PARAM_INT);
     $updateQ->bindParam(':user', $user, PDO::PARAM_INT);
     $updateQ->execute();
+    class_teacher_told($pdo, $class, $pos, $old, $teacher, $user);
 
     $response = ['success' => true, 'message' => 'Class role updated successfully.'];
 } catch (PDOException $e) {

@@ -24,6 +24,13 @@ $num = function ($v): float {
     return is_numeric($v) ? round((float) $v, 2) : 0.0;
 };
 
+// The staff member hears about it: what happened, never how much.
+$tell = function (?array $loan, string $text) use ($pdo): void {
+    if ($loan) {
+        hr_record_notice($pdo, [(int) $loan['staff_id']], sprintf($text, ($loan['kind'] ?? '') === 'advance' ? 'salary advance' : 'loan'), 'loan' . (int) $loan['id'], 'profile/payslips.php');
+    }
+};
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $flash = ['type' => 'danger', 'message' => 'Your session expired. Please try again.'];
     if (hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
@@ -57,6 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $pdo->prepare('INSERT INTO staff_loans (staff_id, kind, amount, monthly, start_month, note, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)')
                         ->execute([$sid, $kind, $amt, $monthly, $start . '-01', mb_substr(trim((string) ($_POST['note'] ?? '')), 0, 255) ?: null, (int) $user_id]);
                     $when = date('F Y', strtotime($start . '-01'));
+                    $tell(['id' => $pdo->lastInsertId(), 'staff_id' => $sid, 'kind' => $kind], "The school recorded a %s for you. It comes off your pay from $when.");
                     $flash = ['type' => 'success', 'message' => $kind === 'advance'
                         ? 'Salary advance of ' . $money($amt) . " recorded. It will come off the $when payslip."
                         : 'Loan of ' . $money($amt) . ' recorded. ' . $money($monthly) . " will come off each payslip from $when."];
@@ -87,6 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         if ($bal - $amt <= 0.004) {
                             $pdo->prepare("UPDATE staff_loans SET status = 'closed' WHERE id = ?")->execute([$id]);
                         }
+                        $tell($loan, $bal - $amt <= 0.004 ? 'Your repayment was recorded and your %s is now fully repaid.' : 'Your %s repayment was recorded.');
                         $flash = ['type' => 'success', 'message' => 'Repayment of ' . $money($amt) . ' recorded. Balance: ' . $money($bal - $amt) . '.'];
                         activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Loan repayment recorded', 'hr/loans.php', "loan=$id amount=$amt");
                     }
@@ -97,13 +106,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($monthly <= 0) {
                     $flash = ['type' => 'danger', 'message' => 'Enter the monthly repayment.'];
                 } else {
+                    $loan = dash_rows($pdo, 'SELECT id, staff_id, kind, monthly FROM staff_loans WHERE id = ?', [$id])[0] ?? null;
                     $pdo->prepare('UPDATE staff_loans SET monthly = ?, note = ? WHERE id = ?')
                         ->execute([$monthly, mb_substr(trim((string) ($_POST['note'] ?? '')), 0, 255) ?: null, $id]);
+                    if ($loan && abs((float) $loan['monthly'] - $monthly) > 0.004) {
+                        $tell($loan, 'The monthly repayment of your %s was changed.');
+                    }
                     $flash = ['type' => 'success', 'message' => 'Monthly repayment changed to ' . $money($monthly) . '. It applies to payslips generated from now on.'];
                 }
             } elseif ($action === 'close' || $action === 'reopen') {
                 $id = (int) ($_POST['id'] ?? 0);
-                $pdo->prepare('UPDATE staff_loans SET status = ? WHERE id = ?')->execute([$action === 'close' ? 'closed' : 'active', $id]);
+                $st = $pdo->prepare('UPDATE staff_loans SET status = ? WHERE id = ?');
+                $st->execute([$action === 'close' ? 'closed' : 'active', $id]);
+                if ($st->rowCount()) {
+                    $tell(dash_rows($pdo, 'SELECT id, staff_id, kind FROM staff_loans WHERE id = ?', [$id])[0] ?? null,
+                        $action === 'close' ? 'Your %s was closed. Nothing more comes off your pay for it.' : 'Your %s was opened again and comes off your pay.');
+                }
                 $flash = ['type' => 'success', 'message' => $action === 'close' ? 'Loan closed. Payroll will stop deducting it.' : 'Loan reopened.'];
                 activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Loan ' . ($action === 'close' ? 'closed' : 'reopened'), 'hr/loans.php', "loan=$id");
             } elseif ($action === 'delete') {
@@ -113,7 +131,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($used->fetchColumn()) {
                     $flash = ['type' => 'danger', 'message' => 'This loan already has repayments, so it can only be closed, not deleted.'];
                 } else {
+                    $loan = dash_rows($pdo, 'SELECT id, staff_id, kind FROM staff_loans WHERE id = ?', [$id])[0] ?? null;
                     $pdo->prepare('DELETE FROM staff_loans WHERE id = ?')->execute([$id]);
+                    $tell($loan, 'A %s was removed from your record.');
                     $flash = ['type' => 'success', 'message' => 'Loan deleted.'];
                     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Loan deleted', 'hr/loans.php', "loan=$id");
                 }

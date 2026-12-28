@@ -32,6 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             throw new Exception('Duplicate parent detected. Each parent type should have a unique individual.');
         }
 
+        $linked = [];
         // Insert parent-student relationships into the parent_student table
         foreach ($selectedParents as $parentId) {
             // Initialize parent type for the current parent
@@ -72,11 +73,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $stmtParentStudent->bindValue(3, $parentType);
                 // Execute the statement
                 $stmtParentStudent->execute();
+                $linked[] = (int) $parentId;
             }
         }
 
         // Commit the transaction
         $pdo->commit();
+        require_once __DIR__ . '/../../includes/parent-notify.php';
+        foreach ($linked as $parentId) {
+            child_linked_notice($pdo, (int) $studentId, $parentId);
+        }
 
         // Set success message
         $response = ['success' => true, 'message' => 'Parent info updated successfully.'];

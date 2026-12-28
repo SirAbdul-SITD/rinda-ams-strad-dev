@@ -72,7 +72,8 @@ if (!function_exists('lms_portal_post')) {
         if (hash_equals(lms_portal_csrf(), (string) ($_POST['csrf_token'] ?? ''))) {
             try {
                 if ($action === 'upload') {
-                    lms_save_upload($pdo, $_FILES['file'] ?? null, $_POST, $viewer['kind'], (int) $viewer['id']);
+                    $new = lms_save_upload($pdo, $_FILES['file'] ?? null, $_POST, $viewer['kind'], (int) $viewer['id']);
+                    lms_portal_tell($pdo, $new, null);
                     $flash = ['type' => 'success', 'message' => '"' . trim((string) $_POST['name']) . '" was added (' . lms_audience_label($_POST['audience'] ?? '') . ').'];
                     $back = lms_portal_url($viewer, 'list');
                     if (function_exists('activity_log') && $viewer['kind'] === 'super-admin') {
@@ -84,6 +85,7 @@ if (!function_exists('lms_portal_post')) {
                         $flash = ['type' => 'danger', 'message' => 'You can only change materials you added.'];
                     } elseif ($action === 'edit') {
                         lms_update($pdo, (int) $row['id'], $_POST);
+                        lms_portal_tell($pdo, (int) $row['id'], $row);
                         $flash = ['type' => 'success', 'message' => 'Saved.'];
                     } elseif ($action === 'delete') {
                         lms_delete($pdo, $row);
@@ -104,6 +106,49 @@ if (!function_exists('lms_portal_post')) {
         $_SESSION['lms_flash'] = $flash;
         header('Location: ' . $back);
         exit;
+    }
+
+    /**
+     * New material, or one that was not shown to them before ($old): the students and the parents who can see it.
+     * One line for each class and day, however many files are added in a row.
+     */
+    function lms_portal_tell(PDO $pdo, int $id, ?array $old): void
+    {
+        try {
+            $st = $pdo->prepare('SELECT * FROM files WHERE id = ?');
+            $st->execute([$id]);
+            if (!($f = $st->fetch(PDO::FETCH_ASSOC))) {
+                return;
+            }
+            $class = trim((string) $f['class']);
+            $in = $class !== '' ? ' AND TRIM(c.class) = ?' : '';
+            $say = static function (string $shown) use ($pdo, $f, $class, $old): array {
+                $n = 1;
+                if (!$old) {
+                    $st = $pdo->prepare("SELECT COUNT(*) FROM files f WHERE $shown AND TRIM(COALESCE(f.class, '')) = ? AND f.uploaded_at >= CURDATE()");
+                    $st->execute([$class]);
+                    $n = (int) $st->fetchColumn();
+                }
+                $what = (trim((string) $f['subject']) !== '' ? trim((string) $f['subject']) . ': ' : '') . $f['title'];
+                return [($class !== '' ? $class . '. ' : '') . ($n > 1 ? "$n new today. Latest: " : '') . $what, $class !== '' ? "Something new was shared with $class." : 'Something new was shared.'];
+            };
+            $ref = date('ymd') . '-' . substr(md5($class), 0, 10);
+            if ((int) $f['for_students'] && !(int) ($old['for_students'] ?? 0) && ($open = sp_classes($pdo))) {
+                $st = $pdo->prepare('SELECT DISTINCT s.id FROM students s JOIN student_accounts a ON a.student_id = s.id AND a.blocked = 0 JOIN classes c ON c.id IN (s.class_id, s.`2ndClass_id`)
+                    WHERE s.status = 1 AND s.class_id IN (' . implode(',', $open) . ')' . $in);
+                $st->execute($class !== '' ? [$class] : []);
+                sp_push($pdo, $st->fetchAll(PDO::FETCH_COLUMN), 'New learning material', $say('f.for_students = 1'), 'dashboard/materials.php', 'material_new', $ref);
+            }
+            if ($f['audience'] === 'parents' && ($old['audience'] ?? '') !== 'parents') {
+                $st = $pdo->prepare('SELECT DISTINCT p.id FROM parents p JOIN parent_student ps ON ps.parent_id = p.id AND ps.status = 1 JOIN students s ON s.id = ps.student_id AND s.status = 1
+                    JOIN classes c ON c.id = s.class_id WHERE COALESCE(p.status, 1) = 1' . $in);
+                $st->execute($class !== '' ? [$class] : []);
+                require_once __DIR__ . '/notices.php';
+                notice($pdo, 'material_new', 'parent', $st->fetchAll(PDO::FETCH_COLUMN), 'New learning material', $say("f.audience = 'parents'"), 'dashboard/materials.php', $ref);
+            }
+        } catch (Throwable $e) {
+            error_log('material notice: ' . $e->getMessage()); // the material itself is saved
+        }
     }
 
     function lms_portal_flash(): string

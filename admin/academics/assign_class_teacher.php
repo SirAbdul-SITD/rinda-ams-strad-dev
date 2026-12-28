@@ -1,6 +1,7 @@
 <?php
 
 require('../settings.php');
+require_once __DIR__ . '/../../includes/subject-teacher.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -55,6 +56,7 @@ try {
         $insertQ->bindParam(':pos', $pos, PDO::PARAM_INT);
         $insertQ->bindParam(':user', $user, PDO::PARAM_INT);
         $insertQ->execute();
+        class_teacher_told($pdo, $class, $pos, [], $teacher, $user);
 
         $response = ['success' => true, 'message' => 'Class Assigned Successfully.'];
     }

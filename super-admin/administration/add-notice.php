@@ -58,7 +58,18 @@ try {
         }
     };
 
+    require_once __DIR__ . '/../../includes/message-send.php';
+    $now = static function (int $id) use ($pdo): array {
+        $st = $pdo->prepare('SELECT title, content, start_date, end_date, students, parents, staffs FROM notices WHERE id = ?');
+        $st->execute([$id]);
+        return $st->fetch(PDO::FETCH_ASSOC) ?: [];
+    };
+    $to = static fn(array $n): array => array_keys(array_filter(array_intersect_key($n, ['students' => 1, 'parents' => 1, 'staffs' => 1])));
+    $over = ($endDate ?? date('Y-m-d', strtotime($startDate . ' +7 days'))) < date('Y-m-d');
+    $newText = 'There is a new notice from the school. Open the app to read it.';
+
     if ($id > 0) {
+        $was = $now($id);
         $stmt = $pdo->prepare('UPDATE notices SET title = :title, subject = :subject, content = :content,
             start_date = :start_date, end_date = :end_date, parents = :audience_parents, staffs = :audience_staffs,
             notify_parents = :notify_parents, notify_parents_email = :notify_parents_email,
@@ -77,6 +88,16 @@ try {
                 WHERE n.id = ?')->execute([$id]);
         } catch (PDOException $e) { // the notice itself is saved
             error_log('add-notice.php calendar: ' . $e->getMessage());
+        }
+        // Tell people again only when the words or the dates changed; people it is new to always hear of it.
+        $is = $now($id);
+        if ($was && $is && !$over) {
+            $text = trim($subject . ': ' . $content);
+            msg_tell_school($pdo, 'school_notice', array_diff($to($is), $to($was)), 'School notice', [$text, $newText], 'notice' . $id);
+            $words = static fn(array $n): array => array_diff_key($n, ['students' => 1, 'parents' => 1, 'staffs' => 1]);
+            if ($words($was) !== $words($is)) {
+                msg_tell_school($pdo, 'school_notice', array_intersect($to($is), $to($was)), 'School notice changed', [$text, 'A notice from the school was changed. Open the app to read it.'], 'notice' . $id);
+            }
         }
         echo json_encode(['success' => true, 'message' => 'Notice updated.']);
         exit;
@@ -114,13 +135,16 @@ try {
         'notify_staff_sms' => $notifyStaffSMS,
     ]);
 
-    $forStudents((int) $pdo->lastInsertId());
+    $newId = (int) $pdo->lastInsertId();
+    $forStudents($newId);
+    if (!$over) { // parents and staff get it in their inbox, below
+        msg_tell_school($pdo, 'school_notice', array_intersect(['students'], $to($now($newId))), 'School notice', [trim($subject . ': ' . $content), $newText], 'notice' . $newId);
+    }
     $response = ['success' => true, 'message' => 'Notice added successfully!'];
 
     // Notify the chosen groups through the school's one sender (as Messages > compose):
     // portal inbox always, plus the ticked channels (email, WhatsApp, SMS). Each parent's
     // own channel settings are respected and the send is listed under Messages > Sent.
-    require_once __DIR__ . '/../../includes/message-send.php';
     $SCH['name'] = ($SCH['name'] ?? '') ?: ($school_name ?: 'the school');
     $sender = ['type' => 'super-admin', 'id' => (int) $user_id, 'name' => (string) ($full_name ?: 'Admin')];
     $groups = [
@@ -143,7 +167,8 @@ try {
             $skipped[] = 'SMS not sent: it is not set up yet in Settings > SMS & WhatsApp';
         }
         $req = ['audience' => $audience, 'ids' => null, 'subject' => $subject, 'body' => $content,
-                'channels' => $channels, 'sms_style' => 'short'];
+                'channels' => $channels, 'sms_style' => 'short',
+                'push' => ['School notice', $newText, 'school_notice']];
         $res = msg_dispatch($pdo, $req, $sender, $SCH);
         if (!$res['ok'] && $res['code'] === 'low_balance') {
             // Not enough SMS credit: send everything else, and say so.

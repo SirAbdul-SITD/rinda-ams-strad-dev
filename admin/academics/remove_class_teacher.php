@@ -6,6 +6,7 @@ declare(strict_types=1);
 // class_teacher_terms, and no marks or results are touched.
 
 require('../settings.php');
+require_once __DIR__ . '/../../includes/subject-teacher.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -23,6 +24,7 @@ if ($class === false || $class <= 0 || $pos === false || !in_array($pos, [1, 2],
 }
 
 try {
+    $old = class_teacher_ids($pdo, $class, $pos);
     $stmt = $pdo->prepare('DELETE FROM assigned_classes WHERE class_id = :class AND pos = :pos');
     $stmt->execute([':class' => $class, ':pos' => $pos]);
     $role = $pos === 1 ? 'Class teacher' : 'Assistant class teacher';
@@ -30,6 +32,7 @@ try {
         echo json_encode(['success' => false, 'message' => $role . ' was not assigned for this class.']);
         exit;
     }
+    class_teacher_told($pdo, $class, $pos, $old, 0, (int) ($user_id ?? 0));
     echo json_encode(['success' => true, 'message' => $role . ' removed.']);
 } catch (Throwable $e) {
     error_log('remove_class_teacher: ' . $e->getMessage());

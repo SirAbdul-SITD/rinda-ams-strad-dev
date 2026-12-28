@@ -24,6 +24,43 @@ if (!function_exists('parent_app_new_ref')) {
         return 'GHA_' . time() . '_P' . strtoupper(bin2hex(random_bytes(3)));
     }
 
+    /**
+     * A document was added to an application the school already has: tells the super admins, once a day for each application.
+     * Not on the day it was handed in: documents are then part of applying, and that was told.
+     */
+    function application_document_notice(PDO $pdo, string $ref): void
+    {
+        require_once __DIR__ . '/../../includes/notices.php';
+        try {
+            $st = $pdo->prepare("SELECT a.status, (SELECT COUNT(*) FROM application_uploads u WHERE u.ref = a.ref AND u.create_datetime >= CURDATE()) AS today,
+                a.modified_on >= CURDATE() AND a.status = 'Submitted' AS fresh FROM applications a WHERE a.ref = ? LIMIT 1");
+            $st->execute([$ref]);
+            $a = $st->fetch(PDO::FETCH_ASSOC);
+            if ($a && !in_array($a['status'], ['Initiated', 'Admitted', 'Rejected'], true) && (int) $a['today'] === 1 && !$a['fresh']) {
+                notice_owners($pdo, 'application_new', 'Admission application', 'A family added a document to their application.', 'academics/application-status.php?ref=' . rawurlencode($ref), $ref);
+            }
+        } catch (Throwable $e) {
+            error_log('application_document_notice: ' . $e->getMessage());
+        }
+    }
+
+    /** There is an answer on an application. Only an account that may open it is told: the same email alone is not proof. True when one was. */
+    function application_answer_notice(PDO $pdo, array $app, string $text): bool
+    {
+        require_once __DIR__ . '/../../includes/notices.php';
+        try {
+            $st = $pdo->prepare('SELECT id FROM parents WHERE email = ? AND COALESCE(status, 1) = 1');
+            $st->execute([(string) ($app['email'] ?? '')]);
+            $to = array_filter($app['email'] ? $st->fetchAll(PDO::FETCH_COLUMN) : [], fn($id) => parent_app_can_open($pdo, (int) $id, $app));
+            notice($pdo, 'application_answer', 'parent', $to, 'Your application', [$text, 'There is news about your application. Open the app to see it.'],
+                'dashboard/application-status.php?ref=' . rawurlencode((string) $app['ref']), (string) $app['ref']);
+            return (bool) $to;
+        } catch (Throwable $e) {
+            error_log('application_answer_notice: ' . $e->getMessage());
+            return false;
+        }
+    }
+
     /** True when the school has linked at least one child to this parent account. */
     function parent_app_school_linked(PDO $pdo, int $parentId): bool
     {

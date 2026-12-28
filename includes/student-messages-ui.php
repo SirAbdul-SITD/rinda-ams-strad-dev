@@ -3,6 +3,7 @@
  * Student messages on the school's side.
  * Staff: an inbox by student, answers, a message to one student or to a whole class they teach.
  * Admin and owner: read every conversation (each one opened is written in the activity log), never write, and never change what counts as read.
+ * An admin who also teaches answers their own students in the admin portal too (?student=12), as in the staff portal.
  */
 declare(strict_types=1);
 
@@ -76,7 +77,8 @@ function smsg_groups(PDO $pdo, int $staffId): array
 
 function smsg_ui_post(PDO $pdo, array $viewer): void
 {
-    if ($viewer['office']) {
+    $own = $viewer['kind'] === 'admin' && is_string($_POST['to'] ?? null) && ($_POST['to'][0] ?? '') === 's'; // smsg_closed() lets only a teacher of the student write
+    if ($viewer['office'] && !$own) {
         sp_back($viewer['self'], 'The school office can read these messages but not write in them.', 'danger');
     }
     [$text, $error] = smsg_clean($_POST['body'] ?? '');
@@ -119,6 +121,9 @@ function smsg_ui_post(PDO $pdo, array $viewer): void
 function smsg_ui_html(PDO $pdo, array $viewer): string
 {
     $GLOBALS['spScripts'] = smsg_script();
+    if ($viewer['kind'] === 'admin' && isset($_GET['student'])) {
+        return smsg_style() . smsg_staff_talk($pdo, $viewer);
+    }
     if ($viewer['office']) {
         return smsg_style() . (isset($_GET['open']) ? smsg_office_talk($pdo, $viewer) : smsg_office_list($pdo, $viewer));
     }
@@ -338,6 +343,7 @@ function smsg_office_talk(PDO $pdo, array $viewer): string
     sp_log($pdo, $viewer, 'Read a student conversation', "student #$sid with $teacher (staff #$tid)");
     $pins = $s && (int) $s['status'] === 1 && in_array((int) $s['class_id'], sp_classes($pdo), true);
     return '<div class="phead"><div><h1 class="page-title">' . sp_h($name) . ' and ' . sp_h($teacher) . '</h1><p>' . sp_h(trim(($s['class'] ?? '') . ' · ' . ($s['admission_no'] ?? ''), ' ·')) . '</p></div><div class="phead-actions"><a class="btn btn-secondary" href="' . sp_h($back) . '">Back to the list</a>'
+        . ($viewer['kind'] === 'admin' && $tid === $viewer['id'] ? '<a class="btn btn-primary" href="' . sp_h($viewer['self']) . '?student=' . $sid . '">Answer</a>' : '')
         . ($pins ? '<a class="btn btn-secondary" href="student-pins.php?class=' . (int) $s['class_id'] . '">Open or close the student\'s account</a>' : '') . '</div></div>'
         . '<section class="block">' . smsg_thread_html($thread, 'office') . '<p class="smsg-note">For reading only. That you opened this conversation is written in the activity log.</p></section>';
 }

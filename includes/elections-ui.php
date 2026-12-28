@@ -10,6 +10,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/school-life.php';
+require_once __DIR__ . '/notices.php';
 
 function elections_get(PDO $pdo, int $id): ?array
 {
@@ -164,7 +165,10 @@ function elections_ui_post(PDO $pdo, array $viewer): void
                 $done = $now ? 'Voting is open.' : 'Voting opens by itself on ' . life_when((int) $e['opens_at']) . '.';
                 $log = 'Election opened';
                 if ($now) {
-                    elections_tell($pdo, $e, 'Voting is open', $e['title'] . ': vote before ' . life_when((int) $e['closes_at']) . '.', 'dashboard/elections.php?vote=' . $id);
+                    elections_tell($pdo, $e, 'Voting is open', $e['title'] . ': vote before ' . life_when((int) $e['closes_at']) . '.', 'dashboard/elections.php?vote=' . $id, 'vote_open', 'e' . $id);
+                }
+                foreach (life_posts($pdo, $id) as $p) {
+                    sp_push($pdo, array_column($p['candidates'], 'student_id'), 'Election', ['You are a candidate for ' . $p['title'] . ' in ' . $e['title'] . '.', 'There is news for you about an election.'], 'dashboard/elections.php', 'vote_results', 'post' . $p['id']);
                 }
             }
         } elseif ($do === 'draft') {
@@ -173,9 +177,14 @@ function elections_ui_post(PDO $pdo, array $viewer): void
                 return '';
             });
             $done = 'It is a draft again. Students no longer see it.';
+            foreach ($why === '' ? life_posts($pdo, $id) : [] as $p) {
+                notice_drop($pdo, 'vote_results', 'post' . $p['id']);
+            }
         } elseif ($do === 'later') {
+            $old = [];
             $to = elections_time('closes');
-            $why = !$to || $to <= time() ? 'Choose a closing time that is still to come.' : elections_change($pdo, $id, ['open', 'soon'], static function (array $e) use ($pdo, $id, $to): string {
+            $why = !$to || $to <= time() ? 'Choose a closing time that is still to come.' : elections_change($pdo, $id, ['open', 'soon'], static function (array $e) use ($pdo, $id, $to, &$old): string {
+                $old = $e;
                 if ($to <= (int) $e['opens_at']) {
                     return 'Voting must close after it opens.';
                 }
@@ -184,6 +193,9 @@ function elections_ui_post(PDO $pdo, array $viewer): void
             });
             $done = 'Voting now closes ' . life_when($to) . '.';
             $log = 'Election closing time changed';
+            if ($why === '' && (int) $old['closes_at'] !== $to && life_election_state($old) === 'open') {
+                elections_tell($pdo, $old, 'Voting time changed', 'You can vote in ' . $old['title'] . ' until ' . life_when($to) . '.', 'dashboard/elections.php?vote=' . $id, 'vote_open', 'e' . $id);
+            }
         } elseif ($do === 'close') {
             $why = elections_change($pdo, $id, ['open'], static function () use ($pdo, $id): string {
                 $pdo->prepare("UPDATE elections SET status = 'closed', closes_at = ? WHERE id = ?")->execute([time(), $id]);
@@ -201,7 +213,7 @@ function elections_ui_post(PDO $pdo, array $viewer): void
             $done = $do === 'publish' ? 'The results are out: the classes that voted can see them.' : 'Students no longer see the results.';
             $log = $do === 'publish' ? 'Election results published' : 'Election results hidden';
             if ($why === '' && $do === 'publish') {
-                elections_tell($pdo, $e, 'Election results', 'The results of ' . $e['title'] . ' are out.', 'dashboard/elections.php?results=' . $id);
+                elections_tell($pdo, $e, 'Election results', 'The results of ' . $e['title'] . ' are out.', 'dashboard/elections.php?results=' . $id, 'vote_results', 'e' . $id);
             }
         } elseif ($do === 'delete') {
             $why = elections_change($pdo, $id, ['draft'], static function () use ($pdo, $id): string {
@@ -226,14 +238,34 @@ function elections_ui_post(PDO $pdo, array $viewer): void
     sp_back($back, $why !== '' ? $why : $done, $why !== '' ? 'danger' : 'success');
 }
 
-/** Tells the students of the classes that vote. */
-function elections_tell(PDO $pdo, array $e, string $title, string $body, string $url): void
+/**
+ * Tells the students of the classes that vote (by their own class, as the vote itself does). About the vote: only those who have
+ * not voted. About the results: only those who were not told before, so hiding and publishing again says nothing new.
+ */
+function elections_tell(PDO $pdo, array $e, string $title, string $body, string $url, string $kind, string $ref): void
 {
-    $ids = [];
-    foreach (elections_classes($pdo, $e) as $c) {
-        $ids = array_merge($ids, sp_class_students($pdo, $c['id']));
+    try {
+        $classes = array_map('intval', array_column(elections_classes($pdo, $e), 'id'));
+        if (!$classes) {
+            return;
+        }
+        $st = $pdo->prepare('SELECT s.id FROM students s JOIN student_accounts a ON a.student_id = s.id AND a.blocked = 0 WHERE s.status = 1 AND s.class_id IN (' . implode(',', $classes) . ')'
+            . ($kind === 'vote_open' ? ' AND NOT EXISTS (SELECT 1 FROM election_voters v WHERE v.election_id = ? AND v.student_id = s.id)' : ''));
+        $st->execute($kind === 'vote_open' ? [(int) $e['id']] : []);
+        $ids = $st->fetchAll(PDO::FETCH_COLUMN);
+        if ($kind === 'vote_results') {
+            try {
+                $st = $pdo->prepare("SELECT user_id FROM app_notices WHERE who = 'student' AND kind = ? AND ref = ?");
+                $st->execute([$kind, $ref]);
+                $ids = array_diff($ids, $st->fetchAll(PDO::FETCH_COLUMN));
+            } catch (Throwable $x) {
+                // no notice was ever made here
+            }
+        }
+        sp_push($pdo, $ids, $title, $body, $url, $kind, $ref);
+    } catch (Throwable $x) {
+        error_log('elections, notice: ' . $x->getMessage());
     }
-    sp_push($pdo, $ids, $title, $body, $url);
 }
 
 /** Saves title, text, classes and times: [why not, id]. */

@@ -7,6 +7,25 @@
  */
 
 if (!function_exists('shop_take_stock')) {
+    define('SHOP_LOW_STOCK', 5); // this many or fewer left is "running low"
+
+    /** After an order was saved: tells the super admins once, when $qty of a product took it down to the last few or to none. */
+    function shop_tell_low_stock(PDO $pdo, int $productId, int $qty): void
+    {
+        require_once __DIR__ . '/notices.php';
+        try {
+            $st = $pdo->prepare('SELECT name, quantity_available FROM products WHERE id = ?');
+            $st->execute([$productId]);
+            $p = $st->fetch(PDO::FETCH_ASSOC);
+            $left = (int) ($p['quantity_available'] ?? 0);
+            if ($p && ($left <= 0 || ($left <= SHOP_LOW_STOCK && $left + $qty > SHOP_LOW_STOCK))) {
+                notice_owners($pdo, 'stock_low', 'Shop stock', [$p['name'] . ($left > 0 ? ': only ' . $left . ' left.' : ' is out of stock.'), 'A product in the shop is running out.'], 'shop/products.php', 'p' . $productId);
+            }
+        } catch (Throwable $e) {
+            error_log('shop_tell_low_stock: ' . $e->getMessage());
+        }
+    }
+
     /** Take $qty of a product; false when there is not enough. Safe when two parents order at once. */
     function shop_take_stock(PDO $pdo, int $productId, int $qty): bool
     {

@@ -7,6 +7,7 @@
  */
 require_once __DIR__ . '/hr.php';
 require_once __DIR__ . '/staff-files.php';
+require_once __DIR__ . '/notices.php';
 
 if (!function_exists('hr_self_record')) {
 
@@ -89,6 +90,17 @@ if (!function_exists('hr_self_record')) {
         if ($new) {
             $pdo->prepare('UPDATE staffs SET ' . implode(', ', array_map(fn($f) => "$f = ?", array_keys($new))) . ' WHERE id = ?')
                 ->execute([...array_values($new), $staffId]);
+            // Pay goes to this account, so a stolen login must not go unseen. Never the numbers.
+            $what = array_filter(['bank' => array_intersect_key($new, ['bank_name' => 1, 'account_name' => 1, 'account_number' => 1]) ? 'bank details' : '',
+                'email' => isset($new['email']) ? 'email address' : '',
+                'phone' => ($new['mobile_number'] ?? '') !== '' && $new['mobile_number'] !== preg_replace('/(?!^\+)[^\d]/', '', trim((string) $staff['mobile_number'])) ? 'phone number' : '']);
+            if ($what) {
+                $list = count($what) > 1 ? implode(', ', array_slice($what, 0, -1)) . ' and ' . end($what) : end($what);
+                notice_owners($pdo, 'staff_change', isset($what['bank']) ? 'Bank details changed' : 'Staff details changed',
+                    [trim($staff['first_name'] . ' ' . $staff['last_name']) . " changed their $list." . (isset($what['bank']) ? ' Check with them before the next pay.' : ''),
+                        'A member of staff changed their ' . $list . '. Open the app to check.'],
+                    'hr/staff.php?id=' . $staffId, $staffId . '-' . implode('-', array_keys($what)));
+            }
         }
         // The name and email shown at the top of every page come from the session.
         foreach (['first_name', 'last_name', 'email'] as $f) {

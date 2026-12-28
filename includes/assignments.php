@@ -145,7 +145,7 @@ if (!function_exists('asg_ensure')) {
         return $r ?: null;
     }
 
-    /** Assignments with marking progress. Filters: teacher_id, class_id, subject_id, q. */
+    /** Assignments with marking progress. Filters: teacher_id, class_id, subject_id, q, for_teacher (set by them, or in a subject they teach now). */
     function asg_list(PDO $pdo, array $f = []): array
     {
         $where = ['1 = 1'];
@@ -155,6 +155,10 @@ if (!function_exists('asg_ensure')) {
                 $where[] = "$col = ?";
                 $p[] = (int) $f[$k];
             }
+        }
+        if (!empty($f['for_teacher'])) {
+            $where[] = '(a.teacher_id = ? OR s.assigned = ? OR EXISTS (SELECT 1 FROM assigned_subjects x WHERE x.subject_id = s.id AND x.teacher_id = ?))';
+            array_push($p, (int) $f['for_teacher'], (int) $f['for_teacher'], (int) $f['for_teacher']);
         }
         if (($f['q'] ?? '') !== '') {
             $where[] = 'a.title LIKE ?';
@@ -332,7 +336,8 @@ if (!function_exists('asg_ensure')) {
      * Save the score sheet. $post['score'][student], ['status'][student],
      * ['comment'][student]. With $toCa, scores are also written (scaled) into
      * the assignment's C.A. column for its session and term, but only for
-     * pupils with no mark there yet. Returns [saved, copied, skipped].
+     * pupils with no mark there yet. Returns [saved, copied, skipped, changed, first, missing]:
+     * first = ids of pupils who had no score before, missing = ids now recorded as not handed in.
      */
     function asg_save_scores(PDO $pdo, array $row, array $post, int $markedBy, bool $toCa): array
     {
@@ -380,9 +385,14 @@ if (!function_exists('asg_ensure')) {
             $before[(int) $b['student_id']] = $b;
         }
         // Pupils with a new or changed score (or a new comment on a score): their parents can be told.
-        $changed = [];
+        $changed = $first = $missing = [];
         foreach ($rows as $sid => [$status, $score, $comment]) {
             $b = $before[$sid] ?? null;
+            if ($score !== null && ($b['score'] ?? null) === null) {
+                $first[] = $sid;
+            } elseif ($score === null && $status === 'missing' && ($b['status'] ?? null) !== 'missing') {
+                $missing[] = $sid;
+            }
             $oldScore = ($b && $b['score'] !== null) ? round((float) $b['score'], 2) : null;
             if ($score !== null && ($oldScore === null || $oldScore != $score || (string) ($b['comment'] ?? '') !== $comment)) {
                 $changed[$sid] = [$score, $comment];
@@ -428,7 +438,7 @@ if (!function_exists('asg_ensure')) {
             $pdo->rollBack();
             throw $e;
         }
-        return [$saved, $copied, $skipped, $changed];
+        return [$saved, $copied, $skipped, $changed, $first, $missing];
     }
 
     /** [student_id => mark] already in the assignment's C.A. column for its session and term. */
@@ -504,7 +514,7 @@ if (!function_exists('asg_ensure')) {
         $st = $pdo->prepare("SELECT DISTINCT p.id, p.email, CONCAT(p.firstName, ' ', p.lastName) AS name,
                     GROUP_CONCAT(DISTINCT s.firstName ORDER BY s.firstName SEPARATOR ', ') AS kids
                FROM parent_student ps JOIN parents p ON p.id = ps.parent_id JOIN students s ON s.id = ps.student_id
-              WHERE (s.class_id = ? OR s.`2ndClass_id` = ?) AND s.status = 1 AND ps.status = 1 GROUP BY p.id");
+              WHERE (s.class_id = ? OR s.`2ndClass_id` = ?) AND s.status = 1 AND ps.status = 1 AND COALESCE(p.status, 1) = 1 GROUP BY p.id");
         $st->execute([(int) $row['class_id'], (int) $row['class_id']]);
         $ok = $fail = $none = 0;
         $subject = 'Homework: ' . $row['title'] . ' (' . $row['subject'] . ')';
@@ -547,7 +557,7 @@ if (!function_exists('asg_ensure')) {
         $ids = array_map('intval', array_keys($changed));
         $st = $pdo->prepare("SELECT p.id AS pid, p.email, CONCAT(p.firstName, ' ', p.lastName) AS name, s.id AS sid, s.firstName AS kid
                FROM parent_student ps JOIN parents p ON p.id = ps.parent_id JOIN students s ON s.id = ps.student_id
-              WHERE ps.status = 1 AND s.id IN (" . implode(',', array_fill(0, count($ids), '?')) . ') ORDER BY p.id, s.firstName');
+              WHERE ps.status = 1 AND COALESCE(p.status, 1) = 1 AND s.id IN (" . implode(',', array_fill(0, count($ids), '?')) . ') ORDER BY p.id, s.firstName');
         $st->execute($ids);
         $by = [];
         foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
@@ -586,11 +596,188 @@ if (!function_exists('asg_ensure')) {
         return [$ok, $fail, $none];
     }
 
+    // ------------------------------------------------------------ notices
+
+    /** "Mathematics, JSS 2" */
+    function asg_where(array $row): string
+    {
+        return trim((string) $row['subject']) . ', ' . trim((string) $row['class']);
+    }
+
+    /** Active teachers of the homework's subject now, and who set it while they are its class teacher (or when the subject has nobody). */
+    function asg_teachers(PDO $pdo, array $row): array
+    {
+        $st = $pdo->prepare('SELECT t.id FROM staffs t JOIN subjects s ON s.id = ? WHERE t.status = 1
+                AND (t.id = s.assigned OR EXISTS (SELECT 1 FROM assigned_subjects x WHERE x.subject_id = s.id AND x.teacher_id = t.id)
+                  OR (t.id = ? AND EXISTS (SELECT 1 FROM assigned_classes c WHERE c.class_id = s.class_id AND c.teacher_id = t.id)))');
+        $st->execute([(int) $row['subject_id'], (int) $row['teacher_id']]);
+        if (!($ids = $st->fetchAll(PDO::FETCH_COLUMN))) {
+            $st = $pdo->prepare('SELECT id FROM staffs WHERE status = 1 AND id = ?');
+            $st->execute([(int) $row['teacher_id']]);
+            $ids = $st->fetchAll(PDO::FETCH_COLUMN);
+        }
+        return array_map('intval', $ids);
+    }
+
+    /** May this teacher see and mark it? Who set it, and the subject's present teachers. */
+    function asg_teacher_can(PDO $pdo, array $row, int $staffId): bool
+    {
+        return (int) $row['teacher_id'] === $staffId || in_array($staffId, asg_teachers($pdo, $row), true);
+    }
+
+    /** A notice to the homework's teachers, without the admin $by who did it. */
+    function asg_tell_teachers(PDO $pdo, array $row, string $kind, string $title, $body, bool $open = true, int $by = 0): void
+    {
+        try {
+            require_once __DIR__ . '/notices.php';
+            $q = $open ? '?id=' . (int) $row['id'] : '';
+            notice($pdo, $kind, 'staff', array_diff(asg_teachers($pdo, $row), [$by]), $title, $body,
+                ['staffs' => 'assessments/assignments.php' . $q, 'admin' => 'academics/assignments.php' . $q], 'hw' . (int) $row['id']);
+        } catch (Throwable $e) {
+            error_log('homework notice to teachers: ' . $e->getMessage());
+        }
+    }
+
+    /** Work came in: one line for each homework, with the number so far. */
+    function asg_tell_handed_in(PDO $pdo, array $row, int $studentId): void
+    {
+        try {
+            $st = $pdo->prepare("SELECT COUNT(*), COUNT(u.id), MAX(CASE WHEN s.id = ? THEN CONCAT(TRIM(s.firstName), ' ', TRIM(s.lastName)) END) FROM students s
+                LEFT JOIN assignment_submissions u ON u.student_id = s.id AND u.assignment_id = ? WHERE s.status = 1 AND ? IN (s.class_id, s.`2ndClass_id`)");
+            $st->execute([$studentId, (int) $row['id'], (int) $row['class_id']]);
+            [$all, $in, $kid] = $st->fetch(PDO::FETCH_NUM);
+            asg_tell_teachers($pdo, $row, 'homework_in', 'Homework handed in',
+                [$row['title'] . ' (' . asg_where($row) . "): $in of $all handed in" . ($kid ? ', last ' . $kid : '') . '.', asg_where($row) . ": $in handed in so far."]);
+        } catch (Throwable $e) {
+            error_log('homework hand-in notice: ' . $e->getMessage()); // the work itself is saved
+        }
+    }
+
+    /** Active parents of these active pupils, or of the whole class. */
+    function asg_parents(PDO $pdo, array $row, ?array $ids = null): array
+    {
+        $st = $pdo->prepare('SELECT ps.student_id, ps.parent_id FROM parent_student ps JOIN students s ON s.id = ps.student_id JOIN parents p ON p.id = ps.parent_id
+                              WHERE ps.status = 1 AND s.status = 1 AND COALESCE(p.status, 1) = 1 AND ? IN (s.class_id, s.`2ndClass_id`)');
+        $st->execute([(int) $row['class_id']]);
+        $out = [];
+        foreach ($st->fetchAll(PDO::FETCH_NUM) as [$kid, $parent]) {
+            if ($ids === null || in_array((int) $kid, $ids, true)) {
+                $out[(int) $parent] = (int) $parent;
+            }
+        }
+        return array_values($out);
+    }
+
+    /** The parents: a line in the bell, and on the phone when the school switched that on. */
+    function asg_tell_parents(PDO $pdo, array $row, array $parents, string $title, array $body, bool $all = false): void
+    {
+        require_once __DIR__ . '/notices.php';
+        $url = 'dashboard/assignments.php' . ($all ? '?show=all' : '') . '#hw-' . (int) $row['id'];
+        $ref = 'hw' . (int) $row['id'];
+        if (!$all && $row['due_date'] >= date('Y-m-d') && $row['due_date'] <= date('Y-m-d', strtotime('+3 days'))) {
+            // Their bell already lists homework due in 3 days or less (parent-notify.php), so only the phone.
+            notice_drop($pdo, 'homework_parent', $ref);
+            push_note($pdo, 'parent', $parents, $title, $body[1], $url, 'homework_parent-' . $ref, 'homework_parent');
+            return;
+        }
+        notice($pdo, 'homework_parent', 'parent', $parents, $title, $body, $url, $ref);
+    }
+
+    /** New homework: students and parents, and the teacher when the office set it ($byOffice: the admin's staff id, 0 for the owner). */
+    function asg_tell_new(PDO $pdo, array $row, ?int $byOffice = null): void
+    {
+        try {
+            $due = asg_due($row['due_date'])[0];
+            asg_push_students($pdo, $row, 'New homework: ' . trim((string) $row['subject']), $due . ': ' . $row['title'], null, 'homework_new');
+            asg_tell_parents($pdo, $row, asg_parents($pdo, $row), 'New homework', [asg_where($row) . '. ' . $due . ': ' . $row['title'], asg_where($row) . '. ' . $due . '.']);
+            if ($byOffice !== null) {
+                asg_tell_teachers($pdo, $row, 'duty', 'Homework set by the school', asg_where($row) . ': ' . $row['title'] . '. The school set it for you to mark.', true, $byOffice);
+            }
+        } catch (Throwable $e) {
+            error_log('homework notice: ' . $e->getMessage());
+        }
+    }
+
+    /** Homework was edited: only another due date or a new file is news, not a corrected spelling. */
+    function asg_tell_changed(PDO $pdo, array $old, array $new, ?int $byOffice = null): void
+    {
+        try {
+            if ((int) $old['class_id'] !== (int) $new['class_id']) { // now for another class
+                asg_tell_cancelled($pdo, $old, asg_not_handed_in($pdo, $old));
+                asg_tell_new($pdo, $new, $byOffice);
+                return;
+            }
+            $moved = (string) $old['due_date'] !== (string) $new['due_date'];
+            if ((!$moved && (!$new['file_path'] || $old['file_path'] === $new['file_path'])) || ($new['due_date'] && $new['due_date'] < date('Y-m-d'))) {
+                return;
+            }
+            $to = asg_not_handed_in($pdo, $new);
+            $due = 'due ' . date('D j M', (int) strtotime((string) $new['due_date']));
+            $what = $moved ? $new['title'] . ' is now ' . $due . '.' : $new['title'] . ' has a new file.';
+            $title = $moved ? 'Homework: new date' : 'Homework: new file';
+            asg_push_students($pdo, $new, $title, trim((string) $new['subject']) . ': ' . $what, $to, 'homework_change');
+            if ($moved) {
+                asg_tell_parents($pdo, $new, asg_parents($pdo, $new, $to), $title, [asg_where($new) . ': ' . $what, asg_where($new) . ': now ' . $due . '.']);
+                if ($byOffice !== null) {
+                    asg_tell_teachers($pdo, $new, 'duty', $title, asg_where($new) . ': ' . $what . ' The school changed it.', true, $byOffice);
+                }
+            }
+        } catch (Throwable $e) {
+            error_log('homework change notice: ' . $e->getMessage());
+        }
+    }
+
+    /** Homework was deleted. $to: the students who still had to do it, read before. Old homework goes without a word. */
+    function asg_tell_cancelled(PDO $pdo, array $row, array $to, ?int $byOffice = null): void
+    {
+        require_once __DIR__ . '/notices.php';
+        foreach (['homework_in', 'homework_change', 'homework_marked', 'homework_parent', 'duty'] as $kind) {
+            notice_drop($pdo, $kind, 'hw' . (int) $row['id']); // they would open homework that is gone
+        }
+        if ($row['due_date'] && $row['due_date'] < date('Y-m-d')) {
+            return;
+        }
+        asg_push_students($pdo, $row, 'Homework cancelled', trim((string) $row['subject']) . ': you do not need to do "' . $row['title'] . '".', $to, 'homework_change', false);
+        if ($byOffice !== null) {
+            asg_tell_teachers($pdo, $row, 'duty', 'Homework cancelled', asg_where($row) . ': the school deleted "' . $row['title'] . '".', false, $byOffice);
+        }
+    }
+
+    /** Ids of the class's active pupils who have not handed it in and have no score. */
+    function asg_not_handed_in(PDO $pdo, array $row): array
+    {
+        $in = asg_submissions($pdo, (int) $row['id']);
+        $out = [];
+        foreach (asg_sheet($pdo, $row) as $p) {
+            if (!isset($in[(int) $p['id']]) && $p['score'] === null && !in_array($p['status'], ['done', 'late', 'excused'], true)) {
+                $out[] = (int) $p['id'];
+            }
+        }
+        return $out;
+    }
+
+    /** Marked for the first time: the students and their parents, never with the mark. Recorded as not handed in: the parents, in neutral words. */
+    function asg_tell_marked(PDO $pdo, array $row, array $first, array $missing): void
+    {
+        try {
+            if ($first) {
+                asg_push_students($pdo, $row, 'Homework marked', trim((string) $row['subject']) . ': ' . $row['title'], $first, 'homework_marked');
+            }
+            $told = $first ? asg_parents($pdo, $row, $first) : [];
+            asg_tell_parents($pdo, $row, $told, 'Homework marked', [asg_where($row) . ': ' . $row['title'], asg_where($row) . '. Open the app to see it.'], true);
+            if ($missing) {
+                asg_tell_parents($pdo, $row, array_diff(asg_parents($pdo, $row, $missing), $told), 'News about homework', [asg_where($row) . ': ' . $row['title'], asg_where($row) . '. Open the app to see it.'], true);
+            }
+        } catch (Throwable $e) {
+            error_log('homework marked notice: ' . $e->getMessage());
+        }
+    }
+
     /**
-     * A notice on the phones of the students who have this homework, or only of those in $ids. Nothing happens while
-     * the student portal is off. Never put a mark in it.
+     * A notice to the students who have this homework, or only to those in $ids. Nothing happens while the student portal is off.
+     * Never put a mark in it. $open: the notice opens this homework, else the list.
      */
-    function asg_push_students(PDO $pdo, array $row, string $title, string $body, ?array $ids = null): void
+    function asg_push_students(PDO $pdo, array $row, string $title, string $body, ?array $ids, string $kind, bool $open = true): void
     {
         try {
             require_once __DIR__ . '/student-portal.php';
@@ -606,7 +793,7 @@ if (!function_exists('asg_ensure')) {
                     $to[] = (int) $id;
                 }
             }
-            sp_push($pdo, $to, $title, $body, 'dashboard/homework.php');
+            sp_push($pdo, $to, $title, $body, 'dashboard/homework.php' . ($open ? '#hw' . (int) $row['id'] : ''), $kind, 'hw' . (int) $row['id']);
         } catch (Throwable $e) {
             error_log('homework notice to students: ' . $e->getMessage()); // the homework itself is saved
         }
@@ -818,22 +1005,6 @@ if (!function_exists('asg_ensure')) {
         if ($old) {
             lms_delete_file($old['file_path']);
         }
-        // Tell the teacher in their staff inbox.
-        if (!empty($row['teacher_id'])) {
-            try {
-                $kid = $pdo->prepare("SELECT CONCAT(firstName, ' ', lastName) FROM students WHERE id = ?");
-                $kid->execute([$studentId]);
-                $who = trim((string) $kid->fetchColumn()) ?: 'A pupil';
-                $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)')
-                    ->execute([(int) $row['teacher_id'], 'Homework handed in: ' . $row['title'],
-                        $who . ' (' . trim((string) $row['class']) . ') ' . ($old ? 'replaced their work' : 'handed in work') . ' for "' . $row['title'] . '" (' . trim((string) $row['subject']) . "):\n"
-                        . $name . ($note !== '' ? "\n\nNote from the " . ($parentId ? 'parent' : 'student') . ': ' . $note : '') . "\n\nOpen Assignments to see it and give a score."]);
-                require_once __DIR__ . '/push.php';
-                push_staff_inbox($pdo, [$row['teacher_id']]);
-            } catch (PDOException $e) {
-                error_log('homework hand-in inbox: ' . $e->getMessage());
-            }
-        }
         $late = $row['due_date'] && date('Y-m-d') > $row['due_date'];
         $st = $pdo->prepare('SELECT id, status FROM assignment_scores WHERE assignment_id = ? AND student_id = ?');
         $st->execute([(int) $row['id'], $studentId]);
@@ -843,6 +1014,9 @@ if (!function_exists('asg_ensure')) {
                 ->execute([(int) $row['id'], $studentId, $late ? 'late' : 'done']);
         } elseif ($sc['status'] === null || $sc['status'] === 'missing') {
             $pdo->prepare('UPDATE assignment_scores SET status = ? WHERE id = ?')->execute([$late ? 'late' : 'done', (int) $sc['id']]);
+        }
+        if (!$old) { // another file for the same work is no news
+            asg_tell_handed_in($pdo, $row, $studentId);
         }
     }
 
@@ -858,6 +1032,10 @@ if (!function_exists('asg_ensure')) {
         }
         $pdo->prepare('DELETE FROM assignment_submissions WHERE id = ?')->execute([(int) $old['id']]);
         lms_delete_file($old['file_path']);
+        if (!asg_submissions($pdo, (int) $row['id'])) {
+            require_once __DIR__ . '/notices.php';
+            notice_drop($pdo, 'homework_in', 'hw' . (int) $row['id']);
+        }
         // Undo the automatic tick only if nothing else was recorded.
         $pdo->prepare("UPDATE assignment_scores SET status = NULL WHERE assignment_id = ? AND student_id = ? AND status IN ('done','late')
                          AND score IS NULL AND (comment IS NULL OR comment = '') AND marked_by IS NULL")

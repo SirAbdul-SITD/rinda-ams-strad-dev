@@ -34,6 +34,8 @@ try {
     }
     hr_leave_save($pdo, $me, $cat, $start, $end, $chk['days'], $note);
     $span = hr_leave_span($start, $end, $chk['days']);
+    require_once __DIR__ . '/../../includes/push.php';
+    push_owners($pdo, 'Leave request', 'A member of staff has asked for leave.', 'hr/pending-leave.php', 'leave_ask');
     hr_mail($SCH, $SCH['notify_list'] ?? [], 'Leave request: ' . $full_name,
         "$full_name has asked for {$chk['category']} ($span).\n\nReason: $note\n\nApprove or reject it in HR > Leave > Pending Requests.");
     echo json_encode(['success' => true, 'message' => "Leave request sent ($span). You will get an email when it is decided."]);

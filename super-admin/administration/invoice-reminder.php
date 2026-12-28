@@ -86,8 +86,18 @@ foreach ($unpaid as $inv) {
     $lines[] = sprintf('- %s (%s, %s): NGN %s', $inv['type'], $inv['session'], $terms[(int) $inv['term']] ?? 'Term ' . $inv['term'], number_format($balance, 2));
 }
 
-// In the parents' bell on their portal, also when there is no email address to write to.
-$told = fee_notice_parents($pdo, $student_id, null, 'reminder', 'Fee reminder',
+// In the parents' bell on their portal, also when there is no email address to write to. It goes to every
+// parent of the student, so once a day: pressing for the father and then the mother tells nobody twice.
+$told = 0;
+try {
+    fee_ledger_ensure($pdo);
+    $st = $pdo->prepare("SELECT COUNT(*) FROM parent_fee_notices WHERE student_id = ? AND parent_id = ? AND kind = 'reminder' AND created_at >= CURDATE()");
+    $st->execute([$student_id, $parent_id]);
+    $told = (int) $st->fetchColumn();
+} catch (PDOException $e) {
+    error_log('invoice-reminder.php: ' . $e->getMessage());
+}
+$told = $told ?: fee_notice_parents($pdo, $student_id, null, 'reminder', 'Fee reminder',
     "$student: $what" . ' still to be paid. Total outstanding ₦' . number_format($total, 2) . '.');
 
 activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'Fee reminder sent', 'administration/invoices.php',

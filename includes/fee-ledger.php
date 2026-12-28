@@ -152,9 +152,11 @@ if (!function_exists('fee_ledger_ensure')) {
     /**
      * Put a fee notice in the bell of every active parent of the student.
      * Best effort: a failure here never stops the fee change itself.
-     * $kind: payment | void | discount | charge | status | invoice
+     * $kind: payment | void | discount | charge | status | invoice | reminder | hostel
+     *        | a service (breakfast, lunch, shuttle, iep, shadow)
+     * $phone false: only the bell. A run over many students calls fee_notice_phone() once at the end.
      */
-    function fee_notice_parents(PDO $pdo, int $studentId, ?int $invoiceId, string $kind, string $title, string $body): int
+    function fee_notice_parents(PDO $pdo, int $studentId, ?int $invoiceId, string $kind, string $title, string $body, bool $phone = true): int
     {
         if ($studentId <= 0) {
             return 0;
@@ -162,6 +164,7 @@ if (!function_exists('fee_ledger_ensure')) {
         try {
             fee_ledger_ensure($pdo);
             $st = $pdo->prepare('SELECT DISTINCT ps.parent_id FROM parent_student ps INNER JOIN parents p ON p.id = ps.parent_id
+                INNER JOIN students s ON s.id = ps.student_id AND s.status = 1
                 WHERE ps.student_id = ? AND ps.status = 1 AND COALESCE(p.status, 1) = 1');
             $st->execute([$studentId]);
             $ins = $pdo->prepare('INSERT INTO parent_fee_notices (parent_id, student_id, invoice_id, kind, title, body) VALUES (?, ?, ?, ?, ?, ?)');
@@ -171,12 +174,34 @@ if (!function_exists('fee_ledger_ensure')) {
                 $ins->execute([(int) $pid, $studentId, $invoiceId, mb_substr($kind, 0, 20), mb_substr($title, 0, 150), mb_substr($body, 0, 255)]);
                 $n++;
             }
-            require_once __DIR__ . '/push.php';
-            push_note($pdo, 'parent', $to, 'School fees', 'There is an update on your fees. Open the app to see it.', 'dashboard/invoices.php', 'fees');
+            if ($phone) {
+                $url = 'dashboard/invoice.php?child=' . $studentId;
+                if ($kind === 'hostel') { // no page of its own: the child's page
+                    $st = $pdo->prepare('SELECT admission_no FROM students WHERE id = ?');
+                    $st->execute([$studentId]);
+                    $url = 'dashboard/student.php?admission_no=' . rawurlencode((string) $st->fetchColumn());
+                }
+                fee_notice_phone($pdo, $to, $kind, $url);
+            }
             return $n;
         } catch (Throwable $e) {
             error_log('fee_notice_parents: ' . $e->getMessage());
             return 0;
+        }
+    }
+
+    /** The phone half of a fee notice: never says which service, how much or which child. */
+    function fee_notice_phone(PDO $pdo, array $parentIds, string $kind, string $url = 'dashboard/invoices.php'): void
+    {
+        require_once __DIR__ . '/push.php';
+        if (in_array($kind, ['breakfast', 'lunch', 'shuttle', 'iep', 'shadow'], true)) {
+            push_note($pdo, 'parent', $parentIds, 'School service', 'There is news about a school service. Open the app to see it.', 'dashboard/' . $kind . '.php', 'service', 'service');
+        } elseif ($kind === 'hostel') {
+            push_note($pdo, 'parent', $parentIds, 'School hostel', 'There is news from the hostel. Open the app to see it.', $url, 'hostel', 'service');
+        } else {
+            [$title, $text] = ['invoice' => ['New school fees', 'New invoices are ready. Open the app to see them.'],
+                'reminder' => ['Fee reminder', 'Please open the app to see your fees.']][$kind] ?? ['School fees', 'There is an update on your fees. Open the app to see it.'];
+            push_note($pdo, 'parent', $parentIds, $title, $text, $url, 'fees', 'fees');
         }
     }
 

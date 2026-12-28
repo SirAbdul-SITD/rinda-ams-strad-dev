@@ -126,4 +126,5 @@ try {
     @unlink($dir . '/' . $name);
     upload_reply(false, 'The document could not be saved. Please try again.', 500);
 }
+application_document_notice($pdo, $ref);
 upload_reply(true, 'File uploaded.', 200, ['filename' => $name]);

@@ -149,6 +149,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
               $pdo->prepare('INSERT INTO parent_student (parent_id, student_id, relationship_type, modified_by) VALUES (?, ?, ?, ?)')
                 ->execute([(int) $parentAccount['id'], (int) $studentId, $relationship, (int) $user_id]);
               $linkNote = ' The parent account that applied is now linked to the pupil.';
+              $told = true;
             } elseif ($accounts) {
               $linkNote = ' A parent account uses the same email address. If it is the family, link it under Parents.';
             } else {
@@ -319,6 +320,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
           // Commit transaction
           $pdo->commit();
+
+          if (!empty($told)) { // one notice for the place, the link and the invoices together
+            $child = trim(($app['student_firstName'] ?? '') . ' ' . ($app['student_lastName'] ?? '')) ?: 'Your child';
+            application_answer_notice($pdo, $app, "$child was given a place at the school and is now on your account.");
+          }
 
           // The letter goes out once the admission is saved, not before.
           app_mail($email, $subject, $message, $headers);

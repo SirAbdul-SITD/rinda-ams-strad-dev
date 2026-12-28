@@ -32,6 +32,15 @@ function pins_fresh(int $classId): array
     return $f['pins'];
 }
 
+/** Tells the parents of one student about the sign-in. $text goes on after the child's name. Never the PIN. */
+function pins_tell_parents(PDO $pdo, array $s, string $text): void
+{
+    require_once __DIR__ . '/notices.php';
+    $no = trim((string) $s['admission_no']);
+    notice($pdo, 'child_portal', 'parent', notice_parents($pdo, [(int) $s['id']]), 'Student portal', [trim($s['firstName'] . ' ' . $s['lastName']) . $text, 'There is news about your child\'s sign-in.'],
+        $no !== '' ? 'dashboard/student.php?admission_no=' . rawurlencode($s['admission_no']) : 'dashboard/students.php', 'pin' . (int) $s['id']);
+}
+
 function pins_ui_post(PDO $pdo, array $viewer): void
 {
     $classId = (int) ($_POST['class_id'] ?? 0);
@@ -49,6 +58,9 @@ function pins_ui_post(PDO $pdo, array $viewer): void
         }
         $pdo->prepare('UPDATE student_accounts SET blocked = ? WHERE student_id = ?')->execute([$do === 'block' ? 1 : 0, (int) $s['id']]);
         sp_log($pdo, $viewer, $do === 'block' ? 'Student account closed' : 'Student account opened', 'student #' . (int) $s['id']);
+        if ((int) $s['blocked'] !== ($do === 'block' ? 1 : 0)) {
+            pins_tell_parents($pdo, $s, $do === 'block' ? ' cannot sign in to the student portal now. Please ask the school office.' : ' can sign in to the student portal again.');
+        }
         sp_back($here, trim($s['firstName'] . ' ' . $s['lastName']) . ($do === 'block' ? ' can no longer sign in.' : ' can sign in again.'));
     }
     $named = array_filter($rows, static fn($s) => trim((string) $s['admission_no']) !== '');
@@ -72,6 +84,9 @@ function pins_ui_post(PDO $pdo, array $viewer): void
     }
     $_SESSION['sp_slips'][$classId] = ['at' => time(), 'pins' => $new + pins_fresh($classId)];
     sp_log($pdo, $viewer, 'Student PINs made', $classes[$classId]['class'] . ': ' . count($new) . (count($new) === 1 ? ' (student #' . array_key_first($new) . ')' : ' students'));
+    if ($do === 'one') { // a whole class is told by the slips
+        pins_tell_parents($pdo, reset($who), ' has a new PIN for the student portal. The school gives it out on a slip.');
+    }
     sp_back($here . '&slips=1', count($new) === 1 ? 'The new PIN is below. The old one no longer works.' : count($new) . ' PINs are ready. Print the slips now: they can be read only for the next 15 minutes.');
 }
 

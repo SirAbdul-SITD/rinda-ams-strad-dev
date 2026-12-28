@@ -81,6 +81,9 @@ if (!function_exists('notice')) {
                     notice_keep($pdo, ...$row);
                 }
             }
+            if ($phone === '') {
+                return; // for the bell only
+            }
             push_note($pdo, $who, $ids, $title, $phone, $url, $ref !== '' ? $kind . '-' . $ref : '', $kind);
         } catch (Throwable $e) {
             error_log('notice ' . $kind . ': ' . $e->getMessage());

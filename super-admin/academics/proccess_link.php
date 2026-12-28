@@ -48,6 +48,10 @@ if (isset($_POST['relationship'], $_POST['id'], $_POST['parent_id']) && is_numer
         }
 
         $pdo->commit();
+        if (!$existing) {
+            require_once __DIR__ . '/../../includes/parent-notify.php';
+            child_linked_notice($pdo, $id, $parent_id);
+        }
     } catch (PDOException $e) {
         $pdo->rollBack();
         error_log('proccess_link error: ' . $e->getMessage());

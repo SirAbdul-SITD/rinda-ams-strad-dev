@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require('../settings.php');
+require_once __DIR__ . '/../../includes/subject-teacher.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -69,6 +70,7 @@ try {
         ':user' => $user
     ]);
 
+    class_teacher_told($pdo, $class, $pos, [], $teacher, $user);
     respond(['success' => true, 'message' => 'Class Assigned Successfully.']);
 } catch (Throwable $e) {
     respond(['success' => false, 'message' => 'Error occurred. Please contact Admin.'], 500);

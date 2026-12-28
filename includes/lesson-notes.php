@@ -321,6 +321,7 @@ if (!function_exists('ln_ensure')) {
         }
         if ($to === 'draft' && $from === 'submitted') {
             $pdo->prepare("UPDATE lesson_notes SET status = 'draft', submitted_at = NULL WHERE id = ?")->execute([(int) $note['id']]);
+            ln_ask_done($pdo);
             return;
         }
         throw new RuntimeException('That change is not possible now.');
@@ -359,9 +360,55 @@ if (!function_exists('ln_ensure')) {
             $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)')
                 ->execute([(int) $note['teacher_id'], $subject, $msg]);
             require_once __DIR__ . '/push.php';
-            push_staff_inbox($pdo, [$note['teacher_id']]);
+            // The inbox has the line and the comment; the phone opens the note.
+            push_note($pdo, 'staff', [(int) $note['teacher_id']], $to === 'approved' ? 'Lesson note approved' : 'Lesson note returned', trim((string) $note['subject']) . ', ' . trim((string) $note['class']) . ', week ' . (int) $note['week'] . '.',
+                ['staffs' => 'academics/lesson-notes.php?id=' . (int) $note['id'], 'admin' => 'academics/lesson-notes.php?id=' . (int) $note['id']], 'lesson_answer-' . (int) $note['id'], 'lesson_answer');
         } catch (PDOException $e) {
             error_log('lesson notes inbox: ' . $e->getMessage());
+        }
+        ln_ask_done($pdo);
+    }
+
+    /** A note was sent for approval: tells the reviewers and the owners, or with no other reviewer the admins too. Never the writer. One line for all that wait. */
+    function ln_tell_ask(PDO $pdo, int $noteId): void
+    {
+        try {
+            require_once __DIR__ . '/notices.php';
+            if (!($note = ln_get($pdo, $noteId)) || $note['status'] !== 'submitted') {
+                return;
+            }
+            $writer = [(int) $note['teacher_id']];
+            $to = array_diff(array_map('intval', $pdo->query('SELECT r.staff_id FROM lesson_note_reviewers r JOIN staffs s ON s.id = r.staff_id AND s.status = 1')->fetchAll(PDO::FETCH_COLUMN)), $writer);
+            $n = (int) $pdo->query("SELECT COUNT(*) FROM lesson_notes WHERE status = 'submitted'")->fetchColumn();
+            $text = [trim((string) $note['teacher']) . ': ' . trim((string) $note['subject']) . ', ' . trim((string) $note['class']) . ', week ' . (int) $note['week'] . '.' . ($n > 1 ? " $n notes are waiting." : ''), 'A teacher sent a lesson note for approval.'];
+            notice($pdo, 'lesson_ask', 'staff', $to ?: array_diff(notice_admins($pdo), $writer), 'Lesson note to approve', $text,
+                ['staffs' => 'academics/lesson-notes.php?tab=review', 'admin' => 'academics/lesson-notes.php?tab=review'], 'notes');
+            notice_owners($pdo, 'lesson_ask', 'Lesson note to approve', $text, 'lms/lesson-notes.php?tab=review', 'notes');
+        } catch (Throwable $e) {
+            error_log('lesson note notice: ' . $e->getMessage());
+        }
+    }
+
+    /** Takes the unread "to approve" lines back once nothing waits any more. */
+    function ln_ask_done(PDO $pdo): void
+    {
+        require_once __DIR__ . '/notices.php';
+        if (!$pdo->query("SELECT 1 FROM lesson_notes WHERE status = 'submitted' LIMIT 1")->fetchColumn()) {
+            notice_drop($pdo, 'lesson_ask', 'notes');
+        }
+    }
+
+    /** The school deleted a teacher's note: a line in the inbox, and on the phone. */
+    function ln_tell_deleted(PDO $pdo, array $note, string $by): void
+    {
+        try {
+            $what = trim((string) $note['subject']) . ' (' . trim((string) $note['class']) . '), term ' . (int) $note['term'] . ' week ' . (int) $note['week'] . ': ' . $note['topic'];
+            $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)')
+                ->execute([(int) $note['teacher_id'], 'Lesson note deleted', 'Your lesson note was deleted by ' . ($by ?: 'the school') . ".\n\n" . $what]);
+            require_once __DIR__ . '/push.php';
+            push_staff_inbox($pdo, [(int) $note['teacher_id']], 'lesson_answer', 'Lesson note deleted', trim((string) $note['subject']) . ', ' . trim((string) $note['class']) . ', week ' . (int) $note['week'] . '.');
+        } catch (Throwable $e) {
+            error_log('lesson note deleted inbox: ' . $e->getMessage());
         }
     }
 
@@ -372,6 +419,7 @@ if (!function_exists('ln_ensure')) {
             throw new RuntimeException($note['status'] === 'approved' ? 'An approved note cannot be deleted.' : 'Withdraw the note from approval before deleting it.');
         }
         $pdo->prepare('DELETE FROM lesson_notes WHERE id = ?')->execute([(int) $note['id']]);
+        ln_ask_done($pdo);
     }
     // ---------------------------------------------------------------- weekly check
 
@@ -392,15 +440,16 @@ if (!function_exists('ln_ensure')) {
     }
 
     /**
-     * Every active subject with its teacher and the lesson note (if any) for one
+     * Every active subject of an active class with its active teacher (teacher_ids: all of them) and the lesson note (if any) for one
      * term and week of a session: status is 'missing' when nothing was written.
      */
     function ln_week_check(PDO $pdo, string $session, int $term, int $week): array
     {
         $subs = $pdo->query("SELECT s.id AS subject_id, s.subject, c.class,
-                    COALESCE((SELECT a.teacher_id FROM assigned_subjects a JOIN staffs t ON t.id = a.teacher_id WHERE a.subject_id = s.id ORDER BY a.id LIMIT 1),
-                             (SELECT t.id FROM staffs t WHERE t.id = s.assigned)) AS teacher_id
-               FROM subjects s JOIN classes c ON c.id = s.class_id WHERE s.status = 1 ORDER BY c.class, s.subject")->fetchAll(PDO::FETCH_ASSOC);
+                    COALESCE((SELECT a.teacher_id FROM assigned_subjects a JOIN staffs t ON t.id = a.teacher_id AND t.status = 1 WHERE a.subject_id = s.id ORDER BY a.id LIMIT 1),
+                             (SELECT t.id FROM staffs t WHERE t.id = s.assigned AND t.status = 1)) AS teacher_id,
+                    (SELECT GROUP_CONCAT(t.id) FROM staffs t WHERE t.status = 1 AND (t.id = s.assigned OR t.id IN (SELECT a.teacher_id FROM assigned_subjects a WHERE a.subject_id = s.id))) AS teacher_ids
+               FROM subjects s JOIN classes c ON c.id = s.class_id AND c.status = 1 WHERE s.status = 1 ORDER BY c.class, s.subject")->fetchAll(PDO::FETCH_ASSOC);
         $names = [];
         foreach ($pdo->query("SELECT id, CONCAT(first_name, ' ', last_name) FROM staffs")->fetchAll(PDO::FETCH_NUM) as [$i, $n]) {
             $names[(int) $i] = $n;
@@ -418,6 +467,7 @@ if (!function_exists('ln_ensure')) {
             $r['class'] = trim((string) $r['class']);
             $n = $notes[(int) $r['subject_id']] ?? null;
             $r['teacher_id'] = $r['teacher_id'] ? (int) $r['teacher_id'] : null;
+            $r['teacher_ids'] = array_map('intval', array_filter(explode(',', (string) $r['teacher_ids'])));
             $r['teacher'] = $r['teacher_id'] ? ($names[$r['teacher_id']] ?? '') : '';
             $r['note_id'] = $n ? (int) $n['id'] : null;
             $r['status'] = $n ? $n['status'] : ($r['teacher_id'] ? 'missing' : 'no_teacher');
@@ -426,22 +476,31 @@ if (!function_exists('ln_ensure')) {
         return $subs;
     }
 
-    /** Inbox reminder to each teacher whose note for the week is missing, a draft or returned. Returns teachers reminded. */
-    function ln_remind_week(PDO $pdo, string $session, int $term, int $week, string $from): int
+    /**
+     * Inbox reminder to each teacher whose note for the week is missing, a draft or returned, once a day for the same week.
+     * $admin: staff id of the admin who sends it, who is left out. Returns [teachers reminded, teachers already reminded today].
+     */
+    function ln_remind_week(PDO $pdo, string $session, int $term, int $week, string $from, int $admin = 0): array
     {
         $by = [];
         foreach (ln_week_check($pdo, $session, $term, $week) as $r) {
-            if ($r['teacher_id'] && in_array($r['status'], ['missing', 'draft', 'returned'], true)) {
-                $by[$r['teacher_id']][] = $r['subject'] . ' (' . $r['class'] . ')' . ($r['status'] === 'missing' ? '' : ' – ' . strtolower(LN_STATUSES[$r['status']]));
+            if (in_array($r['status'], ['missing', 'draft', 'returned'], true)) {
+                foreach (array_diff($r['teacher_ids'], [$admin]) as $tid) {
+                    $by[$tid][] = $r['subject'] . ' (' . $r['class'] . ')' . ($r['status'] === 'missing' ? '' : ' – ' . strtolower(LN_STATUSES[$r['status']]));
+                }
             }
         }
+        $title = "Lesson notes for term $term, week $week";
+        $st = $pdo->prepare('SELECT DISTINCT staff_id FROM staff_messages WHERE subject = ? AND created_at >= CURDATE()');
+        $st->execute([$title]);
+        $new = array_diff_key($by, array_flip($st->fetchAll(PDO::FETCH_COLUMN)));
         $ins = $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)');
-        foreach ($by as $tid => $list) {
-            $ins->execute([$tid, "Lesson notes for term $term, week $week",
+        foreach ($new as $tid => $list) {
+            $ins->execute([$tid, $title,
                 "Please write and submit your lesson notes for term $term, week $week:\n\n- " . implode("\n- ", $list) . "\n\n" . ($from !== '' ? "– $from" : '')]);
         }
         require_once __DIR__ . '/push.php';
-        push_staff_inbox($pdo, array_keys($by));
-        return count($by);
+        push_staff_inbox($pdo, array_keys($new), 'lesson_answer', 'Lesson notes due', "Your lesson notes for week $week are not in yet.");
+        return [count($new), count($by) - count($new)];
     }
 }

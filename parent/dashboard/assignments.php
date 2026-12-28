@@ -77,12 +77,14 @@ $fmt = fn($n) => rtrim(rtrim(number_format((float) $n, 2, '.', ''), '0'), '.');
         <?php endif; ?>
         <?php foreach ($kids as $k):
           $today = date('Y-m-d');
+          $seen = $seen ?? [];
           $items = $show === 'all' ? $k['assignments'] : array_values(array_filter($k['assignments'], fn($a) => !$a['due_date'] || $a['due_date'] >= $today)); ?>
           <div class="card shadow mb-4">
             <div class="card-header"><strong><?= $h($k['firstName'] . ' ' . $k['lastName']) ?></strong> <span class="text-muted">· <?= $h($k['class']) ?></span></div>
             <div class="list-group list-group-flush">
               <?php foreach ($items as $a):
-                [$dueText, $dueClass] = asg_due($a['due_date']); ?>
+                [$dueText, $dueClass] = asg_due($a['due_date']);
+                if (!isset($seen[$a['id']])): $seen[$a['id']] = true; // a notice opens #hw-12, whichever child has it ?><span id="hw-<?= (int) $a['id'] ?>"></span><?php endif; ?>
                 <div class="list-group-item" id="hw-<?= (int) $a['id'] ?>-<?= (int) $k['id'] ?>">
                   <div class="d-flex flex-wrap align-items-start">
                     <span class="fe fe-clipboard fe-24 text-muted mr-3 mt-1"></span>

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require('../settings.php');
+require_once __DIR__ . '/../../includes/subject-teacher.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -54,6 +55,8 @@ try {
         respond(['success' => false, 'message' => 'No existing role assignment found for this class.'], 404);
     }
 
+    $old = class_teacher_ids($pdo, $class, $pos);
+
     // Update assignment
     $updateQuery = "
         UPDATE assigned_classes
@@ -73,6 +76,7 @@ try {
         respond(['success' => true, 'message' => 'No changes made (same teacher already assigned).']);
     }
 
+    class_teacher_told($pdo, $class, $pos, $old, $teacher, $user);
     respond(['success' => true, 'message' => 'Class role updated successfully.']);
 } catch (Throwable $e) {
     respond(['success' => false, 'message' => 'Error occurred. Please contact Admin.'], 500);

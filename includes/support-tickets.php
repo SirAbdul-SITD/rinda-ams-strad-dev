@@ -138,8 +138,8 @@ function ticket_asker_portal(PDO $pdo, array $SCH, array $ticket): array
         'url' => $u !== '' ? $u . ($admin ? '/admin/profile/support.php?id=' : '/staffs/academics/support.php?id=') . $id : ''];
 }
 
-/** Staff follow their requests through their inbox (and its bell): put the news there. Never fails the request. */
-function ticket_staff_inbox(PDO $pdo, array $ticket, string $subject, string $body): void
+/** Staff follow their requests through their inbox (and its bell): put the news there, and $title and $text on their phone. Never fails the request. */
+function ticket_staff_inbox(PDO $pdo, array $ticket, string $subject, string $body, string $title, string $text): void
 {
     if ($ticket['requester_type'] !== 'staff') {
         return;
@@ -148,7 +148,7 @@ function ticket_staff_inbox(PDO $pdo, array $ticket, string $subject, string $bo
         $pdo->prepare('INSERT INTO staff_messages (staff_id, subject, message, email_attempted, email_sent) VALUES (?, ?, ?, 0, 0)')
             ->execute([(int) $ticket['requester_id'], mb_substr($subject, 0, 255), $body]);
         require_once __DIR__ . '/push.php';
-        push_staff_inbox($pdo, [$ticket['requester_id']]);
+        push_staff_inbox($pdo, [$ticket['requester_id']], 'help_answer', $title, $text);
     } catch (PDOException $e) {
         error_log('ticket_staff_inbox: ' . $e->getMessage());
     }

@@ -93,9 +93,12 @@ if (!function_exists('ln_ui_post')) {
                 $sid = (int) ($_POST['staff_id'] ?? 0);
                 $back = $self . '?tab=reviewers';
                 if ($a === 'reviewer_add') {
-                    $pdo->prepare('INSERT IGNORE INTO lesson_note_reviewers (staff_id, added_by) SELECT id, ? FROM staffs WHERE id = ?')->execute([(int) $v['id'], $sid]);
+                    ($st = $pdo->prepare('INSERT IGNORE INTO lesson_note_reviewers (staff_id, added_by) SELECT id, ? FROM staffs WHERE id = ?'))->execute([(int) $v['id'], $sid]);
                 } else {
-                    $pdo->prepare('DELETE FROM lesson_note_reviewers WHERE staff_id = ?')->execute([$sid]);
+                    ($st = $pdo->prepare('DELETE FROM lesson_note_reviewers WHERE staff_id = ?'))->execute([$sid]);
+                }
+                if ($st->rowCount() && !($v['kind'] === 'admin' && $sid === (int) $v['id'])) {
+                    ln_ui_tell_reviewer($pdo, $sid, $a === 'reviewer_add');
                 }
                 ln_ui_log($pdo, $v, 'update', ($a === 'reviewer_add' ? 'Added' : 'Removed') . " lesson-note reviewer (staff #$sid)");
                 ln_ui_flash($a === 'reviewer_add' ? 'Reviewer added.' : 'Reviewer removed.');
@@ -111,9 +114,10 @@ if (!function_exists('ln_ui_post')) {
                     throw new RuntimeException('Choose the term and week.');
                 }
                 [$session] = asg_current_term($pdo);
-                $n = ln_remind_week($pdo, $session, $term, $week, (string) ($v['name'] ?? ''));
+                [$n, $already] = ln_remind_week($pdo, $session, $term, $week, (string) ($v['name'] ?? ''), $v['kind'] === 'admin' ? (int) $v['id'] : 0);
+                $done = $already ? "$already teacher" . ($already === 1 ? ' was' : 's were') . ' already reminded today.' : '';
                 ln_ui_log($pdo, $v, 'update', "Reminded $n teacher(s) about lesson notes for term $term, week $week");
-                ln_ui_flash($n ? "Reminder sent to $n teacher" . ($n === 1 ? '' : 's') . ' (in their staff inbox).' : 'Every teacher has submitted for that week; no reminders needed.');
+                ln_ui_flash($n ? "Reminder sent to $n teacher" . ($n === 1 ? '' : 's') . ' (in their staff inbox).' . ($done !== '' ? ' ' . $done : '') : ($done ?: 'Every teacher has submitted for that week; no reminders needed.'), $n || !$already ? 'success' : 'warning');
                 ln_ui_go($self . "?tab=week&term=$term&week=$week");
             }
             if ($a === 'save' || $a === 'save_submit') {
@@ -126,6 +130,9 @@ if (!function_exists('ln_ui_post')) {
                 }
                 $back = $self . ($id ? '?edit=' . $id : '?new=1');
                 $newId = ln_save($pdo, $_POST, (int) $v['id'], $note, $a === 'save_submit');
+                if ($a === 'save_submit') {
+                    ln_tell_ask($pdo, $newId);
+                }
                 unset($_SESSION['ln_draft']);
                 ln_ui_flash($a === 'save_submit' ? 'Saved and sent for approval.' : 'Saved as a draft. Submit it when it is ready.');
                 ln_ui_go($self . '?id=' . $newId);
@@ -140,6 +147,9 @@ if (!function_exists('ln_ui_post')) {
                     throw new RuntimeException('Only the teacher who wrote it can do that.');
                 }
                 ln_set_status($pdo, $note, $a === 'submit' ? 'submitted' : 'draft');
+                if ($a === 'submit') {
+                    ln_tell_ask($pdo, $id);
+                }
                 ln_ui_flash($a === 'submit' ? 'Sent for approval.' : 'Withdrawn. It is a draft again.');
                 ln_ui_go($back);
             }
@@ -148,6 +158,9 @@ if (!function_exists('ln_ui_post')) {
                     throw new RuntimeException('You cannot delete this note.');
                 }
                 ln_delete($pdo, $note, ln_ui_admin($v));
+                if (ln_ui_admin($v) && !($v['kind'] === 'admin' && (int) $note['teacher_id'] === (int) $v['id'])) {
+                    ln_tell_deleted($pdo, $note, (string) ($v['name'] ?? ''));
+                }
                 ln_ui_log($pdo, $v, 'delete', "Deleted lesson note \"{$note['topic']}\" ({$note['subject']}, {$note['class']}, {$note['teacher']})");
                 ln_ui_flash('Lesson note deleted.');
                 ln_ui_go($self);
@@ -172,6 +185,16 @@ if (!function_exists('ln_ui_post')) {
             ln_ui_flash($e->getMessage(), 'danger');
         }
         ln_ui_go($back);
+    }
+
+    /** A teacher may now approve lesson notes, or no longer. */
+    function ln_ui_tell_reviewer(PDO $pdo, int $staffId, bool $added): void
+    {
+        require_once __DIR__ . '/notices.php';
+        $st = $pdo->prepare('SELECT id FROM staffs WHERE id = ? AND status = 1');
+        $st->execute([$staffId]);
+        notice($pdo, 'duty', 'staff', $st->fetchAll(PDO::FETCH_COLUMN), 'Lesson note approval', $added ? 'You can now approve lesson notes of other teachers.' : 'You no longer approve lesson notes of other teachers.',
+            ['staffs' => 'academics/lesson-notes.php', 'admin' => 'academics/lesson-notes.php'], 'ln-reviewer');
     }
 
     /**
