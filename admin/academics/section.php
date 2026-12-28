@@ -92,6 +92,8 @@
                     $stmt = $pdo->prepare($query);
                     $stmt->execute();
                     $sections = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                    require_once __DIR__ . '/../../includes/class-list.php';
+                    $classList = class_list($pdo);
 
                     if (count($sections) === 0) {
                       echo '<p class="text-center">None added Yet!</p>';
@@ -110,45 +112,12 @@
                                   <?= htmlspecialchars($section['section']); ?> Section
                                 </strong>
                                 <div class="my-0 text-muted small">
-                                  <?php
-                                  $section_id = $section['id'];
-                                  $query = "SELECT * FROM classes where `section_id` = :section";
-                                  $stmt = $pdo->prepare($query);
-                                  $stmt->bindParam(':section', $section_id, PDO::PARAM_STR);
-                                  $stmt->execute();
-                                  $sectionsClasses = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                                  if (count($sectionsClasses) < 1) {
-                                    echo 'No Classes Under This Section!';
-                                  } else {
-                                    foreach ($sectionsClasses as $index => $sectionsClass) {
-                                      $x = count($sectionsClasses) - 1;
-                                      if ($index == $x) {
-                                        echo ' & ' . htmlspecialchars((string) $sectionsClass['class'], ENT_QUOTES, 'UTF-8') . '.';
-                                      } else {
-                                        echo htmlspecialchars((string) $sectionsClass['class'], ENT_QUOTES, 'UTF-8') . ', ';
-                                      }
-                                    }
-                                  }
-
-                                  ?>
+                                  <?php $names = array_column(array_filter($classList, fn($c) => (int) $c['section_id'] === (int) $section['id']), 'class'); ?>
+                                  <?= $names ? htmlspecialchars(implode(', ', $names), ENT_QUOTES, 'UTF-8') . '.' : 'No classes in this section yet.' ?>
                                 </div>
                               </div>
                               <div class="col-auto">
-                                <strong><?php
-                                $section_id = $section['id'];
-                                $query = "SELECT * FROM classes where `section_id` = :section";
-                                $stmt = $pdo->prepare($query);
-                                $stmt->bindParam(':section', $section_id, PDO::PARAM_STR);
-                                $stmt->execute();
-                                $sectionsCount = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                                if (count($sectionsCount) < 1) {
-                                  echo 'Empty';
-                                } else {
-                                  echo count($sectionsCount) . ' Classes';
-                                }
-                                ?> </strong>
+                                <strong><?= $names ? count($names) . (count($names) === 1 ? ' class' : ' classes') : 'Empty' ?></strong>
                               </div>
                             </div>
                           <?php endforeach; ?>

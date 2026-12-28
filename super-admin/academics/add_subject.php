@@ -1,6 +1,7 @@
 <?php
 
 require('../settings.php');
+require_once __DIR__ . '/../../includes/class-list.php';
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
 header('Content-Type: application/json; charset=utf-8');
@@ -28,6 +29,9 @@ if (isset($_POST['class']) && isset($_POST['subject'])) {
     if ($existingSubject) {
         // Subject with the same name already exists for the selected class
         $response = ['success' => false, 'message' => 'Subject with the same name already exists for the selected class.'];
+    } elseif (($back = subject_bring_back($pdo, $class, $subject, $user)) !== null) {
+        // A removed subject of this name comes back with its marks, instead of a second one beside it.
+        $response = ['success' => true, 'back' => true, 'message' => $back];
     } else {
         // Add the new subject
         $insertQuery = "INSERT INTO `subjects` (`class_id`, `subject`, `modified_by`) VALUES (:class, :subject, :user)";

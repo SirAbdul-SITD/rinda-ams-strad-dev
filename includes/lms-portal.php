@@ -160,7 +160,7 @@ if (!function_exists('lms_portal_post')) {
 
     function lms_portal_classes(PDO $pdo): array
     {
-        return $pdo->query('SELECT DISTINCT TRIM(class) FROM classes WHERE TRIM(class) <> "" ORDER BY TRIM(class)')->fetchAll(PDO::FETCH_COLUMN);
+        return $pdo->query('SELECT TRIM(class) FROM classes WHERE status = 1 AND TRIM(class) <> "" GROUP BY TRIM(class) ORDER BY MIN(section_id + 0), TRIM(class)')->fetchAll(PDO::FETCH_COLUMN);
     }
 
     function lms_portal_subjects(PDO $pdo): array
@@ -291,7 +291,7 @@ if (!function_exists('lms_portal_post')) {
           <div class="col-6 col-md mb-2"><label class="small mb-1" for="lmsType">Type</label>
             <select class="custom-select custom-select-sm" id="lmsType" name="type"><?= lms_portal_options(LMS_TYPE_NAMES, $type, 'All types') ?></select></div>
           <div class="col-6 col-md mb-2"><label class="small mb-1" for="lmsClass">Class</label>
-            <select class="custom-select custom-select-sm" id="lmsClass" name="class"><?= lms_portal_options($classes, $class, 'All classes') ?></select></div>
+            <select class="custom-select custom-select-sm" id="lmsClass" name="class"><?= lms_portal_options(in_array($class, $classes, true) || $class === '' ? $classes : array_merge($classes, [$class]), $class, 'All classes') ?></select></div>
           <div class="col-6 col-md mb-2"><label class="small mb-1" for="lmsSubject">Subject</label>
             <select class="custom-select custom-select-sm" id="lmsSubject" name="subject"><?= lms_portal_options($subjects, $subject, 'All subjects') ?></select></div>
           <div class="col-6 col-md mb-2"><label class="small mb-1" for="lmsTerm">Term</label>

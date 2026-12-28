@@ -99,7 +99,7 @@
                     FROM classes c
                     INNER JOIN sections s ON c.section_id = s.id
                     WHERE c.status = 1
-                    ORDER BY c.class ASC";
+                    ORDER BY c.section_id + 0, c.class";
 
                     $stmt = $pdo->prepare($sql);
                     $stmt->execute();

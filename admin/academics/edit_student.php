@@ -190,7 +190,7 @@ if (!$student) {
                             <label for="class_id">Current Class *</label>
                             <select id="class_id" class="form-control select1" name="class_id">
                               <?php
-                              $query = "SELECT c.*, s.section FROM classes c INNER JOIN sections s ON c.section_id = s.id  WHERE s.status = 1 AND c.status = 1 ORDER BY c.section_id ASC";
+                              $query = "SELECT c.*, s.section FROM classes c INNER JOIN sections s ON c.section_id = s.id  WHERE s.status = 1 AND c.status = 1 ORDER BY c.section_id + 0, c.class";
                               $stmt = $pdo->prepare($query);
                               $stmt->execute();
                               $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);

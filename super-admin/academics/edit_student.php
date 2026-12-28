@@ -242,7 +242,7 @@ $pickup_number3 = (string) $student['pickup_number3'];
                                         FROM classes c
                                         INNER JOIN sections s ON c.section_id = s.id
                                         WHERE s.status = 1 AND c.status = 1
-                                        ORDER BY c.section_id ASC";
+                                        ORDER BY c.section_id + 0, c.class";
                               $stmt = $pdo->prepare($query);
                               $stmt->execute();
                               $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);

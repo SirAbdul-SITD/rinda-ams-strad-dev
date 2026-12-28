@@ -139,6 +139,7 @@ if (!function_exists('timetable_ensure')) {
   .tt-table .tt-edit:hover, .tt-table .tt-edit:focus { background: rgba(27,104,255,.08); outline: none; }
   .tt-table .tt-add { visibility: hidden; }
   .tt-table .tt-edit:hover .tt-add, .tt-table .tt-edit:focus .tt-add { visibility: visible; }
+  @media (hover: none), (max-width: 767.98px) { .tt-table .tt-add { visibility: visible; } }
   @media print {
     .sidebar-left, .vertnav, .topnav, .no-print, nav.navbar { display: none !important; }
     .main-content, .wrapper main { margin: 0 !important; padding: 0 !important; }

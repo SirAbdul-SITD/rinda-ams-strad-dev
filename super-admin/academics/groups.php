@@ -44,6 +44,7 @@
             <div class="row align-items-center my-3">
               <div class="col">
                 <h2 class="page-title">Student Groups</h2>
+                <p class="text-muted mb-0">A list for the school to refer to: students are not put into a group here and its fee is not billed. Use <a href="clubs.php">Clubs</a> to choose members.</p>
               </div>
 
             </div>
@@ -54,7 +55,10 @@
                     <?php
                     $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                     $groups = $pdo->query("SELECT * FROM `groups` ORDER BY `group` ASC")->fetchAll(PDO::FETCH_ASSOC);
-                    $classNames = $pdo->query("SELECT class FROM classes ORDER BY section_id, class")->fetchAll(PDO::FETCH_COLUMN);
+                    require_once __DIR__ . '/../../includes/class-list.php';
+                    $classNames = array_values(array_unique(class_list_names($pdo)));
+                    // An amount shows as money; anything else saved long ago shows as it was typed.
+                    $feeText = fn($f) => is_numeric($f) && $f >= 0 ? ((float) $f > 0 ? '₦' . number_format((float) $f, floor((float) $f) == (float) $f ? 0 : 2) : 'none') : $f;
                     if (count($groups) === 0) {
                       echo '<p class="text-center">None added Yet!</p>';
                     } else {
@@ -70,7 +74,7 @@
                               <div class="col">
                                 <strong><?= $h($group['group']) ?></strong>
                                 <div class="my-0 text-muted small">
-                                  <?= $h($group['range'] ?: 'All classes') ?><?= $group['fees'] !== null && $group['fees'] !== '' ? ' · Fee: ' . $h($group['fees']) : '' ?>
+                                  <?= $h($group['range'] ?: 'All classes') ?><?= $group['fees'] !== null && $group['fees'] !== '' ? ' · Fee: ' . $h($feeText($group['fees'])) : '' ?>
                                 </div>
                               </div>
                               <div class="col-auto">
@@ -119,8 +123,8 @@
                         </div>
                       </div>
                       <div class="form-group">
-                        <label for="groupFees">Fee (optional)</label>
-                        <input class="form-control" type="text" id="groupFees" name="fees" maxlength="22">
+                        <label for="groupFees">Fee in ₦ (optional)</label>
+                        <input class="form-control" type="text" inputmode="decimal" id="groupFees" name="fees" maxlength="22" placeholder="e.g. 5,000">
                       </div>
                       <button type="submit" class="btn mb-2 btn-success w-100" id="groupSave">Add Group</button>
                       <button type="button" class="btn mb-2 btn-outline-secondary w-100 d-none" id="groupCancel">Cancel edit</button>

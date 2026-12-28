@@ -228,7 +228,11 @@ if (!function_exists('asg_ui_post')) {
             $f['for_teacher'] = (int) $viewer['id'];
         }
         $rows = asg_list($pdo, $f);
-        $classes = $admin ? $pdo->query('SELECT id, class FROM classes ORDER BY class')->fetchAll(PDO::FETCH_KEY_PAIR) : [];
+        $classes = [];
+        if ($admin) {
+            require_once __DIR__ . '/class-list.php';
+            $classes = class_list_names($pdo, $f['class_id']);
+        }
         $teachers = $admin ? $pdo->query("SELECT DISTINCT t.id, CONCAT(t.first_name, ' ', t.last_name) FROM assignments a JOIN staffs t ON t.id = a.teacher_id ORDER BY 2")->fetchAll(PDO::FETCH_KEY_PAIR) : [];
         $opt = function (array $items, int $sel, string $blank): string {
             $h = '<option value="">' . asg_h($blank) . '</option>';

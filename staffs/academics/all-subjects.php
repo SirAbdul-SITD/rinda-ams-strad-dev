@@ -92,7 +92,7 @@
                     INNER JOIN classes c ON s.class_id = c.id 
                     LEFT JOIN staffs u ON s.assigned = u.id 
                     WHERE s.status = 1 AND c.status = 1
-                    ORDER BY s.class_id ASC";
+                    ORDER BY c.section_id + 0, c.class, s.subject";
 
                     $stmt = $pdo->prepare($query);
                     $stmt->execute();

@@ -4,10 +4,11 @@
 declare(strict_types=1);
 require '../settings.php';
 require_once __DIR__ . '/../../includes/timetable.php';
+require_once __DIR__ . '/../../includes/class-list.php';
 
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $periods = timetable_periods($pdo);
-$classes = $pdo->query('SELECT id, TRIM(class) AS class FROM classes WHERE status = 1 ORDER BY section_id, class')->fetchAll(PDO::FETCH_KEY_PAIR);
+$classes = class_list_names($pdo);
 $teachers = $pdo->query("SELECT id, TRIM(CONCAT(first_name, ' ', last_name)) AS name FROM staffs WHERE status = 1 ORDER BY first_name, last_name")->fetchAll(PDO::FETCH_KEY_PAIR);
 $classId = is_scalar($_GET['class_id'] ?? null) ? (int) $_GET['class_id'] : 0;
 $teacherId = is_scalar($_GET['teacher_id'] ?? null) ? (int) $_GET['teacher_id'] : 0;

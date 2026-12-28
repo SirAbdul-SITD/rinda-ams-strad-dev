@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require('../settings.php');
+require_once __DIR__ . '/../../includes/class-list.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -51,23 +52,12 @@ try {
         respond(['success' => false, 'message' => 'Selected section does not exist.'], 404);
     }
 
-    // Duplicate check (fix: compare against classes.section_id, not sections.section)
-    // Also normalize spaces/case to reduce duplicates like "JSS 1" vs "jss 1 "
-    $dupSql = "
-        SELECT 1
-        FROM classes
-        WHERE section_id = :section_id
-          AND LOWER(TRIM(class)) = LOWER(TRIM(:class))
-        LIMIT 1
-    ";
-    $stmt = $pdo->prepare($dupSql);
-    $stmt->execute([
-        ':section_id' => $section_id,
-        ':class' => $class,
-    ]);
-
-    if ($stmt->fetchColumn()) {
+    if (class_name_taken($pdo, $section_id, $class)) {
         respond(['success' => false, 'message' => 'Class with the same name already exists in this section.'], 409);
+    }
+    // A removed class of this name comes back with everything kept under it.
+    if (($back = class_bring_back($pdo, $section_id, $class, $user)) !== null) {
+        respond(['success' => true, 'back' => true, 'message' => $back]);
     }
 
     // Insert

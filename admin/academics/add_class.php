@@ -1,6 +1,7 @@
 <?php
 
 require('../settings.php');
+require_once __DIR__ . '/../../includes/class-list.php';
 
 
 header('Content-Type: application/json; charset=utf-8');
@@ -30,17 +31,11 @@ if (isset($_POST['class']) && isset($_POST['section_id'])) {
         exit;
     }
 
-    // Duplicate check against classes.section_id (the old query compared the section NAME to the id, so it never matched)
-    $query = "SELECT id FROM classes WHERE section_id = :section_id AND LOWER(TRIM(class)) = LOWER(TRIM(:class)) LIMIT 1";
-    $stmt = $pdo->prepare($query);
-    $stmt->bindParam(':class', $class, PDO::PARAM_STR);
-    $stmt->bindParam(':section_id', $section_id, PDO::PARAM_INT);
-    $stmt->execute();
-    $existingClass = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if ($existingClass) {
-        // Class with the same name and section already exists
+    if (class_name_taken($pdo, $section_id, $class)) {
         $response = ['success' => false, 'message' => 'Class with the same name already exists in this section.'];
+    } elseif (($back = class_bring_back($pdo, $section_id, $class, $user)) !== null) {
+        // A removed class of this name comes back with everything kept under it.
+        $response = ['success' => true, 'back' => true, 'message' => $back];
     } else {
         // Add the new class
         $insertQuery = "INSERT INTO `classes` (`class`, `section_id`, `modified_by`) VALUES (:class, :section_id, :user)";

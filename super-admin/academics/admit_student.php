@@ -363,7 +363,7 @@ $nowTerm = (int) ($term ?? 0);
                             <label for="class_id">Class *</label>
                             <select id="class_id" class="form-control required select1" name="class_id">
                               <?php
-                              $query = "SELECT c.*, s.section FROM classes c INNER JOIN sections s ON c.section_id = s.id  WHERE s.status = 1 AND c.status = 1 ORDER BY c.section_id ASC";
+                              $query = "SELECT c.*, s.section FROM classes c INNER JOIN sections s ON c.section_id = s.id  WHERE s.status = 1 AND c.status = 1 ORDER BY c.section_id + 0, c.class";
                               $stmt = $pdo->prepare($query);
                               $stmt->execute();
                               $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -455,7 +455,7 @@ $nowTerm = (int) ($term ?? 0);
                               <label for="2ndClass_id">Additional Class *</label>
                               <select id="2ndClass_id" class="form-control select1" name="2ndClass_id">
                                 <?php
-                                $query = "SELECT c.*, s.section FROM classes c INNER JOIN sections s ON c.section_id = s.id  WHERE s.status = 1 AND c.status = 1 ORDER BY c.section_id ASC";
+                                $query = "SELECT c.*, s.section FROM classes c INNER JOIN sections s ON c.section_id = s.id  WHERE s.status = 1 AND c.status = 1 ORDER BY c.section_id + 0, c.class";
                                 $stmt = $pdo->prepare($query);
                                 $stmt->execute();
                                 $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
