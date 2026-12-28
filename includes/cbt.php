@@ -458,7 +458,7 @@ function cbt_hand_in(PDO $pdo, int $testId, int $attemptId, string $how): array
         if ($a['submitted_at'] !== null || ($how === 'time' && !cbt_overdue($a))) {
             return $a;
         }
-        if ($how === 'time' || time() > (int) $a['ends_at'] + CBT_GRACE) {
+        if ($how === 'time' || time() >= (int) $a['ends_at']) { // the student's page hands in by itself at the end
             $how = $t['status'] === 'closed' ? 'teacher' : 'time';
         }
         $a['submitted_at'] = min(time(), (int) $a['ends_at']);

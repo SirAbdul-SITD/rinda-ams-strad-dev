@@ -62,6 +62,7 @@
   function changed(q, wait) {
     var v = JSON.stringify(read(q));
     if (v === saved[q.id] && !has(dirty, q.id)) { return; }
+    if (!size(dirty)) { since = Date.now(); }
     if (dirty[q.id] !== v) { dirty[q.id] = v; put('a' + q.id, v); }
     paint(q);
     if (!failing) { state(''); }
@@ -73,7 +74,7 @@
     if (clear) { clear.hidden = !done; }
     each(q.fields, function (f) { if (f.parentNode.className.indexOf('qz-opt') >= 0) { f.parentNode.classList.toggle('is-on', f.checked); } });
     cell.className = (done ? 'is-done' : '') + (flag ? ' is-flag' : '') + (q.i === at ? ' is-now' : '');
-    cell.setAttribute('aria-label', 'Question ' + (q.i + 1) + (done ? ', answered' : ', not answered') + (flag ? ', look at again' : ''));
+    cell.setAttribute('aria-label', 'Question ' + (q.i + 1) + (done ? ', answered' : ', not answered') + (flag ? ', to check later' : ''));
     if (q.i === at) { cell.setAttribute('aria-current', 'true'); } else { cell.removeAttribute('aria-current'); }
     each(qs, function (x) { n += read(x) !== null ? 1 : 0; });
     el('qzGridOpen').textContent = n + ' of ' + qs.length;
@@ -123,7 +124,7 @@
     sum.innerHTML = '';
     sum.appendChild(line(open.length ? 'You answered ' + (qs.length - open.length) + ' of ' + qs.length + ' questions. Not answered yet:' : 'You answered all ' + qs.length + ' questions.'));
     if (open.length) { sum.appendChild(links(open)); }
-    if (look.length) { sum.appendChild(line('You wanted to look at these again:')); sum.appendChild(links(look)); }
+    if (look.length) { sum.appendChild(line('You marked these to check later:')); sum.appendChild(links(look)); }
     flush();
     view('check', true);
   }
@@ -153,11 +154,10 @@
   }
 
   // ---------- Sending ----------
-  var token = C.token, xhr = null, timer = 0, due = 0, tries = 0, failing = false, handing = false, left = 0, full = false, out = '';
+  var token = C.token, xhr = null, timer = 0, due = 0, since = 0, tries = 0, failing = false, handing = false, left = 0, full = false, out = '';
   function later(ms) {
     var t = Date.now() + ms;
-    if (timer && !failing && due <= t && ms > 300) { clearTimeout(timer); } // still typing: a moment after the last letter
-    else if (timer && due <= t) { return; }
+    if (timer && due <= t && !(ms > 300 && ms < 2000 && !failing && Date.now() - since < 8000)) { return; } // while typing: a moment after the last letter, but at least every 8 seconds
     clearTimeout(timer);
     due = t;
     timer = setTimeout(function () { timer = 0; send(); }, ms);
@@ -172,6 +172,7 @@
     if (xhr || gone) { return; }
     clearTimeout(timer); timer = 0;
     var batch = {}, answers = {}, k, leaving = left, body, x = new XMLHttpRequest(), ended = false, wantFull = full;
+    if (handing || over) { each(qs, function (q) { var v = get('a' + q.id); if (v !== null && !has(dirty, q.id)) { dirty[q.id] = v; } }); } // what another tab could not send
     for (k in dirty) { if (has(dirty, k)) { batch[k] = dirty[k]; answers[k] = JSON.parse(dirty[k]); } }
     body = 'id=' + C.id + '&do=' + (handing ? 'submit' : over ? 'time' : 'save') + '&csrf_token=' + encodeURIComponent(token)
       + '&answers=' + encodeURIComponent(JSON.stringify(answers)) + (leaving ? '&left=' + leaving : '') + (wantFull ? '&full=1' : '');
@@ -186,11 +187,10 @@
       left -= leaving;
       for (k in batch) {
         if (!has(batch, k)) { continue; }
-        if (d.done && !d.took) { continue; }
         saved[k] = batch[k];
         if (dirty[k] === batch[k]) { delete dirty[k]; if (get('a' + k) === batch[k]) { drop('a' + k); } }
       }
-      if (d.done) { finished(d, d.took ? 0 : size(dirty)); return; }
+      if (d.done) { finished(d, size(dirty) + (d.lost || 0)); return; }
       each(d.refused || [], function (id) { if (byId[id]) { note('Your answer to question ' + (byId[id].i + 1) + ' could not be saved. Please answer it again.'); write(byId[id], null); saved[id] = 'null'; paint(byId[id]); } });
       if (d.left !== undefined && d.left !== null) { clock(d.left); }
       if (d.values && wantFull) { full = false; take(d.values); }
@@ -204,7 +204,7 @@
     x.setRequestHeader('Accept', 'application/json');
     x.onload = function () { var d = null; try { d = JSON.parse(x.responseText); } catch (e) { /* not an answer of ours */ } end(d && typeof d === 'object' ? d : null); };
     x.onerror = x.ontimeout = x.onabort = function () { end(null); };
-    if (size(batch)) { state(failing ? el('qzState').textContent : 'Saving…', failing); }
+    if (size(batch) && !failing) { state('Saving…'); }
     x.send(body);
   }
   function failed(status, d) {

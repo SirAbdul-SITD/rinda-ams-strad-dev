@@ -370,7 +370,7 @@ CSS;
 /**
  * The page on which questions are answered, without the portal's menu. Prints everything.
  * $o: title, sub (a line under it), key (names what this browser keeps, one for each attempt), id, url (where answers are sent), page (this page, to open again after signing in),
- *     left (seconds or null = no timer), questions (cbt_paper), count_leaving (bool), instructions, words: hand (button), ask (before handing in), over (text when the time is over).
+ *     left (seconds or null = no timer), questions (cbt_paper), count_leaving (bool), instructions, words: hand (button), ask (before handing in).
  */
 function quiz_page(array $o): void
 {
@@ -408,7 +408,7 @@ function quiz_page(array $o): void
     .qz-opt:hover{background:var(--surface-2)}
     .qz-opt input{flex:none;width:22px;height:22px;margin:0 .875rem 0 0;accent-color:var(--accent)}.qz-opt span{min-width:0;overflow-wrap:anywhere}
     .qz-opt.is-on{border-color:var(--accent);background:var(--accent-subtle);box-shadow:inset 0 0 0 1px var(--accent)}
-    .qz-opt.is-focus{outline:2px solid var(--accent);outline-offset:2px}
+    .qz-opt input:focus{outline:0}.qz-opt.is-focus{outline:2px solid var(--accent);outline-offset:2px}
     .qz .form-control{font-size:1rem}.qz textarea.form-control{min-height:14rem}
     .qz-flag[aria-pressed=true]{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-text)}.qz-flag[aria-pressed=true]>.fe{color:inherit}
     .qz-nav{position:sticky;bottom:0;z-index:4;display:flex;gap:.5rem;margin:0 -1rem;padding:.75rem 1rem calc(.75rem + var(--safe-b));background:var(--bg);border-top:1px solid var(--border)}
@@ -440,7 +440,7 @@ function quiz_page(array $o): void
 </head>
 <body>
 <noscript><p class="alert alert-warning m-3">This page needs JavaScript. Turn it on in the browser's settings, or use another browser.</p></noscript>
-<main class="qz is-loading" id="quiz" data-view="q" data-config="<?= sp_h(json_encode($config)) ?>" data-hand="<?= sp_h($o['words']['hand']) ?>" data-over="<?= sp_h($o['words']['over']) ?>">
+<main class="qz is-loading" id="quiz" data-view="q" data-config="<?= sp_h(json_encode($config)) ?>">
   <div class="qz-top"><div class="qz-bar">
     <div class="qz-name"><h1><?= sp_h($o['title']) ?></h1><small><?= sp_h($o['sub']) ?></small></div>
     <div class="qz-state" id="qzState" role="status"></div>
@@ -454,7 +454,7 @@ function quiz_page(array $o): void
       <section class="qz-card" data-q="<?= $id ?>" data-type="<?= sp_h($q['type']) ?>" hidden>
         <div class="qz-head">
           <h2 tabindex="-1">Question <?= (int) $q['n'] ?> of <?= $total ?><?= $q['marks'] !== null ? ' <span>· ' . cbt_marks_text($q['marks']) . '</span>' : '' ?></h2>
-          <button type="button" class="btn btn-secondary qz-flag" aria-pressed="false"><i class="fe fe-flag" aria-hidden="true"></i> <span>Look at again</span></button>
+          <button type="button" class="btn btn-secondary qz-flag" aria-pressed="false"><i class="fe fe-flag" aria-hidden="true"></i> <span>Check later</span></button>
         </div>
         <div class="qz-body" id="b<?= $id ?>"><?= sp_h($q['body']) ?></div>
         <?php if ($q['image']): ?><img src="test-image.php?id=<?= $id ?>" alt="Picture for question <?= (int) $q['n'] ?>"><?php endif; ?>
@@ -489,7 +489,7 @@ function quiz_page(array $o): void
     <aside class="qz-side qz-card" aria-label="All questions">
       <h2 tabindex="-1">All questions</h2>
       <ol class="qz-grid" id="qzGrid"><?php foreach ($o['questions'] as $q): ?><li><button type="button"><?= (int) $q['n'] ?></button></li><?php endforeach; ?></ol>
-      <ul class="qz-key"><li><i class="k-done"></i> Answered</li><li><i></i> Not answered</li><li><i class="k-flag"></i> Look at again</li></ul>
+      <ul class="qz-key"><li><i class="k-done"></i> Answered</li><li><i></i> Not answered</li><li><i class="k-flag"></i> Check later</li></ul>
       <?php if ($o['instructions'] !== ''): ?><details class="fold mb-3"><summary>Instructions</summary><div class="qz-hint" style="white-space:pre-wrap;overflow-wrap:anywhere"><?= sp_h($o['instructions']) ?></div></details><?php endif; ?>
       <div class="btn-row"><button type="button" class="btn btn-secondary qz-to-q" id="qzGridClose">Back to the question</button><button type="button" class="btn btn-primary" id="qzCheckOpen"><?= sp_h($o['words']['hand']) ?></button></div>
     </aside>
