@@ -250,6 +250,13 @@ if (($_POST['action'] ?? '') === 'promote' && !$errors && $moves) {
             }
         }
         $pdo->commit();
+        if (!empty($_POST['tell'])) { // one line for each parent; not for those who left: their page no longer opens
+            require_once __DIR__ . '/../../includes/notices.php';
+            $stay = array_filter($changes, fn($c) => $c['new_status'] === 1 && $c['new_class_id'] !== null);
+            $left = array_column(array_filter($changes, fn($c) => $c['new_status'] !== 1), 'student_id');
+            notice($pdo, 'child_class', 'parent', notice_parents($pdo, array_diff(array_column($stay, 'student_id'), $left)), 'New class',
+                ['Your child has moved to a new class. Open this to see it.', 'Your child has moved to a new class.'], 'dashboard/students.php', 'batch' . $batchId);
+        }
         $_SESSION['promotion_flash'] = ['type' => 'success', 'message' => count($changes)
             . ' class placement(s) updated.' . ($leftOut ? " $leftOut already promoted this year were left where they are." : '')
             . ' You can undo this batch below if something is wrong.'];
@@ -299,6 +306,8 @@ if (($_POST['action'] ?? '') === 'undo') {
         $pdo->prepare('UPDATE student_promotion_batches SET undone_at = NOW(), undone_by = ? WHERE id = ?')
             ->execute([(int) $user_id, $batchId]);
         $pdo->commit();
+        require_once __DIR__ . '/../../includes/notices.php';
+        notice_drop($pdo, 'child_class', 'batch' . $batchId); // parents who have not read it yet need not
         $msg = "Promotion undone: $restored placement(s) restored.";
         if ($skipped) {
             // The undone batch no longer protects them, so say who they are.
@@ -497,6 +506,10 @@ rinda_ui_menu();
                     <input type="hidden" name="pick[]" value="<?= $h($pk) ?>">
                   <?php endforeach; ?>
                 <?php endif; ?>
+                <div class="custom-control custom-checkbox mb-3">
+                  <input type="checkbox" class="custom-control-input" id="tell" name="tell" value="1" checked>
+                  <label class="custom-control-label" for="tell">Tell the parents about the new class</label>
+                </div>
                 <button type="submit" class="btn btn-warning" id="confirmPromotion"<?= $fresh ? '' : ' data-needs-again' ?>>Confirm promotion</button>
               </form>
               <a href="promotion.php?mode=<?= $h($mode) ?><?= $mode === 'class' ? '&source=' . (int) $singleSource : '' ?>" class="btn btn-link">Cancel</a>

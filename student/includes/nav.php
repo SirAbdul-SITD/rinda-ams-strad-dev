@@ -39,6 +39,7 @@ return [
             $if($on('tests'), ['label' => 'Tests', 'href' => 'dashboard/tests.php', 'icon' => 'edit-3', 'match' => ['dashboard/test.php', 'dashboard/test-result.php'], 'badge' => 'tests']),
             oc_menu($GLOBALS['pdo'] ?? null, 'dashboard/online-classes.php', ['badge' => 'online']),
             $if($practice, ['label' => 'Exam practice', 'href' => 'dashboard/practice.php', 'icon' => 'target', 'match' => ['dashboard/practice-round.php']]),
+            $if($on('library'), ['label' => 'Library', 'href' => 'dashboard/library.php', 'icon' => 'book']),
             [['heading' => 'How I am doing'],
              ['label' => 'Results', 'href' => 'dashboard/results.php', 'icon' => 'award', 'match' => ['dashboard/result.php']]],
             $if($on('progress'), ['label' => 'Progress and badges', 'href' => 'dashboard/progress.php', 'icon' => 'trending-up']),
@@ -48,7 +49,6 @@ return [
              ['label' => 'School events', 'href' => 'dashboard/events.php', 'icon' => 'calendar']],
             $if($on('clubs'), ['label' => 'Clubs', 'href' => 'dashboard/clubs.php', 'icon' => 'users']),
             $if($on('elections'), ['label' => 'Elections', 'href' => 'dashboard/elections.php', 'icon' => 'check-circle']),
-            $if($on('library'), ['label' => 'Library', 'href' => 'dashboard/library.php', 'icon' => 'book']),
             [['heading' => 'Me'],
              ['label' => 'My ID card', 'href' => 'dashboard/id-card.php', 'icon' => 'credit-card'],
              ['label' => 'Change PIN', 'href' => 'change-pin.php', 'icon' => 'lock']]

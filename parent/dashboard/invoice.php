@@ -23,6 +23,15 @@ if (isset($_POST['student_id'])) {
         header('Location: ' . $opens);
         exit();
       }
+      if ($nt['kind'] === 'hostel') { // told in full in the bell: the child's page is the closest one
+        $st = $pdo->prepare('SELECT admission_no FROM students WHERE id = ?');
+        $st->execute([(int) $nt['student_id']]);
+        $pdo->prepare('UPDATE parent_fee_notices SET read_at = NOW() WHERE id = ? AND parent_id = ? AND read_at IS NULL')
+          ->execute([(int) $_GET['notice'], (int) $user_id]);
+        unset($_SESSION['parent_notif_cache']);
+        header('Location: student.php?admission_no=' . rawurlencode((string) $st->fetchColumn()));
+        exit();
+      }
       $student_id = (int) $nt['student_id'];
       $noticeInvoice = (int) $nt['invoice_id'];
     }
@@ -37,6 +46,13 @@ $st = $pdo->prepare("SELECT CONCAT(s.firstName, ' ', s.lastName) FROM parent_stu
 $st->execute([(int) $user_id, $student_id]);
 $name = $st->fetchColumn();
 if ($student_id <= 0 || $name === false) {
+  if (isset($_GET['notice'])) { // about a child who left or was taken off the account: it would stay in the bell for good
+    try {
+      $pdo->prepare('UPDATE parent_fee_notices SET read_at = NOW() WHERE id = ? AND parent_id = ? AND read_at IS NULL')->execute([(int) $_GET['notice'], (int) $user_id]);
+      unset($_SESSION['parent_notif_cache']);
+    } catch (Throwable $e) {
+    }
+  }
   header('Location: invoices.php');
   exit();
 }
@@ -46,7 +62,7 @@ $name = htmlspecialchars($childName, ENT_QUOTES, 'UTF-8');
 try {
   fee_ledger_ensure($pdo);
   $pdo->prepare("UPDATE parent_fee_notices SET read_at = NOW() WHERE parent_id = ? AND student_id = ? AND read_at IS NULL
-      AND kind NOT IN ('breakfast', 'lunch', 'shuttle', 'iep', 'shadow', 'order')")
+      AND kind NOT IN ('breakfast', 'lunch', 'shuttle', 'iep', 'shadow', 'order', 'hostel')")
     ->execute([(int) $user_id, $student_id]);
   unset($_SESSION['parent_notif_cache']);
 } catch (Throwable $e) {

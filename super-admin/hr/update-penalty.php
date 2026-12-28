@@ -3,6 +3,7 @@
 require '../settings.php';
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
+require_once __DIR__ . '/../../includes/hr.php';
 
 header('Content-Type: application/json');
 
@@ -41,12 +42,13 @@ if (!$d || $d->format('Y-m-d') !== $date) {
 }
 
 try {
-    $stmt = $pdo->prepare('SELECT status FROM penalties WHERE id = ?');
+    $stmt = $pdo->prepare('SELECT staff_id, type, date, amount, status FROM penalties WHERE id = ?');
     $stmt->execute([$penaltyId]);
-    $oldStatus = $stmt->fetchColumn();
-    if ($oldStatus === false) {
+    $old = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (!$old) {
         penalty_fail('Penalty not found.');
     }
+    $oldStatus = $old['status'];
 
     $stmt = $pdo->prepare('SELECT COUNT(*) FROM staffs WHERE id = ?');
     $stmt->execute([$staffId]);
@@ -69,6 +71,16 @@ try {
         amount = ?, description = ?, status = ?, resolved_at = $resolvedSql WHERE id = ?");
     $stmt->execute([$staffId, $typeId, mb_substr((string) $typeName, 0, 50), $date, (float) $amountRaw,
         $description, $status, $penaltyId]);
+
+    $day = date('j M Y', strtotime($date));
+    if ((int) $old['staff_id'] !== $staffId) {
+        hr_record_notice($pdo, [(int) $old['staff_id']], "A penalty was removed from your record: {$old['type']}.", 'p' . $penaltyId);
+        hr_record_notice($pdo, [$staffId], "A penalty was added to your record: $typeName, $day.", 'p' . $penaltyId);
+    } elseif ($status === 'resolved' && $oldStatus !== 'resolved') {
+        hr_record_notice($pdo, [$staffId], "A penalty on your record is settled: $typeName, $day.", 'p' . $penaltyId);
+    } elseif ($old['type'] !== mb_substr((string) $typeName, 0, 50) || $old['date'] !== $date || $oldStatus !== $status || abs((float) $old['amount'] - (float) $amountRaw) > 0.004) {
+        hr_record_notice($pdo, [$staffId], "A penalty on your record was changed: $typeName, $day.", 'p' . $penaltyId);
+    }
 
     echo json_encode(['success' => true, 'message' => 'Penalty updated successfully']);
 } catch (PDOException $e) {

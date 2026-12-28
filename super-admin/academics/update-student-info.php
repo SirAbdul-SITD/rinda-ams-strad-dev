@@ -116,9 +116,9 @@ foreach ($fields as $f) {
 
 try {
     // Check student exists (fast)
-    $chk = $pdo->prepare("SELECT 1 FROM students WHERE admission_no = :admission_no LIMIT 1");
+    $chk = $pdo->prepare("SELECT id, class_id FROM students WHERE admission_no = :admission_no LIMIT 1");
     $chk->execute([':admission_no' => $admission_no]);
-    if (!$chk->fetchColumn()) {
+    if (!($old = $chk->fetch(PDO::FETCH_ASSOC))) {
         respond(['success' => false, 'message' => 'Student not found.'], 404);
     }
 
@@ -136,6 +136,11 @@ try {
     $stmt->execute($updateValues);
 
     $pdo->commit();
+
+    if ((int) $old['class_id'] !== $class_id) {
+        require_once __DIR__ . '/../../includes/parent-notify.php';
+        child_notice($pdo, 'child_class', (int) $old['id'], 'Class changed', '{name} is now in {class}.', 'Your child\'s class has changed.', 'dashboard/student.php?admission_no={no}', 'class' . (int) $old['id']);
+    }
 
     respond(['success' => true, 'message' => 'Student info updated successfully.']);
 } catch (Throwable $e) {

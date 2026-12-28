@@ -36,6 +36,40 @@ $teacherId = (int) ($_GET['teacher_id'] ?? 0);
 $flash = $_SESSION['tt_flash'] ?? null;
 unset($_SESSION['tt_flash']);
 
+/**
+ * Tells teachers that their own timetable changed. A timetable is typed one lesson at a time, so
+ * someone who has an unread line from the last few hours is not told again.
+ */
+$tellTeachers = function (array $ids) use ($pdo): void {
+    if (!($ids = array_filter(array_map('intval', $ids)))) {
+        return;
+    }
+    require_once __DIR__ . '/../../includes/notices.php';
+    try {
+        $st = $pdo->prepare("SELECT user_id FROM app_notices WHERE who = 'staff' AND kind = 'timetable' AND ref = 'tt' AND read_at IS NULL AND created_at > ?");
+        $st->execute([date('Y-m-d H:i:s', time() - 6 * 3600)]);
+        $ids = array_diff($ids, array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN)));
+    } catch (PDOException $e) {
+        // no notice was ever made here
+    }
+    notice($pdo, 'timetable', 'staff', $ids, 'Timetable changed', 'Your timetable has changed. Open it to see your lessons.', ['staffs' => 'academics/timetable.php', 'admin' => 'academics/timetable.php'], 'tt');
+};
+$periodTeachers = function (int $periodId) use ($pdo): array {
+    $st = $pdo->prepare('SELECT DISTINCT teacher_id FROM timetable_entries WHERE period_id = ? AND teacher_id > 0');
+    $st->execute([$periodId]);
+    return $st->fetchAll(PDO::FETCH_COLUMN);
+};
+$periodRow = function (int $periodId) use ($pdo): array {
+    $st = $pdo->prepare('SELECT start_time, end_time, is_break FROM timetable_periods WHERE id = ?');
+    $st->execute([$periodId]);
+    return $st->fetch(PDO::FETCH_ASSOC) ?: ['is_break' => 1];
+};
+$slotRow = function (int $classId, int $day, int $periodId) use ($pdo): array {
+    $st = $pdo->prepare('SELECT subject_id, teacher_id, note FROM timetable_entries WHERE class_id = ? AND day = ? AND period_id = ?');
+    $st->execute([$classId, $day, $periodId]);
+    return $st->fetch(PDO::FETCH_ASSOC) ?: [];
+};
+
 $timeOk = fn(string $t) => (bool) preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $t);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -53,10 +87,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $used = $pdo->prepare('SELECT COUNT(*) FROM timetable_entries WHERE period_id = ?');
                 $used->execute([$id]);
                 $n = (int) $used->fetchColumn();
+                $who = $periodRow($id)['is_break'] ? [] : $periodTeachers($id);
                 $pdo->beginTransaction();
                 $pdo->prepare('DELETE FROM timetable_entries WHERE period_id = ?')->execute([$id]);
                 $pdo->prepare('DELETE FROM timetable_periods WHERE id = ?')->execute([$id]);
                 $pdo->commit();
+                $tellTeachers($who);
                 $result = ['type' => 'success', 'message' => 'Period deleted' . ($n ? " along with $n timetable slot" . ($n === 1 ? '' : 's') : '') . '.'];
             } else {
                 $label = trim((string) ($_POST['label'] ?? ''));
@@ -75,8 +111,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     throw new RuntimeException("$label overlaps with $other. Periods can't overlap.");
                 }
                 if ($id > 0) {
+                    $was = $periodRow($id);
                     $pdo->prepare('UPDATE timetable_periods SET label = ?, start_time = ?, end_time = ?, is_break = ? WHERE id = ?')
                         ->execute([$label, $start, $end, $isBreak, $id]);
+                    $now = $periodRow($id);
+                    if ($was !== $now && !($was['is_break'] && $now['is_break'])) {
+                        $tellTeachers($periodTeachers($id));
+                    }
                     // Lessons already placed in a period that becomes a break are kept but not
                     // shown, so they come back if it is made a lesson again.
                     $kept = 0;
@@ -108,8 +149,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new RuntimeException('That period does not exist or is a break.');
             }
             $slot = TIMETABLE_DAYS[$day] . ', ' . $period['label'];
+            $was = $slotRow($cid, $day, $pid);
             if ($action === 'slot_clear') {
                 $pdo->prepare('DELETE FROM timetable_entries WHERE class_id = ? AND day = ? AND period_id = ?')->execute([$cid, $day, $pid]);
+                $tellTeachers([$was['teacher_id'] ?? 0]);
                 $result = ['type' => 'success', 'message' => "$slot cleared."];
             } else {
                 $subjectId = (int) ($_POST['subject_id'] ?? 0) ?: null;
@@ -153,6 +196,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         ON DUPLICATE KEY UPDATE subject_id = VALUES(subject_id), teacher_id = VALUES(teacher_id),
                             note = VALUES(note), updated_by = VALUES(updated_by)')
                     ->execute([$cid, $day, $pid, $subjectId, $tid, $note === '' ? null : $note, (int) $user_id]);
+                if ($was !== $slotRow($cid, $day, $pid)) {
+                    $tellTeachers(array_unique([(int) ($was['teacher_id'] ?? 0), (int) $tid]));
+                }
                 $result = ['type' => 'success', 'message' => "$slot saved."];
             }
         } elseif ($action === 'copy_class') {

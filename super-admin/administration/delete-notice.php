@@ -17,6 +17,8 @@ try {
     }
     $stmt = $pdo->prepare('DELETE FROM notices WHERE id = ?');
     $stmt->execute([$id]);
+    require_once __DIR__ . '/../../includes/notices.php';
+    notice_drop($pdo, 'school_notice', 'notice' . $id); // nobody is sent to a notice that is gone
     echo json_encode($stmt->rowCount()
         ? ['success' => true, 'message' => 'Notice deleted.']
         : ['success' => false, 'message' => 'Notice not found.']);

@@ -69,7 +69,7 @@ return [
             ['label' => 'Add material', 'href' => 'resources/upload.php', 'icon' => 'plus'],
             ['heading' => 'Homework'],
             ['label' => 'Assignments', 'href' => 'assessments/assignments.php', 'icon' => 'clipboard'],
-            ...sp_school_menu($GLOBALS['pdo'] ?? null, 'staffs', 'learning'),
+            ...sp_school_menu($GLOBALS['pdo'] ?? null, 'staffs', 'learning', (int) ($GLOBALS['user_id'] ?? 0)),
         ]],
 
         'messages' => ['label' => 'Messages', 'icon' => 'mail', 'badge' => 'all_messages', 'menu' => [

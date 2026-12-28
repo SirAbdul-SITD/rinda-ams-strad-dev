@@ -341,8 +341,8 @@ if (!function_exists('msg_ensure')) {
             }
         }
         require_once __DIR__ . '/push.php';
-        [$title, $text, $page] = $push ?? ['New message from school', 'Open the app to read it.', 'dashboard/messages.php'];
-        push_note($pdo, 'parent', $parentIds, $title, $text, $page);
+        [$title, $text, $page, $kind] = ($push ?? ['New message from school', 'Open the app to read it.', 'dashboard/messages.php']) + [3 => 'parent_message'];
+        push_note($pdo, 'parent', $parentIds, $title, $text, $page, '', $kind);
         return $n;
     }
 

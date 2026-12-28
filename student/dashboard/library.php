@@ -40,11 +40,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     return '';
                 });
                 $done = 'You asked for the book. The library will answer.';
+                if ($text === '') {
+                    library_asked($pdo, $id, trim($student['firstName'] . ' ' . $student['lastName']));
+                }
             } elseif (($_POST['do'] ?? '') === 'cancel') {
                 $st = $pdo->prepare("UPDATE library_loans SET status = 'cancelled' WHERE id = ? AND student_id = ? AND status = 'asked'");
                 $st->execute([life_id($_POST, 'loan'), $user_id]);
                 $text = $st->rowCount() ? '' : 'The library has already answered this request.';
                 $done = 'Your request is cancelled.';
+                library_asked_none($pdo);
             }
         } catch (PDOException $e) {
             error_log('student library: ' . $e->getMessage());

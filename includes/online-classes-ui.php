@@ -33,6 +33,7 @@ function oc_ui_post(PDO $pdo, array $viewer): void
     $do = (string) (is_string($_POST['do'] ?? null) ? $_POST['do'] : '');
     $id = oc_ui_id($_POST, 'id');
     $staff = $viewer['office'] ? null : $viewer['id'];
+    $admin = $viewer['kind'] === 'admin' ? (int) $viewer['id'] : 0;
     $r = oc_ui_row($pdo, $viewer, $id);
     if (!$r && !($do === 'save' && $id === 0)) {
         sp_back($self, 'That is not one of your online classes.', 'danger');
@@ -53,7 +54,7 @@ function oc_ui_post(PDO $pdo, array $viewer): void
                 $_SESSION['oc_form'] = [$id, array_filter(array_diff_key($_POST, ['csrf_token' => 1, 'anyway' => 1]), 'is_string'), $clash];
             };
             try {
-                $x = oc_save($pdo, ['until' => ($_POST['repeat'] ?? '') === '1' ? ((is_string($_POST['until'] ?? null) ? $_POST['until'] : '') ?: 'none') : ''] + $_POST, $staff, $viewer['name'], $r, $rest, ($_POST['anyway'] ?? '') === '1');
+                $x = oc_save($pdo, ['until' => ($_POST['repeat'] ?? '') === '1' ? ((is_string($_POST['until'] ?? null) ? $_POST['until'] : '') ?: 'none') : ''] + $_POST, $staff, $viewer['name'], $r, $rest, ($_POST['anyway'] ?? '') === '1', $admin);
             } catch (OcError $e) {
                 $keep();
                 sp_back($form, $e->getMessage() . ' Nothing was saved.', 'danger');
@@ -68,7 +69,7 @@ function oc_ui_post(PDO $pdo, array $viewer): void
             sp_back($self . '?id=' . $x['id'], ($r ? ($x['n'] > 1 ? $x['n'] . ' classes changed.' : 'Saved.') : ($x['n'] > 1 ? $x['n'] . ' weekly classes are set.' : 'The class is set.')) . ' The Join button opens ' . oc_host($new['link']) . '.');
         }
         if ($do === 'cancel') {
-            $n = oc_cancel($pdo, $r, $rest, $staff);
+            $n = oc_cancel($pdo, $r, $rest, $staff, $admin);
             sp_log($pdo, $viewer, 'Online class cancelled', $what . ($n > 1 ? ' and the following, ' . $n . ' classes' : ''));
             sp_back($here, $n > 1 ? $n . ' classes are cancelled.' : 'The class is cancelled.');
         }

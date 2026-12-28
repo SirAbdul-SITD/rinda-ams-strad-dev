@@ -38,6 +38,9 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
             $response = ['success' => false, 'message' => 'Please choose a status.'];
         } elseif ($exist['status'] === 'Admitted' && application_has_pupil($pdo, $exist)) {
             $response = ['success' => false, 'message' => 'This applicant has already been admitted. Manage the pupil under Students.'];
+        } elseif ($exist['status'] === $status) {
+            // Nothing changed: the family is not written to a second time.
+            $response = ['success' => true, 'message' => 'The application is already ' . $status . '.'];
         } else {
             // Add class
             $insertQuery = "UPDATE `applications` SET `status` = :status, `modified_by` = :modified_by WHERE `ref` = :ref";
@@ -87,11 +90,11 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
                 $statusHtml = htmlspecialchars((string) $status, ENT_QUOTES, 'UTF-8');
                 $refUrl = htmlspecialchars(rawurlencode((string) $ref), ENT_QUOTES, 'UTF-8');
 
-                $query = "SELECT email FROM parents WHERE `email` = :email";
-                $stmt = $pdo->prepare($query);
-                $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-                $stmt->execute();
-                $parent_exist = $stmt->fetch(PDO::FETCH_ASSOC);
+                // A parent account that may open this application gets a notice, and the email then links to their portal.
+                require_once __DIR__ . '/../../parent/includes/own-application.php';
+                $child = trim($exist['student_firstName'] . ' ' . $exist['student_lastName']) ?: 'your child';
+                $parent_exist = application_answer_notice($pdo, $exist, $status === 'Rejected' ? "There is an answer on the application for $child. Open it to read it."
+                    : "The application for $child is now: $status.");
 
                 // A family without a parent account follows the application on the admissions
                 // page, with the reference number and this email address.

@@ -1,6 +1,7 @@
 <?php
 
 require('../settings.php');
+require_once __DIR__ . '/../../includes/subject-teacher.php';
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
 header('Content-Type: application/json; charset=utf-8');
@@ -35,6 +36,7 @@ if (isset($_POST['teacher']) && isset($_POST['class']) && isset($_POST['position
     $insertQ->bindParam(':pos', $pos, PDO::PARAM_INT);
     $insertQ->bindParam(':user', $user, PDO::PARAM_INT);
     $insertQ->execute();
+    class_teacher_told($pdo, (int) $class, (int) $pos, [], (int) $teacher, $user);
 
     $response = ['success' => true, 'message' => 'Class Assigned Successfully.'];
    

@@ -373,25 +373,34 @@ if (!function_exists('sp_ready')) {
         return array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN));
     }
 
-    /** Ids of the students of one class who can sign in (for notices). */
+    /** Ids of the students of one class who can sign in (for notices), also those who have it as their second class. */
     function sp_class_students(PDO $pdo, int $classId): array
     {
-        if (!in_array($classId, sp_classes($pdo), true)) {
+        $open = sp_classes($pdo);
+        if (!$open || $classId <= 0) {
             return [];
         }
-        $st = $pdo->prepare('SELECT s.id FROM students s JOIN student_accounts a ON a.student_id = s.id AND a.blocked = 0 WHERE s.status = 1 AND s.class_id = ?');
-        $st->execute([$classId]);
+        $st = $pdo->prepare('SELECT s.id FROM students s JOIN student_accounts a ON a.student_id = s.id AND a.blocked = 0
+            WHERE s.status = 1 AND (s.class_id = ? OR s.`2ndClass_id` = ?) AND s.class_id IN (' . implode(',', $open) . ')');
+        $st->execute([$classId, $classId]);
         return array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN));
     }
 
-    /** A notice on the phones of a class ($classId) or of some students (list of ids). Never put marks or fees in it. */
-    function sp_push(PDO $pdo, $to, string $title, string $body, string $url): void
+    /**
+     * A notice in the bell and on the phones of a class ($to = its id) or of some students (list of ids).
+     * $kind: a line of includes/notice-kinds.php. Never put marks or fees in it.
+     */
+    function sp_push(PDO $pdo, $to, string $title, $body, string $url, string $kind = '', string $ref = ''): void
     {
         try {
-            $ids = is_array($to) ? $to : sp_class_students($pdo, (int) $to);
+            $ids = is_array($to) ? array_filter(array_map('intval', $to)) : sp_class_students($pdo, (int) $to);
+            if ($ids && is_array($to)) { // only those whose class still has the portal
+                $open = sp_classes($pdo);
+                $ids = $open ? $pdo->query('SELECT id FROM students WHERE id IN (' . implode(',', $ids) . ') AND class_id IN (' . implode(',', $open) . ')')->fetchAll(PDO::FETCH_COLUMN) : [];
+            }
             if ($ids) {
-                require_once __DIR__ . '/push.php';
-                push_note($pdo, 'student', $ids, $title, $body, $url);
+                require_once __DIR__ . '/notices.php';
+                notice($pdo, $kind, 'student', $ids, $title, $body, $url, $ref);
             }
         } catch (Throwable $e) {
             error_log('sp_push: ' . $e->getMessage()); // a notice never stops the page that sends it
@@ -436,6 +445,9 @@ if (!function_exists('sp_ready')) {
         if ($part === 'learning' && sp_feature($pdo, 'tests')) {
             $items[] = ['label' => 'Online tests', 'href' => ['super-admin' => 'lms/tests.php', 'admin' => 'academics/tests.php', 'staffs' => 'assessments/tests.php'][$portal], 'icon' => 'edit-3'];
         }
+        if ($part === 'learning' && sp_feature($pdo, 'library') && (!$staff || sp_is_librarian($pdo, $userId))) {
+            array_push($items, ['heading' => 'Library'], ['label' => 'Library', 'href' => $portal === 'super-admin' ? 'lms/library.php' : 'academics/library.php', 'icon' => 'book']);
+        }
         if ($part === 'messages' && $staff && sp_feature($pdo, 'messages')) {
             $items[] = ['label' => 'Student messages', 'href' => 'academics/student-messages.php', 'icon' => 'message-circle', 'badge' => 'student_messages'];
         }
@@ -451,9 +463,6 @@ if (!function_exists('sp_ready')) {
             }
             if (!$staff && sp_feature($pdo, 'elections')) {
                 $items[] = ['label' => 'Elections', 'href' => 'academics/elections.php', 'icon' => 'check-circle'];
-            }
-            if (sp_feature($pdo, 'library') && (!$staff || sp_is_librarian($pdo, $userId))) {
-                $items[] = ['label' => 'Library', 'href' => 'academics/library.php', 'icon' => 'book'];
             }
             if ($items) {
                 array_unshift($items, ['heading' => 'Student portal']);

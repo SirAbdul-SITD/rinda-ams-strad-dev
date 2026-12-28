@@ -20,6 +20,7 @@ if ($decision === '') {
 }
 [$ok, $msg] = hr_leave_decide($pdo, (int) ($_POST['id'] ?? 0), $decision, (int) $user_id, (string) ($_POST['note'] ?? ''), $SCH);
 if ($ok) {
+    unset($_SESSION['attention_cache']);
     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Leave ' . $decision, 'hr/change-request-status.php', 'leave=' . (int) $_POST['id']);
 }
 echo json_encode(['success' => $ok, 'message' => $msg]);

@@ -9,6 +9,8 @@
  *             'text' => sentence, 'href' => path from super-admin/, 'count' => int]
  */
 
+require_once __DIR__ . '/../../includes/notices.php';
+
 if (!function_exists('attention_items')) {
     function attention_items(PDO $pdo, bool $fresh = false): array
     {
@@ -43,6 +45,14 @@ if (!function_exists('attention_items')) {
         if ($n > 0) {
             $items[] = ['level' => 'warning', 'icon' => 'clock', 'count' => $n, 'href' => 'hr/pending-leave.php',
                 'text' => "$n staff leave request" . ($n === 1 ? ' is' : 's are') . ' waiting for a decision'];
+        }
+
+        // With a librarian chosen, the request goes to them; the office still sees that something waits.
+        require_once __DIR__ . '/../../includes/student-portal.php';
+        $n = sp_feature($pdo, 'library') && sp_list($pdo, 'sp_librarians') ? (int) $one("SELECT COUNT(*) FROM library_loans WHERE status = 'asked'") : 0;
+        if ($n > 0) {
+            $items[] = ['level' => 'warning', 'icon' => 'book', 'count' => $n, 'href' => 'lms/library.php?view=asked',
+                'text' => "$n library request" . ($n === 1 ? ' is' : 's are') . ' waiting for an answer'];
         }
 
         $n = (int) $one("SELECT COUNT(*) FROM activity_log WHERE action = 'Sign-in failed' AND created_at > NOW() - INTERVAL 1 DAY");
@@ -104,7 +114,7 @@ if (!function_exists('attention_items')) {
     /** Red dot on the bell when something needs attention. */
     function attention_dot_html($pdo): string
     {
-        $n = $pdo instanceof PDO ? attention_badge(attention_items($pdo)) : 0;
+        $n = $pdo instanceof PDO ? attention_badge(attention_items($pdo)) + count(notice_unread($pdo, 'super-admin', (int) ($GLOBALS['user_id'] ?? 0))) : 0;
         return $n > 0
             ? '<span class="dot dot-md bg-danger" title="' . $n . ' item' . ($n === 1 ? '' : 's') . ' need attention"></span>'
             : '';
@@ -123,7 +133,7 @@ if (!function_exists('attention_items')) {
         $pre = attention_prefix();
         $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
         $colour = ['danger' => 'text-danger', 'warning' => 'text-warning', 'info' => 'text-primary'];
-        $rows = '';
+        $rows = notice_bell_rows($pdo, 'super-admin', (int) ($GLOBALS['user_id'] ?? 0));
         foreach ($items as $i) {
             $rows .= '<a class="list-group-item list-group-item-action bg-transparent" href="' . $h($pre . $i['href']) . '">'
                 . '<div class="row align-items-center"><div class="col-auto"><span class="fe fe-' . $h($i['icon']) . ' fe-20 '
@@ -140,7 +150,7 @@ if (!function_exists('attention_items')) {
             . '<div class="modal-header"><h5 class="modal-title" id="notifModalLabel">Needs attention</h5>'
             . '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>'
             . '<div class="modal-body"><div class="list-group list-group-flush my-n3">' . $rows . '</div></div>'
-            . '<div class="modal-footer"><a class="btn btn-secondary btn-block" href="' . $h($pre . 'administration/index.php') . '">Open dashboard</a></div>'
+            . '<div class="modal-footer"><a class="btn btn-secondary btn-block" href="' . $h($pre . 'administration/index.php') . '">Open dashboard</a><a class="btn btn-link btn-block" href="' . $h($pre . notice_page('super-admin')) . '">All notifications</a></div>'
             . '</div></div></div>';
     }
 }

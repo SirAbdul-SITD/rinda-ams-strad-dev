@@ -55,8 +55,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $approve = !empty($_POST['approve_now']);
                     hr_leave_save($pdo, $sid, $cat, $start, $end, $chk['days'], $note, $approve ? (int) $user_id : null);
                     $span = hr_leave_span($start, $end, $chk['days']);
+                    hr_notify_staff($pdo, $sid, $approve ? 'Leave approved' : 'Leave request recorded for you',
+                        'The school has recorded ' . ($approve ? 'approved ' : '') . "{$chk['category']} for you ($span)." . ($approve ? '' : ' It is waiting for a decision.'),
+                        'leave_answer', 'Leave recorded', 'The school recorded leave for you.');
+                    unset($_SESSION['attention_cache']);
                     if ($approve) {
-                        hr_notify_staff($pdo, $sid, 'Leave approved', "The school has recorded approved {$chk['category']} for you ($span).");
                         hr_mail($SCH, [(string) $staff['email']], 'Leave approved',
                             'Dear ' . $staff['first_name'] . ",\n\nThe school has recorded approved {$chk['category']} for you ($span).\n\n" . $SCH['name']);
                     }
@@ -64,9 +67,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Leave filed', 'hr/' . $self, "staff=$sid $start to $end" . ($approve ? ' approved' : ''));
                 }
             } elseif (in_array($action, ['approved', 'rejected', 'cancelled'], true)) {
-                [$ok, $msg] = hr_leave_decide($pdo, (int) ($_POST['id'] ?? 0), $action, (int) $user_id, (string) ($_POST['note'] ?? ''), $SCH);
-                $flash = ['type' => $ok ? 'success' : 'danger', 'message' => $msg . ($ok && $action !== 'cancelled' ? ' They have been emailed.' : '')];
+                [$ok, $msg, $emailed] = hr_leave_decide($pdo, (int) ($_POST['id'] ?? 0), $action, (int) $user_id, (string) ($_POST['note'] ?? ''), $SCH) + [2 => false];
+                $flash = ['type' => $ok ? 'success' : 'danger', 'message' => $msg . ($ok ? ($emailed ? ' They have been emailed.' : ' No email could be sent; the answer is in their inbox.') : '')];
                 if ($ok) {
+                    unset($_SESSION['attention_cache']); // the bell counts what is waiting
                     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Leave ' . $action, 'hr/' . $self, 'leave=' . (int) $_POST['id']);
                 }
             }

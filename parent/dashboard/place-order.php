@@ -106,6 +106,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
                 }
                 $pdo->commit();
                 $pdo->query("SELECT RELEASE_LOCK('shop_order_ref')");
+                try {
+                    require_once __DIR__ . '/../../includes/notices.php';
+                    $waiting = (int) $pdo->query("SELECT COUNT(*) FROM orders WHERE status = 'Processing'")->fetchColumn();
+                    notice_owners($pdo, 'order_new', 'New shop order', [$full_name . ' ordered ' . $productQuantity . ' x ' . $product_name . ' (' . $ref . ').'
+                        . ($waiting > 1 ? ' ' . $waiting . ' orders are waiting.' : ''), 'A parent placed an order in the shop.'], 'shop/orders.php', 'new');
+                    shop_tell_low_stock($pdo, $productId, $productQuantity);
+                } catch (Throwable $e2) {
+                    error_log('parent place-order notice: ' . $e2->getMessage());
+                }
 
                 $subject = "Order Confirmation";
 

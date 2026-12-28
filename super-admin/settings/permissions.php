@@ -13,6 +13,7 @@ require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/account-security.php';
 require_once __DIR__ . '/../../includes/admin-permissions.php';
 acct_ensure($pdo);
+require_once __DIR__ . '/../../includes/notices.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -24,6 +25,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = (string) ($_POST['action'] ?? '');
     $id = (int) ($_POST['id'] ?? 0);
     $result = ['type' => 'danger', 'message' => 'Unknown action.'];
+    // A matter of safety: the other super admins hear of it.
+    $tellOwners = function (int $who, string $text) use ($pdo, $user_id): void {
+        $st = $pdo->prepare("SELECT TRIM(CONCAT(first_name, ' ', last_name)) FROM super_admin WHERE id = ?");
+        $st->execute([$who]);
+        $ids = array_map('intval', $pdo->query('SELECT id FROM super_admin WHERE status = 1')->fetchAll(PDO::FETCH_COLUMN));
+        notice($pdo, 'account_change', 'owner', array_diff($ids, [(int) $user_id, $who]), 'Super admin accounts',
+            [sprintf($text, $st->fetchColumn() ?: 'someone'), 'A super admin account was added or changed.'], 'settings/permissions.php#admins', 'sa' . $who);
+    };
     try {
         if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
             throw new RuntimeException('Invalid session. Please refresh and try again.');
@@ -31,8 +40,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($action === 'staff_access') {
             $portal = !empty($_POST['staff_portal']) ? 3 : 0;
             $admin = !empty($_POST['admin_portal']) ? 1 : 0;
+            $old = $pdo->prepare('SELECT privilege, admin, status FROM staffs WHERE id = ?');
+            $old->execute([$id]);
+            $old = $old->fetch(PDO::FETCH_ASSOC);
             $st = $pdo->prepare('UPDATE staffs SET privilege = ?, admin = ? WHERE id = ?');
             $st->execute([$portal, $admin, $id]);
+            $new = array_filter([$portal && $old && (int) $old['privilege'] !== 3 ? 'staff portal' : '', $admin && $old && (int) $old['admin'] !== 1 ? 'admin portal' : '']);
+            if ($new && (int) $old['status'] === 1) {
+                notice($pdo, 'duty', 'staff', [$id], 'New access', 'You can now use the ' . implode(' and the ', $new) . '.', ['staffs' => 'academics/notifications.php', 'admin' => 'profile/notifications.php'], 'access');
+            }
             $name = $pdo->prepare("SELECT CONCAT(first_name, ' ', last_name) FROM staffs WHERE id = ?");
             $name->execute([$id]);
             $result = ['type' => 'success', 'message' => 'Access updated for ' . ($name->fetchColumn() ?: 'staff') . '.'];
@@ -63,6 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->prepare("INSERT INTO super_admin (first_name, last_name, email, type, password, status)
                 VALUES (?, ?, ?, 'Super Admin', ?, 1)")
                 ->execute([mb_substr($first, 0, 200), mb_substr($last, 0, 200), $email, password_hash($pass, PASSWORD_DEFAULT)]);
+            $tellOwners((int) $pdo->lastInsertId(), '%s was added as a super admin.');
             $result = ['type' => 'success', 'message' => "$first $last can now sign in to the super admin portal."];
         } elseif (in_array($action, ['admin_status', 'admin_password'], true) && (function () use ($pdo, $id) {
             $t = $pdo->prepare('SELECT type FROM super_admin WHERE id = ?');
@@ -83,7 +100,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     throw new RuntimeException('At least one super admin must stay active.');
                 }
             }
-            $pdo->prepare('UPDATE super_admin SET status = ? WHERE id = ?')->execute([$status, $id]);
+            $st = $pdo->prepare('UPDATE super_admin SET status = ? WHERE id = ?');
+            $st->execute([$status, $id]);
+            if ($st->rowCount()) {
+                $tellOwners($id, $status ? 'The super admin account of %s was switched on.' : 'The super admin account of %s was switched off.');
+            }
             $result = ['type' => 'success', 'message' => $status ? 'Super admin enabled.' : 'Super admin disabled. They can no longer sign in.'];
         } elseif ($action === 'admin_password') {
             $pass = (string) ($_POST['password'] ?? '');
@@ -95,6 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ((int) $id === (int) ($_SESSION['user_id'] ?? 0)) {
                 account_password_mark($hash); // the account holder's other devices are signed out; this one stays
             }
+            $tellOwners($id, 'The super admin account of %s has a new password.');
             $result = ['type' => 'success', 'message' => 'Password reset. Share the new password with the account holder.'];
         }
     } catch (RuntimeException $e) {

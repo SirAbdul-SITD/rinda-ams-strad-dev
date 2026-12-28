@@ -129,11 +129,14 @@ if (!function_exists('push_note')) {
         return $made[$aud];
     }
 
-    /** Queue a notice for these people; it goes out once the page is finished. $url: a page of the portal, or one for each portal. */
-    function push_note(PDO $pdo, string $who, array $ids, string $title, string $body, $url = './', string $tag = ''): void
+    /** Queue a notice for these people; it goes out once the page is finished. $url: a page of the portal, or one for each portal. $kind: a line of includes/notice-kinds.php, which the school can switch off. */
+    function push_note(PDO $pdo, string $who, array $ids, string $title, string $body, $url = './', string $tag = '', string $kind = ''): void
     {
         $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
-        if (!$ids || demo_quiet()) {
+        if ($kind !== '') {
+            require_once __DIR__ . '/notices.php';
+        }
+        if (!$ids || demo_quiet() || ($kind !== '' && !notice_on($pdo, $kind, 'phone'))) {
             return;
         }
         $cut = static fn(string $s, int $n): string => mb_strimwidth(trim((string) preg_replace('/\s+/u', ' ', $s)), 0, $n, '…', 'UTF-8');
@@ -153,17 +156,17 @@ if (!function_exists('push_note')) {
         }
     }
 
-    /** Something new is in these teachers' and admins' inbox. */
-    function push_staff_inbox(PDO $pdo, array $staffIds): void
+    /** Something new is in these teachers' and admins' inbox. Say what it is: the title and text are shown on a locked phone. */
+    function push_staff_inbox(PDO $pdo, array $staffIds, string $kind = 'staff_message', string $title = 'New message', string $body = 'There is something new in your inbox.'): void
     {
-        push_note($pdo, 'staff', $staffIds, 'New message', 'There is something new in your inbox.', ['staffs' => 'academics/messages.php', 'admin' => 'profile/messages.php']);
+        push_note($pdo, 'staff', $staffIds, $title, $body, ['staffs' => 'academics/messages.php', 'admin' => 'profile/messages.php'], '', $kind);
     }
 
-    /** Tell every super admin. */
-    function push_owners(PDO $pdo, string $title, string $body, string $url): void
+    /** Tell every super admin, on the phone only (the bell shows what is waiting). */
+    function push_owners(PDO $pdo, string $title, string $body, string $url, string $kind = ''): void
     {
         try {
-            push_note($pdo, 'owner', $pdo->query('SELECT id FROM super_admin WHERE status = 1')->fetchAll(PDO::FETCH_COLUMN), $title, $body, $url);
+            push_note($pdo, 'owner', $pdo->query('SELECT id FROM super_admin WHERE status = 1')->fetchAll(PDO::FETCH_COLUMN), $title, $body, $url, '', $kind);
         } catch (Throwable $e) {
             error_log('push_owners: ' . $e->getMessage());
         }
@@ -172,7 +175,7 @@ if (!function_exists('push_note')) {
     function push_send_queue(PDO $pdo): void
     {
         $queue = $GLOBALS['rinda_push_queue'] ?? [];
-        $GLOBALS['rinda_push_queue'] = [];
+        unset($GLOBALS['rinda_push_queue']); // a notice added later in this request registers its own sending
         if (demo_quiet()) {
             return; // a demo visitor's actions never reach anyone's phone
         }

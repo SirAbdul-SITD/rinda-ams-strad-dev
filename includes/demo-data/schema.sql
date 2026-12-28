@@ -98,6 +98,21 @@ CREATE TABLE `allowances` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `app_notices` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `who` VARCHAR(10) NOT NULL,
+  `user_id` INT NOT NULL,
+  `kind` VARCHAR(40) NOT NULL,
+  `ref` VARCHAR(80) NOT NULL DEFAULT '',
+  `title` VARCHAR(150) NOT NULL,
+  `body` VARCHAR(300) NOT NULL DEFAULT '',
+  `url` VARCHAR(400) NOT NULL DEFAULT '',
+  `created_at` DATETIME NOT NULL,
+  `read_at` DATETIME NULL,
+  KEY idx_person (who, user_id, read_at),
+  KEY idx_made (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `app_settings` (
   `name` varchar(64) NOT NULL,
   `value` text DEFAULT NULL,

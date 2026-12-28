@@ -82,6 +82,9 @@ function cbt_ui_post(PDO $pdo, array $viewer): void
             unset($_SESSION['cbt_form']);
             $now = cbt_get($pdo, $new);
             sp_log($pdo, $viewer, $t ? 'Online test changed' : 'Online test made', '"' . $now['title'] . '" (' . $now['subject'] . ', ' . $now['class'] . ')');
+            if ($t && $t['status'] === 'open') {
+                cbt_ui_tell_changed($pdo, $t, $now);
+            }
             $short = $now['opens_at'] !== null && $now['closes_at'] !== null && $now['closes_at'] - $now['opens_at'] < 60 * $now['minutes'];
             sp_back(cbt_ui_url($viewer, ['id' => $new] + ($t ? ['tab' => 'settings'] : [])), ($t ? 'Saved.' : 'The test is a draft. Now add the questions.') . ($moved ? ' The time left changed for the students who are writing now.' : '')
                 . ($short ? ' Note: the test closes before anyone can use all ' . (int) $now['minutes'] . ' minutes.' : ''), $short ? 'warning' : 'success');
@@ -100,9 +103,12 @@ function cbt_ui_post(PDO $pdo, array $viewer): void
                 $to = (string) ($_POST['to'] ?? '');
                 $now = cbt_set_status($pdo, $id, $to);
                 sp_log($pdo, $viewer, ['open' => 'Online test opened', 'closed' => 'Online test closed', 'draft' => 'Online test back to draft'][$to], $what);
-                if ($to === 'open' && $t['status'] === 'draft' && $now['kind'] === 'test') {
-                    sp_push($pdo, (int) $now['class_id'], 'New test: ' . $now['subject'], $now['title'] . '. ' . cbt_ui_n((int) $now['minutes'], 'minute') . (cbt_state($now) === 'upcoming' ? ', opens ' . date('D j M, g:ia', (int) $now['opens_at']) : ', open now')
-                        . ($now['closes_at'] !== null ? ', closes ' . date('D j M, g:ia', (int) $now['closes_at']) : '') . '.', 'dashboard/tests.php');
+                if ($to === 'open' && $t['status'] !== 'open') {
+                    cbt_ui_tell_open($pdo, $t, $now);
+                }
+                if ($to !== 'open') {
+                    require_once __DIR__ . '/notices.php';
+                    notice_drop($pdo, 'test_change', 't' . $id); // it says when to write the test
                 }
                 $drafts = count(array_filter(cbt_questions($pdo, $id, false), static fn($x) => !(int) $x['approved']));
                 sp_back($url($to === 'draft' ? [] : ['tab' => 'students']), $to === 'open'
@@ -111,6 +117,11 @@ function cbt_ui_post(PDO $pdo, array $viewer): void
                 // no break: sp_back ends the page
             case 'delete':
                 cbt_delete_test($pdo, $id);
+                require_once __DIR__ . '/notices.php';
+                foreach (['test_change', 'test_scores', 'test_done'] as $kind) {
+                    notice_drop($pdo, $kind, 't' . $id);
+                }
+                notice_drop($pdo, 'test_change', 'again' . $id);
                 sp_log($pdo, $viewer, 'Online test deleted', $what);
                 sp_back($viewer['self'], $what . ' was deleted.');
             case 'copy':
@@ -160,15 +171,28 @@ function cbt_ui_post(PDO $pdo, array $viewer): void
             case 'time':
                 $back = $tab('students');
                 $m = (int) ($_POST['minutes'] ?? 0);
+                $last = $student ? cbt_attempts($pdo, ['id' => $student], $id)[0] ?? null : null;
                 $n = cbt_add_time($pdo, $id, $student ?: null, $m);
                 sp_log($pdo, $viewer, 'Online test: time added', $what . ', ' . cbt_ui_n($m, 'minute') . ' for ' . ($student ? 'student #' . $student : cbt_ui_n($n, 'student')));
+                if ($last && !cbt_running($last)) { // handed in already, so they may not be looking at the test
+                    sp_push($pdo, [$student], 'More time for a test', 'You have ' . cbt_ui_n($m, 'more minute') . ' for ' . $t['title'] . '. The time is running.', 'dashboard/tests.php', 'test_change', 'again' . $id);
+                }
                 $end = cbt_get($pdo, $id)['closes_at'];
                 sp_back($back, cbt_ui_n($m, 'more minute') . ' for ' . ($student ? $name() : cbt_ui_n($n, 'student') . ' writing now' . ($end !== null ? '. The test now closes ' . cbt_when($end) : '')) . '.');
             case 'again':
                 $back = $tab('students');
                 $on = !empty($_POST['on']);
-                cbt_allow_again($pdo, $id, $student, $on);
+                $changed = cbt_allow_again($pdo, $id, $student, $on);
                 sp_log($pdo, $viewer, $on ? 'Online test: may start again' : 'Online test: start again taken back', $what . ', student #' . $student);
+                if ($changed && $on) {
+                    sp_push($pdo, [$student], 'Another try for a test', 'You can take ' . $t['title'] . ' again' . (cbt_state($t) === 'open' ? '' : ' when it is open') . '.', 'dashboard/tests.php', 'test_change', 'again' . $id);
+                } elseif ($changed) {
+                    try {
+                        $pdo->prepare("DELETE FROM app_notices WHERE who = 'student' AND user_id = ? AND kind = 'test_change' AND ref = ? AND read_at IS NULL")->execute([$student, 'again' . $id]);
+                    } catch (Throwable $x) {
+                        // no notice was ever made here
+                    }
+                }
                 sp_back($back, $name() . ($on ? ' can start again from the beginning' . (cbt_state($t) === 'open' ? '.' : ' when the test is open.') . ' The first try stays on record until then.' : ' can no longer start again.'));
             case 'mark':
                 $attempt = (int) ($_POST['attempt'] ?? 0);
@@ -185,7 +209,7 @@ function cbt_ui_post(PDO $pdo, array $viewer): void
                 $ids = cbt_release($pdo, $id, $on);
                 sp_log($pdo, $viewer, $on ? 'Online test: scores released' : 'Online test: scores hidden', $what);
                 if ($on) {
-                    sp_push($pdo, $ids, 'Test scores are ready', $t['subject'] . ': ' . $t['title'] . '. Open the portal to see how you did.', 'dashboard/tests.php');
+                    cbt_ui_tell_scores($pdo, $t, $ids);
                 }
                 sp_back($back, $on ? 'Students can see their score now' . ((int) $t['show_answers'] ? ', with the right answers.' : '.') : 'The scores are hidden from the students again.');
             case 'ca_copy':
@@ -206,6 +230,96 @@ function cbt_ui_post(PDO $pdo, array $viewer): void
     }
 }
 
+// ---------- Notices ----------
+
+/** ", opens Thu 26 Nov, 9:00am, closes Thu 26 Nov, 10:00am" */
+function cbt_ui_times(array $t): string
+{
+    return (cbt_state($t) === 'upcoming' ? ', opens ' . date('D j M, g:ia', (int) $t['opens_at']) : ', open now') . ($t['closes_at'] !== null ? ', closes ' . date('D j M, g:ia', (int) $t['closes_at']) : '');
+}
+
+/** What the class was told about a test: another open with the same is not told again. */
+function cbt_ui_told(array $t): string
+{
+    return implode('|', [$t['class_id'], $t['minutes'], $t['opens_at'], $t['closes_at']]);
+}
+
+function cbt_ui_tell_new(PDO $pdo, array $now): void
+{
+    $_SESSION['cbt_told'][(int) $now['id']] = cbt_ui_told($now);
+    sp_push($pdo, (int) $now['class_id'], 'New test: ' . $now['subject'], $now['title'] . '. ' . cbt_ui_n((int) $now['minutes'], 'minute') . cbt_ui_times($now) . '.', 'dashboard/tests.php', 'test_new', 't' . (int) $now['id']);
+}
+
+/** Tells the students of the class who still have to take the test. */
+function cbt_ui_tell_waiting(PDO $pdo, array $now, string $title): void
+{
+    try {
+        $id = (int) $now['id'];
+        $_SESSION['cbt_told'][$id] = cbt_ui_told($now);
+        $done = array_column(cbt_rows($pdo, 'SELECT a.student_id FROM cbt_attempts a WHERE a.test_id = ? AND a.submitted_at IS NOT NULL AND a.again = 0
+            AND NOT EXISTS (SELECT 1 FROM cbt_attempts b WHERE b.test_id = a.test_id AND b.student_id = a.student_id AND b.number > a.number)', [$id]), 'student_id');
+        sp_push($pdo, array_diff(sp_class_students($pdo, (int) $now['class_id']), $done), $title, $now['title'] . ' (' . $now['subject'] . '): ' . cbt_ui_n((int) $now['minutes'], 'minute') . cbt_ui_times($now) . '.', 'dashboard/tests.php', 'test_change', 't' . $id);
+    } catch (Throwable $e) {
+        error_log('online tests, notice: ' . $e->getMessage());
+    }
+}
+
+/** A draft or a closed test was opened. */
+function cbt_ui_tell_open(PDO $pdo, array $t, array $now): void
+{
+    if ($now['kind'] !== 'test') {
+        return;
+    }
+    $told = $_SESSION['cbt_told'][(int) $now['id']] ?? '';
+    if ($t['status'] === 'closed') {
+        cbt_ui_tell_waiting($pdo, $now, 'Test open again');
+    } elseif ($told === '' || (int) explode('|', $told)[0] !== (int) $now['class_id']) {
+        cbt_ui_tell_new($pdo, $now);
+    } elseif ($told !== cbt_ui_told($now)) {
+        cbt_ui_tell_waiting($pdo, $now, 'Test time changed');
+    }
+}
+
+/** The settings of an open test were saved: only new times count, not a new title. */
+function cbt_ui_tell_changed(PDO $pdo, array $t, array $now): void
+{
+    if ($now['kind'] !== 'test' || $now['status'] !== 'open' || cbt_state($now) === 'closed') {
+        return;
+    }
+    if ($t['kind'] !== 'test' || (int) $t['class_id'] !== (int) $now['class_id']) {
+        cbt_ui_tell_new($pdo, $now);
+    } elseif (cbt_ui_told($t) !== cbt_ui_told($now)) {
+        cbt_ui_tell_waiting($pdo, $now, 'Test time changed');
+    }
+}
+
+/** Scores are out. Left out: who was told since they wrote (the scores were only hidden for a while), and who may not see scores now. */
+function cbt_ui_tell_scores(PDO $pdo, array $t, array $ids): void
+{
+    try {
+        $id = (int) $t['id'];
+        $told = [];
+        try {
+            $told = array_column(cbt_rows($pdo, "SELECT user_id, MAX(created_at) AS at FROM app_notices WHERE who = 'student' AND kind = 'test_scores' AND ref = ? GROUP BY user_id", ['t' . $id]), 'at', 'user_id');
+        } catch (Throwable $x) {
+            // no notice was ever made here
+        }
+        $wrote = array_column(cbt_rows($pdo, 'SELECT student_id, MAX(submitted_at) AS at FROM cbt_attempts WHERE test_id = ? GROUP BY student_id', [$id]), 'at', 'student_id');
+        $ids = array_filter($ids, static fn($s) => (!isset($told[$s]) || strtotime($told[$s]) < (int) ($wrote[$s] ?? 0)) && sp_results_allowed($pdo, $s));
+        sp_push($pdo, $ids, 'Test scores are ready', $t['subject'] . ': ' . $t['title'] . '. Open the portal to see how you did.', 'dashboard/tests.php', 'test_scores', 't' . $id);
+    } catch (Throwable $e) {
+        error_log('online tests, notice: ' . $e->getMessage());
+    }
+}
+
+/** The scores of a test as [student id => text], to see whose changed. */
+function cbt_ui_scores(PDO $pdo, int $id): array
+{
+    return array_column(cbt_rows($pdo, "SELECT student_id, GROUP_CONCAT(score, '/', max_score ORDER BY number) AS s FROM cbt_attempts WHERE test_id = ? AND submitted_at IS NOT NULL GROUP BY student_id", [$id]), 's', 'student_id');
+}
+
+// ---------- Forms sent, continued ----------
+
 function cbt_ui_save_question(PDO $pdo, array $viewer, array $t, int $q, callable $url): void
 {
     $id = (int) $t['id'];
@@ -216,7 +330,12 @@ function cbt_ui_save_question(PDO $pdo, array $viewer, array $t, int $q, callabl
     $type = $old && cbt_started($pdo, $id) ? $old['type'] : (string) ($_POST['type'] ?? '');
     $in = ['type' => $type, 'answer' => cbt_ui_answer($type, $_POST)] + array_intersect_key($_POST, ['body' => 1, 'options' => 1, 'marks' => 1, 'explanation' => 1]);
     if (!empty($_POST['correct'])) {
+        $before = $t['released_at'] !== null ? cbt_ui_scores($pdo, $id) : [];
         $n = cbt_correct_question($pdo, $id, $q, $in);
+        if ($before) {
+            $ids = array_filter(array_keys(array_diff_assoc(cbt_ui_scores($pdo, $id), $before)), static fn($s) => sp_results_allowed($pdo, $s));
+            sp_push($pdo, $ids, 'Test marked again', 'Your score for ' . $t['title'] . ' was checked again.', 'dashboard/tests.php', 'test_scores', 't' . $id);
+        }
         unset($_SESSION['cbt_form']);
         sp_log($pdo, $viewer, 'Online test: question corrected', '"' . $t['title'] . '", question #' . $q . ', marked again: ' . $n);
         sp_back($url(['open' => $q]) . '#q' . $q, 'Saved.' . ($n ? ' The work of ' . cbt_ui_n($n, 'student') . ' was marked again.' : ''));

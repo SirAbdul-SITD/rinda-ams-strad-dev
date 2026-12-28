@@ -5,6 +5,7 @@
  */
 require_once __DIR__ . '/student-portal.php';
 require_once __DIR__ . '/online-classes.php';
+require_once __DIR__ . '/notices.php';
 
 if (!function_exists('student_news')) {
     /** ['online' => online classes on now or soon, 'homework' => rows to hand in, 'tests' => rows open now, 'messages' => [unread rows], 'items' => list for the bell] */
@@ -81,13 +82,13 @@ if (!function_exists('student_news')) {
 
     function student_bell_dot(PDO $pdo, int $id): string
     {
-        return student_news($pdo, $id)['items'] ? '<span class="dot dot-md bg-danger"></span>' : '';
+        return student_news($pdo, $id)['items'] || notice_unread($pdo, 'student', $id) ? '<span class="dot dot-md bg-danger"></span>' : '';
     }
 
     function student_bell_panel(PDO $pdo, int $id): string
     {
         $p = ui_here()['prefix'];
-        $list = '';
+        $list = notice_bell_rows($pdo, 'student', $id);
         foreach (student_news($pdo, $id)['items'] as [$icon, $tone, $title, $text, $href]) {
             $list .= '<a class="list-group-item list-group-item-action bg-transparent" href="' . sp_h($p . 'dashboard/' . $href) . '"><div class="row align-items-center">'
                 . '<div class="col-auto"><span class="fe fe-' . $icon . ' fe-20 text-' . ($tone === 'info' ? 'primary' : $tone) . '"></span></div>'
@@ -98,6 +99,6 @@ if (!function_exists('student_news')) {
         return '<div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="studentNotifLabel" aria-hidden="true">'
             . '<div class="modal-dialog modal-sm" role="document"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="studentNotifLabel">Notifications</h5>'
             . '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>'
-            . '<div class="modal-body"><div class="list-group list-group-flush my-n3">' . $list . '</div></div></div></div></div>';
+            . '<div class="modal-body"><div class="list-group list-group-flush my-n3">' . $list . '</div></div><div class="modal-footer"><a class="btn btn-secondary btn-block" href="' . sp_h($p . notice_page('student')) . '">All notifications</a></div></div></div></div>';
     }
 }

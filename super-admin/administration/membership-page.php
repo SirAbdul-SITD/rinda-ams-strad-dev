@@ -34,15 +34,13 @@ $csrf = $_SESSION['csrf_token'];
 $planLabel = $cfg['plan_label'];
 $kind = str_replace('_members', '', $table); // breakfast, lunch, shuttle, iep or shadow
 
-/** Email the parent when a payment status changes (the old per-service handlers did this). */
-function membership_notify_parent(PDO $pdo, ?int $parent_id, string $service, string $student, string $status, string $school): void
+/** Email the parent when a payment status changes: the one who signed up while still linked to the child, else the first linked one. */
+function membership_notify_parent(PDO $pdo, int $parent_id, int $student_id, string $service, string $student, string $status, string $school): void
 {
-    if (!$parent_id) {
-        return;
-    }
     try {
-        $stmt = $pdo->prepare('SELECT email FROM parents WHERE id = ? AND COALESCE(status, 1) = 1');
-        $stmt->execute([$parent_id]);
+        $stmt = $pdo->prepare('SELECT p.email FROM parent_student ps INNER JOIN parents p ON p.id = ps.parent_id
+            WHERE ps.student_id = ? AND ps.status = 1 AND COALESCE(p.status, 1) = 1 ORDER BY (p.id = ?) DESC, ps.parent_student_id LIMIT 1');
+        $stmt->execute([$student_id, $parent_id]);
         $email = $stmt->fetchColumn();
     } catch (PDOException $e) {
         return;
@@ -79,6 +77,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'label' => $cfg['service'], 'extra' => $extra,
             'whole' => !empty($cfg['plan_duration']) ? service_session_durations($kind) : [],
         ], $planId, (int) ($_POST['student_id'] ?? 0), (float) ($_POST['fee'] ?? 0), (string) $curr_session, (int) $term);
+        if ($result['type'] === 'success') {
+            $sid = (int) $_POST['student_id'];
+            $fee = (float) ($_POST['fee'] ?? 0);
+            fee_notice_parents($pdo, $sid, null, $kind, $cfg['service'] . ' subscription added',
+                fee_student_first($pdo, $sid) . ' was signed up by the school.' . ($fee > 0 ? ' ₦' . number_format($fee, 2) . ' is to be paid.' : ''));
+        }
     } elseif ($action === 'set_status') {
         $id = (int) ($_POST['id'] ?? 0);
         $status = ($_POST['status'] ?? '') === 'Paid' ? 'Paid' : 'Unpaid';
@@ -93,8 +97,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $paid = $status === 'Paid';
                 $pdo->prepare("UPDATE `$table` SET status = ?, paid_amount = ?, payment_date = ? WHERE id = ?")
                     ->execute([$status, $paid ? (float) $m['fee'] : 0, $paid ? date('Y-m-d') : null, $id]);
-                membership_notify_parent($pdo, $m['parent_id'] ? (int) $m['parent_id'] : null, $cfg['service'], (string) $m['full_name'], $status, (string) ($school_name ?? ''));
                 if ($m['status'] !== $status) {
+                    membership_notify_parent($pdo, (int) $m['parent_id'], (int) $m['student_id'], $cfg['service'], (string) $m['full_name'], $status, (string) ($school_name ?? ''));
                     // Also in the parents' bell; it opens this service's page on their portal.
                     fee_notice_parents($pdo, (int) $m['student_id'], null, $kind, $cfg['service'] . ' subscription: ' . $status,
                         $m['full_name'] . ($paid ? ': payment of ₦' . number_format((float) $m['fee'], 2) . ' received.' : ': ₦' . number_format((float) $m['fee'], 2) . ' is still to be paid.'));
@@ -106,7 +110,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $result = ['type' => 'error', 'message' => 'Unable to update the payment status. Please try again.'];
         }
     } elseif ($action === 'remove') {
+        $st = $pdo->prepare("SELECT student_id FROM `$table` WHERE id = ?");
+        $st->execute([(int) ($_POST['id'] ?? 0)]);
+        $sid = (int) $st->fetchColumn();
         $result = membership_remove($pdo, $table, (int) ($_POST['id'] ?? 0));
+        if ($result['type'] === 'success') {
+            fee_notice_parents($pdo, $sid, null, $kind, $cfg['service'] . ' subscription ended', fee_student_first($pdo, $sid) . ' was taken off by the school. Nothing is owed for it.');
+        }
     } else {
         $result = ['type' => 'error', 'message' => 'Unknown action.'];
     }

@@ -25,6 +25,61 @@ function cleanInput(array $data): array
     return $out;
 }
 
+/** The event as it is saved now, with 'to' = the readers it was published to. [] = no such event. */
+function eventNow(PDO $pdo, int $id): array
+{
+    try {
+        $st = $pdo->prepare('SELECT title, event_type, start_date, COALESCE(end_date, start_date) AS end_date, start_time, end_time, all_day, is_online, meeting_link, location, description FROM academic_calendar WHERE id = ?');
+        $st->execute([$id]);
+        if (!($e = $st->fetch(PDO::FETCH_ASSOC))) {
+            return [];
+        }
+        $st = $pdo->prepare('SELECT students, parents, staffs FROM notices WHERE event_id = ? LIMIT 1');
+        $st->execute([$id]);
+        return $e + ['to' => array_keys(array_filter($st->fetch(PDO::FETCH_ASSOC) ?: []))];
+    } catch (Throwable $x) {
+        error_log('calendar notice: ' . $x->getMessage());
+        return [];
+    }
+}
+
+/** Tells the readers that an event is new, changed or cancelled. $was, $now: eventNow() before and after. Past events tell nobody. */
+function eventTell(PDO $pdo, int $id, array $was, array $now): void
+{
+    $e = $now ?: $was;
+    if (!$e || strtotime($e['end_date'] . ' ' . ($e['all_day'] || !$e['end_time'] ? '23:59:59' : $e['end_time'])) < time()) {
+        return;
+    }
+    require_once __DIR__ . '/../../includes/message-send.php';
+    $same = static fn(array $a): array => array_diff_key($a, ['to' => 1, 'event_type' => 1]);
+    $changed = $was && $now && $same($was) !== $same($now);
+    $day = static fn(string $d): string => date(substr($d, 0, 4) === date('Y') ? 'D j M' : 'D j M Y', strtotime($d));
+    $time = static fn(?string $t): string => date('g:ia', strtotime((string) $t));
+    $when = $day($e['start_date']) . ($e['end_date'] !== $e['start_date'] ? ' to ' . $day($e['end_date']) : '')
+        . (!$e['all_day'] && $e['start_time'] ? ', ' . $time($e['start_time']) . ($e['end_time'] ? ' to ' . $time($e['end_time']) : '') : '');
+    $where = $e['is_online'] ? ', online' : (trim((string) $e['location']) !== '' ? ', ' . trim((string) $e['location']) : '');
+    $name = $e['event_type'] === 'meeting' ? 'School meeting' : 'School event';
+    $old = $was['to'] ?? [];
+    $to = $now['to'] ?? [];
+    if (!$now) {
+        try { // the reminder about tomorrow
+            $pdo->prepare("DELETE FROM app_notices WHERE kind = 'school_event_soon' AND read_at IS NULL AND LOCATE(?, body) > 0")->execute([$e['title']]);
+        } catch (Throwable $x) {
+            // no table yet
+        }
+        msg_tell_school($pdo, 'school_event', $old, $name . ' cancelled', $e['title'] . ' (' . $when . ') is cancelled.', 'event' . $id);
+        return;
+    }
+    $text = $e['title'] . ': ' . $when . $where . '.';
+    // A whole term typed in at once must not ring every phone each time: far ahead only the bell, and phones hear the day before.
+    $far = strtotime($e['start_date']) > strtotime('+14 days');
+    msg_tell_school($pdo, 'school_event', array_diff($to, $old), 'New ' . strtolower($name), $far ? [$text, ''] : $text, 'event' . $id);
+    if ($changed) {
+        msg_tell_school($pdo, 'school_event', array_intersect($to, $old), $name . ' changed', $text, 'event' . $id);
+    }
+    notice_withdraw($pdo, 'school_event', 'event' . $id, array_diff($old, $to));
+}
+
 function ensureCsrf(): void
 {
     if (empty($_SESSION['csrf'])) {
@@ -337,6 +392,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
             $pdo->commit();
             $_SESSION['message'] = ['type' => 'success', 'text' => 'Event added successfully'];
+            eventTell($pdo, $eventId, [], eventNow($pdo, $eventId));
 
         } elseif ($data['action'] === 'update_event') {
 
@@ -344,6 +400,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             if ($id <= 0)
                 throw new Exception('Invalid event ID');
 
+            $was = eventNow($pdo, $id);
             $set = "title = ?, subject = ?, event_type = ?, start_date = ?, end_date = ?, start_time = ?, end_time = ?, all_day = ?, is_online = ?, meeting_link = ?, location = ?, description = ?, is_notice = ?";
             $args = [
                 $data['title'] ?? '',
@@ -446,6 +503,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
             $pdo->commit();
             $_SESSION['message'] = ['type' => 'success', 'text' => 'Event updated successfully'];
+            eventTell($pdo, $id, $was, eventNow($pdo, $id));
 
         } elseif ($data['action'] === 'delete_event') {
 
@@ -453,6 +511,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             if ($id <= 0)
                 throw new Exception('Invalid event ID');
 
+            $was = eventNow($pdo, $id);
             // Delete notice first, then event
             $stmt = $pdo->prepare("DELETE FROM notices WHERE event_id = ?");
             $stmt->execute([$id]);
@@ -462,6 +521,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
             $pdo->commit();
             $_SESSION['message'] = ['type' => 'success', 'text' => 'Event deleted successfully'];
+            eventTell($pdo, $id, $was, []);
         }
 
     } catch (Throwable $e) {

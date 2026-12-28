@@ -35,6 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $features[$k] = isset($parts[$k]) ? 1 : 0;
     }
     $lib = array_values(array_intersect(array_keys($staff), array_map('intval', is_array($_POST['librarians'] ?? null) ? $_POST['librarians'] : [])));
+    $oldLib = sp_list($pdo, 'sp_librarians');
     try {
         if ($on) {
             sp_ensure($pdo);
@@ -50,6 +51,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Student portal settings changed', 'settings/student-portal.php',
         ($on ? 'On' : 'Off') . ', classes: ' . (implode(', ', array_map(static fn($i) => $classes[$i]['class'], $ids)) ?: 'none'));
+    // Turning the portal or the library on or off tells nobody; being chosen or taken off does.
+    if ($on && $features['library']) {
+        require_once __DIR__ . '/../../includes/notices.php';
+        $page = 'academics/library.php';
+        notice($pdo, 'duty', 'staff', array_diff($lib, $oldLib), 'Library', 'You now look after the library. Requests from students come to you.', ['staffs' => $page, 'admin' => $page], 'library');
+        notice($pdo, 'duty', 'staff', array_intersect(array_diff($oldLib, $lib), array_keys($staff)), 'Library', 'You no longer look after the library.', ['staffs' => notice_page('staffs'), 'admin' => notice_page('admin')], 'library');
+    }
     $back('success', $on ? 'Saved. The student portal is on.' . ($wasOn ? '' : ' Next: make PINs for the classes and give out the slips.') : 'Saved. The student portal is off: nobody can sign in to it. Everything students did is kept.');
 }
 

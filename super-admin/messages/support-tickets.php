@@ -66,7 +66,7 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo->commit();
         if ($ticket['requester_type'] === 'parent') {
             require_once __DIR__ . '/../../includes/push.php';
-            push_note($pdo, 'parent', [$ticket['requester_id']], 'Reply from school', 'The school answered your help request.', 'dashboard/support.php?id=' . $id);
+            push_note($pdo, 'parent', [$ticket['requester_id']], 'Reply from school', 'The school answered your help request.', 'dashboard/support.php?id=' . $id, 'help' . $id, 'help_answer');
         }
         ticket_mail($SCH, [(string) $ticket['requester_email']],
             "Re: [$ref] " . $ticket['subject'],
@@ -77,7 +77,7 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
             . ($portal ? "\nView or reply: $portal\n" : '')
             . "\nThe " . $SCH['name'] . " Team\n");
         ticket_staff_inbox($pdo, $ticket, "Reply to your help request $ref: " . $ticket['subject'],
-            $body . "\n\nStatus: " . TICKET_STATUSES[$status][0] . ".\nTo write back, open Help requests ($ref).");
+            $body . "\n\nStatus: " . TICKET_STATUSES[$status][0] . ".\nTo write back, open Help requests ($ref).", 'Reply from school', 'The school answered your help request.');
         // Tickets that came from WhatsApp: answer on WhatsApp too while Meta allows free text (24 hours)
         $waNote = '';
         $wa = $ticket['category'] === 'whatsapp' ? msg_ticket_wa_last($pdo, $id) : null;
@@ -108,7 +108,11 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     . ($portal ? "\n$portal\n" : '')
                     . "\nThe " . $SCH['name'] . " Team\n");
                 ticket_staff_inbox($pdo, $ticket, "Help request $ref: " . strtolower(TICKET_STATUSES[$status][0]),
-                    'Your help request "' . $ticket['subject'] . "\" ($ref) was marked " . strtolower(TICKET_STATUSES[$status][0]) . ".\nIf you still need help, open Help requests and write back.");
+                    'Your help request "' . $ticket['subject'] . "\" ($ref) was marked " . strtolower(TICKET_STATUSES[$status][0]) . ".\nIf you still need help, open Help requests and write back.", 'Help request ' . strtolower(TICKET_STATUSES[$status][0]), 'Write back if you still need help.');
+                if ($ticket['requester_type'] === 'parent') {
+                    require_once __DIR__ . '/../../includes/push.php';
+                    push_note($pdo, 'parent', [$ticket['requester_id']], 'Help request ' . strtolower(TICKET_STATUSES[$status][0]), 'Write back if you still need help.', 'dashboard/support.php?id=' . $id, 'help' . $id, 'help_answer');
+                }
             }
         }
         $back('success', 'Status changed to ' . TICKET_STATUSES[$status][0] . '.', $id);

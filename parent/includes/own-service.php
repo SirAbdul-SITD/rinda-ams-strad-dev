@@ -39,11 +39,29 @@ if (!function_exists('parent_service')) {
         if (!$saved) {
             parent_service_back($kind, false, "$name already has " . parent_service($kind)['thing'] . '. Nothing was added.', $studentId, true);
         }
+        parent_service_tell_office($pdo, $kind, $name, $session, $term);
         $mine = array_filter(service_charges($pdo, ['students' => [$studentId], 'session' => $session, 'term' => $term]), fn($c) => $c['kind'] === $kind);
         $new = end($mine); // rows come in the order they were saved
         parent_service_back($kind, true, "$name now has " . parent_service($kind)['thing']
             . ($new && $new['plan'] !== '' ? ' (' . $new['plan'] . ')' : '') . '.'
             . ($new && $new['owed'] > 0 ? ' Please pay ₦' . number_format($new['owed'], 2) . '.' : ''), $studentId, true);
+    }
+
+    /** A new sign-up, for the super admins. One line for each service, however many sign up. */
+    function parent_service_tell_office(PDO $pdo, string $kind, string $child, string $session, int $term): void
+    {
+        require_once __DIR__ . '/../../includes/notices.php';
+        try {
+            $st = $pdo->prepare('SELECT COUNT(*) FROM `' . $kind . "_members` m INNER JOIN students s ON s.id = m.student_id AND s.status = 1 WHERE m.session = ? AND m.term = ? AND m.status = 'Unpaid'");
+            $st->execute([$session, $term]);
+            $n = (int) $st->fetchColumn();
+            // A learning support plan or support teacher says something about the child: open the page to see who.
+            $text = in_array($kind, ['iep', 'shadow'], true) ? 'A parent signed a child up for a school service.' : $child . ' was signed up for ' . parent_service($kind)['thing'] . '.';
+            notice_owners($pdo, 'service_new', 'New service request', [$text . ($n > 1 ? ' ' . $n . ' sign-ups this term are not paid yet.' : ''), 'A parent signed a child up for a school service.'],
+                'administration/' . $kind . '-membership.php', $kind);
+        } catch (Throwable $e) {
+            error_log('parent_service_tell_office: ' . $e->getMessage());
+        }
     }
 
     /** The message kept by parent_service_back(), shown once. */

@@ -332,7 +332,8 @@ if (!function_exists('rinda_ui_head')) {
                 return student_bell_dot($pdo, (int) ($GLOBALS['user_id'] ?? 0));
             case 'staffs':
             case 'admin':
-                $n = ui_counts()['messages'] ?? 0;
+                require_once __DIR__ . '/notices.php';
+                $n = (ui_counts()['messages'] ?? 0) + ($pdo instanceof PDO ? count(notice_unread($pdo, ui_here()['portal'], (int) ($GLOBALS['user_id'] ?? 0))) : 0);
                 return $n > 0 ? '<span class="dot bg-danger notification-badge" title="' . $n . ' unread"></span>' : '';
         }
         return '';
@@ -516,6 +517,10 @@ if (!function_exists('rinda_ui_head')) {
         ui_bell_panel();
         if (ui_here()['portal'] === 'super-admin' && $a['module'] === 'messages') {
             ui_send_due_messages();
+        }
+        if (($GLOBALS['pdo'] ?? null) instanceof PDO) { // reminders, for schools without a cron job
+            require_once __DIR__ . '/notice-reminders.php';
+            notice_tick_after_page($GLOBALS['pdo']);
         }
     }
 

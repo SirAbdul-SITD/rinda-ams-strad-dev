@@ -35,16 +35,16 @@ if (!function_exists('asg_ui_post')) {
     }
 
     /** May this viewer change this assignment? */
-    function asg_ui_can(array $viewer, array $row): bool
+    function asg_ui_can(PDO $pdo, array $viewer, array $row): bool
     {
-        return in_array($viewer['kind'], ['super-admin', 'admin'], true) || (int) $row['teacher_id'] === (int) $viewer['id'];
+        return in_array($viewer['kind'], ['super-admin', 'admin'], true) || asg_teacher_can($pdo, $row, (int) $viewer['id']);
     }
 
-    /** Load an assignment the viewer may see (teachers: their own only). */
+    /** Load an assignment the viewer may see (teachers: what they set, and their present subjects). */
     function asg_ui_row(PDO $pdo, array $viewer, int $id): ?array
     {
         $row = $id > 0 ? asg_get($pdo, $id) : null;
-        return $row && asg_ui_can($viewer, $row) ? $row : null;
+        return $row && asg_ui_can($pdo, $viewer, $row) ? $row : null;
     }
 
     function asg_ui_log(PDO $pdo, array $viewer, string $action, string $summary): void
@@ -77,6 +77,7 @@ if (!function_exists('asg_ui_post')) {
         $action = (string) $_POST['asg_action'];
         $id = (int) ($_POST['id'] ?? 0);
         $staffId = $viewer['kind'] === 'staff' ? (int) $viewer['id'] : null;
+        $office = $viewer['kind'] === 'staff' ? null : ($viewer['kind'] === 'admin' ? (int) $viewer['id'] : 0); // who acts for a teacher
         $back = $self;
         try {
             if ($action === 'save') {
@@ -87,12 +88,10 @@ if (!function_exists('asg_ui_post')) {
                 $back = $self . ($id ? '?edit=' . $id : '?new=1');
                 $newId = asg_save($pdo, $_POST, $_FILES['attachment'] ?? null, $staffId, $row);
                 $saved = asg_get($pdo, $newId);
+                $row ? asg_tell_changed($pdo, $row, $saved, $office) : asg_tell_new($pdo, $saved, $office);
                 $msg = '"' . $saved['title'] . '" was ' . ($row ? 'saved.' : 'set for ' . $saved['class'] . '.');
                 if (!$row && !empty($_POST['email_parents'])) {
                     $msg .= ' ' . asg_ui_email_summary(asg_email_parents($pdo, $saved, (string) ($GLOBALS['school_name'] ?? '') ?: 'The school'));
-                }
-                if (!$row) {
-                    asg_push_students($pdo, $saved, 'New homework: ' . trim((string) $saved['subject']), $saved['title'] . '. ' . asg_due($saved['due_date'])[0] . '.');
                 }
                 asg_ui_log($pdo, $viewer, $row ? 'update' : 'create', ($row ? 'Edited' : 'Set') . " assignment \"{$saved['title']}\" ({$saved['subject']}, {$saved['class']})");
                 asg_ui_flash($msg);
@@ -106,21 +105,21 @@ if (!function_exists('asg_ui_post')) {
             }
             $back = $self . '?id=' . $id;
             if ($action === 'delete') {
+                $todo = asg_not_handed_in($pdo, $row);
                 asg_delete($pdo, $row);
+                asg_tell_cancelled($pdo, $row, $todo, $office);
                 asg_ui_log($pdo, $viewer, 'delete', "Deleted assignment \"{$row['title']}\" ({$row['subject']}, {$row['class']})");
                 asg_ui_flash('"' . $row['title'] . '" was deleted.');
                 header('Location: ' . $self);
                 exit;
             }
             if ($action === 'scores') {
-                [$saved, $copied, $skipped, $changed] = asg_save_scores($pdo, $row, $_POST, (int) $viewer['id'], !empty($_POST['to_ca']));
+                [$saved, $copied, $skipped, $changed, $first, $missing] = asg_save_scores($pdo, $row, $_POST, (int) $viewer['id'], !empty($_POST['to_ca']));
+                asg_tell_marked($pdo, $row, $first, $missing);
                 $msg = 'Saved marking for ' . $saved . ' pupil' . ($saved === 1 ? '' : 's') . '.';
                 if (!empty($_POST['email_marks']) && $changed) {
                     $msg .= ' New scores for ' . count($changed) . ' pupil' . (count($changed) === 1 ? '' : 's') . ': '
                         . asg_ui_email_summary(asg_email_marks($pdo, $row, $changed, (string) ($GLOBALS['school_name'] ?? '') ?: 'The school'));
-                }
-                if ($changed) {
-                    asg_push_students($pdo, $row, 'Homework marked', trim((string) $row['subject']) . ': ' . $row['title'], array_keys($changed));
                 }
                 if (!empty($_POST['to_ca'])) {
                     $caName = asg_ca_columns($pdo, (int) $row['class_id'])[(int) $row['ca_assessment_id']]['name'] ?? 'C.A.';
@@ -226,7 +225,7 @@ if (!function_exists('asg_ui_post')) {
             $f['class_id'] = (int) ($_GET['class_id'] ?? 0);
             $f['teacher_id'] = (int) ($_GET['teacher_id'] ?? 0);
         } else {
-            $f['teacher_id'] = (int) $viewer['id'];
+            $f['for_teacher'] = (int) $viewer['id'];
         }
         $rows = asg_list($pdo, $f);
         $classes = $admin ? $pdo->query('SELECT id, class FROM classes ORDER BY class')->fetchAll(PDO::FETCH_KEY_PAIR) : [];
@@ -265,7 +264,7 @@ if (!function_exists('asg_ui_post')) {
             <span class="fe fe-clipboard fe-24 text-muted mr-3"></span>
             <div class="mr-auto" style="min-width:0;flex:1 1 240px">
               <strong><?= asg_h($r['title']) ?></strong>
-              <div class="small text-muted"><?= asg_h($r['subject'] . ' · ' . $r['class'] . ($admin ? ' · ' . ($r['teacher'] ?: 'No teacher') : '')) ?><?= $r['file_path'] ? ' · <span class="fe fe-paperclip"></span>' : '' ?></div>
+              <div class="small text-muted"><?= asg_h($r['subject'] . ' · ' . $r['class'] . ($admin || (int) $r['teacher_id'] !== (int) $viewer['id'] ? ' · ' . ($r['teacher'] ?: 'No teacher') : '')) ?><?= $r['file_path'] ? ' · <span class="fe fe-paperclip"></span>' : '' ?></div>
             </div>
             <div class="mt-2 mt-md-0">
               <span class="badge badge-<?= $dueClass ?>"><?= asg_h($dueText) ?></span>

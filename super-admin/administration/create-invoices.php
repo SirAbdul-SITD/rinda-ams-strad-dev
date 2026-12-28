@@ -116,8 +116,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'creat
                     foreach ($byStudent as $sid => $b) {
                         $sum = array_sum(array_column($b['fees'], 1));
                         fee_notice_parents($pdo, $sid, null, 'invoice', 'New invoice: ' . $what,
-                            fee_student_first($pdo, $sid) . ': ' . implode(', ', array_column($b['fees'], 0)) . '. Total ' . $nf($sum) . '.');
+                            fee_student_first($pdo, $sid) . ': ' . implode(', ', array_column($b['fees'], 0)) . '. Total ' . $nf($sum) . '.', false);
                     }
+                    require_once __DIR__ . '/../../includes/notices.php';
+                    fee_notice_phone($pdo, notice_parents($pdo, array_keys($byStudent)), 'invoice'); // once for each parent
                 }
                 if ($mail && $byStudent) {
                     $_SESSION['invoice_flash']['message'] .= ' Parents are being emailed now.';

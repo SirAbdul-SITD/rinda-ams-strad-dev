@@ -38,5 +38,10 @@ $result = islamiyyah_enrol($pdo, (int) $_POST['id'], (int) $_POST['class'], $_PO
 if (!$result['success'] && preg_match('/already|No Islamiyyah fees/', $result['message'])) {
     $result['message'] .= ' Please contact the school for help.';
 }
+if ($result['success']) {
+    require_once __DIR__ . '/../../includes/notices.php';
+    notice_owners($pdo, 'service_new', 'New Islamiyyah enrolment', [$result['name'] . ' was enrolled in Islamiyyah by a parent.', 'A parent enrolled a child in Islamiyyah.'],
+        'administration/islamiyyah-membership.php', 'islamiyyah' . (int) $_POST['id']);
+}
 unset($result['name']);
 echo json_encode($result);

@@ -122,6 +122,16 @@ try {
         ->execute([$v['firstName'], $v['lastName'], $v['email'], $v['number'], $v['address'], $v['state'], $v['state_of_origin'],
             $v['occupation'], $v['role'], $v['office_address'], $v['ps'] !== '' ? $v['ps'] : null, password_hash($password, PASSWORD_DEFAULT)]);
     reg_ip_over_limit(true);
+    try {
+        // Useless until the school links a child, so the office hears of it: one line, however many sign up.
+        require_once __DIR__ . '/../includes/notices.php';
+        $n = (int) $pdo->query('SELECT COUNT(*) FROM parents p WHERE COALESCE(p.status, 1) = 1 AND NOT EXISTS (SELECT 1 FROM parent_student ps WHERE ps.parent_id = p.id AND ps.status = 1)')->fetchColumn();
+        $say = [$v['firstName'] . ' ' . $v['lastName'] . ' signed up and needs a child linked.' . ($n > 1 ? ' ' . $n . ' parent accounts have no child yet.' : ''), 'A parent signed up and needs a child linked.'];
+        notice_owners($pdo, 'parent_new', 'New parent account', $say, 'academics/parents.php', 'new');
+        notice($pdo, 'parent_new', 'staff', notice_admins($pdo), 'New parent account', $say, ['admin' => 'academics/parents.php'], 'new');
+    } catch (Throwable $e) {
+        error_log('parent register notice: ' . $e->getMessage());
+    }
     reg_reply(true, 'Your account is ready. Taking you to sign in…');
 } catch (Throwable $e) {
     error_log('parent register: ' . $e->getMessage());

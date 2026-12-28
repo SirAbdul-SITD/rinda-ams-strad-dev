@@ -57,6 +57,8 @@ try {
         $stmt->execute([$staff_id, $type_id, $type_name, $date, $amount, $description]);
     }
 
+    hr_record_notice($pdo, [$staff_id], 'A penalty was added to your record: ' . $penalty_type['type_name'] . ', ' . date('j M Y', strtotime($date)) . '.', 'p' . $pdo->lastInsertId());
+
     echo json_encode([
         'success' => true,
         'message' => 'Penalty added successfully'

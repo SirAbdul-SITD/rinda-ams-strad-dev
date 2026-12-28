@@ -150,6 +150,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
       // Commit the transaction
       $pdo->commit();
+      require_once __DIR__ . '/../../includes/notices.php';
+      notice_owners($pdo, 'application_new', 'New application', 'A family applied for a place.', 'academics/application-status.php?ref=' . rawurlencode((string) $ref), (string) $ref);
 
 
       // Typed by the parent: escape before it goes into the HTML emails.

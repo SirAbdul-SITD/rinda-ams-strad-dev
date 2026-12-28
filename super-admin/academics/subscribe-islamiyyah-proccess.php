@@ -22,5 +22,9 @@ $result = islamiyyah_enrol($pdo, $student_id, $class_id, $days, (string) $curr_s
 if (!$result['success'] && strpos($result['message'], 'No Islamiyyah fees') === 0) {
     $result['message'] .= ' Add them under Administration > Islamiyyah first.';
 }
+if ($result['success']) {
+    require_once __DIR__ . '/../../includes/fee-ledger.php';
+    fee_notice_parents($pdo, $student_id, null, 'invoice', 'Islamiyyah enrolment', $result['name'] . ' was enrolled in Islamiyyah. New invoices: ₦' . number_format((float) $result['amount'], 2) . '.');
+}
 unset($result['name']);
 echo json_encode($result);

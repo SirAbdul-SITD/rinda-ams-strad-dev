@@ -6,6 +6,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/school-life.php';
+require_once __DIR__ . '/notices.php';
 
 /** Clubs this person may manage. */
 function clubs_mine(PDO $pdo, array $viewer): array
@@ -22,6 +23,102 @@ function clubs_students(PDO $pdo, int $clubId, string $status): array
     $st->execute([$clubId, $status]);
     return $st->fetchAll(PDO::FETCH_ASSOC);
 }
+
+// ---------- Notices ----------
+
+/** Tells students about their club. */
+function clubs_tell(PDO $pdo, array $ids, int $clubId, string $what, string $title, $body): void
+{
+    sp_push($pdo, $ids, $title, $body, 'dashboard/clubs.php#club' . $clubId, 'club_answer', $what . $clubId);
+}
+
+/** Tells the parents of these students. $text goes on after the child's name: " is now in Chess club." */
+function clubs_tell_parents(PDO $pdo, array $ids, int $clubId, string $text): void
+{
+    try {
+        $parents = notice_parents($pdo, $ids);
+        if (!$parents) {
+            return;
+        }
+        $s = [];
+        if (count($ids) === 1) {
+            $st = $pdo->prepare("SELECT TRIM(CONCAT(firstName, ' ', lastName)) AS name, admission_no FROM students WHERE id = ?");
+            $st->execute([(int) reset($ids)]);
+            $s = $st->fetch(PDO::FETCH_ASSOC) ?: [];
+        }
+        $no = (string) ($s['admission_no'] ?? '');
+        notice($pdo, 'child_club', 'parent', $parents, 'Club news', [($s['name'] ?? 'Your child') . $text, 'There is news about a club of your child.'],
+            $no !== '' ? 'dashboard/student.php?admission_no=' . rawurlencode($no) : 'dashboard/students.php', 'club' . $clubId . ($s ? '-' . (int) reset($ids) : ''));
+    } catch (Throwable $e) {
+        error_log('clubs, parents: ' . $e->getMessage());
+    }
+}
+
+/** Tells the members and their parents that the club meets at another time or place. */
+function clubs_tell_meets(PDO $pdo, array $club, string $meets, string $place): void
+{
+    $new = implode(', ', array_filter([$meets, $place], 'strlen'));
+    if ($new === '' || !(int) $club['status'] || ($meets === (string) $club['meets'] && $place === (string) $club['place'])) {
+        return;
+    }
+    $id = (int) $club['id'];
+    $ids = array_column(clubs_students($pdo, $id, 'member'), 'student_id');
+    clubs_tell($pdo, $ids, $id, 'meets', 'Club meeting changed', [$club['name'] . ' has a new time or place: ' . $new . '.', $club['name'] . ' has a new time or place.']);
+    clubs_tell_parents($pdo, $ids, $id, ' is in ' . $club['name'] . ', which has a new time or place: ' . $new . '.');
+}
+
+/** Tells a teacher that they were put in charge of a club, or taken off it; never the person who did it. */
+function clubs_tell_teacher(PDO $pdo, array $viewer, int $teacher, int $clubId, string $name, bool $in, int $asking = 0): void
+{
+    if ($teacher && ($viewer['kind'] === 'super-admin' || $teacher !== $viewer['id'])) {
+        $url = 'academics/clubs.php' . ($in ? '?club=' . $clubId : '');
+        notice($pdo, 'duty', 'staff', [$teacher], 'Club teacher', ($in ? 'You are now in charge of ' : 'You are no longer in charge of ') . $name . '.' . ($in && $asking ? ' ' . life_n($asking, 'student is', 'students are') . ' asking to join.' : ''),
+            ['staffs' => $url, 'admin' => $url], 'club' . $clubId);
+    }
+}
+
+/** Tells the teacher in charge that a student asks to join, or the office when nobody is in charge. */
+function clubs_tell_ask(PDO $pdo, array $club, string $student): void
+{
+    try {
+        $id = (int) $club['id'];
+        $n = clubs_asking($pdo, $id) - 1;
+        $body = [$student . ($n > 0 ? ' and ' . life_n($n, 'other student') . ' ask' : ' asks') . ' to join ' . $club['name'] . '.', 'A student asks to join ' . $club['name'] . '.'];
+        $url = 'academics/clubs.php?club=' . $id;
+        if ($t = clubs_teacher($pdo, $club)) {
+            notice($pdo, 'club_ask', 'staff', [$t], 'Club request', $body, ['staffs' => $url, 'admin' => $url], 'club' . $id);
+        } else {
+            notice($pdo, 'club_ask', 'staff', notice_admins($pdo), 'Club request', $body, ['admin' => $url], 'club' . $id);
+            notice_owners($pdo, 'club_ask', 'Club request', $body, $url, 'club' . $id);
+        }
+    } catch (Throwable $e) {
+        error_log('clubs, request: ' . $e->getMessage());
+    }
+}
+
+/** The teacher in charge, when they can sign in; otherwise 0. */
+function clubs_teacher(PDO $pdo, array $club): int
+{
+    $st = $pdo->prepare('SELECT * FROM staffs WHERE id = ? AND status = 1');
+    $st->execute([(int) $club['teacher_id']]);
+    $t = $st->fetch(PDO::FETCH_ASSOC);
+    return $t && ((int) ($t['privilege'] ?? 3) === 3 || (int) ($t['admin'] ?? 0) === 1) ? (int) $t['id'] : 0;
+}
+
+function clubs_asking(PDO $pdo, int $clubId): int
+{
+    return count(clubs_students($pdo, $clubId, 'asked'));
+}
+
+/** Every request was answered or taken back: its line leaves the bell. */
+function clubs_ask_over(PDO $pdo, int $clubId): void
+{
+    if (!clubs_asking($pdo, $clubId)) {
+        notice_drop($pdo, 'club_ask', 'club' . $clubId);
+    }
+}
+
+// ---------- Forms sent ----------
 
 function clubs_ui_post(PDO $pdo, array $viewer): void
 {
@@ -41,16 +138,23 @@ function clubs_ui_post(PDO $pdo, array $viewer): void
         if (($do === 'close' || $do === 'open') && $viewer['office']) {
             $pdo->prepare('UPDATE clubs SET status = ? WHERE id = ?')->execute([$do === 'open' ? 1 : 0, $id]);
             sp_log($pdo, $viewer, $do === 'open' ? 'Club opened' : 'Club closed', $club['name']);
+            if ((int) $club['status'] !== ($do === 'open' ? 1 : 0)) {
+                $ids = array_column(clubs_students($pdo, $id, 'member'), 'student_id');
+                $now = $do === 'open' ? ' is open again' : ' has stopped for now';
+                clubs_tell($pdo, $ids, $id, 'open', 'Club news', $club['name'] . $now . '.');
+                clubs_tell_parents($pdo, $ids, $id, ' is in ' . $club['name'] . ', which' . $now . '.');
+            }
             sp_back($here, $club['name'] . ($do === 'open' ? ' is open again.' : ' is closed. Students no longer see it; its members are kept.'));
         }
         if ($do === 'meets') {
             $pdo->prepare('UPDATE clubs SET meets = ?, place = ? WHERE id = ?')->execute([life_text('meets', 150) ?: null, life_text('place', 120) ?: null, $id]);
+            clubs_tell_meets($pdo, $club, life_text('meets', 150), life_text('place', 120));
             sp_back($here, 'Saved. Members see it on their clubs page.');
         }
         if ($do === 'accept' || $do === 'accept_all') {
             clubs_accept($pdo, $viewer, $club, $do === 'accept' ? life_id($_POST, 'member') : 0, $here);
         }
-        $st = $pdo->prepare("SELECT m.id, m.student_id, m.status, TRIM(CONCAT(s.firstName, ' ', s.lastName)) AS name FROM club_members m JOIN students s ON s.id = m.student_id WHERE m.id = ? AND m.club_id = ?");
+        $st = $pdo->prepare("SELECT m.id, m.student_id, m.status, m.role, TRIM(CONCAT(s.firstName, ' ', s.lastName)) AS name FROM club_members m JOIN students s ON s.id = m.student_id WHERE m.id = ? AND m.club_id = ?");
         $st->execute([life_id($_POST, 'member'), $id]);
         $m = $st->fetch(PDO::FETCH_ASSOC);
         if (!$m) {
@@ -63,11 +167,22 @@ function clubs_ui_post(PDO $pdo, array $viewer): void
                 sp_back($here, 'Nothing was changed: the student may have left or withdrawn just now.', 'warning');
             }
             sp_log($pdo, $viewer, $do === 'decline' ? 'Club request declined' : 'Club member removed', $club['name'] . ', student #' . $m['student_id']);
+            if ($do === 'decline') {
+                // The phone says the same for yes and no: it can be read by others.
+                clubs_tell($pdo, [$m['student_id']], $id, 'ask', 'Club request', ['Your request to join ' . $club['name'] . ' was not accepted. You can talk to the teacher in charge.', 'There is an answer to your request to join ' . $club['name'] . '.']);
+                clubs_ask_over($pdo, $id);
+            } else {
+                clubs_tell($pdo, [$m['student_id']], $id, 'ask', 'Club news', ['You are no longer in ' . $club['name'] . '. Ask the teacher in charge if you have a question.', 'There is news about ' . $club['name'] . '.']);
+                clubs_tell_parents($pdo, [$m['student_id']], $id, ' is no longer in ' . $club['name'] . '.');
+            }
             sp_back($here, $m['name'] . ($do === 'decline' ? ' was not accepted.' : ' is no longer a member.'));
         }
         if ($do === 'role') {
             $role = life_text('role', 60);
             $pdo->prepare("UPDATE club_members SET role = ? WHERE id = ? AND status = 'member'")->execute([$role !== '' ? $role : null, $m['id']]);
+            if ($role !== '' && $m['status'] === 'member' && $role !== (string) $m['role']) {
+                clubs_tell($pdo, [$m['student_id']], $id, 'role', 'Club news', ['You have a new role in ' . $club['name'] . ': ' . $role . '.', 'You have a new role in ' . $club['name'] . '.']);
+            }
             sp_back($here, $role !== '' ? $m['name'] . ': ' . $role . '.' : $m['name'] . ' has no role now.');
         }
     } catch (PDOException $e) {
@@ -107,6 +222,7 @@ function clubs_save(PDO $pdo, array $viewer, ?array $club): void
         $pdo->prepare('INSERT INTO clubs (name, about, meets, place, icon, teacher_id, classes, places, joining, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')->execute(array_merge($row, [date('Y-m-d H:i:s')]));
         $id = (int) $pdo->lastInsertId();
         sp_log($pdo, $viewer, 'Club added', $name);
+        clubs_tell_teacher($pdo, $viewer, $teacher, $id, $name, true);
         sp_back($viewer['self'] . '?club=' . $id, $name . ' is ready.' . ($row[8] ? ' Students of its classes can ask to join now.' : ''));
     }
     $id = (int) $club['id'];
@@ -123,6 +239,12 @@ function clubs_save(PDO $pdo, array $viewer, ?array $club): void
         sp_back($form, $why . ' Nothing was saved.', 'danger');
     }
     sp_log($pdo, $viewer, 'Club changed', $name);
+    clubs_tell_meets($pdo, ['name' => $name] + $club, (string) $row[2], (string) $row[3]);
+    if ($teacher !== (int) $club['teacher_id']) {
+        notice_drop($pdo, 'club_ask', 'club' . $id); // the new teacher reads below how many are asking
+        clubs_tell_teacher($pdo, $viewer, (int) $club['teacher_id'], $id, $name, false);
+        clubs_tell_teacher($pdo, $viewer, $teacher, $id, $name, true, (int) $club['asking']);
+    }
     sp_back($viewer['self'] . '?club=' . $id, 'Saved.');
 }
 
@@ -169,7 +291,11 @@ function clubs_accept(PDO $pdo, array $viewer, array $club, int $member, string 
     if (!$in) {
         sp_back($here, 'Nothing was changed: the student may have withdrawn just now.', 'warning');
     }
-    sp_push($pdo, array_keys($in), 'Welcome to ' . $club['name'], 'Your request to join was accepted.', 'dashboard/clubs.php');
+    $meets = implode(', ', array_filter([(string) $club['meets'], (string) $club['place']], 'strlen'));
+    $meets = $meets !== '' ? ' It meets: ' . $meets . '.' : '';
+    clubs_tell($pdo, array_keys($in), $id, 'ask', 'Club request', ['You are now in ' . $club['name'] . '.' . $meets, 'There is an answer to your request to join ' . $club['name'] . '.']);
+    clubs_tell_parents($pdo, array_keys($in), $id, ' is now in ' . $club['name'] . '.' . $meets);
+    clubs_ask_over($pdo, $id);
     sp_log($pdo, $viewer, 'Club members accepted', $club['name'] . ', ' . (count($in) === 1 ? 'student #' . key($in) : count($in) . ' students'));
     $left = $member ? 0 : $club['asking'] - count($in);
     sp_back($here, (count($in) === 1 ? reset($in) . ' is' : count($in) . ' students are') . ' now in the club.' . ($left > 0 ? ' It is full, so ' . life_n($left, 'request is', 'requests are') . ' still waiting.' : ''));

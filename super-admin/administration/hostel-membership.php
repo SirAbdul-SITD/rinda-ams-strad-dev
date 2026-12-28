@@ -65,8 +65,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'Hostel invoices created', 'administration/hostel-membership.php',
                         sprintf('%d invoices of ₦%s for %s, term %d', count($due), number_format($amount, 2), $curr_session, $term));
                     foreach ($due as $d) {
-                        fee_notice_parents($pdo, (int) $d['id'], null, 'invoice', 'New invoice: Hostel', fee_student_first($pdo, (int) $d['id']) . ': hostel fee for this term, ₦' . number_format($amount, 2) . '.');
+                        fee_notice_parents($pdo, (int) $d['id'], null, 'invoice', 'New invoice: Hostel', fee_student_first($pdo, (int) $d['id']) . ': hostel fee for this term, ₦' . number_format($amount, 2) . '.', false);
                     }
+                    require_once __DIR__ . '/../../includes/notices.php';
+                    fee_notice_phone($pdo, notice_parents($pdo, array_column($due, 'id')), 'invoice'); // once for each parent
                 }
             } catch (Throwable $e) {
                 if ($pdo->inTransaction()) {
@@ -80,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'checkout') {
         $id = (int) ($_POST['id'] ?? 0);
         try {
-            $st = $pdo->prepare("SELECT m.hostel_id, CONCAT(s.firstName, ' ', s.lastName) AS full_name FROM hostel_members m
+            $st = $pdo->prepare("SELECT m.student_id, m.hostel_id, CONCAT(s.firstName, ' ', s.lastName) AS full_name FROM hostel_members m
                 INNER JOIN students s ON s.id = m.student_id WHERE m.id = ? AND m.status = 'active'");
             $st->execute([$id]);
             $row = $st->fetch(PDO::FETCH_ASSOC);
@@ -89,6 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $pdo->prepare("UPDATE hostel_members SET status = 'checked_out', check_out = CURDATE() WHERE id = ?")->execute([$id]);
                 $hostelRecount([(int) $row['hostel_id']]);
+                fee_notice_parents($pdo, (int) $row['student_id'], null, 'hostel', 'Checked out of the hostel', $row['full_name'] . ' was checked out of the school hostel today.');
                 $flash = ['type' => 'success', 'message' => $row['full_name'] . ' checked out of the hostel.'];
             }
         } catch (PDOException $e) {
@@ -146,6 +149,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         ->execute([$studentId, $hostelId, $roomId, $curr_session, $term, $checkIn]);
                     $hostelRecount([$hostelId]);
                     $flash = ['type' => 'success', 'message' => 'Student assigned to hostel.'];
+                }
+                if ($flash['type'] === 'success') {
+                    fee_notice_parents($pdo, $studentId, null, 'hostel', 'Hostel place', fee_student_first($pdo, $studentId) . ' has a place in ' . $hostel['hostel_name']
+                        . ($room ? ', room ' . $room['room_number'] : '') . ', from ' . date('j M Y', strtotime($checkIn)) . '.');
                 }
             } catch (PDOException $e) {
                 error_log('hostel-membership add failed: ' . $e->getMessage());

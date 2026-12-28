@@ -28,4 +28,8 @@ if ($chk['errors']) {
     exit;
 }
 hr_leave_save($pdo, $sid, $cat, $start, $end, $chk['days'], $note);
+hr_notify_staff($pdo, $sid, 'Leave request recorded for you',
+    "The school has recorded {$chk['category']} for you (" . hr_leave_span($start, $end, $chk['days']) . '). It is waiting for a decision.',
+    'leave_answer', 'Leave recorded', 'The school recorded leave for you.');
+unset($_SESSION['attention_cache']);
 echo json_encode(['success' => true, 'message' => 'Leave request recorded.']);

@@ -1,5 +1,6 @@
 <?php
-// Academics > Student portal. The page itself: includes/library-ui.php
+// The library moved to E-learning. Old links and bookmarks still work.
 require __DIR__ . '/../settings.php';
-require_once __DIR__ . '/../../includes/student-school.php';
-sp_school_page('super-admin', 'library');
+$q = (string) ($_SERVER['QUERY_STRING'] ?? '');
+header('Location: ../lms/library.php' . ($q !== '' ? '?' . $q : ''));
+exit;

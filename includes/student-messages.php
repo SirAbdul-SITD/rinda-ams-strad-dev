@@ -93,13 +93,13 @@ if (!function_exists('smsg_teachers')) {
             throw $e;
         }
         if (!$fromStudent) {
-            sp_push($pdo, $ids, 'New message from a teacher', 'Open the app to read it.', 'dashboard/messages.php?teacher=' . $staffId);
+            sp_push($pdo, $ids, 'New message from a teacher', 'Open the app to read it.', 'dashboard/messages.php?teacher=' . $staffId, 'student_message', 't' . $staffId);
             return count($ids);
         }
         try {
-            require_once __DIR__ . '/push.php';
-            push_note($pdo, 'staff', [$staffId], 'New message from a student', 'Open the app to read it.',
-                ['staffs' => 'academics/student-messages.php?student=' . $ids[0], 'admin' => 'academics/student-messages.php'], 'student-messages');
+            require_once __DIR__ . '/notices.php';
+            $url = 'academics/student-messages.php?student=' . $ids[0]; // the teacher answers there in both portals
+            notice($pdo, 'message_from_student', 'staff', [$staffId], 'Message from a student', [$name . ' wrote to you.', 'Open the app to read it.'], ['staffs' => $url, 'admin' => $url], 's' . $ids[0]);
         } catch (Throwable $e) {
             error_log('smsg push: ' . $e->getMessage()); // a notice never stops the message
         }

@@ -181,7 +181,7 @@ if (!function_exists('release_page')) {
     <form method="post" class="card shadow mb-4" id="relForm"><div class="card-body">
       <?= $csrf ?>
       <h5 class="mb-1"><?= $h($when) ?></h5>
-      <p class="text-muted"><?= $p['needed'] ? 'Parents see only the classes marked Released.' . ($p['portal'] ? ' Students with the student portal see the same results at the same time.' : '') : 'Parents can already see these results. Use the button to tell them the report cards are ready.' ?>
+      <p class="text-muted"><?= $p['needed'] ? 'Parents see only the classes marked Released.' . ($p['portal'] ? ' Students with the student portal see the same results at the same time, and are told.' : '') : 'Parents can already see these results. Use the button to tell them the report cards are ready.' ?>
         A child's Islamiyyah results go out with their main class.</p>
       <div class="custom-control custom-checkbox mb-3"><input type="checkbox" class="custom-control-input" id="relAll"><label class="custom-control-label" for="relAll">Tick all classes with results</label></div>
       <table class="table table-hover table-stack" data-title="Class" data-sum="Status,Pupils with results">

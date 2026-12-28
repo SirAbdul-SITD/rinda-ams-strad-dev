@@ -3,7 +3,7 @@
 require __DIR__ . '/../settings.php';
 student_need('clubs');
 require_once __DIR__ . '/../csrf-check.php';
-require_once __DIR__ . '/../../includes/school-life.php';
+require_once __DIR__ . '/../../includes/clubs-ui.php';
 require_once __DIR__ . '/../../includes/ui.php';
 
 $classId = (int) $student['class_id'];
@@ -13,13 +13,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $do = (string) ($_POST['do'] ?? '');
     $text = '';
     $done = '';
+    $asked = null; // the club, when this is a new request
     if (!csrf_ok()) {
         $text = 'Your session expired. Please try again.';
     } else {
         try {
             $now = date('Y-m-d H:i:s');
             if ($do === 'ask') {
-                $text = life_tx($pdo, static function () use ($pdo, $id, $user_id, $classId, $now): string {
+                $text = life_tx($pdo, static function () use ($pdo, $id, $user_id, $classId, $now, &$asked): string {
+                    $asked = null;
                     $st = $pdo->prepare('SELECT * FROM clubs WHERE id = ? FOR UPDATE');
                     $st->execute([$id]);
                     $c = $st->fetch(PDO::FETCH_ASSOC);
@@ -35,17 +37,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         return 'This club is full.';
                     }
                     // A member who presses an old button stays a member.
-                    $pdo->prepare("INSERT INTO club_members (club_id, student_id, status, updated_at) VALUES (?, ?, 'asked', ?)
-                        ON DUPLICATE KEY UPDATE updated_at = IF(status IN ('member', 'asked'), updated_at, VALUES(updated_at)), role = IF(status = 'member', role, NULL), status = IF(status = 'member', status, 'asked')")
-                        ->execute([$id, $user_id, $now]);
+                    $st = $pdo->prepare("INSERT INTO club_members (club_id, student_id, status, updated_at) VALUES (?, ?, 'asked', ?)
+                        ON DUPLICATE KEY UPDATE updated_at = IF(status IN ('member', 'asked'), updated_at, VALUES(updated_at)), role = IF(status = 'member', role, NULL), status = IF(status = 'member', status, 'asked')");
+                    $st->execute([$id, $user_id, $now]);
+                    $asked = $st->rowCount() ? $c : null; // 0: a member, or asked already
                     return '';
                 });
                 $done = 'You asked to join. The teacher in charge will answer.';
+                if ($text === '' && $asked) {
+                    clubs_tell_ask($pdo, $asked, $full_name);
+                }
             } elseif ($do === 'withdraw' || $do === 'leave') {
                 $st = $pdo->prepare("UPDATE club_members SET status = 'left', role = NULL, updated_at = ? WHERE club_id = ? AND student_id = ? AND status = ?");
                 $st->execute([$now, $id, $user_id, $do === 'leave' ? 'member' : 'asked']);
                 $text = $st->rowCount() ? '' : ($do === 'leave' ? 'You are not a member of that club.' : 'The teacher has already answered your request.');
                 $done = $do === 'leave' ? 'You left the club.' : 'You took your request back.';
+                if ($text === '' && $do === 'withdraw') {
+                    clubs_ask_over($pdo, $id);
+                } elseif ($text === '' && ($c = life_clubs($pdo, 'c.id = ?', [$id])[$id] ?? null)) {
+                    $url = 'academics/clubs.php?club=' . $id;
+                    notice($pdo, 'club_ask', 'staff', [clubs_teacher($pdo, $c)], 'Club news', [$full_name . ' left ' . $c['name'] . '.', 'A student left ' . $c['name'] . '.'], ['staffs' => $url, 'admin' => $url], 'left' . $id . '-' . $user_id);
+                    clubs_tell_parents($pdo, [$user_id], $id, ' left ' . $c['name'] . '.');
+                }
             }
         } catch (PDOException $e) {
             error_log('student clubs: ' . $e->getMessage());
