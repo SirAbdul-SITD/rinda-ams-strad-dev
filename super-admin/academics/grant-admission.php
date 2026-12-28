@@ -66,6 +66,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // The applicant may already be a pupil: admitted from another application, or added by
     // hand. Ask before making a second record for the same child.
     $app = $pdo->query("SELECT * FROM applications WHERE id = $applicationId")->fetch(PDO::FETCH_ASSOC) ?: [];
+    if ($app && (trim((string) ($app['student_firstName'] ?? '')) === '' || (int) ($app['class_id'] ?? 0) === 0)) {
+      $pdo->rollBack();
+      echo json_encode(['success' => false, 'message' => 'This form has no name or class for the child yet. Ask the family to finish it first.']);
+      exit;
+    }
     if (empty($_POST['allow_duplicate']) && $app) {
       $same = $pdo->prepare("SELECT admission_no FROM students WHERE LOWER(TRIM(firstName)) = LOWER(TRIM(?)) AND LOWER(TRIM(lastName)) = LOWER(TRIM(?)) AND dob = ? LIMIT 1");
       $same->execute([(string) ($app['student_firstName'] ?? ''), (string) ($app['student_lastName'] ?? ''), (string) ($app['student_dob'] ?? '')]);
@@ -172,13 +177,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             // $term is reused below, so keep the school's current term.
             $firstTerm = max(1, min(3, (int) $term));
             require_once __DIR__ . '/../../includes/fee-totals.php';
-            $doneTypes = []; // a fee that is listed twice for the class is charged once, as in Create Invoices
+            $doneTypes = []; // a fee that is listed twice for the class is charged once a term, as in Create Invoices
             foreach ($students as $student) {
               $typeKey = fee_name_key((string) $student['type']);
-              if (isset($doneTypes[$typeKey])) {
-                continue;
-              }
-              $doneTypes[$typeKey] = true;
               $student_id = $student['id'];
               $student_name = $student['full_name'];
               $class_id = $student['class_id'];
@@ -198,9 +199,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $payment_term = $index + 1;
 
                 // Nothing for terms that are over, and no empty invoices (as in Create invoices).
-                if ($payment_term < $firstTerm || (float) $amount <= 0) {
+                if ($payment_term < $firstTerm || (float) $amount <= 0 || isset($doneTypes[$typeKey . '|' . $payment_term])) {
                   continue;
                 }
+                $doneTypes[$typeKey . '|' . $payment_term] = true;
 
                 $invoice_ref = new_invoice_ref($pdo);
 

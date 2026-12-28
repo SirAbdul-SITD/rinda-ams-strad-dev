@@ -20,10 +20,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['add_hostel']) || iss
       $st->execute([$editId]);
       $was = $st->fetchColumn();
       // Fewer places than children is refused only when the number is being lowered, so an old record can still be edited.
-      $st = $pdo->prepare("SELECT h.capacity, (SELECT COUNT(*) FROM hostel_members m INNER JOIN students s ON s.id = m.student_id AND s.status = 1
-          WHERE m.hostel_id = h.id AND m.status = 'active' AND m.session = ? AND m.term = ?) FROM hostels h WHERE h.id = ?");
-      $st->execute([$curr_session, $term, $editId]);
-      [$places, $full] = array_map('intval', $st->fetch(PDO::FETCH_NUM) ?: [0, 0]);
+      try {
+        $st = $pdo->prepare("SELECT h.capacity, (SELECT COUNT(*) FROM hostel_members m INNER JOIN students s ON s.id = m.student_id AND s.status = 1
+            WHERE m.hostel_id = h.id AND m.status = 'active' AND m.session = ? AND m.term = ?) FROM hostels h WHERE h.id = ?");
+        $st->execute([$curr_session, $term, $editId]);
+        [$places, $full] = array_map('intval', $st->fetch(PDO::FETCH_NUM) ?: [0, 0]);
+      } catch (PDOException $e) {
+        // no Hostel membership on this database yet
+      }
     }
     // Two hostels with one name cannot be told apart; an old pair may still be edited in its other fields.
     $same = $pdo->prepare('SELECT 1 FROM hostels WHERE TRIM(hostel_name) = ? AND id <> ? LIMIT 1');
@@ -90,15 +94,24 @@ if (!empty($_SESSION['hostel_flash'])) {
 
 // All hostels, with the children who live there this term. A child who has left the school
 // but was never checked out does not live there any more: counted apart, so the office can put it right.
+// A school that has never used Hostel membership keeps seeing the numbers it typed before.
+$counted = false;
+try {
+  $counted = (bool) $pdo->query('SELECT 1 FROM hostel_members LIMIT 1')->fetchColumn();
+} catch (PDOException $e) {
+  // no Hostel membership on this database yet
+}
 $hostels = [];
 $total_boys = $total_girls = $left = 0;
 try {
-  $stmt = $pdo->prepare("SELECT h.*, COALESCE(m.living, 0) AS living, COALESCE(m.gone, 0) AS gone FROM hostels h
+  $stmt = !$counted ? $pdo->query('SELECT h.*, COALESCE(h.current_students, 0) AS living, 0 AS gone FROM hostels h ORDER BY h.hostel_name') : $pdo->prepare("SELECT h.*, COALESCE(m.living, 0) AS living, COALESCE(m.gone, 0) AS gone FROM hostels h
       LEFT JOIN (SELECT hm.hostel_id, SUM(s.status = 1) AS living, SUM(COALESCE(s.status, 0) <> 1) AS gone
                  FROM hostel_members hm INNER JOIN students s ON s.id = hm.student_id
                  WHERE hm.status = 'active' AND hm.session = ? AND hm.term = ? GROUP BY hm.hostel_id) m ON m.hostel_id = h.id
       ORDER BY h.hostel_name");
-  $stmt->execute([$curr_session, $term]);
+  if ($counted) {
+    $stmt->execute([$curr_session, $term]);
+  }
   $hostels = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
   error_log('hostel.php fetch: ' . $e->getMessage());
@@ -276,7 +289,7 @@ if ($typed !== null) {
                   </div>
                 <?php endif; ?>
 
-                <p class="text-muted">The children are counted from <a href="hostel-membership.php">Hostel membership</a> for this term.
+                <p class="text-muted"><?php if ($counted): ?>The children are counted from <a href="hostel-membership.php">Hostel membership</a> for this term.<?php else: ?>These are the numbers typed earlier. Put the children in their hostels under <a href="hostel-membership.php">Hostel membership</a> and they are counted for you.<?php endif; ?>
                   <?php if ($left): ?><?= $left ?> <?= $left === 1 ? 'child who has left the school is' : 'children who have left the school are' ?> not counted, but still checked in there. Check them out to free the bed.<?php endif; ?></p>
 
                 <div class="card shadow">

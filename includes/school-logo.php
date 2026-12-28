@@ -74,7 +74,7 @@ if (!function_exists('school_logo_files')) {
     {
         static $known = [];
         $f = school_logo_copy($portal);
-        return $known[$f] ??= @md5_file(school_logo_root() . '/' . $f) === 'ccd283e4893c986d36a01d9d43670bfd' && !school_is_first();
+        return $known[$f] ??= @md5_file(school_logo_root() . '/' . $f) === '23fcf578ccb36a015171866f94c06d1b' && !school_is_first();
     }
 
     /** The address to print for the logo: the one given, or the plain drawing. */

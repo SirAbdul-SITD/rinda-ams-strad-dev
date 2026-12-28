@@ -247,7 +247,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             foreach ($rows as $n => $cells) {
                 $r = array_fill_keys(array_keys(IMPORT_COLUMNS), '');
                 foreach ($map as $i => $k) {
-                    $r[$k] = trim((string) ($cells[$i] ?? ''));
+                    $r[$k] = student_text((string) ($cells[$i] ?? ''), $k === 'address');
                 }
                 [$r, $errors, $notes, $twinNote] = $checkRow($r, $seenAdm, $seenChild, $n + 2);
                 if ($errors) { // a line that is not imported does not make the next one a double

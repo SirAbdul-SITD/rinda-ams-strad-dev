@@ -34,10 +34,15 @@ function membership_enroll(PDO $pdo, array $cfg, int $plan_id, int $student_id, 
     $per_term = $cfg['per_term'] ?? true;
     $table = $cfg['table'];
 
+    require_once __DIR__ . '/../../includes/service-plans.php';
+    $locked = false;
     try {
+        $locked = service_lock($pdo, $student_id); // two people enrolling the same child at once
+        if (!$locked) {
+            return ['type' => 'error', 'message' => 'Please try again in a moment.'];
+        }
         $kind = (string) ($cfg['kind'] ?? '');
         if ($kind !== '' && $kind !== 'shuttle') {
-            require_once __DIR__ . '/../../includes/service-plans.php';
             $st = $pdo->prepare("SELECT TRIM(CONCAT(firstName, ' ', lastName)) FROM students WHERE id = ?");
             $st->execute([$student_id]);
             $name = $st->fetchColumn() ?: 'That student';
@@ -47,6 +52,16 @@ function membership_enroll(PDO $pdo, array $cfg, int $plan_id, int $student_id, 
             if (service_already_subscribed($pdo, $kind, $plan_id, $student_id, $session, $term, (string) ($cfg['extra']['duration'] ?? ''))) {
                 return ['type' => 'error', 'message' => "$name is already on this plan."
                     . (in_array($kind, ['breakfast', 'lunch'], true) ? ' Mark it as paid before you add it again.' : '')];
+            }
+            if (in_array($kind, ['iep', 'shadow'], true)) { // a plan for the term and another for the year would be charged twice
+                $o = $pdo->prepare("SELECT term, duration FROM `$table` WHERE student_id = ? AND session = ? AND term <= ?");
+                $o->execute([$student_id, $session, $term]);
+                foreach ($o->fetchAll(PDO::FETCH_ASSOC) as $m) {
+                    $len = service_length($kind, $m['duration']);
+                    if ($len === 'session' || ($len === 'term' && (int) $m['term'] === $term)) {
+                        return ['type' => 'error', 'message' => "$name already has $label for this term. Remove that enrolment first if the plan is wrong."];
+                    }
+                }
             }
         } else {
             $sql = "SELECT id FROM `$table` WHERE student_id = ? AND session = ?" . ($per_term ? ' AND term = ?' : '');
@@ -76,6 +91,10 @@ function membership_enroll(PDO $pdo, array $cfg, int $plan_id, int $student_id, 
     } catch (PDOException $e) {
         error_log("membership_enroll($table): " . $e->getMessage());
         return ['type' => 'error', 'message' => 'Unable to enroll the student. Please try again.'];
+    } finally {
+        if ($locked) {
+            service_lock($pdo, $student_id, false);
+        }
     }
 }
 

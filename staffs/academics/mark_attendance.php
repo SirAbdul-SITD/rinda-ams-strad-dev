@@ -40,7 +40,7 @@ function attendance_day(PDO $pdo, string $session, string $date): array
     $terms = [];
     $start = '';
     try {
-        $st = $pdo->prepare("SELECT start_date, end_date FROM academic_terms WHERE session = ? AND start_date > '1000-01-01' AND end_date >= start_date ORDER BY start_date");
+        $st = $pdo->prepare("SELECT term_id, start_date, end_date FROM academic_terms WHERE session = ? AND start_date > '1000-01-01' AND end_date >= start_date ORDER BY start_date");
         $st->execute([$session]);
         $terms = $st->fetchAll(PDO::FETCH_ASSOC);
         $st = $pdo->prepare('SELECT start_date FROM sessions WHERE session = ?');
@@ -50,7 +50,8 @@ function attendance_day(PDO $pdo, string $session, string $date): array
     } catch (PDOException $e) {
         // the dates are not set up on this database
     }
-    if ($terms && ($start === '' || $terms[0]['start_date'] < $start)) {
+    // Without a start of the year, only the First Term's date can stand in for it.
+    if ($terms && ($start === '' ? (int) $terms[0]['term_id'] === 1 : $terms[0]['start_date'] < $start)) {
         $start = $terms[0]['start_date'];
     }
     if ($start !== '' && $date < $start) {
@@ -158,6 +159,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
         $message = '<div class="alert alert-danger">Your session expired and nothing was cleared. Please try again.</div>';
     } elseif (!in_array($class_id, $classIds, true) || $clear === null) {
         $message = '<div class="alert alert-danger">You can only clear a day of your own classes.</div>';
+    } elseif (attendance_day($pdo, (string) $curr_session, $clear)['no'] !== '') {
+        $message = '<div class="alert alert-danger">That day belongs to an earlier academic year, so it cannot be cleared.</div>';
     } else {
         $name = (string) (array_column($classes, 'class', 'id')[$class_id] ?? '');
         $nice = date('l, j F Y', strtotime($clear));
@@ -352,7 +355,7 @@ foreach ($students as $i => $student) {
             <button type="submit" class="btn btn-primary">Save attendance</button>
           </div>
         </form>
-        <?php if ($marked): ?>
+        <?php if ($marked && attendance_day($pdo, (string) $curr_session, $selDate)['no'] === ''): ?>
         <form method="post" id="attClear" class="mt-3">
           <input type="hidden" name="action" value="clear_day">
           <input type="hidden" name="class_id" value="<?= $selClass ?>">

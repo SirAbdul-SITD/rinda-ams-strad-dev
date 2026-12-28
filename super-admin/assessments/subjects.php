@@ -112,6 +112,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
 
 
                     if (count($subjects) === 0) {
+                      echo '<p class="text-center text-muted py-3 mb-0">No subjects yet. Add them under Academics &gt; Subjects.</p>';
                     } else {
                       ?>
                       <!-- table -->

@@ -283,7 +283,7 @@ try {
 
                         <div class="mb-3">
                           <p class="small text-muted mb-2">Total amount</p>
-                          <p class="h1 mb-0 text-nowrap"><?= fee_money($totalExpenses) ?></p>
+                          <p class="h1 mb-0"><?= fee_money($totalExpenses) ?></p>
                         </div>
 
                         <div>
@@ -311,7 +311,7 @@ try {
                           </span>
                           <div class="mb-3">
                             <p class="small text-muted mb-0">This Month</p>
-                            <p class="h5 mb-0 text-nowrap"><?= fee_money($monthlyExpenses) ?></p>
+                            <p class="h5 mb-0"><?= fee_money($monthlyExpenses) ?></p>
                           </div>
                           <div>
                             <p class="small text-muted mb-0">Transactions</p>

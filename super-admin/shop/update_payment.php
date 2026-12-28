@@ -29,7 +29,11 @@ try {
         $say(false, 'This cannot be saved until the Database update has been run (Settings > Database update).', 422);
     }
     // order_date moves with every change of the row, so keep it as it is.
-    $pdo->prepare('UPDATE orders SET payment = ?, order_date = order_date WHERE id = ?')->execute([$payment, (int) $order['id']]);
+    $up = $pdo->prepare('UPDATE orders SET payment = ?, order_date = order_date WHERE id = ? AND payment <=> ?');
+    $up->execute([$payment, (int) $order['id'], $order['payment']]);
+    if ($up->rowCount() !== 1) { // pressed twice, or somebody else was first: the parent is told once
+        $say(true, 'This order was changed a moment ago. Load the page again to see it.');
+    }
     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Order payment changed', 'shop/orders.php', $order['order_ref'] . ': ' . $order['payment'] . ' to ' . $payment);
     if (shop_payment_unpaid($order['payment'])) { // the order confirmation promises the parent this news
         require_once __DIR__ . '/order-notify.php';

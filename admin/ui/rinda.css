@@ -573,6 +573,7 @@ html[data-theme="dark"] .hero .btn-primary{color:#16181e}
 .is-wide :is(table.dataTable,table.keep-last) th:last-child:not(:only-child),.is-wide :is(table.dataTable,table.keep-last) td:last-child:not(:only-child):not([colspan]){position:sticky;right:calc(-1*var(--wide-pad,0px));z-index:1;background:var(--surface);box-shadow:-1px 0 0 var(--border)}
 .is-wide :is(table.dataTable,table.keep-last) td:last-child:has(.dropdown-menu.show){z-index:3}
 .is-wide :is(table.dataTable,table.keep-last) thead th:last-child:not(:only-child){background:var(--surface-2)}
+@media screen and (min-width:768px){.is-wide>:is(table.dataTable,table.keep-last){display:table;overflow:visible}}
 /* while there are more columns to scroll to, a shadow falls on what goes under it */
 .is-wide.has-more :is(table.dataTable,table.keep-last) th:last-child:not(:only-child),.is-wide.has-more :is(table.dataTable,table.keep-last) td:last-child:not(:only-child):not([colspan]){box-shadow:-1px 0 0 var(--border),-10px 0 12px -6px rgba(0,0,0,.18)}
 html[data-theme="dark"] .is-wide.has-more :is(table.dataTable,table.keep-last) th:last-child:not(:only-child),html[data-theme="dark"] .is-wide.has-more :is(table.dataTable,table.keep-last) td:last-child:not(:only-child):not([colspan]){box-shadow:-1px 0 0 var(--border-2),-10px 0 12px -6px rgba(0,0,0,.7)}

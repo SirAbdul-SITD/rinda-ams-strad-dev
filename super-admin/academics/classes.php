@@ -116,6 +116,7 @@
                     $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                     if (count($classes) === 0) {
+                      echo '<p class="text-center text-muted py-3 mb-0">No classes yet.</p>';
                     } else {
                       ?>
                         <table class="table datatables" id="dataTable-1">

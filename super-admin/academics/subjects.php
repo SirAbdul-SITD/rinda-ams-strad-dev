@@ -166,6 +166,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; require_once __DIR
 
 
                     if (count($subjects) === 0) {
+                      echo '<p class="text-center text-muted py-3 mb-0">No subjects yet.</p>';
                     } else {
                       ?>
                       <!-- table -->

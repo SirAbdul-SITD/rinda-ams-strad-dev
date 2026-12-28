@@ -69,7 +69,7 @@ if (!function_exists('phone_tidy')) {
             return [];
         }
         $st = $pdo->prepare("SELECT id, TRIM(CONCAT(firstName, ' ', COALESCE(lastName, ''))) AS name, email, phoneNumber, COALESCE(status, 1) = 1 AS active FROM parents
-            WHERE REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phoneNumber, ' ', ''), '-', ''), '(', ''), ')', ''), '.', '') LIKE ? ORDER BY active DESC, id");
+            WHERE REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phoneNumber, ' ', ''), '-', ''), '(', ''), ')', ''), '.', ''), '/', ''), '–', ''), '—', '') LIKE ? ORDER BY active DESC, id");
         $st->execute(['%' . substr($key, -7) . '%']);
         return array_values(array_filter($st->fetchAll(PDO::FETCH_ASSOC), static fn($p) => phone_key((string) $p['phoneNumber']) === $key));
     }

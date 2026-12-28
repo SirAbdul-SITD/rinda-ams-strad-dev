@@ -92,20 +92,27 @@ if (!function_exists('admission_letter_places')) {
         foreach (preg_split('/\n\s*\n/', trim(str_replace(["\r\n", "\r"], "\n", $text))) as $para) {
             $lines = [];
             foreach (explode("\n", $para) as $line) {
-                $skip = false;
-                $html = preg_replace_callback('/\{([a-z_]+)\}/i', static function ($m) use ($values, &$skip) {
-                    $k = strtolower($m[1]);
-                    if (!array_key_exists($k, $values)) {
-                        return $m[0];
+                // Only the sentence with nothing to show is left out: a line can be a whole paragraph.
+                $parts = [];
+                foreach (preg_split('/(?<=[.!?])\s+/u', trim($line)) ?: [trim($line)] as $sentence) {
+                    $skip = false;
+                    $html = preg_replace_callback('/\{([a-z_]+)\}/i', static function ($m) use ($values, &$skip) {
+                        $k = strtolower($m[1]);
+                        if (!array_key_exists($k, $values)) {
+                            return $m[0];
+                        }
+                        $v = trim((string) $values[$k]);
+                        $skip = $skip || $v === '';
+                        $v = $m[1] === strtoupper($m[1]) ? mb_strtoupper($v) : $v;
+                        $h = htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+                        return $k === 'parent_portal' && preg_match('~^https?://~i', $v) ? "<a href='$h'>$h</a>" : $h;
+                    }, htmlspecialchars($sentence, ENT_QUOTES, 'UTF-8'));
+                    if (!$skip) {
+                        $parts[] = $html;
                     }
-                    $v = trim((string) $values[$k]);
-                    $skip = $skip || $v === '';
-                    $v = $m[1] === strtoupper($m[1]) ? mb_strtoupper($v) : $v;
-                    $h = htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
-                    return $k === 'parent_portal' && preg_match('~^https?://~i', $v) ? "<a href='$h'>$h</a>" : $h;
-                }, htmlspecialchars(trim($line), ENT_QUOTES, 'UTF-8'));
-                if (!$skip) {
-                    $lines[] = $html;
+                }
+                if ($parts) {
+                    $lines[] = implode(' ', $parts);
                 }
             }
             $para = trim(implode('<br>', $lines));

@@ -822,7 +822,8 @@ if (!function_exists('asg_ensure')) {
     function asg_for_student(PDO $pdo, array $k): array
     {
         $q = $pdo->prepare("SELECT a.*, sb.subject, CONCAT(t.first_name, ' ', t.last_name) AS teacher, x.status AS my_status, x.score AS my_score, x.comment AS my_comment,
-                    u.id AS sub_id, u.file_name AS sub_name, u.note AS sub_note, u.submitted_at AS sub_at
+                    u.id AS sub_id, u.file_name AS sub_name, u.note AS sub_note, u.submitted_at AS sub_at,
+                    EXISTS (SELECT 1 FROM assignment_scores z WHERE z.assignment_id = a.id AND z.marked_by IS NOT NULL) AS recorded
                FROM assignments a JOIN subjects sb ON sb.id = a.subject_id LEFT JOIN staffs t ON t.id = a.teacher_id
                LEFT JOIN assignment_scores x ON x.assignment_id = a.id AND x.student_id = ?
                LEFT JOIN assignment_submissions u ON u.assignment_id = a.id AND u.student_id = ?

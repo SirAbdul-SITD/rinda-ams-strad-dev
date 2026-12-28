@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/fee-receipt.php';
+require_once __DIR__ . '/../../includes/school-logo.php';
 
 $inv = fee_receipt_load($pdo, (int) ($_GET['id'] ?? 0));
 $own = false;

@@ -121,7 +121,7 @@ $item = static function (array $a, string $group) use ($pdo, $user_id, $said, $f
       <?php else: ?><a class="hw-open" href="homework-file.php?id=<?= $id ?>&amp;mine=1" target="_blank" rel="noopener"><?= sp_h($sub['file_name'] ?: 'Open the file') ?></a><?php endif; ?>
       <?php if ((string) $sub['note'] !== ''): ?><div class="text-muted hw-text">Note: <?= sp_h($sub['note']) ?></div><?php endif; ?>
       <?php if ($group !== 'marked'): ?>
-        <form method="post" action="homework.php?hw=<?= $id ?>" autocomplete="off" class="mt-2" onsubmit="return confirm('<?= $typed !== null ? 'Take this work back? Your teacher will no longer see it. Your answer stays here, so that you can change it and hand it in again.' : 'Take this file back? Your teacher will no longer see it, and it is removed from here. You will need to choose it again.' ?>')"><?= $hidden ?><button class="btn btn-secondary" name="action" value="take-back">Take back</button></form>
+        <form method="post" action="homework.php?hw=<?= $id ?>" autocomplete="off" class="mt-2" onsubmit="return confirm('<?= $typed !== null ? 'Take this work back? Your teacher will no longer see it. Your answer stays in the box until you sign out, so change it and hand it in again now.' : 'Take this file back? Your teacher will no longer see it, and it is removed from here. You will need to choose it again.' ?>')"><?= $hidden ?><button class="btn btn-secondary" name="action" value="take-back">Take back</button></form>
       <?php endif; ?>
     </div>
   <?php elseif ($group === 'handed'): ?>

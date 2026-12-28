@@ -146,7 +146,7 @@ rinda_ui_menu();
                 <textarea class="form-control" id="sign" name="sign" rows="3" maxlength="500"><?= $h($sign) ?></textarea>
               </div>
               <details class="fold mb-3" open><summary>Places that are filled in for each child</summary>
-                <p class="text-muted small mb-2">Tap one to put it in the letter. A line is left out when its place has nothing to show, for example when there are no fees. In capitals, like {SCHOOL}, the words come in capitals.</p>
+                <p class="text-muted small mb-2">Tap one to put it in the letter. A sentence is left out when its place has nothing to show, for example when there are no fees. In capitals, like {SCHOOL}, the words come in capitals.</p>
                 <?php foreach (admission_letter_places() as $k => $what): ?>
                   <div class="d-flex align-items-center mb-2"><button type="button" class="btn btn-sm btn-secondary mr-2" data-place="{<?= $k ?>}">{<?= $k ?>}</button><span class="small"><?= $h($what) ?></span></div>
                 <?php endforeach; ?>

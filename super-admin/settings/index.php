@@ -122,7 +122,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $oldKey = (string) ($row['curr_session'] ?? '') . '|' . (int) ($row['term_id'] ?? 0);
     $newKey = $in['curr_session'] . '|' . $in['term_id'];
-    if ($hasTermDays && $newKey !== $oldKey && ($_POST['days_for'] ?? '') !== $newKey) {
+    $ending = null; // the days just typed for the term that is ending, when another term is chosen in the same save
+    if ($newKey !== $oldKey && ($_POST['days_for'] ?? '') === $oldKey) {
+        $ending = [$in['days_opened'], $in['days_closed']];
+    } elseif (is_string($_POST['days_ending'] ?? null) && preg_match('/^(\d{0,3})\|(\d{0,3})$/D', $_POST['days_ending'], $m) && max((int) $m[1], (int) $m[2]) <= 366) {
+        $ending = [$m[1], $m[2]];
+    }
+    // (A school that has not chosen its first term yet has no term that is ending.)
+    if ($hasTermDays && $newKey !== $oldKey && trim((string) ($row['curr_session'] ?? '')) !== '' && ($_POST['days_for'] ?? '') !== $newKey) {
         // The boxes still hold the days of the term that is ending: the new term starts with its own.
         foreach (['days_opened', 'days_closed'] as $k) {
             $in[$k] = (string) ($termRows[$newKey][$k] ?? '');
@@ -323,6 +330,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($newKey !== $oldKey && $oldSession !== '' && $oldTerm > 0) {
                     // Moving to another term: the days typed so far stay with the term that is ending.
                     $had = [$row['days_opened'] ?? null, $row['days_closed'] ?? null];
+                    if ($ending) {
+                        $had = [$ending[0] === '' ? $had[0] : (int) $ending[0], $ending[1] === '' ? $had[1] : (int) $ending[1]];
+                        $pdo->prepare('UPDATE academic_terms SET days_opened = COALESCE(?, days_opened), days_closed = COALESCE(?, days_closed) WHERE session = ? AND term_id = ?')
+                            ->execute([$ending[0] === '' ? null : (int) $ending[0], $ending[1] === '' ? null : (int) $ending[1], $oldSession, $oldTerm]);
+                    }
                     $pdo->prepare('UPDATE academic_terms SET days_opened = COALESCE(days_opened, ?), days_closed = COALESCE(days_closed, ?) WHERE session = ? AND term_id = ?')
                         ->execute([$had[0], $had[1], $oldSession, $oldTerm]);
                     $st = $pdo->prepare('SELECT COUNT(*) FROM academic_terms WHERE session = ? AND term_id = ?');
@@ -505,6 +517,7 @@ rinda_ui_menu();
               </div>
               <?php if ($hasTermDays): ?>
               <input type="hidden" name="days_for" id="days_for" value="<?= $h($in['curr_session'] . '|' . $in['term_id']) ?>">
+              <input type="hidden" name="days_ending" id="days_ending">
               <?php if ($earlier): ?>
               <details class="more-info" id="earlierTerms"<?= $errors && !empty($daysToSave) ? ' open' : '' ?>>
                 <summary>Earlier terms</summary>
@@ -715,6 +728,8 @@ $(function () {
       var was = $('#days_for').val(), key = $('#curr_session').val() + '|' + $('#term_id').val();
       if (key === was) return;
       typed[was] = [$('#days_opened').val(), $('#days_closed').val()];
+      var f = $('#schoolSettingsForm'), now = typed[f.data('session') + '|' + f.data('term')];
+      if (now) $('#days_ending').val(now.join('|'));
       var d = typed[key] || TERM_DAYS[key] || ['', ''];
       $('#days_opened').val(d[0] === null ? '' : d[0]);
       $('#days_closed').val(d[1] === null ? '' : d[1]);

@@ -46,7 +46,7 @@ $box = static function (string $col, string $label, string $type = 'text', strin
   } elseif ($type === 'area') {
     $out .= "<textarea $attr rows=\"2\">" . $h($student[$col]) . '</textarea>';
   } else {
-    $value = $col === 'dob' ? student_dob_iso((string) $student['dob']) : (string) $student[$col];
+    $value = $col === 'dob' ? student_dob_iso((string) $student['dob']) : student_text((string) $student[$col]); // one line, as the server compares it
     $out .= "<input $attr type=\"$type\" value=\"" . $h($value) . "\" $more>";
   }
   return $out . ($help !== '' ? '<small class="form-text text-muted">' . $help . '</small>' : '') . '</div>';

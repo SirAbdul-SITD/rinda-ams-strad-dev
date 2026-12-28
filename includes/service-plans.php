@@ -244,6 +244,27 @@ if (!function_exists('service_plans_by_child')) {
     /** Save the subscription a parent has just been quoted. False when it is already there. */
     function service_subscribe(PDO $pdo, string $kind, array $quote, int $studentId, int $parentId, string $session, int $term): bool
     {
+        if (!service_lock($pdo, $studentId)) {
+            return false;
+        }
+        try {
+            return service_subscribe_now($pdo, $kind, $quote, $studentId, $parentId, $session, $term);
+        } finally {
+            service_lock($pdo, $studentId, false);
+        }
+    }
+
+    /** One enrolment of a child at a time, from the office and the parents' portal: takes the lock, or gives it back. */
+    function service_lock(PDO $pdo, int $studentId, bool $take = true): bool
+    {
+        // The name is for the whole server, so the database's name is in it.
+        $st = $pdo->prepare($take ? "SELECT GET_LOCK(LEFT(CONCAT('svc_', ?, '_', DATABASE()), 64), 10)" : "SELECT RELEASE_LOCK(LEFT(CONCAT('svc_', ?, '_', DATABASE()), 64))");
+        $st->execute([$studentId]);
+        return (int) $st->fetchColumn() === 1;
+    }
+
+    function service_subscribe_now(PDO $pdo, string $kind, array $quote, int $studentId, int $parentId, string $session, int $term): bool
+    {
         [, $table, $col] = service_kinds()[$kind];
         if (service_already_subscribed($pdo, $kind, (int) $quote['id'], $studentId, $session, $term, (string) ($quote['duration'] ?? ''))) {
             return false;

@@ -134,7 +134,7 @@
                             <td><?= htmlspecialchars($student['firstName'] . ' ' . $student['lastName'], ENT_QUOTES, 'UTF-8') ?></td>
 
                             <!-- Conventional -->
-                            <td>
+                            <td data-search="<?= htmlspecialchars((string) ($cmClassName[(int) ($student['class_id'] ?? 0)] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                                 <select class="form-control select1" required name="class_id" form="cm-main-<?= (int) $student['id'] ?>">
                                   <?php
                                   $Class = (int) ($student['class_id'] ?? 0);
@@ -167,7 +167,7 @@
                             </td>
 
                             <!-- Islamiyyah -->
-                            <td>
+                            <td data-search="<?= htmlspecialchars((string) ($cmClassName[(int) ($student['2ndClass_id'] ?? 0)] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                                 <select class="form-control select1" required name="class_id" form="cm-isl-<?= (int) $student['id'] ?>">
                                   <?php
                                   $secondClass = (int) ($student['2ndClass_id'] ?? 0);

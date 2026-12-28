@@ -96,6 +96,7 @@ if (!function_exists('release_page')) {
             $p['hold'] = release_hold($pdo);
             $p['needed'] = release_needed($pdo, $p['session'], $p['term'], $p['hold']);
             $p['classes'] = release_classes($pdo, $p['session'], $p['term']);
+            $p['blank_waits'] = result_blank_waits($pdo, $p['session'], $p['term']);
             $p['missing'] = release_missing($pdo, $p['session'], $p['term']);
             $p['waiting'] = release_waiting($pdo, $p['session'], $p['term']);
             $p['over'] = is_scalar($_GET['check'] ?? null) && isset($p['classes'][(int) $_GET['check']]) ? (int) $_GET['check'] : 0;
@@ -173,7 +174,7 @@ if (!function_exists('release_page')) {
         <?php endif; ?>
         <?php if ($miss['exam']): ?>
         <h6 class="mb-1">Pupils without an exam mark</h6>
-        <p class="text-muted">They have C.A. marks here. The exam shows a dash on the report card, and the total there is the C.A. alone<?= result_blank_waits($pdo, $p['session'], $p['term']) ? ', without a grade. The subject is left out of the average and position until the exam mark is typed. Type 0 for a pupil who scored 0' : '' ?>.</p>
+        <p class="text-muted">They have C.A. marks here. The exam shows a dash on the report card, and the total there is the C.A. alone<?= $p['blank_waits'] ? ', without a grade. The subject is left out of the average and position until the exam mark is typed. Type 0 for a pupil who scored 0' : '' ?>.</p>
         <table class="table table-hover mb-4"><thead><tr><th>Subject</th><th>Pupils</th><th>Action</th></tr></thead>
           <tbody><?php foreach ($miss['exam'] as $sid => $x): ?><tr><td><?= $h($x['subject']) ?></td><td><?= $h(implode(', ', $x['names'])) ?></td><td><?= $open($sid) ?></td></tr><?php endforeach; ?></tbody></table>
         <?php endif; ?>

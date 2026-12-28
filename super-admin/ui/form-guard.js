@@ -9,13 +9,19 @@
   var ASK = "What you typed on this page is not saved yet. Leave without saving?";
   function state(f) {
     return Array.prototype.map.call(f.elements, function (e) {
-      if (/^(hidden|submit|button|reset|image|fieldset|output)$/.test(e.type)) return "";
+      if (/^(hidden|submit|button|reset|image|fieldset|output)$/.test(e.type) || /^(how|kind)$/.test(e.name)) return ""; /* how, kind: only which boxes to show */
       return e.type === "checkbox" || e.type === "radio" ? (e.checked ? "1" : "0") : e.value;
     }).join("\u0001");
   }
   function forms() { return Array.prototype.slice.call(doc.querySelectorAll("form[data-guard]")); }
   function saved(f, s) { was.set(f, s); f.setAttribute("data-guard", ""); }
-  forms().forEach(function (f) { was.set(f, state(f)); });
+  function look() { forms().forEach(function (f) { was.set(f, state(f)); }); }
+  look();
+  /* After Back the browser puts the typed words back once the page has loaded: that is how this page opened. */
+  window.addEventListener("load", function () {
+    var n = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (n && n.type === "back_forward") setTimeout(look, 0);
+  });
   function open(but) {
     return forms().filter(function (f) { return f !== but && was.has(f) && (f.getAttribute("data-guard") === "unsaved" || was.get(f) !== state(f)); });
   }

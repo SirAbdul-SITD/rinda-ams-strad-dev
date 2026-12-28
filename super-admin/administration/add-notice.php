@@ -211,11 +211,11 @@ try {
         exit;
     }
 
-    // The same notice sent twice by a double press or a slow connection: keep the first, tell people once.
-    $st = $pdo->prepare('SELECT 1 FROM notices WHERE subject = ? AND content = ? AND start_date = ? AND date_posted > NOW() - INTERVAL 2 MINUTE LIMIT 1');
+    // The same notice sent twice by a double press, or again because emailing everybody took too long for the browser: keep the first, tell people once.
+    $st = $pdo->prepare('SELECT 1 FROM notices WHERE subject = ? AND content = ? AND start_date = ? AND date_posted > NOW() - INTERVAL 60 MINUTE LIMIT 1');
     $st->execute([$subject, $content, $startDate]);
     if ($st->fetchColumn()) {
-        $_SESSION['notice_flash'] = 'This notice was added a moment ago. It was not added or sent again.';
+        $_SESSION['notice_flash'] = 'This notice was already added in the last hour. It was not added or sent again.';
         echo json_encode(['success' => true, 'message' => $_SESSION['notice_flash']]);
         exit;
     }

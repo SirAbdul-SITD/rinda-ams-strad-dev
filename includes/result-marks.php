@@ -269,7 +269,7 @@ if (!function_exists('result_ca_pick')) {
     }
 
     /**
-     * Pupils (active) whose report card has all its marks: some marks, none of them a C.A. without its exam mark, and no
+     * Pupils (active) with marks and no exam mark missing: some marks, none of them a C.A. without its exam mark, and no
      * subject without marks in their class. 'no_exam' counts those with a missing exam mark, once exams have started that term.
      * @return array{done: int, no_exam: int}
      */

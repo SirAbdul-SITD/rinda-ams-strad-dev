@@ -181,7 +181,7 @@ require __DIR__ . '/../includes/page-top.php';
 
         <div class="stats is-4">
           <?= dash_kpi('Subjects with marks', "$markedSubjects of $totalSubjects", $pct($markedSubjects, $totalSubjects) . '% started', 'edit-3', 'primary', 'subjects.php', $pct($markedSubjects, $totalSubjects)) ?>
-          <?= dash_kpi('Students with all marks', "{$allMarks['done']} of $activeStudents", $studentsMarked . ' have some marks', 'users', 'info', 'students.php', $pct($allMarks['done'], $activeStudents)) ?>
+          <?= dash_kpi('No exam mark missing', "{$allMarks['done']} of $activeStudents", $studentsMarked . ' have some marks', 'users', 'info', 'students.php', $pct($allMarks['done'], $activeStudents)) ?>
           <?= dash_kpi('Report-card details', "$infoDone of $activeStudents", 'Attendance, remarks and signatures', 'file-text', 'success', 'add-remarks.php', $pct($infoDone, $activeStudents)) ?>
           <?= dash_kpi('No teacher', number_format($noTeacher), $noTeacher ? 'Assign them below' : 'Every subject has a teacher', 'user-x', $noTeacher ? 'warning' : 'success', '#subjects') ?>
         </div>

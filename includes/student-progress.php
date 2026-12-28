@@ -189,7 +189,7 @@ if (!function_exists('sp_badges')) {
     function sp_term_homework(PDO $pdo, array $student, string $session, int $term): array
     {
         require_once __DIR__ . '/assignments.php';
-        $n = ['time' => 0, 'late' => 0, 'missing' => 0, 'unknown' => 0, 'due' => 0];
+        $n = ['time' => 0, 'late' => 0, 'missing' => 0, 'unknown' => 0, 'due' => 0, 'left' => 0]; // left: of the unknown, those where the teacher has recorded the class
         try {
             asg_ensure($pdo);
             foreach (asg_for_student($pdo, $student) as $a) {
@@ -201,7 +201,9 @@ if (!function_exists('sp_badges')) {
                 } elseif ($a['sub_id']) {
                     $n[$a['due_date'] && substr((string) $a['sub_at'], 0, 10) > $a['due_date'] ? 'late' : 'time']++;
                 } else {
-                    $n[$a['due_date'] && $a['due_date'] < date('Y-m-d') ? 'unknown' : 'due']++;
+                    $over = $a['due_date'] && $a['due_date'] < date('Y-m-d');
+                    $n[$over ? 'unknown' : 'due']++;
+                    $n['left'] += $over && $a['recorded'] ? 1 : 0;
                 }
             }
         } catch (Throwable $e) {

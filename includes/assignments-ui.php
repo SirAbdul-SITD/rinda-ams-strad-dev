@@ -291,7 +291,7 @@ if (!function_exists('asg_ui_post')) {
         $staffId = $viewer['kind'] === 'staff' ? (int) $viewer['id'] : null;
         $d = $_SESSION['asg_draft'] ?? [];
         unset($_SESSION['asg_draft']);
-        $v = $d + ($row ?? []) + ['max_score' => 10, 'email_parents' => $row ? '' : '1'];
+        $v = $d + ($d ? ['email_parents' => ''] : []) + ($row ?? []) + ['max_score' => 10, 'email_parents' => $row ? '' : '1'];
         $subjects = asg_subjects($pdo, $staffId);
         // C.A. columns for every class in the subject list, so the picker can follow the subject.
         $ca = [];
