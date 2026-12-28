@@ -447,6 +447,10 @@ CREATE TABLE IF NOT EXISTS `class_promotion_map` (
 CALL rinda_add_column('staffs', 'privilege', 'INT(11) NOT NULL DEFAULT 3');
 -- Settings > School: days the school was closed this term (report cards).
 CALL rinda_add_column('general_settings', 'days_closed', 'INT(11) DEFAULT NULL');
+-- Settings > School & Term: the same two numbers kept per term, so the report
+-- cards of an earlier term show that term's own days.
+CALL rinda_add_column('academic_terms', 'days_opened', 'INT(11) DEFAULT NULL');
+CALL rinda_add_column('academic_terms', 'days_closed', 'INT(11) DEFAULT NULL');
 
 -- Settings > Payments & links: details that used to be typed into emails
 -- and pages. Filled with the values in use before, so nothing changes until

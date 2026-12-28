@@ -53,6 +53,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($dup->fetchColumn()) {
                 throw new RuntimeException("$name already exists.");
             }
+            // Two years can't run at the same time. Dates saved before are left alone: only new or changed ones are checked.
+            $was = $pdo->prepare('SELECT start_date, end_date FROM sessions WHERE id = ?');
+            $was->execute([$id]);
+            $was = $was->fetch(PDO::FETCH_ASSOC) ?: ['start_date' => '', 'end_date' => ''];
+            if ($start !== '' && $end !== '' && [$start, $end] !== [substr((string) $was['start_date'], 0, 10), substr((string) $was['end_date'], 0, 10)]) {
+                $hit = $pdo->prepare('SELECT session, start_date, end_date FROM sessions WHERE id <> ? AND start_date <= ? AND end_date >= ? ORDER BY start_date LIMIT 1');
+                $hit->execute([$id, $end, $start]);
+                if ($x = $hit->fetch(PDO::FETCH_ASSOC)) {
+                    throw new RuntimeException("These dates overlap $x[session], which runs from " . date('j M Y', strtotime($x['start_date'])) . ' to ' . date('j M Y', strtotime($x['end_date'])) . '. Change the dates.');
+                }
+            }
             if ($id > 0) {
                 $old = $pdo->prepare('SELECT session FROM sessions WHERE id = ?');
                 $old->execute([$id]);

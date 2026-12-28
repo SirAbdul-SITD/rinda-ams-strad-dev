@@ -78,6 +78,8 @@ return static function (DemoBuilder $d): void {
     $soFar = count($d->schoolDays($cur['start'], min($today, $add($cur['start'], 88))));
     $d->update('general_settings', ['days_opened' => $soFar], ['id' => 1]);
     foreach (array_merge([$cur], array_reverse(array_slice($d->terms, 0, -1))) as $i => $t) {
+        $opened = $t['current'] ? $soFar : count($d->schoolDays($t['start'], $t['end']));
+        $d->update('academic_terms', ['days_opened' => $opened, 'days_closed' => 0], ['session' => $t['session'], 'term_id' => $t['term']]);
         $here = $gone = [];
         foreach ($sets[$i] as $r) {
             $kid = $r['student_id'];
@@ -85,7 +87,7 @@ return static function (DemoBuilder $d): void {
             $gone[$kid] = ($gone[$kid] ?? 0) + ($r['status'] === 'Present' ? 0 : 1);
         }
         foreach ($here as $kid => $days) {
-            $days = $t['current'] && $days + $gone[$kid] <= $soFar ? $days : max(1, $soFar - $gone[$kid]);
+            $days = $days + $gone[$kid] <= $opened ? $days : max(1, $opened - $gone[$kid]);
             $d->update('result_info', ['days_present' => (string) $days], ['student_id' => $kid, 'session' => $t['session'], 'term' => (string) $t['term']]);
         }
     }
