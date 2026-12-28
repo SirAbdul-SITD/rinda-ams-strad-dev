@@ -145,6 +145,10 @@ if ($application_info['status'] == 'Initiated') {
   <link rel="stylesheet" href="css/app-light.css" id="lightTheme">
   <link rel="stylesheet" href="css/app-dark.css" id="darkTheme" disabled>
   <style>
+    .text-muted {
+      color: #5c677d !important;
+    }
+
     .card {
       border-radius: 8px;
     }
