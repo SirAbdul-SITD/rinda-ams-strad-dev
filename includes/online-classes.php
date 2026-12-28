@@ -16,7 +16,7 @@
  *                                        Throws OcError with the text to show. Call it only for a POST with a good form token, then:
  *   oc_go($link)                         sends the browser there and ends. Put the button in <form method="post" target="_blank" rel="noopener noreferrer">.
  *   oc_soon($pdo, $student)              rows that are on now or start within the hour (home page, number on the menu)
- *   oc_bell_student($pdo, $student)      the same as lines for student_news()['items']
+ *   oc_bell_lines($rows)                 those rows as lines for student_news()['items']
  *   oc_bell_parent($pdo, $parentId)      the same as items for parent_notif_items(), for all children
  * Each class row: id, title, subject, class, teacher, starts_at, ends_at, minutes, host, weekly (bool), joined (bool),
  *   state     soon | open (may join, not started) | live | ended | cancelled
@@ -316,9 +316,9 @@ if (!function_exists('oc_ready')) {
         return ($r['state'] === 'live' ? 'On now, until ' . date('g:ia', $r['ends_at']) : 'Starts ' . oc_when($r['starts_at'])) . ($r['teacher'] !== '' ? ' · ' . $r['teacher'] : '');
     }
 
-    function oc_bell_student(PDO $pdo, array $student): array
+    function oc_bell_lines(array $rows): array
     {
-        return array_map(static fn($r) => ['video', $r['can'] ? 'danger' : 'warning', 'Online class: ' . ($r['subject'] ?: $r['title']), oc_bell_text($r), 'online-classes.php#class' . $r['id']], oc_soon($pdo, $student));
+        return array_map(static fn($r) => ['video', $r['can'] ? 'danger' : 'warning', 'Online class: ' . ($r['subject'] ?: $r['title']), oc_bell_text($r), 'online-classes.php#class' . $r['id']], $rows);
     }
 
     function oc_bell_parent(PDO $pdo, int $parentId): array

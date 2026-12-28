@@ -4,9 +4,10 @@
  * Read once for each page. Each part fails quietly, so a missing table only leaves that part out.
  */
 require_once __DIR__ . '/student-portal.php';
+require_once __DIR__ . '/online-classes.php';
 
 if (!function_exists('student_news')) {
-    /** ['homework' => rows to hand in, 'tests' => rows open now, 'messages' => [unread rows], 'items' => list for the bell] */
+    /** ['online' => online classes on now or soon, 'homework' => rows to hand in, 'tests' => rows open now, 'messages' => [unread rows], 'items' => list for the bell] */
     function student_news(PDO $pdo, int $id): array
     {
         static $kept = [];
@@ -22,7 +23,7 @@ if (!function_exists('student_news')) {
             }
         };
         $me = $GLOBALS['student'] ?? sp_student($pdo, $id);
-        $out = ['homework' => [], 'tests' => [], 'messages' => [], 'items' => []];
+        $out = ['online' => [], 'homework' => [], 'tests' => [], 'messages' => [], 'items' => []];
         if (!$me) {
             return $out;
         }
@@ -52,6 +53,8 @@ if (!function_exists('student_news')) {
                 return $st->fetchAll(PDO::FETCH_ASSOC);
             });
         }
+        $out['online'] = $try(static fn() => oc_soon($pdo, $me));
+        $out['items'] = oc_bell_lines($out['online']);
         foreach (array_slice($out['tests'], 0, 4) as $t) {
             $out['items'][] = ['edit-3', 'warning', 'Test: ' . $t['title'], trim($t['subject'] . ' · ' . (int) $t['minutes'] . ' minutes' . ($t['closes_at'] ? ' · closes ' . date('D j M, g:ia', (int) $t['closes_at']) : ''), ' ·'), 'tests.php'];
         }
@@ -73,7 +76,7 @@ if (!function_exists('student_news')) {
     function student_counts(PDO $pdo, int $id): array
     {
         $n = student_news($pdo, $id);
-        return ['homework' => count($n['homework']), 'tests' => count($n['tests']), 'messages' => count($n['messages'])];
+        return ['online' => count($n['online']), 'homework' => count($n['homework']), 'tests' => count($n['tests']), 'messages' => count($n['messages'])];
     }
 
     function student_bell_dot(PDO $pdo, int $id): string

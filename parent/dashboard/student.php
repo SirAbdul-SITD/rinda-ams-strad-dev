@@ -73,6 +73,7 @@ if ($portalOpen) {
   $pinFlash = $_SESSION['student_pin_flash'] ?? null;
 }
 unset($_SESSION['student_pin_flash']); // a PIN is shown once
+require_once __DIR__ . '/../../includes/online-classes.php';
 $page_title = ($name ?: 'My child') . ' | ' . ($SCH['name'] ?? 'Rinda');
 ?>
 <!doctype html>
@@ -100,6 +101,7 @@ $page_title = ($name ?: 'My child') . ' | ' . ($SCH['name'] ?? 'Rinda');
               ['assignments.php', 'clipboard', 'Homework'],
               ['attendance.php?child=' . $student_id, 'check-square', 'Attendance'],
               ['timetable.php', 'clock', 'Timetable'],
+              ...($student['status'] == 1 && oc_ready($pdo) ? [['online-classes.php#child' . $student_id, 'video', 'Online classes']] : []),
             ] as [$href, $icon, $label]): ?>
               <a href="<?= $h($href) ?>"><span class="row-ico"><i class="fe fe-<?= $icon ?>" aria-hidden="true"></i></span><?= $h($label) ?></a>
             <?php endforeach; ?>

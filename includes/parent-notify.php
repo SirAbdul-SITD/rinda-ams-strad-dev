@@ -2,13 +2,15 @@
 /**
  * The bell on every parent page: unread school messages, help requests the
  * school has answered, fee news (payments, discounts, extra charges, new
- * invoices; cleared when the parent opens that child's invoices), and homework due in the next few days that hasn't been
+ * invoices; cleared when the parent opens that child's invoices), online classes on now or soon, and homework due in the next few days that hasn't been
  * handed in. Each check fails quietly (a missing table just skips it) and the
  * result is cached in the session for a minute.
  *
  * Item: ['level' => 'danger'|'warning'|'info', 'icon' => feather name,
  *        'title' => short line, 'text' => detail, 'href' => page in parent/dashboard/, 'when' => datetime|null]
  */
+
+require_once __DIR__ . '/online-classes.php';
 
 if (!function_exists('parent_notif_items')) {
     function parent_notif_items(PDO $pdo, int $parentId, bool $fresh = false): array
@@ -88,6 +90,12 @@ if (!function_exists('parent_notif_items')) {
                 'href' => 'assignments.php#hw-' . (int) $a['id'] . '-' . (int) $a['sid'],
                 'title' => $cut(trim($a['firstName'] . ': ' . $a['title']), 70),
                 'text' => trim(($a['subject'] ? $a['subject'] . ' homework ' : 'Homework ') . $due)];
+        }
+
+        try {
+            array_push($items, ...oc_bell_parent($pdo, $parentId)); // online classes on now or starting soon
+        } catch (Throwable $e) {
+            error_log('parent bell, online classes: ' . $e->getMessage());
         }
 
         $order = ['danger' => 0, 'warning' => 1, 'info' => 2];

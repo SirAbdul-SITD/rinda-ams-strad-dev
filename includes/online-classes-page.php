@@ -31,7 +31,7 @@ function oc_page_row(array $r, array $student, bool $byParent = false, string $c
     $over = $r['state'] === 'ended';
     $badge = ['live' => ['success', 'On now'], 'open' => ['info', 'Starting soon'], 'cancelled' => ['danger', 'Cancelled']][$r['state']] ?? null;
     $about = array_filter([$childName, $r['subject'], $r['class'] !== (string) $student['class'] ? $r['class'] : '', $r['teacher']]);
-    $out = '<li class="oc-row' . ($r['state'] === 'live' ? ' is-now' : '') . '" id="class' . $r['id'] . ($kid ? '-' . $kid : '') . '" data-starts="' . ($r['can'] || $r['state'] === 'soon' ? max(0, $r['opens_in'] + OC_EARLY) : 0) . '">'
+    $out = '<li class="oc-row' . ($r['state'] === 'live' ? ' is-now' : '') . '" id="class' . $r['id'] . ($kid ? '-' . $kid : '') . '" data-starts="' . max(0, $r['starts_at'] - time()) . '">'
         . '<span class="row-ico' . ($r['can'] ? ' is-accent' : '') . '"><i class="fe fe-video' . ($r['state'] === 'cancelled' ? '-off' : '') . '" aria-hidden="true"></i></span>'
         . '<span class="row-main"><strong>' . sp_h($r['title']) . '</strong><small>' . sp_h(implode(' · ', $about)) . '</small>'
         . '<small class="oc-time">' . ucfirst(oc_when($r['starts_at'])) . ' to ' . date('g:ia', $r['ends_at']) . '</small></span>'
@@ -56,7 +56,7 @@ function oc_page_row(array $r, array $student, bool $byParent = false, string $c
 }
 
 /** A list of classes; those after the first $show wait behind "Show more". */
-function oc_page_rows(array $list, array $student, bool $byParent, int $show = 6): string
+function oc_page_rows(array $list, array $student, bool $byParent, int $show = 4): string
 {
     $rows = array_map(static fn($r) => oc_page_row($r, $student, $byParent), $list);
     $more = array_slice($rows, $show);
@@ -67,17 +67,18 @@ function oc_page_rows(array $list, array $student, bool $byParent, int $show = 6
 /** Today, coming and past classes of one student. */
 function oc_page_blocks(array $classes, array $student, bool $byParent = false): string
 {
+    [$h, $end] = $byParent ? ['<h3>', '</h3>'] : ['<h2>', '</h2>']; // a parent's page has the child's name above
     $next = array_values(array_filter($classes['next'], static fn($r) => $r['state'] !== 'cancelled'))[0] ?? null;
     if (!$classes['today'] && !$classes['next'] && !$classes['past']) {
         return '<section class="block">' . ui_empty('No online classes yet', 'A class shows here as soon as a teacher sets one.', 'video') . '</section>';
     }
-    $out = '<section class="block"><header class="block-head"><h3>Today</h3></header>'
+    $out = '<section class="block"><header class="block-head">' . $h . 'Today' . $end . '</header>'
         . ($classes['today'] ? oc_page_rows($classes['today'], $student, $byParent) : ui_empty('No online class today', $next ? 'The next one is ' . oc_when($next['starts_at']) . '.' : 'Nothing is planned at the moment.', 'video')) . '</section>';
     if ($classes['next']) {
-        $out .= '<section class="block"><header class="block-head"><h3>Coming</h3></header>' . oc_page_rows($classes['next'], $student, $byParent) . '</section>';
+        $out .= '<section class="block"><header class="block-head">' . $h . 'Coming' . $end . '</header>' . oc_page_rows($classes['next'], $student, $byParent) . '</section>';
     }
     if ($classes['past']) {
-        $out .= '<section class="block"><header class="block-head"><h3>Past classes</h3></header>' . oc_page_rows($classes['past'], $student, $byParent) . '</section>';
+        $out .= '<section class="block"><header class="block-head">' . $h . 'Past classes' . $end . '</header>' . oc_page_rows($classes['past'], $student, $byParent) . '</section>';
     }
     return $out;
 }
