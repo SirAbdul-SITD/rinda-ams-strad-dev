@@ -1,5 +1,5 @@
 <?php
-// Where the test page (includes/js/student-test.js) sends answers: saves them, hands in, and says how many seconds are left.
+// Where the test page (student/js/student-test.js) sends answers: saves them, hands in, and says how many seconds are left.
 require __DIR__ . '/../settings.php';
 student_need('tests');
 require_once __DIR__ . '/../csrf-check.php';

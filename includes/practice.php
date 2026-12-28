@@ -10,7 +10,7 @@
  * The browser gets the questions without the right answers; marking is done here, and the answers are shown when the round is finished.
  * A timed round has ends_at; when that is over it is finished the next time anybody looks, as in includes/cbt.php.
  *
- * quiz_page() is the page itself. The online tests (student/dashboard/test.php) and the practice rounds both use it, with includes/js/student-test.js.
+ * quiz_page() is the page itself. The online tests (student/dashboard/test.php) and the practice rounds both use it, with student/js/student-test.js.
  */
 declare(strict_types=1);
 
@@ -498,7 +498,7 @@ function quiz_page(array $o): void
     <div class="qz-end qz-card"><h2 tabindex="-1" id="qzEndTitle"></h2><p id="qzEndText"></p><div id="qzEndButton"></div></div>
   </div>
 </main>
-<script src="../../includes/js/student-test.js?v=<?= (int) filemtime(__DIR__ . '/js/student-test.js') ?>"></script>
+<script src="../js/student-test.js?v=<?= (int) filemtime(__DIR__ . "/../student/js/student-test.js") ?>"></script>
 </body>
 </html>
 <?php
