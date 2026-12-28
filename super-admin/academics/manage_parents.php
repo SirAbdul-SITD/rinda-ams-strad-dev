@@ -151,6 +151,10 @@ $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
               </div>
             </div>
 
+            <?php if (!empty($_SESSION['parent_flash'])): ?>
+              <div class="alert alert-success" role="status"><?= $h($_SESSION['parent_flash']) ?></div>
+              <?php unset($_SESSION['parent_flash']); ?>
+            <?php endif; ?>
             <div class="collapse<?= $parents ? '' : ' show' ?>" id="linkParent">
               <section class="block">
                 <header class="block-head"><h2>Link existing parent</h2></header>
