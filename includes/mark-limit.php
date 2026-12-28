@@ -602,6 +602,12 @@ HTML;
       pick.addEventListener('change', function () { show(); try { localStorage.setItem('marks-column', pick.value ? title(pick.value) : ''); } catch (e) { /* not remembered */ } });
       try { var kept = localStorage.getItem('marks-column'); all.call(pick.options).forEach(function (o) { if (o.value && o.textContent === kept) pick.value = o.value; }); } catch (e) { /* not remembered */ }
       table.classList.add('mark-grid');
+      if (all.call(table.rows[0].cells).some(function (c) { return /^exams\b/i.test(c.textContent.trim()); })) {
+        var hint = document.createElement('p');
+        hint.className = 'text-muted small mb-2';
+        hint.textContent = 'Leave the exam box empty until the mark is known. Type 0 for a score of 0.';
+        (table.closest('.table-responsive') || table).insertAdjacentElement('beforebegin', hint);
+      }
       all.call(table.querySelectorAll(FORM + ' input[data-over]')).forEach(function (i) { limit(get(i.form)); });
       show();
 

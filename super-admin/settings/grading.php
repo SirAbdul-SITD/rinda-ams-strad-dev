@@ -8,6 +8,7 @@ $activePage = 'grading';
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/grading.php';
+require_once __DIR__ . '/../../includes/result-marks.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -157,7 +158,9 @@ rinda_ui_menu();
           <div class="card shadow mb-4">
             <div class="card-body">
               <h5 class="card-title mb-1">Subject total</h5>
-              <p class="text-muted small">Each subject total is the student's best C.A. scores plus the exam.</p>
+              <p class="text-muted small">Each subject total is the student's best C.A. scores plus the exam.<?php if ($from = result_blank_from($pdo)): ?>
+                An empty exam box means the mark is not entered yet: the subject gets no grade and is left out of the average and position until it is typed. Type 0 for a student who scored 0.
+                This applies from <?= $h([1 => 'First Term', 'Second Term', 'Third Term'][$from['term']] . ' ' . $from['session']) ?>; report cards of earlier terms stay as they were.<?php endif; ?></p>
               <div class="form-inline">
                 <label for="ca_best_count" class="mr-2">Count the best</label>
                 <input type="number" class="form-control mr-2" style="width:90px" id="ca_best_count" name="ca_best_count"

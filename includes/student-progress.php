@@ -128,7 +128,7 @@ if (!function_exists('sp_badges')) {
 
     /**
      * Marks by subject for some terms, with the same sums as the report card (best C.A.s + exam). The caller passes released terms only
-     * (parent_result_terms). Returns the terms in the same order; those without marks are left out:
+     * (parent_result_terms). Returns the terms in the same order; those without marks (or with C.A. marks only) are left out:
      * ['session', 'term', 'class', 'average', 'subjects' => [name in small letters => ['name', 'total', 'grade', 'second' => class name of an Islamiyyah subject or '']]]
      * The average is of the main class, as on the school's own report card.
      */
@@ -136,6 +136,7 @@ if (!function_exists('sp_badges')) {
     {
         require_once __DIR__ . '/grading.php';
         require_once __DIR__ . '/result-class.php';
+        require_once __DIR__ . '/result-marks.php';
         $scale = grading_scale($pdo);
         $best = grading_best_ca($pdo);
         $st = $pdo->prepare('SELECT m.subject_id, m.mark, t.assessment_type FROM assessment_marks m JOIN assessment_types t ON t.assessment_id = m.assessment_id
@@ -160,9 +161,10 @@ if (!function_exists('sp_badges')) {
                     $name->execute([$class]);
                     $second = (string) $name->fetchColumn();
                 }
+                $waits = result_exam_waits($pdo, $class, $session, $term);
                 foreach (result_subjects($pdo, $class, $session, $term, (int) $student['id']) as $s) {
                     $sid = (int) $s['id'];
-                    if (!isset($ca[$sid]) && !isset($exam[$sid])) {
+                    if (!isset($exam[$sid]) && ($waits || !isset($ca[$sid]))) { // no marks, or not finished yet
                         continue;
                     }
                     $c = $ca[$sid] ?? [];

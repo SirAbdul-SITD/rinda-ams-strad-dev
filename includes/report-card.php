@@ -418,7 +418,8 @@ if (!function_exists('rf_ready')) {
         for ($t = 1; $t <= $term; $t++) {
             $b = broadsheet_build($pdo, $classId, $session, $t);
             foreach ($b['students'] as $s) {
-                $terms[$t][$s['id']] = $s['scores'];
+                // A subject that still waits for its exam mark is not compared, placed or put into the year's average.
+                $terms[$t][$s['id']] = $b['waits'] ? array_replace($s['scores'], array_map(fn() => null, $s['no_exam'])) : $s['scores'];
             }
             $now = $b;
         }
@@ -479,6 +480,7 @@ if (!function_exists('rf_ready')) {
         $rows = [];
         $sum = 0.0;
         $n = 0;
+        $waits = result_exam_waits($pdo, $classId, $session, $term);
         $noExam = false; // C.A. marks without the exam mark, in a class that has an exam
         $subjects = result_subjects($pdo, $classId, $session, $term, $studentId);
         $picks = [];
@@ -492,7 +494,8 @@ if (!function_exists('rf_ready')) {
             $has = $c['marks'] || isset($exam[$sid]);
             $total = $c['sum'] + ($exam[$sid] ?? 0);
             $noExam = $noExam || ($has && !isset($exam[$sid]) && result_types($pdo, $classId)['exam'] !== null);
-            $g = $has ? grade_for($total, $scale) : null;
+            $done = $has && !($waits && !isset($exam[$sid]));
+            $g = $done ? grade_for($total, $scale) : null;
             $cum = $stats['cum'][$studentId][$sid] ?? null;
             $cg = $cum === null ? null : grade_for($cum, $scale);
             $r = ['subject' => trim((string) $s['subject']), 'ca' => result_ca_cells($c['marks'], $columns), 'types' => (object) ($types[$sid] ?? []), 'has' => (bool) $has,
@@ -505,14 +508,14 @@ if (!function_exists('rf_ready')) {
                 $r["t$t"] = rc_num($stats['terms'][$t][$studentId][$sid] ?? null);
             }
             $rows[] = $r;
-            if ($has) {
+            if ($done) {
                 $sum += $total;
                 $n++;
             }
         }
         $avg = $n ? $sum / $n : null;
         $g = $avg === null ? null : grade_for($avg, $scale);
-        return ['rows' => $rows, 'heads' => $columns['heads'], 'no_exam' => $noExam, 'f' => [
+        return ['rows' => $rows, 'heads' => $columns['heads'], 'no_exam' => $noExam, 'waits' => $noExam && $waits, 'f' => [
             'total' => $n ? rc_num($sum) : '', 'total_possible' => $n ? (string) ($n * 100) : '', 'average' => $avg === null ? '' : rc_num(round($avg, 2)),
             'position' => rc_ordinal($stats['pos'][$studentId] ?? null), 'grade' => (string) ($g['grade'] ?? ''), 'grade_remark' => (string) ($g['remark'] ?? ''), 'subjects' => $n ? (string) $n : '',
             'class_average' => $stats['avg'] ? rc_num(round(array_sum($stats['avg']) / count($stats['avg']), 2)) : '',
@@ -616,7 +619,7 @@ if (!function_exists('rf_ready')) {
             $file = $kind === 'teacher' ? ($refs[$class] ?? '') : ($refs[0] ?? '');
             $img[$kind] = $file !== '' ? ($o['image'] ?? '') . $file : '';
         }
-        return ['id' => $id, 'f' => $f, 'notes' => $notes, 'main' => $main['rows'], 'second' => $other ? $other['rows'] : null, 'no_exam' => !empty($main['no_exam']) || !empty($other['no_exam']), 'heads' => ['main' => $main['heads'], 'second' => $other['heads'] ?? []], 'ratings' => $ratings, 'img' => $img];
+        return ['id' => $id, 'f' => $f, 'notes' => $notes, 'main' => $main['rows'], 'second' => $other ? $other['rows'] : null, 'no_exam' => !empty($main['no_exam']) || !empty($other['no_exam']), 'waits' => !empty($main['waits']) || !empty($other['waits']), 'heads' => ['main' => $main['heads'], 'second' => $other['heads'] ?? []], 'ratings' => $ratings, 'img' => $img];
     }
 
     /**

@@ -9,9 +9,10 @@ require_once __DIR__ . '/../../includes/result-class.php';
 require_once __DIR__ . '/../../includes/result-marks.php';
 
 /**
- * @return array{subjects: array<int,string>, students: list<array>, class: ?string}
+ * @return array{subjects: array<int,string>, students: list<array>, class: ?string, waits: bool}
  *   students[i] = [id, admission_no, name, scores => [subject_id => total|null], total, average, position, grades => [...],
  *                  no_exam => [subject_id => true] where C.A. marks have no exam mark]
+ *   waits = true when such a subject is not graded or counted until the exam mark is typed (result_exam_waits)
  */
 function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): array
 {
@@ -37,6 +38,7 @@ function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): a
     $st->execute([$classId, $session, $term, $classId, $classId, $session]);
     $students = $st->fetchAll(PDO::FETCH_ASSOC);
 
+    $waits = result_exam_waits($pdo, $classId, $session, $term);
     // All marks for those students in this class's subjects, that term.
     $marks = [];
     if ($students && $subjects) {
@@ -48,7 +50,7 @@ function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): a
             WHERE m.session = ? AND m.term = ? AND m.student_id IN ($in) AND m.subject_id IN ($sin)");
         $q->execute(array_merge([$session, $term], $ids, array_keys($subjects)));
         foreach ($q as $m) {
-            $k = $m['assessment_type'] === 'Exams' ? 'exam' : 'ca';
+            $k = $m['assessment_type'] === 'Exams' || ($waits && strcasecmp(trim((string) $m['assessment_type']), 'Exams') === 0) ? 'exam' : 'ca';
             $marks[(int) $m['student_id']][(int) $m['subject_id']][$k][] = (float) $m['mark'];
         }
     }
@@ -72,11 +74,15 @@ function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): a
             rsort($ca);
             $total = array_sum(array_slice($ca, 0, $best)) + (float) ($m['exam'][0] ?? 0);
             $scores[$subId] = $total;
-            $band = grade_for($total, $scale);
-            $grades[$subId] = $band ? $band['grade'] : '';
+            $grades[$subId] = '';
             if ($hasExam && !isset($m['exam'])) {
                 $noExam[$subId] = true;
+                if ($waits) {
+                    continue;
+                }
             }
+            $band = grade_for($total, $scale);
+            $grades[$subId] = $band ? $band['grade'] : '';
             $sum += $total;
             $taken++;
         }
@@ -100,7 +106,7 @@ function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): a
         $out[$k]['position'] = $pos;
     }
 
-    return ['subjects' => $subjects, 'students' => $out, 'class' => $className === false ? null : (string) $className];
+    return ['subjects' => $subjects, 'students' => $out, 'class' => $className === false ? null : (string) $className, 'waits' => $waits];
 }
 
 function broadsheet_ordinal(?int $n): string

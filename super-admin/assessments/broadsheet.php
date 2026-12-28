@@ -131,7 +131,7 @@ rinda_ui_menu();
                 </tbody>
               </table>
             </div>
-            <?php if (array_filter(array_column($data['students'], 'no_exam'))): ?><p class="text-muted mt-2 mb-0">* Exam not entered. The number is the C.A. alone.</p><?php endif; ?>
+            <?php if (array_filter(array_column($data['students'], 'no_exam'))): ?><p class="text-muted mt-2 mb-0">* Exam not entered. The number is the C.A. alone<?= $data['waits'] ? ', and it is left out of the total, average and position until the exam mark is typed. Type 0 for a pupil who scored 0' : '' ?>.</p><?php endif; ?>
           <?php endif; ?>
         </div>
       </div>

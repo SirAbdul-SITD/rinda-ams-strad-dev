@@ -14,6 +14,61 @@ require_once __DIR__ . '/result-class.php';
 require_once __DIR__ . '/result-highest.php';
 
 if (!function_exists('result_ca_pick')) {
+    /**
+     * The term from which an empty exam box means "not entered yet": ['session', 'term'], or null when it is not known.
+     * It is the current term of the day this rule arrived at the school, kept once. Report cards of earlier terms stay
+     * as they were: there an empty box adds nothing to the total, and the subject counts all the same.
+     */
+    function result_blank_from(PDO $pdo): ?array
+    {
+        static $from = false;
+        if ($from !== false) {
+            return $from;
+        }
+        $from = null;
+        try {
+            require_once __DIR__ . '/admin-permissions.php';
+            admin_perm_ensure($pdo); // the settings table
+            $read = static fn() => $pdo->query("SELECT value FROM app_settings WHERE name = 'exam_blank_from'")->fetchColumn();
+            $v = $read();
+            if ($v === false) {
+                $now = $pdo->query('SELECT curr_session, term_id FROM general_settings LIMIT 1')->fetch(PDO::FETCH_ASSOC) ?: [];
+                $session = trim((string) ($now['curr_session'] ?? ''));
+                if ($session === '' || (int) ($now['term_id'] ?? 0) < 1) {
+                    return null; // a new school that has not chosen its term yet
+                }
+                $pdo->prepare("INSERT IGNORE INTO app_settings (name, value) VALUES ('exam_blank_from', ?)")->execute([$session . '|' . (int) $now['term_id']]);
+                $v = $read();
+            }
+            if (preg_match('/^(.+)\|([123])$/', (string) $v, $m)) {
+                $from = ['session' => $m[1], 'term' => (int) $m[2]];
+            }
+        } catch (Throwable $e) {
+            error_log('result_blank_from: ' . $e->getMessage());
+        }
+        return $from;
+    }
+
+    /**
+     * True when a subject of this class with C.A. marks but no exam mark is not finished in that term: it gets no grade
+     * and stays out of the total, average and position until the exam mark is typed. A typed 0 is a mark like any other.
+     */
+    function result_exam_waits(PDO $pdo, $classId, $session, $term): bool
+    {
+        return result_blank_waits($pdo, $session, $term) && result_types($pdo, $classId)['exam'] !== null;
+    }
+
+    /** True from the term in which that rule began. */
+    function result_blank_waits(PDO $pdo, $session, $term): bool
+    {
+        $from = result_blank_from($pdo);
+        if ($from === null) {
+            return false;
+        }
+        $order = strcasecmp(rtrim((string) $session), $from['session']);
+        return $order === 0 ? (int) $term >= $from['term'] : $order > 0;
+    }
+
     /** class id => ['ca' => [assessment id => name, in order], 'exam' => name or null] */
     function result_types(PDO $pdo, $classId): array
     {
@@ -117,9 +172,9 @@ if (!function_exists('result_ca_pick')) {
     }
 
     /** Said on the screen beside a subject whose exam mark has not been typed. */
-    function result_no_exam_note(): string
+    function result_no_exam_note(bool $waits = false): string
     {
-        return '<small class="d-block text-muted no-print">Exam not entered</small>';
+        return '<small class="d-block text-muted no-print">Exam not entered' . ($waits ? ', so not counted yet' : '') . '</small>';
     }
 
     /**
@@ -140,20 +195,22 @@ if (!function_exists('result_ca_pick')) {
         }
         $columns = result_ca_columns($pdo, $classId, $best, $picked);
         $exam = result_types($pdo, $classId)['exam'];
+        $waits = result_exam_waits($pdo, $classId, $session, $term);
         $out = '<table class="table table-borderless table-hover" data-sum="TOTAL MARKS,SUBJECT GRADE" data-sum-none="No marks yet"><thead><tr><th>SUBJECTS</th>'
             . implode('', array_map(fn($n) => '<th>' . $h($n) . '</th>', $columns['heads'])) . '<th>' . $h($exam ?? 'Exams') . '</th><th>TOTAL MARKS</th><th>SUBJECT GRADE</th><th>HIGHEST SCORE</th></tr></thead><tbody>';
         foreach ($rows as $r) {
             $total = $r['pick']['sum'] + ($r['exam'] ?? 0);
             $high = result_highest_score($pdo, $past ? 'subjects' : $who, $highClass ?? $classId, $r['subject']['id'], $session, $term, 'Exams', $best);
-            $out .= '<tr class="text-center"><td class="text-left">' . $h($r['subject']['subject']) . ($r['has'] && $r['exam'] === null && $exam !== null ? ' ' . result_no_exam_note() : '') . '</td>';
+            $out .= '<tr class="text-center"><td class="text-left">' . $h($r['subject']['subject']) . ($r['has'] && $r['exam'] === null && $exam !== null ? ' ' . result_no_exam_note($waits) : '') . '</td>';
             foreach (result_ca_cells($r['pick']['marks'], $columns) as $c) {
                 $out .= '<td>' . $h($c) . '</td>';
             }
+            $done = $r['has'] && !($waits && $r['exam'] === null);
             // A subject with no marks yet is left blank, as on the broadsheet, not graded as zero.
             $out .= '<td>' . (!$r['has'] ? '' : ($r['exam'] === null ? '&mdash;' : result_mark_text($r['exam']))) . '</td>'
                 . '<td>' . ($r['has'] ? result_mark_text($total) : '') . '</td>'
-                . '<td class="text-left">' . ($r['has'] ? grade_label($total, $scale) : '&mdash;') . '</td>'
-                . '<td>' . ($r['has'] || $high > 0 ? result_mark_text($high) : '') . '</td></tr>';
+                . '<td class="text-left">' . ($done ? grade_label($total, $scale) : '&mdash;') . '</td>'
+                . '<td>' . ($done || $high > 0 ? result_mark_text($high) : '') . '</td></tr>';
         }
         return $out . '</tbody></table>';
     }

@@ -10,6 +10,8 @@ require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/school-logo.php';
 require_once __DIR__ . '/../../includes/result-teacher.php';
 require_once __DIR__ . '/../../includes/term-days.php';
+require_once __DIR__ . '/../../includes/result-marks.php';
+result_blank_from($pdo); // kept before the current term can be changed here
 require_once __DIR__ . '/../academics/admission-number.php';
 
 $csrf = $_SESSION['csrf_token'];

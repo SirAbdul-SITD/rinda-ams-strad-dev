@@ -67,12 +67,17 @@ function result_highest_scores_for_class(PDO $pdo, string $who, $classId, $sessi
         }
     }
 
+    require_once __DIR__ . '/result-marks.php';
+    $waits = result_exam_waits($pdo, $classId, $session, $term); // a pupil without the exam mark is not compared yet
     $highest = [];
     foreach (array_unique(array_merge(array_keys($ca), array_keys($exam))) as $sub) {
         $sub = (string) $sub;
         $max = 0;
         $students = array_unique(array_merge(array_keys($ca[$sub] ?? []), array_keys($exam[$sub] ?? [])));
         foreach ($students as $stu) {
+            if ($waits && !isset($exam[$sub][$stu])) {
+                continue;
+            }
             $marks = $ca[$sub][$stu] ?? [];
             rsort($marks, SORT_NUMERIC);
             $total = array_sum(array_slice($marks, 0, max(0, $bestCa)));
