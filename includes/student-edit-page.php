@@ -209,7 +209,7 @@ $fullName = trim($student['firstName'] . ' ' . $student['lastName']);
       // What is wrong with one box, or ''. What was already on record is never questioned.
       function check(box) {
         var v = box.value.trim(), label = $('label[for="' + box.id + '"]').text().replace(/\s*\*$/, '').toLowerCase();
-        if (!v) return box.getAttribute('data-need') ? 'Please ' + (box.tagName === 'SELECT' ? 'choose' : 'enter') + ' the ' + label + '.' : '';
+        if (!v) return box.getAttribute('data-need') && box.getAttribute('data-was') ? 'Please ' + (box.tagName === 'SELECT' ? 'choose' : 'enter') + ' the ' + label + '.' : '';
         if (box.value === box.getAttribute('data-was')) return '';
         if (box.type === 'email' && !box.checkValidity()) return 'Please enter a valid email address.';
         if (box.type === 'date' && !box.checkValidity()) return 'Please enter a correct date of birth. It cannot be in the future.';
