@@ -283,7 +283,7 @@ if (!function_exists('oc_ready')) {
                 $out['first'] ??= $r;
             }
         }
-        $out['past'] = oc_list($pdo, $student, "o.ends_at <= ? AND o.status = 'on' AND (o.session IS NULL OR o.session = ?)", [time(), oc_session($pdo)], 'o.starts_at DESC, o.id DESC LIMIT 60');
+        $out['past'] = oc_list($pdo, $student, "o.ends_at <= ? AND o.status = 'on' AND (o.session IS NULL OR o.session = ? OR o.starts_at > ?)", [time(), oc_session($pdo), time() - 30 * 86400], 'o.starts_at DESC, o.id DESC LIMIT 60');
         return $out;
     }
 
@@ -384,6 +384,10 @@ if (!function_exists('oc_ready')) {
         }
         foreach ($rows as $r) {
             $list = json_decode((string) $r['roster'], true);
+            if (!is_array($list) && oc_state($r) === 'ended') { // nobody joined: keep who was in the class, for after the children move up
+                $list = $now[(int) $r['class_id']] ??= oc_class_students($pdo, (int) $r['class_id']);
+                $pdo->prepare('UPDATE online_classes SET roster = ? WHERE id = ? AND roster IS NULL')->execute([json_encode($list), (int) $r['id']]);
+            }
             $out[(int) $r['id']] = ['ids' => is_array($list) ? array_map('intval', $list) : ($now[(int) $r['class_id']] ??= oc_class_students($pdo, (int) $r['class_id'])), 'joined' => []];
         }
         foreach (oc_rows($pdo, 'SELECT DISTINCT online_class_id, student_id FROM online_class_joins WHERE online_class_id IN (' . oc_marks($out) . ')', array_keys($out)) as $j) {
@@ -532,7 +536,7 @@ if (!function_exists('oc_ready')) {
             oc_date($in['date'] ?? '', 'Y-m-d', 'the date');
             oc_date($in['time'] ?? '', 'H:i', 'the start time');
             $start = strtotime($in['date'] . ' ' . $in['time']);
-            if ($start < $now - 600) {
+            if ($start < $now - 600 || $start + 60 * $minutes <= $now) {
                 throw new OcError('That time has passed. Choose a later one.');
             }
             if ($start > $now + 366 * 86400) {
@@ -588,6 +592,10 @@ if (!function_exists('oc_ready')) {
                 $st = $pdo->prepare("UPDATE online_classes SET title = ?, subject_id = ?, teacher_id = ?, starts_at = ?, ends_at = ?, minutes = ?, link = COALESCE(?, link), updated_at = ? WHERE id = ? AND status = 'on'");
                 foreach ($changed as $i => $o) {
                     $st->execute([$title, $subjectId, $teacher, $starts[$i], $starts[$i] + 60 * $minutes, $minutes, $link, $at, (int) $o['id']]);
+                    if ($starts[$i] !== (int) $o['starts_at']) { // moved after Join had opened: those joins were for a class that was not held
+                        $pdo->prepare('DELETE FROM online_class_joins WHERE online_class_id = ? AND last_at < ?')->execute([(int) $o['id'], $starts[$i] - OC_EARLY]);
+                        $pdo->prepare('UPDATE online_classes SET roster = NULL WHERE id = ? AND NOT EXISTS (SELECT 1 FROM online_class_joins j WHERE j.online_class_id = online_classes.id)')->execute([(int) $o['id']]);
+                    }
                 }
             } else {
                 $id = 0;

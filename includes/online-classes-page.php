@@ -72,8 +72,9 @@ function oc_page_blocks(array $classes, array $student, bool $byParent = false):
     if (!$classes['today'] && !$classes['next'] && !$classes['past']) {
         return '<section class="block">' . ui_empty('No online classes yet', 'A class shows here as soon as a teacher sets one.', 'video') . '</section>';
     }
+    $had = ($classes['past'][0]['starts_at'] ?? 0) >= strtotime('today');
     $out = '<section class="block"><header class="block-head">' . $h . 'Today' . $end . '</header>'
-        . ($classes['today'] ? oc_page_rows($classes['today'], $student, $byParent) : ui_empty('No online class today', $next ? 'The next one is ' . oc_when($next['starts_at']) . '.' : 'Nothing is planned at the moment.', 'video')) . '</section>';
+        . ($classes['today'] ? oc_page_rows($classes['today'], $student, $byParent) : ui_empty($had ? 'No more online classes today' : 'No online class today', $next ? 'The next one is ' . oc_when($next['starts_at']) . '.' : 'Nothing is planned at the moment.', 'video')) . '</section>';
     if ($classes['next']) {
         $out .= '<section class="block"><header class="block-head">' . $h . 'Coming' . $end . '</header>' . oc_page_rows($classes['next'], $student, $byParent) . '</section>';
     }
@@ -85,7 +86,7 @@ function oc_page_blocks(array $classes, array $student, bool $byParent = false):
 
 function oc_page_css(): string
 {
-    return '<style>.oc-row{flex-wrap:wrap}.oc-row .row-main strong,.oc-row .row-main small{overflow-wrap:anywhere}.oc-row .oc-time{color:var(--text)}.oc-badges{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.25rem}'
+    return '<style>.oc-row{flex-wrap:wrap}.oc-join .btn:disabled{opacity:1;background:var(--surface-2);border-color:var(--border);color:var(--text-2)}.oc-row .row-main strong,.oc-row .row-main small{overflow-wrap:anywhere}.oc-row .oc-time{color:var(--text)}.oc-badges{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.25rem}'
         . '.oc-join,.oc-after{flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0;padding-left:calc(36px + 1rem)}.oc-join .btn,.oc-after .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}'
         . '.oc-join small,.oc-after small{color:var(--text-2);overflow-wrap:anywhere}.oc-after>div,.oc-after>details{flex:0 0 100%}.oc-after summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent-text)}.oc-notes{white-space:pre-line;overflow-wrap:anywhere}'
         . '.oc-row:target{background:var(--accent-subtle)}.fold.oc-more>summary{padding:.5rem 1.5rem}.fold.oc-more[open]{padding-bottom:0}'

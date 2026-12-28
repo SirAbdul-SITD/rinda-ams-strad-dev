@@ -80,11 +80,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
                         $pdo->prepare("DELETE FROM `$table` WHERE student_id = ?")->execute([$id]);
                     }
                     // The sign-in and practice go too: a later student who gets the same number must not find them.
-                    foreach ($portalTables ? ['student_accounts', 'practice_rounds', 'student_badges', 'club_members'] : [] as $table) {
-                        $pdo->prepare("DELETE FROM `$table` WHERE student_id = ?")->execute([$id]);
-                    }
-                    if (!empty(sp_settings($pdo)['oc_tables'])) { // also when online classes are off again
-                        $pdo->prepare('DELETE FROM online_class_joins WHERE student_id = ?')->execute([$id]);
+                    $own = array_merge($portalTables ? ['student_accounts', 'practice_rounds', 'student_badges', 'club_members'] : [],
+                        !empty(sp_settings($pdo)['oc_tables']) ? ['online_class_joins'] : []); // also when online classes are off again
+                    foreach ($own as $table) {
+                        try {
+                            $pdo->prepare("DELETE FROM `$table` WHERE student_id = ?")->execute([$id]);
+                        } catch (PDOException $e) {
+                            if ($e->getCode() !== '42S02') { // a missing table (partial restore) holds nothing
+                                throw $e;
+                            }
+                        }
                     }
                     $pdo->prepare('DELETE FROM students WHERE id = ?')->execute([$id]);
                     $pdo->commit();

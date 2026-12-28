@@ -104,7 +104,7 @@ function oc_ui_kept($form): array
 
 function oc_ui_html(PDO $pdo, array $viewer): string
 {
-    $css = '<style>.oc-host{display:inline-flex;align-items:center;gap:.375rem;overflow-wrap:anywhere}.oc-text{white-space:pre-line;overflow-wrap:anywhere}.oc-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.oc-two>div+div{border-left:1px solid var(--border)}'
+    $css = '<style>.phead .page-title{overflow-wrap:anywhere}.oc-host{display:inline-flex;align-items:center;gap:.375rem;overflow-wrap:anywhere}.oc-text{white-space:pre-line;overflow-wrap:anywhere}.oc-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.oc-two>div+div{border-left:1px solid var(--border)}'
         . '.oc-two h3{font-size:1rem;margin:0;padding:.75rem 1.5rem}.oc-late .row-main small{color:var(--text-2)}.oc-past{color:var(--text-2);text-decoration:line-through}.oc-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;text-align:right}'
         . '@media(max-width:767.98px){.oc-two{grid-template-columns:minmax(0,1fr)}.oc-two>div+div{border-left:0;border-top:1px solid var(--border)}.oc-two h3{padding:.75rem 1rem}}</style>';
     if (isset($_GET['new'])) {
@@ -330,7 +330,7 @@ function oc_ui_detail(PDO $pdo, array $viewer, array $r): string
     if ($state !== 'ended') {
         $day = oc_when($r['starts_at']);
         $out .= '<section class="block"><header class="block-head"><h2>Cancel</h2></header><div class="block-body"><p>Students and parents get a notice on their phones. A cancelled class cannot be opened again.</p>' . oc_ui_button($id, 'cancel', $rest > 0 ? 'Cancel only this class' : 'Cancel the class', 'btn-outline-danger mr-2 mb-2', [], 'Cancel "' . $r['title'] . '", ' . $day . '? This cannot be undone.')
-            . ($rest > 0 ? oc_ui_button($id, 'cancel', 'Cancel this and the following ' . $rest, 'btn-outline-danger mb-2', ['scope' => 'rest'], 'Cancel this class and ' . oc_n($rest, 'following class', 'following classes') . ' of "' . $r['title'] . '"? This cannot be undone.') : '') . '</div></section>';
+            . ($rest > 0 ? oc_ui_button($id, 'cancel', 'Cancel this and the following ' . oc_n($rest, 'class', 'classes'), 'btn-outline-danger mb-2', ['scope' => 'rest'], 'Cancel this class and ' . oc_n($rest, 'following class', 'following classes') . ' of "' . $r['title'] . '"? This cannot be undone.') : '') . '</div></section>';
     }
     return $out;
 }

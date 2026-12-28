@@ -206,6 +206,12 @@ if (!function_exists('sp_ready')) {
     function sp_in_test(PDO $pdo, int $studentId): bool
     {
         try {
+            if (!empty($_SESSION['oc_page'])) { // opened Online classes in this sign-in: waiting for a class, or in the meeting
+                require_once __DIR__ . '/online-classes.php';
+                if (oc_soon($pdo, sp_student($pdo, $studentId) ?? [])) {
+                    return true;
+                }
+            }
             $st = $pdo->prepare('SELECT (SELECT COUNT(*) FROM cbt_attempts WHERE student_id = ? AND submitted_at IS NULL AND ends_at > ?)
                 + (SELECT COUNT(*) FROM practice_rounds WHERE student_id = ? AND finished_at IS NULL AND ends_at > ?)');
             $st->execute([$studentId, time() - 120, $studentId, time() - 120]);

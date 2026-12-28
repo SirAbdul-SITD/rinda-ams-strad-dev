@@ -24,6 +24,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $on = !empty($_POST['on']);
     try {
         if ($on) {
+            foreach (OC_TABLES as $sql) { // always looks: after a partial restore they may be gone
+                $pdo->exec($sql);
+            }
             oc_ensure($pdo);
         }
         sp_save($pdo, 'oc_on', $on ? '1' : '0'); // last, so it never opens without its tables

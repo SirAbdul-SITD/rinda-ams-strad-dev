@@ -24,6 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
+$_SESSION['oc_page'] = 1; // not signed out as idle while a class is near or on: sp_in_test()
 $classes = oc_for_student($pdo, $student);
 $pageTitle = 'Online classes';
 $extraHead = oc_page_css();

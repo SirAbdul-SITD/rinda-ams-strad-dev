@@ -30,6 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $kids = oc_for_parent($pdo, (int) $user_id);
+uasort($kids, static fn($a, $b) => ($a['classes']['first']['starts_at'] ?? PHP_INT_MAX) <=> ($b['classes']['first']['starts_at'] ?? PHP_INT_MAX)); // the child whose class is on or comes next stands first
 $flash = (string) ($_SESSION['oc_flash'] ?? '');
 unset($_SESSION['oc_flash']);
 $page_title = 'Online classes | ' . ($SCH['name'] ?? 'Rinda');
