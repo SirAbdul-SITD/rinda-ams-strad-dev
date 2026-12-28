@@ -8,7 +8,7 @@
 // form (health notes, home address, pick-up contacts) and its reference number.
 //
 // A parent may open an application started with their account's email when
-//   1. it was made inside the parent portal (reference GHA_<time>_P......), or
+//   1. it was made inside the parent portal (reference <letters>_<time>_P......), or
 //   2. they typed its reference number on the Applications page (it was
 //      emailed to the address the application was started with, so knowing it
 //      shows the mailbox is theirs). This is remembered for the account, so
@@ -17,11 +17,13 @@
 //   4. it has an old-style reference (GHA_<time>) and this account already
 //      existed when it was made.
 
+require_once __DIR__ . '/../../includes/school-refs.php';
+
 if (!function_exists('parent_app_new_ref')) {
     /** Reference for an application made in the portal: not guessable, never shared by two families. */
-    function parent_app_new_ref(): string
+    function parent_app_new_ref(PDO $pdo): string
     {
-        return 'GHA_' . time() . '_P' . strtoupper(bin2hex(random_bytes(3)));
+        return new_application_ref($pdo, true);
     }
 
     /**
@@ -164,7 +166,7 @@ if (!function_exists('parent_app_new_ref')) {
         if ($parentId <= 0 || $ref === '') {
             return false;
         }
-        if (preg_match('/^GHA_\d+_P[0-9A-F]{6}$/', $ref)) {
+        if (preg_match('/^[A-Z]{1,6}_\d+_P[0-9A-F]{6}$/D', $ref)) {
             return true;
         }
         if (!empty($_SESSION['parent_app_refs'][$ref])) {

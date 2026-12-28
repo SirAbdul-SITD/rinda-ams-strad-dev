@@ -128,58 +128,39 @@ try {
                   <div class="card-body">
 
                     <!-- table -->
-                    <table class="table datatables" id="dataTable-1" data-title="Applicant Name" data-sum="Class Applied,Application Status">
+                    <table class="table datatables" id="dataTable-1" data-title="Child" data-sum="Class,Status">
                       <thead>
                         <tr>
                           <th>#</th>
-                          <th>Application Ref.</th>
-                          <th>Applicant Name</th>
-                          <th>Class Applied</th>
-                          <th>Home Address</th>
-                          <th>Fathers Name</th>
-                          <th>Mothers Name</th>
-                          <th>Applied Date</th>
-                          <th>Application Status</th>
+                          <th>Child</th>
+                          <th>Class</th>
+                          <th>Status</th>
+                          <th>Applied</th>
+                          <th>Reference</th>
+                          <th>Parents</th>
+                          <th>Home address</th>
                           <th>Action</th>
                         </tr>
                       </thead>
 
                       <tbody>
                         <?php
+                        $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                         foreach ($applications as $index => $application) : ?>
                           <tr>
-                            <td>
-                              <?= $index + 1 ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) $application['ref'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) $application['student_name'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) $application['class'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) $application['student_address'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) $application['father_name'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) $application['mother_name'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td>
-                              <?= htmlspecialchars((string) $application['apply_datetime'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-                            <td>
-                              <?= htmlspecialchars((string) $application['status'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
+                            <td><?= $index + 1 ?></td>
+                            <td><?= $h(trim((string) $application['student_name']) ?: 'No name yet') ?></td>
+                            <td><?= $h($application['class']) ?></td>
+                            <td><?= $h($application['status']) ?></td>
+                            <td data-order="<?= $h($application['apply_datetime']) ?>"><?= $application['apply_datetime'] ? date('j M Y', strtotime((string) $application['apply_datetime'])) : '' ?></td>
+                            <td><?= $h($application['ref']) ?></td>
+                            <td><?= implode('<br>', array_map($h, array_filter([trim((string) $application['father_name']), trim((string) $application['mother_name'])]))) ?></td>
+                            <td><?= $h($application['student_address']) ?></td>
                             <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="text-muted sr-only">Action</span>
                               </button>
                               <div class="dropdown-menu dropdown-menu-right">
+                                <?php if ($application['status'] === 'Initiated'): ?><a class="dropdown-item" href="apply.php?ref=<?= $h(rawurlencode((string) $application['ref'])) ?>">Go on with the form</a><?php endif; ?>
                                 <a class="dropdown-item" href="upload-documents.php?ref=<?= htmlspecialchars(rawurlencode((string) $application['ref']), ENT_QUOTES, 'UTF-8') ?>">Upload Document</a>
                                 <a class="dropdown-item" href="application-status.php?ref=<?= htmlspecialchars(rawurlencode((string) $application['ref']), ENT_QUOTES, 'UTF-8') ?>">View Application</a>
                               </div>
