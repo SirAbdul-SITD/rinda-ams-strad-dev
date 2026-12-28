@@ -379,7 +379,6 @@ return static function (DemoBuilder $d): void {
         ['Sol-fa scale: d r m f s l t d', 'demo-solfa-scale.wav', 7, 'Creative Arts', 'parents', null, null, 'Tonic sol-fa', 'Play it and sing along.', 1],
         ['Algebra revision sheet', 'demo-jss2-algebra-notes.pdf', 10, 'Mathematics', 'parents', 2, 1, 'Algebraic expressions', 'Rules, short examples and practice with answers.', 1],
         ['Fraction wall for the study table', 'demo-fraction-wall.png', 10, 'Mathematics', 'parents', 1, 3, 'Fractions', 'See at a glance which fractions are equal.', 1],
-        ['Angles in a triangle', 'demo-angles.png', 10, 'Mathematics', 'parents', 3, 3, 'Angles', 'Find angle x: the three angles add up to 180 degrees.', 1],
         ['Number practice at home', 'demo-p1-number-practice.pdf', 3, 'Mathematics', 'parents', null, null, 'Number practice', 'Ten minutes a day is enough.', 1],
         ['The hundred square', 'demo-hundred-square.png', 3, 'Mathematics', 'parents', 1, 2, 'Counting and writing 51 to 100', 'For counting on and back, and finding patterns.', 1],
         ['The cell: summary notes', 'demo-ss1-cell-notes.pdf', 12, 'Biology', 'parents', 1, 5, 'The cell', 'Read before the practical lesson.', 1],

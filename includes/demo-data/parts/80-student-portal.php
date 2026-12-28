@@ -282,9 +282,10 @@ return static function (DemoBuilder $d): void {
         $hard = array_slice(array_keys($bank['topics']), 1, 2);
         $ids = $d->mix(array_keys($bank['questions']));
         $isHard = static fn($id) => in_array($bank['questions'][$id]['topic'], $hard, true);
-        $ids = array_merge(array_slice(array_filter($ids, $isHard), 0, (int) ($total * 0.3)), array_values(array_filter($ids, static fn($id) => !$isHard($id))));
-        $ids = array_slice($ids, 0, $total);
-        $wrong = array_flip(array_slice($ids, 0, $total - $right)); // the hard ones come first
+        $tough = array_slice(array_values(array_filter($ids, $isHard)), 0, (int) ($total * 0.4));
+        $ids = array_merge($tough, array_slice(array_values(array_filter($ids, static fn($id) => !$isHard($id))), 0, $total - count($tough)));
+        $first = array_filter($ids, static fn($id, $n) => $n >= count($tough) || $n % 3 !== 1, ARRAY_FILTER_USE_BOTH); // one in three hard ones goes well
+        $wrong = array_flip(array_slice($first, 0, $total - $right));
         $items = $given = [];
         foreach ($d->mix($ids) as $n => $id) {
             $q = $bank['questions'][$id];
@@ -326,7 +327,7 @@ return static function (DemoBuilder $d): void {
     $say($me, $T, false, "Good evening, Taofeek. Always the cost price.\n\n1. Find the profit first.\n2. Divide it by the cost price.\n3. Multiply by 100.", "$two 19:10:00");
     $say($me, $T, true, 'Thank you ma. I got 25% for the example in the book.', "$two 19:31:00");
     $say($me, $T, false, 'That is right. Show the steps in your book.', "$today 08:15:00", false);
-    $say($me, $subject[10]['English Studies']['teacher_id'], false, 'Your essay needs a new last paragraph. Please hand it in again on Friday.', "$one 13:20:00", false);
+    $say($me, $subject[10]['English Studies']['teacher_id'], false, 'Your essay about the journey made me laugh. May I read it to the class on Friday?', "$one 13:20:00", false);
     $say($sister, $T, true, 'Good afternoon ma. May I use a pencil for the drawing?', "$one 15:30:00", false);
     $say($sister, $T, true, 'And do we need colours?', "$one 15:31:00", false);
     $say($mates[4], $T, true, 'Good morning ma. I was sick yesterday. What did the class do?', "$today 07:50:00", false);

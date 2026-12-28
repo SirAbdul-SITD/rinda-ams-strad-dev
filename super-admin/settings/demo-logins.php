@@ -1,7 +1,7 @@
 <?php
 // Settings > Demo school (only on the public demo website, main super admin account only): sets this website's
-// own data aside and puts a complete made-up school in its place, with four logins anyone may use; and back again.
-// How the swap works: includes/demo-data/swap.php. What the four logins may not do: includes/demo.php.
+// own data aside and puts a complete made-up school in its place, with five logins anyone may use; and back again.
+// How the swap works: includes/demo-data/swap.php. What the five logins may not do: includes/demo.php.
 declare(strict_types=1);
 
 $pageTitle  = 'Demo school';

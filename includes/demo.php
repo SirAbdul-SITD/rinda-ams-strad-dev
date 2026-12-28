@@ -4,7 +4,7 @@
  *
  * They can use the school's pages, but the server refuses, for them:
  *  - saving anything in Settings, and opening the settings pages kept for the main account;
- *  - adding, approving, disabling or deleting people, and changing any sign-in details;
+ *  - adding, approving, disabling or deleting people, and changing any sign-in details or student PIN;
  *  - uploading files (strangers would otherwise publish them on this website).
  * Emails, SMS, WhatsApp and phone notices look sent to them, but nothing leaves the server.
  *
@@ -84,6 +84,9 @@ if (!function_exists('demo_active')) {
                 if ($made > 0 && $made < demo_reset_due()) {
                     demo_reset_later($pdo);
                 }
+                if ($made > 0 && demo_page() === 'student/validate_login.php') {
+                    register_shutdown_function('demo_student_fresh', $pdo);
+                }
             }
         }
         demo_guard();
@@ -125,6 +128,35 @@ if (!function_exists('demo_active')) {
                 error_log('demo reset: ' . $e->getMessage());
             }
         });
+    }
+
+    /** Everyone shares the demo student: after signing in, a visitor can take the open tests and vote, also when an earlier visitor did. */
+    function demo_student_fresh(PDO $pdo): void
+    {
+        if (($_SESSION['portal'] ?? '') !== 'student' || empty($_SESSION['user_id'])) {
+            return; // the sign-in failed
+        }
+        try {
+            $id = (int) $_SESSION['user_id'];
+            $st = $pdo->prepare("SELECT s.class_id FROM student_accounts a JOIN students s ON s.id = a.student_id WHERE a.student_id = ? AND a.set_by = 'Demo login'");
+            $st->execute([$id]);
+            if (!($class = (int) $st->fetchColumn())) {
+                return;
+            }
+            $pdo->prepare("UPDATE cbt_attempts a JOIN cbt_tests t ON t.id = a.test_id SET a.again = 1 WHERE a.student_id = ? AND a.submitted_at IS NOT NULL
+                AND t.kind = 'test' AND t.status = 'open' AND t.released_at IS NULL AND (t.closes_at IS NULL OR t.closes_at > ?)
+                AND NOT EXISTS (SELECT 1 FROM (SELECT test_id, student_id, number FROM cbt_attempts) l WHERE l.test_id = a.test_id AND l.student_id = a.student_id AND l.number > a.number)")->execute([$id, time()]);
+            // The votes stay counted: a classmate who has not voted takes the place on the list of voters.
+            $voted = $pdo->prepare("SELECT v.election_id FROM election_voters v JOIN elections e ON e.id = v.election_id WHERE v.student_id = ? AND e.status = 'open'");
+            $voted->execute([$id]);
+            foreach ($voted->fetchAll(PDO::FETCH_COLUMN) as $e) {
+                $pdo->prepare('UPDATE election_voters SET student_id = (SELECT id FROM students s WHERE s.class_id = ? AND s.status = 1 AND s.id <> ?
+                    AND NOT EXISTS (SELECT 1 FROM (SELECT election_id, student_id FROM election_voters) v WHERE v.election_id = ? AND v.student_id = s.id) ORDER BY s.id LIMIT 1)
+                    WHERE election_id = ? AND student_id = ?')->execute([$class, $id, $e, $e, $id]);
+            }
+        } catch (PDOException $e) {
+            error_log('demo student: ' . $e->getMessage()); // e.g. every classmate has voted
+        }
     }
 
     function demo_email(?string $email): bool
@@ -231,6 +263,10 @@ if (!function_exists('demo_active')) {
         if ($path === 'academics/update-student-info.php' && array_key_exists('status', $_POST)) {
             return 'The demo cannot disable people.';
         }
+        // Another class would take the timetable, tests and homework away from the demo student every visitor shares.
+        if ((($path === 'academics/update-student-info.php' && isset($_POST['class_id'])) || $path === 'academics/class_update.php') && demo_moves_student()) {
+            return 'This student is the demo student, who stays in this class. Try it with another student.';
+        }
         if ($path === 'academics/promotion.php' && in_array($_POST['action'] ?? '', ['promote', 'undo'], true)) {
             return 'The demo shows the promotion preview, but does not move the whole school.';
         }
@@ -254,6 +290,19 @@ if (!function_exists('demo_active')) {
             }
         }
         return '';
+    }
+
+    /** Would this request put the demo student in another class? */
+    function demo_moves_student(): bool
+    {
+        try {
+            $row = demo_on() ? create_pdo()->query("SELECT s.id, s.admission_no, s.class_id FROM student_accounts a JOIN students s ON s.id = a.student_id WHERE a.set_by = 'Demo login' LIMIT 1")->fetch(PDO::FETCH_ASSOC) : null;
+        } catch (PDOException $e) {
+            return false;
+        }
+        $number = is_string($_POST['admission_no'] ?? null) ? trim($_POST['admission_no']) : '';
+        return $row && ((int) ($_POST['id'] ?? 0) === (int) $row['id'] || strcasecmp($number, (string) $row['admission_no']) === 0)
+            && (int) ($_POST['section'] ?? 1) === 1 && (int) ($_POST['class_id'] ?? 0) !== (int) $row['class_id'];
     }
 
     /** [email, password] to show on a portal's sign-in page ($folder: parent, staffs, admin, super-admin), or null. */
