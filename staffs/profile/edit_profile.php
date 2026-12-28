@@ -33,12 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals((string) ($_SESSION['c
 $typed = $error !== '' ? array_filter($_POST, 'is_string') : [];
 
 // Profile image logic
-$profile_img = '../../uploads/staff-profiles/' . ($staff['gender'] == 'Female' ? '2.jpeg' : '1.jpeg');
-if (!empty($staff['profile_image']) && file_exists('../../uploads/staff-profiles/' . $staff['profile_image'])) {
-  $profile_img = '../../uploads/staff-profiles/' . $staff['profile_image'];
-} elseif (file_exists('../../uploads/staff-profiles/' . $staff_id . '.jpeg')) {
-  $profile_img = '../../uploads/staff-profiles/' . $staff_id . '.jpeg';
-}
+require_once __DIR__ . '/../../includes/person-picture.php';
+$profile_img = person_picture(person_photo($staff['profile_image'] ?? '', 'staff') ?: $staff_id . '.jpeg', $staff['gender'] ?? '', '../../uploads/staff-profiles/', 'staff');
 $full_name = $staff['first_name'] . ' ' . $staff['last_name'];
 $account_type = $staff['type'];
 $gender = $staff['gender'];

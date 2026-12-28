@@ -127,7 +127,9 @@ if ($student) {
   $fees = student_fees_summary($pdo, (int) $student['id'], (string) $curr_session, (int) $term);
   $owed = $fees['owed'] + $fees['svc']['owed'];
   $name = trim(($student['firstName'] ?? '') . ' ' . ($student['lastName'] ?? '')) ?: 'Student';
-  $photo = !empty($student['photo']) ? '../../uploads/student-profiles/' . rawurlencode(basename((string) $student['photo'])) : '';
+  require_once __DIR__ . '/../../includes/person-picture.php';
+  $photo = person_photo($student['photo'] ?? '');
+  $photo = $photo !== '' ? '../../uploads/student-profiles/' . rawurlencode($photo) : '';
   try {
     $stmt = $pdo->prepare("SELECT p.id, p.firstName, p.lastName, p.phoneNumber, MAX(ps.relationship_type) AS relationship
         FROM parent_student ps INNER JOIN parents p ON p.id = ps.parent_id AND COALESCE(p.status, 1) = 1

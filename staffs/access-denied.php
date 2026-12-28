@@ -31,7 +31,7 @@ session_destroy();
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <link rel="icon" href="assets/images/logo.jpg">
+  <link rel="icon" href="<?php require_once __DIR__ . '/../includes/school-logo.php'; echo school_logo_src('assets/images/logo.jpg'); ?>">
   <title>Access denied</title>
   <link rel="stylesheet" href="css/feather.css">
   <link rel="stylesheet" href="css/app-light.css">

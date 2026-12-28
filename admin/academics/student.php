@@ -6,10 +6,9 @@ if ($admission_no === '') {
   header("Location: students.php");
   exit;
 }
-
-
-
-
+$nameSt = $pdo->prepare("SELECT TRIM(CONCAT(firstName, ' ', lastName)) FROM students WHERE admission_no = ? LIMIT 1");
+$nameSt->execute([$admission_no]);
+$titleName = trim((string) $nameSt->fetchColumn()) ?: 'Student';
 ?>
 <!doctype html>
 <html lang="en">
@@ -23,7 +22,7 @@ if ($admission_no === '') {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Subjects - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title><?= htmlspecialchars($titleName) ?> - <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -167,12 +166,7 @@ if ($admission_no === '') {
                       ?>
                       <div class="col-md-3 text-center mb-5">
                         <a href="#!" class="avatar avatar-xl">
-                          <?php if (!empty($student['photo'])) { ?>
-                            <img src="../../uploads/student-profiles/<?= htmlspecialchars((string) $student['photo'], ENT_QUOTES, 'UTF-8') ?>" alt="Student photo"
-                              class="avatar-img rounded-circle">
-                          <?php } else { ?>
-                            <img src="../../uploads/student-profiles/<?= ($student['gender'] ?? '') === 'Female' ? '2.jpeg' : '1.jpeg' ?>" alt="Student" class="avatar-img rounded-circle">
-                          <?php } ?>
+                          <img src="<?= htmlspecialchars(person_picture($student['photo'] ?? '', $student['gender'] ?? '', '../../uploads/student-profiles/'), ENT_QUOTES, 'UTF-8') ?>" alt="Profile picture" class="avatar-img rounded-circle">
 
 
                         </a>

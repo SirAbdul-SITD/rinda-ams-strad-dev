@@ -102,7 +102,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
           <?php foreach ($kids as $k): $adm = rawurlencode((string) $k['admission_no']); $due = $owed[(int) $k['id']]['sum'] ?? 0; ?>
             <article class="kid">
               <a class="kid-top" href="student.php?admission_no=<?= $adm ?>">
-                <?= ui_avatar($k['firstName'] . ' ' . $k['lastName'], trim((string) $k['photo']) !== '' ? ($SCH['site_url'] ?? '') . '/uploads/student-profiles/' . rawurlencode((string) $k['photo']) : '', 'lg') ?>
+                <?= ui_avatar($k['firstName'] . ' ' . $k['lastName'], person_photo($k['photo']) !== '' ? ($SCH['site_url'] ?? '') . '/uploads/student-profiles/' . rawurlencode((string) $k['photo']) : '', 'lg') ?>
                 <span class="kid-name"><strong><?= dash_h($k['firstName'] . ' ' . $k['lastName']) ?></strong><small><?= dash_h(trim(($k['class'] ?? 'No class') . ' · ' . $k['admission_no'], ' ·')) ?></small></span>
                 <i class="fe fe-chevron-right text-muted" aria-hidden="true"></i>
               </a>

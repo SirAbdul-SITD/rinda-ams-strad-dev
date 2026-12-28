@@ -331,7 +331,8 @@ if (!function_exists('sp_ready')) {
     function sp_photo(array $student, string $toRoot = '../../'): string
     {
         $p = (string) ($student['photo'] ?? '');
-        return $p !== '' && basename($p) === $p && preg_match('/\.(jpe?g|png|gif|webp)$/i', $p) && is_file(dirname(__DIR__) . '/uploads/student-profiles/' . $p)
+        require_once __DIR__ . '/person-picture.php';
+        return basename($p) === $p && preg_match('/\.(jpe?g|png|gif|webp)$/i', $p) && person_photo($p) !== ''
             ? (($_SESSION['portal'] ?? '') === 'student' ? substr($toRoot, 3) . 'photo.php?f=' : $toRoot . 'uploads/student-profiles/') . rawurlencode($p) : '';
     }
 

@@ -266,23 +266,7 @@ function displayIfEmpty($value)
                           <div class="row align-items-center">
                             <div class="col-auto pr-1">
                               <span class="avatar avatar-sm mt-2">
-                                <?php
-                                $depPhoto = $dependent['photo'] ?? null;
-                                $depGender = strtolower((string) ($dependent['gender'] ?? 'male'));
-
-                                if (empty($depPhoto)) {
-                                  if ($depGender === 'female') { ?>
-                                    <img src="../../uploads/student-profiles/2.jpeg" alt="Profile picture"
-                                      class="avatar-img rounded-circle">
-                                  <?php } else { ?>
-                                    <img src="../../uploads/student-profiles/1.jpeg" alt="Profile picture"
-                                      class="avatar-img rounded-circle">
-                                  <?php }
-                                } else { ?>
-                                  <img
-                                    src="../../uploads/student-profiles/<?= htmlspecialchars($depPhoto, ENT_QUOTES, 'UTF-8') ?>"
-                                    alt="Profile picture" class="avatar-img rounded-circle">
-                                <?php } ?>
+                                <img src="<?= htmlspecialchars(person_picture($dependent['photo'] ?? '', $dependent['gender'] ?? '', '../../uploads/student-profiles/'), ENT_QUOTES, 'UTF-8') ?>" alt="Profile picture" class="avatar-img rounded-circle">
                               </span>
                             </div>
 

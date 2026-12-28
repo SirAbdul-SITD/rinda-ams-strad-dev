@@ -77,7 +77,7 @@ if (!function_exists('render_login_page')) {
             static fn($c) => preg_match('/^#[0-9a-f]{6}$/i', (string) $c) ? $c : '#1A66E0',
             array_pad($o['palette'] ?? [], 3, '#1A66E0')
         );
-        $logo = ($o['logo'] ?? 'assets/images/logo.jpg?v=') . rawurlencode(school_logo_version());
+        $logo = school_logo_src(($o['logo'] ?? 'assets/images/logo.jpg?v=') . rawurlencode(school_logo_version()));
         // What people sign in with: an email and password, unless the page says otherwise.
         $id = ($o['id'] ?? []) + ['label' => 'Email address', 'hint' => 'you@example.com', 'type' => 'email', 'mode' => 'email', 'secret' => 'Password',
             'secret_hint' => 'Your password', 'secret_mode' => 'text', 'keep' => 'Stay logged in', 'missing' => 'Please enter both your email and password.'];

@@ -57,7 +57,7 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="Create a super admin account">
     <meta name="author" content="">
-    <link rel="icon" href="../super-admin/assets/images/logo.jpg">
+    <link rel="icon" href="<?php require_once __DIR__ . '/../includes/school-logo.php'; echo school_logo_src('../super-admin/assets/images/logo.jpg'); ?>">
     <title>Create Super Admin | <?= htmlspecialchars($school_name) ?></title>
 
     <link rel="stylesheet" href="../super-admin/css/simplebar.css">

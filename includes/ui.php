@@ -19,6 +19,7 @@
 
 require_once __DIR__ . '/ui-colors.php';
 require_once __DIR__ . '/demo.php';
+require_once __DIR__ . '/person-picture.php'; // and school-logo.php
 
 if (!function_exists('rinda_ui_head')) {
 
@@ -124,8 +125,16 @@ if (!function_exists('rinda_ui_head')) {
             . '<style id="rinda-look">' . ui_look_css($look['accent'] ?: ui_portal_seed($here['portal'])) . '</style>' . "\n"
             . '<script src="' . $p . 'theme.js?v=' . $v . '"></script>' . "\n"
             . '<script defer src="' . $p . 'rinda.js?v=' . $v . '"></script>' . "\n"
+            . (school_logo_neutral() ? ui_neutral_logo_script() : '')
             . (demo_active() ? demo_head_script() : '')
             . ui_app_head($here['prefix'], (int) ($_SESSION['user_id'] ?? 0));
+    }
+
+    /** No logo of its own yet: the pages that name logo.jpg directly (tab icon, "please wait" windows) show the plain drawing too. */
+    function ui_neutral_logo_script(): string
+    {
+        return '<script>(function(d,u){d.querySelectorAll(\'link[rel="icon"]\').forEach(function(l){l.href=u});d.addEventListener("DOMContentLoaded",function(){'
+            . 'd.querySelectorAll(\'img[src*="logo.jpg"]\').forEach(function(i){i.src=u})})})(document,"' . neutral_picture('logo.svg') . '")</script>' . "\n";
     }
 
     /** What makes a portal installable as an app (see includes/app-files.php and ui/app.js). $user 0 = the sign-in page. */
@@ -290,8 +299,8 @@ if (!function_exists('rinda_ui_head')) {
             try {
                 $st = $pdo->prepare('SELECT profile_image FROM staffs WHERE id = ?');
                 $st->execute([$uid]);
-                $f = basename((string) $st->fetchColumn());
-                return $f !== '' && is_file(dirname(__DIR__) . '/uploads/staff-profiles/' . $f) ? $p . '../uploads/staff-profiles/' . rawurlencode($f) : '';
+                $f = person_photo((string) $st->fetchColumn(), 'staff');
+                return $f !== '' ? $p . '../uploads/staff-profiles/' . rawurlencode($f) : '';
             } catch (Throwable $e) {
                 return '';
             }
@@ -312,8 +321,7 @@ if (!function_exists('rinda_ui_head')) {
 
     function ui_logo_url(): string
     {
-        require_once __DIR__ . '/school-logo.php';
-        return ui_here()['prefix'] . (ui_here()['portal'] === 'student' ? 'app.php?f=logo&v=' : 'assets/images/logo.jpg?v=') . rawurlencode((string) school_logo_version());
+        return school_logo_src(ui_here()['prefix'] . (ui_here()['portal'] === 'student' ? 'app.php?f=logo&v=' : 'assets/images/logo.jpg?v=') . rawurlencode((string) school_logo_version()));
     }
 
     /** The small red dot on the bell, worked out by each portal. */

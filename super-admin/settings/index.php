@@ -536,7 +536,7 @@ rinda_ui_menu();
           <div class="card-body">
             <?php if ($flash && $flashAt === 'logo'): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
             <div class="d-flex flex-wrap align-items-center">
-              <img src="../assets/images/logo.jpg?v=<?= $h(school_logo_version()) ?>" alt="Current logo"
+              <img src="<?= $h(school_logo_src('../assets/images/logo.jpg?v=' . school_logo_version())) ?>" alt="Current logo"
                 class="rounded-circle border mr-4 mb-3" style="width:96px;height:96px;object-fit:cover">
               <form method="post" action="logo.php" enctype="multipart/form-data" class="flex-fill mb-3" id="logoForm">
                 <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">

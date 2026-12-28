@@ -11,7 +11,7 @@ $schoolName = htmlspecialchars((string) ($SCH['name'] ?? 'Rinda AMS'), ENT_QUOTE
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="">
-    <link rel="icon" href="logo.jpg">
+    <link rel="icon" href="<?php require_once __DIR__ . '/../includes/school-logo.php'; echo school_logo_src('logo.jpg'); ?>">
     <title>Admissions | <?= $schoolName ?></title>
     <!-- Simple bar CSS -->
     <link rel="stylesheet" href="css/simplebar.css">
@@ -89,7 +89,7 @@ $schoolName = htmlspecialchars((string) ($SCH['name'] ?? 'Rinda AMS'), ENT_QUOTE
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: url('logo.jpg');
+            background-image: url('<?= school_logo_src('logo.jpg') ?>');
             background-size: cover;
             background-position: center;
             opacity: 0.1;
@@ -339,7 +339,7 @@ $schoolName = htmlspecialchars((string) ($SCH['name'] ?? 'Rinda AMS'), ENT_QUOTE
                     <div class="card col-12 loader">
                         <div class="mt-4" style="align-self: center">
                             <div class="logo mb-3">
-                                <img src="logo.jpg" alt="">
+                                <img src="<?= school_logo_src('logo.jpg') ?>" alt="">
                                 <div class="clock">
                                     <div class="hand hour"></div>
                                     <div class="hand minute"></div>

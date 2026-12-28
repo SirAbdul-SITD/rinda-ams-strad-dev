@@ -16,4 +16,4 @@ if (!$inv || !$own || !fee_receipt_available($inv)) {
     header('Location: invoices.php');
     exit;
 }
-fee_receipt_render($inv, $SCH, '../assets/images/logo.jpg', 'invoices.php');
+fee_receipt_render($inv, $SCH, school_logo_src('../assets/images/logo.jpg'), 'invoices.php');
