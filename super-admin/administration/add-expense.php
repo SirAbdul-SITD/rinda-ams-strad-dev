@@ -34,6 +34,15 @@ if (!$dt || $dt->format('Y-m-d') !== $date) {
     respond(['success' => false, 'message' => 'Invalid date.'], 422);
 }
 
+// An expense is money already spent. A later date saved in the past can stay when something else is changed.
+if ($date > date('Y-m-d')) {
+    $st = $pdo->prepare('SELECT date FROM expenses WHERE id = ?');
+    $st->execute([(int) ($_POST['id'] ?? 0)]);
+    if ((string) $st->fetchColumn() !== $date) {
+        respond(['success' => false, 'message' => 'The date cannot be in the future. Enter the day the money was spent.'], 422);
+    }
+}
+
 // Use whatever logged-in id variable you already have in settings/session.
 // If you don’t have one, it will insert NULL (still fine unless you made it NOT NULL).
 $updated_by = $updated_by ?? ($staff_id ?? ($user_id ?? null));
