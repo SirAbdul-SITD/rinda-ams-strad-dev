@@ -43,7 +43,7 @@ rinda_ui_menu();
     <?php endforeach; ?>
     <section class="block mt-4">
       <header class="block-head"><h2>What a bursar does not see</h2></header>
-      <div class="block-body"><p class="mb-0">Salaries, staff, results, health details, documents, messages to everybody, settings and backups. If you need one of these, ask the person who looks
+      <div class="block-body"><p class="mb-0"><?= bursar_sees_salaries($pdo) ? 'Payroll' : 'Salaries' ?>, staff, results, health details, documents, messages to everybody, settings and backups. If you need one of these, ask the person who looks
         after the main school account. That person also gives a new password, under Settings, Permissions, Bursars.</p></div>
     </section>
   </div>

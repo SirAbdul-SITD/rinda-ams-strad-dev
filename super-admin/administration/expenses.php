@@ -40,6 +40,10 @@ if ($end_date !== '') {
 // Build WHERE for listing + summaries (date range optional)
 $where = [];
 $params = [];
+$noSalaries = bursar_hides_salaries($pdo); // the owner's choice in Settings > Permissions
+if ($noSalaries) {
+  $where[] = 'NOT ' . bursar_salary_sql(); // in the list, every total and the chart
+}
 
 $datesTurned = $validStart && $validEnd && $start_date > $end_date;
 if ($datesTurned) { // the wrong way round: use them the right way and say so
@@ -261,6 +265,9 @@ try {
               </div>
             </div>
 
+            <?php if ($noSalaries): ?>
+              <p class="text-muted">Salaries are not shown here, and the totals leave them out.</p>
+            <?php endif; ?>
             <?php if ($datesTurned): ?>
               <div class="alert alert-info" role="status">The start date was after the end date, so they were changed round: <?= e($datesShown) ?>.</div>
             <?php endif; ?>

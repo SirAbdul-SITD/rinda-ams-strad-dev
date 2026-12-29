@@ -82,6 +82,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ->execute([mb_substr($first, 0, 200), mb_substr($last, 0, 200), $email, password_hash($pass, PASSWORD_DEFAULT)]);
             $tellOwners((int) $pdo->lastInsertId(), '%s was added as a super admin.');
             $result = ['type' => 'success', 'message' => "$first $last can now sign in to the super admin portal."];
+        } elseif ($action === 'bursar_salaries') {
+            $on = ($_POST['on'] ?? '') === '1';
+            $result = ['type' => 'success', 'message' => bursar_salaries_save($pdo, $on, bursar_may_manage($pdo, $is_owner))];
+            activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Bursar settings changed', 'settings/permissions.php', 'Bursars see salaries under School Expenses: ' . ($on ? 'yes' : 'no'));
         } elseif (in_array($action, ['bursar_add', 'bursar_edit', 'bursar_status', 'bursar_password'], true)) {
             $tellMoney = function (int $who, string $text) use ($pdo, $user_id, $full_name, $tellOwners): void {
                 $st = $pdo->prepare("SELECT TRIM(CONCAT(first_name, ' ', last_name)) FROM super_admin WHERE id = ?");
@@ -239,7 +243,7 @@ rinda_ui_menu();
             </form>
           </div>
         </div>
-        <?= bursar_accounts_html($bursars, bursar_may_manage($pdo, $is_owner), $csrf) ?>
+        <?= bursar_accounts_html($bursars, bursar_may_manage($pdo, $is_owner), $csrf, bursar_sees_salaries($pdo)) ?>
         <div class="card shadow mb-4" id="admins">
           <div class="card-header d-flex align-items-center">
             <strong class="mr-auto">Super admins</strong>

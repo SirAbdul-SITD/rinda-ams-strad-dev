@@ -17,7 +17,7 @@ $h = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $day = static fn(string $d): string => date('j M Y', (int) strtotime($d));
 $classes = $pdo->query('SELECT id, TRIM(class) FROM classes ORDER BY class')->fetchAll(PDO::FETCH_KEY_PAIR);
 $classOf = static fn(int $id): string => $id === 0 ? 'Every class' : ($classes[$id] ?? 'A class that was removed');
-$terms = grading_earlier_terms($pdo);
+$terms = result_earlier_terms($pdo);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $back = static function (string $type, string $msg): void {
@@ -42,9 +42,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $on = $text('on') === '1';
                 result_lock_change($pdo, static fn(array $s) => ['all' => $on] + $s);
                 $log('Results settings changed', 'Teachers can change results of all past terms: ' . ($on ? 'yes' : 'no'));
-                $back('success', $on ? 'Saved. Teachers can now change results of every past term.' : 'Saved. Past terms are closed for teachers, except those opened below.');
+                $back('success', $on ? 'Saved. Teachers can now change results and attendance of every past term.' : 'Saved. Past terms are closed for teachers, except those opened below.');
+            case 'attendance':
+                $on = $text('on') === '1';
+                result_lock_change($pdo, static fn(array $s) => ['attendance_closed' => !$on] + $s);
+                $log('Results settings changed', 'Teachers can change attendance of past terms: ' . ($on ? 'yes' : 'no'));
+                $back('success', $on ? 'Saved. Teachers can change the attendance of past terms.' : (result_lock_settings($pdo)['all'] ? 'Saved. It counts once you turn off "results of all past terms". Until then teachers can still change attendance too.' : 'Saved. The attendance of past terms is closed for teachers, except in terms opened below.'));
             case 'open':
-                $one = grading_term_asked($pdo, $_POST['term'] ?? '');
+                $one = $terms[(static fn($p) => count($p) === 2 ? grading_term_key($p[0], $p[1]) : '')(explode('|', $text('term')))] ?? null;
                 $class = $text('class');
                 $until = $text('until');
                 if (!$one) {
@@ -66,7 +71,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 });
                 $what = term_words($one['session'], $one['term']) . ', ' . $classOf((int) $class) . ', until ' . $day($until);
                 $log('Past term opened for teachers', $what);
-                $back('success', "Opened: $what. Teachers of the class can change those results until the end of that day.");
+                $say = "Opened: $what. Teachers of the class can change those results until the end of that day.";
+                if (result_lock_settings($pdo)['attendance_closed']) {
+                    try {
+                        $st = $pdo->prepare("SELECT 1 FROM academic_terms WHERE session = ? AND term_id = ? AND start_date > '1000-01-01'");
+                        $st->execute([$one['session'], $one['term']]);
+                        $dated = (bool) $st->fetchColumn();
+                    } catch (PDOException $e) {
+                        $dated = false;
+                    }
+                    if (!$dated) {
+                        $back('warning', "$say Its attendance stays closed, because the dates of this term are not set.");
+                    }
+                    $say .= strcasecmp($one['session'], rtrim((string) $curr_session)) === 0 ? ' They can change its attendance too.'
+                        : ' They can also correct attendance that was marked then. Days without marks in an earlier academic year stay as they are.';
+                }
+                $back('success', $say);
             case 'close':
                 $gone = null;
                 result_lock_change($pdo, static function (array $s) use ($text, &$gone) {
@@ -97,6 +117,13 @@ unset($_SESSION['results_settings_flash']);
 $set = result_lock_settings($pdo);
 $open = array_filter($set['open'], static fn($o) => $o['until'] >= date('Y-m-d'));
 $shown = result_position_shown($pdo);
+$attOpen = $set['all'] || !$set['attendance_closed'];
+$termStart = true;
+try {
+    $termStart = (bool) $pdo->query("SELECT 1 FROM academic_terms t INNER JOIN general_settings g ON g.curr_session = t.session AND g.term_id = t.term_id WHERE t.start_date > '1000-01-01' LIMIT 1")->fetchColumn();
+} catch (PDOException $e) {
+    $termStart = false;
+}
 $token = '<input type="hidden" name="csrf_token" value="' . $h($csrf) . '">';
 
 require_once __DIR__ . '/../includes/head.php';
@@ -108,7 +135,7 @@ rinda_ui_menu();
     <div class="phead">
       <div>
         <h1 class="page-title">Results</h1>
-        <p>Who can change results of past terms, and what parents and students see.</p>
+        <p>Who can change results and attendance of past terms, and what parents and students see.</p>
       </div>
       <div class="phead-actions"><a class="btn btn-secondary" href="grading.php">Grading</a></div>
     </div>
@@ -130,6 +157,23 @@ rinda_ui_menu();
       </div>
     </section>
 
+    <section class="block" id="attendance">
+      <header class="block-head"><h2>Attendance of past terms</h2><span class="badge badge-<?= $attOpen ? 'warning' : 'secondary' ?>"><?= $attOpen ? 'On' : 'Off' ?></span></header>
+      <div class="block-body">
+        <form method="post">
+          <?= $token ?><input type="hidden" name="action" value="attendance">
+          <div class="custom-control custom-switch mb-3">
+            <input type="checkbox" class="custom-control-input" id="attOn" name="on" value="1" <?= $set['attendance_closed'] ? '' : 'checked' ?>>
+            <label class="custom-control-label" for="attOn">Teachers can change attendance of past terms <small class="text-muted d-block">When it is off, teachers can look at the register of an earlier term but not mark, correct or clear a day.
+              The days present on report cards that parents already have do not change either way.</small></label>
+          </div>
+          <?php if ($set['all'] && $set['attendance_closed']): ?><p class="text-muted">It makes no difference now, because all past terms are open above.</p><?php endif; ?>
+          <?php if (!$termStart): ?><p class="alert alert-warning">The first day of the current term is not set, so Rinda cannot always tell which days are in an earlier term. <a class="alert-link" href="index.php">Set the dates in School &amp; Term</a>.</p><?php endif; ?>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+      </div>
+    </section>
+
     <section class="block">
       <header class="block-head"><h2>Open one term for a class</h2></header>
       <?php if ($open): ?>
@@ -145,10 +189,10 @@ rinda_ui_menu();
       <?php endif; ?>
       <div class="block-body<?= $open ? ' pt-3' : '' ?>">
         <?php if (!$terms): ?>
-          <p class="text-muted mb-0">There are no marks of past terms yet.</p>
+          <p class="text-muted mb-0">There is nothing of past terms yet.</p>
         <?php else: ?>
           <?php if ($set['all']): ?><p class="text-muted">All past terms are open now, so this makes no difference until you turn that off.</p>
-          <?php elseif (!$open): ?><p class="text-muted">No past term is open. If a teacher must correct something, open that term for the class. It closes by itself after the last day.</p><?php endif; ?>
+          <?php elseif (!$open): ?><p class="text-muted">No past term is open. If a teacher must correct something, open that term for the class. That opens its results<?= $set['attendance_closed'] ? ' and its attendance' : '' ?>. It closes by itself after the last day.</p><?php endif; ?>
           <form method="post">
             <?= $token ?><input type="hidden" name="action" value="open">
             <div class="row">
@@ -187,7 +231,7 @@ $extraScripts = <<<'JS'
 <script>
 document.getElementById('allForm').addEventListener('submit', function (e) {
   var box = document.getElementById('allOn');
-  if (box.checked && !box.defaultChecked && !confirm('Teachers will be able to change the results of every past term, also those parents already have. Turn this on?')) e.preventDefault();
+  if (box.checked && !box.defaultChecked && !confirm('Teachers will be able to change the results and attendance of every past term, also those parents already have. Turn this on?')) e.preventDefault();
 });
 </script>
 JS;

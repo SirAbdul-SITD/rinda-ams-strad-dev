@@ -5,6 +5,7 @@ error_reporting(E_ALL);
 
 require('../settings.php');
 require_once __DIR__ . '/../../includes/attendance-register.php'; // late, excused and reasons
+require_once __DIR__ . '/../../includes/result-lock.php'; // attendance_lock_why()
 $page_title = 'Mark Student Attendance - Rinda AMS';
 include 'header.php';
 
@@ -203,6 +204,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
         $message = '<div class="alert alert-danger">Your session expired and nothing was cleared. Please try again.</div>';
     } elseif (!in_array($class_id, $classIds, true) || $clear === null) {
         $message = '<div class="alert alert-danger">You can only clear a day of your own classes.</div>';
+    } elseif (($closed = attendance_lock_why($pdo, $class_id, $clear)) !== null) {
+        $message = '<div class="alert alert-danger">Nothing was cleared. ' . ui_e($closed) . '</div>';
     } elseif (attendance_day($pdo, (string) $curr_session, $clear)['no'] !== '') {
         $message = '<div class="alert alert-danger">That day belongs to an earlier academic year, so it cannot be cleared.</div>';
     } else {
@@ -251,6 +254,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
         $message = '<div class="alert alert-danger">You can only mark attendance for your own classes.</div>';
     } elseif ($attendance_date === null) {
         $message = '<div class="alert alert-danger">Choose a valid date (today or earlier).</div>';
+    } elseif (($closed = attendance_lock_why($pdo, $class_id, $attendance_date)) !== null) {
+        $message = '<div class="alert alert-danger">Attendance was not saved. ' . ui_e($closed) . '</div>';
     } elseif (!attendance_marked($pdo, $class_id, $attendance_date) && ($check = attendance_day($pdo, (string) $curr_session, $attendance_date)) && ($check['no'] !== '' || ($check['ask'] !== '' && empty($_POST['day_ok'])))) {
         $message = '<div class="alert alert-danger">' . ui_e($check['no'] !== '' ? $check['no'] : 'Attendance is not saved yet. ' . $check['ask'] . ' If the class had school, tick the box below and save again.') . '</div>';
     } else {
@@ -337,6 +342,7 @@ if ($selClass && in_array($selClass, $classIds, true)) {
 // with everyone Present, so opening a marked day and saving turned the absents into Present.)
 $marked = $students ? attendance_of_day($pdo, $selClass, $selDate) : [];
 $dayCheck = $students && !$marked ? attendance_day($pdo, (string) $curr_session, $selDate) : ['no' => '', 'ask' => ''];
+$closed = $students ? attendance_lock_why($pdo, $selClass, $selDate) : null; // a day of an earlier term that the owner closed
 $nowCount = [];
 foreach ($students as $i => $student) {
     $sid = (int) $student['id'];
@@ -403,7 +409,10 @@ foreach ($students as $i => $student) {
           </div>
         </form>
         <?php endif; ?>
-        <?php if ($students && $dayCheck['no'] !== ''): ?>
+        <?php if ($closed !== null): ?>
+        <?php if (strpos($message, 'alert-danger') === false): echo result_lock_note($closed); endif; ?>
+        <p><a class="btn btn-secondary" href="<?= $marked ? 'view_attendance.php?class_id=' . $selClass . '&amp;date=' . ui_e($selDate) : 'attendance-register.php?class_id=' . $selClass . '&amp;period=' . substr($selDate, 0, 7) ?>"><?= $marked ? 'See the marks of this day' : 'See the register' ?></a></p>
+        <?php elseif ($students && $dayCheck['no'] !== ''): ?>
         <?php if (strpos($message, 'alert-danger') === false): ?><div class="alert alert-warning"><?= ui_e($dayCheck['no']) ?></div><?php endif; ?>
         <?php elseif ($students): ?>
         <form method="post" id="attForm"<?= $unsaved ? ' data-unsaved="1"' : '' ?>>
