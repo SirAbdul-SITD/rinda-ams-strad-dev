@@ -4,7 +4,8 @@
 //
 // The first page and signup are drawn by render_login_page() with public_card_css() for their own card.
 // The longer pages (form, status) use public_page_top() and public_page_bottom(), with application/css/public.css.
-// Dark mode follows the phone or computer: these pages have no button for it.
+// Dark mode: the choice made in a portal on this phone or computer; without one, what the phone or computer uses.
+// public_theme_script() puts it in html[data-theme], and every dark rule here and in login-page.php looks only at that.
 
 require_once __DIR__ . '/ui.php';
 require_once __DIR__ . '/login-page.php';
@@ -27,6 +28,11 @@ if (!function_exists('public_palette')) {
         return $out;
     }
 
+    function public_theme_script(): string
+    {
+        return '<script>(function(d){var m="";try{m=localStorage.getItem("mode")}catch(e){}if(m!=="dark"&&m!=="light")m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",m)})(document.documentElement)</script>';
+    }
+
     /** The colours as CSS values, light and dark. */
     function public_colors(string $portal = 'application'): string
     {
@@ -38,13 +44,13 @@ if (!function_exists('public_palette')) {
             }
             return $s;
         };
-        return ':root{' . $vars($c['light']) . '}@media (prefers-color-scheme:dark){:root{' . $vars($c['dark']) . '}}';
+        return ':root{' . $vars($c['light']) . '}html[data-theme="dark"]{' . $vars($c['dark']) . '}';
     }
 
-    /** For a card inside render_login_page(): two extra pieces, and dark mode. */
+    /** For a card inside render_login_page(): two extra pieces, and their dark mode. */
     function public_card_css(string $portal = 'application'): string
     {
-        return '<style>' . public_colors($portal) . <<<'CSS'
+        return public_theme_script() . '<style>' . public_colors($portal) . <<<'CSS'
   .card { max-width: 440px; }
   .card a { color: var(--accent-text); }
   .portal { color: var(--accent-text); background: var(--accent-subtle); }
@@ -64,24 +70,12 @@ if (!function_exists('public_palette')) {
   .field input.bad { border-color: #dc2626; }
   .panel [hidden] { display: none !important; }
   @media (max-width: 420px) { .two { grid-template-columns: 1fr; } }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink: #edeef0; --muted: #a8abb0; --line: #3c3d42; --paper: #1b1c20; color-scheme: dark; }
-    body { background: #121316; }
-    .edge path { fill: #121316; }
-    .panel { background: radial-gradient(circle at 88% 85%, color-mix(in srgb, var(--c3) 22%, transparent) 0 160px, transparent 161px), #121316; }
-    .field label, .plain, .toggle { color: #c9ccd1; }
-    .field input { background: #121316; }
-    .field input:focus { background: #0d0e10; }
-    .card .foot, .field input::placeholder { color: #a8abb0; }
-    .pick { background: #121316; }
-    .pick button { color: #a8abb0; }
-    .pick button[aria-selected="true"] { background: #2a2b2f; }
-    .eye { color: #a8abb0; }
-    .eye:hover, .eye:focus-visible { background: #2a2b2f; color: #edeef0; }
-    .msg { color: #ffaba3; }
-    .msg.good { color: #8cd9a1; }
-  }
-  @media (max-width: 991.98px) and (prefers-color-scheme: dark) { .panel { background: transparent; } }
+  html[data-theme="dark"] .pick { background: #121316; }
+  html[data-theme="dark"] .pick button { color: #a8abb0; }
+  html[data-theme="dark"] .pick button[aria-selected="true"] { background: #2a2b2f; color: var(--accent-text); }
+  html[data-theme="dark"] .card .plain { color: #c9ccd1; }
+  html[data-theme="dark"] .eye { color: #a8abb0; }
+  html[data-theme="dark"] .field input.bad { border-color: #e2595c; }
 </style>
 CSS;
     }
@@ -102,6 +96,7 @@ CSS;
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="<?= $c1 ?>">
   <meta name="robots" content="noindex">
+  <?= public_theme_script() ?>
   <link rel="icon" href="<?= $e($logo) ?>">
   <title><?= $e($o['title']) ?> · <?= $e($school) ?></title>
   <link href="overpass-font.css" rel="stylesheet">

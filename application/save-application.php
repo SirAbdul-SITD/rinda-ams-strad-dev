@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     if (!application_token_ok()) {
       $newToken = application_token();
-      throw new InvalidArgumentException('This page was open for a long time. Please press the button again.');
+      throw new InvalidArgumentException(application_token_words('This page was open for a long time. Please press the button again.'));
     }
     if (isset($_POST['ref']) && $_POST['ref'] !== $ref) { // two families on one computer: never write one form into the other
       throw new InvalidArgumentException('Another application was opened in this browser. Please open this one again from the admissions page, with its reference number.');

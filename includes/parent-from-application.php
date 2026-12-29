@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/parent-children.php';
 require_once __DIR__ . '/student-record.php';
+require_once __DIR__ . '/application-documents.php';
 
 if (!function_exists('parent_application')) {
     /**
@@ -29,11 +30,9 @@ if (!function_exists('parent_application')) {
         $child = null;
         $admitted = $v('status') === 'Admitted';
         if ($admitted) {
-            require_once __DIR__ . '/application-documents.php';
-            $id = $student > 0 ? $student : (int) (application_extra($pdo, $v('ref'))['student_id'] ?? 0); // kept when admission was granted
-            if ($id === 0) {
-                $id = (int) (student_twin($pdo, $v('student_firstName'), $v('student_lastName'), student_dob_iso($v('student_dob')))['id'] ?? 0);
-            }
+            // Only a student who surely is this child: kept when admission was granted, or the only one with the same names and birth date.
+            // Never a guess by name, because the parent sees the child's results and fees. Otherwise the office chooses the child.
+            $id = $student > 0 ? $student : application_student($pdo, $a);
             $child = parent_child_rows($pdo, [$id])[$id] ?? null;
         }
         $people = [];

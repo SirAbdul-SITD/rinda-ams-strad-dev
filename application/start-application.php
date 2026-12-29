@@ -8,7 +8,7 @@ header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !application_token_ok()) {
   // The page was open for a long time: it gets a new token and sends the form again by itself.
-  echo json_encode(['success' => false, 'code' => 'session', 'token' => application_token(), 'message' => 'This page was open for a long time. Please press Start again.']);
+  echo json_encode(['success' => false, 'code' => 'session', 'token' => application_token(), 'message' => application_token_words('This page was open for a long time. Please press Start again.')]);
   exit;
 }
 $email = is_string($_POST['email'] ?? null) ? trim($_POST['email']) : '';
@@ -28,15 +28,23 @@ if (count($_SESSION['app_starts']) >= 30) {
 // The same kind of limit counted on the server for the email address, because
 // a script simply drops the cookie: every start sends an email, so without it
 // the form could be looped to flood somebody's inbox. name+anything@ counts as
-// name@ (those all arrive in the same inbox).
+// name@ (those all arrive in the same inbox), and so does na.me@ with Gmail.
 try {
   $at = (int) strrpos($email, '@');
   $local = substr($email, 0, $at);
   $domain = substr($email, $at);
   $plus = strpos($local, '+');
   $base = $plus === false ? $local : substr($local, 0, $plus);
-  $recent = $pdo->prepare('SELECT COUNT(*) FROM applications WHERE (email = ? OR email LIKE ?) AND apply_datetime >= (NOW() - INTERVAL 1 HOUR)');
-  $recent->execute([$base . $domain, addcslashes($base, '\\%_') . '+%' . addcslashes($domain, '\\%_')]);
+  $gmail = in_array(strtolower($domain), ['@gmail.com', '@googlemail.com'], true);
+  if ($gmail) {
+    $base = str_replace('.', '', $base);
+  }
+  // One at a time for each address, until this page ends: many sent together would all pass before the first is counted.
+  $pdo->prepare('SELECT GET_LOCK(?, 5)')->execute(['application-' . md5(strtolower($base . ($gmail ? '@gmail.com' : $domain)))]);
+  $recent = $pdo->prepare('SELECT COUNT(*) FROM applications WHERE ' . ($gmail
+    ? "REPLACE(SUBSTRING_INDEX(SUBSTRING_INDEX(email, '@', 1), '+', 1), '.', '') = ? AND SUBSTRING_INDEX(email, '@', -1) IN ('gmail.com', 'googlemail.com')"
+    : '(email = ? OR email LIKE ?)') . ' AND apply_datetime >= (NOW() - INTERVAL 1 HOUR)');
+  $recent->execute($gmail ? [$base] : [$base . $domain, addcslashes($base, '\\%_') . '+%' . addcslashes($domain, '\\%_')]);
   if ((int) $recent->fetchColumn() >= 6) {
     echo json_encode(['success' => false, 'message' => 'Several applications were started for this email address in the last hour. Please check your email for the reference numbers, or try again later.']);
     exit;
@@ -75,4 +83,4 @@ $mailed = application_mail_send($SCH, $email, 'Your application to ' . ($SCH['na
   . '<p>Your reference number is: <b>' . $h($ref) . '</b></p>'
   . '<p>Please keep this number safe. With it and this email address you can go on with the form later, and see how far your application is'
   . ($link !== '' ? ', on the <a href="' . $h($link) . '">admissions page</a>' : '') . '.</p>');
-echo json_encode(['success' => true, 'ref' => $ref, 'mailed' => $mailed]);
+echo json_encode(['success' => true, 'ref' => $ref, 'mailed' => $mailed, 'demo' => application_demo_words()]);

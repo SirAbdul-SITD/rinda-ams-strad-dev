@@ -48,16 +48,21 @@ try {
     $old = $st->fetch(PDO::FETCH_ASSOC);
     if ((string) $old['interview_at'] === (string) $at && (string) $old['interview_note'] === $note) {
         $pdo->rollBack(); // pressed twice: nothing changes and the family is not told twice
-        $say(true, $remove ? 'There is no interview day.' : 'This is already the interview day.', ['when' => application_interview_words($at)]);
-    }
-    if ((string) $old['interview_at'] !== $post('was')) {
+        $told = !$remove && $post('tell') === '1' && ($_SESSION['interview_told'][$ref] ?? '') !== "$at $note";
+        if (!$told) {
+            $say(true, $remove ? 'There is no interview day.' : 'This is already the interview day.', ['when' => application_interview_words($at)]);
+        }
+        $same = true; // the day was saved without telling the family, or the email failed: tell it now
+    } elseif ((string) $old['interview_at'] !== $post('was')) {
         $pdo->rollBack();
         $say(false, ($old['interview_at'] ? $old['interview_by'] . ' has just set the interview to ' . application_interview_words($old['interview_at']) : 'The interview day has just been removed') . '. Reload the page to see it.');
     }
-    $pdo->prepare('UPDATE application_extra SET interview_at = ?, interview_note = ?, interview_by = ? WHERE ref = ?')->execute([$at, $note, mb_substr((string) $full_name, 0, 150), $ref]);
-    $pdo->commit();
     $when = application_interview_words($at);
-    activity_log($pdo, 'super-admin', (int) $user_id, $full_name, $remove ? 'Interview day removed' : 'Interview day set', 'academics/application-status.php', $ref . ($when !== '' ? ", $when" : ''));
+    if (empty($same)) {
+        $pdo->prepare('UPDATE application_extra SET interview_at = ?, interview_note = ?, interview_by = ? WHERE ref = ?')->execute([$at, $note, mb_substr((string) $full_name, 0, 150), $ref]);
+        $pdo->commit();
+        activity_log($pdo, 'super-admin', (int) $user_id, $full_name, $remove ? 'Interview day removed' : 'Interview day set', 'academics/application-status.php', $ref . ($when !== '' ? ", $when" : ''));
+    }
 
     $told = '';
     if ($post('tell') === '1') {
@@ -70,10 +75,15 @@ try {
                     : '<p>We would like to meet <b>' . $h($child) . '</b> for an interview at ' . $h($SCH['name'] ?: 'the school') . '.</p><p>Day and time: <b>' . $h($when) . '</b></p>'
                     . ($note !== '' ? '<p>' . $h($note) . '</p>' : '') . (trim((string) $SCH['address']) !== '' ? '<p>Address: ' . $h($SCH['address']) . '</p>' : ''))
                 . '<p>Reference number: <b>' . $h($ref) . '</b></p>');
-            $told = $mailed ? ' The family was told by email.' : ' The email to the family could not be sent. Please tell them yourself.';
+            $told = $mailed ? ' The family was told by email.' . application_demo_words() : ' The email to the family could not be sent. Please tell them yourself.';
         } else {
             $told = $account ? ' The family sees it in the parent portal.' : ' There is no email address on this application. Please tell the family yourself.';
         }
+    }
+    if ($at !== null && !empty($mailed ?? $account ?? false)) {
+        $_SESSION['interview_told'][$ref] = "$at $note"; // pressed twice: not told twice
+    } else {
+        unset($_SESSION['interview_told'][$ref]);
     }
     $say(true, ($remove ? 'The interview day was removed.' : "Interview set for $when.") . $told, ['when' => $when, 'at' => (string) $at]);
 } catch (Throwable $e) {
