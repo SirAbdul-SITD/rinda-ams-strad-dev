@@ -507,11 +507,11 @@ if (!function_exists('bulk_run')) {
 
     // ---------- Assessment types
 
-    /** The assessment types of every class: [class id => [['name', 'marks', 'start', 'deadline'], ...]] in marking order. */
+    /** The assessment types of every class: [class id => [['name', 'marks', 'start', 'deadline'], ...]] in marking order, the exam last. */
     function bulk_types(PDO $pdo): array
     {
         $out = [];
-        foreach ($pdo->query('SELECT class_id, TRIM(assessment_type) AS name, marks, start, deadline FROM assessment_types ORDER BY assessment_id')->fetchAll(PDO::FETCH_ASSOC) as $r) {
+        foreach ($pdo->query("SELECT class_id, TRIM(assessment_type) AS name, marks, start, deadline FROM assessment_types ORDER BY (TRIM(assessment_type) = 'Exams'), assessment_id")->fetchAll(PDO::FETCH_ASSOC) as $r) {
             $out[(int) $r['class_id']][] = $r;
         }
         return $out;

@@ -66,6 +66,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo json_encode($wait);
         exit;
     }
+    if ($absent = absent_save($pdo, 'staffs', $user_id, $full_name, $student_id, $subject_id, $assessment_id, $session, $term)) { // ABS: the pupil was absent
+        header('Content-Type: application/json');
+        echo json_encode($absent);
+        exit;
+    }
     if ($cleared = mark_clear($pdo, 'staffs', $user_id, $full_name, $student_id, $subject_id, $assessment_id, $session, $term)) {
         header('Content-Type: application/json');
         echo json_encode($cleared);
@@ -140,7 +145,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $response['success'] = true;
             $response['message'] = 'Marks saved successfully.';
         }
-        result_lock_log($pdo, 'staffs', $user_id, $full_name, $student_id, $subject_id, $assessment_id, $session, $term, $existing_marks['mark'] ?? null, $marks);
+        $wasAbsent = absent_lift($pdo, $student_id, $subject_id, $assessment_id, $session, $term); // a mark takes ABS away
+        result_lock_log($pdo, 'staffs', $user_id, $full_name, $student_id, $subject_id, $assessment_id, $session, $term, $existing_marks['mark'] ?? ($wasAbsent ? 'ABS' : null), $marks);
     } else {
         $response['message'] = 'Assessment Type not found.';
         $response['success'] = false;

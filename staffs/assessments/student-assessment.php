@@ -229,7 +229,7 @@
                           } else {
 
                             // Assessment types
-                            $qTypes = "SELECT assessment_id, assessment_type, marks FROM assessment_types WHERE class_id = :cid ORDER BY assessment_id ASC";
+                            $qTypes = "SELECT assessment_id, assessment_type, marks FROM assessment_types WHERE class_id = :cid ORDER BY (TRIM(assessment_type) = 'Exams'), assessment_id";
                             $stTypes = $pdo->prepare($qTypes);
                             $stTypes->bindValue(':cid', $class_id, PDO::PARAM_INT);
                             $stTypes->execute();
@@ -270,13 +270,14 @@
 
                               <?= marks_neighbour_links($pdo, $class_id, $student_id, 'student-assessment.php', ['class_id' => (int) $class_id]) ?>
                               <div class="table-responsive marks-table-wrap">
-                                <table class="table table-hover marks-table" style="--cols:<?= count($assessment_types) ?>">
+                                <table class="table table-hover marks-table" style="--cols:<?= count($assessment_types) + 1 ?>">
                                   <thead>
                                     <tr>
                                       <th class="subject-cell">Subject</th>
                                       <?php foreach ($assessment_types as $assessment_type) { ?>
                                         <th><?= htmlspecialchars($assessment_type['assessment_type'], ENT_QUOTES, 'UTF-8') ?><?= mark_max_html($assessment_type) ?></th>
                                       <?php } ?>
+                                    <?= mark_sum_head($pdo, $class_id, $session, $term) ?>
                                     </tr>
                                   </thead>
                                   <tbody>
@@ -300,7 +301,7 @@
                                         echo "<input type='hidden' name='term' value='" . htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') . "'>";
 
                                         echo "<div class='marks-cell'>";
-                                        echo "<input type='text' class='form-control marks-input' name='marks' value='" . htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $val, $subject['subject']) . ">";
+                                        echo "<input type='text' class='form-control marks-input' name='marks' value='" . htmlspecialchars(mark_box($pdo, $val, $student_id, $subId, $assessment_id, $session, $term), ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $val, $subject['subject']) . ">";
                                         echo "<button type='submit' class='btn btn-sm btn-secondary marks-btn'>Save</button>";
                                         echo "</div>";
 
@@ -308,7 +309,7 @@
                                         echo "</td>";
                                       }
 
-                                      echo "</tr>";
+                                      echo mark_sum_cell($pdo, 'student', $student_id, $subId, $class_id, $session, $term) . "</tr>";
                                     }
                                     ?>
                                   </tbody>

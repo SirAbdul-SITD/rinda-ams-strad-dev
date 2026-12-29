@@ -94,6 +94,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 : grading_save($pdo, $bands, $best, 'super-admin', (int) $user_id, (string) $full_name);
             unset($_SESSION['grading_old']);
             $result = ['type' => 'success', 'message' => $msg];
+        } elseif ($action === 'absent') { // the rule for ABS (includes/mark-absent.php)
+            if (!in_array($_POST['absent'] ?? '', ['empty', 'zero'], true)) {
+                throw new RuntimeException('Choose what an absent exam does to the total.');
+            }
+            $result = ['type' => 'success', 'message' => absent_rule_save($pdo, $_POST['absent'] === 'zero', $one, 'super-admin', (int) $user_id, (string) $full_name)];
         } elseif ($action === 'reset' && !$one) {
             $msg = grading_save($pdo, grading_default_scale(), 4, 'super-admin', (int) $user_id, (string) $full_name);
             $result = ['type' => 'success', 'message' => 'These are the original bands and best 4 C.A.s again. ' . $msg];
@@ -205,6 +210,7 @@ rinda_ui_menu();
           <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
           <input type="hidden" name="action" value="reset">
         </form>
+        <?= absent_rule_card($pdo, $one, (string) $csrf) ?>
       </div>
     </div>
   </div>

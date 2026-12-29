@@ -194,7 +194,7 @@ if (!function_exists('result_lock_why')) {
     /** A mark as text, where its box would be. */
     function result_lock_mark($mark): string
     {
-        return is_numeric($mark) ? '<strong>' . rtrim(rtrim(number_format((float) $mark, 2, '.', ''), '0'), '.') . '</strong>' : '<span class="text-muted">&mdash;</span>';
+        return $mark === 'ABS' ? '<strong title="Absent">ABS</strong>' : (is_numeric($mark) ? '<strong>' . rtrim(rtrim(number_format((float) $mark, 2, '.', ''), '0'), '.') . '</strong>' : '<span class="text-muted">&mdash;</span>');
     }
 
     // ------------------------------------------------------------ the owner and the admins
@@ -255,11 +255,11 @@ if (!function_exists('result_lock_why')) {
 
     // ------------------------------------------------------------ the activity log
 
-    /** Writes down one changed mark of a past term. $old and $new are null for an empty box. Nothing for the current term or when they are the same. */
+    /** Writes down one changed mark of a past term. $old and $new are null for an empty box, 'ABS' for an absent pupil. Nothing for the current term or when they are the same. */
     function result_lock_log(PDO $pdo, string $portal, $userId, $userName, $studentId, $subjectId, $assessmentId, $session, $term, $old, $new): void
     {
         $portal = $portal === 'staff' ? 'staffs' : $portal; // as the log calls it
-        $n = static fn($v): string => is_numeric($v) ? rtrim(rtrim(number_format((float) $v, 2, '.', ''), '0'), '.') : 'empty';
+        $n = static fn($v): string => is_numeric($v) ? rtrim(rtrim(number_format((float) $v, 2, '.', ''), '0'), '.') : ($v === 'ABS' ? 'ABS' : 'empty');
         if ($n($old) === $n($new) || !function_exists('activity_log') || !result_term_past($pdo, $session, $term)) {
             return;
         }

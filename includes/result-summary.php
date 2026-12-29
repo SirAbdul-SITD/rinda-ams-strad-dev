@@ -59,6 +59,10 @@ if (!function_exists('result_summary')) {
             $out .= '<div class="stat"><span class="stat-label">' . $label . '</span><strong class="stat-value">' . $value . '</strong>' . ($sub === '' ? '' : '<span class="stat-meta">' . $sub . '</span>') . '</div>';
         }
         $out .= '</div>';
+        if ($f['total'] !== '' && ($abs = count(array_filter($m['rows'], static fn($r) => $r['left_out'])))) {
+            $out .= '<p class="text-muted no-print">' . ($abs === 1 ? '1 subject is' : "$abs subjects are") . ' not counted: absent for the exam (ABS).</p>';
+            $with -= $abs;
+        }
         if ($f['total'] !== '' && ($wait = $with - (int) $f['subjects']) > 0) {
             $out .= '<p class="text-muted no-print">' . ($wait === 1 ? '1 subject is' : "$wait subjects are") . ' not counted yet: the exam mark is not in.</p>';
         }

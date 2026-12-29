@@ -129,13 +129,21 @@ if (!function_exists('setup_guide_on')) {
             return $all && !$none ? [true, 'Every subject has a teacher.', '../academics/bulk-teachers.php', 'Change']
                 : [false, ($all && $none < $all ? $n($none, 'subject has', 'subjects have') . ' no teacher yet. ' : '') . 'A subject teacher enters the marks of that subject. A class teacher can enter all marks of the class, so skip this if your class teachers teach everything.', '../academics/bulk-teachers.php', 'Choose subject teachers'];
         });
-        $add('marks', 'C.A.s, exam and grades', static function () use ($val, $n) {
+        $add('marks', 'C.A.s, exam and grades', static function () use ($pdo, $val, $n) {
             $classes = (int) $val('SELECT COUNT(*) FROM classes WHERE status = 1');
             $none = (int) $val('SELECT COUNT(*) FROM classes c WHERE c.status = 1 AND NOT EXISTS (SELECT 1 FROM assessment_types t WHERE t.class_id = c.id)');
             // The C.A.s are typed first, so the step is not finished before the exam is there too (its name is always "Exams").
             $noExam = (int) $val("SELECT COUNT(*) FROM classes c WHERE c.status = 1 AND NOT EXISTS (SELECT 1 FROM assessment_types t WHERE t.class_id = c.id AND LOWER(TRIM(t.assessment_type)) = 'exams')");
             if ($classes && !$none && $noExam) {
                 return [false, $n($noExam, 'class has', 'classes have') . ' C.A.s but no exam yet. Is there no exam in ' . ($noExam === 1 ? 'this class' : 'these classes') . '? Then press Not needed.', '../assessments/assessment-types.php', 'Add the exam'];
+            }
+            if ($classes && !$none) {
+                require_once __DIR__ . '/mark-grid.php';
+                if ($off = types_not_100($pdo)) { // the exam may be there, but no pupil can reach 100
+                    $list = array_map(static fn($c, $t) => $c . ' (' . rtrim(rtrim(number_format($t, 2, '.', ''), '0'), '.') . ')', array_keys($off), $off);
+                    return [false, 'The marks do not add up to 100 in ' . implode(', ', array_slice($list, 0, 4)) . (count($list) > 4 ? ' and ' . $n(count($list) - 4, 'more class', 'more classes') : '')
+                        . '. Report cards count every subject out of 100.', '../assessments/assessment-types.php', 'Correct the marks'];
+                }
             }
             return $classes && !$none ? [true, 'Every class has its C.A.s and exam. Check under Settings, Grading, that the grades are the ones you use.', '../assessments/assessment-types.php', 'Change']
                 : [false, $classes && $none < $classes ? $n($none, 'class has', 'classes have') . ' no C.A. or exam yet.' : 'Say how each class is marked, for example two C.A.s of 20 and an exam of 60. Marks cannot be entered without it.', '../assessments/assessment-types.php', 'Set up marks'];
