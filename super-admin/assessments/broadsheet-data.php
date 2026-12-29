@@ -30,10 +30,13 @@ function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): a
         $subjects[(int) $r['id']] = trim($r['subject']);
     }
 
-    // Students: those marked in this class that term, plus those in the class now (current session only).
+    // Students: those marked in this class that term (a pupil with nothing but ABS too, so that the class's figures stay the
+    // same in later years), plus those in the class now (current session only).
+    $away = implode(',', array_keys(array_filter(absent_term($pdo, $session, $term), static fn($a) => (bool) array_intersect_key($a, $subjects)))) ?: '0';
     $st = $pdo->prepare("SELECT DISTINCT s.id, s.admission_no, TRIM(CONCAT(s.firstName, ' ', s.lastName)) AS name
         FROM students s
         WHERE s.id IN (SELECT m.student_id FROM assessment_marks m WHERE m.class_id = ? AND m.session = ? AND m.term = ?)
+           OR s.id IN ($away)
            OR (s.status = 1 AND (s.class_id = ? OR s.`2ndClass_id` = ?)
                AND ? = (SELECT curr_session FROM general_settings LIMIT 1))
         ORDER BY name");

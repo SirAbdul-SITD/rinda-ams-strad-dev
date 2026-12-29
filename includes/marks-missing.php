@@ -5,6 +5,7 @@
  * the one thing written is the reminder to a teacher.
  *
  * An assessment is asked for once somebody in the class has a mark for it, or once the last week given to it is over.
+ * A box with ABS (the pupil was absent, includes/mark-absent.php) is answered: it is not missing.
  * A pupil without a single mark in a subject that others have marks for is listed apart: not everybody takes every subject.
  */
 require_once __DIR__ . '/result-marks.php';
@@ -62,6 +63,13 @@ if (!function_exists('marks_missing')) {
             }
         }
 
+        $away = []; // who was absent (ABS) for what: subject => pupil => [name of the assessment => true]
+        foreach (absent_term($pdo, $session, $term) as $stu => $subjects) {
+            foreach ($subjects as $sub => $a) {
+                $away[$sub][$stu] = array_fill_keys(array_map('mb_strtolower', array_merge($a['exam'] ? ['exams'] : [], $a['ca'])), true);
+            }
+        }
+
         // The pupils of each class: today's, or for a past term those with marks in that class then.
         $in = [];
         if ($past) {
@@ -111,15 +119,18 @@ if (!function_exists('marks_missing')) {
                 continue; // not taught in that term
             }
             $out['classes'][$c]['total']++;
+            if ($with && isset($away[$id])) { // the marks have begun: a pupil who only has ABS takes this subject too
+                $with = array_values(array_filter($pupils, static fn($p) => isset($have[$id][$p]) || isset($away[$id][$p])));
+            }
             $boxes = $waits = [];
             foreach ($types[$c] as $key => $t) {
                 if (!$all && !isset($started[$c][$key]) && !($dueBy[$c][$key] && $week > $dueBy[$c][$key])) {
                     $waits[] = $t['name'];
                     continue;
                 }
-                $gone = array_values(array_filter($with, static fn($p) => !isset($have[$id][$p][$key])));
-                if ($gone || !$with) {
-                    $boxes[$t['id']] = ['name' => $t['name'], 'max' => $t['max'], 'pupils' => $gone ?: $pupils, 'everyone' => count($gone) === count($with)];
+                $gone = array_values(array_filter($with ?: $pupils, static fn($p) => !isset($have[$id][$p][$key]) && !isset($away[$id][$p][$key])));
+                if ($gone) {
+                    $boxes[$t['id']] = ['name' => $t['name'], 'max' => $t['max'], 'pupils' => $gone, 'everyone' => count($gone) === count($with ?: $pupils)];
                 }
             }
             $out['classes'][$c]['waits'] = $waits; // the same for every subject of the class
@@ -265,7 +276,7 @@ if (!function_exists('marks_missing')) {
                         $list[] = '- ' . $s['subject'] . ' (' . $s['class'] . '): ' . implode(', ', marks_missing_words($s));
                     }
                     $text = 'Some marks are still missing for ' . substr($title, strlen('Missing marks, ')) . ". Please type them:\n\n" . implode("\n", $list)
-                        . "\n\nThe names are in the staff portal under Assessments, Missing marks. Type 0 for a pupil who scored 0." . ($from !== '' ? "\n\n– $from" : '');
+                        . "\n\nThe names are in the staff portal under Assessments, Missing marks. Type 0 for a pupil who scored 0, and press ABS for a pupil who was absent." . ($from !== '' ? "\n\n– $from" : '');
                     $ins->execute([$t, $title, $text]);
                     $told[(int) $pdo->lastInsertId()] = [$t, $text];
                     $out['sent'][] = $m['teachers'][$t];
