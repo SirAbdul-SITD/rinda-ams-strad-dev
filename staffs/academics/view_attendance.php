@@ -1,5 +1,6 @@
 <?php
 require('../settings.php');
+require_once __DIR__ . '/../../includes/attendance-register.php'; // late, excused and reasons
 $page_title = 'View Student Attendance - Rinda AMS';
 
 // Only the classes this teacher is assigned to (the list the Class box shows).
@@ -55,6 +56,20 @@ if ($class_id) {
             ORDER BY a.date DESC, a.student_id ASC");
         $stmt->execute(array_merge($student_ids, [$class_id, $class_id]));
         $attendance_records = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        if (att_notes_ready($pdo)) { // the same marks' notes: this class's own come last and win
+            $stmt = $pdo->prepare("SELECT n.student_id, n.date, n.kind, n.reason FROM attendance_notes n INNER JOIN students s ON s.id = n.student_id
+                WHERE n.student_id IN ($in) AND (n.class_id = ? OR (s.class_id = ? AND n.class_id <> COALESCE(s.`2ndClass_id`, 0))) ORDER BY n.class_id = ?");
+            $stmt->execute(array_merge($student_ids, [$class_id, $class_id, $class_id]));
+            $notes = [];
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $n) {
+                $notes[$n['student_id']][$n['date']][ATT_STATES[ucfirst($n['kind'])] ?? ''] = $n;
+            }
+            foreach ($attendance_records as $i => $r) {
+                $note = $notes[$r['student_id']][$r['date']][$r['status']] ?? null;
+                $attendance_records[$i]['state'] = att_state((string) $r['status'], $note);
+                $attendance_records[$i]['reason'] = att_reason((string) $r['status'], $note);
+            }
+        }
     }
 }
 
@@ -67,7 +82,7 @@ $day = $asked ?: ($attendance_records ? (string) $attendance_records[0]['date'] 
 $onlyAbsent = !empty($_GET['absent']);
 $shown = $allDays ? $attendance_records : array_filter($attendance_records, fn($r) => $r['date'] === $day);
 $statuses = array_count_values(array_map(fn($r) => (string) $r['status'], $shown));
-$absentCount = $statuses['Absent'] ?? 0;
+$states = array_count_values(array_map(fn($r) => (string) ($r['state'] ?? $r['status']), $shown));
 if ($onlyAbsent) {
     $shown = array_filter($shown, fn($r) => $r['status'] === 'Absent');
 }
@@ -88,7 +103,7 @@ $url = fn(array $change) => 'view_attendance.php?' . http_build_query(array_filt
       <div class="col-12">
         <div class="phead">
           <h2 class="page-title">View Student Attendance</h2>
-          <?php if ($classes && (!$class_id || $statuses)): /* without marks, the button is in the page itself */ ?><div class="phead-actions"><a href="<?= ui_e($class_id ? $markUrl : 'mark_attendance.php') ?>" class="btn btn-secondary">Mark attendance</a></div><?php endif; ?>
+          <?php if ($classes && (!$class_id || $statuses)): /* without marks, the button is in the page itself */ ?><div class="phead-actions"><a href="attendance-register.php<?= $class_id ? '?class_id=' . (int) $class_id . ($day !== '' ? '&amp;period=' . substr($day, 0, 7) : '') : '' ?>" class="btn btn-secondary">Register</a><a href="<?= ui_e($class_id ? $markUrl : 'mark_attendance.php') ?>" class="btn btn-secondary">Mark attendance</a></div><?php endif; ?>
         </div>
         <?php if ($notOwnClass): ?>
           <div class="alert alert-danger">You can only view attendance for your own classes.</div>
@@ -133,7 +148,7 @@ $url = fn(array $change) => 'view_attendance.php?' . http_build_query(array_filt
           <div class="phead mb-3">
             <div>
               <h3 class="h5 mb-0"><?php
-                echo array_sum($statuses) - $absentCount, ' present, ', $absentCount, ' absent';
+                echo att_count_text($states);
               ?></h3>
               <p class="mb-0"><?= ui_e($className) ?>, <?php $dayCount = count(array_unique(array_column($attendance_records, 'date'))); echo $allDays ? 'all days (' . $dayCount . ' day' . ($dayCount === 1 ? '' : 's') . ' marked)' : $niceDay; ?></p>
             </div>
@@ -161,6 +176,7 @@ $url = fn(array $change) => 'view_attendance.php?' . http_build_query(array_filt
                     <th>Student Name</th>
                     <th>Date</th>
                     <th>Status</th>
+                    <th>Reason</th>
                     <th>Export</th>
                   </tr>
                 </thead>
@@ -169,7 +185,9 @@ $url = fn(array $change) => 'view_attendance.php?' . http_build_query(array_filt
                     <tr>
                       <td><?= htmlspecialchars($names[(int) $record['student_id']] ?? '') ?></td>
                       <td data-order="<?= htmlspecialchars($record['date']) ?>"><?= date('D j M Y', strtotime($record['date'])) ?></td>
-                      <td><span class="badge badge-<?= ['Present' => 'success', 'Absent' => 'danger'][$record['status']] ?? 'secondary' ?>"><?= htmlspecialchars((string) $record['status']) ?></span></td>
+                      <?php $state = (string) ($record['state'] ?? $record['status']); ?>
+                      <td><span class="badge badge-<?= att_tone($state) ?>"><?= htmlspecialchars($state) ?></span></td>
+                      <td><?= htmlspecialchars($record['reason'] ?? '') ?></td>
                       <td><a href="export_attendance.php?class_id=<?= (int) $class_id ?>&amp;export_student=<?= (int) $record['student_id'] ?>" class="btn btn-sm btn-outline-primary" title="This pupil's attendance on all days">Export</a></td>
                     </tr>
                   <?php endforeach; ?>
@@ -216,7 +234,7 @@ $(function () {
     var text = plainCell(data, row, column, node);
     return (/^[=+\-@]/.test(text) && isNaN(Number(text))) ? "'" + text : text;
   };
-  var columns = [0, 1, 2], fileName = <?= json_encode('Attendance ' . $className . ($allDays ? '' : ' ' . $day), JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+  var columns = [0, 1, 2, 3], fileName = <?= json_encode('Attendance ' . $className . ($allDays ? '' : ' ' . $day), JSON_HEX_TAG | JSON_HEX_AMP) ?>;
   var kinds = {
     copy: { extend: 'copy', exportOptions: { columns: columns, format: { body: safeCell } } },
     csv: { extend: 'csv', filename: fileName, exportOptions: { columns: columns, format: { body: safeCell } } },

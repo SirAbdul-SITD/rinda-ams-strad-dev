@@ -2,6 +2,7 @@
 // Attendance: the days each of the parent's own children was marked present or
 // absent by the class teacher (staff portal > Mark Attendance). Read only.
 require('../settings.php');
+require_once __DIR__ . '/../../includes/attendance-register.php'; // late, excused and reasons
 $page_title = 'Attendance | ' . ($SCH['name'] ?? 'Rinda');
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
@@ -45,9 +46,11 @@ if ($childId) {
             LEFT JOIN classes c ON c.id = a.class_id
             WHERE a.student_id = ? AND a.date BETWEEN ? AND ? ORDER BY a.date DESC, a.id');
         $st->execute([$childId, $periods[$period][1], $periods[$period][2]]);
+        $notes = att_notes($pdo, 'student', $childId, $periods[$period][1], $periods[$period][2])[$childId] ?? [];
         foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            $note = $notes[(int) $r['class_id']][$r['date']] ?? null;
             $byClass[(int) $r['class_id']]['name'] = (string) ($r['class'] ?? '');
-            $byClass[(int) $r['class_id']]['days'][$r['date']] = (string) $r['status'];
+            $byClass[(int) $r['class_id']]['days'][$r['date']] = [att_state((string) $r['status'], $note), att_reason((string) $r['status'], $note)];
         }
     } catch (PDOException $e) {
         error_log('parent attendance: ' . $e->getMessage());
@@ -58,13 +61,13 @@ $own = (int) ($children[$childId]['class_id'] ?? 0);
 uksort($byClass, fn($a, $b) => ($b === $own) <=> ($a === $own));
 
 $count = function (array $days): array {
-    $n = ['Present' => 0, 'Absent' => 0, 'Late' => 0];
-    foreach ($days as $s) {
+    $n = ['Present' => 0, 'Late' => 0, 'Absent' => 0, 'Excused' => 0];
+    foreach ($days as [$s]) {
         $n[$s] = ($n[$s] ?? 0) + 1;
     }
     return $n;
 };
-$badge = ['Present' => 'success', 'Absent' => 'danger', 'Late' => 'warning'];
+$badge = ['Present' => 'success', 'Absent' => 'danger'];
 ?>
 <!doctype html>
 <html lang="en">
@@ -79,7 +82,7 @@ $badge = ['Present' => 'success', 'Absent' => 'danger', 'Late' => 'warning'];
         <div class="row align-items-center my-3">
           <div class="col">
             <h2 class="page-title mb-0">Attendance</h2>
-            <p class="text-muted mb-0">The days your child was marked present or absent by the class teacher.</p>
+            <p class="text-muted mb-0">The days your child was marked by the class teacher. Excused means away for a reason the school accepts.</p>
           </div>
         </div>
         <?php if (!$children): ?>
@@ -109,19 +112,20 @@ $badge = ['Present' => 'success', 'Absent' => 'danger', 'Late' => 'warning'];
           <?php foreach ($byClass as $class):
             $total = $count($class['days']);
             $marked = count($class['days']);
-            $cameIn = $marked - $total['Absent'];
+            $cameIn = areg_came($total); // a late child was in school
             $months = [];
             foreach ($class['days'] as $date => $status) {
                 $months[substr($date, 0, 7)][$date] = $status;
             } ?>
             <h5 class="mt-3 mb-3"><?= $h($class['name'] !== '' ? $class['name'] : 'Class') ?></h5>
             <div class="row">
-              <?php foreach (['Present' => $total['Present'], 'Absent' => $total['Absent'], 'Late' => $total['Late'], 'Attendance rate' => round($cameIn / $marked * 100) . '%'] as $label => $value):
-                if ($label === 'Late' && !$value) continue; ?>
+              <?php foreach (['Present' => $cameIn, 'Absent' => areg_away($total), 'Attendance rate' => round($cameIn / $marked * 100) . '%'] as $label => $value):
+                $more = $label === 'Present' && $total['Late'] ? $total['Late'] . ' of them late' : ($label === 'Absent' && $total['Excused'] ? $total['Excused'] . ' of them excused' : ''); ?>
                 <div class="col-6 col-md-3 mb-3">
                   <div class="card shadow"><div class="card-body">
                     <small class="text-muted"><?= $h($label) ?></small>
                     <h3 class="mb-0<?= isset($badge[$label]) ? ' text-' . $badge[$label] : '' ?>"><?= $h($value) ?></h3>
+                    <?php if ($more !== ''): ?><small class="text-muted"><?= $h($more) ?></small><?php endif; ?>
                   </div></div>
                 </div>
               <?php endforeach; ?>
@@ -129,19 +133,17 @@ $badge = ['Present' => 'success', 'Absent' => 'danger', 'Late' => 'warning'];
             <div class="card shadow mb-4">
               <div class="card-body">
                 <?php foreach ($months as $month => $days):
-                  $n = $count($days);
-                  $parts = [$n['Present'] . ' present', $n['Absent'] . ' absent'];
-                  if ($n['Late']) $parts[] = $n['Late'] . ' late'; ?>
+                  $n = $count($days); ?>
                   <details class="border-bottom py-2"<?= $month === array_key_first($months) ? ' open' : '' ?>>
                     <summary><strong><?= $h(date('F Y', strtotime($month . '-01'))) ?></strong>
-                      <span class="text-muted small ml-2"><?= $h(implode(', ', $parts)) ?></span></summary>
-                    <table class="table table-sm table-borderless mt-2 mb-1">
+                      <span class="text-muted small ml-2"><?= $h(att_count_text($n)) ?></span></summary>
+                    <table class="table table-sm table-borderless d-table mt-2 mb-1">
                       <thead class="sr-only"><tr><th>Date</th><th>Status</th></tr></thead>
                       <tbody>
-                        <?php foreach ($days as $date => $status): ?>
+                        <?php foreach ($days as $date => [$state, $reason]): ?>
                           <tr>
-                            <td><?= $h(date('D j M', strtotime($date))) ?></td>
-                            <td class="text-right"><span class="text-<?= $badge[$status] ?? 'muted' ?>"><?= $h($status) ?></span></td>
+                            <td><?= $h(date('D j M', strtotime($date))) ?><?php if ($reason !== ''): ?><br><small class="text-muted"><?= $h($reason) ?></small><?php endif; ?></td>
+                            <td class="text-right"><span class="text-<?= att_tone($state) ?>"><?= $h($state) ?></span></td>
                           </tr>
                         <?php endforeach; ?>
                       </tbody>

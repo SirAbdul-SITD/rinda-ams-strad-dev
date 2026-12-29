@@ -1546,3 +1546,19 @@ CREATE TABLE IF NOT EXISTS app_notices (
   KEY idx_person (who, user_id, read_at),
   KEY idx_made (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Late, excused and the reason for a mark in pupils' attendance (the same table as in includes/attendance-register.php).
+-- The attendance table itself is not changed: late is kept there as Present and excused as Absent.
+
+CREATE TABLE IF NOT EXISTS attendance_notes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  class_id INT NOT NULL,
+  `date` DATE NOT NULL,
+  kind VARCHAR(10) NOT NULL,
+  reason VARCHAR(200) NOT NULL DEFAULT '',
+  marked_by INT NULL,
+  created_at DATETIME NOT NULL,
+  UNIQUE KEY uq_mark (student_id, class_id, `date`),
+  KEY idx_class (class_id, `date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

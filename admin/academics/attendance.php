@@ -3,6 +3,7 @@
 // (marked by class teachers in the staff portal), week by week for the chosen term.
 // Same as the super-admin page.
 require_once '../settings.php';
+require_once __DIR__ . '/../../includes/attendance-register.php'; // late, excused and reasons
 
 $pageTitle = 'Student Attendance';
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -48,19 +49,25 @@ if (isset($terms[$chosen])) {
     $from = date('Y-m-d', strtotime('monday this week -13 weeks'));
 }
 
-$records = [];
+$records = $detail = []; // [date => Present or Absent] and [date => Late or Excused, reason]
 try {
-    $stmt = $pdo->prepare('SELECT a.date, a.status FROM attendance a INNER JOIN students s ON s.id = a.student_id
+    $stmt = $pdo->prepare('SELECT a.date, a.status, a.class_id FROM attendance a INNER JOIN students s ON s.id = a.student_id
         WHERE a.student_id = ? AND a.date BETWEEN ? AND ? ORDER BY a.date, (a.class_id = s.class_id)');
     $stmt->execute([(int) $student['id'], $from, $to]);
+    $notes = att_notes($pdo, 'student', (int) $student['id'], $from, $to)[(int) $student['id']] ?? [];
     foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
         $records[$r['date']] = $r['status']; // a pupil in two classes: the main class's mark is shown
+        $note = $notes[(int) $r['class_id']][$r['date']] ?? null;
+        $detail[$r['date']] = [att_state($r['status'], $note), att_reason($r['status'], $note)];
     }
 } catch (PDOException $e) {
     error_log('admin attendance.php records: ' . $e->getMessage());
 }
 $present = count(array_filter($records, fn($s) => $s === 'Present'));
 $absent = count($records) - $present;
+$late = count(array_filter($detail, fn($x) => $x[0] === 'Late'));
+$excused = count(array_filter($detail, fn($x) => $x[0] === 'Excused'));
+$listed = array_reverse(array_filter($detail, fn($x) => $x[0] !== 'Present'), true); // newest first
 $rate = $records ? round($present / count($records) * 100) : null;
 
 // Weeks (Monday to Friday, and the weekend when it was marked) covering the range
@@ -104,8 +111,8 @@ require __DIR__ . '/../includes/page-top.php';
         </div>
 
         <div class="row">
-          <div class="col-md-4 mb-3"><div class="card shadow"><div class="card-body"><small class="text-muted">Present</small><h3 class="mb-0 text-success"><?= htmlspecialchars((string) $present, ENT_QUOTES, 'UTF-8') ?></h3></div></div></div>
-          <div class="col-md-4 mb-3"><div class="card shadow"><div class="card-body"><small class="text-muted">Absent</small><h3 class="mb-0 text-danger"><?= htmlspecialchars((string) $absent, ENT_QUOTES, 'UTF-8') ?></h3></div></div></div>
+          <div class="col-md-4 mb-3"><div class="card shadow"><div class="card-body"><small class="text-muted">Present</small><h3 class="mb-0 text-success"><?= htmlspecialchars((string) $present, ENT_QUOTES, 'UTF-8') ?></h3><?php if ($late): ?><small class="text-muted"><?= $late ?> of them late</small><?php endif; ?></div></div></div>
+          <div class="col-md-4 mb-3"><div class="card shadow"><div class="card-body"><small class="text-muted">Absent</small><h3 class="mb-0 text-danger"><?= htmlspecialchars((string) $absent, ENT_QUOTES, 'UTF-8') ?></h3><?php if ($excused): ?><small class="text-muted"><?= $excused ?> of them excused</small><?php endif; ?></div></div></div>
           <div class="col-md-4 mb-3"><div class="card shadow"><div class="card-body"><small class="text-muted">Attendance rate</small><h3 class="mb-0"><?= $rate === null ? '—' : $rate . '%' ?></h3></div></div></div>
         </div>
 
@@ -128,9 +135,13 @@ require __DIR__ . '/../includes/page-top.php';
                   <tr>
                     <td class="text-left"><?= htmlspecialchars((string) $dayName, ENT_QUOTES, 'UTF-8') ?></td>
                     <?php foreach ($weeks as $days): ?>
-                      <?php $date = $days[$i]; $st = $records[$date] ?? null; ?>
-                      <td title="<?= $h(date('D j M Y', strtotime($date))) ?><?= $st ? ': ' . $h($st) : '' ?>">
-                        <?php if ($st === 'Present'): ?>
+                      <?php $date = $days[$i]; $st = $records[$date] ?? null; [$state, $reason] = $detail[$date] ?? ['', '']; ?>
+                      <td title="<?= $h(date('D j M Y', strtotime($date))) ?><?= $st ? ': ' . $h($state . ($reason !== '' ? ', ' . $reason : '')) : '' ?>">
+                        <?php if ($state === 'Late'): ?>
+                          <span class="fe fe-clock text-warning" aria-label="Late"></span>
+                        <?php elseif ($state === 'Excused'): ?>
+                          <span class="fe fe-minus-circle text-info" aria-label="Excused"></span>
+                        <?php elseif ($st === 'Present'): ?>
                           <span class="fe fe-check-circle text-success" aria-label="Present"></span>
                         <?php elseif ($st === 'Absent'): ?>
                           <span class="fe fe-x-circle text-danger" aria-label="Absent"></span>
@@ -146,10 +157,22 @@ require __DIR__ . '/../includes/page-top.php';
             <small class="text-muted d-block mt-2">
               <span class="fe fe-check-circle text-success"></span> Present &nbsp;
               <span class="fe fe-x-circle text-danger"></span> Absent &nbsp;
+              <?php if ($late): ?><span class="fe fe-clock text-warning"></span> Late (counted as present) &nbsp;<?php endif; ?>
+              <?php if ($excused): ?><span class="fe fe-minus-circle text-info"></span> Excused (counted as absent) &nbsp;<?php endif; ?>
               <span class="text-muted">·</span> Not marked
             </small>
           </div>
         </div>
+        <?php if ($listed): ?>
+        <section class="block">
+          <header class="block-head"><h2>Late and absent days</h2></header>
+          <div class="rows">
+            <?php foreach ($listed as $date => [$state, $reason]): ?>
+            <div><span class="row-main"><strong><?= $h(date('D j M Y', strtotime($date))) ?></strong><?php if ($reason !== ''): ?><small><?= $h($reason) ?></small><?php endif; ?></span><span class="badge badge-<?= att_tone($state) ?>"><?= $h($state) ?></span></div>
+            <?php endforeach; ?>
+          </div>
+        </section>
+        <?php endif; ?>
       </div>
     </div>
   </div>

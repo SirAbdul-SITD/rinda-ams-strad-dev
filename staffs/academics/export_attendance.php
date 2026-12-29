@@ -30,17 +30,20 @@ header('Content-Disposition: attachment; filename="' . $filename . '"');
 header('Cache-Control: no-cache, must-revalidate');
 
 require_once __DIR__ . '/../../includes/spreadsheet.php';
+require_once __DIR__ . '/../../includes/attendance-register.php'; // late, excused and reasons
 
 // Start CSV output (the first three bytes tell Excel the names are UTF-8, so accents show correctly)
 echo "\xEF\xBB\xBF";
-echo "Student Name,Date,Status\n";
+// Status stays Present or Absent, so that a count made from it is right.
+echo "Student Name,Date,Status,Late or excused,Reason\n";
 
 try {
+    $notes = att_notes($pdo, 'class', $class_id, '1000-01-01', '9999-12-31');
     if (isset($_GET['export_student'])) {
         // Export single student
         $student_id = intval($_GET['export_student']);
         $stmt = $pdo->prepare('
-            SELECT DISTINCT s.firstName, s.lastName, a.date, a.status 
+            SELECT DISTINCT s.id, s.firstName, s.lastName, a.date, a.status 
             FROM attendance a 
             JOIN students s ON a.student_id = s.id 
             WHERE a.class_id = ? AND a.student_id = ? 
@@ -51,7 +54,7 @@ try {
     } else {
         // Export all students (default)
         $stmt = $pdo->prepare('
-            SELECT DISTINCT s.firstName, s.lastName, a.date, a.status 
+            SELECT DISTINCT s.id, s.firstName, s.lastName, a.date, a.status 
             FROM attendance a 
             JOIN students s ON a.student_id = s.id 
             WHERE a.class_id = ? 
@@ -74,17 +77,22 @@ try {
         $date = '"' . str_replace('"', '""', $date) . '"';
         $status = '"' . str_replace('"', '""', $status) . '"';
         
-        echo "$studentName,$date,$status\n";
+        $note = $notes[(int) $row['id']][$class_id][$row['date']] ?? null;
+        $state = att_state((string) $row['status'], $note);
+        $more = in_array($state, ['Late', 'Excused'], true) ? $state : '';
+        $reason = '"' . str_replace('"', '""', sheet_cell(att_reason((string) $row['status'], $note))) . '"';
+
+        echo "$studentName,$date,$status,$more,$reason\n";
         $count++;
     }
     
     // If no records found
     if ($count === 0) {
-        echo '"No attendance records found","",""' . "\n";
+        echo '"No attendance records found","","","",""' . "\n";
     }
     
 } catch (Exception $e) {
-    echo '"Error: could not export the attendance.","",""' . "\n";
+    echo '"Error: could not export the attendance.","","","",""' . "\n";
     error_log("Attendance Export Error: " . $e->getMessage());
 }
 ?>
