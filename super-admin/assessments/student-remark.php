@@ -550,6 +550,10 @@ $days_opened = term_days_opened($pdo, $session, $term); // of the card's own ter
           </button>
         </div>
         <form id="update-result-info" data-guard>
+          <?php require_once __DIR__ . '/../../includes/result-info.php';
+          foreach (RESULT_INFO_COLUMNS as $rk => $rc): // as opened, see result_info_read() ?>
+            <input type="hidden" name="was[<?= $rk ?>]" value="<?= htmlspecialchars((string) ($result_info[$rc] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+          <?php endforeach; ?>
           <div class="modal-body">
             <div class="row col-12">
               <div class="col-md-6">

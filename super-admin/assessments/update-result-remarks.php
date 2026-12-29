@@ -31,6 +31,9 @@ if (!ctype_digit((string) $student_id) || !(int) $stmt_check_student->fetchColum
     exit;
 }
 
+require_once __DIR__ . '/../../includes/result-info.php';
+result_info_turn($pdo, $student_id, $session, $term); // one save at a time for one pupil
+
 try {
     // Check if entry exists
     $query = "SELECT COUNT(*) FROM result_info WHERE session = :session AND term = :term AND student_id = :student_id";

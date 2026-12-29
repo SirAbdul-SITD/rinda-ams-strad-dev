@@ -20,6 +20,9 @@ $islamiyya_teacher = checkEmpty($_POST['islamiyya_teacher']);
 $islamiyya_head = checkEmpty($_POST['islamiyya_head']);
 $school_head = checkEmpty($_POST['school_head']);
 
+require_once __DIR__ . '/../../includes/result-info.php';
+result_info_turn($pdo, $student_id, $session, $term); // one save at a time for one pupil
+
 try {
     // Check if entry exists
     $query = "SELECT COUNT(*) FROM result_info WHERE session = :session AND term = :term AND student_id = :student_id";
