@@ -2,6 +2,7 @@
 require_once('../settings.php');
 require_once __DIR__ . '/../../includes/result-class.php';
 require_once __DIR__ . '/../../includes/result-print.php';
+require_once __DIR__ . '/../../includes/result-summary.php';
 require_once __DIR__ . '/../../includes/result-release.php';
 require_once __DIR__ . '/../includes/own-results.php';
 
@@ -131,7 +132,7 @@ if (!parent_term_has_results($pdo, $id, $session, $term)) {
       }
     }
   </style>
-  <?= result_print_css() ?>
+  <?= result_print_css() . result_summary_css() ?>
   <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
