@@ -431,7 +431,7 @@
       $.ajax({ url: url, type: 'POST', data: form, dataType: 'json' }).done(function (response) {
         if (response.success) { done(response); return; }
         if (response.confirm) {
-          if (confirm(response.confirm)) { saveFee(url, form + '&amount_ok=1', done, refused); }
+          rindaAsk(response.confirm).then(function (yes) { if (yes) saveFee(url, form + '&amount_ok=1', done, refused); });
           return;
         }
         refused(response);
@@ -519,6 +519,7 @@
         var feeName = row.find('.edit-fee-type').val();
 
         // Show confirmation modal
+        $('#confirmationModal .modal-body').text('Delete the fee "' + feeName + '"? Invoices already made are not changed.');
         $('#confirmationModal').modal('show');
 
         // Add click event listener to the confirmation button

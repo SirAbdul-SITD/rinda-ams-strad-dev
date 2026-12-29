@@ -198,7 +198,7 @@
 
       // Delete Fingerprint
       $(document).on('click', '.delete-fingerprint', function () {
-        if (confirm('Are you sure you want to delete this fingerprint registration?')) {
+        if (confirm('Delete the fingerprint number of ' + $(this).data('staff') + '? The clock-in machine then no longer counts for this person.')) {
           var id = $(this).data('id');
           var $btn = $(this);
           $btn.prop('disabled', true);

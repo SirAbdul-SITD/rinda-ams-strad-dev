@@ -634,7 +634,7 @@ function lnReady() {
         <form method="post" class="d-inline mr-2"><?= $hid ?><button class="btn btn-sm btn-outline-secondary" name="ln_action" value="withdraw">Withdraw to edit</button></form>
       <?php endif; ?>
       <?php if (($owner && in_array($n['status'], ['draft', 'returned'], true)) || ln_ui_admin($v)): ?>
-        <form method="post" class="d-inline" onsubmit="return confirm('Delete this lesson note?')"><?= $hid ?><button class="btn btn-sm btn-outline-danger" name="ln_action" value="delete"><span class="fe fe-trash-2"></span><span class="sr-only">Delete</span></button></form>
+        <form method="post" class="d-inline" data-confirm="<?= asg_h('Delete the lesson note "' . ($n['topic'] ?? '') . '"? This cannot be undone.') ?>"><?= $hid ?><button class="btn btn-sm btn-outline-danger" name="ln_action" value="delete"><span class="fe fe-trash-2"></span><span class="sr-only">Delete</span></button></form>
       <?php endif; ?>
     </div>
     <?= ln_ui_flash() ?>

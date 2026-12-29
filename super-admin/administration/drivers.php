@@ -144,7 +144,7 @@ rinda_ui_menu();
                           <span class="fe fe-edit-2"></span> Edit
                         </button>
                         <form method="post" class="d-inline"
-                          onsubmit="return confirm('Retire this driver?');">
+                          data-confirm="<?= htmlspecialchars('Retire the driver ' . $d['first_name'] . ' ' . $d['last_name'] . '? The name leaves this list and can no longer be chosen. The record is kept.', ENT_QUOTES, 'UTF-8') ?>">
                           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
                           <input type="hidden" name="action" value="delete">
                           <input type="hidden" name="id" value="<?= (int) $d['id'] ?>">

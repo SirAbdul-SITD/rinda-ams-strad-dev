@@ -340,7 +340,7 @@ $leftByCat = array_column($myBalances, 'remaining', 'category_id');
     }
 
     function cancelLeave(id) {
-      if (confirm('Are you sure you want to cancel this leave request?')) {
+      if (confirm('Withdraw this leave request? The school no longer decides on it.')) {
         $.ajax({
           url: 'cancel_leave.php',
           type: 'POST',

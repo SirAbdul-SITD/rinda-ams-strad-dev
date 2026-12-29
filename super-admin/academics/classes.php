@@ -289,12 +289,12 @@
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="modal-content">
             <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="warningModelTitle">Class Role Already Assigned</h5>
+              <h5 class="modal-title text-center" id="warningModelTitle">Change the teacher?</h5>
             </div>
-            <div class="modal-body">This Role Is Already Assigned to another teacher, do you want to change teacher assign to this role?</div>
+            <div class="modal-body">Another teacher has this already. Change it to the teacher you chose?</div>
             <div class="modal-footer">
               <button type="button" class="btn mb-2 btn-secondary" data-dismiss="modal">Cancel</button>
-              <button type="button" class="btn mb-2 btn-primary" id="force_assign">Change Role</button>
+              <button type="button" class="btn mb-2 btn-primary" id="force_assign">Change teacher</button>
             </div>
           </div>
         </div>

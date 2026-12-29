@@ -228,7 +228,7 @@ rinda_ui_menu();
                           <a class="dropdown-item" href="../academics/parent.php?parent_id=<?= (int) $m['parent_id'] ?>">Parent Profile</a>
                         <?php endif; ?>
                         <?php if (!$isPaid && $now['paid'] <= 0): ?>
-                          <form method="post" class="m-0" onsubmit="return confirm('Remove <?= $h(addslashes((string) $m['full_name'])) ?> from <?= $h($cfg['service']) ?>?');">
+                          <form method="post" class="m-0" data-confirm="<?= $h('Remove ' . $m['full_name'] . ' from ' . $cfg['service'] . '?') ?>">
                             <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
                             <input type="hidden" name="action" value="remove">
                             <input type="hidden" name="id" value="<?= (int) $m['id'] ?>">

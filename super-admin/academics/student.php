@@ -366,7 +366,7 @@ if ($student) {
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel"><?= $student && (int) $student['status'] !== 1 ? 'Enable this student?' : 'Disable this student?' ?></h5>
+              <h5 class="modal-title" id="exampleModalLabel"><?= $student && (int) $student['status'] !== 1 ? 'Enable ' : 'Disable ' ?><?= htmlspecialchars(trim(($student['firstName'] ?? '') . ' ' . ($student['lastName'] ?? '')) ?: 'this student', ENT_QUOTES, 'UTF-8') ?>?</h5>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
               </button>

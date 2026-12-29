@@ -391,7 +391,7 @@ if (!function_exists('asg_ui_post')) {
       <div class="mt-2 mt-md-0">
         <button type="button" class="btn btn-outline-secondary" onclick="window.print()"><span class="fe fe-printer mr-1"></span>Print</button>
         <a class="btn btn-outline-primary" href="<?= asg_h(asg_ui_url($viewer, 'edit=' . $id)) ?>"><span class="fe fe-edit-2 mr-1"></span>Edit</a>
-        <form method="post" class="d-inline" onsubmit="return confirm('Delete this assignment and its marking? Scores already copied into C.A. stay on the result sheet.')">
+        <form method="post" class="d-inline" data-confirm="<?= asg_h('Delete the assignment "' . $row['title'] . '"? Its marking is deleted too. Scores already copied into C.A. stay on the result sheet.') ?>">
           <input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="id" value="<?= $id ?>">
           <button class="btn btn-outline-danger" name="asg_action" value="delete"><span class="fe fe-trash-2 mr-1"></span>Delete</button></form>
       </div>

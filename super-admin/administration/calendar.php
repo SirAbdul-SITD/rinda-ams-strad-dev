@@ -909,7 +909,7 @@ foreach ($allEvents as $ev) {
 
                                         echo '<div class="event-actions">';
                                         echo '<button class="btn btn-sm btn-outline-primary edit-event" data-id="' . (int) $event['id'] . '"><i class="fe fe-edit"></i></button> ';
-                                        echo '<button class="btn btn-sm btn-outline-danger delete-event" data-id="' . (int) $event['id'] . '"><i class="fe fe-trash"></i></button>';
+                                        echo '<button class="btn btn-sm btn-outline-danger delete-event" data-id="' . (int) $event['id'] . '" data-name="' . e($event['title'] ?? '') . '" aria-label="Delete"><i class="fe fe-trash"></i></button>';
                                         echo '</div>';
 
                                         echo '</li>';
@@ -1097,7 +1097,7 @@ foreach ($allEvents as $ev) {
             </div>
 
             <!-- Delete Modal -->
-            <div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel"
+            <div class="modal fade" id="deleteModal" data-ask-modal="[type=submit]" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel"
                 aria-hidden="true">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
@@ -1349,6 +1349,7 @@ foreach ($allEvents as $ev) {
             $(document).on('click', '.delete-event', function () {
                 const eventId = $(this).data('id');
                 $('#deleteEventId').val(eventId);
+                $('#deleteModal .modal-body').text('Delete the event "' + this.dataset.name + '"? Its notice on the notice board goes too. This cannot be undone.');
                 $('#deleteModal').modal('show');
             });
 

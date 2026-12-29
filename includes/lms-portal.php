@@ -348,7 +348,7 @@ if (!function_exists('lms_portal_post')) {
                   <?= lms_portal_detail_fields($pdo, $r, 'e' . $id, $classes, $subjects) ?>
                   <?= lms_audience_field(lms_audience($r['audience'] ?? null), $viewer['kind'] === 'staff' ? 'staff' : 'management', 'audience') ?>
                   <button class="btn btn-sm btn-primary" name="lms_action" value="edit">Save</button>
-                  <button class="btn btn-sm btn-outline-danger" name="lms_action" value="delete" formnovalidate onclick="return confirm('Delete this for everyone?')">Delete</button>
+                  <button class="btn btn-sm btn-outline-danger" name="lms_action" value="delete" formnovalidate data-confirm="<?= $h('Delete "' . $r['title'] . '"? Nobody can open it any more.') ?>">Delete</button>
                 </form>
               </div>
             <?php endif; ?>

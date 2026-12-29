@@ -460,7 +460,7 @@ if (!function_exists('bursar_pages')) {
                       <?php if ($may): ?>
                         <button type="button" class="btn btn-sm btn-outline-secondary bursar-open" data-action="bursar_edit" data-id="<?= (int) $b['id'] ?>" data-first="<?= $h($b['first_name']) ?>" data-last="<?= $h($b['last_name']) ?>" data-email="<?= $h($b['email']) ?>">Edit</button>
                         <button type="button" class="btn btn-sm btn-outline-secondary bursar-open" data-action="bursar_password" data-id="<?= (int) $b['id'] ?>" data-name="<?= $h($name) ?>">New password</button>
-                        <form method="post" class="d-inline"<?= $on ? ' onsubmit="return confirm(\'Disable this bursar? They will be signed out and can no longer sign in.\')"' : '' ?>>
+                        <form method="post" class="d-inline"<?= $on ? ' data-confirm="' . $h('Disable ' . $name . '? They will be signed out and can no longer sign in.') . '"' : '' ?>>
                           <?= $hidden('bursar_status', (int) $b['id']) ?><input type="hidden" name="status" value="<?= $on ? 0 : 1 ?>">
                           <button type="submit" class="btn btn-sm <?= $on ? 'btn-outline-danger' : 'btn-outline-success' ?>"><?= $on ? 'Disable' : 'Enable' ?></button>
                         </form>

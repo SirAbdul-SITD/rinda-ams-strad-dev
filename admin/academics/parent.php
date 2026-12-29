@@ -339,11 +339,11 @@ $canEditParent = admin_can($pdo, 'edit_parents'); ?>
           </button>
         </div>
         <div class="modal-body">
-          Are you sure you want to unlink this student from this parent?
+          Unlink this student from this parent? The parent then no longer sees this child. Nothing of the student is deleted.
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-danger confirm-remove">Remove</button>
+          <button type="button" class="btn btn-danger confirm-remove">Unlink</button>
         </div>
       </div>
     </div>

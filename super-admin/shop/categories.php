@@ -600,6 +600,7 @@
         var id = categoryRow.find('.category-id').val(); // Accessing the value of the category ID
 
         // Show confirmation modal
+        $('#confirmationModal .modal-body').text('Remove the category "' + $.trim(categoryName.text()) + '"? A category that still has products cannot be removed.');
         $('#confirmationModal').modal('show');
 
         // Add click event listener to the confirmation button

@@ -223,7 +223,7 @@ $(function () {
     $('#roomModalLabel').text('Edit Room'); $('#roomSave').text('Save Changes'); $('#roomModal').modal('show');
   });
   $(document).on('submit', '.delete-room-form', function () {
-    return confirm('Delete room ' + $(this).find('button').data('number') + '?');
+    return confirm('Delete room ' + $(this).find('button').data('number') + '? A room where students live now cannot be deleted.');
   });
 });
 </script>

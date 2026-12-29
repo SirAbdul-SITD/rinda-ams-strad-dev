@@ -181,7 +181,7 @@ $(function () {
     $('#qSource').val(q.source || ''); $('#qQuestion').val(q.question || ''); $('#qAnswer').val(q.answer || '');
     $('#questionModalLabel').text('Edit Question'); $('#questionSave').text('Save Changes'); $('#questionModal').modal('show');
   });
-  $(document).on('submit', '.delete-question-form', function () { return confirm('Delete this question?'); });
+  $(document).on('submit', '.delete-question-form', function () { return confirm('Delete the question "' + String($(this).closest('tr').find('.copy-question').data('question')).slice(0, 90) + '"? This cannot be undone.'); });
   $(document).on('click', '.copy-question', function () {
     var btn = $(this), text = String(btn.data('question'));
     var done = function () { btn.attr('title', 'Copied').find('i').removeClass('fe-copy').addClass('fe-check'); };

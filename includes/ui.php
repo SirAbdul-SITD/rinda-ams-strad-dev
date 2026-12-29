@@ -18,6 +18,7 @@
  */
 
 require_once __DIR__ . '/ui-colors.php';
+require_once __DIR__ . '/ask-ui.php';
 require_once __DIR__ . '/demo.php';
 require_once __DIR__ . '/person-picture.php'; // and school-logo.php
 
@@ -96,7 +97,7 @@ if (!function_exists('rinda_ui_head')) {
         if ($v === null) {
             $dir = dirname(__DIR__) . '/' . (ui_here()['portal'] ?: 'super-admin') . '/ui/';
             $sum = '';
-            foreach (['rinda.css', 'theme.js', 'rinda.js', 'app.js'] as $f) {
+            foreach (['rinda.css', 'theme.js', 'rinda.js', 'ask.js', 'app.js'] as $f) {
                 $sum .= (int) @filemtime($dir . $f) . '.' . (int) @filesize($dir . $f) . ',';
             }
             $v = substr(md5($sum), 0, 8);
@@ -125,6 +126,7 @@ if (!function_exists('rinda_ui_head')) {
             . '<style id="rinda-look">' . ui_look_css($look['accent'] ?: ui_portal_seed($here['portal'])) . '</style>' . "\n"
             . '<script src="' . $p . 'theme.js?v=' . $v . '"></script>' . "\n"
             . '<script defer src="' . $p . 'rinda.js?v=' . $v . '"></script>' . "\n"
+            . ask_head_script($p, $v)
             . (school_logo_neutral() ? ui_neutral_logo_script() : '')
             . (demo_quiet() ? demo_head_script(demo_active()) : '')
             . ui_app_head($here['prefix'], (int) ($_SESSION['user_id'] ?? 0));
