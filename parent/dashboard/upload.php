@@ -10,6 +10,7 @@ require_once '../settings.php';
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
 require_once __DIR__ . '/../includes/own-application.php';
+require_once __DIR__ . '/../../includes/application-documents.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -59,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_FILES['file']) || !is_array
 }
 
 // Which application the document is for: one of this parent's own, still open.
-$app = parent_app_get($pdo, (int) $user_id, (string) $user_email, trim((string) ($_POST['ref'] ?? '')));
+$app = parent_app_get($pdo, (int) $user_id, (string) $user_email, is_string($_POST['ref'] ?? null) ? trim($_POST['ref']) : '');
 if (!$app) {
     upload_reply(false, 'That application was not found. Please open Upload Document from your Applications list.', 403);
 }
@@ -106,6 +107,14 @@ if ($kind === null) {
     upload_reply(false, 'Only PDF, Word (DOC/DOCX), JPG, PNG, WEBP or HEIC files are allowed.', 422);
 }
 
+// Which document it is (one place for each: includes/application-documents.php).
+$docKind = is_string($_POST['kind'] ?? null) ? $_POST['kind'] : '';
+$refused = application_document_refusal($pdo, $SCH, $docKind, !in_array($kind, ['pdf', 'doc', 'docx'], true));
+if ($refused !== '') {
+    upload_reply(false, $refused, 422);
+}
+application_extra_ensure($pdo);
+
 // Same folder as documents from the public admissions form: closed to the web
 // (.htaccess there); the school opens them through its application page.
 $dir = __DIR__ . '/../../application/uploads';
@@ -121,6 +130,7 @@ if (!move_uploaded_file($f['tmp_name'], $dir . '/' . $name)) {
 
 try {
     $pdo->prepare('INSERT INTO application_uploads (ref, filename) VALUES (?, ?)')->execute([$ref, $name]);
+    application_document_kind_save($pdo, (int) $pdo->lastInsertId(), $docKind);
 } catch (PDOException $e) {
     error_log('parent application upload: ' . $e->getMessage());
     @unlink($dir . '/' . $name);

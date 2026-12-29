@@ -4,6 +4,8 @@
 // still be changed. Files are saved under our own name with an extension
 // taken from their real type, so nothing uploaded can run as a script.
 require 'db.php';
+require_once __DIR__ . '/../includes/application-guard.php';
+require_once __DIR__ . '/../includes/application-documents.php';
 header('Content-Type: application/json; charset=utf-8');
 
 function upload_reply(bool $ok, string $message, int $status = 200): void
@@ -36,7 +38,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && empty($_FILES) && 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_FILES['file']) || !is_array($_FILES['file'])) {
     upload_reply(false, 'No file uploaded.', 400);
 }
+if (!application_token_ok()) {
+    upload_reply(false, 'This page was open for a long time. Please open it again and send the file once more.', 419);
+}
 $ref = (string) ($_SESSION['ref'] ?? '');
+if (isset($_POST['ref']) && $_POST['ref'] !== $ref) { // two families on one computer
+    upload_reply(false, 'Another application was opened in this browser. Please open this one again from the admissions page, with its reference number.', 403);
+}
 $st = $pdo->prepare('SELECT status FROM applications WHERE ref = ? LIMIT 1');
 $st->execute([$ref]);
 $status = $st->fetchColumn();
@@ -76,10 +84,19 @@ if ($kind === null && $mime === 'application/octet-stream') {
 if ($kind === null) {
     upload_reply(false, 'Only pictures (JPG, PNG, GIF, WEBP, HEIC) and PDF files are allowed.', 422);
 }
+$docKind = is_string($_POST['kind'] ?? null) ? $_POST['kind'] : '';
+$refused = application_document_refusal($pdo, $SCH, $docKind, $kind !== 'pdf');
+if ($refused !== '') {
+    upload_reply(false, $refused, 422);
+}
+if (!application_rate_ok('upload', 800)) {
+    upload_reply(false, 'Too many files were sent from this internet connection in the last hour. Please try again later.', 429);
+}
+application_extra_ensure($pdo);
 // A cap per application, so the form can't be used to fill the disk.
 $n = $pdo->prepare('SELECT COUNT(*) FROM application_uploads WHERE ref = ?');
 $n->execute([$ref]);
-if ((int) $n->fetchColumn() >= 20) {
+if ((int) $n->fetchColumn() >= 20) { // one browser sends one file at a time: the session waits
     upload_reply(false, 'You have uploaded the most documents allowed for one application.', 422);
 }
 
@@ -89,6 +106,7 @@ if (!move_uploaded_file($f['tmp_name'], __DIR__ . '/uploads/' . $name)) {
 }
 @chmod(__DIR__ . '/uploads/' . $name, 0644);
 $pdo->prepare('INSERT INTO application_uploads (ref, filename) VALUES (?, ?)')->execute([$ref, $name]);
+application_document_kind_save($pdo, (int) $pdo->lastInsertId(), $docKind);
 require_once __DIR__ . '/../parent/includes/own-application.php';
 application_document_notice($pdo, $ref);
 upload_reply(true, 'File uploaded.');

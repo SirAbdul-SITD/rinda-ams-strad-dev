@@ -137,6 +137,22 @@ CREATE TABLE `app_settings` (
   PRIMARY KEY (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `application_document_kinds` (
+  `upload_id` int(11) NOT NULL,
+  `kind` varchar(30) NOT NULL,
+  PRIMARY KEY (`upload_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `application_extra` (
+  `ref` varchar(190) NOT NULL,
+  `interview_at` datetime DEFAULT NULL,
+  `interview_note` varchar(300) NOT NULL DEFAULT '',
+  `interview_by` varchar(150) NOT NULL DEFAULT '',
+  `sent_mail_at` datetime DEFAULT NULL,
+  `student_id` int(11) DEFAULT NULL,
+  PRIMARY KEY (`ref`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `application_uploads` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `ref` varchar(255) NOT NULL,

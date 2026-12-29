@@ -81,7 +81,8 @@ if (!function_exists('admission_letter_places')) {
             'child' => $child, 'class' => $class, 'admission_no' => $admissionNo, 'term' => $term, 'session' => $session,
             'fees' => $fees > 0 ? '₦' . number_format($fees, floor($fees) == $fees ? 0 : 2) : '',
             'school' => (string) ($SCH['name'] ?? ''), 'date' => date('j M Y'), 'parent_portal' => (string) ($SCH['parent_portal_url'] ?? ''),
-            'he_she' => $gender === 'Male' ? 'he' : 'she', 'his_her' => $gender === 'Male' ? 'his' : 'her',
+            // The school may choose not to ask for the gender (Settings > Admissions).
+            'he_she' => ['Male' => 'he', 'Female' => 'she'][$gender] ?? 'he or she', 'his_her' => ['Male' => 'his', 'Female' => 'her'][$gender] ?? 'his or her',
         ];
     }
 

@@ -35,36 +35,12 @@ $section = $sec->fetch(PDO::FETCH_ASSOC);
 $section_id = $section['section_id'] ?? null;
 
 
-// Settings > School & Term > Application fee
-$amount = school_application_fee_text($SCH, $section_id);
-
-
-$comment = '';
-if ($application_info['status'] == 'Initiated') {
-  $progress = 20;
-  $color = 'red';
-  $comment = "Thank you for initiating your application with us. We appreciate your interest. Please proceed by filling in the form to continue the application process.";
-} elseif ($application_info['status'] == 'Submitted') {
-  $progress = 40;
-  $color = 'black';
-  $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of ₦$amount to {$SCH['bank_sentence']}. Thank you for choosing us.";
-} elseif ($application_info['status'] == 'Paid') {
-  $progress = 60;
-  $color = 'blue';
-  $comment = "We are pleased to inform you that your application fee payment has been received and confirmed. Your application is now under review. Kindly await further communication from our admission team regarding the interview date.";
-} elseif ($application_info['status'] == 'Interviewed') {
-  $progress = 80;
-  $color = 'gold';
-  $comment = "Great news! Your interview has been conducted successfully. Now, please await your admission status and further instructions on the class payment process. We appreciate your participation in the interview.";
-} elseif ($application_info['status'] == 'Admitted') {
-  $progress = 100;
-  $color = 'green';
-  $comment = "Congratulations! We are thrilled to inform you that your application has been successful, and you have been admitted to our institution. Welcome to the {$SCH['name']} family! Please await further details on your admission status and instructions for class payment. We look forward to having you with us.";
-} elseif ($application_info['status'] == 'Rejected') {
-  $progress = 100;
-  $color = 'red';
-  $comment = "We regret to inform you that your application for admission has been unsuccessful. We appreciate your interest in our institution and wish you the best in your future endeavors.";
-}
+// How far it is, in the same words as on the admissions site.
+require_once __DIR__ . '/../../includes/application-progress.php';
+$now = application_progress($pdo, $SCH, $application_info, $section_id);
+$comment = application_h($now['text']) . ($now['fee'] !== '' ? ' Pay it to ' . application_h($SCH['bank_sentence']) . '.' : '')
+  . ($now['interview'] !== '' ? '<br><strong>Interview: ' . application_h($now['interview']) . '</strong>' . ($now['note'] !== '' ? '<br>' . application_h($now['note']) : '') : '');
+[$progress, $color] = ['Initiated' => [20, 'red'], 'Submitted' => [40, 'var(--accent)'], 'Paid' => [60, 'blue'], 'Interviewed' => [80, 'gold'], 'Admitted' => [100, 'green'], 'Rejected' => [100, 'red']][$application_info['status']] ?? [0, 'red'];
 
 ?>
 <!doctype html>
@@ -154,7 +130,7 @@ if ($application_info['status'] == 'Initiated') {
                   <div class="row align-items-center">
                     <div class="col-md-3 text-center mb-5">
                       <strong>
-                        <h2 class="h1"><?= htmlspecialchars((string) $application_info['status'], ENT_QUOTES, 'UTF-8') ?></h2>
+                        <h2 class="h1"><?= application_h($now['word']) ?></h2>
                       </strong>
                       <div class="col">
                         <div class="small mb-2 d-flex">
@@ -182,8 +158,9 @@ if ($application_info['status'] == 'Initiated') {
                             <?php if ($application_info['status'] == 'Initiated') { ?>
                               <a href="apply.php?ref=<?= htmlspecialchars(rawurlencode((string) $application_info['ref']), ENT_QUOTES, 'UTF-8') ?>" class=" w-100">
                                 <button type="button" class="btn mb-2 btn-primary w-100">Fill Application Form</button>
-                              </a> <?php } else { ?>
-                              <button type="button" class="btn btn-primary w-100" id="reveal" aria-expanded="false" aria-controls="revealDetails">Show the fees</button>
+                              </a> <?php } elseif (application_fees_shown((string) $application_info['status'])) { ?>
+                              <?php if (!in_array($application_info['status'], ['Admitted', 'Rejected'], true)): // the same rule as upload.php ?><a class="btn btn-secondary w-100 mb-2" href="upload-documents.php?ref=<?= application_h(rawurlencode((string) $application_info['ref'])) ?>">Add documents</a><?php endif; ?>
+                              <button type="button" class="btn btn-primary w-100 mb-3" id="reveal" aria-expanded="false" aria-controls="revealDetails">See the school fees</button>
                             <?php  } ?>
                           </div>
                         </div>
@@ -206,6 +183,7 @@ if ($application_info['status'] == 'Initiated') {
               </div> <!-- / .card- -->
             </div> <!-- / .col- -->
 
+            <?php if (application_fees_shown((string) $application_info['status'])): ?>
             <div class="card my-4" id="revealDetails" style="display: none;">
               <div class="card-header">
                 <strong><?= htmlspecialchars((string) $ap_class, ENT_QUOTES, 'UTF-8') ?> fees</strong>
@@ -309,6 +287,7 @@ if ($application_info['status'] == 'Initiated') {
 
               </div> <!-- .card-body -->
             </div> <!-- .card -->
+            <?php endif; ?>
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
@@ -329,7 +308,7 @@ if ($application_info['status'] == 'Initiated') {
     $('#reveal').on('click', function() {
       var box = $('#revealDetails'), show = box.is(':hidden');
       box.slideToggle();
-      $(this).text(show ? 'Hide the fees' : 'Show the fees').attr('aria-expanded', show);
+      $(this).text(show ? 'Hide the school fees' : 'See the school fees').attr('aria-expanded', show);
     });
   </script>
 <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>

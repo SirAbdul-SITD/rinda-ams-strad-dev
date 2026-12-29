@@ -1,6 +1,6 @@
 <?php
 // Settings > Admissions: the acceptance letter that families get when a child is given a place,
-// and whether the admission form asks about juz, huruf and the Qur'an.
+// and which questions and documents the admission form asks for (includes/application-rules.php).
 declare(strict_types=1);
 
 $pageTitle  = 'Admissions';
@@ -39,6 +39,9 @@ if (isset($_GET['preview'])) {
 }
 
 $error = '';
+$rules = $shown = application_rules($pdo, $SCH);
+$ownRules = application_setting($pdo, 'application_rules');
+$rulesNow = md5($ownRules . '|' . application_setting($pdo, 'application_quran'));
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $done = static function (string $text): void {
         $_SESSION['admissions_flash'] = $text;
@@ -78,22 +81,60 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         } elseif ($action === 'form') {
             $quran = $post('quran');
-            if (!in_array($quran, ['auto', 'yes', 'no'], true)) {
-                $error = 'Please choose one of the answers.';
-            } else {
-                $save(['application_quran' => $quran]);
-                activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Admission form questions changed', 'settings/admissions.php', "Qur'an questions: $quran");
-                $done(application_quran_questions($pdo, $SCH) ? "Saved. The form asks the Qur'an questions." : "Saved. The form does not ask the Qur'an questions.");
+            $sent = is_array($_POST['rule'] ?? null) ? $_POST['rule'] : [];
+            $start = application_rule_start(school_info_is_first_school($SCH['name'] ?? ''));
+            $new = [];
+            foreach ($start as $k => $v) {
+                $new[$k] = is_string($sent[$k] ?? null) ? $sent[$k] : $shown[$k];
+                if (!isset(application_rule_choices($k)[$new[$k]])) {
+                    $error = 'Please choose one of the answers.';
+                }
             }
+            if ($error === '' && !in_array($quran, ['auto', 'yes', 'no'], true)) {
+                $error = 'Please choose one of the answers.';
+            }
+            if ($error === '') {
+                $shown = $new; // stays on the page when it cannot be saved
+                require_once __DIR__ . '/../../includes/admin-permissions.php';
+                admin_perm_ensure($pdo);
+                // One at a time: two people saving together must not wipe each other's choices.
+                $pdo->beginTransaction();
+                $pdo->exec("INSERT IGNORE INTO app_settings (name, value) VALUES ('application_rules', '')");
+                $own = (string) $pdo->query("SELECT value FROM app_settings WHERE name = 'application_rules' FOR UPDATE")->fetchColumn();
+                $keptQuran = (string) $pdo->query("SELECT value FROM app_settings WHERE name = 'application_quran'")->fetchColumn();
+                if (!hash_equals(md5($own . '|' . $keptQuran), $post('seen'))) {
+                    $pdo->rollBack();
+                    $error = 'Someone else changed these choices while you had the page open, so yours were not saved. Your choices are still shown here. Press Save again to use them, or open the page again to see the others.';
+                    $rulesNow = md5($own . '|' . $keptQuran);
+                } else {
+                    $changed = array_diff_assoc($new, $rules);
+                    $diff = array_diff_assoc($new, $start);
+                    $save(['application_rules' => $diff ? json_encode($diff) : '', 'application_quran' => $quran]);
+                    $pdo->commit();
+                    $list = [];
+                    foreach ($changed as $k => $v) {
+                        $list[] = "$k: $v";
+                    }
+                    activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Admission form questions changed', 'settings/admissions.php', mb_substr(implode(', ', $list) . ($quran !== $keptQuran ? "; Qur'an questions: $quran" : ''), 0, 240));
+                    $done('Saved. The admission form uses these choices from now on.');
+                }
+            }
+        } elseif ($action === 'form_start') {
+            $save(['application_rules' => '']);
+            activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Admission form questions changed', 'settings/admissions.php', 'Back to the starting choices');
+            $done('The admission form uses the starting choices again.');
         }
     } catch (PDOException $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
         error_log('admissions settings: ' . $e->getMessage());
         $error = 'Could not save. Please try again, or run Settings > Database update first.';
     }
 }
 $flash = (string) ($_SESSION['admissions_flash'] ?? '');
 unset($_SESSION['admissions_flash']);
-$quran = application_setting($pdo, 'application_quran') ?: 'auto';
+$quran = in_array($post('quran'), ['auto', 'yes', 'no'], true) ? $post('quran') : (application_setting($pdo, 'application_quran') ?: 'auto');
 $autoShows = school_info_is_first_school($SCH['name'] ?? '') || application_has_islamiyyah($pdo);
 
 $extraScripts = <<<'JS'
@@ -110,6 +151,22 @@ $extraScripts = <<<'JS'
       last.setRangeText(b.dataset.place, last.selectionStart, last.selectionEnd, 'end');
       last.focus();
       preview();
+    });
+  });
+  /* "Set all" in a group of questions, and the short count beside its name. */
+  document.querySelectorAll('.rule-group').forEach(function (g) {
+    var lists = [].slice.call(g.querySelectorAll('.rule-row select'));
+    function count() {
+      var n = { must: 0, ask: 0, no: 0 };
+      lists.forEach(function (s) { n[s.value]++; });
+      g.querySelector('.rule-sum').textContent = [n.must && n.must + ' must', n.ask && n.ask + ' may be left out', n.no && n.no + ' not asked'].filter(Boolean).join(', ');
+    }
+    g.addEventListener('change', count);
+    g.querySelectorAll('[data-all]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        lists.forEach(function (s) { if (s.querySelector('option[value="' + b.dataset.all + '"]')) s.value = b.dataset.all; });
+        g.dispatchEvent(new Event('change', { bubbles: true }));
+      });
     });
   });
 })();
@@ -166,20 +223,48 @@ rinda_ui_menu();
       </section>
     </form>
 
-    <form method="post">
-      <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
-      <section class="block">
-        <header class="block-head"><h2>Qur'an questions on the admission form</h2></header>
+    <form method="post" id="rulesForm" action="admissions.php#questions">
+      <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="seen" value="<?= $h($rulesNow) ?>">
+      <section class="block" id="questions">
+        <header class="block-head"><h2>Questions on the admission form</h2></header>
         <div class="block-body">
-          <p class="text-muted">"Juz memorised", "Know your huruf?" and "Can blend the Qur'an?"</p>
-          <?php foreach (['auto' => ['Ask them when the school has Islamiyyah classes', $autoShows ? 'Right now they are asked.' : 'Right now they are not asked.'], 'yes' => ['Always ask them', ''], 'no' => ['Never ask them', '']] as $k => [$label, $help]): ?>
-            <div class="custom-control custom-radio mb-2"><input type="radio" class="custom-control-input" id="quran-<?= $k ?>" name="quran" value="<?= $k ?>"<?= $quran === $k ? ' checked' : '' ?>>
-              <label class="custom-control-label" for="quran-<?= $k ?>"><?= $h($label) ?><?= $help !== '' ? ' <small class="text-muted d-block">' . $h($help) . '</small>' : '' ?></label></div>
+          <p class="text-muted">Choose what families must answer, may leave empty, or are not asked. The child's name, the class, and one parent with a phone number are always asked. This counts for the admissions page and for the form in the parent portal. Applications you already have stay as they are.</p>
+          <?php foreach (application_rule_groups() as $group => [$title, $help, $keys]):
+            $n = array_count_values(array_intersect_key($shown, $keys)); ?>
+            <details class="fold mb-3 rule-group">
+              <summary><?= $h($title) ?> <small class="text-muted rule-sum"><?= $h(implode(', ', array_filter([!empty($n['must']) ? $n['must'] . ' must' : '', !empty($n['ask']) ? $n['ask'] . ' may be left out' : '', !empty($n['no']) ? $n['no'] . ' not asked' : '']))) ?></small></summary>
+              <?php if ($help !== ''): ?><p class="text-muted small mb-2"><?= $h($help) ?></p><?php endif; ?>
+              <?php if ($group === 'islamic'): ?>
+                <div class="form-group"><label for="quran">When are these asked?</label>
+                  <select class="form-control" id="quran" name="quran">
+                    <?php foreach (['auto' => 'When the school has Islamiyyah classes (now: ' . ($autoShows ? 'asked' : 'not asked') . ')', 'yes' => 'Always', 'no' => 'Never'] as $k => $words): ?><option value="<?= $k ?>"<?= $quran === $k ? ' selected' : '' ?>><?= $h($words) ?></option><?php endforeach; ?>
+                  </select></div>
+              <?php elseif (count($keys) > 2): ?>
+                <div class="rule-all" role="group" aria-label="Set all in this group"><span class="text-muted small">Set all:</span>
+                  <?php foreach (['must' => $group === 'documents' ? 'Must be sent' : 'Must be answered', 'ask' => $group === 'documents' ? 'May be sent' : 'May be left empty', 'no' => 'Not asked'] as $k => $words): ?><button type="button" class="btn btn-sm btn-secondary" data-all="<?= $k ?>"><?= $words ?></button><?php endforeach; ?></div>
+              <?php endif; ?>
+              <?php foreach ($keys as $key => $words): ?>
+                <div class="rule-row"><label for="r_<?= $key ?>"><?= $h($words) ?></label>
+                  <select class="form-control" id="r_<?= $key ?>" name="rule[<?= $key ?>]"><?php foreach (application_rule_choices($key) as $v => $label): ?><option value="<?= $v ?>"<?= $shown[$key] === $v ? ' selected' : '' ?>><?= $h($label) ?></option><?php endforeach; ?></select></div>
+              <?php endforeach; ?>
+            </details>
           <?php endforeach; ?>
-          <button type="submit" class="btn btn-primary mt-2" name="action" value="form">Save</button>
+          <div class="btn-row mt-3">
+            <button type="submit" class="btn btn-primary" name="action" value="form">Save the questions</button>
+            <?php if ($ownRules): ?><button type="submit" class="btn btn-secondary" name="action" value="form_start" onclick="return confirm('Go back to the starting choices? The choices you made for the questions and documents will be removed.')">Use the starting choices</button><?php endif; ?>
+          </div>
         </div>
       </section>
     </form>
+    <style>
+      .rule-row { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; padding: .625rem 0; border-top: 1px solid var(--border); }
+      .rule-row label { flex: 1 1 14rem; margin: 0; }
+      .rule-row select { flex: 0 1 15rem; min-height: 44px; }
+      .rule-all { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-bottom: .75rem; }
+      .rule-all .btn { min-height: 44px; }
+      .rule-sum { margin-left: .5rem; font-weight: 400; }
+      @media (max-width: 575.98px) { .rule-row select { flex: 1 1 100%; } .rule-sum { display: block; margin-left: 0; } }
+    </style>
   </div>
 </main>
 <?php
