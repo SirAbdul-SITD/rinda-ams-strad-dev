@@ -12,6 +12,7 @@
  * The page's side is ui/note-draft.js: it also keeps the text on the device while there is no connection.
  */
 require_once __DIR__ . '/lesson-notes.php';
+require_once __DIR__ . '/lesson-library.php';
 require_once __DIR__ . '/lesson-note-draft-ui.php';
 
 if (!function_exists('lnd_ready')) {
@@ -70,6 +71,13 @@ if (!function_exists('lnd_ready')) {
             $out[$k] = $most ? mb_substr(trim(str_replace(["\r\n", "\r"], "\n", mb_scrub($v, 'UTF-8'))), 0, $most) : max(0, (int) $v);
         }
         return $out;
+    }
+
+    /** What is kept: the boxes, and which ready-made note they were filled from (lesson-library.php). */
+    function lnd_pack(array $in): array
+    {
+        $from = lib_id($in['library_id'] ?? '');
+        return lnd_fields($in) + ($from !== '' ? ['library_id' => $from] : []);
     }
 
     /** A short mark of what a note says: two notes with the same mark say the same. */
@@ -207,7 +215,7 @@ if (!function_exists('lnd_ready')) {
                 if ($full && (int) $r['ver'] === 0) {
                     throw new RuntimeException('You have ' . LND_MOST . ' unfinished lesson notes. Finish some or throw them away first; this text is not kept.');
                 }
-                lnd_write($pdo, (int) $r['id'], $fields, $tab, $seq);
+                lnd_write($pdo, (int) $r['id'], lnd_pack($in), $tab, $seq);
                 $r['ver']++;
             }
             $pdo->commit();
@@ -235,6 +243,8 @@ if (!function_exists('lnd_ready')) {
         $new = lnd_mark($post);
         asg_ensure($pdo); // tables are looked at before the transaction, never inside it
         ln_ensure($pdo);
+        $from = lib_id($post['library_id'] ?? '');
+        lib_ready($pdo, $from !== '');
         $pdo->beginTransaction();
         try {
             $r = $use ? lnd_lock($pdo, $key, $teacherId, $noteId ?: null, $was) : null;
@@ -268,9 +278,15 @@ if (!function_exists('lnd_ready')) {
             if ($r && !$saved && (int) $r['ver'] > 0 && ($post['tab'] ?? '') !== $r['tab'] && (int) ($post['ver'] ?? 0) !== (int) $r['ver']
                 && lnd_mark($typed = json_decode((string) $r['data'], true) ?: []) !== $new) { // typed on in another window: that text stays, under its own key
                 $o = lnd_lock($pdo, lnd_key(), $teacherId, $r['note_id'] ? (int) $r['note_id'] : null, (string) $r['base']);
-                lnd_write($pdo, (int) $o['id'], lnd_fields($typed), (string) $r['tab'], (int) $r['seq']);
+                lnd_write($pdo, (int) $o['id'], lnd_pack($typed), (string) $r['tab'], (int) $r['seq']);
+            }
+            if ($submit) {
+                lib_may_send($pdo, $post, $note ? $noteId : 0, $from);
             }
             $id = ln_save($pdo, $post, $teacherId, $note, $submit);
+            if ($from !== '') {
+                lib_origin_set($pdo, $id, $from);
+            }
             if ($use) {
                 $pdo->prepare("UPDATE lesson_note_drafts SET state = 'saved', note_id = ?, base = ?, data = NULL, tab = ?, seq = ?, updated_at = ? WHERE draft_key = ?")
                     ->execute([$id, $new, preg_match('/^[a-f0-9]{16}$/D', (string) ($post['tab'] ?? '')) ? $post['tab'] : '', (int) ($post['seq'] ?? 0), date('Y-m-d H:i:s'), $key]);

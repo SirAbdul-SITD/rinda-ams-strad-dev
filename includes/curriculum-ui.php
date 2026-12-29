@@ -9,6 +9,7 @@
  */
 
 require_once __DIR__ . '/lesson-notes.php';
+require_once __DIR__ . '/lesson-library.php';
 
 if (!function_exists('cur_html')) {
 
@@ -35,6 +36,7 @@ if (!function_exists('cur_html')) {
         if (!isset($subjects[$subject])) {
             $subject = '';
         }
+        $ready = $subject !== '' && lib_open($GLOBALS['pdo'] ?? null) ? lib_covers($level, $subject) : []; // [curriculum item => ready-made note]
         $url = fn(array $q) => $v['self'] . '?' . http_build_query($q);
         $noteUrl = function (string $topic, string $sub = '') use ($v): string {
             return $v['notes'] . (strpos($v['notes'], '?') === false ? '?' : '&') . http_build_query(['new' => 1, 'topic' => mb_substr($topic, 0, 255)] + ($sub !== '' ? ['subtopic' => mb_substr($sub, 0, 255)] : []));
@@ -89,6 +91,7 @@ if (!function_exists('cur_html')) {
               <?php foreach ($t['items'] as $item): ?>
                 <li class="list-group-item d-flex flex-wrap align-items-center py-2">
                   <span class="mr-auto small" style="flex:1 1 220px" dir="auto"><?= $h($item) ?></span>
+                  <?php if (isset($ready[lib_name((string) $item)])): ?><a class="small ml-2 cur-ready" href="<?= $h('lesson-library.php?id=' . $ready[lib_name((string) $item)]) ?>">Ready-made note</a><?php endif; ?>
                   <?php if ($v['notes']): ?><a class="small ml-2" href="<?= $h($noteUrl($t['topic'], (string) $item)) ?>">Lesson note</a><?php endif; ?>
                 </li>
               <?php endforeach; ?>

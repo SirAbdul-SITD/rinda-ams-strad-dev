@@ -5,6 +5,7 @@
  */
 require_once __DIR__ . '/../../includes/admin-permissions.php';
 require_once __DIR__ . '/../../includes/online-classes.php';
+require_once __DIR__ . '/../../includes/lesson-library-on.php';
 $canTypes = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'assessment_types');
 $canGrade = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'grading');
 $canFormat = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'result_format');
@@ -20,7 +21,7 @@ return [
                      'academics/parents.php', 'academics/parent.php', 'academics/add_parent.php', 'academics/edit_parent.php', 'academics/parent-slips.php', 'academics/parent-requests.php']],
         ['label' => 'Results', 'icon' => 'check-circle', 'href' => 'assessments/index.php', 'match' => ['assessments/']],
         ['label' => 'Lessons', 'icon' => 'book-open', 'href' => 'resources/index.php',
-         'match' => ['resources/', 'academics/lesson-notes.php', 'academics/scheme.php', 'academics/curriculum.php', 'academics/assignments.php', 'academics/online-classes.php', 'academics/tests.php', 'academics/entrance.php', 'academics/practice.php', 'academics/library.php']],
+         'match' => ['resources/', 'academics/lesson-notes.php', 'academics/lesson-library.php', 'academics/scheme.php', 'academics/curriculum.php', 'academics/assignments.php', 'academics/online-classes.php', 'academics/tests.php', 'academics/entrance.php', 'academics/practice.php', 'academics/library.php']],
     ],
 
     // The Control Panel (the grid button in the top bar): name, icon, address, section it stands for.
@@ -83,6 +84,7 @@ return [
             ['label' => 'Dashboard', 'href' => 'resources/index.php', 'icon' => 'grid'],
             ['heading' => 'Teaching'],
             ['label' => 'Lesson notes', 'href' => 'academics/lesson-notes.php', 'icon' => 'book'],
+            ...lib_menu($GLOBALS['pdo'] ?? null, 'academics/lesson-library.php'),
             ['label' => 'Scheme of work', 'href' => 'academics/scheme.php', 'icon' => 'calendar'],
             ['label' => 'Curriculum', 'href' => 'academics/curriculum.php', 'icon' => 'layers',
              'match' => ['academics/nigerian-curriculum.php', 'academics/view-plan.php', 'academics/view-content.php', 'curriculum/']],
