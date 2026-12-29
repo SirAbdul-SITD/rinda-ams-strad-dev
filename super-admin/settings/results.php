@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 });
                 $what = term_words($one['session'], $one['term']) . ', ' . $classOf((int) $class) . ', until ' . $day($until);
                 $log('Past term opened for teachers', $what);
-                $back('success', "Opened: $what. Teachers of the class can change those results until the end of that day.");
+                $back('success', "Opened: $what. Teachers of the class can change those results" . (result_lock_settings($pdo)['attendance_closed'] ? ' and that attendance' : '') . ' until the end of that day.');
             case 'close':
                 $gone = null;
                 result_lock_change($pdo, static function (array $s) use ($text, &$gone) {
