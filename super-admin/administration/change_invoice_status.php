@@ -61,6 +61,9 @@ try {
     if (!$invoice) {
         invoice_respond(false, 'Invoice not found.');
     }
+    if (fee_invoice_cancelled($invoice)) {
+        invoice_respond(false, 'This invoice was cancelled. Undo that first, on the invoice page.');
+    }
 
     $oldAmount = (float) $invoice['amount'];
     $oldPaid = fee_invoice_paid($invoice);

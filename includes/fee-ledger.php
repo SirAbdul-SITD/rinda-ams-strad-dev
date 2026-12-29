@@ -152,7 +152,7 @@ if (!function_exists('fee_ledger_ensure')) {
     /**
      * Put a fee notice in the bell of every active parent of the student.
      * Best effort: a failure here never stops the fee change itself.
-     * $kind: payment | void | discount | charge | status | invoice | reminder | hostel
+     * $kind: payment | void | discount | charge | status | invoice | cancelled | restored | reminder | hostel
      *        | a service (breakfast, lunch, shuttle, iep, shadow)
      * $phone false: only the bell. A run over many students calls fee_notice_phone() once at the end.
      */
@@ -200,6 +200,7 @@ if (!function_exists('fee_ledger_ensure')) {
             push_note($pdo, 'parent', $parentIds, 'School hostel', 'There is news from the hostel. Open the app to see it.', $url, 'hostel', 'service');
         } else {
             [$title, $text] = ['invoice' => ['New school fees', 'New invoices are ready. Open the app to see them.'],
+                'cancelled' => ['School fees', 'An invoice was cancelled. Open the app to see your fees.'],
                 'reminder' => ['Fee reminder', 'Please open the app to see your fees.']][$kind] ?? ['School fees', 'There is an update on your fees. Open the app to see it.'];
             push_note($pdo, 'parent', $parentIds, $title, $text, $url, 'fees', 'fees');
         }

@@ -6,6 +6,8 @@
  *   - Money counts every student, also those who have left: what was charged and paid stays in the term.
  *   - Paid and Paid (Discounted) owe nothing. A Paid invoice with no amount recorded was paid in full.
  *   - An invoice of ₦0 is only listed when a discount brought it there (the whole balance was waived).
+ *   - A cancelled invoice is kept as ₦0 with the status Cancelled: nothing charged, nothing owed, and not listed
+ *     (includes/invoice-cancel.php).
  *   - School services are added from service_charges(). A student's full balance has those of the current
  *     academic year; unpaid ones of earlier years are only pointed out.
  * Read only.
@@ -27,6 +29,18 @@ if (!function_exists('fee_money')) {
         return in_array((string) ($inv['status'] ?? ''), ['Paid', 'Paid (Discounted)'], true);
     }
 
+    /** Cancelled as a mistake (includes/invoice-cancel.php). */
+    function fee_invoice_cancelled(array $inv): bool
+    {
+        return ($inv['status'] ?? '') === 'Cancelled' && abs((float) $inv['amount']) < 0.005;
+    }
+
+    /** fee_invoice_cancelled() inside a query. $i: the alias of fees_invoices. */
+    function fee_invoice_cancelled_sql(string $i = 'i'): string
+    {
+        return "($i.status = 'Cancelled' AND $i.amount = 0)";
+    }
+
     /** What was paid on an invoice row (amount, paid_amount, status). */
     function fee_invoice_paid(array $inv): float
     {
@@ -45,7 +59,7 @@ if (!function_exists('fee_money')) {
         return "(CASE WHEN $i.status = 'Paid' AND COALESCE($i.paid_amount, 0) <= 0 THEN $i.amount ELSE COALESCE($i.paid_amount, 0) END)";
     }
 
-    /** Condition for the invoices that are listed: not the empty ones, but still the ones that were waived. */
+    /** Condition for the invoices that are listed: not the empty or cancelled ones, but still the ones that were waived. */
     function fee_invoice_shown_sql(PDO $pdo, string $i = 'i'): string
     {
         static $charges = null;
@@ -57,7 +71,7 @@ if (!function_exists('fee_money')) {
                 $charges = false;
             }
         }
-        return $charges ? "($i.amount != 0 OR EXISTS (SELECT 1 FROM fee_invoice_charges fic WHERE fic.invoice_id = $i.id))" : "$i.amount != 0";
+        return $charges ? "($i.amount != 0 OR ($i.status <> 'Cancelled' AND EXISTS (SELECT 1 FROM fee_invoice_charges fic WHERE fic.invoice_id = $i.id)))" : "$i.amount != 0";
     }
 
     /** One name for a fee however it is typed: "tuition " and "Tuition" are the same fee. */

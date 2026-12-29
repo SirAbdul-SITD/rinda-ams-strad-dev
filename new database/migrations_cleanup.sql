@@ -1069,6 +1069,22 @@ CREATE TABLE IF NOT EXISTS fee_invoice_charges (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_fee_invoice_charges_invoice (invoice_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Cancelled invoices: the amount and status each one had, why, who, and who put it back (the same table as in includes/invoice-cancel.php).
+CREATE TABLE IF NOT EXISTS fee_invoice_cancellations (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  invoice_id INT NOT NULL,
+  amount_before DOUBLE NOT NULL,
+  status_before VARCHAR(255) NOT NULL,
+  reason VARCHAR(255) NOT NULL DEFAULT '',
+  parents_told TINYINT(1) NOT NULL DEFAULT 0,
+  cancelled_by INT NULL,
+  cancelled_by_name VARCHAR(150) NOT NULL DEFAULT '',
+  cancelled_at DATETIME NOT NULL,
+  undone_by INT NULL,
+  undone_by_name VARCHAR(150) NULL,
+  undone_at DATETIME NULL,
+  KEY idx_fee_invoice_cancellations_invoice (invoice_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Schools on the first version: columns the current pages read or write that the
 -- first version's tables didn't have. Add-only; existing rows keep their values and

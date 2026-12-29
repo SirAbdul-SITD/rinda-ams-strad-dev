@@ -137,15 +137,16 @@ if (!function_exists('islamiyyah_enrol')) {
             // Already enrolled = has an Islamiyyah invoice for this session: one for an
             // Islamiyyah class, or one that matches a fee on the Islamiyyah fee list (the
             // class test still works after the school deletes a fee and adds it again).
-            // A second class left from an earlier session does not block a new enrolment.
+            // A second class left from an earlier session does not block a new enrolment, and neither does
+            // a cancelled invoice or a one-off item (an excursion).
             $dup = $pdo->prepare("SELECT COUNT(*) FROM fees_invoices fi
-                WHERE fi.student_id = ? AND fi.session = ? AND fi.term >= ?
+                WHERE fi.student_id = ? AND fi.session = ? AND fi.term >= ? AND COALESCE(fi.validity, '') <> 'One-off' AND NOT (COALESCE(fi.status, '') = 'Cancelled' AND fi.amount = 0)
                   AND (EXISTS (SELECT 1 FROM islamiyyah_fees f WHERE f.id = fi.fee_id AND f.type = fi.type AND f.class_id = fi.class_id)
                     OR EXISTS (SELECT 1 FROM classes c WHERE c.id = fi.class_id AND c.section_id = ?))");
             // An annual fee is invoiced once, in the term of enrolment, so earlier terms count for it.
             $dup->execute([$studentId, $session, $term, $section]);
             $annual = $pdo->prepare("SELECT COUNT(*) FROM fees_invoices fi INNER JOIN classes c ON c.id = fi.class_id AND c.section_id = ?
-                WHERE fi.student_id = ? AND fi.session = ? AND fi.validity = 'Annual'");
+                WHERE fi.student_id = ? AND fi.session = ? AND fi.validity = 'Annual' AND NOT (COALESCE(fi.status, '') = 'Cancelled' AND fi.amount = 0)");
             $annual->execute([$section, $studentId, $session]);
             if ((int) $dup->fetchColumn() > 0 || (int) $annual->fetchColumn() > 0) {
                 return $no($student['full_name'] . ' is already enrolled in Islamiyyah for this session.');
