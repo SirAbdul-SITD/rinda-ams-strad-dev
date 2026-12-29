@@ -1,6 +1,6 @@
 <?php
-// Export lists to Excel (CSV that opens in Excel with ₦ and accents intact).
-//   export.php?type=students[&class_id=]
+// Export lists to Excel files (.xlsx): phone and admission numbers are text, money can be added up, dates are dates.
+//   export.php?type=students[&class=][&gender=][&status=active|disabled|left|all]   the filter of Academics > Students
 //   export.php?type=parents
 //   export.php?type=staff
 //   export.php?type=invoices&session=2025/2026[&term=1-3][&who=current|left]
@@ -8,7 +8,13 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/settings.php';
-require_once __DIR__ . '/../includes/spreadsheet.php';
+require_once __DIR__ . '/../includes/sheet-excel.php';
+
+// A form is sent here when a list was searched first (the pupils that were found).
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !(is_string($_POST['csrf_token'] ?? null) && hash_equals((string) $_SESSION['csrf_token'], $_POST['csrf_token']))) {
+    header('Location: academics/students.php');
+    exit;
+}
 
 $type = (string) ($_GET['type'] ?? '');
 $date = date('Y-m-d');
@@ -16,32 +22,15 @@ $termNames = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
 
 if (in_array($type, ['students', 'parents', 'staff', 'invoices', 'results'], true)) {
     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Exported', 'export.php',
-        activity_log_summarise(array_diff_key($_GET, ['type' => 1]) + ['list' => $type]));
+        activity_log_summarise(array_diff_key($_GET, ['type' => 1]) + ['list' => $type]
+            + (is_string($_POST['ids'] ?? null) ? ['searched' => count(explode(',', $_POST['ids']))] : [])));
 }
 
 try {
     switch ($type) {
         case 'students':
-            $classId = (int) ($_GET['class_id'] ?? 0);
-            $sql = "SELECT s.admission_no, s.firstName, s.lastName, s.gender, s.dob, c.class, c2.class AS second_class,
-                    s.religion, s.phoneNumber, s.email, s.address, s.city, s.state, s.country, s.bloodGroup, s.join_date,
-                    (SELECT GROUP_CONCAT(TRIM(CONCAT(p.firstName, ' ', COALESCE(p.lastName, ''))) SEPARATOR '; ')
-                       FROM parent_student ps JOIN parents p ON p.id = ps.parent_id WHERE ps.student_id = s.id AND ps.status = 1) AS parents,
-                    (SELECT GROUP_CONCAT(p.phoneNumber SEPARATOR '; ')
-                       FROM parent_student ps JOIN parents p ON p.id = ps.parent_id WHERE ps.student_id = s.id AND ps.status = 1) AS parent_phones,
-                    (SELECT GROUP_CONCAT(p.email SEPARATOR '; ')
-                       FROM parent_student ps JOIN parents p ON p.id = ps.parent_id WHERE ps.student_id = s.id AND ps.status = 1) AS parent_emails
-                FROM students s
-                LEFT JOIN classes c ON c.id = s.class_id
-                LEFT JOIN classes c2 ON c2.id = s.`2ndClass_id`
-                WHERE s.status = 1" . ($classId ? ' AND (s.class_id = ? OR s.`2ndClass_id` = ?)' : '') . "
-                ORDER BY c.class, s.firstName, s.lastName";
-            $st = $pdo->prepare($sql);
-            $st->execute($classId ? [$classId, $classId] : []);
-            sheet_download("students-$date.csv",
-                ['Admission no', 'First name', 'Last name', 'Gender', 'Date of birth', 'Class', 'Second class', 'Religion', 'Phone',
-                    'Email', 'Address', 'City', 'State', 'Country', 'Blood group', 'Join date', 'Parents', 'Parent phones', 'Parent emails'],
-                $st->fetchAll(PDO::FETCH_NUM));
+            require_once __DIR__ . '/../includes/student-list.php';
+            student_list_export($pdo, 'owner', (int) $user_id, student_list_clean($_GET, 'owner'), student_list_only());
 
         case 'parents':
             $st = $pdo->query("SELECT p.firstName, p.lastName, p.role, p.email, p.phoneNumber, p.occupation, p.address, p.city, p.state,
@@ -50,7 +39,7 @@ try {
                        WHERE ps.parent_id = p.id AND ps.status = 1 AND s.status = 1) AS children,
                     IF(COALESCE(p.status, 1) = 1, 'Active', 'Disabled')
                 FROM parents p ORDER BY p.firstName, p.lastName");
-            sheet_download("parents-$date.csv",
+            sheet_excel("parents-$date.xlsx",
                 ['First name', 'Last name', 'Relationship', 'Email', 'Phone', 'Occupation', 'Address', 'City', 'State', 'Children', 'Status'],
                 $st->fetchAll(PDO::FETCH_NUM));
 
@@ -63,10 +52,14 @@ try {
                 LEFT JOIN designations d ON d.id = s.designation_id
                 LEFT JOIN departments dp ON dp.id = COALESCE(s.department_id, d.department_id)
                 ORDER BY s.first_name, s.last_name");
-            sheet_download("staff-$date.csv",
+            $rows = $st->fetchAll(PDO::FETCH_NUM);
+            foreach ($rows as $k => $r) {
+                $rows[$k][7] = sheet_day($r[7]); // employment date
+            }
+            sheet_excel("staff-$date.xlsx",
                 ['First name', 'Last name', 'Gender', 'Email', 'Phone', 'Designation', 'Department', 'Employment date', 'Contract',
                     'Type', 'Qualifications', 'Address', 'Emergency contact', 'Status'],
-                $st->fetchAll(PDO::FETCH_NUM));
+                $rows);
 
         case 'invoices':
             $session = (string) ($_GET['session'] ?? $curr_session);
@@ -87,10 +80,10 @@ try {
                 $r[6] = $termNames[(int) $r[6]] ?? $r[6];
                 $balance = $settled ? 0 : max(0, (float) $r[7] - (float) $r[8]);
                 $rows[] = [$r[0], $r[1], $r[2], $r[3], $r[4], $r[5], $r[6],
-                    number_format((float) $r[7], 2, '.', ''), number_format((float) $r[8], 2, '.', ''), number_format($balance, 2, '.', ''), $r[9], (int) $r[10] === 1 ? 'Current' : 'Left'];
+                    (float) $r[7], (float) $r[8], (float) $balance, $r[9], (int) $r[10] === 1 ? 'Current' : 'Left'];
             }
             $suffix = str_replace('/', '-', $session) . ($term ? "-term$term" : '');
-            sheet_download("invoices-$suffix.csv",
+            sheet_excel("invoices-$suffix.xlsx",
                 ['Invoice ref', 'Admission no', 'Student', 'Class', 'Fee', 'Session', 'Term', 'Amount (NGN)', 'Paid (NGN)', 'Balance (NGN)', 'Status', 'Current or left'],
                 $rows);
 

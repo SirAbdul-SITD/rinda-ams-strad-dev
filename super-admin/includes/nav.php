@@ -106,7 +106,7 @@ return [
             ['label' => 'Attendance register', 'href' => 'academics/attendance-register.php', 'icon' => 'check-square'],
             ['label' => 'Student Groups', 'href' => 'academics/groups.php', 'icon' => 'layers'],
             ['label' => 'Class Management', 'href' => 'academics/class_management.php', 'icon' => 'fast-forward',
-             'match' => ['academics/update_students_class.php']],
+             'match' => ['academics/update_students_class.php', 'academics/class-move.php']],
             ['label' => 'Promote Students', 'href' => 'academics/promotion.php', 'icon' => 'trending-up'],
             ['heading' => 'Admissions'],
             ['label' => 'Applications', 'href' => 'academics/applications.php', 'icon' => 'file-plus',
