@@ -56,8 +56,15 @@ if (!function_exists('lib_figures')) {
     function lib_svg(string $svg): ?array
     {
         $svg = trim($svg);
-        if (strlen($svg) > 200000 || !mb_check_encoding($svg, 'UTF-8') || preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F]|\]\]>|&(?!(?:amp|lt|gt|quot|apos|#[1-9]\d{1,5}|#x[1-9a-f][0-9a-f]{1,4});)/i', $svg)) {
+        if (strlen($svg) > 200000 || !mb_check_encoding($svg, 'UTF-8') || preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F]|\xEF\xBF[\xBE\xBF]|\]\]>|&(?!(?:amp|lt|gt|quot|apos|#[1-9]\d{1,5}|#x[1-9a-f][0-9a-f]{1,4});)/i', $svg)) {
             return null;
+        }
+        preg_match_all('/&#(?:x([0-9a-f]+)|(\d+));/i', $svg, $refs, PREG_SET_ORDER);
+        foreach ($refs as $m) { // a letter XML does not know: the browser would show a broken picture
+            $c = $m[1] !== '' ? hexdec($m[1]) : (int) $m[2];
+            if (($c < 32 && $c !== 9 && $c !== 10 && $c !== 13) || ($c >= 0xD800 && $c <= 0xDFFF) || $c === 0xFFFE || $c === 0xFFFF) {
+                return null;
+            }
         }
         $tag = '<(?<end>/?)(?<name>[A-Za-z]++)(?<attr>(?:\s++[A-Za-z][\w:.-]*+\s*+=\s*+(?:"[^"<]*+"|\'[^\'<]*+\'))*+)\s*+(?<self>/?)>';
         if (!preg_match_all("~\\G(?:$tag|<!--(?:(?!--).)*+-->|(?<text>[^<]++))~su", $svg, $all, PREG_SET_ORDER) || strlen(implode('', array_column($all, 0))) !== strlen($svg)) {
@@ -65,15 +72,16 @@ if (!function_exists('lib_figures')) {
         }
         $may = array_flip(['svg', 'g', 'defs', 'title', 'desc', 'path', 'line', 'polyline', 'polygon', 'rect', 'circle', 'ellipse', 'text', 'tspan', 'textPath', 'marker',
             'clipPath', 'mask', 'pattern', 'symbol', 'use', 'linearGradient', 'radialGradient', 'stop', 'style']);
-        $bad = static fn(string $css): bool => (bool) preg_match('~\\\\|url\s*+\(\s*+["\']?+\s*+(?!#)|(?:javascript|data|https?|file):|//|@import|@font|image|expression~i', $css);
-        $open = [];
+        $bad = static fn(string $css): bool => (bool) preg_match('~\\\\|url\s*+\(\s*+["\']?+\s*+(?!#)|src\s*+\(|(?:javascript|data|https?|file):|//|@import|@font|image|expression~i', $css);
+        $open = $ids = []; // the elements that are open, and which of them others can draw again
         $size = null;
         $links = false;
+        $copies = 0;
         foreach ($all as $i => $t) {
             $name = $t['name'] ?? '';
             if ($name === '') {
                 $text = $t['text'] ?? '';
-                if ((!$open && trim($text) !== '') || (end($open) === 'style' && $bad(html_entity_decode($text, ENT_QUOTES | ENT_XML1)))) {
+                if ((!isset($t['text']) && end($open) === 'style') || (!$open && trim($text) !== '') || (end($open) === 'style' && $bad(html_entity_decode($text, ENT_QUOTES | ENT_XML1)))) {
                     return null;
                 }
                 continue;
@@ -85,6 +93,7 @@ if (!function_exists('lib_figures')) {
                 if (array_pop($open) !== $name || $t['attr'] !== '' || $t['self'] !== '') {
                     return null;
                 }
+                array_pop($ids);
                 continue;
             }
             preg_match_all('~([\w:.-]++)\s*+=\s*+(?:"([^"]*+)"|\'([^\']*+)\')~', $t['attr'], $as, PREG_SET_ORDER);
@@ -99,9 +108,15 @@ if (!function_exists('lib_figures')) {
                 }
                 $seen[$a[1]] = $value;
             }
+            // Copies of copies, or a pattern filled with patterns, are a small file that keeps a phone busy for ever.
+            $to = isset($seen['href']) || isset($seen['xlink:href']);
+            if (($name === 'use' && (++$copies > 60 || array_filter($ids)))
+                || (array_intersect($open, ['pattern', 'mask', 'marker', 'clipPath', 'symbol']) && ($to || preg_match('/url\s*\(/i', implode(' ', $seen))))) {
+                return null;
+            }
             if ($i === 0) {
-                $size = preg_match('/^\s*-?[\d.]+[\s,]+-?[\d.]+[\s,]+(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)\s*$/D', $seen['viewBox'] ?? '', $m) ? [(float) $m[1], (float) $m[2]] : null;
-                if (!$size || $size[0] < 1 || $size[1] < 1 || $t['self'] !== '') {
+                $size = preg_match('/^\s*-?\d*\.?\d+[\s,]+-?\d*\.?\d+[\s,]+(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)\s*$/D', $seen['viewBox'] ?? '', $m) ? [(float) $m[1], (float) $m[2]] : null;
+                if (!$size || $size[0] < 1 || $size[1] < 1 || $size[0] > 10 * $size[1] || $size[1] > 4 * $size[0] || max($size) > 10000 || $t['self'] !== '') {
                     return null;
                 }
                 $links = isset($seen['xmlns:xlink']);
@@ -110,6 +125,7 @@ if (!function_exists('lib_figures')) {
             }
             if ($t['self'] === '') {
                 $open[] = $name;
+                $ids[] = $i > 0 && isset($seen['id']);
             } elseif (!$open) {
                 return null;
             }
@@ -365,7 +381,7 @@ HTML;
 (function () {
   if (window.rindaFigure) return;
   window.rindaFigure = true;
-  var root = document.documentElement, view, now, sheet, paper;
+  var root = document.documentElement, view, now, sheet, paper, step = false;   /* step: the open figure is a step in the history */
   function make() {
     view = document.createElement('dialog');
     view.className = 'fig-view';
@@ -396,6 +412,7 @@ HTML;
     view.querySelector('h2').textContent = 'Figure ' + now.n + '. ' + now.title;
     big(false);
     if (view.showModal) view.showModal(); else view.setAttribute('open', '');
+    step = true;
     history.pushState({ libFig: 1 }, '');   /* Back closes the figure, not the page */
   }
   function clear() {
@@ -440,8 +457,9 @@ HTML;
   window.addEventListener('afterprint', clear);
   window.addEventListener('pointerdown', clear, true);   /* where the browser does not say that printing is over */
   window.addEventListener('popstate', function () {
-    if (!view || !view.open) return;
-    if (view.close) view.close(); else view.removeAttribute('open');
+    if (!step) return;
+    step = false;
+    if (view.open) { if (view.close) view.close(); else view.removeAttribute('open'); }
     var f = document.getElementById('lnForm'), e = f && f.elements;   /* the form may have saved itself meanwhile: keep its address */
     if (e && +e.ver.value) history.replaceState(history.state, '', location.pathname + (e.id.value ? '?edit=' + e.id.value : '?new=1') + '&draft=' + e.draft_key.value);
   });

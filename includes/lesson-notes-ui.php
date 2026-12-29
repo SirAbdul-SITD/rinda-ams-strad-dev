@@ -172,6 +172,9 @@ if (!function_exists('ln_ui_post')) {
                 if (!ln_ui_owner($v, $note)) {
                     throw new RuntimeException('Only the teacher who wrote it can do that.');
                 }
+                if (!lib_figures_of($pdo, $id)['figures']) {
+                    throw new RuntimeException('This note has no diagrams.');
+                }
                 lib_figures_set($pdo, $id, $a === 'figures_on');
                 ln_ui_flash($a === 'figures_on' ? 'The diagrams are back.' : 'The diagrams are off this note. You can put them back here.');
                 ln_ui_go($back);
@@ -196,7 +199,7 @@ if (!function_exists('ln_ui_post')) {
                 if (!ln_ui_can_review($v, $note)) {
                     throw new RuntimeException('You cannot review this note.');
                 }
-                if (is_string($_POST['seen'] ?? null) && $_POST['seen'] !== lnd_mark($note) . $note['status']) {
+                if (is_string($_POST['seen'] ?? null) && $_POST['seen'] !== lnd_mark($note) . $note['status'] . (lib_figures_of($pdo, $id)['off'] ? '-plain' : '')) {
                     throw new RuntimeException($note['status'] === 'draft' ? 'The teacher took this note back. It is not waiting any more.' : ($note['status'] === 'submitted' ? 'The teacher changed this note after you opened it. Please read it again.'
                         : LN_STATUSES[$note['status']] . ' by ' . ($note['reviewer_name'] ?: 'someone else') . ' after you opened it. Nothing was changed.'));
                 }
@@ -667,7 +670,7 @@ function lnReady() {
         $id = (int) $n['id'];
         $owner = ln_ui_owner($v, $n);
         $canReview = ln_ui_can_review($v, $n);
-        $seen = lnd_mark($n) . $n['status'];
+        $mark = lnd_mark($n) . $n['status'];
         $left = $canReview ? lnq_ids($pdo, $v) : [];
         $changes = lnd_ui_on_note($pdo, $v, $n);
         $csrf = ln_ui_csrf();
@@ -681,6 +684,7 @@ function lnReady() {
             }
         }
         $figs = lib_figures_of($pdo, $id);
+        $seen = $mark . ($figs['off'] ? '-plain' : ''); // the diagrams taken off or put back count as a change too
         $places = $figs['off'] ? [] : lib_fig_places($n, $figs['figures']);
         ob_start(); ?>
 <style>@media print{.sidebar-left,.topnav,.ln-noprint,.alert{display:none!important}.main-content{margin:0!important;padding:0!important}.card{box-shadow:none!important;border:0!important}}</style>
