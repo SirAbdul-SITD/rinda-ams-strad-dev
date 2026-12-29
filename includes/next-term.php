@@ -147,7 +147,7 @@ if (!function_exists('next_term_after')) {
             return ['state' => 'todo', 'why' => ucfirst(implode(' and ', $what)) . '. A pupil without an exam mark gets no grade in that subject.'] + $s;
         });
         $try('remarks', static function () use ($pdo, $session, $term, $url, &$reports) {
-            $s = ['title' => 'Remarks and days present', 'href' => $url('assessments/add-remarks.php'), 'button' => 'Fill in'];
+            $s = ['title' => 'Remarks and days present', 'href' => $url('assessments/class-remarks.php'), 'button' => 'Fill in'];
             if (!$reports) {
                 return ['state' => 'todo', 'why' => 'No pupil has a report card yet this term.'] + $s;
             }

@@ -106,7 +106,7 @@ if (!function_exists('setup_guide_on')) {
         $add('subjects', 'Subjects of each class', static function () use ($val, $n) {
             $classes = (int) $val('SELECT COUNT(*) FROM classes WHERE status = 1');
             $none = (int) $val('SELECT COUNT(*) FROM classes c WHERE c.status = 1 AND NOT EXISTS (SELECT 1 FROM subjects b WHERE b.class_id = c.id AND b.status = 1)');
-            return !$classes || $none ? [false, $classes && $none < $classes ? $n($none, 'class has', 'classes have') . ' no subjects yet.' : 'Each class needs its own list of subjects.', '../academics/subjects.php', 'Add subjects']
+            return !$classes || $none ? [false, $classes && $none < $classes ? $n($none, 'class has', 'classes have') . ' no subjects yet.' : 'Each class needs its own list of subjects.', '../academics/bulk-subjects.php', 'Add subjects']
                 : [true, $n((int) $val('SELECT COUNT(*) FROM subjects WHERE status = 1'), 'subject') . ' in ' . $n($classes, 'class', 'classes') . '.', '../academics/subjects.php', 'Change'];
         });
         $add('staff', 'Staff', static function () use ($val, $n) {
@@ -134,7 +134,7 @@ if (!function_exists('setup_guide_on')) {
         });
         $add('fees', 'Fees and bank account', static function () use ($val, $n, $SCH) {
             $of = (int) $val('SELECT COUNT(DISTINCT f.class_id) FROM compulsory_fees f INNER JOIN classes c ON c.id = f.class_id AND c.status = 1');
-            return !$of ? [false, 'Type the school fees of each class for each term.', '../administration/fees.php', 'Set up fees']
+            return !$of ? [false, 'Type the school fees of each class for each term.', '../administration/bulk-fees.php', 'Set up fees']
                 : (!$SCH['bank_set'] ? [false, 'Fees are set. Add the bank account that parents pay into.', '../settings/index.php#payments', 'Add the account'] : [true, 'Fees are set for ' . $n($of, 'class', 'classes') . ', and the bank account is there.', '../administration/fees.php', 'Change']);
         });
         $add('students', 'Students', static function () use ($val, $n) {

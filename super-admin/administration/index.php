@@ -203,7 +203,7 @@ $pendingApplications = (int) ($one("SELECT COUNT(*) FROM applications WHERE stat
 if (function_exists('activity_log_ensure')) {
     activity_log_ensure($pdo);
 }
-$setupSteps = setup_guide_on($pdo, true) ? setup_guide_steps($pdo) : []; // a new school (includes/setup-guide.php)
+$setupSteps = !bursar_active() && setup_guide_on($pdo, true) ? setup_guide_steps($pdo) : []; // a new school (includes/setup-guide.php)
 $attention = attention_items($pdo, true);
 if ($setupSteps) { // the card says it already
     $attention = array_values(array_filter($attention, fn($a) => $a['href'] !== 'settings/setup-guide.php'));

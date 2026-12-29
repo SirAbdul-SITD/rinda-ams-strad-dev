@@ -24,11 +24,11 @@ if (!function_exists('bursar_pages')) {
             // Home, own account, help, search, phone notices
             'administration/index.php', 'profile/index.php', 'profile/settings.php', 'profile/notifications.php', 'profile/help.php', 'ui-search.php', 'push.php',
             // Fees, invoices, payments, discounts, reminders, receipts
-            'administration/fees.php', 'administration/add-fee.php', 'administration/update-fee.php', 'administration/remove_fee.php',
+            'administration/fees.php', 'administration/add-fee.php', 'administration/update-fee.php', 'administration/remove_fee.php', 'administration/bulk-fees.php',
             'administration/create-invoices.php', 'administration/invoices.php', 'administration/invoice.php', 'administration/update-invoice-status.php',
             'administration/change_invoice_status.php', 'administration/fee-payment.php', 'administration/invoice-reminder.php', 'administration/receipt.php',
             'administration/owed.php', 'administration/student-card.php',
-            'administration/family-payment.php', 'administration/family-receipt.php', 'administration/debtors.php', 'administration/payment-slips.php',
+            'administration/family-payment.php', 'administration/family-receipt.php', 'administration/debtors.php', 'administration/payment-slips.php', 'administration/payment-slip-file.php',
             'administration/bill-students.php', 'administration/cancel-invoice.php',
             // Expenses
             'administration/expenses.php', 'administration/add-expense.php', 'administration/delete-expense.php',
