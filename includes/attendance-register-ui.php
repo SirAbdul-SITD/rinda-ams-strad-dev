@@ -524,7 +524,7 @@ function areg_print(array $viewer, array $r, array $period, int $classId): void
   .areg-t{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
   .areg-t.is-term{table-layout:auto}
   .areg-t th,.areg-t td{height:5.6mm;padding:0 .5mm;border:1px solid #6b7280;text-align:center;font-weight:400;overflow:hidden}
-  .areg-t thead th{background:#f3f4f6;font-size:9px;line-height:1.1}.areg-t thead .is-sum{padding:0;font-size:8.5px}
+  .areg-t thead th{background:#f3f4f6;font-size:9px;line-height:1.1}.areg-t thead .is-sum{padding:.4mm 0;font-size:8.5px}
   .areg-t thead th b{display:block;font-size:10px}
   .areg-t thead .head th{padding:0 0 2mm;border:0;background:#fff;text-align:left;font-size:11px}
   .head div{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm}
