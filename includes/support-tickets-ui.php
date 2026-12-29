@@ -29,6 +29,8 @@ if (!function_exists('support_staff_page')) {
 
     function support_staff_page(PDO $pdo, array $viewer, array $SCH): array
     {
+        require_once __DIR__ . '/keep-message.php';
+        keep_message_guard();
         if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
             $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
         }
@@ -47,6 +49,9 @@ if (!function_exists('support_staff_page')) {
             return $out;
         }
         $back = function (string $type, string $msg, int $id = 0) use ($viewer) {
+            if ($type === 'success') {
+                keep_message_sent();
+            }
             $_SESSION['staff_support_flash'] = ['type' => $type, 'message' => $msg];
             header('Location: ' . $viewer['self'] . ($id ? '?id=' . $id : ''), true, 303);
             exit;
@@ -174,7 +179,7 @@ if (!function_exists('support_staff_page')) {
       <div class="card shadow mb-4">
         <form method="post" class="card-body"><?= $hidden('reply') ?>
           <div class="form-group"><label for="supReply"><?= $done ? 'Still need help? Write back to re-open this request' : 'Add a message' ?></label>
-            <textarea id="supReply" name="body" class="form-control" rows="4" maxlength="5000" required></textarea></div>
+            <textarea id="supReply" name="body" data-keep="reply-<?= (int) $t['id'] ?>" class="form-control" rows="4" maxlength="5000" required></textarea></div>
           <button type="submit" class="btn btn-primary"><span class="fe fe-send mr-1"></span>Send</button>
         </form>
         <?php if (!$done): ?>
@@ -196,7 +201,7 @@ if (!function_exists('support_staff_page')) {
                 <select id="supPrio" name="priority" class="custom-select"><?php foreach (TICKET_PRIORITIES as $k => $label): ?><option value="<?= $h($k) ?>"<?= $k === $d['priority'] ? ' selected' : '' ?>><?= $h($label) ?></option><?php endforeach; ?></select></div>
             </div>
             <div class="form-group"><label for="supBody">What do you need?</label>
-              <textarea id="supBody" name="body" class="form-control" rows="6" maxlength="5000" required><?= $h($d['body']) ?></textarea></div>
+              <textarea id="supBody" name="body" data-keep="new" class="form-control" rows="6" maxlength="5000" required><?= $h($d['body']) ?></textarea></div>
             <button type="submit" class="btn btn-primary"><span class="fe fe-send mr-1"></span>Send</button>
           </form>
         </div></div>
@@ -216,6 +221,7 @@ if (!function_exists('support_staff_page')) {
     <?php endif; ?>
   </div></div>
 </div>
+<?= keep_message() ?>
 <?php
         return (string) ob_get_clean();
     }

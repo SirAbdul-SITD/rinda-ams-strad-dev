@@ -27,11 +27,16 @@ try {
     $dbError = 'Help requests are unavailable: the database tables could not be created. Please run the latest migration.';
 }
 
+require_once __DIR__ . '/../../includes/keep-message.php';
+keep_message_guard();
 $flash = $_SESSION['ticket_flash'] ?? null;
 unset($_SESSION['ticket_flash']);
 $back = function (string $type, string $msg, int $id = 0) {
     if ($type !== 'success' && ($_POST['action'] ?? '') === 'reply') { // not sent: keep what was typed
         $_SESSION['ticket_draft'] = ['id' => (int) ($_POST['ticket_id'] ?? 0), 'body' => (string) ($_POST['body'] ?? ''), 'status' => (string) ($_POST['status'] ?? '')];
+    }
+    if ($type === 'success') {
+        keep_message_sent();
     }
     $_SESSION['ticket_flash'] = ['type' => $type, 'message' => $msg];
     header('Location: support-tickets.php' . ($id ? '?id=' . $id : ''));
@@ -242,7 +247,7 @@ rinda_ui_menu();
                   <input type="hidden" name="ticket_id" value="<?= (int) $ticket['id'] ?>">
                   <div class="form-group">
                     <label for="replyBody" class="sr-only">Your reply</label>
-                    <textarea class="form-control" id="replyBody" name="body" rows="5" maxlength="5000" required
+                    <textarea class="form-control" id="replyBody" name="body" data-keep="reply-<?= $viewId ?>" rows="5" maxlength="5000" required
                       placeholder="Write your reply to <?= $h($ticket['requester_name'] ?: ($ticket['requester_type'] === 'staff' ? 'them' : 'the parent')) ?>…"><?= $h($draft['body']) ?></textarea>
                     <?php if ($ticket['category'] === 'whatsapp'): $waLast = msg_ticket_wa_last($pdo, (int) $ticket['id']); ?>
                       <small class="text-muted d-block mt-1"><span class="fe fe-message-circle"></span> This came in on WhatsApp. <?= $waLast && time() - $waLast['at'] < 86400 ? 'Your reply also goes back on WhatsApp (allowed until ' . $h(date('D g:ia', $waLast['at'] + 86400)) . ').' : 'More than 24 hours have passed since their last WhatsApp message, so WhatsApp will not carry your reply; email and the parent portal will.' ?></small>
@@ -386,4 +391,5 @@ $(function () {
 });
 </script>
 JS;
+$extraScripts = ($extraScripts ?? '') . keep_message();
 require_once __DIR__ . '/../includes/foot.php';

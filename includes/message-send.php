@@ -780,6 +780,8 @@ if (!function_exists('msg_dispatch')) {
      */
     function msg_class_page(PDO $pdo, array $sender, ?int $staffId, array $SCH): array
     {
+        require_once __DIR__ . '/keep-message.php';
+        keep_message_guard();
         msg_ensure($pdo);
         if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
             $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -797,6 +799,9 @@ if (!function_exists('msg_dispatch')) {
                 if (array_filter((array) ($_FILES['attachments']['name'] ?? []), fn($n) => (string) $n !== '')) {
                     $msg .= ' Everything you typed is still here. Choose the files again.';
                 }
+            }
+            if ($type === 'success') {
+                keep_message_sent();
             }
             $_SESSION['mc_flash'] = ['type' => $type, 'message' => $msg];
             header('Location: message-class.php', true, 303);
@@ -922,7 +927,7 @@ if (!function_exists('msg_dispatch')) {
               </div>
               <div class="form-group">
                 <label for="mcMessage">Message</label>
-                <textarea class="form-control" id="mcMessage" name="message" rows="6" maxlength="10000" required><?= $e($v('message')) ?></textarea>
+                <textarea class="form-control" id="mcMessage" name="message" data-keep="class" rows="6" maxlength="10000" required><?= $e($v('message')) ?></textarea>
                 <div class="mt-1 small">
                   <span class="text-muted mr-1">Insert for each parent:</span>
                   <?php foreach (msg_fields('parents') as $fk => $fl): ?>
@@ -1052,6 +1057,7 @@ if (!function_exists('msg_dispatch')) {
           });
         })();
         </script>
+        <?= keep_message() ?>
         <?php endif;
         return (string) ob_get_clean();
     }

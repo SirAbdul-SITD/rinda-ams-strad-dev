@@ -77,6 +77,8 @@ function smsg_groups(PDO $pdo, int $staffId): array
 
 function smsg_ui_post(PDO $pdo, array $viewer): void
 {
+    require_once __DIR__ . '/keep-message.php';
+    keep_message_guard();
     $own = $viewer['kind'] === 'admin' && is_string($_POST['to'] ?? null) && ($_POST['to'][0] ?? '') === 's'; // smsg_closed() lets only a teacher of the student write
     if ($viewer['office'] && !$own) {
         sp_back($viewer['self'], 'The school office can read these messages but not write in them.', 'danger');
@@ -106,6 +108,7 @@ function smsg_ui_post(PDO $pdo, array $viewer): void
             smsg_failed($text, 'The message could not be sent. Please try again.');
             return;
         }
+        keep_message_sent();
         if ($class === '') {
             header('Location: ' . $viewer['self'] . '?student=' . $id, true, 303);
             exit;

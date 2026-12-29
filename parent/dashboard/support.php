@@ -6,6 +6,8 @@ declare(strict_types=1);
 
 require('../settings.php');
 require_once __DIR__ . '/../../includes/support-tickets.php';
+require_once __DIR__ . '/../../includes/keep-message.php';
+keep_message_guard();
 $page_title = 'Help & Support | ' . ($SCH['name'] ?? 'Rinda');
 
 // "I have paid" was a message here before; it is a form of its own now. A saved link still leads there.
@@ -32,6 +34,9 @@ $back = function (string $type, string $msg, int $id = 0) {
     if ($type !== 'success' && in_array($_POST['action'] ?? '', ['new', 'reply'], true)) { // not sent: keep what was typed
         $_SESSION[$_POST['action'] === 'new' ? 'support_draft' : 'support_reply'] = array_map(fn($v) => is_string($v) ? $v : '',
             array_intersect_key($_POST, array_flip(['subject', 'body', 'category', 'priority', 'ticket_id']))) + ['subject' => '', 'body' => '', 'category' => 'general', 'priority' => 'normal'];
+    }
+    if ($type === 'success') {
+        keep_message_sent();
     }
     $_SESSION['support_flash'] = ['type' => $type, 'message' => $msg];
     header('Location: support.php' . ($id ? '?id=' . $id : ''));
@@ -202,7 +207,7 @@ $fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
                   <input type="hidden" name="ticket_id" value="<?= (int) $ticket['id'] ?>">
                   <div class="form-group">
                     <label for="replyBody"><?= in_array($ticket['status'], ['resolved', 'closed'], true) ? 'Still need help? Send a message to re-open this request' : 'Add a message' ?></label>
-                    <textarea id="replyBody" name="body" class="form-control" rows="4" maxlength="5000" required><?= $h($typed) ?></textarea>
+                    <textarea id="replyBody" name="body" data-keep="reply-<?= $viewId ?>" class="form-control" rows="4" maxlength="5000" required><?= $h($typed) ?></textarea>
                   </div>
                   <button type="submit" class="btn btn-primary"><span class="fe fe-send mr-1"></span> Send</button>
                 </form>
@@ -260,7 +265,7 @@ $fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
                       </div>
                       <div class="form-group">
                         <label for="body">How can we help?</label>
-                        <textarea id="body" name="body" class="form-control" rows="6" maxlength="5000" required placeholder="Tell us what you need. Include your child's name and class if it's about them."><?= $h($draft['body']) ?></textarea>
+                        <textarea id="body" name="body" data-keep="new" class="form-control" rows="6" maxlength="5000" required placeholder="Tell us what you need. Include your child's name and class if it's about them."><?= $h($draft['body']) ?></textarea>
                       </div>
                       <button type="submit" class="btn btn-primary"><span class="fe fe-send mr-1"></span> Send to school</button>
                     </form>
@@ -297,6 +302,7 @@ $fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
       </div>
     </main>
   </div>
+  <?= keep_message() ?>
   <?php include('../includes/footer.php'); ?>
 </body>
 

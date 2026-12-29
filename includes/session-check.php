@@ -174,7 +174,7 @@ if (!function_exists('account_session_problem')) {
      * Signs the person out of this browser and sends them to the portal's sign-in page
      * with $message shown there. AJAX calls get a JSON reply instead of a redirect.
      */
-    function account_session_end(string $loginUrl, string $message): void
+    function account_session_end(string $loginUrl, string $message, bool $back = false): void
     {
         $_SESSION = [];
         if (ini_get('session.use_cookies')) {
@@ -191,6 +191,10 @@ if (!function_exists('account_session_problem')) {
         session_start();
         session_regenerate_id(true);
         $_SESSION['login_notice'] = $message;
+        $uri = (string) ($_SERVER['REQUEST_URI'] ?? '');
+        if ($back && !account_request_is_ajax() && preg_match('#^/(?![/\\\\])[^\x00-\x20\x7f\\\\]*$#', $uri)) {
+            $_SESSION['redirect_url'] = $uri; // back to this page after signing in, where a message they were writing is still kept
+        }
 
         if (account_request_is_ajax()) {
             http_response_code(401);
@@ -217,6 +221,6 @@ if (!function_exists('account_session_problem')) {
         if ($problem === '') {
             return;
         }
-        account_session_end(account_portal_prefix($portalDir) . 'login.php', $problem);
+        account_session_end(account_portal_prefix($portalDir) . 'login.php', $problem, $portal !== 'student'); // students share computers: the next one starts at the front page
     }
 }

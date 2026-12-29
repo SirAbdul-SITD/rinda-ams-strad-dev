@@ -401,6 +401,8 @@ if (!function_exists('msg_ensure')) {
      */
     function msg_parent_page(PDO $pdo, array $sender, bool $teacherOnly, string $school, string $mailFrom = ''): array
     {
+        require_once __DIR__ . '/keep-message.php';
+        keep_message_guard();
         $csrf = (string) ($_SESSION['csrf_token'] ?? '');
         $flash = $_SESSION['mp_flash'] ?? null;
         $typed = is_array($_SESSION['mp_typed'] ?? null) ? $_SESSION['mp_typed'] : null;
@@ -432,6 +434,8 @@ if (!function_exists('msg_ensure')) {
         $back = function (string $type, string $msg) use ($pid) {
             if ($type !== 'success') { // not sent: the form comes back as it was typed
                 $_SESSION['mp_typed'] = array_intersect_key($_POST, array_flip(['parent_id', 'about_child', 'subject', 'message', 'email', 'sms', 'whatsapp']));
+            } else {
+                keep_message_sent();
             }
             $_SESSION['mp_flash'] = ['type' => $type, 'message' => $msg];
             header('Location: message-parent.php?parent_id=' . $pid, true, 303);

@@ -111,7 +111,7 @@ $mpH = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                       <p class="mb-1"><strong>Phone:</strong> <?= $mpH($parent['phoneNumber'] ?: '—') ?></p>
                     </div>
                     <hr>
-                    <form action="message-parent.php" method="post" id="mpForm">
+                    <form action="message-parent.php?parent_id=<?= (int) $mp['parent']['id'] ?>" method="post" id="mpForm">
                       <input type="hidden" name="csrf_token" value="<?= $mpH($mp['csrf']) ?>">
                       <input type="hidden" name="parent_id" value="<?= (int) $parent['id'] ?>">
                       <input type="hidden" name="send_message" value="1">
@@ -122,7 +122,7 @@ $mpH = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                       </div>
                       <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea class="form-control" id="message" name="message" rows="6" maxlength="10000" placeholder="Type your message here..." required><?= $mpH($mp['typed']['message'] ?? '') ?></textarea>
+                        <textarea class="form-control" id="message" name="message" data-keep="parent-<?= (int) $mp['parent']['id'] ?>" rows="6" maxlength="10000" placeholder="Type your message here..." required><?= $mpH($mp['typed']['message'] ?? '') ?></textarea>
                         <small class="text-muted d-block mt-1">Write {child} for the child's name and {class} for the class. They are filled in when it is sent.</small>
                       </div>
                       <div class="form-group">
@@ -142,6 +142,7 @@ $mpH = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                       <button type="submit" class="btn btn-primary mb-2">Send Message</button>
                       <?= msg_preview_button('mpForm', 'parent', 'btn btn-outline-secondary mb-2') ?>
                     </form>
+                    <?= keep_message() ?>
                   </div>
                 </div>
                 <?php else: ?>

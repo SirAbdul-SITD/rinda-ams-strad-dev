@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/message-preview.php';
+require_once __DIR__ . '/../../includes/keep-message.php';
 $smsOn = sms_configured();
 $waOn = wa_configured();
 msg_ensure($pdo);
@@ -232,7 +233,7 @@ rinda_ui_menu();
             </div>
             <div class="form-group">
               <label for="content">Message</label>
-              <textarea id="content" name="content" class="form-control" rows="8" required><?= $h($prefContent) ?></textarea>
+              <textarea id="content" name="content" data-keep="<?= $h(http_build_query($_GET)) ?>" class="form-control" rows="8" required><?= $h($prefContent) ?></textarea>
               <div class="mt-1 small" id="fieldButtons">
                 <span class="text-muted mr-1">Insert for each person:</span>
                 <?php foreach ($fields as $fk => $fl): ?>
@@ -476,6 +477,7 @@ $(function () {
         if (r.success) sentText = what();
         $res.removeClass('alert-info').addClass(r.success ? 'alert-success' : 'alert-danger').text(r.message);
         if (r.success) {
+          if (form.rindaKeep) form.rindaKeep.sent();
           document.cookie = 'subject=; path=/; max-age=0';
           document.cookie = 'content=; path=/; max-age=0';
           document.cookie = 'type=; path=/; max-age=0';
@@ -483,7 +485,10 @@ $(function () {
           if ($('input[name=schedule_id]').length) { setTimeout(function () { location.href = 'sent.php#scheduled'; }, 1200); }
         }
       })
-      .fail(function () { $res.removeClass('alert-info').addClass('alert-danger').text('Could not send the message. Please try again.'); })
+      .fail(function (x) {
+        $res.removeClass('alert-info').addClass('alert-danger').text(x.status === 401 ? 'You are signed out, so nothing was sent. What you wrote is kept on this device. ' : 'Could not send the message. Please try again.');
+        if (x.status === 401) $('<a class="alert-link">Sign in and come back here</a>').attr('href', location.href.split('#')[0]).appendTo($res);
+      })
       .always(function () {
         busy = false;
         $btn.prop('disabled', false);
@@ -495,4 +500,5 @@ $(function () {
 });
 </script>
 JS;
+$extraScripts = ($extraScripts ?? '') . keep_message();
 require_once __DIR__ . '/../includes/foot.php';
