@@ -171,6 +171,11 @@ if (!function_exists('fee_family_pay')) {
             if (!$payer) {
                 return $stop($parentId ? 'That parent was not found.' : 'That student was not found.');
             }
+            // The fees are locked too before the first ordinary read, which fixes what this transaction sees: a payment that another
+            // page saves while this one waits for a fee must be seen, or it is paid twice.
+            foreach ($want as [$k, $id]) {
+                $k === 'invoice' ? $pdo->prepare('SELECT id FROM fees_invoices WHERE id = ? FOR UPDATE')->execute([$id]) : service_row($pdo, $k, $id, true);
+            }
             $st = $pdo->prepare('SELECT id, parent_id, student_id FROM fee_family_payments WHERE form_key = ?');
             $st->execute([$key]);
             if ($old = $st->fetch(PDO::FETCH_ASSOC)) {
@@ -213,7 +218,7 @@ if (!function_exists('fee_family_pay')) {
                         return $stop('One of the school services is no longer there. Reload the page and try again.');
                     }
                     $what = $c['service'] . ($c['plan'] !== '' ? ': ' . $c['plan'] : '');
-                    $owed = $kobo($c['owed']);
+                    $owed = $kobo(service_state($m)['owed']);
                     if ($owed <= 0) {
                         return $changed($what);
                     }

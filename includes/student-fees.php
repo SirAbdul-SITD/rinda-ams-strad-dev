@@ -56,7 +56,7 @@ if (!function_exists('student_fees_summary')) {
                              WHERE m.student_id = ? AND m.session = ? AND (m.term = ?$whole) ORDER BY m.id", array_merge([$studentId, $session, $term], $long ? [$term] : [])) as $r) {
                 $name = ['breakfast' => 'Breakfast', 'lunch' => 'Lunch', 'iep' => 'IEP', 'shadow' => 'Shadow teacher'][$kind];
                 $out['services'][] = ['service' => $name, 'plan' => implode(', ', array_filter([trim((string) $r['category']), service_duration_label($kind, $r['duration'])])),
-                    'fee' => (float) $r['fee'], 'status' => (string) $r['status'], 'kind' => $kind, 'id' => (int) $r['id'], 'paid' => (float) $r['paid_amount']];
+                    'fee' => (float) str_replace(',', '', (string) $r['fee']), 'status' => (string) $r['status'], 'kind' => $kind, 'id' => (int) $r['id'], 'paid' => (float) $r['paid_amount']];
             }
         }
         foreach ($rows('SELECT m.id, m.paid_amount, m.fare, m.status, r.route, r.type, r.category FROM shuttle_members m LEFT JOIN routes r ON r.id = m.route_id
