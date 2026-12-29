@@ -296,6 +296,64 @@ if (!function_exists('bursar_pages')) {
             && ($isOwner || (int) $pdo->query("SELECT COUNT(*) FROM super_admin WHERE status = 1 AND LOWER(TRIM(type)) = 'super_admin'")->fetchColumn() === 0);
     }
 
+    // ------------------------------------------------------------ salaries under School Expenses
+
+    /**
+     * Expenses have no category, so a salary line is known by its words, in the description or the note.
+     * bursar_salary_line() and bursar_salary_sql() use the same words and must always agree.
+     */
+    function bursar_salary_words(): array
+    {
+        return ['salar', 'wage', 'payroll', 'payslip', 'pay slip', 'stipend', 'pension', 'staff pay'];
+    }
+
+    function bursar_salary_line(?string $description, ?string $note): bool
+    {
+        $text = str_replace('sewage', '', mb_strtolower($description . ' ' . $note));
+        foreach (bursar_salary_words() as $w) {
+            if (strpos($text, $w) !== false) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The same as a condition on the expenses table. $t: its short name in the query with a dot, or ''. */
+    function bursar_salary_sql(string $t = ''): string
+    {
+        $text = "REPLACE(LOWER(CONCAT(COALESCE({$t}description, ''), ' ', COALESCE({$t}note, ''))), 'sewage', '')";
+        return '(' . implode(' OR ', array_map(static fn($w) => "$text LIKE '%$w%'", bursar_salary_words())) . ')';
+    }
+
+    /** May bursars see salary lines under School Expenses? Settings > Permissions; yes until the owner says no. */
+    function bursar_sees_salaries(PDO $pdo): bool
+    {
+        try {
+            return $pdo->query("SELECT value FROM app_settings WHERE name = 'bursar_sees_salaries'")->fetchColumn() !== '0';
+        } catch (PDOException $e) {
+            return true; // no settings yet
+        }
+    }
+
+    /** Must salary lines stay out of what the person who is signed in now sees, totals included? */
+    function bursar_hides_salaries(PDO $pdo): bool
+    {
+        static $hide = null;
+        return $hide ??= bursar_active() && !bursar_sees_salaries($pdo);
+    }
+
+    /** The switch in the Bursars list. Returns the message to show. */
+    function bursar_salaries_save(PDO $pdo, bool $on, bool $may): string
+    {
+        if (!$may) {
+            throw new RuntimeException('Only the main super admin account can change what a bursar sees.');
+        }
+        require_once __DIR__ . '/admin-permissions.php';
+        admin_perm_ensure($pdo); // the settings table
+        $pdo->prepare("INSERT INTO app_settings (name, value) VALUES ('bursar_sees_salaries', ?) ON DUPLICATE KEY UPDATE value = VALUES(value)")->execute([$on ? '1' : '0']);
+        return $on ? 'Saved. Bursars see salary lines under School Expenses.' : 'Saved. Bursars no longer see salary lines under School Expenses, and their totals leave them out.';
+    }
+
     /**
      * The buttons of the Bursars list in Settings > Permissions. Returns the message to show; a RuntimeException says what is wrong.
      * $tell($accountId, 'text with %s') tells the other super admins.
@@ -373,7 +431,7 @@ if (!function_exists('bursar_pages')) {
     }
 
     /** The Bursars list and its small windows in Settings > Permissions. $rows: the bursar rows of super_admin. */
-    function bursar_accounts_html(array $rows, bool $may, string $csrf): string
+    function bursar_accounts_html(array $rows, bool $may, string $csrf, bool $salaries = true): string
     {
         $h = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
         $hidden = static fn(string $action, $id = ''): string => '<input type="hidden" name="csrf_token" value="' . $h($csrf) . '"><input type="hidden" name="action" value="' . $action . '"><input type="hidden" name="id" value="' . $h($id) . '">';
@@ -385,7 +443,7 @@ if (!function_exists('bursar_pages')) {
           </div>
           <div class="card-body">
             <p class="text-muted small">A bursar signs in on the super admin sign-in page and sees the money only: fees, invoices, payments, reminders, school services, shop payments and
-              expenses. No salaries, staff, results, health details, messages or settings. <a href="../profile/help.php">See what a bursar can do</a>
+              expenses. No payroll, staff, results, health details, messages or settings. <a href="../profile/help.php">See what a bursar can do</a>
               <?= $may ? '' : '<br>Only the main super admin account can add or change a bursar.' ?></p>
             <?php if (!$rows): ?>
               <p class="mb-0" id="noBursar">No bursar account yet.</p>
@@ -413,6 +471,16 @@ if (!function_exists('bursar_pages')) {
               </tbody>
             </table>
             <?php endif; ?>
+            <form method="post" class="border-top mt-3 pt-3" id="bursarSalaries">
+              <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="action" value="bursar_salaries">
+              <div class="custom-control custom-switch mb-3">
+                <input type="checkbox" class="custom-control-input" id="bursarSalOn" name="on" value="1"<?= $salaries ? ' checked' : '' ?><?= $may ? '' : ' disabled' ?>>
+                <label class="custom-control-label" for="bursarSalOn">Bursars can see salaries under School Expenses
+                  <small class="text-muted d-block">When it is off, bursars do not see these lines and their totals leave them out. Rinda finds them by words such as salary, wages, payroll, stipend or pension, so write one of these in the description.
+                    A bursar never sees Payroll or what one person earns there.</small></label>
+              </div>
+              <?php if ($may): ?><button type="submit" class="btn btn-primary">Save</button><?php endif; ?>
+            </form>
           </div>
         </div>
         <?php return (string) ob_get_clean();

@@ -152,10 +152,12 @@ $earlierSum = array_sum(array_column($earlier, 'earlier'));
 $collectedPct = $fees['expected'] > 0 ? round($fees['collected'] / $fees['expected'] * 100, 1) : 0;
 
 // Expenses are stored by session/term; older rows without them are matched by date to the term's dates.
+$noSalaries = bursar_hides_salaries($pdo); // a bursar, when the owner chose that in Settings > Permissions
 $expenseSql = "SELECT COALESCE(SUM(e.amount), 0) FROM expenses e
     LEFT JOIN academic_terms t ON t.session = ? AND t.term_id = ?
-    WHERE (e.session = ? AND e.term = ?)
-       OR ((e.session IS NULL OR e.session = '') AND e.date BETWEEN t.start_date AND t.end_date)";
+    WHERE ((e.session = ? AND e.term = ?)
+       OR ((e.session IS NULL OR e.session = '') AND e.date BETWEEN t.start_date AND t.end_date))"
+    . ($noSalaries ? ' AND NOT ' . bursar_salary_sql('e.') : '');
 $termExpenses = (float) ($one($expenseSql, [$viewSession, $viewTerm, $viewSession, $viewTerm]) ?? 0);
 
 // ---------------------------------------------------------------- Trend: last 6 terms
@@ -256,7 +258,7 @@ rinda_ui_menu();
           <?= dash_kpi('Fees expected', $money0($fees['expected']), dash_plural($fees['count'], 'invoice') . ($svc['expected'] > 0 ? ' · services ' . $moneyShort($svc['expected']) : ''), 'file-text', 'primary', $invoicesUrl) ?>
           <?= dash_kpi('Collected', $money0($fees['collected']), $collectedPct . '% of expected' . ($svc['collected'] > 0 ? ' · services ' . $moneyShort($svc['collected']) : ''), 'check-circle', 'success', $invoicesUrl, (float) $collectedPct) ?>
           <?= dash_kpi('Outstanding', $money0($fees['outstanding']), dash_plural($owingCount, 'student') . ' owing' . ($owingLeft ? " ($owingLeft left)" : '') . ($svc['outstanding'] > 0 ? ' · services ' . $moneyShort($svc['outstanding']) : ''), 'alert-circle', 'warning', $invoicesUrl) ?>
-          <?= dash_kpi('Expenses', $money0($termExpenses), 'Net ' . $money0($fees['collected'] - $termExpenses), 'credit-card', 'danger', 'expenses.php') ?>
+          <?= dash_kpi('Expenses', $money0($termExpenses), $noSalaries ? 'without salaries' : 'Net ' . $money0($fees['collected'] - $termExpenses), 'credit-card', 'danger', 'expenses.php') ?>
         </div>
 
         <?php if ($earlierSum > 0): ?>

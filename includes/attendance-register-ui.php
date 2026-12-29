@@ -10,6 +10,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/attendance-register.php';
+require_once __DIR__ . '/result-lock.php';
 
 /** The letter in a box; present is a tick. */
 const AREG_LETTERS = ['Present' => '✓', 'Late' => 'L', 'Absent' => 'A', 'Excused' => 'E'];
@@ -144,7 +145,7 @@ function areg_ui_html(PDO $pdo, array $viewer): string
         $year = array_column(array_filter($terms, static fn($t) => $t['session'] === (string) ($GLOBALS['curr_session'] ?? '')), 'start_date');
         $first = $year ? min($year) : ''; // days of an earlier academic year can no longer be marked
         $html .= '<div class="alert alert-warning">' . ($n === 1 ? 'One school day has no marks: ' : $n . ' school days have no marks: ')
-            . implode(', ', array_map(static fn($d) => $viewer['office'] || $d < $first ? date('D j M', strtotime($d)) : '<a class="alert-link" href="mark_attendance.php?class_id=' . $wanted . '&amp;attendance_date=' . $d . '">' . date('D j M', strtotime($d)) . '</a>', $some))
+            . implode(', ', array_map(static fn($d) => $viewer['office'] || $d < $first || attendance_lock_why($pdo, $wanted, $d) !== null ? date('D j M', strtotime($d)) : '<a class="alert-link" href="mark_attendance.php?class_id=' . $wanted . '&amp;attendance_date=' . $d . '">' . date('D j M', strtotime($d)) . '</a>', $some))
             . ($n > 12 ? ' and ' . ($n - 12) . ' more' : '') . '.</div>';
     }
     // On a phone first a list, a pupil a line; the wide table is below it and moves sideways inside its own frame.

@@ -12,9 +12,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $id <= 0 || !hash_equals((string) (
     exit;
 }
 try {
-    $old = $pdo->prepare('SELECT description, amount, date, session, term FROM expenses WHERE id = ?');
+    $old = $pdo->prepare('SELECT description, amount, date, session, term, note FROM expenses WHERE id = ?');
     $old->execute([$id]);
     $old = $old->fetch(PDO::FETCH_ASSOC);
+    if ($old && bursar_hides_salaries($pdo) && bursar_salary_line($old['description'], $old['note'])) {
+        echo json_encode(['success' => false, 'message' => 'Expense not found.']);
+        exit;
+    }
     $stmt = $pdo->prepare('DELETE FROM expenses WHERE id = ?');
     $stmt->execute([$id]);
     if ($old && $stmt->rowCount()) {

@@ -7,7 +7,9 @@
  * date. The owner and the admins may still change them; they are asked once per term each time they are signed in.
  * Every change of a mark in a past term is written to the activity log, whoever makes it.
  *
- * Kept in app_settings: past_results = {"all": false, "open": [{"session", "term", "class", "until", "by"}, ...]}.
+ * The attendance register of earlier terms stays open to teachers until the owner closes it there too (attendance_lock_why).
+ *
+ * Kept in app_settings: past_results = {"all": false, "attendance_closed": false, "open": [{"session", "term", "class", "until", "by"}, ...]}.
  */
 require_once __DIR__ . '/result-class.php';
 require_once __DIR__ . '/term-grading.php'; // term_order(), term_words()
@@ -32,7 +34,7 @@ if (!function_exists('result_lock_why')) {
         return $names[$session] === false || term_order($pdo, $names[$session], $term) < 0;
     }
 
-    /** ['all' => bool, 'open' => [['session', 'term', 'class' (0 = every class), 'until', 'by'], ...]] */
+    /** ['all' => bool, 'attendance_closed' => bool, 'open' => [['session', 'term', 'class' (0 = every class), 'until', 'by'], ...]] */
     function result_lock_settings(PDO $pdo): array
     {
         try {
@@ -46,7 +48,29 @@ if (!function_exists('result_lock_why')) {
                 $open[] = ['session' => (string) $o['session'], 'term' => (int) $o['term'], 'class' => (int) $o['class'], 'until' => (string) $o['until'], 'by' => (string) ($o['by'] ?? '')];
             }
         }
-        return ['all' => !empty($v['all']), 'open' => $open];
+        return ['all' => !empty($v['all']), 'attendance_closed' => !empty($v['attendance_closed']), 'open' => $open];
+    }
+
+    /** The terms before the current one that have marks or attendance, newest first, by grading_term_key: ['session', 'term']. */
+    function result_earlier_terms(PDO $pdo): array
+    {
+        $out = [];
+        foreach (grading_earlier_terms($pdo) as $t) {
+            $out[grading_term_key($t['session'], $t['term'])] = $t;
+        }
+        try {
+            $rows = $pdo->query("SELECT t.session, t.term_id AS term FROM academic_terms t WHERE t.start_date > '1000-01-01'
+                AND EXISTS (SELECT 1 FROM attendance a WHERE a.date BETWEEN t.start_date AND t.end_date)")->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            $rows = []; // no term dates on this database
+        }
+        foreach ($rows as $t) {
+            if (trim((string) $t['session']) !== '' && term_order($pdo, $t['session'], $t['term']) < 0) {
+                $out[grading_term_key($t['session'], $t['term'])] ??= ['session' => rtrim((string) $t['session']), 'term' => (int) $t['term']];
+            }
+        }
+        krsort($out, SORT_STRING);
+        return $out;
     }
 
     /** Changes the setting. $change gets the current one and returns the new one; two people saving at once wait for each other. */
@@ -88,6 +112,47 @@ if (!function_exists('result_lock_why')) {
             }
         }
         return 'Results of ' . term_words(is_scalar($session) ? trim((string) $session) : '', is_scalar($term) ? $term : 0) . ' are closed. You can look at them but not change them. If something is wrong, ask the school owner to open that term for your class.';
+    }
+
+    /**
+     * Why a teacher may not mark, correct or clear the attendance of this class on this day, or null when it is allowed.
+     * Closed only when the owner chose that in Settings > Results, for days before the first day of the current term.
+     * Today is never closed: the school may have moved on to the next term a few days early.
+     */
+    function attendance_lock_why(PDO $pdo, int $classId, string $date): ?string
+    {
+        if ($date >= date('Y-m-d')) {
+            return null;
+        }
+        $set = result_lock_settings($pdo);
+        if (!$set['attendance_closed'] || $set['all']) {
+            return null;
+        }
+        static $terms = null;
+        if ($terms === null) {
+            try {
+                $terms = $pdo->query("SELECT session, term_id, start_date, end_date FROM academic_terms WHERE start_date > '1000-01-01' ORDER BY start_date DESC, id DESC")->fetchAll(PDO::FETCH_ASSOC);
+            } catch (PDOException $e) {
+                $terms = []; // the dates are not set up on this database
+            }
+        }
+        $start = '';
+        $in = null; // the term this day belongs to; a day between two terms belongs to the one before it
+        foreach ($terms as $t) {
+            if ($start === '' && !result_is_past_term($pdo, $t['session'], $t['term_id'])) {
+                $start = (string) $t['start_date'];
+            }
+            if ($in === null && $t['start_date'] <= $date) {
+                $in = $t;
+            }
+        }
+        if ($start === '' ? !$in || $date > $in['end_date'] : $date >= $start) {
+            return null; // in the current term, or the dates do not say
+        }
+        if ($in && result_lock_why($pdo, $in['session'], $in['term_id'], [$classId]) === null) {
+            return null; // opened for this class, or not a term before the current one
+        }
+        return 'The attendance of ' . ($in ? term_words(trim((string) $in['session']), $in['term_id']) : 'earlier terms') . ' is closed. You can look at it but not change it. If something is wrong, ask the school owner to open that term for your class.';
     }
 
     /** The same for one pupil's report card (remarks, details). */

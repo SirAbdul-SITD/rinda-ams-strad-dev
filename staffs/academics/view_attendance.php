@@ -92,7 +92,9 @@ foreach ($students as $s) {
 }
 $className = (string) (array_column($classes, 'class', 'id')[(int) $class_id] ?? '');
 $niceDay = $day !== '' ? date('l, j F Y', strtotime($day)) : '';
-$markUrl = 'mark_attendance.php?class_id=' . (int) $class_id . ($asked ? '&attendance_date=' . $asked : '');
+require_once __DIR__ . '/../../includes/result-lock.php';
+$closed = $class_id && $asked && !$notOwnClass ? attendance_lock_why($pdo, (int) $class_id, $asked) : null;
+$markUrl = 'mark_attendance.php?class_id=' . (int) $class_id . ($asked && $closed === null ? '&attendance_date=' . $asked : '');
 $url = fn(array $change) => 'view_attendance.php?' . http_build_query(array_filter($change + [
     'class_id' => (int) $class_id, 'date' => $asked, 'days' => $allDays ? 'all' : '', 'absent' => $onlyAbsent ? 1 : '',
 ], fn($v) => $v !== '')); // the class was checked above
@@ -143,7 +145,7 @@ $url = fn(array $change) => 'view_attendance.php?' . http_build_query(array_filt
             <a class="chip" href="<?= ui_e($url(['absent' => $onlyAbsent ? '' : 1])) ?>"<?= $onlyAbsent ? ' aria-current="true"' : '' ?>><?= $onlyAbsent ? '<i class="fe fe-check" aria-hidden="true"></i>' : '' ?>Absent only</a>
           </div>
           <?php if (!$statuses): ?>
-          <section class="block"><?= ui_empty('No attendance marked on ' . $niceDay, $className . ' has no attendance for this day.', 'calendar', '<a class="btn btn-primary" href="' . ui_e($markUrl) . '">Mark this day</a>') ?></section>
+          <section class="block"><?= ui_empty('No attendance marked on ' . $niceDay, $className . ' has no attendance for this day.', 'calendar', $closed !== null ? '' : '<a class="btn btn-primary" href="' . ui_e($markUrl) . '">Mark this day</a>') ?></section>
           <?php else: ?>
           <div class="phead mb-3">
             <div>
