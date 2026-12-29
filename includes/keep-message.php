@@ -2,6 +2,7 @@
 /**
  * A message that is being written is kept on this device until it is sent, so being signed out (or losing the network) does not lose it.
  *   - on the text box: data-keep="reply-12"   (what the message belongs to; the same words bring it back)
+ *   - on a hidden field that must come back too: data-keep-too   (its page listens to "change" on it)
  *   - after the form:  echo keep_message();
  *   - when it was sent: keep_message_sent();
  *   - before the page reads a sent form: keep_message_guard();
@@ -62,7 +63,7 @@ function keep_message(): string
 
   function fields(form) {
     return [].filter.call(form.elements, function (e) {
-      return e.name && !/^(hidden|file|password|submit|button|reset|fieldset)$/.test(e.type || 'fieldset') && !/^keep_attachments/.test(e.name);
+      return e.name && (e.hasAttribute('data-keep-too') || !/^(hidden|file|password|submit|button|reset|fieldset)$/.test(e.type || 'fieldset')) && !/^keep_attachments/.test(e.name);
     });
   }
   function take(form) {

@@ -8,7 +8,7 @@
  *                or a second person cannot send it twice.
  *
  * Reads are kept from the day the tables were made (app_settings: notice_reads_since). A notice from before that day
- * says "not known", unless it was sent again since: then the count starts at that moment.
+ * says "not known", unless it was sent again since: then everybody who opened it since that day counts.
  */
 require_once __DIR__ . '/message-send.php';
 
@@ -213,8 +213,9 @@ if (!function_exists('notice_reads_ensure')) {
         }
         $from = notice_known_from($pdo, $n, $audience);
         if ($from !== null) {
-            $st = $pdo->prepare('SELECT user_id, read_at FROM notice_reads WHERE notice_id = ? AND who = ? AND read_at >= ?');
-            $st->execute([(int) $n['id'], $audience === 'parents' ? 'parent' : 'staff', $from]);
+            // Also who opened an older notice before it was sent again: a second opening does not change the row.
+            $st = $pdo->prepare('SELECT user_id, read_at FROM notice_reads WHERE notice_id = ? AND who = ?');
+            $st->execute([(int) $n['id'], $audience === 'parents' ? 'parent' : 'staff']);
             foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
                 if (isset($out[(int) $r['user_id']])) {
                     $out[(int) $r['user_id']]['read'] = (string) $r['read_at'];
@@ -232,11 +233,11 @@ if (!function_exists('notice_reads_ensure')) {
         foreach (['parents' => 'parent', 'staff' => 'staff'] as $audience => $who) {
             $people[$audience] = array_fill_keys(array_map('intval', array_column(message_recipients($pdo, $audience), 'id')), true);
             try {
-                $st = $pdo->prepare('SELECT notice_id, user_id, read_at FROM notice_reads WHERE who = ?');
+                $st = $pdo->prepare('SELECT notice_id, user_id FROM notice_reads WHERE who = ?');
                 $st->execute([$who]);
                 foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
                     if (isset($people[$audience][(int) $r['user_id']])) {
-                        $reads[$audience][(int) $r['notice_id']][] = $r['read_at'];
+                        $reads[$audience][(int) $r['notice_id']] = ($reads[$audience][(int) $r['notice_id']] ?? 0) + 1;
                     }
                 }
             } catch (PDOException $e) {
@@ -248,7 +249,7 @@ if (!function_exists('notice_reads_ensure')) {
             foreach (['parents' => 'parents', 'staff' => 'staffs'] as $audience => $column) {
                 if ($n[$column]) {
                     $from = notice_known_from($pdo, $n, $audience);
-                    $out[(int) $n['id']][$audience] = $from === null ? null : count(array_filter($reads[$audience][(int) $n['id']] ?? [], static fn($at) => $at >= $from));
+                    $out[(int) $n['id']][$audience] = $from === null ? null : ($reads[$audience][(int) $n['id']] ?? 0);
                 }
             }
         }
@@ -268,7 +269,12 @@ if (!function_exists('notice_reads_ensure')) {
             return ['danger', 'The notice could not be sent again. Please try again.'];
         }
         $subject = (string) ($n['subject'] ?: $n['title']);
-        if (($bad = msg_unknown_error($subject . "\n" . $n['content'], $audience, 'Change the notice first.')) !== '') {
+        $body = trim((string) $n['content']);
+        if ($body === '') { // a calendar event with only a name: say what it is and when
+            $day = static fn($d): string => date('D j M Y', strtotime((string) $d));
+            $body = $n['title'] . ($n['start_date'] ? ': ' . $day($n['start_date']) . ($n['end_date'] && $n['end_date'] !== $n['start_date'] ? ' to ' . $day($n['end_date']) : '') : '') . '.';
+        }
+        if (($bad = msg_unknown_error($subject . "\n" . $body, $audience, 'Change the notice first.')) !== '') {
             return ['danger', $bad];
         }
         $ids = null;
@@ -304,7 +310,7 @@ if (!function_exists('notice_reads_ensure')) {
         ignore_user_abort(true); // closing the page must not stop it halfway
         $res = ['ok' => false, 'message' => '', 'log_id' => 0, 'code' => ''];
         try {
-            $r = ['audience' => $audience, 'ids' => $ids, 'subject' => $subject, 'body' => (string) $n['content'], 'channels' => $channels, 'sms_style' => 'short',
+            $r = ['audience' => $audience, 'ids' => $ids, 'subject' => $subject, 'body' => $body, 'channels' => $channels, 'sms_style' => 'short',
                 'push' => ['School notice', 'The school sent you a notice again. Open the app to read it.', 'school_notice'],
                 'on_log' => static function (int $logId, int $people) use ($pdo, $sendId): void {
                     $pdo->prepare('UPDATE notice_sends SET log_id = ?, people = ? WHERE id = ?')->execute([$logId ?: null, $people, $sendId]);

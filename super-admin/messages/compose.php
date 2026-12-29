@@ -218,7 +218,7 @@ rinda_ui_menu();
                 <?php endforeach; ?>
               </select>
               <?php if ($audience === 'parents'): ?>
-                <input type="hidden" name="about" id="about" value="">
+                <input type="hidden" name="about" id="about" value="" data-keep-too>
                 <details id="aboutBox" class="mt-3 d-none" data-children="<?= $h(json_encode((object) $children)) ?>" data-now="<?= $h(json_encode((object) $aboutNow)) ?>">
                   <summary class="py-2"><strong>Which child is it about?</strong> <small class="text-muted" id="aboutSay"></small></summary>
                   <small class="text-muted d-block mb-2">This decides the names for {child} and {class}.</small>
@@ -372,6 +372,10 @@ $(function () {
     aboutKeep();
   }
   function aboutKeep() { $('#about').val(JSON.stringify(about)); }
+  $('#about').on('change', function () { // a kept message comes back: the choice of child too
+    try { about = JSON.parse(this.value || '{}') || {}; } catch (e) { about = {}; }
+    aboutShow();
+  });
   $sel.on('change', aboutShow); $('#subject, #content').on('input change', aboutShow); $(aboutShow);
   function count() { $('#recipientCount').text(($sel.val() || []).length + ' selected'); }
   $sel.on('change', count); count();
@@ -398,7 +402,7 @@ $(function () {
   // SMS: show the text options and how many pages (160 characters each) one SMS will use.
   var $f = $('#composeForm');
   function smsText() {
-    var plain = function (t) { return t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...'); };
+    var plain = function (t) { return t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...').replace(/\u00A0/g, ' '); };
     var subj = plain($('#subject').val().replace(/\s+/g, ' ').trim()), school = plain(String($f.data('school')));
     if ($('#smsFull').is(':checked')) return (school + ': ' + subj + '\n' + plain($('#content').val().trim())).slice(0, 1530);
     return (school + ': ' + subj + '. Read it in ' + $f.data('readAt')).slice(0, 300);
@@ -408,7 +412,7 @@ $(function () {
     $('#smsOptions').toggleClass('d-none', !on);
     $('#waNote').toggleClass('d-none', !$('#chWhatsapp').is(':checked'));
     if (!on) return;
-    var t = smsText(), uni = /[^\x00-\x7F]/.test(t), n = t.length;
+    var t = smsText(), uni = /[^\x00-\x7F]/.test(t), n = t.length + (uni ? 0 : (t.match(/[\[\]{}~^|\\]/g) || []).length); // these take the room of two, as in sms_pages()
     var pages = uni ? (n <= 70 ? 1 : Math.ceil(n / 67)) : (n <= 160 ? 1 : Math.ceil(n / 153));
     $('#smsPages').text(n + ' characters = ' + pages + ' SMS page' + (pages === 1 ? '' : 's') + ' per person' + (uni ? ' (special characters use more pages)' : '') + '.');
     // Estimated cost: pages x people with a valid phone number x price per page

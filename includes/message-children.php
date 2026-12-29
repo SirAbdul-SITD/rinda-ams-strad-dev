@@ -97,7 +97,8 @@ if (!function_exists('msg_about')) {
     {
         $children = array_column(msg_parents_children($pdo, [$parentId], $staffId)[$parentId] ?? [], 0);
         $one = (int) (is_scalar($_POST['about_child'] ?? null) ? $_POST['about_child'] : 0);
-        return msg_about(['child_ids' => [$parentId => in_array($one, $children, true) ? [$one] : $children]]);
+        // Also when there is none (their class was closed): then the text says "your child", and no other child is named.
+        return ['classes' => [], 'child_classes' => [], 'child_ids' => [$parentId => in_array($one, $children, true) ? [$one] : $children]];
     }
 
     /** The choice of child on "Message a parent", with the words that can be filled in. $children as in msg_parents_children(). */

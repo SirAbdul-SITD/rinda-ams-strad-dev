@@ -148,7 +148,7 @@ if (!function_exists('msg_preview_answer')) {
             'email' => ['html' => email_render($parts, email_brand([]), $logo ? 'data:image/jpeg;base64,' . base64_encode($logo) : ''), 'subject' => $title, 'to' => (string) ($me['email'] ?? ''),
                 'no' => $why('email', 'Email', true, (bool) filter_var((string) ($me['email'] ?? ''), FILTER_VALIDATE_EMAIL), "This $one has no email address, so none is sent to them.")],
             'sms' => ['text' => $sms, 'size' => $n . ($n === 1 ? ' character' : ' characters') . ', ' . $pages . ($pages === 1 ? ' part' : ' parts'),
-                'more' => $long ? 'The message is longer than an SMS can be. The end is cut off.' : (preg_match('/[^\x00-\x7F]/', $sms) ? 'Special characters (like ₦ or an emoji) make an SMS use more parts.' : ''),
+                'more' => $long ? 'The message is longer than an SMS can be. The end is cut off.' : (preg_match('/[^\x00-\x7F]/', $sms) ? 'Special characters (like ₦ or an emoji) make an SMS use more parts.' : ($pages > 1 && preg_match('/[\[\]{}~^|\\\\]/', $sms) ? 'Signs like [ and ] take the room of two characters.' : '')),
                 'no' => $why('sms', 'SMS', sms_configured(), $phone !== '', "This $one has no phone number that works, so none is sent to them.")],
             'whatsapp' => wa_configured() ? ['text' => wa_param($words), 'no' => $why('whatsapp', 'WhatsApp', true, $phone !== '', "This $one has no phone number that works, so none is sent to them.")] : null,
         ] + $people;
