@@ -1305,6 +1305,8 @@ if (!function_exists('msg_dispatch')) {
             $cur = trim((string) $parent['phoneNumber']);
             if ($cur === '' || $replace) {
                 $pdo->prepare('UPDATE parents SET phoneNumber = ? WHERE id = ?')->execute([str_starts_with($phone, '234') && strlen($phone) === 13 ? '0' . substr($phone, 3) : '+' . $phone, $parentId]);
+                require_once __DIR__ . '/parent-signin.php';
+                parent_phone_changed($pdo, $parent, $phone); // a password that is still the old number stays "never chosen"
                 $note = ' The number is now on their record' . ($cur !== '' ? ' (it replaced the old one)' : '') . ', so their next WhatsApp messages go straight into a ticket.';
             } else {
                 $note = ' Their record already has a phone number, so it was not changed.';

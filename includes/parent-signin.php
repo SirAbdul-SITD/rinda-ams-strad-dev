@@ -154,9 +154,12 @@ if (!function_exists('parent_signin')) {
      * Gives a parent a new temporary password and answers with it. With $ownToo = false a parent who has
      * already chosen their own keeps it: null (also when they did so a second ago). Null too when the parent is gone.
      * $sig: its fingerprint.
+     * $seen: when the page with the button was opened. A temporary password someone made after that stays (it may be printed
+     * already): null, and $taken says who made it.
      */
-    function parent_issue_temp(PDO $pdo, int $id, string $by, bool $ownToo, ?string &$sig = null): ?string
+    function parent_issue_temp(PDO $pdo, int $id, string $by, bool $ownToo, ?string &$sig = null, int $seen = PHP_INT_MAX, ?string &$taken = null): ?string
     {
+        $taken = null;
         acct_ensure($pdo); // tables first: making one ends a transaction
         parent_temp_ensure($pdo);
         $plain = acct_temp_password();
@@ -167,7 +170,11 @@ if (!function_exists('parent_signin')) {
             $st = $pdo->prepare('SELECT id, email, phoneNumber, password FROM parents WHERE id = ? AND COALESCE(status, 1) = 1 FOR UPDATE');
             $st->execute([$id]);
             $p = $st->fetch(PDO::FETCH_ASSOC);
-            if (!$p || (!$ownToo && parent_password_kind($p, parent_temp_rows($pdo, [$p])[$id] ?? null) === 'own')) {
+            $temp = $p ? (parent_temp_rows($pdo, [$p])[$id] ?? null) : null;
+            if ($temp && $temp['kind'] === 'temp' && strtotime((string) $temp['made_at']) > $seen) {
+                $taken = (string) $temp['made_by'];
+            }
+            if (!$p || $taken !== null || (!$ownToo && parent_password_kind($p, $temp) === 'own')) {
                 $pdo->rollBack();
                 return null;
             }
