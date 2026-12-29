@@ -1847,3 +1847,20 @@ CREATE TABLE IF NOT EXISTS mark_absences (
   KEY idx_term (session, term),
   KEY idx_type (assessment_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- What a teacher is typing in a lesson note, kept for its writer only (the same table as in includes/lesson-note-draft.php). The lesson notes themselves are not changed.
+
+CREATE TABLE IF NOT EXISTS lesson_note_drafts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  draft_key CHAR(32) NOT NULL,
+  teacher_id INT NOT NULL,
+  note_id INT NULL,
+  state VARCHAR(10) NOT NULL DEFAULT 'open',
+  base CHAR(32) NOT NULL DEFAULT '',
+  ver INT NOT NULL DEFAULT 0,
+  tab CHAR(16) NOT NULL DEFAULT '',
+  seq INT NOT NULL DEFAULT 0,
+  data MEDIUMTEXT NULL,
+  updated_at DATETIME NOT NULL,
+  UNIQUE KEY uq_key (draft_key),
+  KEY idx_teacher (teacher_id, state)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
