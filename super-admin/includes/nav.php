@@ -8,6 +8,8 @@
  * belong to an item, so the right item is highlighted on them.
  */
 require_once __DIR__ . '/../../includes/online-classes.php';
+require_once __DIR__ . '/../../includes/setup-guide.php';
+$setupGuide = ($GLOBALS['pdo'] ?? null) instanceof PDO && setup_guide_on($GLOBALS['pdo']); // only at a new school
 $locked = empty($GLOBALS['is_owner']); // system pages: main super admin account only
 
 return [
@@ -203,7 +205,9 @@ return [
 
         'settings' => ['label' => 'Settings', 'icon' => 'settings', 'foot' => true, 'menu' => [
             ['heading' => 'School'],
+            ...($setupGuide ? [['label' => 'Set up your school', 'href' => 'settings/setup-guide.php', 'icon' => 'check-square']] : []),
             ['label' => 'School & Term', 'href' => 'settings/index.php', 'icon' => 'settings'],
+            ['label' => 'Start next term', 'href' => 'settings/next-term.php', 'icon' => 'skip-forward'],
             ['label' => 'Academic Years', 'href' => 'settings/sessions.php', 'icon' => 'calendar'],
             ['label' => 'Grading', 'href' => 'settings/grading.php', 'icon' => 'award'],
             ['label' => 'Admissions', 'href' => 'settings/admissions.php', 'icon' => 'file-plus'],

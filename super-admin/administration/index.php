@@ -23,7 +23,7 @@ $moneyShort = function ($v): string {
     return '₦' . number_format($v, 0);
 };
 $TERM_NAMES = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
-$termLabel = fn(string $session, int $t) => ($TERM_NAMES[$t] ?? "Term $t") . ' ' . $session;
+$termLabel = fn(string $session, int $t) => ($TERM_NAMES[$t] ?? ($t > 0 ? "Term $t" : 'No term chosen yet')) . ' ' . $session;
 
 $q = function (string $sql, array $args = []) use ($pdo): array {
     try {
@@ -203,7 +203,12 @@ $pendingApplications = (int) ($one("SELECT COUNT(*) FROM applications WHERE stat
 if (function_exists('activity_log_ensure')) {
     activity_log_ensure($pdo);
 }
+$setupSteps = setup_guide_on($pdo, true) ? setup_guide_steps($pdo) : []; // a new school (includes/setup-guide.php)
 $attention = attention_items($pdo, true);
+if ($setupSteps) { // the card says it already
+    $attention = array_values(array_filter($attention, fn($a) => $a['href'] !== 'settings/setup-guide.php'));
+    $extraHead = steps_css();
+}
 $events = $q(
     'SELECT title, event_type, start_date, end_date FROM academic_calendar
       WHERE COALESCE(end_date, start_date) >= CURDATE() AND start_date <= CURDATE() + INTERVAL 30 DAY
@@ -231,9 +236,10 @@ rinda_ui_menu();
             <noscript><button class="btn">Show</button></noscript>
           </form>
         <?php $termForm = ob_get_clean();
-        echo ui_hero(ui_greeting() . ', ' . trim(explode(' ', trim((string) ($full_name ?? '')))[0]), date('l, j F Y') . ' · ' . $termLabel($currSession, $currTerm), $termForm); ?>
+        echo ui_hero(ui_greeting() . ', ' . trim(explode(' ', trim((string) ($full_name ?? '')))[0]), date('l, j F Y') . ' · ' . $termLabel($currSession, $currTerm), $terms ? $termForm : ''); ?>
 
-        <?php if (!$fees['count']): ?>
+        <?= setup_guide_card($setupSteps) ?>
+        <?php if (!$fees['count'] && !$setupSteps): ?>
           <div class="alert alert-light border d-flex align-items-center">
             <span class="fe fe-info mr-2 text-primary"></span>
             <span class="mr-auto">No invoices have been raised for <?= $h($termLabel($viewSession, $viewTerm)) ?> yet.</span>
