@@ -88,7 +88,9 @@ if (!function_exists('timetable_ensure')) {
             echo '<p class="text-muted mb-0">No periods have been set up yet.</p>';
             return;
         }
-        echo '<div class="table-responsive"><table class="table table-bordered tt-table mb-0"><thead><tr><th class="tt-day"></th>';
+        // On a laptop the whole day fits: the lessons share the width that the days and breaks leave.
+        $lessons = count(array_filter($periods, static fn($p) => !$p['is_break']));
+        echo '<div class="table-responsive"><table class="table table-bordered tt-table mb-0' . (count($periods) > 10 ? ' tt-many' : '') . ($lessons < 1 ? '' : ' tt-fit') . '"><thead><tr><th class="tt-day"></th>';
         foreach ($periods as $p) {
             echo '<th class="text-center' . ($p['is_break'] ? ' tt-break' : '') . '"><div>' . $h($p['label']) . '</div><small class="text-muted">'
                 . $h(timetable_time($p['start_time'])) . '&ndash;' . $h(timetable_time($p['end_time'])) . '</small></th>';
@@ -98,8 +100,10 @@ if (!function_exists('timetable_ensure')) {
             echo '<tr><th class="tt-day">' . $h($day) . '</th>';
             foreach ($periods as $p) {
                 $pid = (int) $p['id'];
+                // On a phone the rows become cards: each lesson has its times beside it.
+                $time = ' data-label="' . $h($p['label'] . ' ' . timetable_time($p['start_time']) . ' – ' . timetable_time($p['end_time'])) . '"';
                 if ($p['is_break']) {
-                    echo '<td class="tt-break text-center text-muted small">' . $h($p['label']) . '</td>';
+                    echo '<td class="tt-break text-center text-muted small"' . $time . '>' . $h($p['label']) . '</td>';
                     continue;
                 }
                 $e = $grid[$d][$pid] ?? null;
@@ -107,9 +111,9 @@ if (!function_exists('timetable_ensure')) {
                 if ($editable) {
                     $attrs = ' tabindex="0" role="button" data-day="' . $d . '" data-period="' . $pid . '" data-subject="' . (int) ($e['subject_id'] ?? 0)
                         . '" data-teacher="' . (int) ($e['teacher_id'] ?? 0) . '" data-teacher-name="' . $h($e['teacher'] ?? '') . '" data-note="' . $h($e['note'] ?? '') . '"'
-                        . ' data-label="' . $h($day . ', ' . $p['label']) . '"';
+                        . ' data-slot="' . $h($day . ', ' . $p['label']) . '"';
                 }
-                echo '<td class="tt-cell' . ($editable ? ' tt-edit' : '') . ($e ? ' tt-filled' : '') . '"' . $attrs . '>';
+                echo '<td class="tt-cell' . ($editable ? ' tt-edit' : '') . ($e ? ' tt-filled' : '') . '"' . $time . $attrs . '>';
                 if ($e) {
                     $main = $e['subject'] ?: ($e['note'] ?: '');
                     echo '<div class="tt-subject">' . $h($main) . '</div>';
@@ -142,6 +146,22 @@ if (!function_exists('timetable_ensure')) {
   .tt-table .tt-add { visibility: hidden; }
   .tt-table .tt-edit:hover .tt-add, .tt-table .tt-edit:focus .tt-add { visibility: visible; }
   @media (hover: none), (max-width: 767.98px) { .tt-table .tt-add { visibility: visible; } }
+  @media screen and (min-width: 992px) {
+    .table-responsive > .tt-fit { table-layout: fixed; width: 100%; }
+    .main-content .tt-table.tt-fit th, .main-content .tt-table.tt-fit td { min-width: 0; padding: .5rem .25rem; white-space: normal; overflow-wrap: break-word; hyphens: auto; font-size: .75rem; line-height: 1.3; }
+    .main-content .tt-table.tt-fit th small, .main-content .tt-table.tt-fit td .small { display: block; font-size: .6875rem; line-height: 1.3; }
+    .main-content .container-fluid .tt-table.tt-fit tr > :last-child { padding-right: .25rem; } /* cards give the last column more room */
+    .main-content .tt-table.tt-fit .tt-day { width: 5.25rem; padding-left: .5rem; hyphens: manual; }
+    .main-content .tt-table.tt-fit .tt-break { width: 3.75rem; padding-left: 0; padding-right: 0; hyphens: manual; }
+    .main-content .tt-table.tt-many th, .main-content .tt-table.tt-many td { padding: .5rem .125rem; font-size: .6875rem; }
+    .main-content .tt-table.tt-many .tt-break { width: 3.25rem; }
+  }
+  @media screen and (min-width: 1500px) {
+    .main-content .tt-table.tt-fit:not(.tt-many) th, .main-content .tt-table.tt-fit:not(.tt-many) td { padding: .625rem .5rem; font-size: .875rem; }
+    .main-content .tt-table.tt-fit:not(.tt-many) th small, .main-content .tt-table.tt-fit:not(.tt-many) td .small { font-size: .75rem; }
+    .main-content .tt-table.tt-fit:not(.tt-many) .tt-break { width: 5rem; padding-left: 0; padding-right: 0; }
+    .main-content .tt-table.tt-fit:not(.tt-many) .tt-day { width: 7rem; }
+  }
   @media print {
     .sidebar-left, .vertnav, .topnav, .no-print, nav.navbar { display: none !important; }
     .main-content, .wrapper main { margin: 0 !important; padding: 0 !important; }

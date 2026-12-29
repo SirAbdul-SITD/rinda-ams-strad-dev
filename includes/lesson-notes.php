@@ -326,11 +326,19 @@ if (!function_exists('ln_ensure')) {
             if (trim((string) $note['objectives']) === '' || trim((string) $note['presentation']) === '') {
                 throw new RuntimeException('Fill in at least the objectives and the presentation before submitting.');
             }
-            $pdo->prepare("UPDATE lesson_notes SET status = 'submitted', submitted_at = NOW() WHERE id = ?")->execute([(int) $note['id']]);
+            $st = $pdo->prepare("UPDATE lesson_notes SET status = 'submitted', submitted_at = NOW() WHERE id = ? AND status = ?");
+            $st->execute([(int) $note['id'], $from]);
+            if (!$st->rowCount()) {
+                throw new RuntimeException('That change is not possible now.');
+            }
             return;
         }
         if ($to === 'draft' && $from === 'submitted') {
-            $pdo->prepare("UPDATE lesson_notes SET status = 'draft', submitted_at = NULL WHERE id = ?")->execute([(int) $note['id']]);
+            $st = $pdo->prepare("UPDATE lesson_notes SET status = 'draft', submitted_at = NULL WHERE id = ? AND status = 'submitted'");
+            $st->execute([(int) $note['id']]);
+            if (!$st->rowCount()) { // approved or returned a moment ago
+                throw new RuntimeException('That change is not possible now.');
+            }
             ln_ask_done($pdo);
             return;
         }
@@ -360,8 +368,12 @@ if (!function_exists('ln_ensure')) {
         } else {
             throw new RuntimeException('Choose approve or return.');
         }
-        $pdo->prepare('UPDATE lesson_notes SET status = ?, reviewed_by = ?, reviewer_type = ?, reviewer_name = ?, reviewed_at = NOW(), review_comment = ? WHERE id = ?')
-            ->execute([$to, $reviewerId, $reviewerType, mb_substr($reviewerName, 0, 120), $comment !== '' ? mb_substr($comment, 0, 5000) : null, (int) $note['id']]);
+        // Only the note as it was read: two heads, or the teacher, may act on it at the same time.
+        $st = $pdo->prepare('UPDATE lesson_notes SET status = ?, reviewed_by = ?, reviewer_type = ?, reviewer_name = ?, reviewed_at = NOW(), review_comment = ? WHERE id = ? AND status = ? AND updated_at = ?');
+        $st->execute([$to, $reviewerId, $reviewerType, mb_substr($reviewerName, 0, 120), $comment !== '' ? mb_substr($comment, 0, 5000) : null, (int) $note['id'], $note['status'], $note['updated_at']]);
+        if (!$st->rowCount()) {
+            throw new RuntimeException('This note was changed a moment ago. Please read it again.');
+        }
         $what = $note['subject'] . ' (' . $note['class'] . '), term ' . (int) $note['term'] . ' week ' . (int) $note['week'] . ': ' . $note['topic'];
         $subject = $to === 'approved' ? 'Lesson note approved' : 'Lesson note returned for changes';
         $msg = ($to === 'approved' ? 'Your lesson note was approved' : 'Your lesson note was returned for changes')

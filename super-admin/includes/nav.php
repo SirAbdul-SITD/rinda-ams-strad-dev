@@ -104,7 +104,7 @@ return [
             ['label' => 'Subjects', 'href' => 'academics/subjects.php', 'icon' => 'server'],
             ['label' => 'Add subjects to classes', 'href' => 'academics/bulk-subjects.php', 'icon' => 'plus-square'],
             ['label' => 'Subject teachers', 'href' => 'academics/bulk-teachers.php', 'icon' => 'user-check'],
-            ['label' => 'Timetable', 'href' => 'academics/timetable.php', 'icon' => 'clock'],
+            ['label' => 'Timetable', 'href' => 'academics/timetable.php', 'icon' => 'clock', 'match' => ['academics/timetable-day.php']],
             ['label' => 'Attendance register', 'href' => 'academics/attendance-register.php', 'icon' => 'check-square'],
             ['label' => 'Clubs and groups', 'href' => 'academics/clubs.php', 'icon' => 'layers', 'match' => ['academics/groups.php', 'administration/club-fees.php']],
             ['label' => 'Class Management', 'href' => 'academics/class_management.php', 'icon' => 'fast-forward',
