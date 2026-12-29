@@ -13,6 +13,7 @@ if (!demo_site()) {
     header('Location: index.php');
     exit;
 }
+require_once __DIR__ . '/../../includes/login-guard.php';
 require_once __DIR__ . '/../../includes/demo-data/swap.php';
 
 $csrf = $_SESSION['csrf_token'];

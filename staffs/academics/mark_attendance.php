@@ -93,7 +93,7 @@ function attendance_saved_html(PDO $pdo, array $classes, int $classId, string $d
     $html = '<div class="alert alert-success"><strong>Attendance saved for ' . $h($className) . ', ' . date('l, j F Y', strtotime($date)) . '.</strong><br>'
         . att_count_text($n) . ($names ? ': ' . $h(implode(', ', $names)) : '') . '.'
         . ($skipped ? ' ' . $skipped . ' entr' . ($skipped === 1 ? 'y was' : 'ies were') . ' skipped.' : '')
-        . ($kept ? '<br>Somebody else has changed this day since you opened it. You had not touched ' . ($kept === 1 ? 'one of those marks, so it was' : $kept . ' of those marks, so they were') . ' kept as they saved ' . ($kept === 1 ? 'it' : 'them') . '. Please check the list.' : '');
+        . ($kept ? '<br>This day was changed after you opened this page. You had not touched ' . ($kept === 1 ? 'one of those marks, so it was' : $kept . ' of those marks, so they were') . ' kept as saved before. Please check the list.' : '');
     // The teacher's next class, in the order of the Class box, with pupils and no marks for that day.
     $st = $pdo->prepare('SELECT EXISTS (SELECT 1 FROM students s WHERE s.status = 1 AND (s.class_id = ? OR s.`2ndClass_id` = ?))
         AND NOT EXISTS (SELECT 1 FROM attendance a WHERE a.class_id = ? AND a.date = ?)');
@@ -276,6 +276,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
             $find->execute([$class_id, $attendance_date]);
             $rows = $find->fetchAll(PDO::FETCH_COLUMN | PDO::FETCH_GROUP); // every row of that day, should it have been saved twice
             $current = is_array($seen) ? attendance_of_day($pdo, $class_id, $attendance_date) : [];
+            $touched = array_flip(array_map('intval', explode(',', is_string($_POST['touched'] ?? null) ? $_POST['touched'] : ''))); // tapped by hand, also when tapped back
             foreach ($attendance as $student_id => $state) {
                 $student_id = (int) $student_id;
                 if (!in_array($student_id, $classStudents, true) || !is_string($state) || !isset(ATT_STATES[$state])) {
@@ -283,9 +284,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
                     continue;
                 }
                 $reason = $state === 'Present' ? '' : ($reasons[$student_id] ?? '');
-                // A mark the sender did not touch stays as somebody else has saved it meanwhile (the teacher and the assistant both open the day).
+                // A mark the sender did not touch stays as it was saved meanwhile (by the assistant, or by the same teacher in another tab).
                 $other = $current[$student_id] ?? null;
-                if ($other && $other[2] !== (int) $user_id && [$other[0], $other[1]] !== [$state, $reason] && ($seen[$student_id] ?? ['Present', '']) === [$state, $reason]) {
+                if ($other && !isset($touched[$student_id]) && [$other[0], $other[1]] !== [$state, $reason] && ($seen[$student_id] ?? ['Present', '']) === [$state, $reason]) {
                     [$state, $reason] = $other;
                     $kept++;
                 }
@@ -410,6 +411,7 @@ foreach ($students as $i => $student) {
           <input type="hidden" name="attendance_date" value="<?= htmlspecialchars($selDate) ?>">
           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
           <input type="hidden" name="seen" value="<?= ui_e(json_encode($unsaved && is_array($seen) ? $seen : (object) array_map(static fn($m) => [$m[0], $m[1]], $marked), JSON_UNESCAPED_UNICODE)) ?>">
+          <input type="hidden" name="touched" value="<?= $unsaved && is_string($_POST['touched'] ?? null) ? ui_e($_POST['touched']) : '' ?>">
           <p class="text-muted">Marking attendance for <strong><?= htmlspecialchars(date('l, j F Y', strtotime($selDate))) ?></strong>.<?php if ($marked): ?> This day has already been marked: the saved marks are shown, and saving again updates them.<?php endif; ?></p>
           <?php if ($dayCheck['ask'] !== ''): ?>
           <div class="alert alert-warning">
@@ -483,8 +485,13 @@ foreach ($students as $i => $student) {
     });
     count.textContent = (n.Present + n.Late) + ' present' + (n.Late ? ' (' + n.Late + ' late)' : '') + ', ' + (n.Absent + n.Excused) + ' absent' + (n.Excused ? ' (' + n.Excused + ' excused)' : '');
   }
-  form.addEventListener('change', function () { changed = true; tally(); });
-  form.addEventListener('input', function () { changed = true; });
+  function touch(e) { // remembers which children were changed by hand
+    var id = /\[(\d+)\]$/.exec(e.target.name || ''), box = form.elements.touched;
+    if (id && (',' + box.value + ',').indexOf(',' + id[1] + ',') < 0) box.value += (box.value ? ',' : '') + id[1];
+    changed = true;
+  }
+  form.addEventListener('change', function (e) { touch(e); tally(); });
+  form.addEventListener('input', touch);
   form.addEventListener('keydown', function (e) { // Enter in a reason closes the keyboard, it does not save the class
     if (e.key === 'Enter' && e.target.type === 'text') { e.preventDefault(); e.target.blur(); }
   });

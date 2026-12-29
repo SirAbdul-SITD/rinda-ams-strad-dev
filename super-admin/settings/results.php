@@ -8,6 +8,7 @@ $activePage = 'results';
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/ui.php';
 require_once __DIR__ . '/../../includes/activity-log.php';
+require_once __DIR__ . '/../../includes/admin-permissions.php';
 require_once __DIR__ . '/../../includes/result-lock.php';
 require_once __DIR__ . '/../../includes/result-summary.php';
 

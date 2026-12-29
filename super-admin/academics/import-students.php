@@ -212,6 +212,8 @@ $checkRow = function (array $r, array &$seenAdm, array &$seenChild, int $line) u
                 $notes[] = import_parent_note($r);
             }
         }
+    } elseif ($r['parent_first_name'] !== '' || $r['parent_last_name'] !== '') {
+        $notes[] = 'No parent is added: give a phone number or an email';
     }
     return [$r, $errors, $notes, $twinNote];
 };
