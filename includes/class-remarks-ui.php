@@ -5,7 +5,8 @@
  *   echo class_remarks_html($cr);
  *
  * A teacher sees the classes they are class teacher or assistant of; the office sees every class and keeps the school's own
- * ready sentences. The current term only.
+ * ready sentences. The current term only. When only chosen heads write the heads' comments (Settings > Results), a teacher
+ * reads them here, and a chosen head sees the classes too, with only that comment to write.
  */
 require_once __DIR__ . '/class-remarks.php';
 require_once __DIR__ . '/remark-sentences.php';
@@ -20,6 +21,11 @@ if (!function_exists('class_remarks_page')) {
         $p = ['portal' => $portal, 'office' => $office, 'user' => $user, 'csrf' => (string) ($_SESSION['csrf_token'] ?? ''), 'term' => class_remarks_term($pdo),
             'classes' => class_remarks_classes($pdo, $office ? null : $user), 'flash' => $_SESSION['class_remarks_flash'] ?? null];
         unset($_SESSION['class_remarks_flash']);
+        $p['mine'] = $p['classes']; // the whole card; in the others this person only writes a head's comment
+        $p['head_of'] = $office ? [] : head_comment_classes($pdo, $user);
+        if ($p['head_of']) {
+            $p['classes'] = array_filter(class_list_names($pdo), static fn($id) => isset($p['mine'][$id]) || isset($p['head_of'][$id]), ARRAY_FILTER_USE_KEY) + $p['classes'];
+        }
         if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             isset($_POST['sentence']) ? class_remarks_sentence_post($pdo, $p, $by) : class_remarks_save_post($pdo, $p, $by);
             exit;
@@ -39,13 +45,72 @@ if (!function_exists('class_remarks_page')) {
                 $p['view'] = 'class';
                 $p['todo'] = ($_GET['show'] ?? '') === 'todo';
                 $p['pupils'] = class_remarks_read($pdo, $p['class'], $p['term']['session'], $p['term']['term']);
+                foreach ($p['pupils'] as $k => &$x) {
+                    $x['may'] = class_remarks_may($pdo, $p, $p['class'], $x['heads']);
+                    if (!$x['may']) {
+                        unset($p['pupils'][$k]); // somebody else's pupil, here for the second class
+                    }
+                }
+                unset($x);
                 $p['opened'] = term_days_opened($pdo, $p['term']['session'], $p['term']['term']);
                 $p['sentences'] = remark_sentences($pdo);
+                $p['head_by'] = array_combine(array_keys(HEAD_COMMENTS), array_map(static fn($c) => head_comment_by($pdo, $c), array_keys(HEAD_COMMENTS)));
             } else {
                 $p['progress'] = class_remarks_progress($pdo, array_keys($p['classes']), $p['term']['session'], $p['term']['term']);
+                // A class with only second-class pupils has nothing for the Head of School to write.
+                $p['classes'] = array_filter($p['classes'], static fn($id) => isset($p['mine'][$id]) || $p['progress'][$id]['main'] || in_array('islamiyya_head', $p['head_of'][$id], true), ARRAY_FILTER_USE_KEY);
             }
         }
         return $p;
+    }
+
+    /**
+     * The boxes this person may write in a class: the whole card for the office and the class teacher, only the comments they were
+     * chosen for in another class. $heads: the heads' comments of the pupil, or null for all of them.
+     */
+    function class_remarks_may(PDO $pdo, array $p, int $class, ?array $heads = null): array
+    {
+        $heads ??= array_keys(HEAD_COMMENTS);
+        if ($p['office']) {
+            return array_values(array_diff(array_keys(CLASS_REMARK_BOXES), array_diff(array_keys(HEAD_COMMENTS), $heads)));
+        }
+        if (isset($p['mine'][$class])) {
+            $may = array_filter($heads, static fn($c) => head_comment_may($pdo, $p['user'], $c));
+            return array_merge(array_values(array_diff(array_keys(CLASS_REMARK_BOXES), array_keys(HEAD_COMMENTS))), array_values($may));
+        }
+        return array_values(array_intersect($heads, $p['head_of'][$class] ?? []));
+    }
+
+    /**
+     * A line in the activity log for each box of each pupil, but not for every save while somebody is typing: only the first time,
+     * and again when what stood there was not this person's own text, or half an hour later. $written: pupil's name => [column => [before, now]].
+     */
+    function class_remarks_log(PDO $pdo, array $p, string $by, string $where, array $written): void
+    {
+        $seen = array_filter(is_array($_SESSION['class_remarks_log'] ?? null) ? $_SESSION['class_remarks_log'] : [], static fn($x) => $x[1] > time() - 1800);
+        $count = $old = [];
+        foreach ($written as $id => $w) {
+            foreach ($w['cols'] as $col => [$before, $now]) {
+                $k = $where . '|' . $id . '|' . $col;
+                $again = isset($seen[$k]) && $seen[$k][0] === md5($before);
+                $seen[$k] = [md5($now), time()];
+                if ($again) {
+                    continue;
+                }
+                $count[$col][] = $w['name'];
+                if ($before !== '') {
+                    $old[] = $w['name'] . ', ' . mb_strtolower(CLASS_REMARK_BOXES[$col][0]) . ' was "' . mb_strimwidth(preg_replace('/\s+/u', ' ', $before), 0, 60, '...') . '"';
+                }
+            }
+        }
+        $_SESSION['class_remarks_log'] = $seen;
+        if ($count) {
+            $parts = [];
+            foreach ($count as $col => $names) {
+                $parts[] = mb_strtolower(CLASS_REMARK_BOXES[$col][0]) . ' for ' . (count($names) === 1 ? $names[0] : count($names));
+            }
+            activity_log($pdo, $p['portal'], $p['user'], $by, 'Class remarks saved', 'assessments/class-remarks.php', $where . ': ' . implode(', ', $parts) . ($old ? '. Changed: ' . implode('; ', $old) : ''));
+        }
     }
 
     /** Saves the boxes sent as rows = {"pupil id": {"column": [as opened, as typed]}}. Answers with JSON, pupil by pupil and box by box. */
@@ -84,7 +149,8 @@ if (!function_exists('class_remarks_page')) {
         $st = $pdo->prepare("SELECT id, TRIM(CONCAT(firstName, ' ', lastName)) FROM students WHERE status = 1 AND (class_id = ? OR `2ndClass_id` = ?)");
         $st->execute([$class, $class]);
         $mine = $st->fetchAll(PDO::FETCH_KEY_PAIR);
-        $out = $count = $old = [];
+        $may = class_remarks_may($pdo, $p, $class);
+        $out = $written = [];
         foreach ($rows as $id => $fields) {
             if (!is_array($fields)) {
                 continue;
@@ -93,24 +159,19 @@ if (!function_exists('class_remarks_page')) {
                 $out[(int) $id] = ['saved' => (object) [], 'changed' => (object) [], 'wrong' => array_fill_keys(array_map('strval', array_keys($fields)), 'This pupil is no longer in this class.')];
                 continue;
             }
-            $r = class_remark_save($pdo, (int) $id, $term['session'], $term['term'], $fields);
-            foreach ($r['saved'] as $col => $_) {
-                $count[$col] = ($count[$col] ?? 0) + 1;
+            $no = array_diff_key(array_intersect_key($fields, CLASS_REMARK_BOXES), array_flip($may)); // the setting was changed while the page was open, or a changed form
+            $r = class_remark_save($pdo, (int) $id, $term['session'], $term['term'], array_diff_key($fields, $no));
+            foreach ($no as $col => $_) {
+                $r['wrong'][$col] = isset(HEAD_COMMENTS[$col]) ? head_comment_refused($col) : 'Not saved. Only the class teacher can write this.';
             }
-            foreach ($r['before'] as $col => $was) {
-                $old[] = $mine[(int) $id] . ', ' . mb_strtolower(CLASS_REMARK_BOXES[$col][0]) . ' was "' . mb_strimwidth(preg_replace('/\s+/u', ' ', $was), 0, 60, '...') . '"';
+            if ($r['before']) {
+                $written[(int) $id] = ['name' => $mine[(int) $id], 'cols' => array_map(static fn($c, $was) => [$was, (string) $r['saved'][$c]], array_keys($r['before']), $r['before'])];
+                $written[(int) $id]['cols'] = array_combine(array_keys($r['before']), $written[(int) $id]['cols']);
             }
             unset($r['before']);
             $out[(int) $id] = array_map(static fn($x) => (object) $x, $r);
         }
-        if ($count) {
-            $parts = [];
-            foreach ($count as $col => $n) {
-                $parts[] = mb_strtolower(CLASS_REMARK_BOXES[$col][0]) . " for $n";
-            }
-            activity_log($pdo, $p['portal'], $p['user'], $by, 'Class remarks saved', 'assessments/class-remarks.php',
-                $p['classes'][$class] . ', ' . $term['name'] . ' ' . $term['session'] . ': ' . implode(', ', $parts) . ($old ? '. Changed: ' . implode('; ', $old) : ''));
-        }
+        class_remarks_log($pdo, $p, $by, $p['classes'][$class] . ', ' . $term['name'] . ' ' . $term['session'], $written);
         $say(['success' => true, 'rows' => (object) $out]);
     }
 
@@ -183,9 +244,16 @@ if (!function_exists('class_remarks_page')) {
         foreach ($p['classes'] as $id => $name) {
             $g = $p['progress'][$id];
             $n = $g['pupils'];
+            if (!$p['office'] && !isset($p['mine'][$id])) { // chosen for a head's comment here
+                $cols = $p['head_of'][$id];
+                $of = static fn($c) => $c === 'primary_head' || $c === 'school_head' ? $g['main'] : $n;
+                $done = $n && !array_filter($cols, static fn($c) => $g['by'][$c] < $of($c));
+                $sub = implode('. ', array_map(static fn($c) => CLASS_REMARK_BOXES[$c][0] . ': ' . $g['by'][$c] . ' of ' . $of($c), $cols));
+            } else {
             $done = $n && $g['remarks'] === $n && !$g['no_days'];
             $sub = !$n ? 'No pupils in this class' : $g['remarks'] . ' of ' . class_remarks_count($n, 'remark', 'remarks') . ' written'
                 . ($g['no_days'] ? ', ' . $g['no_days'] . ' without days present' : '') . ($p['office'] ? '. Head\'s remark: ' . $g['heads'] . ' of ' . $n : '');
+            }
             echo $n ? '<a href="class-remarks.php?class=' . (int) $id . '">' : '<div>',
                 '<span class="row-ico ', $done ? 'is-ok' : '', '"><i class="fe fe-', $done ? 'check' : 'edit-3', '" aria-hidden="true"></i></span>',
                 '<span class="row-main"><strong>', $h($name), '</strong><small>', $h($sub), '</small></span>',
@@ -204,6 +272,7 @@ if (!function_exists('class_remarks_page')) {
     {
         $h = 'dash_h';
         $name = $p['classes'][$p['class']];
+        $whole = $p['office'] || isset($p['mine'][$p['class']]); // else only a head's comment
         $more = count($p['classes']) > 1;
         $pick = '';
         if ($more) {
@@ -213,16 +282,16 @@ if (!function_exists('class_remarks_page')) {
             }
             $pick .= '</select></label>';
         }
-        echo dash_header($name . ': class remarks', $p['term']['name'] . ' ' . $p['term']['session'] . '. What you save here goes on the report cards.', $pick);
+        echo dash_header($name . ': class remarks', $p['term']['name'] . ' ' . $p['term']['session'] . '. ' . ($whole ? '' : 'You write the head\'s comment here. ') . 'What you type is saved by itself and goes on the report cards.', $pick);
         if (!$p['pupils']) {
-            echo '<div class="block">', ui_empty('No pupils in this class', 'When pupils are added to ' . $name . ', they show here.', 'users'), '</div>';
+            echo '<div class="block">', ui_empty($whole ? 'No pupils in this class' : 'No pupils for your comment in this class', 'When pupils are added to ' . $name . ', they show here.', 'users'), '</div>';
             return;
         }
         $marked = max(array_merge([0], array_map(static fn($x) => $x['register']['marked'] ?? 0, $p['pupils'])));
-        $hasDays = (bool) array_filter($p['pupils'], static fn($x) => !$x['second']);
+        $hasDays = $whole && array_filter($p['pupils'], static fn($x) => !$x['second']);
         $levels = array_map(static fn($l) => $l[0], REMARK_LEVELS);
         $data = ['class' => $p['class'], 'when' => $p['term']['session'] . '|' . $p['term']['term'], 'me' => $p['user'], 'opened' => $p['opened'], 'todo' => $p['todo'],
-            'office' => $p['office'], 'say' => $p['sentences'], 'levels' => $levels + ['any' => 'For anyone'], 'longest' => CLASS_REMARK_LONGEST]; ?>
+            'office' => $p['office'], 'head' => !$whole, 'say' => $p['sentences'], 'levels' => $levels + ['any' => 'For anyone'], 'longest' => CLASS_REMARK_LONGEST]; ?>
 <div id="crTop" class="block cr-top" data-token="<?= $h($p['csrf']) ?>">
   <div class="cr-count"><p role="status"><strong id="crDone"></strong><span id="crLeft"></span></p><div class="meter" aria-hidden="true"><span id="crMeter" style="width:0"></span></div></div>
   <div class="chips cr-chips" role="group" aria-label="Show">
@@ -232,7 +301,7 @@ if (!function_exists('class_remarks_page')) {
   </div>
   <?php if ($hasDays && $marked): ?>
   <div class="cr-fill"><button type="button" class="btn btn-secondary" id="crFill"><i class="fe fe-calendar mr-2" aria-hidden="true"></i>Fill all empty from the register</button>
-    <small><?= $p['opened'] && $marked < $p['opened'] ? 'The register was marked on ' . $marked . ' of the ' . $p['opened'] . ' days school opened, so its numbers may be too low.' : 'Only empty boxes are filled. You can change the numbers before you save.' ?></small><p id="crFilled" role="status"></p></div>
+    <small><?= $p['opened'] && $marked < $p['opened'] ? 'The register was marked on ' . $marked . ' of the ' . $p['opened'] . ' days school opened, so its numbers may be too low.' : 'Only empty boxes are filled. Check the numbers, then press Save.' ?></small><p id="crFilled" role="status"></p></div>
   <?php elseif ($hasDays): ?>
   <p class="cr-note">The attendance register has no days for this term yet, so type the days present yourself.</p>
   <?php endif; ?>
@@ -268,9 +337,19 @@ if (!function_exists('class_remarks_page')) {
                 . '<textarea class="form-control" rows="2" id="cr-' . $id . '-' . $col . '" data-col="' . $col . '" maxlength="' . CLASS_REMARK_LONGEST . '">' . $h($x['info'][$col]) . '</textarea><div class="cr-say" hidden></div></div>';
         };
         $labels = ['school_head' => "Head of School's remark", 'primary_head' => "Head of Primary's remark", 'islamiyya_head' => "Head of Islamiyya's remark"];
+        // What this person may not write is shown as text.
+        $read = static function (string $col, string $label, string $by) use ($x, $h): string {
+            $text = $x['info'][$col];
+            return '<div class="cr-remark cr-read"><p class="cr-label">' . $h($label) . '</p><p' . ($text === '' ? ' class="cr-note">Not written yet.' : '>' . nl2br($h($text))) . '</p>' . ($by !== '' ? '<p class="cr-note">' . $h($by) . '</p>' : '') . '</div>';
+        };
+        $whole = $p['office'] || isset($p['mine'][$p['class']]);
         $heads = '';
         foreach ($x['heads'] as $col) {
-            $heads .= $area($col, 'head', $labels[$col]);
+            $heads .= in_array($col, $x['may'], true) ? $area($col, 'head', $labels[$col]) : ($whole ? $read($col, $labels[$col], $p['head_by'][$col]) : '');
+        }
+        if (!$whole) { // a head: the teacher's remark is there to read, the head's own box comes first
+            $x['teacher_says'] = $read($x['teacher'], $x['teacher'] === 'class_teacher' ? "Class teacher's remark" : "Islamiyya teacher's remark", '');
+            $x['teacher'] = $x['head'] = $x['may'][0];
         }
         $reg = $x['register'];
         $second = $x['second'];
@@ -288,20 +367,24 @@ if (!function_exists('class_remarks_page')) {
   <?php if ($x['no_exam']): ?><p class="cr-warn"><i class="fe fe-alert-circle" aria-hidden="true"></i> <span>No exam mark yet: <?= $h(implode(', ', $x['no_exam'])) ?></span></p><?php endif; ?>
   <div class="cr-body">
     <div class="cr-side">
-      <?php if ($second): ?>
+      <?php if (!$whole): ?>
+        <p class="cr-note"><?= $second ? '' : 'Days present: ' . ($x['info']['days_present'] === '' ? 'not typed yet' : $h($x['info']['days_present']) . ($p['opened'] ? ' of ' . $p['opened'] : '')) ?></p>
+      <?php elseif ($second): ?>
         <p class="cr-note">Days present are filled in with the main class<?= $x['main_class'] !== '' ? ' (' . $h($x['main_class']) . ')' : '' ?>.</p>
       <?php else: ?>
         <div class="cr-days"><?= $box('days_present', 'Days present', 'numeric', ' enterkeyhint="next"') ?><?php if ($p['opened']): ?><span>of <?= $p['opened'] ?> days opened</span><?php endif; ?></div>
         <div class="cr-reg"></div>
       <?php endif; ?>
     </div>
-    <div class="cr-main"><?= $area($x['teacher'], 'teacher', $x['teacher'] === 'class_teacher' ? "Class teacher's remark" : "Islamiyya teacher's remark") ?><?= $p['office'] ? $heads : '' ?></div>
+    <div class="cr-main"><?= !$whole ? $x['teacher_says'] . $heads : $area($x['teacher'], 'teacher', $x['teacher'] === 'class_teacher' ? "Class teacher's remark" : "Islamiyya teacher's remark") . ($p['office'] ? $heads : '') ?></div>
   </div>
+  <?php if ($whole): ?>
   <details class="fold cr-fold"><summary><?= $second ? "Head's remark" : ($p['office'] ? 'Height, weight and more' : "Height, weight and heads' remarks") ?></summary>
     <?= $second ? '' : '<div class="cr-size">' . $size . '</div>' ?>
     <?= $p['office'] ? '' : $heads ?>
     <a class="cr-full" href="student-remark.php?student=<?= $id ?>">Open the full report card<span class="sr-only"> of <?= $h($x['name']) ?></span></a>
   </details>
+  <?php endif; ?>
 </section>
 <?php
     }
@@ -390,6 +473,7 @@ if (!function_exists('class_remarks_page')) {
 .cr-days{display:flex;flex-wrap:wrap;align-items:center;gap:0 .75rem}.cr-days label{flex:1 0 100%}.cr-days input{width:5.5rem}.cr-days span{font-size:.875rem;color:var(--text-2)}
 .cr-reg{margin-top:.25rem}
 .cr-label{display:flex;align-items:center;justify-content:space-between;gap:1rem}.cr-label label{margin:0}
+.cr-read .cr-label{font-size:.875rem;font-weight:500}
 .cr .link-btn{min-height:44px;font-size:.875rem;text-align:left}
 .cr textarea.form-control{min-height:4.5rem;resize:vertical;overflow:hidden}
 .cr-say{margin:.75rem 0 0;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2);overflow:hidden}
@@ -423,8 +507,9 @@ HTML;
     }
 
     /**
-     * Nothing is saved until Save is pressed; one press saves every pupil. What is typed is kept on this device until it is
-     * saved, so a lost connection, an ended session or a closed page loses nothing.
+     * What is typed is saved by itself a moment later, or when the box is left. Not by itself: a box that had something and is empty now
+     * (it asks), a whole column filled from the register and text kept from an earlier visit (they wait for Save).
+     * What is typed is also kept on this device until it is saved, so a lost connection, an ended session or a closed page loses nothing.
      */
     function class_remarks_script(): string
     {
@@ -434,7 +519,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var D = JSON.parse(document.getElementById('crData').textContent), $ = function (id) { return document.getElementById(id); }, each = function (l, f) { [].forEach.call(l, f); };
   var top = $('crTop'), list = $('crList'), bar = $('crBar'), told = bar.querySelector('p'), go = bar.querySelector('button'), kept = $('crKept'), none = $('crNone');
   var token = top.getAttribute('data-token'), KEY = 'rinda-remarks|' + location.pathname + '|' + D.me + '|' + D['class'] + '|' + D.when, OLD = 5 * 24 * 3600 * 1000;
-  var cards = [], fields = [], sending = false, note = null, show = '', timer = 0;
+  var cards = [], fields = [], sending = false, quiet = false, note = null, show = '', timer = 0, auto = 0, first = 0, retry = 0;
 
   function clean(v) { return String(v).replace(/\r\n?/g, '\n').trim(); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -453,6 +538,10 @@ document.addEventListener('DOMContentLoaded', function () {
     card.teacher = card.f[c.getAttribute('data-teacher')]; card.head = card.f[c.getAttribute('data-head')]; card.days = card.f.days_present;
   });
   function dirty(f) { return clean(f.i.value) !== f.was; }
+  // To be saved without being asked: not a box to choose or to check first, and never an emptied one (see emptied).
+  function ready(f) { return dirty(f) && !f.hold && f.now == null && !fault(f) && (clean(f.i.value) !== '' || f.clear) && !(f.bad && f.refused === clean(f.i.value)); }
+  // No remark of the kind this person writes: the teacher's, or for a chosen head any of the comments.
+  function noRemark(card) { if (!D.head) return !card.teacher.was; for (var k in card.f) if (!card.f[k].was) return true; return false; }
   function changed(card) { for (var k in card.f) if (dirty(card.f[k])) return true; return false; }
   function wrong(card) { for (var k in card.f) if (card.f[k].bad) return true; return false; }
 
@@ -471,9 +560,11 @@ document.addEventListener('DOMContentLoaded', function () {
     row.insertAdjacentElement('afterend', f.say);
   }
   function paint(card) {
-    var d = changed(card), b = wrong(card), noR = !card.teacher.was, noD = card.days && !card.days.was, t, tone;
+    var d = changed(card), b = wrong(card), noR = noRemark(card), noD = card.days && !card.days.was, t, tone;
     if (b) { t = 'Please check'; tone = 'danger'; }
-    else if (d) { t = 'Not saved'; tone = 'warning'; }
+    else if (d && sending && card.going) { t = 'Saving…'; tone = 'secondary'; }
+    else if (d) { t = 'Not saved yet'; tone = 'warning'; }
+    else if (card.ok) { t = 'Saved' + (!noR && !noD ? ', finished' : noR && noD ? ', remark and days missing' : noR ? ', remark missing' : ', days missing'); tone = 'success'; }
     else if (!noR && !noD) { t = 'Finished'; tone = 'success'; }
     else { t = noR && noD ? 'Remark and days missing' : noR ? 'Remark missing' : 'Days missing'; tone = 'secondary'; }
     card.state.className = 'badge cr-state badge-' + tone;
@@ -494,33 +585,34 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function totals() {
     var r = 0, d = 0, h = 0, days = 0;
-    cards.forEach(function (c) { if (c.teacher.was) r++; if (c.head && c.head.was) h++; if (c.days) { days++; if (!c.days.was) d++; } });
+    cards.forEach(function (c) { if (!noRemark(c)) r++; if (c.head && c.head.was) h++; if (c.days) { days++; if (!c.days.was) d++; } });
     $('crDone').textContent = r + ' of ' + count(cards.length, 'remark', 'remarks') + ' written';
     $('crLeft').textContent = (days ? (d ? ', ' + d + ' without days present' : ', all days present filled in') : '') + (D.office ? ', head\'s remark: ' + h + ' of ' + cards.length : '');
     $('crMeter').style.width = (cards.length ? Math.round((r + days - d) / (cards.length + days) * 100) : 0) + '%';
   }
   function status() {
     var n = cards.filter(changed).length, b = cards.filter(wrong).length, t, cls = '', label = 'Save';
-    if (sending) t = 'Saving… please wait.';
+    if (sending && !quiet) t = 'Saving… please wait.';
     else if (note && note.bad) { t = note.text; cls = 'is-bad'; label = n ? 'Try again' : 'Close'; }
     else if (note && note.check) { t = note.text; cls = 'is-bad'; }
-    else if (n) { t = count(n, 'pupil', 'pupils') + ' not saved yet' + (b ? ', ' + b + ' to check' : ''); label = 'Save'; if (b) cls = 'is-bad'; }
+    else if (n) { t = count(n, 'pupil', 'pupils') + ' not saved yet' + (b ? ', ' + b + ' to check' : ''); label = 'Save'; if (b) cls = 'is-bad'; if (!b && !fields.some(function (f) { return f.hold && dirty(f); })) t = ''; } // it is saved in a moment
     else if (note) { t = note.text; cls = 'is-ok'; }
     bar.hidden = !t;
     document.body.classList.toggle('has-mark-bar', !bar.hidden);
     bar.className = 'mark-bar cr-bar no-print ' + cls;
     if (t && told.textContent !== t) told.textContent = t;
-    go.hidden = !sending && !n && !(note && note.bad);
-    go.setAttribute('aria-disabled', sending ? 'true' : 'false');
-    go.textContent = sending ? 'Saving…' : label;
+    var busy = sending && !quiet;
+    go.hidden = !busy && !n && !(note && note.bad);
+    go.setAttribute('aria-disabled', busy ? 'true' : 'false');
+    go.textContent = busy ? 'Saving…' : label;
   }
 
   /* ---- kept on this device until it is saved ---- */
   function keep() {
     clearTimeout(timer); timer = 0;
     var rows = {}, any = false;
-    cards.forEach(function (c) { for (var k in c.f) if (dirty(c.f[k])) { (rows[c.id] = rows[c.id] || {})[k] = [c.f[k].was, c.f[k].i.value]; any = true; } });
-    try { if (any) localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), rows: rows })); else localStorage.removeItem(KEY); } catch (e) { /* no room or not allowed: the page still works */ }
+    cards.forEach(function (c) { for (var k in c.f) if (dirty(c.f[k])) { (rows[c.id] = rows[c.id] || {})[k] = [c.f[k].was, c.f[k].i.value, c.f[k].tried]; any = true; } });
+    try { if (any) { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), rows: rows })); keep.mine = true; } else if (keep.mine) { localStorage.removeItem(KEY); keep.mine = false; } } catch (e) { /* no room or not allowed: the page still works */ }
   }
   function restore() {
     var i, k, d, n = {}, back = [];
@@ -537,11 +629,12 @@ document.addEventListener('DOMContentLoaded', function () {
         var f = c.f[col], r = d.rows[c.id][col];
         if (!f || !r || clean(r[1]) === f.was) continue;
         var now = f.was;
-        f.i.value = r[1]; n[c.id] = 1; back.push(f);
-        if (clean(r[0]) !== now) { f.was = clean(r[0]); other(f, now); }
+        f.i.value = r[1]; f.hold = true; n[c.id] = 1; back.push(f);
+        if (clean(r[0]) !== now && (r[2] || []).indexOf(now) < 0) { f.was = clean(r[0]); other(f, now); }
         if (f.i.closest('details')) f.i.closest('details').open = true;
       }
     });
+    keep.mine = true;
     if (!back.length) { keep(); return; }
     var w = new Date(d.at), t = w.getHours() + ':' + ('0' + w.getMinutes()).slice(-2);
     kept.textContent = 'We kept what you typed for ' + count(Object.keys(n).length, 'pupil', 'pupils') + ' and did not save (' + w.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][w.getMonth()] + ', ' + t + '). Check it, then press Save. ';
@@ -554,24 +647,35 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ---- typing ---- */
-  function check(f) {
+  function fault(f) {
     var v = clean(f.i.value);
+    if (!dirty(f) || v === '') return '';
+    if (f.col === 'days_present') return !/^\d{1,3}$/.test(v) ? 'Type a whole number, 0 or more.' : D.opened && +v > D.opened ? 'School opened ' + D.opened + ' days this term.' : '';
+    return /_(height|weight)$/.test(f.col) && !/^\d{1,4}([.,]\d+)?$/.test(v) ? 'Type a number, like 120 or 35.5.' : '';
+  }
+  function check(f, left) {
     if (f.now != null) return; // waiting for a choice
-    if (!dirty(f) || v === '') return problem(f, '');
-    if (f.col === 'days_present') {
-      if (!/^\d{1,3}$/.test(v)) return problem(f, 'Type a whole number, 0 or more.');
-      if (D.opened && +v > D.opened) return problem(f, 'School opened ' + D.opened + ' days this term.');
-    } else if (/_(height|weight)$/.test(f.col) && !/^\d{1,4}([.,]\d+)?$/.test(v)) return problem(f, 'Type a number, like 120 or 35.5.');
-    problem(f, '');
+    if (left && dirty(f) && clean(f.i.value) === '' && !f.clear) return emptied(f);
+    if (f.bad && f.refused === clean(f.i.value)) return; // the server has said no to this text
+    problem(f, fault(f));
+  }
+  // A box is not emptied by an accident: what was saved stays until the person says so.
+  function emptied(f) {
+    problem(f, 'This box is empty, but what was saved is still there. ', function (box) {
+      box.appendChild(button('Remove what was saved', function () { f.clear = true; problem(f, ''); paint(f.card); soon(50); }));
+      box.appendChild(button('Put it back', function () { f.i.value = f.was; touched(f); }));
+    });
   }
   function touched(f, quiet) {
-    if (note && !sending) note = null;
+    if (note && !sending && !note.bad) note = null;
+    f.hold = f.clear = false; f.refused = null;
     if (f.now == null && (!quiet || f.bad)) check(f);
+    if (ready(f)) soon(1500);
     grow(f.i); pressed(f); paint(f.card); status();
     if (!timer) timer = setTimeout(keep, 500);
   }
   list.addEventListener('input', function (e) { if (e.target._cr) touched(e.target._cr, true); });
-  list.addEventListener('focusout', function (e) { var f = e.target._cr; if (f) { check(f); paint(f.card); status(); if (timer) keep(); } });
+  list.addEventListener('focusout', function (e) { var f = e.target._cr; if (f) { check(f, true); paint(f.card); status(); if (timer) keep(); if (ready(f)) soon(200); } });
   list.addEventListener('keydown', function (e) { // Enter goes to the same box of the next pupil
     var f = e.target._cr;
     if (!f || e.key !== 'Enter' || f.i.tagName !== 'INPUT') return;
@@ -645,9 +749,10 @@ document.addEventListener('DOMContentLoaded', function () {
       var r = c.el.getAttribute('data-register');
       if (!c.days || r === null || clean(c.days.i.value) !== '') return;
       if (D.opened && +r > D.opened) { high.push(c.name); return; }
-      c.days.i.value = r; n++; touched(c.days);
+      c.days.i.value = r; n++; touched(c.days); c.days.hold = true;
     });
     var t = n ? 'Filled in for ' + count(n, 'pupil', 'pupils') + '. Check the numbers, then press Save.' : 'There is no empty box to fill.';
+    status();
     if (high.length) t += ' Left empty, because the register has more days than school opened: ' + high.join(', ') + '.';
     $('crFilled').textContent = t;
   });
@@ -658,7 +763,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var n = 0;
     each(top.querySelectorAll('[data-show]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-show') === k ? 'true' : 'false'); });
     cards.forEach(function (c) {
-      var on = !k || changed(c) || wrong(c) || (k === 'head' ? !c.head.was : !c.teacher.was || (c.days && !c.days.was));
+      var on = !k || changed(c) || wrong(c) || (k === 'head' ? !c.head.was : noRemark(c) || (c.days && !c.days.was));
       c.el.hidden = !on; if (on) { n++; for (var x in c.f) grow(c.f[x].i); }
     });
     none.hidden = n > 0;
@@ -678,30 +783,49 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     f.i.closest('details') && (f.i.closest('details').open = true);
   }
+  // Saves in $ms, and at the latest eight seconds after the first letter when somebody types on and on.
+  function soon(ms) {
+    clearTimeout(auto);
+    if (!first) first = Date.now();
+    auto = setTimeout(self, Math.max(0, Math.min(ms, first + 8000 - Date.now())));
+  }
+  function self() {
+    clearTimeout(auto); clearTimeout(retry); auto = 0;
+    if (sending) return; // done() looks again
+    first = 0;
+    collect(ready, true);
+  }
   function save() {
     if (sending) return;
+    clearTimeout(auto); auto = 0; first = 0;
     var rows = [], empty = 0, stuck = null;
-    fields.forEach(function (f) { check(f); if (f.bad && !stuck) stuck = f; if (dirty(f) && !f.bad && clean(f.i.value) === '') empty++; });
+    fields.forEach(function (f) { if (f.refused != null) { f.refused = null; problem(f, ''); } check(f); if (f.bad && !stuck) stuck = f; if (dirty(f) && !f.bad && clean(f.i.value) === '') empty++; });
     if (empty && !confirm(empty === 1 ? 'One box that was saved before is empty now. Remove what was in it?' : empty + ' boxes that were saved before are empty now. Remove what was in them?')) return;
+    note = null;
+    if (!collect(function (f) { return dirty(f) && !f.bad; }, false)) {
+      if (stuck) { stuck.i.focus(); stuck.i.scrollIntoView({ block: 'center' }); }
+      cards.forEach(paint); status();
+    }
+  }
+  function collect(which, byItself) {
+    var rows = [];
     cards.forEach(function (c) {
       var r = {}, any = false;
-      for (var k in c.f) if (dirty(c.f[k]) && !c.f[k].bad) { r[k] = [c.f[k].was, c.f[k].i.value]; any = true; }
+      for (var k in c.f) if (which(c.f[k])) { r[k] = [c.f[k].was, clean(c.f[k].i.value), c.f[k].tried || []]; any = true; }
+      c.going = any;
       if (any) rows.push([c, r]);
-      paint(c);
     });
-    note = null;
-    if (!rows.length) {
-      if (stuck) { stuck.i.focus(); stuck.i.scrollIntoView({ block: 'center' }); }
-      return status();
-    }
-    keep(); sending = true; status();
+    if (!rows.length) return false;
+    keep(); sending = true; quiet = byItself; rows.forEach(function (x) { paint(x[0]); }); status();
     next(rows, 0, false);
+    return true;
   }
   // Ten pupils at a time, one after the other: a slow connection still gets the first ones saved.
   function next(rows, at, renewed) {
     var part = rows.slice(at, at + 10), send = {};
     if (!part.length) return done();
-    part.forEach(function (x) { send[x[0].id] = x[1]; });
+    // Without an answer nobody knows whether it was saved, so each text sent is remembered: finding it there is no conflict.
+    part.forEach(function (x) { send[x[0].id] = x[1]; for (var k in x[1]) { var f = x[0].f[k]; f.tried = (f.tried || []).filter(function (t) { return t !== x[1][k][1]; }).concat(x[1][k][1]).slice(-20); } });
     jQuery.ajax({ url: 'class-remarks.php', type: 'POST', dataType: 'json', timeout: 40000,
       data: jQuery.param({ 'class': D['class'], when: D.when, me: D.me, rows: JSON.stringify(send), csrf_token: token }) }).then(function (r) {
       if (!r || !r.success) return failed((r && r.message) || 'Not saved. Please try again.');
@@ -713,7 +837,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (x.status === 419 && !renewed) return renew(rows, at);
       if (x.status === 401 || why === 'parsererror') return failed('Not saved. You are signed out. Sign in again in another tab, then press Try again here. What you typed is kept.');
       if (r && r.message) return failed(r.message);
-      failed(x.status ? 'Not saved. Something went wrong. What you typed is kept, please try again.' : 'Not saved. Check your connection. What you typed is kept on this device.');
+      failed(x.status ? 'Not saved. Something went wrong. What you typed is kept, please try again.' : 'Not saved. Check your connection. What you typed is kept on this device.', true);
     });
   }
   // Signed in again since this page was opened: take the new session's key and go on.
@@ -729,28 +853,56 @@ document.addEventListener('DOMContentLoaded', function () {
       var f = card.f[k];
       if (!r) continue;
       if (k in r.saved) {
-        f.was = clean(r.saved[k]); f.now = null;
-        if (clean(f.i.value) === clean(sent[k][1])) { f.i.value = r.saved[k]; grow(f.i); } // 07 is kept as 7; newer typing stays
-        problem(f, '');
-      } else if (k in r.changed) other(f, r.changed[k]);
-      else if (k in r.wrong) problem(f, r.wrong[k]);
+        f.was = clean(r.saved[k]); f.now = null; f.tried = []; f.refused = null; f.hold = f.clear = false; card.ok = true;
+        if (clean(f.i.value) === sent[k][1] && f.was !== sent[k][1]) { // 07 is kept as 7; newer typing stays
+          var at = f.i === document.activeElement ? f.i.selectionStart : null;
+          f.i.value = r.saved[k]; grow(f.i);
+          if (at !== null) f.i.setSelectionRange(at, at);
+        }
+        if (f.i !== document.activeElement || !dirty(f)) problem(f, '');
+      } else if (k in r.changed) { f.tried = []; other(f, r.changed[k]); }
+      else if (k in r.wrong) { f.refused = sent[k][1]; f.tried = []; if (clean(f.i.value) === sent[k][1]) problem(f, r.wrong[k]); }
     }
+    card.going = false;
     paint(card);
   }
   function done() {
     sending = false;
+    note = null;
+    if (quiet) { // nothing jumps while somebody is typing
+      kept.hidden = kept.hidden || !fields.some(function (f) { return f.hold; });
+      if (fields.some(ready)) soon(800);
+      keep(); totals(); cards.forEach(paint); return status();
+    }
     var left = cards.filter(changed).length, bad = cards.filter(wrong);
     if (bad.length) {
       note = { check: true, text: 'Saved, except ' + bad.slice(0, 3).map(function (c) { return c.name; }).join(', ') + (bad.length > 3 ? ' and ' + (bad.length - 3) + ' more' : '') + '. Please check the boxes in red.' };
       var f = bad[0].el.querySelector('[aria-invalid=true]');
       if (f) f.scrollIntoView({ block: 'center' });
     } else if (!left) { note = { text: 'Everything is saved.' }; kept.hidden = true; if ($('crFilled')) $('crFilled').textContent = ''; }
-    keep(); totals(); status();
+    if (fields.some(ready)) soon(800); // typed while it was being saved
+    keep(); totals(); cards.forEach(paint); status();
   }
-  function failed(text) { sending = false; note = { bad: true, text: text }; keep(); totals(); cards.forEach(paint); status(); }
+  // $again: the connection, so it is tried again by itself.
+  function failed(text, again) {
+    sending = false; note = { bad: true, text: text }; keep(); totals(); cards.forEach(paint); status();
+    clearTimeout(retry);
+    if (again) retry = setTimeout(self, 15000);
+  }
+  window.addEventListener('online', function () { if (note && note.bad) self(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && auto) self(); }); // another app, or the phone is put away
   go.addEventListener('click', function () { if (note && note.bad && !cards.some(changed)) { note = null; return status(); } save(); });
 
-  window.addEventListener('beforeunload', function (e) { if (timer) keep(); if (sending || cards.some(changed)) { e.preventDefault(); e.returnValue = ''; } });
+  // Leaving right after typing: the last words go along without waiting for an answer. They stay on this device too, in case they do not arrive.
+  function last() {
+    if (sending || (note && note.bad) || !navigator.sendBeacon || fields.some(function (f) { return dirty(f) && !ready(f); })) return false;
+    var rows = {}, any = false;
+    fields.forEach(function (f) { if (!dirty(f)) return; var v = clean(f.i.value); (rows[f.card.id] = rows[f.card.id] || {})[f.col] = [f.was, v, f.tried || []]; f.tried = (f.tried || []).concat(v); any = true; });
+    if (!any) return true;
+    keep();
+    return navigator.sendBeacon('class-remarks.php', new URLSearchParams({ 'class': D['class'], when: D.when, me: D.me, rows: JSON.stringify(rows), csrf_token: token }));
+  }
+  window.addEventListener('beforeunload', function (e) { if (timer) keep(); if (last()) return; if (sending || cards.some(changed)) { e.preventDefault(); e.returnValue = ''; } });
   window.addEventListener('pagehide', keep);
   if ($('crClass')) $('crClass').addEventListener('change', function () { var s = this; location.href = 'class-remarks.php?class=' + s.value; setTimeout(function () { s.value = D['class']; }, 0); });
 

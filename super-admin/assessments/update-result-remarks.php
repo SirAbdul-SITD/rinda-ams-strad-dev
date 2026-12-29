@@ -39,6 +39,14 @@ if ($wait = result_past_wait($pdo, $session, $term)) {
 }
 require_once __DIR__ . '/../../includes/result-info.php';
 result_info_turn($pdo, $student_id, $session, $term); // one save at a time for one pupil
+// A comment whose box was not in the form keeps what is saved.
+require_once __DIR__ . '/../../includes/head-comments.php';
+[$kept, $refused] = remark_form_kept($pdo, $student_id, $session, $term, $_POST, null);
+if ($refused !== null) {
+    echo json_encode(['success' => false, 'message' => $refused]);
+    exit;
+}
+extract($kept);
 
 try {
     // Check if entry exists

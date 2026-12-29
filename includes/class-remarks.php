@@ -8,6 +8,7 @@
 require_once __DIR__ . '/result-info.php';
 require_once __DIR__ . '/result-class.php';
 require_once __DIR__ . '/class-list.php';
+require_once __DIR__ . '/head-comments.php';
 
 if (!function_exists('class_remarks_read')) {
     /** Boxes of the page: column => [name, name of the same box in result_info_read() or null for a remark]. */
@@ -84,13 +85,13 @@ if (!function_exists('class_remarks_read')) {
         return $v === false ? '' : (string) $v;
     }
 
-    /** How far each of these classes is: class id => ['pupils', 'remarks', 'no_days', 'heads']. */
+    /** How far each of these classes is: class id => ['pupils', 'remarks', 'no_days', 'heads', 'by' (head's column => written), 'main' (pupils without those of a second class)]. */
     function class_remarks_progress(PDO $pdo, array $classIds, string $session, int $term): array
     {
         $isl = class_remarks_islamiyya($pdo);
         $sectionOf = $pdo->query('SELECT id, section_id FROM classes')->fetchAll(PDO::FETCH_KEY_PAIR);
         $info = class_remarks_saved($pdo, $session, $term);
-        $out = array_fill_keys($classIds, ['pupils' => 0, 'remarks' => 0, 'no_days' => 0, 'heads' => 0]);
+        $out = array_fill_keys($classIds, ['pupils' => 0, 'remarks' => 0, 'no_days' => 0, 'heads' => 0, 'by' => array_fill_keys(array_keys(HEAD_COMMENTS), 0), 'main' => 0]);
         foreach ($pdo->query('SELECT id, class_id, `2ndClass_id` AS second_id FROM students WHERE status = 1') as $s) {
             foreach (array_unique([(int) $s['class_id'], (int) $s['second_id']]) as $c) {
                 if (!isset($out[$c])) {
@@ -103,6 +104,10 @@ if (!function_exists('class_remarks_read')) {
                 $out[$c]['pupils']++;
                 $out[$c]['remarks'] += (int) $done['remark'];
                 $out[$c]['no_days'] += (int) !$done['days'];
+                $out[$c]['main'] += (int) !$second;
+                foreach (HEAD_COMMENTS as $col => $_) {
+                    $out[$c]['by'][$col] += (int) (trim((string) ($row[$col] ?? '')) !== '' && (!$second || $col === 'islamiyya_head'));
+                }
                 $out[$c]['heads'] += (int) (trim((string) ($row[class_remark_columns($second, $islamiyya, $row)['head']] ?? '')) !== '');
             }
         }
@@ -155,8 +160,7 @@ if (!function_exists('class_remarks_read')) {
         $isl = class_remarks_islamiyya($pdo);
         $islamiyya = $isl !== '' && (string) $class['section_id'] === $isl;
         // The Head of Primary writes for the lower classes. Elsewhere the box shows only where something is in it.
-        $primary = !$islamiyya && preg_match('/nurs|prim|basic|kg|kinder|cr[eè]che|play|recept/iu', (string) $class['section'])
-            && !preg_match('/second/i', (string) $class['section']);
+        $primary = !$islamiyya && remark_section_primary((string) $class['section']);
 
         // Average and place are the broadsheet's.
         $sheet = broadsheet_build($pdo, $classId, $session, $term);
@@ -192,13 +196,17 @@ if (!function_exists('class_remarks_read')) {
 
     /**
      * Saves the boxes one pupil's row changed. $fields: column => [as it was when the page opened, as typed now].
+     * A third value may list what this page has sent for the box before without hearing whether it was saved.
      * A box somebody else has changed meanwhile is not written over: it comes back in 'changed' with what is saved now.
-     * @return array{saved: array, wrong: array, changed: array, before: array}  before = what a new text took the place of
+     * @return array{saved: array, wrong: array, changed: array, before: array}  before = column => what was there, for each box really written
      */
     function class_remark_save(PDO $pdo, int $studentId, string $session, int $term, array $fields): array
     {
         $out = ['saved' => [], 'wrong' => [], 'changed' => [], 'before' => []];
-        $norm = static fn($v): string => trim(str_replace(["\r\n", "\r"], "\n", is_scalar($v) ? (string) $v : ''));
+        $norm = static function ($v): string { // every kind of space at the ends, as in the browser
+            $v = str_replace(["\r\n", "\r"], "\n", is_scalar($v) ? (string) $v : '');
+            return preg_replace('/^[\s\p{Z}\x{FEFF}]+|[\s\p{Z}\x{FEFF}]+$/u', '', $v) ?? trim($v);
+        };
         $lock = result_info_lock($pdo, $studentId, $session, $term);
         if ($lock === null) {
             return ['wrong' => array_fill_keys(array_keys($fields), 'The server is busy. Please press Save again.')] + $out;
@@ -219,7 +227,7 @@ if (!function_exists('class_remarks_read')) {
                     $out['saved'][$col] = $now;
                     continue;
                 }
-                if ($was !== $now) {
+                if ($was !== $now && !in_array($now, array_map($norm, is_array($f[2] ?? null) ? array_slice($f[2], -20) : []), true)) {
                     $out['changed'][$col] = $now;
                     continue;
                 }
@@ -236,9 +244,7 @@ if (!function_exists('class_remarks_read')) {
                     continue;
                 }
                 $set[$col] = $new;
-                if ($now !== '') {
-                    $out['before'][$col] = $now;
-                }
+                $out['before'][$col] = $now;
             }
             if ($set) {
                 $cols = array_keys($set); // only names from CLASS_REMARK_BOXES

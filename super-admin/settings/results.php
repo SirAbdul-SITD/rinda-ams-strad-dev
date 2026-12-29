@@ -1,5 +1,5 @@
 <?php
-// Settings > Results: may teachers change results of past terms, and do parents and students see the class position.
+// Settings > Results: may teachers change results of past terms, who writes the heads' comments, and do parents and students see the class position.
 declare(strict_types=1);
 
 $pageTitle  = 'Results';
@@ -11,6 +11,7 @@ require_once __DIR__ . '/../../includes/activity-log.php';
 require_once __DIR__ . '/../../includes/admin-permissions.php';
 require_once __DIR__ . '/../../includes/result-lock.php';
 require_once __DIR__ . '/../../includes/result-summary.php';
+require_once __DIR__ . '/../../includes/head-comments.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -38,6 +39,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->prepare("INSERT INTO app_settings (name, value) VALUES ('result_show_position', ?) ON DUPLICATE KEY UPDATE value = VALUES(value)")->execute([$on ? '1' : '0']);
                 $log('Results settings changed', 'Class position for parents and students: ' . ($on ? 'shown' : 'not shown'));
                 $back('success', $on ? 'Saved. Parents and students now see the class position.' : 'Saved. Parents and students do not see the class position.');
+            case 'heads':
+                $all = $pdo->query("SELECT id, TRIM(CONCAT(first_name, ' ', last_name)) FROM staffs WHERE status = 1")->fetchAll(PDO::FETCH_KEY_PAIR);
+                $new = ['mode' => $text('mode') === 'chosen' ? 'chosen' : 'all'];
+                $say = [];
+                foreach (HEAD_COMMENTS as $col => $who) {
+                    $ids = is_array($_POST[$col] ?? null) ? array_filter($_POST[$col], 'is_scalar') : [];
+                    $new[$col] = array_values(array_intersect(array_unique(array_map('intval', $ids)), array_keys($all)));
+                    $say[] = $who . ': ' . ($new[$col] ? implode(', ', array_map(static fn($i) => $all[$i], $new[$col])) : 'the office only');
+                }
+                $before = head_comments($pdo);
+                if (!head_comments_set($pdo, $new, $text('was'))) {
+                    $back('warning', "Not saved. Somebody else has changed who writes the heads' comments since you opened this page. This is how it is now.");
+                }
+                if ($new['mode'] === 'chosen') { // tell those who were not chosen before
+                    require_once __DIR__ . '/../../includes/notices.php';
+                    foreach (HEAD_COMMENTS as $col => $who) {
+                        $fresh = array_diff($new[$col], $before['mode'] === 'chosen' ? $before[$col] : []);
+                        notice($pdo, 'duty', 'staff', $fresh, "Heads' comments", "You now write the comment of the $who on report cards. Open Class remarks.", ['staffs' => 'assessments/class-remarks.php', 'admin' => 'assessments/class-remarks.php'], 'head-' . $col);
+                    }
+                }
+                $log('Results settings changed', "Heads' comments: " . ($new['mode'] === 'all' ? 'class teachers write them too' : 'only the chosen heads. ' . implode('. ', $say)));
+                $back('success', $new['mode'] === 'all' ? "Saved. Class teachers can write the heads' comments too." : "Saved. Only the people you chose, the admins and you can write the heads' comments now. " . implode('. ', $say) . '.');
             case 'all':
                 $on = $text('on') === '1';
                 result_lock_change($pdo, static fn(array $s) => ['all' => $on] + $s);
@@ -135,7 +158,7 @@ rinda_ui_menu();
     <div class="phead">
       <div>
         <h1 class="page-title">Results</h1>
-        <p>Who can change results and attendance of past terms, and what parents and students see.</p>
+        <p>Who can change results and attendance of past terms, who writes the heads' comments, and what parents and students see.</p>
       </div>
       <div class="phead-actions"><a class="btn btn-secondary" href="grading.php">Grading</a></div>
     </div>
@@ -211,6 +234,53 @@ rinda_ui_menu();
       </div>
     </section>
 
+    <?php
+      $heads = head_comments($pdo);
+      $chosenOnly = $heads['mode'] === 'chosen';
+      // Admins can always write them, so they are not in the lists.
+      $staffList = $pdo->query("SELECT id, TRIM(CONCAT(first_name, ' ', last_name)) FROM staffs WHERE status = 1 AND COALESCE(admin, 0) <> 1 ORDER BY first_name, last_name")->fetchAll(PDO::FETCH_KEY_PAIR);
+      $where = ['school_head' => 'every class', 'primary_head' => 'nursery and primary classes', 'islamiyya_head' => 'the Islamiyyah classes'];
+    ?>
+    <section class="block" id="heads">
+      <header class="block-head"><h2>Heads' comments</h2><span class="badge badge-secondary"><?= $chosenOnly ? 'Only the heads you chose' : 'Class teachers too' ?></span></header>
+      <div class="block-body">
+        <p class="text-muted">Who may write the comments of the Head of School, Head of Primary and Head of Islamiyya on report cards. You and the admins always can.</p>
+        <form method="post" id="headsForm">
+          <?= $token ?><input type="hidden" name="action" value="heads"><input type="hidden" name="was" value="<?= $h(head_comments_mark($pdo)) ?>">
+          <div class="custom-control custom-radio mb-2">
+            <input type="radio" class="custom-control-input" id="headsAll" name="mode" value="all" <?= $chosenOnly ? '' : 'checked' ?>>
+            <label class="custom-control-label" for="headsAll">Class teachers too <small class="text-muted d-block">A class teacher writes them for the pupils of the class.</small></label>
+          </div>
+          <div class="custom-control custom-radio mb-3">
+            <input type="radio" class="custom-control-input" id="headsChosen" name="mode" value="chosen" <?= $chosenOnly ? 'checked' : '' ?>>
+            <label class="custom-control-label" for="headsChosen">Only the heads I choose <small class="text-muted d-block">Class teachers can read these comments but not write them. A head you choose finds the pupils under Assessments, Class remarks in the staff portal.</small></label>
+          </div>
+          <div id="headsWho">
+            <?php foreach (HEAD_COMMENTS as $col => $who): $picked = array_intersect_key($staffList, array_flip($heads[$col])); ?>
+              <details class="fold heads-pick" <?= $chosenOnly && !$picked ? 'open' : '' ?>>
+                <summary><span><?= $h($who) ?> <small class="text-muted d-block" data-said><?= $h($picked ? implode(', ', $picked) : 'Nobody chosen: only you and the admins') ?></small></span></summary>
+                <p class="text-muted">Writes for <?= $h($where[$col]) ?>. You can choose more than one.</p>
+                <input type="search" class="form-control mb-2" placeholder="Find a name" aria-label="Find a name for <?= $h($who) ?>">
+                <div class="heads-list">
+                  <?php foreach ($staffList as $id => $name): ?>
+                    <div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="<?= $col . '-' . (int) $id ?>" name="<?= $col ?>[]" value="<?= (int) $id ?>" <?= isset($picked[$id]) ? 'checked' : '' ?>>
+                      <label class="custom-control-label" for="<?= $col . '-' . (int) $id ?>"><?= $h($name) ?></label></div>
+                  <?php endforeach; ?>
+                  <?php if (!$staffList): ?><p class="mb-0">There are no teachers yet.</p><?php endif; ?>
+                </div>
+              </details>
+            <?php endforeach; ?>
+          </div>
+          <button type="submit" class="btn btn-primary mt-3">Save</button>
+        </form>
+      </div>
+    </section>
+    <style>
+      .heads-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:0 1rem;max-height:20rem;overflow:auto}
+      .heads-list .custom-control{min-height:44px;display:flex;align-items:center}.heads-list label{flex:1;min-height:44px;display:flex;align-items:center}
+      .heads-list .custom-control-label::before,.heads-list .custom-control-label::after{top:50%;transform:translateY(-50%)}
+    </style>
+
     <section class="block">
       <header class="block-head"><h2>Class position</h2><span class="badge badge-<?= $shown ? 'success' : 'secondary' ?>"><?= $shown ? 'On' : 'Off' ?></span></header>
       <div class="block-body">
@@ -233,6 +303,26 @@ document.getElementById('allForm').addEventListener('submit', function (e) {
   var box = document.getElementById('allOn');
   if (box.checked && !box.defaultChecked && !confirm('Teachers will be able to change the results and attendance of every past term, also those parents already have. Turn this on?')) e.preventDefault();
 });
+(function () {
+  var form = document.getElementById('headsForm'), who = document.getElementById('headsWho'), only = document.getElementById('headsChosen');
+  function show() { who.hidden = !only.checked; }
+  form.addEventListener('change', function (e) {
+    show();
+    var d = e.target.closest('.heads-pick');
+    if (!d) return;
+    d.querySelector('[data-said]').textContent = [].map.call(d.querySelectorAll(':checked'), function (c) { return c.nextElementSibling.textContent; }).join(', ') || 'Nobody chosen: only you and the admins';
+  });
+  form.addEventListener('input', function (e) {
+    if (e.target.type !== 'search') return;
+    var v = e.target.value.trim().toLowerCase();
+    [].forEach.call(e.target.closest('.heads-pick').querySelectorAll('.custom-control'), function (c) { c.style.display = c.textContent.toLowerCase().indexOf(v) < 0 ? 'none' : ''; });
+  });
+  form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.type === 'search') e.preventDefault(); });
+  form.addEventListener('submit', function (e) {
+    if (only.checked && !only.defaultChecked && !confirm('Class teachers will read the heads\u2019 comments but no longer write them. Comments that are written already stay. Turn this on?')) e.preventDefault();
+  });
+  show();
+})();
 </script>
 JS;
 require_once __DIR__ . '/../includes/foot.php';

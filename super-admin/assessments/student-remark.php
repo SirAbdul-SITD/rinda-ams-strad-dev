@@ -8,6 +8,7 @@ require_once __DIR__ . '/../../includes/result-teacher.php';
 require_once __DIR__ . '/../../includes/result-print.php';
 require_once __DIR__ . '/../../includes/result-summary.php';
 require_once __DIR__ . '/../../includes/result-lock.php';
+require_once __DIR__ . '/../../includes/head-comments.php';
 require_once __DIR__ . '/../../includes/mark-limit.php';
 
 
@@ -479,48 +480,7 @@ $GRADING = grading_scale($pdo, $session, $term);
           </button>
         </div>
         <form id="update-result-remarks" data-guard>
-          <?php foreach (['class_teacher', 'islamiyya_teacher', 'primary_head', 'islamiyya_head', 'school_head'] as $rk): // as opened, see result_remarks_merge() ?>
-            <input type="hidden" name="was[<?= $rk ?>]" value="<?= htmlspecialchars((string) ($result_info[$rk] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
-          <?php endforeach; ?>
-          <div class="modal-body">
-            <div class="row">
-              <div class="col-md-12">
-                <div class="form-group">
-                  <label for="class_teacher">Class Teacher's Comment</label>
-                  <textarea id="class_teacher" name="class_teacher"
-                    class="form-control"><?= htmlspecialchars((string) ($result_info['class_teacher'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
-                </div>
-              </div>
-              <div class="col-md-12">
-                <div class="form-group">
-                  <label for="islamiyya_teacher">Islamiyya Teacher's Comment</label>
-                  <textarea id="islamiyya_teacher" name="islamiyya_teacher"
-                    class="form-control"><?= htmlspecialchars((string) ($result_info['islamiyya_teacher'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
-                </div>
-              </div>
-              <div class="col-md-12">
-                <div class="form-group">
-                  <label for="primary_head">Head Of Primary's Comment</label>
-                  <textarea id="primary_head" name="primary_head"
-                    class="form-control"><?= htmlspecialchars((string) ($result_info['primary_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
-                </div>
-              </div>
-              <div class="col-md-12">
-                <div class="form-group">
-                  <label for="islamiyya_head">Head Of Islamiyya's Comment</label>
-                  <textarea id="islamiyya_head" name="islamiyya_head"
-                    class="form-control"><?= htmlspecialchars((string) ($result_info['islamiyya_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
-                </div>
-              </div>
-              <div class="col-md-12">
-                <div class="form-group">
-                  <label for="school_head">Head Of School Comment</label>
-                  <textarea id="school_head" name="school_head"
-                    class="form-control"><?= htmlspecialchars((string) ($result_info['school_head'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
-                </div>
-              </div>
-            </div>
-          </div>
+          <?= remark_form_html($pdo, $student ?: [], $result_info ?: null, null) ?>
           <input type="hidden" name="student_id" value="<?= htmlspecialchars((string) $id, ENT_QUOTES, 'UTF-8') ?>">
           <input type="hidden" name="session" value="<?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?>">
           <input type="hidden" name="term" value="<?= htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') ?>">
