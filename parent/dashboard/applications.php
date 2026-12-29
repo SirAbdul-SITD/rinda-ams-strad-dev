@@ -20,7 +20,9 @@ try {
   $sql = "SELECT a.*, CONCAT(a.student_firstName, ' ', a.student_lastName) AS student_name, CONCAT(a.father_firstName, ' ', a.father_lastName) AS father_name, CONCAT(a.mother_firstName, ' ', a.mother_lastName) AS mother_name, c.class
     FROM applications a
     LEFT JOIN classes c ON a.class_id = c.id WHERE a.email = :email OR a.email = ''";
-  $stmt = $pdo->prepare($sql);
+  $before = array_keys(parent_app_remembered($pdo, (int) $user_id)); // also those made with an address the account had before
+  $before = $before ? ' OR a.ref IN (' . implode(',', array_map(fn($r) => $pdo->quote((string) $r), $before)) . ')' : '';
+  $stmt = $pdo->prepare($sql . $before);
   $stmt->bindParam('email', $user_email);
   $stmt->execute();
   // The email alone is not proof (anyone can register with any address).
