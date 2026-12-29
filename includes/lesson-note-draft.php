@@ -96,6 +96,18 @@ if (!function_exists('lnd_ready')) {
         return $r ? $r + ['fields' => lnd_fields(json_decode((string) $r['data'], true) ?: [])] : null;
     }
 
+    /** The lesson note (still there) that the text of this key went into, or 0. */
+    function lnd_saved_in(PDO $pdo, string $key, int $teacherId): int
+    {
+        if (!preg_match('/^[a-f0-9]{32}$/D', $key) || !lnd_ready($pdo)) {
+            return 0;
+        }
+        $st = $pdo->prepare("SELECT n.id FROM lesson_note_drafts d JOIN lesson_notes n ON n.id = d.note_id AND n.teacher_id = d.teacher_id
+              WHERE d.draft_key = ? AND d.teacher_id = ? AND d.state = 'saved'");
+        $st->execute([$key, $teacherId]);
+        return (int) $st->fetchColumn();
+    }
+
     /** This teacher's unfinished notes, newest first; $noteId: only what was typed for that note. */
     function lnd_list(PDO $pdo, int $teacherId, ?int $noteId = null): array
     {

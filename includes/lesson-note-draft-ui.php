@@ -111,9 +111,16 @@ if (!function_exists('lnd_ui_who')) {
         return '<div class="alert alert-warning ln-noprint">You typed changes ' . asg_h(lnd_ui_when((string) $rows[0]['updated_at'])) . ' that are not in this note. ' . $go . '</div>';
     }
 
-    /** Before the page starts: text typed for a note that is approved by now opens as a new note. */
+    /**
+     * Before the page starts: text typed for a note that is approved by now opens as a new note. Text that is in a note by
+     * now (Back after Save) opens that note, so that pressing Save there makes no second one.
+     */
     function lnd_ui_before(PDO $pdo, array $v): void
     {
+        $key = $v['kind'] === 'staff' && isset($_GET['new']) && is_string($_GET['draft'] ?? null) ? $_GET['draft'] : '';
+        if ($key !== '' && ($id = lnd_saved_in($pdo, $key, (int) $v['id']))) {
+            ln_ui_go($v['self'] . '?edit=' . $id);
+        }
         $n = $v['kind'] === 'staff' && isset($_GET['edit']) && is_scalar($_GET['edit']) ? ln_get($pdo, (int) $_GET['edit']) : null;
         if ($n && ln_ui_owner($v, $n) && $n['status'] === 'approved' && ($has = lnd_ui_has($pdo, $v, $n))) {
             ln_ui_go($v['self'] . '?new=1&draft=' . $has['draft_key']);
