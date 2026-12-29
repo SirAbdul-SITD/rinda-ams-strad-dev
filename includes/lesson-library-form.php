@@ -15,6 +15,9 @@ if (!function_exists('lib_form_open')) {
         $out = ['id' => '', 'fields' => [], 'banner' => ''];
         if ($typed || $draft) {
             $out['id'] = lib_id($typed ? $typed['library_id'] ?? '' : (json_decode((string) $draft['data'], true) ?: [])['library_id'] ?? '');
+            if ($out['id'] === '' && !$n && !empty($draft['note_id'])) { // changes typed for an approved note go on as a new one: with its diagrams
+                $out['id'] = lib_origin_id($pdo, (int) $draft['note_id']);
+            }
             return $out;
         }
         if ($n || !isset($_GET['library']) || !lib_open($pdo)) {
@@ -104,6 +107,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!box('duration').value.trim() || box('duration').value === minutes) box('duration').value = minutes = d.fields.duration || ''; /* typed minutes stay */
     if (!w.value) { t.value = d.term; w.value = d.week; }
     from.value = d.id;
+    if (window.rindaFigs) rindaFigs(d.figures);
     filled = state();
     form.dispatchEvent(new Event('input', { bubbles: true }));
     say.textContent = 'Filled in. Read it through and make it fit your class.';

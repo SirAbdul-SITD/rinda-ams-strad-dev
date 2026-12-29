@@ -2017,5 +2017,13 @@ CREATE TABLE IF NOT EXISTS lesson_note_origins (
   note_id INT NOT NULL PRIMARY KEY,
   library_id VARCHAR(80) NOT NULL,
   text_mark CHAR(32) NOT NULL,
-  made_at DATETIME NOT NULL
+  made_at DATETIME NOT NULL,
+  no_figures TINYINT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- 1: the teacher took the diagrams of the ready-made note off this lesson note.
+SET @rinda_has_column := (SELECT COUNT(*) FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'lesson_note_origins' AND COLUMN_NAME = 'no_figures');
+SET @rinda_sql := IF(@rinda_has_column = 0, 'ALTER TABLE lesson_note_origins ADD COLUMN no_figures TINYINT NOT NULL DEFAULT 0', 'SELECT 1');
+PREPARE rinda_stmt FROM @rinda_sql;
+EXECUTE rinda_stmt;
+DEALLOCATE PREPARE rinda_stmt;

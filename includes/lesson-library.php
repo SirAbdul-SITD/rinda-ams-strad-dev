@@ -4,7 +4,8 @@
  *
  * Files: includes/data/lesson-notes/<level>-<subject>.json, level p1 to p6, j1 to j3, s1 to s3, about 30 notes each:
  *   {level, subject, names: [what schools call the subject], notes: [{id, term, week, topic, subtopic, minutes, covers, objectives, ...}]}
- * index.json has only what a list needs; includes/lesson-library-index.php makes it. A page reads the index and at most one file.
+ * index.json has only what a list needs; includes/lesson-library-index.php makes it. A page reads the index and at most one file,
+ * and the drawings of that one, <level>-<subject>.figures.json (lesson-library-figures.php).
  * A file or note that is not right is left out, so a mistake in one never stops the rest.
  *
  * Nothing here is a teacher's note until the teacher saves it: then it is an ordinary row of lesson_notes, by the same rules.
@@ -14,6 +15,7 @@
  */
 require_once __DIR__ . '/lesson-library-on.php';
 require_once __DIR__ . '/lesson-notes.php';
+require_once __DIR__ . '/lesson-library-figures.php';
 
 if (!function_exists('lib_index')) {
     define('LIB_LEVELS', ['p1' => 'Primary 1', 'p2' => 'Primary 2', 'p3' => 'Primary 3', 'p4' => 'Primary 4', 'p5' => 'Primary 5', 'p6' => 'Primary 6',
@@ -75,6 +77,11 @@ if (!function_exists('lib_index')) {
             foreach (array_keys(LN_SECTIONS) as $k) {
                 $one[$k] = $text($k);
             }
+            $bad = [];
+            $one['figures'] = lib_figures_said($n['figures'] ?? [], $bad);
+            foreach ($bad as $x) {
+                $wrong[] = "$id $x";
+            }
             $notes[$id] = $one;
         }
         if (!$notes) {
@@ -86,7 +93,7 @@ if (!function_exists('lib_index')) {
         return $done[$key] = ['key' => $key, 'level' => $level, 'subject' => $subject, 'names' => $names, 'notes' => $notes, 'wrong' => $wrong];
     }
 
-    /** What the index says: [file key => ['level', 'subject', 'names', 'notes' => [id => [term, week, topic, subtopic]]]], by class and subject. */
+    /** What the index says: [file key => ['level', 'subject', 'names', 'notes' => [id => [term, week, topic, subtopic, number of figures]]]], by class and subject. */
     function lib_index(): array
     {
         static $out = null;
@@ -106,8 +113,8 @@ if (!function_exists('lib_index')) {
             }
             $notes = [];
             foreach ($f['notes'] as $n) {
-                if (is_array($n) && count($n) === 5 && array_filter($n, 'is_scalar') === $n && lib_id($n[0] ?? '') !== '') {
-                    $notes[$n[0]] = [(int) $n[1], (int) $n[2], (string) $n[3], (string) $n[4]];
+                if (is_array($n) && in_array(count($n), [5, 6], true) && array_filter($n, 'is_scalar') === $n && lib_id($n[0] ?? '') !== '') {
+                    $notes[$n[0]] = [(int) $n[1], (int) $n[2], (string) $n[3], (string) $n[4], (int) ($n[5] ?? 0)];
                 }
             }
             if ($notes) {
@@ -130,6 +137,12 @@ if (!function_exists('lib_index')) {
             if ($key === 'index') {
                 continue;
             }
+            if (substr($key, -8) === '.figures') { // drawings, not notes
+                if (!is_file(LIB_DIR . '/' . substr($key, 0, -8) . '.json')) {
+                    $said[] = "$key.json is left out: there are no notes for it";
+                }
+                continue;
+            }
             $f = lib_file($key, $why);
             if (!$f) {
                 $said[] = "$key.json is left out: " . ($why ?? 'the name of the file is not right');
@@ -138,7 +151,8 @@ if (!function_exists('lib_index')) {
             foreach ($f['wrong'] as $w) {
                 $said[] = "$key.json: $w is left out";
             }
-            $notes = array_map(static fn($n) => [$n['id'], $n['term'], $n['week'], $n['topic'], $n['subtopic']], array_values($f['notes']));
+            $figs = lib_figures_count($f, $said);
+            $notes = array_map(static fn($n) => [$n['id'], $n['term'], $n['week'], $n['topic'], $n['subtopic'], $figs[$n['id']]], array_values($f['notes']));
             $lines[] = json_encode($key) . ':' . json_encode(['subject' => $f['subject'], 'names' => $f['names'], 'notes' => $notes], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         }
         return "{\"files\":{\n" . implode(",\n", $lines) . "\n}}\n";
@@ -285,7 +299,8 @@ if (!function_exists('lib_index')) {
                     note_id INT NOT NULL PRIMARY KEY,
                     library_id VARCHAR(80) NOT NULL,
                     text_mark CHAR(32) NOT NULL,
-                    made_at DATETIME NOT NULL
+                    made_at DATETIME NOT NULL,
+                    no_figures TINYINT NOT NULL DEFAULT 0
                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
                 return $there = true;
             } catch (Throwable $e) {
@@ -369,6 +384,17 @@ if (!function_exists('lib_index')) {
         $st->execute([(int) $note['id']]);
         $mark = $st->fetchColumn();
         return $mark === false ? '' : ($mark === lib_mark($note) ? 'same' : 'changed');
+    }
+
+    /** The ready-made note a lesson note began as, or ''. */
+    function lib_origin_id(PDO $pdo, int $noteId): string
+    {
+        if (!lib_ready($pdo)) {
+            return '';
+        }
+        $st = $pdo->prepare('SELECT library_id FROM lesson_note_origins WHERE note_id = ?');
+        $st->execute([$noteId]);
+        return lib_id($st->fetchColumn());
     }
 
     function lib_origin_gone(PDO $pdo, int $noteId): void

@@ -168,6 +168,14 @@ if (!function_exists('ln_ui_post')) {
                 ln_ui_flash($a === 'submit' ? 'Sent for approval.' : 'Withdrawn. It is a draft again.');
                 ln_ui_go($back);
             }
+            if ($a === 'figures_off' || $a === 'figures_on') {
+                if (!ln_ui_owner($v, $note)) {
+                    throw new RuntimeException('Only the teacher who wrote it can do that.');
+                }
+                lib_figures_set($pdo, $id, $a === 'figures_on');
+                ln_ui_flash($a === 'figures_on' ? 'The diagrams are back.' : 'The diagrams are off this note. You can put them back here.');
+                ln_ui_go($back);
+            }
             if ($a === 'delete') {
                 if (!ln_ui_owner($v, $note) && !ln_ui_admin($v)) {
                     throw new RuntimeException('You cannot delete this note.');
@@ -521,6 +529,11 @@ if (!function_exists('ln_ui_post')) {
         $subjects = asg_subjects($pdo, (int) $v['id']);
         $lib = lib_form_open($pdo, $v, $n, $d, $open['draft'], $subjects);
         $val = $lib['fields'] + $val;
+        $figs = $n ? lib_figures_of($pdo, (int) $n['id']) : ['figures' => [], 'off' => false];
+        $fixed = $figs['figures'] !== [];
+        if (!$fixed && $lib['id'] !== '') {
+            $figs['figures'] = lib_figures(lib_note($lib['id']));
+        }
         // Scheme topics for the teacher's subjects, so choosing a week fills the topic.
         $scheme = [];
         if ($subjects) {
@@ -577,7 +590,9 @@ if (!function_exists('ln_ui_post')) {
         <?php endif; ?>
         <?php foreach (LN_SECTIONS as $k => [$label, $ph]): ?>
           <div class="form-group"><label for="ln_<?= $k ?>"><?= asg_h($label) ?><?= in_array($k, ['objectives', 'presentation'], true) ? '' : ' <span class="text-muted small">(optional)</span>' ?></label>
-            <textarea class="form-control" id="ln_<?= $k ?>" name="<?= $k ?>" rows="<?= $k === 'presentation' ? 8 : 3 ?>" placeholder="<?= asg_h($ph) ?>"><?= asg_h($val[$k] ?? '') ?></textarea></div>
+            <?php if ($k === 'presentation'): ?><div class="lib-figs-by<?= $figs['figures'] ? ' has-figs' : '' ?>"><?php endif; ?>
+            <textarea class="form-control" id="ln_<?= $k ?>" name="<?= $k ?>" rows="<?= $k === 'presentation' ? 8 : 3 ?>" placeholder="<?= asg_h($ph) ?>"><?= asg_h($val[$k] ?? '') ?></textarea><?php if ($k === 'presentation'): ?>
+            <?= lib_fig_form($figs['figures'], $fixed && $figs['off'], $fixed) ?></div><?php endif; ?></div>
         <?php endforeach; ?>
       </div>
       <div class="card-footer form-actions is-sticky"><?= lnd_ui_sign() ?>
@@ -665,6 +680,8 @@ function lnReady() {
                 $n[$k] = cur_clean((string) $n[$k]);
             }
         }
+        $figs = lib_figures_of($pdo, $id);
+        $places = $figs['off'] ? [] : lib_fig_places($n, $figs['figures']);
         ob_start(); ?>
 <style>@media print{.sidebar-left,.topnav,.ln-noprint,.alert{display:none!important}.main-content{margin:0!important;padding:0!important}.card{box-shadow:none!important;border:0!important}}</style>
 <div class="container-fluid">
@@ -698,9 +715,10 @@ function lnReady() {
         <tr><th class="pl-0">Term / week</th><td>Term <?= (int) $n['term'] ?>, week <?= (int) $n['week'] ?><?= $n['session'] ? ' (' . asg_h($n['session']) . ')' : '' ?></td><th>Duration</th><td><?= asg_h($n['duration'] ?: '–') ?></td></tr>
         <tr><th class="pl-0">Teacher</th><td colspan="3"><?= asg_h($n['teacher'] ?: '–') ?></td></tr>
       </table>
-      <?php foreach (LN_SECTIONS as $k => [$label]): if (trim((string) $n[$k]) === '') continue; ?>
+      <?= $owner && $figs['figures'] ? lib_fig_kit() . lib_fig_switch(count($figs['figures']), $figs['off'], $hid) : ($places ? lib_fig_kit() : '') ?>
+      <?php foreach (LN_SECTIONS as $k => [$label]): if (trim((string) $n[$k]) === '' && empty($places[$k])) continue; ?>
         <h4 class="h6 text-uppercase text-muted mt-3 mb-1"><?= asg_h($label) ?></h4>
-        <div style="white-space:pre-wrap"><?= asg_h($n[$k]) ?></div>
+        <?= lib_fig_text((string) $n[$k], $places[$k] ?? []) . "\n" ?>
       <?php endforeach; ?>
       <?php if ($n['reviewed_at']): ?>
         <hr><div class="small"><strong><?= $n['status'] === 'approved' ? 'Approved' : ($n['status'] === 'returned' ? 'Returned' : 'Last reviewed') ?></strong> by <?= asg_h($n['reviewer_name'] ?: 'the school') ?> on <?= asg_h(date('j M Y', strtotime((string) $n['reviewed_at']))) ?>
