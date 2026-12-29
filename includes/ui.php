@@ -415,7 +415,7 @@ if (!function_exists('rinda_ui_head')) {
 <?php endif; ?>
     <span class="rtop-page"><?= ui_e($title !== '' ? $title : ui_school_name()) ?></span>
   </div>
-  <button type="button" class="rtop-search" data-palette aria-label="Search or jump to a page"<?= ui_here()['portal'] === 'student' ? ' data-none="Try the name of a page, for example Homework."' : '' ?>><i class="fe fe-search" aria-hidden="true"></i><span>Search or jump to…</span><kbd>Ctrl K</kbd></button>
+  <button type="button" class="rtop-search" data-palette aria-label="Search or jump to a page"<?= ui_here()['portal'] === 'student' ? ' data-hint="Homework, tests, books, pages…" data-none="Try a word of the title, a subject or the name of a page."' : '' ?>><i class="fe fe-search" aria-hidden="true"></i><span>Search or jump to…</span><kbd>Ctrl K</kbd></button>
   <a class="rtop-btn rtop-panel" href="#" role="button" data-toggle="modal" data-target=".modal-shortcut" aria-label="Control Panel" title="Control Panel"><i class="fe fe-grid" aria-hidden="true"></i></a>
   <a class="rtop-btn rtop-mode" href="#" id="modeSwitcher" role="button" aria-label="Switch between light and dark"><i class="fe fe-moon" aria-hidden="true"></i><i class="fe fe-sun" aria-hidden="true"></i></a>
   <a class="rtop-btn nav-notif" href="#" role="button" data-toggle="modal" data-target=".modal-notif" aria-label="Notifications"><i class="fe fe-bell" aria-hidden="true"></i><?= ui_bell_dot() ?></a>

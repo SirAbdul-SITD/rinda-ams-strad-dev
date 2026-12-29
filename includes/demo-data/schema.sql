@@ -1065,6 +1065,26 @@ CREATE TABLE `groups` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `homework_drafts` (
+  `assignment_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `answer` mediumtext NOT NULL,
+  `stamp` varchar(20) NOT NULL,
+  `saved_at` datetime NOT NULL,
+  PRIMARY KEY (`assignment_id`,`student_id`),
+  KEY `idx_student` (`student_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `homework_photos` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `submission_id` int(11) NOT NULL,
+  `place` tinyint(4) NOT NULL,
+  `file_path` varchar(255) NOT NULL,
+  `file_name` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_submission` (`submission_id`,`place`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `hostel_members` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `student_id` int(11) unsigned NOT NULL,
@@ -2069,6 +2089,13 @@ CREATE TABLE `practice_rounds` (
   `finished_at` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `idx_student` (`student_id`,`finished_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `practice_subjects` (
+  `student_id` int(11) NOT NULL,
+  `subjects` text NOT NULL,
+  `saved_at` datetime NOT NULL,
+  PRIMARY KEY (`student_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `product_categories` (

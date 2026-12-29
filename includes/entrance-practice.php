@@ -268,10 +268,16 @@ function ce_parent_block(PDO $pdo, array $child): string
     if ((int) ($child['status'] ?? 0) !== 1 || !ce_open($pdo, $child)) {
         return '';
     }
-    $s = ce_summary(ce_history($pdo, (int) $child['id']));
-    $out = '<section class="block" id="entrance"><header class="block-head"><h2>Common Entrance practice</h2>' . ($s['rounds'] ? '<p>' . ce_n($s['month'], 'round') . ' in the last 30 days</p>' : '') . '</header>';
+    return ce_parent_html($child, ce_history($pdo, (int) $child['id']), 'entrance', 'Common Entrance practice', 'can practise for the National Common Entrance in the student portal, under Common Entrance.');
+}
+
+/** The block itself, also for the exam practice of JSS and SS. $can: "can practise ... in the student portal." */
+function ce_parent_html(array $child, array $rounds, string $id, string $title, string $can): string
+{
+    $s = ce_summary($rounds);
+    $out = '<section class="block" id="' . $id . '"><header class="block-head"><h2>' . $title . '</h2>' . ($s['rounds'] ? '<p>' . ce_n($s['month'], 'round') . ' in the last 30 days</p>' : '') . '</header>';
     if (!$s['rounds']) {
-        return $out . '<div class="block-body"><p class="mb-0">' . sp_h(trim((string) $child['firstName'])) . ' can practise for the National Common Entrance in the student portal, under Common Entrance. Nothing has been practised yet.</p></div></section>';
+        return $out . '<div class="block-body"><p class="mb-0">' . sp_h(trim((string) $child['firstName'])) . ' ' . $can . ' Nothing has been practised yet.</p></div></section>';
     }
     $out .= '<div class="block-body pb-3"><p class="mb-0">Last practised ' . sp_h(cbt_when($s['last'])) . '. ' . ce_n($s['questions'], 'question') . ' so far, ' . $s['percent'] . '% right. This does not count for the report card.</p></div><ul class="rows">';
     foreach ($s['parts'] as $name => $p) {
@@ -284,11 +290,11 @@ function ce_parent_block(PDO $pdo, array $child): string
     return $out . '</section>';
 }
 
-/** Every topic practised, part by part, weakest first. */
-function ce_topics_html(array $summary): string
+/** Every topic practised, part by part, weakest first. $banks: the parts, or the subjects of the exam practice. */
+function ce_topics_html(array $summary, ?array $banks = null): string
 {
     $out = '<section class="block"><header class="block-head"><h2>Topics</h2><p>The last 10 questions of each</p></header><div class="block-body">';
-    foreach (ce_banks() as $file => $b) {
+    foreach ($banks ?? ce_banks() as $file => $b) {
         if (empty($summary['topics'][$file])) {
             continue;
         }

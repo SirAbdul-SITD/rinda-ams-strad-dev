@@ -488,6 +488,12 @@ if (!function_exists('sp_ready')) {
                 $items[] = ['label' => 'Common Entrance practice', 'href' => ['super-admin' => 'lms/entrance.php', 'admin' => 'academics/entrance.php', 'staffs' => 'assessments/entrance.php'][$portal], 'icon' => 'target'];
             }
         }
+        if ($part === 'learning' && sp_feature($pdo, 'practice')) {
+            require_once __DIR__ . '/practice-view.php';
+            if (pr_classes($pdo, $staff ? $userId : null)) {
+                $items[] = ['label' => 'Exam practice', 'href' => ['super-admin' => 'lms/practice.php', 'admin' => 'academics/practice.php', 'staffs' => 'assessments/practice.php'][$portal], 'icon' => 'target'];
+            }
+        }
         if ($part === 'learning' && sp_feature($pdo, 'library') && (!$staff || sp_is_librarian($pdo, $userId))) {
             array_push($items, ['heading' => 'Library'], ['label' => 'Library', 'href' => $portal === 'super-admin' ? 'lms/library.php' : 'academics/library.php', 'icon' => 'book']);
         }

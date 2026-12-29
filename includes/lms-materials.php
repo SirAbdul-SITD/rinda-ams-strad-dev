@@ -263,9 +263,9 @@ if (!function_exists('lms_ensure')) {
     }
 
     /** Files a student may see: those shown to students, of the student's own classes or of no class (whole school). */
-    function lms_student_files(PDO $pdo, array $student, ?int $onlyId = null): array
+    function lms_student_files(PDO $pdo, array $student, ?int $onlyId = null, string $columns = 'f.*'): array
     {
-        $st = $pdo->prepare("SELECT f.* FROM files f WHERE f.for_students = 1
+        $st = $pdo->prepare("SELECT $columns FROM files f WHERE f.for_students = 1
                 AND (f.class IS NULL OR TRIM(f.class) = '' OR TRIM(f.class) IN (SELECT TRIM(c.class) FROM classes c WHERE c.id IN (?, ?)))"
             . ($onlyId !== null ? ' AND f.id = ?' : '') . ' ORDER BY f.subject, f.uploaded_at DESC, f.id DESC');
         $st->execute(array_merge([(int) $student['class_id'], (int) $student['2ndClass_id']], $onlyId !== null ? [$onlyId] : []));

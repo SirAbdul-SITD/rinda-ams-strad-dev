@@ -13,13 +13,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $say = 'Something went wrong. Please try again.';
     $limit = csrf_post_too_large();
     $row = daily_homework($pdo, $student, $id);
-    // What was written stays in the form until it is handed in: also after an error, and when work is taken back.
-    $keep = static function (array $new) use ($id): void {
-        $_SESSION['hw_draft'][$id] = $new + ($_SESSION['hw_draft'][$id] ?? []);
+    // What was written stays in the form until it is handed in: also after an error, and when work is taken back. Never the words of somebody who used this phone before.
+    $same = !isset($_POST['who']) || $text('who') === (string) $user_id;
+    $keep = static function (array $new) use ($id, $same): void {
+        if ($same) {
+            $_SESSION['hw_draft'][$id] = $new + ($_SESSION['hw_draft'][$id] ?? []);
+        }
     };
+    $seen = isset($_POST['seen']) ? $text('seen') : null;
     if ($limit !== '') {
-        $say = 'That file is too large: this server accepts at most ' . $limit . '. Please choose a smaller file. Nothing was handed in.';
-    } elseif (!csrf_ok()) {
+        $say = 'That is too large: this server accepts at most ' . $limit . ' at a time. Please choose fewer photos or a smaller file. Nothing was handed in.';
+    } elseif (!csrf_ok() || !$same) {
         $say = 'Your session expired. Please try again.';
     } elseif (!$row) {
         $say = 'That homework is not available.';
@@ -28,22 +32,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($text('action') === 'take-back') {
                 $old = asg_submission($pdo, $id, $user_id);
                 $oldText = $old ? asg_typed_text($old) : null; // read first: the file goes
-                asg_unsubmit($pdo, $row, $user_id);
-                if ($old) {
-                    $keep(['how' => $oldText !== null ? 'type' : 'file', 'note' => (string) $old['note']] + ($oldText !== null ? ['answer' => $oldText] : []));
+                $typedBefore = $oldText !== null;
+                hw_take_back($pdo, $row, $user_id, $seen, true);
+                $_SESSION['hw_draft'][$id] = $old ? ['how' => $typedBefore ? 'type' : 'file', 'note' => (string) $old['note']] : [];
+                if ($typedBefore && !isset(hw_drafts($pdo, $user_id)[$id])) {
+                    $keep(['answer' => $oldText]); // no table for drafts
                 }
-                $say = 'You took your work back. ' . ($oldText !== null ? 'Your answer is still in the box below. ' : '') . 'Hand it in again before ' . ($row['due_date'] ? date('l j F', strtotime($row['due_date'])) . ' ends.' : 'your teacher marks it.');
-                if ($row['due_date'] && $row['due_date'] < date('Y-m-d')) {
-                    $say = 'You took your work back. ' . ($oldText !== null ? 'Your answer is still in the box below. ' : '') . 'The due date has passed, so hand it in again soon.';
-                }
+                $say = 'You took your work back. ' . ($typedBefore ? 'Your answer is still in the box below, as a draft. ' : '')
+                    . ($row['due_date'] && $row['due_date'] < date('Y-m-d') ? 'The due date has passed, so hand it in again soon.'
+                        : 'Hand it in again before ' . ($row['due_date'] ? date('l j F', strtotime($row['due_date'])) . ' ends.' : 'your teacher marks it.'));
             } else {
                 if ($text('how') === 'type' && trim($typed) === '') {
                     throw new RuntimeException('Type your answer first.');
                 }
-                if (($problem = asg_file_problem($_FILES['work'] ?? null)) !== null) {
-                    throw new RuntimeException($problem);
-                }
-                asg_submit($pdo, $row, $user_id, null, $_FILES['work'] ?? null, $text('note'), $typed);
+                hw_hand_in($pdo, $row, $user_id, null, ['files' => $text('how') === 'type' ? [] : hw_uploads(), 'order' => $text('how') === 'type' ? '' : $text('order'),
+                    'note' => $text('note'), 'typed' => $typed, 'seen' => $seen]);
                 unset($_SESSION['hw_draft'][$id]);
                 $say = 'Handed in. Your teacher can see it now.';
             }
@@ -76,10 +79,10 @@ foreach (asg_for_student($pdo, $student) as $a) {
 }
 $fmt = static fn($n): string => rtrim(rtrim(number_format((float) $n, 2, '.', ''), '0'), '.');
 $noFiles = demo_active(); // the demo refuses uploads: offer typing first
-$limit = upload_words(upload_most(ASG_MAX_BYTES));
+$drafts = hw_drafts($pdo, $user_id);
 
 /** One homework: the line to tap, and under it the instructions, the mark and the form to hand in. */
-$item = static function (array $a, string $group) use ($pdo, $user_id, $said, $fmt, $noFiles, $limit): string {
+$item = static function (array $a, string $group) use ($pdo, $user_id, $said, $fmt, $noFiles, $drafts): string {
     $id = (int) $a['id'];
     $late = $a['due_date'] && $a['due_date'] < date('Y-m-d');
     [$due, $tone] = asg_due($a['due_date']);
@@ -92,15 +95,20 @@ $item = static function (array $a, string $group) use ($pdo, $user_id, $said, $f
     }
     $mine = $said && $said[0] === $id ? $said : null;
     $sub = $a['sub_id'] ? asg_submission($pdo, $id, $user_id) : null;
+    $files = $sub ? hw_files($pdo, $sub) : [];
+    $saved = $drafts[$id] ?? null;
     $typed = $sub ? asg_typed_text($sub) : null;
     $byMe = $sub && !$sub['parent_id'];
     $kept = $_SESSION['hw_draft'][$id] ?? [];
-    $draft = (string) ($kept['answer'] ?? $typed);
+    $draft = (string) ($kept['answer'] ?? $saved['answer'] ?? $typed);
     $type = isset($kept['how']) ? $kept['how'] === 'type' : $draft !== '' || $noFiles;
-    $hidden = '<input type="hidden" name="csrf_token" value="' . sp_h($_SESSION['csrf_token']) . '"><input type="hidden" name="id" value="' . $id . '">';
+    $change = $group !== 'marked' && $a['my_status'] !== 'excused';
+    $hasDraft = $change && $saved; // saved, not handed in
+    $hidden = '<input type="hidden" name="csrf_token" value="' . sp_h($_SESSION['csrf_token']) . '"><input type="hidden" name="id" value="' . $id . '">'
+        . '<input type="hidden" name="who" value="' . (int) $user_id . '"><input type="hidden" name="seen" value="' . hw_seen($sub, $files) . '">';
     ob_start(); ?>
 <details class="fold hw" id="hw<?= $id ?>"<?= $mine ? ' open' : '' ?>>
-  <summary><span class="row-main"><strong><?= sp_h($a['title']) ?></strong><small><?= sp_h(trim((string) $a['subject'])) ?></small></span><span class="badge badge-<?= $tone ?>"><?= sp_h($due) ?></span></summary>
+  <summary><span class="row-main"><strong><?= sp_h($a['title']) ?></strong><small><?= sp_h(trim((string) $a['subject'])) ?></small></span><?php if ($change): ?><span class="badge badge-secondary hw-has-draft"<?= $hasDraft ? '' : ' hidden' ?>>Draft</span><?php endif; ?><span class="badge badge-<?= $tone ?>"><?= sp_h($due) ?></span></summary>
   <?php if ($mine): ?><div class="alert alert-<?= sp_h($mine[2]) ?>" role="status"><?= sp_h($mine[1]) ?></div><?php endif; ?>
   <p class="text-muted small mb-2"><?= sp_h(implode(' · ', array_filter([trim((string) $a['teacher']), $a['due_date'] ? 'Due ' . date('l j F', strtotime($a['due_date'])) : 'No due date', 'Marked out of ' . (int) $a['max_score']]))) ?></p>
   <div class="hw-text"><?= sp_h($a['description']) ?></div>
@@ -118,10 +126,11 @@ $item = static function (array $a, string $group) use ($pdo, $user_id, $said, $f
     <div class="hw-box">
       <div><i class="fe fe-check-circle" aria-hidden="true"></i> <?= $byMe ? 'You handed this in' : 'Your parent handed this in' ?> on <?= sp_h(date('D j M, g:ia', strtotime((string) $sub['submitted_at']))) ?></div>
       <?php if ($typed !== null): ?><div class="hw-text hw-typed"><?= sp_h($typed) ?></div>
+      <?php elseif (count($files) > 1): ?><details class="hw-photos"><summary>See the <?= count($files) ?> photos</summary><?= hw_photos_html($files, 'homework-file.php?id=' . $id . '&mine=1&photo=') ?></details>
       <?php else: ?><a class="hw-open" href="homework-file.php?id=<?= $id ?>&amp;mine=1" target="_blank" rel="noopener"><?= sp_h($sub['file_name'] ?: 'Open the file') ?></a><?php endif; ?>
       <?php if ((string) $sub['note'] !== ''): ?><div class="text-muted hw-text">Note: <?= sp_h($sub['note']) ?></div><?php endif; ?>
       <?php if ($group !== 'marked'): ?>
-        <form method="post" action="homework.php?hw=<?= $id ?>" autocomplete="off" class="mt-2" onsubmit="return confirm('<?= $typed !== null ? 'Take this work back? Your teacher will no longer see it. Your answer stays in the box until you sign out, so change it and hand it in again now.' : 'Take this file back? Your teacher will no longer see it, and it is removed from here. You will need to choose it again.' ?>')"><?= $hidden ?><button class="btn btn-secondary" name="action" value="take-back">Take back</button></form>
+        <form method="post" action="homework.php?hw=<?= $id ?>" autocomplete="off" class="mt-2" onsubmit="return confirm('<?= $typed !== null && $hasDraft ? 'Take back what you handed in? Your teacher will no longer see it, and it is removed. Your changed answer stays in the box below. To send that one, use Hand in.' : ($typed !== null ? 'Take this work back? Your teacher will no longer see it. Your answer stays in the box as a draft, so change it and hand it in again.' : (count($files) > 1 ? 'Take these photos back? Your teacher will no longer see them, and they are removed from here. To change them, use Change what you handed in.' : 'Take this file back? Your teacher will no longer see it, and it is removed from here. You will need to choose it again.')) ?>')"><?= $hidden ?><button class="btn btn-secondary" name="action" value="take-back">Take back</button></form>
       <?php endif; ?>
     </div>
   <?php elseif ($group === 'handed'): ?>
@@ -129,8 +138,9 @@ $item = static function (array $a, string $group) use ($pdo, $user_id, $said, $f
   <?php endif; ?>
   <?php if ($group !== 'marked' && $a['my_status'] !== 'excused'): ?>
     <?php if ($group === 'todo' && $late): ?><p class="mt-3 mb-0">The due date has passed. You can still hand it in, and your teacher will see that it is late.</p><?php endif; ?>
-    <?php if ($group === 'handed'): ?><details class="fold mt-3"<?= $kept || ($mine && $mine[2] === 'danger') ? ' open' : '' ?>><summary><?= $sub ? 'Change what you handed in' : 'Hand in online too' ?></summary><?php endif; ?>
-    <form method="post" action="homework.php?hw=<?= $id ?>" enctype="multipart/form-data" autocomplete="off" class="hw-form" data-guard="links">
+    <?php if ($group === 'handed'): ?><details class="fold mt-3"<?= $kept || $hasDraft || ($mine && $mine[2] === 'danger') ? ' open' : '' ?>><summary><?= $sub ? 'Change what you handed in' : 'Hand in online too' ?></summary><?php endif; ?>
+    <form method="post" action="homework.php?hw=<?= $id ?>" enctype="multipart/form-data" autocomplete="off" class="hw-form" data-guard="links" data-draft="<?= sp_h(json_encode(['who' => (int) $user_id, 'id' => $id, 'stamp' => (string) ($saved['stamp'] ?? ''), 'seen' => hw_seen($sub, $files),
+        'unsaved' => isset($kept['answer']) && $kept['answer'] !== ($saved['answer'] ?? $typed)])) ?>">
       <?= $hidden ?>
       <div class="hw-how" role="radiogroup" aria-label="How do you want to hand in?">
         <label><input type="radio" name="how" value="file"<?= $type ? '' : ' checked' ?>><span><i class="fe fe-camera" aria-hidden="true"></i> Photo or file</span></label>
@@ -138,15 +148,12 @@ $item = static function (array $a, string $group) use ($pdo, $user_id, $said, $f
       </div>
       <div data-how="file">
         <?php if ($noFiles): ?><p class="text-muted">Files cannot be uploaded in the demo. Type an answer to try it.</p><?php endif; ?>
-        <div class="hw-pick">
-          <label class="btn btn-secondary hw-camera" hidden><i class="fe fe-camera" aria-hidden="true"></i> Take a photo<input type="file" class="sr-only" accept="image/*" capture="environment"></label>
-          <label class="btn btn-secondary"><i class="fe fe-upload" aria-hidden="true"></i> Choose a file<input type="file" class="sr-only" name="work" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt"></label>
-        </div>
-        <p class="hw-chosen" aria-live="polite"<?= upload_attrs(ASG_MAX_BYTES) ?>>No file chosen. One photo, PDF or document, up to <?= sp_h($limit) ?>.</p>
+        <?= hw_photos_field($files, 'homework-file.php?id=' . $id . '&mine=1&photo=') ?>
         <div class="form-group"><label for="note<?= $id ?>">Note for your teacher <span class="text-muted">(optional)</span></label><input class="form-control" id="note<?= $id ?>" name="note" maxlength="500" value="<?= sp_h($kept['note'] ?? '') ?>"></div>
       </div>
       <div class="form-group" data-how="type"><label for="answer<?= $id ?>">Your answer</label>
-        <textarea class="form-control" id="answer<?= $id ?>" name="answer" rows="8" maxlength="<?= ASG_TYPED_MAX ?>"><?= "\n" . sp_h($draft) ?></textarea></div>
+        <textarea class="form-control" id="answer<?= $id ?>" name="answer" rows="8" maxlength="<?= ASG_TYPED_MAX ?>"><?= "\n" . sp_h($draft) ?></textarea>
+        <div class="hw-draft<?= $hasDraft ? ' is-ok' : '' ?>" role="status"<?= $hasDraft ? '' : ' hidden' ?>><?php if ($hasDraft): ?><i class="fe fe-check" aria-hidden="true"></i><span>Draft saved <?= date(substr($saved['saved_at'], 0, 10) === date('Y-m-d') ? '\\a\\t g:ia' : 'j M, g:ia', strtotime($saved['saved_at'])) ?>. It is not handed in yet.</span><?php endif; ?></div></div>
       <button class="btn btn-primary" name="action" value="hand-in"><i class="fe fe-check" aria-hidden="true"></i> Hand in</button>
       <p class="text-muted small mt-2 mb-0">You can change it until your teacher marks it.</p>
     </form>
@@ -173,68 +180,25 @@ $extraHead = <<<'CSS'
   .hw-how label{position:relative;margin:0;cursor:pointer}.hw-how input{position:absolute;opacity:0}
   .hw-how span{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:0 .5rem;border-radius:6px;color:var(--text-2);font-weight:500}
   .hw-how input:checked+span{background:var(--surface);color:var(--accent-text);box-shadow:var(--shadow-1),0 0 0 1px var(--border)}
-  .hw-how input:focus-visible+span,.hw-pick label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
-  .hw-pick{display:flex;flex-wrap:wrap;gap:.5rem}.hw-pick label{position:relative;margin:0;min-height:44px;display:inline-flex;align-items:center;gap:.5rem}
-  .hw-pick label[hidden]{display:none}
-  .hw-chosen{margin:.75rem 0 1rem;color:var(--text-2);overflow-wrap:anywhere}.hw-chosen img{display:block;max-width:160px;max-height:160px;margin-top:.5rem;border-radius:var(--r-md)}
+  .hw-how input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+  .hw-draft{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.5rem;color:var(--text-2)}.hw-draft[hidden]{display:none}.hw-draft span{flex:1 1 0;min-width:12rem}.hw-draft .fe-check{color:var(--ok-text)}
+  .hw-draft.is-bad{padding:.75rem;border-radius:var(--r-md);background:var(--warn-bg);color:var(--warn-text)}.hw-draft.is-bad span{flex-basis:calc(100% - 2rem)}
+  .hw-photos>summary{min-height:44px;padding:.625rem 0;color:var(--accent-text);cursor:pointer}
 </style>
 CSS;
-$extraScripts = form_script('form-guard') . form_script('file-check', false) . <<<'JS'
+$extraHead .= HW_CSS;
+$extraScripts = form_script('form-guard') . form_script('file-check') . form_script('homework') . <<<'JS'
 <script>
 (function () {
   function show() { // a link to one homework opens it
     var d = /^#hw\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
     if (d) { d.open = true; d.scrollIntoView(); }
+    var pal = document.querySelector('.pal.on [data-pal-close]'); // chosen in the search box on this page
+    if (pal) { pal.click(); }
   }
   window.addEventListener('hashchange', show);
+  document.addEventListener('click', function (e) { var a = e.target.closest('.pal a'); if (a && a.href === location.href) { setTimeout(show); } }); // the same homework again
   show();
-
-  document.querySelectorAll('.hw-form').forEach(function (form) {
-    var files = form.querySelectorAll('input[type=file]'), answer = form.querySelector('textarea'), said = form.querySelector('.hw-chosen'),
-      none = said.textContent, button = form.querySelector('button'), busy = 0;
-    if (window.matchMedia('(pointer:coarse)').matches) { form.querySelector('.hw-camera').hidden = false; }
-    function mode() {
-      var how = form.querySelector('[name=how]:checked').value;
-      form.querySelectorAll('[data-how]').forEach(function (p) {
-        p.hidden = p.getAttribute('data-how') !== how;
-        p.querySelectorAll('input,textarea').forEach(function (i) { i.disabled = p.hidden; });
-      });
-      answer.required = how === 'type';
-      button.disabled = how === 'file' && busy > 0;
-    }
-    form.querySelectorAll('[name=how]').forEach(function (r) { r.addEventListener('change', mode); });
-    window.addEventListener('pageshow', mode);
-    mode();
-    files.forEach(function (input) {
-      input.addEventListener('change', function () {
-        var file = input.files[0];
-        files.forEach(function (o) { if (o !== input) { o.value = ''; o.removeAttribute('name'); } }); // only the last choice is sent
-        input.name = 'work';
-        said.textContent = none;
-        if (!file) { return; }
-        said.textContent = 'Getting it ready…';
-        busy++; mode();
-        rindaFile.shrink(file, +said.dataset.max).then(function (f) {
-          busy--; mode();
-          if (input.files[0] !== file) { return; } // another one was chosen meanwhile
-          if (f !== file && !rindaFile.put(input, f)) { f = file; }
-          var why = rindaFile.problem(f, +said.dataset.max, said.dataset.most);
-          said.classList.toggle('text-danger', !!why);
-          if (why) { said.textContent = why; input.value = ''; return; } // refused here, before minutes of sending
-          said.textContent = f.name + ' (' + rindaFile.words(f.size) + ')';
-          if (/^image\/(jpeg|png|webp|gif)$/.test(f.type)) {
-            var i = new Image(); i.alt = 'The photo you chose'; i.src = URL.createObjectURL(f); said.appendChild(i);
-          }
-        });
-      });
-    });
-    form.addEventListener('submit', function (e) {
-      if (form.querySelector('[name=how]:checked').value === 'file' && !form.querySelector('[name=work]').value) {
-        e.preventDefault(); e.stopImmediatePropagation();
-        said.textContent = 'Take a photo or choose a file first.'; said.classList.add('text-danger'); said.setAttribute('role', 'alert');
-      }
-    });
-  });
 })();
 </script>
 JS;

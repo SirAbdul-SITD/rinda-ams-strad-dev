@@ -226,7 +226,7 @@ if (!function_exists('activity_log')) {
             'Behaviour and skills saved' => 'Rated behaviour and skills', 'Scheme of work saved' => 'Wrote in a scheme of work', 'Scheme of work copied' => 'Copied a scheme of work',
             'Service payment recorded' => 'Recorded a payment', 'Service payment cancelled' => 'Cancelled a payment',
             'Moved to another class' => 'Moved students to a class',
-            'Students imported' => 'Imported students', 'Student import undone' => 'Undid a student import',
+            'Academic year added' => 'Added an academic year', 'Students imported' => 'Imported students', 'Student import undone' => 'Undid a student import',
             'Parent changed own details' => 'Changed their own details', 'Parent changed own email address' => 'Changed their own email address', 'Parent asked to link a child' => 'Asked to link a child', 'Parent request accepted' => 'Accepted the request of a parent', 'Parent request declined' => 'Declined the request of a parent'];
         if (!in_array($action, ['Form submitted', 'create', 'update', 'delete'], true)) {
             return $named[$action] ?? $action;

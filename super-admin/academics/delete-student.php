@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
                         $pdo->prepare("DELETE FROM `$table` WHERE student_id = ?")->execute([$id]);
                     }
                     // The sign-in and practice go too: a later student who gets the same number must not find them.
-                    $own = array_merge($portalTables ? ['student_accounts', 'practice_rounds', 'student_badges', 'club_members'] : [],
+                    $own = array_merge($portalTables ? ['student_accounts', 'practice_rounds', 'student_badges', 'club_members', 'homework_drafts', 'practice_subjects'] : [],
                         !empty(sp_settings($pdo)['oc_tables']) ? ['online_class_joins'] : []); // also when online classes are off again
                     foreach ($own as $table) {
                         try {

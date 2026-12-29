@@ -542,7 +542,7 @@ if (!function_exists('ln_ui_post')) {
         <div class="form-row">
           <div class="form-group col-md-6"><label for="lnSubject">Subject and class</label>
             <select class="custom-select" id="lnSubject" name="subject_id" required><option value="">Choose…</option>
-              <?php foreach ($subjects as $s): ?><option value="<?= (int) $s['id'] ?>"<?= (int) ($val['subject_id'] ?? 0) === (int) $s['id'] ? ' selected' : '' ?>><?= asg_h($s['subject'] . ' – ' . $s['class']) ?></option><?php endforeach; ?>
+              <?php foreach ($subjects as $s): ?><option value="<?= (int) $s['id'] ?>"<?= (int) ($val['subject_id'] ?? 0) === (int) $s['id'] || (empty($val['subject_id']) && count($subjects) === 1) ? ' selected' : '' ?>><?= asg_h($s['subject'] . ' – ' . $s['class']) ?></option><?php endforeach; ?>
             </select></div>
           <div class="form-group col-6 col-md-3"><label for="lnTerm">Term</label>
             <select class="custom-select" id="lnTerm" name="term" required><?php for ($t = 1; $t <= 3; $t++): ?><option value="<?= $t ?>"<?= (int) $val['term'] === $t ? ' selected' : '' ?>>Term <?= $t ?></option><?php endfor; ?></select></div>
