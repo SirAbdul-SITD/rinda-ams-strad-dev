@@ -320,6 +320,7 @@ rinda_ui_menu();
               </div>
               <div class="mt-2 mt-sm-0">
                 <a href="assessment-types.php" class="btn btn-sm btn-outline-secondary">All classes</a>
+                <a href="copy-types.php?from=<?= (int) $classId ?>" class="btn btn-sm btn-outline-secondary"><span class="fe fe-copy"></span> Copy to other classes</a>
                 <button type="button" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#addModal"><span class="fe fe-plus"></span> Add type</button>
               </div>
             </div>
