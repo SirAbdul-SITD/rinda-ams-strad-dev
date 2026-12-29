@@ -260,6 +260,7 @@ if (!$past) {
     }
   </script>
   <script src="../js/apps.js"></script>
+  <?php require_once __DIR__ . '/../../includes/result-lock.php'; echo result_past_script($pdo, $session, $term, '.add_marks_form'); ?>
   <?= mark_limit_script() ?>
 </body>
 

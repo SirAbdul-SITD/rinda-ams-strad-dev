@@ -97,7 +97,7 @@ rinda_ui_menu();
                 <label for="current_password">Current password <span class="text-muted small">(only needed to change the email address)</span></label>
                 <input type="password" class="form-control" id="current_password" name="current_password" autocomplete="current-password">
               </div>
-              <p class="text-muted small mb-0">Account type: <?= $me['type'] === 'super_admin' ? 'Main super admin' : $h($me['type']) ?> · Created <?= $h(date('j M Y', strtotime((string) $me['create_datetime']))) ?></p>
+              <p class="text-muted small mb-0">Account type: <?= $me['type'] === 'super_admin' ? 'Main super admin' : (bursar_active() ? 'Bursar' : $h($me['type'])) ?> · Created <?= $h(date('j M Y', strtotime((string) $me['create_datetime']))) ?></p>
             </div>
             <div class="card-footer d-flex justify-content-between">
               <a href="settings.php" class="btn btn-outline-secondary">Change password</a>

@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/includes/layout.php';
-site_header('who', 'Who it\'s for', 'Rinda gives school owners, administrators, teachers, parents and applicants each their own portal.');
+site_header('who', 'Who it\'s for', 'Rinda gives school owners, administrators, teachers, parents, students and applicants each their own portal.');
 page_hero('A portal for each person at school', 'Everyone sees what matters to them, and nothing they don\'t need.');
 
 $people = [
@@ -28,6 +28,12 @@ $people = [
         'Homework, timetable and attendance',
         'Messages from school, and the school store',
     ], '<div class="phones two">' . phone('m-parent', 'Parent home screen') . phone('m-fees', 'Fees page in the parent portal') . '</div>'],
+    ['Students', 'Learn, practise and keep up, in one safe place.', [
+        'Homework, notes and online classes',
+        'Online tests and exam practice',
+        'Results, progress and badges',
+        'Library, clubs and messages to their teachers',
+    ], '<div class="phones two">' . phone('m-student', 'Student home screen') . phone('m-online', 'Online classes for today in the student portal') . '</div>'],
     ['New families', 'Applying to your school is easy and paper-free.', [
         'Apply online for one or more children',
         'Upload birth certificates and past results',
@@ -60,5 +66,5 @@ $people = [
   </div>
 </section>
 <?php
-closing('Find the right setup for your school', 'Tell us how your school runs today and we\'ll show you how it would look on Rinda.', [['Talk to us', 'contact.php?topic=demo']]);
+closing('Find the right setup for your school', 'Tell us how your school runs today and we\'ll show you how it would look on Rinda.', [['Talk to us', 'contact.php?topic=demo'], ['Try the demo', SITE_DEMO]]);
 site_footer();

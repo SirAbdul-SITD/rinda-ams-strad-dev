@@ -23,7 +23,7 @@ $moneyShort = function ($v): string {
     return '₦' . number_format($v, 0);
 };
 $TERM_NAMES = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
-$termLabel = fn(string $session, int $t) => ($TERM_NAMES[$t] ?? "Term $t") . ' ' . $session;
+$termLabel = fn(string $session, int $t) => ($TERM_NAMES[$t] ?? ($t > 0 ? "Term $t" : 'No term chosen yet')) . ' ' . $session;
 
 $q = function (string $sql, array $args = []) use ($pdo): array {
     try {
@@ -203,7 +203,12 @@ $pendingApplications = (int) ($one("SELECT COUNT(*) FROM applications WHERE stat
 if (function_exists('activity_log_ensure')) {
     activity_log_ensure($pdo);
 }
+$setupSteps = !bursar_active() && setup_guide_on($pdo, true) ? setup_guide_steps($pdo) : []; // a new school (includes/setup-guide.php)
 $attention = attention_items($pdo, true);
+if ($setupSteps) { // the card says it already
+    $attention = array_values(array_filter($attention, fn($a) => $a['href'] !== 'settings/setup-guide.php'));
+    $extraHead = steps_css();
+}
 $events = $q(
     'SELECT title, event_type, start_date, end_date FROM academic_calendar
       WHERE COALESCE(end_date, start_date) >= CURDATE() AND start_date <= CURDATE() + INTERVAL 30 DAY
@@ -231,9 +236,10 @@ rinda_ui_menu();
             <noscript><button class="btn">Show</button></noscript>
           </form>
         <?php $termForm = ob_get_clean();
-        echo ui_hero(ui_greeting() . ', ' . trim(explode(' ', trim((string) ($full_name ?? '')))[0]), date('l, j F Y') . ' · ' . $termLabel($currSession, $currTerm), $termForm); ?>
+        echo ui_hero(ui_greeting() . ', ' . trim(explode(' ', trim((string) ($full_name ?? '')))[0]), date('l, j F Y') . ' · ' . $termLabel($currSession, $currTerm), $terms ? $termForm : ''); ?>
 
-        <?php if (!$fees['count']): ?>
+        <?= setup_guide_card($setupSteps) ?>
+        <?php if (!$fees['count'] && !$setupSteps): ?>
           <div class="alert alert-light border d-flex align-items-center">
             <span class="fe fe-info mr-2 text-primary"></span>
             <span class="mr-auto">No invoices have been raised for <?= $h($termLabel($viewSession, $viewTerm)) ?> yet.</span>
@@ -265,6 +271,7 @@ rinda_ui_menu();
           </div></section>
         <?php endif; ?>
 
+        <?php if (!bursar_active()): // a bursar sees the money part of this page ?>
         <!-- School -->
         <div class="stats is-4">
           <?php
@@ -278,12 +285,13 @@ rinda_ui_menu();
           <?= dash_kpi('Classes', number_format($classTotal), 'Active classes', 'layers', 'success', '../academics/classes.php') ?>
           <?= dash_kpi('Applications', number_format($pendingApplications), 'Waiting for review', 'file-plus', $pendingApplications ? 'warning' : 'success', '../academics/applications.php') ?>
         </div>
+        <?php endif; ?>
 
         <div class="row">
           <!-- Needs attention -->
           <?= dash_attention(array_map(fn($a) => ['href' => '../' . $a['href']] + $a, $attention)) ?>
           <!-- Quick actions -->
-          <?= dash_quick([
+          <?= dash_quick(bursar_active() ? bursar_quick() : [
               ['../academics/admit_student.php', 'user-plus', 'Admit student'],
               ['invoices.php', 'file-text', 'Invoices'],
               ['fees.php', 'layers', 'Fees'],
@@ -366,6 +374,7 @@ rinda_ui_menu();
           </div>
         </div>
 
+        <?php if (!bursar_active()): ?>
         <div class="row">
           <div class="col-lg-5 mb-4">
             <section class="block h-100">
@@ -409,6 +418,7 @@ rinda_ui_menu();
             </section>
           </div>
         </div>
+        <?php endif; ?>
 
       </div>
     </div>

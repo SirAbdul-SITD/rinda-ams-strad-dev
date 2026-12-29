@@ -9,6 +9,8 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
 secure_session_start();
+require_once __DIR__ . '/../includes/stay-signed-in.php';
+stay_go_in('student', 'dashboard/');
 
 if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token']) || strlen($_SESSION['csrf_token']) < 32) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));

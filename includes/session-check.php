@@ -182,6 +182,8 @@ if (!function_exists('account_session_problem')) {
             setcookie(session_name(), '', time() - 42000, $p['path'], $p['domain'], (bool) $p['secure'], (bool) $p['httponly']);
         }
         session_destroy();
+        require_once __DIR__ . '/stay-signed-in.php';
+        stay_forget(); // "Stay logged in" ends with it
         require_once __DIR__ . '/push.php';
         push_forget_this_phone(); // this phone stops getting their notices
 
@@ -208,6 +210,10 @@ if (!function_exists('account_session_problem')) {
     function account_session_enforce(PDO $pdo, string $portal, int $id, string $portalDir): void
     {
         $problem = account_session_problem($pdo, $portal, $id);
+        // "Stay logged in" lasts 7 days from signing in, also when the session itself lives longer. A test is not interrupted.
+        if ($problem === '' && isset($_SESSION['stay_until']) && $_SESSION['stay_until'] <= time() && !($portal === 'student' && sp_in_test($pdo, $id))) {
+            $problem = 'You were signed in for 7 days. Please sign in again.';
+        }
         if ($problem === '') {
             return;
         }

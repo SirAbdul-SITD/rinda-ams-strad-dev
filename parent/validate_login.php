@@ -27,62 +27,29 @@ if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !is_s
     respond(['success' => false, 'message' => 'Invalid session. Please refresh and try again.'], 419);
 }
 
-$email = mb_strtolower(trim((string) ($_POST['email'] ?? '')));
-$password = (string) ($_POST['password'] ?? '');
+// The shared sign-in form calls its first box "email"; parents may type their phone number there.
+$name = is_string($_POST['email'] ?? null) ? mb_substr(mb_strtolower(trim($_POST['email'])), 0, 255) : '';
+$password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
 
-if ($email === '' || $password === '') {
-    respond(['success' => false, 'message' => 'Please provide both email and password.'], 400);
-}
-
-$wait = login_guard_wait('parent', $email);
-if ($wait > 0) {
-    respond(['success' => false, 'message' => login_guard_message($wait)], 429);
+if ($name === '' || $password === '') {
+    respond(['success' => false, 'message' => 'Please type your email or phone number, and your password.'], 400);
 }
 
 try {
-    $stmt = $pdo->prepare('SELECT * FROM parents WHERE email = :email LIMIT 1');
-    $stmt->execute([':email' => $email]);
-    $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if (!$user || !password_verify($password, (string) ($user['password'] ?? ''))) {
-        login_guard_fail('parent', $email);
-        respond(['success' => false, 'message' => 'Incorrect email or password.'], 401);
+    require_once __DIR__ . '/../includes/parent-signin.php';
+    $found = parent_signin($pdo, $name, $password);
+    if (!isset($found['user'])) {
+        respond(['success' => false, 'message' => $found['message']], $found['status']);
     }
-
-    // Disabled parent accounts may not sign in (same rule as the other portals; an empty status counts as active).
-    if ((int) ($user['status'] ?? 1) !== 1) {
-        respond(['success' => false, 'message' => 'Your account is disabled. Please contact the school.'], 403);
-    }
+    $user = $found['user'];
 
     // New session id on sign-in, so an id planted before login is useless.
     session_regenerate_id(true);
-    login_guard_clear('parent', $email);
-
-    // "Stay logged in": keep the session cookie for 7 days instead of until the browser closes.
-    if ((int) ($_POST['remember_me'] ?? 0) === 1) {
-        $params = session_get_cookie_params();
-        setcookie(session_name(), session_id(), [
-            'expires' => time() + 60 * 60 * 24 * 7,
-            'path' => $params['path'] ?? '/',
-            'domain' => $params['domain'] ?? '',
-            'secure' => secure_session_is_https(),
-            'httponly' => true,
-            'samesite' => 'Lax',
-        ]);
-    }
-
-    $_SESSION['portal'] = 'parent'; // which portal this session is for
-    $_SESSION['user_id'] = $user['id'];
-    // Lets a later password change sign this session out (includes/session-check.php).
-    require_once __DIR__ . '/../includes/session-check.php';
-    account_password_mark((string) ($user['password'] ?? ''));
-    $_SESSION['email'] = (string) $user['email'];
-    $_SESSION['first_name'] = $user['firstName'];
-    $_SESSION['last_name'] = $user['lastName'];
-    $_SESSION['account_type'] = 'Parent';
-    $_SESSION['photo'] = $user['photo'];
-    $_SESSION['phone'] = $user['phoneNumber'] ?? '';
+    require_once __DIR__ . '/../includes/portal-session.php';
+    require_once __DIR__ . '/../includes/stay-signed-in.php';
+    portal_session_parent($user, $found['change']);
     $_SESSION['login_success'] = true;
+    stay_start($pdo, (int) ($_POST['remember_me'] ?? 0) === 1, $found['change']); // "Stay logged in": 7 days
 
     // Only a page of this portal (no other website) after signing in.
     $redirect = 'dashboard/';
@@ -95,16 +62,11 @@ try {
         unset($_SESSION['redirect_url']);
     }
 
-    // Accounts the school makes for parents start with the phone number as the password.
-    // Signing in with it works, but the parent chooses a private password before using the
-    // portal: parent/settings.php sends every page to change-password.php until then.
-    require_once __DIR__ . '/../includes/account-security.php';
-    if (parent_needs_new_password($user, $password)) {
-        $_SESSION['parent_must_change_password'] = 1;
+    // The phone number as the password, or a temporary one from a sign-in slip: the parent chooses a private
+    // password before using the portal (parent/settings.php sends every page to change-password.php until then).
+    if ($found['change'] > 0) {
         $_SESSION['parent_after_password_change'] = $redirect;
         $redirect = 'change-password.php';
-    } else {
-        unset($_SESSION['parent_must_change_password'], $_SESSION['parent_after_password_change']);
     }
 
     respond(['success' => true, 'message' => 'Login successful.', 'redirect_url' => $redirect]);

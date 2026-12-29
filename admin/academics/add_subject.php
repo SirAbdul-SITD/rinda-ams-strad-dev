@@ -2,6 +2,7 @@
 
 require('../settings.php');
 require_once __DIR__ . '/../../includes/class-list.php';
+require_once __DIR__ . '/../../includes/bulk-setup.php';
 
 
 header('Content-Type: application/json; charset=utf-8');
@@ -22,6 +23,11 @@ if (isset($_POST['class']) && isset($_POST['subject'])) {
 
     if (strlen($subject) > 100 || $subject === '') {
         echo json_encode(['success' => false, 'message' => 'Subject name is required (max 100 characters).']);
+        exit;
+    }
+
+    if (!bulk_turn($pdo)) { // two people who add the same subject: the second one hears that it is there
+        echo json_encode(['success' => false, 'message' => BULK_BUSY]);
         exit;
     }
 

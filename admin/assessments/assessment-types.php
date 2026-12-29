@@ -395,6 +395,7 @@ $classOptions = function (int $selected = 0, int $exclude = 0) use ($classes, $h
               </div>
               <div class="mt-2 mt-sm-0">
                 <a href="assessment-types.php" class="btn btn-sm btn-outline-secondary">All classes</a>
+                <?php if (!$readOnly): ?><a href="copy-types.php?from=<?= (int) $classId ?>" class="btn btn-sm btn-outline-secondary"><span class="fe fe-copy"></span> Copy to other classes</a><?php endif; ?>
                 <button type="button" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#addModal"><span class="fe fe-plus"></span> Add type</button>
               </div>
             </div>

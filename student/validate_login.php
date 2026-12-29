@@ -58,20 +58,11 @@ try {
     // A new session with nothing left from whoever used this browser before (school computers are shared).
     session_regenerate_id(true);
     $_SESSION = ['csrf_token' => bin2hex(random_bytes(32))];
-    if ((int) ($_POST['remember_me'] ?? 0) === 1) {
-        $params = session_get_cookie_params();
-        $_SESSION['student_stay'] = 1; // their own phone: not signed out when idle
-        setcookie(session_name(), session_id(), ['expires' => time() + 60 * 60 * 24 * 7, 'path' => $params['path'] ?? '/', 'domain' => $params['domain'] ?? '',
-            'secure' => secure_session_is_https(), 'httponly' => true, 'samesite' => 'Lax']);
-    }
-    $_SESSION['portal'] = 'student';
-    $_SESSION['user_id'] = (int) $row['id'];
-    $_SESSION['email'] = ''; // the other portals and the demo limits look at this
-    $_SESSION['first_name'] = (string) $row['firstName'];
-    $_SESSION['last_name'] = (string) $row['lastName'];
-    account_password_mark((string) $row['pin_hash']);
-    $_SESSION['student_login'] = date('Y-m-d H:i:s');
-    $_SESSION['student_login_before'] = (string) $row['last_login']; // shown on the home page
+    require_once __DIR__ . '/../includes/portal-session.php';
+    require_once __DIR__ . '/../includes/stay-signed-in.php';
+    $stay = (int) ($_POST['remember_me'] ?? 0) === 1;
+    portal_session_student($row, $stay, date('Y-m-d H:i:s'), (string) $row['last_login']);
+    stay_start($pdo, $stay); // "Stay logged in": 7 days
     $pdo->prepare('UPDATE student_accounts SET last_login = ? WHERE student_id = ?')->execute([$_SESSION['student_login'], (int) $row['id']]);
 
     if (!empty($row['must_change'])) {

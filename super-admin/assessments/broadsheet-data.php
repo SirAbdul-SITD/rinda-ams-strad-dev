@@ -16,8 +16,8 @@ require_once __DIR__ . '/../../includes/result-marks.php';
  */
 function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): array
 {
-    $scale = grading_scale($pdo);
-    $best = grading_best_ca($pdo);
+    $scale = grading_scale($pdo, $session, $term);
+    $best = grading_best_ca($pdo, $session, $term);
 
     $cls = $pdo->prepare('SELECT class FROM classes WHERE id = ?');
     $cls->execute([$classId]);

@@ -50,6 +50,21 @@ CREATE TABLE `account_password_resets` (
   KEY `idx_account` (`account_type`,`account_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `account_stays` (
+  `selector` char(24) NOT NULL,
+  `validator_hash` char(64) NOT NULL,
+  `account_type` varchar(20) NOT NULL,
+  `account_id` int(11) NOT NULL,
+  `pw_sig` char(32) NOT NULL,
+  `must_change` tinyint(4) NOT NULL DEFAULT 0,
+  `expires_at` int(11) NOT NULL,
+  `created_at` int(11) NOT NULL,
+  `last_used_at` int(11) NOT NULL,
+  PRIMARY KEY (`selector`),
+  KEY `idx_account` (`account_type`,`account_id`),
+  KEY `idx_expires` (`expires_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `activity_log` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `portal` varchar(20) NOT NULL,
@@ -324,6 +339,20 @@ CREATE TABLE `attendance` (
   `marked_by` int(11) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `attendance_notes` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `student_id` int(11) NOT NULL,
+  `class_id` int(11) NOT NULL,
+  `date` date NOT NULL,
+  `kind` varchar(10) NOT NULL,
+  `reason` varchar(200) NOT NULL DEFAULT '',
+  `marked_by` int(11) DEFAULT NULL,
+  `created_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_mark` (`student_id`,`class_id`,`date`),
+  KEY `idx_class` (`class_id`,`date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `audio` (
@@ -747,6 +776,53 @@ CREATE TABLE `expenses` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `fee_family_payment_lines` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `family_payment_id` int(11) NOT NULL,
+  `kind` varchar(20) NOT NULL DEFAULT 'invoice',
+  `item_id` int(11) NOT NULL,
+  `payment_id` int(11) DEFAULT NULL,
+  `student_id` int(11) NOT NULL,
+  `student_name` varchar(255) NOT NULL DEFAULT '',
+  `class_name` varchar(255) NOT NULL DEFAULT '',
+  `label` varchar(255) NOT NULL DEFAULT '',
+  `session` varchar(30) NOT NULL DEFAULT '',
+  `term` int(11) NOT NULL DEFAULT 0,
+  `amount` decimal(14,2) NOT NULL,
+  `balance_after` decimal(14,2) NOT NULL DEFAULT 0,
+  `voided_at` datetime DEFAULT NULL,
+  `voided_by_name` varchar(150) DEFAULT NULL,
+  `void_reason` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_fee_family_lines_group` (`family_payment_id`),
+  KEY `idx_fee_family_lines_payment` (`payment_id`),
+  KEY `idx_fee_family_lines_item` (`kind`,`item_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `fee_family_payments` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `form_key` varchar(64) NOT NULL,
+  `parent_id` int(11) DEFAULT NULL,
+  `student_id` int(11) DEFAULT NULL,
+  `payer_name` varchar(200) NOT NULL DEFAULT '',
+  `amount` decimal(14,2) NOT NULL,
+  `method` varchar(30) NOT NULL DEFAULT '',
+  `paid_on` date NOT NULL,
+  `reference` varchar(100) NOT NULL DEFAULT '',
+  `note` varchar(255) NOT NULL DEFAULT '',
+  `owed_after` decimal(14,2) DEFAULT NULL,
+  `recorded_by` int(11) DEFAULT NULL,
+  `recorded_by_name` varchar(150) NOT NULL DEFAULT '',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `voided_at` datetime DEFAULT NULL,
+  `voided_by_name` varchar(150) DEFAULT NULL,
+  `void_reason` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_fee_family_payments_form` (`form_key`),
+  KEY `idx_fee_family_payments_parent` (`parent_id`),
+  KEY `idx_fee_family_payments_student` (`student_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `fee_invoice_charges` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `invoice_id` int(11) NOT NULL,
@@ -758,6 +834,49 @@ CREATE TABLE `fee_invoice_charges` (
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_fee_invoice_charges_invoice` (`invoice_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `fee_payment_slips` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `form_key` varchar(64) NOT NULL,
+  `parent_id` int(11) NOT NULL,
+  `amount` decimal(14,2) NOT NULL,
+  `paid_on` date NOT NULL,
+  `method` varchar(30) NOT NULL DEFAULT '',
+  `bank` varchar(100) NOT NULL DEFAULT '',
+  `reference` varchar(100) NOT NULL DEFAULT '',
+  `note` varchar(500) NOT NULL DEFAULT '',
+  `fees` text DEFAULT NULL,
+  `file` varchar(80) NOT NULL DEFAULT '',
+  `file_hash` varchar(40) NOT NULL DEFAULT '',
+  `status` varchar(12) NOT NULL DEFAULT 'waiting',
+  `reason` varchar(255) NOT NULL DEFAULT '',
+  `family_payment_id` int(11) DEFAULT NULL,
+  `decided_by` int(11) DEFAULT NULL,
+  `decided_by_name` varchar(150) NOT NULL DEFAULT '',
+  `decided_at` datetime DEFAULT NULL,
+  `created_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_fee_payment_slips_form` (`form_key`),
+  KEY `idx_fee_payment_slips_parent` (`parent_id`,`status`),
+  KEY `idx_fee_payment_slips_status` (`status`,`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `fee_invoice_cancellations` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `invoice_id` int(11) NOT NULL,
+  `amount_before` double NOT NULL,
+  `status_before` varchar(255) NOT NULL,
+  `reason` varchar(255) NOT NULL DEFAULT '',
+  `parents_told` tinyint(1) NOT NULL DEFAULT 0,
+  `cancelled_by` int(11) DEFAULT NULL,
+  `cancelled_by_name` varchar(150) NOT NULL DEFAULT '',
+  `cancelled_at` datetime NOT NULL,
+  `undone_by` int(11) DEFAULT NULL,
+  `undone_by_name` varchar(150) DEFAULT NULL,
+  `undone_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_fee_invoice_cancellations_invoice` (`invoice_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `fee_payments` (
@@ -1607,6 +1726,15 @@ CREATE TABLE `parent_student` (
   PRIMARY KEY (`parent_student_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `parent_temp_passwords` (
+  `parent_id` int(11) NOT NULL,
+  `pw_sig` char(32) NOT NULL,
+  `kind` varchar(10) NOT NULL DEFAULT 'temp',
+  `made_by` varchar(150) DEFAULT NULL,
+  `made_at` datetime NOT NULL,
+  PRIMARY KEY (`parent_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `parents` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `status` int(11) DEFAULT 1,
@@ -2360,6 +2488,16 @@ CREATE TABLE `teachers` (
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `term_grading` (
+  `session` varchar(50) NOT NULL,
+  `term` int(11) NOT NULL,
+  `ca_best_count` tinyint(3) unsigned NOT NULL,
+  `bands` text NOT NULL,
+  `kept_at` datetime NOT NULL,
+  `kept_by` varchar(150) NOT NULL DEFAULT '',
+  PRIMARY KEY (`session`,`term`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `timetable_entries` (

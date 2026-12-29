@@ -8,6 +8,8 @@
  * belong to an item, so the right item is highlighted on them.
  */
 require_once __DIR__ . '/../../includes/online-classes.php';
+require_once __DIR__ . '/../../includes/setup-guide.php';
+$setupGuide = ($GLOBALS['pdo'] ?? null) instanceof PDO && setup_guide_on($GLOBALS['pdo']); // only at a new school
 $locked = empty($GLOBALS['is_owner']); // system pages: main super admin account only
 
 return [
@@ -18,7 +20,8 @@ return [
         ['label' => 'Home', 'icon' => 'home', 'href' => 'administration/index.php'],
         ['label' => 'Students', 'icon' => 'users', 'href' => 'academics/students.php', 'match' => ['academics/']],
         ['label' => 'Fees', 'icon' => 'credit-card', 'href' => 'administration/invoices.php',
-         'match' => ['administration/invoice.php', 'administration/owed.php', 'administration/create-invoices.php', 'administration/fees.php', 'administration/update-invoice-status.php']],
+         'match' => ['administration/invoice.php', 'administration/owed.php', 'administration/create-invoices.php', 'administration/bill-students.php', 'administration/cancel-invoice.php', 'administration/fees.php', 'administration/bulk-fees.php', 'administration/update-invoice-status.php',
+             'administration/family-payment.php', 'administration/debtors.php', 'administration/payment-slips.php'], 'badge' => 'slips'],
         ['label' => 'Messages', 'icon' => 'mail', 'href' => 'messages/index.php', 'match' => ['messages/']],
     ],
 
@@ -39,9 +42,14 @@ return [
             ['label' => 'Dashboard', 'href' => 'administration/index.php', 'icon' => 'grid'],
             ['heading' => 'Finance'],
             ['label' => 'General Fees', 'href' => 'administration/fees.php', 'icon' => 'layers'],
+            ['label' => 'Fees for many classes', 'href' => 'administration/bulk-fees.php', 'icon' => 'copy'],
             ['label' => 'Student Invoices', 'href' => 'administration/invoices.php', 'icon' => 'file-text',
-             'match' => ['administration/invoice.php', 'administration/owed.php', 'administration/update-invoice-status.php']],
+             'match' => ['administration/invoice.php', 'administration/owed.php', 'administration/update-invoice-status.php', 'administration/cancel-invoice.php']],
+            ['label' => 'Family Payment', 'href' => 'administration/family-payment.php', 'icon' => 'users'],
+            ['label' => 'Debtors', 'href' => 'administration/debtors.php', 'icon' => 'alert-circle'],
+            ['label' => 'Payment Slips', 'href' => 'administration/payment-slips.php', 'icon' => 'inbox', 'badge' => 'slips'],
             ['label' => 'Create Invoices', 'href' => 'administration/create-invoices.php', 'icon' => 'plus-square'],
+            ['label' => 'Bill Students', 'href' => 'administration/bill-students.php', 'icon' => 'user-plus'],
             ['label' => 'School Expenses', 'href' => 'administration/expenses.php', 'icon' => 'credit-card'],
             ['heading' => 'School'],
             ['label' => 'Academic Calendar', 'href' => 'administration/calendar.php', 'icon' => 'calendar'],
@@ -84,13 +92,17 @@ return [
             ['label' => 'Parents', 'href' => 'academics/parents.php', 'icon' => 'user-check',
              'match' => ['academics/parent.php', 'academics/add_parent.php', 'academics/edit_parent.php', 'academics/manage_parents.php',
                          'academics/add_student_parent.php', 'academics/message-parent.php']],
+            ['label' => 'Parent sign-in slips', 'href' => 'academics/parent-slips.php', 'icon' => 'key'],
             ['label' => 'ID Cards', 'href' => 'academics/id-cards.php', 'icon' => 'credit-card'],
             ['label' => 'Import Students', 'href' => 'academics/import-students.php', 'icon' => 'upload'],
             ['heading' => 'Classes'],
             ['label' => 'Classes', 'href' => 'academics/classes.php', 'icon' => 'home'],
             ['label' => 'Sections', 'href' => 'academics/section.php', 'icon' => 'copy'],
             ['label' => 'Subjects', 'href' => 'academics/subjects.php', 'icon' => 'server'],
+            ['label' => 'Add subjects to classes', 'href' => 'academics/bulk-subjects.php', 'icon' => 'plus-square'],
+            ['label' => 'Subject teachers', 'href' => 'academics/bulk-teachers.php', 'icon' => 'user-check'],
             ['label' => 'Timetable', 'href' => 'academics/timetable.php', 'icon' => 'clock'],
+            ['label' => 'Attendance register', 'href' => 'academics/attendance-register.php', 'icon' => 'check-square'],
             ['label' => 'Student Groups', 'href' => 'academics/groups.php', 'icon' => 'layers'],
             ['label' => 'Class Management', 'href' => 'academics/class_management.php', 'icon' => 'fast-forward',
              'match' => ['academics/update_students_class.php']],
@@ -115,7 +127,9 @@ return [
             ['label' => 'Enter marks by pupil', 'href' => 'assessments/students.php', 'icon' => 'user-check',
              'match' => ['assessments/student-assessment.php']],
             ['label' => 'Assessment Types', 'href' => 'assessments/assessment-types.php', 'icon' => 'sliders'],
+            ['label' => 'Copy assessment types', 'href' => 'assessments/copy-types.php', 'icon' => 'copy'],
             ['heading' => 'Results'],
+            ['label' => 'Class remarks', 'href' => 'assessments/class-remarks.php', 'icon' => 'message-square'],
             ['label' => 'Remarks and results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',
              'match' => ['assessments/student-remark.php']],
             ['label' => 'Broadsheet', 'href' => 'assessments/broadsheet.php', 'icon' => 'grid'],
@@ -203,9 +217,12 @@ return [
 
         'settings' => ['label' => 'Settings', 'icon' => 'settings', 'foot' => true, 'menu' => [
             ['heading' => 'School'],
+            ...($setupGuide ? [['label' => 'Set up your school', 'href' => 'settings/setup-guide.php', 'icon' => 'check-square']] : []),
             ['label' => 'School & Term', 'href' => 'settings/index.php', 'icon' => 'settings'],
+            ['label' => 'Start next term', 'href' => 'settings/next-term.php', 'icon' => 'skip-forward'],
             ['label' => 'Academic Years', 'href' => 'settings/sessions.php', 'icon' => 'calendar'],
             ['label' => 'Grading', 'href' => 'settings/grading.php', 'icon' => 'award'],
+            ['label' => 'Results', 'href' => 'settings/results.php', 'icon' => 'check-circle'],
             ['label' => 'Admissions', 'href' => 'settings/admissions.php', 'icon' => 'file-plus'],
             ['label' => 'Look & colours', 'href' => 'settings/appearance.php', 'icon' => 'droplet'],
             ['label' => 'Student portal', 'href' => 'settings/student-portal.php', 'icon' => 'smartphone'],

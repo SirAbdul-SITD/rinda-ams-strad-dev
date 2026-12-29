@@ -1,4 +1,5 @@
 <?php require('../settings.php');
+require_once __DIR__ . '/../../includes/parent-record.php';
 $shows = ['active' => ['Active', 'COALESCE(status, 1) = 1'], 'inactive' => ['Inactive', 'COALESCE(status, 1) <> 1'], 'all' => ['All', '1 = 1']];
 $show = isset($_GET['show']) && is_string($_GET['show']) && isset($shows[$_GET['show']]) ? $_GET['show'] : 'active';
 $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS active, COALESCE(SUM(COALESCE(status, 1) <> 1), 0) AS inactive, COUNT(*) AS `all` FROM parents')->fetch(PDO::FETCH_ASSOC); ?>
@@ -89,7 +90,7 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
       <div class="container-fluid">
         <?php if (!empty($_SESSION['parent_flash'])): ?>
           <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
-            <?= htmlspecialchars((string) $_SESSION['parent_flash'], ENT_QUOTES, 'UTF-8') ?>
+            <?= htmlspecialchars((string) $_SESSION['parent_flash'], ENT_QUOTES, 'UTF-8') . parent_flash_slip((string) $_SESSION['parent_flash']) ?>
             <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span>&times;</span></button>
           </div>
           <?php unset($_SESSION['parent_flash']); ?>
@@ -101,9 +102,10 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
                 <h2 class="mb-2 page-title">Parents</h2>
               </div>
               <div class="col-auto">
-                <a class="btn btn-outline-success mr-2" href="../export.php?type=parents"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
+                <a class="btn btn-outline-success mr-2 mb-2 mb-md-0" href="../export.php?type=parents"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
+                <?= parent_slips_button() ?>
                 <a href="add_parent.php">
-                  <button type="button" class="btn btn-primary">
+                  <button type="button" class="btn btn-primary mb-2 mb-md-0">
                     <span class="fe fe-plus fe-16 mr-3"></span>Add Parent
                   </button>
                 </a>
@@ -122,6 +124,7 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
                     <table class="table datatables" id="dataTable-1">
                       <thead>
                         <tr>
+                          <th data-orderable="false"><?= parent_tick() ?></th>
                           <th>#</th>
                           <th>Parent Name</th>
                           <th>Parent Occupation</th>
@@ -152,6 +155,7 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
                           $phone = (string) ($parent['phoneNumber'] ?? '');
                           ?>
                           <tr>
+                            <td><?= parent_tick((int) $pid, $name, (int) ($parent['status'] ?? 1) === 1) ?></td>
                             <td><?= $index + 1; ?></td>
                             <td><?= $name !== '' ? e($name) : 'Nil'; ?><?php if ((int) ($parent['status'] ?? 1) !== 1): ?> <span class="badge badge-secondary">Inactive</span><?php endif; ?></td>
                             <td><?= $occupation !== '' ? e($occupation) : 'Nil'; ?></td>
@@ -202,11 +206,13 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
     $('#dataTable-1').DataTable({
+      order: [[1, 'asc']],
       language: { emptyTable: '<?= $show === 'inactive' ? 'No inactive parents.' : 'No parents yet.' ?>' },
       autoWidth: true,
       "lengthMenu": [[16, 32, 64, -1], [16, 32, 64, "All"]]
     });
   </script>
+  <?= parent_tick_script() ?>
   <script src="../js/apps.js"></script>
 </body>
 

@@ -4,7 +4,7 @@
 // active student, by class. It only ever ADDS invoices: a student who already
 // has an invoice of that fee for the same year and term is skipped, also when the
 // fee was renamed since, so running it twice (or after admissions already created
-// some) adds nothing twice.
+// some) adds nothing twice. A fee that was cancelled for a student is only made again when it is ticked.
 // Nothing is created until the preview has been confirmed.
 declare(strict_types=1);
 
@@ -12,6 +12,7 @@ require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/fee-ledger.php';
 require_once __DIR__ . '/../../includes/school-refs.php';
 require_once __DIR__ . '/../../includes/fee-totals.php';
+require_once __DIR__ . '/../../includes/bill-students.php';
 
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $csrf = (string) ($_SESSION['csrf_token'] ?? '');
@@ -37,6 +38,8 @@ $types = array_values(array_intersect($feeTypes, (isset($src['preview']) || isse
 $valid = in_array($year, $years, true) && in_array($term, [1, 2, 3], true) && ($classId === 0 || isset($classes[$classId])) && $types;
 $termCol = [1 => 'first_term', 2 => 'second_term', 3 => 'third_term'][$term] ?? 'first_term';
 
+$again = array_flip(invoice_cancel_ids($_POST['again'] ?? '')); // cancelled invoices whose fee is to be made again
+
 /**
  * Invoices that would be created now: active students x their class's fees,
  * minus those that already exist (same student, year, term and fee).
@@ -44,13 +47,18 @@ $termCol = [1 => 'first_term', 2 => 'second_term', 3 => 'third_term'][$term] ?? 
  * was made from (fee_id, of the same class) has that name now. Islamiyyah and hostel invoices use
  * fee_id for other lists; their class or number never fits a General Fee.
  */
-$plan = function () use ($pdo, $year, $term, $classId, $types, $termCol): array {
+$plan = function () use ($pdo, $year, $term, $classId, $types, $termCol, $again): array {
     $in = implode(',', array_fill(0, count($types), '?'));
-    $st = $pdo->prepare('SELECT i.student_id, i.type, f.type AS type_now FROM fees_invoices i
-        LEFT JOIN compulsory_fees f ON f.id = i.fee_id AND f.class_id = i.class_id WHERE i.session = ? AND i.term = ?');
+    $st = $pdo->prepare('SELECT i.id, i.student_id, i.type, i.amount, i.status, f.type AS type_now FROM fees_invoices i
+        LEFT JOIN compulsory_fees f ON f.id = i.fee_id AND f.class_id = i.class_id WHERE i.session = ? AND i.term = ? ORDER BY i.id');
     $st->execute([$year, $term]);
     $billed = []; // "student|fee name" => '' or, for a fee renamed since, the name on the invoice
+    $gone = []; // "student|fee name" => the invoice of it that was cancelled
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+        if (fee_invoice_cancelled($r)) {
+            $gone[$r['student_id'] . '|' . fee_name_key($r['type'])] = $gone[$r['student_id'] . '|' . fee_name_key($r['type_now'] ?? $r['type'])] = (int) $r['id'];
+            continue;
+        }
         $billed[$r['student_id'] . '|' . fee_name_key($r['type'])] = '';
         if ($r['type_now'] !== null) {
             $billed[$r['student_id'] . '|' . fee_name_key($r['type_now'])] ??= (string) $r['type'];
@@ -65,7 +73,7 @@ $plan = function () use ($pdo, $year, $term, $classId, $types, $termCol): array 
     $st = $pdo->prepare($sql);
     $st->execute($params);
     // renamed: "old name|name now" => students. twice: "class id|fee name" => the fees listed twice for that class
-    $out = ['create' => [], 'existing' => 0, 'zero' => 0, 'renamed' => [], 'twice' => []];
+    $out = ['create' => [], 'existing' => 0, 'zero' => 0, 'renamed' => [], 'twice' => [], 'cancelled' => []];
     $seen = [];
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
         $key = $r['student_id'] . '|' . fee_name_key($r['type']);
@@ -90,6 +98,10 @@ $plan = function () use ($pdo, $year, $term, $classId, $types, $termCol): array 
             continue;
         }
         $seen[$key] = ['type' => $r['type'], 'class_id' => (int) $r['class_id'], 'amount' => (float) $r['amount']];
+        if (isset($gone[$key]) && !isset($again[$gone[$key]])) {
+            $out['cancelled'][$gone[$key]] = $r;
+            continue;
+        }
         $out['create'][] = $r;
     }
     return $out;
@@ -121,14 +133,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'creat
                 $pdo->commit();
                 $made = count($p['create']);
                 activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'Invoices created', 'administration/create-invoices.php',
-                    sprintf('%d invoices (₦%s) for %s, %s, %s; fees: %s; %d already existed', $made, number_format($total, 2), $year, fee_term_name($term),
-                        $classId ? $classes[$classId] : 'all classes', implode(', ', $types), $p['existing']));
+                    sprintf('%d invoices (₦%s) for %s, %s, %s; fees: %s; %d already existed%s', $made, number_format($total, 2), $year, fee_term_name($term),
+                        $classId ? $classes[$classId] : 'all classes', implode(', ', $types), $p['existing'], $p['cancelled'] ? ', ' . count($p['cancelled']) . ' cancelled before and not made again' : ''));
                 $_SESSION['invoice_session'] = $year;
                 $_SESSION['invoice_term'] = $term;
+                $_SESSION['invoice_who'] = 'all';
                 $_SESSION['invoice_flash'] = ['type' => 'success', 'message' => $made
                     ? sprintf('%s created for %s, %s (₦%s).', $count($made), fee_term_name($term), $year, number_format($total, 2))
                         . ($p['existing'] ? ' ' . $count($p['existing']) . ' already existed and ' . ($p['existing'] === 1 ? 'was' : 'were') . ' skipped.' : '')
-                    : 'No new invoices were needed: every student already has these invoices.'];
+                        . ($p['cancelled'] ? ' ' . $count(count($p['cancelled'])) . ' cancelled before ' . (count($p['cancelled']) === 1 ? 'was' : 'were') . ' not made again.' : '')
+                    : ($p['cancelled'] ? 'No invoices were created. The only ones missing were cancelled before, and none was ticked.' : 'No new invoices were needed: every student already has these invoices.')];
                 $pdo->query("SELECT RELEASE_LOCK('rinda_create_invoices')");
 
                 // Tell the parents: one notice (and email) per student, listing that student's new fees.
@@ -138,57 +152,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'creat
                     $byStudent[$sid]['name'] = (string) $r['student'];
                     $byStudent[$sid]['fees'][] = [(string) $r['type'], (float) $r['amount']];
                 }
-                $what = fee_term_name($term) . ' ' . $year;
-                $nf = fn(float $v) => '₦' . number_format($v, 2);
-                $bell = !empty($_POST['notify_bell']);
                 $mail = !empty($_POST['notify_email']);
-                if ($bell) {
-                    foreach ($byStudent as $sid => $b) {
-                        $sum = array_sum(array_column($b['fees'], 1));
-                        fee_notice_parents($pdo, $sid, null, 'invoice', 'New invoice: ' . $what,
-                            fee_student_first($pdo, $sid) . ': ' . implode(', ', array_column($b['fees'], 0)) . '. Total ' . $nf($sum) . '.', false);
-                    }
-                    require_once __DIR__ . '/../../includes/notices.php';
-                    fee_notice_phone($pdo, notice_parents($pdo, array_keys($byStudent)), 'invoice'); // once for each parent
-                }
+                fee_new_invoices_tell($pdo, $SCH, $byStudent, $year, $term, !empty($_POST['notify_bell']), $mail);
                 if ($mail && $byStudent) {
                     $_SESSION['invoice_flash']['message'] .= ' Parents are being emailed now.';
-                    $schM = $SCH;
-                    // Send after the page has gone back to the browser, so a big batch doesn't hold it up.
-                    register_shutdown_function(function () use ($pdo, $schM, $byStudent, $what, $nf) {
-                        if (function_exists('fastcgi_finish_request')) {
-                            @fastcgi_finish_request();
-                        }
-                        @ignore_user_abort(true);
-                        @set_time_limit(0);
-                        $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
-                        $headers = 'From: ' . $schM['mail_from'] . "\r\nContent-Type: text/html; charset=UTF-8\r\n";
-                        foreach ($byStudent as $sid => $b) {
-                            try {
-                                $emails = fee_parent_emails($pdo, $sid);
-                                if (!$emails) {
-                                    continue;
-                                }
-                                $rows = '';
-                                foreach ($b['fees'] as [$type, $amt]) {
-                                    $rows .= '<tr><td style="padding:4px 12px 4px 0">' . $h($type) . '</td><td style="padding:4px 0;text-align:right">' . $nf($amt) . '</td></tr>';
-                                }
-                                $sum = array_sum(array_column($b['fees'], 1));
-                                $body = "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'></head><body>
-                                    <h2>New invoice: " . $h($what) . "</h2>
-                                    <p>The school fees for " . $h($b['name']) . " for " . $h($what) . " are now ready.</p>
-                                    <table>$rows<tr><td style='padding:4px 12px 4px 0'><strong>Total</strong></td><td style='padding:4px 0;text-align:right'><strong>" . $nf($sum) . "</strong></td></tr></table>
-                                    <p>Please pay to " . $h($schM['bank_sentence']) . ".</p>
-                                    <p>You can follow <a href='" . $h($schM['parent_portal_url']) . "/dashboard/invoices.php'>this link</a> to log in and view all invoices.</p>
-                                    </body></html>";
-                                foreach ($emails as $email) {
-                                    app_mail($email, 'New invoice: ' . $what, $body, $headers);
-                                }
-                            } catch (Throwable $e) {
-                                error_log('create-invoices email: ' . $e->getMessage());
-                            }
-                        }
-                    });
                 }
                 header('Location: invoices.php');
                 exit;
@@ -227,8 +194,10 @@ rinda_ui_menu();
       <div class="col-12 col-xl-10">
         <div class="d-flex align-items-center my-3">
           <h2 class="page-title mb-0 mr-auto">Create Invoices</h2>
+          <a href="bill-students.php" class="btn btn-sm btn-outline-primary mr-2">Bill one child</a>
           <a href="invoices.php" class="btn btn-sm btn-outline-secondary">Back to Student Invoices</a>
         </div>
+        <?php require_once __DIR__ . '/../../includes/setup-guide.php'; echo setup_first($pdo, 'fees'); ?>
         <?php if ($flash): ?><div class="alert alert-<?= $h($flash[0]) ?>"><?= $h($flash[1]) ?></div><?php endif; ?>
         <p class="text-muted">Creates the term's invoices from <a href="fees.php">General Fees</a> for every active student in each class.
           Students who already have an invoice for a fee in that year and term are skipped, so nothing is ever created twice.
@@ -287,7 +256,8 @@ rinda_ui_menu();
                 <div class="alert alert-info mb-2"><?= $h($is) ?> was called <?= $h($was) ?> when <?= $n === 1 ? '1 student was' : number_format($n) . ' students were' ?> charged for it,
                   so <?= $n === 1 ? 'this student is' : 'they are' ?> skipped. If it is a different fee, add it as a new fee under <a href="fees.php">General Fees</a>.</div>
               <?php endforeach; ?>
-              <?php if ($byClass): ?>
+              <?php if ($byClass || $preview['cancelled']): ?>
+                <?php if ($byClass): ?>
                 <table class="table table-sm">
                   <thead><tr><th>Class</th><th class="text-right">Students</th><th class="text-right">Invoices</th><th class="text-right">Total</th></tr></thead>
                   <tbody>
@@ -297,13 +267,29 @@ rinda_ui_menu();
                     <?php endforeach; ?>
                   </tbody>
                 </table>
-                <form method="post" onsubmit="this.querySelector('button[type=submit]').disabled = true; return true;">
+                <?php endif; ?>
+                <form method="post" id="ciMake">
                   <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
                   <input type="hidden" name="action" value="create">
                   <input type="hidden" name="session" value="<?= $h($year) ?>">
                   <input type="hidden" name="term" value="<?= (int) $term ?>">
                   <input type="hidden" name="class_id" value="<?= (int) $classId ?>">
                   <?php foreach ($types as $t): ?><input type="hidden" name="types[]" value="<?= $h($t) ?>"><?php endforeach; ?>
+                  <?php if ($preview['cancelled']): $why = invoice_cancel_history($pdo, array_keys($preview['cancelled'])); ?>
+                    <section class="block mb-3" id="ciCancelled">
+                      <header class="block-head"><div><h3>Cancelled before</h3><p>These fees were cancelled for these students, so they are not made again. Tick one to make it again.</p></div><?php if (count($preview['cancelled']) > 1): ?><button type="button" class="btn btn-sm btn-outline-primary" id="ciAgainAll">Tick all</button><?php endif; ?></header>
+                      <input type="hidden" name="again" value="">
+                      <ul class="rows" style="max-height:24rem;overflow:auto">
+                        <?php foreach ($preview['cancelled'] as $id => $r): $was = invoice_cancel_open($why[$id] ?? []); ?>
+                          <li><div class="custom-control custom-checkbox row-main">
+                            <input type="checkbox" class="custom-control-input" id="ciAgain<?= (int) $id ?>" value="<?= (int) $id ?>">
+                            <label class="custom-control-label" for="ciAgain<?= (int) $id ?>"><strong><?= $h($r['student']) ?></strong>
+                              <small><?= $h(implode(' · ', array_filter([$classes[(int) $r['class_id']] ?? '', $r['type'], $was ? 'cancelled ' . date('j M Y', strtotime((string) $was['cancelled_at'])) . ': ' . $was['reason'] : 'cancelled']))) ?></small></label>
+                          </div><span class="row-end"><strong><?= $h(fee_money($r['amount'])) ?></strong></span></li>
+                        <?php endforeach; ?>
+                      </ul>
+                    </section>
+                  <?php endif; ?>
                   <div class="custom-control custom-checkbox mb-1">
                     <input type="checkbox" class="custom-control-input" id="ciBell" name="notify_bell" value="1" checked>
                     <label class="custom-control-label" for="ciBell">Show it in the parents' notifications on their portal</label>
@@ -312,7 +298,7 @@ rinda_ui_menu();
                     <input type="checkbox" class="custom-control-input" id="ciEmail" name="notify_email" value="1">
                     <label class="custom-control-label" for="ciEmail">Also email the parents (one email per child, listing the fees and total)</label>
                   </div>
-                  <button type="submit" class="btn btn-success" id="ciCreate">Create <?= $count($new) ?></button>
+                  <button type="submit" class="btn btn-success" id="ciCreate" data-new="<?= $new ?>"<?= $new ? '' : ' disabled' ?>>Create <?= $count($new) ?></button>
                 </form>
               <?php else: ?>
                 <p class="mb-0 text-success">Nothing to create: every active student already has these invoices.</p>
@@ -325,4 +311,31 @@ rinda_ui_menu();
   </div>
 </main>
 <?php
+$extraScripts = <<<'HTML'
+<script>
+  (function () {
+    var form = document.getElementById('ciMake'), button = document.getElementById('ciCreate');
+    if (!form) return;
+    function ticked() { return [].slice.call(form.querySelectorAll('#ciCancelled input[type=checkbox]:checked')).map(function (b) { return b.value; }); }
+    function count() {
+      var n = Number(button.dataset.new) + ticked().length;
+      button.textContent = 'Create ' + n.toLocaleString('en') + (n === 1 ? ' invoice' : ' invoices');
+      button.disabled = n === 0;
+    }
+    form.addEventListener('change', count);
+    var all = document.getElementById('ciAgainAll');
+    if (all) all.addEventListener('click', function () {
+      var boxes = form.querySelectorAll('#ciCancelled input[type=checkbox]'), on = ticked().length < boxes.length;
+      boxes.forEach(function (b) { b.checked = on; });
+      all.textContent = on ? 'Clear ticks' : 'Tick all';
+      count();
+    });
+    form.addEventListener('submit', function () {
+      if (form.elements.again) form.elements.again.value = ticked().join(',');
+      button.disabled = true;
+    });
+    window.addEventListener('pageshow', count); // back from the next page: the button works again
+  })();
+</script>
+HTML;
 require_once __DIR__ . '/../includes/foot.php';

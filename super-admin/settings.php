@@ -9,6 +9,10 @@ if (session_status() === PHP_SESSION_NONE) {
 	session_start();
 }
 
+// "Stay logged in": the session is gone but this browser may still be signed in.
+require_once __DIR__ . '/../includes/stay-signed-in.php';
+stay_resume('super-admin');
+
 // One CSRF token per session, used by every form and AJAX handler.
 if (empty($_SESSION['csrf_token'])) {
 	$_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -36,6 +40,9 @@ $pdo = create_pdo();
 // Account disabled since signing in? Sign out now, not at the next sign-in.
 require_once __DIR__ . '/../includes/session-check.php';
 account_session_enforce($pdo, 'super-admin', (int) $user_id, __DIR__);
+// A bursar opens the money pages only; every other page stops here.
+require_once __DIR__ . '/../includes/bursar.php';
+bursar_guard($pdo, (int) $user_id);
 // Main super admin account (super_admin.type = 'super_admin'), read fresh each request.
 require_once __DIR__ . '/includes/owner.php';
 $is_owner = sa_is_owner($pdo, (int) $user_id);
@@ -96,5 +103,5 @@ $full_name = (isset($_SESSION['first_name'], $_SESSION['last_name']))
 	? trim((string) $_SESSION['first_name'] . ' ' . (string) $_SESSION['last_name'])
 	: 'Super Admin';
 
-$account_type = (string) ($_SESSION['account_type'] ?? 'Super Admin');
+$account_type = bursar_active() ? 'Bursar' : (string) ($_SESSION['account_type'] ?? 'Super Admin');
 $gender = (string) ($_SESSION['gender'] ?? 'Male');

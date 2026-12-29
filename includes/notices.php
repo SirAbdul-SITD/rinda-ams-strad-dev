@@ -139,6 +139,10 @@ if (!function_exists('notice')) {
                 $pdo->exec(NOTICE_TABLE);
                 $made = true;
             }
+            if ($who === 'owner') { // a bursar only hears of money
+                require_once __DIR__ . '/bursar.php';
+                $ids = bursar_notice_ids($pdo, $ids, $url);
+            }
             $now = date('Y-m-d H:i:s');
             foreach (array_chunk($ids, 300) as $some) {
                 if ($ref !== '') {

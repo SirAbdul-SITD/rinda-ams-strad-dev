@@ -361,6 +361,9 @@ if (!function_exists('asg_ensure')) {
             if (empty($row['session']) || empty($row['term'])) {
                 throw new RuntimeException('This assignment has no session and term, so its scores cannot go into C.A.');
             }
+            if ($why = asg_ca_closed($pdo, $row)) {
+                throw new RuntimeException($why . ' Nothing was saved: untick the box about C.A. to save the homework scores only.');
+            }
         }
         $up = $pdo->prepare('INSERT INTO assignment_scores (assignment_id, student_id, status, score, comment, marked_by, marked_at)
                 VALUES (?, ?, ?, ?, ?, ?, NOW())
@@ -404,7 +407,7 @@ if (!function_exists('asg_ensure')) {
             }
         }
         $saved = $copied = $skipped = 0;
-        $caRows = [];
+        $caRows = $log = [];
         $pdo->beginTransaction();
         try {
             foreach ($rows as $sid => [$status, $score, $comment]) {
@@ -436,6 +439,7 @@ if (!function_exists('asg_ensure')) {
                     }
                     $ins->execute([$sid, (int) $row['subject_id'], (int) $row['class_id'], (string) $row['session'], (int) $row['term'], (string) (int) $row['ca_assessment_id'], $mark]);
                     $copied++;
+                    $log[] = [$sid, null, $mark];
                 }
             }
             $pdo->commit();
@@ -443,7 +447,33 @@ if (!function_exists('asg_ensure')) {
             $pdo->rollBack();
             throw $e;
         }
+        asg_ca_log($pdo, $row, $log);
         return [$saved, $copied, $skipped, $changed, $first, $missing];
+    }
+
+    /** Why this person may not change C.A. marks of the assignment's (or online test's) term, or null: past terms are closed for teachers. */
+    function asg_ca_closed(PDO $pdo, array $row): ?string
+    {
+        require_once __DIR__ . '/result-lock.php';
+        return empty($row['session']) || empty($row['term']) ? null : result_lock_here($pdo, $row['class_id'], $row['session'], $row['term']);
+    }
+
+    /** "First Term 2025/2026 is a past term: ..." for the question before such marks are changed by the office; '' for the current term. */
+    function asg_ca_past(PDO $pdo, array $row): string
+    {
+        require_once __DIR__ . '/result-lock.php';
+        return !empty($row['session']) && !empty($row['term']) && result_term_past($pdo, $row['session'], $row['term'])
+            ? term_words($row['session'], $row['term']) . ' is a past term: this also changes the report cards that parents already have.' : '';
+    }
+
+    /** C.A. marks of a past term changed from homework or an online test, in the activity log. $changes: [[student id, old or null, new], ...] */
+    function asg_ca_log(PDO $pdo, array $row, array $changes): void
+    {
+        require_once __DIR__ . '/result-lock.php';
+        $name = trim(($_SESSION['first_name'] ?? '') . ' ' . ($_SESSION['last_name'] ?? ''));
+        foreach ($changes as [$student, $old, $new]) {
+            result_lock_log($pdo, (string) ($_SESSION['portal'] ?? ''), $_SESSION['user_id'] ?? 0, $name, $student, $row['subject_id'], $row['ca_assessment_id'], $row['session'], $row['term'], $old, $new);
+        }
     }
 
     /** [student_id => mark] already in the assignment's C.A. column for its session and term. */
@@ -493,9 +523,12 @@ if (!function_exists('asg_ensure')) {
      */
     function asg_ca_replace(PDO $pdo, array $row, array $studentIds): array
     {
+        if ($why = asg_ca_closed($pdo, $row)) {
+            throw new RuntimeException($why);
+        }
         $want = array_flip(array_map('intval', $studentIds));
         $upd = $pdo->prepare('UPDATE assessment_marks SET mark = ? WHERE student_id = ? AND subject_id = ? AND session = ? AND term = ? AND assessment_id = ?');
-        $done = [];
+        $done = $log = [];
         $pdo->beginTransaction();
         try {
             foreach (asg_ca_conflicts($pdo, $row) as $c) {
@@ -504,12 +537,14 @@ if (!function_exists('asg_ensure')) {
                 }
                 $upd->execute([$c['scaled'], $c['id'], (int) $row['subject_id'], (string) $row['session'], (int) $row['term'], (string) (int) $row['ca_assessment_id']]);
                 $done[] = [$c['name'], $c['current'], $c['scaled']];
+                $log[] = [$c['id'], $c['current'], $c['scaled']];
             }
             $pdo->commit();
         } catch (Throwable $e) {
             $pdo->rollBack();
             throw $e;
         }
+        asg_ca_log($pdo, $row, $log);
         return $done;
     }
 

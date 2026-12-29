@@ -101,6 +101,7 @@
                       class="fe fe-plus fe-16 mr-3"></span>New</button>
                 </div>
               </div>
+              <?php require_once __DIR__ . '/../../includes/setup-guide.php'; echo setup_first($pdo, 'departments'); ?>
               <div class="card shadow">
                 <div class="card-body">
                   <!-- table -->

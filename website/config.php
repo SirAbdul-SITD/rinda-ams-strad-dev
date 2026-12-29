@@ -6,6 +6,8 @@
 const SITE_NAME     = 'Rinda';
 const SITE_TAGLINE  = 'Run your whole school from one place';
 const SITE_URL      = 'https://rinda.strad.africa';
+// The public demo school (every portal has a Try the demo button on its sign-in page).
+const SITE_DEMO     = 'https://rinda.strad.africa/demo/';
 const SITE_EMAIL    = 'rinda@strad.africa';
 const SITE_LOCATION = 'Nigeria';
 const SITE_COMPANY  = 'STRAD Africa';

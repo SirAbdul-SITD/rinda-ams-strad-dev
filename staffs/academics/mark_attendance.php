@@ -4,6 +4,7 @@ ini_set('display_startup_errors', 0);
 error_reporting(E_ALL);
 
 require('../settings.php');
+require_once __DIR__ . '/../../includes/attendance-register.php'; // late, excused and reasons
 $page_title = 'Mark Student Attendance - Rinda AMS';
 include 'header.php';
 
@@ -78,8 +79,8 @@ function attendance_day(PDO $pdo, string $session, string $date): array
     return ['no' => '', 'ask' => implode(' ', $why)];
 }
 
-/** What was saved: how many, who was absent, and the next class still to mark that day. */
-function attendance_saved_html(PDO $pdo, array $classes, int $classId, string $date, int $saved, int $skipped, array $absentIds): string
+/** What was saved: how many, who was absent, and the next class still to mark that day. $n: how many of each state. */
+function attendance_saved_html(PDO $pdo, array $classes, int $classId, string $date, array $n, int $skipped, array $absentIds, int $kept = 0): string
 {
     $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
     $names = [];
@@ -90,8 +91,9 @@ function attendance_saved_html(PDO $pdo, array $classes, int $classId, string $d
     }
     $className = array_column($classes, 'class', 'id')[$classId] ?? '';
     $html = '<div class="alert alert-success"><strong>Attendance saved for ' . $h($className) . ', ' . date('l, j F Y', strtotime($date)) . '.</strong><br>'
-        . ($saved - count($absentIds)) . ' present, ' . count($absentIds) . ' absent' . ($names ? ': ' . $h(implode(', ', $names)) : '') . '.'
-        . ($skipped ? ' ' . $skipped . ' entr' . ($skipped === 1 ? 'y was' : 'ies were') . ' skipped.' : '');
+        . att_count_text($n) . ($names ? ': ' . $h(implode(', ', $names)) : '') . '.'
+        . ($skipped ? ' ' . $skipped . ' entr' . ($skipped === 1 ? 'y was' : 'ies were') . ' skipped.' : '')
+        . ($kept ? '<br>This day was changed after you opened this page. You had not touched ' . ($kept === 1 ? 'one of those marks, so it was' : $kept . ' of those marks, so they were') . ' kept as saved before. Please check the list.' : '');
     // The teacher's next class, in the order of the Class box, with pupils and no marks for that day.
     $st = $pdo->prepare('SELECT EXISTS (SELECT 1 FROM students s WHERE s.status = 1 AND (s.class_id = ? OR s.`2ndClass_id` = ?))
         AND NOT EXISTS (SELECT 1 FROM attendance a WHERE a.class_id = ? AND a.date = ?)');
@@ -105,7 +107,10 @@ function attendance_saved_html(PDO $pdo, array $classes, int $classId, string $d
     return $html . '</div>';
 }
 
-/** Students marked absent on this day: id => class. A child in two classes is absent when one of them says so. Null: not known, so nobody is told. */
+/**
+ * Students away on this day: id => ['absent' or 'excused', class], and those who came late: id => ['late', class].
+ * A child in two classes is absent when one of them says so. Null: not known, so nobody is told.
+ */
 function attendance_absent_today(PDO $pdo, array $ids, string $day): ?array
 {
     if (!$ids) {
@@ -115,6 +120,14 @@ function attendance_absent_today(PDO $pdo, array $ids, string $day): ?array
         $st = $pdo->prepare('SELECT a.student_id, a.class_id, a.status, TRIM(c.class) AS class FROM attendance a LEFT JOIN classes c ON c.id = a.class_id
             WHERE a.date = ? AND a.student_id IN (' . implode(',', array_map('intval', $ids)) . ') ORDER BY a.id');
         $st->execute([$day]);
+        $notes = [];
+        if (att_notes_ready($pdo)) {
+            $more = $pdo->prepare('SELECT student_id, class_id, kind, reason FROM attendance_notes WHERE `date` = ? AND student_id IN (' . implode(',', array_map('intval', $ids)) . ')');
+            $more->execute([$day]);
+            foreach ($more->fetchAll(PDO::FETCH_ASSOC) as $r) {
+                $notes[(int) $r['student_id']][(int) $r['class_id']] = $r;
+            }
+        }
     } catch (Throwable $e) {
         error_log('attendance_absent_today: ' . $e->getMessage());
         return null;
@@ -124,33 +137,64 @@ function attendance_absent_today(PDO $pdo, array $ids, string $day): ?array
         $last[(int) $r['student_id']][(int) $r['class_id']] = $r; // the newest mark of a class, as the pages show it
     }
     $out = [];
+    $rank = ['present' => 0, 'late' => 1, 'excused' => 2, 'absent' => 3];
     foreach ($last as $sid => $marks) {
         foreach ($marks as $r) {
-            if ($r['status'] === 'Absent') {
-                $out[$sid] = (string) $r['class'];
+            $state = strtolower(att_state((string) $r['status'], $notes[$sid][(int) $r['class_id']] ?? null));
+            if ($rank[$state] > $rank[$out[$sid][0] ?? 'present']) {
+                $out[$sid] = [$state, (string) $r['class']];
             }
         }
     }
     return $out;
 }
 
-/** Parents hear when a child became absent today, and when that was put right. Saving the same marks again says nothing. */
+/**
+ * Parents hear when a child became absent today, and when that was put right. Saving the same marks again says nothing.
+ * An excused child is no surprise to the parents: they get a calm line, and nothing at all is said about coming late.
+ */
 function attendance_tell_parents(PDO $pdo, array $before, array $now, string $day, bool $cleared = false): void
 {
     require_once __DIR__ . '/../../includes/parent-notify.php';
     $tell = static fn(int $sid, string $title, string $text) => child_notice($pdo, 'child_absent', $sid, $title, $text, 'There is attendance news from the school.',
         'dashboard/attendance.php?child=' . $sid, $sid . '-' . $day);
-    foreach (array_diff_key($now, $before) as $sid => $class) {
-        $tell($sid, 'Attendance', '{name} was marked absent today' . ($class !== '' ? ' in ' . $class : '') . '. If this is a surprise, call the school.');
+    foreach ($before + $now as $sid => $x) {
+        $was = $before[$sid][0] ?? 'present';
+        [$is, $class] = $now[$sid] ?? ['present', ''];
+        $away = in_array($was, ['absent', 'excused'], true);
+        if ($is === $was) {
+            continue;
+        }
+        if ($is === 'absent') {
+            $tell($sid, 'Attendance', '{name} was marked absent today' . ($class !== '' ? ' in ' . $class : '') . '. If this is a surprise, call the school.');
+        } elseif ($is === 'excused') {
+            $tell($sid, $away ? 'Attendance updated' : 'Attendance', 'The school has excused {name} for today. There is nothing you need to do. If your child should be in school, call the school.');
+        } elseif ($away && $is === 'late') {
+            $tell($sid, 'Attendance updated', '{name} is in school today and came late.');
+        } elseif ($away) {
+            $tell($sid, 'Attendance corrected', $cleared ? 'The absence marked for {name} today was a mistake and has been taken away.' : '{name} was marked present today. The earlier mark was a mistake.');
+        }
     }
-    foreach (array_diff_key($before, $now) as $sid => $class) {
-        $tell($sid, 'Attendance corrected', $cleared ? 'The absence marked for {name} today was a mistake and has been taken away.' : '{name} was marked present today. The earlier mark was a mistake.');
+}
+
+/** The marks of a class on one day: [student id => [state, reason, who marked it]]. */
+function attendance_of_day(PDO $pdo, int $classId, string $date): array
+{
+    $st = $pdo->prepare('SELECT student_id, status, marked_by FROM attendance WHERE class_id = ? AND date = ? ORDER BY id');
+    $st->execute([$classId, $date]);
+    $notes = att_notes($pdo, 'class', $classId, $date, $date);
+    $out = [];
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) { // the newest, should a day have been saved twice
+        $note = $notes[(int) $r['student_id']][$classId][$date] ?? null;
+        $out[(int) $r['student_id']] = [att_state((string) $r['status'], $note), att_reason((string) $r['status'], $note), (int) $r['marked_by']];
     }
+    return $out;
 }
 
 // Handle attendance submission
 $message = '';
-$unsaved = []; // what was ticked, when it could not be saved
+$seen = is_string($_POST['seen'] ?? null) ? json_decode($_POST['seen'], true) : null; // the marks as they were when the page was opened
+$unsaved = $unsavedWhy = []; // what was ticked and typed, when it could not be saved
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear_day') {
     // A day marked by mistake: takes this class's marks of that day away again.
     $class_id = (int) ($_POST['class_id'] ?? 0);
@@ -166,6 +210,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
         $nice = date('l, j F Y', strtotime($clear));
         try {
             $pdo->beginTransaction();
+            $pdo->prepare('SELECT id FROM classes WHERE id = ? FOR UPDATE')->execute([$class_id]); // one person at a time for this class
+            $notes = att_notes($pdo, 'class', $class_id, $clear, $clear);
             $st = $pdo->prepare("SELECT a.student_id, a.status, TRIM(CONCAT(s.firstName, ' ', s.lastName)) AS name FROM attendance a LEFT JOIN students s ON s.id = a.student_id
                 WHERE a.class_id = ? AND a.date = ? ORDER BY name FOR UPDATE");
             $st->execute([$class_id, $clear]);
@@ -173,10 +219,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
             $ids = array_values(array_unique(array_map('intval', array_column($had, 'student_id'))));
             $before = $clear === $today ? attendance_absent_today($pdo, $ids, $today) : null;
             $pdo->prepare('DELETE FROM attendance WHERE class_id = ? AND date = ?')->execute([$class_id, $clear]);
+            att_notes_clear($pdo, $class_id, $clear);
             $pdo->commit();
             if ($had) {
                 $absent = array_unique(array_column(array_filter($had, fn($r) => $r['status'] === 'Absent'), 'name', 'student_id'));
-                $kept = (count($ids) - count($absent)) . ' present, ' . count($absent) . ' absent' . ($absent ? ': ' . implode(', ', $absent) : '');
+                $states = array_map(fn($r) => att_state((string) $r['status'], $notes[(int) $r['student_id']][$class_id][$clear] ?? null), array_column($had, null, 'student_id'));
+                $kept = att_count_text(array_count_values($states)) . ($absent ? ': ' . implode(', ', $absent) : '');
                 activity_log($pdo, 'staffs', (int) $user_id, trim(($_SESSION['first_name'] ?? '') . ' ' . ($_SESSION['last_name'] ?? '')) ?: null,
                     'Attendance day cleared', 'academics/mark_attendance.php', "$name, $nice. It said $kept.");
             }
@@ -195,7 +243,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['class_id'], $_POST['attendance_date'], $_POST['attendance'])) {
     $class_id = (int) $_POST['class_id'];
     $attendance_date = $validDate((string) $_POST['attendance_date']);
-    $attendance = is_array($_POST['attendance']) ? $_POST['attendance'] : []; // [student_id => status]
+    $attendance = is_array($_POST['attendance']) ? $_POST['attendance'] : []; // [student_id => Present, Late, Absent or Excused]
+    $reasons = array_map('att_reason_clean', is_array($_POST['reason'] ?? null) ? $_POST['reason'] : []); // [student_id => why]
     if (!hash_equals((string) ($_SESSION['csrf_token'] ?? ''), (string) ($_POST['csrf_token'] ?? ''))) {
         $message = '<div class="alert alert-danger">Your session expired and attendance was not saved. Your marks are still here: press Save attendance again.</div>';
     } elseif (!in_array($class_id, $classIds, true)) {
@@ -209,28 +258,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
         $in = $pdo->prepare('SELECT id FROM students WHERE status = 1 AND (class_id = ? OR `2ndClass_id` = ?)');
         $in->execute([$class_id, $class_id]);
         $classStudents = array_map('intval', $in->fetchAll(PDO::FETCH_COLUMN));
-        $find = $pdo->prepare('SELECT id FROM attendance WHERE student_id = ? AND class_id = ? AND date = ? ORDER BY id LIMIT 1');
-        $upd = $pdo->prepare('UPDATE attendance SET status = ?, marked_by = ? WHERE student_id = ? AND class_id = ? AND date = ?');
+        $find = $pdo->prepare('SELECT student_id, id FROM attendance WHERE class_id = ? AND date = ?');
+        $upd = $pdo->prepare('UPDATE attendance SET status = ?, marked_by = ? WHERE id = ?');
         $ins = $pdo->prepare('INSERT INTO attendance (student_id, class_id, date, status, marked_by) VALUES (?, ?, ?, ?, ?)');
-        $saved = 0; $skipped = 0; $absentIds = [];
+        $skipped = $kept = 0; $absentIds = [];
+        $saved = array_fill_keys(array_keys(ATT_STATES), 0);
         try {
-            $before = $attendance_date === $today ? attendance_absent_today($pdo, $classStudents, $today) : null;
+            foreach ($attendance as $student_id => $state) {
+                if (in_array($state, ['Late', 'Excused'], true) || ($state === 'Absent' && ($reasons[$student_id] ?? '') !== '')) {
+                    att_notes_ensure($pdo); // before the transaction
+                    break;
+                }
+            }
             $pdo->beginTransaction();
-            foreach ($attendance as $student_id => $status) {
+            $pdo->prepare('SELECT id FROM classes WHERE id = ? FOR UPDATE')->execute([$class_id]); // the teacher and the assistant may save at the same time
+            $before = $attendance_date === $today ? attendance_absent_today($pdo, $classStudents, $today) : null;
+            $find->execute([$class_id, $attendance_date]);
+            $rows = $find->fetchAll(PDO::FETCH_COLUMN | PDO::FETCH_GROUP); // every row of that day, should it have been saved twice
+            $current = is_array($seen) ? attendance_of_day($pdo, $class_id, $attendance_date) : [];
+            $touched = array_flip(array_map('intval', explode(',', is_string($_POST['touched'] ?? null) ? $_POST['touched'] : ''))); // tapped by hand, also when tapped back
+            foreach ($attendance as $student_id => $state) {
                 $student_id = (int) $student_id;
-                if (!in_array($student_id, $classStudents, true) || !in_array($status, ['Present', 'Absent'], true)) {
+                if (!in_array($student_id, $classStudents, true) || !is_string($state) || !isset(ATT_STATES[$state])) {
                     $skipped++;
                     continue;
                 }
+                $reason = $state === 'Present' ? '' : ($reasons[$student_id] ?? '');
+                // A mark the sender did not touch stays as it was saved meanwhile (by the assistant, or by the same teacher in another tab).
+                $other = $current[$student_id] ?? null;
+                if ($other && !isset($touched[$student_id]) && [$other[0], $other[1]] !== [$state, $reason] && ($seen[$student_id] ?? ['Present', '']) === [$state, $reason]) {
+                    [$state, $reason] = $other;
+                    $kept++;
+                }
                 // Re-saving the same day updates that day's mark instead of adding another row.
-                $find->execute([$student_id, $class_id, $attendance_date]);
-                $existing = $find->fetchColumn();
-                if ($existing) {
-                    $upd->execute([$status, $user_id, $student_id, $class_id, $attendance_date]); // every row of that day, should it have been saved twice
-                } else {
+                $status = ATT_STATES[$state];
+                foreach ($rows[$student_id] ?? [] as $row) {
+                    $upd->execute([$status, $user_id, $row]);
+                }
+                if (empty($rows[$student_id])) {
                     $ins->execute([$student_id, $class_id, $attendance_date, $status, $user_id]);
                 }
-                $saved++;
+                att_note_save($pdo, $student_id, $class_id, $attendance_date, $state, $reason, (int) $user_id);
+                $saved[$state]++;
                 if ($status === 'Absent') {
                     $absentIds[] = $student_id;
                 }
@@ -239,7 +308,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
             if ($before !== null && ($now = attendance_absent_today($pdo, $classStudents, $today)) !== null) {
                 attendance_tell_parents($pdo, $before, $now, $today);
             }
-            $message = attendance_saved_html($pdo, $classes, $class_id, $attendance_date, $saved, $skipped, $absentIds);
+            $message = attendance_saved_html($pdo, $classes, $class_id, $attendance_date, $saved, $skipped, $absentIds, $kept);
         } catch (Throwable $e) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
@@ -250,6 +319,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
     }
     if (strpos($message, 'alert-danger') !== false) {
         $unsaved = $attendance;
+        $unsavedWhy = $reasons;
     }
 }
 
@@ -265,29 +335,51 @@ if ($selClass && in_array($selClass, $classIds, true)) {
 }
 // Marks already saved for this class and day: the form starts from them. (It used to start
 // with everyone Present, so opening a marked day and saving turned the absents into Present.)
-$marked = [];
-if ($students) {
-    $stmt = $pdo->prepare('SELECT student_id, status FROM attendance WHERE class_id = ? AND date = ? ORDER BY id');
-    $stmt->execute([$selClass, $selDate]);
-    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
-        $marked[(int) $r['student_id']] = $r['status'];
-    }
-}
+$marked = $students ? attendance_of_day($pdo, $selClass, $selDate) : [];
 $dayCheck = $students && !$marked ? attendance_day($pdo, (string) $curr_session, $selDate) : ['no' => '', 'ask' => ''];
-$absentNow = 0;
+$nowCount = [];
 foreach ($students as $i => $student) {
     $sid = (int) $student['id'];
-    $students[$i]['absent'] = ($unsaved[$sid] ?? $marked[$sid] ?? '') === 'Absent';
-    $absentNow += (int) $students[$i]['absent'];
+    $state = $unsaved[$sid] ?? $marked[$sid][0] ?? 'Present';
+    $students[$i]['state'] = $state = is_string($state) && isset(ATT_STATES[$state]) ? $state : 'Present';
+    $students[$i]['reason'] = $unsaved ? ($unsavedWhy[$sid] ?? '') : ($marked[$sid][1] ?? '');
+    $nowCount[$state] = ($nowCount[$state] ?? 0) + 1;
 }
 ?>
+<style>
+  .att-help{color:var(--text-2)}
+  .att-rows{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--surface);overflow:hidden}
+  .att-rows li{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.5rem 1rem;border-top:1px solid var(--border)}
+  .att-rows li:first-child{border-top:0}
+  .att-name{flex:1 1 8rem;min-width:0;font-weight:500;overflow-wrap:anywhere}
+  .att-rows .att-switch{flex:none;width:24rem}
+  .att-rows .att-switch span{min-height:44px;padding:0 .25rem}
+  .att-switch i{font-style:normal}
+  .att-switch input[value="Late"]:checked+span{background:var(--warn-bg);color:var(--warn-text);box-shadow:inset 0 0 0 2px var(--warn)}
+  .att-switch input[value="Excused"]:checked+span{background:var(--info-bg);color:var(--info-text);box-shadow:inset 0 0 0 2px var(--info-text)}
+  .att-rows li[data-state="Late"]{box-shadow:inset 4px 0 0 var(--warn)}
+  .att-rows li[data-state="Absent"]{box-shadow:inset 4px 0 0 var(--bad);background:var(--bad-bg)}
+  .att-rows li[data-state="Excused"]{box-shadow:inset 4px 0 0 var(--info-text)}
+  .att-why{flex:0 0 100%;display:flex;justify-content:flex-end}
+  .att-why input{max-width:24rem;min-height:44px}
+  .att-rows li[data-state="Present"] .att-why{display:none}
+  @media (max-width:767.98px){
+    .att-rows li{gap:.5rem;padding:.375rem .75rem}
+    .att-rows .att-switch{width:11.75rem}
+    .att-switch i{display:none}
+    .att-switch span{font-size:1rem;font-weight:600}
+    .att-why input{max-width:none}
+    .att-bar .att-count{flex:1 1 0;min-width:0}
+  }
+</style>
+<noscript><style>.att-rows li .att-why{display:flex!important}</style></noscript>
 <main role="main" class="main-content">
   <div class="container-fluid">
     <div class="row justify-content-center">
       <div class="col-12">
         <div class="phead">
           <h2 class="page-title">Mark Student Attendance</h2>
-          <div class="phead-actions"><a href="view_attendance.php<?= $selClass && $students ? '?class_id=' . $selClass : '' ?>" class="btn btn-secondary">View attendance</a></div>
+          <div class="phead-actions"><a href="attendance-register.php<?= $selClass && $students ? '?class_id=' . $selClass . '&amp;period=' . substr($selDate, 0, 7) : '' ?>" class="btn btn-secondary">Register</a><a href="view_attendance.php<?= $selClass && $students ? '?class_id=' . $selClass : '' ?>" class="btn btn-secondary">View attendance</a></div>
         </div>
         <?= $message ?>
         <?php if (!$classes): ?>
@@ -318,6 +410,8 @@ foreach ($students as $i => $student) {
           <input type="hidden" name="class_id" value="<?= $selClass ?>">
           <input type="hidden" name="attendance_date" value="<?= htmlspecialchars($selDate) ?>">
           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+          <input type="hidden" name="seen" value="<?= ui_e(json_encode($unsaved && is_array($seen) ? $seen : (object) array_map(static fn($m) => [$m[0], $m[1]], $marked), JSON_UNESCAPED_UNICODE)) ?>">
+          <input type="hidden" name="touched" value="<?= $unsaved && is_string($_POST['touched'] ?? null) ? ui_e($_POST['touched']) : '' ?>">
           <p class="text-muted">Marking attendance for <strong><?= htmlspecialchars(date('l, j F Y', strtotime($selDate))) ?></strong>.<?php if ($marked): ?> This day has already been marked: the saved marks are shown, and saving again updates them.<?php endif; ?></p>
           <?php if ($dayCheck['ask'] !== ''): ?>
           <div class="alert alert-warning">
@@ -328,30 +422,23 @@ foreach ($students as $i => $student) {
             </div>
           </div>
           <?php endif; ?>
-          <table class="table table-bordered table-stack is-pairs no-fold att-list">
-            <thead>
-              <tr>
-                <th>Student Name</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php foreach ($students as $student): ?>
-                <?php $who = htmlspecialchars($student['firstName'] . ' ' . $student['lastName']); $field = 'attendance[' . (int) $student['id'] . ']'; ?>
-                <tr<?= $student['absent'] ? ' class="is-absent"' : '' ?>>
-                  <td><?= $who ?></td>
-                  <td>
-                    <div class="att-switch" role="radiogroup" aria-label="<?= $who ?>">
-                      <label><input type="radio" name="<?= $field ?>" value="Present"<?= $student['absent'] ? '' : ' checked' ?>><span>Present</span></label>
-                      <label><input type="radio" name="<?= $field ?>" value="Absent"<?= $student['absent'] ? ' checked' : '' ?>><span>Absent</span></label>
-                    </div>
-                  </td>
-                </tr>
-              <?php endforeach; ?>
-            </tbody>
-          </table>
+          <p class="att-help">Everyone is present until you tap something else. <b>L</b> is late, <b>A</b> is absent, <b>E</b> is excused: away for a reason the school accepts. Parents can read the reason you type.</p>
+          <ul class="att-rows">
+            <?php foreach ($students as $student): $sid = (int) $student['id']; $who = ui_e($student['firstName'] . ' ' . $student['lastName']); ?>
+            <li data-state="<?= $student['state'] ?>">
+              <span class="att-name"><?= $who ?></span>
+              <div class="att-switch" role="radiogroup" aria-label="<?= $who ?>">
+                <?php foreach (ATT_STATES as $state => $kept): ?>
+                <label title="<?= $state ?>"><input type="radio" name="attendance[<?= $sid ?>]" value="<?= $state ?>" aria-label="<?= $state ?>"<?= $student['state'] === $state ? ' checked' : '' ?>><span><?= $state[0] ?><i><?= substr($state, 1) ?></i></span></label>
+                <?php endforeach; ?>
+              </div>
+              <div class="att-why"><input type="text" class="form-control" name="reason[<?= $sid ?>]" value="<?= ui_e($student['reason']) ?>" maxlength="<?= ATT_REASON_MAX ?>" list="attReasons" autocomplete="off" enterkeyhint="done" aria-label="Reason for <?= $who ?>, if you know it" placeholder="Reason (you can leave it empty)"></div>
+            </li>
+            <?php endforeach; ?>
+          </ul>
+          <datalist id="attReasons"><?php foreach (['Sick', 'Hospital visit', 'Traffic', 'Heavy rain', 'Travelled', 'Family event', 'Parent asked for leave'] as $why): ?><option value="<?= $why ?>"><?php endforeach; ?></datalist>
           <div class="form-actions att-bar">
-            <p class="att-count" id="attCount" role="status"><?= count($students) - $absentNow ?> present, <?= $absentNow ? '<b>' . $absentNow . ' absent</b>' : '0 absent' ?></p>
+            <p class="att-count" id="attCount" role="status"><?= att_count_text($nowCount) ?></p>
             <button type="submit" class="btn btn-primary">Save attendance</button>
           </div>
         </form>
@@ -389,15 +476,25 @@ foreach ($students as $i => $student) {
   }
   if (!form) return;
   function tally() {
-    var absent = 0, rows = form.querySelectorAll('.att-switch');
-    rows.forEach(function (row) {
-      var off = row.querySelector('input[value="Absent"]').checked;
-      row.closest('tr').classList.toggle('is-absent', off);
-      absent += off ? 1 : 0;
+    var n = { Present: 0, Late: 0, Absent: 0, Excused: 0 };
+    form.querySelectorAll('.att-rows li').forEach(function (row) {
+      var on = row.querySelector('.att-switch input:checked');
+      if (!on) return;
+      row.setAttribute('data-state', on.value);
+      n[on.value]++;
     });
-    count.innerHTML = (rows.length - absent) + ' present, ' + (absent ? '<b>' + absent + ' absent</b>' : '0 absent');
+    count.textContent = (n.Present + n.Late) + ' present' + (n.Late ? ' (' + n.Late + ' late)' : '') + ', ' + (n.Absent + n.Excused) + ' absent' + (n.Excused ? ' (' + n.Excused + ' excused)' : '');
   }
-  form.addEventListener('change', function () { changed = true; tally(); });
+  function touch(e) { // remembers which children were changed by hand
+    var id = /\[(\d+)\]$/.exec(e.target.name || ''), box = form.elements.touched;
+    if (id && (',' + box.value + ',').indexOf(',' + id[1] + ',') < 0) box.value += (box.value ? ',' : '') + id[1];
+    changed = true;
+  }
+  form.addEventListener('change', function (e) { touch(e); tally(); });
+  form.addEventListener('input', touch);
+  form.addEventListener('keydown', function (e) { // Enter in a reason closes the keyboard, it does not save the class
+    if (e.key === 'Enter' && e.target.type === 'text') { e.preventDefault(); e.target.blur(); }
+  });
   var clear = document.getElementById('attClear');
   if (clear) clear.addEventListener('submit', function (e) {
     if (!confirm(<?= json_encode('Clear the attendance of ' . (array_column($classes, 'class', 'id')[$selClass] ?? 'the class') . ' on ' . date('l, j F Y', strtotime($selDate)) . '? Everyone marked on that day loses the mark.', JSON_HEX_TAG | JSON_HEX_AMP) ?>)) { e.preventDefault(); return; }

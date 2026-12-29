@@ -1,0 +1,194 @@
+<?php
+// Settings > Results: may teachers change results of past terms, and do parents and students see the class position.
+declare(strict_types=1);
+
+$pageTitle  = 'Results';
+$activePage = 'results';
+
+require_once __DIR__ . '/../settings.php';
+require_once __DIR__ . '/../../includes/ui.php';
+require_once __DIR__ . '/../../includes/activity-log.php';
+require_once __DIR__ . '/../../includes/admin-permissions.php';
+require_once __DIR__ . '/../../includes/result-lock.php';
+require_once __DIR__ . '/../../includes/result-summary.php';
+
+$csrf = $_SESSION['csrf_token'];
+$h = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+$day = static fn(string $d): string => date('j M Y', (int) strtotime($d));
+$classes = $pdo->query('SELECT id, TRIM(class) FROM classes ORDER BY class')->fetchAll(PDO::FETCH_KEY_PAIR);
+$classOf = static fn(int $id): string => $id === 0 ? 'Every class' : ($classes[$id] ?? 'A class that was removed');
+$terms = grading_earlier_terms($pdo);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $back = static function (string $type, string $msg): void {
+        $_SESSION['results_settings_flash'] = [$type, $msg];
+        header('Location: results.php');
+        exit;
+    };
+    $text = static fn(string $k): string => is_string($_POST[$k] ?? null) ? trim($_POST[$k]) : '';
+    if (!hash_equals($csrf, $text('csrf_token'))) {
+        $back('danger', 'Your session expired. Please try again.');
+    }
+    $log = static fn(string $action, string $what) => activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, $action, 'settings/results.php', $what);
+    try {
+        switch ($text('action')) {
+            case 'position':
+                $on = $text('on') === '1';
+                admin_perm_ensure($pdo); // the settings table
+                $pdo->prepare("INSERT INTO app_settings (name, value) VALUES ('result_show_position', ?) ON DUPLICATE KEY UPDATE value = VALUES(value)")->execute([$on ? '1' : '0']);
+                $log('Results settings changed', 'Class position for parents and students: ' . ($on ? 'shown' : 'not shown'));
+                $back('success', $on ? 'Saved. Parents and students now see the class position.' : 'Saved. Parents and students do not see the class position.');
+            case 'all':
+                $on = $text('on') === '1';
+                result_lock_change($pdo, static fn(array $s) => ['all' => $on] + $s);
+                $log('Results settings changed', 'Teachers can change results of all past terms: ' . ($on ? 'yes' : 'no'));
+                $back('success', $on ? 'Saved. Teachers can now change results of every past term.' : 'Saved. Past terms are closed for teachers, except those opened below.');
+            case 'open':
+                $one = grading_term_asked($pdo, $_POST['term'] ?? '');
+                $class = $text('class');
+                $until = $text('until');
+                if (!$one) {
+                    $back('danger', 'Choose the term to open.');
+                }
+                if ($class !== '0' && !isset($classes[(int) $class])) {
+                    $back('danger', 'Choose a class, or "Every class".');
+                }
+                $d = DateTime::createFromFormat('!Y-m-d', $until);
+                if (!$d || $d->format('Y-m-d') !== $until || $until < date('Y-m-d')) {
+                    $back('danger', 'Choose the last day teachers may change it: today or later.');
+                }
+                $new = $one + ['class' => (int) $class, 'until' => $until, 'by' => (string) $full_name];
+                result_lock_change($pdo, static function (array $s) use ($new) {
+                    // The same term and class again only gets the new date.
+                    $s['open'] = array_filter($s['open'], static fn($o) => [$o['session'], $o['term'], $o['class']] !== [$new['session'], $new['term'], $new['class']]);
+                    $s['open'][] = $new;
+                    return $s;
+                });
+                $what = term_words($one['session'], $one['term']) . ', ' . $classOf((int) $class) . ', until ' . $day($until);
+                $log('Past term opened for teachers', $what);
+                $back('success', "Opened: $what. Teachers of the class can change those results until the end of that day.");
+            case 'close':
+                $gone = null;
+                result_lock_change($pdo, static function (array $s) use ($text, &$gone) {
+                    foreach ($s['open'] as $i => $o) {
+                        if ($o['session'] . '|' . $o['term'] . '|' . $o['class'] === $text('which')) {
+                            $gone = $o;
+                            unset($s['open'][$i]);
+                        }
+                    }
+                    return $s;
+                });
+                if (!$gone) {
+                    $back('info', 'That term was closed already.');
+                }
+                $what = term_words($gone['session'], $gone['term']) . ', ' . $classOf($gone['class']);
+                $log('Past term closed for teachers', $what);
+                $back('success', "Closed: $what.");
+        }
+        $back('danger', 'Nothing was saved. Please try again.');
+    } catch (PDOException $e) {
+        error_log('results settings: ' . $e->getMessage());
+        $back('danger', 'Could not save. Please try again.');
+    }
+}
+
+$flash = $_SESSION['results_settings_flash'] ?? null;
+unset($_SESSION['results_settings_flash']);
+$set = result_lock_settings($pdo);
+$open = array_filter($set['open'], static fn($o) => $o['until'] >= date('Y-m-d'));
+$shown = result_position_shown($pdo);
+$token = '<input type="hidden" name="csrf_token" value="' . $h($csrf) . '">';
+
+require_once __DIR__ . '/../includes/head.php';
+rinda_ui_top();
+rinda_ui_menu();
+?>
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    <div class="phead">
+      <div>
+        <h1 class="page-title">Results</h1>
+        <p>Who can change results of past terms, and what parents and students see.</p>
+      </div>
+      <div class="phead-actions"><a class="btn btn-secondary" href="grading.php">Grading</a></div>
+    </div>
+    <?php if ($flash): ?><div class="alert alert-<?= $h($flash[0]) ?>" role="status"><?= $h($flash[1]) ?></div><?php endif; ?>
+
+    <section class="block">
+      <header class="block-head"><h2>Teachers can change results of past terms</h2><span class="badge badge-<?= $set['all'] ? 'warning' : 'secondary' ?>"><?= $set['all'] ? 'On' : 'Off' ?></span></header>
+      <div class="block-body">
+        <p class="text-muted">This is about marks, remarks, behaviour ratings and days present of every term before the current one. When it is off, teachers can look at them but not change them.
+          You and the admins can always change them. Every changed mark of a past term is written in the <?= demo_active() ? 'Activity Log' : '<a href="activity-log.php">Activity Log</a>' ?>.</p>
+        <form method="post" id="allForm">
+          <?= $token ?><input type="hidden" name="action" value="all">
+          <div class="custom-control custom-switch mb-3">
+            <input type="checkbox" class="custom-control-input" id="allOn" name="on" value="1" <?= $set['all'] ? 'checked' : '' ?>>
+            <label class="custom-control-label" for="allOn">Teachers can change results of all past terms <small class="text-muted d-block">Better: leave this off and open one term for one class below.</small></label>
+          </div>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="block">
+      <header class="block-head"><h2>Open one term for a class</h2></header>
+      <?php if ($open): ?>
+        <ul class="rows">
+          <?php foreach ($open as $o): $name = term_words($o['session'], $o['term']) . ', ' . $classOf($o['class']); ?>
+            <li>
+              <span class="row-main"><strong><?= $h($name) ?></strong><small>Open until <?= $h($day($o['until'])) ?><?= $o['by'] !== '' ? ' · opened by ' . $h($o['by']) : '' ?></small></span>
+              <form method="post"><?= $token ?><input type="hidden" name="action" value="close"><input type="hidden" name="which" value="<?= $h($o['session'] . '|' . $o['term'] . '|' . $o['class']) ?>">
+                <button type="submit" class="btn btn-secondary" aria-label="Close <?= $h($name) ?>">Close now</button></form>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      <?php endif; ?>
+      <div class="block-body<?= $open ? ' pt-3' : '' ?>">
+        <?php if (!$terms): ?>
+          <p class="text-muted mb-0">There are no marks of past terms yet.</p>
+        <?php else: ?>
+          <?php if ($set['all']): ?><p class="text-muted">All past terms are open now, so this makes no difference until you turn that off.</p>
+          <?php elseif (!$open): ?><p class="text-muted">No past term is open. If a teacher must correct something, open that term for the class. It closes by itself after the last day.</p><?php endif; ?>
+          <form method="post">
+            <?= $token ?><input type="hidden" name="action" value="open">
+            <div class="row">
+              <div class="col-md-4 form-group"><label for="oTerm">Term</label>
+                <select class="custom-select" id="oTerm" name="term" required><option value="">Choose a term</option>
+                  <?php foreach ($terms as $t): ?><option value="<?= $h($t['session'] . '|' . $t['term']) ?>"><?= $h(term_words($t['session'], $t['term'])) ?></option><?php endforeach; ?></select></div>
+              <div class="col-md-4 form-group"><label for="oClass">Class</label>
+                <select class="custom-select" id="oClass" name="class" required><option value="">Choose a class</option><option value="0">Every class</option>
+                  <?php foreach ($classes as $id => $name): ?><option value="<?= (int) $id ?>"><?= $h($name) ?></option><?php endforeach; ?></select></div>
+              <div class="col-md-4 form-group"><label for="oUntil">Last day</label>
+                <input type="date" class="form-control" id="oUntil" name="until" min="<?= date('Y-m-d') ?>" value="<?= date('Y-m-d', strtotime('+7 days')) ?>" required></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Open for teachers</button>
+          </form>
+        <?php endif; ?>
+      </div>
+    </section>
+
+    <section class="block">
+      <header class="block-head"><h2>Class position</h2><span class="badge badge-<?= $shown ? 'success' : 'secondary' ?>"><?= $shown ? 'On' : 'Off' ?></span></header>
+      <div class="block-body">
+        <form method="post">
+          <?= $token ?><input type="hidden" name="action" value="position">
+          <div class="custom-control custom-switch mb-3">
+            <input type="checkbox" class="custom-control-input" id="posOn" name="on" value="1" <?= $shown ? 'checked' : '' ?>>
+            <label class="custom-control-label" for="posOn">Show the class position to parents and students <small class="text-muted d-block">On the results page and on the standard printout. A report card your school designed itself shows what its design says. You, the admins and teachers always see the position.</small></label>
+          </div>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+<?php
+$extraScripts = <<<'JS'
+<script>
+document.getElementById('allForm').addEventListener('submit', function (e) {
+  var box = document.getElementById('allOn');
+  if (box.checked && !box.defaultChecked && !confirm('Teachers will be able to change the results of every past term, also those parents already have. Turn this on?')) e.preventDefault();
+});
+</script>
+JS;
+require_once __DIR__ . '/../includes/foot.php';

@@ -5,6 +5,7 @@
  */
 require_once __DIR__ . '/../../includes/admin-permissions.php';
 require_once __DIR__ . '/../../includes/online-classes.php';
+$canTypes = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'assessment_types');
 $canGrade = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'grading');
 $canFormat = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'result_format');
 $canRelease = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'release_results');
@@ -16,7 +17,7 @@ return [
         ['label' => 'Home', 'icon' => 'home', 'href' => 'academics/index.php'],
         ['label' => 'Students', 'icon' => 'users', 'href' => 'academics/all-students.php',
          'match' => ['academics/students.php', 'academics/student.php', 'academics/edit_student.php', 'academics/select-student.php', 'academics/disable-student.php',
-                     'academics/parents.php', 'academics/parent.php', 'academics/add_parent.php', 'academics/edit_parent.php']],
+                     'academics/parents.php', 'academics/parent.php', 'academics/add_parent.php', 'academics/edit_parent.php', 'academics/parent-slips.php']],
         ['label' => 'Results', 'icon' => 'check-circle', 'href' => 'assessments/index.php', 'match' => ['assessments/']],
         ['label' => 'Lessons', 'icon' => 'book-open', 'href' => 'resources/index.php',
          'match' => ['resources/', 'academics/lesson-notes.php', 'academics/scheme.php', 'academics/curriculum.php', 'academics/assignments.php', 'academics/online-classes.php', 'academics/tests.php', 'academics/library.php']],
@@ -41,13 +42,17 @@ return [
             ['label' => 'All Students', 'href' => 'academics/all-students.php', 'icon' => 'users',
              'match' => ['academics/student.php', 'academics/edit_student.php', 'academics/select-student.php', 'academics/attendance.php']],
             ['label' => 'All Subjects', 'href' => 'academics/all-subjects.php', 'icon' => 'server'],
+            ['label' => 'Add subjects to classes', 'href' => 'academics/bulk-subjects.php', 'icon' => 'plus-square'],
+            ['label' => 'Subject teachers', 'href' => 'academics/bulk-teachers.php', 'icon' => 'user-check'],
             ['label' => 'All Classes', 'href' => 'academics/all-classes.php', 'icon' => 'home', 'match' => ['academics/section.php', 'academics/groups.php']],
             ['label' => 'Class Management', 'href' => 'academics/class_management.php', 'icon' => 'fast-forward'],
             ['label' => 'Timetable', 'href' => 'academics/timetable.php', 'icon' => 'calendar'],
+            ['label' => 'Attendance register', 'href' => 'academics/attendance-register.php', 'icon' => 'check-square'],
             ['label' => 'Staff', 'href' => 'academics/staffs.php', 'icon' => 'briefcase', 'match' => ['academics/staff.php']],
             ['label' => 'Manage Parents', 'href' => 'academics/parents.php', 'icon' => 'user-plus',
              'match' => ['academics/parent.php', 'academics/add_parent.php', 'academics/edit_parent.php', 'academics/link-student.php', 'academics/manage_parents.php',
                          'academics/message-parent.php', 'academics/register_parent.php', 'academics/add_student_parent.php']],
+            ...(($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'edit_parents') ? [['label' => 'Parent sign-in slips', 'href' => 'academics/parent-slips.php', 'icon' => 'key']] : []),
             ['label' => 'Disable Students', 'href' => 'academics/disable-student.php', 'icon' => 'slash'],
             ...sp_school_menu($GLOBALS['pdo'] ?? null, 'admin', 'academics'),
         ]],
@@ -58,8 +63,9 @@ return [
             ['label' => 'Enter marks by subject', 'href' => 'assessments/subjects.php', 'icon' => 'check-circle', 'match' => ['assessments/subject-assessment.php']],
             ['label' => 'Enter marks by pupil', 'href' => 'assessments/students.php', 'icon' => 'user-check', 'match' => ['assessments/student-assessment.php']],
             ['label' => 'Assessment Types', 'href' => 'assessments/assessment-types.php', 'icon' => 'sliders'],
-        ], $canGrade ? [['label' => 'Grading', 'href' => 'assessments/grading.php', 'icon' => 'award']] : [], [
+        ], $canTypes ? [['label' => 'Copy assessment types', 'href' => 'assessments/copy-types.php', 'icon' => 'copy']] : [], $canGrade ? [['label' => 'Grading', 'href' => 'assessments/grading.php', 'icon' => 'award']] : [], [
             ['heading' => 'Results'],
+            ['label' => 'Class remarks', 'href' => 'assessments/class-remarks.php', 'icon' => 'message-square'],
             ['label' => 'Remarks and results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',
              'match' => ['assessments/student-remark.php', 'assessments/compile.php', 'assessments/print.php']],
             ['label' => 'Broadsheet', 'href' => 'assessments/broadsheet.php', 'icon' => 'grid'],

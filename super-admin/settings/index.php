@@ -8,9 +8,9 @@ $activePage = 'settings';
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/school-logo.php';
-require_once __DIR__ . '/../../includes/result-teacher.php';
-require_once __DIR__ . '/../../includes/term-days.php';
-require_once __DIR__ . '/../../includes/result-marks.php';
+require_once __DIR__ . '/../../includes/term-change.php';
+require_once __DIR__ . '/../../includes/result-lock.php';
+require_once __DIR__ . '/../../includes/setup-guide.php';
 result_blank_from($pdo); // kept before the current term can be changed here
 require_once __DIR__ . '/../academics/admission-number.php';
 
@@ -121,6 +121,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $in[$k] = $v;
     }
     $oldKey = (string) ($row['curr_session'] ?? '') . '|' . (int) ($row['term_id'] ?? 0);
+    if (is_string($_POST['term_was'] ?? null) && $_POST['term_was'] !== $oldKey && $row) {
+        // The term was changed elsewhere while this page was open: saving it would quietly put the old one back.
+        $errors[] = 'The current term is now ' . term_change_name((string) $row['curr_session'], (int) $row['term_id']) . '. It was changed while this page was open. Please check this page and save again.';
+        foreach (['curr_session' => '', 'term_id' => 1, 'days_opened' => '', 'days_closed' => ''] as $k => $none) {
+            $in[$k] = $row[$k] ?? $none;
+        }
+        $_POST['days_for'] = (string) $in['curr_session'] . '|' . (int) $in['term_id'];
+        unset($_POST['days_ending'], $_POST['term_start'], $_POST['term_end']);
+    }
     $newKey = $in['curr_session'] . '|' . $in['term_id'];
     $ending = null; // the days just typed for the term that is ending, when another term is chosen in the same save
     if ($newKey !== $oldKey && ($_POST['days_for'] ?? '') === $oldKey) {
@@ -261,21 +270,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $prevEnd = $range[1] ?? $prevEnd;
         // The days are kept with the dates, so emptied dates would lose them. The current term's are in general_settings too.
         $was = $termRows[$in['curr_session'] . '|' . $t] ?? null;
-        if ($hasTermDays && !$range && array_key_exists($t, $terms) && $was && $in['curr_session'] . '|' . $t !== $newKey
+        if ($hasTermDays && isset($_POST['term_start']) && !$range && array_key_exists($t, $terms) && $was && $in['curr_session'] . '|' . $t !== $newKey
             && (isset($was['days_opened']) || isset($was['days_closed']) || $in['curr_session'] . '|' . $t === $oldKey)) {
             $errors[] = TERM_NAMES[$t] . ' has its days saved, so its dates can\'t be emptied. Change them instead.';
         }
     }
 
     if (!$errors) {
-        // Moving to another term: first save who teaches each class as the
-        // teachers for the term that is ending, so its results keep them. This
-        // replaces every saved name for that term, including edited ones.
-        $oldSession = (string) ($row['curr_session'] ?? '');
-        $oldTerm = (int) ($row['term_id'] ?? 0);
-        if ($oldSession !== '' && $oldTerm > 0 && ($oldSession !== $in['curr_session'] || $oldTerm !== $in['term_id'])) {
-            class_teacher_record_term($pdo, $oldSession, $oldTerm, null, true);
-        }
+        term_change_begin($pdo, $row, $in['curr_session'], $in['term_id']); // keeps the class teachers of a term that is ending
         try {
             if ($admPrefixIn !== admission_prefix_saved($pdo)) {
                 // Made here, before the transaction: creating a table ends an open one.
@@ -327,23 +329,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $lost = '';
             if ($hasTermDays) {
                 $set = $pdo->prepare('UPDATE academic_terms SET days_opened = ?, days_closed = ? WHERE session = ? AND term_id = ?');
-                if ($newKey !== $oldKey && $oldSession !== '' && $oldTerm > 0) {
-                    // Moving to another term: the days typed so far stay with the term that is ending.
-                    $had = [$row['days_opened'] ?? null, $row['days_closed'] ?? null];
-                    if ($ending) {
-                        $had = [$ending[0] === '' ? $had[0] : (int) $ending[0], $ending[1] === '' ? $had[1] : (int) $ending[1]];
-                        $pdo->prepare('UPDATE academic_terms SET days_opened = COALESCE(?, days_opened), days_closed = COALESCE(?, days_closed) WHERE session = ? AND term_id = ?')
-                            ->execute([$ending[0] === '' ? null : (int) $ending[0], $ending[1] === '' ? null : (int) $ending[1], $oldSession, $oldTerm]);
-                    }
-                    $pdo->prepare('UPDATE academic_terms SET days_opened = COALESCE(days_opened, ?), days_closed = COALESCE(days_closed, ?) WHERE session = ? AND term_id = ?')
-                        ->execute([$had[0], $had[1], $oldSession, $oldTerm]);
-                    $st = $pdo->prepare('SELECT COUNT(*) FROM academic_terms WHERE session = ? AND term_id = ?');
-                    $st->execute([$oldSession, $oldTerm]);
-                    if ((int) $had[0] > 0 && !$st->fetchColumn()) {
-                        $lost = ' ' . (TERM_NAMES[$oldTerm] ?? 'The last term') . " $oldSession has no term dates, so its " . (int) $had[0] . ' days opened could not be kept with it. Type them under Earlier terms, with its dates.';
-                    }
-                }
-                $set->execute([$fields['days_opened'], $fields['days_closed'], $in['curr_session'], $in['term_id']]);
+                $lost = term_change_days($pdo, $row, $in['curr_session'], $in['term_id'], $ending, $fields['days_opened'], $fields['days_closed']);
                 foreach ($daysToSave as $n) {
                     if (!$n['dated'] && $n['session'] !== $in['curr_session']) {
                         $pdo->prepare('INSERT IGNORE INTO academic_terms (session, term_id, start_date, end_date) VALUES (?, ?, ?, ?)')->execute([$n['session'], $n['term'], $n['start'], $n['end']]);
@@ -352,6 +338,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
             $pdo->commit();
+            term_change_done($pdo, $row, $in['curr_session'], $in['term_id'], (int) $user_id, $full_name);
             if ($hasLinks) {
                 school_info_mark_saved($pdo); // what is saved now is this school's own choice (school_info_not_own)
             }
@@ -379,7 +366,7 @@ try {
 } catch (PDOException $e) {
     error_log('settings terms: ' . $e->getMessage());
 }
-if ($errors) {
+if ($errors && isset($_POST['term_start'])) {
     foreach (TERM_NAMES as $t => $_) {
         $termDates[$t] = [(string) ($_POST['term_start'][$t] ?? ''), (string) ($_POST['term_end'][$t] ?? '')];
     }
@@ -423,6 +410,7 @@ rinda_ui_menu();
         <?php foreach ($errors as $err): ?>
           <div class="alert alert-danger"><?= $h($err) ?></div>
         <?php endforeach; ?>
+        <?= setup_first($pdo, 'year') ?>
         <?php if ($notFilled): $noBank = isset($notFilled['bank_account_number']); ?>
           <div class="alert alert-warning" id="fillDetails">
             <strong><?= count($notFilled) === 1 ? '1 detail is missing' : count($notFilled) . ' details are missing' ?>:</strong>
@@ -443,8 +431,9 @@ rinda_ui_menu();
           <a class="chip" href="#logo">Logo</a>
         </nav>
 
-        <form method="post" action="index.php" id="schoolSettingsForm" class="save-form<?= $errors ? ' is-changed' : '' ?>" data-session="<?= $h($savedSession) ?>" data-term="<?= $savedTerm ?>">
+        <form method="post" action="index.php" id="schoolSettingsForm" class="save-form<?= $errors ? ' is-changed' : '' ?>" data-lock="<?= result_lock_settings($pdo)['all'] ? 0 : 1 ?>" data-session="<?= $h($savedSession) ?>" data-term="<?= $savedTerm ?>">
           <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
+          <input type="hidden" name="term_was" value="<?= $h($savedSession . '|' . $savedTerm) ?>">
 
           <div class="card shadow mb-4" id="term">
             <div class="card-header"><strong>Current academic year &amp; term</strong></div>
@@ -471,7 +460,7 @@ rinda_ui_menu();
                 </div>
               </div>
               <p class="text-muted small mb-0">Fees, attendance, results and invoices are recorded against the current
-                academic year and term. Change these when the new term starts.</p>
+                academic year and term. When a term ends, use <a href="next-term.php">Start next term</a>: it shows what is left to do first.</p>
             </div>
           </div>
 
@@ -742,7 +731,7 @@ $(function () {
     var changed = $('#curr_session').val() !== String(f.data('session')) || $('#term_id').val() !== String(f.data('term'));
     if (changed) {
       return leaving = confirm('Change the current academic year/term to ' + $('#curr_session').val() + ', '
-        + $('#term_id option:selected').text() + '? New fees, attendance and results will be recorded against it.');
+        + $('#term_id option:selected').text() + '? New fees, attendance and results will be recorded against it.' + (f.data('lock') ? ' Teachers can then only change the results of that term.' : ''));
     }
     return leaving = true;
   });

@@ -232,8 +232,8 @@ $payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? ''
                 <div class="block-body"><p class="mb-0">Pay to <?= $hv($SCH['bank_sentence']) ?>. Use your child's name as the payment reference.</p></div>
               <?php endif; ?>
               <div class="block-body pt-3">
-                <p>After paying, tell the school the amount and the date, and keep your proof of payment to show them. Your receipt will be here once the school has recorded it.</p>
-                <a class="btn btn-primary btn-block" href="support.php?<?= $hv(http_build_query(['subject' => 'I have paid fees for ' . $childName, 'category' => 'fees'])) ?>">I have paid: tell the school</a>
+                <p>After paying, send the school a photo of the slip. Your receipt will be here once the school has recorded it.</p>
+                <a class="btn btn-primary btn-block" href="i-have-paid.php?child=<?= (int) $student_id ?>">I have paid: send the slip</a>
                 <?php if (trim((string) ($SCH['address'] ?? '')) !== ''): ?>
                   <p class="small text-muted mt-3 mb-0"><?= $hv($SCH['name'] . ', ' . $SCH['address']) ?></p>
                 <?php endif; ?>
@@ -327,6 +327,8 @@ $payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? ''
           </div>
         </div>
         <?php endforeach; ?>
+        <?php require_once __DIR__ . '/../../includes/family-receipt.php'; ?>
+        <div class="mt-4"><?= family_receipt_list($pdo, (int) $user_id, $student_id) ?></div>
       </div> <!-- .container-fluid -->
 
 

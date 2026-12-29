@@ -8,6 +8,12 @@ require('../settings.php');
 require_once __DIR__ . '/../../includes/support-tickets.php';
 $page_title = 'Help & Support | ' . ($SCH['name'] ?? 'Rinda');
 
+// "I have paid" was a message here before; it is a form of its own now. A saved link still leads there.
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && is_string($_GET['subject'] ?? null) && strncmp($_GET['subject'], 'I have paid fees', 16) === 0) {
+    header('Location: i-have-paid.php');
+    exit;
+}
+
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $csrf = $_SESSION['csrf_token'];
 $parentId = (int) $user_id;
@@ -77,11 +83,11 @@ if (!$dbError && $_SERVER['REQUEST_METHOD'] === 'POST') {
         ticket_mail($SCH, $SCH['notify_list'] ?? [],
             "[$ref] New support request: $subject",
             "A parent has asked for help in the parent portal.\n\n"
-            . "Ticket:   $ref\nFrom:     $full_name ($user_email)\n"
+            . "Ticket:   $ref\nFrom:     $full_name" . ($user_email !== '' ? " ($user_email)" : '') . "\n"
             . 'Category: ' . TICKET_CATEGORIES[$category] . "\nPriority: " . TICKET_PRIORITIES[$priority] . "\n\n"
             . $body . "\n\nAnswer it in Rinda: Messages > Help requests.\n",
             (string) $user_email);
-        $back('success', "Thank you! Your request $ref has been sent to the school. You'll get an email when they reply.", $id);
+        $back('success', "Thank you! Your request $ref has been sent to the school. " . ($user_email !== '' ? "You'll get an email when they reply." : 'Their reply will be here.'), $id);
     }
 
     if ($action === 'reply') {
@@ -215,7 +221,7 @@ $fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
               <div class="row align-items-center my-3">
                 <div class="col">
                   <h2 class="page-title mb-1">Help &amp; Support</h2>
-                  <p class="text-muted mb-0">Ask the school a question or report a problem. We'll reply here and by email.</p>
+                  <p class="text-muted mb-0">Ask the school a question or report a problem. We'll reply here<?= $user_email !== '' ? ' and by email' : '' ?>.</p>
                 </div>
               </div>
               <?php if ($dbError): ?><div class="alert alert-danger"><?= $h($dbError) ?></div><?php endif; ?>
@@ -226,6 +232,7 @@ $fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
                 <div class="col-lg-7 mb-4">
                   <div class="card shadow h-100">
                     <div class="card-header"><strong>New request</strong></div>
+                    <div class="card-body pb-0"><a href="i-have-paid.php">Have you paid fees? Send the slip here</a></div>
                     <form method="post" class="card-body">
                       <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
                       <input type="hidden" name="action" value="new">

@@ -3,6 +3,7 @@
 //  - Staff portal access  (staffs.privilege = 3)
 //  - Admin portal access  (staffs.admin = 1)
 //  - Super admin accounts (super_admin table)
+//  - Bursar accounts (the same table, type 'bursar'; includes/bursar.php)
 //  - What admins may do in the admin portal (includes/admin-permissions.php)
 declare(strict_types=1);
 
@@ -81,6 +82,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ->execute([mb_substr($first, 0, 200), mb_substr($last, 0, 200), $email, password_hash($pass, PASSWORD_DEFAULT)]);
             $tellOwners((int) $pdo->lastInsertId(), '%s was added as a super admin.');
             $result = ['type' => 'success', 'message' => "$first $last can now sign in to the super admin portal."];
+        } elseif (in_array($action, ['bursar_add', 'bursar_edit', 'bursar_status', 'bursar_password'], true)) {
+            $tellMoney = function (int $who, string $text) use ($pdo, $user_id, $full_name, $tellOwners): void {
+                $st = $pdo->prepare("SELECT TRIM(CONCAT(first_name, ' ', last_name)) FROM super_admin WHERE id = ?");
+                $st->execute([$who]);
+                activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Bursar account changed', 'settings/permissions.php', sprintf($text, $st->fetchColumn() ?: 'someone'));
+                $tellOwners($who, $text);
+            };
+            $result = ['type' => 'success', 'message' => bursar_accounts_save($pdo, $action, $_POST, bursar_may_manage($pdo, $is_owner), $tellMoney)];
+        } elseif (in_array($action, ['admin_status', 'admin_password'], true) && (function () use ($pdo, $id) {
+            $t = $pdo->prepare('SELECT type FROM super_admin WHERE id = ?');
+            $t->execute([$id]);
+            return bursar_type($t->fetchColumn() ?: '');
+        })()) {
+            throw new RuntimeException('That is a bursar account. Change it in the Bursars list.');
         } elseif (in_array($action, ['admin_status', 'admin_password'], true) && (function () use ($pdo, $id) {
             $t = $pdo->prepare('SELECT type FROM super_admin WHERE id = ?');
             $t->execute([$id]);
@@ -95,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($id === (int) $user_id) {
                     throw new RuntimeException("You can't disable your own account.");
                 }
-                $active = (int) $pdo->query('SELECT COUNT(*) FROM super_admin WHERE status = 1')->fetchColumn();
+                $active = (int) $pdo->query("SELECT COUNT(*) FROM super_admin WHERE status = 1 AND LOWER(TRIM(type)) <> 'bursar'")->fetchColumn();
                 if ($active <= 1) {
                     throw new RuntimeException('At least one super admin must stay active.');
                 }
@@ -117,6 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             acct_unlock($pdo, 'super-admin', (int) $id);
             if ((int) $id === (int) ($_SESSION['user_id'] ?? 0)) {
                 account_password_mark($hash); // the account holder's other devices are signed out; this one stays
+                stay_password_changed($pdo, 'super-admin', $id, $hash);
             }
             $tellOwners($id, 'The super admin account of %s has a new password.');
             $result = ['type' => 'success', 'message' => 'Password reset. Share the new password with the account holder.'];
@@ -128,7 +144,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = ['type' => 'danger', 'message' => 'Could not save. Has the latest database migration been run?'];
     }
     $_SESSION['permissions_flash'] = $result;
-    $anchor = $action === 'admin_portal_perms' ? '#admin-portal' : (str_starts_with($action, 'admin') || $action === 'add_admin' ? '#admins' : '');
+    $anchor = $action === 'admin_portal_perms' ? '#admin-portal' : (strncmp($action, 'bursar_', 7) === 0 ? '#bursars' : (str_starts_with($action, 'admin') || $action === 'add_admin' ? '#admins' : ''));
     header('Location: permissions.php' . $anchor);
     exit;
 }
@@ -149,6 +165,8 @@ try {
     $flash = ['type' => 'danger', 'message' => 'Could not load staff. Has the latest database migration been run?'];
 }
 $admins = $pdo->query('SELECT id, first_name, last_name, email, status, type FROM super_admin ORDER BY first_name')->fetchAll(PDO::FETCH_ASSOC);
+$bursars = array_values(array_filter($admins, static fn($a) => bursar_type($a['type'])));
+$admins = array_values(array_filter($admins, static fn($a) => !bursar_type($a['type'])));
 
 require_once __DIR__ . '/../includes/head.php';
 rinda_ui_top();
@@ -221,6 +239,7 @@ rinda_ui_menu();
             </form>
           </div>
         </div>
+        <?= bursar_accounts_html($bursars, bursar_may_manage($pdo, $is_owner), $csrf) ?>
         <div class="card shadow mb-4" id="admins">
           <div class="card-header d-flex align-items-center">
             <strong class="mr-auto">Super admins</strong>
@@ -326,9 +345,10 @@ rinda_ui_menu();
       </form>
     </div>
   </div>
+  <?= bursar_accounts_windows($csrf) ?>
 </main>
 <?php
-$extraScripts = <<<'JS'
+$extraScripts = bursar_accounts_script() . <<<'JS'
 <script>
 $(function () {
   $(document).on('click', '.reset-pass', function () {

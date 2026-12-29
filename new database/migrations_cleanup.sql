@@ -1069,6 +1069,91 @@ CREATE TABLE IF NOT EXISTS fee_invoice_charges (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_fee_invoice_charges_invoice (invoice_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- One payment for several fees of a family: the receipt and what it paid (includes/fee-pay.php).
+CREATE TABLE IF NOT EXISTS fee_family_payment_lines (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  family_payment_id INT NOT NULL,
+  kind VARCHAR(20) NOT NULL DEFAULT 'invoice',
+  item_id INT NOT NULL,
+  payment_id INT NULL,
+  student_id INT NOT NULL,
+  student_name VARCHAR(255) NOT NULL DEFAULT '',
+  class_name VARCHAR(255) NOT NULL DEFAULT '',
+  label VARCHAR(255) NOT NULL DEFAULT '',
+  session VARCHAR(30) NOT NULL DEFAULT '',
+  term INT NOT NULL DEFAULT 0,
+  amount DECIMAL(14,2) NOT NULL,
+  balance_after DECIMAL(14,2) NOT NULL DEFAULT 0,
+  voided_at DATETIME NULL,
+  voided_by_name VARCHAR(150) NULL,
+  void_reason VARCHAR(255) NULL,
+  KEY idx_fee_family_lines_group (family_payment_id),
+  KEY idx_fee_family_lines_payment (payment_id),
+  KEY idx_fee_family_lines_item (kind, item_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE IF NOT EXISTS fee_family_payments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  form_key VARCHAR(64) NOT NULL,
+  parent_id INT NULL,
+  student_id INT NULL,
+  payer_name VARCHAR(200) NOT NULL DEFAULT '',
+  amount DECIMAL(14,2) NOT NULL,
+  method VARCHAR(30) NOT NULL DEFAULT '',
+  paid_on DATE NOT NULL,
+  reference VARCHAR(100) NOT NULL DEFAULT '',
+  note VARCHAR(255) NOT NULL DEFAULT '',
+  owed_after DECIMAL(14,2) NULL,
+  recorded_by INT NULL,
+  recorded_by_name VARCHAR(150) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  voided_at DATETIME NULL,
+  voided_by_name VARCHAR(150) NULL,
+  void_reason VARCHAR(255) NULL,
+  UNIQUE KEY uq_fee_family_payments_form (form_key),
+  KEY idx_fee_family_payments_parent (parent_id),
+  KEY idx_fee_family_payments_student (student_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Slips parents send with "I have paid" (includes/payment-slips.php).
+CREATE TABLE IF NOT EXISTS fee_payment_slips (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  form_key VARCHAR(64) NOT NULL,
+  parent_id INT NOT NULL,
+  amount DECIMAL(14,2) NOT NULL,
+  paid_on DATE NOT NULL,
+  method VARCHAR(30) NOT NULL DEFAULT '',
+  bank VARCHAR(100) NOT NULL DEFAULT '',
+  reference VARCHAR(100) NOT NULL DEFAULT '',
+  note VARCHAR(500) NOT NULL DEFAULT '',
+  fees TEXT NULL,
+  file VARCHAR(80) NOT NULL DEFAULT '',
+  file_hash VARCHAR(40) NOT NULL DEFAULT '',
+  status VARCHAR(12) NOT NULL DEFAULT 'waiting',
+  reason VARCHAR(255) NOT NULL DEFAULT '',
+  family_payment_id INT NULL,
+  decided_by INT NULL,
+  decided_by_name VARCHAR(150) NOT NULL DEFAULT '',
+  decided_at DATETIME NULL,
+  created_at DATETIME NOT NULL,
+  UNIQUE KEY uq_fee_payment_slips_form (form_key),
+  KEY idx_fee_payment_slips_parent (parent_id, status),
+  KEY idx_fee_payment_slips_status (status, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Cancelled invoices: the amount and status each one had, why, who, and who put it back (the same table as in includes/invoice-cancel.php).
+CREATE TABLE IF NOT EXISTS fee_invoice_cancellations (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  invoice_id INT NOT NULL,
+  amount_before DOUBLE NOT NULL,
+  status_before VARCHAR(255) NOT NULL,
+  reason VARCHAR(255) NOT NULL DEFAULT '',
+  parents_told TINYINT(1) NOT NULL DEFAULT 0,
+  cancelled_by INT NULL,
+  cancelled_by_name VARCHAR(150) NOT NULL DEFAULT '',
+  cancelled_at DATETIME NOT NULL,
+  undone_by INT NULL,
+  undone_by_name VARCHAR(150) NULL,
+  undone_at DATETIME NULL,
+  KEY idx_fee_invoice_cancellations_invoice (invoice_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Schools on the first version: columns the current pages read or write that the
 -- first version's tables didn't have. Add-only; existing rows keep their values and
@@ -1545,4 +1630,56 @@ CREATE TABLE IF NOT EXISTS app_notices (
   read_at DATETIME NULL,
   KEY idx_person (who, user_id, read_at),
   KEY idx_made (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- "Stay logged in" for 7 days (the same table as in includes/stay-signed-in.php).
+
+CREATE TABLE IF NOT EXISTS account_stays (
+  selector CHAR(24) NOT NULL PRIMARY KEY,
+  validator_hash CHAR(64) NOT NULL,
+  account_type VARCHAR(20) NOT NULL,
+  account_id INT NOT NULL,
+  pw_sig CHAR(32) NOT NULL,
+  must_change TINYINT NOT NULL DEFAULT 0,
+  expires_at INT NOT NULL,
+  created_at INT NOT NULL,
+  last_used_at INT NOT NULL,
+  KEY idx_account (account_type, account_id),
+  KEY idx_expires (expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Parents who have a temporary password from a sign-in slip (the same table as in includes/parent-signin.php).
+
+CREATE TABLE IF NOT EXISTS parent_temp_passwords (
+  parent_id INT NOT NULL PRIMARY KEY,
+  pw_sig CHAR(32) NOT NULL,
+  kind VARCHAR(10) NOT NULL DEFAULT 'temp',
+  made_by VARCHAR(150) NULL DEFAULT NULL,
+  made_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Late, excused and the reason for a mark in pupils' attendance (the same table as in includes/attendance-register.php).
+-- The attendance table itself is not changed: late is kept there as Present and excused as Absent.
+
+CREATE TABLE IF NOT EXISTS attendance_notes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  class_id INT NOT NULL,
+  `date` DATE NOT NULL,
+  kind VARCHAR(10) NOT NULL,
+  reason VARCHAR(200) NOT NULL DEFAULT '',
+  marked_by INT NULL,
+  created_at DATETIME NOT NULL,
+  UNIQUE KEY uq_mark (student_id, class_id, `date`),
+  KEY idx_class (class_id, `date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- The grading (bands and how many C.A.s count) of earlier terms (the same table as in includes/term-grading.php).
+
+CREATE TABLE IF NOT EXISTS term_grading (
+  session VARCHAR(50) NOT NULL,
+  term INT NOT NULL,
+  ca_best_count TINYINT UNSIGNED NOT NULL,
+  bands TEXT NOT NULL,
+  kept_at DATETIME NOT NULL,
+  kept_by VARCHAR(150) NOT NULL DEFAULT '',
+  PRIMARY KEY (session, term)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

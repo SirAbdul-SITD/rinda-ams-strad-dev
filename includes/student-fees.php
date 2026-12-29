@@ -79,7 +79,7 @@ if (!function_exists('student_fees_summary')) {
         $terms = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
         $tone = static fn(float $v) => $v > 0 ? 'text-danger' : 'text-success';
         $left = static fn(float $v) => $v > 0 ? $n($v) . ' to pay' : 'Paid';
-        $out = '<section class="block" id="studentFees"><header class="block-head"><h2>Fees and services</h2></header><div class="block-body">';
+        $out = '<section class="block" id="studentFees"><header class="block-head"><h2>Fees and services</h2><a href="../administration/bill-students.php?student=' . $studentId . '">Add a fee</a></header><div class="block-body">';
         if ($f['svc']['total'] > 0) {
             $all = $f['owed'] + $f['svc']['owed'];
             $out .= '<p class="mb-1">Invoices and services together: <strong class="' . $tone($all) . '">' . $n($all) . '</strong> to pay</p>'

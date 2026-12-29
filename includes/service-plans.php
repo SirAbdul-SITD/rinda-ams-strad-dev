@@ -288,7 +288,7 @@ if (!function_exists('service_plans_by_child')) {
      * Islamiyyah is not here: enrolling creates ordinary fee invoices.
      * $only: any of session, term, students (list of ids), who ('current' or 'left'). Students who left are
      * counted as well: the money was charged and paid all the same.
-     * Rows: student_id, student, admission_no, student_status, class_id, class, service, plan, session, term, amount, paid, owed, status.
+     * Rows: id (of the subscription), student_id, student, admission_no, student_status, class_id, class, service, plan, session, term, amount, paid, owed, status.
      */
     function service_charges(PDO $pdo, array $only = []): array
     {
@@ -334,7 +334,7 @@ if (!function_exists('service_plans_by_child')) {
                 }
                 $settled = strncasecmp(trim((string) $r['status']), 'Paid', 4) === 0;
                 $paid = (float) $r['paid_amount'] > 0 ? (float) $r['paid_amount'] : ($settled ? $amount : 0.0);
-                $out[] = ['student_id' => (int) $r['student_id'], 'student' => $r['student'], 'admission_no' => $r['admission_no'],
+                $out[] = ['id' => (int) $r['id'], 'student_id' => (int) $r['student_id'], 'student' => $r['student'], 'admission_no' => $r['admission_no'],
                     'student_status' => (int) $r['student_status'], 'class_id' => $r['class_id'], 'class' => $r['class'],
                     'kind' => $kind, 'service' => $name, 'plan' => implode(', ', array_filter([trim((string) $r['category']), trim(service_duration_label($kind, $r['duration']))])),
                     'session' => (string) $r['session'], 'term' => (int) $r['term'], 'amount' => $amount, 'paid' => $paid,

@@ -123,9 +123,10 @@ rinda_ui_menu();
             </p>
           </div>
           <div class="col-auto">
-            <a href="../academics/enroll_student.php" class="btn btn-outline-secondary mr-2">
+            <?php if (!bursar_active()): ?><a href="../academics/enroll_student.php" class="btn btn-outline-secondary mr-2">
               <span class="fe fe-user-plus fe-16 mr-2"></span>Enroll a Student
-            </a>
+            </a><?php endif; ?>
+
             <button type="button" class="btn btn-primary" id="addFeeBtn">
               <span class="fe fe-plus fe-16 mr-2"></span>Add Fee
             </button>

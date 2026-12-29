@@ -166,7 +166,7 @@ if (!function_exists('release_page')) {
       <div class="card shadow mb-4" id="check"><div class="card-body">
         <h5 class="mb-3">To check: <?= $h($c['class']) ?></h5>
         <?php $miss = $p['missing'][$p['over']] ?? ['subjects' => [], 'exam' => []]; ?>
-        <?php if (!$miss['subjects'] && !$miss['exam'] && !$p['over_rows']): ?><p class="mb-0">Nothing. All subjects have marks and no exam mark is missing.</p><?php endif; ?>
+        <?php if (!$miss['subjects'] && !$miss['exam'] && !$p['over_rows'] && empty($miss['remark']) && empty($miss['days'])): ?><p class="mb-0">Nothing. All subjects have marks and no exam mark is missing.</p><?php endif; ?>
         <?php if ($miss['subjects']): ?>
         <h6 class="mb-1">Subjects without marks</h6>
         <table class="table table-hover mb-4"><thead><tr><th>Subject</th><th>Action</th></tr></thead>
@@ -177,6 +177,13 @@ if (!function_exists('release_page')) {
         <p class="text-muted">They have C.A. marks here. The exam shows a dash on the report card, and the total there is the C.A. alone<?= $p['blank_waits'] ? ', without a grade. The subject is left out of the average and position until the exam mark is typed. Type 0 for a pupil who scored 0' : '' ?>.</p>
         <table class="table table-hover mb-4"><thead><tr><th>Subject</th><th>Pupils</th><th>Action</th></tr></thead>
           <tbody><?php foreach ($miss['exam'] as $sid => $x): ?><tr><td><?= $h($x['subject']) ?></td><td><?= $h(implode(', ', $x['names'])) ?></td><td><?= $open($sid) ?></td></tr><?php endforeach; ?></tbody></table>
+        <?php endif; ?>
+        <?php if (!empty($miss['remark']) || !empty($miss['days'])): ?>
+        <h6 class="mb-1">Remarks and days present</h6>
+        <?php foreach (['remark' => "Without a teacher's remark", 'days' => 'Without days present'] as $k => $what): if (!empty($miss[$k])): ?>
+        <p class="mb-2"><?= $what ?> (<?= count($miss[$k]) ?>): <?= $h(implode(', ', $miss[$k])) ?>.</p>
+        <?php endif; endforeach; ?>
+        <p class="mb-4"><a class="btn btn-outline-primary" href="class-remarks.php?<?= $h(http_build_query(['class' => $p['over'], 'show' => 'todo'])) ?>">Finish them on one page</a></p>
         <?php endif; ?>
         <?php if ($p['over_rows']): ?>
         <h6 class="mb-1">Marks above the maximum</h6>

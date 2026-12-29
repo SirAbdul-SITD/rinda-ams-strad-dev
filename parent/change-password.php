@@ -3,6 +3,8 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../includes/config.php';
 secure_session_start();
+require_once __DIR__ . '/../includes/stay-signed-in.php';
+stay_resume('parent');
 require_once __DIR__ . '/../includes/school-info.php';
 require_once __DIR__ . '/../includes/account-security.php';
 if (empty($_SESSION['user_id']) || ($_SESSION['portal'] ?? '') !== 'parent') {

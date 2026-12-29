@@ -191,6 +191,7 @@ require __DIR__ . '/../includes/page-top.php';
           <?= dash_quick(array_merge([
               ['subjects.php', 'book-open', 'Enter marks by subject', 'text-primary'],
               ['students.php', 'user', 'Enter marks by pupil', 'text-info'],
+              ['class-remarks.php', 'users', 'Class remarks', 'text-success'],
               ['add-remarks.php', 'message-square', 'Remarks and results', 'text-success'],
               ['broadsheet.php', 'grid', 'Broadsheet', 'text-success'],
               ['assessment-types.php', 'sliders', 'Assessment types', 'text-secondary'],

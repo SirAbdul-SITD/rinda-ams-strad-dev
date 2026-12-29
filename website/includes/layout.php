@@ -48,6 +48,7 @@ function site_header(string $page, string $title, string $description): void
       <?php foreach (SITE_NAV as $key => [$label, $href]): ?>
         <a href="<?= e($href) ?>"<?= $key === $page ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
       <?php endforeach; ?>
+      <a class="nav-demo" href="<?= e(SITE_DEMO) ?>">Try the demo</a>
     </nav>
     <a class="btn btn-sm bar-cta" href="contact.php?topic=demo">Book a demo</a>
   </div>
@@ -73,6 +74,7 @@ function site_footer(): void
       <a href="features.php#finance">Fees and invoices</a>
       <a href="features.php#lms">Lessons and lesson notes</a>
       <a href="features.php#parents">Parent portal</a>
+      <a href="features.php#student-portal">Student portal</a>
     </div>
     <div>
       <h2>Company</h2>
@@ -86,6 +88,7 @@ function site_footer(): void
       <a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a>
       <a href="contact.php">Send a message</a>
       <a href="contact.php?topic=demo">Book a demo</a>
+      <a href="<?= e(SITE_DEMO) ?>">Try the demo</a>
     </div>
   </div>
   <div class="wrap foot-base">

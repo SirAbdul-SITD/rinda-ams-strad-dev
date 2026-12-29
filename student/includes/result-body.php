@@ -16,7 +16,9 @@ require_once __DIR__ . '/../../includes/result-class.php';
 require_once __DIR__ . '/../../includes/result-teacher.php';
 require_once __DIR__ . '/../../includes/result-print.php';
 require_once __DIR__ . '/../../includes/report-card.php';
-$GRADING = grading_scale($pdo);
+require_once __DIR__ . '/../../includes/result-summary.php';
+$showPosition = result_position_shown($pdo); // the school's choice in Settings > Results
+$GRADING = grading_scale($pdo, $session, $term);
 $isStudent = $resultViewer !== 'parent';
 $days_opened = term_days_opened($pdo, $session, $term); // of the card's own term
 ?>
@@ -309,8 +311,9 @@ $days_opened = term_days_opened($pdo, $session, $term); // of the card's own ter
             <div class="card shadow">
               <div class="card-body">
 
+                <?= result_summary($pdo, $student, $previousClassId, $session, $term, $RESULT_PAST, $showPosition) ?>
                 <?= result_marks_table($pdo, $id, $previousClassId, $session, $term, $RESULT_PAST, 'main', $class_id) ?>
-                <?= result_print_summary($pdo, $student, $previousClassId, $session, $term, $RESULT_PAST, false) ?>
+                <?= result_print_summary($pdo, $student, $previousClassId, $session, $term, $RESULT_PAST, $showPosition) ?>
               </div>
             </div>
           </div>
@@ -362,8 +365,9 @@ $days_opened = term_days_opened($pdo, $session, $term); // of the card's own ter
               <div class="card shadow">
                 <div class="card-body">
 
+                  <?= result_summary($pdo, $student, $islamiyyaClass_id, $session, $term, $RESULT_PAST, $showPosition, 'second') ?>
                   <?= result_marks_table($pdo, $id, $islamiyyaClass_id, $session, $term, $RESULT_PAST, 'second') ?>
-                  <?= result_print_summary($pdo, $student, $islamiyyaClass_id, $session, $term, $RESULT_PAST, false, 'second') ?>
+                  <?= result_print_summary($pdo, $student, $islamiyyaClass_id, $session, $term, $RESULT_PAST, $showPosition, 'second') ?>
                 </div>
               </div>
             </div>

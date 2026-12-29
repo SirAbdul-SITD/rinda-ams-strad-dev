@@ -3,6 +3,7 @@
 require('../settings.php');
 require_once __DIR__ . '/../csrf-check.php';
 require_once __DIR__ . '/../../includes/fee-totals.php';
+require_once __DIR__ . '/../../includes/bulk-setup.php';
 csrf_require_json();
 header('Content-Type: application/json');
 
@@ -39,6 +40,8 @@ if (isset($_POST['type']) && isset($_POST['class'])) {
 
         if (empty($first_term) && empty($second_term) && empty($third_term)) {
             $response = ['success' => false, 'message' => 'Enter an amount for at least one term.'];
+        } elseif (!bulk_turn($pdo)) { // two people who add the same fee: the second one hears that it is there
+            $response = ['success' => false, 'message' => BULK_BUSY];
         } elseif ($problem = fee_setup_problem($pdo, $type, $class, compact('first_term', 'second_term', 'third_term', 'annual'), !empty($_POST['amount_ok']))) {
             $response = $problem;
         } else {

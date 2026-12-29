@@ -457,8 +457,8 @@ if (!function_exists('rf_ready')) {
     /** The marks table of one class for one pupil; the same rows and sums as the result page. */
     function rc_marks(PDO $pdo, int $studentId, int $classId, string $session, int $term, bool $past, string $who): array
     {
-        $scale = grading_scale($pdo);
-        $best = grading_best_ca($pdo);
+        $scale = grading_scale($pdo, $session, $term);
+        $best = grading_best_ca($pdo, $session, $term);
         $st = $pdo->prepare('SELECT m.subject_id, m.mark, t.assessment_id, t.assessment_type FROM assessment_marks m INNER JOIN assessment_types t ON t.assessment_id = m.assessment_id
                               WHERE m.student_id = ? AND m.session = ? AND m.term = ? ORDER BY m.id');
         $st->execute([$studentId, $session, $term]);
@@ -524,10 +524,10 @@ if (!function_exists('rf_ready')) {
         ]];
     }
 
-    /** Things that are the same for every card: grade key, rating key, how many C.A.s. */
-    function rc_meta(PDO $pdo): array
+    /** Things that are the same for every card of a term: grade key, rating key, how many C.A.s. */
+    function rc_meta(PDO $pdo, $session = null, $term = null): array
     {
-        return ['ca' => grading_best_ca($pdo), 'key' => array_map(fn($b) => [grade_range_label($b), (string) $b['grade'], (string) $b['remark']], grading_scale($pdo)),
+        return ['ca' => grading_best_ca($pdo, $session, $term), 'key' => array_map(fn($b) => [grade_range_label($b), (string) $b['grade'], (string) $b['remark']], grading_scale($pdo, $session, $term)),
             'scale' => array_map(fn($k, $v) => [(string) $k, $v], array_keys(rf_rating_scale($pdo)), array_values(rf_rating_scale($pdo)))];
     }
 

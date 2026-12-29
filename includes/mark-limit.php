@@ -144,6 +144,8 @@ if (!function_exists('mark_max')) {
             activity_log($pdo, $portal, (int) $userId, (string) $userName, 'Mark removed', 'assessments/' . basename((string) ($_SERVER['SCRIPT_NAME'] ?? '')),
                 vsprintf('Pupil #%d, subject #%d, assessment #%d, %s term %d: was ', $key) . implode(', ', $old));
         }
+        require_once __DIR__ . '/result-lock.php';
+        result_lock_log($pdo, $portal, $userId, $userName, $studentId, $subjectId, $assessmentId, $session, $term, reset($old), null);
         return ['success' => true, 'message' => 'Mark removed.'];
     }
 

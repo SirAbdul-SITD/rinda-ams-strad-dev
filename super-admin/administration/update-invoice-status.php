@@ -1,6 +1,7 @@
 <?php require_once '../settings.php';
 require_once __DIR__ . '/../../includes/fee-ledger.php';
 require_once __DIR__ . '/../../includes/fee-totals.php';
+require_once __DIR__ . '/../../includes/invoice-cancel.php';
 
 // Opened from Student Invoices (POST invoice_id) or Islamiyyah Invoices (GET id, or an old ?ref= link).
 $invoiceId = (int) ($_POST['invoice_id'] ?? $_GET['id'] ?? 0);
@@ -33,9 +34,14 @@ $hv = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $payments = fee_payments_for($pdo, (int) $inv['id']);
 $charges = fee_charges_for($pdo, (int) $inv['id']);
 $paymentsTotal = fee_payments_total($payments);
+require_once __DIR__ . '/../../includes/fee-pay.php';
+$familyOf = fee_family_of($pdo, array_column($payments, 'id')); // payments that came with others in one sum
 $earlierPaid = round($invPaid - $paymentsTotal, 2); // paid before history was kept, or corrected with Change status
 $invBalance = fee_invoice_owed($inv);
 require_once __DIR__ . '/../../includes/fee-receipt.php';
+$cancelled = fee_invoice_cancelled($inv);
+$cancels = invoice_cancel_history($pdo, [(int) $inv['id']])[(int) $inv['id']] ?? [];
+$cancelNow = $cancelled ? invoice_cancel_open($cancels) : null;
 $canPrint = fee_receipt_available($inv) && $inv['student'] !== null; // a receipt needs the student's record
 $paid = $_SESSION['payment_flash'] ?? null; // set by fee-payment.php, shown once
 unset($_SESSION['payment_flash']);
@@ -132,6 +138,9 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
         <div class="row justify-content-center">
           <div class="col-12">
             <div class="phead"><h1 class="page-title">Invoice payments &amp; adjustments</h1></div>
+            <?php if (is_array($told = $_SESSION['invoice_flash'] ?? null)): unset($_SESSION['invoice_flash']); /* from cancel-invoice.php */ ?>
+              <div class="alert alert-<?= $told['type'] === 'success' ? 'success' : 'danger' ?>" role="status"><?= $hv($told['message']) ?></div>
+            <?php endif; ?>
             <?php if ($paidNow !== ''): ?>
               <div class="alert alert-success" role="status" id="paymentDone">
                 <p class="h5 mb-2"><i class="fe fe-check-circle mr-1" aria-hidden="true"></i> <?= $hv($paidNow) ?></p>
@@ -149,12 +158,30 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
                   <div class="col-md-4 mb-2"><small class="text-muted d-block">Reference</small><?= $hv($inv['invoice_ref']) ?></div>
                   <div class="col-md-3 col-6"><small class="text-muted d-block">Amount</small><strong>₦<?= number_format($invAmount, 2) ?></strong></div>
                   <div class="col-md-3 col-6"><small class="text-muted d-block">Paid so far</small><strong>₦<?= number_format($invPaid, 2) ?></strong></div>
-                  <div class="col-md-3 col-6"><small class="text-muted d-block">Balance</small><strong class="<?= $invBalance > 0 ? 'text-danger' : 'text-success' ?>">₦<?= number_format($invBalance, 2) ?></strong></div>
-                  <div class="col-md-3 col-6"><small class="text-muted d-block">Current status</small><strong><?= $hv($inv['status']) ?></strong></div>
+                  <div class="col-md-3 col-6"><small class="text-muted d-block">Balance</small><strong class="<?= $invBalance > 0 ? 'text-danger' : ($cancelled ? 'text-muted' : 'text-success') ?>">₦<?= number_format($invBalance, 2) ?></strong></div>
+                  <div class="col-md-3 col-6"><small class="text-muted d-block">Current status</small><?= $cancelled ? '<span class="badge badge-secondary">Cancelled</span>' : '<strong>' . $hv($inv['status']) . '</strong>' ?></div>
                 </div>
+                <?php if ($cancelled): ?>
+                  <div class="alert alert-secondary mt-3 mb-0" id="cancelledNote">
+                    <?php if ($cancelNow): ?>
+                      <p class="mb-2"><strong>Cancelled on <?= $hv(date('j M Y', strtotime((string) $cancelNow['cancelled_at']))) ?> by <?= $hv($cancelNow['cancelled_by_name']) ?>.</strong>
+                        Reason: <?= $hv($cancelNow['reason']) ?>. It was <?= $hv(fee_money($cancelNow['amount_before'])) ?>, <?= $hv($cancelNow['status_before']) ?>.</p>
+                      <p class="mb-3">Nothing is charged or owed for it, and parents do not see it.</p>
+                      <a class="btn btn-secondary" href="cancel-invoice.php?undo=<?= (int) $inv['id'] ?>"><i class="fe fe-rotate-ccw" aria-hidden="true"></i>Undo: put the invoice back</a>
+                    <?php else: ?>
+                      <p class="mb-0"><strong>This invoice was cancelled.</strong> Nothing is charged or owed for it.</p>
+                    <?php endif; ?>
+                  </div>
+                <?php elseif ($invPaid <= 0.004): ?>
+                  <a class="btn btn-outline-danger mt-3" href="cancel-invoice.php?id=<?= (int) $inv['id'] ?>" id="cancelInvoice"><i class="fe fe-x-circle" aria-hidden="true"></i>Cancel this invoice</a>
+                <?php endif; ?>
                 <?php if ($canPrint && $paidNow === ''): ?>
                   <a class="btn btn-outline-primary mt-3" href="receipt.php?id=<?= (int) $inv['id'] ?>" target="_blank" rel="noopener"><i class="fe fe-printer" aria-hidden="true"></i>Print receipt</a>
                 <?php endif; ?>
+                <?php foreach (array_filter($cancels, fn($c) => $c['undone_at'] !== null) as $c): ?>
+                  <p class="small text-muted mt-3 mb-0">Cancelled on <?= $hv(date('j M Y', strtotime((string) $c['cancelled_at']))) ?> by <?= $hv($c['cancelled_by_name']) ?> (<?= $hv($c['reason']) ?>),
+                    put back on <?= $hv(date('j M Y', strtotime((string) $c['undone_at']))) ?> by <?= $hv($c['undone_by_name']) ?>.</p>
+                <?php endforeach; ?>
                 <?php if ($charges): ?>
                   <div class="mt-3 small" id="invCharges">
                     <strong>Original amount ₦<?= number_format(fee_original_amount($inv, $charges), 2) ?></strong>, then:
@@ -171,7 +198,9 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
               </div>
             </div>
 
+            <?php if (!$cancelled || $payments): ?>
             <div class="row">
+              <?php if (!$cancelled): ?>
               <div class="col-lg-5 mb-3">
                 <div class="card shadow-sm h-100">
                   <div class="card-header"><strong>Record a payment</strong></div>
@@ -217,7 +246,8 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
                   </div>
                 </div>
               </div>
-              <div class="col-lg-7 mb-3">
+              <?php endif; ?>
+              <div class="<?= $cancelled ? 'col-12' : 'col-lg-7' ?> mb-3">
                 <div class="card shadow-sm h-100">
                   <div class="card-header"><strong>Payment history</strong></div>
                   <div class="card-body p-0">
@@ -236,6 +266,7 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
                               <?= $p['reference'] !== '' ? 'Ref ' . $hv($p['reference']) . '<br>' : '' ?>
                               <?= $p['note'] !== '' ? $hv($p['note']) . '<br>' : '' ?>
                               <span class="text-muted">by <?= $hv($p['recorded_by_name']) ?></span>
+                              <?php if (isset($familyOf[(int) $p['id']])): ?><br><a href="family-receipt.php?id=<?= $familyOf[(int) $p['id']] ?>">Family receipt <?= $hv(fee_family_number($familyOf[(int) $p['id']])) ?></a><?php endif; ?>
                               <?php if ($void): ?><br><span class="text-danger">Voided by <?= $hv($p['voided_by_name']) ?>: <?= $hv($p['void_reason']) ?></span><?php endif; ?>
                             </td>
                             <td class="text-right"><?php if (!$void): ?><button type="button" class="btn btn-sm btn-outline-danger text-nowrap pay-void" data-id="<?= (int) $p['id'] ?>" data-amount="₦<?= number_format((float) $p['amount'], 2) ?>" data-date="<?= $hv(date('j M Y', strtotime((string) $p['paid_on']))) ?>"
@@ -255,6 +286,8 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
               </div>
             </div>
 
+            <?php endif; ?>
+            <?php if (!$cancelled): ?>
             <div class="row">
               <div class="col-lg-6 mb-3">
                 <div class="card shadow-sm h-100">
@@ -348,6 +381,7 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
                 <div><button type="submit" class="btn btn-secondary">Save correction</button></div>
               </form>
             </div>
+            <?php endif; ?>
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->

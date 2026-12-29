@@ -206,6 +206,7 @@ function displayIfEmpty($value)
                           <div class="col mb-2 btn-row">
                             <!-- Keep buttons working without undefined vars -->
                             <a href="../messages/compose.php?to=parents&amp;ids=<?= (int) $parent_id ?>" class="btn btn-outline-primary">Send Message</a>
+                            <a href="../administration/family-payment.php?parent=<?= (int) $parent_id ?>" class="btn btn-outline-primary">Family Payment</a>
 
                             <form action="link-student.php" method="post" class="d-inline">
                               <input type="hidden" name="parent_name"
@@ -215,6 +216,7 @@ function displayIfEmpty($value)
                             </form>
 
                             <a href="edit_parent.php?parent_id=<?= (int) $parent_id ?>" class="btn btn-outline-secondary">Edit Details</a>
+                            <?php if ((int) ($parent['status'] ?? 1) === 1): ?><a href="parent-slips.php?parent=<?= (int) $parent_id ?>" class="btn btn-outline-secondary">Sign-in details</a><?php endif; ?>
                           </div>
                         </div>
                       </div>

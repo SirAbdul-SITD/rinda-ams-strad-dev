@@ -39,6 +39,8 @@ uploads/staff-documents/*
 !uploads/staff-documents/.htaccess
 uploads/application-documents/*
 !uploads/application-documents/.htaccess
+uploads/payment-slips/*
+!uploads/payment-slips/.htaccess
 # Staff photos uploaded in HR or the staff portal (the two default pictures stay tracked).
 uploads/staff-profiles/*
 !uploads/staff-profiles/1.jpeg

@@ -81,17 +81,18 @@ if (!function_exists('ui_search_reply')) {
         $now = $portal === 'parent' || $portal === 'staffs' ? ' AND s.status = 1' : '';
         $found = $rows("SELECT s.id, s.firstName, s.lastName, s.admission_no, s.status, c.class FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE $w$mine$now" . ($only ?? '') . " ORDER BY s.firstName, s.lastName LIMIT 7",
             $mine ? array_merge($a, [$uid]) : $a);
-        $page = $portal === 'parent' ? 'dashboard/student.php?admission_no=' : 'academics/student.php?admission_no=';
+        $money = $portal === 'super-admin' && bursar_active(); // a bursar gets the small card with the fees, and no staff
+        $page = $portal === 'parent' ? 'dashboard/student.php?admission_no=' : ($money ? 'administration/student-card.php?admission_no=' : 'academics/student.php?admission_no=');
         $groups[] = ['label' => $portal === 'parent' ? 'My children' : 'Students', 'items' => array_map(static fn($r) => [
             'title' => trim($r['firstName'] . ' ' . $r['lastName']), 'sub' => $join([$r['class'], $r['admission_no'], (int) $r['status'] === 1 ? '' : 'Disabled']), 'href' => $page . rawurlencode((string) $r['admission_no']), 'icon' => 'user'], $found)];
 
         if ($portal === 'super-admin' || $portal === 'admin') {
             [$w, $a] = $where('firstName, lastName, phoneNumber, email');
             $groups[] = ['label' => 'Parents', 'items' => array_map(static fn($r) => [
-                'title' => trim($r['firstName'] . ' ' . $r['lastName']), 'sub' => (string) $r['phoneNumber'], 'href' => 'academics/parent.php?parent_id=' . (int) $r['id'], 'icon' => 'users'],
+                'title' => trim($r['firstName'] . ' ' . $r['lastName']), 'sub' => (string) $r['phoneNumber'], 'href' => ($money ? 'administration/student-card.php?parent_id=' : 'academics/parent.php?parent_id=') . (int) $r['id'], 'icon' => 'users'],
                 $rows("SELECT id, firstName, lastName, phoneNumber FROM parents WHERE $w ORDER BY firstName, lastName LIMIT 5", $a))];
             [$w, $a] = $where('s.first_name, s.last_name, s.email, d.designation');
-            $groups[] = ['label' => 'Staff', 'items' => array_map(static fn($r) => [
+            if (!$money) $groups[] = ['label' => 'Staff', 'items' => array_map(static fn($r) => [
                 'title' => trim($r['first_name'] . ' ' . $r['last_name']), 'sub' => (string) $r['designation'],
                 'href' => ($portal === 'admin' ? 'academics/staff.php?id=' : 'hr/staff.php?id=') . (int) $r['id'], 'icon' => 'briefcase'],
                 $rows("SELECT s.id, s.first_name, s.last_name, d.designation FROM staffs s LEFT JOIN designations d ON d.id = s.designation_id WHERE $w ORDER BY s.first_name, s.last_name LIMIT 5", $a))];

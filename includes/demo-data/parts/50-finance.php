@@ -109,6 +109,7 @@ return static function (DemoBuilder $d): void {
     };
     $lastTerm = count($terms) - 1;
     $extras = 0;
+    $oneSum = null; // this term the demo parent paid for two children with one transfer
     foreach ($terms as $i => $t) {
         $made = $shift($t['start'], -10) . ' 10:';
         $voids = 0;
@@ -133,6 +134,9 @@ return static function (DemoBuilder $d): void {
             $third = count($family) > 2 && $id === max($family); // the family's third child pays 10% less tuition
             $day = $early($i, $t['current'] ? 9 : 5);
             $now = $visit($day);
+            if ($mine && $t['current']) {
+                $now = $oneSum ??= $now;
+            }
             $then = $visit(min($shift($day, mt_rand(14, 28)), max($day, min($t['end'], $yesterday))));
             $total = 0;
             $list = [];
@@ -198,8 +202,58 @@ return static function (DemoBuilder $d): void {
         }
     }
     usort($payments, static fn($a, $b) => $a['created_at'] <=> $b['created_at']);
+    // One made by mistake and cancelled, for the list of cancelled invoices.
+    $last = end($invoices);
+    $oops = min($shift($terms[$lastTerm]['start'], 6) . ' 11:20:00', $d->now->format('Y-m-d H:i:s'));
+    $invoices[] = ['id' => $last['id'] + 1, 'fee_id' => 0, 'invoice_ref' => 'RMS_inv' . strtotime($oops) . '0ca9ce', 'type' => 'Excursion', 'amount' => 0, 'paid_amount' => null,
+        'validity' => 'One-off', 'status' => 'Cancelled', 'updated_by' => $by, 'updated_ on' => $oops] + $last;
     $d->insert('fees_invoices', $invoices);
+    $d->insert('fee_invoice_cancellations', [['invoice_id' => $last['id'] + 1, 'amount_before' => 7500, 'status_before' => 'Unpaid', 'reason' => 'This student is not going on the trip',
+        'cancelled_by' => $by, 'cancelled_by_name' => $byName, 'cancelled_at' => $oops]]);
     $d->insert('fee_payments', $payments);
+    // That transfer as one family receipt (includes/fee-pay.php)
+    $lines = [];
+    foreach ($payments as $i => $p) {
+        $v = $invoices[$p['invoice_id'] - 1];
+        if ($oneSum !== null && in_array($v['student_id'], $demoKids, true) && [$p['created_at'], $p['reference'], $p['voided_at']] === [$oneSum[1], $oneSum[3], null]) {
+            $s = $d->students[$v['student_id']];
+            $lines[] = ['family_payment_id' => 1, 'kind' => 'invoice', 'item_id' => $v['id'], 'payment_id' => $i + 1, 'student_id' => $v['student_id'], 'student_name' => $s['firstName'] . ' ' . $s['lastName'],
+                'label' => $v['type'], 'session' => $v['session'], 'term' => $v['term'], 'amount' => $p['amount'], 'balance_after' => $v['amount'] - $p['amount']];
+        }
+    }
+    if ($lines) {
+        $p = $d->parents[$d->demoParent];
+        $d->insert('fee_family_payments', ['form_key' => 'demo-family-1', 'parent_id' => $d->demoParent, 'payer_name' => $p['firstName'] . ' ' . $p['lastName'], 'amount' => array_sum(array_column($lines, 'amount')),
+            'method' => $oneSum[2], 'paid_on' => $oneSum[0], 'reference' => $oneSum[3], 'recorded_by' => $by, 'recorded_by_name' => $byName, 'created_at' => $oneSum[1]]);
+        $d->insert('fee_family_payment_lines', $lines);
+    }
+    // Slips parents sent with "I have paid" (includes/payment-slips.php): three wait, one was accepted, one was not
+    $debt = [];
+    foreach ($invoices as $v) {
+        if ($v['session'] === $d->session && $v['term'] === $d->term && $d->students[$v['student_id']]['status'] == 1) {
+            $family = $d->students[$v['student_id']]['parent_id'];
+            $debt[$family] = ($debt[$family] ?? 0) + $v['amount'] - (float) $v['paid_amount'];
+        }
+    }
+    unset($debt[$d->demoParent]);
+    $who = array_keys(array_filter($debt, static fn($v) => $v >= 60000));
+    $slips = [];
+    $slip = static function (int $parent, float $amount, string $on, array $more = []) use (&$slips): void {
+        $slips[] = $more + ['form_key' => 'demo-slip-' . (count($slips) + 1), 'parent_id' => $parent, 'amount' => $amount, 'paid_on' => $on, 'method' => 'Bank transfer', 'bank' => '', 'reference' => '', 'note' => '',
+            'file' => '', 'status' => 'waiting', 'reason' => '', 'family_payment_id' => null, 'decided_by' => null, 'decided_by_name' => '', 'decided_at' => null, 'created_at' => $on . ' 17:42:00'];
+    };
+    $answer = ['decided_by' => $by, 'decided_by_name' => $byName];
+    if ($lines) {
+        $slip($d->demoParent, (float) array_sum(array_column($lines, 'amount')), $oneSum[0], ['method' => $oneSum[2], 'reference' => $oneSum[3], 'status' => 'accepted', 'family_payment_id' => 1, 'decided_at' => $oneSum[1],
+            'created_at' => $oneSum[1]] + $answer);
+    }
+    $slip($d->demoParent, 40000, $d->day('-6 days'), ['bank' => 'Sample Bank app', 'status' => 'declined', 'reason' => 'The money is not in our account yet. Please ask your bank.', 'decided_at' => $d->day('-4 days') . ' 11:05:00'] + $answer);
+    $slip($d->demoParent, 50000, $yesterday, ['bank' => 'Sample Bank app', 'file' => 'demo-slip.jpg', 'note' => 'The rest will follow at the end of the month.']);
+    if (count($who) > 1) {
+        $slip($who[0], 50000, $yesterday, ['bank' => 'Sample Bank app', 'file' => 'demo-slip.jpg']);
+        $slip($who[1], 35000, $d->day('-2 days'), ['method' => 'POS', 'reference' => 'POS 004417', 'note' => 'I paid at the school gate and have no picture.']);
+    }
+    $d->insert('fee_payment_slips', $slips);
     $d->insert('fee_invoice_charges', $charges);
 
     // ---- School services: plans, then who is on them each term ----

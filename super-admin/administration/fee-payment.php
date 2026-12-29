@@ -29,7 +29,12 @@ $loadInvoice = function (int $id) use ($pdo): ?array {
             CONCAT(s.firstName, ' ', s.lastName) AS student
         FROM fees_invoices i LEFT JOIN students s ON s.id = i.student_id WHERE i.id = ? FOR UPDATE");
     $st->execute([$id]);
-    return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+    $inv = $st->fetch(PDO::FETCH_ASSOC) ?: null;
+    if ($inv && fee_invoice_cancelled($inv)) {
+        $pdo->rollBack();
+        pay_respond(false, 'This invoice was cancelled. Undo that first, on the invoice page.');
+    }
+    return $inv;
 };
 
 if ($action === 'record') {

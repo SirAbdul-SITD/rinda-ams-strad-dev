@@ -6,8 +6,9 @@ require_once __DIR__ . '/../../includes/term-days.php';
 require_once __DIR__ . '/../../includes/result-class.php';
 require_once __DIR__ . '/../../includes/result-teacher.php';
 require_once __DIR__ . '/../../includes/result-print.php';
+require_once __DIR__ . '/../../includes/result-summary.php';
+require_once __DIR__ . '/../../includes/result-lock.php';
 require_once __DIR__ . '/../../includes/mark-limit.php';
-$GRADING = grading_scale($pdo);
 
 
 if (!isset($_REQUEST['student'])) {
@@ -22,6 +23,7 @@ if ($past = marks_past_term()) { // else the current term
   [$session, $term, $term_name] = $past;
 }
 $days_opened = term_days_opened($pdo, $session, $term); // of the card's own term
+$GRADING = grading_scale($pdo, $session, $term);
 
 // Only a class teacher of the student's class may open their result
 // (the student id comes from the form and can be changed).
@@ -30,6 +32,7 @@ $REMARK_DENIED = !staff_can_remark_student($pdo, $user_id, $id, $session, $term)
 if ($REMARK_DENIED) {
   $id = 0;
 }
+$closed = $REMARK_DENIED ? null : result_lock_pupil($pdo, $id, $session, $term); // a past term is only shown, unless the owner opened it
 
 
 
@@ -103,7 +106,7 @@ if ($REMARK_DENIED) {
       }
     }
   </style>
-  <?= result_print_css() ?>
+  <?= result_print_css() . result_summary_css() ?>
   <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
@@ -185,7 +188,7 @@ if ($REMARK_DENIED) {
               </div>
               <?php if ($student): ?>
                 <div class="phead-actions">
-                  <button type="button" data-toggle="modal" data-target=".resultInfo" class="btn btn-primary">Edit report card details</button>
+                  <?php if ($closed === null): ?><button type="button" data-toggle="modal" data-target=".resultInfo" class="btn btn-primary">Edit report card details</button><?php endif; ?>
                   <button type="button" data-toggle="modal" data-target=".resultComment" class="btn btn-secondary">Teachers' remarks</button>
                   <button type="button" data-toggle="modal" data-target=".pastResults" class="btn btn-secondary">Past results</button>
                   <button type="button" data-toggle="modal" data-target=".gradingModal" class="btn btn-secondary">Grading system</button>
@@ -193,7 +196,7 @@ if ($REMARK_DENIED) {
                 </div>
               <?php endif; ?>
             </div>
-            <?= $near ?>
+            <?= $near . result_lock_note($closed) ?>
             <?php
             // Check if student data exists
             if ($student) {
@@ -361,6 +364,7 @@ if ($REMARK_DENIED) {
             <div class="card shadow">
               <div class="card-body">
 
+                <?= result_summary($pdo, $student, $class_id ?? 0, $session, $term, $RESULT_PAST, true) ?>
                 <?= result_marks_table($pdo, $id, $class_id ?? 0, $session, $term, $RESULT_PAST) ?>
                 <?= result_print_summary($pdo, $student, $class_id ?? 0, $session, $term, $RESULT_PAST, true) ?>
               </div>
@@ -380,6 +384,7 @@ if ($REMARK_DENIED) {
               <div class="card shadow">
                 <div class="card-body">
 
+                  <?= result_summary($pdo, $student, $islamiyyaClass_id, $session, $term, $RESULT_PAST, true, 'second') ?>
                   <?= result_marks_table($pdo, $id, $islamiyyaClass_id, $session, $term, $RESULT_PAST, 'second') ?>
                   <?= result_print_summary($pdo, $student, $islamiyyaClass_id, $session, $term, $RESULT_PAST, true, 'second') ?>
                 </div>
@@ -492,6 +497,16 @@ if ($REMARK_DENIED) {
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
+        <?php if ($closed !== null): ?>
+          <div class="modal-body">
+            <?php $said = array_filter(["Class Teacher's Comment" => $result_info['class_teacher'] ?? '', "Islamiyya Teacher's Comment" => $result_info['islamiyya_teacher'] ?? '', "Head Of Primary's Comment" => $result_info['primary_head'] ?? '',
+              "Head Of Islamiyya's Comment" => $result_info['islamiyya_head'] ?? '', 'Head Of School Comment' => $result_info['school_head'] ?? ''], fn($v) => trim((string) $v) !== ''); ?>
+            <?php foreach ($said as $who => $text): ?><p class="text-muted mb-1"><?= htmlspecialchars($who, ENT_QUOTES, 'UTF-8') ?></p>
+            <p><?= nl2br(htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8')) ?></p><?php endforeach; ?>
+            <?php if (!$said): ?><p class="mb-0">There are no remarks for this term.</p><?php endif; ?>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button></div>
+        <?php else: ?>
         <form id="update-result-remarks" data-guard>
           <?php foreach (['class_teacher', 'islamiyya_teacher', 'primary_head', 'islamiyya_head', 'school_head'] as $rk): // as opened, see result_remarks_merge() ?>
             <input type="hidden" name="was[<?= $rk ?>]" value="<?= htmlspecialchars((string) ($result_info[$rk] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
@@ -542,6 +557,7 @@ if ($REMARK_DENIED) {
             <button type="submit" class="btn mb-2 btn-primary w-100">Save Changes</button>
           </div>
         </form>
+        <?php endif; ?>
       </div>
     </div>
   </div>
@@ -555,6 +571,7 @@ if ($REMARK_DENIED) {
 
   <!-- Menu Modal -->
 
+  <?php if ($closed === null): ?>
   <!-- Update Result Info -->
   <div class="modal fade resultInfo w-80" id="resultInfo" tabindex="-1" role="dialog" aria-labelledby="Result Infol"
     aria-hidden="true">
@@ -567,6 +584,10 @@ if ($REMARK_DENIED) {
           </button>
         </div>
         <form id="update-result-info" data-guard>
+          <?php require_once __DIR__ . '/../../includes/result-info.php';
+          foreach (RESULT_INFO_COLUMNS as $rk => $rc): // as opened, see result_info_read() ?>
+            <input type="hidden" name="was[<?= $rk ?>]" value="<?= htmlspecialchars((string) ($result_info[$rc] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+          <?php endforeach; ?>
           <div class="modal-body">
             <div class="row col-12">
               <div class="col-md-6">
@@ -652,6 +673,7 @@ if ($REMARK_DENIED) {
       </div>
     </div>
   </div>
+  <?php endif; ?>
 
   </main> <!-- main -->
 

@@ -48,6 +48,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         "{$role}_number" => $me['phoneNumber'] ?? null, "{$role}_email" => $me['email'] ?? null];
     }
 
+    if (!$saved && trim((string) $user_email) === '') { // a parent without email: the application is remembered for the account
+      require_once __DIR__ . '/../../includes/admin-permissions.php';
+      admin_perm_ensure($pdo);
+    }
     $pdo->beginTransaction();
     if ($saved) {
       $ref = (string) $saved['ref'];
@@ -55,7 +59,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       // Reference number: the time plus a random part. A bare time could be guessed, and two families
       // submitting in the same second shared it, so one family's form was written into both.
       $ref = parent_app_new_ref($pdo);
-      $pdo->prepare("INSERT INTO applications (email, ref, status) VALUES (?, ?, 'Initiated')")->execute([$user_email, $ref]);
+      $pdo->prepare("INSERT INTO applications (email, ref, status) VALUES (?, ?, 'Initiated')")->execute([(string) $user_email, $ref]);
+      if (trim((string) $user_email) === '') {
+        parent_app_remember($pdo, (int) $user_id, $ref);
+      }
     }
     if (!application_store($pdo, $ref, $answers, 'Submitted')) { // sent in another window a moment ago
       $alreadySubmitted = true;

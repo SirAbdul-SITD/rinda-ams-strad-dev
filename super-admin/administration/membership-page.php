@@ -39,7 +39,7 @@ function membership_notify_parent(PDO $pdo, int $parent_id, int $student_id, str
 {
     try {
         $stmt = $pdo->prepare('SELECT p.email FROM parent_student ps INNER JOIN parents p ON p.id = ps.parent_id
-            WHERE ps.student_id = ? AND ps.status = 1 AND COALESCE(p.status, 1) = 1 ORDER BY (p.id = ?) DESC, ps.parent_student_id LIMIT 1');
+            WHERE ps.student_id = ? AND ps.status = 1 AND COALESCE(p.status, 1) = 1 AND CHAR_LENGTH(p.email) > 0 ORDER BY (p.id = ?) DESC, ps.parent_student_id LIMIT 1');
         $stmt->execute([$student_id, $parent_id]);
         $email = $stmt->fetchColumn();
     } catch (PDOException $e) {
@@ -97,6 +97,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $paid = $status === 'Paid';
                 $pdo->prepare("UPDATE `$table` SET status = ?, paid_amount = ?, payment_date = ? WHERE id = ?")
                     ->execute([$status, $paid ? (float) $m['fee'] : 0, $paid ? date('Y-m-d') : null, $id]);
+                if (!$paid && $m['status'] === 'Paid') { // a family receipt that paid it says so
+                    require_once __DIR__ . '/../../includes/fee-pay.php';
+                    fee_family_service_unpaid($pdo, $kind, $id, (string) $full_name);
+                }
                 if ($m['status'] !== $status) {
                     membership_notify_parent($pdo, (int) $m['parent_id'], (int) $m['student_id'], $cfg['service'], (string) $m['full_name'], $status, (string) ($school_name ?? ''));
                     // Also in the parents' bell; it opens this service's page on their portal.

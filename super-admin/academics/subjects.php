@@ -98,8 +98,10 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; require_once __DIR
                 <button type="button" class="btn btn-primary" data-toggle="modal"
                   data-target="#assignTeacher">Assign</button>
                 <button type="button" class="btn btn-success" id="addSubjectBtn">Add Subject</button>
+                <a class="btn btn-secondary" href="bulk-subjects.php">Many classes</a>
               </div>
             </div>
+            <?php require_once __DIR__ . '/../../includes/setup-guide.php'; echo setup_first($pdo, 'classes'); ?>
 
 
 

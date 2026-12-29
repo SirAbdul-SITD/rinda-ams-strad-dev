@@ -10,13 +10,15 @@
  */
 
 require_once __DIR__ . '/../../includes/notices.php';
+require_once __DIR__ . '/../../includes/next-term.php';
+require_once __DIR__ . '/../../includes/setup-guide.php';
 
 if (!function_exists('attention_items')) {
     function attention_items(PDO $pdo, bool $fresh = false): array
     {
         $cache = $_SESSION['attention_cache'] ?? null;
         if (!$fresh && is_array($cache) && ($cache['at'] ?? 0) > time() - 60) {
-            return $cache['items'];
+            return bursar_attention($pdo, $cache['items']);
         }
         $items = [];
         $one = static function (string $sql, array $args = []) use ($pdo) {
@@ -33,6 +35,12 @@ if (!function_exists('attention_items')) {
         if ($n > 0) {
             $items[] = ['level' => 'warning', 'icon' => 'file-plus', 'count' => $n, 'href' => 'academics/applications.php?status=Submitted',
                 'text' => "$n admission application" . ($n === 1 ? ' is' : 's are') . ' waiting for review'];
+        }
+
+        $n = (int) $one("SELECT COUNT(*) FROM fee_payment_slips WHERE status = 'waiting'");
+        if ($n > 0) {
+            $items[] = ['level' => 'warning', 'icon' => 'credit-card', 'count' => $n, 'href' => 'administration/payment-slips.php',
+                'text' => "$n payment slip" . ($n === 1 ? '' : 's') . ' from parents waiting for you'];
         }
 
         $n = (int) $one("SELECT COUNT(*) FROM support_tickets WHERE status IN ('open','in_progress') AND last_reply_by = 'requester'");
@@ -61,9 +69,22 @@ if (!function_exists('attention_items')) {
                 'text' => "$n failed sign-in attempts in the last 24 hours"];
         }
 
+        // A new school first needs its set-up; a backup, term dates and timetables come later (they are steps of the guide).
+        if ($new = setup_guide_on($pdo)) {
+            $items[] = ['level' => 'info', 'icon' => 'check-square', 'count' => 1, 'href' => 'settings/setup-guide.php', 'text' => 'Set up your school, step by step'];
+        }
+
+        try {
+            if ($ends = next_term_attention($pdo)) {
+                $items[] = $ends;
+            }
+        } catch (Throwable $e) {
+            // no term dates table yet
+        }
+
         // Only once the activity log exists, so a fresh install isn't nagged before it can record anything.
         // Backup is a main-super-admin-only page, so only that account is reminded.
-        if (!empty($GLOBALS['is_owner']) && $one('SELECT COUNT(*) FROM activity_log') !== null) {
+        if (!($new && !setup_has($pdo, 'students')) && !empty($GLOBALS['is_owner']) && $one('SELECT COUNT(*) FROM activity_log') !== null) {
             $last = $one("SELECT MAX(created_at) FROM activity_log WHERE action = 'Backup downloaded'");
             $days = $last ? (int) floor((time() - strtotime((string) $last)) / 86400) : null;
             if ($days === null || $days >= 7) {
@@ -80,17 +101,18 @@ if (!function_exists('attention_items')) {
         }
 
         $termSet = $one('SELECT COUNT(*) FROM academic_terms t JOIN general_settings g ON g.curr_session = t.session AND g.term_id = t.term_id');
-        if ($termSet !== null && (int) $termSet === 0) {
+        if (!$new && $termSet !== null && (int) $termSet === 0) {
             $items[] = ['level' => 'info', 'icon' => 'calendar', 'count' => 1, 'href' => 'settings/index.php',
                 'text' => "The current term's start and end dates are not set"];
         }
 
         $periods = $one('SELECT COUNT(*) FROM timetable_periods');
-        if ($periods !== null && (int) $periods === 0) {
+        if (!$new && $periods !== null && (int) $periods === 0) {
             $items[] = ['level' => 'info', 'icon' => 'clock', 'count' => 1, 'href' => 'academics/timetable.php?view=periods',
                 'text' => 'Class timetables have not been set up'];
         }
 
+        $items = bursar_attention($pdo, $items);
         $order = ['danger' => 0, 'warning' => 1, 'info' => 2];
         usort($items, fn($a, $b) => $order[$a['level']] <=> $order[$b['level']]);
         $_SESSION['attention_cache'] = ['at' => time(), 'items' => $items];

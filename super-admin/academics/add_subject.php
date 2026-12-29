@@ -2,6 +2,7 @@
 
 require('../settings.php');
 require_once __DIR__ . '/../../includes/class-list.php';
+require_once __DIR__ . '/../../includes/bulk-setup.php';
 require_once __DIR__ . '/../csrf-check.php';
 csrf_require_json();
 header('Content-Type: application/json; charset=utf-8');
@@ -15,6 +16,11 @@ if (isset($_POST['class']) && isset($_POST['subject'])) {
 
     if ($class <= 0 || $subject === '' || mb_strlen($subject) > 100) {
         echo json_encode(['success' => false, 'message' => 'Please enter a valid name and select a class!']);
+        exit;
+    }
+
+    if (!bulk_turn($pdo)) { // two people who add the same subject: the second one hears that it is there
+        echo json_encode(['success' => false, 'message' => BULK_BUSY]);
         exit;
     }
 

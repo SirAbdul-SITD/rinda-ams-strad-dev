@@ -68,6 +68,17 @@ return static function (DemoBuilder $d): void {
         $count += count($one);
     }
     $d->insert('attendance', array_merge(...array_reverse($sets)));
+    // Some came late or were excused. Chosen by a sum of the pupil and the day, so that everything after this stays as it was.
+    $notes = [];
+    foreach (array_merge(...$sets) as $r) {
+        $n = crc32($r['student_id'] . ' ' . $r['date']) % 100;
+        if ($r['status'] === 'Absent' ? $n < 45 : $n < 3) {
+            $late = $r['status'] === 'Present';
+            $notes[] = ['student_id' => $r['student_id'], 'class_id' => $r['class_id'], 'date' => $r['date'], 'kind' => $late ? 'late' : 'excused',
+                'reason' => ($late ? ['Traffic', 'Heavy rain', ''] : ['Sick', 'Hospital visit', 'Family event', 'Travelled'])[$n % ($late ? 3 : 4)], 'marked_by' => $r['marked_by'], 'created_at' => $r['created_at']];
+        }
+    }
+    $d->insert('attendance_notes', $notes);
     foreach (array_merge(...$sets) as $r) { // for their badges (80-student-portal.php)
         if ($d->students[$r['student_id']]['parent_id'] === $d->demoParent) {
             $d->students[$r['student_id']]['days'][$r['date']] = $r['status'] === 'Present';

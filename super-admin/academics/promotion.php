@@ -13,6 +13,8 @@ $activePage = 'promotion';
 
 require_once __DIR__ . '/../settings.php';
 
+require_once __DIR__ . '/../../includes/next-term.php';
+
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
@@ -344,6 +346,7 @@ if (($_POST['action'] ?? '') === 'preview' && !$errors && $moves) {
             try {
                 $seenBatch = (int) $pdo->query('SELECT MAX(id) FROM student_promotion_batches')->fetchColumn();
                 $already = $movedBefore($preview);
+                next_term_preview_seen($pdo, (string) $curr_session, (int) $term);
             } catch (PDOException $e) {
                 // No history tables yet (said below); confirming is refused without them.
                 error_log('promotion history: ' . $e->getMessage());
@@ -433,6 +436,9 @@ rinda_ui_menu();
 
         <?php if ($flash): ?>
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
+        <?php endif; ?>
+        <?php if ($early = next_term_promotion_note($pdo, (string) $curr_session, (int) $term)): ?>
+          <div class="alert alert-<?= $early[0] ?>" id="tooEarly"><?= $h($early[1]) ?> <a class="alert-link" href="../settings/next-term.php">Start next term</a></div>
         <?php endif; ?>
         <?php foreach ($errors as $err): ?>
           <div class="alert alert-danger"><?= $h($err) ?></div>
