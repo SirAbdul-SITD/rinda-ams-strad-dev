@@ -62,6 +62,7 @@ return [
     'duty' => $k('Teachers and staff', 'Given or taken off a class, subject, club or other duty, and homework the office set for them', 'briefcase'),
     'timetable' => $k('Teachers and staff', 'Own timetable changed', 'clock'),
     'marks_week' => $k('Teachers and staff', 'Marks: a new assessment or a new week for it', 'check-square', true, false),
+    'marks_missing' => $k('Teachers and staff', 'Marks: a reminder that some are still missing', 'edit-3', $inbox),
     'lesson_answer' => $k('Teachers and staff', 'Lesson note approved or returned, and reminders', 'book-open', $inbox),
     'leave_answer' => $k('Teachers and staff', 'Leave approved, refused or entered by the office', 'sun', $inbox),
     'payslip' => $k('Teachers and staff', 'Payslip is ready', 'credit-card', $inbox),

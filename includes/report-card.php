@@ -348,7 +348,7 @@ if (!function_exists('rf_ready')) {
     {
         static $all = null;
         if ($all === null) {
-            $all = $pdo->query('SELECT id, grp, name, section_id, sort FROM result_rating_items WHERE status = 1 ORDER BY sort, id')->fetchAll(PDO::FETCH_ASSOC);
+            $all = rf_ready($pdo) ? $pdo->query('SELECT id, grp, name, section_id, sort FROM result_rating_items WHERE status = 1 ORDER BY sort, id')->fetchAll(PDO::FETCH_ASSOC) : [];
             $first = [];
             foreach ($all as $r) {
                 $first[$r['grp']] = $first[$r['grp']] ?? count($first);
@@ -723,7 +723,7 @@ if (!function_exists('rf_ready')) {
         static $s = null;
         if ($s === null) {
             $s = [];
-            foreach ($pdo->query('SELECT kind, ref_id, file FROM result_signatures') as $r) {
+            foreach (rf_ready($pdo) ? $pdo->query('SELECT kind, ref_id, file FROM result_signatures') : [] as $r) {
                 $s[$r['kind']][(int) $r['ref_id']] = $r['file'];
             }
         }
@@ -735,7 +735,7 @@ if (!function_exists('rf_ready')) {
      * standard = pupils whose class has no format; partly = pupils who only get a card for their second class
      * @return array{designs: array<int, array>, cards: list<array>, standard: list<string>, partly: list<string>}
      */
-    function rc_print_set(PDO $pdo, array $ids, string $session, int $term, array $o, int $onlyClass = 0): array
+    function rc_print_set(PDO $pdo, array $ids, string $session, int $term, array $o, int $onlyClass = 0, ?array $ready = null): array
     {
         $out = ['designs' => [], 'cards' => [], 'standard' => [], 'partly' => []];
         $st = $pdo->prepare('SELECT s.*, c.class FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.id = ?');
@@ -763,6 +763,10 @@ if (!function_exists('rf_ready')) {
             }
             if ($own && (!$onlyClass || $onlyClass === $second)) {
                 $want['second'] = $own;
+            }
+            if ($ready && $onlyClass) { // a class without a format of its own (report-card-ready.php)
+                $want = [$onlyClass === $second ? 'second' : 'main' => 0];
+                $out['designs'][0] = $ready;
             }
             if (!$want) {
                 $out['standard'][] = trim($s['firstName'] . ' ' . $s['lastName']);

@@ -11,14 +11,14 @@ function checkEmpty($input)
     return is_scalar($input) ? trim((string) $input) : ''; // a typed 0 stays 0
 }
 
-$student_id = checkEmpty($_POST['student_id']);
-$session = checkEmpty($_POST['session']);
-$term = checkEmpty($_POST['term']);
-$class_teacher = checkEmpty($_POST['class_teacher']);
-$primary_head = checkEmpty($_POST['primary_head']);
-$islamiyya_teacher = checkEmpty($_POST['islamiyya_teacher']);
-$islamiyya_head = checkEmpty($_POST['islamiyya_head']);
-$school_head = checkEmpty($_POST['school_head']);
+$student_id = checkEmpty($_POST['student_id'] ?? '');
+$session = checkEmpty($_POST['session'] ?? '');
+$term = checkEmpty($_POST['term'] ?? '');
+$class_teacher = checkEmpty($_POST['class_teacher'] ?? '');
+$primary_head = checkEmpty($_POST['primary_head'] ?? '');
+$islamiyya_teacher = checkEmpty($_POST['islamiyya_teacher'] ?? '');
+$islamiyya_head = checkEmpty($_POST['islamiyya_head'] ?? '');
+$school_head = checkEmpty($_POST['school_head'] ?? '');
 
 // A past term: the page has asked first.
 require_once __DIR__ . '/../../includes/result-lock.php';
@@ -28,6 +28,14 @@ if ($wait = result_past_wait($pdo, $session, $term)) {
 }
 require_once __DIR__ . '/../../includes/result-info.php';
 result_info_turn($pdo, $student_id, $session, $term); // one save at a time for one pupil
+// A comment whose box was not in the form keeps what is saved.
+require_once __DIR__ . '/../../includes/head-comments.php';
+[$kept, $refused] = remark_form_kept($pdo, $student_id, $session, $term, $_POST, null);
+if ($refused !== null) {
+    echo json_encode(['success' => false, 'message' => $refused]);
+    exit;
+}
+extract($kept);
 
 try {
     // Check if entry exists

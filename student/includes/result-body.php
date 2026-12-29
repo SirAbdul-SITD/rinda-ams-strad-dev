@@ -17,6 +17,7 @@ require_once __DIR__ . '/../../includes/result-teacher.php';
 require_once __DIR__ . '/../../includes/result-print.php';
 require_once __DIR__ . '/../../includes/report-card.php';
 require_once __DIR__ . '/../../includes/result-summary.php';
+require_once __DIR__ . '/../../includes/result-ratings.php';
 $showPosition = result_position_shown($pdo); // the school's choice in Settings > Results
 $GRADING = grading_scale($pdo, $session, $term);
 $isStudent = $resultViewer !== 'parent';
@@ -377,6 +378,7 @@ $days_opened = term_days_opened($pdo, $session, $term); // of the card's own ter
 
 
 
+          <?= result_ratings_html($pdo, $student, $session, $term) ?>
           <?php if ($details): ?>
             <div class="col-md-12 d-md-none no-print mt-3">
               <section class="block px-3"><details class="fold border-0">
