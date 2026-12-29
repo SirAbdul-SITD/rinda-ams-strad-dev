@@ -16,6 +16,12 @@ if (!function_exists('pe_ensure')) {
 
     function pe_ensure(PDO $pdo): void
     {
+        try {
+            $pdo->query('SELECT 1 FROM payroll_expenses LIMIT 1')->fetchAll();
+            return; // some schools' accounts may not make tables, also when they are there
+        } catch (PDOException $e) {
+            // not there yet
+        }
         $pdo->exec("CREATE TABLE IF NOT EXISTS payroll_expenses (
             month DATE NOT NULL,
             kind VARCHAR(10) NOT NULL,
@@ -119,7 +125,7 @@ if (!function_exists('pe_ensure')) {
     function pe_similar(PDO $pdo, string $month): array
     {
         $links = pe_links($pdo);
-        $st = $pdo->prepare('SELECT id, description, note, amount, date FROM expenses WHERE ' . bursar_salary_sql() . ' AND date BETWEEN ? AND ? ORDER BY date, id');
+        $st = $pdo->prepare('SELECT id, description, note, amount, date FROM expenses WHERE ' . money_salary_sql($pdo) . ' AND date BETWEEN ? AND ? ORDER BY date, id');
         $st->execute([date('Y-m-d', strtotime($month . '-01 -15 days')), date('Y-m-t', strtotime($month . '-01 +3 months'))]);
         $out = [];
         foreach ($st as $r) {

@@ -75,8 +75,12 @@ if (!function_exists('money_book')) {
                 money_ready($pdo, true);
             }
             // The starting list once only: what the school removes later stays removed.
-            require_once __DIR__ . '/admin-permissions.php';
-            admin_perm_ensure($pdo);
+            try {
+                $pdo->query('SELECT 1 FROM app_settings LIMIT 1')->fetchAll();
+            } catch (PDOException $e) { // made only when it is missing: some schools' accounts may not make tables, also when they are there
+                require_once __DIR__ . '/admin-permissions.php';
+                admin_perm_ensure($pdo);
+            }
             if ($pdo->query("SELECT value FROM app_settings WHERE name = 'money_categories_made'")->fetchColumn() === false) {
                 $add = $pdo->prepare('INSERT IGNORE INTO money_categories (kind, name, code) VALUES (?, ?, ?)');
                 foreach (['expense', 'income'] as $kind) {
@@ -110,13 +114,29 @@ if (!function_exists('money_book')) {
         return $ready;
     }
 
+    /** SQL: is this expense pay? Known by its words, or by the category for salaries that somebody chose for it. $t: the table's name in the query, with a dot. */
+    function money_salary_sql(PDO $pdo, string $t = 'expenses.'): string
+    {
+        return '(' . bursar_salary_sql($t) . (money_ready($pdo) ? " OR EXISTS (SELECT 1 FROM expense_category_lines xs JOIN money_categories cs ON cs.id = xs.category_id
+            WHERE xs.expense_id = {$t}id AND cs.code = 'salaries')" : '') . ')';
+    }
+
+    /** The same question for one saved expense. */
+    function money_is_salary(PDO $pdo, int $expenseId): bool
+    {
+        $st = $pdo->prepare('SELECT 1 FROM expenses WHERE id = ? AND ' . money_salary_sql($pdo));
+        $st->execute([$expenseId]);
+        return (bool) $st->fetchColumn();
+    }
+
     /** The school's categories: id => ['name', 'status', 'code'], by name with "Other" last. $all: also the ones taken off the list. */
     function money_categories(PDO $pdo, string $kind, bool $all = false): array
     {
         if (!money_ready($pdo)) {
             return [];
         }
-        $st = $pdo->prepare('SELECT id, name, status, code FROM money_categories WHERE kind = ?' . ($all ? '' : ' AND status = 1') . " ORDER BY name = 'Other', name");
+        $st = $pdo->prepare('SELECT id, name, status, code FROM money_categories WHERE kind = ?' . ($all ? '' : ' AND status = 1')
+            . (bursar_hides_salaries($pdo) ? " AND code <> 'salaries'" : '') . " ORDER BY name = 'Other', name");
         $st->execute([$kind]);
         $out = [];
         foreach ($st as $r) {
@@ -205,7 +225,7 @@ if (!function_exists('money_book')) {
         }
         $where = $args = [];
         if ($kind === 'expense' && bursar_hides_salaries($pdo)) {
-            $where[] = 'NOT ' . bursar_salary_sql('m.');
+            $where[] = 'NOT ' . money_salary_sql($pdo, 'm.');
         }
         foreach (['session' => 'm.session = ?', 'term' => 'm.term = ?', 'start_date' => 'm.`date` >= ?', 'end_date' => 'm.`date` <= ?'] as $k => $sql) {
             if ($f[$k]) {

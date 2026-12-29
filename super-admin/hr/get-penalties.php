@@ -25,7 +25,8 @@ try {
     if ($search !== '') {
         $rows = array_values(array_filter($rows, function ($r) use ($search) {
             foreach (['staff_name', 'department', 'type', 'description', 'status_word', 'date'] as $k) {
-                if (stripos((string) ($r[$k] ?? ''), $search) !== false) {
+                $at = stripos((string) ($r[$k] ?? ''), $search);
+                if ($k === 'status_word' ? $at === 0 : $at !== false) { // "settled" must not find "Not settled"
                     return true;
                 }
             }

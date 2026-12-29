@@ -82,6 +82,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             throw new RuntimeException("$oldName already has records, so it can't be renamed.");
                         }
                     }
+                    require_once __DIR__ . '/../../includes/mark-absent.php';
+                    if (absent_read($pdo, 'SELECT id FROM mark_absences WHERE session = ? LIMIT 1', [$oldName])) {
+                        throw new RuntimeException("$oldName already has records, so it can't be renamed.");
+                    }
                     if ($oldName === $curr_session) {
                         throw new RuntimeException("$oldName is the current academic year, so it can't be renamed.");
                     }

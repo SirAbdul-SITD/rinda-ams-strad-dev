@@ -36,9 +36,7 @@ if (bursar_hides_salaries($pdo)) {
     if (bursar_salary_line($pdo, $description, $note)) {
         respond(['success' => false, 'message' => 'Salaries are recorded by the main school account. If this is something else, use other words.'], 422);
     }
-    $st = $pdo->prepare('SELECT 1 FROM expenses WHERE id = ? AND ' . bursar_salary_sql());
-    $st->execute([(int) ($_POST['id'] ?? 0)]);
-    if ($st->fetchColumn()) {
+    if (money_is_salary($pdo, (int) ($_POST['id'] ?? 0))) {
         respond(['success' => false, 'message' => 'Expense not found.'], 404);
     }
 }
@@ -76,7 +74,7 @@ if ($link && !bursar_salary_line($pdo, $description, $note)) {
     respond(['success' => false, 'message' => 'This line comes from Payroll. Keep the word "salaries" or "pension" in the description, so that it is still known as pay.'], 422);
 }
 // A salary line typed by hand for a month that Payroll has put here already would count twice.
-if ($id <= 0 && !$sure && bursar_salary_line($pdo, $description, $note)) {
+if ($id <= 0 && !$sure && (bursar_salary_line($pdo, $description, $note) || ($category && (money_categories($pdo, 'expense')[$category]['code'] ?? '') === 'salaries'))) {
     foreach (pe_months_of($pdo, "$description $note", $date) as $m) {
         $names = [];
         foreach (array_filter([pe_lines($pdo, $m)['salary'], pe_lines($pdo, $m)['pension']]) as $l) {
