@@ -77,6 +77,7 @@ function demo_swap_sweep(PDO $pdo): void
 function demo_swap_files(PDO $pdo, string $table): void
 {
     [$name, $column, $like] = ['assignment_submissions' => ['assignment_submissions', 'file_path', '#^assignments/handed-in/hw_[0-9a-f]+\.[0-9]+\.\w{1,5}$#D'],
+        'homework_photos' => ['homework_photos', 'file_path', '#^assignments/handed-in/hw_[0-9a-f]+\.[0-9]+\.\w{1,5}$#D'],
         'cbt_questions' => ['cbt_questions', 'image', '#^cbt/q_[0-9a-f]{32}\.(jpg|png)$#D']][substr($table, strlen(DEMO_NEW))] ?? ['', '', ''];
     if ($name === '') {
         return;

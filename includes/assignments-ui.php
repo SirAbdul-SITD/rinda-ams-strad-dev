@@ -368,6 +368,7 @@ if (!function_exists('asg_ui_post')) {
         $id = (int) $row['id'];
         $sheet = asg_sheet($pdo, $row);
         $subs = asg_submissions($pdo, $id);
+        $handed = hw_files_of($pdo, $subs); // several photos of one pupil are shown together, under the row
         $caCols = asg_ca_columns($pdo, (int) $row['class_id']);
         $ca = $caCols[(int) ($row['ca_assessment_id'] ?? 0)] ?? null;
         [$dueText, $dueClass] = asg_due($row['due_date']);
@@ -382,7 +383,7 @@ if (!function_exists('asg_ui_post')) {
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12">
-<style>@media(max-width:767px){#asgSheet .mark-cards{padding:0 1rem}}.asg-answer>td{border-top:0!important;padding-top:0}.asg-answer summary{padding:.5rem 0;color:var(--accent-text);cursor:pointer}.asg-answer div{max-width:80ch;max-height:60vh;overflow:auto;padding:.75rem 1rem;border-radius:var(--r-md);background:var(--surface-2);white-space:pre-wrap;overflow-wrap:anywhere}
+<?= HW_CSS ?><style>@media(max-width:767px){#asgSheet .mark-cards{padding:0 1rem}}.asg-answer>td{border-top:0!important;padding-top:0}.asg-answer summary{padding:.5rem 0;color:var(--accent-text);cursor:pointer}.asg-answer div{max-width:80ch;max-height:60vh;overflow:auto;padding:.75rem 1rem;border-radius:var(--r-md);background:var(--surface-2);white-space:pre-wrap;overflow-wrap:anywhere}
 @media print{.sidebar-left,.topnav,.asg-noprint,.alert{display:none!important}.main-content{margin:0!important;padding:0!important}}</style>
     <div class="d-flex flex-wrap align-items-center my-3 asg-noprint">
       <div class="mr-auto"><a class="small" href="<?= asg_h($viewer['self']) ?>"><span class="fe fe-arrow-left"></span> All assignments</a>
@@ -434,7 +435,7 @@ if (!function_exists('asg_ui_post')) {
                 <tr>
                   <td class="align-middle"><?= asg_h($p['name']) ?><div class="small text-muted"><?= asg_h($p['admission_no']) ?></div>
                     <?php if (isset($subs[$sid])): $u = $subs[$sid]; ?>
-                      <div class="small mt-1"><a href="<?= asg_h($viewer['file'] . '?id=' . $id . '&student=' . $sid) ?>" target="_blank" rel="noopener" class="d-inline-block py-2"><span class="fe fe-paperclip mr-1"></span>Handed in online</a>
+                      <div class="small mt-1"><a href="<?= asg_h($viewer['file'] . '?id=' . $id . '&student=' . $sid) ?>" target="_blank" rel="noopener" class="d-inline-block py-2"><span class="fe fe-paperclip mr-1"></span>Handed in online<?= count($handed[(int) $u['id']]) > 1 ? ' (' . count($handed[(int) $u['id']]) . ' photos)' : '' ?></a>
                         <span class="text-muted"><?= asg_h(date('j M, H:i', strtotime((string) $u['submitted_at']))) ?></span>
                         <?= $u['note'] ? '<div class="text-muted" style="white-space:pre-wrap">"' . asg_h($u['note']) . '"</div>' : '' ?></div>
                     <?php endif; ?></td>
@@ -443,6 +444,9 @@ if (!function_exists('asg_ui_post')) {
                   <td><input class="form-control form-control-sm" name="score[<?= $sid ?>]" placeholder="Score" inputmode="decimal" oninput="var v=this.value.trim().replace(',','.');this.setCustomValidity(v===''||/^\d*\.?\d*$/.test(v)&&v<=<?= $fmt($max) ?>?'':'Type a score from 0 to <?= $fmt($max) ?>.')" value="<?= $p['score'] !== null ? $fmt($p['score']) : '' ?>" aria-label="Score for <?= asg_h($p['name']) ?>"></td>
                   <td style="min-width:180px"><input class="form-control form-control-sm" name="comment[<?= $sid ?>]" placeholder="<?= $forWhom ?>" maxlength="500" value="<?= asg_h($p['comment'] ?? '') ?>" aria-label="Comment for <?= asg_h($p['name']) ?>"></td>
                 </tr>
+                <?php if (isset($subs[$sid]) && count($handed[(int) $subs[$sid]['id']]) > 1): ?>
+                  <tr class="asg-answer"><td colspan="4"><details><summary>See <?= asg_h($p['name']) ?>'s <?= count($handed[(int) $subs[$sid]['id']]) ?> photos</summary><?= hw_photos_html($handed[(int) $subs[$sid]['id']], $viewer['file'] . '?id=' . $id . '&student=' . $sid . '&photo=') ?></details></td></tr>
+                <?php endif; ?>
                 <?php if (sp_ready($pdo) && isset($subs[$sid]) && ($typed = asg_typed_text($subs[$sid])) !== null): ?>
                   <tr class="asg-answer"><td colspan="4"><details><summary>Read <?= asg_h($p['name']) ?>'s answer</summary><div><?= asg_h($typed) ?></div></details></td></tr>
                 <?php endif; ?>

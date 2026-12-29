@@ -1847,3 +1847,31 @@ CREATE TABLE IF NOT EXISTS mark_absences (
   KEY idx_term (session, term),
   KEY idx_type (assessment_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- More than one photo for a homework, and typed answers that are not handed in yet (the same tables as in includes/homework-work.php).
+-- assignment_submissions is not changed: it keeps the file, or the first photo.
+
+CREATE TABLE IF NOT EXISTS homework_photos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  submission_id INT NOT NULL,
+  place TINYINT NOT NULL,
+  file_path VARCHAR(255) NOT NULL,
+  file_name VARCHAR(255) NULL,
+  KEY idx_submission (submission_id, place)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS homework_drafts (
+  assignment_id INT NOT NULL,
+  student_id INT NOT NULL,
+  answer MEDIUMTEXT NOT NULL,
+  stamp VARCHAR(20) NOT NULL,
+  saved_at DATETIME NOT NULL,
+  PRIMARY KEY (assignment_id, student_id),
+  KEY idx_student (student_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- The exam practice subjects a pupil chose to have first (the same table as in includes/practice-view.php).
+
+CREATE TABLE IF NOT EXISTS practice_subjects (
+  student_id INT NOT NULL PRIMARY KEY,
+  subjects TEXT NOT NULL,
+  saved_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

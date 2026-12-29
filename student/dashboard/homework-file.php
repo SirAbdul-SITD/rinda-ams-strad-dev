@@ -1,5 +1,5 @@
 <?php
-// The teacher's attachment of a homework set for this student's class, or with ?mine=1 the work this student handed in.
+// The teacher's attachment of a homework set for this student's class, or with ?mine=1 the work this student handed in (several photos: one page, or &photo=2).
 require __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../includes/daily-lib.php';
 asg_ensure($pdo);
@@ -14,6 +14,6 @@ if (!$row || ($mine ? !$sub : empty($row['file_path']))) {
 }
 session_write_close(); // other pages do not wait for a slow download
 if ($mine) {
-    lms_stream(['file_path' => $sub['file_path'], 'file_name' => $sub['file_name'], 'title' => $row['title'], 'type' => 'document'], !empty($_GET['download']), true);
+    hw_stream($pdo, $row, $sub, !empty($_GET['download']));
 }
 asg_stream($row, !empty($_GET['download']));
