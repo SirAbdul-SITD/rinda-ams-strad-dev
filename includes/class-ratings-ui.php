@@ -48,8 +48,7 @@ if (!function_exists('class_ratings_phone_html')) {
     <button type="button" class="btn btn-primary" id="rrpNext">Next<i class="fe fe-chevron-right ml-1" aria-hidden="true"></i></button>
   </div>
 </section>
-<noscript><style>.rrp{display:none!important}#rr.card{display:block!important}#rrpPrev:disabled{background:transparent;border-color:var(--border);color:var(--text-3);opacity:1}
-</style></noscript>
+<noscript><style>.rrp{display:none!important}#rr.card{display:block!important}</style></noscript>
 <script type="application/json" id="rrpData"><?= json_encode($data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE) ?></script>
         <?php
         return ob_get_clean() . class_ratings_phone_style() . class_ratings_phone_script();
@@ -86,6 +85,7 @@ if (!function_exists('class_ratings_phone_html')) {
   .mark-bar.rrp-bar{padding:.5rem;gap:.5rem;border-color:var(--border-2);background:var(--surface);color:var(--text)}
   .rrp-bar p{text-align:center}.rrp-bar .btn{min-height:44px;min-width:44px}
   .rrp-bar.is-ok p{color:var(--ok-text)}.mark-bar.rrp-bar.is-bad{border-color:var(--bad-line);background:var(--bad-bg);color:var(--bad-text)}
+  #rrpPrev:disabled{background:transparent;border-color:var(--border);color:var(--text-3);opacity:1}
   .main-content:has(.rrp){padding-bottom:calc(var(--tabbar-h) + var(--safe-b) + 6.5rem)!important}
 }
 </style>
@@ -239,9 +239,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---- kept on this device until it is saved ---- */
   function keep() {
-    var l = all().filter(open).map(function (c) { return [c.s, c.i, c.val, c.was, c.tried]; });
-    if (!kept.hidden) back.forEach(function (c) { if (!open(c)) l.push([c.s, c.i, c.old[0], c.old[1], c.old[2]]); }); // offered above, not answered yet
-    try { if (l.length) { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), l: l })); keep.mine = true; } else if (keep.mine) { localStorage.removeItem(KEY); keep.mine = false; } } catch (e) { /* no room or not allowed: the page still works */ }
+    var l = all().filter(open).map(function (c) { c.kept = true; return [c.s, c.i, c.val, c.was, c.tried]; });
+    try {
+      // What this page has not touched stays: offered above and not answered yet, or tapped in another tab.
+      ((JSON.parse(localStorage.getItem(KEY) || 'null') || {}).l || []).forEach(function (r) { var c = cells[r[0] + '|' + r[1]]; if (c && !c.kept) l.push(r); });
+      if (l.length) localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), l: l })); else localStorage.removeItem(KEY);
+    } catch (e) { /* no room or not allowed: the page still works */ }
   }
   function restore() {
     var d = null, k, x, i;
@@ -253,19 +256,18 @@ document.addEventListener('DOMContentLoaded', function () {
       d = JSON.parse(localStorage.getItem(KEY) || 'null');
     } catch (e) { d = null; }
     if (!d || !d.l || D.read) return;
-    keep.mine = true;
-    d.l.forEach(function (r) { var c = cells[r[0] + '|' + r[1]]; if (c && c.was !== r[2]) { back.push(c); c.old = [r[2], r[3], r[4] || []]; } });
+    d.l.forEach(function (r) { var c = cells[r[0] + '|' + r[1]]; if (!c) return; if (c.was === r[2]) c.kept = true; else { back.push(c); c.old = [r[2], r[3], r[4] || []]; } }); // a rating the server has already needs no keeping
     if (!back.length) return keep();
     var w = new Date(d.at), t = w.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][w.getMonth()] + ', ' + w.getHours() + ':' + ('0' + w.getMinutes()).slice(-2);
     kept.textContent = count(back.length, 'rating', 'ratings') + ' you gave on ' + t + ' could not be saved then. ';
     kept.appendChild(el('br'));
     kept.appendChild(link('Save now', function () {
       if (!may()) return;
-      back.forEach(function (c) { if (open(c)) return; c.val = c.old[0]; c.tried = c.old[2]; if (c.was !== c.old[1] && c.tried.indexOf(c.was) < 0) { c.now = c.was; c.was = c.old[1]; c.by = ''; } }); // somebody else's rating is not written over
+      back.forEach(function (c) { if (c.kept) return; c.val = c.old[0]; c.tried = c.old[2]; if (c.was !== c.old[1] && c.tried.indexOf(c.was) < 0) { c.now = c.was; c.was = c.old[1]; c.by = ''; } }); // somebody else's rating is not written over
       kept.hidden = true; keep(); draw(); soon(50);
     }));
     kept.appendChild(el('span', '', ' \u00a0 '));
-    kept.appendChild(link('Throw them away', function () { if (!confirm('Throw away ' + count(back.length, 'rating', 'ratings') + ' that could not be saved?')) return; kept.hidden = true; keep(); }));
+    kept.appendChild(link('Throw them away', function () { if (!confirm('Throw away ' + count(back.length, 'rating', 'ratings') + ' that could not be saved?')) return; kept.hidden = true; back.forEach(function (c) { c.kept = true; }); keep(); }));
     kept.hidden = false;
   }
 
