@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         error_log('store settings: ' . $e->getMessage());
         $back('danger', 'Could not save. Please try again.');
     }
-    activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Parents cancelling store orders turned ' . ($on ? 'on' : 'off'), 'settings/store.php');
+    activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Store settings changed', 'settings/store.php', 'Parents can cancel an order: ' . ($on ? 'yes' : 'no'));
     $back('success', $on ? 'Saved. Parents can cancel an order that is not paid and not handled yet.' : 'Saved. Parents ask the school when they want to cancel an order.');
 }
 $flash = $_SESSION['store_settings_flash'] ?? null;
