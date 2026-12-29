@@ -2002,3 +2002,20 @@ CREATE TABLE IF NOT EXISTS practice_subjects (
   subjects TEXT NOT NULL,
   saved_at DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Ready-made lesson notes: which ones fit a subject of the school, and which lesson notes began as one (the same tables as in includes/lesson-library.php). The lesson notes themselves are not changed.
+
+CREATE TABLE IF NOT EXISTS lesson_library_choices (
+  teacher_id INT NOT NULL,
+  subject_id INT NOT NULL,
+  file VARCHAR(60) NOT NULL,
+  chosen_by INT NULL,
+  updated_at DATETIME NOT NULL,
+  PRIMARY KEY (teacher_id, subject_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS lesson_note_origins (
+  note_id INT NOT NULL PRIMARY KEY,
+  library_id VARCHAR(80) NOT NULL,
+  text_mark CHAR(32) NOT NULL,
+  made_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

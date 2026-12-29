@@ -30,6 +30,7 @@
     b.append("csrf_token", token); b.append("me", box.dataset.who); b.append("draft_key", d.key);
     ["tab", "seq", "ver", "was", "id"].forEach(function (k) { b.append(k, d[k]); });
     NAMES.forEach(function (k) { b.append(k, d.f[k] || ""); });
+    if (d.lib) b.append("library_id", d.lib);   /* the ready-made note it began with */
     return b;
   }
   /* done(answer): {ok: true, ..}, {ok: false, error}, {out: true} signed out, {lost: true} no connection (heard: the server is there, but could not keep it) */
@@ -81,7 +82,7 @@
   function box1(n) { return form.elements[n]; }
   function read() { var f = {}; NAMES.forEach(function (k) { f[k] = box1(k).value.replace(/\r\n?/g, "\n"); }); return f; }
   function any(f) { return NAMES.slice(3).some(function (k) { return f[k].trim() !== ""; }); }
-  function pack(left) { return { at: Date.now(), left: left ? 1 : 0, key: cur.key, tab: tab, seq: seq + 1, ver: cur.ver, was: cur.was, id: cur.id, f: read() }; }
+  function pack(left) { return { at: Date.now(), left: left ? 1 : 0, key: cur.key, tab: tab, seq: seq + 1, ver: cur.ver, was: cur.was, id: cur.id, lib: (box1("library_id") || {}).value || "", f: read() }; }
   function say(cls, big, small) {
     var c = "ln-sign" + (cls ? " is-" + cls : "");
     if (sign.className !== c) sign.className = c;
@@ -149,6 +150,7 @@
     if (mine) {
       if (JSON.stringify(mine.f) !== last && (mine.tab === was.tab ? mine.seq > +was.seq : mine.ver === cur.ver)) {
         NAMES.forEach(function (k) { box1(k).value = mine.f[k]; });
+        if (mine.lib && box1("library_id")) box1("library_id").value = mine.lib;
         changed();
         if (window.rindaToast) rindaToast("What you typed before is back.", "ok");
       } else drop(cur.key);
