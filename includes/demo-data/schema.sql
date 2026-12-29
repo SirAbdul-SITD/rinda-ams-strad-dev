@@ -807,6 +807,32 @@ CREATE TABLE `fee_invoice_charges` (
   KEY `idx_fee_invoice_charges_invoice` (`invoice_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `fee_payment_slips` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `form_key` varchar(64) NOT NULL,
+  `parent_id` int(11) NOT NULL,
+  `amount` decimal(14,2) NOT NULL,
+  `paid_on` date NOT NULL,
+  `method` varchar(30) NOT NULL DEFAULT '',
+  `bank` varchar(100) NOT NULL DEFAULT '',
+  `reference` varchar(100) NOT NULL DEFAULT '',
+  `note` varchar(500) NOT NULL DEFAULT '',
+  `fees` text DEFAULT NULL,
+  `file` varchar(80) NOT NULL DEFAULT '',
+  `file_hash` varchar(40) NOT NULL DEFAULT '',
+  `status` varchar(12) NOT NULL DEFAULT 'waiting',
+  `reason` varchar(255) NOT NULL DEFAULT '',
+  `family_payment_id` int(11) DEFAULT NULL,
+  `decided_by` int(11) DEFAULT NULL,
+  `decided_by_name` varchar(150) NOT NULL DEFAULT '',
+  `decided_at` datetime DEFAULT NULL,
+  `created_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_fee_payment_slips_form` (`form_key`),
+  KEY `idx_fee_payment_slips_parent` (`parent_id`,`status`),
+  KEY `idx_fee_payment_slips_status` (`status`,`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `fee_payments` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `invoice_id` int(11) NOT NULL,

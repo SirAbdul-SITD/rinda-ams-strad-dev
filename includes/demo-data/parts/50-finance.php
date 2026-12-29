@@ -220,6 +220,33 @@ return static function (DemoBuilder $d): void {
             'method' => $oneSum[2], 'paid_on' => $oneSum[0], 'reference' => $oneSum[3], 'recorded_by' => $by, 'recorded_by_name' => $byName, 'created_at' => $oneSum[1]]);
         $d->insert('fee_family_payment_lines', $lines);
     }
+    // Slips parents sent with "I have paid" (includes/payment-slips.php): three wait, one was accepted, one was not
+    $debt = [];
+    foreach ($invoices as $v) {
+        if ($v['session'] === $d->session && $v['term'] === $d->term && $d->students[$v['student_id']]['status'] == 1) {
+            $family = $d->students[$v['student_id']]['parent_id'];
+            $debt[$family] = ($debt[$family] ?? 0) + $v['amount'] - (float) $v['paid_amount'];
+        }
+    }
+    unset($debt[$d->demoParent]);
+    $who = array_keys(array_filter($debt, static fn($v) => $v >= 60000));
+    $slips = [];
+    $slip = static function (int $parent, float $amount, string $on, array $more = []) use (&$slips): void {
+        $slips[] = $more + ['form_key' => 'demo-slip-' . (count($slips) + 1), 'parent_id' => $parent, 'amount' => $amount, 'paid_on' => $on, 'method' => 'Bank transfer', 'bank' => '', 'reference' => '', 'note' => '',
+            'file' => '', 'status' => 'waiting', 'reason' => '', 'family_payment_id' => null, 'decided_by' => null, 'decided_by_name' => '', 'decided_at' => null, 'created_at' => $on . ' 17:42:00'];
+    };
+    $answer = ['decided_by' => $by, 'decided_by_name' => $byName];
+    if ($lines) {
+        $slip($d->demoParent, (float) array_sum(array_column($lines, 'amount')), $oneSum[0], ['method' => $oneSum[2], 'reference' => $oneSum[3], 'status' => 'accepted', 'family_payment_id' => 1, 'decided_at' => $oneSum[1],
+            'created_at' => $oneSum[1]] + $answer);
+    }
+    $slip($d->demoParent, 40000, $d->day('-6 days'), ['bank' => 'Sample Bank app', 'status' => 'declined', 'reason' => 'The money is not in our account yet. Please ask your bank.', 'decided_at' => $d->day('-4 days') . ' 11:05:00'] + $answer);
+    $slip($d->demoParent, 50000, $yesterday, ['bank' => 'Sample Bank app', 'file' => 'demo-slip.jpg', 'note' => 'The rest will follow at the end of the month.']);
+    if (count($who) > 1) {
+        $slip($who[0], 50000, $yesterday, ['bank' => 'Sample Bank app', 'file' => 'demo-slip.jpg']);
+        $slip($who[1], 35000, $d->day('-2 days'), ['method' => 'POS', 'reference' => 'POS 004417', 'note' => 'I paid at the school gate and have no picture.']);
+    }
+    $d->insert('fee_payment_slips', $slips);
     $d->insert('fee_invoice_charges', $charges);
 
     // ---- School services: plans, then who is on them each term ----
