@@ -1767,6 +1767,12 @@ CREATE TABLE `online_classes` (
   KEY `idx_ends` (`ends_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `order_item_sizes` (
+  order_item_id INT NOT NULL PRIMARY KEY,
+  size_id INT NOT NULL,
+  label VARCHAR(40) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `order_items` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `order_id` int(11) DEFAULT NULL,
@@ -2074,6 +2080,16 @@ CREATE TABLE `product_categories` (
   PRIMARY KEY (`category_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `product_sizes` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  product_id INT NOT NULL,
+  label VARCHAR(40) NOT NULL,
+  quantity INT NOT NULL DEFAULT 0,
+  sort INT NOT NULL DEFAULT 0,
+  active TINYINT NOT NULL DEFAULT 1,
+  KEY idx_product (product_id, active, sort)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `products` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
@@ -2316,6 +2332,16 @@ CREATE TABLE `shadow_members` (
   `payment_date` date DEFAULT NULL,
   `create_datetime` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `shop_order_extra` (
+  order_id INT NOT NULL PRIMARY KEY,
+  parent_id INT NOT NULL,
+  token VARCHAR(40) NULL,
+  note VARCHAR(300) NOT NULL DEFAULT '',
+  cancelled_by VARCHAR(10) NOT NULL DEFAULT '',
+  cancelled_at DATETIME NULL,
+  UNIQUE KEY uq_token (parent_id, token)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `shuttle_members` (

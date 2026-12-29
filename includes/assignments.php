@@ -868,7 +868,8 @@ if (!function_exists('asg_ensure')) {
               WHERE a.class_id IN (?, ?) AND (a.session IS NULL OR a.session = '' OR a.session = ? OR a.due_date >= CURDATE() OR x.id IS NOT NULL OR u.id IS NOT NULL)
               ORDER BY a.due_date < CURDATE(), CASE WHEN a.due_date < CURDATE() THEN NULL ELSE a.due_date END, a.due_date DESC, a.id DESC");
         // Homework set in an earlier year for last year's pupils of the class is not this child's.
-        [$session] = asg_current_term($pdo);
+        static $now = null; // asked once for all children
+        [$session] = $now ??= asg_current_term($pdo);
         $q->execute([(int) $k['id'], (int) $k['id'], (int) $k['class_id'], (int) $k['2ndClass_id'], $session]);
         return $q->fetchAll(PDO::FETCH_ASSOC);
     }

@@ -3,6 +3,7 @@
 // and what each child still owes. Used by Home, Fees, Results and My children.
 require_once __DIR__ . '/../../includes/ui.php';
 require_once __DIR__ . '/../../includes/service-plans.php';
+require_once __DIR__ . '/../../includes/small-picture.php';
 
 if (!function_exists('parent_children')) {
     /** The children linked to this account who are in the school now, by first name. */
@@ -68,8 +69,7 @@ if (!function_exists('parent_children')) {
 
     function parent_child_avatar(array $kid, string $size = ''): string
     {
-        $photo = person_photo($kid['photo'] ?? '');
-        return ui_avatar(parent_child_name($kid), $photo !== '' ? ($GLOBALS['SCH']['site_url'] ?? '') . '/uploads/student-profiles/' . rawurlencode($photo) : '', $size);
+        return ui_avatar(parent_child_name($kid), child_photo_small((int) $kid['id'], (string) ($kid['photo'] ?? '')), $size);
     }
 
     /** One row for each child, the whole row a link. $href and $end take the child's row; $end gives ready-made HTML. */

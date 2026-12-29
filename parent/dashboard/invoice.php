@@ -154,17 +154,12 @@ $payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? ''
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-  <link rel="icon" href="../assets/images/logo.jpg">
+  <link rel="icon" href="<?= htmlspecialchars(ui_logo_url()) ?>">
   <title>Fees for <?= $name ?> | <?= htmlspecialchars($SCH['name'] ?? 'Rinda') ?></title>
-  <!-- Simple bar CSS -->
-  <link rel="stylesheet" href="../css/simplebar.css">
-  <!-- Icons CSS -->
+  <!-- the light style of the parent pages, see includes/head.php -->
   <link rel="stylesheet" href="../css/feather.css">
   <link rel="stylesheet" href="../css/dataTables.bootstrap4.css">
-  <!-- Date Range Picker CSS -->
-  <link rel="stylesheet" href="../css/daterangepicker.css">
-  <!-- App CSS -->
-  <link rel="stylesheet" href="../css/app-light.css">
+  <link rel="stylesheet" href="../css/app-page.css?v=<?= (int) @filemtime(__DIR__ . '/../css/app-page.css') ?>">
   <style>
     .card {
       border-radius: 8px;
@@ -361,11 +356,7 @@ $payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? ''
   </div> <!-- .wrapper -->
   <script src="../js/jquery.min.js"></script>
   <script src="../js/popper.min.js"></script>
-  <script src="../js/moment.min.js"></script>
   <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/simplebar.min.js"></script>
-  <script src='../js/daterangepicker.js'></script>
-  <script src='../js/jquery.stickOnScroll.js'></script>
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
@@ -392,7 +383,6 @@ $payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? ''
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done(true); }, old); else old();
     });
   </script>
-  <script src="../js/apps.js"></script>
 </body>
 
 </html>

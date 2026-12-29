@@ -22,6 +22,11 @@ try {
     if ($payment === (string) $order['payment']) {
         $say(true, 'Nothing was changed.');
     }
+    // A parent may have cancelled the order while this page was open.
+    $seen = $_POST['seen_status'] ?? null;
+    if (is_string($seen) && $seen !== (string) $order['status']) {
+        $say(false, 'Nothing was changed: this order is now "' . $order['status'] . '". It was changed a moment ago. Load the page again.', 409);
+    }
     if (!in_array($payment, array_merge([SHOP_NOT_PAID], SHOP_PAID_BY), true)) {
         $say(false, 'Choose how the order was paid.', 422);
     }
@@ -29,8 +34,8 @@ try {
         $say(false, 'This cannot be saved until the Database update has been run (Settings > Database update).', 422);
     }
     // order_date moves with every change of the row, so keep it as it is.
-    $up = $pdo->prepare('UPDATE orders SET payment = ?, order_date = order_date WHERE id = ? AND payment <=> ?');
-    $up->execute([$payment, (int) $order['id'], $order['payment']]);
+    $up = $pdo->prepare('UPDATE orders SET payment = ?, order_date = order_date WHERE id = ? AND payment <=> ? AND status <=> ?');
+    $up->execute([$payment, (int) $order['id'], $order['payment'], $order['status']]);
     if ($up->rowCount() !== 1) { // pressed twice, or somebody else was first: the parent is told once
         $say(true, 'This order was changed a moment ago. Load the page again to see it.');
     }

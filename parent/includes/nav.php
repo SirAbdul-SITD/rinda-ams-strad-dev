@@ -27,7 +27,7 @@ return [
         ['Fees', 'file-text', 'dashboard/invoices.php', ['dashboard/invoices.php', 'dashboard/invoice.php']],
         ['Messages', 'mail', 'dashboard/messages.php', ['dashboard/messages.php']],
         ['Homework', 'book-open', 'dashboard/assignments.php', ['dashboard/assignments.php', 'dashboard/materials.php']],
-        ['Store', 'shopping-bag', 'dashboard/store.php', ['dashboard/store.php', 'dashboard/orders.php']],
+        ['Store', 'shopping-bag', 'dashboard/store.php', ['dashboard/store.php', 'dashboard/basket.php', 'dashboard/orders.php', 'dashboard/cancel-order.php']],
     ],
 
     'modules' => [
@@ -52,8 +52,8 @@ return [
             ['label' => 'Learning support plan (IEP)', 'href' => 'dashboard/iep.php', 'icon' => 'star', 'match' => ['dashboard/subscribe-iep.php']],
             ['label' => 'Support teacher (Shadow)', 'href' => 'dashboard/shadow.php', 'icon' => 'user-check', 'match' => ['dashboard/subscribe-shadow.php']],
             ['heading' => 'Store'],
-            ['label' => 'Store', 'href' => 'dashboard/store.php', 'icon' => 'shopping-cart'],
-            ['label' => 'Orders', 'href' => 'dashboard/orders.php', 'icon' => 'shopping-bag'],
+            ['label' => 'Store', 'href' => 'dashboard/store.php', 'icon' => 'shopping-cart', 'match' => ['dashboard/basket.php']],
+            ['label' => 'Orders', 'href' => 'dashboard/orders.php', 'icon' => 'shopping-bag', 'match' => ['dashboard/cancel-order.php']],
             ['heading' => 'More'],
             ['label' => 'Application', 'href' => 'dashboard/application.php', 'icon' => 'file-plus',
              'match' => ['dashboard/applications.php', 'dashboard/apply.php', 'dashboard/application-status.php']],

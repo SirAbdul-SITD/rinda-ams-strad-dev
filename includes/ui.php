@@ -332,7 +332,7 @@ if (!function_exists('rinda_ui_head')) {
 
     function ui_logo_url(): string
     {
-        return school_logo_src(ui_here()['prefix'] . (ui_here()['portal'] === 'student' ? 'app.php?f=logo&v=' : 'assets/images/logo.jpg?v=') . rawurlencode((string) school_logo_version()));
+        return school_logo_src(ui_here()['prefix'] . (['student' => 'app.php?f=logo&v=', 'parent' => 'app.php?f=logo&s=96&v='][ui_here()['portal']] ?? 'assets/images/logo.jpg?v=') . rawurlencode((string) school_logo_version()));
     }
 
     /** The small red dot on the bell, worked out by each portal. */
