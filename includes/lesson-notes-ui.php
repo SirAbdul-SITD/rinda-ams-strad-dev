@@ -726,6 +726,10 @@ function lnReady() {
             echo json_encode(ln_nerdc((string) $_GET['nerdc']), JSON_UNESCAPED_UNICODE);
             exit;
         }
+        require_once __DIR__ . '/scheme-form.php';
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['ln_action'] ?? '') === 'scheme_weeks') {
+            scheme_answer($pdo, $v); // the page's own script
+        }
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !in_array($_POST['ln_action'] ?? '', ['scheme_save', 'scheme_copy'], true)) {
             return;
         }
@@ -740,9 +744,28 @@ function lnReady() {
                 throw new RuntimeException('Your session expired. Please try again.');
             }
             $subject = ln_scheme_subject($pdo, $v, $subjectId, true);
-            $kept = ln_scheme_save($pdo, (int) $subject['class_id'], $subjectId, $term, (array) ($_POST['topic'] ?? []), (array) ($_POST['details'] ?? []), (int) $v['id'], $v['kind']);
-            ln_ui_log($pdo, $v, 'update', "Saved scheme of work: {$subject['subject']} ({$subject['class']}), term $term, $kept week(s)");
-            ln_ui_flash('Scheme of work saved (' . $kept . ' week' . ($kept === 1 ? '' : 's') . ').');
+            $seen = json_decode(is_string($_POST['seen'] ?? null) ? $_POST['seen'] : '', true); // the weeks as they were when the page was opened
+            if (is_array($seen)) {
+                $rows = [];
+                for ($w = 1; $w <= LN_WEEKS; $w++) {
+                    $new = [((array) ($_POST['topic'] ?? []))[$w] ?? '', ((array) ($_POST['details'] ?? []))[$w] ?? ''];
+                    if (scheme_clean($new) !== scheme_clean($seen[$w] ?? null)) {
+                        $rows[$w] = [$seen[$w] ?? null, $new];
+                    }
+                }
+                $r = scheme_weeks_save($pdo, (int) $subject['class_id'], $subjectId, $term, $rows, (int) $v['id'], $v['kind']);
+                scheme_log_saved($pdo, $v, $subject, $term, $r['log']);
+                $no = array_map(static fn($w) => "Week $w was changed by somebody else meanwhile, so yours was not saved there.", array_keys($r['changed']));
+                foreach ($r['wrong'] as $w => $why) {
+                    $no[] = "Week $w: $why";
+                }
+                $n = count($r['saved']);
+                ln_ui_flash(trim(($n ? "Saved $n week" . ($n === 1 ? '' : 's') . '. ' : ($no ? '' : 'Nothing was changed.')) . implode(' ', $no)), $no ? 'danger' : 'success');
+            } else {
+                $kept = ln_scheme_save($pdo, (int) $subject['class_id'], $subjectId, $term, (array) ($_POST['topic'] ?? []), (array) ($_POST['details'] ?? []), (int) $v['id'], $v['kind']);
+                scheme_log($pdo, $v, 'Scheme of work saved', "{$subject['subject']} ({$subject['class']}), " . scheme_term_name($term) . ": $kept week(s)");
+                ln_ui_flash('Scheme of work saved (' . $kept . ' week' . ($kept === 1 ? '' : 's') . ').');
+            }
         } catch (PDOException $e) {
             error_log('scheme of work: ' . $e->getMessage());
             ln_ui_flash('Something went wrong. Please try again.', 'danger');
@@ -785,7 +808,7 @@ function lnReady() {
             if (!$done) {
                 throw new RuntimeException('Choose another class or term to copy to.');
             }
-            ln_ui_log($pdo, $v, 'update', "Copied scheme of work {$from['subject']} ({$from['class']}) term $term to term $toTerm of " . implode(', ', $done) . ($replace ? ' (replaced)' : ' (empty weeks)'));
+            scheme_log($pdo, $v, 'Scheme of work copied', "{$from['subject']} ({$from['class']}), " . scheme_term_name($term) . ' to ' . scheme_term_name($toTerm) . ' of ' . implode(', ', $done) . ($replace ? ', the whole term replaced' : ', only empty weeks'));
             ln_ui_flash('Copied to ' . implode(', ', $done) . ', term ' . $toTerm . ': ' . $weeks . ' week' . ($weeks === 1 ? '' : 's') . ' written' . ($replace ? '.' : '; weeks that already had a topic were kept.'));
         } catch (PDOException $e) {
             error_log('scheme copy: ' . $e->getMessage());
@@ -817,6 +840,9 @@ function lnReady() {
         $mine = $v['kind'] === 'staff' ? array_map(fn($x) => (int) $x['id'], asg_subjects($pdo, (int) $v['id'], true)) : null;
         [$session, $curTerm] = asg_current_term($pdo);
         $subjectId = (int) ($_GET['subject_id'] ?? 0);
+        if (!isset($_GET['subject_id']) && $mine !== null && count($mine) === 1) {
+            $subjectId = $mine[0]; // the only subject needs no choice; the box still offers the others to read
+        }
         $term = (int) ($_GET['term'] ?? ($curTerm ?: 1));
         $term = $term >= 1 && $term <= 3 ? $term : 1;
         $subject = null;
@@ -829,6 +855,7 @@ function lnReady() {
         $weeks = $subject ? ln_scheme($pdo, (int) $subject['class_id'], $subjectId, $term) : [];
         $csrf = ln_ui_csrf();
         $broken = array_filter($weeks, fn($r) => ln_ui_broken((string) ($r['details'] ?? '')));
+        require_once __DIR__ . '/scheme-form.php';
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12">
@@ -842,7 +869,7 @@ function lnReady() {
         <h3 class="mb-1"><?= asg_h((string) ($GLOBALS['SCH']['name'] ?? $GLOBALS['school_name'] ?? '')) ?></h3>
         <h4 class="mb-3">Scheme of work: <?= asg_h($subject['subject'] . ' – ' . $subject['class'] . ', term ' . $term) ?><?= $session !== '' ? ' (' . asg_h($session) . ')' : '' ?></h4>
         <table class="table table-sm table-bordered"><thead><tr><th style="width:70px">Week</th><th>Topic</th><th>Details</th></tr></thead><tbody>
-          <?php for ($w = 1; $w <= LN_WEEKS; $w++): $r = $weeks[$w] ?? null; ?><tr><td>Week <?= $w ?></td><td><?= asg_h($r['topic'] ?? '–') ?></td><td style="white-space:pre-wrap"><?= asg_h(cur_clean((string) ($r['details'] ?? ''))) ?></td></tr><?php endfor; ?>
+          <?php for ($w = 1; $w <= LN_WEEKS; $w++): $r = $weeks[$w] ?? null; ?><tr data-print-week="<?= $w ?>"><td>Week <?= $w ?></td><td><?= asg_h($r['topic'] ?? '–') ?></td><td style="white-space:pre-wrap"><?= asg_h(cur_clean((string) ($r['details'] ?? ''))) ?></td></tr><?php endfor; ?>
         </tbody></table>
       </div>
     <?php endif; ?>
@@ -853,35 +880,30 @@ function lnReady() {
         <?php foreach ($all as $s): if ($mine !== null && in_array((int) $s['id'], $mine, true)) continue; ?><option value="<?= (int) $s['id'] ?>"<?= (int) $s['id'] === $subjectId ? ' selected' : '' ?>><?= asg_h($s['subject'] . ' – ' . $s['class']) ?></option><?php endforeach; ?>
         <?php if ($mine !== null): ?></optgroup><?php endif; ?>
       </select></div>
-      <div class="col-6 col-md-2 mb-2"><select name="term" class="custom-select" aria-label="Term" onchange="if (!window.rindaGuard || rindaGuard.ok()) this.form.submit(); else this.form.reset()"><?php for ($t = 1; $t <= 3; $t++): ?><option value="<?= $t ?>"<?= $term === $t ? ' selected' : '' ?>>Term <?= $t ?></option><?php endfor; ?></select></div>
+      <div class="col-6 col-md-2 mb-2"><select name="term" class="custom-select" aria-label="Term" onchange="if (!window.rindaGuard || rindaGuard.ok()) this.form.submit(); else this.form.reset()"><?php for ($t = 1; $t <= 3; $t++): ?><option value="<?= $t ?>"<?= $term === $t ? ' selected' : '' ?>><?= scheme_term_name($t) ?></option><?php endfor; ?></select></div>
       <noscript><div class="col-auto"><button class="btn btn-outline-primary">Show</button></div></noscript>
     </form>
     <?php if ($broken): ?><div class="alert alert-info">Some Arabic lines in this scheme came from the curriculum with damaged letters. They are not printed.<?= $canEdit ? ' Please replace them with your own words.' : '' ?></div><?php endif; ?>
     <?php if ($subject): ?>
       <div class="row">
         <div class="<?= $canEdit ? 'col-lg-8' : 'col-12' ?> mb-4">
-          <form method="post" class="card shadow-sm" id="schemeForm"<?= $canEdit ? ' data-guard' : '' ?>>
-            <input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="ln_action" value="scheme_save">
-            <input type="hidden" name="subject_id" value="<?= $subjectId ?>"><input type="hidden" name="term" value="<?= $term ?>">
-            <div class="card-header"><strong><?= asg_h($subject['subject'] . ' – ' . $subject['class'] . ', term ' . $term) ?></strong><?= $canEdit ? '' : ' <span class="badge badge-secondary ml-2">Read only</span>' ?></div>
+          <?php if ($canEdit): ?><?= scheme_form_html($v, $subject, $term, $weeks, $term === (int) $curTerm ? ln_current_week($pdo, $session, $term) : 0) ?>
+          <?php else: ?>
+          <div class="card shadow-sm">
+            <div class="card-header"><strong><?= asg_h($subject['subject'] . ' – ' . $subject['class'] . ', ' . scheme_term_name($term)) ?></strong> <span class="badge badge-secondary ml-2">Read only</span></div>
             <div class="table-responsive"><table class="table table-sm mb-0">
               <thead><tr><th style="width:70px">Week</th><th>Topic</th><th>Details</th></tr></thead>
               <tbody>
                 <?php for ($w = 1; $w <= LN_WEEKS; $w++): $r = $weeks[$w] ?? null; ?>
                   <tr>
                     <td class="align-middle text-nowrap">Week <?= $w ?></td>
-                    <?php if ($canEdit): ?>
-                      <td style="min-width:200px"><input class="form-control form-control-sm sw-topic" name="topic[<?= $w ?>]" maxlength="255" value="<?= asg_h($r['topic'] ?? '') ?>" aria-label="Week <?= $w ?> topic"></td>
-                      <td style="min-width:240px"><textarea class="form-control form-control-sm sw-details" name="details[<?= $w ?>]" rows="1" aria-label="Week <?= $w ?> details"><?= asg_h($r['details'] ?? '') ?></textarea></td>
-                    <?php else: ?>
-                      <td><?= asg_h($r['topic'] ?? '–') ?></td><td class="small" style="white-space:pre-wrap"><?= asg_h(cur_clean((string) ($r['details'] ?? ''))) ?></td>
-                    <?php endif; ?>
+                    <td><?= asg_h($r['topic'] ?? '–') ?></td><td class="small" style="white-space:pre-wrap"><?= asg_h(cur_clean((string) ($r['details'] ?? ''))) ?></td>
                   </tr>
                 <?php endfor; ?>
               </tbody>
             </table></div>
-            <?php if ($canEdit): ?><div class="card-footer d-flex align-items-center"><span class="small text-muted mr-auto">Leave a topic empty for a week with no lesson (e.g. exams).</span><button class="btn btn-primary"><span class="fe fe-check mr-1"></span>Save scheme</button></div><?php endif; ?>
-          </form>
+          </div>
+          <?php endif; ?>
         </div>
         <?php if ($canEdit): ?>
           <div class="col-lg-4 mb-4">
@@ -892,7 +914,7 @@ function lnReady() {
                   <div class="col-6 mb-2"><select id="nerdcLevel" class="custom-select custom-select-sm" aria-label="NERDC class"><option value="">Class…</option><?php foreach (ln_nerdc() as $l): ?><option><?= asg_h($l) ?></option><?php endforeach; ?></select></div>
                   <div class="col-6 mb-2"><select id="nerdcSubject" class="custom-select custom-select-sm" aria-label="NERDC subject" disabled><option value="">Subject…</option></select></div>
                 </div>
-                <p class="small text-muted mb-2">Click a topic to put it in the next empty week. Nothing is saved until you press "Save scheme".</p>
+                <p class="small text-muted mb-2">Click a topic to put it in the next empty week. Nothing is saved until you press Save.</p>
                 <div id="nerdcTopics" class="list-group list-group-flush small"></div>
               </div>
             </div>
@@ -922,7 +944,7 @@ function lnReady() {
               </div>
               <div class="col-md-5 mb-2">
                 <label class="small mb-1" for="cpTerm">Into term</label>
-                <select class="custom-select custom-select-sm mb-2" id="cpTerm" name="to_term"><?php for ($t = 1; $t <= 3; $t++): ?><option value="<?= $t ?>"<?= $term === $t ? ' selected' : '' ?>>Term <?= $t ?></option><?php endfor; ?></select>
+                <select class="custom-select custom-select-sm mb-2" id="cpTerm" name="to_term"><?php for ($t = 1; $t <= 3; $t++): ?><option value="<?= $t ?>"<?= $term === $t ? ' selected' : '' ?>><?= scheme_term_name($t) ?></option><?php endfor; ?></select>
                 <div class="custom-control custom-radio"><input type="radio" class="custom-control-input" id="cpFill" name="mode" value="fill" checked><label class="custom-control-label small" for="cpFill">Only fill weeks that are empty there</label></div>
                 <div class="custom-control custom-radio mb-2"><input type="radio" class="custom-control-input" id="cpReplace" name="mode" value="replace"><label class="custom-control-label small" for="cpReplace">Replace the whole term there</label></div>
                 <button class="btn btn-sm btn-outline-primary"><span class="fe fe-copy mr-1"></span>Copy</button>
@@ -962,11 +984,7 @@ function lnReady() {
       b.textContent = t.topic || '(no title)';
       if (t.items && t.items.length) { var s = document.createElement('div'); s.className = 'text-muted'; s.textContent = t.items.join('; '); b.appendChild(s); }
       b.addEventListener('click', function () {
-        var tops = document.querySelectorAll('#schemeForm .sw-topic'), dets = document.querySelectorAll('#schemeForm .sw-details');
-        for (var i = 0; i < tops.length; i++) {
-          if (!tops[i].value.trim()) { tops[i].value = t.topic; if (!dets[i].value.trim()) dets[i].value = (t.items || []).join('\n'); tops[i].focus(); b.classList.add('disabled'); return; }
-        }
-        alert('Every week already has a topic. Clear a week first.');
+        if (schemePut(t.topic, (t.items || []).join('\n'))) b.classList.add('disabled');
       });
       list.appendChild(b);
     });
