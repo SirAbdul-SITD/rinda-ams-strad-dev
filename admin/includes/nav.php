@@ -60,6 +60,7 @@ return [
             ['label' => 'Assessment Types', 'href' => 'assessments/assessment-types.php', 'icon' => 'sliders'],
         ], $canGrade ? [['label' => 'Grading', 'href' => 'assessments/grading.php', 'icon' => 'award']] : [], [
             ['heading' => 'Results'],
+            ['label' => 'Class remarks', 'href' => 'assessments/class-remarks.php', 'icon' => 'message-square'],
             ['label' => 'Remarks and results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',
              'match' => ['assessments/student-remark.php', 'assessments/compile.php', 'assessments/print.php']],
             ['label' => 'Broadsheet', 'href' => 'assessments/broadsheet.php', 'icon' => 'grid'],

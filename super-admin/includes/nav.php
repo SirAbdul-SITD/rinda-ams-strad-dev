@@ -116,6 +116,7 @@ return [
              'match' => ['assessments/student-assessment.php']],
             ['label' => 'Assessment Types', 'href' => 'assessments/assessment-types.php', 'icon' => 'sliders'],
             ['heading' => 'Results'],
+            ['label' => 'Class remarks', 'href' => 'assessments/class-remarks.php', 'icon' => 'message-square'],
             ['label' => 'Remarks and results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',
              'match' => ['assessments/student-remark.php']],
             ['label' => 'Broadsheet', 'href' => 'assessments/broadsheet.php', 'icon' => 'grid'],

@@ -41,6 +41,9 @@ require_once __DIR__ . '/../../includes/mark-limit.php';
                 <h2 class="mb-2 page-title">Remarks and results</h2>
                 <p class="mb-3">Choose a pupil to fill in their report card details and remarks for the current term.</p>
               </div>
+              <div class="col-12 col-md-auto mb-3">
+                <a class="btn btn-primary" href="class-remarks.php"><i class="fe fe-message-square mr-2" aria-hidden="true"></i>Do a whole class on one page</a>
+              </div>
             </div>
             <div class="row my-4">
               <!-- Small table -->
