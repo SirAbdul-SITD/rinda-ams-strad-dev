@@ -214,6 +214,8 @@ try {
                   <?php endif; ?>
                   <a class="btn btn-outline-primary" href="update-application-status.php?ref=<?= $h(rawurlencode((string) $app['ref'])) ?>">Change status</a>
                 </div>
+              <?php else: ?>
+                <div class="phead-actions"><a class="btn btn-primary" href="add_parent.php?application=<?= $h(rawurlencode((string) $app['ref'])) ?>"><i class="fe fe-user-plus" aria-hidden="true"></i>Add the parents</a></div>
               <?php endif; ?>
             </div>
 
@@ -221,7 +223,7 @@ try {
               <p class="h5 mb-2"><i class="fe fe-check-circle mr-1" aria-hidden="true"></i> <span></span></p>
               <div class="btn-row">
                 <a class="btn btn-primary" data-to="student.php?admission_no=">Open profile</a>
-                <a class="btn btn-secondary" data-to="manage_parents.php?id=">Add or link parent</a>
+                <a class="btn btn-secondary" data-to="add_parent.php?application=<?= $h(rawurlencode((string) $app['ref'])) ?>&amp;student_id=">Add the parents</a>
                 <a class="btn btn-secondary" href="applications.php">All applications</a>
               </div>
             </div>
@@ -304,7 +306,7 @@ try {
           var done = $('#admitDone').prop('hidden', false);
           done.find('p span').text(r.message);
           done.find('[data-to^="student"]').attr('href', 'student.php?admission_no=' + encodeURIComponent(r.admission_no));
-          done.find('[data-to^="manage"]').attr('href', 'manage_parents.php?id=' + Number(r.id));
+          done.find('[data-to^="add_parent"]').attr('href', function () { return this.dataset.to + Number(r.id); }); // filled from this application
           $('.phead .badge').attr('class', 'badge badge-success ml-1').text('Admitted');
           $('.phead p').last().remove();
           window.scrollTo(0, 0);

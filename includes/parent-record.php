@@ -78,12 +78,12 @@ if (!function_exists('parent_register')) {
 HTML;
     }
 
-    /** register_parent.php of both portals: adds a parent account and answers with JSON {success, message, id | parent}. */
+    /** register_parent.php of both portals: adds a parent account with the chosen children (child[], child_as[]), all or nothing, and answers with JSON {success, message, id | parent}. */
     function parent_register(PDO $pdo, array $SCH): void
     {
         header('Content-Type: application/json; charset=utf-8');
         $no = static function (string $message, ?array $there = null, string $field = ''): void {
-            $more = $there ? ['parent' => ['id' => (int) $there['id'], 'name' => $there['name']]] : [];
+            $more = $there ? ['parent' => ['id' => (int) $there['id'], 'name' => $there['name'], 'active' => (bool) $there['active']]] : [];
             echo json_encode(['success' => false, 'message' => $message] + $more + ($field !== '' ? ['field' => $field] : []));
             exit;
         };
@@ -119,6 +119,17 @@ HTML;
             $no('Please enter a valid email address.', null, 'email');
         }
         try {
+            require_once __DIR__ . '/parent-children.php';
+            [$children, $wrong] = parent_children_input($pdo, $_POST);
+            if ($wrong !== '') {
+                $no($wrong, null, 'children');
+            }
+            if ($v['role'] === 'Parent' && count(array_unique($children)) === 1) {
+                $v['role'] = reset($children);
+            }
+            if (!parent_contact_lock($pdo)) {
+                $no('Another parent is being saved at this moment. Please press the button again.');
+            }
             $there = $v['email'] !== '' ? parent_by_email($pdo, $v['email']) : null;
             $what = 'email address';
             if (!$there) {
@@ -129,20 +140,35 @@ HTML;
                 $no(($there['name'] ?: 'A parent') . " is already on the parents list with this $what" . ($there['active'] ? '.' : ', but the account is inactive. Open it and set it to Active again.'), $there);
             }
             $save = ['phoneNumber' => $v['phoneNumber'] ?: null, 'email' => $v['email'] ?: null] + $v;
+            $pdo->beginTransaction();
             $pdo->prepare('INSERT INTO parents (' . implode(', ', array_keys($save)) . ', password) VALUES (' . str_repeat('?, ', count($save)) . '?)')
                 ->execute(array_merge(array_values($save), [parent_first_password($v['phoneNumber'])]));
             $id = (int) $pdo->lastInsertId();
+            parent_children_link($pdo, $id, $children, (int) ($_SESSION['user_id'] ?? 0));
+            $pdo->commit();
+            parent_contact_lock($pdo, false);
         } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
             error_log('register_parent: ' . $e->getMessage());
             $no('The parent was not saved. Please try again.');
         }
         $name = trim($v['firstName'] . ' ' . $v['lastName']);
-        $_SESSION['parent_flash'] = "$name is added. " . ($v['email'] === ''
+        $with = '';
+        if ($children) {
+            $with = ' and linked to ' . (count($children) === 1 ? array_values(parent_child_rows($pdo, array_keys($children)))[0]['name'] : count($children) . ' children');
+            require_once __DIR__ . '/parent-notify.php';
+            foreach (array_keys($children) as $child) {
+                child_linked_notice($pdo, $child, $id);
+            }
+        }
+        $_SESSION['parent_flash'] = "$name is added$with. " . ($v['email'] === ''
             ? "They sign in to the parent portal with their phone number, $v[phoneNumber]. Give them a sign-in slip: it has their first password."
             : ($v['phoneNumber'] === '' ? "They sign in to the parent portal with $v[email]. We send them an email that says how to choose a password. You can also give them a sign-in slip."
                 : "They sign in to the parent portal with $v[email], and the first password is their phone number: $v[phoneNumber]. We also send this to their email address."));
         $_SESSION['parent_flash_slip'] = [$id, $_SESSION['parent_flash']];
-        echo json_encode(['success' => true, 'id' => $id, 'message' => "$name is added."]);
+        echo json_encode(['success' => true, 'id' => $id, 'message' => "$name is added$with."]);
         if ($v['email'] === '') {
             exit;
         }
@@ -162,6 +188,30 @@ HTML;
             error_log('register_parent email: ' . $e->getMessage());
         }
         exit;
+    }
+
+    /** Edit Parent: a short mark of what is saved now, to notice that somebody else (or the parent) changed it while the page was open. */
+    function parent_edit_stamp(array $p): string
+    {
+        return substr(hash('sha256', json_encode(array_map('strval', array_intersect_key($p, array_flip(['firstName', 'lastName', 'email', 'phoneNumber', 'address', 'state', 'city', 'state_of_origin',
+            'occupation', 'office_address', 'ps', 'role', 'status']))), JSON_INVALID_UTF8_SUBSTITUTE)), 0, 24);
+    }
+
+    /** Edit Parent: what was changed since the page was opened ($seen), so that nothing is saved over it unseen. An older form sends no mark. */
+    function parent_edit_changed(array $old, array $in, $seen): array
+    {
+        if (!is_string($seen) || $seen === '' || hash_equals(parent_edit_stamp($old), $seen)) {
+            return [];
+        }
+        $diff = [];
+        foreach (['firstName' => 'First name', 'lastName' => 'Last name', 'email' => 'Email', 'phoneNumber' => 'Phone number', 'address' => 'Address', 'state' => 'State', 'city' => 'City', 'occupation' => 'Occupation',
+            'office_address' => 'Office address'] as $k => $label) {
+            $now = str_replace("\r\n", "\n", trim((string) ($old[$k] ?? '')));
+            if ($now !== str_replace("\r\n", "\n", $in[$k])) {
+                $diff[] = $label . ' is now: ' . ($now !== '' ? $now : 'empty') . '.';
+            }
+        }
+        return ['This parent was changed by someone else while you had the page open. Nothing was saved. ' . implode(' ', $diff) . ' What you typed is still below: check it, and press Save Changes again.'];
     }
 
     /** Edit Parent: what is wrong with the new or changed values. A changed phone number is tidied in $in. */
