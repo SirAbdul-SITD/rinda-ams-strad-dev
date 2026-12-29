@@ -100,6 +100,7 @@ $fsel = function (string $k, string $value) use ($edit): string {
           <div class="col-12 col-lg-10">
             <h1 class="page-title"><?= $edit ? 'Edit staff: ' . $fv('first_name') . ' ' . $fv('last_name') : 'New staff member' ?></h1>
             <p><?= $edit ? 'Update the details below and select Finish to save.' : 'Fill in the form below, then select Finish to save.' ?> Boxes marked * must be filled.</p>
+            <?php require_once __DIR__ . '/../../includes/setup-guide.php'; echo setup_first($pdo, 'designations'); ?>
             <div class="card my-4">
               <div class="card-header">
                 <strong>Staff details</strong>

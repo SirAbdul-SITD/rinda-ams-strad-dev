@@ -100,6 +100,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; require_once __DIR
                 <button type="button" class="btn btn-success" id="addSubjectBtn">Add Subject</button>
               </div>
             </div>
+            <?php require_once __DIR__ . '/../../includes/setup-guide.php'; echo setup_first($pdo, 'classes'); ?>
 
 
 

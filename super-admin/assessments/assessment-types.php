@@ -306,6 +306,7 @@ rinda_ui_menu();
           </div>
         </div>
 
+        <?php require_once __DIR__ . '/../../includes/setup-guide.php'; echo setup_first($pdo, 'classes'); ?>
         <?php if ($flash): ?>
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
         <?php endif; ?>
