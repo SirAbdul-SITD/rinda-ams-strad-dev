@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/includes/layout.php';
-site_header('features', 'Features', 'Every Rinda feature: admissions, academics, promotion, results and report cards, fees and invoices, HR and payroll, lesson notes, messages, transport, meals, hostel, school shop, parent portal and settings.');
+site_header('features', 'Features', 'Every Rinda feature: admissions, academics, promotion, results and report cards, fees and invoices, HR and payroll, lesson notes, messages, transport, meals, hostel, school shop, parent and student portals, and settings.');
 page_hero('Everything in Rinda', 'A tour of each part, with screens from a demo school. Start with what you need and add the rest when you are ready.');
 
 $toc = [
@@ -14,6 +14,7 @@ $toc = [
     'services'  => 'Services',
     'shop'      => 'Shop',
     'parents'   => 'Parents',
+    'student-portal' => 'Student portal',
     'settings'  => 'Settings',
 ];
 ?>
@@ -122,6 +123,19 @@ $toc = [
       <?= checks(['Results and printable report cards', 'Fees, bank details and receipts', 'Homework, handed in online', 'Attendance and timetable', 'Messages, and a way to ask for help', 'Bus, meals, Islamiyyah and the store']) ?>
     </section>
 
+    <section class="feat" id="student-portal">
+      <h2>The student portal</h2>
+      <p>Students learn and revise in one safe place, on a phone or a school computer. You switch it on for the classes you choose.</p>
+      <div class="phones">
+        <?= phone('m-tests', 'Tests open now and coming up for a JSS 2 student') ?>
+        <?= phone('m-practice', 'Starting an exam practice round') ?>
+        <?= phone('m-progress', 'A student\'s average by term, homework on time and badges') ?>
+      </div>
+      <?= checks(['Online tests with a timer', 'Practice questions for exams', 'Homework handed in and marked', 'Online classes with one tap to join', 'Results once you release them', 'Progress and badges', 'Library, clubs and school elections', 'Messages to their own teachers']) ?>
+      <h3>Made with children in mind</h3>
+      <p>Each student signs in with an admission number and a private PIN. Students never see fees, home addresses or health details, they cannot write to each other, and the school can read what is sent to teachers.</p>
+    </section>
+
     <section class="feat" id="settings">
       <h2>Make it your school's</h2>
       <p>Your logo appears on every portal, sign-in page and report card. Keep a colour for each portal, or use your school colour everywhere.</p>
@@ -132,5 +146,5 @@ $toc = [
   </div>
 </div>
 <?php
-closing('See Rinda for yourself', 'We\'ll show you around a demo school and answer every question.', [['Book a free demo', 'contact.php?topic=demo']]);
+closing('See Rinda for yourself', 'Try the demo school now, or book a call and we\'ll show you around.', [['Try the demo', SITE_DEMO], ['Book a free demo', 'contact.php?topic=demo']]);
 site_footer();
