@@ -10,6 +10,7 @@ page_hero($topic === 'demo' ? 'Book a free demo' : 'Talk to us', 'Send us a mess
       <h2 class="h-sm">Reach us directly</h2>
       <dl class="defs single">
         <div><dt>Email</dt><dd><a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a></dd></div>
+        <?php if ($wa = site_whatsapp()): ?><div><dt>WhatsApp</dt><dd><a href="<?= e($wa[1]) ?>" rel="noopener"><?= e($wa[0]) ?></a></dd></div><?php endif; ?>
         <div><dt>Where we are</dt><dd><?= e(SITE_LOCATION) ?></dd></div>
         <div><dt>When we reply</dt><dd>Monday to Friday, usually within one working day</dd></div>
       </dl>
