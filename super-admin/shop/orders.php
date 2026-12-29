@@ -55,7 +55,7 @@ if (!$orders) {
         <tr>
           <td><strong><?= $h($o['order_ref']) ?></strong><small class="d-block text-muted text-nowrap" title="<?= $h($o['purchase_date']) ?>"><?= $h(date('j M Y', strtotime((string) $o['purchase_date']))) ?></small></td>
           <td><?= $h($o['name']) ?><?php if (trim((string) $o['phone']) !== ''): ?><small class="d-block text-muted"><?= $h($o['phone']) ?></small><?php endif; ?></td>
-          <td class="order-things">
+          <td class="order-things" data-says="<?= $h(implode(', ', array_map('shop_item_text', $items[$id] ?? [])) ?: 'Not listed') ?><?= $x['note'] !== '' ? $h('. Note: ' . preg_replace('/\s+/u', ' ', $x['note'])) : '' ?>">
             <?php foreach ($items[$id] ?? [] as $n => $i): ?><div><?= $n ? '<span class="sr-only">, </span>' : '' ?><?= $h(shop_item_text($i)) ?></div><?php endforeach; ?>
             <?php if (empty($items[$id])): ?><span class="text-muted">Not listed</span><?php endif; ?>
             <?php if ($x['note'] !== ''): ?><small class="d-block text-muted"><span class="sr-only">. </span>Note: <?= nl2br($h($x['note'])) ?></small><?php endif; ?>

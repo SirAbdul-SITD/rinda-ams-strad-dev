@@ -70,7 +70,7 @@ $h = 'ui_e';
               </ul>
               <div class="shop-total"><span>Total</span><span><?= $h(shop_money((float) $o['total'])) ?></span></div>
               <?php if ($off): ?>
-                <div class="block-body text-muted"><?= $x['cancelled_by'] === 'parent' ? 'You cancelled this order.' : 'This order was cancelled.' ?> There is nothing to pay for it.</div>
+                <div class="block-body text-muted"><?= $x['cancelled_by'] === 'parent' ? 'You cancelled this order.' : 'This order was cancelled.' ?> <?= shop_payment_unpaid($o['payment']) ? 'There is nothing to pay for it.' : 'If you have already paid, please ask the school.' ?></div>
               <?php elseif (shop_payment_unpaid($o['payment']) || $mayCancel && shop_parent_cancel_problem($o) === ''): ?>
                 <div class="block-body">
                   <?php if (shop_payment_unpaid($o['payment'])): ?><p>Pay to <?= $h($SCH['bank_sentence']) ?>.</p><?php endif; ?>
