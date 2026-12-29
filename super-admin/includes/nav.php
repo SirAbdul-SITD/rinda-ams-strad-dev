@@ -51,6 +51,7 @@ return [
             ['label' => 'Create Invoices', 'href' => 'administration/create-invoices.php', 'icon' => 'plus-square'],
             ['label' => 'Bill Students', 'href' => 'administration/bill-students.php', 'icon' => 'user-plus'],
             ['label' => 'School Expenses', 'href' => 'administration/expenses.php', 'icon' => 'credit-card'],
+            ['label' => 'Other Income', 'href' => 'administration/other-income.php', 'icon' => 'trending-up'],
             ['heading' => 'School'],
             ['label' => 'Academic Calendar', 'href' => 'administration/calendar.php', 'icon' => 'calendar'],
             ['label' => 'Notice Board', 'href' => 'administration/notice-board.php', 'icon' => 'bell'],

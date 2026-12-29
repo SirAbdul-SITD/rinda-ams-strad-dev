@@ -763,6 +763,14 @@ CREATE TABLE `elections` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `expense_category_lines` (
+  `expense_id` INT NOT NULL PRIMARY KEY,
+  `category_id` INT NOT NULL,
+  `set_by` INT NULL,
+  `set_at` DATETIME NOT NULL,
+  KEY idx_category (category_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `expenses` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `description` text DEFAULT NULL,
@@ -1614,6 +1622,16 @@ CREATE TABLE `notices` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `money_categories` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `kind` VARCHAR(10) NOT NULL,
+  `name` VARCHAR(60) NOT NULL,
+  `code` VARCHAR(20) NOT NULL DEFAULT '',
+  `status` TINYINT NOT NULL DEFAULT 1,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_name (kind, name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `online_class_joins` (
   `online_class_id` int(11) NOT NULL,
   `student_id` int(11) NOT NULL,
@@ -1676,6 +1694,23 @@ CREATE TABLE `orders` (
   `order_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `stock_taken` tinyint(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `other_income` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `description` VARCHAR(255) NOT NULL,
+  `payer` VARCHAR(150) NOT NULL DEFAULT '',
+  `amount` DECIMAL(14,2) NOT NULL,
+  `session` VARCHAR(30) NOT NULL,
+  `term` TINYINT NOT NULL,
+  `date` DATE NOT NULL,
+  `note` TEXT NULL,
+  `category_id` INT NULL,
+  `created_by` INT NULL,
+  `updated_by` INT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_term (session, term),
+  KEY idx_date (`date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `parent_fee_notices` (
@@ -1805,6 +1840,18 @@ CREATE TABLE `payroll_deductions` (
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `payroll_id` (`payroll_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `payroll_expenses` (
+  `month` DATE NOT NULL,
+  `kind` VARCHAR(10) NOT NULL,
+  `expense_id` INT NULL,
+  `amount` DECIMAL(14,2) NOT NULL DEFAULT 0,
+  `basis` VARCHAR(10) NOT NULL DEFAULT '',
+  `made_by` INT NULL,
+  `made_at` DATETIME NOT NULL,
+  PRIMARY KEY (month, kind),
+  KEY idx_expense (expense_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `payroll_payments` (

@@ -17,6 +17,8 @@ const SESSION_TABLES = [
     'calendar_events' => 'calendar events', 'hostel_members' => 'hostel records',
     'islamiyyah_members' => 'Islamiyyah records',
 ];
+require_once __DIR__ . '/../../includes/money-lines.php';
+$sessionTables = SESSION_TABLES + (money_ready($pdo) ? ['other_income' => 'other income'] : []);
 
 $flash = $_SESSION['sessions_flash'] ?? null;
 unset($_SESSION['sessions_flash']);
@@ -73,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 if ($oldName !== $name) {
                     // Renaming would orphan everything recorded under the old name.
-                    foreach (array_keys(SESSION_TABLES) as $t) {
+                    foreach (array_keys($sessionTables) as $t) {
                         $c = $pdo->prepare("SELECT COUNT(*) FROM `$t` WHERE session = ?");
                         $c->execute([$oldName]);
                         if ($c->fetchColumn()) {
@@ -109,7 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new RuntimeException("$name is the current academic year and can't be deleted.");
             }
             $used = [];
-            foreach (SESSION_TABLES as $t => $label) {
+            foreach ($sessionTables as $t => $label) {
                 $c = $pdo->prepare("SELECT COUNT(*) FROM `$t` WHERE session = ?");
                 $c->execute([$name]);
                 if ($c->fetchColumn()) {

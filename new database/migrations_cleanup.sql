@@ -1683,3 +1683,56 @@ CREATE TABLE IF NOT EXISTS term_grading (
   kept_by VARCHAR(150) NOT NULL DEFAULT '',
   PRIMARY KEY (session, term)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Categories of School Expenses and Other income, the category of an expense, and other income
+-- (the same tables as in includes/money-lines.php). The expenses table itself is not changed. The starting list of categories is
+-- added by the page the first time it is opened.
+
+CREATE TABLE IF NOT EXISTS money_categories (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  kind VARCHAR(10) NOT NULL,
+  name VARCHAR(60) NOT NULL,
+  code VARCHAR(20) NOT NULL DEFAULT '',
+  status TINYINT NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_name (kind, name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS expense_category_lines (
+  expense_id INT NOT NULL PRIMARY KEY,
+  category_id INT NOT NULL,
+  set_by INT NULL,
+  set_at DATETIME NOT NULL,
+  KEY idx_category (category_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS other_income (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  description VARCHAR(255) NOT NULL,
+  payer VARCHAR(150) NOT NULL DEFAULT '',
+  amount DECIMAL(14,2) NOT NULL,
+  session VARCHAR(30) NOT NULL,
+  term TINYINT NOT NULL,
+  `date` DATE NOT NULL,
+  note TEXT NULL,
+  category_id INT NULL,
+  created_by INT NULL,
+  updated_by INT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_term (session, term),
+  KEY idx_date (`date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Which line in School Expenses belongs to which month of Payroll (the same table as in includes/payroll-expenses.php).
+
+CREATE TABLE IF NOT EXISTS payroll_expenses (
+  month DATE NOT NULL,
+  kind VARCHAR(10) NOT NULL,
+  expense_id INT NULL,
+  amount DECIMAL(14,2) NOT NULL DEFAULT 0,
+  basis VARCHAR(10) NOT NULL DEFAULT '',
+  made_by INT NULL,
+  made_at DATETIME NOT NULL,
+  PRIMARY KEY (month, kind),
+  KEY idx_expense (expense_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
