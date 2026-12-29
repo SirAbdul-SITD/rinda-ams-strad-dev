@@ -37,8 +37,12 @@ if (!function_exists('term_change_name')) {
         $oldTerm = (int) ($row['term_id'] ?? 0);
         if ($oldSession !== '' && $oldTerm > 0 && ($oldSession !== $session || $oldTerm !== $term)) {
             // Who teaches each class now is saved as the teachers of the term that is ending, so its results keep
-            // them. This replaces every saved name for that term, including edited ones.
+            // them. This replaces every saved name for that term, including edited ones,
+            // except those that were kept when the school came back to this term.
             class_teacher_record_term($pdo, $oldSession, $oldTerm, null, true);
+            if (([$session, $term] <=> [$oldSession, $oldTerm]) < 0) {
+                class_teacher_keep_term($pdo, $session, $term); // going back: its teachers were saved when it ended
+            }
         }
     }
 

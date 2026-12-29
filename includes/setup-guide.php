@@ -122,9 +122,21 @@ if (!function_exists('setup_guide_on')) {
             return $classes && !$none ? [true, 'Every class has a class teacher.', '../academics/classes.php', 'Change']
                 : [false, $classes && $none < $classes ? $n($none, 'class has', 'classes have') . ' no class teacher yet.' : 'A class teacher marks attendance and writes the remarks. Press Assign on the page of classes.', '../academics/classes.php', 'Choose class teachers'];
         });
+        $add('subject-teachers', 'Subject teachers', static function () use ($val, $n) {
+            $all = (int) $val('SELECT COUNT(*) FROM subjects b INNER JOIN classes c ON c.id = b.class_id AND c.status = 1 WHERE b.status = 1');
+            $none = (int) $val('SELECT COUNT(*) FROM subjects b INNER JOIN classes c ON c.id = b.class_id AND c.status = 1 WHERE b.status = 1
+                AND NOT EXISTS (SELECT 1 FROM staffs t WHERE t.status = 1 AND (t.id = b.assigned OR t.id IN (SELECT a.teacher_id FROM assigned_subjects a WHERE a.subject_id = b.id)))');
+            return $all && !$none ? [true, 'Every subject has a teacher.', '../academics/bulk-teachers.php', 'Change']
+                : [false, ($all && $none < $all ? $n($none, 'subject has', 'subjects have') . ' no teacher yet. ' : '') . 'A subject teacher enters the marks of that subject. A class teacher can enter all marks of the class, so skip this if your class teachers teach everything.', '../academics/bulk-teachers.php', 'Choose subject teachers'];
+        });
         $add('marks', 'C.A.s, exam and grades', static function () use ($val, $n) {
             $classes = (int) $val('SELECT COUNT(*) FROM classes WHERE status = 1');
             $none = (int) $val('SELECT COUNT(*) FROM classes c WHERE c.status = 1 AND NOT EXISTS (SELECT 1 FROM assessment_types t WHERE t.class_id = c.id)');
+            // The C.A.s are typed first, so the step is not finished before the exam is there too (its name is always "Exams").
+            $noExam = (int) $val("SELECT COUNT(*) FROM classes c WHERE c.status = 1 AND NOT EXISTS (SELECT 1 FROM assessment_types t WHERE t.class_id = c.id AND LOWER(TRIM(t.assessment_type)) = 'exams')");
+            if ($classes && !$none && $noExam) {
+                return [false, $n($noExam, 'class has', 'classes have') . ' C.A.s but no exam yet. Is there no exam in ' . ($noExam === 1 ? 'this class' : 'these classes') . '? Then press Not needed.', '../assessments/assessment-types.php', 'Add the exam'];
+            }
             return $classes && !$none ? [true, 'Every class has its C.A.s and exam. Check under Settings, Grading, that the grades are the ones you use.', '../assessments/assessment-types.php', 'Change']
                 : [false, $classes && $none < $classes ? $n($none, 'class has', 'classes have') . ' no C.A. or exam yet.' : 'Say how each class is marked, for example two C.A.s of 20 and an exam of 60. Marks cannot be entered without it.', '../assessments/assessment-types.php', 'Set up marks'];
         });
@@ -144,7 +156,7 @@ if (!function_exists('setup_guide_on')) {
         $add('parents', 'Parents', static function () use ($val, $n) {
             $c = (int) $val('SELECT COUNT(*) FROM students WHERE status = 1');
             $none = (int) $val('SELECT COUNT(*) FROM students s WHERE s.status = 1 AND NOT EXISTS (SELECT 1 FROM parent_student p WHERE p.student_id = s.id AND p.status = 1)');
-            return $c && !$none ? [true, 'Every student has a parent. Make sure that each of them knows how to sign in.', '../academics/parents.php', 'Parents']
+            return $c && !$none ? [true, 'Every student has a parent. Print their sign-in slips, so that each of them can sign in.', '../academics/parent-slips.php', 'Sign-in slips']
                 : [false, $c ? $n($none, 'student has', 'students have') . ' no parent yet. Parents follow results and fees in their own portal.' : 'Parents follow results and fees in their own portal. The list of students can bring them in too.', $c ? '../academics/students.php' : '../academics/parents.php', $c ? 'Students' : 'Parents'];
         });
         $add('timetable', 'Periods of the school day', static function () use ($val, $n) {
