@@ -177,6 +177,7 @@ if (!function_exists('bulk_flash')) {
 .bk-section-head{margin-bottom:.5rem}
 .bk-section-head .bk-tick input+span,.bk-all .bk-tick input+span{border-color:transparent;background:none;padding-left:0;font-weight:600}
 .bk-names{min-height:11rem}
+.bk-count .bk-tick span{flex-wrap:nowrap}
 .bk-count{margin-right:auto;align-self:center;color:var(--text-2)}
 .block .form-actions.is-sticky{padding-bottom:0;margin-bottom:0}
 .bk-actions{position:sticky;bottom:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.5rem;margin:0 0 1.5rem;padding:.75rem 1.5rem;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow-2)}

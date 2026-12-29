@@ -156,6 +156,7 @@ else:
     <?php else:
     echo bulk_tabs([[$me, 'Add one fee', !$copy], [$me . '?copy=0', 'Copy from another class', $copy]]);
     $from = isset($classes[$in['from']]) ? $in['from'] : 0;
+    $secondClass = (bool) preg_grep('/^islamiyyah$/i', array_column($classes, 'section'));
     $money4 = static function (string $id, array $v, string $attr) use ($h): string {
         $html = '<div class="bk-money">';
         foreach (array_merge(array_values(FEE_TERMS), ['Whole year']) as $i => $name) {
@@ -193,7 +194,7 @@ else:
       if (!$copy || $from):
         if ($copy) { $notes[$from] = ['copied from here', false]; } ?>
         <section class="block">
-          <header class="block-head"><h2>2. Classes</h2></header>
+          <header class="block-head"><h2>2. Classes</h2><?php if ($secondClass): ?><p>General Fees are charged for a child's main class. For the second class, use <a href="islamiyyah-fees.php">Islamiyyah Fees</a>.</p><?php endif; ?></header>
           <div class="block-body"><?= bulk_class_picker($classes, $in['classes'], $notes) ?></div>
         </section>
         <?php if (!$copy): ?>

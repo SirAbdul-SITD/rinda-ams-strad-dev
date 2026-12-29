@@ -32,14 +32,29 @@ if (!function_exists('bulk_run')) {
 
     // ---------- Saving, the same for every page
 
+    define('BULK_BUSY', 'Someone else is saving the same kind of change right now. Please try again in a minute.');
+
+    function bulk_lock_name(PDO $pdo): string
+    {
+        return 'rinda_bulk_' . substr(md5((string) $pdo->query('SELECT DATABASE()')->fetchColumn()), 0, 16);
+    }
+
+    /**
+     * Waits for its turn: one person at a time in this school. False when it took too long. The forms that add one
+     * subject or one fee wait here too, so the same thing is never added twice; there it is let go when the page ends.
+     */
+    function bulk_turn(PDO $pdo): bool
+    {
+        $st = $pdo->prepare('SELECT GET_LOCK(?, 20)');
+        $st->execute([bulk_lock_name($pdo)]);
+        return (int) $st->fetchColumn() === 1;
+    }
+
     /** Runs $work in one transaction, one person at a time in this school. Throws when nothing was saved. */
     function bulk_run(PDO $pdo, callable $work)
     {
-        $lock = 'rinda_bulk_' . substr(md5((string) $pdo->query('SELECT DATABASE()')->fetchColumn()), 0, 16);
-        $st = $pdo->prepare('SELECT GET_LOCK(?, 20)');
-        $st->execute([$lock]);
-        if ((int) $st->fetchColumn() !== 1) {
-            throw new RuntimeException('Someone else is saving the same kind of change right now. Please try again in a minute.');
+        if (!bulk_turn($pdo)) {
+            throw new RuntimeException(BULK_BUSY);
         }
         try {
             $pdo->beginTransaction();
@@ -52,7 +67,7 @@ if (!function_exists('bulk_run')) {
             }
             throw $e;
         } finally {
-            $pdo->prepare('SELECT RELEASE_LOCK(?)')->execute([$lock]);
+            $pdo->prepare('SELECT RELEASE_LOCK(?)')->execute([bulk_lock_name($pdo)]);
         }
     }
 
@@ -116,15 +131,18 @@ if (!function_exists('bulk_run')) {
         return (string) preg_replace('/\p{Mn}+/u', '', $s);
     }
 
-    /** The names typed or pasted (one on each line, or with commas between), each once: [names, what is wrong or '']. */
+    /**
+     * The names, one on each line, each once: [names, what is wrong or '']. The page has already taken "Mathematics, English" apart;
+     * a comma that is still here belongs to the name of a subject the school has ("Food, Clothing and Shelter").
+     */
     function bulk_names($text): array
     {
         $out = [];
-        $text = is_array($text) ? implode("\n", array_filter($text, 'is_string')) : (string) $text;
+        $text = (string) $text;
         if (!mb_check_encoding($text, 'UTF-8')) {
             return [[], 'Those names could not be read. Please type them again.'];
         }
-        foreach (preg_split('/[\r\n\t;,]+/u', mb_substr($text, 0, 20000)) ?: [] as $name) {
+        foreach (preg_split('/[\r\n\t]+/u', mb_substr($text, 0, 20000)) ?: [] as $name) {
             $name = (string) preg_replace('/[\p{Cc}\p{Zl}\p{Zp}]+|\s+/u', ' ', $name);
             $name = trim((string) preg_replace('/^\s*(?:\d{1,2}[.)]\s*|[-*•–]\s*)(?=\p{L})/u', '', $name)); // "1. Mathematics", "- Mathematics"
             if ($name === '') {
@@ -249,6 +267,7 @@ if (!function_exists('bulk_run')) {
      *         teach it is there without a teacher and gets one ('id')
      *         have  it is there: left as it is
      *   teacher     who gets it (0 = nobody), off => true when the person took it off
+     *   keeps       of a subject that comes back: its teachers from before. Someone who left the school does not count as a teacher.
      */
     function bulk_subject_plan(PDO $pdo, array $subjects, array $classIds, array $skip = []): array
     {
@@ -274,7 +293,9 @@ if (!function_exists('bulk_run')) {
             $marks += $pdo->query('SELECT subject_id, COUNT(*) FROM assessment_marks WHERE subject_id IN (' . bulk_in($some) . ') GROUP BY subject_id')->fetchAll(PDO::FETCH_KEY_PAIR);
         }
         $give = (bool) array_filter(array_column($subjects, 'teacher'));
-        $teachers = $give ? bulk_subject_teachers($pdo, array_merge(array_values($have), $ids)) : [];
+        $teachers = bulk_subject_teachers($pdo, array_merge($give ? array_values($have) : [], $ids));
+        $active = bulk_staff($pdo);
+        $teachers = array_map(static fn($t) => array_values(array_filter($t, static fn($id) => isset($active[$id]))), $teachers);
 
         $cells = [];
         $count = ['new' => 0, 'back' => 0, 'teach' => 0, 'have' => 0, 'taught' => 0];
@@ -293,7 +314,7 @@ if (!function_exists('bulk_run')) {
                             $best = $id;
                         }
                     }
-                    $cell = ['state' => 'back', 'id' => $best, 'marks' => (int) ($marks[$best] ?? 0), 'teacher' => $t && !($teachers[$best] ?? []) ? $t : 0];
+                    $cell = ['state' => 'back', 'id' => $best, 'marks' => (int) ($marks[$best] ?? 0), 'keeps' => $teachers[$best] ?? [], 'teacher' => $t && !($teachers[$best] ?? []) ? $t : 0];
                 } else {
                     $cell = ['state' => 'new', 'id' => 0, 'teacher' => $t];
                 }
@@ -691,7 +712,7 @@ if (!function_exists('bulk_run')) {
         foreach ($plan['cells'] as $c => $line) {
             foreach ($line as $f) {
                 if ($f['state'] === 'new' && empty($f['off'])) {
-                    $sums[] = $names[$c] . ' ' . $f['type'] . ' ' . implode('/', array_map(static fn($k) => number_format($f[$k]), ['first_term', 'second_term', 'third_term', 'annual']));
+                    $sums[] = $names[$c] . ' ' . $f['type'] . ' ' . implode('/', array_map(static fn($k) => number_format($f[$k], abs($f[$k] - round($f[$k])) > 0.004 ? 2 : 0), ['first_term', 'second_term', 'third_term', 'annual']));
                 }
             }
         }

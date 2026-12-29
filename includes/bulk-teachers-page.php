@@ -123,7 +123,7 @@ else:
         $sum = [];
         foreach ($rows as $r) {
             $c = (int) $r['class_id'];
-            $sum[$c] = [($sum[$c][0] ?? 0) + 1, ($sum[$c][1] ?? 0) + ($now[(int) $r['id']] ? 0 : 1)];
+            $sum[$c] = [($sum[$c][0] ?? 0) + 1, ($sum[$c][1] ?? 0) + (array_intersect_key(array_flip($now[(int) $r['id']]), $staff) ? 0 : 1)];
         } ?>
       <section class="block">
         <header class="block-head"><h2>Choose a class</h2></header>
@@ -170,7 +170,7 @@ else:
                   $one = count($ids) === 1 && isset($staff[$ids[0]]) ? $ids[0] : 0; // else kept with its own line: two teachers, or one who left
                   $pick = array_key_exists($id, $asked) ? $asked[$id] : ($ids && !$one ? -1 : $one); ?>
                 <li><span class="row-main"><strong id="s<?= $id ?>"><?= $h($r['subject']) ?></strong><small data-now><?= $ids ? 'Now ' . $h($who($ids)) : 'No teacher' ?></small></span>
-                  <span class="bk-pick"><select class="form-control" aria-labelledby="s<?= $id ?>" data-s="<?= $id ?>" data-was="<?= implode(',', $ids) ?>" data-first="<?= $ids && !$one ? 'keep' : $one ?>">
+                  <span class="bk-pick"><select class="form-control" aria-labelledby="s<?= $id ?>" data-s="<?= $id ?>" data-was="<?= implode(',', $ids) ?>" data-first="<?= $ids && !$one ? 'keep' : $one ?>"<?= $ids && !array_intersect_key(array_flip($ids), $staff) ? ' data-left' : '' ?>>
                     <?php if ($ids && !$one): ?><option value="keep"<?= $pick === -1 ? ' selected' : '' ?>><?= $h($who($ids)) ?><?= count($ids) === 1 ? ' (no longer active)' : '' ?></option><?php endif; ?>
                     <option value="0"<?= $pick === 0 ? ' selected' : '' ?>>No teacher</option><?= $options($pick) ?></select></span></li>
               <?php endforeach; ?>
@@ -234,7 +234,7 @@ else:
   }
   if (fill) document.getElementById("fillFree").addEventListener("click", function () {
     if (!fill.value) { B.say("Choose a teacher first.", true); fill.focus(); return; }
-    var free = B.all("[data-s]").filter(function (s) { return s.value === "0"; });
+    var free = B.all("[data-s]").filter(function (s) { return s.value === "0" || (s.value === "keep" && s.hasAttribute("data-left")); });
     free.forEach(function (s) { s.value = fill.value; });
     B.say(free.length ? B.many(free.length, "subject") + " filled in. Nothing is saved yet." : "Every subject here has a teacher.", free.length ? false : true);
     document.dispatchEvent(new Event("bulk"));
