@@ -231,6 +231,8 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                 </div>
               </div>
               <div class="col-auto">
+                <a class="btn btn-outline-primary mr-2" href="family-payment.php"><span class="fe fe-users fe-16 mr-2"></span>Family payment</a>
+                <a class="btn btn-outline-primary mr-2" href="debtors.php"><span class="fe fe-alert-circle fe-16 mr-2"></span>Debtors</a>
                 <a class="btn btn-outline-primary mr-2" href="create-invoices.php?<?= e(http_build_query(['session' => $selectedSession, 'term' => in_array($selectedTerm, [1, 2, 3], true) ? $selectedTerm : 1])) ?>"><span class="fe fe-plus fe-16 mr-2"></span>Create invoices</a>
                 <a class="btn btn-outline-success mr-2" href="../export.php?<?= e(http_build_query(['type' => 'invoices', 'session' => $selectedSession, 'term' => $selectedTerm, 'who' => $who])) ?>"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
                 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#filterModal">
@@ -352,6 +354,7 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                               <input type="hidden" name="invoice_id" value="<?= (int) $inv['invoice_id'] ?>">
                               <button type="submit" class="dropdown-item">Payments &amp; discounts</button>
                             </form>
+                            <a class="dropdown-item" href="family-payment.php?student=<?= (int) $inv['id'] ?>">Family payment</a>
                             <?php if ($paid > 0 || $status === 'Paid'): ?>
                               <a class="dropdown-item" href="receipt.php?id=<?= (int) $inv['invoice_id'] ?>" target="_blank" rel="noopener">Print receipt</a>
                             <?php endif; ?>

@@ -307,6 +307,7 @@ if ($student) {
                   <input type="hidden" name="admission_no" value="<?= e($admission_no); ?>">
                   <button type="submit" class="btn btn-outline-primary"><i class="fe fe-edit-2" aria-hidden="true"></i>Edit</button>
                 </form>
+                <a class="btn btn-outline-primary" href="../administration/family-payment.php?student=<?= (int) $student['id']; ?>"><i class="fe fe-credit-card" aria-hidden="true"></i>Family payment</a>
                 <a class="btn btn-outline-primary" href="attendance.php?id=<?= (int) $student['id']; ?>"><i class="fe fe-check-square" aria-hidden="true"></i>Attendance</a>
                 <form action="class_management.php" method="post">
                   <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
