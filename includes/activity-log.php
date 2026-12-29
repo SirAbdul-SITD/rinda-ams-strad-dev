@@ -112,6 +112,10 @@ if (!function_exists('activity_log')) {
             if ($v === '') {
                 continue;
             }
+            if (preg_match('/^(account|acct)_?(number|no)$/i', $k)) { // bank accounts: only the end of the number
+                $v = preg_replace('/[\s-]+/', '', $v);
+                $v = strlen($v) > 5 ? 'ending ' . substr($v, -4) : '**';
+            }
             $parts[] = $k . '=' . (mb_strlen($v) > 60 ? mb_substr($v, 0, 57) . '...' : $v);
         }
         foreach ($files as $k => $f) {

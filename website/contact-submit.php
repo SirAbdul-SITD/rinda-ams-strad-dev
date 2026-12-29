@@ -3,24 +3,36 @@
 // keeps a copy in data/leads.csv. Answers JSON to fetch(), otherwise redirects.
 require __DIR__ . '/config.php';
 require __DIR__ . '/includes/mailer.php';
+require __DIR__ . '/includes/lead-check.php';
 
 $wantsJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
-$back = basename((string) ($_POST['back'] ?? 'contact.php'));
+$back = is_string($_POST['back'] ?? null) ? basename($_POST['back']) : 'contact.php';
 if (!in_array($back, ['contact.php', 'pricing.php'], true)) {
     $back = 'contact.php';
 }
 
-function respond(bool $ok, string $message, array $fields = []): void
+// $problems: [field => what is wrong with it].
+function respond(bool $ok, string $message, array $problems = [], bool $again = false): void
 {
     global $wantsJson, $back;
-    if (!$ok && !$fields) {
+    if (!$ok && !$problems) {
         http_response_code(400);
     }
     if ($wantsJson) {
         header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['ok' => $ok, 'message' => $message, 'fields' => $fields]);
+        header('Cache-Control: no-store');
+        // $again: the page was open too long. The script takes the new key and sends the same message again.
+        echo json_encode(['ok' => $ok, 'message' => $message, 'fields' => array_keys($problems), 'problems' => (object) $problems] + ($again ? ['csrf' => $_SESSION['site_csrf']] : []));
     } else {
-        header('Location: ' . $back . '?sent=' . ($ok ? '1' : '0') . '#main', true, 303);
+        // Without scripts: the form comes back with what was typed.
+        if (!$ok) {
+            $typed = [];
+            foreach (['name', 'email', 'phone', 'school', 'role', 'students', 'topic', 'message'] as $f) {
+                $typed[$f] = is_string($_POST[$f] ?? null) ? mb_substr($_POST[$f], 0, 4000) : '';
+            }
+            $_SESSION['site_back'] = ['message' => $message, 'problems' => $problems, 'typed' => $typed];
+        }
+        header('Location: ' . $back . '?sent=' . ($ok ? '1' : '0') . '#send', true, 303);
     }
     exit;
 }
@@ -31,11 +43,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Bots: fake success so they don't retry.
-if (trim((string) ($_POST['website'] ?? '')) !== '') {
+if (!empty($_POST['website'])) {
     respond(true, 'Thank you! We will be in touch soon.');
 }
-if (!hash_equals($_SESSION['site_csrf'] ?? '', (string) ($_POST['csrf'] ?? ''))) {
-    respond(false, 'Your session expired. Please refresh the page and try again.');
+if (!hash_equals($_SESSION['site_csrf'] ?? '', is_string($_POST['csrf'] ?? null) ? $_POST['csrf'] : '')) {
+    respond(false, 'This page was open for a long time, so nothing was sent yet. Your message is still here: please press Send message again.', [], true);
 }
 $opened = (int) ($_SESSION['site_form_time'] ?? 0);
 if ($opened && time() - $opened < 3) {
@@ -47,7 +59,7 @@ if (count($recent) >= 5) {
 }
 
 $clean = static function (string $key, int $max): string {
-    $v = trim((string) ($_POST[$key] ?? ''));
+    $v = is_string($_POST[$key] ?? null) ? trim($_POST[$key]) : '';
     $v = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $v) ?? '';
     return mb_substr($v, 0, $max);
 };
@@ -68,17 +80,9 @@ if (!isset($topics[$lead['topic']])) {
     $lead['topic'] = 'general';
 }
 
-$bad = [];
-foreach (['name', 'school', 'message'] as $f) {
-    if ($lead[$f] === '') {
-        $bad[] = $f;
-    }
-}
-if (!filter_var($lead['email'], FILTER_VALIDATE_EMAIL)) {
-    $bad[] = 'email';
-}
+$bad = lead_problems($lead);
 if ($bad) {
-    respond(false, 'Please fill in the highlighted fields.', $bad);
+    respond(false, count($bad) === 1 ? reset($bad) : 'Please check the ' . count($bad) . ' marked fields. Your message was not sent yet.', $bad);
 }
 
 // Keep a copy, so no lead is lost if mail fails.

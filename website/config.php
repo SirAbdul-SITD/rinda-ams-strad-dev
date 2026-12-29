@@ -9,6 +9,8 @@ const SITE_URL      = 'https://rinda.strad.africa';
 // The public demo school (every portal has a Try the demo button on its sign-in page).
 const SITE_DEMO     = 'https://rinda.strad.africa/demo/';
 const SITE_EMAIL    = 'rinda@strad.africa';
+// WhatsApp number to show beside the email address, e.g. '0803 000 0000'. Empty: none is shown.
+const SITE_WHATSAPP = '';
 const SITE_LOCATION = 'Nigeria';
 const SITE_COMPANY  = 'STRAD Africa';
 

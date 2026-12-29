@@ -305,6 +305,7 @@ $gender = $staff['gender'];
                         <input type="text" name="account_number" class="form-control" inputmode="numeric" placeholder="10 digits"
                           value="<?= htmlspecialchars((string) ($typed['account_number'] ?? $staff['account_number'])) ?>">
                       </div>
+                      <?= bank_password_box($error !== '') ?>
                     </div>
 
                     <div class="profile-section" style="border-top:1px solid #eee;">

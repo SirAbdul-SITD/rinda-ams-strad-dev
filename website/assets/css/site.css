@@ -222,7 +222,7 @@ ul, ol { list-style: none; }
 .form-card { background: var(--card); border-radius: var(--r); padding: clamp(24px, 3.4vw, 44px); box-shadow: 0 0 0 1px var(--line); }
 .lead-form { display: grid; gap: 20px; margin-top: 24px; }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.field { display: grid; gap: 8px; }
+.field { display: grid; gap: 8px; align-content: start; }
 .field > span { color: var(--ink); font-weight: 500; font-size: 1rem; }
 .field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 12px 14px; font: 400 1rem/1.4 var(--body); color: var(--ink); background: #fff; border: 1px solid #8B9183; border-radius: 12px; }
 .field select { appearance: none; -webkit-appearance: none; padding-right: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2312150F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 15px center; }
@@ -230,6 +230,9 @@ ul, ol { list-style: none; }
 .field ::placeholder { color: #6B7163; }
 .field :is(input, select, textarea):focus { outline: 2px solid var(--ink); outline-offset: 0; border-color: var(--ink); }
 .field .bad { border-color: #B42318; box-shadow: inset 0 0 0 1px #B42318; }
+.field .wrong { color: #8A1C13; font-size: .9375rem; font-weight: 500; }
+.field .wrong:empty { display: none; }
+.lead-form { scroll-margin-top: 96px; }
 .lead-form .btn { justify-self: start; }
 .form-alert:empty { position: absolute; padding: 0; }
 .form-alert { padding: 14px 16px; border-radius: 12px; font-weight: 500; }
