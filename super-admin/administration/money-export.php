@@ -37,6 +37,7 @@ foreach ($rows as $r) {
             continue 2;
         }
     }
+    $line[0] = sheet_day($r['date']); // a real date, so that Excel can sort by it
     $out[] = $line;
     $sum += (float) $r['amount'];
 }

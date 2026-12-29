@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             foreach (array_chunk($ids, 200) as $some) {
                 $in = implode(',', $some);
                 // a bursar who may not see salary lines cannot reach them here either
-                $there = $pdo->query("SELECT id FROM {$book['table']} WHERE id IN ($in)" . ($kind === 'expense' && bursar_hides_salaries($pdo) ? ' AND NOT ' . bursar_salary_sql() : ''))->fetchAll(PDO::FETCH_COLUMN);
+                $there = $pdo->query("SELECT id FROM {$book['table']} WHERE id IN ($in)" . ($kind === 'expense' && bursar_hides_salaries($pdo) ? ' AND NOT ' . money_salary_sql($pdo, $book['table'] . '.') : ''))->fetchAll(PDO::FETCH_COLUMN);
                 foreach ($there as $one) {
                     if ($kind === 'income') {
                         $pdo->prepare('UPDATE other_income SET category_id = ?, updated_by = ? WHERE id = ?')->execute([$to ?: null, (int) $user_id, (int) $one]);

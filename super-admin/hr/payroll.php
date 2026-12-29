@@ -91,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($n) {
                         activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Payroll paid', 'hr/payroll.php', "$month: $n payslips ref=$ref");
                         $want = ($_POST['expenses'] ?? '') === '1';
-                        // The next month starts with the same answer; not when salaries typed by hand had turned the tick off.
+                        // The next month starts with the same answer; not when salaries typed by hand, or a line deleted by hand, had turned the tick off.
                         if (($_POST['remember'] ?? '') === '1' && !demo_active() && hr_settings($pdo)['payroll_to_expenses'] !== ($want ? '1' : '0')) {
                             hr_settings_save($pdo, ['payroll_to_expenses' => $want ? '1' : '0']);
                         }
@@ -312,6 +312,7 @@ $next = date('Y-m', strtotime("$first +1 month"));
             <div class="form-group"><label for="payDept">Department</label><select class="custom-select" id="payDept"><option value="">All departments</option><?php foreach ($departmentsHere as $id => $d): ?><option value="<?= $id ?>" <?= (string) $id === ($list['dept'] ?? '') ? 'selected' : '' ?>><?= $h($d) ?></option><?php endforeach; ?></select></div>
             <div class="form-group"><label for="payShow">Show</label><select class="custom-select" id="payShow"><?php foreach (['' => 'Paid and unpaid', 'unpaid' => 'Unpaid only', 'paid' => 'Paid only'] as $k => $t): ?><option value="<?= $k ?>" <?= $k === ($list['show'] ?? '') ? 'selected' : '' ?>><?= $t ?></option><?php endforeach; ?></select></div>
             <span class="filters-end small text-muted" id="payShown" role="status"></span>
+            <?php if ($tot['pending']): // on a phone the list has no head, so no box to tick everyone ?><button type="button" class="btn btn-secondary d-md-none" id="payAll">Tick all unpaid in the list</button><?php endif; ?>
           </div>
         <?php endif; ?>
 
@@ -326,7 +327,7 @@ $next = date('Y-m', strtotime("$first +1 month"));
               <form method="post" id="payForm">
                 <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="action" value="pay"><input type="hidden" name="m" value="<?= $h($month) ?>">
                 <input type="hidden" name="paid_on" id="f_paid_on"><input type="hidden" name="method" id="f_method"><input type="hidden" name="reference" id="f_reference">
-                <input type="hidden" name="expenses" id="f_expenses"><input type="hidden" name="expenses_do" value="<?= $linked ? 'update' : 'add' ?>"><input type="hidden" name="remember" value="<?= $linked || $similar ? '' : '1' ?>">
+                <input type="hidden" name="expenses" id="f_expenses"><input type="hidden" name="expenses_do" value="<?= $linked ? 'update' : 'add' ?>"><input type="hidden" name="remember" value="<?= $linked || $similar || $lines['out'] ? '' : '1' ?>">
                 <?= str_replace(['<input type="hidden" name="csrf_token" value="' . $h($csrf) . '">', '<input type="hidden" name="m" value="' . $h($month) . '">'], '', $expenseFields) ?>
                 <style>.pay-tick { margin: 0 } @media (max-width: 767.98px) { .pay-tick { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px } .pay-tick input { width: 18px; height: 18px } }</style>
                 <div class="table-responsive">
@@ -428,7 +429,7 @@ $next = date('Y-m', strtotime("$first +1 month"));
           <div class="border-top mt-3 pt-3" id="payExpenses" data-salary="<?= $paid['salary'] ?>" data-pension="<?= $paid['pension'] ?>" data-linked="<?= $linked ? '1' : '' ?>" data-was="<?= $h($two($there)) ?>" data-out="<?= $h(implode(',', $lines['out'])) ?>">
             <?php if ($similar && !$linked): ?><div class="alert alert-warning">School Expenses already has <?= $h($similarWords) ?>. Tick this only if that is something else, or the money is counted twice.</div><?php endif; ?>
             <?php if ($byHand): ?><div class="alert alert-warning">Someone changed the amount in School Expenses by hand. Tick this only if the amount from Payroll should replace it.</div><?php endif; ?>
-            <div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="p_expenses" <?= ($linked && !$byHand) || (!$linked && !$similar && $settings['payroll_to_expenses'] === '1') ? 'checked' : '' ?>>
+            <div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="p_expenses" <?= ($linked && !$byHand) || (!$linked && !$similar && !$lines['out'] && $settings['payroll_to_expenses'] === '1') ? 'checked' : '' ?>>
               <label class="custom-control-label" for="p_expenses"><?= $linked ? 'Also bring School Expenses up to date' : 'Also add to School Expenses' ?></label></div>
             <p class="small text-muted mb-0 mt-1" id="payExpensesText"></p>
           </div>
@@ -486,11 +487,13 @@ $(function () {
   function ticks() {
     var all = document.getElementById('checkAll'), list = open(), n = list.filter(function (b) { return b.checked; }).length;
     if (all) { all.checked = n > 0 && n === list.length; all.indeterminate = n > 0 && n < list.length; all.disabled = !list.length; }
+    $('#payAll').prop('disabled', !list.length).text(n > 0 && n === list.length ? 'Untick all' : 'Tick all unpaid in the list');
   }
   $(find).on('input search', filter); $(dept).add(show).on('change', filter);
   $(find).on('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
   $('#payClear').on('click', function () { find.value = dept.value = show.value = ''; filter(); find.focus(); });
   $('#checkAll').on('change', function () { var on = this.checked; open().forEach(function (b) { b.checked = on; }); ticks(); });
+  $('#payAll').on('click', function () { var list = open(), on = list.some(function (b) { return !b.checked; }); list.forEach(function (b) { b.checked = on; }); ticks(); });
   $('#payrollTable').on('change', '.pick', ticks);
   filter();
 
@@ -498,7 +501,7 @@ $(function () {
   $('#payBtn').on('click', function () {
     var list = rows.filter(function (tr) { var b = tr.querySelector('.pick'); return b && b.checked; }), n = list.length, away = list.filter(function (tr) { return !shown(tr); });
     if (!n) {
-      var ask = 'Tick the staff you have paid first. The box at the top of the list ticks everyone in it.';
+      var ask = 'Tick the staff you have paid first. To pay everyone, tick all at the top of the list.';
       if (window.rindaToast) rindaToast(ask, 'bad'); else alert(ask);
       return;
     }

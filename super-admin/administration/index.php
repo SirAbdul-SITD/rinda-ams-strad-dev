@@ -158,7 +158,7 @@ $expenseSql = "SELECT COALESCE(SUM(e.amount), 0) FROM expenses e
     LEFT JOIN academic_terms t ON t.session = ? AND t.term_id = ?
     WHERE ((e.session = ? AND e.term = ?)
        OR ((e.session IS NULL OR e.session = '') AND e.date BETWEEN t.start_date AND t.end_date))"
-    . ($noSalaries ? ' AND NOT ' . bursar_salary_sql('e.') : '');
+    . ($noSalaries ? ' AND NOT ' . money_salary_sql($pdo, 'e.') : '');
 $termExpenses = (float) ($one($expenseSql, [$viewSession, $viewTerm, $viewSession, $viewTerm]) ?? 0);
 // Money that came in besides the fees (Finance > Other income). A school that writes none down sees the page as before.
 $otherIncome = other_income_total($pdo, $viewSession, $viewTerm);

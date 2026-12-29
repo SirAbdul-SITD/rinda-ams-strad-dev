@@ -22,7 +22,7 @@ try {
     $old = $pdo->prepare('SELECT id, description, amount, date, session, term, note FROM expenses WHERE id = ? FOR UPDATE');
     $old->execute([$id]);
     $old = $old->fetch(PDO::FETCH_ASSOC);
-    if (!$old || (bursar_hides_salaries($pdo) && bursar_salary_line($pdo, (string) $old['description'], (string) $old['note']))) {
+    if (!$old || (bursar_hides_salaries($pdo) && money_is_salary($pdo, $id))) {
         $pdo->rollBack();
         echo json_encode(['success' => false, 'message' => 'Expense not found. Someone may have deleted it.']);
         exit;
