@@ -33,17 +33,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw new RuntimeException('Invalid session. Please refresh and try again.');
         }
         if ($action === 'save') {
-            $name = year_name((string) ($_POST['session'] ?? '')); // also typed like 2025-2026 or 2025/26
+            $typed = is_string($_POST['session'] ?? null) ? trim($_POST['session']) : '';
+            $name = year_name($typed); // also typed like 2025-2026 or 2025/26
+            $years = $pdo->query('SELECT id, session FROM sessions')->fetchAll(PDO::FETCH_KEY_PAIR);
+            if ($id > 0 && $typed !== '' && trim((string) ($years[$id] ?? '')) === $typed) {
+                $name = (string) $years[$id]; // an old year written another way (2020-2021) keeps its name: its records are found by it
+            }
             $start = trim((string) ($_POST['start_date'] ?? ''));
             $end = trim((string) ($_POST['end_date'] ?? ''));
             $status = ($_POST['status'] ?? '1') === '0' ? 0 : 1;
             if ($name === '') {
                 throw new RuntimeException('Write the academic year like 2025/2026.');
             }
-            $dup = $pdo->prepare('SELECT COUNT(*) FROM sessions WHERE session = ? AND id <> ?');
-            $dup->execute([$name, $id]);
-            if ($dup->fetchColumn()) {
-                throw new RuntimeException("$name already exists.");
+            foreach ($years as $other => $saved) {
+                if ((int) $other !== $id && $name !== ($years[$id] ?? null) && ($saved === $name || year_name((string) $saved) === $name)) {
+                    throw new RuntimeException("$saved already exists.");
+                }
             }
             // Two years can't run at the same time. Dates saved before are left alone: only new or changed ones are checked.
             $was = $pdo->prepare('SELECT start_date, end_date FROM sessions WHERE id = ?');
@@ -163,8 +168,8 @@ rinda_ui_menu();
                   <tr>
                     <td><?= $h($r['session']) ?>
                       <?= $r['session'] === $curr_session ? '<span class="badge badge-success ml-1">Current</span>' : '' ?></td>
-                    <td><?= $h($r['start_date'] ? date('j M Y', strtotime($r['start_date'])) : '—') ?></td>
-                    <td><?= $h($r['end_date'] ? date('j M Y', strtotime($r['end_date'])) : '—') ?></td>
+                    <td><?= $h(year_day($r['start_date']) ?: '—') ?></td>
+                    <td><?= $h(year_day($r['end_date']) ?: '—') ?></td>
                     <td><?= (int) $r['status'] === 1 ? 'Open' : '<span class="text-muted">Closed</span>' ?></td>
                     <td class="text-right text-nowrap">
                       <button type="button" class="btn btn-sm btn-outline-primary edit-session" data-id="<?= (int) $r['id'] ?>"

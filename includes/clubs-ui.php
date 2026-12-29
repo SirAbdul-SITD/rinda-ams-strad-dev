@@ -279,6 +279,9 @@ function clubs_save(PDO $pdo, array $viewer, ?array $club): void
     $row = [$name, life_text('about', 3000, true) ?: null, life_text('meets', 150) ?: null, life_text('place', 120) ?: null, isset(LIFE_CLUB_ICONS[$icon]) ? $icon : 'star',
         $teacher ?: null, $classes, $places === '' ? null : (int) $places, empty($_POST['joining']) ? 0 : 1];
     if (!$club) {
+        if ($group) {
+            club_extra_ensure($pdo); // first: where the table cannot be made, no club is saved either
+        }
         $pdo->prepare('INSERT INTO clubs (name, about, meets, place, icon, teacher_id, classes, places, joining, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')->execute(array_merge($row, [date('Y-m-d H:i:s')]));
         $id = (int) $pdo->lastInsertId();
         sp_log($pdo, $viewer, 'Club added', $name);

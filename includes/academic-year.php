@@ -35,6 +35,13 @@ if (!function_exists('year_add')) {
         return $dt && $dt->format('Y-m-d') === $d;
     }
 
+    /** A saved date in words. Old years may have it written another way (the column is text): then it is shown as it is. */
+    function year_day(?string $saved): string
+    {
+        $d = substr((string) $saved, 0, 10);
+        return year_date_ok($d) ? date('j M Y', (int) strtotime($d)) : (string) $saved;
+    }
+
     /** Why these dates cannot belong to a year, or ''. $id: the year they belong to, 0 for a new one. */
     function year_dates_problem(PDO $pdo, string $start, string $end, int $id = 0): string
     {
@@ -44,10 +51,11 @@ if (!function_exists('year_add')) {
         if ($start === '' || $end === '') {
             return '';
         }
-        $hit = $pdo->prepare('SELECT session, start_date, end_date FROM sessions WHERE id <> ? AND start_date <= ? AND end_date >= ? ORDER BY start_date LIMIT 1');
+        $hit = $pdo->prepare("SELECT session, start_date, end_date FROM sessions WHERE id <> ? AND start_date <= ? AND end_date >= ?
+            AND start_date LIKE '____-__-__%' AND end_date LIKE '____-__-__%' ORDER BY start_date LIMIT 1"); // old text such as 13/09/2023 cannot be compared
         $hit->execute([$id, $end, $start]);
         $x = $hit->fetch(PDO::FETCH_ASSOC);
-        return $x ? "These dates overlap $x[session], which runs from " . date('j M Y', strtotime($x['start_date'])) . ' to ' . date('j M Y', strtotime($x['end_date'])) . '. Change the dates.' : '';
+        return $x ? "These dates overlap $x[session], which runs from " . year_day($x['start_date']) . ' to ' . year_day($x['end_date']) . '. Change the dates.' : '';
     }
 
     /** Why these term dates are wrong, or ''. $terms: [1 => ['2026-09-14', '2026-12-18'], ...], empty when not typed. */
