@@ -84,7 +84,7 @@ if ($step === 'preview'):
     $cells = [];
     foreach ($plan['cells'] as $c => $line) {
         foreach ($line as $k => $x) {
-            $gets = $x['teacher'] ? 'Teacher: ' . ($staff[$x['teacher']] ?? '') : '';
+            $gets = $x['teacher'] || !empty($x['keeps']) ? 'Teacher: ' . implode(' and ', array_map(static fn($t) => $staff[$t] ?? '', $x['teacher'] ? [$x['teacher']] : $x['keeps'])) : '';
             $cells[$c][$k] = ['kind' => $x['state'], 'off' => !empty($x['off']), 'small' => trim(($x['state'] === 'back' && $x['marks'] ? 'with ' . bulk_n($x['marks'], 'mark') . '. ' : '') . $gets),
                 'word' => ['new' => 'New', 'back' => 'Comes back', 'teach' => 'Gets a teacher', 'have' => 'There already'][$x['state']]];
         }
@@ -208,7 +208,9 @@ else:
   function key(s) { return s.replace(/^\s*(\d{1,2}[.)]\s*|[-*•–]\s*)/, "").trim().replace(/\s+/g, " ").toLowerCase(); }
   function names() {
     var seen = {}, out = [];
-    (area ? area.value.split(/[\r\n\t;,]+/) : []).concat(B.all("[data-names] input:checked").map(function (x) { return x.value; })).forEach(function (n) { var k = key(n); if (k && !seen[k]) { seen[k] = 1; out.push(n.trim()); } });
+    /* "Mathematics, English" on one line are two, but not the name of a subject that is in the lists below */
+    var known = {}; B.all("[data-names] input").forEach(function (x) { known[key(x.value)] = 1; });
+    (area ? area.value.split(/[\r\n\t]+/) : []).reduce(function (all, line) { return all.concat(known[key(line)] ? [line] : line.split(/[;,]+/)); }, []).concat(B.all("[data-names] input:checked").map(function (x) { return x.value; })).forEach(function (n) { var k = key(n); if (k && !seen[k]) { seen[k] = 1; out.push(n.trim()); } });
     return out;
   }
   function pick() { return B.all("[data-pick] input:checked").map(function (x) { return +x.value; }); }

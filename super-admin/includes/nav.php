@@ -20,7 +20,7 @@ return [
         ['label' => 'Home', 'icon' => 'home', 'href' => 'administration/index.php'],
         ['label' => 'Students', 'icon' => 'users', 'href' => 'academics/students.php', 'match' => ['academics/']],
         ['label' => 'Fees', 'icon' => 'credit-card', 'href' => 'administration/invoices.php',
-         'match' => ['administration/invoice.php', 'administration/owed.php', 'administration/create-invoices.php', 'administration/bill-students.php', 'administration/cancel-invoice.php', 'administration/fees.php', 'administration/update-invoice-status.php',
+         'match' => ['administration/invoice.php', 'administration/owed.php', 'administration/create-invoices.php', 'administration/bill-students.php', 'administration/cancel-invoice.php', 'administration/fees.php', 'administration/bulk-fees.php', 'administration/update-invoice-status.php',
              'administration/family-payment.php', 'administration/debtors.php', 'administration/payment-slips.php'], 'badge' => 'slips'],
         ['label' => 'Messages', 'icon' => 'mail', 'href' => 'messages/index.php', 'match' => ['messages/']],
     ],
