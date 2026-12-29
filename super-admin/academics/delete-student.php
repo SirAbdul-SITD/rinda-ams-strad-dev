@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
                 // too. These tables only exist once Assignments or the fee ledger has been used,
                 // so a missing table means none.
                 foreach (['mark_absences' => 'absences in tests or exams (ABS)', 'assignment_scores' => 'homework marks', 'assignment_submissions' => 'homework handed in', 'parent_fee_notices' => 'fee notices sent to parents',
-                    'cbt_attempts' => 'online tests', 'student_messages' => 'messages with teachers', 'library_loans' => 'library books', 'election_candidates' => 'a place in an election'] as $table => $label) {
+                    'cbt_attempts' => 'online tests', 'student_messages' => 'messages with teachers', 'library_loans' => 'library books', 'service_payments' => 'school service payments', 'election_candidates' => 'a place in an election'] as $table => $label) {
                     try {
                         $c = $pdo->prepare("SELECT COUNT(*) FROM `$table` WHERE student_id = ?");
                         $c->execute([$id]);

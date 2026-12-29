@@ -31,6 +31,7 @@ $people = [
     ['Students', 'Learn, practise and keep up, in one safe place.', [
         'Homework, notes and online classes',
         'Online tests and exam practice',
+        'Common Entrance practice for Primary 5 and 6',
         'Results, progress and badges',
         'Library, clubs and messages to their teachers',
     ], '<div class="phones two">' . phone('m-student', 'Student home screen') . phone('m-online', 'Online classes for today in the student portal') . '</div>'],

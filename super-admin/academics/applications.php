@@ -317,6 +317,9 @@ $all = array_sum($counts) - (int) ($counts['Initiated'] ?? 0);
                                   <a class="dropdown-item" href="update-application-status.php?ref=<?= $refUrl ?>">Change status</a>
                                 <?php } ?>
                                 <a class="dropdown-item" href="application-status.php?ref=<?= $refUrl ?>">View application</a>
+                                <?php if ($status === 'Admitted') { ?>
+                                  <a class="dropdown-item" href="add_parent.php?application=<?= $refUrl ?>">Add the parents</a>
+                                <?php } ?>
                                 <?php if (!in_array($status, ['Admitted', 'Initiated'], true) && $application['class'] !== null) { ?>
                                   <form class='update_form' action="grant-admission.php" method="post">
                                     <input type='hidden' name='ref' value='<?= $h($application['ref']) ?>'>

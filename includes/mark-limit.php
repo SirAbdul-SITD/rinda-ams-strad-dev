@@ -727,6 +727,12 @@ HTML;
         boxes.forEach(function (s) { if (s.bad || moving(s) || changed(s)) open = true; });
         if (open) { e.preventDefault(); e.returnValue = ''; }
       });
+
+      // Opened from Missing marks (?pupil=ID&box=ID): go straight to that box.
+      var from = new URLSearchParams(location.search), to = from.get('pupil') && all.call(document.querySelectorAll(FORM)).filter(function (f) {
+        return f.elements.student_id && f.elements.assessment_id && f.elements.student_id.value === from.get('pupil') && f.elements.assessment_id.value === from.get('box');
+      })[0];
+      if (to) setTimeout(function () { var i = to.querySelector('input[name="marks"]'); i.scrollIntoView({ block: 'center', inline: 'center' }); i.focus({ preventScroll: true }); }, 300);
     })();
   </script>
 HTML;
