@@ -19,7 +19,7 @@ try {
   // Prepare SQL statement to fetch student data
   $sql = "SELECT a.*, CONCAT(a.student_firstName, ' ', a.student_lastName) AS student_name, CONCAT(a.father_firstName, ' ', a.father_lastName) AS father_name, CONCAT(a.mother_firstName, ' ', a.mother_lastName) AS mother_name, c.class
     FROM applications a
-    LEFT JOIN classes c ON a.class_id = c.id WHERE a.email = :email";
+    LEFT JOIN classes c ON a.class_id = c.id WHERE a.email = :email OR a.email = ''";
   $stmt = $pdo->prepare($sql);
   $stmt->bindParam('email', $user_email);
   $stmt->execute();

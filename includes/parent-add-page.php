@@ -72,15 +72,14 @@ $h = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8')
                     <input id="lastName" name="lastName" type="text" class="form-control" maxlength="100" required>
                   </div>
                   <div class="form-group col-md-6">
-                    <label for="phoneNumber">Phone Number *</label>
-                    <input id="phoneNumber" name="phoneNumber" type="tel" class="form-control" maxlength="60" required>
-                    <small class="form-text text-muted">This is also the parent's first password for the parent portal.</small>
+                    <label for="phoneNumber">Phone Number</label>
+                    <input id="phoneNumber" name="phoneNumber" type="tel" class="form-control" maxlength="60" aria-describedby="signinHelp">
                   </div>
                   <div class="form-group col-md-6">
-                    <label for="email">Email Address *</label>
-                    <input id="email" name="email" type="email" class="form-control" maxlength="255" required>
-                    <small class="form-text text-muted">The parent signs in with this address.</small>
+                    <label for="email">Email Address</label>
+                    <input id="email" name="email" type="email" class="form-control" maxlength="255" aria-describedby="signinHelp">
                   </div>
+                  <p class="col-12 small text-muted" id="signinHelp">Enter the phone number, the email address or both. The parent signs in to the parent portal with either one. A parent without email gets a sign-in slip from you.</p>
                 </div>
                 <div class="form-row">
                   <div class="form-group col-md-6">
@@ -163,6 +162,10 @@ $h = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8')
         if (empty) {
           var name = form.querySelector('label[for="' + empty.id + '"]').textContent.replace(/\s*\*$/, '').toLowerCase();
           refuse(empty.id === 'relationship' ? 'Please choose the relationship.' : 'Please enter the ' + name + '.', null, empty.id);
+          return;
+        }
+        if (!form.phoneNumber.value.trim() && !form.email.value.trim()) {
+          refuse('Please enter a phone number or an email address. The parent signs in with it.', null, 'phoneNumber');
           return;
         }
         button.disabled = true;

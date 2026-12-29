@@ -130,11 +130,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           // (parent/includes/own-application.php): a matching email alone is not proof.
           $linkNote = '';
           $appEmail = trim((string) ($app['email'] ?? ''));
-          if ($appEmail !== '') {
-            require_once __DIR__ . '/../../parent/includes/own-application.php';
-            $ps = $pdo->prepare('SELECT id, role FROM parents WHERE email = ? AND COALESCE(status, 1) = 1');
-            $ps->execute([$appEmail]);
-            $accounts = $ps->fetchAll(PDO::FETCH_ASSOC);
+          require_once __DIR__ . '/../../parent/includes/own-application.php';
+          $accounts = parent_app_accounts($pdo, $app); // without an email: the account that made it in the portal
+          if ($appEmail !== '' || $accounts) {
             $parentAccount = count($accounts) === 1 ? $accounts[0] : null;
             if ($parentAccount && parent_app_can_open($pdo, (int) $parentAccount['id'], $app)) {
               $relationship = in_array($parentAccount['role'], ['Father', 'Mother', 'Guardian'], true) ? $parentAccount['role'] : 'Guardian';

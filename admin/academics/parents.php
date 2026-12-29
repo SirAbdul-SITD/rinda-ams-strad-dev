@@ -1,5 +1,6 @@
 <?php require('../settings.php');
 require_once __DIR__ . '/../../includes/admin-permissions.php';
+require_once __DIR__ . '/../../includes/parent-record.php';
 $canEditParent = admin_can($pdo, 'edit_parents');
 $parentFlash = $_SESSION['parent_flash'] ?? null;
 unset($_SESSION['parent_flash']);
@@ -46,7 +47,7 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
     <main role="main" class="main-content">
       <div class="container-fluid">
         <?php if (!empty($parentFlash)): ?>
-          <div class="alert alert-info mt-3"><?= htmlspecialchars((string) $parentFlash, ENT_QUOTES, 'UTF-8') ?></div>
+          <div class="alert alert-info mt-3"><?= htmlspecialchars((string) $parentFlash, ENT_QUOTES, 'UTF-8') . parent_flash_slip((string) $parentFlash, $canEditParent) ?></div>
         <?php endif; ?>
         <div class="row justify-content-center">
           <div class="col-12">
@@ -56,6 +57,7 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
               </div>
               <div class="col-auto">
 
+                <?= $canEditParent ? parent_slips_button() : '' ?>
                 <a href="add_parent.php">
                   <button type="button" class="btn btn-primary"><span class="fe fe-plus fe-16 mr-3"></span>Add
                     Parent</button></a>
@@ -74,6 +76,7 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
                     <table class="table datatables" id="dataTable-1">
                       <thead>
                         <tr>
+                          <?php if ($canEditParent): ?><th data-orderable="false"><?= parent_tick() ?></th><?php endif; ?>
                           <th>#</th>
                           <th>Parent Name</th>
                           <th>Parent Occupation</th>
@@ -101,6 +104,7 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
 
                         foreach ($parents as $index => $parent): ?>
                           <tr>
+                            <?php if ($canEditParent): ?><td><?= parent_tick((int) $parent['id'], trim($parent['firstName'] . ' ' . $parent['lastName']), (int) ($parent['status'] ?? 1) === 1) ?></td><?php endif; ?>
                             <td>
                               <?= empty($parent['id']) ? 'Nil' : (int) $parent['id'] ?>
                             </td>
@@ -162,6 +166,7 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
     $('#dataTable-1').DataTable({
+      order: [[<?= $canEditParent ? 1 : 0 ?>, 'asc']],
       language: { emptyTable: '<?= $show === 'inactive' ? 'No inactive parents.' : 'No parents yet.' ?>' },
       autoWidth: true,
       "lengthMenu": [
@@ -170,6 +175,7 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
       ]
     });
   </script>
+  <?= $canEditParent ? parent_tick_script() : '' ?>
   <script src="../js/apps.js"></script>
 </body>
 

@@ -1631,3 +1631,29 @@ CREATE TABLE IF NOT EXISTS app_notices (
   KEY idx_person (who, user_id, read_at),
   KEY idx_made (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- "Stay logged in" for 7 days (the same table as in includes/stay-signed-in.php).
+
+CREATE TABLE IF NOT EXISTS account_stays (
+  selector CHAR(24) NOT NULL PRIMARY KEY,
+  validator_hash CHAR(64) NOT NULL,
+  account_type VARCHAR(20) NOT NULL,
+  account_id INT NOT NULL,
+  pw_sig CHAR(32) NOT NULL,
+  must_change TINYINT NOT NULL DEFAULT 0,
+  expires_at INT NOT NULL,
+  created_at INT NOT NULL,
+  last_used_at INT NOT NULL,
+  KEY idx_account (account_type, account_id),
+  KEY idx_expires (expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Parents who have a temporary password from a sign-in slip (the same table as in includes/parent-signin.php).
+
+CREATE TABLE IF NOT EXISTS parent_temp_passwords (
+  parent_id INT NOT NULL PRIMARY KEY,
+  pw_sig CHAR(32) NOT NULL,
+  kind VARCHAR(10) NOT NULL DEFAULT 'temp',
+  made_by VARCHAR(150) NULL DEFAULT NULL,
+  made_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

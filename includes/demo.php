@@ -257,6 +257,9 @@ if (!function_exists('demo_active')) {
         if (preg_match('#^((change|forgot|reset)[-_]password\.php|profile/(index|settings|edit_profile|profile)\.php|push\.php)$#', $path)) {
             return 'This demo account is shared, so its details and password cannot be changed.';
         }
+        if ($path === 'academics/parent-slips.php' && ($_POST['do'] ?? '') !== 'pick') {
+            return 'Account details cannot be changed in the demo.';
+        }
         if ($path === 'academics/edit_parent.php' && array_diff(array_keys($_POST), ['parent_id', 'csrf_token'])) {
             return 'Account details cannot be changed in the demo.';
         }
@@ -342,11 +345,12 @@ if (!function_exists('demo_active')) {
     /** Stops a request a demo visitor may not make. */
     function demo_guard(): void
     {
-        static $done = false;
-        if ($done || PHP_SAPI === 'cli' || !(demo_active() || (empty($_SESSION['user_id']) && demo_on()))) {
+        static $done = null;
+        $who = ($_SESSION['portal'] ?? '') . ' ' . ($_SESSION['user_id'] ?? ''); // once for each person: "Stay logged in" makes the session later in the same request
+        if ($done === $who || PHP_SAPI === 'cli' || !(demo_active() || (empty($_SESSION['user_id']) && demo_on()))) {
             return;
         }
-        $done = true;
+        $done = $who;
         $why = demo_refusal();
         if ($why === '') {
             return;

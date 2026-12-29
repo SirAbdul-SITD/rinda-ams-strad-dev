@@ -214,6 +214,7 @@ $canEditParent = admin_can($pdo, 'edit_parents'); ?>
 
                             <?php if ($canEditParent): ?>
                               <a href="edit_parent.php?parent_id=<?= (int) $parent_id ?>" class="btn btn-outline-secondary">Edit Details</a>
+                              <?php if ((int) ($parent['status'] ?? 1) === 1): ?><a href="parent-slips.php?parent=<?= (int) $parent_id ?>" class="btn btn-outline-secondary">Sign-in details</a><?php endif; ?>
                             <?php endif; ?>
 
                             <form action="link-student.php" method="post">

@@ -48,6 +48,7 @@ return [
             ['label' => 'Manage Parents', 'href' => 'academics/parents.php', 'icon' => 'user-plus',
              'match' => ['academics/parent.php', 'academics/add_parent.php', 'academics/edit_parent.php', 'academics/link-student.php', 'academics/manage_parents.php',
                          'academics/message-parent.php', 'academics/register_parent.php', 'academics/add_student_parent.php']],
+            ...(($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'edit_parents') ? [['label' => 'Parent sign-in slips', 'href' => 'academics/parent-slips.php', 'icon' => 'key']] : []),
             ['label' => 'Disable Students', 'href' => 'academics/disable-student.php', 'icon' => 'slash'],
             ...sp_school_menu($GLOBALS['pdo'] ?? null, 'admin', 'academics'),
         ]],

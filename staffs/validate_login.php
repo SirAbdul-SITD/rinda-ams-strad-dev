@@ -181,44 +181,16 @@ try {
     login_guard_clear('staff', $emailNormalized);
     if (!demo_email($emailNormalized)) app_remember_host(); // a real address of this school (used for password-reset links)
 
-    // Optional: remember-me (simple approach)
-    // NOTE: "Real" remember-me should be a persistent token stored hashed in DB.
-    // This just extends session cookie lifetime if user checks remember me.
-    if ($rememberMe === 1) {
-        // Extend session cookie to 7 days (adjust)
-        $params = session_get_cookie_params();
-        setcookie(session_name(), session_id(), [
-            'expires' => time() + 60 * 60 * 24 * 7,
-            'path' => $params['path'] ?? '/',
-            'domain' => $params['domain'] ?? '',
-            'secure' => $isHttps,
-            'httponly' => true,
-            'samesite' => 'Lax',
-        ]);
-    }
-
     // Reset throttle on success
     $_SESSION['login_attempts'] = 0;
     $_SESSION['login_attempts_time'] = time();
 
-    // Store session data
-    $_SESSION['portal'] = 'staff'; // which portal this session is for
-    $_SESSION['user_id'] = (int) $user['id'];
-    // Lets a later password change sign this session out (includes/session-check.php).
-    require_once __DIR__ . '/../includes/session-check.php';
-    account_password_mark((string) ($user['password'] ?? ''));
-    $_SESSION['email'] = (string) $user['email'];
-    $_SESSION['first_name'] = (string) ($user['first_name'] ?? '');
-    $_SESSION['last_name'] = (string) ($user['last_name'] ?? '');
-    $_SESSION['account_type'] = (string) ($user['type'] ?? '');
-    $_SESSION['gender'] = (string) ($user['gender'] ?? '');
-    $_SESSION['admin_rights'] = $adminRights;
-    // Temporary password, or still signing in with their email address: choose a new one first.
-    if (staff_needs_new_password($user, $password)) {
-        $_SESSION['must_change_password'] = 1;
-    } else {
-        unset($_SESSION['must_change_password']);
-    }
+    // Store session data. Temporary password, or still signing in with their email address: choose a new one first.
+    require_once __DIR__ . '/../includes/portal-session.php';
+    require_once __DIR__ . '/../includes/stay-signed-in.php';
+    $change = staff_needs_new_password($user, $password);
+    portal_session_staff($user, $change);
+    stay_start($pdo, $rememberMe === 1, (int) $change); // "Stay logged in": 7 days
 
     // Redirect logic (sanitized)
     if (isset($_SESSION['redirect_url']) && is_string($_SESSION['redirect_url'])) {

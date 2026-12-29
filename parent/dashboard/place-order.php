@@ -258,7 +258,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id']) && hash
                             <p><strong>Order Reference:</strong> $ref</p>
                             <p><strong>Parent's Name:</strong> {$e($full_name)}</p>
                             <p><strong>Parent's Phone:</strong> {$e($user_phone)}</p>
-                            <p><strong>Parent's Email:</strong> {$e($user_email)}</p>
+                            <p><strong>Parent's Email:</strong> {$e($user_email ?: 'none')}</p>
                             <p><strong>Item Name:</strong> {$e($product_name)}</p>
                             <p><strong>Item Quantity:</strong> {$e($productQuantity)}</p>
                             <p><strong>Total Amount:</strong> ₦{$totalText}</p>
