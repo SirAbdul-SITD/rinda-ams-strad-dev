@@ -1847,3 +1847,35 @@ CREATE TABLE IF NOT EXISTS mark_absences (
   KEY idx_term (session, term),
   KEY idx_type (assessment_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Every import of students, so that a wrong one can be undone (the same tables as in includes/student-import.php).
+-- kind: student, parent, or link (a row of parent_student). Older imports are not in here.
+
+CREATE TABLE IF NOT EXISTS student_imports (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  file_name VARCHAR(255) NOT NULL DEFAULT '',
+  session VARCHAR(30) NOT NULL DEFAULT '',
+  students INT NOT NULL DEFAULT 0,
+  parents INT NOT NULL DEFAULT 0,
+  made_by INT NULL,
+  made_by_name VARCHAR(160) NOT NULL DEFAULT '',
+  made_at DATETIME NOT NULL,
+  undone_students INT NOT NULL DEFAULT 0,
+  undone_parents INT NOT NULL DEFAULT 0,
+  undone_by_name VARCHAR(160) NOT NULL DEFAULT '',
+  undone_at DATETIME NULL,
+  KEY idx_made (made_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS student_import_rows (
+  import_id INT NOT NULL,
+  kind VARCHAR(10) NOT NULL,
+  person_id INT NOT NULL,
+  name VARCHAR(310) NOT NULL DEFAULT '',
+  info VARCHAR(60) NOT NULL DEFAULT '',
+  made VARCHAR(30) NOT NULL DEFAULT '',
+  details CHAR(40) NOT NULL DEFAULT '',
+  pw_sig CHAR(32) NOT NULL DEFAULT '',
+  removed_at DATETIME NULL,
+  PRIMARY KEY (import_id, kind, person_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
