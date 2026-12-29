@@ -85,7 +85,12 @@ if (!function_exists('parent_request_make')) {
     /** Keeps a request and tells the office. Answers [ok, message]. The message never says whether the school knows the number. */
     function parent_request_make(PDO $pdo, int $parentId, string $parentName, array $v): array
     {
-        parent_requests_ensure($pdo);
+        try {
+            parent_requests_ensure($pdo);
+        } catch (PDOException $e) {
+            error_log('parent request: ' . $e->getMessage());
+            return [false, 'This cannot be saved at the moment. Please tell the school office: the school\'s database needs its update.'];
+        }
         $sent = 'Your request is with the school. They check it, and the answer comes here.';
         try {
             $pdo->beginTransaction();

@@ -18,37 +18,51 @@ require_once __DIR__ . '/activity-log.php';
 
 if (!function_exists('service_pay_ensure')) {
 
-    /** Makes the table. Never inside a transaction: making a table would save half of it. */
-    function service_pay_ensure(PDO $pdo): void
+    /**
+     * Makes the table; false when it is not there and cannot be made. Payments are recorded then too, only without a history.
+     * Call it once before a transaction starts (making a table would save half of it); after that it only gives the answer again.
+     */
+    function service_pay_ensure(PDO $pdo): bool
     {
-        static $done = false;
-        if ($done) {
-            return;
+        static $there = null;
+        if ($there !== null) {
+            return $there;
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS service_payments (
-            id INT AUTO_INCREMENT PRIMARY KEY,
-            form_key VARCHAR(64) NULL,
-            kind VARCHAR(20) NOT NULL,
-            item_id INT NOT NULL,
-            student_id INT NOT NULL,
-            family_payment_id INT NULL,
-            amount DECIMAL(14,2) NOT NULL,
-            method VARCHAR(30) NOT NULL DEFAULT '',
-            paid_on DATE NULL,
-            reference VARCHAR(100) NOT NULL DEFAULT '',
-            note VARCHAR(255) NOT NULL DEFAULT '',
-            recorded_by INT NULL,
-            recorded_by_name VARCHAR(150) NOT NULL DEFAULT '',
-            created_at DATETIME NOT NULL,
-            voided_at DATETIME NULL,
-            voided_by_name VARCHAR(150) NULL,
-            void_reason VARCHAR(255) NULL,
-            UNIQUE KEY uq_service_payments_form (form_key),
-            KEY idx_service_payments_item (kind, item_id),
-            KEY idx_service_payments_family (family_payment_id),
-            KEY idx_service_payments_student (student_id)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $done = true;
+        try {
+            $pdo->query('SELECT 1 FROM service_payments LIMIT 0');
+            return $there = true;
+        } catch (PDOException $e) {
+            // not there yet
+        }
+        try {
+            $pdo->exec("CREATE TABLE IF NOT EXISTS service_payments (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                form_key VARCHAR(64) NULL,
+                kind VARCHAR(20) NOT NULL,
+                item_id INT NOT NULL,
+                student_id INT NOT NULL,
+                family_payment_id INT NULL,
+                amount DECIMAL(14,2) NOT NULL,
+                method VARCHAR(30) NOT NULL DEFAULT '',
+                paid_on DATE NULL,
+                reference VARCHAR(100) NOT NULL DEFAULT '',
+                note VARCHAR(255) NOT NULL DEFAULT '',
+                recorded_by INT NULL,
+                recorded_by_name VARCHAR(150) NOT NULL DEFAULT '',
+                created_at DATETIME NOT NULL,
+                voided_at DATETIME NULL,
+                voided_by_name VARCHAR(150) NULL,
+                void_reason VARCHAR(255) NULL,
+                UNIQUE KEY uq_service_payments_form (form_key),
+                KEY idx_service_payments_item (kind, item_id),
+                KEY idx_service_payments_family (family_payment_id),
+                KEY idx_service_payments_student (student_id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+            return $there = true;
+        } catch (PDOException $e) {
+            error_log('service_pay_ensure: ' . $e->getMessage());
+            return $there = false;
+        }
     }
 
     /** Short names, as in service_charges(). */
@@ -166,11 +180,14 @@ if (!function_exists('service_pay_ensure')) {
     function service_add(PDO $pdo, string $kind, array $m, float $amount, array $pay, array $who): array
     {
         $now = service_state($m);
-        $pdo->prepare('INSERT INTO service_payments (form_key, kind, item_id, student_id, family_payment_id, amount, method, paid_on, reference, note, recorded_by, recorded_by_name, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-            ->execute([$pay['key'] ?? null, $kind, (int) $m['id'], (int) $m['student_id'], $pay['family'] ?? null, $amount, $pay['method'], $pay['paid_on'], $pay['reference'], $pay['note'],
-                (int) $who['id'], mb_substr((string) $who['name'], 0, 150), date('Y-m-d H:i:s')]);
-        $id = (int) $pdo->lastInsertId();
+        $id = 0;
+        if (service_pay_ensure($pdo)) {
+            $pdo->prepare('INSERT INTO service_payments (form_key, kind, item_id, student_id, family_payment_id, amount, method, paid_on, reference, note, recorded_by, recorded_by_name, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+                ->execute([$pay['key'] ?? null, $kind, (int) $m['id'], (int) $m['student_id'], $pay['family'] ?? null, $amount, $pay['method'], $pay['paid_on'], $pay['reference'], $pay['note'],
+                    (int) $who['id'], mb_substr((string) $who['name'], 0, 150), date('Y-m-d H:i:s')]);
+            $id = (int) $pdo->lastInsertId();
+        }
         $paid = round($now['paid'] + $amount, 2);
         $date = $now['paid'] > 0 ? max((string) service_paid_on($m), $pay['paid_on']) : $pay['paid_on']; // the last payment
         return ['id' => $id, 'paid' => $paid, 'owed' => max(0.0, round($now['amount'] - $paid, 2)), 'status' => service_write($pdo, $kind, (int) $m['id'], $paid, $now['amount'], $date)];
@@ -214,7 +231,7 @@ if (!function_exists('service_pay_ensure')) {
             return $no('This page is out of date. Reload it and try again.');
         }
         try {
-            service_pay_ensure($pdo);
+            $kept = service_pay_ensure($pdo);
             $pdo->beginTransaction();
             $stop = static function (string $m) use ($pdo, $no): array {
                 $pdo->rollBack();
@@ -223,9 +240,13 @@ if (!function_exists('service_pay_ensure')) {
             if (!($m = service_row($pdo, $kind, $id, true))) {
                 return $stop('That sign-up no longer exists. It may have been removed.');
             }
-            $st = $pdo->prepare('SELECT kind, item_id FROM service_payments WHERE form_key = ?');
-            $st->execute([$key]);
-            if ($old = $st->fetch(PDO::FETCH_ASSOC)) { // a second press of the button
+            $old = false;
+            if ($kept) {
+                $st = $pdo->prepare('SELECT kind, item_id FROM service_payments WHERE form_key = ?');
+                $st->execute([$key]);
+                $old = $st->fetch(PDO::FETCH_ASSOC);
+            }
+            if ($old) { // a second press of the button
                 $pdo->rollBack();
                 return $old['kind'] === $kind && (int) $old['item_id'] === $id ? ['ok' => true, 'again' => true, 'message' => 'This payment was already recorded.'] : $no('This page is out of date. Reload it and try again.');
             }
@@ -280,7 +301,7 @@ if (!function_exists('service_pay_ensure')) {
         $chosen = static fn(array $h): array => array_values(array_filter($h['rows'], static fn($r) => $ref === 'all' ? empty($r['voided_at']) : $r['ref'] === $ref));
         try {
             fee_pay_ensure($pdo);
-            service_pay_ensure($pdo);
+            $kept = service_pay_ensure($pdo);
             $m = service_row($pdo, $kind, $id);
             // The family payment first and then the service, as fee_family_void() locks them.
             $families = array_unique(array_filter(array_map('intval', array_column($m ? $chosen(service_history($pdo, $kind, $m)) : [], 'family_payment_id'))));
@@ -312,7 +333,7 @@ if (!function_exists('service_pay_ensure')) {
                         ->execute([$at, $name, $reason, (int) $r['family_payment_id'], $kind, $id]);
                 }
             }
-            if ($earlier > 0.004) { // from before a history was kept: written down now, so that the amount and date are not lost
+            if ($kept && $earlier > 0.004) { // from before a history was kept: written down now, so that the amount and date are not lost
                 $pdo->prepare('INSERT INTO service_payments (kind, item_id, student_id, amount, paid_on, note, created_at, voided_at, voided_by_name, void_reason) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
                     ->execute([$kind, $id, (int) $m['student_id'], $earlier, service_paid_on($m), 'Recorded before payment history was kept', $at, $at, $name, $reason]);
             }

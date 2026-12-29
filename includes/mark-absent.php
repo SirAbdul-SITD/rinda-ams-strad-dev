@@ -263,7 +263,12 @@ if (!function_exists('absent_ensure')) {
         if (!$st->fetchColumn() || trim($key[3]) === '' || $key[4] < 1 || $key[4] > 3) {
             return $no('Some details are missing. Reload the page and try again.');
         }
-        absent_ensure($pdo); // before the transaction
+        try {
+            absent_ensure($pdo); // before the transaction
+        } catch (PDOException $e) {
+            error_log('absent_ensure: ' . $e->getMessage());
+            return $no('ABS cannot be saved yet: the database needs its update. The owner does this in Settings > Database update.');
+        }
         $pdo->beginTransaction();
         try {
             // Every copy of this one box, the oldest first: that is the one the pages show.

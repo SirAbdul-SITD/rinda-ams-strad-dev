@@ -319,8 +319,10 @@ if (!function_exists('fee_family_pay')) {
                 // Only what is taken back now gets this reason; a part that was cancelled before keeps its own.
                 $pdo->prepare('UPDATE fee_family_payment_lines SET voided_at = NOW(), voided_by_name = ?, void_reason = ? WHERE id = ?')->execute([$name, $reason, (int) $l['id']]);
                 if ($l['kind'] !== 'invoice') {
-                    $pdo->prepare('UPDATE service_payments SET voided_at = ?, voided_by_name = ?, void_reason = ? WHERE family_payment_id = ? AND kind = ? AND item_id = ? AND voided_at IS NULL')
-                        ->execute([date('Y-m-d H:i:s'), $name, $reason, $id, $l['kind'], (int) $l['item_id']]);
+                    if (service_pay_ensure($pdo)) { // asked before the transaction, so no table is made here
+                        $pdo->prepare('UPDATE service_payments SET voided_at = ?, voided_by_name = ?, void_reason = ? WHERE family_payment_id = ? AND kind = ? AND item_id = ? AND voided_at IS NULL')
+                            ->execute([date('Y-m-d H:i:s'), $name, $reason, $id, $l['kind'], (int) $l['item_id']]);
+                    }
                     service_take($pdo, (string) $l['kind'], $m, (float) $l['amount']);
                 }
                 $back += (float) $l['amount'];
