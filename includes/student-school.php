@@ -20,6 +20,7 @@ if (!function_exists('sp_school_page')) {
     define('SP_SCHOOL_PAGES', [
         'pins' => ['Student PINs', 'student-pins-ui.php', 'pins', ''],
         'tests' => ['Online tests', 'cbt-ui.php', 'cbt', 'tests'],
+        'entrance' => ['Common Entrance practice', 'entrance-ui.php', 'ce', ''],
         'messages' => ['Student messages', 'student-messages-ui.php', 'smsg', 'messages'],
         'clubs' => ['Clubs', 'clubs-ui.php', 'clubs', 'clubs'],
         'elections' => ['Elections', 'elections-ui.php', 'elections', 'elections'],

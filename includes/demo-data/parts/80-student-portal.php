@@ -307,6 +307,13 @@ return static function (DemoBuilder $d): void {
     foreach (array_slice($mates, 0, 4) as $n => $kid) {
         $practise($kid, 'BECE', 'jss-mathematics', 3 + 2 * $n, 10, 5 + $n);
     }
+    // Common Entrance practice in Primary 5
+    foreach ([['ce-mathematics', 18, 10, 5], ['ce-english', 13, 10, 7], ['ce-quantitative', 9, 10, 5], ['ce-mathematics', 4, 20, 14], ['ce-verbal', 1, 10, 8]] as [$file, $ago, $n, $right]) {
+        $practise($sister, 'Common Entrance', $file, $ago, $n, $right);
+    }
+    foreach (array_slice(array_values(array_diff($room[7], [$sister])), 0, 5) as $n => $kid) {
+        $practise($kid, 'Common Entrance', ['ce-english', 'ce-science', 'ce-values', 'ce-verbal', 'ce-vocational'][$n], 2 + 2 * $n, 10, 5 + $n % 4);
+    }
     usort($rounds, static fn($a, $b) => $a['started_at'] <=> $b['started_at']);
     $d->insert('practice_rounds', $rounds);
 
