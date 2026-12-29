@@ -9,6 +9,10 @@ if (session_status() === PHP_SESSION_NONE) {
 	session_start();
 }
 
+// "Stay logged in": the session is gone but this browser may still be signed in.
+require_once __DIR__ . '/../includes/stay-signed-in.php';
+stay_resume('super-admin');
+
 // One CSRF token per session, used by every form and AJAX handler.
 if (empty($_SESSION['csrf_token'])) {
 	$_SESSION['csrf_token'] = bin2hex(random_bytes(32));

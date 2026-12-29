@@ -50,6 +50,21 @@ CREATE TABLE `account_password_resets` (
   KEY `idx_account` (`account_type`,`account_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `account_stays` (
+  `selector` char(24) NOT NULL,
+  `validator_hash` char(64) NOT NULL,
+  `account_type` varchar(20) NOT NULL,
+  `account_id` int(11) NOT NULL,
+  `pw_sig` char(32) NOT NULL,
+  `must_change` tinyint(4) NOT NULL DEFAULT 0,
+  `expires_at` int(11) NOT NULL,
+  `created_at` int(11) NOT NULL,
+  `last_used_at` int(11) NOT NULL,
+  PRIMARY KEY (`selector`),
+  KEY `idx_account` (`account_type`,`account_id`),
+  KEY `idx_expires` (`expires_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `activity_log` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `portal` varchar(20) NOT NULL,
@@ -1605,6 +1620,15 @@ CREATE TABLE `parent_student` (
   `modified_by` int(11) DEFAULT NULL,
   `created_datetime` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`parent_student_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `parent_temp_passwords` (
+  `parent_id` int(11) NOT NULL,
+  `pw_sig` char(32) NOT NULL,
+  `kind` varchar(10) NOT NULL DEFAULT 'temp',
+  `made_by` varchar(150) DEFAULT NULL,
+  `made_at` datetime NOT NULL,
+  PRIMARY KEY (`parent_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `parents` (

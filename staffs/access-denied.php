@@ -23,6 +23,8 @@ if (ini_get("session.use_cookies")) {
 
 // Finally, destroy the session.
 session_destroy();
+require_once __DIR__ . '/../includes/stay-signed-in.php';
+stay_forget();
 
 ?>
 <!doctype html>

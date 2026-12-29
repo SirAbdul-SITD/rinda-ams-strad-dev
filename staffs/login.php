@@ -13,6 +13,8 @@ header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
 
 // ---- Session hardening (includes/session.php) ----
 secure_session_start();
+require_once __DIR__ . '/../includes/stay-signed-in.php';
+stay_go_in('staff', 'academics/');
 
 // CSRF token for this login form
 if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token']) || strlen($_SESSION['csrf_token']) < 32) {

@@ -6,6 +6,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 require_once __DIR__ . '/../includes/session-check.php';
+require_once __DIR__ . '/../includes/stay-signed-in.php';
+stay_resume('student');
 if (!isset($_SESSION['user_id']) || ($_SESSION['portal'] ?? '') !== 'student') {
     account_signin_required(__DIR__);
 }
@@ -54,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $hash = password_hash($new, PASSWORD_BCRYPT, ['cost' => 9]);
         $pdo->prepare('UPDATE student_accounts SET pin_hash = ?, must_change = 0, set_by = ?, set_at = ? WHERE student_id = ?')->execute([$hash, 'Student', date('Y-m-d H:i:s'), $id]);
         account_password_mark($hash); // other devices are signed out, this one stays
+        stay_password_changed($pdo, 'student', $id, $hash);
         session_regenerate_id(true);
         $to = is_string($_SESSION['student_after_pin'] ?? null) ? $_SESSION['student_after_pin'] : 'dashboard/';
         unset($_SESSION['student_after_pin']);

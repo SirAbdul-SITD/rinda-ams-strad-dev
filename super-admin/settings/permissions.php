@@ -117,6 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             acct_unlock($pdo, 'super-admin', (int) $id);
             if ((int) $id === (int) ($_SESSION['user_id'] ?? 0)) {
                 account_password_mark($hash); // the account holder's other devices are signed out; this one stays
+                stay_password_changed($pdo, 'super-admin', $id, $hash);
             }
             $tellOwners($id, 'The super admin account of %s has a new password.');
             $result = ['type' => 'success', 'message' => 'Password reset. Share the new password with the account holder.'];

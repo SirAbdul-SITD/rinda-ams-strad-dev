@@ -19,6 +19,8 @@ if (ini_get("session.use_cookies")) {
 
 // Finally, destroy the session.
 session_destroy();
+require_once __DIR__ . '/../includes/stay-signed-in.php';
+stay_forget(); // "Stay logged in" ends on this device
 push_forget_this_phone(); // this phone stops getting their notices
 
 // Redirect to login page

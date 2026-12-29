@@ -153,7 +153,8 @@ if (!function_exists('acct_ensure')) {
             require_once __DIR__ . '/login-guard.php';
             $st = $pdo->prepare('SELECT email FROM ' . ACCT_TABLES[$type] . ' WHERE id = ?');
             $st->execute([$id]);
-            login_guard_clear($type, mb_strtolower(trim((string) $st->fetchColumn())));
+            $email = mb_strtolower(trim((string) $st->fetchColumn()));
+            login_guard_clear($type, $email !== '' ? $email : "$type #$id"); // as in parent_guard_key()
         } catch (Throwable $e) {
             error_log('Sign-in lock: ' . $e->getMessage());
         }
@@ -175,6 +176,8 @@ if (!function_exists('acct_ensure')) {
         if ((int) ($_SESSION['user_id'] ?? 0) === $id && (ACCT_TABLES[$portal === 'admin' ? 'staff' : $portal] ?? '') === $table) {
             require_once __DIR__ . '/session-check.php';
             account_password_mark($hash);
+            require_once __DIR__ . '/stay-signed-in.php';
+            stay_password_changed($pdo, $type, $id, $hash); // the same for "Stay logged in"
         }
     }
 
@@ -467,6 +470,8 @@ if (!function_exists('acct_ensure')) {
                 $wait = (int) ($_SESSION['acct_forgot_wait'] ?? 0);
                 if ($typed === '') {
                     $msg = '<div class="msg bad" role="alert">Please type your email address.</div>';
+                } elseif ($type === 'parent' && !str_contains($typed, '@') && preg_match('/\d{7}/', preg_replace('/\D+/', '', $typed))) {
+                    $msg = '<div class="msg bad" role="alert">We can only send the link by email. If you sign in with your phone number, ask the school office for a new sign-in slip.</div>';
                 } elseif (!filter_var($typed, FILTER_VALIDATE_EMAIL)) {
                     $msg = '<div class="msg bad" role="alert">That email address is not complete. It looks like name@example.com.</div>';
                 } elseif ($wait > time()) {
@@ -497,6 +502,7 @@ if (!function_exists('acct_ensure')) {
             . '<form method="post" novalidate><input type="hidden" name="csrf_token" value="' . $e(acct_csrf()) . '">'
             . '<label for="email">Email address</label><input type="email" id="email" name="email" value="' . ($sent ? '' : $e($typed)) . '" placeholder="you@example.com" required autocomplete="email" autofocus>'
             . '<button type="submit" class="btn">Send reset link</button></form>'
+            . ($type === 'parent' ? '<p class="muted" style="margin:18px 0 0"><b>No email address?</b> Ask the school office for a new sign-in slip. It has a new password for you.</p>' : '')
             . '<div class="links"><a href="login.php">Back to sign in</a></div>');
     }
 
@@ -628,10 +634,11 @@ if (!function_exists('acct_ensure')) {
             $msg = '<div class="msg bad">' . $e($problem) . '</div>';
         }
         if ($forced) {
+            $slip = (int) ($_SESSION['parent_must_change_password'] ?? 1) === 2; // a temporary password from a sign-in slip
             acct_page($school['name'], 'Parent portal', 'Choose your own password', '<h2>Choose your own password</h2>'
-                . '<p class="muted">Welcome! The school set up your account with your phone number as its password. '
+                . '<p class="muted">Welcome! ' . ($slip ? 'You signed in with the temporary password from the school. ' : 'The school set up your account with your phone number as its password. ')
                 . 'To keep your children&rsquo;s information private, please choose your own password before you continue.</p>'
-                . '<p class="muted">Your current password is the phone number you just signed in with. '
+                . '<p class="muted">Your current password is the ' . ($slip ? 'temporary one' : 'phone number') . ' you just signed in with. '
                 . 'For the new one, use at least 8 characters, with letters and numbers.</p>'
                 . $msg . acct_password_form('', true)
                 . '<div class="links"><a href="logout.php">Sign out</a></div>');

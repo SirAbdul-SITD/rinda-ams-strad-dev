@@ -3,6 +3,8 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../includes/session.php';
 secure_session_start();
+require_once __DIR__ . '/../includes/stay-signed-in.php';
+stay_resume('admin');
 
 if (empty($_SESSION['user_id']) || empty($_SESSION['email']) || ($_SESSION['portal'] ?? '') !== 'admin') {
     header('Location: login.php');
