@@ -12,7 +12,7 @@
  */
 
 if (!function_exists('activity_log')) {
-    define('ACTIVITY_LOG_SKIP_PAGES', '/^(fetch|get|check|search|load|lookup|push|staff-lookup|mark-messages-read|draft)[-_.]/i');
+    define('ACTIVITY_LOG_SKIP_PAGES', '/^(fetch|get|check|search|load|lookup|push|staff-lookup|mark-messages-read|draft)[-_.]|^class-remarks\.php$/i');
     define('ACTIVITY_LOG_SECRET_FIELDS', '/pass|pwd|token|csrf|otp|secret|pin$|^pin|card|cvv|auth|signature|key$|^meet_link$/i');
 
     function activity_log_pdo(?PDO $pdo = null): ?PDO
@@ -183,7 +183,8 @@ if (!function_exists('activity_log')) {
     {
         $named = ['Fee payment recorded' => 'Recorded a payment', 'Fee payment voided' => 'Cancelled a payment', 'Fee discount given' => 'Gave a discount',
             'Fee extra charge added' => 'Added an extra charge', 'Fee reminder sent' => 'Sent a fee reminder', 'Hostel invoices created' => 'Created hostel invoices',
-            'Invoices created' => 'Created invoices', 'Invoice status changed' => 'Changed an invoice', 'Mark removed' => 'Removed a mark'];
+            'Invoices created' => 'Created invoices', 'Invoice status changed' => 'Changed an invoice', 'Mark removed' => 'Removed a mark',
+            'Class remarks saved' => 'Wrote result remarks'];
         if (!in_array($action, ['Form submitted', 'create', 'update', 'delete'], true)) {
             return $named[$action] ?? $action;
         }
