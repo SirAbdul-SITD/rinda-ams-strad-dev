@@ -145,7 +145,12 @@ if (!function_exists('parent_details_save')) {
         if (!$new) {
             return ['ok' => true, 'message' => 'Nothing was changed.', 'field' => '', 'changed' => []];
         }
-        parent_details_ensure($pdo); // tables first: making one ends a transaction
+        try {
+            parent_details_ensure($pdo); // tables first: making one ends a transaction
+        } catch (PDOException $e) {
+            error_log('parent details: ' . $e->getMessage());
+            return $no('This cannot be saved at the moment. Please tell the school office: the school\'s database needs its update.');
+        }
         if (!parent_contact_lock($pdo)) {
             return $no('The school is saving another account at this moment. Please press Save again.');
         }
@@ -284,7 +289,12 @@ if (!function_exists('parent_details_save')) {
             error_log('parent email change: link not sent, unknown web address "' . app_request_host() . '"');
             return $say(false, 'The email could not be sent. Please ask the school office to change your email address.');
         }
-        parent_details_ensure($pdo);
+        try {
+            parent_details_ensure($pdo);
+        } catch (PDOException $e) {
+            error_log('parent email change: ' . $e->getMessage());
+            return $say(false, 'This cannot be saved at the moment. Please tell the school office: the school\'s database needs its update.');
+        }
         $token = parent_email_token(bin2hex(random_bytes(20)), (string) $p['password']);
         $now = date('Y-m-d H:i:s');
         try {

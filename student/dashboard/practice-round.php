@@ -7,6 +7,8 @@ if (!ce_open($pdo, $student)) {
     student_need('practice');
 }
 require_once __DIR__ . '/../../includes/student-page.php';
+// The school has closed Common Entrance practice for this class: a round that is still open ends with what was answered.
+$closed = static fn(array $r): bool => $r['exam'] === CE_EXAM && $r['finished_at'] === null && !ce_open($pdo, $student);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     [$do, $answers] = quiz_request();
@@ -15,6 +17,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mine = cbt_rows($pdo, 'SELECT * FROM practice_rounds WHERE id = ? AND student_id = ?', [$id, $user_id])[0] ?? null;
         if (!$mine) { // also a round without any answer, which is not kept when it ends
             quiz_answer(['ok' => true, 'done' => true, 'lost' => 0, 'to' => ce_open($pdo, $student) ? 'entrance.php' : 'practice.php']);
+        }
+        if ($closed($mine)) {
+            pr_finish($pdo, $mine);
         }
         $refused = [];
         $lost = 0;
@@ -48,6 +53,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $round = pr_round($pdo, $student, (int) (is_scalar($_GET['id'] ?? null) ? $_GET['id'] : 0));
+if ($round && $closed($round)) {
+    $round = pr_finish($pdo, $round);
+}
 if (!$round) {
     student_flash('That round was not found. A round without any answer is not kept.', 'danger');
     header('Location: ' . (ce_open($pdo, $student) ? 'entrance.php' : 'practice.php'));

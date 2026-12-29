@@ -172,7 +172,7 @@ $tick = static fn(string $id, string $name, string $value, bool $checked, string
         <header class="block-head"><h2>Results</h2></header>
         <div class="block-body">
           <p class="text-muted">Students see a result only after the school has released it, like parents.</p>
-          <?= $tick('spUnpaid', 'hide_unpaid', '1', ($set['sp_hide_unpaid'] ?? '') === '1', 'Hide results from a student whose fees are not fully paid', 'The student only sees "Please ask your parent to contact the school office". Fees are never mentioned to the child.') ?>
+          <?= $tick('spUnpaid', 'hide_unpaid', '1', ($set['sp_hide_unpaid'] ?? '') === '1', 'Hide results from a student whose fees are not fully paid', 'Fee invoices of every term count, also of later terms. School services such as lunch or the bus do not count. The student only sees "Please ask your parent to contact the school office". Fees are never mentioned to the child.') ?>
         </div>
       </section>
 
