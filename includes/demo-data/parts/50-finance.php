@@ -109,6 +109,7 @@ return static function (DemoBuilder $d): void {
     };
     $lastTerm = count($terms) - 1;
     $extras = 0;
+    $oneSum = null; // this term the demo parent paid for two children with one transfer
     foreach ($terms as $i => $t) {
         $made = $shift($t['start'], -10) . ' 10:';
         $voids = 0;
@@ -133,6 +134,9 @@ return static function (DemoBuilder $d): void {
             $third = count($family) > 2 && $id === max($family); // the family's third child pays 10% less tuition
             $day = $early($i, $t['current'] ? 9 : 5);
             $now = $visit($day);
+            if ($mine && $t['current']) {
+                $now = $oneSum ??= $now;
+            }
             $then = $visit(min($shift($day, mt_rand(14, 28)), max($day, min($t['end'], $yesterday))));
             $total = 0;
             $list = [];
@@ -200,6 +204,22 @@ return static function (DemoBuilder $d): void {
     usort($payments, static fn($a, $b) => $a['created_at'] <=> $b['created_at']);
     $d->insert('fees_invoices', $invoices);
     $d->insert('fee_payments', $payments);
+    // That transfer as one family receipt (includes/fee-pay.php)
+    $lines = [];
+    foreach ($payments as $i => $p) {
+        $v = $invoices[$p['invoice_id'] - 1];
+        if ($oneSum !== null && in_array($v['student_id'], $demoKids, true) && [$p['created_at'], $p['reference'], $p['voided_at']] === [$oneSum[1], $oneSum[3], null]) {
+            $s = $d->students[$v['student_id']];
+            $lines[] = ['family_payment_id' => 1, 'kind' => 'invoice', 'item_id' => $v['id'], 'payment_id' => $i + 1, 'student_id' => $v['student_id'], 'student_name' => $s['firstName'] . ' ' . $s['lastName'],
+                'label' => $v['type'], 'session' => $v['session'], 'term' => $v['term'], 'amount' => $p['amount'], 'balance_after' => $v['amount'] - $p['amount']];
+        }
+    }
+    if ($lines) {
+        $p = $d->parents[$d->demoParent];
+        $d->insert('fee_family_payments', ['form_key' => 'demo-family-1', 'parent_id' => $d->demoParent, 'payer_name' => $p['firstName'] . ' ' . $p['lastName'], 'amount' => array_sum(array_column($lines, 'amount')),
+            'method' => $oneSum[2], 'paid_on' => $oneSum[0], 'reference' => $oneSum[3], 'recorded_by' => $by, 'recorded_by_name' => $byName, 'created_at' => $oneSum[1]]);
+        $d->insert('fee_family_payment_lines', $lines);
+    }
     $d->insert('fee_invoice_charges', $charges);
 
     // ---- School services: plans, then who is on them each term ----

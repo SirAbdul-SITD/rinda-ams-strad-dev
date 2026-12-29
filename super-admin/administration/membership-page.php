@@ -97,6 +97,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $paid = $status === 'Paid';
                 $pdo->prepare("UPDATE `$table` SET status = ?, paid_amount = ?, payment_date = ? WHERE id = ?")
                     ->execute([$status, $paid ? (float) $m['fee'] : 0, $paid ? date('Y-m-d') : null, $id]);
+                if (!$paid && $m['status'] === 'Paid') { // a family receipt that paid it says so
+                    require_once __DIR__ . '/../../includes/fee-pay.php';
+                    fee_family_service_unpaid($pdo, $kind, $id, (string) $full_name);
+                }
                 if ($m['status'] !== $status) {
                     membership_notify_parent($pdo, (int) $m['parent_id'], (int) $m['student_id'], $cfg['service'], (string) $m['full_name'], $status, (string) ($school_name ?? ''));
                     // Also in the parents' bell; it opens this service's page on their portal.

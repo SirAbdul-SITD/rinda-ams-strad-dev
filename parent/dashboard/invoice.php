@@ -327,6 +327,8 @@ $payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? ''
           </div>
         </div>
         <?php endforeach; ?>
+        <?php require_once __DIR__ . '/../../includes/family-receipt.php'; ?>
+        <div class="mt-4"><?= family_receipt_list($pdo, (int) $user_id, $student_id) ?></div>
       </div> <!-- .container-fluid -->
 
 

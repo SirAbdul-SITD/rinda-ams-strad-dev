@@ -46,6 +46,8 @@ $total = $owed ? array_sum(array_column($owed, 'sum')) : 0;
             $due = $owed[(int) $k['id']]['sum'] ?? 0;
             return $due > 0 ? '<span class="row-end"><strong>₦' . number_format($due, fmod($due, 1) ? 2 : 0) . '</strong><small class="d-block">to pay</small></span>' : '<span class="badge badge-success">Nothing to pay</span>';
           }) ?>
+          <?php require_once __DIR__ . '/../../includes/family-receipt.php'; ?>
+          <?= family_receipt_list($pdo, (int) $user_id) ?>
         <?php endif; ?>
       </div> <!-- .container-fluid -->
       <?= parent_notif_modal_html($pdo ?? null, $user_id ?? 0) ?>

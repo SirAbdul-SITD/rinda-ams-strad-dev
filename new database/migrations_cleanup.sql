@@ -1069,6 +1069,50 @@ CREATE TABLE IF NOT EXISTS fee_invoice_charges (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_fee_invoice_charges_invoice (invoice_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- One payment for several fees of a family: the receipt and what it paid (includes/fee-pay.php).
+CREATE TABLE IF NOT EXISTS fee_family_payment_lines (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  family_payment_id INT NOT NULL,
+  kind VARCHAR(20) NOT NULL DEFAULT 'invoice',
+  item_id INT NOT NULL,
+  payment_id INT NULL,
+  student_id INT NOT NULL,
+  student_name VARCHAR(255) NOT NULL DEFAULT '',
+  class_name VARCHAR(255) NOT NULL DEFAULT '',
+  label VARCHAR(255) NOT NULL DEFAULT '',
+  session VARCHAR(30) NOT NULL DEFAULT '',
+  term INT NOT NULL DEFAULT 0,
+  amount DECIMAL(14,2) NOT NULL,
+  balance_after DECIMAL(14,2) NOT NULL DEFAULT 0,
+  voided_at DATETIME NULL,
+  voided_by_name VARCHAR(150) NULL,
+  void_reason VARCHAR(255) NULL,
+  KEY idx_fee_family_lines_group (family_payment_id),
+  KEY idx_fee_family_lines_payment (payment_id),
+  KEY idx_fee_family_lines_item (kind, item_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE IF NOT EXISTS fee_family_payments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  form_key VARCHAR(64) NOT NULL,
+  parent_id INT NULL,
+  student_id INT NULL,
+  payer_name VARCHAR(200) NOT NULL DEFAULT '',
+  amount DECIMAL(14,2) NOT NULL,
+  method VARCHAR(30) NOT NULL DEFAULT '',
+  paid_on DATE NOT NULL,
+  reference VARCHAR(100) NOT NULL DEFAULT '',
+  note VARCHAR(255) NOT NULL DEFAULT '',
+  owed_after DECIMAL(14,2) NULL,
+  recorded_by INT NULL,
+  recorded_by_name VARCHAR(150) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  voided_at DATETIME NULL,
+  voided_by_name VARCHAR(150) NULL,
+  void_reason VARCHAR(255) NULL,
+  UNIQUE KEY uq_fee_family_payments_form (form_key),
+  KEY idx_fee_family_payments_parent (parent_id),
+  KEY idx_fee_family_payments_student (student_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Schools on the first version: columns the current pages read or write that the
 -- first version's tables didn't have. Add-only; existing rows keep their values and
