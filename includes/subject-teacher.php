@@ -33,14 +33,20 @@ if (!function_exists('subject_teacher_names_sql')) {
         return array_values(array_unique(array_filter($ids)));
     }
 
+    /** Writes the only teacher of the subject (0 = nobody) in both places, inside the caller's transaction and without telling anyone. */
+    function subject_teacher_write(PDO $pdo, int $subjectId, int $teacherId, int $by): void
+    {
+        $pdo->prepare('UPDATE subjects SET assigned = ?, modified_by = ? WHERE id = ?')->execute([$teacherId ?: null, $by, $subjectId]);
+        $pdo->prepare('DELETE FROM assigned_subjects WHERE subject_id = ?')->execute([$subjectId]);
+    }
+
     /** Make $teacherId the only teacher of the subject. */
     function subject_teacher_set(PDO $pdo, int $subjectId, int $teacherId, int $by): void
     {
         $old = subject_teacher_ids($pdo, $subjectId);
         $pdo->beginTransaction();
         try {
-            $pdo->prepare('UPDATE subjects SET assigned = ?, modified_by = ? WHERE id = ?')->execute([$teacherId, $by, $subjectId]);
-            $pdo->prepare('DELETE FROM assigned_subjects WHERE subject_id = ?')->execute([$subjectId]);
+            subject_teacher_write($pdo, $subjectId, $teacherId, $by);
             $pdo->commit();
         } catch (Throwable $e) {
             $pdo->rollBack();
@@ -55,8 +61,7 @@ if (!function_exists('subject_teacher_names_sql')) {
         $old = subject_teacher_ids($pdo, $subjectId);
         $pdo->beginTransaction();
         try {
-            $pdo->prepare('UPDATE subjects SET assigned = NULL, modified_by = ? WHERE id = ?')->execute([$by, $subjectId]);
-            $pdo->prepare('DELETE FROM assigned_subjects WHERE subject_id = ?')->execute([$subjectId]);
+            subject_teacher_write($pdo, $subjectId, 0, $by);
             $pdo->commit();
         } catch (Throwable $e) {
             $pdo->rollBack();
