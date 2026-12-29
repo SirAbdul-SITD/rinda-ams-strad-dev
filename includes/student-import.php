@@ -107,7 +107,7 @@ function simport_made(array $row): string
 
 function simport_name(array $row): string
 {
-    return trim(trim((string) $row['firstName']) . ' ' . trim((string) ($row['lastName'] ?? '')));
+    return mb_substr(trim(trim((string) $row['firstName']) . ' ' . trim((string) ($row['lastName'] ?? ''))), 0, 310); // no more fits in student_import_rows
 }
 
 /** $run('?,?,?', $ids) for at most 500 numbers at a time; answers with all rows. */
@@ -143,8 +143,8 @@ function simport_record(PDO $pdo, string $file, string $session, int $by, string
     foreach (simport_rows($pdo, 'SELECT * FROM parents WHERE id IN (%s) ORDER BY id', $parents) as $r) {
         $ins->execute([$id, 'parent', $r['id'], simport_name($r), '', simport_made($r), simport_print($r, SIMPORT_PARENT_COLS), account_password_sig((string) $r['password'])]);
     }
-    foreach ($links as $l) {
-        $ins->execute([$id, 'link', (int) $l, '', '', '', '', '']);
+    foreach (simport_rows($pdo, 'SELECT parent_student_id AS id, parent_id, student_id FROM parent_student WHERE parent_student_id IN (%s) ORDER BY parent_student_id', $links) as $l) {
+        $ins->execute([$id, 'link', $l['id'], '', $l['parent_id'] . '-' . $l['student_id'], '', '', '']);
     }
     return $id;
 }
@@ -203,6 +203,7 @@ function simport_found(PDO $pdo, string $who, array $ids, string $since, string 
         ['push_subscriptions', 'user_id', 'who = ?', $login],
         ['account_password_resets', 'account_id', 'account_type = ?', $login],
         ['app_notices', 'user_id', 'who = ? AND read_at IS NOT NULL', $login],
+        ['notice_reads', 'user_id', 'who = ?', $login],
         ['store_activity', 'user_id', 'user_type = ?', 'shop orders'],
         ['contacts', 'user_id', 'account_type = ?', 'contacts'],
         ['support_tickets', 'requester_id', 'requester_type = ?', 'questions to the school'],
@@ -215,12 +216,17 @@ function simport_found(PDO $pdo, string $who, array $ids, string $since, string 
         $note(simport_rows($pdo, "SELECT DISTINCT d.recipient_id AS id FROM message_deliveries d INNER JOIN message_log l ON l.id = d.log_id
             WHERE d.recipient_id IN (%s) AND l.audience NOT IN (" . ($who === 'student' ? "'staff', 'teachers', 'parents'" : "'staff', 'teachers', 'students'") . ')', $ids, [], $lock), 'messages from the school');
     }
-    if (simport_has($pdo, 'message_schedule')) { // messages to chosen people that go out later
+    if (simport_has($pdo, 'message_schedule')) { // messages to chosen people that go out later, or to parents about chosen children
         $mine = array_flip($ids);
-        $st = $pdo->prepare('SELECT payload FROM message_schedule WHERE audience = ?' . $lock);
-        $st->execute([$who . 's']);
-        foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $p) {
-            foreach ((array) (json_decode((string) $p, true)['ids'] ?? []) as $x) {
+        foreach ($pdo->query('SELECT audience, payload FROM message_schedule WHERE payload IS NOT NULL' . $lock)->fetchAll(PDO::FETCH_ASSOC) as $m) {
+            $p = (array) json_decode((string) $m['payload'], true);
+            $them = $m['audience'] === $who . 's' ? (array) ($p['ids'] ?? []) : [];
+            if ($who === 'student' && $m['audience'] !== 'students') {
+                foreach ((array) ($p['child_ids'] ?? []) as $some) {
+                    $them = array_merge($them, array_values((array) $some));
+                }
+            }
+            foreach ($them as $x) {
                 if (is_scalar($x) && isset($mine[(int) $x])) {
                     $found[(int) $x]['messages from the school'] = true;
                 }
@@ -230,6 +236,18 @@ function simport_found(PDO $pdo, string $who, array $ids, string $since, string 
     if ($who === 'student') {
         if (simport_has($pdo, 'student_accounts')) {
             $note(simport_rows($pdo, 'SELECT student_id AS id FROM student_accounts WHERE student_id IN (%s) AND last_login IS NOT NULL', $ids, [], $lock), $login);
+        }
+        if (simport_has($pdo, 'parent_child_requests')) { // a parent who still waits for an answer gave the admission number, not the child
+            require_once __DIR__ . '/student-portal.php';
+            $asked = [];
+            foreach ($pdo->query("SELECT admission_no FROM parent_child_requests WHERE status = 'waiting'" . $lock)->fetchAll(PDO::FETCH_COLUMN) as $no) {
+                $asked[sp_admission_key((string) $no)] = true;
+            }
+            foreach ($asked ? simport_rows($pdo, 'SELECT id, admission_no FROM students WHERE id IN (%s)', $ids, [], $lock) : [] as $r) {
+                if (isset($asked[sp_admission_key((string) $r['admission_no'])])) {
+                    $found[(int) $r['id']]['a request to link a child'] = true;
+                }
+            }
         }
         if (simport_has($pdo, 'online_classes')) { // who was in the class when it began
             $mine = array_flip($ids);
@@ -291,6 +309,9 @@ function simport_plan(PDO $pdo, array $import, bool $lock = false): array
     foreach (['student' => 'student_id', 'parent' => 'parent_id'] as $kind => $c) {
         foreach (simport_rows($pdo, "SELECT parent_student_id AS id, parent_id, student_id FROM parent_student WHERE $c IN (%s)", array_keys($now[$kind]), [], $write) as $l) {
             $links[(int) $l['id']] = $l;
+            if (!in_array($mine['link'][(int) $l['id']]['info'] ?? '', ['', $l['parent_id'] . '-' . $l['student_id']], true)) {
+                unset($mine['link'][(int) $l['id']]); // the number of a deleted link, used again for another one
+            }
         }
     }
 
