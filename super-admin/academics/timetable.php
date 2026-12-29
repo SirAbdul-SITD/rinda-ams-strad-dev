@@ -320,12 +320,13 @@ echo timetable_css();
     <?php if ($view === 'periods'): ?>
       <div class="card shadow mb-4">
         <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-3" style="gap:.5rem">
             <h5 class="card-title mb-0">Periods &amp; breaks</h5>
-            <button type="button" class="btn btn-primary btn-sm" id="newPeriodBtn"><span class="fe fe-plus mr-1"></span>Add period</button>
+            <div class="d-flex flex-wrap justify-content-end" style="gap:.5rem"><a class="btn btn-<?= $periods ? 'outline-primary' : 'primary' ?> btn-sm" href="timetable-day.php"><span class="fe fe-clock mr-1"></span>Make my day</a>
+            <button type="button" class="btn btn-<?= $periods ? 'primary' : 'outline-primary' ?> btn-sm" id="newPeriodBtn"><span class="fe fe-plus mr-1"></span>Add period</button></div>
           </div>
           <?php if (!$periods): ?>
-            <p class="text-muted">No periods yet. Add the school day's lessons and breaks, e.g. Period 1 08:00&ndash;08:40, Break 10:00&ndash;10:20.</p>
+            <p class="text-muted">No periods yet. Press Make my day: you type when the day starts and how long a lesson is, and Rinda fills in all the times. Or add the lessons and breaks one by one.</p>
           <?php else: ?>
             <table class="table table-sm">
               <thead><tr><th>Name</th><th>Starts</th><th>Ends</th><th>Type</th><th class="text-right">Action</th></tr></thead>
@@ -534,7 +535,7 @@ $(function () {
     $('#s_teacher').val(d.teacher ? String(d.teacher) : '');
     $('#s_note').val(d.note || '');
     $('#slotClear').toggle(!!(d.subject || d.note));
-    $('#slotModalLabel').text(d.label); $('#slotModal').modal('show');
+    $('#slotModalLabel').text(d.slot); $('#slotModal').modal('show');
   }
   $(document).on('click', '.tt-edit', function () { openSlot(this); });
   $(document).on('keydown', '.tt-edit', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSlot(this); } });

@@ -77,7 +77,7 @@
   setInterval(flush, 1e5);
 
   /* ---- the open form ---- */
-  var cur = null, tab = "", seq = 0, last = "", busy = null, timer = 0, slow = 0, first = 0, wait = 5000, bad = "", sign = document.getElementById("lnSign"), leaving = false;
+  var cur = null, tab = "", seq = 0, last = "", busy = null, timer = 0, first = 0, wait = 5000, bad = "", sign = document.getElementById("lnSign"), leaving = false;
   function box1(n) { return form.elements[n]; }
   function read() { var f = {}; NAMES.forEach(function (k) { f[k] = box1(k).value.replace(/\r\n?/g, "\n"); }); return f; }
   function any(f) { return NAMES.slice(3).some(function (k) { return f[k].trim() !== ""; }); }
@@ -92,10 +92,9 @@
   function dirty() { return JSON.stringify(read()) !== last; }
   function changed() {
     if (!dirty()) return;
-    var kept = false;
-    clearTimeout(slow);
-    slow = setTimeout(function () { kept = put(pack()); guard(!kept || bad); }, 300);
-    if (!bad) { guard(true); say("", "Saving…"); }
+    var kept = put(pack());
+    guard(!kept || bad);
+    if (!bad) say("", "Saving…");
     if (busy) return;
     first = first || Date.now();
     clearTimeout(timer);
@@ -108,7 +107,6 @@
     if (!dirty()) { if (bad) { bad = ""; guard(false); say("ok", cur.ver ? "Saved" : "Nothing to save", OWN); drop(cur.key); } return; }
     var d = pack(), text = JSON.stringify(d.f);
     if (!cur.id && !cur.ver && !any(d.f)) { say("", "What you type is saved by itself", OWN); drop(cur.key); guard(false); return; }
-    clearTimeout(slow);
     var kept = put(d);
     seq = d.seq;
     if (!bad) say("", "Saving…");
@@ -165,7 +163,7 @@
         return;
       }
       leaving = true;
-      clearTimeout(timer); clearTimeout(slow);
+      clearTimeout(timer);
       if (busy) busy.abort();
       put(pack(true));
       box1("seq").value = seq + 1;
