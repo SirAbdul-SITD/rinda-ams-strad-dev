@@ -1,0 +1,888 @@
+{
+ "level": "JSS 2",
+ "subject": "Basic Technology",
+ "names": [
+  "Basic Technology",
+  "Basic Tech",
+  "Basic Tech.",
+  "B. Tech",
+  "B.Tech",
+  "Introductory Technology",
+  "Intro Tech",
+  "Intro. Tech",
+  "Technology",
+  "BTE"
+ ],
+ "notes": [
+  {
+   "id": "j2-basic-technology-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "First Aid",
+   "subtopic": "Meaning of first aid and the first aid box",
+   "minutes": 40,
+   "covers": [
+    "First Aid"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define first aid and state its three aims.\n2. list ten items of a first aid box and give the use of each.\n3. state five qualities of a good first aider.\n4. put the first actions at an accident in the right order.",
+   "materials": "A real first aid box or a clean carton with some items: cotton wool, gauze, bandage, plaster, scissors, disposable gloves, antiseptic, soap, safety pins; paper labels.",
+   "previous_knowledge": "In JSS 1 students learnt the causes of accidents, workshop rules, protective wear and what to do in a fire.",
+   "introduction": "Read this report aloud: \"During the practical, Halima cut her finger. One student ran to find the principal, one laughed, one poured sand on the cut and one tied it with a dirty rag.\" Ask, \"Which of the four helped Halima?\" (None.) Ask what a wise person would have done, and note the ideas on the board.",
+   "presentation": "Step 1: Meaning and aims. First aid is the first help given to an injured or sick person before a doctor or nurse takes over. It has three aims. Write them with the three key words: preserve life, prevent the condition from getting worse, promote recovery. Stress that first aid does not replace the hospital. Return to Halima. Sand and a dirty rag carry germs, so they made the condition worse.\n\nStep 2: The box. Draw Figure 1 on the board and hold up the items you have. For each one ask, \"When would I need this?\"\nDisposable gloves: protect both people from germs in blood.\nAntiseptic liquid: cleans the skin round a wound.\nCotton wool: for cleaning; not laid directly on an open wound, because its threads stick.\nSterile gauze: covers a wound.\nBandage: holds the gauze and gives pressure.\nAdhesive plaster: covers small cuts.\nTriangular bandage: a sling for an injured arm.\nScissors, tweezers and safety pins: cut, pick out splinters, fasten.\nSoap, a torch, a notebook with emergency numbers.\nThe box is marked with a cross in white on green, is kept where everybody can reach it, is not locked during work, and is checked every month. Used items are replaced and expired ones removed. Tablets are not given to students without the word of a health worker or parent.\n\nStep 3: First actions. Teach this order: look for danger to yourself; make the place safe; check whether the person answers and breathes; call for help; give the help you have learnt; stay until help comes. Ask why \"danger to yourself\" stands first. A second injured person cannot help the first.\n\nStep 4: The good first aider. Let pairs name qualities and reasons: calm, quick but careful, trained, honest about what he or she does not know, kind in words, respectful of the privacy of the person, clean.\n\nStep 5: Practice. Put the items on the table and mix them. Call a case, for example \"small cut\", \"splinter\" or \"injured arm\". One student picks the items while the class checks. After every use of the box, the hands are washed.\n\nBoard summary:\nFirst aid is the first help given to an injured or sick person before a doctor or nurse takes over.\nAims: to preserve life, to prevent the condition from getting worse, to promote recovery.\nFirst aid box: gloves, antiseptic, cotton wool, sterile gauze, bandage, plaster, triangular bandage, scissors, tweezers, safety pins, soap, torch, emergency numbers.\nCare of the box: easy to reach, clean, checked every month, used and expired items replaced.\nFirst actions:\n1. Look for danger to yourself.\n2. Make the place safe.\n3. Check whether the person answers and breathes.\n4. Call for help.\n5. Give the help you have learnt.\n6. Stay until help comes.\nA good first aider is calm, trained, careful, kind and clean.\nDrawing: items of a first aid box (Figure 1).",
+   "evaluation": "1. What is first aid?\n2. State the three aims of first aid.\n3. Give the use of (a) sterile gauze (b) tweezers (c) a triangular bandage.\n4. Why does a first aider wear gloves?\n5. What is the very first thing to do at the place of an accident?\n6. State two rules for the care of a first aid box.\nAnswers:\n1. The first help given to an injured or sick person before a doctor or nurse takes over.\n2. To preserve life, to prevent the condition from getting worse, to promote recovery.\n3. (a) covers a wound (b) picks out splinters (c) makes a sling for an injured arm.\n4. To protect both the first aider and the injured person from germs.\n5. Look for danger to yourself and make the place safe.\n6. Any two: easy to reach, kept clean, checked every month, used and expired items replaced.",
+   "conclusion": "Return to the report about Halima. Students tell the story again, this time with four students who do the right things in the right order.",
+   "assignment": "1. Draw a first aid box and write in it eight items with their uses.\n2. Ask at home which items for first aid your family has. Suggest three that could be added.\n3. Write the emergency numbers and the name of the nearest health centre for your area in your notebook. Let an adult check them.\n4. Explain why a first aider who cannot swim must not jump into a river to help a person.\nAnswers:\n4. The first aider would also be in danger; two people would then need help. Call for help and throw something that floats.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Items of a first aid box",
+     "alt": "Ten small drawings with names: gloves, antiseptic, cotton wool, sterile gauze, bandage, plaster, triangular bandage, scissors, tweezers and safety pin."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "First Aid",
+   "subtopic": "First aid for bleeding, burns and injuries of the eye",
+   "minutes": 80,
+   "covers": [
+    "First Aid"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe first aid for small cuts and for heavy bleeding.\n2. describe first aid for burns and scalds.\n3. state what must not be done to wounds, burns and eyes.\n4. demonstrate a pressure bandage on a partner.",
+   "materials": "Clean cloths, gauze, bandages, a basin, clean water, soap, gloves, red water-colour or chalk paste to mark model wounds.",
+   "previous_knowledge": "Students know the aims of first aid and the content of the box.",
+   "introduction": "Hold a \"true or false\" vote with raised hands. \"Put toothpaste on a burn.\" \"Rub the eye until the dust comes out.\" \"Pull out a knife that is stuck in the leg.\" \"Pour palm oil on a wound.\" Write the votes on the board and do not say who is right. Say that the lesson will judge them.",
+   "presentation": "Step 1: Small cuts and grazes. Wash your hands. Rinse the wound with clean water. Clean the skin round it with soap or antiseptic, wiping away from the wound. Dry it and cover it with plaster or gauze. If the wound is deep, very dirty, or made by a rusty nail or an animal, the person must go to a clinic the same day, because an injection against tetanus or rabies may be needed.\n\nStep 2: Heavy bleeding. Draw Figure 1 on the board and explain its three pictures. Put on gloves or use a clean plastic bag as a glove. Press firmly on the wound with a clean pad and do not lift it to look. Let the person lie down and raise the legs a little, unless they are hurt. Bind the pad firmly with a bandage, but not so tightly that fingers or toes turn blue or cold. If blood comes through, put another pad on top. Send for help at once. If an object is stuck in the wound, leave it there and press beside it, because it may be closing a blood vessel.\n\nStep 3: Practise in pairs. One student has a \"wound\" of red chalk on the forearm. The other one presses for a minute, puts on a pad and binds it. Check the fingers for warmth. Change over.\nEnd of the first period.\n\nStep 4: Burns and scalds. A burn comes from dry heat, such as fire or hot metal, and a scald from hot liquid or steam. Cool the place under clean, cool running water for about 20 minutes. If there is no tap, pour water from a jug again and again. Take off rings and loose clothing near it, but never cloth that sticks to the skin. Cover the burn loosely with a clean cloth or plastic film. Do not use ice, toothpaste, oil, butter or raw egg, and do not open blisters. Large burns and burns on the face, hands or joints go to hospital. If a chemical has touched the skin, rinse with much water and take off the wet clothes.\n\nStep 5: Eyes. Do not rub. For dust, pull the upper lid gently over the lower one and let tears wash it, or rinse with clean water from a cup. For a chemical or cement in the eye, rinse with plenty of clean water for at least 20 minutes, with the injured eye lower than the other, and go to the clinic. If something is stuck in the eyeball, do not touch it. Cover the eye lightly and take the person to hospital.\n\nStep 6: Judge the votes. Go back to the four statements. All are false. Let students give the right action for each.\n\nBoard summary:\nSmall cut: wash hands, rinse the wound, clean round it, dry, cover.\nHeavy bleeding: gloves, press firmly with a clean pad, lay the person down, bandage, add a second pad if needed, call for help.\nDo not pull out an object that is stuck in a wound.\nBurn: from dry heat. Scald: from hot liquid or steam.\nFirst aid for burns: cool with running water for about 20 minutes, remove rings, cover with a clean cloth. No ice, oil or toothpaste. Do not open blisters.\nEye: do not rub; rinse with clean water. Chemical in the eye: rinse for at least 20 minutes and go to the clinic.\nGo to the clinic with deep or dirty wounds, animal bites and large burns.\nWash the hands before and after first aid.\nDrawing: how to stop heavy bleeding (Figure 1).",
+   "evaluation": "1. What is the first treatment for heavy bleeding?\n2. State the difference between a burn and a scald.\n3. For how long should a burn be cooled with running water?\n4. Name three things that must not be put on a burn.\n5. A piece of glass is stuck in Peter's arm. What will you do?\n6. Cement has entered a mason's eye. What is the first aid?\n7. How do you know that a bandage is too tight?\nAnswers:\n1. Press firmly on the wound with a clean pad (with gloves).\n2. A burn is caused by dry heat, a scald by hot liquid or steam.\n3. About 20 minutes.\n4. Any three: ice, oil, butter, toothpaste, raw egg.\n5. Leave it in, press beside it, put padding round it, bandage and send him to hospital.\n6. Rinse the eye with plenty of clean water for at least 20 minutes and go to the clinic.\n7. The fingers or toes become blue, cold or without feeling.",
+   "conclusion": "Call three volunteers. Each one shows one action without words (pressing a wound, cooling a burn, rinsing an eye). The class names the injury and one thing that must not be done.",
+   "assignment": "1. Write in order the first aid for a girl who pours hot tea on her hand.\n2. Teach one member of your family the right treatment of a burn. Write what he or she believed before.\n3. Make a table with the headings Injury, Do, Do not for: small cut, heavy bleeding, burn, dust in the eye.\nAnswers:\n1. Move the hot tea away, cool the hand under running water for about 20 minutes, remove rings, cover with a clean cloth, take her to the clinic if the burn is large or has blisters.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How to stop heavy bleeding",
+     "alt": "Three pictures. 1: a gloved hand presses a clean pad on a wound of the forearm. 2: the person lies down with the legs raised. 3: a bandage is wound firmly round the forearm."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "First Aid",
+   "subtopic": "Fainting, electric shock, fractures and the recovery position",
+   "minutes": 40,
+   "covers": [
+    "First Aid"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe first aid for fainting.\n2. state the safe order of actions in electric shock.\n3. state the signs of a fracture and describe the first aid for it.\n4. place a partner in the recovery position.",
+   "materials": "A mat or clean mattress, a triangular cloth or headscarf, a stiff piece of cardboard, a dry wooden stick, bandages.",
+   "previous_knowledge": "Students can give first aid for bleeding, burns and injuries of the eye.",
+   "introduction": "Ask a volunteer to stand very still for a story. \"The assembly was long, the sun was hot, and Yusuf had eaten no breakfast. Suddenly his face became pale and he fell.\" Ask, \"What happened in his body? What did the crowd round him do wrong?\" Lead to the answer that too little blood reached the brain and that the crowd kept the air away.",
+   "presentation": "Step 1: Fainting. Lay the person flat and raise the legs a little, so that blood returns to the brain. Loosen tight clothes, give fresh air and keep people away. When the person wakes, let him or her rest, then sit up slowly and drink some water. If the person does not wake within about two minutes, treat this as serious and call for help.\n\nStep 2: Electric shock. Say this sentence and let students write it: \"Do not touch the person while the current is on, or you become the second victim.\" Order: switch off at the socket or the main switch, or pull out the plug. If this is not possible with a low-voltage house supply, stand on something dry, such as a dry plank or a thick book, and push the cable away with a dry wooden stick. Never go near fallen power lines outside. Keep everybody away and call the electricity company. When the current is off, check whether the person answers and breathes, call for help, cool burns and send him or her to hospital, even if the person feels well.\n\nStep 3: Fracture. A fracture is a broken or cracked bone. Signs: strong pain, swelling, a strange shape, the person cannot move the part. First aid: keep the part still in the position in which you find it. Do not try to straighten it. Support it with a folded cloth or a splint of cardboard that reaches beyond the joints on both sides. An injured arm is put in a sling. If the neck or back may be injured, do not move the person at all unless there is danger such as fire.\n\nStep 4: Unconscious but breathing. An unconscious person does not wake when you speak and tap the shoulder. The tongue or vomit may block the throat. So a person who breathes is turned on the side. Draw Figure 1 on the board. It is called the recovery position: on the side, the upper knee bent, a hand under the cheek, the head tilted back a little and the mouth pointing down. Pairs of the same sex practise it gently. If the person does not breathe, call for help at once. Chest compressions must start immediately. A trained person gives them, or an adult whom the emergency service guides on the phone.\n\nStep 5: Sling. Draw Figure 2 on the board. Two students show it with a headscarf. The hand lies a little higher than the elbow. The knot is at the side of the neck, not on the bone behind it.\n\nBoard summary:\nFainting: lay flat, raise the legs, loosen tight clothes, give fresh air.\nElectric shock: do not touch; switch off first; or push the cable away with a dry wooden stick; check breathing; call for help; hospital.\nFracture: a broken or cracked bone. Signs: pain, swelling, strange shape, no movement. Keep it still, support it, do not straighten it.\nNeck or back injury: do not move the person.\nUnconscious but breathing: recovery position (Figure 1). Not breathing: call for help at once; a trained person, or an adult guided on the phone, starts chest compressions.\nSling: supports an injured arm; the hand is a little higher than the elbow (Figure 2).",
+   "evaluation": "1. Why are the legs of a person who has fainted raised?\n2. What must be done before you touch a person with electric shock?\n3. State three signs of a fracture.\n4. Why is an unconscious person who breathes turned on the side?\n5. What must you not do to a broken leg?\n6. In a sling, where should the hand be compared with the elbow?\nAnswers:\n1. So that blood flows back to the brain.\n2. The current must be switched off or the cable pushed away with a dry wooden stick.\n3. Any three: strong pain, swelling, strange shape, the part cannot be moved.\n4. So that the tongue or vomit does not block the throat.\n5. Do not try to straighten or move it.\n6. A little higher than the elbow.",
+   "conclusion": "Give three short cases: a fall from a tree with a bent arm, a student who touches a bare wire, a girl who faints in the queue. Groups say the first three actions for each.",
+   "assignment": "1. Write the first aid for electric shock as five numbered steps.\n2. Practise a sling at home with a scarf and draw what you did.\n3. Tola sees a man lying near a fallen electric pole. State what Tola should do and what must not be done.\n4. State four ways of preventing electric shock at home.\nAnswers:\n3. Stay far away, keep others away, call an adult and the electricity company or emergency service. Tola must not touch the man, the wire or the pole and must not use a stick on a power line.\n4. For example: dry hands, no bare wires, no overloaded sockets, switch off before repairs, cover sockets where small children play.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The recovery position",
+     "alt": "A person lies on the side. The head is tilted back a little, one hand is under the cheek, and the upper knee is bent and rests on the ground in front."
+    },
+    {
+     "n": 2,
+     "title": "An arm in a sling",
+     "alt": "A person from the front. A triangular bandage goes round the neck and carries the bent forearm. The hand lies a little higher than the elbow, and the knot is at the side of the neck."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Rescue Operations",
+   "subtopic": "Meaning, stages and services of rescue",
+   "minutes": 40,
+   "covers": [
+    "Rescue Operations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define rescue operation.\n2. name five emergencies that need rescue.\n3. describe the stages of a rescue operation in order.\n4. name rescue services and their work.\n5. make a clear emergency call.",
+   "materials": "Cards with the stages of rescue, two phones or two empty tins as model phones, a chart of emergency services.",
+   "previous_knowledge": "Students know first aid for common injuries and the actions during a fire.",
+   "introduction": "Draw two circles. In the first write \"People inside\", in the second \"People outside\". Tell this story: a market stall has fallen on two traders in the evening rain. Everybody runs to pull at the planks at the same time, and a third plank falls. Ask, \"They wanted to help. Why did it become worse?\" Bring out that rescue needs order.",
+   "presentation": "Step 1: Meaning. A rescue operation is the work of taking people out of danger to a safe place and giving them the help they need. First aid treats the injury. Rescue brings the person out of the danger. Often both are needed. Let students name emergencies: fire, road accident, flood, drowning, collapsed building, person in a deep well, electric accident, gas leak.\n\nStep 2: Stages. Give the cards to five students and let the class put them in order. Then draw Figure 1 on the board and explain.\nRaise the alarm: shout, ring the bell, call the services.\nSize up: look before you act. How many people? Which dangers remain? What is needed?\nMake safe: switch off electricity and gas, stop the traffic, keep the crowd back.\nReach and remove: bring out first those who are in the greatest danger and can be reached safely.\nCare and hand over: first aid, then ambulance or hospital, with a report of what was done.\nGo back to the market stall. Which stages were left out? (Size up and make safe.)\n\nStep 3: Who rescues? Fire service: fires and trapped people. Federal Road Safety Corps: road accidents. Nigeria Police: order and safety. National Emergency Management Agency and the state agencies: disasters such as floods and collapsed buildings. Red Cross Society: first aid and relief. Hospital and ambulance services: treatment. Trained neighbours help until the services come.\n\nStep 4: The emergency call. The general emergency number in Nigeria is 112. The school should also display the local numbers of the fire service, the clinic and the police, and test each year that they are right. A good call answers five questions: Where? What happened? How many people? What dangers? Who is calling? Do not end the call first. Two students act a call with the tins. The class checks whether all five answers were given. Warn that a false call can cost a life.\n\nStep 5: What students may do. A student is not a rescue worker. He or she may raise the alarm, call, lead others away, bring the first aid box, and show the ambulance the way. A student never enters smoke, deep water, a well, a pit or a damaged building. In wells and tanks there may be gas without smell that makes a person unconscious in a few breaths.\n\nBoard summary:\nA rescue operation is the work of taking people out of danger to a safe place and giving them the help they need.\nEmergencies: fire, road accident, flood, drowning, collapsed building, person in a well.\nStages: raise the alarm, size up, make safe, reach and remove, care and hand over.\nServices: fire service, Federal Road Safety Corps, police, National Emergency Management Agency, Red Cross, hospital.\nEmergency number: 112. Write the local numbers too.\nA good call: where, what, how many, what dangers, who is calling.\nNever enter smoke, deep water, a well or a damaged building.\nDrawing: stages of a rescue operation (Figure 1).",
+   "evaluation": "1. What is a rescue operation?\n2. State the difference between first aid and rescue.\n3. Arrange in order: make safe, care and hand over, raise the alarm, reach and remove, size up.\n4. Which service deals mainly with road accidents?\n5. What five things should be said in an emergency call?\n6. Why must nobody jump into a well to save a person there?\nAnswers:\n1. The work of taking people out of danger to a safe place and giving them the help they need.\n2. Rescue brings a person out of danger; first aid treats the injury or illness until medical help comes.\n3. Raise the alarm, size up, make safe, reach and remove, care and hand over.\n4. The Federal Road Safety Corps.\n5. Where, what happened, how many people, what dangers, who is calling.\n6. The air in it may be poisonous or without oxygen, and the helper becomes a second victim.",
+   "conclusion": "Let the class plan a rescue for a tree that has fallen on a school fence with one person under it. Each row supplies one stage.",
+   "assignment": "1. Write a dialogue of eight lines between a caller and an emergency officer about a road accident in your town.\n2. Draw a table of four rescue services and their work.\n3. After a heavy storm a wall of a classroom leans over. No one is hurt. Write what the teacher and the students should do.\nAnswers:\n3. Keep everybody away, leave the building and those near it, block the way with a rope or signs, tell the principal and the building or emergency service, and do not go back for books.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Stages of a rescue operation",
+     "alt": "Five boxes from top to bottom joined by arrows: raise the alarm, size up, make safe, reach and remove, care and hand over."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Rescue Operations",
+   "subtopic": "Escape plan, evacuation drill and rescue methods",
+   "minutes": 80,
+   "covers": [
+    "Rescue Operations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw an escape plan of a building with exits and assembly point.\n2. take part in an evacuation drill in order.\n3. describe how to reach a person in water without entering it.\n4. describe safe ways of helping an injured person to move.\n5. evaluate a drill with time and number of people.",
+   "materials": "Plain paper, rulers, coloured pencils, a bell or whistle, a watch, a rope of about 10 m, an empty plastic container with cover, a long stick, a blanket.",
+   "previous_knowledge": "Students know the stages of a rescue operation and how to make an emergency call.",
+   "introduction": "Ask everyone to close the eyes and point to the nearest door, then to the second nearest. Open the eyes. Many fingers point to the wrong place. Say, \"In smoke you will see as little as now. Your feet must know the way before the fire comes.\"",
+   "presentation": "Step 1: Escape plan. Draw Figure 1 on the board. It shows a block of three classrooms with a veranda, two ways out and an assembly point. An escape plan shows the rooms, the doors, the way out (arrows), a second way if the first one is blocked, the fire extinguisher, the first aid box and the assembly point. The assembly point is an open place, away from the building, the road and electric lines. Groups draw a plan of their own classroom block. They walk the route and correct the plan.\n\nStep 2: Rules of evacuation. Discuss and write: at the alarm stop all work; switch off machines and gas; leave bags; walk quickly in line, do not run or push; help younger and disabled students; close doors behind you; go down low if there is smoke; do not use a lift; go to the assembly point; stay until the count is finished.\n\nStep 3: Drill. Inform the principal and the other classes first, so that nobody is frightened. Give roles: alarm ringer, leader, last person who checks the room, counter, time keeper. Ring the bell. At the assembly point count the class and compare with the register. Example for the board: 42 students are in the register, 3 are absent. Expected number = 42 - 3 = 39. If the count is 38, one person is missing, and this is reported at once to the rescue leader. Nobody goes back to search.\nEnd of the first period.\n\nStep 4: Judge the drill. Read out the time and ask what caused delay. Do it once more and compare. If the first drill took 3 minutes 10 seconds and the second 2 minutes 25 seconds, the class saved 45 seconds.\n\nStep 5: A person in the water. Teach the order \"Shout, reach, throw, never go\". Shout for help and speak to the person. Lie down on the bank and reach out with a long stick. If the person is farther away, throw something that floats and is tied to a rope. Draw Figure 2 on the board. Practise on the grass: throw the closed empty container on the rope to a partner 6 m away and pull it back.\n\nStep 6: Moving an injured person. Move a person only when the place is dangerous, such as fire, traffic or water. Otherwise wait for help. A person who can walk leans on a helper, with an arm round the shoulder. A person who cannot walk is pulled out on a blanket, head first and close to the ground. Two pairs show the blanket pull with a light student on a smooth clean floor.\n\nBoard summary:\nAn escape plan shows rooms, doors, way out, second way out, extinguisher, first aid box and assembly point.\nAssembly point: an open place away from buildings, road and electric lines.\nEvacuation:\n1. Raise the alarm.\n2. Switch off machines and gas; leave bags.\n3. Walk quickly in line; help others.\n4. Close the doors.\n5. Meet at the assembly point.\n6. Count and report missing persons. Never go back.\nExpected number = number in register - absent.\nPerson in water: shout, reach, throw, never go.\nInjured person: move only if the place is dangerous; use a blanket and pull head first.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Name five things shown on an escape plan.\n2. Why must the assembly point be away from the building?\n3. A register has 38 names and 4 students are absent. The count at the assembly point is 33. What does this mean?\n4. Why are bags left behind?\n5. Your friend has fallen into a river. You have a rope and an empty closed can. What will you do?\n6. When may an injured person be moved before help comes?\n7. Why should doors be closed when leaving?\nAnswers:\n1. Any five: rooms, doors, way out, second way out, extinguisher, first aid box, assembly point.\n2. Parts of it may fall, and smoke or fire may reach the people.\n3. 38 - 4 = 34 are expected, so one person is missing; report this at once.\n4. They waste time, block the way and make people fall.\n5. Shout for help, tie the can to the rope, throw it to him or her and pull from the bank; do not enter the water.\n6. Only when the place is dangerous, for example in fire, traffic or rising water.\n7. Closed doors slow down fire and smoke.",
+   "conclusion": "Fix the best escape plan beside the classroom door with permission. Ask the same question as in the introduction again, eyes closed: \"Point to the nearest exit and to the second one.\"",
+   "assignment": "1. Draw an escape plan of your home with two ways out and a meeting place. Explain it to your family.\n2. Write a report of the drill in six sentences: date, time taken, number of people, what went well, what must improve.\n3. Three drills took 200 s, 170 s and 140 s. Calculate the mean time. How much faster was the last than the first?\nAnswers:\n3. Sum = 510 s; mean = 510 ÷ 3 = 170 s. The last was 200 - 140 = 60 s faster.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Escape plan of a classroom block",
+     "alt": "A plan seen from above. Three classrooms open to a veranda. Arrows lead along the veranda to a way out on the right and a second way out on the left. The right way leads to the assembly point in an open field. A fire extinguisher and a first aid box are marked."
+    },
+    {
+     "n": 2,
+     "title": "Throw, never go",
+     "alt": "A helper stands on the bank and throws a closed empty can on a rope to a person in the water. The helper holds the end of the rope and does not enter the water."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Materials and their common uses",
+   "subtopic": "Wood and manufactured boards",
+   "minutes": 40,
+   "covers": [
+    "Materials and their common uses"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the forms in which wood is sold.\n2. describe how plywood, blockboard and chipboard are made up.\n3. state one advantage and one disadvantage of each board.\n4. choose the right wood or board for a product.",
+   "materials": "Small pieces of plywood, blockboard, chipboard, hardboard or fibreboard from a carpenter's waste, a piece of solid wood, a hand lens, a cup of water.",
+   "previous_knowledge": "Students learnt the structure and properties of wood and the names of Nigerian timbers in JSS 1.",
+   "introduction": "Give a strip of thin solid wood and a strip of plywood of the same thickness to two students. Ask each to break it along the grain and across. The solid strip splits easily one way. The plywood resists both ways. Ask, \"What trick is hidden in the plywood?\"",
+   "presentation": "Step 1: Forms of wood on the market. A log is sawn into planks (wide and thick), boards (wide and thinner), scantlings (narrow, for roof frames) and battens or strips. Measure a sample with the class: for example 50 mm x 75 mm in cross-section. Wood is sold by length and cross-section, so a carpenter writes 50 x 75 x 3600 mm.\n\nStep 2: Why boards? A plank cannot be wider than the tree, it swells and shrinks, and it splits along the grain. Manufactured boards solve this. They come in large, flat sheets. The common sheet is 2440 mm x 1220 mm. Ask students to calculate its area: 2.44 m x 1.22 m = about 2.98 m².\n\nStep 3: The boards. Pass the pieces round and look at the edges. Then draw Figure 1 on the board.\nPlywood: thin layers (veneers) glued together, always an odd number such as 3, 5 or 7. The grain of each layer runs across the grain of the next. This is the trick of the introduction. Uses: doors, ceilings, cupboards, boat parts.\nBlockboard: strips of solid wood side by side, with a veneer glued on each face. Uses: table tops, shelves, doors.\nChipboard: small chips of wood pressed with glue. It is cheap, but weak at the edges, and it swells when it gets wet. Uses: cheap furniture, kitchen tops with a plastic covering.\nFibreboard (hardboard, MDF): fine fibres pressed into a smooth sheet. It is good for painting. Uses: backs of cupboards, drawers.\n\nStep 4: Drop test. Put one drop of water on the edge of each piece. After five minutes look and feel. The chipboard swells most. Solid wood and plywood swell little. Conclusion: ordinary chipboard does not belong in a bathroom.\n\nStep 5: Choose. Read the jobs. Groups decide and give a reason. A bed frame (solid hardwood: strong at the joints). A wide wardrobe side (plywood or blockboard: wide and flat). A low-cost bookshelf for a dry room (chipboard with covered edges). A carved mask (solid wood: can be carved in every direction). Tell students that board dust and glue smell are harmful, so cutting is done in fresh air and with a nose mask.\n\nBoard summary:\nWood is sold as planks, boards, scantlings and battens.\nManufactured boards are sheets made from wood layers, strips, chips or fibres with glue. Common sheet: 2440 mm x 1220 mm.\nPlywood: an odd number of veneers with crossing grain; strong in both directions. Doors, ceilings.\nBlockboard: wood strips between veneers; stiff. Table tops, shelves.\nChipboard: pressed chips; cheap; swells when wet. Cheap furniture.\nFibreboard: pressed fibres; smooth. Backs of cupboards.\nSolid wood: strong, can be carved; may split and shrink. Frames, chairs.\nAdvantages of boards: large, flat, do not split easily, shrink little.\nDrawing: how boards are made up (Figure 1).",
+   "evaluation": "1. State two reasons why manufactured boards are used in place of solid planks.\n2. Why does the grain of the layers in plywood cross?\n3. Which board is made of small chips and glue?\n4. A sheet of plywood is 2440 mm x 1220 mm. How many shelves of 1220 mm x 305 mm can be cut from it? Leave out the waste of the saw.\n5. Which material would you choose for a ceiling, and why?\n6. Why is ordinary chipboard not used in a bathroom?\nAnswers:\n1. Any two: large sheets, flat, do not split easily, shrink and swell less.\n2. To make the board strong in both directions and stop it from splitting.\n3. Chipboard.\n4. 2440 ÷ 305 = 8 shelves (each as long as the sheet is wide).\n5. Plywood (or fibreboard), because it is light, wide and flat.\n6. It takes in water, swells and breaks.",
+   "conclusion": "Hold up the board edges with the name covered. Students name each board and give one use. Return to the broken strips and let a student explain the trick of the plywood.",
+   "assignment": "1. Look at the furniture at home. List five pieces and say whether each is solid wood or board. Write how you know.\n2. Draw the edge of a five-layer plywood and show the direction of the grain in each layer.\n3. How many scantlings of 3600 mm are needed for a total length of 28 m? Some length may be left over.\nAnswers:\n3. 28 ÷ 3.6 = 7.8, so 8 scantlings are needed.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How manufactured boards are made up",
+     "alt": "The edges of four boards. Plywood: five thin layers whose grain crosses. Blockboard: strips of wood between two veneers. Chipboard: small chips pressed with glue. Fibreboard: very fine fibres."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Materials and their common uses",
+   "subtopic": "Metals and alloys in common use",
+   "minutes": 40,
+   "covers": [
+    "Materials and their common uses"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. distinguish between mild steel, medium carbon steel, high carbon steel and cast iron.\n2. state the use of six non-ferrous metals and alloys.\n3. explain why coatings are put on steel.\n4. select a metal for a product with reasons.",
+   "materials": "Mild steel nail, old file or drill bit (high carbon or tool steel), piece of cast iron such as a broken pot or grill, copper wire, aluminium can, brass tap or key, galvanized sheet, magnet.",
+   "previous_knowledge": "In JSS 1 students learnt the difference between ferrous and non-ferrous metals, alloys and the prevention of rust.",
+   "introduction": "Show an old file and a nail. Ask, \"Both are iron with carbon. If I drop them, or try to bend them in a vice, which one bends and which one snaps?\" Let students vote. (The nail bends. The file is so hard that it snaps.) Say that a tiny amount of carbon makes this great difference.",
+   "presentation": "Step 1: Carbon and steel. Draw Figure 1 on the board. Go along the line from little carbon to much carbon. Mild steel has up to about 0.3% carbon. It is tough, easy to bend and to weld. Uses: nails, bolts, car bodies, gates. Medium carbon steel has about 0.3% to 0.6%. It is stronger. Uses: hammers, spanners, axles, rails. High carbon steel has about 0.6% to 1.5%. It is hard and keeps a sharp edge, but is brittle. Uses: files, drills, chisels, springs. Cast iron has more than 2%, usually up to 4%. It is hard and strong when pressed, runs well into moulds, but breaks when struck. Uses: machine beds, engine blocks, cooking pots, vices.\n\nStep 2: Read a percentage. 0.2% carbon means 0.2 kg of carbon in 100 kg of steel, that is 2 g in 1 kg. Ask how many grams of carbon are in 1 kg of a steel with 1% carbon (10 g). Such small numbers decide between a gate and a file.\n\nStep 3: Non-ferrous metals at work. Name the metal and let students give the use and the property.\nCopper: cables, pipes; conducts very well.\nAluminium and its alloys: window frames, aircraft, cans, pots; light.\nZinc: coat on roofing sheets; protects steel from rust.\nTin: thin coat inside food cans; not harmful with food.\nLead: car batteries; very heavy and soft; poisonous, so hands must be washed after touching it.\nBrass: taps, locks; easy to machine.\nBronze: statues, bearings; resists wear.\n\nStep 4: Coated steel. Steel is cheap and strong but rusts. So it gets a coat. Zinc on steel is called galvanizing. Tin on steel gives tinplate. Chromium gives a shiny face on bicycle parts. Paint and plastic are used on frames and wire. Test the galvanized sheet with the magnet. It is pulled, so there is steel below the zinc.\n\nStep 5: The buyer's choice. Give the groups one product each: a bicycle frame, a cable for a house, a window frame in Yenagoa, a chisel, the bed of a machine. They write metal, property and reason in one line and defend it. Expected: mild or medium carbon steel tube; copper; aluminium; high carbon steel; cast iron. Accept other choices with a good reason.\n\nBoard summary:\nSteel is iron with a little carbon. More carbon makes it harder but more brittle.\nMild steel (up to about 0.3%): nails, bolts, car bodies, gates.\nMedium carbon steel (about 0.3% to 0.6%): hammers, spanners, axles.\nHigh carbon steel (about 0.6% to 1.5%): files, drills, chisels, springs.\nCast iron (more than 2%): engine blocks, machine beds, pots.\nCopper: cables. Aluminium: window frames, aircraft, cans. Zinc: coat on roofing sheets. Tin: coat in food cans. Lead: batteries (poisonous). Brass: taps, locks. Bronze: statues, bearings.\nCoats against rust: zinc (galvanizing), tin, chromium, paint, plastic.\nDrawing: carbon in iron and steel (Figure 1).",
+   "evaluation": "1. What happens to steel when it has more carbon?\n2. Which steel is used for (a) nails (b) files (c) hammers?\n3. Why does a cast iron pot break when it falls?\n4. What is galvanizing?\n5. How many grams of carbon are in 1 kg of steel with 0.8% carbon?\n6. Name the best metal for (a) an electric cable (b) a car battery plate (c) a light window frame.\nAnswers:\n1. It becomes harder but more brittle.\n2. (a) mild steel (b) high carbon steel (c) medium carbon steel.\n3. It contains much carbon and is brittle.\n4. Coating steel with zinc to protect it from rust.\n5. 0.8% of 1,000 g = 8 g.\n6. (a) copper (b) lead (c) aluminium.",
+   "conclusion": "Play \"metal auction\". Describe a property, for example \"I am light and do not rust\". The first row that names the metal and one use gets a point. End after eight rounds.",
+   "assignment": "1. Name six metal objects in a kitchen or a car and write the metal and the reason for its use.\n2. Draw a line from low carbon to high carbon and write four materials and their uses along it.\n3. A blacksmith wants to make a cutlass that stays sharp. Which steel is better, 0.1% or 0.8% carbon? Give a reason.\n4. A scratched galvanized sheet has begun to rust. Explain why, and state what can be done.\nAnswers:\n3. 0.8%, because more carbon makes the steel harder, so it keeps a sharp edge.\n4. The zinc has been scratched or worn away and air and water reach the steel; brush off the rust and paint the place with a rust-proof paint.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Carbon in iron and steel",
+     "alt": "A line of the percentage of carbon from 0 to 4. Mild steel lies up to 0.3, medium carbon steel from 0.3 to 0.6, high carbon steel from 0.6 to 1.5 and cast iron from 2 to 4. To the right the metal becomes harder and more brittle."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Materials and their common uses",
+   "subtopic": "Clay products, glass and rubber in use",
+   "minutes": 40,
+   "covers": [
+    "Materials and their common uses"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name five groups of clay products and their uses.\n2. state the kinds of glass and where each is used.\n3. explain why raw rubber is vulcanized.\n4. state the uses of vulcanized rubber.",
+   "materials": "A floor or wall tile, a piece of burnt brick, a cup, a clear bottle, a rubber band, a piece of old tyre, a rubber washer or slipper, a picture of a kiln or of a rubber tree.",
+   "previous_knowledge": "In JSS 1 students compared ceramics, glass, plastics and rubber by their properties.",
+   "introduction": "Ask the class to count silently, from waking up to arriving at school, how many things of fired clay or glass they touched. Give them half a minute. Collect: cup, plate, toilet bowl, tiles, window, mirror, bulb. Ask, \"Why are these things not made of wood or iron?\"",
+   "presentation": "Step 1: Clay products in use. Five groups with examples. Bricks and roof tiles: strong and weatherproof, for buildings. Pottery: pots for cooking and water. Water in an unglazed pot stays cool, because some of it passes through tiny holes and evaporates. Tableware and sanitary ware: plates, sinks, toilet bowls. They have a glaze, a thin glass-like coat that keeps out water and dirt. Refractory bricks: they line furnaces and ovens and do not melt. Electrical insulators: on poles and in old fuse holders, since fired clay does not conduct.\nCompare the broken edge of the brick and the glazed face of the tile. Put a drop of water on both. The brick drinks it, the glaze does not.\n\nStep 2: Glass in use. Ordinary (soda-lime) glass: window panes, bottles, bulbs. It breaks into sharp pieces and cracks when it is suddenly heated. Heat-resisting glass: laboratory beakers and oven dishes. Toughened glass: side windows of cars and glass doors; it breaks into small blunt pieces. Laminated glass: two sheets with a plastic sheet between them, for the windscreen of a car; when it cracks, the pieces stay on the plastic. Draw Figure 1 on the board and ask which of these glasses is best for the front of a bus, and why.\n\nStep 3: From latex to tyre. The tapper cuts the bark of the rubber tree in the early morning, and white latex drips into a cup. Acid makes the latex thick, and it is rolled into sheets and dried. Raw rubber is soft and sticky in heat and hard in cold. So it is heated with sulphur. This is vulcanization. It makes rubber stronger, more elastic and less sensitive to heat. Carbon black is added to tyres for longer wear and gives the black colour.\n\nStep 4: Rubber in use. Tyres and tubes, conveyor belts, hoses, seals and washers in taps, soles, gloves, engine mountings that take up shaking. Show the tyre piece. It has cords of cloth or steel inside, because rubber alone would stretch too much.\n\nStep 5: Choose and explain. Ask which material is used and why: the lining of a bakery oven (refractory bricks), the seal of a pressure pot (rubber), the handle grip of a spanner (rubber or plastic), a jar for acid in the laboratory (glass).\n\nBoard summary:\nClay products: bricks and roof tiles, pottery, glazed tableware and sanitary ware, refractory bricks, electrical insulators.\nGlaze is a thin glass-like coat that keeps out water and dirt.\nRefractory bricks resist very high temperature.\nGlass: ordinary glass (windows, bottles), heat-resisting glass (beakers, oven dishes), toughened glass (car side windows), laminated glass (windscreens).\nVulcanization is heating rubber with sulphur to make it stronger and more elastic.\nUses of rubber: tyres, hoses, seals, belts, soles, gloves.\nTyres have cords of cloth or steel inside.\nDrawing: laminated glass and toughened glass when they break (Figure 1).",
+   "evaluation": "1. What is a glaze, and why is it put on a plate?\n2. Name the material used to line a furnace.\n3. Why is laminated glass used for windscreens?\n4. What is vulcanization?\n5. State three uses of rubber.\n6. Why does water in an unglazed clay pot stay cool?\nAnswers:\n1. A thin glass-like coat; it keeps out water and dirt and makes cleaning easy.\n2. Refractory bricks.\n3. When it breaks, the pieces stay on the plastic sheet and do not fly into people's faces.\n4. Heating rubber with sulphur to make it stronger and more elastic.\n5. Any three: tyres, hoses, seals, belts, soles, gloves.\n6. Some water passes through the tiny holes and evaporates; this takes heat away.",
+   "conclusion": "Students write one sentence with each of the words glaze, refractory, laminated and vulcanization. Four of them read theirs, and the class corrects.",
+   "assignment": "1. Make a table with the headings Material, Product, Reason. Write two products each for clay, glass and rubber that are not in the notes.\n2. Put a drop of water on a piece of clay pot and on a glazed plate at home. Write what you see and explain it.\n3. A glass cup cracks when boiling water is poured into it. Which kind of glass would not crack so easily?\n4. Explain why old rubber seals of taps must be changed from time to time.\nAnswers:\n3. Heat-resisting glass.\n4. Rubber wears and becomes hard with time, so it no longer closes tightly and the tap leaks.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two safety glasses after they break",
+     "alt": "Left: laminated glass with cracks like a spider web; the pieces stay in place on the plastic sheet. Right: toughened glass that has fallen into many small blunt pieces."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Materials and their common uses",
+   "subtopic": "Thermoplastics and thermosetting plastics",
+   "minutes": 40,
+   "covers": [
+    "Materials and their common uses"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. distinguish between thermoplastics and thermosetting plastics.\n2. name four common plastics of the first kind and two of the second kind with their uses.\n3. state three advantages and three disadvantages of plastics.\n4. suggest ways of reducing plastic waste.",
+   "materials": "Clean plastic objects: water bottle, nylon bag, bucket piece, pipe offcut, food pack, an old electric plug or pot handle; a cup of warm water; paper clips or beads.",
+   "previous_knowledge": "Students know the general properties of plastics and have studied clay products, glass and rubber.",
+   "introduction": "Bring butter or margarine and a boiled egg (or speak about them). Ask, \"Warm both. What happens to the butter? And what happens to a raw egg in hot water? Cool both again. Which one becomes soft again when you heat it the second time?\" Say that plastics are of these two families: butter plastics and egg plastics.",
+   "presentation": "Step 1: Two families. A thermoplastic becomes soft when it is heated and hard when it is cooled, and this can be repeated many times. A thermosetting plastic is shaped once with heat. After that it does not become soft again. With too much heat it chars. Compare with butter and egg.\n\nStep 2: The reason. Draw Figure 1 on the board. Plastics are made of very long chains of tiny particles. In thermoplastics the chains lie beside each other and can slide when they are warm. In thermosetting plastics the chains are tied together by cross links and cannot slide. Let six students stand in two rows without touching and move past each other. Then let them hold hands across the rows. Now they cannot slide.\n\nStep 3: Names and uses. Show the objects and write.\nThermoplastics:\nPolythene: bags, buckets, bottles for soap.\nPVC: water pipes, cable covers, ceiling strips.\nPET: drinking water bottles.\nPolystyrene: food packs, packing foam.\nNylon: ropes, brush hairs, small gears. Explain that the thin shopping bag people call \"nylon\" is really polythene.\nThermosetting plastics:\nBakelite: electric plugs, switches, pot handles.\nMelamine: hard plates and table tops. Epoxy resin: strong glue.\nAsk why a pot handle must not be of polythene.\n\nStep 4: Good and bad. Advantages: light, cheap, do not rust, do not conduct electricity, easy to mould and colour. Disadvantages: not very strong, weakened by heat and sunlight, do not rot, give poisonous smoke when burnt. For this reason do not test plastic with a flame.\n\nStep 5: Plastic waste. Many bottles and packs carry a triangle of arrows with a number that tells recyclers which plastic it is. Thermoplastics can be melted and used again. Thermosetting plastics cannot. Groups work out a plan for the school with four words: refuse, reduce, reuse, recycle. Calculate: a school of 600 students uses one sachet each per day. In a week of 5 days this is 600 x 5 = 3,000 sachets. How many in a term of 12 weeks? 3,000 x 12 = 36,000. Ask what a refill bottle would change.\n\nBoard summary:\nThermoplastic: softens when heated, hardens when cooled, again and again. Its chains can slide.\nExamples: polythene (bags, buckets), PVC (pipes, cable covers), PET (water bottles), polystyrene (food packs), nylon (ropes, gears).\nThermosetting plastic: shaped once; does not soften again. Its chains are tied by cross links.\nExamples: bakelite (plugs, pot handles), melamine (plates), epoxy resin (glue).\nAdvantages: light, cheap, no rust, do not conduct electricity, easily moulded.\nDisadvantages: weakened by heat and sunlight, do not rot, poisonous smoke.\nThermoplastics can be recycled by melting.\nRefuse, reduce, reuse, recycle. Never burn plastic.\nDrawing: chains in plastics (Figure 1).",
+   "evaluation": "1. State the main difference between a thermoplastic and a thermosetting plastic.\n2. Put in two groups: PVC, bakelite, polythene, melamine, nylon.\n3. Name the plastic used for (a) water pipes (b) electric plugs.\n4. Why can bakelite not be recycled by melting?\n5. State two disadvantages of plastics.\n6. Why must plastic waste not be burnt?\nAnswers:\n1. A thermoplastic softens again each time it is heated; a thermosetting plastic does not soften after it has been shaped.\n2. Thermoplastics: PVC, polythene, nylon. Thermosetting plastics: bakelite, melamine.\n3. (a) PVC (b) bakelite.\n4. Its chains are tied by cross links, so it does not melt when heated.\n5. Any two: weakened by heat and sunlight, not very strong, do not rot, poisonous smoke.\n6. The smoke is poisonous and pollutes the air.",
+   "conclusion": "Students stand as rows of \"chains\" once more. Call \"thermoplastic\" and they slide past each other. Call \"thermoset\" and they hold hands and stand fast. Ask one to give the definition.",
+   "assignment": "1. Collect the names of five plastic products at home and say to which family each belongs. Look for the triangle with the number.\n2. Count the plastic items that your home throws away in one day. Calculate the number for a week and for 52 weeks.\n3. Design a poster with one picture and one sentence against plastic waste in gutters.\n4. Give a reason why the socket in the wall is made of a thermosetting plastic and not of polythene.\nAnswers:\n4. A socket can become warm; a thermosetting plastic does not soften, keeps its shape and does not conduct electricity.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Chains in two kinds of plastic",
+     "alt": "Left: four long chains lie beside each other without connection and can slide. Right: the same chains are tied together by thick cross links and cannot slide."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Materials and their common uses",
+   "subtopic": "Choosing and joining materials",
+   "minutes": 80,
+   "covers": [
+    "Materials and their common uses"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state six questions to ask when choosing a material.\n2. use a simple points table to compare materials.\n3. distinguish between permanent and temporary joints.\n4. choose suitable fasteners or adhesives for given materials.",
+   "materials": "Nails, wood screws, bolts with nuts and washers, a rivet, wood glue, contact glue tube (closed), pieces of wood, cardboard, tin sheet with taped edges, screwdriver, spanner, hammer.",
+   "previous_knowledge": "Students have studied the uses of wood, metals, clay, glass, rubber and plastics.",
+   "introduction": "Put a chair on the table and take the class through it with questions. \"How many different materials are in it? How are the parts held together? Which joint could we open again, and which would we have to break?\" Write the answers in two columns. Ask why the maker did not use only one kind.",
+   "presentation": "Step 1: Six questions. Before choosing a material the designer asks: What must it do (load, heat, water)? How long must it last? What does it cost? Can we get it here? Can we work it with our tools? Is it safe for people and the environment? Take the case of a stool for the school kitchen and answer each question with the class.\n\nStep 2: Points table. Show how to decide fairly. Give each material 1 to 5 points for every question that matters. Example, a water tank stand 3 m high:\nWood: strength 3, weather 2, cost 4, total 9.\nSteel, painted: strength 5, weather 4, cost 3, total 12.\nAluminium: strength 4, weather 5, cost 1, total 10.\nSteel has the highest total. Tell students that the points are opinions, so people must agree on them and give reasons. If one point is very important, such as strength for safety, a material with fewer than 3 points there is left out, whatever its total is.\n\nStep 3: Two kinds of joints. A permanent joint cannot be opened without damage: glue, rivets, welding, soldering, usually nails. A temporary joint can be opened again: screws, bolts and nuts, hinges with pins, wedges.\nEnd of the first period.\n\nStep 4: Fasteners. Draw Figure 1 on the board and compare with the real things.\nNail: quick joint in wood, holds by friction.\nWood screw: its thread grips the wood; holds better than a nail.\nBolt and nut: goes right through; used for metal and thick wood; the washer spreads the pressure.\nRivet: joins sheets of metal; the end is hammered to a second head.\nAsk which one joins the handles to a cooking pot (rivet) and which one holds a bicycle wheel (nut on the threaded axle).\n\nStep 5: Adhesives. Wood glue is for wood and paper. Contact glue is for leather, rubber and plastic sheets; both sides are painted, left until nearly dry and pressed. Epoxy resin joins metal, glass and ceramics. Rules for every glue: clean and dry faces, thin even layer, press until it holds, fresh air in the room, no open flame. Glue vapour harms the brain, so nobody smells at the tube.\n\nStep 6: Join and test. Groups join two strips of wood or thick cardboard, one pair with glue, one with a nail or paper fastener, one with a screw or small bolt. Next lesson hang a bag from each and add books one by one. Record the number of books. Until then keep the glued joint under a weight. Clean the tools and wash the hands.\n\nBoard summary:\nQuestions for choosing a material: work it must do, life, cost, supply, tools, safety.\nPoints table: give 1 to 5 points for each question and add.\nPermanent joints: glue, rivets, welding, soldering, nails.\nTemporary joints: screws, bolts and nuts.\nNail: holds by friction. Screw: thread grips the wood. Bolt and nut: goes through both parts; a washer spreads the pressure. Rivet: joins metal sheets.\nWood glue: wood and paper. Contact glue: leather, rubber. Epoxy resin: metal, glass, ceramics.\nGluing: clean, dry, thin layer, press, fresh air, no flame.\nDrawing: four fasteners (Figure 1).",
+   "evaluation": "1. State four questions to ask when choosing a material.\n2. What is the difference between a permanent and a temporary joint?\n3. Group: rivet, bolt and nut, weld, wood screw.\n4. Why is a washer put under a nut?\n5. Three woods for a gate get these points. A: 4, 3, 2. B: 5, 4, 2. C: 3, 3, 4. Which has the highest total?\n6. Which fastener would you use to fix (a) a metal handle on a pot (b) a hinge on a wooden door?\n7. State two safety rules for glue.\nAnswers:\n1. Any four: the work it must do, life, cost, supply, tools, safety.\n2. A permanent joint cannot be opened without damage; a temporary joint can be opened and closed again.\n3. Permanent: rivet, weld. Temporary: bolt and nut, wood screw.\n4. To spread the pressure so that the nut does not press into the material.\n5. A = 9, B = 11, C = 10. B has the highest total.\n6. (a) rivet (b) wood screws.\n7. Any two: fresh air, no open flame, do not smell at it, wash the hands.",
+   "conclusion": "Go back to the chair. Students now name each joint with the correct word and say whether it is permanent or temporary. One student suggests an improvement of the chair and gives a reason.",
+   "assignment": "1. Look at a bicycle, a bed or a school desk. List three joints and the fasteners used.\n2. Make a points table for three materials for a school bag (cloth, leather, plastic) with the questions strength, water and cost. State your choice.\n3. Explain why the wheel of a car is fixed with nuts and not by welding.\n4. Draw a wood screw and a bolt with nut, and write two differences.\nAnswers:\n3. The wheel must be taken off to change the tyre or repair the brakes; a welded joint could not be opened.\n4. The screw has a pointed end and grips the wood; the bolt has an even thickness, goes right through and needs a nut.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four fasteners that join two pieces",
+     "alt": "Cuts through four joints: a nail and a wood screw that hold two pieces of wood, a bolt with washer and nut through two metal plates, and a rivet with two round heads through two sheets."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Drawing Practice",
+   "subtopic": "Layout of a drawing sheet and dimensioning of holes, arcs and angles",
+   "minutes": 80,
+   "covers": [
+    "drawing practice"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the margins that put a drawing in the middle of the sheet.\n2. dimension circles, arcs and angles correctly.\n3. dimension several holes from one datum edge.\n4. draw and dimension a plate with two holes.",
+   "materials": "Drawing boards, T-squares, set squares, compasses, A4 paper, 2H and HB pencils, a metal or cardboard plate with two holes.",
+   "previous_knowledge": "In JSS 1 students drew borders, title blocks, types of lines, letters and simple dimensions.",
+   "introduction": "Show two drawings of the same plate, one squeezed into a corner so that the dimensions run over the border, and one in the middle of the sheet. Ask, \"Did the first student draw badly or plan badly?\" Tell the class that good drawing begins with a small sum.",
+   "presentation": "Step 1: Revision. Students fix the paper, draw a border of 10 mm and a title block 20 mm high. In the meantime ask: Which line shows a centre? Which pencil is used for construction lines? How far is the first dimension line from the outline? (Chain line; 2H; about 10 mm.)\n\nStep 2: The layout sum. The space on an A4 sheet above the title block is 277 mm x 170 mm. We want to draw a plate 150 mm long and 80 mm high in the middle.\nSpace left over in length = 277 - 150 = 127 mm. Left margin = 127 ÷ 2 = 63.5 mm.\nSpace left over in height = 170 - 80 = 90 mm. Lower margin = 90 ÷ 2 = 45 mm.\nSo we start 63.5 mm from the left border line and 45 mm above the title block. Students do the same for a plate of 197 mm x 100 mm. Answer: (277 - 197) ÷ 2 = 40 mm and (170 - 100) ÷ 2 = 35 mm.\n\nStep 3: Circles, arcs and angles. Draw Figure 1 on the board. A full circle is dimensioned by its diameter with the sign Ø. An arc, such as a rounded corner, is dimensioned by its radius with the letter R; the arrow touches the arc from inside. An angle is given in degrees on an arc between its two arms. Equal holes are written once, for example 2 holes Ø16.\nEnd of the first period.\n\nStep 4: Datum. Ask, \"If we measure hole 1 from the edge, hole 2 from hole 1 and hole 3 from hole 2, what happens to small mistakes?\" They add up. Therefore sizes are often taken from one edge, the datum. In Figure 1 the datum edges are the left and the lower edge. Give an example. Three holes are 20 mm apart, and each measurement is 0.5 mm too long. Measured one from the other, the third hole is 3 x 0.5 = 1.5 mm wrong. Measured from the datum, it is only 0.5 mm wrong.\n\nStep 5: Draw the plate. Students draw Figure 1 full size: plate 150 mm x 80 mm, left end with rounded corners R15, right upper corner cut off at 45°, 20 mm from the corner, two holes of Ø16. Order of work: layout, thin outline, centre lines, circles, arcs, dark lines, extension and dimension lines, figures, title. Circles and arcs are darkened before the straight lines, because it is easier to join a line to an arc than an arc to a line.\n\nStep 6: Check in pairs. Each partner asks: Can I make this plate without asking a question? If a size is missing, add it. If a size is written twice, remove one.\n\nBoard summary:\nLayout: margin = (space - size of drawing) ÷ 2.\nA4 space above the title block: 277 mm x 170 mm.\nFor 150 x 80: left margin 63.5 mm, lower margin 45 mm.\nCircle: diameter with Ø. Arc: radius with R. Angle: degrees on an arc.\nDatum: the edge from which sizes are measured. It stops small errors from adding up.\nOrder: layout, thin outline, centre lines, circles and arcs, dark lines, dimensions, title.\nDarken arcs before straight lines.\nGive every size that is needed, once only.\nDrawing: plate with datum dimensions (Figure 1).",
+   "evaluation": "1. Calculate the margins for a drawing of 177 mm x 90 mm on a space of 277 mm x 170 mm.\n2. What do Ø24 and R12 mean?\n3. What is a datum edge?\n4. Why are arcs darkened before straight lines?\n5. Four holes are measured one from the other, and each measurement is 0.5 mm too short. How wrong is the place of the fourth hole?\n6. In which order do you draw: dark outline, dimensions, centre lines, layout?\nAnswers:\n1. Left (277 - 177) ÷ 2 = 50 mm; below (170 - 90) ÷ 2 = 40 mm.\n2. A diameter of 24 mm; a radius of 12 mm.\n3. An edge from which the sizes are measured.\n4. It is easier to join a straight line to an arc than an arc to a line.\n5. 4 x 0.5 = 2 mm.\n6. Layout, centre lines, dark outline, dimensions.",
+   "conclusion": "Collect the sheets and show three with good layout. Students write one point they will do better next time on the back of their sheet before they hand it in.",
+   "assignment": "1. Calculate the margins for a drawing of 120 mm x 60 mm in a space of 277 mm x 170 mm.\n2. Draw a plate 100 mm x 60 mm with rounded corners R10 and a hole Ø30 in the middle. Dimension it.\n3. Copy the plate from cardboard full size and check whether your drawing gives all sizes.\nAnswers:\n1. Left (277 - 120) ÷ 2 = 78.5 mm; below (170 - 60) ÷ 2 = 55 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A plate dimensioned from datum edges",
+     "alt": "A plate 150 mm by 80 mm with rounded left corners of radius 15 mm and the right upper corner cut off at 45 degrees, 20 mm from the corner. Two holes of diameter 16 mm lie 35 mm and 100 mm from the left edge and 40 mm above the lower edge."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Geometric Construction",
+   "subtopic": "Bisecting a line, perpendiculars and parallel lines",
+   "minutes": 80,
+   "covers": [
+    "Geometric Construction"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. bisect a given straight line with compasses.\n2. construct a perpendicular at a point on a line and from a point outside it.\n3. draw a line parallel to a given line at a given distance.\n4. check each construction by measuring.",
+   "materials": "Compasses, rulers, sharp 2H pencils, set squares for checking, plain paper, board compasses or a string with chalk.",
+   "previous_knowledge": "Students can use compasses and draw circles of a given radius and know that a thin line is used for construction.",
+   "introduction": "Give each pair a strip of paper of an odd length and let them find the middle without a ruler. They fold it. Ask, \"Can we fold a steel plate or a wall?\" Say that builders need a way of folding with the compasses, and that this is what geometric construction does.",
+   "presentation": "Step 1: What is construction? Geometric construction is drawing exact shapes with ruler, compasses and pencil. Construction lines are thin and are not rubbed out, because they show the method. Keep the pencil sharp: a line 1 mm thick gives an error of 1 mm.\n\nStep 2: Bisect a line AB of 80 mm. To bisect is to cut into two equal parts. Draw Figure 1 on the board step by step, and let students draw with you.\n1. Draw AB = 80 mm.\n2. Open the compasses to more than half of AB, for example 50 mm.\n3. With centre A draw arcs above and below the line.\n4. With the same radius and centre B cut these arcs in P and Q.\n5. Join P and Q. The line cuts AB in M, the midpoint, at a right angle.\nCheck: AM = MB = 40 mm. Ask what happens if the radius is only 30 mm. (The arcs do not meet, since 30 + 30 is less than 80.)\n\nStep 3: Perpendicular at a point O on a line. With centre O draw two equal arcs that cut the line on both sides in A and B. Open the compasses wider. From A and from B draw arcs that meet above in P. Join PO. It is in fact the bisector of AB. Students draw it and check it with the set square.\nEnd of the first period.\n\nStep 4: Perpendicular from a point P outside the line. Draw Figure 2 on the board.\n1. With centre P draw an arc that cuts the line in A and B.\n2. With centres A and B and one radius draw arcs that meet on the other side in Q.\n3. Join PQ. It meets the line at a right angle.\nSay where it is used: the shortest pipe from a tap to a main pipe follows this line.\n\nStep 5: Parallel line at a distance of 25 mm. On the line choose two points far apart, C and D. Construct a perpendicular at each one. Mark 25 mm on both and join the marks. Short way: draw arcs of radius 25 mm from C and D and lay the ruler so that it just touches both arcs. Uses: road edges, the two sides of a window frame, lines on a school field.\n\nStep 6: Test. Read out: \"Draw a line of 94 mm and bisect it.\" Students have three minutes. They write the length of each half beside the drawing (47 mm). An error up to 0.5 mm is very good, and up to 1 mm is accepted.\n\nBoard summary:\nGeometric construction is drawing exact shapes with ruler, compasses and pencil.\nTo bisect AB:\n1. Radius more than half of AB.\n2. Arcs from A above and below.\n3. Same radius, arcs from B; they meet in P and Q.\n4. Join PQ; it cuts AB in the midpoint M at 90°.\nPerpendicular at O: equal arcs on both sides (A, B), wider arcs from A and B meet in P, join PO.\nPerpendicular from P: arc cuts the line in A and B, arcs from A and B meet in Q, join PQ.\nParallel at 25 mm: two perpendiculars, mark 25 mm on both, join.\nDo not rub out construction lines.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. What does \"bisect\" mean?\n2. A line is 70 mm long. Which of these radii can be used to bisect it: 30 mm, 35 mm, 45 mm?\n3. Draw a line of 86 mm and bisect it. How long is each half?\n4. What angle does the bisector make with the line?\n5. Why are construction lines not rubbed out?\n6. Draw a line and a point 40 mm above it. Construct the perpendicular from the point.\nAnswers:\n1. To cut into two equal parts.\n2. 45 mm, because the radius must be more than half of 70 mm, that is more than 35 mm.\n3. 43 mm.\n4. 90°.\n5. They show the method that was used.\n6. Check: arcs are seen, the angle is 90°, and the length along the perpendicular is 40 mm.",
+   "conclusion": "Fold the strip of the introduction and compare: the fold line is the perpendicular bisector. Let one student explain why the arcs from A and B must have the same radius.",
+   "assignment": "1. Draw lines of 64 mm, 100 mm and 77 mm. Bisect each and write the length of the halves.\n2. Divide a line of 120 mm into four equal parts by bisecting three times.\n3. Draw a line and two lines parallel to it, one 20 mm above and one 30 mm below. What is the distance between these two?\nAnswers:\n1. 32 mm, 50 mm, 38.5 mm.\n2. Each part is 30 mm.\n3. 20 + 30 = 50 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Bisecting a line AB",
+     "alt": "Equal arcs from A and from B cross above the line in P and below it in Q. The line PQ cuts AB in the midpoint M at a right angle."
+    },
+    {
+     "n": 2,
+     "title": "Perpendicular from a point P to a line",
+     "alt": "An arc with centre P cuts the line in A and B. Equal arcs from A and B meet below the line in Q. PQ meets the line at a right angle."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Geometric Construction",
+   "subtopic": "Dividing a line into equal parts and in a given ratio",
+   "minutes": 40,
+   "covers": [
+    "Geometric Construction"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. divide a line into any number of equal parts by construction.\n2. divide a line in a given ratio.\n3. calculate the parts and compare with the drawing.",
+   "materials": "Rulers, compasses, set squares, sharp pencils, plain paper, a strip of wood or cardboard 100 mm long.",
+   "previous_knowledge": "Students can bisect a line and draw parallel lines with set squares.",
+   "introduction": "Hold up a strip 100 mm long. Say, \"Cut this into 7 equal pieces for me. Use the ruler.\" Students calculate 100 ÷ 7 = 14.2857... and see that the ruler has no such mark. Ask, \"Then how do carpenters do it when they put seven equal bars in a window?\"",
+   "presentation": "Step 1: The idea. Explain that we draw a helping line on which equal steps are easy, and then carry these steps over to the real line with parallel lines. Show it with ruled exercise-book paper. Lay the strip slanting across eight ruled lines so that its ends touch the first and the eighth line. The lines cut it into seven equal parts.\n\nStep 2: Divide AB = 100 mm into 5 equal parts. Draw Figure 1 on the board. Do one line at a time, while students draw.\n1. Draw AB = 100 mm.\n2. From A draw a thin line at an angle of about 30°.\n3. Open the compasses to any easy length, for example 20 mm, and step off five equal lengths on it. Number the marks 1 to 5.\n4. Join mark 5 to B.\n5. Through marks 4, 3, 2 and 1 draw lines parallel to 5B. Lay a set square along 5B, put a ruler against its other side and slide the set square along the ruler.\n6. These lines cut AB into five equal parts.\nCheck: each part is 100 ÷ 5 = 20 mm.\n\nStep 3: Answer the usual questions. Must the steps be 20 mm? No, any length, but all equal. Must the angle be 30°? No, but very small angles give unclear crossings. What is the commonest mistake? The set square slips, or a student draws only four steps for five parts.\n\nStep 4: Divide in a ratio. Divide CD = 90 mm in the ratio 2:3. First calculate. Total parts = 2 + 3 = 5. One part = 90 ÷ 5 = 18 mm. The lengths are 2 x 18 = 36 mm and 3 x 18 = 54 mm. Then construct. Draw Figure 2 on the board. Step off five equal lengths on the helping line, join mark 5 to D, and draw only one parallel, through mark 2. It cuts CD in E. CE:ED = 2:3. Measure and compare with the sum.\n\nStep 5: Use it. Pairs solve the window problem. A window frame is 840 mm wide inside. Six thin bars, whose thickness we do not count, divide it into 7 equal spaces. Space = 840 ÷ 7 = 120 mm. Draw it at a small size with a line of 84 mm and seven parts. Each part is 12 mm.\n\nBoard summary:\nTo divide AB into 5 equal parts:\n1. Draw a helping line from A at about 30°.\n2. Step off 5 equal lengths on it.\n3. Join mark 5 to B.\n4. Draw parallels to 5B through marks 4, 3, 2 and 1.\n5. They cut AB into 5 equal parts.\nThe steps may have any length, but all must be equal.\nTo divide CD in the ratio 2:3: step off 2 + 3 = 5 lengths, join mark 5 to D, draw the parallel through mark 2.\nCheck by calculation: 90 mm in the ratio 2:3 gives 36 mm and 54 mm.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. How many equal steps are marked on the helping line to divide a line into 8 parts?\n2. Must the steps have the same length as the parts of AB? Explain.\n3. Calculate the parts of a line of 112 mm divided in the ratio 3:4.\n4. How are the parallel lines drawn with set square and ruler?\n5. Divide a line of 95 mm into 5 equal parts by construction. How long is each part?\n6. To divide a line in the ratio 1:4, through which mark is the parallel drawn?\nAnswers:\n1. Eight.\n2. No. They may have any length, but they must all be equal.\n3. 7 parts; 112 ÷ 7 = 16 mm; 48 mm and 64 mm.\n4. The set square is laid along the first line and slid along a ruler that is held still.\n5. 19 mm.\n6. Through mark 1 (five steps in all).",
+   "conclusion": "Return to the strip of 100 mm and seven parts. One student explains to the class how it can now be done without dividing 100 by 7.",
+   "assignment": "1. Divide a line of 110 mm into 6 equal parts by construction. Measure one part.\n2. Divide a line of 100 mm in the ratio 3:2 and check by calculation.\n3. A rope of 15 m is shared by two farmers in the ratio 2:3. Calculate each share. Draw it with a line of 150 mm.\nAnswers:\n1. About 18.3 mm.\n2. 60 mm and 40 mm.\n3. 6 m and 9 m; in the drawing 60 mm and 90 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Dividing AB into five equal parts",
+     "alt": "From A a slanting helping line carries five equal steps, numbered 1 to 5. Point 5 is joined to B, and parallel broken lines through the other points divide AB into five equal parts."
+    },
+    {
+     "n": 2,
+     "title": "Dividing CD in the ratio 2:3",
+     "alt": "A helping line from C carries five equal steps. Step 5 is joined to D, and a parallel through step 2 cuts CD in E, so that CE is two parts and ED is three parts."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Geometric Construction",
+   "subtopic": "Constructing and bisecting angles",
+   "minutes": 80,
+   "covers": [
+    "Geometric Construction"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. bisect a given angle with compasses.\n2. construct angles of 60°, 30°, 90° and 45°.\n3. construct 75° and other angles by adding and halving.\n4. copy a given angle.",
+   "materials": "Compasses, rulers, protractors for checking, sharp pencils, plain paper, board compasses or string and chalk, a sheet of paper cut as an angle.",
+   "previous_knowledge": "Students can bisect lines and construct perpendiculars.",
+   "introduction": "Cut an angle from paper. Ask, \"How can I halve it without measuring?\" A student folds one arm on the other. Then draw a big angle on the board and say, \"Now fold the board.\" Lead the class to the compasses once more.",
+   "presentation": "Step 1: Names. Revise acute (less than 90°), right (90°), obtuse (between 90° and 180°) and reflex (more than 180°). Students point with two rulers to an example of each.\n\nStep 2: Bisect an angle ABC of 70°. Draw Figure 1 on the board.\n1. With centre B draw an arc that cuts BA in P and BC in Q.\n2. With centres P and Q and one radius draw two arcs that meet in R.\n3. Join BR. It halves the angle.\nCheck with the protractor: each half is 35°.\n\nStep 3: Construct 60°. Draw a line AB. With centre A and any radius draw an arc that cuts AB in P. With the same radius and centre P cut the arc in Q. Join AQ. The angle is 60°. Ask why. Triangle APQ has three equal sides, so each of its angles is 180° ÷ 3 = 60°. Bisect it to get 30°. Bisect again to get 15°.\n\nStep 4: Construct 90° and 45°. Use the perpendicular at a point of the last lesson but one, and bisect it: 90° ÷ 2 = 45°. Students draw both and measure. An error of 1° is accepted.\nEnd of the first period.\n\nStep 5: Combine angles. Write the table on the board and let students fill the second part.\n15° = 30° ÷ 2\n45° = 90° ÷ 2\n75° = 60° + 15°\n105° = 90° + 15°\n120° = 60° + 60°\n135° = 90° + 45°\nDraw Figure 2 on the board and construct 75°. Draw the angles of 60° and 90° at the same point. Between them lie 30°. Bisect these 30°: 60° + 15° = 75°. For 120° step off the radius twice on the arc.\n\nStep 6: Copy an angle. Draw any angle with corner X. To copy it at a point Y on another line: draw an arc with centre X that cuts both arms. Draw the same arc with centre Y. Take the distance between the two cuts with the compasses and mark it on the new arc. Join Y to the mark. Carpenters use this for a roof whose angle nobody knows. Pairs test each other: one draws an angle, the other one copies it, and both check with the protractor.\n\nBoard summary:\nTo bisect angle ABC: arc from B cuts the arms in P and Q; equal arcs from P and Q meet in R; join BR.\n60°: arc from A cuts the line in P; same radius from P cuts the arc in Q; join AQ.\n30° = half of 60°. 15° = half of 30°.\n90°: perpendicular at a point. 45° = half of 90°.\n75° = 60° + 15°. 105° = 90° + 15°. 120° = 60° + 60°. 135° = 90° + 45°.\nTo copy an angle: equal arcs, carry over the distance between the arms with the compasses.\nThe radius must not change between P and Q.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. An angle of 110° is bisected. How large is each part?\n2. Which triangle explains the construction of 60°?\n3. Write how 75° and 135° are made from other angles.\n4. Construct an angle of 45°.\n5. Which of these can be made by halving a constructed angle: 15°, 20°, 22½°?\n6. In copying an angle, which two distances are taken with the compasses?\nAnswers:\n1. 55°.\n2. The equilateral triangle.\n3. 75° = 60° + 15°; 135° = 90° + 45°.\n4. Check: right angle constructed with arcs, then bisected; 45° with an error of not more than 1°.\n5. 15° (half of 30°) and 22½° (half of 45°).\n6. The radius of the arc and the distance between the two cuts on the arms.",
+   "conclusion": "Name angles quickly: 30°, 120°, 45°, 105°. For each, a student says only the plan, for example \"sixty and halve it\". The others show thumbs up or down.",
+   "assignment": "1. Construct 60°, 30° and 15° at three different points.\n2. Construct 105° and write how you did it.\n3. Draw an angle of 84° with the protractor, bisect it twice with compasses and write the size of the smallest angle.\n4. The hour hand of a clock moves from 12 to 3. Draw the angle by construction.\nAnswers:\n2. For example 90° + 15°.\n3. 84 ÷ 4 = 21°.\n4. The angle is 90°.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Bisecting angle ABC",
+     "alt": "An arc with centre B cuts BA in P and BC in Q. Equal arcs from P and Q meet in R. The line BR halves the angle."
+    },
+    {
+     "n": 2,
+     "title": "Constructing 75°",
+     "alt": "At point O the angles 60° and 90° are drawn. The 30° between them are bisected, and the red bisector makes 75° with the line."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Plain Figures",
+   "subtopic": "Constructing triangles",
+   "minutes": 80,
+   "covers": [
+    "plain figures"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name triangles by their sides and by their angles.\n2. construct a triangle from three sides.\n3. construct a triangle from two sides and the angle between them, and from one side and two angles.\n4. construct a triangle from its perimeter and the ratio of its sides.",
+   "materials": "Compasses, rulers, protractors, sharp pencils, plain paper, six sticks or straws of 3, 4, 5, 6, 8 and 12 cm for each group.",
+   "previous_knowledge": "Students can construct angles and divide a line in a given ratio.",
+   "introduction": "Give each group the straws and let them build a triangle with 3, 4 and 5 cm, and then one with 3, 4 and 8 cm. The second one cannot be closed. Ask, \"What went wrong?\" Students discover that two sides together must be longer than the third one.",
+   "presentation": "Step 1: Names. A plane figure is a flat shape with length and width only. A triangle has three sides. By sides: equilateral (three equal), isosceles (two equal), scalene (all different). By angles: acute-angled, right-angled, obtuse-angled. The three angles always add up to 180°. Write the rule of the introduction: a triangle is possible only if the two shorter sides together are longer than the longest one. 3 + 4 is less than 8, so it is not possible.\n\nStep 2: Three sides given. Construct triangle ABC with AB = 80 mm, BC = 50 mm and AC = 60 mm. Draw Figure 1 on the board.\n1. Draw the base AB = 80 mm.\n2. With centre A and radius 60 mm draw an arc.\n3. With centre B and radius 50 mm draw an arc that cuts the first one in C.\n4. Join AC and BC.\nTest first: 50 + 60 = 110, more than 80, so it is possible. Ask which arc belongs to which side, since many mix them up.\n\nStep 3: Two sides and the angle between them. AB = 70 mm, angle A = 60°, AC = 50 mm. Draw AB, construct 60° at A, mark 50 mm on the new arm, join C to B. Measure BC: about 62 mm.\nEnd of the first period.\n\nStep 4: One side and two angles. AB = 70 mm, angle A = 45°, angle B = 60°. Draw AB, construct 45° at A and 60° at B, extend the arms until they meet in C. Calculate the third angle: 180° - 45° - 60° = 75°. Check it with the protractor.\n\nStep 5: Perimeter and ratio. The perimeter of a triangle is 135 mm and its sides are in the ratio 2:3:4. Calculate: 2 + 3 + 4 = 9 parts; 135 ÷ 9 = 15 mm; sides 30 mm, 45 mm and 60 mm. In the drawing the line of 135 mm is divided into nine equal parts by the method of Week 3. Mark the points after 4 parts and after 7 parts. This cuts the line into 60 mm, 45 mm and 30 mm. The middle part becomes the base, and the two outer parts turn inward as radii until they meet. Draw Figure 2 on the board and follow the turning with your compasses. Test: 30 + 45 = 75, more than 60.\n\nStep 6: Practise and check. Students construct a triangle with sides 60 mm, 80 mm and 100 mm and measure its largest angle (90°). Ask who has watched a mason at work: masons use a 3, 4, 5 triangle to set out a right corner on the ground. 60, 80, 100 is 20 times 3, 4, 5.\n\nBoard summary:\nTriangles by sides: equilateral, isosceles, scalene. By angles: acute, right, obtuse.\nSum of the angles: 180°.\nThe two shorter sides together must be longer than the longest side.\nThree sides: draw the base; arcs with the other two sides as radii; join.\nTwo sides and the angle: base, angle, mark the second side, join.\nOne side and two angles: base, both angles, extend the arms until they meet.\nPerimeter 135 mm, ratio 2:3:4: 9 parts of 15 mm; sides 30, 45 and 60 mm.\nA triangle with sides 3, 4, 5 has a right angle.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Which of these can be sides of a triangle: (a) 30, 40, 80 (b) 50, 60, 70?\n2. What is an isosceles triangle?\n3. Two angles are 50° and 65°. Calculate the third.\n4. Construct a triangle with sides 70 mm, 60 mm and 50 mm.\n5. A perimeter is 120 mm and the ratio is 3:4:5. Calculate the sides.\n6. What kind of triangle is the one in question 5?\nAnswers:\n1. Only (b); 30 + 40 is less than 80.\n2. A triangle with two equal sides.\n3. 180 - 50 - 65 = 65°.\n4. Check: arcs are seen; sides correct to 1 mm.\n5. 12 parts of 10 mm: 30 mm, 40 mm and 50 mm.\n6. Right-angled (and scalene).",
+   "conclusion": "Show the straws 5, 12 and 6. Ask, \"Possible or not?\" (5 + 6 is less than 12: not possible.) Let students choose three straws that work and name the kind of triangle.",
+   "assignment": "1. Construct an equilateral triangle of side 55 mm and bisect one of its angles.\n2. Construct a triangle with AB = 75 mm, angle A = 30° and angle B = 90°. Measure angle C.\n3. The perimeter of a triangle is 150 mm and the sides are in the ratio 4:5:6. Calculate the sides and construct it.\n4. How could a farmer use a rope with 12 equal knots to make a right angle on the farm?\nAnswers:\n2. 60°.\n3. 15 parts of 10 mm: 40 mm, 50 mm, 60 mm.\n4. He forms a triangle with 3, 4 and 5 spaces between the knots; the angle between the sides 3 and 4 is 90°.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A triangle from three sides",
+     "alt": "The base AB is 80 mm. An arc of radius 60 mm from A and an arc of radius 50 mm from B cross in C. C is joined to A and B."
+    },
+    {
+     "n": 2,
+     "title": "A triangle from its perimeter",
+     "alt": "A line of 135 mm is divided into nine parts and marked off as 60 mm, 45 mm and 30 mm. The middle part is the base. The outer parts turn inward along broken arcs until they meet."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Plain Figures",
+   "subtopic": "Constructing quadrilaterals",
+   "minutes": 80,
+   "covers": [
+    "plain figures"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. identify the square, rectangle, parallelogram, rhombus, trapezium and kite by their properties.\n2. construct a square and a rectangle with compasses.\n3. construct a parallelogram and a rhombus.\n4. construct a trapezium from given sizes.",
+   "materials": "Compasses, rulers, protractors, sharp pencils, plain paper, four equal strips of cardboard joined with pins at the corners, a second frame with two pairs of equal strips.",
+   "previous_knowledge": "Students can construct triangles, right angles and an angle of 60°.",
+   "introduction": "Hold up the frame of four equal strips in the form of a square. Push one corner slowly. It leans over. Ask, \"The sides have not changed. Is it still a square? What has changed?\" Name the new shape, a rhombus. Push the second frame in the same way: a rectangle becomes a parallelogram.",
+   "presentation": "Step 1: The family. A quadrilateral is a plane figure with four straight sides. Its angles add up to 360°. Draw Figure 1 on the board and let students find the properties from it.\nSquare: four equal sides, four right angles.\nRectangle: opposite sides equal, four right angles.\nParallelogram: opposite sides equal and parallel, no right angles needed.\nRhombus: four equal sides; its diagonals cross at right angles.\nTrapezium: one pair of parallel sides.\nKite: two pairs of equal sides that lie next to each other.\n\nStep 2: Square of side 60 mm.\n1. Draw AB = 60 mm.\n2. Construct a perpendicular at A.\n3. With radius 60 mm and centre A mark D on it.\n4. With the same radius draw arcs from B and from D. They meet in C.\n5. Join BC and DC. Check: both diagonals are about 85 mm.\n\nStep 3: Rectangle 80 mm x 50 mm. The method is the same, but take 50 mm for AD. Then draw an arc of 80 mm from D and an arc of 50 mm from B. Diagonals: about 94 mm. If the diagonals differ, the angle at A is wrong.\nEnd of the first period.\n\nStep 4: Parallelogram with sides 80 mm and 50 mm and an angle of 60°. Draw Figure 2 on the board.\n1. Draw AB = 80 mm.\n2. Construct 60° at A and mark AD = 50 mm.\n3. From D draw an arc of radius 80 mm, and from B an arc of radius 50 mm. They meet in C.\n4. Join DC and BC.\nAsk for the other angles: 60°, 120°, 60°, 120°. Sum = 360°.\n\nStep 5: Rhombus with diagonals of 80 mm and 60 mm. Draw AC = 80 mm and bisect it in M. On the bisector mark 30 mm up (D) and 30 mm down (B). Join ABCD. Every side measures 50 mm, because half the diagonals and a side form a triangle 30, 40, 50.\n\nStep 6: Trapezium. Lower side AB = 90 mm, height 40 mm, upper side 50 mm in the middle. Draw AB. Draw a parallel line 40 mm above it. (90 - 50) ÷ 2 = 20 mm, so the upper side begins 20 mm in from the left end. Mark D and C, 50 mm apart, and join AD and BC. Measure them: about 45 mm each. Head pans and buckets have this shape when they are seen from the side.\n\nBoard summary:\nA quadrilateral has four straight sides; its angles add up to 360°.\nSquare: 4 equal sides, 4 right angles. Rectangle: opposite sides equal, 4 right angles.\nParallelogram: opposite sides equal and parallel. Rhombus: 4 equal sides, diagonals cross at 90°.\nTrapezium: one pair of parallel sides. Kite: two pairs of equal sides next to each other.\nSquare with compasses: base, perpendicular, mark the side, two arcs with the side as radius, join.\nParallelogram: base, angle, second side, arcs with the two sides as radii, join.\nRhombus from diagonals: draw one, bisect it, mark half of the other on both sides, join.\nTest for square and rectangle: equal diagonals.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Which quadrilaterals have four equal sides?\n2. State one difference between a rectangle and a parallelogram.\n3. One angle of a parallelogram is 70°. Write the other three.\n4. Construct a rectangle 70 mm x 40 mm with ruler and compasses.\n5. The diagonals of a rhombus are 60 mm and 80 mm. How long is each side?\n6. A trapezium has a lower side of 100 mm and an upper side of 60 mm in the middle. How far in does the upper side begin?\nAnswers:\n1. The square and the rhombus.\n2. A rectangle has four right angles; a parallelogram need not have any.\n3. 110°, 70°, 110°.\n4. Check: arcs seen; both diagonals about 81 mm.\n5. 50 mm.\n6. (100 - 60) ÷ 2 = 20 mm.",
+   "conclusion": "Describe a figure without its name: \"I have four equal sides, and I lean.\" Students name it. Do the same for the kite, trapezium and rectangle.",
+   "assignment": "1. Construct a square of side 45 mm and measure its diagonals.\n2. Construct a rhombus of side 50 mm with one angle of 60°. Measure the shorter diagonal.\n3. Construct a kite with sides 40 mm and 70 mm and a cross diagonal of 50 mm.\n4. A gate is a rectangle of four strips and leans over after a year. How can a carpenter stop it from leaning? Explain with triangles.\nAnswers:\n1. About 64 mm each.\n2. 50 mm.\n4. By a strip along a diagonal; it divides the gate into two triangles, and a triangle cannot change its shape.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six quadrilaterals",
+     "alt": "Square, rectangle, parallelogram, rhombus, trapezium and kite. Equal sides carry the same marks, right angles have small squares, and the two parallel sides of the trapezium have arrow marks. The diagonals of the rhombus cross at a right angle."
+    },
+    {
+     "n": 2,
+     "title": "Constructing a parallelogram",
+     "alt": "AB is 80 mm. At A stands an angle of 60 degrees with AD of 50 mm. An arc of 80 mm from D and an arc of 50 mm from B cross in C."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Plain Figures",
+   "subtopic": "Regular polygons: hexagon, octagon and pentagon",
+   "minutes": 80,
+   "covers": [
+    "plain figures"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define a regular polygon and name polygons from five to eight sides.\n2. calculate the angle at the centre and the interior angle of a regular polygon.\n3. construct a hexagon in a circle.\n4. construct an octagon in a square and a pentagon in a circle.",
+   "materials": "Compasses, rulers, protractors, plain paper, sharp pencils, a hexagonal nut or a pencil with six sides, a piece of ceiling or floor tile if it has a polygon pattern.",
+   "previous_knowledge": "Students can construct triangles, quadrilaterals and bisectors.",
+   "introduction": "Pass round a nut and a six-sided pencil. Ask, \"Why six sides? Why not three or a hundred?\" Take ideas. A nut with three sides needs a big turn of the spanner each time, and one with very many sides slips. Six is a good middle.",
+   "presentation": "Step 1: Names. A polygon is a plane figure with three or more straight sides. A regular polygon has all sides equal and all angles equal. Names: pentagon 5, hexagon 6, heptagon 7, octagon 8. Ask whether a rectangle is regular (no, the sides differ) and whether a square is (yes).\n\nStep 2: Two useful sums. Join the corners of a regular polygon to the centre of its circle.\nAngle at the centre = 360° ÷ number of sides.\nInterior angle = 180° - angle at the centre.\nPentagon: 360 ÷ 5 = 72°; 180 - 72 = 108°.\nHexagon: 360 ÷ 6 = 60°; 180 - 60 = 120°.\nOctagon: 360 ÷ 8 = 45°; 180 - 45 = 135°.\nStudents calculate for a polygon with 10 sides: 36° and 144°.\n\nStep 3: Hexagon in a circle of radius 40 mm. Draw Figure 1 on the board, left side. Draw the circle and keep the compasses at 40 mm. Begin at any point and step off the radius round the circle. It fits exactly six times. Join the points. The side equals the radius: 40 mm. Ask why. The angle at the centre is 60°, so each of the six triangles is equilateral. If the sixth step misses the starting point, the opening of the compasses has changed.\nEnd of the first period.\n\nStep 4: Octagon in a square of 80 mm. Draw Figure 1, right side.\n1. Draw a square of side 80 mm and its diagonals. They cross in O.\n2. Open the compasses from a corner to O (about 57 mm).\n3. With this radius and each corner as centre draw an arc that cuts the two sides next to that corner.\n4. The eight cuts are the corners of the octagon. Join them across the corners of the square.\nCheck: all eight sides are equal, about 33 mm. Carpenters use this to make a square post round: first eight sides, then a circle.\n\nStep 5: Pentagon in a circle of radius 40 mm. Draw Figure 2 on the board. Draw the circle and one radius upward. With the protractor mark angles of 72° one after the other at the centre. The five radii cut the circle in the five corners. Join them. Each side is about 47 mm. The method works for every regular polygon: only the angle at the centre changes. Let the fast students try a polygon with nine sides (40°).\n\nStep 6: Compare. Students measure the sides of their three polygons and write the largest difference between two sides of one polygon. Less than 1 mm is very good. Then they darken the figures and write the names.\n\nBoard summary:\nA polygon has three or more straight sides. A regular polygon has equal sides and equal angles.\nPentagon 5, hexagon 6, heptagon 7, octagon 8 sides.\nAngle at the centre = 360° ÷ number of sides.\nInterior angle = 180° - angle at the centre.\nPentagon 72° and 108°; hexagon 60° and 120°; octagon 45° and 135°.\nHexagon in a circle: step off the radius six times. Side = radius.\nOctagon in a square: radius = half of the diagonal; arcs from the four corners; join the cuts.\nAny polygon in a circle: divide the 360° at the centre into equal angles, join the points.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. What is a regular polygon?\n2. Calculate the angle at the centre of a regular polygon with 9 sides.\n3. Calculate the interior angle of a regular polygon with 12 sides.\n4. How long is the side of a regular hexagon in a circle of radius 35 mm?\n5. Construct a regular hexagon in a circle of radius 30 mm.\n6. Which radius is used for the arcs when an octagon is constructed in a square?\nAnswers:\n1. A plane figure whose sides are all equal and whose angles are all equal.\n2. 360 ÷ 9 = 40°.\n3. 360 ÷ 12 = 30°; 180 - 30 = 150°.\n4. 35 mm.\n5. Check: six equal sides of 30 mm; arcs are seen.\n6. Half of the diagonal of the square.",
+   "conclusion": "Go back to the nut. Let a student explain how to mark a hexagon on the round end of a rod of 20 mm diameter with dividers (open them to 10 mm and step off six times).",
+   "assignment": "1. Construct a hexagon with sides of 45 mm and draw its three long diagonals. How many equilateral triangles do you see?\n2. Construct a regular polygon with 10 sides in a circle of radius 50 mm.\n3. Construct an octagon in a square of 60 mm.\n4. Find three things with a polygon shape in your area and name the polygon.\nAnswers:\n1. Six.\n2. The angle at the centre is 36°; each side is about 31 mm.\n3. Each side is about 25 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A hexagon and an octagon",
+     "alt": "Left: a circle with the radius stepped off six times; the points are joined to a hexagon. Right: a square with its diagonals; four arcs through the middle O cut the sides in eight points, which are joined to an octagon."
+    },
+    {
+     "n": 2,
+     "title": "A pentagon in a circle",
+     "alt": "A circle with five radii that make angles of 72 degrees at the centre. The five points on the circle are joined to a regular pentagon."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Plain Figures",
+   "subtopic": "Circles in and round triangles, and tangents",
+   "minutes": 80,
+   "covers": [
+    "plain figures"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the parts of a circle.\n2. construct the circle through the three corners of a triangle.\n3. construct the circle that touches the three sides of a triangle.\n4. construct the tangent at a point on a circle.",
+   "materials": "Compasses, rulers, set squares, sharp pencils, plain paper, a tin or cup to draw round, a broken plate or a cardboard piece of a circle.",
+   "previous_knowledge": "Students can bisect lines and angles and construct triangles.",
+   "introduction": "Draw round a cup and hide the cup. Ask, \"Where is the centre of this circle? How can I find it?\" Then hold up the piece of a broken plate. \"A museum in Jos wants to know how large the whole plate was. Can we help?\"",
+   "presentation": "Step 1: Parts of a circle. Draw Figure 1 on the board and revise. Radius, diameter, chord, arc, sector, segment and circumference. The new word is tangent: a straight line that touches the circle at one point and does not cut it. It is at right angles to the radius at that point. A road is a tangent to the wheel that rolls on it.\n\nStep 2: Circle through three corners (circumscribed circle). Take the triangle AB = 80 mm, BC = 60 mm, AC = 100 mm. Bisect two of its sides with compasses. The bisectors meet in O. O is equally far from A, B and C. Put the point on O, open to A and draw the circle. It passes through B and C. Radius: 50 mm. In this triangle there is a right angle at B, so O lies exactly in the middle of AC. In other triangles O lies inside or outside, as in Figure 2. Draw Figure 2 on the board.\n\nStep 3: The broken plate. Mark any three points on the edge of the piece, join them to two chords, bisect both chords. The bisectors meet in the centre of the whole plate. Groups do it with a piece of cardboard circle and measure the diameter. The same way finds the centre of the circle drawn round the cup.\nEnd of the first period.\n\nStep 4: Circle that touches three sides (inscribed circle). Use the same triangle 80, 60, 100. Bisect two of its angles. The bisectors meet in I. From I draw a perpendicular to one side. Its foot is the point where the circle touches. With I as centre and this distance as radius draw the circle. Its radius is 20 mm. Draw Figure 3 on the board; it shows the same method in another triangle. Ask, \"Which bisectors for which circle?\" Sides for the outside circle, angles for the inside circle.\n\nStep 5: Tangent at a point. Draw a circle of radius 30 mm with centre O and mark a point P on it. Draw OP and extend it beyond P. Construct the perpendicular at P. This is the tangent. Check with the set square: 90°. Uses: a belt leaves a pulley along a tangent, a straight edge runs smoothly into a rounded corner.\n\nStep 6: Where are they used? Ask for examples of circles inside or round shapes: the largest round table top from a triangular piece of board (inscribed), a round box for a triangular object (circumscribed). Students darken the results and keep thin construction lines.\n\nBoard summary:\nParts: centre, radius, diameter, chord, arc, sector, segment, circumference, tangent.\nA tangent touches the circle at one point and is at 90° to the radius there.\nCircumscribed circle: passes through the corners. Bisect two SIDES; the bisectors meet in the centre O; radius OA.\nInscribed circle: touches the sides. Bisect two ANGLES; the bisectors meet in the centre I; radius = perpendicular from I to a side.\nTo find the centre of a circle: draw two chords and bisect them.\nTriangle 60, 80, 100 mm: outside circle radius 50 mm, inside circle radius 20 mm.\nTangent at P: draw OP, construct the perpendicular at P.\nDrawings: Figures 1, 2 and 3.",
+   "evaluation": "1. What is a tangent?\n2. What angle is there between a tangent and the radius at the point of touch?\n3. Which lines are bisected to construct (a) the circumscribed circle (b) the inscribed circle?\n4. How do you find the centre of a circle drawn round a tin?\n5. Construct a triangle with sides 60 mm, 60 mm and 60 mm and its circumscribed circle. Measure the radius.\n6. Which circle gives the largest round piece that can be cut from a triangular board?\nAnswers:\n1. A straight line that touches a circle at one point only.\n2. 90°.\n3. (a) two sides (b) two angles.\n4. Draw two chords and bisect them; the bisectors meet in the centre.\n5. About 35 mm.\n6. The inscribed circle.",
+   "conclusion": "Hold up the plate piece again. A student gives the museum the answer and explains the method in three sentences. The class corrects the words chord, bisect and centre.",
+   "assignment": "1. Construct a triangle with sides 70 mm, 80 mm and 90 mm and its inscribed circle.\n2. Draw round a cup. Find its centre by construction and measure the diameter. Check with a ruler on the cup.\n3. Draw a circle of radius 25 mm and tangents at both ends of a diameter. What do you notice about the two tangents?\nAnswers:\n1. The radius is about 22 mm.\n3. They are parallel and 50 mm apart.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Parts of a circle",
+     "alt": "A circle with its centre, radius, diameter, chord, arc, sector, segment, circumference and a tangent, each with its name."
+    },
+    {
+     "n": 2,
+     "title": "Circle through the corners of a triangle",
+     "alt": "Triangle ABC with a red circle through its three corners. The broken perpendicular bisectors of the sides meet in the centre O."
+    },
+    {
+     "n": 3,
+     "title": "Circle that touches the sides of a triangle",
+     "alt": "Triangle ABC with a red circle inside that touches all three sides. The broken bisectors of the angles meet in the centre I; a perpendicular from I to one side is the radius."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Plain Figures",
+   "subtopic": "Enlarging and reducing plane figures",
+   "minutes": 40,
+   "covers": [
+    "plain figures"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain enlargement, reduction and ratio of sides.\n2. calculate the new sizes of a figure.\n3. enlarge a figure by radiating lines from a point.\n4. enlarge a free shape with a grid of squares.",
+   "materials": "Rulers, compasses, set squares, plain and squared paper, a small picture or badge drawn by the teacher, a torch.",
+   "previous_knowledge": "Students can draw parallel lines, divide a line in a ratio and construct polygons.",
+   "introduction": "Hold a cardboard triangle between a torch (or the light of a phone) and the wall. Keep the card parallel to the wall. Move it nearer to the light. The shadow grows. Ask, \"What has changed: the sides or the angles?\" Let a student compare a corner of the shadow with the corner of the card.",
+   "presentation": "Step 1: Meaning. To enlarge is to draw a figure bigger, and to reduce is to draw it smaller, without changing its shape. The angles stay the same. All sides change in the same ratio. This is the difference from stretching: a face that is only pulled wider is no longer the same face.\n\nStep 2: Calculate. A triangle has sides 30, 40 and 50 mm. Enlarge it in the ratio 3:2, new to old. Factor = 3 ÷ 2 = 1.5. New sides: 30 x 1.5 = 45 mm, 40 x 1.5 = 60 mm, 50 x 1.5 = 75 mm. Reduce the same triangle in the ratio 1:2: 15, 20 and 25 mm. Students calculate a rectangle of 60 mm x 45 mm reduced in the ratio 2:3. (40 mm x 30 mm.) Always ask first: Must the answer be larger or smaller?\n\nStep 3: Radiating lines. Draw Figure 1 on the board. Enlarge the four-sided figure ABCD in the ratio 2:1.\n1. Choose a point O outside the figure.\n2. Draw thin lines from O through A, B, C and D and extend them.\n3. Measure OA and mark A' so that OA' = 2 x OA. Do the same for B, C and D.\n4. Join A'B'C'D'. Its sides are parallel to the old ones and twice as long.\nFor the ratio 1:2 mark the points halfway between O and the corners. Students do it with a triangle and compare the sides and the angles.\n\nStep 4: Grid method. Curved shapes, such as a leaf or a badge, have no corners. Draw a grid of 5 mm squares over the small picture, and a grid of 10 mm squares on the new paper, with the same number of squares. Letter the columns and number the rows. Copy square by square what passes through each. The picture is twice as long and twice as wide. Sign writers and mural painters work like this on walls.\n\nStep 5: What happens to the area? A rectangle of 20 mm x 30 mm has an area of 600 mm². Enlarged 2:1 it is 40 mm x 60 mm with an area of 2,400 mm². That is 4 times as much, not twice. Ask how much more paint a painter needs when he makes a sign three times as long and three times as high. (9 times.)\n\nBoard summary:\nEnlarge: draw larger. Reduce: draw smaller. The shape and the angles stay the same.\nAll sides change in the same ratio.\nNew length = old length x factor. Ratio 3:2 (new to old) means factor 1.5.\nTriangle 30, 40, 50 mm enlarged 3:2 gives 45, 60, 75 mm.\nRadiating lines: choose O, draw lines from O through the corners, mark the new distances from O, join.\nGrid method: small squares on the old picture, larger squares on the new paper, copy square by square.\nSides 2 times as long: area 4 times as large.\nDrawing: enlargement from a point (Figure 1).",
+   "evaluation": "1. What stays the same when a figure is enlarged?\n2. A triangle has sides 40, 60 and 80 mm. Calculate the sides after reduction in the ratio 1:4.\n3. A square of side 50 mm is enlarged in the ratio 6:5. How long is the new side?\n4. In the method of radiating lines OA = 35 mm. Where is A' for the ratio 3:1?\n5. Which method is good for a curved shape?\n6. A poster is made twice as long and twice as wide. How many times larger is its area?\nAnswers:\n1. The shape and the angles.\n2. 10, 15 and 20 mm.\n3. 50 x 6 ÷ 5 = 60 mm.\n4. 105 mm from O on the line OA.\n5. The grid method.\n6. 4 times.",
+   "conclusion": "Draw a small house of 20 mm x 20 mm with a roof on the board. Three students in turn give the measurements for ratios 2:1, 5:1 and 1:2, and the class checks.",
+   "assignment": "1. Enlarge a triangle with sides 30, 35 and 40 mm in the ratio 2:1 from a point O.\n2. Draw a leaf on 5 mm squares and enlarge it with 10 mm squares.\n3. A photograph is 90 mm x 60 mm. A frame maker wants it 150 mm long. Calculate the factor and the new width.\nAnswers:\n1. The new sides are 60, 70 and 80 mm.\n3. Factor = 150 ÷ 90 = 5/3; width = 60 x 5/3 = 100 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Enlargement 2:1 from a point O",
+     "alt": "Thin lines run from O through the corners of a small four-sided figure ABCD. At twice the distance from O lie the corners A', B', C', D' of a larger figure of the same shape with parallel sides."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Drawing Practice",
+   "subtopic": "Joining lines with arcs and drawing a gasket",
+   "minutes": 80,
+   "covers": [
+    "drawing practice"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. round off a right-angled corner with a given radius.\n2. join two lines that meet at any angle with an arc.\n3. calculate the centres of holes from given sizes.\n4. draw and dimension a gasket.",
+   "materials": "Drawing boards, T-squares, set squares, compasses, A4 paper with border and title block, pencils, thick cardboard and scissors, a real gasket, washer or rubber seal if available.",
+   "previous_knowledge": "Students can draw tangents, bisect, construct parallel lines, lay out a sheet and dimension circles and arcs.",
+   "introduction": "Pass round two cardboard cards, one with sharp corners and one with round corners. Let students press the corners gently into the palm. Ask where they have seen round corners: phones, tables for small children, bank cards, machine parts. Ask, \"Why does the maker spend extra time on them?\" (Safer, do not bend or crack so easily, easier to clean.)",
+   "presentation": "Step 1: The principle. A line runs smoothly into an arc when the line is a tangent to the arc. So the centre of the arc must be exactly one radius away from both lines. To find it, draw a parallel to each line at the distance of the radius. Where the parallels cross is the centre.\n\nStep 2: Right-angled corner with R = 20 mm. Draw Figure 1 on the board, left side.\n1. Draw two lines at a right angle that meet in A.\n2. With centre A and radius 20 mm cut both lines in P and Q. These are the points where the arc will begin and end.\n3. With centres P and Q and the same radius draw two arcs that meet in O.\n4. With centre O and radius 20 mm draw the arc from P to Q. Darken the arc first, then the lines up to P and Q.\n\nStep 3: Corner of any angle. Draw the right side of Figure 1. The lines meet at 60°. Draw parallels inside the corner, 20 mm away from each line. They cross in O. From O drop perpendiculars to both lines; their feet are P and Q. Draw the arc. Students try it with an angle of their own.\nEnd of the first period.\n\nStep 4: The gasket. A gasket is a thin flat piece of soft material that is pressed between two metal parts, so that no oil, water or gas can escape. Draw Figure 2 on the board. Sizes: 120 mm x 70 mm, corners R15, a hole Ø40 in the middle, four holes Ø10 whose centres are the centres of the corner arcs.\nCalculate before drawing. Distance between the small holes along the length = 120 - 15 - 15 = 90 mm; across = 70 - 15 - 15 = 40 mm. Layout on 277 mm x 170 mm: left margin (277 - 120) ÷ 2 = 78.5 mm, lower margin (170 - 70) ÷ 2 = 50 mm.\n\nStep 5: Order of drawing. Thin rectangle; both centre lines; lines 15 mm inside the edges for the centres of the holes; circles Ø40 and Ø10 with centre lines; corner arcs; dark arcs and circles; dark straight lines; dimensions; title GASKET. Go round and look at the joints. A small step or bend where the line meets the arc shows a wrong centre.\n\nStep 6: Make it. Groups lay a copy on cardboard, cut it out and prick the centres of the holes. Lay the gaskets of two groups on each other. If the holes meet, both drawings are right. Keep the scissors away from the drawing board, and pass them handle first.\n\nBoard summary:\nA line joins an arc smoothly when it is a tangent to the arc.\nThe centre of the arc lies one radius away from both lines.\nRight-angled corner: arc from A gives P and Q; arcs from P and Q meet in O; draw the arc with centre O.\nAny corner: two parallels at the distance R meet in O; perpendiculars from O give P and Q.\nDarken arcs first, then straight lines.\nA gasket is a flat soft piece between two metal parts that stops oil, water or gas from escaping.\nHole distance = length - 2 x R. 120 - 30 = 90 mm; 70 - 30 = 40 mm.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Where does the centre of an arc lie that joins two lines smoothly?\n2. What is the use of a gasket?\n3. A plate is 100 mm x 80 mm with corners R12. Holes lie at the centres of the corner arcs. Calculate the distances between the holes.\n4. Why are arcs darkened before the straight lines?\n5. Draw a right-angled corner and round it with R = 15 mm.\n6. Name two products with rounded corners and give the reason.\nAnswers:\n1. One radius away from both lines, where the two parallels cross.\n2. It is pressed between two parts and stops oil, water or gas from escaping.\n3. 100 - 24 = 76 mm and 80 - 24 = 56 mm.\n4. A straight line is easily joined to an arc, but an arc is hard to join to a finished line.\n5. Check: P and Q are 15 mm from the corner; no step at the joints.\n6. For example a phone and a table: they are safer to touch and do not break easily at the corners.",
+   "conclusion": "Put the cardboard gaskets of all groups on one pencil through the same hole and hold them up to the light. Praise the class for exact work: this is how parts from different workshops fit together.",
+   "assignment": "1. Draw a rectangle 90 mm x 60 mm and round its corners with R = 10 mm.\n2. Draw two lines at 120° and join them with an arc of R = 25 mm.\n3. Design a key holder of cardboard, 100 mm x 50 mm, with rounded corners and three holes Ø8 at equal distances on the centre line. Calculate the distance of the holes if the first and the last lie 20 mm from the ends.\nAnswers:\n3. 100 - 20 - 20 = 60 mm between the first and the last; 60 ÷ 2 = 30 mm between neighbouring holes.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Rounding off two corners",
+     "alt": "Left: a right-angled corner A. Arcs give the points P and Q and the centre O; a red arc joins the two lines. Right: a corner of 60 degrees. Two broken parallels cross in the centre O, and perpendiculars to the lines give P and Q."
+    },
+    {
+     "n": 2,
+     "title": "A gasket",
+     "alt": "A flat plate 120 mm by 70 mm with corners of radius 15 mm, a round hole of 40 mm diameter in the middle and four holes of 10 mm diameter at the centres of the corner arcs, 90 mm and 40 mm apart."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Woodwork Machines",
+   "subtopic": "Sawing machines",
+   "minutes": 40,
+   "covers": [
+    "Woodwork Machines"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. distinguish between hand tools, portable power tools and fixed machines.\n2. identify the circular saw bench, the band saw and the jig saw and state their uses.\n3. name the main parts of a circular saw bench and their functions.\n4. state six safety rules for sawing machines.",
+   "materials": "Pictures or board drawings of the machines, a tenon saw and a coping saw, a circle of cardboard with cut teeth on a pencil, a loop of paper tape over two tins as model band saw.",
+   "previous_knowledge": "Students know woodwork hand tools and their safe use from JSS 1, and first aid.",
+   "introduction": "Turn the cardboard saw blade on the pencil and let students describe the movement. Then put the hand saw beside it. Ask, \"A carpenter must cut 200 strips of wood today. What does the hand saw waste that the round saw does not?\" Lead to the back stroke: the hand saw returns without cutting, while the round one cuts all the time.",
+   "presentation": "Step 1: Three levels. Hand tools use the strength of the arm. Portable power tools are held in the hand and driven by a motor, for example a jig saw, a hand drilling machine, a sander. Fixed machines stand on the floor and the wood is moved to them. Machines work faster, need less effort and give equal pieces. They also cost much, need electricity, make noise and dust, and can injure a person in a moment.\n\nStep 2: Circular saw bench. Draw Figure 1 on the board and name the parts with their functions.\nBlade: a round steel disc with teeth, turned by a motor.\nTable: carries the wood.\nFence: guides the wood for straight cuts of equal width.\nGuard: covers the upper part of the blade.\nRiving knife: stands behind the blade and keeps the cut open, so that the wood does not grip the blade and fly back.\nPush stick: pushes the last part of the wood, so that the hands stay away.\nUse: straight cuts along and across the grain, large boards.\n\nStep 3: Band saw. Draw Figure 2 on the board and show it with the paper loop on two tins. The blade is an endless steel band with teeth. It runs over two wheels, one above and one below the table, and always cuts downward. The guide holds the blade straight just above the work. Use: curves, thick wood and logs.\n\nStep 4: Jig saw. This portable saw has a short, narrow blade that moves up and down quickly. It cuts curves and holes in thin boards. To begin a hole in the middle of a board, a starting hole is drilled first. Compare: coping saw by hand, jig saw by motor.\n\nStep 5: Safety. Read this and let students find the mistakes: \"Audu has a long shirt. He takes off the guard to see better, pushes a short piece with his fingers and talks to Bisi. He clears the chips with his hand while the blade is turning.\" Write the rule for every mistake. Explain that in school only trained adults work with these machines and students stand behind a line on the floor. Let students look for the emergency stop switch in any workshop they visit.\n\nBoard summary:\nHand tools: driven by the arm. Portable power tools: held in the hand, driven by a motor. Fixed machines: stand on the floor.\nCircular saw bench: straight cuts. Parts: blade, table, fence, guard, riving knife, push stick.\nThe fence guides the wood. The guard covers the blade. The riving knife keeps the cut open.\nBand saw: endless band over two wheels; curves and thick wood.\nJig saw: short blade moving up and down; curves in thin boards.\nSafety:\n1. Only trained persons work the machine.\n2. Keep the guard in place.\n3. Use a push stick.\n4. Wear goggles, ear muffs and a mask; no loose clothes.\n5. Switch off and wait before you clean or adjust.\n6. Never talk to a person at a machine.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. State two advantages and one disadvantage of machines compared with hand tools.\n2. What is the function of (a) the fence (b) the riving knife?\n3. Which machine cuts curves in thick wood?\n4. What must be done before a hole is sawn in the middle of a board with a jig saw?\n5. Why is a push stick used?\n6. State three safety rules for sawing machines.\nAnswers:\n1. Advantages: faster, less effort, equal pieces (any two). Disadvantage: expensive, needs electricity, noise, dust or danger (any one).\n2. (a) It guides the wood for a straight cut. (b) It keeps the cut open so that the wood does not grip the blade and fly back.\n3. The band saw.\n4. A starting hole must be drilled.\n5. To keep the hands away from the blade.\n6. Any three from the board summary.",
+   "conclusion": "Name a job and let students choose the machine: a long straight plank (circular saw), a rocking-chair curve (band saw), a letter cut out of thin plywood (jig saw). Ask for the safety rule that matters most in each case.",
+   "assignment": "1. Draw the circular saw bench and label five parts.\n2. Write a table with the machines circular saw, band saw and jig saw and the columns Movement of the blade and Use.\n3. Visit a sawmill or furniture workshop with an adult and stay outside the working area. Write the names of the machines you see and the protection the workers wear.\nAnswers:\n2. Circular saw: turns round, straight cuts. Band saw: runs in a loop, downward at the table, curves and thick wood. Jig saw: up and down, curves in thin boards.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Circular saw bench from the side",
+     "alt": "A round saw blade comes up through a table above a motor. A red guard covers the blade, a riving knife stands behind it, a fence runs along the table, and a push stick pushes the wood towards the blade."
+    },
+    {
+     "n": 2,
+     "title": "Band saw",
+     "alt": "An endless saw band runs over an upper and a lower wheel. On the right it passes down through a guide and a table, where it cuts the wood."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Woodwork Machines",
+   "subtopic": "Planing machine, wood lathe and drilling machine; care of machines",
+   "minutes": 40,
+   "covers": [
+    "Woodwork Machines"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state the function of the planing machine, wood lathe, drilling machine and sander.\n2. name the main parts of a planer and of a wood lathe.\n3. put the machines in the right order for making a product.\n4. describe the daily care of woodwork machines.",
+   "materials": "A turned chair leg, bowl or pestle, a rough and a planed piece of wood, wood shavings, board drawings of the machines, a pencil and a strip of paper.",
+   "previous_knowledge": "Students know sawing machines and the safety rules for them.",
+   "introduction": "Show the round chair leg and a square post. Ask, \"How did the square post become round and equal all along?\" Wrap a strip of paper round a pencil, turn the pencil quickly and hold a biro against it. A clean ring appears. Say, \"You have just seen the secret of the lathe: the work turns and the tool stands still.\"",
+   "presentation": "Step 1: Planing machine. Draw Figure 1 on the board. In the surface planer a turning cutter block with two or more knives sits between two tables. The table in front (infeed) is a little lower than the one behind (outfeed). The difference is the thickness that is cut off, for example 1 mm. Calculate: a board of 28 mm must become 24 mm. With 1 mm each time it passes 4 times. The fence at the side gives a true right angle. The thicknesser is a second kind; it gives the board the same thickness everywhere.\n\nStep 2: Wood lathe. Draw Figure 2 on the board. The headstock turns the work. The tailstock holds its other end. The bed carries both. The tool rest supports the chisel. The worker presses the turning chisel on the rest and moves it slowly along the work. Products: table legs, bowls, handles of tools, pestles, drumsticks. In the wood lathe the work turns; in the sawing machine the blade turns. Let students say this difference in their own words.\n\nStep 3: Drilling, mortising and sanding. The drilling machine makes round holes. The mortiser makes square holes for joints with a drill inside a square hollow chisel. The sander rubs the wood smooth with a moving belt or disc of sandpaper. Portable forms of drill and sander are common in small shops.\n\nStep 4: From log to stool. Write the machines on the board without order: sander, planer, circular saw, lathe, drilling machine. Students put them in order for a stool with round legs. Answer: circular saw (cut to size), planer (flat and true), lathe (legs), drilling machine (holes for the legs), sander (smooth). Varnish follows by hand.\n\nStep 5: Care. Every day: switch off at the wall, remove dust and chips with a brush, wipe the tables. Every week: oil or grease moving parts as the maker says, check belts and cables. When needed: sharpen or change blades (a trained person, with the plug pulled out). Never force a blunt blade. It burns the wood, overloads the motor and causes accidents. Dust on the motor can start a fire. All goggles are cleaned and hung up at the end.\n\nBoard summary:\nPlaning machine: a turning cutter block makes wood flat and smooth. Surface planer: infeed table, cutter block, outfeed table, fence, guard. Thicknesser: equal thickness.\nWood lathe: the work turns, the chisel is held on the rest. Parts: headstock, tailstock, bed, tool rest. Products: legs, bowls, handles.\nDrilling machine: round holes. Mortiser: square holes. Sander: smooth surfaces.\nOrder for a stool: saw, planer, lathe, drill, sander.\nNumber of cuts = thickness to be removed ÷ depth of one cut.\nCare: switch off, brush off dust, oil moving parts, check belts and cables, keep blades sharp.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Which machine makes (a) a round table leg (b) a flat surface (c) a square hole?\n2. What is the main difference between the wood lathe and the circular saw?\n3. Name three parts of a wood lathe.\n4. A board is 32 mm thick and must be 26 mm. The planer takes off 2 mm at a time. How many cuts are needed?\n5. Why is a blunt blade dangerous?\n6. State two daily care jobs for a woodwork machine.\nAnswers:\n1. (a) wood lathe (b) planing machine (c) mortiser.\n2. In the lathe the work turns; in the circular saw the blade turns.\n3. Any three: headstock, tailstock, bed, tool rest.\n4. (32 - 26) ÷ 2 = 3 cuts.\n5. It needs more force, overloads the motor, burns the wood and may throw the work back.\n6. Any two: switch off, brush off dust and chips, wipe the tables, check cables.",
+   "conclusion": "Mix cards with machines, parts and products on the table. Students build groups of three that belong together, such as lathe, tailstock, bowl.",
+   "assignment": "1. Draw the wood lathe and label four parts.\n2. Write the machines you would need to make a wooden tray with a round hole at each end as a grip, in the right order.\n3. A thicknesser takes 1.5 mm at each pass. A board of 40 mm must become 31 mm. Calculate the number of passes.\n4. Explain why dust must be removed from a workshop every day. Give three reasons.\nAnswers:\n2. For example: circular saw, planer, drilling machine, jig saw for a long grip, sander.\n3. (40 - 31) ÷ 1.5 = 6 passes.\n4. It can catch fire, harms the lungs, makes the floor slippery and blocks machines (any three).",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How a surface planer works",
+     "alt": "Side view, step enlarged. A board moves to the right from the lower infeed table over a turning cutter block with knives to the higher outfeed table. The knives take off a thin layer from its lower side."
+    },
+    {
+     "n": 2,
+     "title": "Wood lathe",
+     "alt": "On a long bed stand a headstock on the left and a tailstock on the right. Between them a round piece of wood is held and turned. A tool rest stands in front of it."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Metalwork Machines",
+   "subtopic": "Drilling machine and grinding machine",
+   "minutes": 80,
+   "covers": [
+    "Metalwork Machines"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. label the main parts of a pillar drilling machine.\n2. describe the steps for drilling a hole in metal.\n3. state the uses of a bench grinder and its safety rules.\n4. explain why the speed of a drill changes with its diameter.",
+   "materials": "Twist drills of different sizes, centre punch, hammer, clamp or machine vice, scrap metal plate, hand drill, goggles, a board drawing of the drilling machine, a small can of water.",
+   "previous_knowledge": "In JSS 1 students used metalwork hand tools, marked centres with a punch and used the hacksaw.",
+   "introduction": "Pass round a twist drill. Ask students to find the part that cuts. Many point to the long spiral. Let them feel the two edges at the tip (carefully). Ask, \"What then is the spiral for?\"",
+   "presentation": "Step 1: Pillar drilling machine. Draw Figure 1 on the board and explain from top to bottom. The motor drives the spindle through a belt on stepped pulleys, which allow several speeds. The spindle carries the chuck, which grips the drill. The feed handle brings the drill down. The table carries the work and can be moved up and down on the column. The base stands on the floor. The bench drilling machine is the same with a short column.\n\nStep 2: The twist drill. The cutting edges at the point cut the metal. The spiral grooves (flutes) carry the chips out of the hole. The shank is held by the chuck. Answer the question of the introduction.\n\nStep 3: Drill a hole of 8 mm. Teach the order. The teacher or a trained worker does it at the machine; students do it with the hand drill on scrap metal.\n1. Mark the centre and punch it.\n2. Fix the work in a machine vice or with clamps, never with the hand. The drill can catch the plate and spin it like a knife.\n3. Put the drill in the chuck, tighten it and take out the chuck key.\n4. Wear goggles, tie back hair, no gloves.\n5. Choose the speed: a small drill turns fast, a large drill turns slowly, because the outer edge of a large drill travels a longer way in each turn.\n6. Bring the drill down gently, use cutting fluid for steel, lift now and then to clear chips.\n7. Press less when the drill comes through.\n8. Switch off, wait, remove chips with a brush, smooth the edge of the hole.\nEnd of the first period.\n\nStep 4: A little sum. In one turn the edge of a drill travels a circle: 3.14 x diameter. For 5 mm: 3.14 x 5 = 15.7 mm. For 20 mm: 3.14 x 20 = 62.8 mm, four times as far. For the same cutting speed it must turn four times more slowly. If the small drill makes 1,200 turns in a minute, the large one makes 1,200 ÷ 4 = 300.\n\nStep 5: Bench grinder. Draw Figure 2 on the board. An electric motor turns two wheels made of hard grains, one rough and one fine. Uses: sharpening drills and chisels, removing rough edges. The rest stands close to the wheel, with a gap of not more than about 3 mm, so that the work is not pulled in.\n\nStep 6: Rules for grinding. Wear goggles even if there is a shield. Stand a little to the side when the machine starts, because a cracked wheel can burst. Use the front of the wheel, not its side. Dip the tool in water often; if it gets too hot, it loses its hardness. Never grind soft metal or wood on it.\n\nBoard summary:\nPillar drilling machine: motor, belt and pulleys, spindle, chuck, feed handle, table, column, base.\nTwist drill: cutting edges cut, flutes carry out the chips, shank is held in the chuck.\nTo drill: mark and punch, clamp the work, fix the drill, remove the chuck key, goggles on, choose the speed, feed gently, brush off chips.\nSmall drill: high speed. Large drill: low speed.\nWay of the edge in one turn = 3.14 x diameter.\nBench grinder: sharpens tools and removes rough edges. Parts: motor, wheels, guards, eye shields, tool rests.\nSafety: goggles, no gloves at the drill, work clamped, stand to the side of the grinder at the start, cool the tool in water.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Which part of the drilling machine (a) grips the drill (b) carries the work?\n2. What is the work of the flutes?\n3. Why must the work be clamped?\n4. Which drill turns faster, 4 mm or 16 mm? Give a reason.\n5. How far does the edge of a 10 mm drill travel in one turn? (Use 3.14.)\n6. State two uses of a bench grinder.\n7. Why is a tool dipped in water while it is being ground?\nAnswers:\n1. (a) the chuck (b) the table.\n2. They carry the chips out of the hole.\n3. The drill can catch it and spin it round, and it can wound the worker.\n4. The 4 mm drill; the edge of the large drill travels farther in each turn, so it must turn more slowly.\n5. 3.14 x 10 = 31.4 mm.\n6. Sharpening tools and removing rough edges.\n7. To cool it, so that it does not lose its hardness.",
+   "conclusion": "Students close their books and act the drilling of a hole as a silent play, one step each. The class calls out any step that is left out, especially \"chuck key out!\" and \"goggles on!\"",
+   "assignment": "1. Draw the pillar drilling machine and label six parts.\n2. A 6 mm drill turns at 1,500 turns in a minute. How fast should an 18 mm drill turn for the same cutting speed?\n3. Write four mistakes that can cause an accident at the grinder.\n4. Explain why a chuck key left in the chuck is dangerous.\nAnswers:\n2. 18 ÷ 6 = 3, so 1,500 ÷ 3 = 500 turns in a minute.\n4. When the machine starts, the key is thrown out with great force and can hit a person.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Pillar drilling machine",
+     "alt": "A column on a base carries a head with motor, belt and pulleys, feed handle, spindle, chuck and drill. Below the drill is a table with a machine vice that holds the work."
+    },
+    {
+     "n": 2,
+     "title": "Bench grinder from the front",
+     "alt": "A motor in the middle turns a rough wheel on the left and a fine wheel on the right. Each wheel has a guard, an eye shield above and a tool rest in front."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Metalwork Machines",
+   "subtopic": "Centre lathe, power hacksaw, shaping, milling and sheet metal machines",
+   "minutes": 40,
+   "covers": [
+    "Metalwork Machines"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. label the main parts of a centre lathe.\n2. describe turning, facing and drilling on the lathe.\n3. state the uses of the power hacksaw, shaping, milling, guillotine and bending machines.\n4. match products with the machines that make them.",
+   "materials": "A turned metal part such as a bolt, bush or pin, a piece of angle iron or bent sheet, a bar of soap on a stick, a blunt knife or ruler, board drawings of the machines.",
+   "previous_knowledge": "Students know the drilling and grinding machines and the wood lathe.",
+   "introduction": "Put a small bar of soap on a stick and turn the stick. A helper holds a ruler edge against the soap. A groove appears. Move the ruler along the soap and it becomes round and thinner. Ask, \"Which woodwork machine does this remind you of? What must be different if the soap were steel?\" (Stronger machine, harder tool, tool not held in the hand.)",
+   "presentation": "Step 1: Centre lathe. Draw Figure 1 on the board. The headstock contains the gears and turns the chuck, which grips the work. The tailstock supports the other end of a long piece or holds a drill. The bed carries everything. The tool post holds the cutting tool firmly; it sits on the carriage (saddle), which slides along the bed. Compare with the wood lathe: there the hand holds the chisel, here the tool post holds the tool.\n\nStep 2: Work on the lathe. Show each with soap or with your hands.\nTurning: the tool moves along the work and makes it thinner.\nFacing: the tool moves across the end and makes it flat.\nDrilling: a drill in the tailstock makes a hole in the middle of the turning work.\nThread cutting: the tool moves with an exact speed and leaves a screw thread.\nKnurling: a patterned roller presses a rough grip on a handle.\nSum: a rod of 30 mm diameter is turned with a cut 2 mm deep. The tool takes 2 mm from each side, so the new diameter is 30 - 2 x 2 = 26 mm. Students try: 40 mm, cut 3 mm deep. (34 mm.)\n\nStep 3: Other machines.\nPower hacksaw: a motor moves a strong saw blade forward and back; cuts thick bars.\nShaping machine: the tool moves forward and back over fixed work; flat surfaces and grooves.\nMilling machine: a turning cutter with many teeth, the work moves under it; flat surfaces, slots, gear teeth.\nGuillotine: a long blade presses down and cuts sheet metal in straight lines.\nBending (folding) machine: folds sheet metal along a straight line, for boxes and roofing parts.\nBending rolls: three rollers turn a flat sheet into a tube or curve.\n\nStep 4: Match. Read the products and let students name the machine and what moves. A gate hinge pin (lathe). A gear wheel (milling machine). Pieces of thick rod for a bridge (power hacksaw). The body of a metal cupboard (guillotine and bending machine). A water drum (bending rolls).\n\nStep 5: Safety. The work of a lathe turns fast and heavy. Take out the chuck key, no gloves or loose clothes, goggles on, never measure turning work, remove the sharp curly chips with a hook, not with the hand. At the guillotine keep fingers behind the guard. Know the red stop button before you start.\n\nBoard summary:\nCentre lathe: the work turns, the tool is held in the tool post. Parts: headstock, chuck, tool post, carriage, tailstock, bed.\nLathe work: turning, facing, drilling, thread cutting, knurling.\nNew diameter = old diameter - 2 x depth of cut.\nPower hacksaw: cuts thick bars.\nShaping machine: the tool moves forward and back; flat surfaces.\nMilling machine: turning cutter with many teeth; slots, gear teeth.\nGuillotine: cuts sheet metal. Bending machine: folds sheet. Bending rolls: curve sheet.\nSafety: chuck key out, goggles, no gloves or loose clothes, never measure moving work, hook for the chips.\nDrawing: centre lathe (Figure 1).",
+   "evaluation": "1. What holds the cutting tool on a centre lathe?\n2. State the difference between turning and facing.\n3. A rod of 50 mm diameter is turned with a cut 1.5 mm deep. Calculate the new diameter.\n4. Which machine (a) cuts gear teeth (b) folds sheet metal (c) cuts thick bars?\n5. In the shaping machine, what moves, the tool or the work?\n6. Why must turning work never be measured?\nAnswers:\n1. The tool post.\n2. In turning the tool moves along the work and makes it thinner; in facing it moves across the end and makes it flat.\n3. 50 - 2 x 1.5 = 47 mm.\n4. (a) milling machine (b) bending machine (c) power hacksaw.\n5. The tool moves forward and back over the work.\n6. The moving work can catch the instrument or the hand and cause a serious injury.",
+   "conclusion": "Show the turned metal part of the materials list. Students write the life story of the part in three sentences: bar, machine, product. Two of them read aloud.",
+   "assignment": "1. Draw the centre lathe as a simple sketch and label the parts.\n2. Make a table with the headings Machine, What moves, Product for five metalwork machines.\n3. A rod of 60 mm must become 48 mm. Each cut is 2 mm deep. How many cuts are needed?\n4. Name three metal parts in your home or school and guess the machine that made each one.\nAnswers:\n3. Each cut takes 4 mm off the diameter; (60 - 48) ÷ 4 = 3 cuts.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Centre lathe",
+     "alt": "A long bed carries the headstock with the chuck on the left and the tailstock on the right. The chuck and the tailstock hold the work. Below the work the tool post with the cutting tool sits on a carriage."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Belt and Chain Drives",
+   "subtopic": "Belts and pulleys",
+   "minutes": 40,
+   "covers": [
+    "Belt and Chain Drives"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why machines need drives.\n2. identify flat, V and toothed belts.\n3. distinguish between open and crossed belt drives by the direction of turning.\n4. state the advantages and disadvantages of belt drives.",
+   "materials": "Two tins or cotton reels on nails in a board, a rubber band, chalk or marker to mark the tins, an old fan belt, a picture of a grinding machine.",
+   "previous_knowledge": "Students have seen that a belt with pulleys drives the drilling machine and know friction from Basic Science.",
+   "introduction": "Play the sound of a market grinding machine with your voice. Ask, \"The motor stands on the floor and the grinding stones are above it. How does the motion climb up?\" Students who have seen one describe the belt. Show the old fan belt and pass it round.",
+   "presentation": "Step 1: Why a drive? An engine or motor is often not at the place where the motion is needed. Its speed may also be too high or too low. A drive carries turning motion and power from one shaft to another and can change speed or direction. The wheel that gives motion is the driver. The wheel that receives it is the driven wheel (follower). Main kinds: belt drive, chain drive and gear drive.\n\nStep 2: Model. Put the rubber band over the two reels. Mark each reel with a chalk stroke. Turn one reel. Both turn in the same direction. Now cross the band like the figure 8. Turn again. The second reel turns the opposite way. Let several students try. Draw Figure 1 on the board and add the arrows only after the class has said where they point.\n\nStep 3: What moves the belt? The belt is tight and grips the pulley by friction. If it is loose, oily or worn, it slips: the motor turns but the machine is slow. The belt must be tight, but not so tight that it damages the bearings. A small extra wheel, the jockey pulley, can press on a loose belt and tighten it.\n\nStep 4: Kinds of belts. Draw Figure 2 on the board, the cut ends of the belts. The flat belt is wide and thin and runs on nearly flat pulleys: old grinding mills. The V-belt has sloping sides that press into a groove, so it grips better: drilling machines, car fans. The toothed belt has teeth on the inside that fit into teeth on the pulley, so it cannot slip: printers and some car engines. Students look at the fan belt and decide which kind it is.\n\nStep 5: Good and bad. Advantages: quiet, cheap, needs no oil, works over a fairly long distance, and slips when the machine is overloaded, which can protect the motor. Disadvantages: may slip, so the speed is not exact, stretches and wears, is spoiled by oil and heat. Safety: every belt has a guard, because fingers, cloth and hair can be pulled between belt and pulley. Tell students that long scarves and wrappers have caused terrible accidents at grinding machines. Nobody puts on a belt while the machine turns.\n\nBoard summary:\nA drive carries turning motion from one shaft to another and can change speed or direction.\nDriver: gives motion. Driven wheel: receives motion.\nBelt drive: a belt runs over two pulleys and grips by friction.\nOpen belt: both pulleys turn in the same direction.\nCrossed belt: the pulleys turn in opposite directions.\nKinds: flat belt (old mills), V-belt (drilling machines, car fans), toothed belt (does not slip).\nAdvantages: quiet, cheap, no oil, long distance, slips when overloaded.\nDisadvantages: slips, stretches, wears, is spoiled by oil and heat.\nSafety: guard over the belt, no loose clothes, switch off before touching.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. What is a driver in a belt drive?\n2. In which direction does the driven pulley turn when the belt is crossed?\n3. Why does a V-belt grip better than a flat belt?\n4. State two advantages and two disadvantages of belt drives.\n5. The motor of a grinder turns, but the machine is slow. Give two possible faults of the belt.\n6. Which belt cannot slip? Why?\nAnswers:\n1. The pulley that gives the motion.\n2. In the opposite direction to the driver.\n3. Its sloping sides press into the groove of the pulley.\n4. Any two of each from the board summary.\n5. It is loose, oily or worn.\n6. The toothed belt, because its teeth fit into the teeth of the pulley.",
+   "conclusion": "Let three students be pulleys and others hold a long rope loop round two of them. Open and crossed belts are shown with arms that point the way of turning. The class says \"same\" or \"opposite\".",
+   "assignment": "1. Draw an open and a crossed belt drive with arrows.\n2. Make the model at home with two tins, two nails and a rubber band or strip of tube. Bring it to the next lesson.\n3. Name three machines with a belt and say what the driver and the driven part are.\n4. Three pulleys stand in a row. The first drives the second by an open belt, and the second drives the third by a crossed belt. The first turns clockwise. In which direction does the third turn?\nAnswers:\n4. The second turns clockwise; the crossed belt turns the third anticlockwise.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Open and crossed belt drive",
+     "alt": "Above: a small driver and a larger pulley with an open belt; both arrows turn clockwise. Below: the belt is crossed; the driver turns clockwise and the other pulley anticlockwise."
+    },
+    {
+     "n": 2,
+     "title": "Three kinds of belts",
+     "alt": "Left: the cut end of a flat belt that lies on a flat pulley. Middle: the cut end of a V-belt that sits in the groove of its pulley. Right: a toothed belt from the side, whose teeth fit between the teeth of the pulley."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Belt and Chain Drives",
+   "subtopic": "Chain drives and calculation of speeds",
+   "minutes": 80,
+   "covers": [
+    "Belt and Chain Drives"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe a chain drive and name its parts.\n2. compare chain and belt drives.\n3. calculate the speed of a driven pulley or sprocket.\n4. calculate the size of a pulley for a given speed.\n5. describe the care of a chain.",
+   "materials": "A bicycle, chalk, a tape, the models of the last assignment, oil, a rag, two pulleys or tins of different size with measured diameters.",
+   "previous_knowledge": "Students know drivers, driven wheels, open and crossed belts.",
+   "introduction": "Turn the bicycle upside down on its saddle and handlebars. Mark the tyre with chalk. Ask for a guess: \"I turn the pedals once. How many times will the back wheel turn?\" Write the guesses. Then turn slowly and count. Keep hands away from chain and spokes.",
+   "presentation": "Step 1: Chain drive. Draw Figure 1 on the board. A chain drive has two toothed wheels, called sprockets, and a chain of links whose spaces fit on the teeth. In the bicycle the chain wheel at the pedals is the driver, and the small sprocket at the back is driven. Both turn in the same direction. There is no slip, because every tooth pulls one link.\n\nStep 2: Compare. Belt: friction, may slip, quiet, no oil, protects against overload. Chain: teeth, no slip, strong pull, but noisy, needs oil and a cover, and shafts must be parallel and in line. Chains are found on bicycles, motorcycles and in some lifting machines.\n\nStep 3: Speed of chains. Count the teeth, for example 48 on the chain wheel and 16 on the back sprocket. When the chain wheel turns once, 48 links pass. The back sprocket needs only 16 links for one turn, so it turns 48 ÷ 16 = 3 times. The rule: speed of driven x teeth of driven = speed of driver x teeth of driver. Compare with the guesses. If the wheel is 2.1 m round, one turn of the pedals moves the bicycle 3 x 2.1 = 6.3 m.\nEnd of the first period.\n\nStep 4: Speed of pulleys. With pulleys we use diameters. Write: N₁ x D₁ = N₂ x D₂. N is the speed in turns per minute (rpm), D the diameter; 1 is the driver, 2 is the driven pulley.\nExample 1: A motor turns at 1,400 rpm. Its pulley is 100 mm. The pulley of the grinding machine is 350 mm. Find its speed.\nN₂ = N₁ x D₁ ÷ D₂ = 1,400 x 100 ÷ 350 = 140,000 ÷ 350 = 400 rpm.\nAsk, \"Large pulley, faster or slower?\" (Slower, but with a stronger turning force.)\nExample 2: A motor with 1,500 rpm and a pulley of 90 mm must drive a machine at 500 rpm. Find the pulley.\nD₂ = N₁ x D₁ ÷ N₂ = 1,500 x 90 ÷ 500 = 270 mm.\nAlways check: speed goes down 3 times, so the pulley must be 3 times as large.\n\nStep 5: Measure the model. Groups measure the diameters of their two tins, calculate how often the small one turns for 10 turns of the large one, then count. The count may be a little lower, because the band slips.\n\nStep 6: Care of a chain. Clean the chain with a rag and brush, put a little oil on it, wipe off the rest, and check that it is neither loose nor tight. A bicycle chain should move up and down about 10 to 15 mm in the middle. Two students show it. The chain guard is put back. Wash the hands.\n\nBoard summary:\nChain drive: two sprockets and a chain; both turn in the same direction; no slip.\nUses: bicycle, motorcycle.\nBelt: quiet, no oil, may slip. Chain: no slip, strong, noisy, needs oil.\nChains: speed of driven = speed of driver x teeth of driver ÷ teeth of driven.\n48 and 16 teeth: 1 turn of the pedals gives 48 ÷ 16 = 3 turns of the wheel.\nPulleys: N₁ x D₁ = N₂ x D₂.\nExample: 1,400 rpm, 100 mm drives 350 mm. N₂ = 1,400 x 100 ÷ 350 = 400 rpm.\nSmall driver and large driven wheel: slower but stronger. Large driver and small driven wheel: faster but weaker.\nCare of a chain: clean, oil, check the tightness, keep the guard on.\nDrawing: chain drive of a bicycle (Figure 1).",
+   "evaluation": "1. Name the toothed wheels of a chain drive.\n2. Why does a chain not slip?\n3. A chain wheel has 45 teeth and the back sprocket 15. How often does the wheel turn for one turn of the pedals?\n4. A pulley of 120 mm turns at 900 rpm and drives a pulley of 360 mm. Calculate the speed of the second.\n5. A motor at 1,200 rpm with a pulley of 80 mm must drive a fan at 800 rpm. Find the diameter of the fan pulley.\n6. State two differences between belt and chain drives.\nAnswers:\n1. Sprockets.\n2. The teeth of the sprockets fit into the links of the chain.\n3. 45 ÷ 15 = 3 times.\n4. 900 x 120 ÷ 360 = 300 rpm.\n5. 1,200 x 80 ÷ 800 = 120 mm.\n6. Any two: a belt may slip and a chain does not; a belt is quiet and a chain is noisy; a chain needs oil and a belt does not.",
+   "conclusion": "Say two numbers of teeth, driver first, and let the class answer \"faster\" or \"slower\": 40 and 20, 15 and 30, 52 and 13. For the first and the last they also say how many times (2 and 4).",
+   "assignment": "1. Count the teeth of a bicycle at home or in the street with permission. Calculate the turns of the wheel for one turn of the pedals.\n2. A pulley of 75 mm turns at 1,440 rpm and drives one of 300 mm. Calculate the speed of the second pulley.\n3. A cassava grater must turn at 700 rpm. The motor turns at 1,400 rpm and has a pulley of 110 mm. Find the diameter of the grater pulley.\n4. Which bicycle is easier uphill: one with a large or with a small sprocket at the back? Explain.\nAnswers:\n2. 1,440 x 75 ÷ 300 = 360 rpm.\n3. 1,400 x 110 ÷ 700 = 220 mm.\n4. The large one: the wheel turns more slowly but with more force.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Chain drive of a bicycle",
+     "alt": "A large chain wheel with pedals is joined by a chain to a small back sprocket with one third of its teeth. Two curved arrows show that both turn in the same direction."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Gears",
+   "subtopic": "Meaning, types and uses of gears",
+   "minutes": 40,
+   "covers": [
+    "Gears"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define a gear and explain how gears carry motion.\n2. identify spur, helical, bevel, worm, and rack and pinion gears.\n3. state the direction of turning of two gears and of three gears.\n4. give the use of each type.\n5. compare gears with belts and chains.",
+   "materials": "Two or three gears from an old clock, toy or printer, or gears cut from thick cardboard, pins, a board, a hand drill, a picture of a car wheel jack or gate motor.",
+   "previous_knowledge": "Students know belt and chain drives and how to calculate their speeds.",
+   "introduction": "Ask two students to spread the fingers and put them between each other's like teeth. One moves the hands. The hands of the other must follow. Say, \"No belt, no chain, only teeth. This is a gear.\"",
+   "presentation": "Step 1: Meaning. A gear is a wheel with teeth on its edge that fit into the teeth of another wheel, so that one turns the other. When their teeth fit into each other, we say that they mesh. If two gears of different size work together, the small one is called the pinion and the large one the gear wheel. The teeth must have the same size and shape, or they lock and break.\n\nStep 2: Direction. Fix two gears on the board with pins. Turn one clockwise. The other turns anticlockwise. Add a third gear between them. Now the first and the last turn the same way. The middle one is called an idler. It changes the direction but not the speed ratio. Let students say the direction of the fourth and the fifth gear in a row without looking. (Neighbours always turn in opposite directions.)\n\nStep 3: Types. Draw Figure 1 on the board. Explain with the parts you have.\nSpur gear: straight teeth, parallel shafts. Uses: clocks, hand winches, simple gear boxes.\nHelical gear: slanting teeth, parallel shafts, quieter and stronger. Uses: gear boxes of cars.\nBevel gears: cut like cones, shafts at an angle, usually 90°. Use: hand drill. Turn the hand drill and show how the direction changes.\nWorm and wheel: a screw drives a toothed wheel. Great reduction of speed, and in most of them the wheel cannot drive the worm back. Uses: lifting machines, tuning pegs of a guitar.\nRack and pinion: a gear moves a straight toothed bar. It changes turning motion into straight motion. Uses: steering of many cars, feed of a drilling machine, sliding gates.\n\nStep 4: Compare the three drives. Gears: exact, no slip, strong, small space, long life; but dear, need oil, must be exactly made, and carry motion only over a short distance. Ask for the best drive in these cases: motor and mill 2 m apart (belt), bicycle (chain), watch (gears).\n\nStep 5: Look and find. Students list where gears are found in the home, on the road and in the workshop. Then two of them explain, with their arms as teeth, why a broken tooth makes the machine jump.\n\nBoard summary:\nA gear is a wheel with teeth that fit into the teeth of another wheel.\nPinion: the smaller gear. Gears that touch turn in opposite directions.\nIdler: a gear between two others; it changes the direction, not the speed ratio.\nTypes:\n1. Spur: straight teeth, parallel shafts; clocks.\n2. Helical: slanting teeth, quiet; car gear boxes.\n3. Bevel: shafts at an angle; hand drill.\n4. Worm and wheel: great reduction; lifting machines.\n5. Rack and pinion: turning to straight motion; steering, sliding gates.\nAdvantages of gears: exact, no slip, strong, small space.\nDisadvantages: dear, need oil, short distance only.\nDrawing: types of gears (Figure 1).",
+   "evaluation": "1. What is a gear?\n2. Which gears are found in a hand drill, and why?\n3. Four gears are in a row. The first turns clockwise. In which direction does the fourth turn?\n4. Which type changes turning motion into straight motion?\n5. What is the work of an idler?\n6. State two advantages of gears over belts.\nAnswers:\n1. A wheel with teeth on its edge that fit into the teeth of another wheel, so that one turns the other.\n2. Bevel gears, because the handle turns at a right angle to the drill.\n3. Anticlockwise.\n4. Rack and pinion.\n5. It changes the direction of the last gear without changing the speed ratio.\n6. Any two: no slip, exact speed, strong, small space, long life.",
+   "conclusion": "Describe uses and let students answer with the type: \"I open a sliding gate.\" \"I sit in a quiet gear box.\" \"I turn the corner in a hand drill.\" \"I tune a guitar.\"",
+   "assignment": "1. Cut two gears from thick cardboard with 8 and 16 equal teeth. Fix them with pins and turn them.\n2. Draw a row of three gears with arrows for the directions.\n3. Make a table that compares belt, chain and gear drives under Slip, Distance, Oil and Noise.\n4. Explain why grease is put between the teeth of gears.\nAnswers:\n3. Belt: may slip, long distance, no oil, quiet. Chain: no slip, middle distance, oil needed, noisy. Gears: no slip, short distance, oil needed, quiet when helical and well oiled.\n4. It reduces friction, wear, heat and noise.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Types of gears",
+     "alt": "Five drawings: two spur gears with straight teeth, two helical gears with slanting teeth, two bevel gears whose shafts stand at 90 degrees, a worm that drives a wheel, and a pinion that moves a straight toothed rack."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Gears",
+   "subtopic": "Gear ratio and speed of gear trains",
+   "minutes": 80,
+   "covers": [
+    "Gears"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define gear ratio.\n2. calculate the speed of a driven gear from the numbers of teeth.\n3. solve problems with an idler and with a compound gear train.\n4. explain how gears change speed and turning force.",
+   "materials": "Cardboard or real gears with known numbers of teeth, pins, board, chalk marks, a bicycle with several gears if available.",
+   "previous_knowledge": "Students know types of gears, idlers and the calculation of speeds for pulleys and chains.",
+   "introduction": "Fix the cardboard gears with 8 and 16 teeth. Mark one tooth of each. Ask, \"How many times must I turn the small gear until the large mark comes back to the top?\" Students predict and count (2 times). Write 8, 16 and 2 on the board and let them find the connection.",
+   "presentation": "Step 1: The rule. At the place where the gears touch, the same number of teeth passes on both wheels. So a gear with more teeth turns more slowly.\nGear ratio = teeth of driven gear ÷ teeth of driver.\nSpeed of driven gear = speed of driver x teeth of driver ÷ teeth of driven gear.\nShort: N₁ x T₁ = N₂ x T₂.\n\nStep 2: Simple train. Draw Figure 1 on the board, upper part. A driver with 12 teeth turns at 900 rpm. The driven gear has 36 teeth.\nGear ratio = 36 ÷ 12 = 3, written 3:1.\nN₂ = 900 x 12 ÷ 36 = 10,800 ÷ 36 = 300 rpm.\nDirection: opposite to the driver. The speed becomes three times lower and the turning force about three times greater (a little less because of friction).\n\nStep 3: Class practice. Students work in pairs, then one pair shows the answer.\na) Driver 40 teeth, 200 rpm; driven 20 teeth. N₂ = 200 x 40 ÷ 20 = 400 rpm (faster).\nb) Driver 15 teeth, 600 rpm; driven gear must turn at 150 rpm. T₂ = 600 x 15 ÷ 150 = 60 teeth.\nEnd of the first period.\n\nStep 4: Train with an idler. Lower part of Figure 1. Gears with 12, 18 and 36 teeth in a row, driver 900 rpm. Work it step by step.\nSecond gear: 900 x 12 ÷ 18 = 600 rpm.\nThird gear: 600 x 18 ÷ 36 = 300 rpm.\nThe answer is the same as in Step 2. The idler has no influence on the speed of the last gear. It only makes it turn the same way as the driver.\n\nStep 5: Compound train. Draw Figure 2 on the board. Two gears, B and C, are fixed on one shaft, so they turn with the same speed. A has 20 teeth and drives B with 40. C has 15 teeth and drives D with 45. A turns at 1,200 rpm.\nSpeed of B = 1,200 x 20 ÷ 40 = 600 rpm. C is on the same shaft: 600 rpm.\nSpeed of D = 600 x 15 ÷ 45 = 200 rpm.\nTotal ratio = 1,200 ÷ 200 = 6. Check: 40/20 x 45/15 = 2 x 3 = 6.\nExplain that compound trains give great changes of speed in a small space.\n\nStep 6: Why cars have gears. To start or to climb a hill, the wheels need great force and little speed, so the driver chooses low gear. On a flat road the car needs speed and little force, so high gear is used. In this way the engine can always work well. Compare with a cyclist who climbs in an easy gear.\n\nBoard summary:\nGear ratio = teeth of driven gear ÷ teeth of driver.\nN₁ x T₁ = N₂ x T₂.\nExample: 12 teeth at 900 rpm drive 36 teeth. Ratio 3:1. N₂ = 900 x 12 ÷ 36 = 300 rpm.\nMore teeth on the driven gear: slower, but greater turning force.\nIdler: changes only the direction.\nCompound train: two gears on one shaft have the same speed. Total ratio = product of the single ratios.\nExample: 20 drives 40, 15 drives 45: ratio 2 x 3 = 6; 1,200 rpm becomes 200 rpm.\nLow gear: great force, little speed. High gear: great speed, little force.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. What is gear ratio?\n2. A driver with 25 teeth turns at 800 rpm and drives a gear with 50 teeth. Calculate the speed of the driven gear.\n3. What is the gear ratio in question 2?\n4. A driver with 18 teeth turns at 500 rpm. The driven gear must turn at 100 rpm. How many teeth has it?\n5. An idler of 30 teeth is put between the gears of question 2. What changes?\n6. In a compound train A (10 teeth) drives B (30), and C (12), on the shaft of B, drives D (24). A turns at 600 rpm. Find the speed of D.\nAnswers:\n1. Teeth of the driven gear divided by teeth of the driver.\n2. 800 x 25 ÷ 50 = 400 rpm.\n3. 50 ÷ 25 = 2, that is 2:1.\n4. 500 x 18 ÷ 100 = 90 teeth.\n5. Only the direction: the last gear turns the same way as the driver. The speed stays 400 rpm.\n6. B: 600 x 10 ÷ 30 = 200 rpm; C: 200 rpm; D: 200 x 12 ÷ 24 = 100 rpm.",
+   "conclusion": "Quick quiz with fingers: say driver and driven teeth, and students show the ratio with their fingers. 10 and 30 (3), 12 and 48 (4), 20 and 20 (1), 15 and 30 (2).",
+   "assignment": "1. A gear with 16 teeth turns at 1,000 rpm and drives one with 80 teeth. Find the speed and the ratio.\n2. The large hand of a clock turns 12 times while the small hand turns once. What total gear ratio lies between them? Suggest two pairs of gears that give it.\n3. A driver of 60 teeth turns at 90 rpm and drives a gear of 20 teeth. Is the driven gear faster or slower? Calculate.\n4. Draw a compound train with your own numbers and calculate the last speed.\nAnswers:\n1. 1,000 x 16 ÷ 80 = 200 rpm; ratio 5:1.\n2. 12:1; for example 3:1 and 4:1 (10 drives 30, 10 drives 40).\n3. Faster: 90 x 60 ÷ 20 = 270 rpm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Simple gear train without and with an idler",
+     "alt": "Above: a driver with 12 teeth and 900 rpm turns a gear with 36 teeth at 300 rpm in the opposite direction. Below: an idler with 18 teeth stands between them; the last gear still has 300 rpm but turns the same way as the driver."
+    },
+    {
+     "n": 2,
+     "title": "A compound gear train",
+     "alt": "Gear A with 20 teeth drives gear B with 40 teeth. The small gear C with 15 teeth sits on the same shaft as B and drives gear D with 45 teeth. The speeds are 1,200, 600 and 200 rpm."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Hydraulic and Pneumatic Machines",
+   "subtopic": "How liquids and compressed air carry force",
+   "minutes": 80,
+   "covers": [
+    "Hydraulic and Pneumatic Machines"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. distinguish between hydraulic and pneumatic machines.\n2. show with two syringes how a liquid carries force.\n3. calculate pressure and the force on a large piston.\n4. explain why a small force can lift a heavy load, and what is lost.",
+   "materials": "Two syringes without needles of different size (for example 5 ml and 20 ml), a piece of clear tube that fits both, water, a book, a bicycle pump, a cloth.",
+   "previous_knowledge": "Students know that machines change force and speed, and that liquids and gases take the shape of their container.",
+   "introduction": "Close the outlet of a bicycle pump with a finger and let a student press the handle. It goes in a little and springs back. Fill a syringe with water, close the outlet and let the student press. It does not move. Ask, \"What is the difference between air and water when we press them?\"",
+   "presentation": "Step 1: Two kinds of machines. Hydraulic machines work with a liquid under pressure, usually oil. Pneumatic machines work with compressed air. Air can be pressed into a smaller space and springs back. A liquid can hardly be pressed together, so it passes a push on at once, like a stiff rod that can go round corners.\n\nStep 2: Experiment. Draw Figure 1 on the board. Fill the tube and the syringes with water without air bubbles (work over a bowl) and join them. Press the small piston. The large one rises. Put a book on the large piston and let a small student press the small piston. The book goes up. Now press the large piston and hold the small one. Who needs more force? Let every group feel it. Wipe up spilled water. Needles are never used.\n\nStep 3: Pressure. Explain that pressure is the force on each unit of area.\nPressure = force ÷ area.\nPressure in a closed liquid is passed on equally in all directions. This is Pascal's law. So each square centimetre of the large piston gets the same push as each square centimetre of the small one.\nEnd of the first period.\n\nStep 4: Calculate. Draw Figure 2 on the board. The small piston has an area of 5 cm² and the large one 100 cm². A person presses with 40 N.\nPressure = 40 ÷ 5 = 8 N/cm².\nForce on the large piston = pressure x area = 8 x 100 = 800 N.\nThe force has become 800 ÷ 40 = 20 times greater, just as the area is 100 ÷ 5 = 20 times greater.\nClass practice: small piston 4 cm², force 60 N, large piston 80 cm². Pressure 15 N/cm²; force 15 x 80 = 1,200 N.\n\nStep 5: Nothing is free. Ask, \"Have we made energy?\" No. When the small piston goes down 20 cm, it pushes 5 x 20 = 100 cm³ of oil. On the large piston of 100 cm² this gives a rise of only 100 ÷ 100 = 1 cm. We gain force and lose distance. That is why the handle of a jack is pumped many times.\n\nStep 6: Air. Fill the syringes with air in place of water and repeat. The motion is soft and springy, and heavy books do not rise exactly. Conclusion: use liquid for great, exact forces; use air where a quick, soft or light movement is wanted, as in tyres and bus doors.\n\nBoard summary:\nHydraulic machine: works with a liquid (oil) under pressure. Pneumatic machine: works with compressed air.\nLiquids can hardly be compressed. Air can be compressed and springs back.\nPressure = force ÷ area. Force = pressure x area.\nPascal's law: pressure in a closed liquid is passed on equally in all directions.\nExample: 40 N on 5 cm² gives 8 N/cm². On 100 cm² this gives 800 N.\nWe gain force but lose distance: 20 cm down on the small piston gives 1 cm up on the large one.\nAir: soft and quick movement. Oil: great and exact force.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. What is the difference between a hydraulic and a pneumatic machine?\n2. State Pascal's law.\n3. Calculate the pressure when a force of 90 N acts on 6 cm².\n4. This pressure acts on a piston of 50 cm². Calculate the force on it.\n5. Why must there be no air bubbles in a hydraulic system?\n6. The small piston of 2 cm² moves down 30 cm. How far does the large piston of 60 cm² rise?\nAnswers:\n1. A hydraulic machine works with a liquid under pressure, a pneumatic machine with compressed air.\n2. Pressure in a closed liquid is passed on equally in all directions.\n3. 90 ÷ 6 = 15 N/cm².\n4. 15 x 50 = 750 N.\n5. Air can be compressed, so the push would be lost in the bubbles and the movement would be soft.\n6. 2 x 30 = 60 cm³; 60 ÷ 60 = 1 cm.",
+   "conclusion": "Students complete the sentences: \"The liquid passes on the ...\", \"We gain force and lose ...\", \"Air is good for ...\". Pack away the syringes and count them.",
+   "assignment": "1. Draw the two syringes with the tube and show the direction of movement with arrows.\n2. A jack has a small piston of 3 cm² and a large one of 150 cm². A person presses with 60 N. Calculate the pressure and the force on the large piston.\n3. How far must the small piston of this jack move in all to lift the load by 10 cm?\n4. Explain to a younger child why it is hard to push in a ball that is full of air.\nAnswers:\n2. 60 ÷ 3 = 20 N/cm²; 20 x 150 = 3,000 N.\n3. 150 x 10 ÷ 3 = 500 cm in all, made by many short strokes.\n4. The air inside is pressed together and pushes back.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two syringes joined by a tube",
+     "alt": "A thin and a thick syringe stand side by side and are joined below by a tube full of water. The small piston is pressed down and the large piston rises with a book on it."
+    },
+    {
+     "n": 2,
+     "title": "The principle of the hydraulic press",
+     "alt": "A narrow and a wide cylinder are joined and full of oil. A force of 40 N on the small piston of 5 cm² gives a pressure of 8 N/cm² everywhere and a force of 800 N on the large piston of 100 cm²."
+    }
+   ]
+  },
+  {
+   "id": "j2-basic-technology-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Hydraulic and Pneumatic Machines",
+   "subtopic": "Uses, parts and care of hydraulic and pneumatic systems",
+   "minutes": 40,
+   "covers": [
+    "Hydraulic and Pneumatic Machines"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name five hydraulic and five pneumatic machines.\n2. describe how the hydraulic brake of a car works.\n3. name the main parts of a hydraulic and of a pneumatic system.\n4. compare the two systems.\n5. state safety and maintenance rules.",
+   "materials": "A bicycle pump, a picture of a car jack, tipper lorry or excavator, the syringe model of the last lesson, a cardboard box as model tipper.",
+   "previous_knowledge": "Students know Pascal's law and can calculate the force on a piston.",
+   "introduction": "Fix the large syringe under the front of the cardboard box and press the small one. The box tips like a lorry that pours out sand. Ask, \"Where have you seen this today on the road?\" Collect: tipper, excavator, breakdown lorry, barber's chair.",
+   "presentation": "Step 1: Machines around us. Write two lists with the class. Hydraulic: car jack, brakes of cars, tipper lorry, excavator, palm oil press, dentist's chair, press in a block factory. Pneumatic: bicycle pump, tyre inflator, spray gun for paint, air brakes and doors of buses, road drill (jack hammer). Ask of each: great force or quick light movement?\n\nStep 2: The brake of a car. Draw Figure 1 on the board and follow the push with a finger. The driver presses the pedal. The pedal pushes the piston of the master cylinder. The brake fluid carries the pressure through thin pipes to all wheels at the same time. At each wheel a piston presses the brake pads on the disc. Friction slows the wheel down. Ask, \"What happens if a pipe leaks?\" (The pressure is lost and the car does not stop.) That is why a driver checks the brake fluid, and why cars have two separate circuits.\n\nStep 3: Parts of the systems. Draw Figure 2 on the board, the two chains of boxes. Hydraulic: the tank holds the oil, the pump gives pressure, the valve controls the way, the cylinder with its piston does the work, and the oil flows back to the tank. Pneumatic: the compressor presses the air, the air tank stores it, the valve opens the way, the cylinder or tool does the work, and the used air goes out into the open. Ask for the difference at the end: oil comes back, air goes out with a hiss.\n\nStep 4: Compare. Hydraulic: very great force, exact, oils its own parts; but leaks make the floor slippery, the oil can burn and the system is heavy and dear. Pneumatic: clean, quick, air is free and leaks are not dirty; but less force, noisy, and the air must be compressed first, which needs energy.\n\nStep 5: Safety and care. Read each rule and let students give the reason. Never point compressed air at a person; it can damage eyes and ears and enter the body. Never go under a car that stands only on a jack; put strong supports under it, since a leaking seal lets it sink. Do not pump a tyre above the pressure written on it. Check the oil level and look for leaks. Drain water from the air tank. Change old seals and hoses.\n\nBoard summary:\nHydraulic machines: car jack, car brakes, tipper, excavator, oil press.\nPneumatic machines: bicycle pump, tyre inflator, spray gun, air brakes and doors of buses, road drill.\nCar brake: pedal, master cylinder, brake fluid in pipes, wheel piston, pads, disc.\nHydraulic system: oil tank, pump, valve, cylinder and piston; the oil returns to the tank.\nPneumatic system: compressor, air tank, valve, cylinder or tool; the air goes out.\nHydraulic: great, exact force; oil can leak. Pneumatic: clean and quick; less force, noisy.\nSafety: never point compressed air at a person; never go under a car that is held only by a jack; check for leaks.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Group: spray gun, car jack, excavator, bicycle pump.\n2. Put in order: brake pads, pedal, brake fluid, master cylinder.\n3. What is the work of the pump in a hydraulic system?\n4. State one difference between what happens to used oil and to used air.\n5. Which system would you choose for a machine that presses blocks? Give a reason.\n6. Why must nobody go under a car that stands only on a jack?\nAnswers:\n1. Hydraulic: car jack, excavator. Pneumatic: spray gun, bicycle pump.\n2. Pedal, master cylinder, brake fluid, brake pads.\n3. It gives the oil pressure and moves it.\n4. The oil flows back to the tank; the air goes out into the open.\n5. A hydraulic one, because it gives very great force.\n6. The seal may leak or the jack may slip, and the car falls on the person.",
+   "conclusion": "Close the year with a chain of machines: each student names a machine studied in this term and one sentence about it, without repeating a machine. Praise the class for a year of safe work.",
+   "assignment": "1. Draw the path of the push in a car brake as a chain of boxes.\n2. List hydraulic or pneumatic machines that you see on one day on the road, at a building site and in a workshop.\n3. Compare hydraulic and pneumatic systems in a table with the headings Force, Cleanness, Noise, Used fluid.\n4. Suggest an idea for a machine that would help the people of your town. Say whether it works with oil, air, belts or gears, and sketch it.\nAnswers:\n3. Hydraulic: very great force, leaks are oily, fairly quiet, oil returns. Pneumatic: less force, clean, noisy, air goes out.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Hydraulic brake of a car",
+     "alt": "A foot pedal pushes the piston of the master cylinder. Brake fluid in pipes carries the pressure to the wheels, where a piston presses two pads on both sides of a disc."
+    },
+    {
+     "n": 2,
+     "title": "Parts of the two systems",
+     "alt": "Hydraulic: oil tank, pump, valve, cylinder and piston, with a line that brings the oil back to the tank. Pneumatic: compressor, air tank, valve, cylinder or tool, and an arrow that shows the used air going out."
+    }
+   ]
+  }
+ ]
+}
