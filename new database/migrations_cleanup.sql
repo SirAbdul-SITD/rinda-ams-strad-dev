@@ -1546,3 +1546,15 @@ CREATE TABLE IF NOT EXISTS app_notices (
   KEY idx_person (who, user_id, read_at),
   KEY idx_made (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- The grading (bands and how many C.A.s count) of earlier terms (the same table as in includes/term-grading.php).
+
+CREATE TABLE IF NOT EXISTS term_grading (
+  session VARCHAR(50) NOT NULL,
+  term INT NOT NULL,
+  ca_best_count TINYINT UNSIGNED NOT NULL,
+  bands TEXT NOT NULL,
+  kept_at DATETIME NOT NULL,
+  kept_by VARCHAR(150) NOT NULL DEFAULT '',
+  PRIMARY KEY (session, term)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

@@ -2362,6 +2362,16 @@ CREATE TABLE `teachers` (
   UNIQUE KEY `email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `term_grading` (
+  `session` varchar(50) NOT NULL,
+  `term` int(11) NOT NULL,
+  `ca_best_count` tinyint(3) unsigned NOT NULL,
+  `bands` text NOT NULL,
+  `kept_at` datetime NOT NULL,
+  `kept_by` varchar(150) NOT NULL DEFAULT '',
+  PRIMARY KEY (`session`,`term`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `timetable_entries` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `class_id` int(11) NOT NULL,

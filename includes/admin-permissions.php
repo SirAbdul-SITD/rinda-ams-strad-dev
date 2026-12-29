@@ -13,7 +13,7 @@ if (!function_exists('admin_permissions')) {
         return [
             'edit_parents' => ['Edit parent details', "Admins can change a parent's name, phone, email, address and status, or mark them inactive."],
             'assessment_types' => ['Change assessment types', 'Admins can add, edit, copy and delete the C.A.s and exam each class is marked on (Assessments > Assessment Types). Types that already have marks can never be deleted. When off, admins can still see the types.', true],
-            'grading' => ['Change grading', 'Admins can change the grade bands and how many C.A.s count (Assessments > Grading). This applies to every report card, including past terms.'],
+            'grading' => ['Change grading', 'Admins can change the grade bands and how many C.A.s count (Assessments > Grading). A change counts from the current term on; they can also change the grading of one earlier term.'],
             'release_results' => ['Release results', 'Admins can release results to parents, hide them again, and choose whether results wait for release (Assessments > Release Results).'],
             'result_format' => ['Design the result format', "Admins can change the school's report card designs, signatures and stamp, and choose which classes use them (Assessments > Result format). Every admin can already print results."],
             'staff_files' => ['Staff photos and documents', "Admins can see staff documents (CV, letters, certificates, ID) on Academics > Staff, upload new ones, delete them, and change staff photos. Without it they see the staff directory and profiles only."],

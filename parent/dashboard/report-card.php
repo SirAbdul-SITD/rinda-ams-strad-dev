@@ -30,7 +30,7 @@ if (!release_open($pdo, result_term_classes($pdo, $kid, $session, $term)['class_
     $o = rf_options($pdo, 'parent');
     $set = parent_report_card_set($pdo, $kid, $session, $term, $o);
     if ($set['cards']) {
-        rc_print_page($set, rc_meta($pdo), $o['image'], $set['cards'][0]['f']['student_name'] . ', ' . $when, $back);
+        rc_print_page($set, rc_meta($pdo, $session, $term), $o['image'], $set['cards'][0]['f']['student_name'] . ', ' . $when, $back);
     }
 }
 header('Location: ' . $back);
