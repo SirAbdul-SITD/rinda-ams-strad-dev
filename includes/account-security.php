@@ -443,7 +443,7 @@ if (!function_exists('acct_ensure')) {
                 .acct .msg.ok { background: #ecfdf5; color: #047857; } .acct .msg.bad { background: #fef2f2; color: #b91c1c; }
                 .acct .msg.note { background: #e7f5ff; color: #015580; }
                 .acct .links { margin-top: 18px; text-align: center; font-size: .92rem; color: var(--muted); }
-                .acct .links a { display: inline-block; padding: 10px 6px; margin: 0 2px; color: var(--c1); font-weight: 700; text-decoration: none; } .acct .links a:hover { text-decoration: underline; }
+                .acct .links a { display: inline-block; padding: 13px 6px; margin: 0 2px; color: var(--c1); font-weight: 700; text-decoration: none; } .acct .links a:hover { text-decoration: underline; }
               </style>';
         render_login_page([
             'school' => $school,

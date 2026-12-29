@@ -458,7 +458,7 @@ function note(t){var h=document.querySelector(".phead");if(!h){h=document.queryS
 var d=document.createElement("div");d.className="alert alert-info";d.setAttribute("role","note");d.setAttribute("data-demo","");d.textContent=t;h.parentNode.insertBefore(d,h.nextSibling)}
 /* an answer such as "emailed 133" gets a line that says what really happened */
 function tag(e){if(e.nodeType!==1)return;var s=".alert,.rtoast,.popup",l=e.closest(s),a=[].slice.call(e.querySelectorAll(s));if(l)a.push(l);a.forEach(function(x){var t=x.textContent;
-if(/\bdemo\b/i.test(t)||!/\b(emailed|texted|(message|reminder|receipt|reply|sample|request|notice|details)s?\b[^.]{0,60}\bsent)\b|\bsent (to|by)\b|\b(e-?mails?|sms|whatsapp)\b[^.]{0,30}\bsent\b/i.test(t)||/\bnot (sent|emailed)\b|could not/i.test(t)&&!/emailed \d/.test(t))return;
+if(/\bdemo\b/i.test(t)||!/\b(emailed|texted|(message|reminder|receipt|reply|sample|request|notice|details)s?\b[^.]{0,60}\bsent)\b|\bsent (to|by)\b|\btold by (e-?mail|sms)\b|\b(e-?mails?|sms|whatsapp)\b[^.]{0,30}\bsent\b/i.test(t)||/\bnot (sent|emailed)\b|could not/i.test(t)&&!/emailed \d/.test(t))return;
 var m=document.createElement("span");m.style.cssText="display:block;margin-top:4px;font-weight:600";m.textContent=SENT;(x.classList.contains("rtoast")&&x.querySelector("span")||x).appendChild(m)})}
 document.addEventListener("DOMContentLoaded",function(){var p=location.pathname;
 if(MINE&&/\/settings\/[^\/]*$|\/payroll-settings\.php$|\/assessments\/grading\.php$/.test(p))note("You are in the demo. Look around these settings; changes are not saved.");

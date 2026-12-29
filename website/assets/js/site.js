@@ -102,7 +102,10 @@
       return '';
     }
     form.addEventListener('input', function (e) { mark(e.target, ''); });
-    form.addEventListener('change', function (e) { if (e.target.value.trim()) mark(e.target, problem(e.target)); });
+    // Not while the button is being pressed: a new line above it would move it away under the finger. Sending checks every field.
+    var pressed = 0;
+    btn.addEventListener('pointerdown', function () { pressed = Date.now(); });
+    form.addEventListener('change', function (e) { if (e.target.value.trim() && Date.now() - pressed > 1500) mark(e.target, problem(e.target)); });
     form.addEventListener('submit', function (e) {
       if (!window.fetch || !window.FormData) return;
       e.preventDefault();
