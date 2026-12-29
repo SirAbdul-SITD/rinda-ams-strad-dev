@@ -255,6 +255,9 @@ function oc_ui_form(PDO $pdo, array $viewer, ?array $r): string
     if ($r) {
         $names += [(int) $r['subject_id'] => $r['class'] . ' - ' . $r['subject']];
     }
+    if (!$r && !$office && count($names) === 1 && (string) $v['subject_id'] === '') {
+        $v['subject_id'] = array_key_first($names); // the only subject needs no choice
+    }
     if (!$names) {
         return $out . '<section class="block">' . ui_empty('No subject to teach yet', $office ? 'Add subjects to your classes first.' : 'You have no class or subject yet. Please ask the school office.', 'book') . '</section>';
     }

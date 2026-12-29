@@ -1,4 +1,5 @@
-<?php require_once __DIR__ . '/../../includes/mark-limit.php'; require '../settings.php'; ?>
+<?php require_once __DIR__ . '/../../includes/mark-limit.php'; require '../settings.php';
+require_once __DIR__ . '/../../includes/only-one.php'; ?>
 <!doctype html>
 <html lang="en">
 
@@ -155,7 +156,7 @@
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_top(only_subject($pdo, (int) $user_id) ? ['back' => ''] : []); ?>
 
     <?php rinda_ui_menu(); ?>
 
@@ -333,6 +334,7 @@
                 </div>
 
               </div>
+              <?php if (only_subject($pdo, (int) $user_id)) { require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'staffs'); } // the list, which has them, was skipped ?>
             </div>
           </div>
         </div>

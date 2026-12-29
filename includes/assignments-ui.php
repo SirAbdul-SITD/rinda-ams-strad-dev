@@ -293,6 +293,9 @@ if (!function_exists('asg_ui_post')) {
         unset($_SESSION['asg_draft']);
         $v = $d + ($d ? ['email_parents' => ''] : []) + ($row ?? []) + ['max_score' => 10, 'email_parents' => $row ? '' : '1'];
         $subjects = asg_subjects($pdo, $staffId);
+        if (!$row && $staffId !== null && count($subjects) === 1) {
+            $v += ['subject_id' => $subjects[0]['id']]; // the only subject needs no choice
+        }
         // C.A. columns for every class in the subject list, so the picker can follow the subject.
         $ca = [];
         foreach (array_unique(array_column($subjects, 'class_id')) as $cid) {

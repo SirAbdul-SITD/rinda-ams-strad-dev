@@ -1,5 +1,6 @@
 <?php require('../settings.php');
 require_once __DIR__ . '/../../includes/mark-limit.php';
+require_once __DIR__ . '/../../includes/only-one.php';
 $class_id = null;
 if (isset($_REQUEST['class_id']) && $_REQUEST['class_id'] !== '') {
   $class_id = (int) $_REQUEST['class_id'];
@@ -34,7 +35,7 @@ if (isset($_REQUEST['class_id']) && $_REQUEST['class_id'] !== '') {
 
 <body class="vertical  light  ">
   <div class="wrapper">
-    <?php rinda_ui_top(); ?>
+    <?php rinda_ui_top(only_class($pdo, (int) $user_id) ? ['back' => ''] : []); ?>
     <?php rinda_ui_menu(); ?>
     <main role="main" class="main-content">
       <div class="container-fluid">

@@ -561,6 +561,9 @@ function cbt_ui_form(PDO $pdo, array $viewer, ?array $t): string
     if ($t && !isset($names[(int) $t['subject_id']])) {
         $names[(int) $t['subject_id']] = $t['subject'] . ' - ' . $t['class'];
     }
+    if (!$t && !$viewer['office'] && count($names) === 1 && (string) $v['subject_id'] === '') {
+        $v['subject_id'] = array_key_first($names); // the only subject needs no choice
+    }
     $started = $t && cbt_started($pdo, (int) $t['id']);
     $ca = [];
     foreach (array_unique(array_merge(array_column($subjects, 'class_id'), $t ? [$t['class_id']] : [])) as $c) {
