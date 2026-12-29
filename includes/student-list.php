@@ -139,15 +139,14 @@ if (!function_exists('student_list_filter')) {
         }
         $all = $pdo->query("SELECT s.id, s.admission_no, s.firstName, s.lastName, s.gender, s.dob, c.class, c2.class AS second_class,
                 s.religion, s.phoneNumber, s.email, s.address, s.city, s.state, s.country, s.bloodGroup, s.join_date,
-                (SELECT GROUP_CONCAT(TRIM(CONCAT(p.firstName, ' ', COALESCE(p.lastName, ''))) SEPARATOR '; ')
-                   FROM parent_student ps JOIN parents p ON p.id = ps.parent_id WHERE ps.student_id = s.id AND ps.status = 1) AS parents,
-                (SELECT GROUP_CONCAT(p.phoneNumber SEPARATOR '; ')
-                   FROM parent_student ps JOIN parents p ON p.id = ps.parent_id WHERE ps.student_id = s.id AND ps.status = 1) AS parent_phones,
-                (SELECT GROUP_CONCAT(p.email SEPARATOR '; ')
-                   FROM parent_student ps JOIN parents p ON p.id = ps.parent_id WHERE ps.student_id = s.id AND ps.status = 1) AS parent_emails
+                par.parents, par.parent_phones, par.parent_emails
             FROM students s
             LEFT JOIN classes c ON c.id = s.class_id
             LEFT JOIN classes c2 ON c2.id = s.`2ndClass_id`
+            LEFT JOIN (SELECT ps.student_id, GROUP_CONCAT(TRIM(CONCAT(p.firstName, ' ', COALESCE(p.lastName, ''))) ORDER BY ps.parent_student_id SEPARATOR '; ') AS parents,
+                    GROUP_CONCAT(p.phoneNumber ORDER BY ps.parent_student_id SEPARATOR '; ') AS parent_phones,
+                    GROUP_CONCAT(p.email ORDER BY ps.parent_student_id SEPARATOR '; ') AS parent_emails
+                FROM parent_student ps INNER JOIN parents p ON p.id = ps.parent_id WHERE ps.status = 1 GROUP BY ps.student_id) par ON par.student_id = s.id
             ORDER BY c.class, s.firstName, s.lastName, s.id");
         $head = ['Admission no', 'First name', 'Last name', 'Gender', 'Date of birth', 'Class', 'Second class', 'Religion', 'Phone',
             'Email', 'Address', 'City', 'State', 'Country', 'Blood group', 'Join date', 'Parents', 'Parent phones', 'Parent emails'];
