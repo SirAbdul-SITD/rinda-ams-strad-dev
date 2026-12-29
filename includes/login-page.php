@@ -111,7 +111,9 @@ if (!function_exists('render_login_page')) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="theme-color" content="<?= $e($c1) ?>">
+  <?php if (!function_exists('public_card_css')): // the pages of includes/public-page.php follow the phone or computer instead: only one of the two may decide ?>
   <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("mode")==="dark"?"dark":"light")}catch(e){}</script>
+  <?php endif; ?>
   <link rel="icon" href="<?= $e($logo) ?>">
   <title><?= $e($o['title'] ?? 'Sign in') ?> · <?= $e($o['portal'] ?? 'Portal') ?> · <?= $e($school) ?></title>
   <link href="overpass-font.css" rel="stylesheet">
@@ -283,7 +285,7 @@ if (!function_exists('render_login_page')) {
     }
     .field input:focus { outline: none; border-color: var(--c2); background: #fff; box-shadow: 0 0 0 5px color-mix(in srgb, var(--c2) 16%, transparent); }
     .field input:focus + .ico, .field .box:focus-within .ico { color: var(--c2); transform: translateY(-50%) scale(1.12); }
-    .eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 10px;
+    .eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 10px;
       background: transparent; color: #9ca3af; cursor: pointer; display: grid; place-items: center; }
     .eye:hover, .eye:focus-visible { color: var(--c1); background: #f1f5f9; outline: none; }
     .eye svg { width: 18px; height: 18px; }
@@ -298,7 +300,7 @@ if (!function_exists('render_login_page')) {
     .toggle input:checked + .t { background: var(--c2); }
     .toggle input:checked + .t::after { transform: translateX(18px); }
     .toggle input:focus-visible + .t { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c2) 25%, transparent); }
-    .row a { color: var(--c1); font-weight: 700; font-size: .9rem; text-decoration: none; }
+    .row a { padding: 13px 0; margin: -13px 0; color: var(--c1); font-weight: 700; font-size: .9rem; text-decoration: none; }
     .row a:hover { text-decoration: underline; }
     .btn {
       position: relative; width: 100%; height: 54px; border: 0; border-radius: 14px; cursor: pointer; overflow: hidden;
@@ -331,7 +333,7 @@ if (!function_exists('render_login_page')) {
     .extra a { flex: 1; text-align: center; padding: 11px; border-radius: 12px; border: 2px dashed var(--line); color: var(--c1);
       font-weight: 700; font-size: .9rem; text-decoration: none; transition: border-color .2s, background .2s, transform .2s; }
     .extra a:hover { border-color: var(--c2); background: color-mix(in srgb, var(--c2) 6%, #fff); transform: translateY(-2px); }
-    .foot { margin-top: 22px; text-align: center; color: #9ca3af; font-size: .8rem; }
+    .foot { margin-top: 22px; text-align: center; color: #6b7280; font-size: .8rem; }
     .foot b { font-family: var(--hand); font-size: 1.05rem; color: var(--c1); }
     canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
 
