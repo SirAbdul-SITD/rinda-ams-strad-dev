@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $family) {
             ['portal' => 'super-admin', 'id' => (int) $user_id, 'name' => (string) $full_name]);
         if ($r['ok']) {
             $mailed = !$r['again'] && fee_family_tell($pdo, $SCH, $r['id'], $in['notify']);
-            $_SESSION['family_flash'] = ['type' => 'success', 'message' => $r['message'] . ($mailed ? ' The receipt was emailed to the parent.' : ($in['notify'] && !$r['again'] && $parentId ? ' No email was sent: the parent has no working email address.' : ''))];
+            $_SESSION['family_flash'] = ['type' => 'success', 'message' => $r['message'] . ($mailed ? ' The receipt was emailed to the parent.' : ($in['notify'] && !$r['again'] && $parentId ? (filter_var((string) $family['email'], FILTER_VALIDATE_EMAIL) && $family['active'] ? ' The email could not be sent. The parent can see the receipt in the parent portal.' : ' No email was sent: the parent has no working email address.') : ''))];
             header('Location: family-receipt.php?id=' . $r['id']);
             exit;
         }

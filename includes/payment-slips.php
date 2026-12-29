@@ -265,7 +265,7 @@ if (!function_exists('slip_ensure')) {
         $refSql = $ref === '' ? '0 = 1' : (slip_reference_unique($ref) ? 'reference = ?' : 'reference = ? AND amount = ?');
         $refArgs = $ref === '' ? [] : (slip_reference_unique($ref) ? [$ref] : [$ref, $amount]);
 
-        foreach (slip_rows($pdo, "SELECT id, parent_id, payer_name, amount, paid_on, reference FROM fee_family_payments WHERE voided_at IS NULL AND ((parent_id = ? AND amount = ? AND paid_on = ?) OR ($refSql)) ORDER BY id DESC LIMIT 5",
+        foreach (slip_rows($pdo, "SELECT id, parent_id, payer_name, amount, paid_on, reference FROM fee_family_payments f WHERE " . fee_family_counts_sql() . " AND ((parent_id = ? AND amount = ? AND paid_on = ?) OR ($refSql)) ORDER BY id DESC LIMIT 5",
             array_merge([$parent, $amount, $on], $refArgs)) as $r) {
             $what = fee_money($r['amount']) . ' paid on ' . $day($r['paid_on']);
             $out[] = ['text' => "$what by {$r['payer_name']} is already recorded" . ($r['reference'] !== '' ? ", reference {$r['reference']}" : '') . ' (receipt ' . fee_family_number((int) $r['id']) . ').',
@@ -299,7 +299,7 @@ if (!function_exists('slip_ensure')) {
         $hash = (string) ($slip['file_hash'] ?? '');
         foreach (slip_rows($pdo, "SELECT s.id, s.parent_id, s.amount, s.paid_on, s.reference, s.status, s.file_hash, TRIM(CONCAT(COALESCE(p.firstName, ''), ' ', COALESCE(p.lastName, ''))) AS parent
             FROM fee_payment_slips s LEFT JOIN parents p ON p.id = s.parent_id WHERE s.status IN ('waiting', 'accepted') AND s.id <> ?
-            AND NOT EXISTS (SELECT 1 FROM fee_family_payments f WHERE f.id = s.family_payment_id AND f.voided_at IS NOT NULL) AND ((s.parent_id = ? AND s.amount = ? AND s.paid_on = ?) OR ("
+            AND (s.family_payment_id IS NULL OR EXISTS (SELECT 1 FROM fee_family_payments f WHERE f.id = s.family_payment_id AND " . fee_family_counts_sql() . ")) AND ((s.parent_id = ? AND s.amount = ? AND s.paid_on = ?) OR ("
             . str_replace(['reference', 'amount'], ['s.reference', 's.amount'], $refSql) . ") OR (s.file_hash <> '' AND s.file_hash = ?)) ORDER BY s.id DESC LIMIT 5",
             array_merge([(int) ($slip['id'] ?? 0), $parent, $amount, $on], $refArgs, [$hash])) as $r) {
             $what = fee_money($r['amount']) . ' paid on ' . $day($r['paid_on']);

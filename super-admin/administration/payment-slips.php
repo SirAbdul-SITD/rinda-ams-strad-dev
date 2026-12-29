@@ -90,12 +90,20 @@ if ($slip) {
         // What is true now, after a refusal
         $slip = slip_get($pdo, $id) ?? $slip;
         $open = $slip['status'] === 'waiting';
+        if (!$open && !$no) { // two people, or two presses of the button
+            $error = $slip['status'] === 'accepted' ? 'This slip was already accepted. Nothing was recorded a second time.' : 'This slip is no longer waiting: it was answered or withdrawn while this page was open. Nothing was recorded.';
+        }
         $lines = array_map(static fn($l) => $l + ['first' => in_array($l['kind'] . '-' . $l['id'], $chosen, true)], $children ? fee_open_lines($pdo, $currSession, array_keys($children)) : []);
         $owed = round(array_sum(array_column($lines, 'owed')), 2);
     }
     $same = $open ? slip_same($pdo, $slip) : [];
     $askSame = $askSame || $same;
     $receipt = (int) $slip['family_payment_id'] ? fee_family_load($pdo, (int) $slip['family_payment_id']) : null;
+    // What the parent chose and is not open any more: paid in another way, or cancelled by the school.
+    $gone = $open ? array_values(array_diff($chosen, array_map(static fn($l) => $l['kind'] . '-' . $l['id'], $lines))) : [];
+    $goneIds = implode(',', array_map(static fn($k) => (int) substr($k, 8), array_filter($gone, static fn($k) => strncmp($k, 'invoice-', 8) === 0)));
+    $goneNames = $goneIds === '' ? [] : array_map(static fn($i) => trim((string) $i['type']) . ' of ' . trim((string) $i['student']) . (fee_invoice_cancelled($i) ? ' (cancelled)' : (fee_invoice_owed($i) > 0 ? ' (not a child of this parent any more)' : ' (paid)')),
+        slip_rows($pdo, "SELECT i.type, i.amount, i.paid_amount, i.status, CONCAT(s.firstName, ' ', COALESCE(s.lastName, '')) AS student FROM fees_invoices i INNER JOIN students s ON s.id = i.student_id WHERE i.id IN ($goneIds)"));
     $next = (int) (slip_rows($pdo, "SELECT id FROM fee_payment_slips WHERE status = 'waiting' AND id <> ? ORDER BY id > ? DESC, id LIMIT 1", [$id, $id])[0]['id'] ?? 0);
 } else {
     // ---------- The list ----------
@@ -104,7 +112,7 @@ if ($slip) {
     $page = max(1, $num('page'));
     $per = 30;
     $count = array_map('intval', array_column(slip_rows($pdo, 'SELECT status, COUNT(*) AS n FROM fee_payment_slips GROUP BY status'), 'n', 'status')) + ['waiting' => 0, 'accepted' => 0, 'declined' => 0, 'withdrawn' => 0];
-    $list = static fn(string $where, array $args, string $order): array => slip_rows($pdo, "SELECT s.*, TRIM(CONCAT(COALESCE(p.firstName, ''), ' ', COALESCE(p.lastName, ''))) AS parent, f.voided_at AS cancelled
+    $list = static fn(string $where, array $args, string $order): array => slip_rows($pdo, "SELECT s.*, TRIM(CONCAT(COALESCE(p.firstName, ''), ' ', COALESCE(p.lastName, ''))) AS parent, f.id IS NOT NULL AND NOT " . fee_family_counts_sql() . " AS cancelled
         FROM fee_payment_slips s LEFT JOIN parents p ON p.id = s.parent_id LEFT JOIN fee_family_payments f ON f.id = s.family_payment_id WHERE $where ORDER BY $order", $args);
     $where = '';
     $args = [];
@@ -213,7 +221,8 @@ rinda_ui_menu();
               <div class="form-group"><label for="note">Note on the receipt <span class="text-muted">(optional, the parent sees it)</span></label>
                 <input class="form-control" id="note" name="note" maxlength="255" autocomplete="off" value="<?= $h($in['note']) ?>"></div>
             </div>
-            <header class="block-head"><div><h2>What it pays</h2><p><?= $chosen ? 'First what the parent chose, then the oldest fees.' : 'Shared over the oldest fees first.' ?> You can change every line.</p></div>
+            <?php if ($gone): ?><div class="block-body pb-0"><div class="alert alert-info mb-0" role="status">The parent chose <?= $h(dash_plural(count($gone), 'fee')) ?> that <?= count($gone) === 1 ? 'is' : 'are' ?> not open any more<?= $goneNames ? ': ' . $h(implode(', ', $goneNames)) : '' ?>. Ask the parent before you use the money for something else.</div></div><?php endif; ?>
+            <header class="block-head"><div><h2>What it pays</h2><p><?= array_filter(array_column($lines, 'first')) ? 'First what the parent chose, then the oldest fees.' : 'Shared over the oldest fees first.' ?> You can change every line.</p></div>
               <div class="btn-row"><button type="button" class="btn btn-secondary" id="fpAll"<?= (float) $slip['amount'] > $owed ? '' : ' hidden' ?>>Record only <?= $h(fee_money($owed)) ?></button><button type="button" class="btn btn-secondary" id="fpAgain">Share again</button></div></header>
             <?= fee_lines_rows($lines, $in['line']) ?>
             <div class="block-body pt-3">
