@@ -205,7 +205,7 @@ rinda_ui_menu();
           '<a class="btn btn-outline-primary" href="create-invoices.php">Create invoices</a><a class="btn btn-outline-primary" href="invoices.php">Student invoices</a>') ?>
       <?php if ($error !== ''): ?><div class="alert alert-danger" role="alert"><?= $h($error) ?></div><?php endif; ?>
       <?php if (!$students): ?>
-        <section class="block"><?= ui_empty('No students yet', 'Add the students first. Then you can bill them here.', 'users', '<a class="btn btn-primary" href="../academics/students.php">Students</a>') ?></section>
+        <section class="block"><?= ui_empty('No students yet', (bursar_active() ? 'The school office adds the students first.' : 'Add the students first.') . ' Then you can bill them here.', 'users', bursar_active() ? '' : '<a class="btn btn-primary" href="../academics/students.php">Students</a>') ?></section>
       <?php else: ?>
       <form method="post" action="bill-students.php" id="pickForm" autocomplete="off">
         <input type="hidden" name="csrf_token" value="<?= $h($_SESSION['csrf_token']) ?>">

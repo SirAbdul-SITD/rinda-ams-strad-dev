@@ -194,6 +194,9 @@ if (!function_exists('setup_guide_on')) {
         } catch (PDOException $e) {
             return '';
         }
+        if (bursar_active() && !bursar_may($href)) { // not a page of theirs
+            return '<div class="alert alert-info" id="setupFirst">' . $text . ' The main school account can do this.</div>';
+        }
         return '<div class="alert alert-info" id="setupFirst">' . $text . ' <a class="alert-link" href="' . $href . '">' . $link . '</a></div>';
     }
 }

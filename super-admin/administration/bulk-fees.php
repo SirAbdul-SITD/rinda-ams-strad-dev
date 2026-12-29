@@ -152,7 +152,7 @@ else:
     }
     echo bulk_alert($flash);
     if (!$classes): ?>
-      <section class="block"><div class="empty"><span class="empty-ico"><i class="fe fe-home" aria-hidden="true"></i></span><h3>No classes yet</h3><p>Add the classes of the school first. Then you can give them their fees here.</p><a class="btn btn-primary" href="../academics/classes.php">Go to classes</a></div></section>
+      <section class="block"><div class="empty"><span class="empty-ico"><i class="fe fe-home" aria-hidden="true"></i></span><h3>No classes yet</h3><p><?= bursar_active() ? 'The school office adds the classes first.' : 'Add the classes of the school first.' ?> Then you can give them their fees here.</p><?php if (!bursar_active()): ?><a class="btn btn-primary" href="../academics/classes.php">Go to classes</a><?php endif; ?></div></section>
     <?php else:
     echo bulk_tabs([[$me, 'Add one fee', !$copy], [$me . '?copy=0', 'Copy from another class', $copy]]);
     $from = isset($classes[$in['from']]) ? $in['from'] : 0;
