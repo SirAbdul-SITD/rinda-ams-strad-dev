@@ -1347,6 +1347,7 @@ CREATE TABLE `lesson_note_origins` (
   `library_id` varchar(80) NOT NULL,
   `text_mark` char(32) NOT NULL,
   `made_at` datetime NOT NULL,
+  `no_figures` tinyint(4) NOT NULL DEFAULT 0,
   PRIMARY KEY (`note_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 

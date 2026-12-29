@@ -46,7 +46,7 @@ if (!function_exists('lib_ui_post')) {
         }
         if (isset($_GET['note'])) {
             $n = lib_note($_GET['note']);
-            $n ? $say(['ok' => true, 'id' => $n['id'], 'term' => $n['term'], 'week' => $n['week'], 'fields' => lib_fields($n)])
+            $n ? $say(['ok' => true, 'id' => $n['id'], 'term' => $n['term'], 'week' => $n['week'], 'fields' => lib_fields($n), 'figures' => lib_fig_small(lib_figures($n))])
                 : $say(['ok' => false, 'error' => 'This ready-made note cannot be opened. Take another one, or write your own.'], 404);
         }
         $id = lib_ui_int($_GET, 'find');
@@ -319,8 +319,9 @@ if (!function_exists('lib_ui_post')) {
             return $h . lib_ui_whole($subject, $file, $term, $notes, $have, lib_ui_url($keep + ['term' => $term])) . '</section>';
         }
         $h .= '<div class="rows">';
-        foreach ($notes as $id => [, $week, $topic, $sub]) {
+        foreach ($notes as $id => [, $week, $topic, $sub, $figs]) {
             $h .= '<a href="' . asg_h(lib_ui_url(['id' => $id, 'subject' => $keep['subject']])) . '"><b class="lib-week">Week ' . $week . '</b><span class="row-main"><strong>' . asg_h($topic) . '</strong>' . ($sub !== '' ? '<small>' . asg_h($sub) . '</small>' : '')
+                . ($figs ? '<small><span class="fe fe-image mr-1" aria-hidden="true"></span>' . $figs . ' diagram' . ($figs === 1 ? '' : 's') . '</small>' : '')
                 . (isset($have[$week]) ? '<small class="lib-has"><span class="fe fe-check mr-1" aria-hidden="true"></span>You have a note for this week</small>' : '') . '</span><span class="fe fe-chevron-right" aria-hidden="true"></span></a>';
         }
         $h .= '</div></section>';
@@ -416,12 +417,12 @@ if (!function_exists('lib_ui_post')) {
             . ($n ? '<div class="rows">' . implode('', $rows) . '</div>' : '<div class="block-body"><p class="mb-0">Try one word of the topic, or look under the class.</p></div>') . '</section>';
     }
 
-    /** The text of one part as HTML: steps, numbered lines, the board summary in a frame. */
-    function lib_ui_text(string $text): string
+    /** The text of one part as HTML: steps, numbered lines, the board summary in a frame. $figs: what stands after a line (lib_fig_places). */
+    function lib_ui_text(string $text, array $figs = []): string
     {
         $h = $board = '';
         $in = false;
-        foreach (explode("\n", $text) as $line) {
+        foreach (explode("\n", $text) as $i => $line) {
             $line = trim($line);
             if ($line === '') {
                 continue;
@@ -440,8 +441,9 @@ if (!function_exists('lib_ui_post')) {
             } else {
                 $h .= '<p>' . asg_h($line) . '</p>';
             }
+            $h .= $figs[$i] ?? '';
         }
-        return $h . ($in ? '</div>' : '');
+        return $h . ($in ? '</div>' : '') . ($figs['end'] ?? '');
     }
 
     /** One note in full. */
@@ -475,11 +477,12 @@ if (!function_exists('lib_ui_post')) {
         }
         $h .= '<article class="block lib-note"><header><p class="lib-over">' . asg_h(lib_label($n['file'])) . ' · ' . LIB_TERMS[$n['term']] . ', week ' . $n['week'] . ($n['duration'] !== '' ? ' · ' . asg_h($n['duration']) : '') . '</p><h2>' . asg_h($n['topic']) . '</h2>'
             . ($n['subtopic'] !== '' ? '<p class="lib-sub">' . asg_h($n['subtopic']) . '</p>' : '') . '</header>';
+        $figs = lib_fig_places($n, lib_figures($n));
         foreach (LN_SECTIONS as $k => [$label]) {
-            $h .= $n[$k] !== '' ? '<section><h3>' . asg_h($label) . '</h3>' . lib_ui_text($n[$k]) . '</section>' : '';
+            $h .= $n[$k] !== '' ? '<section><h3>' . asg_h($label) . '</h3>' . lib_ui_text($n[$k], $figs[$k] ?? []) . '</section>' : '';
         }
         $h .= '<p class="lib-foot">Read it through and make it fit your class.</p></article><nav class="lib-near lib-noprint" aria-label="Other weeks">' . $near(-1, 'arrow-left', 'Earlier') . $near(1, 'arrow-right', 'Next') . '</nav>';
-        return $h . ($staff && $subjects && $asIs ? lib_ui_window($pdo, $v, $n, $subjects, $sid) : '');
+        return $h . ($figs ? lib_fig_kit() : '') . ($staff && $subjects && $asIs ? lib_ui_window($pdo, $v, $n, $subjects, $sid) : '');
     }
 
     /** "Use as it is": class and subject, term, week, and two buttons. */
