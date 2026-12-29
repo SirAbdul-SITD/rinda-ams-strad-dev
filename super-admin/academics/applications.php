@@ -1,4 +1,24 @@
-<?php require_once '../settings.php' ?>
+<?php require_once '../settings.php';
+// The buttons above the list. ?status=Submitted is also used by the bell.
+$states = ['Submitted' => 'Waiting', 'Paid' => 'Paid', 'Interviewed' => 'Interviewed', 'Admitted' => 'Admitted', 'Rejected' => 'Rejected', 'Initiated' => 'Not finished'];
+$onlyStatus = is_string($_GET['status'] ?? null) && isset($states[$_GET['status']]) ? $_GET['status'] : '';
+$interviews = [];
+try {
+  $counts = $pdo->query('SELECT status, COUNT(*) FROM applications GROUP BY status')->fetchAll(PDO::FETCH_KEY_PAIR);
+  $stmt = $pdo->prepare('SELECT a.*, c.class FROM applications a LEFT JOIN classes c ON a.class_id = c.id WHERE ' . ($onlyStatus !== '' ? 'a.status = ?' : "a.status <> 'Initiated'") . ' ORDER BY a.apply_datetime DESC, a.id DESC');
+  $stmt->execute($onlyStatus !== '' ? [$onlyStatus] : []);
+  $applications = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+  error_log($e->getMessage());
+  die('The applications could not be loaded. Please try again later.');
+}
+try {
+  $interviews = $pdo->query('SELECT ref, interview_at FROM application_extra WHERE interview_at IS NOT NULL')->fetchAll(PDO::FETCH_KEY_PAIR);
+} catch (PDOException $e) {
+  // no interview was ever planned here
+}
+$all = array_sum($counts) - (int) ($counts['Initiated'] ?? 0);
+?>
 <!doctype html>
 <html lang="en">
 
@@ -220,6 +240,13 @@
               </div>
               <div class="col-auto"><a class="btn btn-secondary" href="../settings/admissions.php">Letter and form</a></div>
             </div>
+            <nav class="chips" aria-label="Which applications to show">
+              <a class="chip" href="applications.php"<?= $onlyStatus === '' ? ' aria-current="true"' : '' ?>>All (<?= number_format($all) ?>)</a>
+              <?php foreach ($states as $k => $word): if ($k !== 'Initiated' || !empty($counts[$k]) || $onlyStatus === $k): ?>
+                <a class="chip" href="applications.php?status=<?= $k ?>"<?= $onlyStatus === $k ? ' aria-current="true"' : '' ?>><?= $word ?> (<?= number_format((int) ($counts[$k] ?? 0)) ?>)</a>
+              <?php endif; endforeach; ?>
+            </nav>
+            <?php if ($onlyStatus === 'Initiated'): ?><p class="text-muted">These families started the form but have not sent it.</p><?php endif; ?>
 
             <div class="row my-4">
               <!-- Small table -->
@@ -227,14 +254,18 @@
                 <div class="card shadow">
                   <div class="card-body">
 
+                    <?php if (!$applications): ?>
+                      <?= ui_empty($all || $onlyStatus !== '' ? 'No applications here' : 'No applications yet', $onlyStatus !== '' ? 'No application is in this state now.' : 'Applications from the admissions page and the parent portal show here.', 'file-plus') ?>
+                    <?php else: ?>
                     <!-- table -->
-                    <table class="table datatables" id="dataTable-1" data-title="Applicant" data-sum="Class,Status">
+                    <table class="table datatables" id="dataTable-1" data-title="Applicant" data-sum="Class,Status,Interview">
                       <thead>
                         <tr>
                           <th>#</th>
                           <th>Applicant</th>
                           <th>Class</th>
                           <th>Status</th>
+                          <th>Interview</th>
                           <th>Parents</th>
                           <th>Applied</th>
                           <th>Reference</th>
@@ -245,19 +276,6 @@
                       <tbody>
                         <?php
                         $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
-                        try {
-                          // ?status=Submitted (from the bell) lists only the applications waiting for review.
-                          $onlyStatus = ($_GET['status'] ?? '') === 'Submitted' ? 'Submitted' : '';
-                          $sql = "SELECT a.*, c.class FROM applications a INNER JOIN classes c ON a.class_id = c.id"
-                            . ($onlyStatus !== '' ? ' WHERE a.status = :only' : '') . ' ORDER BY a.apply_datetime DESC, a.id DESC';
-                          $stmt = $pdo->prepare($sql);
-                          $stmt->execute($onlyStatus !== '' ? [':only' => $onlyStatus] : []);
-                          $applications = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                        } catch (PDOException $e) {
-                          // Handle database error
-                          error_log($e->getMessage());
-                          die();
-                        }
                         // An application from the parent portal may not name the parents: show the account that sent it.
                         $senders = [];
                         try {
@@ -284,10 +302,12 @@
                             <td><?= $index + 1 ?></td>
                             <td><a href="application-status.php?ref=<?= $refUrl ?>"><?= $h($child ?: 'No name yet') ?></a></td>
                             <td><?= $h($application['class']) ?></td>
-                            <td><span class="badge badge-<?= $tones[$status] ?? 'secondary' ?>"><?= $h($status) ?></span></td>
+                            <td><span class="badge badge-<?= $tones[$status] ?? 'secondary' ?>"><?= $h($states[$status] ?? $status) ?></span></td>
+                            <?php $interview = $interviews[$application['ref']] ?? null; ?>
+                            <td data-order="<?= $h($interview) ?>"><?php if ($interview): ?><?= $h(date('j M Y, g:ia', strtotime($interview))) ?><?php elseif ($status === 'Paid'): ?><a href="application-status.php?ref=<?= $refUrl ?>#interview">Set a day</a><?php endif; ?></td>
                             <td><?= implode('<br>', array_map($h, $parents)) ?></td>
                             <td data-order="<?= $h($application['apply_datetime']) ?>"><?= $application['apply_datetime'] ? date('j M Y', strtotime((string) $application['apply_datetime'])) : '' ?></td>
-                            <td><?= $h($application['ref']) ?></td>
+                            <td style="overflow-wrap:anywhere"><?= $h($application['ref']) ?></td>
                             <td><button class="btn btn-sm dropdown-toggle more-horizontal" type="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="text-muted sr-only">Action</span>
@@ -297,7 +317,7 @@
                                   <a class="dropdown-item" href="update-application-status.php?ref=<?= $refUrl ?>">Change status</a>
                                 <?php } ?>
                                 <a class="dropdown-item" href="application-status.php?ref=<?= $refUrl ?>">View application</a>
-                                <?php if (!in_array($status, ['Admitted', 'Initiated'], true)) { ?>
+                                <?php if (!in_array($status, ['Admitted', 'Initiated'], true) && $application['class'] !== null) { ?>
                                   <form class='update_form' action="grant-admission.php" method="post">
                                     <input type='hidden' name='ref' value='<?= $h($application['ref']) ?>'>
                                     <input type='hidden' name='email' value='<?= $h($application['email']) ?>'>
@@ -314,6 +334,7 @@
 
                       </tbody>
                     </table>
+                    <?php endif; ?>
                   </div>
                 </div>
               </div> <!-- simple table -->
@@ -382,7 +403,7 @@
   <script src='../js/jquery.dataTables.min.js'></script>
   <script src='../js/dataTables.bootstrap4.min.js'></script>
   <script>
-    $('#dataTable-1').DataTable({
+    if (document.getElementById('dataTable-1')) $('#dataTable-1').DataTable({
       autoWidth: true,
       "lengthMenu": [
         [16, 32, 64, -1],

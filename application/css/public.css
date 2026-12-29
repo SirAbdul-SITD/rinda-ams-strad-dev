@@ -1,0 +1,121 @@
+/* The admissions pages families see: the form and the status page (includes/public-page.php prints the colours).
+   The form's own markup is shared with the parent portal, so the class names are those of the portals. */
+:root {
+  --bg: #f5f7fb; --surface: #fff; --surface-2: #f5f6f8; --surface-3: #ebecef; --border: #e4e5e9; --border-2: #d3d5da; --control: #8a8e95;
+  --text: #16181e; --text-2: #4f535b; --ok-text: #00612e; --ok-bg: #e4f9e9; --bad: #c92f33; --bad-text: #970818; --bad-bg: #ffeeec; --bad-line: #ffc8c3;
+  --info-bg: #e7f5ff; --info-line: #b1deff; --info-text: #015580; --shadow: 0 30px 60px -30px rgba(31, 41, 55, .28), 0 2px 6px rgba(31, 41, 55, .06);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121316; --surface: #1b1c20; --surface-2: #232428; --surface-3: #2a2b2f; --border: #2f3035; --border-2: #3c3d42; --control: #72747b;
+    --text: #edeef0; --text-2: #a8abb0; --ok-text: #8cd9a1; --ok-bg: #112d1a; --bad: #e2595c; --bad-text: #ffaba3; --bad-bg: #3b1c1a; --bad-line: #6c3531;
+    --info-bg: #0b293c; --info-line: #144d6e; --info-text: #86cdff; --shadow: none; color-scheme: dark;
+  }
+  .edge path { fill: #121316; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 'Overpass', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow-wrap: break-word; }
+[hidden] { display: none !important; }
+p { margin: 0 0 1rem; }
+a { color: var(--accent-text); }
+h2 { margin: 0 0 .75rem; font-size: 1.25rem; line-height: 1.3; }
+small, .small { font-size: .875rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pub-wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 1rem; }
+
+/* the coloured top, as on the sign-in pages */
+.pub-top { position: relative; padding: 1.25rem 0 4.5rem; color: #fff; background: linear-gradient(120deg, var(--c1), var(--c2), var(--c3)); }
+.pub-top::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, transparent 0 37px, rgba(255, 255, 255, .08) 37px 38px); }
+.pub-top .pub-wrap { position: relative; }
+.pub-school { display: inline-flex; align-items: center; gap: .75rem; color: #fff; text-decoration: none; }
+.pub-school img { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #fff; border: 3px solid #fff; }
+.pub-school strong, .pub-school small { display: block; line-height: 1.25; }
+.pub-school strong { font-size: 1.125rem; }
+.pub-school:focus-visible { outline-color: #fff; }
+.pub-top h1 { margin: 1.25rem 0 0; font-size: 1.75rem; line-height: 1.2; font-weight: 800; }
+.pub-top p { margin: .375rem 0 0; }
+.edge { position: absolute; left: 0; display: block; pointer-events: none; }
+.edge-v { display: none; }
+.edge-h { bottom: -1px; width: 100%; height: 34px; }
+.pub-main { position: relative; margin-top: -2.75rem; padding-bottom: 2rem; }
+.pub-foot { padding: 0 1rem 2rem; text-align: center; font-size: .8125rem; color: var(--text-2); }
+.pub-foot b { color: var(--accent-text); }
+.pub-leave { margin-top: 1.5rem; text-align: center; color: var(--text-2); font-size: .9375rem; }
+.pub-leave p { margin-bottom: .75rem; }
+
+.card { margin: 0 0 1.25rem; padding: 1.5rem; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); }
+.alert { margin: 0 0 1.25rem; padding: .875rem 1rem; border: 1px solid var(--info-line); border-radius: 14px; background: var(--info-bg); color: var(--info-text); }
+.alert-danger { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-text); }
+.app-intro p:last-child { margin-bottom: 0; }
+.text-muted { color: var(--text-2); }
+.mt-2 { margin-top: .5rem; }
+.mb-2 { margin-bottom: .5rem; }
+.mb-3 { margin-bottom: 1rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .5rem 1.25rem; border: 2px solid transparent; border-radius: 14px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--surface); border-color: var(--border-2); color: var(--text); }
+.btn-secondary:hover { background: var(--surface-2); }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* questions */
+.row { display: flex; flex-wrap: wrap; margin: 0 -.5rem; }
+.col-md-6, .col-md-4 { flex: 0 0 100%; max-width: 100%; padding: 0 .5rem; }
+.form-group { margin-bottom: 1.125rem; }
+.form-group label { display: block; margin-bottom: .375rem; font-weight: 700; font-size: .9375rem; }
+.form-control { width: 100%; min-height: 50px; padding: .5rem .875rem; border: 2px solid var(--border-2); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; }
+textarea.form-control { min-height: 84px; resize: vertical; }
+.form-control:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-subtle-2); }
+.form-control.is-invalid { border-color: var(--bad); }
+.invalid-feedback { display: none; margin-top: .375rem; font-size: .875rem; font-weight: 500; color: var(--bad-text); }
+.app-form legend { padding: 0; }
+.app-form fieldset { padding-top: .5rem; }
+.custom-control { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; min-height: 44px; }
+.custom-control-input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+.custom-control-label { flex: 1; padding: .5rem 0; }
+.custom-control .invalid-feedback { flex: 0 0 100%; }
+.app-form .wizard > .steps > ul > li a { display: block; padding: .625rem .75rem; border-radius: 12px; font-weight: 700; font-size: .9375rem; text-decoration: none; }
+.wizard > .steps .current a { background: var(--accent); color: #fff; }
+.wizard > .steps .done a { background: var(--accent-subtle-2); color: var(--accent-text); }
+.wizard > .steps .disabled a { background: var(--surface-2); color: var(--text-2); cursor: default; }
+.app-form .app-note.is-bad { color: var(--bad-text) !important; }
+.app-form .app-terms { font-size: .9375rem; }
+
+/* status */
+.st-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .5rem 1rem; }
+.st-head h2 { margin: 0; font-size: 1.375rem; }
+.st-head p { margin: .125rem 0 0; color: var(--text-2); }
+.pill { display: inline-block; padding: .25rem .875rem; border-radius: 999px; background: var(--accent-subtle-2); color: var(--accent-text); font-weight: 700; font-size: .9375rem; }
+.pill.is-good { background: var(--ok-bg); color: var(--ok-text); }
+.pill.is-bad { background: var(--surface-3); color: var(--text); }
+.st-steps { display: flex; gap: .375rem; margin: 1.25rem 0; padding: 0; list-style: none; }
+.st-steps li { flex: 1 1 0; min-width: 0; padding-top: .5rem; border-top: 6px solid var(--surface-3); border-radius: 3px 3px 0 0; font-size: .8125rem; line-height: 1.3; color: var(--text-2); }
+.st-steps li.is-done { border-top-color: var(--accent); color: var(--text); font-weight: 700; }
+.st-text { font-size: 1.0625rem; }
+.kv { display: grid; grid-template-columns: minmax(7rem, auto) minmax(0, 1fr); gap: .5rem 1.25rem; margin: 0; }
+.kv dt { color: var(--text-2); }
+.kv dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.st-box { margin: 1rem 0; padding: 1rem; border: 2px dashed var(--accent-line); border-radius: 14px; background: var(--accent-subtle); }
+.fees { width: 100%; border-collapse: collapse; }
+.fees th, .fees td { padding: .625rem .5rem; border-top: 1px solid var(--border); text-align: right; font-variant-numeric: tabular-nums; }
+.fees th { border-top: 0; color: var(--text-2); font-size: .875rem; font-weight: 500; }
+.fees th:first-child, .fees td:first-child { text-align: left; font-weight: 700; }
+@media (min-width: 768px) {
+  .col-md-6 { flex-basis: 50%; max-width: 50%; }
+  .col-md-4 { flex-basis: 33.333%; max-width: 33.333%; }
+  .card { padding: 2rem; }
+  .pub-top h1 { font-size: 2.125rem; }
+  .st-steps li { font-size: .9375rem; }
+}
+@media (max-width: 599.98px) {
+  .fees thead { display: none; }
+  .fees tr, .fees td { display: block; }
+  .fees tr { padding: .75rem 0; border-top: 1px solid var(--border); }
+  .fees tr:first-child { border-top: 0; }
+  .fees td { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; border: 0; }
+  .fees td::before { content: attr(data-label); color: var(--text-2); }
+  .fees td:first-child::before { content: none; }
+}

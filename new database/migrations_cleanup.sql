@@ -1816,3 +1816,19 @@ CREATE TABLE IF NOT EXISTS parent_child_requests (
   KEY idx_parent (parent_id, status),
   KEY idx_status (status, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Which document each file of an application is, the interview day, the email to the family and the student it became
+-- (the same tables as in includes/application-documents.php). The tables applications and application_uploads are not changed.
+
+CREATE TABLE IF NOT EXISTS application_document_kinds (
+  upload_id INT NOT NULL PRIMARY KEY,
+  kind VARCHAR(30) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS application_extra (
+  ref VARCHAR(190) NOT NULL PRIMARY KEY,
+  interview_at DATETIME NULL,
+  interview_note VARCHAR(300) NOT NULL DEFAULT '',
+  interview_by VARCHAR(150) NOT NULL DEFAULT '',
+  sent_mail_at DATETIME NULL,
+  student_id INT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

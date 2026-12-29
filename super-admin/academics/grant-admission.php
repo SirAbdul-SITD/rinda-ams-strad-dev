@@ -33,6 +33,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $applicationIdList = implode(',', $applicationIds); // whole numbers only
     $applicationId = $applicationIds[0] ?? 0;
 
+    // Where the student of this application is kept, so that the passport photo can become the picture (made before the transaction).
+    require_once __DIR__ . '/../../includes/application-documents.php';
+    $keepStudent = application_extra_ensure($pdo);
+
     // Start transaction
     $pdo->beginTransaction();
 
@@ -72,13 +76,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       exit;
     }
     if (empty($_POST['allow_duplicate']) && $app) {
-      $same = $pdo->prepare("SELECT admission_no FROM students WHERE LOWER(TRIM(firstName)) = LOWER(TRIM(?)) AND LOWER(TRIM(lastName)) = LOWER(TRIM(?)) AND dob = ? LIMIT 1");
-      $same->execute([(string) ($app['student_firstName'] ?? ''), (string) ($app['student_lastName'] ?? ''), (string) ($app['student_dob'] ?? '')]);
+      $dob = (string) ($app['student_dob'] ?? ''); // the school may choose not to ask for it: then the name alone counts
+      $same = $pdo->prepare('SELECT admission_no FROM students WHERE LOWER(TRIM(firstName)) = LOWER(TRIM(?)) AND LOWER(TRIM(lastName)) = LOWER(TRIM(?))' . ($dob !== '' ? ' AND dob = ?' : '') . ' LIMIT 1');
+      $same->execute(array_merge([(string) ($app['student_firstName'] ?? ''), (string) ($app['student_lastName'] ?? '')], $dob !== '' ? [$dob] : []));
       $sameNo = $same->fetchColumn();
       if ($sameNo !== false) {
         $pdo->rollBack();
         echo json_encode(['success' => false, 'code' => 'possible_duplicate',
-          'message' => "A pupil with the same name and date of birth is already on the student list (admission number $sameNo). Admit this applicant as a second record?"]);
+          'message' => "A pupil with the same name" . ($dob !== '' ? ' and date of birth' : '') . " is already on the student list (admission number $sameNo). Admit this applicant as a second record?"]);
         exit;
       }
     }
@@ -125,6 +130,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $insertQ->bindParam(':modified_by', $user_id, PDO::PARAM_INT);
 
         if ($insertQ->execute()) {
+          if ($keepStudent) {
+            $pdo->prepare('INSERT INTO application_extra (ref, student_id) VALUES (?, ?) ON DUPLICATE KEY UPDATE student_id = VALUES(student_id)')->execute([(string) $ref, (int) $studentId]);
+          }
           // Link the parent account that made this application, so the child shows in the
           // parent portal at once. Only an account that has shown the application is its own
           // (parent/includes/own-application.php): a matching email alone is not proof.

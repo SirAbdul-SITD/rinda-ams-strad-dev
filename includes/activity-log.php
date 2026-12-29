@@ -199,7 +199,8 @@ if (!function_exists('activity_log')) {
             'print', 'staff', 'edit_staff', 'update-invoice-status', 'invoice', 'fee-payment', 'family-payment', 'family-receipt', 'debtors', 'payment-slips', 'change_invoice_status', 'invoice-reminder', 'other-income-save', 'delete-expense', 'cancel-invoice', 'bill-students', 'parent-slips', 'steps',
              'service-payment',
              'parent-requests',
-            'bulk-subjects', 'bulk-teachers', 'copy-types', 'bulk-fees'];
+            'bulk-subjects', 'bulk-teachers', 'copy-types', 'bulk-fees',
+             'application-interview', 'application-photo'];
         if ($action === 'Form submitted' && (in_array($file, $quiet, true) || ($status !== null && $status >= 400))) {
             return '';
         }

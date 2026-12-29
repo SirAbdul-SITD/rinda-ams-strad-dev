@@ -1,6 +1,6 @@
 <?php require('../settings.php');
 require_once __DIR__ . '/../includes/own-application.php';
-require_once __DIR__ . '/../../includes/application-form.php';
+require_once __DIR__ . '/../../includes/application-documents.php';
 // ?ref= goes on with an application that was started on the admissions site and is not sent yet
 // (only one this parent may open: own-application.php).
 $draft = null;
@@ -11,6 +11,8 @@ if (isset($_GET['ref'])) {
         exit;
     }
 }
+// A required document (Settings > Admissions) is sent as a step of the form; else documents are added afterwards, as before.
+$mustDocs = in_array('must', application_documents_asked($pdo, $SCH), true);
 ?>
 <!doctype html>
 <html lang="en">
@@ -89,11 +91,12 @@ if (isset($_GET['ref'])) {
                 <div class="row justify-content-center">
                     <div class="col-12 ">
                         <h1 class="page-title">New Student Admission</h1>
-                        <p>Questions marked with * must be answered.<?= $draft ? ' Your reference number: <strong>' . application_h($draft['ref']) . '</strong>.' : ' After you send the form you can add the documents.' ?></p>
+                        <p class="app-intro">Questions marked with * must be answered.<?= $draft ? ' Your reference number: <strong>' . application_h($draft['ref']) . '</strong>.' : ($mustDocs ? '' : ' After you send the form you can add the documents.') ?></p>
                         <div class="card my-4">
                             <div class="card-body">
                                 <?= application_form_html($pdo, $SCH, ['portal' => true, 'saved' => $draft ?? [], 'hidden' => $draft ? ['ref' => $draft['ref']] : [], 'draft' => (bool) $draft,
-                                    'keep' => $draft ? '' : 'application-' . (int) $user_id, 'status' => 'applications.php']) ?>
+                                    'start' => $mustDocs && !$draft, 'upload' => ['csrf_token' => (string) ($_SESSION['csrf_token'] ?? '')] + ($draft ? ['ref' => $draft['ref']] : []),
+                                    'keep' => $draft ? '' : 'application-' . (int) $user_id, 'status' => 'applications.php'] + ($mustDocs && $draft ? ['ref' => $draft['ref']] : [])) ?>
                             </div> <!-- .card-body -->
                         </div> <!-- .card -->
                     </div> <!-- .col-12 -->
