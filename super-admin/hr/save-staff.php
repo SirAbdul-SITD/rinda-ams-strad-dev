@@ -163,6 +163,9 @@ $salary_raw = str_replace([',', '₦', ' '], '', post_str('salary', 50));
 if ($salary_raw !== '' && (!is_numeric($salary_raw) || (float) $salary_raw < 0) && $changed('salary', $salary_raw)) {
     refuse('salary', 'The salary must be a number of zero or more.');
 }
+if (is_numeric($salary_raw) && (float) $salary_raw > 99999999.99) {
+    refuse('salary', 'This salary is too large. Please check it.');
+}
 $salary = ($salary_raw === '') ? null : (float) $salary_raw;
 
 $contract_type = post_str('contract_type', 20);
