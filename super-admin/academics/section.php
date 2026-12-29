@@ -214,16 +214,22 @@
       ev.preventDefault();
       var d = $(this).data(), data = { action: d.action, id: d.id };
       if (d.action === 'rename') {
-        var name = prompt('New name for the "' + d.name + '" section:', d.name);
-        if (name === null || $.trim(name) === '' || $.trim(name) === d.name) return;
-        data.section = $.trim(name);
+        rindaAsk({ title: 'New name for the "' + d.name + '" section', input: String(d.name), yes: 'Save' }).then(function (name) {
+          if (name === null || $.trim(name) === '' || $.trim(name) === String(d.name)) return;
+          data.section = $.trim(name);
+          sendSection(data);
+        });
+        return;
       } else if (!confirm('Delete the "' + d.name + '" section?')) {
         return;
       }
+      sendSection(data);
+    });
+    function sendSection(data) {
       $.post('add_section.php', data, null, 'json')
         .done(function (r) { displayPopup(r.message, r.success); if (r.success) setTimeout(function () { location.reload(); }, 1000); })
         .fail(function () { displayPopup('Error occurred during request. Contact Admin', false); });
-    });
+    }
 
     document.querySelectorAll(".add_section_form").forEach(function (form) {
       form.addEventListener("submit", function (event) {

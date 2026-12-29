@@ -490,6 +490,7 @@
         var id = designationRow.find('.designation-id').val(); // Accessing the value of the designation ID
 
         // Show confirmation modal
+        $('#confirmationModal .modal-body').text('Remove the designation "' + $.trim(designationName.text()) + '"?');
         $('#confirmationModal').modal('show');
 
         // Add click event listener to the confirmation button

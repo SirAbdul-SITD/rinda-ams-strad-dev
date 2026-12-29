@@ -188,11 +188,12 @@
       say(q.act === 'publish' ? 'Published' : (published && changedSince ? 'Saved, not published yet' : 'Saved'), 'ok'); return j;
     }, function () { busy = false; lost = q; /* it may have arrived: send exactly the same again first */ say('No connection. Your work is still here and will be saved when you are back online.', 'bad'); timer = setTimeout(save, 8000); return null; });
   }
-  function publish() {
-    if (busy) { setTimeout(publish, 300); return; }
+  function publish(sure) {
+    sure = sure === true;
+    if (busy) { setTimeout(function () { publish(sure); }, 300); return; }
     var cut = Object.keys(tight).filter(function (k) { return tight[k].cut; }).map(find).filter(Boolean).map(label);
     var out = D.blocks.filter(off).map(label), ask = (cut.length ? 'Some text does not fit and will be cut off: ' + cut.join(', ') + '.\n\n' : '') + (out.length ? 'Partly or fully off the page: ' + out.join(', ') + '.\n\n' : '');
-    if (ask && !confirm(ask + 'Publish anyway?')) return;
+    if (ask && !sure) { rindaAsk(ask + 'Publish anyway?').then(function (yes) { if (yes) publish(true); }); return; }
     pubB.disabled = true;
     save(true).then(function (j) {
       pubB.disabled = false;

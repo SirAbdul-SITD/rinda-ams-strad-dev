@@ -366,7 +366,7 @@ $(function () {
     $('#staffResetModal').modal('show');
   });
   $(document).on('submit', '.admin-status-form', function () {
-    return $(this).find('[name=status]').val() === '1' || confirm('Disable this super admin? They will no longer be able to sign in.');
+    return $(this).find('[name=status]').val() === '1' || confirm('Disable ' + $(this).closest('td').find('.reset-pass').data('name') + '? They will no longer be able to sign in.');
   });
 });
 </script>

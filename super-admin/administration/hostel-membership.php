@@ -315,7 +315,7 @@ rinda_ui_menu();
                         <small class="d-block text-nowrap <?= $paidState === '' ? 'text-muted' : (strpos($paidState, 'Paid') === 0 ? 'text-success' : 'text-danger') ?>">Fee: <?= htmlspecialchars($paidState === '' ? 'not charged' : $paidState, ENT_QUOTES, 'UTF-8') ?></small>
                       </td>
                       <td class="text-right">
-                        <form method="post" class="m-0" onsubmit="return confirm('Check this student out of the hostel?')">
+                        <form method="post" class="m-0" data-confirm="<?= htmlspecialchars('Check ' . $m['full_name'] . ' out of the hostel? The bed is free from today and the parents are told.', ENT_QUOTES, 'UTF-8') ?>">
                           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
                           <input type="hidden" name="action" value="checkout">
                           <input type="hidden" name="id" value="<?= (int) $m['id'] ?>">

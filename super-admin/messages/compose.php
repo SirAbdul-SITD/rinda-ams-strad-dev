@@ -406,14 +406,13 @@ $(function () {
       }
     }
     busy = true;
-    var again = false;
     var $btn = $('#sendBtn').prop('disabled', true);
     var $res = $('#result').removeClass('d-none alert-success alert-danger alert-warning').addClass('alert-info').text($('#timeLater').is(':checked') ? 'Saving…' : 'Sending…');
     $.ajax({ url: 'send-message.php', method: 'POST', data: new FormData(form), processData: false, contentType: false, dataType: 'json' })
       .done(function (r) {
         if (!r.success && r.code === 'low_balance') {
           $res.removeClass('alert-info').addClass('alert-warning').text(r.message);
-          if (window.confirm(r.message + '\n\nSend anyway?')) { $('#force').val('1'); again = true; }
+          rindaAsk(r.message + '\n\nSend anyway?').then(function (yes) { if (yes) { $('#force').val('1'); $(form).trigger('submit'); } });
           return;
         }
         if (r.success) sentText = what();
@@ -430,7 +429,6 @@ $(function () {
       .always(function () {
         busy = false;
         $btn.prop('disabled', false);
-        if (again) { $(form).trigger('submit'); return; }
         $('#force').val('0');
         window.scrollTo(0, 0);
       });

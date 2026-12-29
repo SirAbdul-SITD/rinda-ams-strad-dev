@@ -222,12 +222,12 @@ rinda_ui_menu();
                             <button class="dropdown-item js-edit" data-id="<?= $id ?>" data-monthly="<?= $h((float) $l['monthly']) ?>" data-note="<?= $h($l['note'] ?? '') ?>">Change monthly amount</button>
                           <?php endif; ?>
                           <?php if (!empty($history[$id])): ?><button class="dropdown-item" data-toggle="collapse" data-target="#hist<?= $id ?>">Repayment history</button><?php endif; ?>
-                          <form method="post" onsubmit="return confirm('<?= $l['status'] === 'active' ? 'Close this loan? Payroll will stop deducting it.' : 'Reopen this loan?' ?>')">
+                          <form method="post" data-confirm="<?= $h($l['status'] === 'active' ? 'Close the ' . $money($bal) . ' that ' . $l['name'] . ' still owes? Payroll will stop deducting it.' : 'Reopen the loan of ' . $l['name'] . '? Payroll deducts it again.') ?>">
                             <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="id" value="<?= $id ?>">
                             <button class="dropdown-item" name="action" value="<?= $l['status'] === 'active' ? 'close' : 'reopen' ?>"><?= $l['status'] === 'active' ? 'Close / write off' : 'Reopen' ?></button>
                           </form>
                           <?php if (empty($history[$id])): ?>
-                            <form method="post" onsubmit="return confirm('Delete this loan?')">
+                            <form method="post" data-confirm="<?= $h('Delete the ' . ($l['kind'] === 'advance' ? 'salary advance' : 'loan') . ' of ' . $money($l['amount']) . ' to ' . $l['name'] . '? This cannot be undone. The staff member is told.') ?>">
                               <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="id" value="<?= $id ?>">
                               <button class="dropdown-item text-danger" name="action" value="delete">Delete</button>
                             </form>

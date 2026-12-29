@@ -462,7 +462,9 @@
     $(function () {
       var removeId = null;
       $('.table').on('click', '.dropdown-item.remove', function () {
-        removeId = $(this).closest('tr').find('.edit-route-id').val();
+        var row = $(this).closest('tr');
+        removeId = row.find('.edit-route-id').val();
+        $('#confirmationModal .modal-body').text('Delete the plan "' + row.find('.edit-route-route').val() + ', ' + row.find('.edit-route-category').val() + '"? Plans that students are or were subscribed to cannot be deleted.');
         $('#confirmationModal').modal('show');
       });
       $('#confirmationModal .confirm-remove').off('click').on('click', function () {

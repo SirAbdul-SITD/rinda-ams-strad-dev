@@ -347,6 +347,7 @@
       var id = departmentRow.find('.department-id').val(); // Accessing the value of the department ID
 
       // Show confirmation modal
+      $('#confirmationModal .modal-body').text('Remove the department "' + $.trim(departmentName.text()) + '"?');
       $('#confirmationModal').modal('show');
 
       // Add click event listener to the confirmation button

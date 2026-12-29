@@ -566,7 +566,7 @@
               }
 
               buttons += `
-                <button class="btn btn-sm btn-danger delete-penalty" data-id="${row.id}" title="Delete Penalty">
+                <button class="btn btn-sm btn-danger delete-penalty" data-id="${row.id}" data-who="${penEsc(row.staff_name)}" data-what="${penEsc(row.type)}" title="Delete Penalty">
                   <i class="fe fe-trash-2"></i>
                 </button>`;
 
@@ -687,7 +687,7 @@
       $(document).on('click', '.resolve-penalty', function () {
         const penaltyId = $(this).data('id'), who = penEsc(this.dataset.who), what = penEsc(this.dataset.what);
         const confirmDialog = `
-          <div class="modal fade" id="confirmResolveModal" tabindex="-1" role="dialog" aria-labelledby="confirmResolveModalLabel" aria-hidden="true">
+          <div class="modal fade" id="confirmResolveModal" data-ask-modal="#confirmResolveBtn" tabindex="-1" role="dialog" aria-labelledby="confirmResolveModalLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
               <div class="modal-content">
                 <div class="modal-header">
@@ -747,9 +747,9 @@
 
       // Handle Delete Penalty
       $(document).on('click', '.delete-penalty', function () {
-        const penaltyId = $(this).data('id');
+        const penaltyId = $(this).data('id'), who = penEsc(this.dataset.who), what = penEsc(this.dataset.what);
         const confirmDialog = `
-          <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+          <div class="modal fade" id="confirmDeleteModal" data-ask-modal="#confirmDeleteBtn" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
               <div class="modal-content">
                 <div class="modal-header">
@@ -759,7 +759,7 @@
                   </button>
                 </div>
                 <div class="modal-body">
-                  Are you sure you want to delete this penalty? This action cannot be undone.
+                  Delete the penalty of ${who} (${what})? This cannot be undone. The staff member is told that it was removed.
                 </div>
                 <div class="modal-footer">
                   <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>

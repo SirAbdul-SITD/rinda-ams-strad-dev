@@ -164,7 +164,7 @@ rinda_ui_menu();
                            data-id="<?= (int) $f['id'] ?>" data-type="<?= $h($f['type']) ?>" data-class="<?= (int) $f['class_id'] ?>"
                            data-first="<?= (float) $f['first_term'] ?>" data-second="<?= (float) $f['second_term'] ?>"
                            data-third="<?= (float) $f['third_term'] ?>" data-annual="<?= (float) $f['annual'] ?>">Edit</a>
-                        <form method="post" class="m-0" onsubmit="return confirm('Delete this fee? Invoices already issued are not changed.');">
+                        <form method="post" class="m-0" data-confirm="<?= $h('Delete the fee ' . $f['type'] . ' of ' . ($f['class'] ?? 'a removed class') . '? Invoices already issued are not changed.') ?>">
                           <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
                           <input type="hidden" name="action" value="delete">
                           <input type="hidden" name="id" value="<?= (int) $f['id'] ?>">

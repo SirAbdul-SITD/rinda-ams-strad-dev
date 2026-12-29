@@ -596,6 +596,7 @@ HTML;
         s.f.dispatchEvent(e);
         return true;
       }
+      function asked() { setTimeout(function () { asking = false; }, 0); } // once the question window has the cursor
       document.addEventListener('submit', function (e) {
         var f = e.target;
         if (!f.matches || !f.matches(FORM)) return;
@@ -608,8 +609,8 @@ HTML;
           if (had === '' && !s.unsure) return paint(s);
           // Emptied and saved: ask first, then remove the mark.
           asking = true; // the question takes the cursor out of the box: that is not leaving it
-          var yes = confirm(had === 'ABS' ? 'Take ABS away? The box will be empty, as if nothing was ever typed.' : 'Remove this mark? The box will be empty, as if no mark was ever typed.');
-          asking = false;
+          try { var yes = confirm(had === 'ABS' ? 'Take ABS away? The box will be empty, as if nothing was ever typed.' : 'Remove this mark? The box will be empty, as if no mark was ever typed.', { tellNo: true }); }
+          finally { asked(); }
           if (!yes) { put(s, had); return paint(s); }
           w.clear = true;
         }
@@ -618,8 +619,8 @@ HTML;
           if (mark === 'ABS' && !s.unsure) return paint(s);
           if (mark !== '' && mark !== 'ABS' && s.over !== mark) { // asked once for one mark, also when it is sent again
             asking = true;
-            var sure = confirm(name(s) + ' has a mark of ' + mark + '. Take the mark away and put ABS (absent)?');
-            asking = false;
+            try { var sure = confirm(name(s) + ' has a mark of ' + mark + '. Take the mark away and put ABS (absent)?', { tellNo: true }); }
+            finally { asked(); }
             if (!sure) { put(s, mark); return paint(s); }
             s.over = mark;
           }

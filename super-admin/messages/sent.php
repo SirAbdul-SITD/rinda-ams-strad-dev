@@ -331,7 +331,7 @@ rinda_ui_menu();
                       <td class="text-right text-nowrap">
                         <?php if ($sc['status'] === 'pending'): ?>
                           <a class="btn btn-sm btn-outline-secondary" href="compose.php?schedule=<?= (int) $sc['id'] ?>">Change</a>
-                          <form method="post" class="d-inline" onsubmit="return confirm('Cancel this scheduled message?');">
+                          <form method="post" class="d-inline" data-confirm="<?= $h('Cancel the message "' . $sc['subject'] . '"? It will not be sent.') ?>">
                             <input type="hidden" name="csrf_token" value="<?= $h($_SESSION['csrf_token']) ?>">
                             <input type="hidden" name="action" value="cancel_schedule">
                             <input type="hidden" name="schedule_id" value="<?= (int) $sc['id'] ?>">

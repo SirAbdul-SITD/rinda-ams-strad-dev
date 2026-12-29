@@ -451,6 +451,7 @@ $all = array_sum($counts) - (int) ($counts['Initiated'] ?? 0);
         var formData = $(this).serialize();
 
         // Show confirmation modal
+        $('#warningModel .modal-body').text('Grant admission to ' + ($(this).find('[name=name]').val() || 'this child') + '? The child is added to ' + $(this).find('[name=class]').val() + ' and the fees set for that class are invoiced.');
         $('#warningModel').modal('show');
 
         // Add click event listener to the confirmation button
@@ -479,10 +480,11 @@ $all = array_sum($counts) - (int) ($counts['Initiated'] ?? 0);
                     location.reload();
                   }, 3000);
                 } else if (response.code === 'possible_duplicate') {
-                  if (confirm(response.message)) {
+                  rindaAsk(response.message).then(function (yes) {
+                    if (!yes) return;
                     formData += '&allow_duplicate=1';
                     grantAdmission();
-                  }
+                  });
                 } else {
                   displayPopup(response.message, false);
                 }

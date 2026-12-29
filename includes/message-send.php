@@ -969,7 +969,7 @@ if (!function_exists('msg_dispatch')) {
                   <td><?= $e($p['subject']) ?></td>
                   <td><?= $p['repeat_every'] ? $e(MSG_REPEATS[$p['repeat_every']] ?? $p['repeat_every']) . ($p['repeat_until'] ? ' until ' . $e(date('j M Y', strtotime($p['repeat_until']))) : '') : '<span class="text-muted">No</span>' ?></td>
                   <td class="text-right">
-                    <form method="post" action="message-class.php" class="d-inline" onsubmit="return confirm('Cancel this scheduled message?');">
+                    <form method="post" action="message-class.php" class="d-inline" data-confirm="<?= $e('Cancel the message "' . $p['subject'] . '"? It will not be sent.') ?>">
                       <input type="hidden" name="csrf_token" value="<?= $e($mc['csrf']) ?>">
                       <button type="submit" name="cancel_schedule" value="<?= (int) $p['id'] ?>" class="btn btn-sm btn-outline-danger">Cancel</button>
                     </form>
