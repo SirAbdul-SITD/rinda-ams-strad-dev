@@ -155,7 +155,7 @@ if (!function_exists('parent_child_search')) {
      * rindaChildSearch(input, list, onPick): the search while typing. The list shows name, class, admission number and
      * the parents a child already has. onPick gets the child. The arrow keys go through the list, Escape goes back to the box.
      * opts (pupil-picker.php): url of the search, text(child) for the small line, more() for extra words of the address,
-     * enter: the Enter key takes the first one found.
+     * enter: the Enter key takes the first one found, chosen(): one is chosen already, so Enter does nothing more.
      */
     function parent_child_script(): string
     {
@@ -179,7 +179,7 @@ if (!function_exists('parent_child_search')) {
             b.type = 'button'; n.textContent = k.name; m.textContent = (opts.text || rindaChildText)(k); s.append(n, m); b.append(s);
             var i = document.createElement('i'); i.className = 'fe fe-plus'; i.setAttribute('aria-hidden', 'true'); b.append(i);
             b.setAttribute('aria-label', 'Choose ' + k.name + ', ' + k.class);
-            b.addEventListener('click', function () { turn++; input.value = ''; note(''); onPick(k); });
+            b.addEventListener('click', function () { clearTimeout(timer); turn++; input.value = ''; note(''); onPick(k); });
             list.appendChild(b);
           });
         }).catch(function () { if (mine === turn) { note('The search did not work. Check your connection and try again.'); } });
@@ -187,7 +187,7 @@ if (!function_exists('parent_child_search')) {
       input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(look, 250); });
       input.addEventListener('keydown', function (e) {
         var first = list.querySelector('button');
-        if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); if (opts.enter && first && found === input.value.trim()) { first.click(); } else { look(); } }
+        if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); if (opts.chosen && opts.chosen()) { return; } if (opts.enter && first && found === input.value.trim()) { first.click(); } else { look(); } }
         if (e.key === 'ArrowDown' && first) { e.preventDefault(); first.focus(); }
       });
       list.addEventListener('keydown', function (e) {

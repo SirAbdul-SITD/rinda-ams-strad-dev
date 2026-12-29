@@ -60,7 +60,7 @@ if (!function_exists('bill_students_plan')) {
         $billed = bill_students_billed($pdo, $students, $year, $term);
         $out = [];
         foreach (array_chunk($students, 500) as $ids) {
-            $st = $pdo->prepare("SELECT s.id AS student_id, CONCAT(s.firstName, ' ', s.lastName) AS student, s.admission_no, s.class_id, c.class
+            $st = $pdo->prepare("SELECT s.id AS student_id, CONCAT_WS(' ', s.firstName, s.lastName) AS student, s.admission_no, s.class_id, c.class
                 FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.status = 1 AND s.id IN (" . implode(',', array_fill(0, count($ids), '?')) . ')');
             $st->execute($ids);
             foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $s) {

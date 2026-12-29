@@ -86,7 +86,7 @@ foreach (life_clubs($pdo, 'c.status = 1') as $id => $c) {
 // Names of those with a role, for the clubs on this page only.
 $roles = [];
 if ($ids = array_keys($mine + $others)) {
-    $st = $pdo->prepare("SELECT m.club_id, m.role, TRIM(CONCAT(s.firstName, ' ', s.lastName)) AS name, TRIM(c.class) AS class FROM club_members m JOIN students s ON s.id = m.student_id AND s.status = 1 LEFT JOIN classes c ON c.id = s.class_id
+    $st = $pdo->prepare("SELECT m.club_id, m.role, TRIM(CONCAT_WS(' ', s.firstName, s.lastName)) AS name, TRIM(c.class) AS class FROM club_members m JOIN students s ON s.id = m.student_id AND s.status = 1 LEFT JOIN classes c ON c.id = s.class_id
         WHERE m.status = 'member' AND m.role IS NOT NULL AND m.role != '' AND m.club_id IN (" . implode(',', array_fill(0, count($ids), '?')) . ') ORDER BY m.id');
     $st->execute($ids);
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {

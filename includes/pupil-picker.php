@@ -102,7 +102,7 @@ if (!function_exists('pupil_search')) {
     input.addEventListener('input', function () { if (select.value) { set(null); } }); // typing again takes the choice back
     input.addEventListener('focus', function () { if (select.value) { input.select(); } });
     rindaChildSearch(input, list, function (k) { set(k); input.value = k.name + ' (' + text(k) + ')'; input.focus(); },
-      { url: '../search-pupils.php', text: text, enter: true, more: function () { return box.dataset.only ? '&only=' + encodeURIComponent(box.dataset.only) : ''; } });
+      { url: '../search-pupils.php', text: text, enter: true, chosen: function () { return select.value !== ''; }, more: function () { return box.dataset.only ? '&only=' + encodeURIComponent(box.dataset.only) : ''; } });
     if (input.form) { input.form.addEventListener('reset', function () { setTimeout(function () { set(null); }); }); }
     check();
   });

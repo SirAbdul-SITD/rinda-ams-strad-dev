@@ -23,7 +23,7 @@ function clubs_mine(PDO $pdo, array $viewer): array
 /** Students of a club who are still at the school, by name. */
 function clubs_students(PDO $pdo, int $clubId, string $status): array
 {
-    $st = $pdo->prepare("SELECT m.id, m.student_id, m.role, m.updated_at, TRIM(CONCAT(s.firstName, ' ', s.lastName)) AS name, s.admission_no, s.photo, TRIM(c.class) AS class
+    $st = $pdo->prepare("SELECT m.id, m.student_id, m.role, m.updated_at, TRIM(CONCAT_WS(' ', s.firstName, s.lastName)) AS name, s.admission_no, s.photo, TRIM(c.class) AS class
         FROM club_members m JOIN students s ON s.id = m.student_id AND s.status = 1 LEFT JOIN classes c ON c.id = s.class_id
         WHERE m.club_id = ? AND m.status = ? ORDER BY " . ($status === 'asked' ? 'm.updated_at' : "m.role IS NULL OR m.role = ''") . ', name, m.id');
     $st->execute([$clubId, $status]);
@@ -48,7 +48,7 @@ function clubs_tell_parents(PDO $pdo, array $ids, int $clubId, string $text): vo
         }
         $s = [];
         if (count($ids) === 1) {
-            $st = $pdo->prepare("SELECT TRIM(CONCAT(firstName, ' ', lastName)) AS name, admission_no FROM students WHERE id = ?");
+            $st = $pdo->prepare("SELECT TRIM(CONCAT_WS(' ', firstName, lastName)) AS name, admission_no FROM students WHERE id = ?");
             $st->execute([(int) reset($ids)]);
             $s = $st->fetch(PDO::FETCH_ASSOC) ?: [];
         }
@@ -172,7 +172,7 @@ function clubs_ui_post(PDO $pdo, array $viewer): void
         if ($do === 'accept' || $do === 'accept_all') {
             clubs_accept($pdo, $viewer, $club, $do === 'accept' ? life_id($_POST, 'member') : 0, $here);
         }
-        $st = $pdo->prepare("SELECT m.id, m.student_id, m.status, m.role, TRIM(CONCAT(s.firstName, ' ', s.lastName)) AS name FROM club_members m JOIN students s ON s.id = m.student_id WHERE m.id = ? AND m.club_id = ?");
+        $st = $pdo->prepare("SELECT m.id, m.student_id, m.status, m.role, TRIM(CONCAT_WS(' ', s.firstName, s.lastName)) AS name FROM club_members m JOIN students s ON s.id = m.student_id WHERE m.id = ? AND m.club_id = ?");
         $st->execute([life_id($_POST, 'member'), $id]);
         $m = $st->fetch(PDO::FETCH_ASSOC);
         if (!$m) {
@@ -384,7 +384,7 @@ function clubs_add(PDO $pdo, array $viewer, array $club): void
         if (!(int) ($c['status'] ?? 0)) {
             return 'This club is closed. Open it first.';
         }
-        $st = $pdo->prepare("SELECT s.id, TRIM(CONCAT(s.firstName, ' ', s.lastName)) FROM students s WHERE s.status = 1 AND s.id IN (" . implode(',', array_fill(0, count($ids), '?')) . ")
+        $st = $pdo->prepare("SELECT s.id, TRIM(CONCAT_WS(' ', s.firstName, s.lastName)) FROM students s WHERE s.status = 1 AND s.id IN (" . implode(',', array_fill(0, count($ids), '?')) . ")
             AND NOT EXISTS (SELECT 1 FROM club_members m WHERE m.club_id = ? AND m.student_id = s.id AND m.status = 'member')");
         $st->execute(array_merge($ids, [$id]));
         $new = $st->fetchAll(PDO::FETCH_KEY_PAIR);
@@ -599,7 +599,7 @@ JS;
     if (!isset($all[$classId])) {
         return $out . '</section>';
     }
-    $st = $pdo->prepare("SELECT s.id, TRIM(CONCAT(s.firstName, ' ', s.lastName)) AS name, s.admission_no, s.photo FROM students s WHERE s.class_id = ? AND s.status = 1
+    $st = $pdo->prepare("SELECT s.id, TRIM(CONCAT_WS(' ', s.firstName, s.lastName)) AS name, s.admission_no, s.photo FROM students s WHERE s.class_id = ? AND s.status = 1
         AND NOT EXISTS (SELECT 1 FROM club_members m WHERE m.club_id = ? AND m.student_id = s.id AND m.status = 'member') ORDER BY s.firstName, s.lastName, s.id");
     $st->execute([$classId, $id]);
     $rows = $st->fetchAll(PDO::FETCH_ASSOC);
@@ -623,8 +623,10 @@ function clubs_fee_html(PDO $pdo, array $viewer, array $c): string
     $text = $fee > 0 ? '<p><strong>' . club_money($fee) . '</strong> for each term.' : '<p>This club has no fee.';
     if ($fee > 0) {
         $plan = club_fee_plan($pdo, $c, (string) ($GLOBALS['curr_session'] ?? ''), (int) ($GLOBALS['term'] ?? 0));
-        $n = count(array_filter($plan, static fn($r) => $r['state'] === 'bill'));
-        $text .= ' ' . (!$plan ? 'There are no members to bill yet.' : ($n ? life_n($n, 'member is', 'members are') . ' not billed yet this term.' : 'Every member was billed this term.'));
+        $states = array_count_values(array_column($plan, 'state'));
+        $n = $states['bill'] ?? 0;
+        $text .= ' ' . (!$plan ? ((int) $c['members'] ? 'The school has no current term, so nobody can be billed now.' : 'There are no members to bill yet.')
+            : ($n ? life_n($n, 'member is', 'members are') . ' not billed yet this term.' : (empty($states['cancelled']) ? 'Every member was billed this term.' : 'Nobody is left to bill this term.')));
     }
     $text .= '</p>' . ($owner ? '<a class="btn btn-secondary" href="../administration/club-fees.php?club=' . (int) $c['id'] . '">' . ($fee > 0 ? 'Bill the members' : 'Set a fee') . '</a>' : '<p class="text-muted mb-0">The owner sets the fee and bills the members.</p>');
     if ($g) {
