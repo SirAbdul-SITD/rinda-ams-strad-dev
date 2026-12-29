@@ -46,7 +46,7 @@ function class_teacher_live(PDO $pdo, ?array $classIds = null): array
  *   Info (`manual` = 1) are left alone.
  * $final = true (School & Term is moving to another term): every name is
  *   replaced with the teachers assigned now, edits included, since that is
- *   when the term's decisions are final.
+ *   when the term's decisions are final. Only names kept by class_teacher_keep_term() stay.
  *
  * Returns rows written, or null if it could not save (e.g. table missing).
  */
@@ -60,7 +60,9 @@ function class_teacher_record_term(PDO $pdo, $session, $term, ?array $classIds =
         $up = $pdo->prepare($final
             ? 'INSERT INTO class_teacher_terms (session, term, class_id, pos, teacher_id, teacher_name, `manual`)
                VALUES (?, ?, ?, ?, ?, ?, 0)
-               ON DUPLICATE KEY UPDATE teacher_id = VALUES(teacher_id), teacher_name = VALUES(teacher_name), `manual` = 0'
+               ON DUPLICATE KEY UPDATE teacher_name = IF(`manual` = 1 AND teacher_id IS NOT NULL, teacher_name, VALUES(teacher_name)),
+                                       `manual` = IF(`manual` = 1 AND teacher_id IS NOT NULL, 1, 0),
+                                       teacher_id = IF(`manual` = 1, teacher_id, VALUES(teacher_id))'
             : 'INSERT INTO class_teacher_terms (session, term, class_id, pos, teacher_id, teacher_name, `manual`)
                VALUES (?, ?, ?, ?, ?, ?, 0)
                ON DUPLICATE KEY UPDATE teacher_id = IF(`manual` = 1, teacher_id, VALUES(teacher_id)),
@@ -75,7 +77,7 @@ function class_teacher_record_term(PDO $pdo, $session, $term, ?array $classIds =
 
         // A class (or assistant post) with nobody assigned now: drop its saved
         // name so the result shows none, as the live page would.
-        $sql = 'SELECT id, class_id, pos FROM class_teacher_terms WHERE session = ? AND term = ?' . ($final ? '' : ' AND `manual` = 0');
+        $sql = 'SELECT id, class_id, pos FROM class_teacher_terms WHERE session = ? AND term = ?' . ($final ? ' AND NOT (`manual` = 1 AND teacher_id IS NOT NULL)' : ' AND `manual` = 0');
         $params = [(string) $session, (string) $term];
         if ($classIds !== null) {
             $ids = array_values(array_unique(array_map('intval', $classIds)));
@@ -96,6 +98,28 @@ function class_teacher_record_term(PDO $pdo, $session, $term, ?array $classIds =
         return $n;
     } catch (PDOException $e) {
         return null;
+    }
+}
+
+/**
+ * The school goes back to an earlier term: names saved for it that are not today's teachers stay as they are, now and
+ * when the school moves on again. Otherwise a teacher who took over a class later would be printed on its report cards.
+ * Such a row is `manual` with a teacher_id (0 for a typed name); a name typed in Update Result Info has none.
+ */
+function class_teacher_keep_term(PDO $pdo, $session, $term): void
+{
+    try {
+        $live = class_teacher_live($pdo);
+        $st = $pdo->prepare('SELECT id, class_id, pos, teacher_id, `manual` FROM class_teacher_terms WHERE session = ? AND term = ?');
+        $st->execute([(string) $session, (string) $term]);
+        $keep = $pdo->prepare('UPDATE class_teacher_terms SET `manual` = 1, teacher_id = COALESCE(teacher_id, 0) WHERE id = ?');
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            if ((int) $r['manual'] === 1 || (int) $r['teacher_id'] !== ($live[(int) $r['class_id']][(int) $r['pos']]['id'] ?? 0)) {
+                $keep->execute([$r['id']]);
+            }
+        }
+    } catch (PDOException $e) {
+        // Table not there yet: there are no saved names.
     }
 }
 

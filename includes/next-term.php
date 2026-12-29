@@ -328,7 +328,7 @@ if (!function_exists('next_term_after')) {
             $s = ['title' => 'Student PINs', 'href' => $url('academics/student-pins.php'), 'button' => 'Make PINs'];
             $on = sp_classes($pdo);
             if (!$on) {
-                return ['state' => 'none', 'why' => 'The student portal is not open for any class, so students need no PIN.'] + $s;
+                return ['state' => 'none', 'why' => 'The student portal is not open for any class, so students need no PIN.', 'href' => 'student-portal.php', 'button' => 'Student portal'] + $s;
             }
             $in = implode(',', $on);
             $none = (int) $one("SELECT COUNT(*) FROM students s WHERE s.status = 1 AND s.class_id IN ($in) AND NOT EXISTS (SELECT 1 FROM student_accounts a WHERE a.student_id = s.id)");
