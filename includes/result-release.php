@@ -309,6 +309,7 @@ if (!function_exists('release_hold')) {
     /**
      * What is still to be typed for each class of release_classes(): subjects without marks, and pupils with C.A. marks
      * but no exam mark. Islamiyyah goes out with the main class, so what is missing there counts there.
+     * For the current term also 'remark' and 'days': the names of pupils without a teacher's remark or days present.
      * @return array<int, array{subjects: array<int, string>, pupils: int, exam: array<int, array>}> exam: subject id => [subject, names]
      */
     function release_missing(PDO $pdo, string $session, int $term): array
@@ -317,7 +318,8 @@ if (!function_exists('release_hold')) {
         $past = result_is_past_term($pdo, $session, $term);
         $name = $gone['subjects'] ? $pdo->query('SELECT id, TRIM(class) FROM classes')->fetchAll(PDO::FETCH_KEY_PAIR) : [];
         $out = [];
-        foreach (release_reports($pdo, $session, $term) as $id => $s) {
+        $reports = release_reports($pdo, $session, $term);
+        foreach ($reports as $id => $s) {
             $m = (int) $s['main'];
             $out[$m] ??= ['subjects' => $gone['subjects'][$m] ?? [], 'pupils' => 0, 'exam' => []];
             $second = $past ? 0 : (int) $s['2ndClass_id'];
@@ -334,6 +336,10 @@ if (!function_exists('release_hold')) {
                 }
             }
         }
+        require_once __DIR__ . '/class-remarks.php';
+        foreach (class_remarks_missing($pdo, $reports, $session, $term) as $c => $m) {
+            $out[$c] = ($out[$c] ?? ['subjects' => [], 'pupils' => 0, 'exam' => []]) + $m;
+        }
         foreach ($out as &$o) {
             uasort($o['exam'], fn($a, $b) => strcasecmp($a['subject'], $b['subject']));
         }
@@ -349,6 +355,11 @@ if (!function_exists('release_hold')) {
         }
         if ($n = (int) ($m['pupils'] ?? 0)) {
             $out[] = $n === 1 ? '1 pupil without an exam mark' : "$n pupils without an exam mark";
+        }
+        foreach (['remark' => "a teacher's remark", 'days' => 'days present'] as $k => $what) {
+            if ($n = count($m[$k] ?? [])) {
+                $out[] = ($n === 1 ? '1 pupil' : "$n pupils") . ' without ' . $what;
+            }
         }
         return $out;
     }

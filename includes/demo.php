@@ -282,6 +282,9 @@ if (!function_exists('demo_active')) {
             || ($path === 'assessments/release-results.php' && isset($_POST['hold']))) {
             return 'In the demo you can design a report card and save the draft. How the school uses it cannot be changed.';
         }
+        if ($path === 'assessments/class-remarks.php' && isset($_POST['sentence'])) { // remarks themselves can be tried
+            return 'Settings cannot be changed in the demo.';
+        }
         if (preg_match('#(^|/)staff-files\.php$#', $path)) {
             return 'Staff files cannot be changed in the demo.';
         }
