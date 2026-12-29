@@ -1,7 +1,7 @@
 <?php
 // The class timetable: one day at a time on a phone, the whole week on a wide screen.
 require __DIR__ . '/../settings.php';
-require_once __DIR__ . '/../../includes/timetable.php';
+require_once __DIR__ . '/../../includes/timetable-print.php';
 
 $periods = timetable_periods($pdo);
 $grid = timetable_grid($pdo, 'class_id', (int) $student['class_id']);
@@ -52,7 +52,9 @@ document.querySelectorAll('.tt-tabs a').forEach(function (a) {
 JS;
 require __DIR__ . '/../includes/page-top.php';
 ?>
-<div class="phead"><div><h1 class="page-title">Timetable</h1><p><?= sp_h($student['class']) ?></p></div></div>
+<?php if ($grid) { timetable_sheets($pdo, $periods, [['title' => $student['class'], 'grid' => $grid, 'show' => 'class']]); } ?>
+<div class="phead"><div><h1 class="page-title">Timetable</h1><p><?= sp_h($student['class']) ?></p></div>
+  <?php if ($periods && $grid): ?><div class="phead-actions"><button type="button" class="btn btn-outline-secondary" onclick="window.print()"><i class="fe fe-printer mr-2" aria-hidden="true"></i>Print</button></div><?php endif; ?></div>
 <?php if (!$periods || !$grid): ?>
   <section class="block"><?= ui_empty('No timetable yet', 'Your timetable will be here once the school has made it.', 'clock') ?></section>
 <?php else: ?>
