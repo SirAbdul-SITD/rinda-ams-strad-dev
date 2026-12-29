@@ -227,7 +227,13 @@ if (!function_exists('asg_ui_post')) {
         } else {
             $f['for_teacher'] = (int) $viewer['id'];
         }
-        $rows = asg_list($pdo, $f);
+        $list = null; // a teacher's own list: filters, and what waits for marking first
+        if (!$admin) {
+            require_once __DIR__ . '/homework-list.php';
+            $f['q'] = '';
+            $list = hwl_apply($pdo, asg_list($pdo, $f), hwl_choice((int) $viewer['id']));
+        }
+        $rows = $list ? $list['rows'] : asg_list($pdo, $f);
         $classes = [];
         if ($admin) {
             require_once __DIR__ . '/class-list.php';
@@ -250,6 +256,7 @@ if (!function_exists('asg_ui_post')) {
       <a class="btn btn-primary mt-2 mt-md-0" href="<?= asg_h(asg_ui_url($viewer, 'new=1')) ?>"><span class="fe fe-plus mr-1"></span>New assignment</a>
     </div>
     <?= asg_ui_flash() ?>
+    <?php if ($list): echo hwl_filters($list); else: ?>
     <form method="get" class="form-row mb-3">
       <?php if ($admin): ?>
         <div class="col-6 col-md-3 mb-2"><select name="class_id" class="custom-select custom-select-sm" aria-label="Class"><?= $opt($classes, $f['class_id'], 'All classes') ?></select></div>
@@ -258,8 +265,10 @@ if (!function_exists('asg_ui_post')) {
       <div class="col-8 col-md-4 mb-2"><input name="q" value="<?= asg_h($f['q']) ?>" class="form-control form-control-sm" placeholder="Search by title" aria-label="Search"></div>
       <div class="col-4 col-md-2 mb-2"><button class="btn btn-sm btn-outline-primary btn-block">Show</button></div>
     </form>
+    <?php endif; ?>
     <div class="card shadow-sm mb-4"><div class="list-group list-group-flush">
-      <?php foreach ($rows as $r):
+      <?php foreach ($rows as $i => $r):
+          echo $list ? hwl_head($list, $i) : '';
           [$dueText, $dueClass] = asg_due($r['due_date']);
           $pupils = (int) $r['pupils'];
           $marked = (int) $r['marked']; ?>
@@ -272,13 +281,14 @@ if (!function_exists('asg_ui_post')) {
             </div>
             <div class="mt-2 mt-md-0">
               <span class="badge badge-<?= $dueClass ?>"><?= asg_h($dueText) ?></span>
+              <?php if (!empty($r['waiting'])): ?><span class="badge badge-warning"><?= (int) $r['waiting'] ?> to mark</span><?php endif; ?>
               <?php if ((int) ($r['handed_in'] ?? 0)): ?><span class="small text-primary ml-2"><span class="fe fe-upload"></span> <?= (int) $r['handed_in'] ?> handed in</span><?php endif; ?>
               <span class="small text-muted ml-2"><?= $marked ?>/<?= $pupils ?> marked</span>
             </div>
           </div>
         </a>
       <?php endforeach; ?>
-      <?php if (!$rows): ?><div class="list-group-item text-center text-muted py-5"><?= $f['q'] !== '' || !empty($f['class_id']) || ($admin && $f['teacher_id']) ? 'No assignments match.' : 'No assignments yet. Use "New assignment" to set the first one.' ?></div><?php endif; ?>
+      <?php if (!$rows): ?><div class="list-group-item text-center text-muted py-5"><?= ($list && $list['on']) || $f['q'] !== '' || !empty($f['class_id']) || ($admin && $f['teacher_id']) ? 'No assignments match.' : 'No assignments yet. Use "New assignment" to set the first one.' ?></div><?php endif; ?>
     </div></div>
   </div></div>
 </div>

@@ -148,6 +148,7 @@ if (!function_exists('timetable_ensure')) {
     .table-responsive > .tt-fit { table-layout: fixed; width: 100%; }
     .main-content .tt-table.tt-fit th, .main-content .tt-table.tt-fit td { min-width: 0; padding: .5rem .25rem; white-space: normal; overflow-wrap: break-word; hyphens: auto; font-size: .75rem; line-height: 1.3; }
     .main-content .tt-table.tt-fit th small, .main-content .tt-table.tt-fit td .small { display: block; font-size: .6875rem; line-height: 1.3; }
+    .main-content .container-fluid .tt-table.tt-fit tr > :last-child { padding-right: .25rem; } /* cards give the last column more room */
     .main-content .tt-table.tt-fit .tt-day { width: 5.25rem; padding-left: .5rem; hyphens: manual; }
     .main-content .tt-table.tt-fit .tt-break { width: 3.75rem; padding-left: 0; padding-right: 0; hyphens: manual; }
     .main-content .tt-table.tt-many th, .main-content .tt-table.tt-many td { padding: .5rem .125rem; font-size: .6875rem; }
