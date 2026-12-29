@@ -396,14 +396,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
         throw new RuntimeException('Unknown action.');
-    } catch (RuntimeException $e) {
-        $_SESSION['import_flash'] = ['type' => 'danger', 'message' => $e->getMessage()];
     } catch (PDOException $e) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
         error_log('import-students: ' . $e->getMessage());
         $_SESSION['import_flash'] = ['type' => 'danger', 'message' => 'The import failed and nothing was saved. Please check the file and try again.'];
+    } catch (RuntimeException $e) {
+        $_SESSION['import_flash'] = ['type' => 'danger', 'message' => $e->getMessage()];
     }
     header('Location: import-students.php');
     exit;
