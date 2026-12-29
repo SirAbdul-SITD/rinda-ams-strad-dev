@@ -126,7 +126,7 @@ if (!function_exists('rinda_ui_head')) {
             . '<script src="' . $p . 'theme.js?v=' . $v . '"></script>' . "\n"
             . '<script defer src="' . $p . 'rinda.js?v=' . $v . '"></script>' . "\n"
             . (school_logo_neutral() ? ui_neutral_logo_script() : '')
-            . (demo_active() ? demo_head_script() : '')
+            . (demo_quiet() ? demo_head_script(demo_active()) : '')
             . ui_app_head($here['prefix'], (int) ($_SESSION['user_id'] ?? 0));
     }
 

@@ -4,9 +4,11 @@
  *
  * They can use the school's pages, but the server refuses, for them:
  *  - saving anything in Settings, and opening the settings pages kept for the main account;
- *  - adding, approving, disabling or deleting people, and changing any sign-in details or student PIN;
+ *  - adding, approving, disabling or deleting people, and changing any sign-in details or student PIN
+ *    (those forms open and can be filled in: only saving is refused, see demo_people_forms());
  *  - uploading files (strangers would otherwise publish them on this website).
- * Emails, SMS, WhatsApp and phone notices look sent to them, but nothing leaves the server.
+ * Emails, SMS, WhatsApp and phone notices look sent to them, but nothing leaves the server. The pages say so
+ * (demo_head_script, and the forgotten password page).
  *
  * demo_guard() runs from create_pdo() in config.php, so it covers every page and every script a page
  * calls, not only the buttons. While the demo school is on, the same limits apply to every parent, staff
@@ -210,6 +212,31 @@ if (!function_exists('demo_active')) {
         return strncmp($file, $root, strlen($root)) === 0 ? substr($file, strlen($root)) : '';
     }
 
+    /** Forms about people that a demo visitor may open. Each of them only shows something when it is opened (GET). */
+    function demo_people_forms(): array
+    {
+        return ['hr/add-staff.php', 'academics/add_parent.php', 'academics/admit_student.php', 'academics/import-students.php',
+            'academics/update-application-status.php', 'academics/disable-student.php', 'academics/delete-student.php'];
+    }
+
+    /** What would have happened in a real school, for someone who pressed Save on one of those forms. */
+    function demo_people_words(string $path): string
+    {
+        $file = basename($path, '.php');
+        if ($file === 'import-students') {
+            return 'In your own school Rinda would now read this file and show you every student in it before anything is saved. The demo takes no files.';
+        }
+        $edit = $file === 'save-staff' && !empty($_POST['staff_id']);
+        $would = ['admit' => 'this student would now be added', 'admit_student' => 'this student would now be added', 'grant-admission' => 'this child would now be admitted',
+            'save-staff' => $edit ? 'the changes to this member of staff would now be saved' : 'this member of staff would now be added', 'add-staff' => 'this member of staff would now be added',
+            'staff-login' => 'this member of staff would now get a new password', 'register_parent' => 'this parent would now be added', 'add_parent' => 'this parent would now be added',
+            'change_application_status' => 'this application would now be changed', 'update-application-status' => 'this application would now be changed',
+            'switch_student_status' => 'this student would now be switched on or off', 'disable-student' => 'this student would now be switched on or off',
+            'delete-student' => 'this student would now be deleted, if nothing is on record for them', 'add_student_parent_dump' => 'this parent would now be linked to the student',
+            'proccess_link' => 'this parent would now be linked to the student', 'unlink-student' => 'this parent would no longer be linked to the student'][$file] ?? 'this would now be saved';
+        return "In your own school $would. The demo keeps its people as they are, so nothing was saved.";
+    }
+
     /** Why a demo visitor may not make this request, or ''. */
     function demo_refusal(): string
     {
@@ -238,12 +265,14 @@ if (!function_exists('demo_active')) {
             && preg_match('#^settings/(messaging|ai|backup|photos|db-update|permissions|activity-log|email-test|demo-logins)\.php$#', $path)) {
             return 'This page is only for the main super admin account.';
         }
+        $looking = in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true);
         if (preg_match('#^(hr/(add-staff|save-staff|staff-login)|academics/(add_parent|register_parent|admit_student|admit|import-students|grant-admission'
             . '|change_application_status|update-application-status|switch_student_status|disable-student|delete-student|add_student_parent_dump|proccess_link|unlink-student))\.php$#', $path)) {
-            return 'The demo cannot add, approve, disable or remove people. Everything else is yours to try.';
+            // The forms themselves may be opened and filled in; everything that saves stays closed, however it is asked.
+            return $looking && in_array($path, demo_people_forms(), true) ? '' : demo_people_words($path);
         }
 
-        if (in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+        if ($looking) {
             return '';
         }
 
@@ -367,7 +396,7 @@ if (!function_exists('demo_active')) {
             echo json_encode(['success' => false, 'ok' => false, 'status' => 'error', 'message' => $why, 'error' => $why]);
             exit;
         }
-        demo_say(403, 'Not in the demo', $why);
+        demo_say(403, strncmp($why, 'In your own school', 18) === 0 ? 'This is the demo' : 'Not in the demo', $why);
     }
 
     /** A small page of its own (or JSON for a page's script), then stops. $wait: opens again by itself. */
@@ -394,25 +423,45 @@ if (!function_exists('demo_active')) {
             . '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F8F4;color:#4C5246;font:400 1.0625rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'
             . 'main{width:min(440px,100% - 40px);box-sizing:border-box;background:#fff;border:1px solid #E1E5D9;border-radius:24px;padding:32px}i{display:block;width:14px;height:14px;border-radius:50%;background:#A4D93A}'
             . 'h1{margin:16px 0 8px;font-size:1.75rem;line-height:1.15;letter-spacing:-.02em;color:#12150F}p{margin:0}'
-            . 'a{display:inline-block;margin-top:24px;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none;color:#12150F}a.go{background:#12150F;color:#fff}</style></head><body><main><i></i>'
+            . 'a{display:inline-block;margin-top:24px;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none;color:#12150F}a.go{background:#12150F;color:#fff}'
+            . '.dark{color-scheme:dark}.dark body{background:#121316;color:#a8abb0}.dark main{background:#17181b;border-color:#2b2c30}.dark h1,.dark a{color:#edeef0}.dark a.go{background:#edeef0;color:#12150F}</style>'
+            . '<script>try{if(localStorage.getItem("mode")==="dark")document.documentElement.className="dark"}catch(e){}</script></head><body><main><i></i>'
             . '<h1>' . $h($title) . '</h1><p>' . $h($text) . '</p>'
             . ($wait ? '' : '<a class="go" href="' . $h($home) . '" onclick="if(history.length>1){history.back();return false}">Go back</a><a href="' . $h($home) . '">Home</a>')
             . '</main>' . $again . '</body></html>';
         exit;
     }
 
-    /** For <head> on a demo visitor's pages: says why when the server refuses, and labels the settings pages. */
-    function demo_head_script(): string
+    /**
+     * For <head> on every page while messages only look sent. For a demo visitor ($visitor) it also says why
+     * when the server refuses, and labels the pages whose forms are not saved.
+     */
+    function demo_head_script(bool $visitor = true): string
     {
-        return <<<'HTML'
+        $js = <<<'HTML'
 <script>(function(){
-var last=0;function say(w){if(!w||Date.now()-last<800)return;last=Date.now();(window.rindaToast||window.alert)(w,"bad")}
-var send=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.send=function(){this.addEventListener("load",function(){if(this.status===403)say(this.getResponseHeader("X-Rinda-Demo"))});return send.apply(this,arguments)};
-var f=window.fetch;if(f)window.fetch=function(){return f.apply(this,arguments).then(function(r){if(r.status===403)say(r.headers.get("X-Rinda-Demo"));return r})};
-document.addEventListener("DOMContentLoaded",function(){if(!/\/settings\/[^\/]*$|\/payroll-settings\.php$|\/assessments\/grading\.php$/.test(location.pathname))return;var h=document.querySelector(".phead");if(!h)return;
-var d=document.createElement("div");d.className="alert alert-info";d.setAttribute("role","note");d.textContent="You are in the demo. Look around these settings; changes are not saved.";h.parentNode.insertBefore(d,h.nextSibling)})
+var MINE=1,SENT="This is the demo: no email or SMS really leaves.",FORMS=/\/hr\/add-staff\.php$|\/academics\/(add_parent|admit_student|import-students|update-application-status|disable-student|delete-student)\.php$/;
+var last=0;function toast(w){(window.rindaToast||window.alert)(w,w.indexOf("In your own school")===0?"ok":"bad")}
+/* most forms show the server's answer themselves: then it is not said twice */
+function say(w){if(!w||Date.now()-last<800)return;last=Date.now();setTimeout(function(){
+var shown=false,own=w.indexOf("In your own school")===0;[].forEach.call(document.querySelectorAll(".popup,.alert,[role=alert]"),function(e){if(e.textContent.indexOf(w)<0||!e.getClientRects().length)return;shown=true;
+if(own){e.classList.replace("alert-danger","alert-info");if(e.classList.replace("error","success")){var i=e.querySelector("i");if(i)i.className="fe fe-info"}}});if(!shown)toast(w)},150)}
+if(MINE){var send=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.send=function(){this.addEventListener("load",function(){if(this.status===403)say(this.getResponseHeader("X-Rinda-Demo"))});return send.apply(this,arguments)};
+var f=window.fetch;if(f)window.fetch=function(){return f.apply(this,arguments).then(function(r){if(r.status===403)say(r.headers.get("X-Rinda-Demo"));return r})}}
+function note(t){var h=document.querySelector(".phead");if(!h){h=document.querySelector(".main-content .page-title");h=h&&(h.closest(".row.align-items-center")||h)}if(!h)return;
+var d=document.createElement("div");d.className="alert alert-info";d.setAttribute("role","note");d.setAttribute("data-demo","");d.textContent=t;h.parentNode.insertBefore(d,h.nextSibling)}
+/* an answer such as "emailed 133" gets a line that says what really happened */
+function tag(e){if(e.nodeType!==1)return;var s=".alert,.rtoast,.popup",l=e.closest(s),a=[].slice.call(e.querySelectorAll(s));if(l)a.push(l);a.forEach(function(x){var t=x.textContent;
+if(/\bdemo\b/i.test(t)||!/\b(emailed|texted|(message|reminder|receipt|reply|sample|request|notice|details)s?\b[^.]{0,60}\bsent)\b|\bsent (to|by)\b|\b(e-?mails?|sms|whatsapp)\b[^.]{0,30}\bsent\b/i.test(t)||/\bnot (sent|emailed)\b|could not/i.test(t)&&!/emailed \d/.test(t))return;
+var m=document.createElement("span");m.style.cssText="display:block;margin-top:4px;font-weight:600";m.textContent=SENT;(x.classList.contains("rtoast")&&x.querySelector("span")||x).appendChild(m)})}
+document.addEventListener("DOMContentLoaded",function(){var p=location.pathname;
+if(MINE&&/\/settings\/[^\/]*$|\/payroll-settings\.php$|\/assessments\/grading\.php$/.test(p))note("You are in the demo. Look around these settings; changes are not saved.");
+else if(MINE&&FORMS.test(p))note(/import/.test(p)?"You are in the demo. See how it works and download the template; no file is taken here.":/able-student|delete/.test(p)?"You are in the demo. Look around; no student is changed.":"You are in the demo. Fill in the form as you would in your own school; nothing is saved.");
+else if(/\/messages\/|\/(message-(class|parent)|parent-slips|debtors|add-notice|invoice-reminder)\.php$/.test(p))note(SENT+" A message only shows inside the portals.");
+tag(document.body);new MutationObserver(function(l){l.forEach(function(r){[].forEach.call(r.addedNodes,function(n){tag(n.nodeType===3?n.parentNode||n:n)})})}).observe(document.body,{childList:true,subtree:true})})
 })()</script>
 
 HTML;
+        return $visitor ? $js : str_replace('var MINE=1', 'var MINE=0', $js);
     }
 }
