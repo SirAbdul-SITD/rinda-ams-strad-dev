@@ -155,6 +155,14 @@ if (!function_exists('acct_ensure')) {
             $st->execute([$id]);
             $email = mb_strtolower(trim((string) $st->fetchColumn()));
             login_guard_clear($type, $email !== '' ? $email : "$type #$id"); // as in parent_guard_key()
+            if ($type === 'parent') {
+                login_guard_clear('parent-details', "parent #$id"); // wrong tries in My details and Change password
+                try { // a link to change the email address does not outlive the password it was asked with (parent_email_token)
+                    $pdo->prepare("UPDATE parent_email_changes SET state = 'stopped' WHERE parent_id = ? AND state = 'waiting'")->execute([$id]);
+                } catch (PDOException $e) {
+                    // no table yet: nothing waits
+                }
+            }
         } catch (Throwable $e) {
             error_log('Sign-in lock: ' . $e->getMessage());
         }
@@ -619,9 +627,13 @@ if (!function_exists('acct_ensure')) {
         $msg = '';
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pw = (string) ($_POST['password'] ?? '');
+            $guard = 'parent #' . $parentId; // wrong tries are counted together with those in My details (parent_details_password)
             if (!acct_csrf_ok()) {
                 $problem = 'Your session expired. Please try again.';
+            } elseif (($wait = login_guard_wait('parent-details', $guard)) > 0) {
+                $problem = login_guard_message($wait, 'or sign out and use "Forgot password?"');
             } elseif (!password_verify((string) ($_POST['current'] ?? ''), (string) $u['password'])) {
+                login_guard_fail('parent-details', $guard);
                 $problem = 'Your current password is not correct.';
             } elseif (password_verify($pw, (string) $u['password'])) {
                 $problem = 'Choose a password different from the current one.';

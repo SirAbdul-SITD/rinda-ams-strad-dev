@@ -120,6 +120,9 @@ if ($weak !== null) {
 
 try {
     $pdo = create_pdo();
+    if (!parent_contact_lock($pdo)) { // one at a time, so that two never get the same email address; free again when this page ends
+        reg_reply(false, 'The school is saving another account at this moment. Please press the button again.', null, 503);
+    }
     $st = $pdo->prepare('SELECT COUNT(*) FROM parents WHERE LOWER(email) = ?');
     $st->execute([$v['email']]);
     if ((int) $st->fetchColumn() > 0) {
@@ -135,6 +138,7 @@ try {
         ->execute([$v['firstName'], $v['lastName'], $v['email'], $v['number'], $v['address'], $v['state'], $v['state_of_origin'],
             $v['occupation'], $v['role'], $v['office_address'], $v['ps'] !== '' ? $v['ps'] : null, password_hash($password, PASSWORD_DEFAULT)]);
     $parentId = (int) $pdo->lastInsertId();
+    parent_contact_lock($pdo, false);
     reg_ip_over_limit(true);
     if ($child && parent_requests_on($pdo) && parent_request_make($pdo, $parentId, $v['firstName'] . ' ' . $v['lastName'], $child)[0]) {
         reg_reply(true, 'Your account is ready. The school checks your child and links them. Taking you to sign in…'); // the office heard of the request

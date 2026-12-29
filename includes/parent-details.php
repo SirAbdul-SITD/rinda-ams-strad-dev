@@ -106,7 +106,7 @@ if (!function_exists('parent_details_save')) {
     {
         $key = 'parent #' . (int) $parent['id'];
         if (($wait = login_guard_wait('parent-details', $key)) > 0) {
-            return login_guard_message($wait, 'or choose a new password');
+            return login_guard_message($wait, 'or sign out and use "Forgot password?"');
         }
         if (!password_verify($password, (string) ($parent['password'] ?? ''))) {
             login_guard_fail('parent-details', $key);
@@ -169,10 +169,12 @@ if (!function_exists('parent_details_save')) {
             if (!$stop && $phone !== null) {
                 if ($phone === '' && $now['email'] === '') {
                     $stop = $no('You sign in with your phone number, so it cannot be empty. Add an email address first.', 'phoneNumber');
-                } elseif (array_filter(phone_parents($pdo, $phone), static fn($p) => (int) $p['id'] !== $parentId)) {
-                    $stop = $no('This phone number cannot be used for your account. If it is yours, ask the school office to change it.', 'phoneNumber');
+                } elseif ($password === '') {
+                    $stop = $no('To change your phone number, type your present password too.', 'password');
                 } elseif (($wrong = parent_details_password($old, $password)) !== '') {
-                    $stop = $no($password === '' ? 'To change your phone number, type your present password too.' : $wrong, 'password');
+                    $stop = $no($wrong, 'password');
+                } elseif (array_filter(phone_parents($pdo, $phone), static fn($p) => (int) $p['id'] !== $parentId)) { // only after the password: the answer says who has an account
+                    $stop = $no('This phone number cannot be used for your account. If it is yours, ask the school office to change it.', 'phoneNumber');
                 } elseif (parent_password_is_a_number(['phoneNumber' => $phone], $password)) {
                     $stop = $no('Your password is a phone number, and anyone may know that. Choose another password first (Change password), and then change your phone number.', 'phoneNumber');
                 }
@@ -232,16 +234,22 @@ if (!function_exists('parent_details_save')) {
         }
     }
 
-    /** Was this address given up by a parent who changed it here? Then a new account cannot simply be made with it. */
-    function parent_email_given_up(PDO $pdo, string $email): bool
+    /** Was this address given up by a parent who changed it here (another one than $except)? Then no other account can simply take it. */
+    function parent_email_given_up(PDO $pdo, string $email, int $except = 0): bool
     {
         try {
-            $st = $pdo->prepare("SELECT 1 FROM parent_email_changes WHERE LOWER(old_email) = LOWER(?) AND state = 'done' LIMIT 1");
-            $st->execute([trim($email)]);
+            $st = $pdo->prepare("SELECT 1 FROM parent_email_changes WHERE LOWER(old_email) = LOWER(?) AND state = 'done' AND parent_id <> ? LIMIT 1");
+            $st->execute([trim($email), $except]);
             return (bool) $st->fetchColumn();
         } catch (Throwable $e) {
             return false;
         }
+    }
+
+    /** The secret in the link: a random part, and a part that fits only the present password. After a new password the link does not work any more. */
+    function parent_email_token(string $random, string $passwordHash): string
+    {
+        return $random . substr(hash('sha256', $random . '|' . $passwordHash), 0, 24);
     }
 
     /** Sends the link to the new address. Nothing about the account changes yet. Answers as parent_details_save(). */
@@ -268,7 +276,7 @@ if (!function_exists('parent_details_save')) {
         if (($wrong = parent_details_password($p, $password)) !== '') {
             return $say(false, $wrong, 'email_password');
         }
-        if (parent_by_email($pdo, $email, $parentId)) {
+        if (parent_by_email($pdo, $email, $parentId) || parent_email_given_up($pdo, $email, $parentId)) {
             return $say(false, 'This email address cannot be used for your account. If it is yours, ask the school office to change it.');
         }
         // Only link to an address the school really uses (as in acct_forgot_page).
@@ -277,7 +285,7 @@ if (!function_exists('parent_details_save')) {
             return $say(false, 'The email could not be sent. Please ask the school office to change your email address.');
         }
         parent_details_ensure($pdo);
-        $token = bin2hex(random_bytes(32));
+        $token = parent_email_token(bin2hex(random_bytes(20)), (string) $p['password']);
         $now = date('Y-m-d H:i:s');
         try {
             $pdo->beginTransaction();
@@ -332,10 +340,11 @@ if (!function_exists('parent_details_save')) {
             return null;
         }
         try {
-            $st = $pdo->prepare("SELECT c.*, TRIM(CONCAT(p.firstName, ' ', COALESCE(p.lastName, ''))) AS name FROM parent_email_changes c INNER JOIN parents p ON p.id = c.parent_id AND COALESCE(p.status, 1) = 1
+            $st = $pdo->prepare("SELECT c.*, TRIM(CONCAT(p.firstName, ' ', COALESCE(p.lastName, ''))) AS name, p.password FROM parent_email_changes c INNER JOIN parents p ON p.id = c.parent_id AND COALESCE(p.status, 1) = 1
                 WHERE c.token_hash = ? AND c.state = 'waiting' AND c.expires_at > ?");
             $st->execute([hash('sha256', $token), date('Y-m-d H:i:s')]);
-            return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+            $c = $st->fetch(PDO::FETCH_ASSOC);
+            return $c && hash_equals(parent_email_token(substr($token, 0, 40), (string) $c['password']), $token) ? array_diff_key($c, ['password' => 1]) : null;
         } catch (Throwable $e) {
             return null; // no table: no link was ever sent
         }
@@ -365,10 +374,10 @@ if (!function_exists('parent_details_save')) {
             $p = $st->fetch(PDO::FETCH_ASSOC);
             $st = $pdo->prepare('SELECT state FROM parent_email_changes WHERE id = ? FOR UPDATE');
             $st->execute([(int) $c['id']]);
-            if (!$p || $st->fetchColumn() !== 'waiting' || strcasecmp(trim((string) $p['email']), (string) $c['old_email']) !== 0) {
-                $wrong = $gone; // pressed twice, or the office changed the address in the meantime
-            } elseif (parent_by_email($pdo, (string) $c['new_email'], $id)) {
-                $wrong = 'This email address is now used by another account. Please ask the school office.';
+            if (!$p || $st->fetchColumn() !== 'waiting' || !hash_equals(parent_email_token(substr($token, 0, 40), (string) $p['password']), $token) || strcasecmp(trim((string) $p['email']), (string) $c['old_email']) !== 0) {
+                $wrong = $gone; // pressed twice, or the address or the password was changed in the meantime
+            } elseif (parent_by_email($pdo, (string) $c['new_email'], $id) || parent_email_given_up($pdo, (string) $c['new_email'], $id)) {
+                $wrong = 'This email address cannot be used for your account. Please ask the school office.';
             }
             if ($wrong === '') {
                 // Applications made with the old address stay theirs: they are remembered for the account.
