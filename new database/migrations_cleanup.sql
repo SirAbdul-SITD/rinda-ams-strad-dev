@@ -1879,3 +1879,28 @@ CREATE TABLE IF NOT EXISTS student_import_rows (
   removed_at DATETIME NULL,
   PRIMARY KEY (import_id, kind, person_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- The fee of a club for a term, the group of the old list it came from, and who was billed in which term
+-- (the same tables as in includes/club-extra.php). The tables clubs, club_members, groups and fees_invoices are not changed.
+
+CREATE TABLE IF NOT EXISTS club_extra (
+  club_id INT NOT NULL PRIMARY KEY,
+  fee DECIMAL(12,2) NULL,
+  group_id INT NULL,
+  updated_by VARCHAR(150) NOT NULL DEFAULT '',
+  updated_at DATETIME NOT NULL,
+  UNIQUE KEY uq_group (group_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS club_bills (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  club_id INT NOT NULL,
+  student_id INT NOT NULL,
+  session VARCHAR(60) NOT NULL,
+  term INT NOT NULL,
+  invoice_id INT NOT NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  made_by VARCHAR(150) NOT NULL DEFAULT '',
+  made_at DATETIME NOT NULL,
+  UNIQUE KEY uq_bill (club_id, student_id, session, term),
+  KEY idx_invoice (invoice_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

@@ -579,8 +579,9 @@ $GRADING = grading_scale($pdo, $session, $term);
                     value="<?= htmlspecialchars($ctNames[2], ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="Assigned assistant">
                   <small class="form-text text-muted">For everyone in <?= htmlspecialchars((string) ($student['class'] ?? 'this class'), ENT_QUOTES, 'UTF-8') ?> this term. Leave blank to use the assigned teacher. <?= $RESULT_PAST ? '' : 'When School &amp; Term moves to the next term, these are replaced by the teachers assigned then.' ?></small>
                   <datalist id="staffNameList">
-                    <?php foreach ($pdo->query("SELECT TRIM(CONCAT(first_name, ' ', last_name)) AS n FROM staffs WHERE status = 1 ORDER BY first_name, last_name") as $ctRow): ?>
-                      <option value="<?= htmlspecialchars((string) $ctRow['n'], ENT_QUOTES, 'UTF-8') ?>">
+                    <?php require_once __DIR__ . '/../../includes/teacher-pick.php'; // teachers first
+                    foreach (array_merge(...teacher_split($pdo, $pdo->query("SELECT id, TRIM(CONCAT(first_name, ' ', last_name)) FROM staffs WHERE status = 1 ORDER BY first_name, last_name")->fetchAll(PDO::FETCH_KEY_PAIR))) as $ctName): ?>
+                      <option value="<?= htmlspecialchars((string) $ctName, ENT_QUOTES, 'UTF-8') ?>">
                     <?php endforeach; ?>
                   </datalist>
                 </div>

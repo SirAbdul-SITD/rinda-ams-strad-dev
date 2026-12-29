@@ -14,6 +14,7 @@ $activePage = 'promotion';
 require_once __DIR__ . '/../settings.php';
 
 require_once __DIR__ . '/../../includes/next-term.php';
+require_once __DIR__ . '/../../includes/promotion-undo.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -286,6 +287,9 @@ if (($_POST['action'] ?? '') === 'undo') {
         if ($batchId <= 0 || $batchId !== $latest) {
             throw new RuntimeException('Only the most recent promotion can be undone.');
         }
+        if (($why = promotion_undo_check($pdo, $batchId, $_POST)) !== '') { // the time limit, and what was entered since
+            throw new RuntimeException($why);
+        }
         $rows = $pdo->prepare('SELECT * FROM student_promotion_log WHERE batch_id = ? ORDER BY id DESC');
         $rows->execute([$batchId]);
         $restored = 0;
@@ -310,6 +314,8 @@ if (($_POST['action'] ?? '') === 'undo') {
         $pdo->commit();
         require_once __DIR__ . '/../../includes/notices.php';
         notice_drop($pdo, 'child_class', 'batch' . $batchId); // parents who have not read it yet need not
+        require_once __DIR__ . '/../../includes/activity-log.php';
+        activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'Promotion undone', 'academics/promotion.php', "Promotion $batchId: $restored placement(s) put back, " . count($skipped) . ' student(s) left alone');
         $msg = "Promotion undone: $restored placement(s) restored.";
         if ($skipped) {
             // The undone batch no longer protects them, so say who they are.
@@ -633,6 +639,11 @@ rinda_ui_menu();
           <?php endif; ?>
         <?php endif; ?>
 
+        <?php foreach ($batches as $b) { // ?undo=ID: the question first, with the numbers
+            if ((int) ($_GET['undo'] ?? 0) === (int) $b['id'] && $b['undone_at'] === null && (int) $b['id'] === $latestOpen && !promotion_undo_state($pdo, $b)['over']) {
+                echo promotion_undo_card($pdo, $b, $csrf);
+            }
+        } ?>
         <div class="card shadow mb-4">
           <div class="card-header"><strong>Recent promotions</strong></div>
           <div class="card-body">
@@ -652,12 +663,13 @@ rinda_ui_menu();
                         <?php if ($b['undone_at'] !== null): ?>
                           <span class="badge badge-secondary">Undone</span>
                         <?php elseif ((int) $b['id'] === $latestOpen): ?>
-                          <form method="post" class="undo-form">
-                            <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
-                            <input type="hidden" name="action" value="undo">
-                            <input type="hidden" name="batch_id" value="<?= (int) $b['id'] ?>">
-                            <button type="submit" class="btn btn-sm btn-outline-danger">Undo</button>
-                          </form>
+                          <?php $undoState = promotion_undo_state($pdo, $b); ?>
+                          <?php if ($undoState['over']): ?>
+                            <span class="small text-muted">Can no longer be undone. <?= $h(promotion_undo_over_text($undoState)) ?></span>
+                          <?php else: ?>
+                            <a class="btn btn-sm btn-outline-danger" href="promotion.php?undo=<?= (int) $b['id'] ?>#undo">Undo</a>
+                            <?php if ($undoState['until']): ?><small class="d-block text-muted mt-1">until <?= $h(date('j M Y', strtotime($undoState['until']))) ?></small><?php endif; ?>
+                          <?php endif; ?>
                         <?php endif; ?>
                       </td>
                     </tr>
@@ -688,7 +700,7 @@ $(function () {
     return confirm('Move these students now? You can undo the latest promotion afterwards.');
   });
   $(document).on('submit', '.undo-form', function () {
-    return confirm('Undo this promotion and put the students back in their previous classes?');
+    return confirm(this.dataset.ask);
   });
 });
 </script>

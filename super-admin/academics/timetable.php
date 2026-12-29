@@ -10,6 +10,7 @@ $activePage = 'timetable';
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/timetable-print.php';
 require_once __DIR__ . '/../../includes/class-list.php';
+require_once __DIR__ . '/../../includes/teacher-pick.php';
 
 timetable_ensure($pdo);
 $csrf = $_SESSION['csrf_token'];
@@ -402,9 +403,7 @@ $sheets = $view === 'print' ? timetable_class_sheets($pdo, $classes)
         <label for="teacher_id" class="mr-2">Teacher</label>
         <select class="custom-select mr-2" id="teacher_id" name="teacher_id" onchange="this.form.submit()">
           <option value="">Choose a teacher</option>
-          <?php foreach ($teachers as $id => $name): ?>
-            <option value="<?= $id ?>" <?= $id === $teacherId ? 'selected' : '' ?>><?= $h($name) ?></option>
-          <?php endforeach; ?>
+          <?= teacher_options($pdo, $teachers, $teacherId) ?>
         </select>
         <noscript><button class="btn btn-primary">Show</button></noscript>
       </form>
@@ -487,9 +486,7 @@ $sheets = $view === 'print' ? timetable_class_sheets($pdo, $classes)
                   <label for="s_teacher">Teacher</label>
                   <select class="custom-select" id="s_teacher" name="teacher_id">
                     <option value="">&mdash; None &mdash;</option>
-                    <?php foreach ($teachers as $id => $name): ?>
-                      <option value="<?= $id ?>"><?= $h($name) ?></option>
-                    <?php endforeach; ?>
+                    <?= teacher_options($pdo, $teachers) ?>
                   </select>
                 </div>
                 <div class="form-group mb-0">

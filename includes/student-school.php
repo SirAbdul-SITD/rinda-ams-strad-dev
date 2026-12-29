@@ -22,7 +22,7 @@ if (!function_exists('sp_school_page')) {
         'tests' => ['Online tests', 'cbt-ui.php', 'cbt', 'tests'],
         'entrance' => ['Common Entrance practice', 'entrance-ui.php', 'ce', ''],
         'messages' => ['Student messages', 'student-messages-ui.php', 'smsg', 'messages'],
-        'clubs' => ['Clubs', 'clubs-ui.php', 'clubs', 'clubs'],
+        'clubs' => ['Clubs and groups', 'clubs-ui.php', 'clubs', 'any'],
         'elections' => ['Elections', 'elections-ui.php', 'elections', 'elections'],
         'library' => ['Library', 'library-ui.php', 'library', 'library'],
         'online' => ['Online classes', 'online-classes-ui.php', 'oc', 'oc'],

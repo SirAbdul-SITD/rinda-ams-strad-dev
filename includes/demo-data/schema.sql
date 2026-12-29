@@ -535,6 +535,31 @@ CREATE TABLE `classes` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `club_bills` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `club_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `session` varchar(60) NOT NULL,
+  `term` int(11) NOT NULL,
+  `invoice_id` int(11) NOT NULL,
+  `amount` decimal(12,2) NOT NULL,
+  `made_by` varchar(150) NOT NULL DEFAULT '',
+  `made_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_bill` (`club_id`,`student_id`,`session`,`term`),
+  KEY `idx_invoice` (`invoice_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `club_extra` (
+  `club_id` int(11) NOT NULL,
+  `fee` decimal(12,2) DEFAULT NULL,
+  `group_id` int(11) DEFAULT NULL,
+  `updated_by` varchar(150) NOT NULL DEFAULT '',
+  `updated_at` datetime NOT NULL,
+  PRIMARY KEY (`club_id`),
+  UNIQUE KEY `uq_group` (`group_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `club_members` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `club_id` int(11) NOT NULL,

@@ -696,7 +696,7 @@ function lnReady() {
         <p class="text-muted small">Management can always approve lesson notes. You can also let some teachers approve them (for example heads of department or the vice principal academics). They see a "Waiting for approval" tab in the staff portal. Nobody can approve their own note.</p>
         <form method="post" class="form-row mb-3"><input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="ln_action" value="reviewer_add">
           <div class="col-8"><select name="staff_id" class="custom-select" required aria-label="Staff member"><option value="">Choose a staff member…</option>
-            <?php foreach ($staff as $sid => $name): if (in_array((string) $sid, array_map('strval', $in), true)) continue; ?><option value="<?= (int) $sid ?>"><?= asg_h($name) ?></option><?php endforeach; ?></select></div>
+            <?php require_once __DIR__ . '/teacher-pick.php'; echo teacher_options($pdo, array_diff_key($staff, array_flip(array_map('intval', $in)))); ?></select></div>
           <div class="col-4"><button class="btn btn-primary btn-block">Add</button></div>
         </form>
         <ul class="list-group">

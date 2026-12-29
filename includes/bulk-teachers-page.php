@@ -7,6 +7,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/bulk-setup-ui.php';
+require_once __DIR__ . '/teacher-pick.php';
 
 $h = 'dash_h';
 $me = 'bulk-teachers.php';
@@ -140,13 +141,7 @@ else:
         $form = $pdo->prepare('SELECT teacher_id FROM assigned_classes WHERE class_id = ? ORDER BY pos, id');
         $form->execute([$classId]);
         $form = array_values(array_filter(array_map('intval', $form->fetchAll(PDO::FETCH_COLUMN)), static fn($t) => isset($staff[$t])));
-        $options = static function (int $selected) use ($staff, $h): string {
-            $o = '';
-            foreach ($staff as $id => $name) {
-                $o .= '<option value="' . $id . '"' . ($id === $selected ? ' selected' : '') . '>' . $h($name) . '</option>';
-            }
-            return $o;
-        }; ?>
+        $options = static fn(int $selected): string => teacher_options($pdo, $staff, $selected); ?>
       <form method="post" action="<?= $me ?>" id="bulkForm" data-guard="<?= $step === 'edit' ? 'unsaved' : '' ?>">
         <?= bulk_fields(['by' => 'class', 'id' => $classId]) ?>
         <input type="hidden" name="step" value="preview">
@@ -194,7 +189,7 @@ else:
         <section class="block">
           <header class="block-head"><h2>Teacher</h2></header>
           <div class="block-body"><div class="bk-pick"><select class="form-control" name="how" aria-label="Teacher" data-go="<?= $me ?>?teacher="><option value="0">Choose a teacher…</option>
-            <?php foreach ($staff as $id => $name): ?><option value="<?= $id ?>"<?= $id === $teacherId ? ' selected' : '' ?>><?= $h($name) ?></option><?php endforeach; ?></select></div></div>
+            <?= teacher_options($pdo, $staff, $teacherId) ?></select></div></div>
         </section>
         <?php if ($teacherId): ?>
           <section class="block">

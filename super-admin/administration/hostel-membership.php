@@ -8,6 +8,7 @@ require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/fee-ledger.php';
 require_once __DIR__ . '/../../includes/school-refs.php';
 require_once __DIR__ . '/../../includes/fee-totals.php';
+require_once __DIR__ . '/../../includes/pupil-picker.php';
 
 // ---- CSRF ----
 if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
@@ -181,7 +182,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // ---- Load data ----
 $members = [];
 $hostels = [];
-$students = [];
 $rooms = [];
 
 try {
@@ -211,15 +211,6 @@ try {
                    ->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     error_log('hostels load failed: ' . $e->getMessage());
-}
-
-try {
-    $students = $pdo->query(
-        "SELECT id, admission_no, CONCAT(firstName, ' ', lastName) AS full_name
-         FROM students WHERE status = 1 ORDER BY firstName"
-    )->fetchAll(PDO::FETCH_ASSOC);
-} catch (PDOException $e) {
-    error_log('students load failed: ' . $e->getMessage());
 }
 
 try {
@@ -382,18 +373,7 @@ rinda_ui_menu();
           </div>
           <div class="modal-body">
             <div class="form-group">
-              <label for="student_id">Student</label>
-              <select class="custom-select" id="student_id" name="student_id" required>
-                <option value="">Select a student…</option>
-                <?php foreach ($students as $s): ?>
-                  <option value="<?= (int) $s['id'] ?>">
-                    <?= htmlspecialchars((string) $s['full_name'], ENT_QUOTES, 'UTF-8') ?>
-                    <?php if (!empty($s['admission_no'])): ?>
-                      (<?= htmlspecialchars((string) $s['admission_no'], ENT_QUOTES, 'UTF-8') ?>)
-                    <?php endif; ?>
-                  </option>
-                <?php endforeach; ?>
-              </select>
+              <?= pupil_picker($pdo, 'student_id', 'student_id') ?>
             </div>
             <div class="form-group">
               <label for="hostel_id">Hostel</label>
@@ -437,7 +417,7 @@ rinda_ui_menu();
   </div>
 </main>
 <?php
-$extraScripts = <<<'HTML'
+$extraScripts = pupil_picker_script() . <<<'HTML'
 <script>
   // Only show the rooms of the chosen hostel.
   $('#hostel_id').on('change', function () {
