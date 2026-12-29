@@ -130,10 +130,10 @@ if (!function_exists('ln_ui_post')) {
                     throw new RuntimeException('Lesson notes are written by teachers in the staff portal.');
                 }
                 $note = $id ? ln_get($pdo, $id) : null;
-                if ($id && (!$note || !ln_ui_owner($v, $note))) {
+                if ($note && !ln_ui_owner($v, $note)) {
                     throw new RuntimeException('Lesson note not found.');
                 }
-                $back = $self . ($id ? '?edit=' . $id : '?new=1');
+                $back = $self . ($note ? '?edit=' . $id : '?new=1'); // a note deleted meanwhile: lnd_save() keeps the text and says so
                 $before = $note['status'] ?? '';
                 $newId = lnd_save($pdo, $_POST, (int) $v['id'], $id, $a === 'save_submit');
                 if ($a === 'save_submit' && $before !== 'submitted') {

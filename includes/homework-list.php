@@ -6,13 +6,18 @@
 if (!function_exists('hwl_apply')) {
     define('HWL_STATES', ['mark' => 'To mark', 'open' => 'Not due yet', 'past' => 'Due date passed', 'done' => 'All marked']);
 
-    /** Homework id => pupils whose work came in and has no mark or answer yet (as "Homework to mark" on the dashboard). */
+    /**
+     * Homework id => pupils whose work came in and has no mark or answer yet (as "Homework to mark" on the dashboard).
+     * Only pupils who stand on the marking sheet (asg_sheet): work of a child who left or moved up can no longer be marked.
+     */
     function hwl_waiting(PDO $pdo, array $ids): array
     {
         if (!$ids) {
             return [];
         }
         $st = $pdo->prepare('SELECT u.assignment_id, COUNT(DISTINCT u.student_id) FROM assignment_submissions u
+                JOIN assignments a ON a.id = u.assignment_id
+                JOIN students st ON st.id = u.student_id AND st.status = 1 AND a.class_id IN (st.class_id, st.`2ndClass_id`)
                 LEFT JOIN assignment_scores x ON x.assignment_id = u.assignment_id AND x.student_id = u.student_id
                WHERE x.score IS NULL AND x.marked_at IS NULL AND u.assignment_id IN (' . implode(',', array_fill(0, count($ids), '?')) . ') GROUP BY u.assignment_id');
         $st->execute($ids);

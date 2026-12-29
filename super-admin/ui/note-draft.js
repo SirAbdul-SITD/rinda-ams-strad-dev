@@ -32,14 +32,14 @@
     NAMES.forEach(function (k) { b.append(k, d.f[k] || ""); });
     return b;
   }
-  /* done(answer): {ok: true, ..}, {ok: false, error}, {out: true} signed out, {lost: true} no connection */
+  /* done(answer): {ok: true, ..}, {ok: false, error}, {out: true} signed out, {lost: true} no connection (heard: the server is there, but could not keep it) */
   function send(d, done, again) {
     var stop = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (stop) stop.abort(); }, 20000);
     fetch(box.dataset.url, { method: "POST", body: body(d), credentials: "same-origin", headers: { "X-Requested-With": "XMLHttpRequest" }, signal: stop ? stop.signal : undefined })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (a) {
           if (r.status === 401) return { out: true };
-          return a && ("ok" in a) ? a : { lost: true };
+          return a && ("ok" in a) ? a : { lost: true, heard: true };
         });
       })
       .catch(function () { return { lost: true }; })
@@ -50,7 +50,7 @@
           Array.prototype.forEach.call(document.querySelectorAll('input[name="csrf_token"]'), function (i) { i.value = token; });
           return send(d, done, true);
         }
-        if (a.wait || a.token) a = { lost: true };
+        if (a.wait || a.token) a = { lost: true, heard: true };
         done(a);
       });
     return stop;
@@ -63,7 +63,7 @@
       var d = list.shift();
       if (!d) {
         if (!n) return;
-        if (!form && document.getElementById("lnList")) return location.reload();   /* it stands under "Not finished" now */
+        if (!form && document.getElementById("lnList") && !document.querySelector(".main-content .alert")) return location.reload();   /* it stands under "Not finished" now */
         if (window.rindaToast) rindaToast("What you typed before is saved now. Find it under My lesson notes, Not finished.", "ok");
         return;
       }
@@ -98,7 +98,7 @@
     if (busy) return;
     first = first || Date.now();
     clearTimeout(timer);
-    timer = setTimeout(go, bad === "lost" ? wait : Math.max(200, Math.min(1500, 7000 - (Date.now() - first))));
+    timer = setTimeout(go, bad === "lost" || bad === "wait" ? wait : Math.max(200, Math.min(1500, 7000 - (Date.now() - first))));
   }
   var OWN = "As your own draft. The school sees it only when you submit it.";
   function go() {
@@ -127,8 +127,9 @@
       }
       if (a.out) { bad = "out"; guard(!kept); say("bad", "You are signed out", kept ? "What you typed is kept on this device. Sign in again in a new window, then come back here." : "Copy your text before you leave this page."); later(15000); return; }
       if (a.error) { bad = "no"; guard(true); say("bad", "Not saved", a.error); return; }
-      bad = "lost"; guard(true);
-      say("bad", "No connection", kept ? "What you type is kept on this device and sent when you are back online." : "This device cannot keep it. Leave this page open until you are back online.");
+      bad = a.heard ? "wait" : "lost"; guard(true);   /* "wait": the Save buttons still work */
+      if (a.heard) say("bad", "Not saved by itself", kept ? "What you type is kept on this device for now. Press Save draft." : "Press Save draft before you leave this page.");
+      else say("bad", "No connection", kept ? "What you type is kept on this device and sent when you are back online." : "This device cannot keep it. Leave this page open until you are back online.");
       later(wait); wait = Math.min(60000, wait * 2);
     });
   }
