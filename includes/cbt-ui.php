@@ -9,7 +9,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/cbt.php';
 require_once __DIR__ . '/cbt-image.php';
 require_once __DIR__ . '/cbt-import.php';
-require_once __DIR__ . '/spreadsheet.php';
+require_once __DIR__ . '/sheet-excel.php';
 require_once dirname(__DIR__) . '/super-admin/includes/dash.php';
 
 /** The test, if this person may see it. */
@@ -1063,12 +1063,12 @@ function cbt_ui_export(PDO $pdo, array $t): void
     foreach (cbt_sheet($pdo, $t) as $s) {
         $done = $s['id'] !== null && $s['submitted_at'] !== null;
         $row = [$s['name'], $s['admission_no'], $done ? ((int) $s['to_mark'] ? 'To mark' : 'Marked') : ($s['id'] !== null ? 'Writing' : 'Not taken')];
-        array_push($row, ...($done ? [cbt_num($s['score']), cbt_num($s['max_score']), (float) $s['max_score'] > 0 ? (string) round(100 * (float) $s['score'] / (float) $s['max_score']) : '', $s['number'], (string) round(((int) $s['submitted_at'] - (int) $s['started_at']) / 60), date('Y-m-d H:i', (int) $s['submitted_at'])] : ['', '', '', '', '', '']));
+        array_push($row, ...($done ? [sheet_number($s['score'], true), sheet_number($s['max_score'], true), (float) $s['max_score'] > 0 ? (int) round(100 * (float) $s['score'] / (float) $s['max_score']) : '', (int) $s['number'], (int) round(((int) $s['submitted_at'] - (int) $s['started_at']) / 60), sheet_time(date('Y-m-d H:i', (int) $s['submitted_at']))] : ['', '', '', '', '', '']));
         $got = $done ? array_column(cbt_rows($pdo, 'SELECT question_id, marks FROM cbt_answers WHERE attempt_id = ?', [(int) $s['id']]), 'marks', 'question_id') : [];
         foreach (array_keys($questions) as $q) {
-            $row[] = !$done ? '' : (array_key_exists($q, $got) ? ($got[$q] === null ? '' : cbt_num(min($questions[$q]['marks'], (float) $got[$q]))) : '0');
+            $row[] = !$done ? '' : (array_key_exists($q, $got) ? ($got[$q] === null ? '' : sheet_number(min((float) $questions[$q]['marks'], (float) $got[$q]), true)) : 0);
         }
         $rows[] = $row;
     }
-    sheet_download($t['title'] . ' ' . $t['class'] . '.csv', $head, $rows);
+    sheet_excel($t['title'] . ' ' . $t['class'] . '.xlsx', $head, $rows);
 }

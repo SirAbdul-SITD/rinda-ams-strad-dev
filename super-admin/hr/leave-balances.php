@@ -10,7 +10,7 @@ $activePage = 'leave-balances';
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/hr.php';
 require_once __DIR__ . '/../includes/dash.php';
-require_once __DIR__ . '/../../includes/spreadsheet.php';
+require_once __DIR__ . '/../../includes/sheet-excel.php';
 
 hr_ensure($pdo);
 $h = 'dash_h';
@@ -22,7 +22,7 @@ $rows = hr_leave_balances($pdo, $year);
 
 if (($_GET['download'] ?? '') === '1') {
     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Exported leave balances', 'hr/leave-balances.php', "year=$year");
-    sheet_download("leave-balances-$year", ['Staff', 'Leave type', 'Days a year', 'Approved', 'Waiting', 'Left'],
+    sheet_excel("leave-balances-$year.xlsx", ['Staff', 'Leave type', 'Days a year', 'Approved', 'Waiting', 'Left'],
         array_map(fn($r) => [$r['name'], $r['category'], $r['entitled'], $r['approved'], $r['pending'], $r['remaining']], $rows));
 }
 

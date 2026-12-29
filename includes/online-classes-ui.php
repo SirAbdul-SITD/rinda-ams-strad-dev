@@ -7,7 +7,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/online-classes.php';
-require_once __DIR__ . '/spreadsheet.php';
+require_once __DIR__ . '/sheet-excel.php';
 require_once dirname(__DIR__) . '/super-admin/includes/dash.php';
 
 function oc_n(int $n, string $one, string $many = ''): string
@@ -357,7 +357,7 @@ function oc_ui_who(PDO $pdo, array $viewer, array $r): string
         }
         return $h !== '' ? '<ul class="rows">' . $h . '</ul>' : '<p class="text-muted px-4 pb-3">' . $none . '</p>';
     };
-    return '<section class="block"><header class="block-head"><h2>Joined ' . count($in) . ' of ' . count($all) . '</h2>' . ($all ? '<a class="btn btn-sm btn-secondary" href="' . sp_h($viewer['self'] . '?id=' . (int) $r['id'] . '&export=1') . '"><i class="fe fe-download mr-1" aria-hidden="true"></i>CSV</a>' : '')
+    return '<section class="block"><header class="block-head"><h2>Joined ' . count($in) . ' of ' . count($all) . '</h2>' . ($all ? '<a class="btn btn-sm btn-secondary" href="' . sp_h($viewer['self'] . '?id=' . (int) $r['id'] . '&export=1') . '"><i class="fe fe-download mr-1" aria-hidden="true"></i>Excel</a>' : '')
         . '</header><div class="block-body pb-3"><p class="text-muted mb-0">This is not the attendance register. It only shows who pressed Join in Rinda, not how long they stayed. Mark attendance as usual.</p></div>'
         . '<div class="oc-two"><div><h3>Joined (' . count($in) . ')</h3>' . $list($in, 'oc_ui_how', 'Nobody has joined yet.') . '</div><div><h3>' . (oc_state($r) === 'ended' ? 'Did not join' : 'Not yet') . ' (' . count($out) . ')</h3>'
         . $list($out, static fn($s) => (string) $s['admission_no'], $all ? 'Everyone joined.' : 'There are no students in this class.') . '</div></div></section>';
@@ -366,12 +366,12 @@ function oc_ui_who(PDO $pdo, array $viewer, array $r): string
 function oc_ui_export(PDO $pdo, array $r): void
 {
     $rows = [];
-    $t = static fn(array $x, string $f): string => $x ? date('Y-m-d H:i', $f(array_column($x, $f === 'min' ? 'first' : 'last'))) : '';
+    $t = static fn(array $x, string $f) => $x ? sheet_time(date('Y-m-d H:i', $f(array_column($x, $f === 'min' ? 'first' : 'last')))) : '';
     foreach (oc_sheet($pdo, $r) as $s) {
         $x = array_merge($s['own'] ? [$s['own']] : [], $s['parents']);
         $rows[] = [$s['name'], $s['admission_no'], $s['class'], $x ? 'Yes' : 'No', $x ? implode(' and ', array_filter([$s['own'] ? 'Student' : '', $s['parents'] ? 'Parent' : ''])) : '', implode(', ', array_filter(array_column($s['parents'], 'name'))),
             $t($x, 'min'), $t($x, 'max'), $x ? array_sum(array_column($x, 'times')) : 0];
     }
-    sheet_download('Online class joins ' . $r['class'] . ' ' . $r['title'] . ' ' . date('Y-m-d', (int) $r['starts_at']) . '.csv',
+    sheet_excel('Online class joins ' . $r['class'] . ' ' . $r['title'] . ' ' . date('Y-m-d', (int) $r['starts_at']) . '.xlsx',
         ['Name', 'Admission number', 'Class', 'Joined (not the attendance register)', 'Joined by', 'Parent', 'First joined', 'Last joined', 'Times'], $rows);
 }

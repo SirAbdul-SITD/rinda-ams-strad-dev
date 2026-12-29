@@ -21,8 +21,7 @@ if (isset($_GET['class_id']) && $_GET['class_id'] !== '') {
 }
 
 // Export links that still point at this page (view_attendance.php?class_id=..&export_all=1) are
-// answered by the export file, which sends a clean CSV. (This page used to print the CSV after
-// its own HTML had started, so the downloaded file began with HTML.) The class was checked above.
+// answered by the export file, which sends an Excel file. The class was checked above.
 if (isset($_GET['class_id']) && (!empty($_GET['export_student']) || !empty($_GET['export_all']))) {
     $to = 'export_attendance.php?class_id=' . (int) $_GET['class_id'];
     if (!empty($_GET['export_student']) && is_scalar($_GET['export_student'])) {
@@ -31,10 +30,6 @@ if (isset($_GET['class_id']) && (!empty($_GET['export_student']) || !empty($_GET
     header('Location: ' . $to);
     exit;
 }
-
-include 'header.php';
-
-// $classes (this teacher's classes) was loaded at the top.
 
 // Handle class filter
 $class_id = isset($_GET['class_id']) ? $_GET['class_id'] : '';
@@ -91,6 +86,12 @@ foreach ($students as $s) {
     $names[(int) $s['id']] = $s['firstName'] . ' ' . $s['lastName'];
 }
 $className = (string) (array_column($classes, 'class', 'id')[(int) $class_id] ?? '');
+if (isset($_GET['download']) && $shown) { // the list as it is shown, as an Excel file
+    require_once __DIR__ . '/../../includes/sheet-excel.php';
+    sheet_excel('Attendance ' . $className . ($allDays ? '' : ' ' . $day) . '.xlsx', ['Student Name', 'Date', 'Status', 'Reason'],
+        array_map(static fn($r) => [trim($names[(int) $r['student_id']] ?? ''), sheet_day($r['date']), (string) ($r['state'] ?? $r['status']), (string) ($r['reason'] ?? '')], array_values($shown)));
+}
+include 'header.php';
 $niceDay = $day !== '' ? date('l, j F Y', strtotime($day)) : '';
 require_once __DIR__ . '/../../includes/result-lock.php';
 $closed = $class_id && $asked && !$notOwnClass ? attendance_lock_why($pdo, (int) $class_id, $asked) : null;
@@ -157,11 +158,12 @@ $url = fn(array $change) => 'view_attendance.php?' . http_build_query(array_filt
             <div class="dropdown">
               <button type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fe fe-download" aria-hidden="true"></i> Download</button>
               <div class="dropdown-menu dropdown-menu-right">
-                <a class="dropdown-item" href="export_attendance.php?class_id=<?= (int) $class_id ?>">Whole class, all days (CSV)</a>
+                <a class="dropdown-item" href="export_attendance.php?class_id=<?= (int) $class_id ?>">Whole class, all days (Excel)</a>
                 <?php if ($shown): ?>
                 <div class="dropdown-divider"></div>
                 <h6 class="dropdown-header">Only the list on this page</h6>
-                <?php foreach (['excel' => 'Excel', 'csv' => 'CSV', 'pdf' => 'PDF', 'print' => 'Print', 'copy' => 'Copy'] as $kind => $label): ?>
+                <a class="dropdown-item" href="<?= ui_e($url(['download' => 1])) ?>">Excel</a>
+                <?php foreach (['pdf' => 'PDF', 'print' => 'Print', 'copy' => 'Copy'] as $kind => $label): ?>
                 <button type="button" class="dropdown-item" data-export="<?= $kind ?>"><?= $label ?></button>
                 <?php endforeach; endif; ?>
               </div>
@@ -227,7 +229,7 @@ $(function () {
   });
 
   // Same rule as sheet_cell() (includes/spreadsheet.php): a name that starts with = + - @
-  // must not run as a formula when the copied or downloaded rows are opened in Excel.
+  // must not run as a formula when the copied rows are pasted into Excel.
   // Dates go out as 2026-12-27, so that a spreadsheet can sort them.
   var plainCell = function (data, row, column, node) {
     return node.getAttribute('data-order') || node.textContent.replace(/\s+/g, ' ').trim();
@@ -239,15 +241,13 @@ $(function () {
   var columns = [0, 1, 2, 3], fileName = <?= json_encode('Attendance ' . $className . ($allDays ? '' : ' ' . $day), JSON_HEX_TAG | JSON_HEX_AMP) ?>;
   var kinds = {
     copy: { extend: 'copy', exportOptions: { columns: columns, format: { body: safeCell } } },
-    csv: { extend: 'csv', filename: fileName, exportOptions: { columns: columns, format: { body: safeCell } } },
-    excel: { extend: 'excel', filename: fileName, title: fileName, exportOptions: { columns: columns, format: { body: plainCell } } },
     pdf: { extend: 'pdf', filename: fileName, title: fileName, exportOptions: { columns: columns } },
     print: { extend: 'print', title: fileName, exportOptions: { columns: columns } }
   };
   // The export tools are large, so they are fetched when a download is asked for.
   var dt = 'https://cdn.datatables.net/buttons/2.3.6/js/', cf = 'https://cdnjs.cloudflare.com/ajax/libs/';
   var base = [dt + 'dataTables.buttons.min.js', dt + 'buttons.html5.min.js', dt + 'buttons.print.min.js'];
-  var extra = { excel: [cf + 'jszip/3.1.3/jszip.min.js'], pdf: [cf + 'pdfmake/0.1.53/pdfmake.min.js', cf + 'pdfmake/0.1.53/vfs_fonts.js'] };
+  var extra = { pdf: [cf + 'pdfmake/0.1.53/pdfmake.min.js', cf + 'pdfmake/0.1.53/vfs_fonts.js'] };
   var got = {};
   function load(files) {
     return files.reduce(function (before, file) {
@@ -262,7 +262,7 @@ $(function () {
       var group = new $.fn.dataTable.Buttons(table, { buttons: [kinds[kind]] });
       group.s.buttons[0].node.click();
     }, function () {
-      alert('The download could not start. Check your connection, or use "Whole class, all days (CSV)".');
+      alert('The download could not start. Check your connection, or use one of the Excel downloads.');
     });
   });
 });

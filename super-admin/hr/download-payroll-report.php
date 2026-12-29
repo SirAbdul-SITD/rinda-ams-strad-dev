@@ -1,6 +1,6 @@
 <?php
 /*
- * HR > Payroll > Download Report (CSV).
+ * HR > Payroll > Download Report (Excel).
  *   type=summary     one row per department with totals
  *   type=detailed    one row per staff member
  *   type=department  one row per staff member, grouped by department
@@ -65,4 +65,6 @@ if ($type === 'summary') {
     $totals = ['TOTAL', $sum(1), $sum(2), $sum(3), $sum(4), $sum(5)];
 }
 
-send_csv_report("payroll_report_{$month}_{$type}.csv", $headers, $rows, $totals);
+send_sheet_report("payroll_report_{$month}_{$type}.xlsx", $headers, $rows, $totals, $type === 'summary'
+    ? [1 => 'whole', 2 => 'money', 3 => 'money', 4 => 'money', 5 => 'money']
+    : [4 => 'money', 5 => 'money', 6 => 'money', 7 => 'money', 8 => 'day']);

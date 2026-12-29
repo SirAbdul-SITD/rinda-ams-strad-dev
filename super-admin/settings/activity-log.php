@@ -7,7 +7,7 @@ $pageTitle  = 'Activity Log';
 $activePage = 'activity-log';
 
 require_once __DIR__ . '/../settings.php';
-require_once __DIR__ . '/../../includes/spreadsheet.php';
+require_once __DIR__ . '/../../includes/sheet-excel.php';
 
 activity_log_ensure($pdo);
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -67,8 +67,13 @@ if (isset($_GET['export'])) {
         FROM activity_log $whereSql ORDER BY id DESC LIMIT 50000");
     $st->execute($args);
     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Exported', 'settings/activity-log.php', 'activity log');
-    sheet_download('activity-log-' . date('Y-m-d') . '.csv', ['Time', 'Portal', 'User', 'User ID', 'Action', 'Page', 'Details', 'HTTP status', 'IP address'],
-        $st->fetchAll(PDO::FETCH_NUM));
+    sheet_excel('activity-log-' . date('Y-m-d') . '.xlsx', ['Time', 'Portal', 'User', 'User ID', 'Action', 'Page', 'Details', 'HTTP status', 'IP address'],
+        (static function () use ($st): Generator {
+            while ($r = $st->fetch(PDO::FETCH_NUM)) {
+                $r[0] = sheet_time($r[0]);
+                yield $r;
+            }
+        })());
 }
 
 $count = $pdo->prepare("SELECT COUNT(*) FROM activity_log $whereSql");

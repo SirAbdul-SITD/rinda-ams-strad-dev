@@ -1,6 +1,6 @@
 <?php
 require_once '../settings.php';
-require_once __DIR__ . '/../../includes/spreadsheet.php';
+require_once __DIR__ . '/../../includes/sheet-excel.php';
 
 // Enable error reporting for debugging
 error_reporting(E_ALL);
@@ -47,30 +47,20 @@ try {
     $stmt->execute($params);
     $attendance_data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    // Set headers for Excel download
-    header('Content-Type: application/vnd.ms-excel');
-    header('Content-Disposition: attachment;filename="attendance_report.xls"');
-    header('Cache-Control: max-age=0');
-
-    // Output Excel content
-    echo "Attendance Report\n";
-    echo "Period: " . date('M d, Y', strtotime($start_date)) . " to " . date('M d, Y', strtotime($end_date)) . "\n\n";
-
-    // Headers
-    echo "Date\tEmployee Name\tDepartment\tStatus\tCheck In\tCheck Out\tWorking Hours\n";
-
-    // Data rows. Names are typed by people: keep each one in its own cell (no tabs or
-    // line breaks) and stop Excel running it as a formula.
-    $cell = static fn($v) => sheet_cell(trim(preg_replace('/[\t\r\n]+/', ' ', (string) $v)));
+    $lines = [];
     foreach ($attendance_data as $row) {
-        echo date('M d, Y', strtotime($row['date'])) . "\t";
-        echo $cell($row['first_name'] . ' ' . $row['last_name']) . "\t";
-        echo $cell($row['department'] ?? '') . "\t";
-        echo $cell(ucfirst((string) $row['status'])) . "\t";
-        echo ($row['check_in'] ? date('h:i A', strtotime($row['check_in'])) : '-') . "\t";
-        echo ($row['check_out'] ? date('h:i A', strtotime($row['check_out'])) : '-') . "\t";
-        echo ($row['working_hours'] ? $row['working_hours'] . ' hrs' : '-') . "\n";
+        $lines[] = [
+            sheet_day($row['date']),
+            trim($row['first_name'] . ' ' . $row['last_name']),
+            (string) ($row['department'] ?? ''),
+            ucfirst((string) $row['status']),
+            $row['check_in'] ? date('h:i A', strtotime($row['check_in'])) : '-',
+            $row['check_out'] ? date('h:i A', strtotime($row['check_out'])) : '-',
+            $row['working_hours'] ? $row['working_hours'] . ' hrs' : '-',
+        ];
     }
+    sheet_excel('attendance_report.xlsx', ['Date', 'Employee Name', 'Department', 'Status', 'Check In', 'Check Out', 'Working Hours'], $lines,
+        [['Attendance Report'], ['Period: ' . date('j M Y', strtotime($start_date)) . ' to ' . date('j M Y', strtotime($end_date))], []]);
 
 } catch (Exception $e) {
     // Log the error
