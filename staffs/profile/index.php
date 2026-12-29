@@ -107,7 +107,7 @@
                     <div class="d-flex align-items-center">
                       <div class="flex-grow-1">
                         <h4 class="mb-0" id="pendingPenalties">--</h4>
-                        <p class="mb-0">Pending Penalties</p>
+                        <p class="mb-0">Penalties not settled</p>
                       </div>
                       <div class="ml-3">
                         <i class="fe fe-alert-triangle fe-24"></i>

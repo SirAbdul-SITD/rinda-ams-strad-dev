@@ -33,7 +33,7 @@ if ($penaltyId <= 0 || $staffId <= 0 || $typeId <= 0 || $date === '' || $amountR
 if (!is_numeric($amountRaw) || (float) $amountRaw < 0) {
     penalty_fail('Amount must be a number of zero or more.');
 }
-if (!in_array($status, ['active', 'pending', 'resolved'], true)) {
+if (!in_array($status, ['open', 'active', 'pending', 'resolved'], true)) {
     penalty_fail('Invalid status.');
 }
 $d = DateTime::createFromFormat('Y-m-d', $date);
@@ -42,13 +42,24 @@ if (!$d || $d->format('Y-m-d') !== $date) {
 }
 
 try {
-    $stmt = $pdo->prepare('SELECT staff_id, type, date, amount, status FROM penalties WHERE id = ?');
+    $pdo->beginTransaction();
+    $stmt = $pdo->prepare('SELECT * FROM penalties WHERE id = ? FOR UPDATE');
     $stmt->execute([$penaltyId]);
     $old = $stmt->fetch(PDO::FETCH_ASSOC);
     if (!$old) {
         penalty_fail('Penalty not found.');
     }
+    $was = is_string($_POST['was'] ?? null) ? $_POST['was'] : '';
+    if ($was !== '' && $was !== hr_penalty_mark($old)) {
+        penalty_fail('Someone changed this penalty after you opened it, so nothing was saved. Load the page again to see it as it is now.');
+    }
+    if (!empty($old['payroll_id'])) { // a payroll prepared in the meantime
+        penalty_fail('This penalty is already on a payroll, so it cannot be edited. Delete or recalculate that unpaid payroll first.');
+    }
     $oldStatus = $old['status'];
+    if ($status === 'open') { // "Not settled" on the page: what is stored stays as it is
+        $status = $oldStatus === 'resolved' ? 'pending' : $oldStatus;
+    }
 
     $stmt = $pdo->prepare('SELECT COUNT(*) FROM staffs WHERE id = ?');
     $stmt->execute([$staffId]);
@@ -71,6 +82,7 @@ try {
         amount = ?, description = ?, status = ?, resolved_at = $resolvedSql WHERE id = ?");
     $stmt->execute([$staffId, $typeId, mb_substr((string) $typeName, 0, 50), $date, (float) $amountRaw,
         $description, $status, $penaltyId]);
+    $pdo->commit();
 
     $day = date('j M Y', strtotime($date));
     if ((int) $old['staff_id'] !== $staffId) {
@@ -84,6 +96,9 @@ try {
 
     echo json_encode(['success' => true, 'message' => 'Penalty updated successfully']);
 } catch (PDOException $e) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
     error_log('update-penalty: ' . $e->getMessage());
     penalty_fail('Could not update the penalty.');
 }

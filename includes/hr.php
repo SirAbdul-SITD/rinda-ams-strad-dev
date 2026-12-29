@@ -49,6 +49,8 @@ if (!function_exists('hr_ensure')) {
         'tomprint_url' => '',            // fingerprint device server (optional)
         'tomprint_key' => '',
         'tomprint_device' => '',
+        'payroll_to_expenses' => '0',    // Payroll offers "Also add to School Expenses": was it ticked last time?
+        'payroll_cost' => 'full',        // full = pay before tax, pension and loans; net = take-home pay (includes/payroll-expenses.php)
     ]);
 
     function hr_column_exists(PDO $pdo, string $table, string $column): bool
@@ -1208,6 +1210,18 @@ if (!function_exists('hr_ensure')) {
         $n = trim(preg_replace('/\b(penalty|penalties|fine|fines|staff|for|the|a|of|day|days|deduction|charge)\b/', ' ', $n));
         $n = trim(preg_replace('/\s+/', ' ', preg_replace('/\b(to|at|in) (work|school|office|duty)\b/', ' ', $n)));
         return (bool) preg_match('/^(late|lateness|latecoming|late ?com(ing|er|ers)|late arrival|arriving late|coming late|late resumption|resuming late|tardiness|tardy)$/', $n);
+    }
+
+    /** What people read for a penalty's stored status. Active and pending both mean that it is not settled yet. */
+    function hr_penalty_word(string $status): string
+    {
+        return ['active' => 'Not settled', 'pending' => 'Not settled', 'resolved' => 'Settled', 'not charged' => 'Not charged'][$status] ?? ucfirst($status);
+    }
+
+    /** A short mark of how a penalty looks now, sent back by the Edit form: nobody saves over someone else's change without knowing. */
+    function hr_penalty_mark(array $p): string
+    {
+        return substr(sha1(json_encode([(int) $p['staff_id'], (int) ($p['penalty_type_id'] ?? 0), (string) $p['date'], number_format((float) $p['amount'], 2, '.', ''), (string) $p['description'], (string) $p['status']], JSON_INVALID_UTF8_SUBSTITUTE)), 0, 16);
     }
 
     /** Counts for the Penalties page cards, over hr_all_penalties(). */

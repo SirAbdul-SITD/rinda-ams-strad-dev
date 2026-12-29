@@ -1,6 +1,7 @@
 <?php
 // HR > Penalties: one penalty with its staff details (View and Edit dialogs).
 require '../settings.php';
+require_once __DIR__ . '/../../includes/hr.php';
 
 header('Content-Type: application/json');
 
@@ -29,6 +30,8 @@ try {
         echo json_encode(['success' => false, 'message' => 'Penalty not found']);
         exit;
     }
+    $penalty['status_word'] = hr_penalty_word((string) $penalty['status']);
+    $penalty['was'] = hr_penalty_mark(['penalty_type_id' => $penalty['type_id']] + $penalty);
     echo json_encode(['success' => true, 'penalty' => $penalty]);
 } catch (PDOException $e) {
     error_log('get-penalty: ' . $e->getMessage());
