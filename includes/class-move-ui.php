@@ -37,7 +37,7 @@ function cmove_ui_post(PDO $pdo, array $viewer): void
 }
 
 /** "Ada Obi, Musa Bello and 3 more" is not enough here: every name is shown. */
-function cmove_done_html(array $r, string $class): string
+function cmove_done_html(array $r, string $class, array $classes): string
 {
     $n = count($r['moved']);
     $what = $r['second'] ? ($r['to'] !== '' ? 'now in ' . $r['to'] . ' (Islamiyyah)' : 'no longer in an Islamiyyah class') : 'now in ' . $r['to'];
@@ -52,9 +52,9 @@ function cmove_done_html(array $r, string $class): string
         }
         $out .= '</ul></div>';
     }
-    // Everyone came from the same class: a mistake can be put right with one button.
+    // Everyone came from the same class, which is still in use: a mistake can be put right with one button.
     $from = array_values(array_unique(array_column($r['moved'], 'from')));
-    if ($n && count($from) === 1 && ($from[0] || $r['second'])) {
+    if ($n && count($from) === 1 && ($from[0] ? isset($classes[$from[0]]) : $r['second'])) {
         $back = $from[0] ? $r['moved'][0]['from_name'] : 'no Islamiyyah class';
         $out .= '<form method="post" data-ask="' . sp_h('Move ' . ($n === 1 ? 'this pupil' : "these $n pupils") . ' back to ' . $back . '? Their parents are told.') . '">' . sp_token()
             . '<input type="hidden" name="class" value="' . sp_h($class) . '"><input type="hidden" name="to" value="' . ($r['second'] ? 'i:' : 'c:') . $from[0] . '">'
@@ -89,7 +89,7 @@ function cmove_ui_html(PDO $pdo, array $viewer): string
     $out = '<div class="phead"><div><h1 class="page-title">Change class for many pupils</h1><p>Tick the pupils of a class, choose the new class and save once.</p></div>'
         . '<div class="phead-actions"><a class="btn btn-outline-primary" href="class_management.php">One pupil at a time</a></div></div>';
     if (is_array($done)) {
-        $out .= cmove_done_html($done, $class);
+        $out .= cmove_done_html($done, $class, $targets['class']);
     }
     $out .= '<div class="note"><i class="fe fe-trending-up" aria-hidden="true"></i><div>' . ($owner
         ? 'Moving whole classes up for a new academic year? Use <a href="promotion.php">Promote Students</a>. It moves every class at once and can be undone.'

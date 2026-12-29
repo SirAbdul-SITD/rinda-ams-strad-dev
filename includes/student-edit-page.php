@@ -294,6 +294,7 @@ $fullName = trim($student['firstName'] . ' ' . $student['lastName']);
           rindaToast(r.message, 'ok');
           tell();
           if (!changed()) say('Saved');
+          else setTimeout(function () { form[0].dispatchEvent(new Event('input', { bubbles: true })); }, 50); // typed while it was being saved: ui/rinda.js must not take the next press for the same one
         }).fail(function (x) { refused(x.responseJSON); }).always(function () { sending = false; button.prop('disabled', false).text('Save changes'); });
       });
       // The answer names the box that is wrong: say it there.

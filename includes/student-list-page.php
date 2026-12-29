@@ -106,6 +106,9 @@ $slOption = static fn(string $v, string $text, string $now): string => '<option 
             <?php if ($studentList !== 'mine'): ?>
               <a class="btn btn-outline-primary" href="class-move.php<?= $slFilter['class'] !== '' ? '?class=' . $slH($slFilter['class']) : '' ?>"><span class="fe fe-shuffle" aria-hidden="true"></span>Change class</a>
             <?php endif; ?>
+            <?php if ($studentList === 'mine'): ?>
+              <a class="btn btn-primary" href="message-class.php"><span class="fe fe-send" aria-hidden="true"></span>Message a class</a>
+            <?php endif; ?>
             <?php if ($slMayExport): ?>
               <a class="btn btn-outline-primary" id="slExport" href="<?= $slH($slExport) ?>"><span class="fe fe-download" aria-hidden="true"></span>Export to Excel</a>
             <?php endif; ?>
