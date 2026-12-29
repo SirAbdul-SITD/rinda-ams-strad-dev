@@ -8,8 +8,9 @@
   var doc = document, was = new Map(), off = false, timer = 0, sent = null, $ = window.jQuery;
   var ASK = "What you typed on this page is not saved yet. Leave without saving?";
   function state(f) {
-    return Array.prototype.map.call(f.elements, function (e) {
-      if (/^(hidden|submit|button|reset|image|fieldset|output)$/.test(e.type) || /^(how|kind)$/.test(e.name)) return ""; /* how, kind: only which boxes to show */
+    return Array.prototype.filter.call(f.elements, function (e) { /* how, kind: only which boxes to show. Left out, so a hidden field the page adds later is no change */
+      return !/^(hidden|submit|button|reset|image|fieldset|output)$/.test(e.type) && !/^(how|kind)$/.test(e.name);
+    }).map(function (e) {
       return e.type === "checkbox" || e.type === "radio" ? (e.checked ? "1" : "0") : e.value;
     }).join("\u0001");
   }
