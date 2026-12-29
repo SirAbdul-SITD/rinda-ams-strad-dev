@@ -161,12 +161,13 @@ if (!function_exists('clubs_have')) {
      *   bill       has no invoice for this club and term yet
      *   billed     has one ('invoice' => its row): made here, or by hand with the name of the club
      *   cancelled  had one that was cancelled: not made again here, Bill Students can
+     * Empty when the club has no members, or the school has no current term yet.
      */
     function club_fee_plan(PDO $pdo, array $club, string $year, int $term): array
     {
         require_once __DIR__ . '/bill-students.php';
         $ids = club_member_ids($pdo, (int) $club['id']);
-        if (!$ids) {
+        if (!$ids || $year === '' || $term < 1 || $term > 3) {
             return [];
         }
         $mine = [];
@@ -320,7 +321,13 @@ if (!function_exists('clubs_have')) {
     {
         $st = $pdo->prepare('DELETE FROM `groups` WHERE id = ?');
         $st->execute([$id]);
-        return $st->rowCount() > 0;
+        if (!$st->rowCount()) {
+            return false;
+        }
+        if (club_extra_ready($pdo)) { // a club that stood for it is free for another group
+            $pdo->prepare('UPDATE club_extra SET group_id = NULL WHERE group_id = ?')->execute([$id]);
+        }
+        return true;
     }
 
     /** Remembers that this group of the list is that club now ($group 0: no group any more). The group itself is not changed. '' or why not. */

@@ -123,7 +123,7 @@ echo life_css();
           }
           $plan = $fee > 0 ? array_count_values(array_column(club_fee_plan($pdo, $c, $year, $termNo), 'state')) : []; ?>
       <li><a href="club-fees.php?club=<?= (int) $c['id'] ?>"><span class="row-main"><strong><?= $h($c['name']) ?></strong><small><?= life_n((int) $c['members'], 'member') ?> · <?= $fee > 0 ? club_money($fee) . ' a term' : 'no fee' ?><?= (int) $c['status'] !== 1 ? ' · closed' : '' ?></small></span>
-        <span class="row-end"><?php if (!empty($plan['bill'])): ?><span class="badge badge-warning"><?= (int) $plan['bill'] ?> not billed</span><?php elseif ($fee > 0 && $plan): ?><span class="badge badge-success">All billed</span><?php endif; ?></span></a></li>
+        <span class="row-end"><?php if (!empty($plan['bill'])): ?><span class="badge badge-warning"><?= (int) $plan['bill'] ?> not billed</span><?php elseif ($fee > 0 && $plan && empty($plan['cancelled'])): ?><span class="badge badge-success">All billed</span><?php endif; ?></span></a></li>
       <?php endforeach; ?>
     </ul></section>
     <?php endif; ?>
@@ -155,7 +155,9 @@ echo life_css();
     <?php if ($fee > 0): ?>
     <section class="block">
       <header class="block-head"><h2>2. Bill the members</h2></header>
-      <?php if (!$plan): ?>
+      <?php if (!$plan && (int) $club['members']): ?>
+        <div class="block-body"><p class="mb-0">The school has no current term. Set it first, then you can bill the members.</p></div>
+      <?php elseif (!$plan): ?>
         <?= ui_empty('No members yet', bursar_active() ? 'The school office puts the members in the club.' : 'Put students in the club first.', 'users', bursar_active() ? '' : '<a class="btn btn-primary" href="../academics/clubs.php?club=' . $id . '&amp;add=1">Add members</a>') ?>
       <?php elseif (!$bill): ?>
         <div class="block-body"><p class="mb-0"><?= $gone ? 'There is nobody left to bill for ' . $h($when) . '.' : 'Every member was billed for ' . $h($when) . '.' ?></p></div>
