@@ -41,6 +41,8 @@ return [
             ['label' => 'All Students', 'href' => 'academics/all-students.php', 'icon' => 'users',
              'match' => ['academics/student.php', 'academics/edit_student.php', 'academics/select-student.php', 'academics/attendance.php']],
             ['label' => 'All Subjects', 'href' => 'academics/all-subjects.php', 'icon' => 'server'],
+            ['label' => 'Add subjects to classes', 'href' => 'academics/bulk-subjects.php', 'icon' => 'plus-square'],
+            ['label' => 'Subject teachers', 'href' => 'academics/bulk-teachers.php', 'icon' => 'user-check'],
             ['label' => 'All Classes', 'href' => 'academics/all-classes.php', 'icon' => 'home', 'match' => ['academics/section.php', 'academics/groups.php']],
             ['label' => 'Class Management', 'href' => 'academics/class_management.php', 'icon' => 'fast-forward'],
             ['label' => 'Timetable', 'href' => 'academics/timetable.php', 'icon' => 'calendar'],
@@ -58,6 +60,7 @@ return [
             ['label' => 'Enter marks by subject', 'href' => 'assessments/subjects.php', 'icon' => 'check-circle', 'match' => ['assessments/subject-assessment.php']],
             ['label' => 'Enter marks by pupil', 'href' => 'assessments/students.php', 'icon' => 'user-check', 'match' => ['assessments/student-assessment.php']],
             ['label' => 'Assessment Types', 'href' => 'assessments/assessment-types.php', 'icon' => 'sliders'],
+            ['label' => 'Copy assessment types', 'href' => 'assessments/copy-types.php', 'icon' => 'copy'],
         ], $canGrade ? [['label' => 'Grading', 'href' => 'assessments/grading.php', 'icon' => 'award']] : [], [
             ['heading' => 'Results'],
             ['label' => 'Remarks and results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',

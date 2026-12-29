@@ -103,6 +103,7 @@
               <div class="col-auto">
                 <button type="button" class="btn  btn-primary" data-toggle="modal" data-target="#newModal"><span
                     class="fe fe-plus fe-16 mr-3"></span>New</button>
+                <a class="btn btn-secondary" href="bulk-fees.php">Many classes</a>
               </div>
             </div>
             <div class="row">
