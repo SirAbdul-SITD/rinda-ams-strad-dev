@@ -1,7 +1,7 @@
 <?php
 require_once('../settings.php');
 require_once __DIR__ . '/../includes/own-child.php';
-require_once __DIR__ . '/../includes/own-service.php';
+require_once __DIR__ . '/../includes/own-signup.php';
 $page_title = "Breakfast | " . ($SCH['name'] ?? 'Rinda');
 
 // Subscribe only this parent's own children (the student id comes from the form).
@@ -32,6 +32,7 @@ if (isset($_POST['breakfast_id'], $_POST['student_id'], $_POST['amount_fare']) &
     <main role="main" class="main-content">
       <div class="container-fluid">
         <?= parent_service_head('breakfast') ?>
+        <?= parent_signup_block($pdo, 'breakfast', (int) $user_id) ?>
         <?php
         // The price shown is the one agreed when subscribing (the school's list shows the same).
         $rows = service_subscriptions($pdo, 'breakfast', (int) $user_id, (string) $curr_session, (int) $term);
@@ -48,8 +49,8 @@ if (isset($_POST['breakfast_id'], $_POST['student_id'], $_POST['amount_fare']) &
                     <td><?= $index + 1 ?></td>
                     <?= parent_service_child((string) $r['full_name'], (string) $r['status']) ?>
                     <td><?= htmlspecialchars($plan, ENT_QUOTES, 'UTF-8') ?></td>
-                    <td>₦<?= number_format((float) $r['fee'], 2) ?></td>
-                    <?= parent_service_status((string) $r['status'], (int) $r['student_id']) ?>
+                    <td>₦<?= number_format(service_state($r)['amount'], 2) ?></td>
+                    <?= parent_service_status((string) $r['status'], (int) $r['student_id'], 'breakfast', $r) ?>
                   </tr>
                 <?php endforeach; ?>
               </tbody>

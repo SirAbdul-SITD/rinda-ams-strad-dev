@@ -102,26 +102,47 @@ if (!filter_var($v['email'], FILTER_VALIDATE_EMAIL)) {
 if (strlen(preg_replace('/\D/', '', $v['number'])) < 7) {
     reg_reply(false, 'Please enter a valid phone number.', 0, 422);
 }
+// The child, when the parent typed one (includes/parent-requests.php). An older page sends nothing.
+require_once __DIR__ . '/../includes/parent-requests.php';
+$child = null;
+if ($in('child_name', 200) !== '' || $in('admission_no', 200) !== '') {
+    [$child, $wrong] = parent_request_input($in('child_name', 200), $in('admission_no', 200), $v['role']);
+    if ($wrong !== '') {
+        reg_reply(false, $wrong, 2, 422);
+    }
+}
 // The same rule as "Forgot password?" and "Change password".
 require_once __DIR__ . '/../includes/account-security.php';
 $weak = strlen($password) > 128 ? 'That password is too long.' : acct_password_problem($password, (string) ($_POST['confirm_password'] ?? ''), $v['email']);
 if ($weak !== null) {
-    reg_reply(false, $weak, 2, 422);
+    reg_reply(false, $weak, array_key_exists('child_name', $_POST) ? 3 : 2, 422);
 }
 
 try {
     $pdo = create_pdo();
+    if (!parent_contact_lock($pdo)) { // one at a time, so that two never get the same email address; free again when this page ends
+        reg_reply(false, 'The school is saving another account at this moment. Please press the button again.', null, 503);
+    }
     $st = $pdo->prepare('SELECT COUNT(*) FROM parents WHERE LOWER(email) = ?');
     $st->execute([$v['email']]);
     if ((int) $st->fetchColumn() > 0) {
         reg_ip_over_limit(true);
         reg_reply(false, 'There is already an account with this email. Please sign in, or use "Forgot password?" on the sign-in page.', 0, 409);
     }
+    if (parent_email_given_up($pdo, $v['email'])) { // it opened applications of another parent: the office decides
+        reg_ip_over_limit(true);
+        reg_reply(false, 'This email address was used by another parent account before. Please use another one, or ask the school office to open your account.', 0, 409);
+    }
     $pdo->prepare('INSERT INTO parents (firstName, lastName, email, phoneNumber, address, state, state_of_origin, occupation, role, office_address, ps, password)
                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
         ->execute([$v['firstName'], $v['lastName'], $v['email'], $v['number'], $v['address'], $v['state'], $v['state_of_origin'],
             $v['occupation'], $v['role'], $v['office_address'], $v['ps'] !== '' ? $v['ps'] : null, password_hash($password, PASSWORD_DEFAULT)]);
+    $parentId = (int) $pdo->lastInsertId();
+    parent_contact_lock($pdo, false);
     reg_ip_over_limit(true);
+    if ($child && parent_requests_on($pdo) && parent_request_make($pdo, $parentId, $v['firstName'] . ' ' . $v['lastName'], $child)[0]) {
+        reg_reply(true, 'Your account is ready. The school checks your child and links them. Taking you to sign in…'); // the office heard of the request
+    }
     try {
         // Useless until the school links a child, so the office hears of it: one line, however many sign up.
         require_once __DIR__ . '/../includes/notices.php';

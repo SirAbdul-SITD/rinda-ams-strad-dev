@@ -431,6 +431,8 @@ if (!function_exists('asg_ensure')) {
             // column is left alone (see asg_ca_replace to change it on purpose).
             if ($ca && $caRows) {
                 $have = asg_ca_existing($pdo, $row);
+                require_once __DIR__ . '/mark-absent.php';
+                $have += absent_pupils($pdo, $row['subject_id'], $row['ca_assessment_id'], $row['session'], $row['term']); // ABS stays too
                 $ins = $pdo->prepare('INSERT INTO assessment_marks (student_id, subject_id, class_id, session, term, assessment_id, mark) VALUES (?, ?, ?, ?, ?, ?, ?)');
                 foreach ($caRows as $sid => $mark) {
                     if (array_key_exists($sid, $have)) {

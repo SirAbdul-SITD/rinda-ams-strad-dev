@@ -157,7 +157,7 @@ if (!$past) {
                               <th>Subject</th>
                               <?php
                               // Fetch assessment types
-                              $query_assessment_types = "SELECT * FROM assessment_types WHERE class_id = :class_id ORDER BY `assessment_types`.`assessment_id` ASC";
+                              $query_assessment_types = "SELECT * FROM assessment_types WHERE class_id = :class_id ORDER BY (TRIM(assessment_type) = 'Exams'), assessment_id";
                               $stmt_assessment_types = $pdo->prepare($query_assessment_types);
                               $stmt_assessment_types->bindParam(':class_id', $class_id, PDO::PARAM_INT);
                               $stmt_assessment_types->execute();
@@ -166,6 +166,7 @@ if (!$past) {
                               foreach ($assessment_types as $assessment_type) {
                                 echo "<th>" . htmlspecialchars((string) $assessment_type['assessment_type'], ENT_QUOTES, 'UTF-8') . mark_max_html($assessment_type) . "</th>";
                               }
+                              echo mark_sum_head($pdo, $class_id, $session, $term);
                               ?>
                             </tr>
                           </thead>
@@ -182,7 +183,7 @@ if (!$past) {
                                 $marks = marks_cell($pdo, 'student', $student_id, $subject['subject_id'], $assessment_id, $session, $term);
 
                                 if ($closed !== null) {
-                                  echo "<td class='text-center'>" . result_lock_mark($marks['mark'] ?? null) . "</td>";
+                                  echo "<td class='text-center'>" . result_lock_mark(mark_box($pdo, $marks['mark'] ?? null, $student_id, $subject['subject_id'], $assessment_id, $session, $term)) . "</td>";
                                   continue;
                                 }
                                 // Display input field to enter marks
@@ -194,12 +195,12 @@ if (!$past) {
                                 echo "<input type='hidden' name='assessment_id' value='" . htmlspecialchars((string) $assessment_id, ENT_QUOTES, 'UTF-8') . "'>";
                                 echo "<input type='hidden' name='session' value='" . htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') . "'>";
                                 echo "<input type='hidden' name='term' value='" . htmlspecialchars((string) $term, ENT_QUOTES, 'UTF-8') . "'>";
-                                echo "<input type='text' class='form-control' name='marks' value='" . htmlspecialchars((string) ($marks['mark'] ?? ''), ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $marks['mark'] ?? '', $subject['subject']) . " style='width: 70px; margin-bottom: 3px;'>";
+                                echo "<input type='text' class='form-control' name='marks' value='" . htmlspecialchars(mark_box($pdo, $marks['mark'] ?? null, $student_id, $subject['subject_id'], $assessment_id, $session, $term), ENT_QUOTES, 'UTF-8') . "'" . mark_input_attrs($assessment_type, $marks['mark'] ?? '', $subject['subject']) . " style='width: 70px; margin-bottom: 3px;'>";
                                 echo "<button type='submit' class='btn btn-sm btn-secondary' style='width: 70px'>Save</button>";
                                 echo "</form>";
                                 echo "</td>";
                               }
-                              echo "</tr>";
+                              echo mark_sum_cell($pdo, 'student', $student_id, $subject['subject_id'], $class_id, $session, $term) . "</tr>";
                             }
                             ?>
                           </tbody>

@@ -27,12 +27,13 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
                                   WHERE p.parent_id = ? AND p.status = 1 AND s.status = 1 ORDER BY s.firstName", [(int) $user_id]);
         // What is still owed: fee invoices and this year's school services (includes/children.php)
         try {
-            $owed = parent_owed($pdo, (int) $user_id, array_column($kids, 'id'), (string) ($curr_session ?? ''));
+            $owed = parent_owed($pdo, (int) $user_id, array_column($kids, 'id'), (string) ($curr_session ?? ''), (int) ($term ?? 0));
         } catch (Throwable $e) {
             error_log('parent dashboard fees: ' . $e->getMessage());
             $owed = [];
         }
         $owedSum = array_sum(array_column($owed, 'sum'));
+        $laterSum = array_sum(array_column($owed, 'later')); // for terms that have not begun
         $owedCount = array_sum(array_column($owed, 'n'));
         $svcCount = array_sum(array_column($owed, 'services'));
         // Homework not handed in yet and not past its date
@@ -78,7 +79,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
         ?>
 
         <div class="stats">
-          <?= dash_kpi('Fees to pay', $money($owedSum), implode(' · ', array_filter([$owedCount ? dash_plural($owedCount, 'open invoice') : '', $svcCount ? dash_plural($svcCount, 'school service') : ''])) ?: 'Everything is paid', 'credit-card', 'info', 'invoices.php') ?>
+          <?= $laterSum > 0 ? dash_kpi('Fees due now', $money($owedSum - $laterSum), 'Later terms: ' . $money($laterSum), 'credit-card', 'info', 'invoices.php') : dash_kpi('Fees to pay', $money($owedSum), implode(' · ', array_filter([$owedCount ? dash_plural($owedCount, 'open invoice') : '', $svcCount ? dash_plural($svcCount, 'school service') : ''])) ?: 'Everything is paid', 'credit-card', 'info', 'invoices.php') ?>
           <?= dash_kpi('Homework to hand in', number_format(count($homework)), $homework ? asg_due($homework[0]['due_date'])[0] : 'Nothing waiting', 'clipboard', 'info', 'assignments.php') ?>
           <?php if ($unread || !$next): ?>
             <?= dash_kpi('New messages', number_format($unread), $unread ? 'From the school' : 'All read', 'mail', 'info', 'messages.php') ?>
@@ -96,10 +97,10 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
 <?php endif; ?>
         <h2 class="h5 mb-3">My children</h2>
         <?php if (!$kids): ?>
-          <section class="block"><?= ui_empty('No child linked yet', 'The school links your children to your account. If yours are missing, send the school a message.', 'users', '<a class="btn btn-primary" href="support.php">Ask the school</a>') ?></section>
+          <section class="block"><?= ui_empty('No child linked yet', 'Type the name and admission number of your child, and the school links them to your account.', 'users', '<a class="btn btn-primary" href="link-child.php">Link my child</a>') ?></section>
         <?php endif; ?>
         <div class="kids">
-          <?php foreach ($kids as $k): $adm = rawurlencode((string) $k['admission_no']); $due = $owed[(int) $k['id']]['sum'] ?? 0; ?>
+          <?php foreach ($kids as $k): $adm = rawurlencode((string) $k['admission_no']); $later = $owed[(int) $k['id']]['later'] ?? 0; $due = ($owed[(int) $k['id']]['sum'] ?? 0) - $later; ?>
             <article class="kid">
               <a class="kid-top" href="student.php?admission_no=<?= $adm ?>">
                 <?= ui_avatar($k['firstName'] . ' ' . $k['lastName'], person_photo($k['photo']) !== '' ? ($SCH['site_url'] ?? '') . '/uploads/student-profiles/' . rawurlencode((string) $k['photo']) : '', 'lg') ?>
@@ -111,7 +112,8 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
                 <a href="assignments.php"><i class="fe fe-clipboard" aria-hidden="true"></i> Homework</a>
                 <a href="timetable.php"><i class="fe fe-clock" aria-hidden="true"></i> Timetable</a>
               </nav>
-              <?php if ($due > 0): ?><a class="kid-due" href="invoice.php?child=<?= (int) $k['id'] ?>"><span>Fees to pay</span><strong><?= dash_h($money($due)) ?></strong></a><?php endif; ?>
+              <?php if ($due > 0): ?><a class="kid-due" href="invoice.php?child=<?= (int) $k['id'] ?>"><span><?= $later > 0 ? 'Fees due now' : 'Fees to pay' ?></span><strong><?= dash_h($money($due)) ?></strong></a><?php endif; ?>
+              <?php if ($later > 0): ?><a class="kid-due" style="background:transparent;color:var(--text-2)" href="invoice.php?child=<?= (int) $k['id'] ?>"><span>Later terms</span><strong><?= dash_h($money($later)) ?></strong></a><?php endif; ?>
             </article>
           <?php endforeach; ?>
         </div>

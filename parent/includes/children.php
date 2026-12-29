@@ -17,17 +17,19 @@ if (!function_exists('parent_children')) {
 
     /**
      * What is still owed, by the same rule as the school's own finance pages:
-     * [student id => ['sum' => money, 'n' => open invoices, 'services' => unpaid school services]].
+     * [student id => ['sum' => money, 'later' => the part of it for terms after $term, 'n' => open invoices, 'services' => unpaid school services]].
+     * Without $term nothing is 'later'.
      */
-    function parent_owed(PDO $pdo, int $parentId, array $studentIds, string $session): array
+    function parent_owed(PDO $pdo, int $parentId, array $studentIds, string $session, int $term = 0): array
     {
         $owed = [];
-        $add = function (int $id, float $left, string $what) use (&$owed): void {
-            $owed[$id] = $owed[$id] ?? ['sum' => 0.0, 'n' => 0, 'services' => 0];
+        $add = function (int $id, float $left, string $what, array $of) use (&$owed, $session, $term): void {
+            $owed[$id] = $owed[$id] ?? ['sum' => 0.0, 'later' => 0.0, 'n' => 0, 'services' => 0];
             $owed[$id]['sum'] += $left;
+            $owed[$id]['later'] += parent_fee_later($of, $session, $term) ? $left : 0.0;
             $owed[$id][$what]++;
         };
-        $st = $pdo->prepare('SELECT i.student_id, i.amount, i.paid_amount, i.status
+        $st = $pdo->prepare('SELECT i.student_id, i.session, i.term, i.amount, i.paid_amount, i.status
               FROM fees_invoices i JOIN students s ON s.id = i.student_id AND s.status = 1
              WHERE i.amount != 0 AND i.student_id IN (SELECT ps.student_id FROM parent_student ps WHERE ps.parent_id = ? AND ps.status = 1)');
         $st->execute([$parentId]);
@@ -37,16 +39,26 @@ if (!function_exists('parent_children')) {
             }
             $left = max(0.0, (float) $b['amount'] - (float) $b['paid_amount']);
             if ($left > 0) {
-                $add((int) $b['student_id'], $left, 'n');
+                $add((int) $b['student_id'], $left, 'n', $b);
             }
         }
         // plus this year's unpaid school services (meals, shuttle, IEP, shadow teacher), which are not invoices
         foreach (service_charges($pdo, ['students' => $studentIds, 'session' => $session]) as $c) {
             if ($c['owed'] > 0) {
-                $add($c['student_id'], $c['owed'], 'services');
+                $add($c['student_id'], $c['owed'], 'services', $c);
             }
         }
         return $owed;
+    }
+
+    /** Is this fee (session, term) for a term that has not begun? What is left of earlier terms is due now. */
+    function parent_fee_later(array $fee, string $session, int $term): bool
+    {
+        if ($term <= 0 || $session === '' || (string) $fee['session'] === '') {
+            return false;
+        }
+        $c = strcmp((string) $fee['session'], $session);
+        return $c > 0 || ($c === 0 && (int) $fee['term'] > $term);
     }
 
     function parent_child_name(array $kid): string
@@ -64,8 +76,8 @@ if (!function_exists('parent_children')) {
     function parent_children_rows(array $kids, callable $href, ?callable $end = null): string
     {
         if (!$kids) {
-            return '<section class="block">' . ui_empty('No child linked yet', 'The school links your children to your account. If yours are missing, send the school a message.',
-                'users', '<a class="btn btn-primary" href="support.php">Ask the school</a>') . '</section>';
+            return '<section class="block">' . ui_empty('No child linked yet', 'Type the name and admission number of your child, and the school links them to your account.',
+                'users', '<a class="btn btn-primary" href="link-child.php">Link my child</a>') . '</section>';
         }
         $out = '<section class="block"><div class="rows">';
         foreach ($kids as $k) {

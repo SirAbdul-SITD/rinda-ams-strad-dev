@@ -1,9 +1,9 @@
 <?php
 /**
- * Exam practice for JSS and SS students, and the page on which questions are answered one at a time.
+ * Exam practice for JSS and SS students (Primary 5 and 6: entrance-practice.php, with the same rounds), and the page on which questions are answered one at a time.
  *
  * QUESTIONS are files in includes/data/practice/*.json:
- *   {subject, level: jss|ss, exams: [BECE | WAEC | NECO | JAMB], questions: [{id, topic, q, options: [2 to 8 texts], answer: number of the option from 0, why}]}
+ *   {subject, level: primary|jss|ss, exams: [Common Entrance | BECE | WAEC | NECO | JAMB], questions: [{id, topic, q, options: [2 to 8 texts], answer: number of the option from 0, why}]}
  * A file or question that is not right is left out, so a mistake in one never stops the rest.
  *
  * ROUNDS are rows of practice_rounds. questions is JSON: [[file, question id, [option numbers in the order shown]], ...]; answers is JSON: {place from 1: option number}.
@@ -16,7 +16,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/cbt.php';
 
-const PR_EXAMS = ['jss' => ['BECE'], 'ss' => ['WAEC', 'NECO', 'JAMB']];
+const PR_EXAMS = ['primary' => ['Common Entrance'], 'jss' => ['BECE'], 'ss' => ['WAEC', 'NECO', 'JAMB']];
 const PR_COUNTS = [10, 20, 40];
 
 /** jss, ss, or '' for a class that has no exam practice. */

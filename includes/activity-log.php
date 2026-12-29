@@ -12,7 +12,7 @@
  */
 
 if (!function_exists('activity_log')) {
-    define('ACTIVITY_LOG_SKIP_PAGES', '/^(fetch|get|check|search|load|lookup|push|staff-lookup|mark-messages-read|draft)[-_.]|^(class-remarks|bulk-subjects|bulk-teachers|bulk-fees|copy-types)\.php$/i');
+    define('ACTIVITY_LOG_SKIP_PAGES', '/^(fetch|get|check|search|load|lookup|push|staff-lookup|mark-messages-read|draft)[-_.]|^(class-remarks|bulk-subjects|bulk-teachers|bulk-fees|copy-types|class-move|export|students-export)\.php$/i');
     define('ACTIVITY_LOG_SECRET_FIELDS', '/pass|pwd|token|csrf|otp|secret|pin$|^pin|card|cvv|auth|signature|key$|^meet_link$/i');
 
     function activity_log_pdo(?PDO $pdo = null): ?PDO
@@ -112,6 +112,10 @@ if (!function_exists('activity_log')) {
             if ($v === '') {
                 continue;
             }
+            if (preg_match('/^(account|acct)_?(number|no)$/i', $k)) { // bank accounts: only the end of the number
+                $v = preg_replace('/[\s-]+/', '', $v);
+                $v = strlen($v) > 5 ? 'ending ' . substr($v, -4) : '**';
+            }
             $parts[] = $k . '=' . (mb_strlen($v) > 60 ? mb_substr($v, 0, 57) . '...' : $v);
         }
         foreach ($files as $k => $f) {
@@ -185,7 +189,10 @@ if (!function_exists('activity_log')) {
             'Fee extra charge added' => 'Added an extra charge', 'Fee reminder sent' => 'Sent a fee reminder', 'Hostel invoices created' => 'Created hostel invoices',
             'Invoice cancelled' => 'Cancelled an invoice', 'Invoices cancelled' => 'Cancelled invoices', 'Invoice put back' => 'Put back a cancelled invoice', 'Students billed' => 'Billed students',
             'Invoices created' => 'Created invoices', 'Invoice status changed' => 'Changed an invoice', 'Mark removed' => 'Removed a mark',
-            'Class remarks saved' => 'Wrote result remarks'];
+            'Class remarks saved' => 'Wrote result remarks',
+            'Service payment recorded' => 'Recorded a payment', 'Service payment cancelled' => 'Cancelled a payment',
+            'Moved to another class' => 'Moved students to a class',
+            'Parent changed own details' => 'Changed their own details', 'Parent changed own email address' => 'Changed their own email address', 'Parent asked to link a child' => 'Asked to link a child', 'Parent request accepted' => 'Accepted the request of a parent', 'Parent request declined' => 'Declined the request of a parent'];
         if (!in_array($action, ['Form submitted', 'create', 'update', 'delete'], true)) {
             return $named[$action] ?? $action;
         }
@@ -193,8 +200,11 @@ if (!function_exists('activity_log')) {
         // These open a page, or write their own line (fee-payment).
         $quiet = ['student', 'edit_student', 'manage_parents', 'add_student_parent', 'parent', 'parents', 'students', 'link-student', 'class_management', 'message-parent',
             'student-assessment', 'subject-assessment', 'past-student-assessment', 'past-subject-assessment', 'past-students', 'past-subjects', 'student-remark',
-            'print', 'staff', 'edit_staff', 'update-invoice-status', 'invoice', 'fee-payment', 'family-payment', 'family-receipt', 'debtors', 'payment-slips', 'change_invoice_status', 'invoice-reminder', 'cancel-invoice', 'bill-students', 'parent-slips', 'steps',
-            'bulk-subjects', 'bulk-teachers', 'copy-types', 'bulk-fees'];
+            'print', 'staff', 'edit_staff', 'update-invoice-status', 'invoice', 'fee-payment', 'family-payment', 'family-receipt', 'debtors', 'payment-slips', 'change_invoice_status', 'invoice-reminder', 'other-income-save', 'delete-expense', 'cancel-invoice', 'bill-students', 'parent-slips', 'steps',
+             'service-payment',
+             'parent-requests',
+            'bulk-subjects', 'bulk-teachers', 'copy-types', 'bulk-fees',
+             'application-interview', 'application-photo'];
         if ($action === 'Form submitted' && (in_array($file, $quiet, true) || ($status !== null && $status >= 400))) {
             return '';
         }
@@ -203,7 +213,7 @@ if (!function_exists('activity_log')) {
             'register_parent' => 'Added a parent', 'edit_parent' => 'Updated a parent', 'proccess_link' => 'Linked a parent to a student', 'unlink-student' => 'Unlinked a parent from a student',
             'change_application_status' => 'Changed an application', 'class_update' => 'Moved students to a class', 'promotion' => 'Used Promote Students',
             'mark_attendance' => 'Marked attendance', 'save-attendance' => 'Marked attendance', 'update-result-remarks' => 'Wrote result remarks', 'update-result-info' => 'Updated results',
-            'release-results' => 'Changed result release', 'add-expense' => 'Added an expense', 'add-notice' => 'Posted a notice', 'send-message' => 'Sent a message', 'update_status' => 'Updated a shop order',
+            'release-results' => 'Changed result release', 'add-expense' => 'Added an expense', 'money-categories' => 'Changed the money categories', 'add-notice' => 'Posted a notice', 'send-message' => 'Sent a message', 'update_status' => 'Updated a shop order',
             'add_product' => 'Added a product', 'timetable' => 'Changed a timetable', 'calendar' => 'Changed the calendar', 'support-tickets' => 'Answered a help request'];
         if (isset($pages[$file])) {
             return $pages[$file];

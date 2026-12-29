@@ -34,7 +34,7 @@ $family = 'family-payment.php?' . ($g['parent_id'] ? 'parent=' . (int) $g['paren
 $below = '';
 if (empty($g['voided_at']) && $g['counts'] > 0) {
     $below = '<details class="under"' . (($flash['type'] ?? '') === 'error' ? ' open' : '') . '><summary>Cancel this payment</summary>'
-        . '<p>Use this only when the payment was recorded by mistake. ' . $h(fee_money($g['counts'])) . ' will be owed again. Nothing is deleted: the receipt stays, marked as cancelled, with your name and the reason. To cancel only one fee, open that invoice and cancel its payment there.</p>'
+        . '<p>Use this only when the payment was recorded by mistake. ' . $h(fee_money($g['counts'])) . ' will be owed again. Nothing is deleted: the receipt stays, marked as cancelled, with your name and the reason. To cancel only one fee, open that invoice or school service and cancel its payment there.</p>'
         . '<form method="post" action="' . $h($self) . '" onsubmit="var b=this.querySelector(\'button\');if(b.disabled||!confirm(\'Cancel the whole payment of ' . $h(fee_money($g['counts'])) . '?\'))return false;b.disabled=true">'
         . '<input type="hidden" name="csrf_token" value="' . $h($_SESSION['csrf_token'] ?? '') . '">'
         . '<label for="reason">Why is it cancelled?' . ($g['parent_id'] ? ' The parent will see this.' : '') . '</label><textarea id="reason" name="reason" rows="2" maxlength="255" required placeholder="e.g. Entered twice by mistake"></textarea>'

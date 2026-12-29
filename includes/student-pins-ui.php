@@ -155,7 +155,7 @@ function pins_ui_html(PDO $pdo, array $viewer): string
         $sid = '<input type="hidden" name="student" value="' . (int) $s['id'] . '">';
         $state = !$s['has_pin'] ? ['secondary', 'No PIN'] : ($s['blocked'] ? ['danger', 'Closed'] : ($s['must_change'] ? ['warning', 'Not used yet'] : ['success', 'Active']));
         $name = trim($s['firstName'] . ' ' . $s['lastName']);
-        $out .= '<details class="fold px-4"><summary><span class="row-main"><strong>' . sp_h($name) . '</strong><small class="d-block text-muted">' . sp_h($s['admission_no'] ?: 'No admission number')
+        $out .= '<details class="fold px-4" id="pin' . (int) $s['id'] . '"' . ((int) ($_GET['student'] ?? 0) === (int) $s['id'] ? ' open' : '') . '><summary><span class="row-main"><strong>' . sp_h($name) . '</strong><small class="d-block text-muted">' . sp_h($s['admission_no'] ?: 'No admission number')
             . ($s['last_login'] ? ' · last signed in ' . date('j M, g:ia', strtotime($s['last_login'])) : '') . '</small></span><span class="badge badge-' . $state[0] . ' ml-auto">' . $state[1] . '</span></summary><div class="pb-3">'
             . (trim((string) $s['admission_no']) === '' ? '<p class="text-muted mb-0">Add an admission number first.</p>'
                 : $form('one', '<button class="btn btn-sm btn-primary">' . ($s['has_pin'] ? 'New PIN' : 'Make a PIN') . '</button>', $sid, $s['has_pin'] ? "Give $name a new PIN? The one they use now stops working." : '') . ' '

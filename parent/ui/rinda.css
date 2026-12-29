@@ -1000,6 +1000,7 @@ html[data-theme="dark"].on-hero .rtop .dropdown-menu{--text:#edeef0;--text-2:#a8
   .hero + .stats .stat-value{font-size:1.5rem;line-height:2rem;margin-top:.25rem}.hero + .stats .is-text .stat-value{font-size:1rem;line-height:1.5rem}
   .hero + .stats .stat-value.is-long{font-size:1.25rem}.hero + .stats .stat-value.is-longer,.hero + .stats .stat-value.is-longest{font-size:1rem}
   .stats>:has(>.is-longest){grid-column:1/-1}
+.stats:has(>:first-child>.is-longest)>:last-child:nth-child(3){grid-column:auto}
   html.on-hero .rtop-mod{color:#fff}
   .tabbar{background:transparent;border-top:0}
   .tabbar::before{content:"";position:absolute;z-index:-1;inset:0;background:color-mix(in srgb,var(--surface) 86%,transparent);border-top:1px solid var(--glass-edge);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}

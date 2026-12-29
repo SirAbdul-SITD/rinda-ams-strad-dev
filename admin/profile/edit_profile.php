@@ -66,6 +66,7 @@ require __DIR__ . '/../includes/page-top.php';
                         <?php else: ?><input type="<?= $type ?>" class="form-control" id="<?= $f ?>" name="<?= $f ?>" value="<?= $val($f) ?>"<?= in_array($f, $required, true) ? ' required' : '' ?><?= $f === 'account_number' ? ' inputmode="numeric" placeholder="10 digits"' : '' ?>><?php endif; ?>
                       </div>
                     <?php endforeach; ?>
+                    <?= isset($fields[2]) && $fields[2][0] === 'account_number' ? bank_password_box($error !== '', 'col-12') : '' ?>
                   </div></div>
                 </div>
               <?php endforeach; ?>

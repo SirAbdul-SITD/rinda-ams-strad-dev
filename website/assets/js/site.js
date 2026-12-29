@@ -82,23 +82,53 @@
       msg.className = 'form-alert ' + (ok ? 'ok' : 'err'); msg.textContent = text;
       msg.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     }
-    form.addEventListener('input', function (e) { e.target.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); });
+    // Marks a field and says under it what is wrong ('' = it is right).
+    function mark(f, text) {
+      var line = form.querySelector('[data-wrong="' + f.name + '"]');
+      f.classList.toggle('bad', !!text);
+      if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid');
+      if (line) line.textContent = text;
+    }
+    // The same rules as includes/lead-check.php.
+    var empty = { name: 'Please type your name.', email: 'Please type your email address, so that we can reply.', school: 'Please type the name of your school.', message: 'Please write your message.' };
+    function problem(f) {
+      var v = f.value.trim();
+      if (!v) return empty[f.name] || '';
+      if (f.name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v)) return 'This email address is not complete. It looks like name@example.com.';
+      if (f.name === 'phone') {
+        var n = v.replace(/\D/g, '').length;
+        if (!/^\+?[\d\s().\/-]+$/.test(v) || n < 7 || n > 15) return 'This does not look like a phone number. Use figures only, such as 0803 000 0000, or leave it empty.';
+      }
+      return '';
+    }
+    form.addEventListener('input', function (e) { mark(e.target, ''); });
+    // Not while the button is being pressed: a new line above it would move it away under the finger. Sending checks every field.
+    var pressed = 0;
+    btn.addEventListener('pointerdown', function () { pressed = Date.now(); });
+    form.addEventListener('change', function (e) { if (e.target.value.trim() && Date.now() - pressed > 1500) mark(e.target, problem(e.target)); });
     form.addEventListener('submit', function (e) {
       if (!window.fetch || !window.FormData) return;
       e.preventDefault();
       var bad = [];
-      form.querySelectorAll('[required]').forEach(function (f) {
-        var v = f.value.trim();
-        var invalid = !v || (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
-        f.classList.toggle('bad', invalid);
-        if (invalid) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid');
-        if (invalid) bad.push(f);
+      ['name', 'email', 'phone', 'school', 'message'].forEach(function (n) {
+        var f = form.elements[n], text = problem(f);
+        mark(f, text);
+        if (text) bad.push([f, text]);
       });
-      if (bad.length) { show('Please fill in the highlighted fields.', false); bad[0].focus(); return; }
+      if (bad.length) {
+        show(bad.length === 1 ? bad[0][1] : 'Please check the ' + bad.length + ' marked fields. Your message was not sent yet.', false);
+        bad[0][0].focus({ preventScroll: true }); bad[0][0].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        return;
+      }
       btn.disabled = true; lbl.textContent = 'Sending…';
       var spin = document.createElement('span'); spin.className = 'spin-dot'; btn.appendChild(spin);
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
-        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      function send() {
+        return fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
+          .then(function (r) { return r.json().catch(function () { return { ok: false }; }); });
+      }
+      send()
+        // The page was open too long: the same message goes again, once, with the new key.
+        .then(function (res) { if (res.ok || !res.csrf) return res; form.elements.csrf.value = res.csrf; return send(); })
         .then(function (res) {
           if (res.ok) {
             show(res.message || 'Thank you! We will be in touch soon.', true);
@@ -106,7 +136,7 @@
             setTimeout(function () { lbl.textContent = 'Send another message'; btn.disabled = false; }, 2500);
           } else {
             show(res.message || 'Sorry, something went wrong. Please try again.', false);
-            (res.fields || []).forEach(function (n) { var f = form.elements[n]; if (f) { f.classList.add('bad'); f.setAttribute('aria-invalid', 'true'); } });
+            Object.keys(res.problems || {}).forEach(function (n) { var f = form.elements[n]; if (f) mark(f, res.problems[n]); });
             btn.disabled = false; lbl.textContent = 'Send message';
           }
         })

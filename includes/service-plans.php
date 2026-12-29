@@ -276,6 +276,9 @@ if (!function_exists('service_plans_by_child')) {
         }
         $pdo->prepare("INSERT INTO `$table` (`" . implode('`, `', array_keys($cols)) . '`) VALUES (' . implode(', ', array_fill(0, count($cols), '?')) . ')')
             ->execute(array_values($cols));
+        $newId = (int) $pdo->lastInsertId();
+        require_once __DIR__ . '/service-signup.php';
+        service_signup_note($pdo, $kind, $newId, $studentId, $parentId); // the parent may take it back today
         unset($_SESSION['sub_quote'][$kind][$studentId]); // used: reloading the page must not subscribe again
         return true;
     }

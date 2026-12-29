@@ -85,6 +85,7 @@ try {
       s.firstName,
       s.lastName,
       s.class_id,
+      s.`2ndClass_id`,
       s.gender,
       s.religion,
       s.address,
@@ -124,7 +125,7 @@ try {
 // ---- What the page shows ----
 $parents = $details = $missing = [];
 $fees = null;
-$name = $photo = '';
+$name = $photo = $second = '';
 $owed = 0.0;
 if ($student) {
   require_once __DIR__ . '/../../includes/student-record.php';
@@ -144,6 +145,8 @@ if ($student) {
   } catch (Throwable $e) {
     error_log('[student.php] Failed loading parents: ' . $e->getMessage());
   }
+  require_once __DIR__ . '/../../includes/student-office.php';
+  $second = student_second_class($pdo, (int) $student['id']);
   $day = static function (?string $d): string {
     $t = $d !== null && $d !== '' && !str_starts_with($d, '0000') ? strtotime($d) : false;
     return $t ? date('j F Y', $t) : trim((string) $d, '0- ');
@@ -272,6 +275,7 @@ if ($student) {
                 <div class="person-text">
                   <h1 class="page-title mb-1"><?= e($name) ?></h1>
                   <span class="text-muted"><?= e((string) ($student['class_name'] ?? '') ?: 'No class') ?> &middot; <?= e((string) $student['admission_no']) ?></span>
+                  <?php if ($second !== ''): ?><span class="text-muted d-block">Islamiyyah class: <?= e($second) ?></span><?php endif; ?>
                   <?php if ((int) $student['status'] !== 1): ?><span class="badge badge-danger ml-1">Disabled</span><?php endif; ?>
                   <?= student_allergy_badge($student) ?>
                 </div>
@@ -326,6 +330,8 @@ if ($student) {
                   </div>
                 </div>
               </div>
+
+              <?= student_office_card($pdo, 'super-admin', $student, array_map(static fn($p) => $p + ['name' => trim($p['firstName'] . ' ' . $p['lastName'])], $parents), (string) $curr_session, (int) $term) ?>
 
               <?= student_fees_card($pdo, (int) $student['id'], (string) $curr_session, (int) $term, $fees) ?>
 

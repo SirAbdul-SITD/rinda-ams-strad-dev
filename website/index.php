@@ -119,7 +119,7 @@ $day = [
       <?php foreach ([
         ['Students', 'academics', ['Online applications', 'Import from Excel', 'Class timetables', 'ID cards', 'Whole-school promotion, with undo']],
         ['Staff', 'hr', ['Attendance and late arrivals', 'Fingerprint log import', 'Leave requests and balances', 'Payroll with PAYE and pension', 'Payslips']],
-        ['Teaching', 'lms', ['NERDC curriculum, Primary 1 to SSS 3', 'Scheme of work', 'Lesson notes with approval', 'Homework, tests and practice online', 'Learning materials']],
+        ['Teaching', 'lms', ['NERDC curriculum, Primary 1 to SSS 3', 'Scheme of work', 'Lesson notes with approval', 'Homework, tests and practice online', 'Common Entrance practice for Primary 5 and 6', 'Learning materials']],
         ['Services', 'services', ['School bus', 'Breakfast and lunch', 'Hostel', 'Islamiyyah', 'Learning support']],
         ['Everything else', 'settings', ['School shop', 'Calendar and notice board', 'Help requests from parents', 'Activity log', 'Database backup']],
       ] as [$t, $id, $list]): ?>

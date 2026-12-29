@@ -195,6 +195,7 @@ rinda_ui_menu();
           <?= dash_quick([
               ['subjects.php', 'book-open', 'Enter marks by subject', 'text-primary'],
               ['students.php', 'user', 'Enter marks by pupil', 'text-info'],
+              ['missing-marks.php', 'alert-circle', 'Missing marks', 'text-warning'],
               ['class-remarks.php', 'users', 'Class remarks', 'text-success'],
               ['add-remarks.php', 'message-square', 'Remarks and results', 'text-success'],
               ['broadsheet.php', 'grid', 'Broadsheet', 'text-success'],

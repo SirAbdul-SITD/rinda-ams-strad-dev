@@ -13,7 +13,8 @@
 //      emailed to the address the application was started with, so knowing it
 //      shows the mailbox is theirs). This is remembered for the account, so
 //      the number is asked for once, not at every sign-in, or
-//   3. the school has linked a child to this account (the school vouches for it), or
+//   3. the school has linked a child to this account (the school vouches for it; a child linked only because this
+//      account asked for it says nothing about the email address), or
 //   4. it has an old-style reference (GHA_<time>) and this account already
 //      existed when it was made.
 //
@@ -68,14 +69,17 @@ if (!function_exists('parent_app_new_ref')) {
         }
     }
 
-    /** The parent accounts in use an application may belong to: those with its email address or, when it has none, the one that made it. Rows: id, role. */
+    /** The parent accounts in use an application may belong to: those with its email address or, when nobody has it, the one that remembers it. Rows: id, role. */
     function parent_app_accounts(PDO $pdo, array $app): array
     {
         $email = trim((string) ($app['email'] ?? ''));
         if ($email !== '') {
             $st = $pdo->prepare('SELECT id, role FROM parents WHERE email = ? AND COALESCE(status, 1) = 1');
             $st->execute([$email]);
-            return $st->fetchAll(PDO::FETCH_ASSOC);
+            if ($rows = $st->fetchAll(PDO::FETCH_ASSOC)) {
+                return $rows;
+            }
+            // Nobody has this address now: the account that had it before (includes/parent-details.php) remembers the application.
         }
         try {
             $st = $pdo->prepare("SELECT name FROM app_settings WHERE name LIKE 'parent\\_app\\_%' AND value = ?");
@@ -85,7 +89,9 @@ if (!function_exists('parent_app_new_ref')) {
                 if (hash_equals(parent_app_memory_key($id, (string) $app['ref']), (string) $name)) {
                     $st = $pdo->prepare('SELECT id, role FROM parents WHERE id = ? AND COALESCE(status, 1) = 1');
                     $st->execute([$id]);
-                    return $st->fetchAll(PDO::FETCH_ASSOC);
+                    if ($rows = $st->fetchAll(PDO::FETCH_ASSOC)) {
+                        return $rows;
+                    }
                 }
             }
         } catch (PDOException $e) {
@@ -99,8 +105,14 @@ if (!function_exists('parent_app_new_ref')) {
     {
         static $memo = [];
         if (!isset($memo[$parentId])) {
-            $st = $pdo->prepare('SELECT 1 FROM parent_student WHERE parent_id = ? AND status = 1 LIMIT 1');
-            $st->execute([$parentId]);
+            $sql = 'SELECT 1 FROM parent_student ps WHERE ps.parent_id = ? AND ps.status = 1';
+            try {
+                $st = $pdo->prepare($sql . " AND NOT EXISTS (SELECT 1 FROM parent_child_requests r WHERE r.parent_id = ps.parent_id AND r.student_id = ps.student_id AND r.status = 'accepted') LIMIT 1");
+                $st->execute([$parentId]);
+            } catch (PDOException $e) { // no parent has asked yet (includes/parent-requests.php)
+                $st = $pdo->prepare($sql . ' LIMIT 1');
+                $st->execute([$parentId]);
+            }
             $memo[$parentId] = (bool) $st->fetchColumn();
         }
         return $memo[$parentId];
@@ -221,8 +233,10 @@ if (!function_exists('parent_app_new_ref')) {
         if ($ref === '') {
             return null;
         }
-        $st = $pdo->prepare("SELECT * FROM applications WHERE ref = ? AND (email = ? OR email = '') LIMIT 1");
-        $st->execute([$ref, $email]);
+        // Made with an address this account had before (includes/parent-details.php): it was remembered for the account.
+        $mine = isset(parent_app_remembered($pdo, $parentId)[$ref]) ? 1 : 0;
+        $st = $pdo->prepare("SELECT * FROM applications WHERE ref = ? AND (email = ? OR email = '' OR ? = 1) LIMIT 1");
+        $st->execute([$ref, $email, $mine]);
         $app = $st->fetch(PDO::FETCH_ASSOC);
         return ($app && parent_app_can_open($pdo, $parentId, $app)) ? $app : null;
     }

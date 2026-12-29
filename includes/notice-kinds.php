@@ -46,6 +46,7 @@ return [
     'child_club' => $k('Parents', 'Child joined or left a club, or its meeting changed', 'users', true, false),
     'child_class' => $k('Parents', 'Child moved to another class', 'fast-forward', true, false),
     'child_linked' => $k('Parents', 'Child linked to or removed from the account', 'user-plus'),
+    'child_ask_answer' => $k('Parents', 'Request to link a child was not accepted', 'user-x'),
     'child_portal' => $k('Parents', 'Child\'s student portal: new PIN, closed or opened', 'key'),
     'application_answer' => $k('Parents', 'Admission application: new status', 'file-text'),
     'parent_message' => $k('Parents', 'Message from the school', 'mail', $inbox),
@@ -61,6 +62,7 @@ return [
     'duty' => $k('Teachers and staff', 'Given or taken off a class, subject, club or other duty, and homework the office set for them', 'briefcase'),
     'timetable' => $k('Teachers and staff', 'Own timetable changed', 'clock'),
     'marks_week' => $k('Teachers and staff', 'Marks: a new assessment or a new week for it', 'check-square', true, false),
+    'marks_missing' => $k('Teachers and staff', 'Marks: a reminder that some are still missing', 'edit-3', $inbox),
     'lesson_answer' => $k('Teachers and staff', 'Lesson note approved or returned, and reminders', 'book-open', $inbox),
     'leave_answer' => $k('Teachers and staff', 'Leave approved, refused or entered by the office', 'sun', $inbox),
     'payslip' => $k('Teachers and staff', 'Payslip is ready', 'credit-card', $inbox),
@@ -69,6 +71,7 @@ return [
     // ---------- The office
     'application_new' => $k('The office', 'New admission application, or a document for one', 'file-plus', $waiting),
     'parent_new' => $k('The office', 'A new parent registered', 'user-plus'),
+    'child_ask' => $k('The office', 'A parent asks to link their child', 'user-plus'),
     'service_new' => $k('The office', 'A parent signed a child up for a service', 'coffee'),
     'order_new' => $k('The office', 'New shop order', 'shopping-bag'),
     'stock_low' => $k('The office', 'Shop: a product is running out', 'package', true, false),

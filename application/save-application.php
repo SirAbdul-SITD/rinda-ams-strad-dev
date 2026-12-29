@@ -2,7 +2,8 @@
 // Sends the admission form, or keeps the answers of one step ("draft") while the family is still filling it in.
 // Only for the application this browser started, or opened with its reference number and email address.
 require('db.php');
-require_once __DIR__ . '/../includes/application-form.php';
+require_once __DIR__ . '/../includes/application-guard.php';
+require_once __DIR__ . '/../includes/application-mail.php';
 
 $response = ['success' => false, 'message' => ''];
 
@@ -13,6 +14,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($ref === '') {
       throw new InvalidArgumentException('Your application was not found in this browser. Please open it again from the admissions page, or start a new one.');
     }
+    if (!application_token_ok()) {
+      $newToken = application_token();
+      throw new InvalidArgumentException(application_token_words('This page was open for a long time. Please press the button again.'));
+    }
     if (isset($_POST['ref']) && $_POST['ref'] !== $ref) { // two families on one computer: never write one form into the other
       throw new InvalidArgumentException('Another application was opened in this browser. Please open this one again from the admissions page, with its reference number.');
     }
@@ -22,6 +27,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (!$saved || $saved['status'] !== 'Initiated') {
       $alreadySubmitted = true;
       throw new InvalidArgumentException('This application has already been submitted.');
+    }
+    if (!application_rate_ok('save', 1500)) {
+      throw new InvalidArgumentException('Too many forms were sent from this internet connection in the last hour. Please try again later.');
     }
 
     // The questions, and what counts as a good answer: includes/application-form.php.
@@ -38,6 +46,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       header('Content-Type: application/json');
       echo json_encode(['success' => true, 'message' => 'Saved.']);
       exit;
+    }
+
+    if ($missing = application_documents_missing($pdo, $SCH, $ref)) { // Settings > Admissions
+      $wrongField = 'doc_' . array_key_first($missing);
+      throw new InvalidArgumentException('Please send this document first: ' . reset($missing) . '.');
     }
 
     $answers = application_values($questions, $_POST);
@@ -145,12 +158,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($admin_emails !== '') { app_mail($admin_emails, $subject, $message, $headers); }
 
 
+    // The family: what was received, the number, the fee and where to pay.
+    $mailTo = application_sent_mail($pdo, $SCH, ['email' => $saved['email'], 'ref' => $ref] + $answers, $section['class'], $section_id, application_public_link($SCH, $ref));
+
     // Set success message
-    $response = ['success' => true, 'message' => 'Student application submitted successfully.', 'section' => $section_id, 'ref' => $ref, 'amount' => school_application_fee_text($SCH, $section_id)];
+    $response = ['success' => true, 'message' => 'Student application submitted successfully.', 'section' => $section_id, 'ref' => $ref, 'amount' => application_fee_words($SCH, $section_id), 'mail_to' => $mailTo];
   } catch (Throwable $e) {
     if ($e instanceof InvalidArgumentException) {
       // Something the applicant can fix: say what it is.
-      $response = ['success' => false, 'message' => $e->getMessage()] + (!empty($alreadySubmitted) ? ['code' => 'already_submitted'] : []) + (isset($wrongField) ? ['field' => $wrongField] : []);
+      $response = ['success' => false, 'message' => $e->getMessage()] + (!empty($alreadySubmitted) ? ['code' => 'already_submitted'] + application_sent_before($pdo, $SCH, $ref) : []) + (isset($newToken) ? ['token' => $newToken] : []) + (isset($wrongField) ? ['field' => $wrongField] : []);
     } else {
       error_log('admissions save: ' . $e->getMessage());
       $response = ['success' => false, 'message' => 'An error occurred. Please try again.'];

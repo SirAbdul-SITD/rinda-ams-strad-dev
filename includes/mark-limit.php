@@ -5,6 +5,9 @@
  * they are only outlined in red so the school can correct them.
  */
 
+require_once __DIR__ . '/mark-absent.php';
+require_once __DIR__ . '/mark-grid.php';
+
 if (!function_exists('mark_max')) {
     /** The most this assessment can give, or null when no maximum is set. $type is its assessment_types row. */
     function mark_max($type): ?float
@@ -129,6 +132,7 @@ if (!function_exists('mark_max')) {
             foreach (array_keys($old) as $id) {
                 $del->execute([$id]);
             }
+            $absent = absent_lift($pdo, ...$key); // an ABS in this box goes too
             $pdo->commit();
         } catch (Throwable $e) {
             if ($pdo->inTransaction()) {
@@ -137,16 +141,16 @@ if (!function_exists('mark_max')) {
             error_log('mark_clear: ' . $e->getMessage());
             return ['success' => false, 'message' => 'The mark could not be removed. Please try again.'];
         }
-        if (!$old) {
+        if (!$old && !$absent) {
             return ['success' => false, 'gone' => true, 'message' => 'There is no mark here to remove.'];
         }
         if (function_exists('activity_log')) {
             activity_log($pdo, $portal, (int) $userId, (string) $userName, 'Mark removed', 'assessments/' . basename((string) ($_SERVER['SCRIPT_NAME'] ?? '')),
-                vsprintf('Pupil #%d, subject #%d, assessment #%d, %s term %d: was ', $key) . implode(', ', $old));
+                vsprintf('Pupil #%d, subject #%d, assessment #%d, %s term %d: was ', $key) . ($old ? implode(', ', $old) : 'ABS'));
         }
         require_once __DIR__ . '/result-lock.php';
-        result_lock_log($pdo, $portal, $userId, $userName, $studentId, $subjectId, $assessmentId, $session, $term, reset($old), null);
-        return ['success' => true, 'message' => 'Mark removed.'];
+        result_lock_log($pdo, $portal, $userId, $userName, $studentId, $subjectId, $assessmentId, $session, $term, $old ? reset($old) : 'ABS', null);
+        return ['success' => true, 'message' => $old ? 'Mark removed.' : 'ABS removed.'];
     }
 
     /**
@@ -188,16 +192,25 @@ if (!function_exists('mark_max')) {
             $seen[$box] = (int) $seq;
             $_SESSION['mark_seq'] = array_slice($seen, -300, null, true);
         }
-        // A mark sent again after a failure must not replace what somebody else saved meanwhile.
+        $absent = absent_here($pdo, $studentId, $subjectId, $assessmentId, $session, $term);
+        // A mark must not replace what somebody else saved since the page was opened (before = what the page shows).
         if (is_string($_POST['before'] ?? null)) {
             $st = $pdo->prepare('SELECT mark FROM assessment_marks WHERE student_id = ? AND subject_id = ? AND assessment_id = ? AND session = ? AND term = ? ORDER BY id LIMIT 1');
             $st->execute([(int) $studentId, (int) $subjectId, (int) $assessmentId, (string) $session, (int) $term]);
             $cur = $st->fetchColumn();
-            $norm = static fn($v) => is_numeric($v) ? (string) round((float) $v, 2) : '';
+            $cur = $cur === false && $absent ? 'ABS' : $cur;
+            $norm = static fn($v) => is_numeric($v) ? (string) round((float) $v, 2) : (strcasecmp(trim((string) $v), 'ABS') === 0 ? 'ABS' : '');
             $known = array_map($norm, explode('|', $_POST['before'] . '|' . (is_string($_POST['marks'] ?? null) ? $_POST['marks'] : '')));
             if (!in_array($norm($cur), $known, true)) {
-                $now = $cur === false ? '' : mark_num((float) $cur);
-                return ['success' => false, 'changed' => $now, 'message' => 'Somebody else ' . ($now === '' ? 'removed this mark' : "changed this mark to $now") . ' meanwhile. Yours was not saved: type it again if it is the right one.'];
+                $now = $cur === false ? '' : ($cur === 'ABS' ? 'ABS' : mark_num((float) $cur));
+                return ['success' => false, 'changed' => $now, 'message' => 'Somebody else ' . ($now === '' ? 'removed this mark' : ($now === 'ABS' ? 'marked this pupil absent (ABS)' : "changed this mark to $now")) . ' meanwhile. Yours was not saved: type it again if it is the right one.'];
+            }
+        } elseif ($absent && !(is_string($_POST['marks'] ?? null) && strcasecmp(trim($_POST['marks']), 'ABS') === 0)) {
+            // A page opened before ABS existed cannot show it, so the person does not know of it.
+            $st = $pdo->prepare('SELECT 1 FROM assessment_marks WHERE student_id = ? AND subject_id = ? AND assessment_id = ? AND session = ? AND term = ? LIMIT 1');
+            $st->execute(absent_key($studentId, $subjectId, $assessmentId, $session, $term));
+            if (!$st->fetchColumn()) {
+                return ['success' => false, 'changed' => 'ABS', 'message' => 'Somebody else marked this pupil absent (ABS) meanwhile. Yours was not saved: type it again if it is the right one.'];
             }
         }
         return null;
@@ -233,7 +246,7 @@ if (!function_exists('mark_max')) {
             $size = $pdo->query('SELECT c.id, COUNT(s.id) FROM classes c LEFT JOIN students s ON s.status = 1 AND (s.class_id = c.id OR s.`2ndClass_id` = c.id)
                                   WHERE c.id IN (' . $in($classes) . ') GROUP BY c.id')->fetchAll(PDO::FETCH_KEY_PAIR);
             $types = [];
-            foreach ($pdo->query('SELECT assessment_id, class_id, assessment_type FROM assessment_types WHERE class_id IN (' . $in($classes) . ') ORDER BY assessment_id DESC') as $t) {
+            foreach ($pdo->query('SELECT assessment_id, class_id, assessment_type FROM assessment_types WHERE class_id IN (' . $in($classes) . ") ORDER BY (TRIM(assessment_type) = 'Exams') DESC, assessment_id DESC") as $t) { // the exam is the last one
                 $types[(int) $t['class_id']][(int) $t['assessment_id']] = trim((string) $t['assessment_type']);
             }
             $st = $pdo->prepare('SELECT m.subject_id, m.assessment_id, COUNT(DISTINCT m.student_id) AS n
@@ -246,6 +259,9 @@ if (!function_exists('mark_max')) {
             $done = [];
             foreach ($st as $r) {
                 $done[(int) $r['subject_id']][(int) $r['assessment_id']] = (int) $r['n'];
+            }
+            foreach (absent_counts($pdo, $ids, $session, $term) as $r) { // ABS is an answer too
+                $done[(int) $r['subject_id']][(int) $r['assessment_id']] = ($done[(int) $r['subject_id']][(int) $r['assessment_id']] ?? 0) + (int) $r['n'];
             }
         } catch (PDOException $e) {
             error_log('marks_progress: ' . $e->getMessage());
@@ -354,6 +370,20 @@ HTML;
     function mark_limit_script(): string
     {
         return <<<'HTML'
+  <style>
+    .mark-line { display: inline-flex; align-items: center; gap: .25rem; }
+    .mark-in { position: relative; display: inline-block; }
+    .add_marks_form .mark-abs { display: inline-flex; align-items: center; justify-content: center; margin: 0; min-width: 2.75rem; min-height: 2.25rem; padding: 0 .375rem; border: 1px solid var(--border); border-radius: var(--r-sm); background: transparent; color: var(--text-2); font-size: .75rem; font-weight: 600; }
+    .add_marks_form .mark-abs:hover { border-color: var(--text-2); color: var(--text); }
+    .add_marks_form .mark-abs[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--surface); }
+    .add_marks_form.is-abs input.form-control { font-weight: 700; }
+    .add_marks_form.is-gap input.form-control { border: 1px dashed var(--warn); background: var(--warn-bg); }
+    .add_marks_form.is-gap input.form-control::placeholder { color: var(--warn-text); font-size: .6875rem; opacity: 1; }
+    th.mark-sum, td.mark-sum { text-align: center; min-width: 5rem; }
+    td.mark-sum { vertical-align: middle; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    td.mark-sum small { display: block; color: var(--text-2); }
+    @media (max-width: 767.98px) { .add_marks_form .mark-abs { min-height: 44px; } .add_marks_form .form-control { min-height: 44px; } }
+  </style>
   <script>
     (function () {
       var FORM = '.add_marks_form', ONCE = 2, all = [].slice, boxes = new Map(), line = [], going = 0, seq = 0, timer = 0, asking = false, token = '';
@@ -364,9 +394,9 @@ HTML;
       /* ---- one box ---- */
       function box(e) { return e.target && e.target.matches && e.target.matches(FORM + ' input[name="marks"]') ? e.target : null; }
       // Text boxes, so that 7,5 is read as 7.5 on every phone and computer.
-      function plain(v) { return String(v).trim().replace(',', '.'); }
-      function right(v) { return v === '' || /^(\d+\.?\d*|\.\d+)$/.test(v); }
-      function num(v) { v = plain(v); return v === '' ? '' : right(v) ? Math.round(parseFloat(v) * 100) / 100 : NaN; }
+      function plain(v) { v = String(v).trim().replace(',', '.'); return /^a(bs(ent)?)?$/i.test(v) ? 'ABS' : v; }
+      function right(v) { return v === '' || v === 'ABS' || /^(\d+\.?\d*|\.\d+)$/.test(v); }
+      function num(v) { v = plain(v); return v === '' || v === 'ABS' ? v : right(v) ? Math.round(parseFloat(v) * 100) / 100 : NaN; }
       // was: the mark on the server; aim: the last mark sent; next: waiting to be sent; now: on its way;
       // unsure: no answer came back, so the server may or may not have it.
       function get(f) {
@@ -398,7 +428,7 @@ HTML;
         if (!right(v)) return 'Enter a number, like 7 or 7.5.';
         return max && num(v) > parseFloat(max) && !(s.was !== '' && num(v) === num(s.was)) ? 'This is out of ' + max + '. Enter ' + max + ' or less.' : '';
       }
-      function put(s, v) { s.i.value = v; s.i.setCustomValidity(''); s.bad = ''; limit(s); }
+      function put(s, v) { s.over = null; s.i.value = v; s.i.setCustomValidity(''); s.bad = ''; limit(s); }
 
       /* ---- what the teacher sees ---- */
       var top = document.createElement('div'), bar = document.createElement('div');
@@ -426,6 +456,9 @@ HTML;
         if (st) s.f.setAttribute('data-state', st); else s.f.removeAttribute('data-state');
         if (st && !dot) { dot = document.createElement('span'); dot.className = 'mark-dot'; s.i.insertAdjacentElement('afterend', dot); }
         if (dot) { dot.innerHTML = st ? '<span class="sr-only">' + SAY[st] + '</span>' : ''; dot.title = st ? SAY[st] : ''; }
+        s.f.classList.toggle('is-abs', plain(s.i.value) === 'ABS');
+        if (s.a) s.a.setAttribute('aria-pressed', plain(s.i.value) === 'ABS' ? 'true' : 'false');
+        total(s.i.closest('tr'));
         if (s.b) s.b.textContent = s.again ? 'Retry' : s.i.value.trim() === '' ? 'Remove' : 'Save';
         if (s.bad) s.i.setAttribute('aria-invalid', 'true'); else s.i.removeAttribute('aria-invalid');
         var p = problems(), last = p[p.length - 1], again = p.filter(function (x) { return x.again; }), t;
@@ -439,6 +472,44 @@ HTML;
         tally();
       }
 
+      /* ---- total and grade while typing: the same sums as mark_sum() in mark-grid.php, which follow the report card ---- */
+      function total(tr) {
+        var cell = tr && tr.querySelector('td.mark-sum'), R = total.rules, D, ca = [], exam = null, own = false, absCa = false, absExam = false, sum = 0, t, out, grade = '', note = '';
+        if (R === undefined) { var th = table.querySelector('th.mark-sum'); R = total.rules = th ? JSON.parse(th.dataset.rules) : null; }
+        if (!cell || !R) return;
+        D = cell.rinda || (cell.rinda = JSON.parse(cell.dataset.more || '{}'));
+        all.call(tr.querySelectorAll(FORM)).forEach(function (f) {
+          var id = +f.querySelector('input[name="assessment_id"]').value, i = f.querySelector('input[name="marks"]'), v = num(i.value), isExam = R.exams.indexOf(id) >= 0;
+          if (wrong(get(f))) v = num(i.defaultValue); // not a mark that can be saved: what is saved now
+          if (isExam) {
+            f.classList.toggle('is-gap', v === ''); i.placeholder = v === '' ? 'No mark' : '';
+            if (v === 'ABS') absExam = true; else if (v !== '' && exam === null) { exam = v; own = true; }
+          } else if (v === 'ABS') absCa = true;
+          else if (v !== '') { ca.push(v); ((D.copies || {})[id] || []).forEach(function (m) { ca.push(m); }); }
+        });
+        (D.ca || []).forEach(function (m) { ca.push(m); });
+        if (D.first != null) exam = D.first; else if (!own && D.other != null) exam = D.other;
+        ca.sort(function (a, b) { return b - a; });
+        ca.slice(0, R.best).forEach(function (m) { sum += m; });
+        if (exam === null && absExam && R.zero) exam = 0;
+        if (ca.length || exam !== null || (R.zero && absCa)) {
+          t = sum + (exam === null ? 0 : exam);
+          if (R.waits && exam === null) note = absExam ? 'Exam absent' : 'No exam';
+          else grade = band(t, R.scale);
+          out = '<strong' + (note ? ' class="text-muted"' : '') + '></strong><small></small>';
+          if (cell.innerHTML === '' || !cell.querySelector('strong')) cell.innerHTML = out;
+          cell.querySelector('strong').className = note ? 'text-muted' : '';
+          cell.querySelector('strong').textContent = String(Math.round(t * 100) / 100);
+          cell.querySelector('small').textContent = note || grade;
+        } else cell.textContent = '';
+      }
+      function band(t, scale) {
+        var i;
+        for (i = 0; i < scale.length; i++) if (t >= scale[i][0] && t <= scale[i][1]) return scale[i][2];
+        for (i = 0; i < scale.length; i++) if (t >= scale[i][0]) return scale[i][2];
+        return '';
+      }
+
       /* ---- sending, a few at a time and never two for one box ---- */
       function pump() {
         while (going < ONCE && line.length) send(line.shift());
@@ -450,8 +521,9 @@ HTML;
         all.call(s.f.querySelectorAll('input[type="hidden"]')).forEach(function (h) { data[h.name] = h.value; });
         seq = Math.max(seq + 1, Date.now());
         data.marks = w.v; data.seq = String(seq);
-        if (s.unsure || w.old) data.before = [s.was].concat(s.tried || []).join('|');
+        data.before = [s.was].concat(s.tried || []).join('|'); // what this page knows of, so that a newer mark of somebody else is not written over
         if (w.clear) data.clear = '1';
+        if (w.over != null) data.over = w.over; // yes, take that mark away
         if (token) data.csrf_token = token;
         $.ajax({ url: 'save-marks.php', type: 'POST', data: $.param(data), dataType: 'json', timeout: 30000 }).then(function (r) { answer(s, w, r || {}); }, function (x, why) {
           var r = x.responseJSON;
@@ -475,16 +547,15 @@ HTML;
       function answer(s, w, r) {
         going--; s.now = null;
         if (r.success || (w.clear && r.gone)) {
-          s.was = w.v; s.i.defaultValue = w.v; s.unsure = false; s.tried = []; s.ok = true;
+          s.was = w.v; s.i.defaultValue = w.v; s.unsure = false; s.tried = []; s.ok = true; s.over = null;
           limit(s);
         } else if (r.stale) { // this computer's clock went back: count on from the server's number
           seq = Math.max(seq, r.stale);
-          w.old = true;
           s.next = s.next || w;
         } else {
           if (r.lost || r.busy) { s.unsure = true; s.tried = (s.tried || []).concat(w.v); }
           if (typeof r.changed === 'string') { // show the mark that is on the server now
-            s.was = s.i.defaultValue = r.changed; s.unsure = false; s.tried = [];
+            s.was = s.i.defaultValue = r.changed; s.unsure = false; s.tried = []; s.over = null;
             if (!s.next && num(s.i.value) === num(w.v)) put(s, r.changed); // not over what is being typed now
           }
           if (!s.next) { // a newer mark is about to be sent: only its answer counts
@@ -516,7 +587,7 @@ HTML;
         if (s.i.value !== tidy) s.i.value = tidy;
         if (!changed(s)) { paint(s); return true; }
         if (s.i.value.trim() === '' && !enter) { // never saved as empty without the question below
-          s.bad = 'The box is empty but its old mark is still saved. Tap Remove to take the mark off.';
+          s.bad = s.was === 'ABS' ? 'The box is empty but ABS is still saved. Tap Remove to take it away.' : 'The box is empty but its old mark is still saved. Tap Remove to take the mark off.';
           paint(s);
           return true;
         }
@@ -537,10 +608,22 @@ HTML;
           if (had === '' && !s.unsure) return paint(s);
           // Emptied and saved: ask first, then remove the mark.
           asking = true; // the question takes the cursor out of the box: that is not leaving it
-          var yes = confirm('Remove this mark? The box will be empty, as if no mark was ever typed.');
+          var yes = confirm(had === 'ABS' ? 'Take ABS away? The box will be empty, as if nothing was ever typed.' : 'Remove this mark? The box will be empty, as if no mark was ever typed.');
           asking = false;
           if (!yes) { put(s, had); return paint(s); }
           w.clear = true;
+        }
+        if (v === 'ABS') {
+          var mark = moving(s) ? s.aim : s.was;
+          if (mark === 'ABS' && !s.unsure) return paint(s);
+          if (mark !== '' && mark !== 'ABS' && s.over !== mark) { // asked once for one mark, also when it is sent again
+            asking = true;
+            var sure = confirm(name(s) + ' has a mark of ' + mark + '. Take the mark away and put ABS (absent)?');
+            asking = false;
+            if (!sure) { put(s, mark); return paint(s); }
+            s.over = mark;
+          }
+          if (s.over != null) w.over = s.over;
         }
         s.next = w; s.aim = v;
         ask(s); paint(s);
@@ -595,9 +678,12 @@ HTML;
         p[0].i.scrollIntoView({ block: 'center', inline: 'center' });
         p[0].i.focus();
       });
-      for (var n = 1; n < table.rows[0].cells.length; n++) { var o = document.createElement('option'); o.value = n; o.textContent = title(n); pick.appendChild(o); }
+      for (var n = 1; n < table.rows[0].cells.length; n++) { if (table.rows[0].cells[n].matches('.mark-sum')) continue; var o = document.createElement('option'); o.value = n; o.textContent = title(n); pick.appendChild(o); }
       function show() {
-        only.textContent = pick.value ? '@media screen and (max-width:767.98px){.mark-grid tr>:nth-child(n+2):not(:nth-child(' + (+pick.value + 1) + ')){display:none}}' : '';
+        only.textContent = pick.value ? '@media screen and (max-width:767.98px){.mark-grid tr>:nth-child(n+2):not(:nth-child(' + (+pick.value + 1) + ')):not(.mark-sum){display:none}'
+          // the boxes of one test and the total beside each other
+          + 'table.mark-grid{width:100%;min-width:0}table.mark-grid tr>*{padding-left:.5rem;padding-right:.5rem;width:auto;min-width:0}table.mark-grid tr>:first-child{width:6.5rem;min-width:6.5rem;max-width:6.5rem;white-space:normal}'
+          + 'table.mark-grid .add_marks_form input.form-control{width:4rem!important;min-width:0!important;padding-left:.25rem;padding-right:.25rem}table.mark-grid tr>.mark-sum{white-space:normal;overflow-wrap:break-word}}' : '';
         if (pick.value) col = +pick.value;
         tally();
       }
@@ -607,9 +693,32 @@ HTML;
       if (all.call(table.rows[0].cells).some(function (c) { return /^exams\b/i.test(c.textContent.trim()); })) {
         var hint = document.createElement('p');
         hint.className = 'text-muted small mb-2';
-        hint.textContent = 'Leave the exam box empty until the mark is known. Type 0 for a score of 0.';
-        (table.closest('.table-responsive') || table).insertAdjacentElement('beforebegin', hint);
+        hint.textContent = 'Leave the exam box empty until the mark is known. Type 0 for a score of 0. Press ABS (or type A) for a pupil who was absent.';
+        (table.closest('.table-responsive') || wrap).insertAdjacentElement('beforebegin', hint);
       }
+
+      /* ---- ABS beside every box ---- */
+      all.call(table.querySelectorAll(FORM)).forEach(function (f) {
+        var s = get(f), line = document.createElement('span'), inside = document.createElement('span'), a = document.createElement('button');
+        line.className = 'mark-line'; inside.className = 'mark-in';
+        a.type = 'button'; a.className = 'mark-abs'; a.tabIndex = -1; a.textContent = 'ABS'; // on a keyboard: type A in the box
+        a.title = 'Absent for this one'; a.setAttribute('aria-label', 'Absent: ' + name(s));
+        s.i.parentNode.insertBefore(line, s.i);
+        inside.appendChild(s.i); line.appendChild(inside); line.appendChild(a);
+        s.a = a;
+        a.addEventListener('mousedown', function (e) { e.preventDefault(); }); // the cursor stays, so a half-typed mark is not saved first
+        a.addEventListener('click', function () {
+          s.i.value = plain(s.i.value) === 'ABS' ? '' : 'ABS';
+          s.i.setCustomValidity('');
+          var e;
+          try { e = new Event('submit', { bubbles: true, cancelable: true }); } catch (x) { e = document.createEvent('Event'); e.initEvent('submit', true, true); }
+          f.dispatchEvent(e);
+          paint(s);
+        });
+        s.f.classList.toggle('is-abs', s.was === 'ABS');
+        a.setAttribute('aria-pressed', s.was === 'ABS' ? 'true' : 'false');
+      });
+      all.call(table.tBodies[0].rows).forEach(total);
       all.call(table.querySelectorAll(FORM + ' input[data-over]')).forEach(function (i) { limit(get(i.form)); });
       show();
 
@@ -618,6 +727,12 @@ HTML;
         boxes.forEach(function (s) { if (s.bad || moving(s) || changed(s)) open = true; });
         if (open) { e.preventDefault(); e.returnValue = ''; }
       });
+
+      // Opened from Missing marks (?pupil=ID&box=ID): go straight to that box.
+      var from = new URLSearchParams(location.search), to = from.get('pupil') && all.call(document.querySelectorAll(FORM)).filter(function (f) {
+        return f.elements.student_id && f.elements.assessment_id && f.elements.student_id.value === from.get('pupil') && f.elements.assessment_id.value === from.get('box');
+      })[0];
+      if (to) setTimeout(function () { var i = to.querySelector('input[name="marks"]'); i.scrollIntoView({ block: 'center', inline: 'center' }); i.focus({ preventScroll: true }); }, 300);
     })();
   </script>
 HTML;

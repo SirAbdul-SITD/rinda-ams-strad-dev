@@ -111,6 +111,9 @@ if (!function_exists('render_login_page')) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="theme-color" content="<?= $e($c1) ?>">
+  <?php if (!function_exists('public_card_css')): // the pages of includes/public-page.php follow the phone or computer instead: only one of the two may decide ?>
+  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("mode")==="dark"?"dark":"light")}catch(e){}</script>
+  <?php endif; ?>
   <link rel="icon" href="<?= $e($logo) ?>">
   <title><?= $e($o['title'] ?? 'Sign in') ?> · <?= $e($o['portal'] ?? 'Portal') ?> · <?= $e($school) ?></title>
   <link href="overpass-font.css" rel="stylesheet">
@@ -120,7 +123,7 @@ if (!function_exists('render_login_page')) {
   <style>
     :root {
       --c1: <?= $e($c1) ?>; --c2: <?= $e($c2) ?>; --c3: <?= $e($c3) ?>;
-      --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --paper: #ffffff;
+      --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --paper: #ffffff; --side: #f5f7fb;
       --sun: #FFD54A; --pink: #FF7AB6; --mint: #5EEAD4;
       --hand: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
     }
@@ -247,7 +250,7 @@ if (!function_exists('render_login_page')) {
         /* soft circles behind the card, placed so they sit wholly on this side (no straight cut at the join) */
         radial-gradient(circle at 150px 18%, color-mix(in srgb, var(--c2) 12%, transparent) 0 120px, transparent 121px),
         radial-gradient(circle at 88% 85%, color-mix(in srgb, var(--c3) 12%, transparent) 0 160px, transparent 161px),
-        #f5f7fb;
+        var(--side);
     }
     .card {
       position: relative; width: 100%; max-width: 420px; padding: 36px 32px 28px; border-radius: 24px;
@@ -282,7 +285,7 @@ if (!function_exists('render_login_page')) {
     }
     .field input:focus { outline: none; border-color: var(--c2); background: #fff; box-shadow: 0 0 0 5px color-mix(in srgb, var(--c2) 16%, transparent); }
     .field input:focus + .ico, .field .box:focus-within .ico { color: var(--c2); transform: translateY(-50%) scale(1.12); }
-    .eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 10px;
+    .eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 10px;
       background: transparent; color: #9ca3af; cursor: pointer; display: grid; place-items: center; }
     .eye:hover, .eye:focus-visible { color: var(--c1); background: #f1f5f9; outline: none; }
     .eye svg { width: 18px; height: 18px; }
@@ -297,7 +300,7 @@ if (!function_exists('render_login_page')) {
     .toggle input:checked + .t { background: var(--c2); }
     .toggle input:checked + .t::after { transform: translateX(18px); }
     .toggle input:focus-visible + .t { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c2) 25%, transparent); }
-    .row a { color: var(--c1); font-weight: 700; font-size: .9rem; text-decoration: none; }
+    .row a { padding: 13px 0; margin: -13px 0; color: var(--c1); font-weight: 700; font-size: .9rem; text-decoration: none; }
     .row a:hover { text-decoration: underline; }
     .btn {
       position: relative; width: 100%; height: 54px; border: 0; border-radius: 14px; cursor: pointer; overflow: hidden;
@@ -330,7 +333,7 @@ if (!function_exists('render_login_page')) {
     .extra a { flex: 1; text-align: center; padding: 11px; border-radius: 12px; border: 2px dashed var(--line); color: var(--c1);
       font-weight: 700; font-size: .9rem; text-decoration: none; transition: border-color .2s, background .2s, transform .2s; }
     .extra a:hover { border-color: var(--c2); background: color-mix(in srgb, var(--c2) 6%, #fff); transform: translateY(-2px); }
-    .foot { margin-top: 22px; text-align: center; color: #9ca3af; font-size: .8rem; }
+    .foot { margin-top: 22px; text-align: center; color: #6b7280; font-size: .8rem; }
     .foot b { font-family: var(--hand); font-size: 1.05rem; color: var(--c1); }
     canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
 
@@ -354,6 +357,32 @@ if (!function_exists('render_login_page')) {
       .hero h1 .hl path { stroke-dashoffset: 0; }
       .plane { display: none; }
     }
+
+    /* ---------- The dark setting of the app (chosen with the moon in the portals), as in ui/rinda.css ---------- */
+    html[data-theme="dark"] {
+      --ink: #edeef0; --muted: #a8abb0; --line: #3c3d42; --paper: #17181b; --side: #121316;
+      --link: color-mix(in srgb, var(--c2) 55%, #fff); color-scheme: dark;
+    }
+    html[data-theme="dark"] body { background: var(--side); }
+    html[data-theme="dark"] .edge path { fill: var(--side); }
+    html[data-theme="dark"] .stage::after { background: radial-gradient(ellipse at center, rgba(0,0,0,.18) 35%, rgba(0,0,0,.42) 100%); }
+    html[data-theme="dark"] .card { box-shadow: 0 30px 60px -24px rgba(0,0,0,.7), 0 0 0 1px #2b2c30; }
+    html[data-theme="dark"] .card :is(label, p, .toggle, .back, .roles span) { color: var(--ink); }
+    html[data-theme="dark"] .card :is(.hint, .muted, .opt, .foot) { color: var(--muted); }
+    html[data-theme="dark"] .card :is(input:not([type=checkbox], [type=radio]), select, textarea) { color: var(--ink); background: #1f2023; }
+    html[data-theme="dark"] .card ::placeholder { color: #8c8f95; }
+    html[data-theme="dark"] .card :is(.portal, .links a, .row a, .extra a, .have a, .foot b) { color: var(--link); }
+    html[data-theme="dark"] .card .portal { background: color-mix(in srgb, var(--c2) 22%, #17181b); }
+    html[data-theme="dark"] .card :is(.extra a:hover, .eye:hover, .eye:focus-visible, .back) { background: #2a2b2f; color: var(--ink); }
+    html[data-theme="dark"] .card .roles input:checked + span { background: color-mix(in srgb, var(--c2) 26%, #17181b); color: #fff; }
+    html[data-theme="dark"] .toggle .t { background: #55575e; }
+    html[data-theme="dark"] .toggle input:checked + .t { background: var(--c2); }
+    html[data-theme="dark"] .card .msg { color: #ffaba3; }
+    html[data-theme="dark"] .card .msg.good { color: #8cd9a1; }
+    html[data-theme="dark"] .caps { color: #f2b772; }
+    html[data-theme="dark"] .acct .msg.ok { background: #112d1a; color: #8cd9a1; }
+    html[data-theme="dark"] .acct .msg.bad { background: #3b1c1a; color: #ffaba3; }
+    html[data-theme="dark"] .acct .msg.note { background: #0b293c; color: #86cdff; }
   </style>
 <?php require_once __DIR__ . '/ui.php'; echo ui_app_head(''); ?>
 </head>

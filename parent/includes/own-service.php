@@ -4,6 +4,7 @@
 // pages and their subscribe pages share these. Prices and saving stay in includes/service-plans.php.
 require_once __DIR__ . '/../../includes/ui.php';
 require_once __DIR__ . '/../../includes/service-plans.php';
+require_once __DIR__ . '/../../includes/service-pay.php';
 
 if (!function_exists('parent_service')) {
     /** name: page title. about: one line under it. thing: how it reads in a sentence. take: "None of your children ... this term". */
@@ -104,11 +105,15 @@ if (!function_exists('parent_service')) {
         return '<td>' . ui_e($name) . ' <span class="d-md-none">' . parent_service_badge($status) . '</span></td>';
     }
 
-    /** The status cell, with the way to pay while it is unpaid. */
-    function parent_service_status(string $status, int $studentId): string
+    /** The status cell, with the way to pay while something is owed, and the receipt. $row: the subscription (id, fee, paid_amount, status). */
+    function parent_service_status(string $status, int $studentId, string $kind = '', array $row = []): string
     {
-        return '<td><div class="btn-row align-items-center">' . parent_service_badge($status)
-            . ($status === 'Unpaid' ? '<a class="btn btn-sm btn-outline-primary" href="invoice.php?child=' . $studentId . '">How to pay</a>' : '') . '</div></td>';
+        $now = $row ? service_state($row) : ['paid' => 0.0, 'owed' => $status === 'Unpaid' ? 1.0 : 0.0];
+        return '<td>' . ($now['paid'] > 0 && $now['owed'] > 0 ? '<small class="d-block mb-1">' . ui_e(fee_money($now['paid']) . ' paid, ' . fee_money($now['owed']) . ' to pay') . '</small>' : '')
+            . '<div class="btn-row align-items-center">' . parent_service_badge($status)
+            . ($now['owed'] > 0 || $status === 'Unpaid' ? '<a class="btn btn-sm btn-outline-primary" href="invoice.php?child=' . $studentId . '">How to pay</a>' : '')
+            . ($now['paid'] > 0 ? '<a class="btn btn-sm btn-outline-primary" href="service-receipt.php?kind=' . $kind . '&amp;id=' . (int) $row['id'] . '" target="_blank" rel="noopener">Receipt</a>' : '')
+            . '</div></td>';
     }
 
     /**

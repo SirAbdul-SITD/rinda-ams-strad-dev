@@ -20,14 +20,17 @@ if (!function_exists('sp_school_page')) {
     define('SP_SCHOOL_PAGES', [
         'pins' => ['Student PINs', 'student-pins-ui.php', 'pins', ''],
         'tests' => ['Online tests', 'cbt-ui.php', 'cbt', 'tests'],
+        'entrance' => ['Common Entrance practice', 'entrance-ui.php', 'ce', ''],
         'messages' => ['Student messages', 'student-messages-ui.php', 'smsg', 'messages'],
         'clubs' => ['Clubs', 'clubs-ui.php', 'clubs', 'clubs'],
         'elections' => ['Elections', 'elections-ui.php', 'elections', 'elections'],
         'library' => ['Library', 'library-ui.php', 'library', 'library'],
         'online' => ['Online classes', 'online-classes-ui.php', 'oc', 'oc'],
         'parent-slips' => ['Sign-in slips for parents', 'parent-slips-ui.php', 'pslips', 'any'],
+        'parent-requests' => ['Requests from parents', 'parent-requests-ui.php', 'preq', 'any'],
         'register' => ['Attendance register', 'attendance-register-ui.php', 'areg', 'any'],
         'notices' => ['Notifications', 'notices.php', 'notices', 'any'],
+        'class-move' => ['Change class for many pupils', 'class-move-ui.php', 'cmove', 'any'],
     ]);
 
     /** Remembers a line for the next page and goes there. */

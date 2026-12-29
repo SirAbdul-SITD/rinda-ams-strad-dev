@@ -96,8 +96,10 @@ if (!function_exists('sp_badges')) {
         }
         $out = [];
         $level = sp_level((string) ($student['class'] ?? '')) ?? 0;
+        require_once __DIR__ . '/entrance-practice.php';
+        $entrance = ce_open($pdo, $student); // its rounds count too
         foreach (SP_BADGES as $key => [$name, $icon, $how, $need, $what, $feature]) {
-            $open = $feature === '' || (sp_feature($pdo, $feature) && ($feature !== 'practice' || $level >= 7)); // exam practice starts in JSS 1
+            $open = $feature === '' || (sp_feature($pdo, $feature) && ($feature !== 'practice' || $level >= 7)) || ($feature === 'practice' && $entrance); // exam practice starts in JSS 1
             if ($open || isset($earned[$key])) {
                 $out[$key] = ['name' => $name, 'icon' => $icon, 'how' => $how, 'need' => $need, 'have' => $need ? min($need, $have[$what]) : 0, 'earned' => $earned[$key] ?? []];
             }
@@ -164,7 +166,11 @@ if (!function_exists('sp_badges')) {
                 $waits = result_exam_waits($pdo, $class, $session, $term);
                 foreach (result_subjects($pdo, $class, $session, $term, (int) $student['id']) as $s) {
                     $sid = (int) $s['id'];
-                    if (!isset($exam[$sid]) && ($waits || !isset($ca[$sid]))) { // no marks, or not finished yet
+                    $zero = absent_is_zero($pdo, $session, $term) ? absent_of($pdo, $student['id'], $sid, $session, $term) : ['exam' => false, 'ca' => []];
+                    if (!isset($exam[$sid]) && $zero['exam']) {
+                        $exam[$sid] = 0.0; // the school counts an absent exam as 0
+                    }
+                    if (!isset($exam[$sid]) && ($waits || (!isset($ca[$sid]) && !$zero['ca']))) { // no marks, or not finished yet
                         continue;
                     }
                     $c = $ca[$sid] ?? [];

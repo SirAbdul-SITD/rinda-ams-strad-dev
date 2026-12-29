@@ -11,6 +11,7 @@ require_once __DIR__ . '/../includes/attention.php';
 require_once __DIR__ . '/../includes/dash.php';
 require_once __DIR__ . '/../../includes/service-plans.php';
 require_once __DIR__ . '/../../includes/fee-totals.php';
+require_once __DIR__ . '/../../includes/money-lines.php';
 
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $money = fn($v) => fee_money($v);
@@ -157,11 +158,14 @@ $expenseSql = "SELECT COALESCE(SUM(e.amount), 0) FROM expenses e
     LEFT JOIN academic_terms t ON t.session = ? AND t.term_id = ?
     WHERE ((e.session = ? AND e.term = ?)
        OR ((e.session IS NULL OR e.session = '') AND e.date BETWEEN t.start_date AND t.end_date))"
-    . ($noSalaries ? ' AND NOT ' . bursar_salary_sql('e.') : '');
+    . ($noSalaries ? ' AND NOT ' . money_salary_sql($pdo, 'e.') : '');
 $termExpenses = (float) ($one($expenseSql, [$viewSession, $viewTerm, $viewSession, $viewTerm]) ?? 0);
+// Money that came in besides the fees (Finance > Other income). A school that writes none down sees the page as before.
+$otherIncome = other_income_total($pdo, $viewSession, $viewTerm);
 
 // ---------------------------------------------------------------- Trend: last 6 terms
 $trend = ['labels' => [], 'expected' => [], 'collected' => [], 'expenses' => []];
+$trendOther = [];
 foreach (array_reverse(array_slice($terms, 0, 6)) as $t) {
     $s = (string) $t['session'];
     $n = (int) $t['term'];
@@ -181,7 +185,11 @@ foreach (array_reverse(array_slice($terms, 0, 6)) as $t) {
     }
     $trend['expected'][] = round((float) $row['expected'], 2);
     $trend['collected'][] = round((float) $row['collected'], 2);
+    $trendOther[] = round(other_income_total($pdo, $s, $n), 2);
     $trend['expenses'][] = round((float) ($one($expenseSql, [$s, $n, $s, $n]) ?? 0), 2);
+}
+if (array_filter($trendOther)) {
+    $trend['other'] = $trendOther;
 }
 
 // ---------------------------------------------------------------- School at a glance
@@ -258,9 +266,20 @@ rinda_ui_menu();
           <?= dash_kpi('Fees expected', $money0($fees['expected']), dash_plural($fees['count'], 'invoice') . ($svc['expected'] > 0 ? ' · services ' . $moneyShort($svc['expected']) : ''), 'file-text', 'primary', $invoicesUrl) ?>
           <?= dash_kpi('Collected', $money0($fees['collected']), $collectedPct . '% of expected' . ($svc['collected'] > 0 ? ' · services ' . $moneyShort($svc['collected']) : ''), 'check-circle', 'success', $invoicesUrl, (float) $collectedPct) ?>
           <?= dash_kpi('Outstanding', $money0($fees['outstanding']), dash_plural($owingCount, 'student') . ' owing' . ($owingLeft ? " ($owingLeft left)" : '') . ($svc['outstanding'] > 0 ? ' · services ' . $moneyShort($svc['outstanding']) : ''), 'alert-circle', 'warning', $invoicesUrl) ?>
-          <?= dash_kpi('Expenses', $money0($termExpenses), $noSalaries ? 'without salaries' : 'Net ' . $money0($fees['collected'] - $termExpenses), 'credit-card', 'danger', 'expenses.php') ?>
+          <?= dash_kpi('Expenses', $money0($termExpenses), $noSalaries ? 'without salaries' : 'Net ' . $money0($fees['collected'] + $otherIncome - $termExpenses) . ($otherIncome > 0 ? ' with other income' : ''), 'credit-card', 'danger', 'expenses.php') ?>
         </div>
 
+        <?php if ($otherIncome > 0): ?>
+          <section class="block mb-4" id="otherIncome"><div class="rows">
+            <a href="other-income.php?<?= $h(http_build_query(['session' => $viewSession, 'term' => $viewTerm])) ?>">
+              <i class="fe fe-trending-up text-success" aria-hidden="true"></i>
+              <span class="row-main"><strong>Other income</strong>
+                <small><?= $noSalaries ? 'Money besides school fees, not counted in Collected above' : $h('Net = collected ' . $money0($fees['collected']) . ' + other income ' . $money0($otherIncome) . ' − expenses ' . $money0($termExpenses)) ?></small></span>
+              <span class="row-end"><strong class="text-nowrap"><?= $h($money0($otherIncome)) ?></strong></span>
+              <i class="fe fe-chevron-right text-muted" aria-hidden="true"></i>
+            </a>
+          </div></section>
+        <?php endif; ?>
         <?php if ($earlierSum > 0): ?>
           <section class="block mb-4" id="earlierTerms"><div class="rows">
             <a href="owed.php?<?= $h(http_build_query(['t' => $pick])) ?>">
@@ -434,7 +453,7 @@ $chartData = json_encode([
 
 $extraScripts = dash_chart_js() . '<script>(function () { var d = ' . $chartData . ', c = window.chartColors, s = window.base;'
     // Expected is the quiet backdrop, collected the main colour, expenses the second one
-    . "DashChart.bar('trendChart', d.trend.labels, [{label:'Expected', data:d.trend.expected, backgroundColor:extend.primaryColorLight},{label:'Collected', data:d.trend.collected, backgroundColor:c[0]},{label:'Expenses', data:d.trend.expenses, backgroundColor:c[1]}], {money:true});"
+    . "DashChart.bar('trendChart', d.trend.labels, [{label:'Expected', data:d.trend.expected, backgroundColor:extend.primaryColorLight},{label:'Collected', data:d.trend.collected, backgroundColor:c[0]},{label:'Expenses', data:d.trend.expenses, backgroundColor:c[1]}].concat(d.trend.other ? [{label:'Other income', data:d.trend.other, backgroundColor:s.successColor}] : []), {money:true});"
     . "DashChart.doughnut('statusChart', d.status.labels, d.status.values, [s.successColor, s.warningColor, s.dangerColor, s.infoColor]);"
     . '})();</script>';
 

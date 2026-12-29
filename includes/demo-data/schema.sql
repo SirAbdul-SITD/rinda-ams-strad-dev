@@ -137,6 +137,22 @@ CREATE TABLE `app_settings` (
   PRIMARY KEY (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `application_document_kinds` (
+  `upload_id` int(11) NOT NULL,
+  `kind` varchar(30) NOT NULL,
+  PRIMARY KEY (`upload_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `application_extra` (
+  `ref` varchar(190) NOT NULL,
+  `interview_at` datetime DEFAULT NULL,
+  `interview_note` varchar(300) NOT NULL DEFAULT '',
+  `interview_by` varchar(150) NOT NULL DEFAULT '',
+  `sent_mail_at` datetime DEFAULT NULL,
+  `student_id` int(11) DEFAULT NULL,
+  PRIMARY KEY (`ref`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `application_uploads` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `ref` varchar(255) NOT NULL,
@@ -761,6 +777,14 @@ CREATE TABLE `elections` (
   `status` varchar(10) NOT NULL DEFAULT 'draft',
   `created_at` datetime NOT NULL,
   PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `expense_category_lines` (
+  `expense_id` INT NOT NULL PRIMARY KEY,
+  `category_id` INT NOT NULL,
+  `set_by` INT NULL,
+  `set_at` DATETIME NOT NULL,
+  KEY idx_category (category_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `expenses` (
@@ -1419,6 +1443,21 @@ CREATE TABLE `lunch_members` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `mark_absences` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `student_id` int(11) NOT NULL,
+  `subject_id` int(11) NOT NULL,
+  `assessment_id` int(11) NOT NULL,
+  `session` varchar(16) NOT NULL,
+  `term` int(11) NOT NULL,
+  `marked_by` varchar(150) NOT NULL DEFAULT '',
+  `created_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_box` (`student_id`,`subject_id`,`assessment_id`,`session`,`term`),
+  KEY `idx_term` (`session`,`term`),
+  KEY `idx_type` (`assessment_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `materials` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) NOT NULL,
@@ -1614,6 +1653,16 @@ CREATE TABLE `notices` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `money_categories` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `kind` VARCHAR(10) NOT NULL,
+  `name` VARCHAR(60) NOT NULL,
+  `code` VARCHAR(20) NOT NULL DEFAULT '',
+  `status` TINYINT NOT NULL DEFAULT 1,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_name (kind, name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `online_class_joins` (
   `online_class_id` int(11) NOT NULL,
   `student_id` int(11) NOT NULL,
@@ -1676,6 +1725,58 @@ CREATE TABLE `orders` (
   `order_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `stock_taken` tinyint(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `other_income` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `description` VARCHAR(255) NOT NULL,
+  `payer` VARCHAR(150) NOT NULL DEFAULT '',
+  `amount` DECIMAL(14,2) NOT NULL,
+  `session` VARCHAR(30) NOT NULL,
+  `term` TINYINT NOT NULL,
+  `date` DATE NOT NULL,
+  `note` TEXT NULL,
+  `category_id` INT NULL,
+  `created_by` INT NULL,
+  `updated_by` INT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_term (session, term),
+  KEY idx_date (`date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `parent_child_requests` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `parent_id` INT NOT NULL,
+  `child_name` VARCHAR(200) NOT NULL,
+  `admission_no` VARCHAR(60) NOT NULL,
+  `relationship` VARCHAR(20) NOT NULL,
+  `status` VARCHAR(12) NOT NULL DEFAULT 'waiting',
+  `student_id` INT NULL DEFAULT NULL,
+  `decided_by` VARCHAR(150) NULL DEFAULT NULL,
+  `decided_at` DATETIME NULL DEFAULT NULL,
+  `created_at` DATETIME NOT NULL,
+  KEY idx_parent (parent_id, status),
+  KEY idx_status (status, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `parent_details` (
+  `parent_id` INT NOT NULL PRIMARY KEY,
+  `phone2` VARCHAR(30) NOT NULL DEFAULT '',
+  `updated_at` DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `parent_email_changes` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `parent_id` INT NOT NULL,
+  `old_email` VARCHAR(255) NOT NULL DEFAULT '',
+  `new_email` VARCHAR(255) NOT NULL,
+  `token_hash` CHAR(64) NOT NULL,
+  `state` VARCHAR(10) NOT NULL DEFAULT 'waiting',
+  `created_at` DATETIME NOT NULL,
+  `expires_at` DATETIME NOT NULL,
+  UNIQUE KEY uq_token (token_hash),
+  KEY idx_parent (parent_id, state),
+  KEY idx_old (old_email(100))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `parent_fee_notices` (
@@ -1805,6 +1906,18 @@ CREATE TABLE `payroll_deductions` (
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `payroll_id` (`payroll_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `payroll_expenses` (
+  `month` DATE NOT NULL,
+  `kind` VARCHAR(10) NOT NULL,
+  `expense_id` INT NULL,
+  `amount` DECIMAL(14,2) NOT NULL DEFAULT 0,
+  `basis` VARCHAR(10) NOT NULL DEFAULT '',
+  `made_by` INT NULL,
+  `made_at` DATETIME NOT NULL,
+  PRIMARY KEY (month, kind),
+  KEY idx_expense (expense_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `payroll_payments` (
@@ -2059,6 +2172,45 @@ CREATE TABLE `sections` (
   `create_datetime` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `section` (`section`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `service_parent_signups` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `kind` varchar(20) NOT NULL,
+  `item_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `parent_id` int(11) NOT NULL,
+  `details` text DEFAULT NULL,
+  `created_at` datetime NOT NULL,
+  `cancelled_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_service_parent_signups_item` (`kind`,`item_id`),
+  KEY `idx_service_parent_signups_parent` (`parent_id`,`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `service_payments` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `form_key` varchar(64) DEFAULT NULL,
+  `kind` varchar(20) NOT NULL,
+  `item_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `family_payment_id` int(11) DEFAULT NULL,
+  `amount` decimal(14,2) NOT NULL,
+  `method` varchar(30) NOT NULL DEFAULT '',
+  `paid_on` date DEFAULT NULL,
+  `reference` varchar(100) NOT NULL DEFAULT '',
+  `note` varchar(255) NOT NULL DEFAULT '',
+  `recorded_by` int(11) DEFAULT NULL,
+  `recorded_by_name` varchar(150) NOT NULL DEFAULT '',
+  `created_at` datetime NOT NULL,
+  `voided_at` datetime DEFAULT NULL,
+  `voided_by_name` varchar(150) DEFAULT NULL,
+  `void_reason` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_service_payments_form` (`form_key`),
+  KEY `idx_service_payments_item` (`kind`,`item_id`),
+  KEY `idx_service_payments_family` (`family_payment_id`),
+  KEY `idx_service_payments_student` (`student_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `sessions` (

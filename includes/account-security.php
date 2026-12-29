@@ -155,6 +155,14 @@ if (!function_exists('acct_ensure')) {
             $st->execute([$id]);
             $email = mb_strtolower(trim((string) $st->fetchColumn()));
             login_guard_clear($type, $email !== '' ? $email : "$type #$id"); // as in parent_guard_key()
+            if ($type === 'parent') {
+                login_guard_clear('parent-details', "parent #$id"); // wrong tries in My details and Change password
+                try { // a link to change the email address does not outlive the password it was asked with (parent_email_token)
+                    $pdo->prepare("UPDATE parent_email_changes SET state = 'stopped' WHERE parent_id = ? AND state = 'waiting'")->execute([$id]);
+                } catch (PDOException $e) {
+                    // no table yet: nothing waits
+                }
+            }
         } catch (Throwable $e) {
             error_log('Sign-in lock: ' . $e->getMessage());
         }
@@ -441,8 +449,9 @@ if (!function_exists('acct_ensure')) {
                 .acct form .btn { margin-top: 22px; }
                 .acct .msg { min-height: 0; margin: 0 0 14px; padding: 11px 14px; border-radius: 12px; text-align: left; font-size: .92rem; }
                 .acct .msg.ok { background: #ecfdf5; color: #047857; } .acct .msg.bad { background: #fef2f2; color: #b91c1c; }
+                .acct .msg.note { background: #e7f5ff; color: #015580; }
                 .acct .links { margin-top: 18px; text-align: center; font-size: .92rem; color: var(--muted); }
-                .acct .links a { display: inline-block; padding: 10px 6px; margin: 0 2px; color: var(--c1); font-weight: 700; text-decoration: none; } .acct .links a:hover { text-decoration: underline; }
+                .acct .links a { display: inline-block; padding: 13px 6px; margin: 0 2px; color: var(--c1); font-weight: 700; text-decoration: none; } .acct .links a:hover { text-decoration: underline; }
               </style>';
         render_login_page([
             'school' => $school,
@@ -462,6 +471,7 @@ if (!function_exists('acct_ensure')) {
         $e = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
         $msg = '';
         $sent = false;
+        $demo = demo_on(); // its people are made up: only the main account of the website gets a real email
         $typed = $_SERVER['REQUEST_METHOD'] === 'POST' && is_string($_POST['email'] ?? '') ? trim((string) ($_POST['email'] ?? '')) : '';
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!acct_csrf_ok()) {
@@ -493,11 +503,15 @@ if (!function_exists('acct_ensure')) {
                     $sent = true;
                     $msg = '<div class="msg ok" role="status">If an account uses that email address, a link to reset the password is on its way. '
                         . 'It works for one hour. Check your spam folder if it does not arrive.</div>';
+                    if ($demo && $type !== 'super-admin') {
+                        $msg = '<div class="msg ok" role="status">In your own school, a link to reset the password would now be on its way to that email address. In the demo nothing is sent.</div>';
+                    }
                 }
             }
         }
         acct_page($school['name'], $portal, 'Forgot password', '<h2>Forgot your password?</h2>'
             . '<p class="muted">Enter the email address you sign in with and we will email you a link to choose a new password.</p>'
+            . ($demo ? '<div class="msg note">This is the demo: no email or SMS really leaves' . ($type === 'super-admin' ? ' for the demo accounts' : '') . ', so no link will arrive. The sign-in page shows how to sign in to the demo.</div>' : '')
             . $msg
             . '<form method="post" novalidate><input type="hidden" name="csrf_token" value="' . $e(acct_csrf()) . '">'
             . '<label for="email">Email address</label><input type="email" id="email" name="email" value="' . ($sent ? '' : $e($typed)) . '" placeholder="you@example.com" required autocomplete="email" autofocus>'
@@ -613,9 +627,13 @@ if (!function_exists('acct_ensure')) {
         $msg = '';
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pw = (string) ($_POST['password'] ?? '');
+            $guard = 'parent #' . $parentId; // wrong tries are counted together with those in My details (parent_details_password)
             if (!acct_csrf_ok()) {
                 $problem = 'Your session expired. Please try again.';
+            } elseif (($wait = login_guard_wait('parent-details', $guard)) > 0) {
+                $problem = login_guard_message($wait, 'or sign out and use "Forgot password?"');
             } elseif (!password_verify((string) ($_POST['current'] ?? ''), (string) $u['password'])) {
+                login_guard_fail('parent-details', $guard);
                 $problem = 'Your current password is not correct.';
             } elseif (password_verify($pw, (string) $u['password'])) {
                 $problem = 'Choose a password different from the current one.';

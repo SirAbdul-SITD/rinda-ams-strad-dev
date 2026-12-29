@@ -2,6 +2,7 @@
 require_once('../settings.php');
 require_once __DIR__ . '/../includes/own-islamiyyah.php';
 require_once __DIR__ . '/../../includes/fee-totals.php';
+require_once __DIR__ . '/../includes/own-signup.php';
 
 
 ?>
@@ -45,6 +46,8 @@ require_once __DIR__ . '/../../includes/fee-totals.php';
               <div class="col-md-12 mb-4">
                 <div class="phead"><div><h1 class="page-title">Islamiyyah</h1><p>Your children who attend Islamiyyah and the fees for it.</p></div>
                   <div class="phead-actions"><a class="btn btn-primary" href="subscribe-islamiyyah.php"><i class="fe fe-plus" aria-hidden="true"></i> Enroll</a></div></div>
+                <?= parent_service_flash('islamiyyah') ?>
+                <?= parent_signup_block($pdo, 'islamiyyah', (int) $user_id) ?>
                 <div class="card shadow">
                   <div class="card-body">
                     <!-- table -->

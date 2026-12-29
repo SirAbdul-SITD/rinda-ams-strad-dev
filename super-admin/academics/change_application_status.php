@@ -8,6 +8,11 @@ header('Content-Type: application/json; charset=utf-8');
  *  application may be marked Admitted without one; its status can then be put back so that admission can be granted. */
 function application_has_pupil(PDO $pdo, array $app): bool
 {
+    // Kept since the update: the name or date of birth may have been corrected on the student's page after admission.
+    require_once __DIR__ . '/../../includes/application-documents.php';
+    if (application_student($pdo, $app)) {
+        return true;
+    }
     $st = $pdo->prepare('SELECT 1 FROM students WHERE LOWER(TRIM(firstName)) = LOWER(TRIM(?)) AND LOWER(TRIM(lastName)) = LOWER(TRIM(?)) AND dob <=> ? LIMIT 1');
     $st->execute([(string) ($app['student_firstName'] ?? ''), (string) ($app['student_lastName'] ?? ''), ($app['student_dob'] ?? '') ?: null]);
     return (bool) $st->fetchColumn();
@@ -66,10 +71,17 @@ if (isset($_POST['ref']) && isset($_POST['status'])) {
                     $secStmt->execute([(int) ($exist['class_id'] ?? 0)]);
                     $amount = school_application_fee_text($SCH, $secStmt->fetchColumn() ?: null);
                     $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of ₦$amount to {$SCH['bank_sentence']}. Thank you for choosing us.";
+                    if ((float) str_replace(',', '', $amount) <= 0) { // this school asks no application fee
+                        $comment = 'Your application has been successfully submitted. The school will look at it and write to you. Thank you for choosing us.';
+                    }
                 } elseif ($status == 'Paid') {
                     $progress = 60;
                     $color = 'blue';
                     $comment = "We are pleased to inform you that your application fee payment has been received and confirmed. Your application is now under review. Kindly await further communication from our admission team regarding the interview date.";
+                    require_once __DIR__ . '/../../includes/application-documents.php';
+                    if ($interview = application_interview_words(application_extra($pdo, (string) $exist['ref'])['interview_at'] ?? null)) {
+                        $comment = "We are pleased to inform you that your application fee payment has been received and confirmed. The interview is on $interview.";
+                    }
                 } elseif ($status == 'Interviewed') {
                     $progress = 80;
                     $color = 'gold';

@@ -1,9 +1,29 @@
-<?php require('db.php');
+<?php
+require 'db.php';
+require_once __DIR__ . '/../includes/application-guard.php';
+require_once __DIR__ . '/../includes/application-progress.php';
+
+// "Close my application": the next person on this phone or computer must not find it open.
+if (isset($_POST['leave'])) {
+  if (application_token_ok()) {
+    unset($_SESSION['ref'], $_SESSION['app_typed']);
+    session_regenerate_id(true);
+  }
+  header('Location: index.php', true, 303);
+  exit;
+}
 
 // The status page opens for the reference number AND the email it was started
 // with, so nobody can look up a family's application by guessing numbers.
 if (isset($_POST['ref'])) {
-  $lookupEmail = trim((string) ($_POST['email'] ?? ''));
+  $lookupRef = is_string($_POST['ref']) ? mb_substr(trim($_POST['ref']), 0, 60) : '';
+  $lookupEmail = is_string($_POST['email'] ?? null) ? mb_substr(trim($_POST['email']), 0, 200) : '';
+  $_SESSION['status_typed'] = [$lookupRef, $lookupEmail]; // put back in the boxes after a mistake
+  if (!application_token_ok()) {
+    $_SESSION['status_error'] = 'This page was open for a long time. Please press Open again.';
+    header('Location: index.php');
+    exit;
+  }
   // Wrong guesses are counted on the server, per email and per address
   // (includes/login-guard.php), and in this browser's session. Older
   // references are just GHA_<time>, so without a limit somebody who knows a
@@ -38,7 +58,7 @@ if (isset($_POST['ref'])) {
     exit;
   }
   $st = $pdo->prepare('SELECT ref FROM applications WHERE ref = ? AND LOWER(email) = LOWER(?) LIMIT 1');
-  $st->execute([trim((string) $_POST['ref']), $lookupEmail]);
+  $st->execute([$lookupRef, $lookupEmail]);
   $found = $st->fetchColumn();
   if ($found === false) {
     $_SESSION['status_misses'][] = time();
@@ -51,6 +71,7 @@ if (isset($_POST['ref'])) {
   }
   session_regenerate_id(true);
   $_SESSION['ref'] = $found;
+  unset($_SESSION['status_typed']);
   // Opened with a normal address, so Back and refresh never ask to send the form again.
   header('Location: application-status.php');
   exit;
@@ -72,341 +93,110 @@ if (!$application_info) {
   exit;
 }
 
-$c_id = $application_info['class_id'];
-$docs = $pdo->prepare('SELECT COUNT(*) FROM application_uploads WHERE ref = ?');
-$docs->execute([$ref]);
-$docs = (int) $docs->fetchColumn();
+$app = $application_info;
+$status = (string) $app['status'];
+$st = $pdo->prepare('SELECT class, section_id FROM classes WHERE id = ?');
+$st->execute([$app['class_id']]);
+$class = $st->fetch(PDO::FETCH_ASSOC) ?: ['class' => '', 'section_id' => null];
+$now = application_progress($pdo, $SCH, $app, $class['section_id']);
+$h = 'application_h';
+$token = application_token();
 
-$query = "SELECT class From classes WHERE id = ?";
-$stmt = $pdo->prepare($query);
-$stmt->execute([$application_info['class_id']]);
-$class = $stmt->fetch(PDO::FETCH_ASSOC);
-
-$ap_class = $class['class'] ?? 'Not chosen yet';
-
-
-$secQuery = "SELECT section_id FROM classes WHERE id = ?";
-$sec = $pdo->prepare($secQuery);
-$sec->execute([$application_info['class_id']]);
-$section = $sec->fetch(PDO::FETCH_ASSOC);
-$section_id = $section['section_id'] ?? null;
-
-
-// Settings > School & Term > Application fee
-$amount = school_application_fee_text($SCH, $section_id);
-
-
-$comment = '';
-if ($application_info['status'] == 'Initiated') {
-  $progress = 20;
-  $color = 'red';
-  $comment = "Thank you for initiating your application with us. We appreciate your interest. Please proceed by filling in the form to continue the application process.";
-} elseif ($application_info['status'] == 'Submitted') {
-  $progress = 40;
-  $color = 'black';
-  $comment = "Congratulations! Your application has been successfully submitted. To proceed further, kindly make a payment of ₦$amount to {$SCH['bank_sentence']}. Thank you for choosing us.";
-} elseif ($application_info['status'] == 'Paid') {
-  $progress = 60;
-  $color = 'blue';
-  $comment = "We are pleased to inform you that your application fee payment has been received and confirmed. Your application is now under review. Kindly await further communication from our admission team regarding the interview date.";
-} elseif ($application_info['status'] == 'Interviewed') {
-  $progress = 80;
-  $color = 'gold';
-  $comment = "Great news! Your interview has been conducted successfully. Now, please await your admission status and further instructions on the class payment process. We appreciate your participation in the interview.";
-} elseif ($application_info['status'] == 'Admitted') {
-  $progress = 100;
-  $color = 'green';
-  $comment = "Congratulations! We are thrilled to inform you that your application has been successful, and you have been admitted to our institution. Welcome to the {$SCH['name']} family! Please await further details on your admission status and instructions for class payment. We look forward to having you with us.";
-} elseif ($application_info['status'] == 'Rejected') {
-  $progress = 100;
-  $color = 'red';
-  $comment = "We regret to inform you that your application for admission has been unsuccessful. We appreciate your interest in our institution and wish you the best in your future endeavors.";
+// The school fees of the class applied for.
+$fees = [];
+if (application_fees_shown($status) && $class['class'] !== '') {
+  try {
+    $st = $pdo->prepare('SELECT type, first_term, second_term, third_term FROM ' . ((int) $class['section_id'] === 3 ? 'islamiyyah_fees' : 'compulsory_fees') . ' WHERE class_id = ?');
+    $st->execute([$app['class_id']]);
+    $fees = $st->fetchAll(PDO::FETCH_ASSOC);
+  } catch (PDOException $e) {
+    error_log('admissions fees table: ' . $e->getMessage());
+  }
 }
+$naira = static fn($v): string => '₦' . number_format((float) $v, floor((float) $v) == (float) $v ? 0 : 2);
 
+require_once __DIR__ . '/../includes/public-page.php';
+public_page_top($SCH, ['title' => 'My application', 'h1' => 'My application', 'sub' => 'Reference number ' . $ref]);
 ?>
-<!doctype html>
-<html lang="en">
+    <section class="card">
+      <div class="st-head">
+        <div>
+          <h2><?= $h(trim($app['student_firstName'] . ' ' . $app['student_lastName']) ?: 'Application ' . $ref) ?></h2>
+          <p><?= $h($class['class'] ?: 'No class chosen yet') ?></p>
+        </div>
+        <span class="pill<?= $status === 'Admitted' ? ' is-good' : ($status === 'Rejected' ? ' is-bad' : '') ?>"><?= $h($now['word']) ?></span>
+      </div>
+      <?php if ($status !== 'Rejected'): ?>
+      <ol class="st-steps" aria-label="How far your application is">
+        <?php foreach (['Form', 'Fee', 'Interview', 'Answer'] as $i => $step): ?><li<?= $now['step'] > $i ? ' class="is-done"' : '' ?>><?= $step ?><?= $now['step'] > $i ? ' <span aria-label="done">&#10003;</span>' : '' ?></li><?php endforeach; ?>
+      </ol>
+      <?php endif; ?>
+      <p class="st-text"><?= $h($now['text']) ?></p>
+      <?php if ($now['fee'] !== ''): ?>
+        <div class="st-box">
+          <?php if ($SCH['bank_set']): ?>
+          <dl class="kv">
+            <dt>Amount</dt><dd>₦<?= $h($now['fee']) ?></dd>
+            <?php foreach (['Account name' => $SCH['bank_account_name'], 'Account number' => $SCH['bank_account_number'], 'Bank' => $SCH['bank_name']] as $k => $v): if ($v !== ''): ?><dt><?= $k ?></dt><dd><?= $h($v) ?></dd><?php endif; endforeach; ?>
+          </dl>
+          <?php else: ?><p style="margin:0">Please ask the school office for the account details.</p><?php endif; ?>
+        </div>
+      <?php endif; ?>
+      <?php if ($now['interview'] !== ''): ?>
+        <div class="st-box"><dl class="kv"><dt>Interview</dt><dd><?= $h($now['interview']) ?></dd><?php if ($now['note'] !== ''): ?><dt>Please note</dt><dd><?= $h($now['note']) ?></dd><?php endif; ?></dl></div>
+      <?php endif; ?>
+      <div class="btn-row">
+        <?php if ($status === 'Initiated'): ?><a class="btn btn-primary" href="application.php">Fill in the form</a><?php endif; ?>
+        <?php if (application_fees_shown($status)): ?><button type="button" class="btn btn-secondary" id="reveal" aria-expanded="false" aria-controls="revealDetails">See the school fees</button><?php endif; ?>
+      </div>
+    </section>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="icon" href="<?php require_once __DIR__ . '/../includes/school-logo.php'; echo school_logo_src('logo.jpg'); ?>">
-  <title>Application status | <?= htmlspecialchars((string) ($SCH['name'] ?? 'Rinda AMS')) ?></title>
-  <!-- Simple bar CSS -->
-  <!-- Fonts CSS -->
-  <link href="overpass-font.css" rel="stylesheet">
-  <!-- Icons CSS -->
-  <link rel="stylesheet" href="css/feather.css">
-  <link rel="stylesheet" href="css/dropzone.css">
-  <!-- Date Range Picker CSS -->
-  <!-- App CSS -->
-  <link rel="stylesheet" href="css/app-light.css" id="lightTheme">
-  <link rel="stylesheet" href="css/app-dark.css" id="darkTheme" disabled>
-  <style>
-    .text-muted {
-      color: #5c677d !important;
-    }
+    <?php if (application_fees_shown($status)): ?>
+    <section class="card" id="revealDetails" hidden>
+      <h2>School fees<?= $class['class'] !== '' ? ', ' . $h($class['class']) : '' ?></h2>
+      <?php if (!$fees): ?><p>The fees for this class will show here once the school publishes them.</p><?php else: ?>
+      <table class="fees">
+        <thead><tr><th>Fee</th><th>First Term</th><th>Second Term</th><th>Third Term</th><th>Whole year</th></tr></thead>
+        <tbody>
+          <?php foreach ($fees as $f): ?>
+          <tr><td><?= $h($f['type']) ?></td><td data-label="First Term"><?= $naira($f['first_term']) ?></td><td data-label="Second Term"><?= $naira($f['second_term']) ?></td><td data-label="Third Term"><?= $naira($f['third_term']) ?></td><td data-label="Whole year"><?= $naira($f['first_term'] + $f['second_term'] + $f['third_term']) ?></td></tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+      <?php endif; ?>
+    </section>
+    <?php endif; ?>
 
-    .card {
-      border-radius: 8px;
-    }
+    <?php if (!in_array($status, ['Initiated', 'Admitted', 'Rejected'], true) && application_documents_asked($pdo, $SCH)): // the same rule as upload.php; before that the documents are a step of the form ?>
+    <section class="card">
+      <h2>Documents</h2>
+      <?= application_documents_html($pdo, $SCH, $ref, 'upload.php', ['ref' => $ref, 'csrf_token' => $token]) ?>
+    </section>
+    <?php endif; ?>
 
-    .popup {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      padding: 10px 20px;
-      border-radius: 5px;
-      font-size: 14px;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      background-color: rgba(0, 10, 5, 0.8);
-      /* Background color with opacity */
-      color: #fff;
-    }
-
-    .popup.success {
-      background-color: #4CAF50;
-      color: #fff;
-    }
-
-    .popup.error {
-      background-color: #F44336;
-      color: white;
-    }
-
-    .popup i {
-      margin-right: 5px;
-    }
-
-    @media (max-width: 768px) {
-      .desktop {
-        display: none;
-        min-width: 720px;
-      }
-    }
-
-
-    @media (min-width: 768px) {
-      .mobile {
-        display: none;
-        min-width: 720px;
-      }
-    }
-  </style>
-</head>
-
-<body class="light  ">
-  <div class="wrapper">
-
-    <main role="main" class="main-content mt-5">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-12 col-lg-10">
-            <h3 class="page-title">Application Status</h3>
-            <p>View the status of your application and latest updates on this page</p>
-
-            <div class="card my-4">
-              <div class="card profile shadow">
-                <div class="card-body my-4">
-                  <div class="row align-items-center">
-                    <div class="col-md-3 text-center mb-5">
-                      <strong>
-                        <h2 class="h1"><?= htmlspecialchars((string) $application_info['status'], ENT_QUOTES, 'UTF-8') ?></h2>
-                      </strong>
-                      <div class="col">
-                        <div class="small mb-2 d-flex">
-                          <span class="text-muted flex-fill text-left">Progress</span>
-                          <span class="text-muted"><?= $progress ?>%</span>
-                        </div>
-                        <div class="progress" style="height: 2px;">
-                          <div class="progress-bar" role="progressbar" style="width: <?= $progress ?>%; background-color: <?= $color ?>" aria-valuenow="<?= $progress ?>%" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col">
-                      <div class="row align-items-center">
-                        <div class="col-md-7">
-                          <h4 class="mb-1"><?= htmlspecialchars(trim($application_info['student_firstName'] . ' ' . $application_info['student_lastName']) ?: 'Application ' . $ref, ENT_QUOTES, 'UTF-8') ?></h4>
-                          <p class=" mb-3"><span class="badge badge-dark"><?= htmlspecialchars((string) $ap_class, ENT_QUOTES, 'UTF-8') ?></span></p>
-                        </div>
-                        <div class="col">
-                        </div>
-                      </div>
-                      <div class="row mb-4">
-                        <div class="col-md-7">
-                          <p class="text-muted h5 mb-2"> <?= $comment; ?> </p>
-                          <div class="col">
-                            <?php if ($application_info['status'] == 'Initiated') { ?>
-                              <a href="application.php" class=" w-100">
-                                <button type="button" class="btn mb-2 btn-primary w-100">Fill Application Form</button>
-                              </a> <?php } else { ?>
-                              <button type="button" class="btn btn-primary w-100" id="reveal" aria-expanded="false" aria-controls="revealDetails">Show the fees</button>
-                            <?php  } ?>
-                          </div>
-                        </div>
-                        <div class="col">
-                          <?php // This address and these numbers belong to the first school; any other school shows its own saved address.
-                          if (school_info_is_first_school($SCH['name'] ?? '')): ?>
-                          <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>No. 1 JD Abubakar Close, Harmony Estate, Off Panaf Drive, Dawaki Abuja</p>
-                          <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+234 809 907 2019</p>
-                          <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+234 905 140 9256</p>
-                          <?php elseif (trim((string) ($SCH['address'] ?? '')) !== ''): ?>
-                          <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i><?= htmlspecialchars((string) $SCH['address'], ENT_QUOTES, 'UTF-8') ?></p>
-                          <?php endif; ?>
-                          <p class="mb-2"><i class="fa fa-envelope me-3"></i><?= htmlspecialchars($SCH['email']) ?></p>
-                        </div>
-                      </div>
-
-                    </div>
-                  </div> <!-- / .row- -->
-                </div> <!-- / .card-body - -->
-              </div> <!-- / .card- -->
-            </div> <!-- / .col- -->
-
-            <?php if (!in_array($application_info['status'], ['Initiated', 'Admitted', 'Rejected'], true)): // the same rule as upload.php; before that the documents are a step of the form ?>
-            <div class="card my-4">
-              <div class="card-body">
-                <h2 class="h5">Documents</h2>
-                <p><?= $docs === 0 ? 'No documents have been sent yet.' : ($docs === 1 ? '1 document has been sent.' : "$docs documents have been sent.") ?> You can add more here: pictures or PDF files, up to 15 MB each.</p>
-                <div id="my-dropzone" class="dropzone text-center"><div class="dz-message needsclick"><i class="fe fe-upload fe-24" aria-hidden="true"></i><p class="mt-2 mb-0">Drop files here or tap to choose them</p></div></div>
-              </div>
-            </div>
-            <?php endif; ?>
-
-            <div class="card my-4" id="revealDetails" style="display: none;">
-              <div class="card-header">
-                <strong><?= htmlspecialchars((string) $ap_class, ENT_QUOTES, 'UTF-8') ?> fees</strong>
-              </div>
-              <div class="card-body">
-
-
-                <div class="table-responsive">
-                <table class="table datatables" id="dataTable-1">
-                  <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>Fee</th>
-                      <th>First Term</th>
-                      <th>Second Term</th>
-                      <th>Third Term</th>
-                      <th>Whole year</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <?php
-                    try {
-                      if ($section_id == 3) {
-                      $query = "SELECT
-                        id AS fee_id, 
-                        type,
-                        first_term, 
-                        second_term, 
-                        third_term, 
-                        annual 
-                      FROM islamiyyah_fees 
-                      WHERE class_id = ?";
-                      } else {
-                        $query = "SELECT
-                        id AS fee_id, 
-                        type,
-                        first_term, 
-                        second_term, 
-                        third_term, 
-                        annual 
-                      FROM compulsory_fees 
-                      WHERE class_id = ?";
-                      }
-
-                      $stmt = $pdo->prepare($query);
-                      if (!$stmt) {
-                        throw new Exception("Failed to prepare statement: " . implode(" ", $pdo->errorInfo()));
-                      }
-
-                      if (!$stmt->execute([$c_id])) {
-                        throw new Exception("Failed to execute statement: " . implode(" ", $stmt->errorInfo()));
-                      }
-
-                      $invoices = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                      if (!$invoices) {
-                        throw new Exception("Failed to fetch data: " . implode(" ", $stmt->errorInfo()));
-                      }
-
-                      foreach ($invoices as $index => $invoice) : ?>
-                        <tr>
-                          <td><?= htmlspecialchars($index + 1, ENT_QUOTES, 'UTF-8') ?></td>
-                          <td><?= htmlspecialchars($invoice['type'], ENT_QUOTES, 'UTF-8') ?></td>
-                          <td>
-                        <?php
-                        $formatted_amount = '₦' . number_format($invoice['first_term'], 2);
-                        echo htmlspecialchars($formatted_amount, ENT_QUOTES, 'UTF-8');
-                        ?>
-                    </td>
-                    <td>
-                        <?php
-                        $formatted_amount = '₦' . number_format($invoice['second_term'], 2);
-                        echo htmlspecialchars($formatted_amount, ENT_QUOTES, 'UTF-8');
-                        ?>
-                    </td>
-                    <td>
-                        <?php
-                        $formatted_amount = '₦' . number_format($invoice['third_term'], 2);
-                        echo htmlspecialchars($formatted_amount, ENT_QUOTES, 'UTF-8');
-                        ?>
-                    </td>
-                    <td>
-                        <?php
-                        $annual_amount = $invoice['first_term'] + $invoice['second_term'] + $invoice['third_term'];
-                        $formatted_amount = '₦' . number_format($annual_amount, 2);
-                        echo htmlspecialchars($formatted_amount, ENT_QUOTES, 'UTF-8');
-                        ?>
-                    </td>
-
-                        </tr>
-                    <?php endforeach;
-                    } catch (Exception $e) {
-                      // No class chosen yet, or the school has not set this class's fees.
-                      error_log('admissions fees table: ' . $e->getMessage());
-                      echo '<tr><td colspan="6" class="text-muted">The fees for this class will show here once the school publishes them.</td></tr>';
-                    }
-                    ?>
-                  </tbody>
-                </table>
-                </div>
-
-
-
-              </div> <!-- .card-body -->
-            </div> <!-- .card -->
-          </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-      </div> <!-- .container-fluid -->
-
-
-
-
-    </main> <!-- main -->
-  </div> <!-- .wrapper -->
-  <script src="js/jquery.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/dropzone.min.js"></script>
-  <script>
-    Dropzone.autoDiscover = false;
-    $(function() {
-      if ($("#my-dropzone").length) $("#my-dropzone").dropzone({ url: "upload.php", paramName: "file", maxFilesize: 15, dictFileTooBig: "This file is too large. The largest allowed is 15 MB." });
-    });
-  </script>
-  <script>
-    $('#reveal').on('click', function() {
-      var box = $('#revealDetails'), show = box.is(':hidden');
-      box.slideToggle();
-      $(this).text(show ? 'Hide the fees' : 'Show the fees').attr('aria-expanded', show);
-    });
-  </script>
-</body>
-
-</html>
+    <section class="card">
+      <h2>Contact the school</h2>
+      <dl class="kv">
+        <?php // This address and these numbers belong to the first school; any other school shows its own saved address.
+        if (school_info_is_first_school($SCH['name'] ?? '')): ?>
+        <dt>Address</dt><dd>No. 1 JD Abubakar Close, Harmony Estate, Off Panaf Drive, Dawaki Abuja</dd>
+        <dt>Phone</dt><dd>+234 809 907 2019<br>+234 905 140 9256</dd>
+        <?php elseif (trim((string) ($SCH['address'] ?? '')) !== ''): ?>
+        <dt>Address</dt><dd><?= $h($SCH['address']) ?></dd>
+        <?php endif; ?>
+        <?php if ($SCH['email'] !== ''): ?><dt>Email</dt><dd><a href="mailto:<?= $h($SCH['email']) ?>"><?= $h($SCH['email']) ?></a></dd><?php endif; ?>
+      </dl>
+    </section>
+    <script>
+      (function () {
+        var b = document.getElementById('reveal'), box = document.getElementById('revealDetails');
+        if (b) b.addEventListener('click', function () {
+          box.hidden = !box.hidden;
+          b.textContent = box.hidden ? 'See the school fees' : 'Hide the school fees';
+          b.setAttribute('aria-expanded', !box.hidden);
+          if (!box.hidden) box.scrollIntoView({ block: 'nearest' });
+        });
+      })();
+    </script>
+<?php
+public_page_bottom($token);

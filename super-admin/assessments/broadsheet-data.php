@@ -11,7 +11,9 @@ require_once __DIR__ . '/../../includes/result-marks.php';
 /**
  * @return array{subjects: array<int,string>, students: list<array>, class: ?string, waits: bool}
  *   students[i] = [id, admission_no, name, scores => [subject_id => total|null], total, average, position, grades => [...],
- *                  no_exam => [subject_id => true] where C.A. marks have no exam mark]
+ *                  no_exam => [subject_id => true] where C.A. marks have no exam mark,
+ *                  absent => [subject_id => 'exam' or 'ca'] where the pupil was absent (ABS),
+ *                  left_out => [subject_id => true] where an absent exam keeps the subject out of the total (the school's rule)]
  *   waits = true when such a subject is not graded or counted until the exam mark is typed (result_exam_waits)
  */
 function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): array
@@ -28,10 +30,13 @@ function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): a
         $subjects[(int) $r['id']] = trim($r['subject']);
     }
 
-    // Students: those marked in this class that term, plus those in the class now (current session only).
+    // Students: those marked in this class that term (a pupil with nothing but ABS too, so that the class's figures stay the
+    // same in later years), plus those in the class now (current session only).
+    $away = implode(',', array_keys(array_filter(absent_term($pdo, $session, $term), static fn($a) => (bool) array_intersect_key($a, $subjects)))) ?: '0';
     $st = $pdo->prepare("SELECT DISTINCT s.id, s.admission_no, TRIM(CONCAT(s.firstName, ' ', s.lastName)) AS name
         FROM students s
         WHERE s.id IN (SELECT m.student_id FROM assessment_marks m WHERE m.class_id = ? AND m.session = ? AND m.term = ?)
+           OR s.id IN ($away)
            OR (s.status = 1 AND (s.class_id = ? OR s.`2ndClass_id` = ?)
                AND ? = (SELECT curr_session FROM general_settings LIMIT 1))
         ORDER BY name");
@@ -56,15 +61,26 @@ function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): a
     }
 
     $hasExam = result_types($pdo, $classId)['exam'] !== null;
+    $zero = absent_is_zero($pdo, $session, $term); // an absent exam counts as 0
     $out = [];
     foreach ($students as $s) {
         $sid = (int) $s['id'];
         $scores = [];
-        $grades = $noExam = [];
+        $grades = $noExam = $absent = $leftOut = [];
         $sum = 0.0;
         $taken = 0;
         foreach ($subjects as $subId => $_) {
             $m = $marks[$sid][$subId] ?? null;
+            $abs = absent_of($pdo, $sid, $subId, $session, $term);
+            if ($abs['exam'] && !isset($m['exam'])) {
+                $absent[$subId] = 'exam';
+                if ($zero) {
+                    $m['exam'] = [0.0];
+                }
+            } elseif ($abs['ca']) {
+                $absent[$subId] = 'ca';
+                $m ??= $zero ? [] : null; // nothing typed at all: counted only when absent is 0
+            }
             if ($m === null) {
                 $scores[$subId] = null;
                 $grades[$subId] = '';
@@ -76,7 +92,11 @@ function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): a
             $scores[$subId] = $total;
             $grades[$subId] = '';
             if ($hasExam && !isset($m['exam'])) {
-                $noExam[$subId] = true;
+                if (($absent[$subId] ?? '') !== 'exam') {
+                    $noExam[$subId] = true;
+                } elseif ($waits) {
+                    $leftOut[$subId] = true;
+                }
                 if ($waits) {
                     continue;
                 }
@@ -87,7 +107,7 @@ function broadsheet_build(PDO $pdo, int $classId, string $session, int $term): a
             $taken++;
         }
         $out[] = ['id' => $sid, 'admission_no' => (string) $s['admission_no'], 'name' => $s['name'],
-            'scores' => $scores, 'grades' => $grades, 'no_exam' => $noExam, 'total' => $sum, 'subjects_taken' => $taken,
+            'scores' => $scores, 'grades' => $grades, 'no_exam' => $noExam, 'absent' => $absent, 'left_out' => $leftOut, 'total' => $sum, 'subjects_taken' => $taken,
             'average' => $taken ? $sum / $taken : null, 'position' => null];
     }
 
@@ -119,10 +139,10 @@ function broadsheet_ordinal(?int $n): string
     return $n . ($s[($v - 20) % 10] ?? $s[$v] ?? $s[0]);
 }
 
-/** Sends the broadsheet as a spreadsheet download (super-admin export.php and admin broadsheet). */
+/** Sends the broadsheet as an Excel file (super-admin export.php and admin broadsheet). */
 function broadsheet_download(PDO $pdo, int $classId, string $session, int $term): void
 {
-    require_once __DIR__ . '/../../includes/spreadsheet.php';
+    require_once __DIR__ . '/../../includes/sheet-excel.php';
     $data = broadsheet_build($pdo, $classId, $session, $term);
     $header = ['Position', 'Admission no', 'Student'];
     foreach ($data['subjects'] as $s) {
@@ -134,12 +154,12 @@ function broadsheet_download(PDO $pdo, int $classId, string $session, int $term)
     foreach ($data['students'] as $r) {
         $line = [broadsheet_ordinal($r['position']), $r['admission_no'], $r['name']];
         foreach ($data['subjects'] as $sid => $_) {
-            $line[] = $r['scores'][$sid] === null ? '' : round($r['scores'][$sid], 2);
-            $line[] = $r['grades'][$sid];
+            $line[] = $r['scores'][$sid] === null ? '' : (float) round($r['scores'][$sid], 2);
+            $line[] = ($r['absent'][$sid] ?? '') === 'exam' || ($r['scores'][$sid] === null && isset($r['absent'][$sid])) ? trim($r['grades'][$sid] . ' ABS') : $r['grades'][$sid];
         }
         array_push($line, round($r['total'], 2), $r['average'] === null ? '' : round($r['average'], 2), $r['subjects_taken']);
         $rows[] = $line;
     }
     $name = preg_replace('/[^A-Za-z0-9]+/', '-', (string) $data['class']) . '-' . str_replace('/', '-', $session) . "-term$term";
-    sheet_download("results-$name.csv", $header, $rows);
+    sheet_excel("results-$name.xlsx", $header, $rows);
 }

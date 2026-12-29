@@ -1683,3 +1683,167 @@ CREATE TABLE IF NOT EXISTS term_grading (
   kept_by VARCHAR(150) NOT NULL DEFAULT '',
   PRIMARY KEY (session, term)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Categories of School Expenses and Other income, the category of an expense, and other income
+-- (the same tables as in includes/money-lines.php). The expenses table itself is not changed. The starting list of categories is
+-- added by the page the first time it is opened.
+
+CREATE TABLE IF NOT EXISTS money_categories (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  kind VARCHAR(10) NOT NULL,
+  name VARCHAR(60) NOT NULL,
+  code VARCHAR(20) NOT NULL DEFAULT '',
+  status TINYINT NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_name (kind, name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS expense_category_lines (
+  expense_id INT NOT NULL PRIMARY KEY,
+  category_id INT NOT NULL,
+  set_by INT NULL,
+  set_at DATETIME NOT NULL,
+  KEY idx_category (category_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS other_income (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  description VARCHAR(255) NOT NULL,
+  payer VARCHAR(150) NOT NULL DEFAULT '',
+  amount DECIMAL(14,2) NOT NULL,
+  session VARCHAR(30) NOT NULL,
+  term TINYINT NOT NULL,
+  `date` DATE NOT NULL,
+  note TEXT NULL,
+  category_id INT NULL,
+  created_by INT NULL,
+  updated_by INT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_term (session, term),
+  KEY idx_date (`date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Which line in School Expenses belongs to which month of Payroll (the same table as in includes/payroll-expenses.php).
+
+CREATE TABLE IF NOT EXISTS payroll_expenses (
+  month DATE NOT NULL,
+  kind VARCHAR(10) NOT NULL,
+  expense_id INT NULL,
+  amount DECIMAL(14,2) NOT NULL DEFAULT 0,
+  basis VARCHAR(10) NOT NULL DEFAULT '',
+  made_by INT NULL,
+  made_at DATETIME NOT NULL,
+  PRIMARY KEY (month, kind),
+  KEY idx_expense (expense_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Payments of school services (breakfast, lunch, shuttle, IEP, shadow teacher), one row each, also the cancelled ones
+-- (the same table as in includes/service-pay.php). The tables of the services themselves are not changed.
+
+CREATE TABLE IF NOT EXISTS service_payments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  form_key VARCHAR(64) NULL,
+  kind VARCHAR(20) NOT NULL,
+  item_id INT NOT NULL,
+  student_id INT NOT NULL,
+  family_payment_id INT NULL,
+  amount DECIMAL(14,2) NOT NULL,
+  method VARCHAR(30) NOT NULL DEFAULT '',
+  paid_on DATE NULL,
+  reference VARCHAR(100) NOT NULL DEFAULT '',
+  note VARCHAR(255) NOT NULL DEFAULT '',
+  recorded_by INT NULL,
+  recorded_by_name VARCHAR(150) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL,
+  voided_at DATETIME NULL,
+  voided_by_name VARCHAR(150) NULL,
+  void_reason VARCHAR(255) NULL,
+  UNIQUE KEY uq_service_payments_form (form_key),
+  KEY idx_service_payments_item (kind, item_id),
+  KEY idx_service_payments_family (family_payment_id),
+  KEY idx_service_payments_student (student_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Sign-ups for school services made by a parent, who may take them back on the same day (the same table as in includes/service-signup.php).
+
+CREATE TABLE IF NOT EXISTS service_parent_signups (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  kind VARCHAR(20) NOT NULL,
+  item_id INT NOT NULL,
+  student_id INT NOT NULL,
+  parent_id INT NOT NULL,
+  details TEXT NULL,
+  created_at DATETIME NOT NULL,
+  cancelled_at DATETIME NULL,
+  KEY idx_service_parent_signups_item (kind, item_id),
+  KEY idx_service_parent_signups_parent (parent_id, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- The second phone number of a parent (My details in the parent portal; the same table as in includes/parent-details.php).
+
+CREATE TABLE IF NOT EXISTS parent_details (
+  parent_id INT NOT NULL PRIMARY KEY,
+  phone2 VARCHAR(30) NOT NULL DEFAULT '',
+  updated_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Links sent to parents who change their own email address (the same table as in includes/parent-details.php).
+
+CREATE TABLE IF NOT EXISTS parent_email_changes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  parent_id INT NOT NULL,
+  old_email VARCHAR(255) NOT NULL DEFAULT '',
+  new_email VARCHAR(255) NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  state VARCHAR(10) NOT NULL DEFAULT 'waiting',
+  created_at DATETIME NOT NULL,
+  expires_at DATETIME NOT NULL,
+  UNIQUE KEY uq_token (token_hash),
+  KEY idx_parent (parent_id, state),
+  KEY idx_old (old_email(100))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Parents who ask the school to link their child (the same table as in includes/parent-requests.php).
+
+CREATE TABLE IF NOT EXISTS parent_child_requests (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  parent_id INT NOT NULL,
+  child_name VARCHAR(200) NOT NULL,
+  admission_no VARCHAR(60) NOT NULL,
+  relationship VARCHAR(20) NOT NULL,
+  status VARCHAR(12) NOT NULL DEFAULT 'waiting',
+  student_id INT NULL DEFAULT NULL,
+  decided_by VARCHAR(150) NULL DEFAULT NULL,
+  decided_at DATETIME NULL DEFAULT NULL,
+  created_at DATETIME NOT NULL,
+  KEY idx_parent (parent_id, status),
+  KEY idx_status (status, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Which document each file of an application is, the interview day, the email to the family and the student it became
+-- (the same tables as in includes/application-documents.php). The tables applications and application_uploads are not changed.
+
+CREATE TABLE IF NOT EXISTS application_document_kinds (
+  upload_id INT NOT NULL PRIMARY KEY,
+  kind VARCHAR(30) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS application_extra (
+  ref VARCHAR(190) NOT NULL PRIMARY KEY,
+  interview_at DATETIME NULL,
+  interview_note VARCHAR(300) NOT NULL DEFAULT '',
+  interview_by VARCHAR(150) NOT NULL DEFAULT '',
+  sent_mail_at DATETIME NULL,
+  student_id INT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Pupils marked absent (ABS) for a test or exam (the same table as in includes/mark-absent.php). The marks themselves are not changed.
+
+CREATE TABLE IF NOT EXISTS mark_absences (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  subject_id INT NOT NULL,
+  assessment_id INT NOT NULL,
+  session VARCHAR(16) NOT NULL,
+  term INT NOT NULL,
+  marked_by VARCHAR(150) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL,
+  UNIQUE KEY uq_box (student_id, subject_id, assessment_id, session, term),
+  KEY idx_term (session, term),
+  KEY idx_type (assessment_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

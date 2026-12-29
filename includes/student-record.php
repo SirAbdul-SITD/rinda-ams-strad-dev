@@ -152,13 +152,24 @@ if (!function_exists('student_record_save')) {
         return [$v, ''];
     }
 
+    /** A saved value the way Edit Student sends it back when nobody touched the box. */
+    function student_field_was(array $student, string $col): string
+    {
+        $was = student_text((string) ($student[$col] ?? ''), STUDENT_FIELDS[$col][2] === 'long');
+        // An old birth date in another shape cannot be shown in the date box: an empty box changes nothing.
+        return STUDENT_FIELDS[$col][2] === 'dob' ? student_dob_iso($was) : $was;
+    }
+
     /** update-student-info.php of both portals: saves what Edit Student sent and answers with JSON. */
     function student_record_save(PDO $pdo): void
     {
-        $say = static function (bool $ok, string $message, int $code = 200, string $field = '', array $saved = []): void {
+        $say = static function (bool $ok, string $message, int $code = 200, string $field = '', array $more = []) use ($pdo): void {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack(); // refused: nothing is kept
+            }
             header('Content-Type: application/json; charset=utf-8');
             http_response_code($code);
-            echo json_encode(['success' => $ok, 'message' => $message] + ($field !== '' ? ['field' => $field] : []) + ($saved ? ['saved' => $saved] : []));
+            echo json_encode(['success' => $ok, 'message' => $message] + ($field !== '' ? ['field' => $field] : []) + $more);
             exit;
         };
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -173,26 +184,30 @@ if (!function_exists('student_record_save')) {
             $say(false, 'Unknown student.', 400);
         }
         try {
-            $st = $pdo->prepare('SELECT * FROM students WHERE admission_no = ? LIMIT 1');
+            $pdo->beginTransaction();
+            $st = $pdo->prepare('SELECT * FROM students WHERE admission_no = ? LIMIT 1 FOR UPDATE'); // two people saving at once wait for each other
             $st->execute([trim($no)]);
             $old = $st->fetch(PDO::FETCH_ASSOC);
             if (!$old) {
                 $say(false, 'Student not found.', 404);
             }
-            $set = [];
+            $set = $was = [];
+            $seen = is_array($_POST['was'] ?? null) ? $_POST['was'] : [];
             foreach (STUDENT_FIELDS as $col => [$label, , $kind]) {
                 // A field the form does not send keeps what is saved.
                 if (!isset($_POST[$col]) || !is_string($_POST[$col]) || !array_key_exists($col, $old)) {
                     continue;
                 }
                 $new = student_text($_POST[$col], $kind === 'long');
-                $was = student_text((string) $old[$col], $kind === 'long');
-                if ($kind === 'dob' && ($iso = student_dob_iso($was)) !== $was) {
-                    // An old date in another shape cannot be shown in the date box: an empty box changes nothing.
-                    $was = $iso;
+                $now = student_field_was($old, $col);
+                $opened = isset($seen[$col]) && is_string($seen[$col]) ? student_text($seen[$col], $kind === 'long') : $now;
+                $was[$col] = $new === $now ? $now : $opened; // what the page compares with from now on
+                if ($new === $now || $new === $opened) {
+                    continue; // nothing to save, or not touched on this page: what somebody else saved meanwhile stays
                 }
-                if ($new === $was) {
-                    continue;
+                if ($opened !== $now) {
+                    $say(false, $label . ' was changed by someone else while this page was open' . ($kind === 'class' ? '' : ($now === '' ? ': it is empty now' : ', to "' . mb_strimwidth($now, 0, 120, '...') . '"'))
+                        . '. Press Save again to use what is in the box here.', 409, $col, ['now' => $now]);
                 }
                 if ($kind === 'class') {
                     $cls = $pdo->prepare('SELECT 1 FROM classes WHERE id = ? AND status = 1');
@@ -213,11 +228,15 @@ if (!function_exists('student_record_save')) {
                 $pdo->prepare('UPDATE students SET ' . implode(', ', array_map(static fn($c) => "`$c` = ?", array_keys($set))) . ' WHERE id = ? LIMIT 1')
                     ->execute(array_merge(array_values($set), [(int) $old['id']]));
             }
+            $pdo->commit();
             if (isset($set['class_id']) && (int) $old['class_id'] !== $set['class_id']) {
                 require_once __DIR__ . '/parent-notify.php';
                 child_notice($pdo, 'child_class', (int) $old['id'], 'Class changed', '{name} is now in {class}.', 'Your child\'s class has changed.', 'dashboard/student.php?admission_no={no}', 'class' . (int) $old['id']);
             }
-            $say(true, 'Student info updated successfully.', 200, '', $set); // $set: a corrected phone number is shown as it was saved
+            foreach ($set as $col => $v) {
+                $was[$col] = student_field_was($set, $col);
+            }
+            $say(true, 'Student info updated successfully.', 200, '', ['saved' => $set, 'was' => $was]); // saved: a corrected phone number is shown as it was saved
         } catch (Throwable $e) {
             error_log('update-student-info: ' . $e->getMessage());
             $say(false, 'Update failed. Please try again.', 500);

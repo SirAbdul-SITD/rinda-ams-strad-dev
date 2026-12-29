@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save'])) {
     $in['status'] = (string) ($_POST['status'] ?? $old['status'] ?? '1') === '0' ? 0 : 1;
 
     if ($old) {
-        $errors = array_merge($errors, parent_edit_errors($pdo, $old, $in));
+        $errors = array_merge($errors, parent_edit_changed($old, $in, $_POST['seen'] ?? null), parent_edit_errors($pdo, $old, $in));
     }
     if ($in['role'] !== '' && !in_array($in['role'], $roles, true) && $in['role'] !== trim((string) ($old['role'] ?? ''))) {
         $in['role'] = 'Parent';
@@ -80,6 +80,7 @@ if (!$parent) {
     header('Location: parents.php');
     exit;
 }
+$seen = parent_edit_stamp($parent); // the parent can correct their own details in the parent portal
 // After a failed save, show what was typed
 if ($errors && isset($in)) {
     $parent = array_merge($parent, $in);
@@ -106,6 +107,7 @@ rinda_ui_menu();
           <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
           <input type="hidden" name="parent_id" value="<?= (int) $parent_id ?>">
           <input type="hidden" name="save" value="1">
+          <input type="hidden" name="seen" value="<?= $seen ?>">
           <div class="card-body">
             <div class="form-row">
               <div class="form-group col-md-6">

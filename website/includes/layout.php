@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/lead-check.php';
 
 const SITE_NAV = [
     'features' => ['Features', 'features.php'],
@@ -86,6 +87,7 @@ function site_footer(): void
     <div>
       <h2>Talk to us</h2>
       <a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a>
+      <?php if ($wa = site_whatsapp()): ?><a href="<?= e($wa[1]) ?>" rel="noopener">WhatsApp <?= e($wa[0]) ?></a><?php endif; ?>
       <a href="contact.php">Send a message</a>
       <a href="contact.php?topic=demo">Book a demo</a>
       <a href="<?= e(SITE_DEMO) ?>">Try the demo</a>
@@ -137,27 +139,37 @@ function contact_form(string $topic = 'general'): void
     }
     $_SESSION['site_form_time'] = time();
     $sent = $_GET['sent'] ?? '';
+    // After a refused message without scripts: what was typed, and what is wrong with it.
+    $was = $sent === '0' ? (array) ($_SESSION['site_back'] ?? []) : [];
+    unset($_SESSION['site_back']);
+    $typed = (array) ($was['typed'] ?? []);
+    $wrong = (array) ($was['problems'] ?? []);
+    $topic = isset($topics[$typed['topic'] ?? '']) ? $typed['topic'] : $topic;
+    // What goes inside a field's tag, and the line under it.
+    $in = static fn(string $f): string => (isset($wrong[$f]) ? ' class="bad" aria-invalid="true"' : '') . ' aria-describedby="wrong-' . $f . '"';
+    $val = static fn(string $f): string => ' value="' . e($typed[$f] ?? '') . '"';
+    $say = static fn(string $f): string => '<span class="wrong" id="wrong-' . $f . '" data-wrong="' . $f . '">' . e($wrong[$f] ?? '') . '</span>';
     ?>
-<form class="lead-form" method="post" action="contact-submit.php" novalidate>
+<form class="lead-form" id="send" method="post" action="contact-submit.php" novalidate>
   <?php if ($sent === '1'): ?>
     <div class="form-alert ok" role="status">Thank you! Your message is on its way. We'll reply within one working day.</div>
   <?php elseif ($sent === '0'): ?>
-    <div class="form-alert err" role="alert">Sorry, we couldn't send that. Please check the form and try again, or email <a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a>.</div>
+    <div class="form-alert err" role="alert"><?= e($was['message'] ?? 'Sorry, we couldn\'t send that. Please check the form and try again.') ?> You can also email <a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a>.</div>
   <?php endif; ?>
   <div class="form-alert" data-msg role="status" aria-live="polite"></div>
   <input type="hidden" name="csrf" value="<?= e($_SESSION['site_csrf']) ?>">
   <input type="hidden" name="back" value="<?= e(basename($_SERVER['SCRIPT_NAME'] ?? 'contact.php')) ?>">
   <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
   <div class="grid2">
-    <label class="field"><span>Your name *</span><input name="name" required maxlength="120" autocomplete="name" placeholder="e.g. Amina Bello"></label>
-    <label class="field"><span>Email *</span><input name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@school.com"></label>
-    <label class="field"><span>Phone / WhatsApp</span><input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+234 …"></label>
-    <label class="field"><span>School name *</span><input name="school" required maxlength="160" autocomplete="organization" placeholder="Your school"></label>
+    <label class="field"><span>Your name *</span><input name="name" required maxlength="120" autocomplete="name" placeholder="e.g. Amina Bello"<?= $val('name') . $in('name') ?>><?= $say('name') ?></label>
+    <label class="field"><span>Email *</span><input name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@school.com"<?= $val('email') . $in('email') ?>><?= $say('email') ?></label>
+    <label class="field"><span>Phone / WhatsApp</span><input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+234 …"<?= $val('phone') . $in('phone') ?>><?= $say('phone') ?></label>
+    <label class="field"><span>School name *</span><input name="school" required maxlength="160" autocomplete="organization" placeholder="Your school"<?= $val('school') . $in('school') ?>><?= $say('school') ?></label>
     <label class="field"><span>Your role</span>
       <select name="role">
         <option value="">Choose one</option>
         <?php foreach (['Proprietor / owner', 'Head teacher / principal', 'School administrator', 'Bursar / accountant', 'Teacher', 'Parent', 'Other'] as $r): ?>
-          <option><?= e($r) ?></option>
+          <option<?= ($typed['role'] ?? '') === $r ? ' selected' : '' ?>><?= e($r) ?></option>
         <?php endforeach; ?>
       </select>
     </label>
@@ -165,7 +177,7 @@ function contact_form(string $topic = 'general'): void
       <select name="students">
         <option value="">Choose one</option>
         <?php foreach (['Under 100', '100 – 300', '300 – 700', '700 – 1,500', 'More than 1,500', 'Several schools'] as $r): ?>
-          <option><?= e($r) ?></option>
+          <option<?= ($typed['students'] ?? '') === $r ? ' selected' : '' ?>><?= e($r) ?></option>
         <?php endforeach; ?>
       </select>
     </label>
@@ -177,7 +189,7 @@ function contact_form(string $topic = 'general'): void
       <?php endforeach; ?>
     </select>
   </label>
-  <label class="field"><span>Message *</span><textarea name="message" required maxlength="4000" rows="5" placeholder="Tell us a little about your school and what you'd like Rinda to do for you."></textarea></label>
+  <label class="field"><span>Message *</span><textarea name="message" required maxlength="4000" rows="5" placeholder="Tell us a little about your school and what you'd like Rinda to do for you."<?= $in('message') ?>><?= e($typed['message'] ?? '') ?></textarea><?= $say('message') ?></label>
   <button class="btn" type="submit"><span class="lbl">Send message</span></button>
   <p class="small muted">We only use your details to reply to you. See our <a href="privacy.php">privacy note</a>.</p>
 </form>

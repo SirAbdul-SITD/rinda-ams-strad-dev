@@ -8,11 +8,18 @@
 //   application_values($pdo, $SCH, $post, ...)    the answers as they are saved
 
 require_once __DIR__ . '/school-info.php';
+require_once __DIR__ . '/application-rules.php';
 
 if (!function_exists('application_questions')) {
     function application_h($v): string
     {
         return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+    }
+
+    /** In the demo, beside every "we have sent": '' in a real school. */
+    function application_demo_words(): string
+    {
+        return function_exists('demo_quiet') && demo_quiet() ? ' This is the demo: no email or SMS really leaves.' : '';
     }
 
     /** A value of app_settings, or '' (also when that table is not there yet). */
@@ -54,6 +61,7 @@ if (!function_exists('application_questions')) {
     /**
      * The questions: column of `applications` => [step, words on the form, kind, must be answered, words in messages].
      * In the parent portal nothing is asked about the parents: the school knows the account.
+     * What must be answered below is the starting choice; the school's own is in Settings > Admissions (application-rules.php).
      */
     function application_questions(PDO $pdo, array $SCH, bool $portal): array
     {
@@ -117,7 +125,16 @@ if (!function_exists('application_questions')) {
                 "pickup_number$i" => ["pickup$i", 'Contact number', 'tel', $i === 1, "Pickup person $i, contact number"],
             ];
         }
-        return $q;
+        $rules = application_rules($pdo, $SCH);
+        application_second_parent($rules['second_parent']);
+        return application_rules_apply($q, $rules);
+    }
+
+    /** The rule for the second parent (must | ask | no), as application_questions() found it. */
+    function application_second_parent(?string $set = null): string
+    {
+        static $now = 'ask';
+        return $now = $set ?? $now;
     }
 
     /** The step of the form a question is on: 1 = the child, 2 = everybody else. */
@@ -147,6 +164,7 @@ if (!function_exists('application_questions')) {
     function application_typed(array $questions, array $post): array
     {
         $in = [];
+        $post = application_parents_post($questions, $post, application_second_parent());
         foreach ($questions as $name => $q) {
             $v = $post[$name] ?? '';
             $in[$name] = is_string($v) && empty($post[$q[0] . '_none']) ? trim(str_replace("\r\n", "\n", $v)) : '';
@@ -161,6 +179,7 @@ if (!function_exists('application_questions')) {
      */
     function application_check(PDO $pdo, array $questions, array $post, array $saved = [], int $step = 0): ?array
     {
+        $post = application_parents_post($questions, $post, application_second_parent());
         $in = application_typed($questions, $post);
         $limits = application_limits($pdo);
         if ($step !== 1 && isset($questions['father_firstName']) && !empty($post['father_none']) && !empty($post['mother_none'])) {
@@ -175,7 +194,7 @@ if (!function_exists('application_questions')) {
             if ($v === '') {
                 if ($q[3]) {
                     return [$name, (is_array($q[2]) || in_array($q[2], ['class', 'state'], true) ? 'Please choose: ' : 'Please fill in: ') . $label
-                        . (in_array($q[0], ['father', 'mother'], true) ? ', or tick "No details for this parent"' : '') . '.'];
+                        . (in_array($q[0], ['father', 'mother'], true) && application_second_parent() === 'ask' ? ', or tick "No details for this parent"' : '') . '.'];
                 }
                 continue;
             }
@@ -303,11 +322,15 @@ if (!function_exists('application_questions')) {
      *   hidden   hidden fields to send along
      *   draft    save the answers at every step (needs an application that has been started)
      *   keep     name under which this browser tab remembers unsent answers, or ''
-     *   docs     how many documents were sent already
+     *   ref      the reference, when the documents are sent in the form: always on the admissions site,
+     *            in the parent portal only when the school requires a document
+     *   upload   fields to send along with every document
+     *   start    true when "Next" on the first step starts the application on the server (it then has no reference yet)
      *   status   address of the status page
      */
     function application_form_html(PDO $pdo, array $SCH, array $o): string
     {
+        require_once __DIR__ . '/application-documents.php';
         $h = 'application_h';
         $portal = !empty($o['portal']);
         $saved = $o['saved'] ?? [];
@@ -322,36 +345,57 @@ if (!function_exists('application_questions')) {
             }
             return $out . '</div>';
         };
-        $steps = $portal ? ['child' => "Child's details", 'people' => 'Emergency and pickup', 'terms' => 'Terms and conditions']
-            : ['child' => "Child's details", 'people' => 'Parents', 'documents' => 'Documents', 'terms' => 'Terms and conditions'];
+        $hasDocs = (!$portal || !empty($o['start']) || isset($o['ref'])) && application_documents_asked($pdo, $SCH);
+        $groups = array_column($questions, 0);
+        $steps = ['child' => "Child's details", 'people' => $portal ? 'Emergency and pickup' : 'Parents', 'documents' => 'Documents', 'terms' => 'Terms and conditions'];
 
         $body = ['child' => $group('child')];
 
         $people = '';
         if (!$portal) {
-            $people .= '<p>The details of one parent or guardian are enough. Tick the box of the other one if you have no details.</p>';
+            $second = application_second_parent();
             $given = static fn(string $k): bool => $value("{$k}_firstName") . $value("{$k}_lastName") . $value("{$k}_number") . $value("{$k}_email") !== '';
+            $one = !$given('father') && $given('mother') ? 'mother' : 'father';
+            $people .= $second === 'must' ? '<p>Please give the details of both parents or guardians.</p>'
+                : ($second === 'no' ? '<fieldset class="app-one"><legend>Your details</legend><p>The details of one parent or guardian are enough. Who are you?</p>'
+                : '<p>The details of one parent or guardian are enough. Tick the box of the other one if you have no details.</p>');
+            if ($second === 'no') {
+                foreach (['father' => 'Father or guardian', 'mother' => 'Mother or guardian'] as $k => $title) {
+                    $people .= '<div class="custom-control custom-radio"><input type="radio" class="custom-control-input" id="one_' . $k . '" name="one_parent" value="' . $k . '"' . ($one === $k ? ' checked' : '') . '>'
+                        . '<label class="custom-control-label" for="one_' . $k . '">' . $title . '</label></div>';
+                }
+                $people .= '</fieldset>';
+            }
             foreach (['father' => ['Father or guardian', 'mother'], 'mother' => ['Mother or guardian', 'father']] as $k => [$title, $other]) {
-                $none = !$given($k) && $given($other);
+                $none = $second === 'no' ? $one !== $k : !$given($k) && $given($other);
                 $people .= "<fieldset class=\"app-parent\" id=\"$k\"><legend>$title</legend>"
-                    . '<div class="custom-control custom-checkbox mb-3"><input type="checkbox" class="custom-control-input" id="' . $k . '_none" name="' . $k . '_none" value="1"' . ($none ? ' checked' : '') . '>'
-                    . '<label class="custom-control-label" for="' . $k . '_none">No details for this parent</label><div class="invalid-feedback" id="' . $k . '_none_msg"></div></div>'
+                    . ($second === 'must' ? '' : '<div class="custom-control custom-checkbox mb-3"' . ($second === 'no' ? ' hidden' : '') . '><input type="checkbox" class="custom-control-input" id="' . $k . '_none" name="' . $k . '_none" value="1"' . ($none ? ' checked' : '') . '>'
+                    . '<label class="custom-control-label" for="' . $k . '_none">No details for this parent</label><div class="invalid-feedback" id="' . $k . '_none_msg"></div></div>')
                     . '<div class="app-parent-fields">' . $group($k) . '</div></fieldset>';
             }
         }
-        $people .= '<fieldset id="emergency"><legend>Emergency contact</legend><p>The person to call when we cannot reach ' . ($portal ? 'you' : 'the parents') . '.</p>' . $group('emergency') . '</fieldset>'
-            . '<fieldset id="pickup"><legend>Who may pick the child up</legend>';
-        foreach ([1, 2, 3] as $i) {
-            $people .= '<p class="mb-2"><strong>Person ' . $i . ($i > 1 ? ' <small class="text-muted">(if you like)</small>' : '') . '</strong></p>' . $group("pickup$i", 'col-md-4');
+        if (in_array('emergency', $groups, true)) {
+            $people .= '<fieldset id="emergency"><legend>Emergency contact</legend><p>The person to call when we cannot reach ' . ($portal ? 'you' : 'the parents') . '.</p>' . $group('emergency') . '</fieldset>';
         }
-        $body['people'] = $people . '</fieldset>';
+        $pickup = '';
+        foreach ([1, 2, 3] as $i) {
+            if (in_array("pickup$i", $groups, true)) {
+                $free = !$questions["pickup_name$i"][3];
+                $pickup .= '<p class="mb-2"><strong>Person ' . $i . ($free ? ' <small class="text-muted">(if you like)</small>' : '') . '</strong></p>' . $group("pickup$i", 'col-md-4');
+            }
+        }
+        $people .= $pickup === '' ? '' : '<fieldset id="pickup"><legend>Who may pick the child up</legend>' . $pickup . '</fieldset>';
+        if ($people === '') {
+            unset($steps['people']); // the school asks nothing here
+        } else {
+            $body['people'] = $people;
+        }
 
-        if (!$portal) {
-            $docs = (int) ($o['docs'] ?? 0);
-            $body['documents'] = application_documents_list()
-                . ($docs ? '<p><strong>' . ($docs === 1 ? '1 document has' : "$docs documents have") . ' been sent already.</strong> You do not need to send ' . ($docs === 1 ? 'it' : 'them') . ' again.</p>' : '')
-                . '<div id="my-dropzone" class="dropzone"><div class="dz-message needsclick"><i class="fe fe-upload fe-24" aria-hidden="true"></i><p class="mt-2 mb-0">Drop files here or tap to choose them</p></div></div>'
-                . '<p class="text-muted mt-2">Pictures or PDF files, up to 15 MB each. You can also add them later from the application status page.</p>';
+        if ($hasDocs) {
+            $body['documents'] = '<p>' . (in_array('must', application_documents_asked($pdo, $SCH), true) ? 'Documents marked with * must be sent before you can finish. ' : 'Send what you have now. ')
+                . 'You can add more later from ' . ($portal ? 'the page of this application' : 'the status page') . '.</p>' . application_documents_html($pdo, $SCH, (string) ($o['ref'] ?? ''), 'upload.php', $o['upload'] ?? []);
+        } else {
+            unset($steps['documents']);
         }
         $body['terms'] = application_terms_html()
             . '<p>Please check that what you wrote is correct. Press "Finish" to send the application, or "Previous" to go back and change something.</p>'
@@ -362,32 +406,27 @@ if (!function_exists('application_questions')) {
         foreach ($steps as $k => $title) {
             $n++;
             $head .= '<li class="' . ($n === 1 ? 'current' : 'disabled') . '"><a href="#step-' . $k . '" data-step="' . ($n - 1) . '"><span class="step-of">Step ' . $n . ' of ' . count($steps) . ': </span><span class="number">' . $n . '.</span> ' . $h($title) . '</a></li>';
-            $sections .= '<section class="app-step" id="step-' . $k . '" aria-label="' . $h($title) . '"' . ($n > 1 ? ' hidden' : '') . '>' . $body[$k] . '</section>';
+            $sections .= '<section class="app-step" id="step-' . $k . '" aria-label="' . $h($title) . '"' . ($n > 1 ? ' hidden' : '') . (['child' => ' data-draft="1"', 'people' => ' data-draft="2"'][$k] ?? '') . '>' . $body[$k] . '</section>';
         }
         $hidden = '';
         foreach ($o['hidden'] ?? [] as $k => $v) {
             $hidden .= '<input type="hidden" name="' . $h($k) . '" value="' . $h($v) . '">';
         }
-        $config = json_encode(['draft' => !empty($o['draft']), 'keep' => (string) ($o['keep'] ?? ''), 'status' => (string) ($o['status'] ?? 'application-status.php')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
-        $modal = static fn(string $id, string $title, string $text): string => '<div class="modal fade" id="' . $id . '" tabindex="-1" role="dialog" aria-labelledby="' . $id . 'Title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered" role="document"><div class="modal-content">'
-            . '<div class="modal-header justify-content-center"><h5 class="modal-title text-center" id="' . $id . 'Title">' . $title . '</h5></div><div class="modal-body">' . $text . '</div>'
-            . '<div class="modal-footer"><a href="' . $h($o['status'] ?? 'application-status.php') . '" class="btn btn-primary w-100 app-status-link">View application status</a></div></div></div></div>';
+        $config = json_encode(['draft' => !empty($o['draft']) || !empty($o['start']), 'start' => !empty($o['start']), 'portal' => $portal, 'demo' => application_demo_words(), 'keep' => (string) ($o['keep'] ?? ''), 'status' => (string) ($o['status'] ?? 'application-status.php')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        $statusUrl = $h($o['status'] ?? 'application-status.php');
+        // Shown in place of the form once it is sent (or was sent before, in another window).
+        $sent = '<section class="app-sent" id="appSent" tabindex="-1" aria-live="polite" hidden><h2 id="sentTitle">Application sent</h2><p id="sentIntro">Thank you. The school has your application.</p>'
+            . '<div class="app-ref"><span>Your reference number</span><strong id="sentRef"></strong></div><p id="sentKeep"></p>'
+            . '<div class="app-pay" id="sentPay" hidden><p>Next, please pay the application fee of <strong>&#8358;<span id="amount"></span></strong> to ' . $h($SCH['bank_sentence'] ?? 'the school')
+            . '. This fee is not returned.</p></div><div class="app-nav"><a href="#" class="btn btn-secondary" id="sentDocs" hidden>Add the documents</a><a href="' . $statusUrl . '" class="btn btn-primary app-status-link">See my application</a></div></section>';
 
         return application_form_css()
             . '<form id="applicationForm" class="app-form" action="save-application.php" method="post" novalidate>' . $hidden
             . '<div class="wizard"><div class="steps"><ul>' . $head . '</ul></div><div class="app-steps">' . $sections . '</div></div>'
             . '<p class="app-note text-muted" id="appNote" role="status"></p>'
             . '<div class="app-nav"><button type="button" class="btn btn-secondary" id="appPrev" hidden>Previous</button><button type="button" class="btn btn-primary" id="appNext">Next</button></div></form>'
-            . $modal('successModal', 'Application sent', 'Your application was sent. Next, please pay the application fee of &#8358;<span id="amount"></span>, which is not returned, to ' . $h($SCH['bank_sentence'] ?? 'the school') . '.<p class="mt-3 mb-0">Your reference number is <strong id="sentRef"></strong>.</p>')
-            . $modal('errorModal', 'This application was sent before', 'You have sent this application already. Please make sure to pay the application fee. You can see how far it is on the status page.')
+            . $sent
             . '<script>window.APPLICATION_FORM = ' . $config . ';</script>' . application_form_js();
-    }
-
-    function application_documents_list(): string
-    {
-        return "<p class=\"mb-1\">Please send these documents:</p><ul class=\"app-docs\"><li>Child's immunisation card</li><li>Child's passport photograph</li><li>Child's past result sheet</li><li>Child's birth certificate</li>"
-            . "<li>Child's health records (only from a government or government accredited hospital)</li><li>Passport photograph of each parent or guardian</li><li>Office ID card of each parent or guardian</li>"
-            . "<li>Driver's licence or international passport of each parent or guardian</li></ul>";
     }
 
     function application_terms_html(): string
@@ -419,19 +458,20 @@ HTML;
   .app-form .step-of { display: none; }
   .app-form fieldset { min-width: 0; margin: 0 0 1.5rem; padding: 0; border: 0; }
   .app-form legend { width: auto; margin: 0 0 .5rem; font-size: 1.125rem; font-weight: 600; }
-  .app-form .app-terms, .app-form .app-docs { padding-left: 1.5rem; }
+  .app-form .app-terms { padding-left: 1.5rem; }
   .app-form .app-terms { list-style: decimal; }
   .app-form .app-terms li { margin-bottom: .5rem; }
-  .app-form .app-docs { list-style: disc !important; margin-bottom: 1rem; }
-  .app-form .app-docs li { display: list-item; }
   .app-form .invalid-feedback.is-on { display: block; }
   .app-form .custom-control-input { display: block; }
   .app-form textarea { min-height: 64px; }
-  .app-form .dropzone { text-align: center; }
   .app-nav { display: flex; justify-content: flex-end; gap: .75rem; }
   .app-note { min-height: 1.5rem; margin: .5rem 0; }
   .app-note.is-bad { color: #b42318 !important; font-weight: 500; }
-  .app-form [hidden], .app-nav [hidden] { display: none !important; }
+  .app-form [hidden], .app-nav [hidden], .app-sent[hidden], .app-sent [hidden] { display: none !important; }
+  .app-sent:focus { outline: 0; }
+  .app-ref { margin: 1rem 0; padding: 1rem; border: 2px dashed var(--accent-line); border-radius: 12px; background: var(--accent-subtle); }
+  .app-ref span { display: block; color: var(--text-2); }
+  .app-ref strong { font-size: 1.25rem; overflow-wrap: anywhere; user-select: all; }
   @media (max-width: 767.98px) {
     .app-form .steps ul { flex-wrap: wrap; }
     .app-form .wizard > .steps > ul > li.current { order: -1; flex: 0 0 100%; }
@@ -476,7 +516,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* Opens the step the question is on and puts the message under it. */
   function wrong(id, text) {
     var el = document.getElementById(id), step = el && steps.indexOf(el.closest('.app-step'));
-    if (!el || step < 0) { say(text, true); return; }
+    if (!el || step < 0) { say(text + (el || !id ? '' : ' Please open this page again: the school has changed the form.'), true); return; }
     if (step !== now) show(step, true);
     mark(el, text);
     el.scrollIntoView({ block: 'center' });
@@ -507,12 +547,27 @@ document.addEventListener('DOMContentLoaded', function () {
       mark(el, p);
       if (p && !first) first = [el.id, p];
     });
+    if (!first && steps[now].id === 'step-documents') {
+      if (window.APPLICATION_UPLOADS > 0) { say('A file is still being sent. Please wait a moment.', true); return false; }
+      var doc = steps[now].querySelector('.app-file[data-must]:not(.is-sent)');
+      if (doc) { docMissing(doc.id, 'Please send this document.'); return false; }
+    }
     var f = document.getElementById('father_none'), m = document.getElementById('mother_none');
     if (f && steps[now].contains(f) && f.checked && m.checked) { mark(m, 'Please give the details of at least one parent or guardian.'); first = ['mother_none', 'Please give the details of at least one parent or guardian.']; }
     var ok = document.getElementById('acceptTerms');
     if (steps[now].contains(ok) && !ok.checked) first = ['acceptTerms', 'Please tick this box before you send the application.'];
     if (first) wrong(first[0], first[1]);
     return !first;
+  }
+  function docMissing(id, text) {
+    var box = document.getElementById(id), step = box && steps.indexOf(box.closest('.app-step'));
+    if (!box) { say(text + ' Please open this page again: the school has changed the form.', true); return; }
+    if (step !== now) show(step, true);
+    var m = box.querySelector('.app-file-msg');
+    m.textContent = text;
+    m.classList.add('is-bad');
+    box.scrollIntoView({ block: 'center' });
+    box.focus({ preventScroll: true });
   }
   function skip(box) {
     box.closest('.app-parent').querySelector('.app-parent-fields').hidden = box.checked;
@@ -522,6 +577,19 @@ document.addEventListener('DOMContentLoaded', function () {
     skip(box);
     box.addEventListener('change', function () { skip(box); mark(document.getElementById('father_none'), ''); mark(document.getElementById('mother_none'), ''); });
   });
+  /* The school asks for one parent only: the other part is put away. */
+  function onlyOne() {
+    var one = form.querySelector('input[name="one_parent"]:checked');
+    if (!one) return;
+    ['father', 'mother'].forEach(function (k) {
+      var box = document.getElementById(k + '_none');
+      box.checked = k !== one.value;
+      document.getElementById(k).hidden = box.checked;
+      skip(box);
+    });
+  }
+  form.querySelectorAll('input[name="one_parent"]').forEach(function (r) { r.addEventListener('change', onlyOne); });
+  onlyOne();
   form.addEventListener('input', function (e) { if (e.target.classList.contains('is-invalid')) mark(e.target, ''); });
 
   /* In the parent portal the answers stay in this browser tab until they are sent. */
@@ -552,22 +620,53 @@ document.addEventListener('DOMContentLoaded', function () {
       .then(function (r) { free(); done(r); }, function () { free(); failed(); });
     function free() { busy = false; next.disabled = prev.disabled = false; }
   }
+  function finished(r, before) {
+    form.hidden = true;
+    document.querySelectorAll('.app-intro').forEach(function (e) { e.hidden = true; });
+    if (before) {
+      document.getElementById('sentTitle').textContent = 'This application was sent before';
+      document.getElementById('sentIntro').textContent = 'You have sent this application already. You do not need to send it again.';
+    }
+    document.getElementById('amount').textContent = r.amount || '';
+    document.getElementById('sentPay').hidden = !r.amount;
+    document.getElementById('sentRef').textContent = r.ref || '';
+    document.querySelector('#appSent .app-ref').hidden = !r.ref;
+    document.getElementById('sentKeep').textContent = r.mail_to ? 'We have sent this number and what to do next to ' + r.mail_to + '.' + (set.demo || '')
+      : (r.ref ? 'Please write this number down or take a picture of this page. We could not send it to you by email, and you need it to follow the application.' : '');
+    if (r.status_page) document.querySelectorAll('.app-status-link').forEach(function (a) { a.href = r.status_page; });
+    var docs = document.getElementById('sentDocs');
+    if (r.docs_page) { docs.href = r.docs_page; docs.hidden = false; }
+    var box = document.getElementById('appSent');
+    box.hidden = false;
+    box.scrollIntoView({ block: 'start' });
+    window.scrollBy(0, -80);
+    box.focus({ preventScroll: true });
+  }
   function refused(r) {
-    if (r.code === 'already_submitted') { $('#errorModal').modal({ backdrop: 'static', keyboard: false }); return; }
+    if (r.code === 'already_submitted') { finished(r, true); return; }
+    if (r.token) window.CSRF_TOKEN = r.token;
     var text = r.message || 'Your application could not be sent. Please try again.';
-    if (r.field) wrong(r.field, text); else say(text, true);
+    if (r.field && r.field.indexOf('doc_') === 0) docMissing(r.field, text);
+    else if (r.field) wrong(r.field, text); else say(text, true);
   }
   next.addEventListener('click', function () {
     if (busy || !stepIsFine()) return;
     say('');
     if (now < steps.length - 1) {
-      if (!set.draft || !steps[now].querySelector('.form-control')) { show(now + 1); return; }
-      send({ draft: now + 1 }, function (r) {
+      if (!set.draft || !steps[now].dataset.draft) { show(now + 1); return; }
+      send({ draft: steps[now].dataset.draft }, function (r) {
         if (!r.success) { refused(r); return; }
+        if (r.ref && !form.querySelector('input[name="ref"]')) { // the application has a number from now on
+          var ref = document.createElement('input');
+          ref.type = 'hidden'; ref.name = 'ref'; ref.value = r.ref;
+          form.appendChild(ref);
+          try { sessionStorage.removeItem(set.keep); set.keep = ''; history.replaceState(null, '', 'apply.php?ref=' + encodeURIComponent(r.ref)); } catch (e) { }
+        }
         steps[now].querySelectorAll('.form-control').forEach(function (el) { el.dataset.was = el.value.trim(); });
         show(now + 1);
-        say('Your answers are saved. You can close this page and go on later with your reference number.');
+        say(set.portal ? 'Your answers are saved. You can close this page and go on later from your list of applications.' : 'Your answers are saved. You can close this page and go on later with your reference number.');
       }, function () {
+        if (set.start && !form.querySelector('input[name="ref"]')) { say('Your answers could not be saved. Please check your connection and try again.', true); return; }
         show(now + 1);
         say('Your answers could not be saved just now. Please check your connection and keep this page open.', true);
       });
@@ -576,10 +675,7 @@ document.addEventListener('DOMContentLoaded', function () {
     send({}, function (r) {
       if (!r.success) { refused(r); return; }
       try { if (set.keep) sessionStorage.removeItem(set.keep); } catch (e) { }
-      document.getElementById('amount').textContent = r.amount || '';
-      document.getElementById('sentRef').textContent = r.ref || '';
-      if (r.status_page) document.querySelectorAll('.app-status-link').forEach(function (a) { a.href = r.status_page; });
-      $('#successModal').modal({ backdrop: 'static', keyboard: false });
+      finished(r, false);
     }, function () { say('Your application could not be sent. Please check your connection and try again. Your answers are still here.', true); });
   });
   prev.addEventListener('click', function () { if (!busy) { say(''); show(now - 1); } });

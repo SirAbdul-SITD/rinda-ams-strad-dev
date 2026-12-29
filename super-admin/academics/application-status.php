@@ -96,14 +96,27 @@ foreach ($groups as $title => $answers) {
 }
 $groups = array_filter($groups);
 
-// Documents the applicant uploaded on the admissions form.
+// Documents the applicant uploaded on the admissions form, with their names (older ones have none), and the interview.
+require_once __DIR__ . '/../../includes/application-documents.php';
 $docs = [];
 try {
-  $dq = $pdo->prepare('SELECT id, filename, create_datetime FROM application_uploads WHERE ref = ? ORDER BY id');
-  $dq->execute([$ref]);
-  $docs = $dq->fetchAll(PDO::FETCH_ASSOC);
+  $docs = application_documents($pdo, (string) $app['ref']);
 } catch (PDOException $e) {
   error_log('application documents: ' . $e->getMessage());
+}
+$missing = in_array($status, ['Admitted', 'Rejected'], true) ? [] : application_documents_missing($pdo, $SCH, (string) $app['ref']);
+$extra = application_extra($pdo, (string) $app['ref']);
+$interviewAt = (string) ($extra['interview_at'] ?? '');
+// The passport photo can become the picture of the student, once the child is admitted.
+$photo = application_photo($docs);
+$studentId = $photo && $status === 'Admitted' ? application_student($pdo, $app) : 0;
+$studentHasPhoto = false;
+if ($studentId) {
+  require_once __DIR__ . '/../../includes/person-picture.php';
+  $st = $pdo->prepare('SELECT photo FROM students WHERE id = ?');
+  $st->execute([$studentId]);
+  $student = $st->fetch(PDO::FETCH_ASSOC);
+  $studentHasPhoto = person_photo((string) $student['photo']) !== '';
 }
 ?>
 <!doctype html>
@@ -214,6 +227,8 @@ try {
                   <?php endif; ?>
                   <a class="btn btn-outline-primary" href="update-application-status.php?ref=<?= $h(rawurlencode((string) $app['ref'])) ?>">Change status</a>
                 </div>
+              <?php else: ?>
+                <div class="phead-actions"><a class="btn btn-primary" href="add_parent.php?application=<?= $h(rawurlencode((string) $app['ref'])) ?>"><i class="fe fe-user-plus" aria-hidden="true"></i>Add the parents</a></div>
               <?php endif; ?>
             </div>
 
@@ -221,10 +236,42 @@ try {
               <p class="h5 mb-2"><i class="fe fe-check-circle mr-1" aria-hidden="true"></i> <span></span></p>
               <div class="btn-row">
                 <a class="btn btn-primary" data-to="student.php?admission_no=">Open profile</a>
-                <a class="btn btn-secondary" data-to="manage_parents.php?id=">Add or link parent</a>
+                <a class="btn btn-secondary" data-to="add_parent.php?application=<?= $h(rawurlencode((string) $app['ref'])) ?>&amp;student_id=">Add the parents</a>
                 <a class="btn btn-secondary" href="applications.php">All applications</a>
               </div>
             </div>
+
+            <?php if ($photo && ($studentId || $canAdmit)): // while the child is not admitted yet it waits, hidden, for "Grant admission" ?>
+              <section class="block" id="usePhoto"<?= $studentId ? '' : ' hidden' ?>>
+                <header class="block-head"><h2>Picture of the student</h2></header>
+                <div class="block-body d-flex flex-wrap align-items-center" style="gap:1rem">
+                  <?php if (preg_match('/\.(jpe?g|png|webp|gif)$/i', (string) $photo['filename'])): ?><img src="application-file.php?id=<?= (int) $photo['id'] ?>" alt="Passport photo sent by the family" style="width:88px;height:108px;object-fit:cover;border-radius:var(--r-md);border:1px solid var(--border)"><?php endif; ?>
+                  <div style="flex:1 1 16rem">
+                    <p class="mb-2"><?= $studentHasPhoto ? 'The student already has a picture. You can put this passport photo in its place.' : "The family sent this passport photo. Use it as the student's picture?" ?></p>
+                    <button type="button" class="btn btn-<?= $studentHasPhoto ? 'secondary' : 'primary' ?>" id="usePhotoButton">Use this photo</button>
+                  </div>
+                </div>
+              </section>
+            <?php endif; ?>
+
+            <?php if (in_array($status, ['Submitted', 'Paid'], true)): ?>
+              <section class="block" id="interview">
+                <header class="block-head"><h2>Interview</h2><?php if ($interviewAt !== ''): ?><span class="badge badge-info"><?= $h(application_interview_words($interviewAt)) ?></span><?php endif; ?></header>
+                <div class="block-body">
+                  <form id="interviewForm" novalidate>
+                    <input type="hidden" name="ref" value="<?= $h($app['ref']) ?>"><input type="hidden" name="was" value="<?= $h($interviewAt) ?>">
+                    <div class="row">
+                      <div class="col-sm-6 col-lg-3 form-group"><label for="ivDate">Day</label><input type="date" class="form-control" id="ivDate" name="date" min="<?= date('Y-m-d') ?>" value="<?= $h(substr($interviewAt, 0, 10)) ?>" required></div>
+                      <div class="col-sm-6 col-lg-3 form-group"><label for="ivTime">Time</label><input type="time" class="form-control" id="ivTime" name="time" value="<?= $h(substr($interviewAt, 11, 5) ?: '09:00') ?>" required></div>
+                      <div class="col-lg-6 form-group"><label for="ivNote">Note for the family <span class="text-muted">(if you like)</span></label><input type="text" class="form-control" id="ivNote" name="note" maxlength="300" value="<?= $h($extra['interview_note'] ?? '') ?>" placeholder="What to bring, or who to ask for"></div>
+                    </div>
+                    <div class="custom-control custom-checkbox mb-3"><input type="checkbox" class="custom-control-input" id="ivTell" name="tell" value="1" checked><label class="custom-control-label" for="ivTell">Tell the family<?= trim((string) $app['email']) !== '' ? ' (email to ' . $h($app['email']) . ')' : '' ?></label></div>
+                    <div class="btn-row"><button type="submit" class="btn btn-primary"><?= $interviewAt !== '' ? 'Change the interview' : 'Set the interview' ?></button>
+                    <?php if ($interviewAt !== ''): ?><button type="button" class="btn btn-secondary" id="ivRemove">Remove the interview</button><?php endif; ?></div>
+                  </form>
+                </div>
+              </section>
+            <?php endif; ?>
 
             <?php foreach ($groups as $title => $answers): ?>
               <section class="block">
@@ -242,6 +289,7 @@ try {
             <section class="block" id="applicationDocuments">
               <header class="block-head"><h2>Documents</h2></header>
               <div class="block-body">
+                <?php if ($missing): ?><p><strong>Still missing:</strong> <?= $h(implode(', ', $missing)) ?>.</p><?php endif; ?>
                 <?php if (!$docs): ?>
                   <p class="text-muted mb-0">The applicant has not uploaded any documents.</p>
                 <?php else: ?>
@@ -249,7 +297,7 @@ try {
                     <?php foreach ($docs as $i => $d): ?>
                       <li class="mb-2">
                         <span class="fe fe-file mr-2"></span>
-                        <a href="application-file.php?id=<?= (int) $d['id'] ?>" target="_blank" rel="noopener">Document <?= $i + 1 ?> (<?= htmlspecialchars(strtoupper(pathinfo((string) $d['filename'], PATHINFO_EXTENSION)), ENT_QUOTES, 'UTF-8') ?>)</a>
+                        <a href="application-file.php?id=<?= (int) $d['id'] ?>" target="_blank" rel="noopener"><?= $h($d['name'] ?: 'Document ' . ($i + 1)) ?> (<?= htmlspecialchars(strtoupper(pathinfo((string) $d['filename'], PATHINFO_EXTENSION)), ENT_QUOTES, 'UTF-8') ?>)</a>
                         <small class="text-muted ml-2"><?= htmlspecialchars(date('j M Y, g:ia', strtotime((string) $d['create_datetime'])), ENT_QUOTES, 'UTF-8') ?></small>
                         <a class="small ml-2" href="application-file.php?id=<?= (int) $d['id'] ?>&amp;download=1">Download</a>
                       </li>
@@ -295,6 +343,36 @@ try {
     });
     $('#link_button').on('click', function () { grant(''); });
 
+    // The passport photo becomes the student's picture.
+    $('#usePhotoButton').on('click', function () { usePhoto(''); });
+    function usePhoto(replace) {
+      var button = $('#usePhotoButton').prop('disabled', true);
+      $.ajax({ url: 'application-photo.php', type: 'POST', data: { ref: <?= json_encode((string) $app['ref'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, replace: replace }, dataType: 'json' }).done(function (r) {
+        button.prop('disabled', false);
+        if (r.success) { button.closest('.block-body').find('p').text(r.message); button.remove(); rindaToast(r.message, 'good'); }
+        else if (r.code === 'has_photo') { if (confirm(r.message)) usePhoto('1'); }
+        else rindaToast(r.message, 'bad');
+      }).fail(failed(button));
+    }
+    // The day of the interview.
+    $('#interviewForm').on('submit', function (e) { e.preventDefault(); interview($(this).serialize(), $(this).find('[type=submit]')); });
+    $('#ivRemove').on('click', function () {
+      if (confirm('Remove the interview day?' + ($('#ivTell').prop('checked') ? ' The family will be told.' : ''))) interview($('#interviewForm').serialize() + '&do=remove', $(this));
+    });
+    function interview(data, button) {
+      button.prop('disabled', true);
+      $.ajax({ url: 'application-interview.php', type: 'POST', data: data, dataType: 'json' }).done(function (r) {
+        rindaToast(r.message, r.success ? 'good' : 'bad');
+        if (r.success) setTimeout(function () { location.reload(); }, 1500); else button.prop('disabled', false);
+      }).fail(failed(button));
+    }
+    function failed(button) {
+      return function (x) {
+        button.prop('disabled', false);
+        rindaToast((x.responseJSON && x.responseJSON.message) || 'The request did not go through. Check your connection and try again.', 'bad');
+      };
+    }
+
     function grant(extra) {
       var button = $('#link_button').prop('disabled', true).addClass('is-busy');
       $.ajax({ url: 'grant-admission.php', type: 'POST', data: $('.update_form').serialize() + extra, dataType: 'json' }).done(function (r) {
@@ -304,9 +382,11 @@ try {
           var done = $('#admitDone').prop('hidden', false);
           done.find('p span').text(r.message);
           done.find('[data-to^="student"]').attr('href', 'student.php?admission_no=' + encodeURIComponent(r.admission_no));
-          done.find('[data-to^="manage"]').attr('href', 'manage_parents.php?id=' + Number(r.id));
+          done.find('[data-to^="add_parent"]').attr('href', function () { return this.dataset.to + Number(r.id); }); // filled from this application
           $('.phead .badge').attr('class', 'badge badge-success ml-1').text('Admitted');
           $('.phead p').last().remove();
+          if (document.getElementById('usePhoto')) document.getElementById('usePhoto').hidden = false;
+          $('#interview').remove();
           window.scrollTo(0, 0);
         } else if (r.code === 'possible_duplicate') {
           if (confirm(r.message)) { grant('&allow_duplicate=1'); return; }

@@ -154,7 +154,7 @@
                             <td><?= htmlspecialchars((string) $penalty['description']) ?></td>
                             <td>&#8358;<?= number_format((float) $penalty['amount'], 2) ?><?php if (!empty($penalty['payroll_month'])): ?><div class="small text-muted">From <?= htmlspecialchars($penalty['payroll_month']) ?> pay</div><?php endif; ?></td>
                             <td><?= date('M d, Y', strtotime($penalty['date'])) ?></td>
-                            <td><span class="penalty-status <?= htmlspecialchars((string) $statusClass, ENT_QUOTES, 'UTF-8') ?>"><?= ucfirst($penalty['status']) ?></span>
+                            <td><span class="penalty-status <?= htmlspecialchars((string) $statusClass, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(hr_penalty_word((string) $penalty['status'])) ?></span>
                             </td>
                           </tr>
                         <?php endforeach; ?>

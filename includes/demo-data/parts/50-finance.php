@@ -416,7 +416,44 @@ return static function (DemoBuilder $d): void {
         $spent('Printing of examination papers', 1000 * mt_rand(150, 210), $mid(9));
     }
     usort($spend, static fn($a, $b) => $a['date'] <=> $b['date']);
+    foreach ($spend as $i => &$row) {
+        $row = ['id' => $i + 1] + $row;
+    }
+    unset($row);
     $d->insert('expenses', $spend);
+
+    // Their categories (a few lines are left without one), and what came in besides the fees
+    require_once __DIR__ . '/../../money-lines.php';
+    $cats = $catOf = $lines = [];
+    foreach (['expense', 'income'] as $kind) {
+        foreach (money_book($kind)['start'] as $code => $name) {
+            $cats[] = ['id' => count($cats) + 1, 'kind' => $kind, 'name' => $name, 'code' => is_string($code) ? $code : ''];
+            $catOf[$kind][$name] = count($cats);
+        }
+    }
+    $d->insert('money_categories', $cats);
+    $d->insert('app_settings', [['name' => 'money_categories_made', 'value' => '1']]);
+    $find = ['salaries' => 'Salaries and pension', 'Electricity' => 'Electricity and water', 'Borehole' => 'Electricity and water', 'Diesel' => 'Fuel and diesel', 'Fuel' => 'Fuel and diesel', 'Internet' => 'Internet and phone',
+        'Painting' => 'Repairs and maintenance', 'Repair' => 'Repairs and maintenance', 'Plumbing' => 'Repairs and maintenance', 'Cleaning' => 'Cleaning', 'Food' => 'Food and kitchen', 'Exercise books' => 'Books and stationery',
+        'First aid' => 'Health and first aid', 'reagents' => 'Books and stationery', 'Excursion' => 'Events and trips', 'sports day' => 'Events and trips', 'Prize-giving' => 'Events and trips', 'examination papers' => 'Printing and exams'];
+    foreach ($spend as $row) {
+        foreach ($find as $word => $name) {
+            if (stripos($row['description'], $word) !== false) {
+                $lines[] = ['expense_id' => $row['id'], 'category_id' => $catOf['expense'][$name], 'set_by' => $by, 'set_at' => $row['create_datetime']];
+                break;
+            }
+        }
+    }
+    $d->insert('expense_category_lines', $lines);
+    $came = [];
+    foreach ($terms as $t) {
+        foreach ([[2, 'School hall for a wedding', 'Hall hire, Saturday', 150000.0, 'Hall and field rent'], [5, 'Football field, community league', 'League committee', 80000.0, 'Hall and field rent'], [6, 'Library books', 'Old students', 250000.0, 'Donations'], [8, 'Workbooks sold to parents', '', 96500.0, 'Book sales']] as [$week, $what, $from, $sum, $cat]) {
+            if (($day = $shift($t['start'], $week * 7 + 1)) <= $yesterday) {
+                $came[] = ['description' => $what, 'payer' => $from, 'amount' => $sum, 'session' => $t['session'], 'term' => $t['term'], 'date' => $day, 'category_id' => $catOf['income'][$cat], 'created_by' => $by, 'created_at' => "$day 10:15:00"];
+            }
+        }
+    }
+    $d->insert('other_income', $came);
 
     // ---- School shop ----
     $at = $terms[0]['start'] . ' 08:30:00';
@@ -426,13 +463,20 @@ return static function (DemoBuilder $d): void {
     }
     $d->insert('product_categories', $rows);
     $products = [];
-    foreach ([['Primary shirt', 'White short-sleeved shirt with the school badge. Sizes 4 to 12.', 6500, 64, 1], ['Primary pinafore', 'Navy blue pinafore, knee length. Sizes 4 to 12.', 9500, 38, 1], ['Navy shorts', 'Hard-wearing shorts with an elastic back. Sizes 4 to 12.', 5500, 41, 1],
-        ['Secondary blazer', 'Lined navy blazer with an embroidered badge.', 24500, 4, 1], ['School cardigan', 'Warm navy cardigan for the harmattan months.', 11000, 22, 1], ['School tie', 'Striped tie, ready knotted for primary pupils.', 2500, 73, 1],
-        ['House vest', 'Sports vest in red, blue, green or yellow. Tell us the house when you collect it.', 4000, 55, 2], ['School tracksuit', 'Two-piece tracksuit for games and cold mornings.', 15500, 3, 2], ['Sports socks, pair', 'White ankle socks with cushioned soles.', 1200, 90, 2],
-        ['English workbook, primary', 'Reading and grammar practice for the year.', 3500, 47, 3], ['Mathematics workbook, primary', 'Practice questions with answers at the back.', 3500, 0, 3], ['Junior secondary atlas', 'Colour maps of Nigeria, Africa and the world.', 7800, 16, 3],
-        ['Exercise books, pack of 12', 'Eighty-leaf ruled books with the school cover.', 4800, 120, 4], ['Mathematical set', 'Compass, divider, protractor, set squares and ruler.', 2200, 34, 4], ['Pens, box of 10', 'Blue ballpoint pens.', 1500, 5, 4],
-        ['School backpack', 'Padded straps, two pockets and a name label.', 18500, 0, 5], ['Water bottle', 'Leak-proof 600 ml bottle.', 3800, 27, 5], ['PE cap', 'Cotton cap with the school badge.', 2800, 31, 5]] as $i => [$name, $text, $cost, $left, $group]) {
-        $products[$i + 1] = ['id' => $i + 1, 'name' => $name, 'description' => $text, 'price' => $cost, 'quantity_available' => $left, 'category_id' => (string) $group, 'image_url' => null];
+    // Our own drawings. Copies in the uploads folder are shown, so a visitor who deletes a product loses its picture only until the next reset.
+    $drawn = __DIR__ . '/../files/shop/';
+    $shown = __DIR__ . '/../../../uploads/shop/';
+    $picture = static function (string $key) use ($drawn, $shown): ?string {
+        $file = "demo-$key.webp";
+        return is_file($shown . $file) || (is_file($drawn . $file) && (is_dir($shown) || @mkdir($shown, 0755, true)) && @copy($drawn . $file, $shown . $file)) ? $file : null;
+    };
+    foreach ([['Primary shirt', 'White short-sleeved shirt with the school badge. Sizes 4 to 12.', 6500, 64, 1, 'shirt'], ['Primary pinafore', 'Navy blue pinafore, knee length. Sizes 4 to 12.', 9500, 38, 1, 'pinafore'], ['Navy shorts', 'Hard-wearing shorts with an elastic back. Sizes 4 to 12.', 5500, 41, 1, 'shorts'],
+        ['Secondary blazer', 'Lined navy blazer with an embroidered badge.', 24500, 4, 1, 'blazer'], ['School cardigan', 'Warm navy cardigan for the harmattan months.', 11000, 22, 1, 'cardigan'], ['School tie', 'Striped tie, ready knotted for primary pupils.', 2500, 73, 1, 'tie'],
+        ['House vest', 'Sports vest in red, blue, green or yellow. Tell us the house when you collect it.', 4000, 55, 2, 'vest'], ['School tracksuit', 'Two-piece tracksuit for games and cold mornings.', 15500, 3, 2, 'tracksuit'], ['Sports socks, pair', 'White ankle socks with cushioned soles.', 1200, 90, 2, 'socks'],
+        ['English workbook, primary', 'Reading and grammar practice for the year.', 3500, 47, 3, 'english'], ['Mathematics workbook, primary', 'Practice questions with answers at the back.', 3500, 0, 3, 'maths'], ['Junior secondary atlas', 'Colour maps of Nigeria, Africa and the world.', 7800, 16, 3, 'atlas'],
+        ['Exercise books, pack of 12', 'Eighty-leaf ruled books with the school cover.', 4800, 120, 4, 'exercise'], ['Mathematical set', 'Compass, divider, protractor, set squares and ruler.', 2200, 34, 4, 'mathset'], ['Pens, box of 10', 'Blue ballpoint pens.', 1500, 5, 4, 'pens'],
+        ['School backpack', 'Padded straps, two pockets and a name label.', 18500, 0, 5, 'bag'], ['Water bottle', 'Leak-proof 600 ml bottle.', 3800, 27, 5, 'bottle'], ['PE cap', 'Cotton cap with the school badge.', 2800, 31, 5, 'cap']] as $i => [$name, $text, $cost, $left, $group, $key]) {
+        $products[$i + 1] = ['id' => $i + 1, 'name' => $name, 'description' => $text, 'price' => $cost, 'quantity_available' => $left, 'category_id' => (string) $group, 'image_url' => $picture($key)];
     }
     $d->insert('products', $products);
 

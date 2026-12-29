@@ -58,11 +58,14 @@ return [
             ['label' => 'Application', 'href' => 'dashboard/application.php', 'icon' => 'file-plus',
              'match' => ['dashboard/applications.php', 'dashboard/apply.php', 'dashboard/application-status.php']],
             ['label' => 'Help & Support', 'href' => 'dashboard/support.php', 'icon' => 'life-buoy'],
+            ['label' => 'Link a child', 'href' => 'dashboard/link-child.php', 'icon' => 'user-plus'],
+            ['label' => 'My details', 'href' => 'dashboard/my-details.php', 'icon' => 'user'],
             ['label' => 'Change Password', 'href' => 'change-password.php', 'icon' => 'lock'],
         ]],
     ],
 
     'user' => [
+        ['label' => 'My details', 'href' => 'dashboard/my-details.php', 'icon' => 'user'],
         ['label' => 'Change password', 'href' => 'change-password.php', 'icon' => 'lock'],
     ],
     'logout' => 'logout.php',

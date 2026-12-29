@@ -8,6 +8,8 @@
 require_once __DIR__ . '/hr.php';
 require_once __DIR__ . '/staff-files.php';
 require_once __DIR__ . '/notices.php';
+require_once __DIR__ . '/activity-log.php';
+require_once __DIR__ . '/password-again.php';
 
 if (!function_exists('hr_self_record')) {
 
@@ -86,12 +88,24 @@ if (!function_exists('hr_self_record')) {
             if ($new['account_number'] === null) {
                 return 'An account number has 10 digits. Please check it and try again.';
             }
+            if ($new['account_number'] === trim((string) $staff['account_number'])) { // only typed with spaces
+                unset($new['account_number']);
+            }
         }
         if (isset($new['mobile_number'])) {
             $dup = $pdo->prepare('SELECT 1 FROM staffs WHERE mobile_number = ? AND id <> ? LIMIT 1');
             $dup->execute([$new['mobile_number'], $staffId]);
             if ($dup->fetchColumn()) {
                 return 'That mobile number is already used by another staff member.';
+            }
+        }
+        // Pay goes to this account: somebody else at an open computer must not change it.
+        $bank = array_intersect_key($new, ['bank_name' => 1, 'account_name' => 1, 'account_number' => 1]);
+        if ($bank) {
+            $wrong = password_again_problem($pdo, $staffId, $post['bank_password'] ?? '', 'bank',
+                'Please type your password to change your bank details. Nothing was saved yet.', 'or ask the school office to change your bank details');
+            if ($wrong !== '') {
+                return $wrong;
             }
         }
         if (is_array($photo) && ($photo['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
@@ -104,7 +118,11 @@ if (!function_exists('hr_self_record')) {
             $pdo->prepare('UPDATE staffs SET ' . implode(', ', array_map(fn($f) => "$f = ?", array_keys($new))) . ' WHERE id = ?')
                 ->execute([...array_values($new), $staffId]);
             // Pay goes to this account, so a stolen login must not go unseen. Never the numbers.
-            $what = array_filter(['bank' => array_intersect_key($new, ['bank_name' => 1, 'account_name' => 1, 'account_number' => 1]) ? 'bank details' : '',
+            if ($bank) {
+                $portal = ($_SESSION['portal'] ?? '') === 'admin' ? 'admin' : 'staffs';
+                activity_log($pdo, $portal, $staffId, trim($staff['first_name'] . ' ' . $staff['last_name']), 'Own bank details changed', 'profile/edit_profile.php', bank_change_words($staff, $bank));
+            }
+            $what = array_filter(['bank' => $bank ? 'bank details' : '',
                 'email' => isset($new['email']) ? 'email address' : '',
                 'phone' => ($new['mobile_number'] ?? '') !== '' && $new['mobile_number'] !== preg_replace('/(?!^\+)[^\d]/', '', trim((string) $staff['mobile_number'])) ? 'phone number' : '']);
             if ($what) {

@@ -2,12 +2,15 @@
 /**
  * Add Parent, the same page in super-admin/academics and admin/academics: add_parent.php loads settings.php and
  * then this file. It saves through register_parent.php (parent_register in parent-record.php).
- * ?student_id=.. (from a student's parents page): the new parent is linked to that child as well.
+ * Children are chosen on the same page (parent-children.php) and linked in the same save.
+ * ?student_id=.. (from a student's parents page): that child is chosen already.
+ * ?application=.. (super-admin only): the father and the mother of an accepted application (parent-from-application.php).
  */
 declare(strict_types=1);
 
 require_once __DIR__ . '/student-record.php';
 require_once __DIR__ . '/parent-record.php';
+require_once __DIR__ . '/parent-children.php';
 require_once __DIR__ . '/ui.php';
 
 $portalDir = dirname((string) $_SERVER['SCRIPT_FILENAME'], 2);
@@ -17,6 +20,23 @@ if (!empty($_GET['student_id'])) {
   $st->execute([(int) $_GET['student_id']]);
   $for = $st->fetch(PDO::FETCH_ASSOC) ?: null;
 }
+$app = null;
+$appNote = '';
+if (basename($portalDir) === 'super-admin' && is_string($_GET['application'] ?? null) && $_GET['application'] !== '') { // the admin portal has no applications
+  require_once __DIR__ . '/parent-from-application.php';
+  $app = parent_application($pdo, $_GET['application'], $for ? (int) $for['id'] : 0);
+  if (!$app) {
+    $appNote = 'That application was not found. You can still type the details below.';
+  } elseif (!$app['admitted']) {
+    $appNote = 'This application is not accepted yet. Grant admission first, then add the parents from it.';
+    $app = null;
+  } elseif (!$app['child']) {
+    $appNote = 'The student record of this application was not found by name and date of birth. Please choose the child below.';
+  }
+}
+$picked = $for ? parent_child_rows($pdo, [(int) $for['id']]) : ($app && $app['child'] ? [$app['child']] : []);
+$picked = array_map(static fn($k) => array_diff_key($k, ['parent_ids' => 1]), array_values($picked));
+$json = static fn($v): string => json_encode($v, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
 $h = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 ?>
 <!doctype html>
@@ -32,6 +52,7 @@ $h = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8')
   <link rel="stylesheet" href="../css/daterangepicker.css">
   <link rel="stylesheet" href="../css/app-light.css">
   <?php rinda_ui_head(); ?>
+  <?= parent_child_css() ?>
 </head>
 
 <body class="vertical light">
@@ -50,18 +71,27 @@ $h = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8')
               </div>
             </div>
 
-            <div class="alert alert-danger" id="addError" role="alert" hidden><span></span> <a class="alert-link" hidden></a></div>
+            <?php if ($app && !empty($_SESSION['parent_flash'])): ?>
+              <div class="alert alert-success" role="status"><?= $h($_SESSION['parent_flash']) . parent_flash_slip((string) $_SESSION['parent_flash']) ?></div>
+              <?php unset($_SESSION['parent_flash']); ?>
+            <?php endif; ?>
+            <?php if ($appNote !== ''): ?><div class="alert alert-info" role="note"><?= $h($appNote) ?></div><?php endif; ?>
+            <?= $app ? parent_application_box($app) : '' ?>
+
 
             <form id="registrationForm" class="card mb-4" novalidate>
               <div class="card-body">
-                <?php if ($for): ?>
-                  <div class="form-row">
-                    <div class="form-group col-md-6">
-                      <label for="relationship">Relationship to <?= $h($for['name']) ?> *</label>
-                      <select id="relationship" name="relationship" class="form-control" required><?= student_options(PARENT_RELATIONS, '', 'Choose') ?></select>
-                    </div>
+                <h2 class="h5"><?= $for || $app ? 'Child' : 'Children' ?></h2>
+                <div class="form-group">
+                  <label for="childFind"><?= $for || $app ? 'Another child of this parent' : 'Find a child by name or admission number' ?></label>
+                  <div class="kid-find">
+                    <input id="childFind" type="search" class="form-control" maxlength="80" autocomplete="off" placeholder="Name or admission number" aria-describedby="childHelp">
+                    <div class="kid-hits" id="childHits" aria-live="polite"></div>
                   </div>
-                <?php endif; ?>
+                  <small class="form-text text-muted" id="childHelp">The parent sees the results, fees and messages of these children. You can also add children later.</small>
+                </div>
+                <div id="childList" class="mb-4"></div>
+                <h2 class="h5">Parent</h2>
                 <div class="form-row">
                   <div class="form-group col-md-6">
                     <label for="firstName">First Name *</label>
@@ -113,7 +143,8 @@ $h = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8')
                 </div>
               </div>
               <div class="card-footer text-right">
-                <a class="btn btn-secondary mr-2" href="<?= $for ? 'manage_parents.php?id=' . (int) $for['id'] : 'parents.php' ?>">Cancel</a>
+                <div class="alert alert-danger text-left" id="addError" role="alert" hidden><span></span> <a class="alert-link" hidden></a> <button type="button" class="btn btn-sm btn-primary mt-2" id="linkThere" hidden></button></div>
+                <a class="btn btn-secondary mr-2" href="<?= $for || $app && $app['child'] ? 'manage_parents.php?id=' . (int) ($for['id'] ?? $app['child']['id']) : 'parents.php' ?>"><?= $app ? 'Close' : 'Cancel' ?></a>
                 <button id="submitBtn" class="btn btn-primary" type="submit"><?= $for ? 'Add and link parent' : 'Add parent' ?></button>
               </div>
             </form>
@@ -136,10 +167,65 @@ $h = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8')
   <script src="../js/jquery.stickOnScroll.js"></script>
   <script src="../js/apps.js"></script>
   <script src="../js/ng-cities.js"></script>
+  <?= parent_child_script() ?>
   <script>
     (function () {
       var form = document.getElementById('registrationForm'), button = document.getElementById('submitBtn'), error = document.getElementById('addError');
-      var childId = <?= $for ? (int) $for['id'] : 0 ?>; // the student to link the new parent to
+      var childId = <?= $for && !$app ? (int) $for['id'] : 0 ?>; // opened from this child's parents page
+      var people = <?= $json($app ? array_map(static fn($p) => ['name' => $p['name'], 'fields' => $p['fields']], $app['people']) : (object) []) ?>, app = <?= $json($app['ref'] ?? '') ?>;
+      var list = document.getElementById('childList'), relations = <?= $json(PARENT_RELATIONS) ?>, there = document.getElementById('linkThere');
+
+      function addChild(k) {
+        if (list.querySelector('[data-child="' + k.id + '"]')) { rindaToast(k.name + ' is chosen already.', 'bad'); return; }
+        var row = document.createElement('div'), text = document.createElement('span'), name = document.createElement('strong'), more = document.createElement('small');
+        row.className = 'kid-row'; row.dataset.child = k.id; row.dataset.name = k.name;
+        name.textContent = k.name; more.textContent = rindaChildText(k); text.append(name, more);
+        var id = document.createElement('input'); id.type = 'hidden'; id.name = 'child[]'; id.value = k.id;
+        var as = document.createElement('select'); as.name = 'child_as[]'; as.id = 'childAs' + k.id; as.className = 'form-control'; as.setAttribute('aria-label', 'Relationship to ' + k.name);
+        as.appendChild(new Option('Relationship *', ''));
+        relations.forEach(function (r) { as.appendChild(new Option(r, r)); });
+        var first = list.querySelector('select'); if (first) { as.value = first.value; } // brothers and sisters: mostly the same
+        var off = document.createElement('button'); off.type = 'button'; off.className = 'btn btn-outline-secondary'; off.setAttribute('aria-label', 'Remove ' + k.name); off.innerHTML = '<i class="fe fe-x" aria-hidden="true"></i>';
+        off.addEventListener('click', function () { row.remove(); label(); });
+        row.append(text, id, as, off); list.appendChild(row); label();
+        return as;
+      }
+      function label() { button.textContent = list.children.length ? 'Add and link parent' : 'Add parent'; }
+      rindaChildSearch(document.getElementById('childFind'), document.getElementById('childHits'), function (k) { var as = addChild(k); if (as) { as.focus(); } });
+      <?= $json($picked) ?>.forEach(addChild);
+
+      // From an application: fill the form with the father or the mother.
+      function fill(as) {
+        var f = people[as].fields;
+        Object.keys(f).forEach(function (n) {
+          var box = form.elements[n]; if (!box) { return; }
+          box.classList.remove('is-invalid');
+          if (box.tagName === 'SELECT') { box.value = ''; [].forEach.call(box.options, function (o) { if (o.value.toLowerCase() === f[n].toLowerCase()) { box.value = o.value; } }); if (n === 'state') { populateCities(box, document.getElementById('city')); } }
+          else { box.value = f[n]; }
+        });
+        list.querySelectorAll('select').forEach(function (s) { s.value = as; });
+        document.querySelectorAll('.app-fill').forEach(function (b) { var on = b.dataset.as === as; b.setAttribute('aria-pressed', on); b.textContent = on ? 'In the form below' : 'Fill the form'; });
+        error.hidden = true;
+      }
+      function linkParent(parent, kids) { // one after the other; stops at the first that does not work
+        return kids.reduce(function (go, k) {
+          return go.then(function () {
+            var d = new FormData(); d.append('id', k.id); d.append('parent_id', parent); d.append('relationship', k.as);
+            return fetch('proccess_link.php', { method: 'POST', body: d }).then(function (r) { return r.json(); }).then(function (r) { if (!r.success) { throw new Error(r.message); } });
+          });
+        }, Promise.resolve());
+      }
+      document.querySelectorAll('.app-fill').forEach(function (b) { b.addEventListener('click', function () { fill(b.dataset.as); form.firstName.focus(); }); });
+      document.querySelectorAll('.app-link').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var kid = list.querySelector('.kid-row'); if (!kid) { rindaToast('Choose the child below first.', 'bad'); return; }
+          if (b.dataset.ask && !confirm(b.dataset.ask)) { return; }
+          b.disabled = true;
+          linkParent(b.dataset.parent, [{ id: kid.dataset.child, as: b.dataset.as }]).then(function () { location.reload(); })
+            .catch(function (e) { b.disabled = false; rindaToast(e.message || 'The link was not saved. Please try again.', 'bad'); });
+        });
+      });
+      var start = document.querySelector('.app-link') ? null : document.querySelector('.app-fill'); if (start) { fill(start.dataset.as); }
       document.getElementById('state').addEventListener('change', function () { populateCities(this, document.getElementById('city')); });
 
       function refuse(text, parent, field) {
@@ -147,9 +233,16 @@ $h = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8')
         error.querySelector('span').textContent = text;
         var link = error.querySelector('a');
         link.hidden = !parent;
+        there.hidden = !(parent && parent.active && list.children.length);
         if (parent) {
-          link.textContent = childId ? 'Link an existing parent instead' : 'Open ' + (parent.name || 'this parent');
-          link.href = childId ? 'manage_parents.php?id=' + childId : 'parent.php?parent_id=' + parent.id;
+          link.textContent = 'Open ' + (parent.name || 'this parent');
+          link.href = 'parent.php?parent_id=' + parent.id;
+          there.textContent = 'Link ' + (list.children.length === 1 ? 'the child' : 'the ' + list.children.length + ' children') + ' to ' + (parent.name || 'this parent') + ' instead';
+          there.onclick = function () {
+            var kids = [].map.call(list.children, function (r) { return { id: r.dataset.child, as: r.querySelector('select').value }; });
+            there.disabled = true;
+            linkParent(parent.id, kids).then(function () { location.href = 'parent.php?parent_id=' + parent.id; }).catch(function (e) { there.disabled = false; rindaToast(e.message || 'The link was not saved. Please try again.', 'bad'); });
+          };
         }
         var box = field && document.getElementById(field);
         if (box) { box.classList.add('is-invalid'); box.focus(); } else { error.scrollIntoView({ block: 'center' }); }
@@ -158,14 +251,20 @@ $h = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8')
       form.addEventListener('input', function (e) { e.target.classList.remove('is-invalid'); });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        var open = [].find.call(list.querySelectorAll('select'), function (x) { return !x.value; });
+        if (open) { refuse('Please choose the relationship to ' + open.closest('.kid-row').dataset.name + '.', null, open.id); return; }
         var empty = [].find.call(form.querySelectorAll('[required]'), function (x) { return !x.value.trim(); });
         if (empty) {
           var name = form.querySelector('label[for="' + empty.id + '"]').textContent.replace(/\s*\*$/, '').toLowerCase();
-          refuse(empty.id === 'relationship' ? 'Please choose the relationship.' : 'Please enter the ' + name + '.', null, empty.id);
+          refuse('Please enter the ' + name + '.', null, empty.id);
           return;
         }
         if (!form.phoneNumber.value.trim() && !form.email.value.trim()) {
           refuse('Please enter a phone number or an email address. The parent signs in with it.', null, 'phoneNumber');
+          return;
+        }
+        if (app && !list.children.length && !confirm('No child is chosen, so this parent will not see any child yet. Add the parent without a child?')) {
+          document.getElementById('childFind').focus();
           return;
         }
         button.disabled = true;
@@ -173,15 +272,8 @@ $h = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8')
         var data = new FormData(form);
         fetch('register_parent.php', { method: 'POST', body: data }).then(function (r) { return r.json(); }).then(function (r) {
           if (!r.success) { refuse(r.message || 'The parent was not saved. Please try again.', r.parent, r.field); return; }
-          if (!childId) { location.href = 'parents.php'; return; } // the list says how the parent signs in
-          var link = new FormData();
-          link.append('id', childId);
-          link.append('parent_id', r.id);
-          link.append('relationship', data.get('relationship'));
-          return fetch('proccess_link.php', { method: 'POST', body: link }).then(function (x) { return x.json(); }).catch(function () { return { success: false }; }).then(function (l) {
-            if (!l.success) { rindaToast('The parent was added but not linked. Use Link existing parent to link them.', 'bad'); }
-            setTimeout(function () { location.href = 'manage_parents.php?id=' + childId; }, l.success ? 0 : 2500);
-          });
+          // the next page says how the parent signs in
+          location.href = app ? 'add_parent.php?application=' + encodeURIComponent(app) + (list.children.length === 1 ? '&student_id=' + list.children[0].dataset.child : '') : (childId ? 'manage_parents.php?id=' + childId : 'parents.php');
         }).catch(function () { refuse('The parent was not saved. Check your connection and try again.'); });
       });
     })();

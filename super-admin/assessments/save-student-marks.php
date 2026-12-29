@@ -110,6 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $response['success'] = true;
             $response['message'] = 'Marks saved successfully.';
         }
+        absent_lift($pdo, $student_id, $subject_id, $assessment_id, $session_id, $term); // a mark takes ABS away
     } else {
         $response['message'] = 'Assessment Type not found.';
     }

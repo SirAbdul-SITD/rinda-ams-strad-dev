@@ -93,20 +93,21 @@ if (!function_exists('fee_open_lines')) {
     }
 
     /**
-     * Shares a sum over the open lines: the oldest invoices first, then the school services it covers in full.
+     * Shares a sum over the open lines: the oldest invoices first, then the school services it covers
+     * in full, then a part of the next one.
      * [index of the line => amount], and under 'left' what could not be placed.
      */
     function fee_family_spread(array $lines, float $sum): array
     {
         $left = (int) round($sum * 100);
         $out = array_fill_keys(array_keys($lines), 0.0);
-        foreach ([true, false] as $invoices) {
+        foreach (['invoices', 'whole services', 'the rest'] as $turn) {
             foreach ($lines as $i => $l) {
-                if (($l['kind'] === 'invoice') !== $invoices || $left <= 0) {
+                if (($l['kind'] === 'invoice') !== ($turn === 'invoices') || $left <= 0 || $out[$i] > 0) {
                     continue;
                 }
                 $owed = (int) round($l['owed'] * 100);
-                $give = $invoices ? min($owed, $left) : ($owed <= $left ? $owed : 0);
+                $give = $turn === 'whole services' ? ($owed <= $left ? $owed : 0) : min($owed, $left);
                 $out[$i] = $give / 100;
                 $left -= $give;
             }

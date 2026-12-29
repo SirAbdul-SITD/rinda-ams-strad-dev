@@ -33,6 +33,9 @@ super-admin/lms/uploads/**
 !super-admin/lms/uploads/**/
 !super-admin/lms/uploads/.htaccess
 
+# Copies of the demo shop's drawings (includes/demo-data/files/shop)
+uploads/shop/demo-*.webp
+
 # Private uploads: HR staff documents and parent application documents stay on
 # the server, never in git. Only the folder guards are tracked.
 uploads/staff-documents/*

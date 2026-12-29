@@ -30,14 +30,16 @@ if (!function_exists('bursar_pages')) {
             'administration/owed.php', 'administration/student-card.php',
             'administration/family-payment.php', 'administration/family-receipt.php', 'administration/debtors.php', 'administration/payment-slips.php', 'administration/payment-slip-file.php',
             'administration/bill-students.php', 'administration/cancel-invoice.php',
-            // Expenses
+            // Expenses and other income
             'administration/expenses.php', 'administration/add-expense.php', 'administration/delete-expense.php',
+            'administration/other-income.php', 'administration/other-income-save.php', 'administration/money-categories.php', 'administration/money-export.php',
             // School services: plans, prices, members and their payments
             'administration/breakfast.php', 'administration/add-breakfast.php', 'administration/update-breakfast.php', 'administration/breakfast-membership.php',
             'administration/lunch.php', 'administration/add-lunch.php', 'administration/update-lunch.php', 'administration/lunch-membership.php',
             'administration/iep.php', 'administration/add-iep.php', 'administration/update-iep.php', 'administration/iep-membership.php',
             'administration/shadow.php', 'administration/add-shadow.php', 'administration/update-shadow.php', 'administration/shadow-membership.php',
             'administration/shuttle.php', 'administration/route.php', 'administration/add-route.php', 'administration/update-route.php', 'administration/shuttle-membership.php',
+            'administration/service-payment.php', 'administration/service-receipt.php',
             'administration/remove-plan.php',
             'administration/islamiyyah-fees.php', 'administration/islamiyyah.php', 'administration/islamiyyah-membership.php',
             // Shop: orders and how they were paid (products, stock and handing over stay with the shop)
@@ -239,6 +241,7 @@ if (!function_exists('bursar_pages')) {
             ['create-invoices.php', 'plus-square', 'Create invoices'],
             ['fees.php', 'layers', 'Fees'],
             ['expenses.php', 'credit-card', 'Expenses'],
+            ['other-income.php', 'trending-up', 'Other income'],
         ];
         $out = array_values(array_filter($all, static fn($a) => bursar_has('administration/' . $a[0])));
         $out[] = ['../shop/orders.php', 'shopping-bag', 'Shop orders'];
@@ -299,7 +302,7 @@ if (!function_exists('bursar_pages')) {
     // ------------------------------------------------------------ salaries under School Expenses
 
     /**
-     * Expenses have no category, so a salary line is known by its words, in the description or the note. This is the
+     * A category is the school's own choice and may be missing, so a salary line is known by its words, in the description or the note. This is the
      * condition for the expenses table. $t: its short name in the query with a dot, or ''.
      */
     function bursar_salary_sql(string $t = ''): string

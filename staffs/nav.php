@@ -48,6 +48,7 @@ return [
              'match' => ['assessments/subjects.php', 'assessments/subject-assessment.php']],
             ['label' => 'Enter marks by pupil', 'href' => 'assessments/classes.php', 'icon' => 'user-check',
              'match' => ['assessments/students.php', 'assessments/student-assessment.php']],
+            ['label' => 'Missing marks', 'href' => 'assessments/missing-marks.php', 'icon' => 'alert-circle'],
             ['heading' => 'Results'],
             ['label' => 'Class remarks', 'href' => 'assessments/class-remarks.php', 'icon' => 'message-square'],
             ['label' => 'Remarks and results', 'href' => 'assessments/add-remarks.php', 'icon' => 'edit-3',
