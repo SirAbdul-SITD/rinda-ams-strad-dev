@@ -226,7 +226,7 @@ rinda_ui_menu();
               <div class="btn-row"><button type="button" class="btn btn-secondary" id="fpAll"<?= (float) $slip['amount'] > $owed ? '' : ' hidden' ?>>Record only <?= $h(fee_money($owed)) ?></button><button type="button" class="btn btn-secondary" id="fpAgain">Share again</button></div></header>
             <?= fee_lines_rows($lines, $in['line']) ?>
             <div class="block-body pt-3">
-              <?php if (array_filter($lines, static fn($l) => $l['kind'] !== 'invoice')): ?><p class="small text-muted mb-2">School services can only be paid in full, so they are ticked only when the money covers them.</p><?php endif; ?>
+              <?php if (array_filter($lines, static fn($l) => $l['kind'] !== 'invoice')): ?><p class="small text-muted mb-2">School services come after the invoices. A service can be paid in part too.</p><?php endif; ?>
               <?php if ($askSame): ?>
                 <div class="custom-control custom-checkbox mb-2"><input type="checkbox" class="custom-control-input" id="same_ok" name="same_ok" value="1" <?= !empty($_POST['same_ok']) ? 'checked' : '' ?>><label class="custom-control-label" for="same_ok">I looked: this is another payment, not recorded yet</label></div>
               <?php endif; ?>

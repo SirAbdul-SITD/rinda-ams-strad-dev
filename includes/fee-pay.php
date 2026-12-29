@@ -157,6 +157,7 @@ if (!function_exists('fee_family_pay')) {
 
         try {
             fee_pay_ensure($pdo);
+            service_pay_ensure($pdo);
             $pdo->beginTransaction();
             $stop = static function (string $m, array $more = []) use ($pdo, $no): array {
                 $pdo->rollBack();
@@ -205,24 +206,21 @@ if (!function_exists('fee_family_pay')) {
                             : $changed(trim((string) $i['type']) . ', ' . fee_term_words($i['session'] . '|' . $i['term']));
                     }
                 } else {
-                    [$table, $col] = fee_service_table($k);
-                    $st = $pdo->prepare("SELECT student_id, status FROM `$table` WHERE id = ? FOR UPDATE");
-                    $st->execute([$id]);
-                    $m = $st->fetch(PDO::FETCH_ASSOC) ?: ['student_id' => 0, 'status' => ''];
-                    $sid = (int) $m['student_id'];
+                    $m = service_row($pdo, $k, $id, true);
+                    $sid = (int) ($m['student_id'] ?? 0);
                     $mine = array_filter($sid ? service_charges($pdo, ['students' => [$sid]]) : [], static fn($c) => $c['kind'] === $k && $c['id'] === $id);
                     if (!($c = reset($mine))) {
                         return $stop('One of the school services is no longer there. Reload the page and try again.');
                     }
                     $what = $c['service'] . ($c['plan'] !== '' ? ': ' . $c['plan'] : '');
-                    if ($kobo($c['owed']) <= 0 || $m['status'] === 'Paid') {
+                    $owed = $kobo($c['owed']);
+                    if ($owed <= 0) {
                         return $changed($what);
                     }
-                    if ($amount !== $kobo($c['owed'])) {
-                        return $stop("$what can only be paid in full: " . fee_money($c['owed']) . '. Nothing was saved.');
+                    if ($amount > $owed) {
+                        return $stop(fee_money($amount / 100) . ' is more than the balance of ' . fee_money($owed / 100) . " on $what, " . fee_term_words($c['session'] . '|' . $c['term']) . '. Nothing was saved.');
                     }
-                    $rows[] = ['kind' => $k, 'id' => $id, 'student_id' => $sid, 'label' => $what, 'session' => $c['session'], 'term' => $c['term'], 'amount' => $amount, 'owed' => $amount,
-                        'total' => $c['amount'], 'before' => $c['paid'], 'status' => $c['status'], 'ref' => ''];
+                    $rows[] = ['kind' => $k, 'id' => $id, 'student_id' => $sid, 'label' => $what, 'session' => $c['session'], 'term' => $c['term'], 'amount' => $amount, 'owed' => $owed, 'row' => $m];
                 }
             }
             // Only children of this parent (or the one child who has none).
@@ -248,9 +246,8 @@ if (!function_exists('fee_family_pay')) {
                     $addPayment->execute([$r['id'], $r['amount'] / 100, $method, $paidOn, $reference, $note, (int) $who['id'], (string) $who['name']]);
                     $paymentId = (int) $pdo->lastInsertId();
                     $setInvoice->execute([$newPaid, $status, (int) $who['id'], $r['id']]);
-                } else { // as the service's own page marks it paid (membership-page.php)
-                    [$table] = fee_service_table($r['kind']);
-                    $pdo->prepare("UPDATE `$table` SET status = 'Paid', paid_amount = ?, payment_date = ? WHERE id = ?")->execute([$r['total'], $paidOn, $r['id']]);
+                } else { // in the history of the service too; 'payment_id' stays empty, that is only for invoices
+                    service_add($pdo, $r['kind'], $r['row'], $r['amount'] / 100, ['family' => $family, 'method' => $method, 'paid_on' => $paidOn, 'reference' => $reference, 'note' => $note], $who);
                 }
                 $kid = $kids[$r['student_id']];
                 $addLine->execute([$family, $r['kind'], $r['id'], $paymentId, $r['student_id'], $kid['student'], $kid['class'], mb_substr($r['label'], 0, 255), $r['session'], $r['term'],
@@ -289,6 +286,7 @@ if (!function_exists('fee_family_pay')) {
         $name = mb_substr((string) $who['name'], 0, 150);
         try {
             fee_pay_ensure($pdo);
+            service_pay_ensure($pdo);
             $pdo->beginTransaction();
             $st = $pdo->prepare('SELECT * FROM fee_family_payments WHERE id = ? FOR UPDATE');
             $st->execute([$id]);
@@ -315,16 +313,16 @@ if (!function_exists('fee_family_pay')) {
                     $status = fee_status_for((float) $i['amount'], $paid, '', $i['status'] === 'Paid (Discounted)' || fee_invoice_discounted($pdo, (int) $i['id']));
                     $pdo->prepare('UPDATE fee_payments SET voided_at = NOW(), voided_by_name = ?, void_reason = ? WHERE id = ?')->execute([$name, $reason, (int) $p['id']]);
                     $pdo->prepare('UPDATE fees_invoices SET paid_amount = ?, status = ?, updated_by = ? WHERE id = ?')->execute([$paid, $status, (int) $who['id'], (int) $i['id']]);
-                } else {
-                    [$table] = fee_service_table((string) $l['kind']);
-                    $m = $pdo->prepare("UPDATE `$table` SET status = 'Unpaid', paid_amount = 0, payment_date = NULL WHERE id = ? AND status = 'Paid'");
-                    $m->execute([(int) $l['item_id']]);
-                    if (!$m->rowCount()) {
-                        continue;
-                    }
+                } elseif (!($m = service_row($pdo, (string) $l['kind'], (int) $l['item_id'], true)) || service_state($m)['paid'] <= 0) {
+                    continue; // the sign-up is gone, or it was set to Unpaid before
                 }
                 // Only what is taken back now gets this reason; a part that was cancelled before keeps its own.
                 $pdo->prepare('UPDATE fee_family_payment_lines SET voided_at = NOW(), voided_by_name = ?, void_reason = ? WHERE id = ?')->execute([$name, $reason, (int) $l['id']]);
+                if ($l['kind'] !== 'invoice') {
+                    $pdo->prepare('UPDATE service_payments SET voided_at = ?, voided_by_name = ?, void_reason = ? WHERE family_payment_id = ? AND kind = ? AND item_id = ? AND voided_at IS NULL')
+                        ->execute([date('Y-m-d H:i:s'), $name, $reason, $id, $l['kind'], (int) $l['item_id']]);
+                    service_take($pdo, (string) $l['kind'], $m, (float) $l['amount']);
+                }
                 $back += (float) $l['amount'];
             }
             $pdo->prepare('UPDATE fee_family_payments SET voided_at = NOW(), voided_by_name = ?, void_reason = ? WHERE id = ?')->execute([$name, $reason, $id]);
@@ -339,17 +337,6 @@ if (!function_exists('fee_family_pay')) {
         activity_log($pdo, (string) $who['portal'], (int) $who['id'], (string) $who['name'], 'Family payment cancelled', 'administration/family-payment.php',
             sprintf('%s from %s, %s taken back: %s', fee_family_number($id), $g['payer_name'], fee_money($back), $reason));
         return ['ok' => true, 'message' => 'The payment is cancelled. ' . fee_money($back) . ' is owed again.'];
-    }
-
-    /** From the page of a school service: it was marked Unpaid, so the family receipt that paid it says cancelled. */
-    function fee_family_service_unpaid(PDO $pdo, string $kind, int $id, string $by): void
-    {
-        try {
-            $pdo->prepare('UPDATE fee_family_payment_lines SET voided_at = NOW(), voided_by_name = ?, void_reason = ? WHERE kind = ? AND item_id = ? AND voided_at IS NULL')
-                ->execute([mb_substr($by, 0, 150), 'Marked as unpaid by the school', $kind, $id]);
-        } catch (Throwable $e) {
-            // no family payment was ever recorded here
-        }
     }
 
     /** One family payment with its 'lines', each with 'void' (null, or when, by and why), and 'counts': what still counts. Null when it is not there. */
@@ -470,3 +457,4 @@ if (!function_exists('fee_family_pay')) {
         }
     }
 }
+require_once __DIR__ . '/service-pay.php'; // service_row(), service_add(), service_take()

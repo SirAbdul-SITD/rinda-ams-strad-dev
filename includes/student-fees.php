@@ -52,17 +52,17 @@ if (!function_exists('student_fees_summary')) {
         foreach (service_kinds() as $kind => [$plans, $table, $col]) {
             $long = in_array($kind, ['iep', 'shadow'], true);
             $whole = $long ? " OR (m.term < ? AND m.duration IN ('" . implode("', '", service_session_durations($kind)) . "'))" : '';
-            foreach ($rows("SELECT m.fee, m.status, p.category, " . ($long ? 'm.duration' : 'p.duration') . " FROM `$table` m LEFT JOIN `$plans` p ON p.id = m.`$col`
+            foreach ($rows("SELECT m.id, m.paid_amount, m.fee, m.status, p.category, " . ($long ? 'm.duration' : 'p.duration') . " FROM `$table` m LEFT JOIN `$plans` p ON p.id = m.`$col`
                              WHERE m.student_id = ? AND m.session = ? AND (m.term = ?$whole) ORDER BY m.id", array_merge([$studentId, $session, $term], $long ? [$term] : [])) as $r) {
                 $name = ['breakfast' => 'Breakfast', 'lunch' => 'Lunch', 'iep' => 'IEP', 'shadow' => 'Shadow teacher'][$kind];
                 $out['services'][] = ['service' => $name, 'plan' => implode(', ', array_filter([trim((string) $r['category']), service_duration_label($kind, $r['duration'])])),
-                    'fee' => (float) $r['fee'], 'status' => (string) $r['status']];
+                    'fee' => (float) $r['fee'], 'status' => (string) $r['status'], 'kind' => $kind, 'id' => (int) $r['id'], 'paid' => (float) $r['paid_amount']];
             }
         }
-        foreach ($rows('SELECT m.fare, m.status, r.route, r.type, r.category FROM shuttle_members m LEFT JOIN routes r ON r.id = m.route_id
+        foreach ($rows('SELECT m.id, m.paid_amount, m.fare, m.status, r.route, r.type, r.category FROM shuttle_members m LEFT JOIN routes r ON r.id = m.route_id
                          WHERE m.student_id = ? AND m.session = ? AND m.term = ? ORDER BY m.id', [$studentId, $session, $term]) as $r) {
             $out['services'][] = ['service' => 'Shuttle', 'plan' => implode(', ', array_filter([$r['route'], $r['type'], $r['category']])),
-                'fee' => (float) $r['fare'], 'status' => (string) $r['status']];
+                'fee' => (float) $r['fare'], 'status' => (string) $r['status'], 'kind' => 'shuttle', 'id' => (int) $r['id'], 'paid' => (float) $r['paid_amount']];
         }
         $h = $rows("SELECT h.hostel_name, r.room_number, m.check_in FROM hostel_members m INNER JOIN hostels h ON h.id = m.hostel_id
                     LEFT JOIN hostel_rooms r ON r.id = m.room_id
@@ -111,13 +111,15 @@ if (!function_exists('student_fees_summary')) {
         }
         if ($f['older']) {
             $out .= '<p class="small text-muted mt-2 mb-0">Also still marked Unpaid from earlier years, not added above: '
-                . $h(implode('; ', array_map(static fn($c) => $c['service'] . ', ' . ($terms[$c['term']] ?? 'Term ' . $c['term']) . ' ' . $c['session'] . ', ' . $n($c['owed']), $f['older']))) . '.</p>';
+                . implode('; ', array_map(static fn($c) => '<a href="../administration/service-payment.php?kind=' . $c['kind'] . '&amp;id=' . $c['id'] . '">'
+                    . $h($c['service'] . ', ' . ($terms[$c['term']] ?? 'Term ' . $c['term']) . ' ' . $c['session'] . ', ' . $n($c['owed'])) . '</a>', $f['older'])) . '.</p>';
         }
         if ($f['services'] || $f['hostel']) {
             $out .= '<h3 class="h6 mt-4">Services this term</h3><ul class="list-unstyled mb-0">';
             foreach ($f['services'] as $s) {
-                $out .= '<li>' . $h($s['service']) . ($s['plan'] !== '' ? ' (' . $h($s['plan']) . ')' : '') . ': ' . $n($s['fee'])
-                    . ' <span class="' . ($s['status'] === 'Paid' ? 'text-success' : 'text-danger') . '">' . $h($s['status']) . '</span></li>';
+                $part = $s['paid'] > 0 && $s['status'] !== 'Paid' ? ', ' . $n($s['paid']) . ' paid' : '';
+                $out .= '<li><a href="../administration/service-payment.php?kind=' . $s['kind'] . '&amp;id=' . $s['id'] . '">' . $h($s['service']) . '</a>' . ($s['plan'] !== '' ? ' (' . $h($s['plan']) . ')' : '') . ': ' . $n($s['fee'])
+                    . ' <span class="' . ($s['status'] === 'Paid' ? 'text-success' : 'text-danger') . '">' . $h($s['status'] . $part) . '</span></li>';
             }
             if ($f['hostel']) {
                 $out .= '<li>Hostel: ' . $h($f['hostel']['hostel_name']) . (!empty($f['hostel']['room_number']) ? ', room ' . $h($f['hostel']['room_number']) : '')

@@ -201,6 +201,7 @@
   }
   /* what a cell says, without its buttons, boxes and hidden parts */
   function says(td) {
+    if (td.hasAttribute("data-says")) return td.getAttribute("data-says"); /* the page gives the words of the closed row itself: <td data-says="₦5,000 paid"> */
     var pick = td.querySelector("select");
     if (pick) { var o = pick.options[pick.selectedIndex]; return o && !/^\W*(please )?(select|choose)\b/i.test(o.text) ? o.text.replace(/\s+/g, " ").replace(/^[\s\u2013\u2014-]+|[\s\u2013\u2014-]+$/g, "") : ""; }
     var lesson = td.querySelector(".tt-subject"); if (lesson) return lesson.textContent.trim();

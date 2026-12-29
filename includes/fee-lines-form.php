@@ -65,10 +65,8 @@ if (!function_exists('fee_lines_rows')) {
                     . '<span class="row-main"><strong>' . $h($l['label']) . '</strong><small>' . $h($l['student']) . ($l['status'] !== 1 ? ' (left)' : '') . '</small>'
                     . '<small>' . $h(fee_money($l['owed'])) . ' owed' . ($l['paid'] > 0 ? ' of ' . $h(fee_money($l['amount'])) : '') . '</small>'
                     . (!empty($l['first']) ? '<span class="badge badge-info mt-1">Chosen by the parent</span>' : '') . '</span><span class="fp-box">'
-                    . ($service
-                        ? '<label class="fp-tick" title="A school service can only be paid in full"><input type="checkbox" name="line[' . $k . ']" value="' . $owed . '"' . ($was !== '' ? ' checked' : '') . '> Pay in full</label>'
-                        : '<input class="form-control" name="line[' . $k . ']" inputmode="decimal" autocomplete="off" maxlength="16" value="' . $h($was) . '" placeholder="0" aria-label="'
-                            . $h('Amount for ' . $l['label'] . ', ' . $l['student'] . ', ' . $term) . '">')
+                    . '<input class="form-control" name="line[' . $k . ']" inputmode="decimal" autocomplete="off" maxlength="16" value="' . $h($was) . '" placeholder="0" aria-label="'
+                        . $h('Amount for ' . $l['label'] . ', ' . $l['student'] . ', ' . $term) . '">'
                     . '</span></div>';
             }
             $out .= '</div>';
@@ -83,8 +81,6 @@ if (!function_exists('fee_lines_rows')) {
   .fp-line .row-end { min-width: 7rem }
   .fp-line input.form-control { width: 9.5rem; text-align: right; font-variant-numeric: tabular-nums }
   .fp-line .fp-box { width: 9.5rem; display: flex; justify-content: flex-end }
-  .fp-line label.fp-tick { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin: 0; cursor: pointer }
-  .fp-line label.fp-tick input { width: 20px; height: 20px }
   .fp-line.is-paid { background: var(--accent-subtle) }
   .fp-state { flex: 1 1 100%; margin: 0; font-weight: 500 }
   .fp-fields { display: grid; gap: 0 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)) }
@@ -116,18 +112,20 @@ HTML;
   }
   function plain(k) { return (k / 100).toLocaleString('en-NG', { minimumFractionDigits: k % 100 ? 2 : 0, maximumFractionDigits: 2 }); }
   function naira(k) { return '₦' + plain(k); }
-  function amount(l) { return l.service ? (l.input.checked ? l.owed : 0) : kobo(l.input.value); }
+  function amount(l) { return kobo(l.input.value); }
   function share(left) {
-    // What the parent chose first, then the rest; in each the invoices before the services. As fee_lines_share().
-    [[true, false], [true, true], [false, false], [false, true]].forEach(function (turn) {
-      var services = turn[1];
-      lines.forEach(function (l) {
-        if (l.first !== turn[0] || l.service !== services) return;
-        var give = services ? (l.owed <= left ? l.owed : 0) : Math.min(l.owed, left);
-        if (services) l.input.checked = give > 0; else l.input.value = give ? plain(give) : '';
-        left -= give;
+    // What the parent chose first, then the rest; in each the invoices, the services it covers in full, and a part of the next. As fee_lines_share().
+    lines.forEach(function (l) { l.give = 0; });
+    [true, false].forEach(function (first) {
+      ['invoices', 'whole services', 'the rest'].forEach(function (turn) {
+        lines.forEach(function (l) {
+          if (l.first !== first || l.service !== (turn !== 'invoices') || l.give) return;
+          l.give = turn === 'whole services' ? (l.owed <= left ? l.owed : 0) : Math.min(l.owed, left);
+          left -= l.give;
+        });
       });
     });
+    lines.forEach(function (l) { l.input.value = l.give ? plain(l.give) : ''; });
   }
   function show() {
     var got = kobo(sum.value), placed = 0, wrong = '';
@@ -145,17 +143,13 @@ HTML;
     else if (got > owes) text = naira(got) + ' is more than this family owes (' + naira(owes) + '). Rinda cannot keep money for later.';
     else if (wrong) text = wrong;
     else if (placed > got) text = 'The lines are ' + naira(placed - got) + ' more than the sum received.';
-    else if (placed < got) {
-      var open = lines.some(function (l) { return !l.service && amount(l) < l.owed; });
-      text = open ? naira(got - placed) + ' is not placed on a fee yet.'
-        : naira(got - placed) + ' is left, and a school service can only be paid in full. Record ' + naira(placed) + ' now and the rest when it covers a service.';
-    } else text = '';
+    else text = placed < got ? naira(got - placed) + ' is not placed on a fee yet.' : '';
     state.textContent = text || (naira(placed) + ' placed. ' + (owes > placed ? naira(owes - placed) + ' still owed after this.' : 'Everything is paid after this.'));
     state.style.color = text && got ? 'var(--bad-text, #b91c1c)' : '';
     return text;
   }
   sum.addEventListener('input', function () { var k = kobo(sum.value); if (k !== null && k <= owes) share(k); show(); });
-  lines.forEach(function (l) { l.input.addEventListener(l.service ? 'change' : 'input', show); });
+  lines.forEach(function (l) { l.input.addEventListener('input', show); });
   document.getElementById('fpAgain').addEventListener('click', function () { share(Math.min(kobo(sum.value) || 0, owes)); show(); });
   document.getElementById('fpAll').addEventListener('click', function () { sum.value = plain(owes); share(owes); show(); });
   form.addEventListener('submit', function (e) {

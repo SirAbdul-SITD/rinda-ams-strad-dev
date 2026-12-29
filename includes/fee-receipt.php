@@ -1,7 +1,8 @@
 <?php
 /**
  * Printable fee receipt for a fees_invoices row that has money paid against it.
- * Used by super-admin/administration/receipt.php and parent/dashboard/receipt.php.
+ * Used by super-admin/administration/receipt.php and parent/dashboard/receipt.php, and with a school service
+ * (service_receipt() in includes/service-pay.php) by the service-receipt.php beside each of them.
  *
  *   $inv = fee_receipt_load($pdo, $invoiceId);           // null if not found
  *   fee_receipt_render($inv, $SCH, '../assets/images/logo.jpg', 'invoices.php');
@@ -44,7 +45,7 @@ if (!function_exists('fee_receipt_load')) {
 
     function fee_receipt_number(array $inv): string
     {
-        return 'RCT-' . str_pad((string) (int) $inv['id'], 6, '0', STR_PAD_LEFT);
+        return $inv['number'] ?? 'RCT-' . str_pad((string) (int) $inv['id'], 6, '0', STR_PAD_LEFT);
     }
 
     function fee_receipt_render(array $inv, array $SCH, string $logoUrl, string $backUrl): void
@@ -129,7 +130,7 @@ if (!function_exists('fee_receipt_load')) {
       <h2>PAYMENT RECEIPT</h2>
       <div class="meta">
         Receipt no. <strong><?= $h(fee_receipt_number($inv)) ?></strong><br>
-        Invoice ref. <strong><?= $h($inv['invoice_ref']) ?></strong><br>
+        <?php if ((string) $inv['invoice_ref'] !== ''): ?>Invoice ref. <strong><?= $h($inv['invoice_ref']) ?></strong><br><?php endif; ?>
         Date <strong><?= $h($date) ?></strong>
       </div>
     </div>
@@ -163,7 +164,7 @@ if (!function_exists('fee_receipt_load')) {
             <tr><td style="color:#6b7280">Paid earlier</td><td class="n"><?= $naira($earlier) ?></td></tr>
           <?php endif; ?>
           <?php foreach ($inv['_payments'] as $p): ?>
-            <tr><td style="color:#6b7280">Payment <?= $h(date('j M Y', strtotime((string) $p['paid_on']))) ?><?= $p['method'] !== '' ? ' &middot; ' . $h($p['method']) : '' ?><?= $p['reference'] !== '' ? ' &middot; ref ' . $h($p['reference']) : '' ?></td>
+            <tr><td style="color:#6b7280">Payment<?= $p['paid_on'] ? ' ' . $h(date('j M Y', strtotime((string) $p['paid_on']))) : '' ?><?= $p['method'] !== '' ? ' &middot; ' . $h($p['method']) : '' ?><?= $p['reference'] !== '' ? ' &middot; ref ' . $h($p['reference']) : '' ?></td>
               <td class="n"><?= $naira($p['amount']) ?></td></tr>
           <?php endforeach; ?>
           <?php if ($earlier < -0.004): /* the paid amount was corrected by hand after these payments */ ?>

@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../../includes/fee-ledger.php';
 require_once __DIR__ . '/../../includes/service-plans.php';
 require_once __DIR__ . '/../../includes/fee-totals.php';
+require_once __DIR__ . '/../includes/children.php';
 
 // Opened from Home or the list of children (GET child, or POST student_id) or from a fee notice in the bell (GET notice).
 $student_id = 0;
@@ -77,6 +78,7 @@ try {
   i.amount, 
   i.validity, 
   i.session, 
+  i.term AS term_no,
   i.status,
   CASE WHEN i.term = 1 THEN 'First Term' 
   WHEN i.term = 2 THEN 'Second Term' 
@@ -104,12 +106,23 @@ try {
 
 // Paid and balance of each invoice. Same rule as the school's own list: a settled invoice owes nothing.
 // What was paid in earlier years goes in a closed block of its own, so that a receipt can still be printed.
-$owing = 0.0;
+$owing = $later = 0.0; // $later: the part of it all that is for terms that have not begun
+// The day of the last payment that still counts, of each invoice. Not known for what was paid before payments were kept.
+$paidOn = [];
+if ($invoices) {
+  try {
+    $paidOn = $pdo->query('SELECT invoice_id, MAX(paid_on) FROM fee_payments WHERE voided_at IS NULL AND invoice_id IN (' . implode(',', array_map('intval', array_column($invoices, 'invoice_id'))) . ') GROUP BY invoice_id')
+      ->fetchAll(PDO::FETCH_KEY_PAIR);
+  } catch (Throwable $e) { // no payment was ever recorded here
+  }
+}
 $now = $before = [];
 foreach ($invoices as $invoice) {
   $invoice['paid'] = fee_invoice_paid($invoice);
   $invoice['balance'] = fee_invoice_owed($invoice);
   $owing += $invoice['balance'];
+  $later += parent_fee_later(['term' => $invoice['term_no']] + $invoice, (string) $curr_session, (int) $term) ? $invoice['balance'] : 0;
+  $invoice['paid_on'] = !empty($paidOn[$invoice['invoice_id']]) ? date('j M Y', strtotime((string) $paidOn[$invoice['invoice_id']])) : '';
   if ($invoice['balance'] <= 0 && strcmp((string) $invoice['session'], (string) $curr_session) < 0) {
     $before[] = $invoice;
   } else {
@@ -120,6 +133,9 @@ foreach ($invoices as $invoice) {
 $svcOpen = array_filter(service_charges($pdo, ['students' => [$student_id], 'session' => (string) $curr_session]), fn($c) => $c['owed'] > 0);
 $svcOwing = array_sum(array_column($svcOpen, 'owed'));
 $toPay = $owing + $svcOwing;
+foreach ($svcOpen as $c) {
+  $later += parent_fee_later($c, (string) $curr_session, (int) $term) ? $c['owed'] : 0;
+}
 
 // A parent with one child comes here straight from the menu, so Back leads Home.
 $st = $pdo->prepare('SELECT COUNT(DISTINCT s.id) FROM parent_student ps INNER JOIN students s ON s.id = ps.student_id WHERE ps.parent_id = ? AND ps.status = 1 AND s.status = 1');
@@ -215,10 +231,11 @@ $payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? ''
         <div class="<?= $svcOpen ? 'grid-2 is-wide' : 'mb-4' ?>">
           <section class="block">
             <div class="block-head"><div>
-              <span class="stat-label">To pay</span>
-              <strong class="stat-value">₦<?= number_format($toPay, 2) ?></strong>
+              <span class="stat-label"><?= $later > 0 ? 'Due now' : 'To pay' ?></span>
+              <strong class="stat-value">₦<?= number_format($toPay - $later, 2) ?></strong>
+              <?php if ($later > 0): ?><span class="stat-meta" id="laterTerms">Later terms: <strong>₦<?= number_format($later, 2) ?></strong> · All together ₦<?= number_format($toPay, 2) ?></span><?php endif; ?>
               <?php if ($toPay <= 0): ?><span class="stat-meta">Everything is paid. Thank you.</span>
-              <?php elseif ($svcOwing > 0): ?><span class="stat-meta">Fee invoices ₦<?= number_format($owing, 2) ?> · School services ₦<?= number_format($svcOwing, 2) ?></span><?php endif; ?>
+              <?php elseif ($svcOwing > 0 && $later <= 0): ?><span class="stat-meta">Fee invoices ₦<?= number_format($owing, 2) ?> · School services ₦<?= number_format($svcOwing, 2) ?></span><?php endif; ?>
             </div></div>
             <?php if ($toPay > 0): ?>
               <?php if (!empty($SCH['bank_set'])): ?>
@@ -269,7 +286,7 @@ $payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? ''
                       <summary><span class="row-main">Earlier academic years, all paid</span><span class="row-end"><?= count($before) ?> <?= count($before) === 1 ? 'invoice' : 'invoices' ?></span></summary>
                     <?php endif; ?>
                     <div class="table-responsive">
-                    <table class="table datatables" id="<?= $tableId ?>" data-title="Type" data-sum="Term,<?= $old ? 'Amount' : 'Balance' ?>,Status">
+                    <table class="table datatables sum-wrap" id="<?= $tableId ?>" data-title="Type" data-sum="Term,Balance,Status">
                       <thead>
                         <tr>
                           <th>#</th>
@@ -285,7 +302,10 @@ $payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? ''
                       </thead>
                       <tbody>
                         <?php
-                        foreach ($list as $index => $invoice) : ?>
+                        foreach ($list as $index => $invoice) :
+                          // A paid one says on the phone, before it is opened, what was paid and when; an open one what is left and its status.
+                          $done = $invoice['balance'] <= 0 && $invoice['paid'] > 0;
+                          $says = $done ? '₦' . number_format($invoice['paid'], fmod($invoice['paid'], 1) ? 2 : 0) . ' paid' : ''; ?>
                           <tr id="inv-<?= (int) $invoice['invoice_id'] ?>"<?= (int) $invoice['invoice_id'] === $noticeInvoice ? ' class="table-warning"' : '' ?>>
                             <td>
                               <?= $index + 1 ?>
@@ -304,10 +324,10 @@ $payRow = fn($label, $value, $copy = false) => trim((string) $value) === '' ? ''
                             <td>
                               ₦<?= number_format((float) $invoice['amount'], 2) ?>
                             </td>
-                            <td>₦<?= number_format($invoice['paid'], 2) ?></td>
-                            <td class="<?= $invoice['balance'] > 0 ? 'text-danger' : 'text-success' ?>">₦<?= number_format($invoice['balance'], 2) ?></td>
+                            <td>₦<?= number_format($invoice['paid'], 2) ?><?php if ($invoice['paid_on'] !== ''): ?><small class="d-block text-muted"><?= $invoice['paid_on'] ?></small><?php endif; ?></td>
+                            <td class="<?= $invoice['balance'] > 0 ? 'text-danger' : 'text-success' ?>"<?= $done ? ' data-says="' . $says . '"' : '' ?>>₦<?= number_format($invoice['balance'], 2) ?></td>
 
-                            <td>
+                            <td<?= $done ? ' data-says="' . str_replace(' ', "\u{a0}", $invoice['paid_on']) . '"' : '' ?>>
                               <?= htmlspecialchars((string) $invoice['status']) ?>
                             </td>
                             <td>

@@ -102,18 +102,25 @@ function membership_enroll(PDO $pdo, array $cfg, int $plan_id, int $student_id, 
 function membership_remove(PDO $pdo, string $table, int $id): array
 {
     try {
-        $stmt = $pdo->prepare("SELECT paid_amount FROM `$table` WHERE id = ?");
+        $pdo->beginTransaction(); // locked, so that a payment recorded at this moment is not lost with it
+        $stmt = $pdo->prepare("SELECT paid_amount FROM `$table` WHERE id = ? FOR UPDATE");
         $stmt->execute([$id]);
         $paid = $stmt->fetchColumn();
         if ($paid === false) {
+            $pdo->rollBack();
             return ['type' => 'error', 'message' => 'That enrolment no longer exists.'];
         }
         if ((float) $paid > 0) {
+            $pdo->rollBack();
             return ['type' => 'error', 'message' => 'This student has payments recorded, so the enrolment cannot be removed.'];
         }
         $pdo->prepare("DELETE FROM `$table` WHERE id = ?")->execute([$id]);
+        $pdo->commit();
         return ['type' => 'success', 'message' => 'Enrolment removed.'];
     } catch (PDOException $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
         error_log("membership_remove($table): " . $e->getMessage());
         return ['type' => 'error', 'message' => 'Unable to remove the enrolment. Please try again.'];
     }

@@ -118,7 +118,7 @@ if (!function_exists('islamiyyah_enrol')) {
             return $no('Please try again in a moment.');
         }
         try {
-            $st = $pdo->prepare("SELECT s.id, s.class_id, s.`2ndClass_id` AS second_id, c2.section_id AS second_section,
+            $st = $pdo->prepare("SELECT s.id, s.class_id, s.`2ndClass_id` AS second_id, s.multiClass, c2.section_id AS second_section,
                     CONCAT(s.firstName, ' ', s.lastName) AS full_name
                 FROM students s LEFT JOIN classes c2 ON c2.id = s.`2ndClass_id`
                 WHERE s.id = ? AND s.status = 1");
@@ -170,9 +170,11 @@ if (!function_exists('islamiyyah_enrol')) {
             $insert = $pdo->prepare('INSERT INTO fees_invoices (fee_id, invoice_ref, student_id, class_id, type, amount, validity, session, term)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
             $total = 0.0;
+            $made = [];
             foreach (islamiyyah_bill($fees, $term) as [$fee, $amount, $validity, $t]) {
                 $insert->execute([(int) $fee['id'], new_invoice_ref($pdo), $studentId, $classId,
                     $fee['type'], $amount, $validity, $session, $t]);
+                $made[] = (int) $pdo->lastInsertId();
                 $total += $amount;
             }
             $schoolFeeId = null;
@@ -182,6 +184,8 @@ if (!function_exists('islamiyyah_enrol')) {
                 }
             }
 
+            $member = 0;
+            $byParent = $parentId;
             // Subscription record, so Islamiyyah shows in the school's counts.
             try {
                 if ($parentId === null) {
@@ -191,10 +195,16 @@ if (!function_exists('islamiyyah_enrol')) {
                 }
                 $pdo->prepare("INSERT INTO islamiyyah_members (islamiyyah_id, fee, student_id, parent_id, session, status) VALUES (?, ?, ?, ?, ?, 'Unpaid')")
                     ->execute([$schoolFeeId ?? (int) $fees[0]['id'], $total, $studentId, $parentId, $session]);
+                $member = (int) $pdo->lastInsertId();
             } catch (PDOException $e) {
                 error_log('islamiyyah enrol: subscription record not saved: ' . $e->getMessage());
             }
             $pdo->commit();
+            if ($byParent !== null) { // the parent may take it back today (dashboard/cancel-signup.php)
+                require_once __DIR__ . '/../../includes/service-signup.php';
+                service_signup_note($pdo, 'islamiyyah', $member, $studentId, $byParent, ['invoices' => $made, 'class' => $classId, 'second_set' => (int) $student['class_id'] !== $classId,
+                    'second_before' => $student['second_id'] === null ? null : (int) $student['second_id'], 'multi_before' => (int) $student['multiClass']]);
+            }
             return ['success' => true, 'message' => $student['full_name'] . ' was enrolled in Islamiyyah. Fees invoiced: ₦' . number_format($total, 2),
                 'name' => $student['full_name'], 'amount' => $total];
         } catch (Throwable $e) {

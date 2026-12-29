@@ -80,9 +80,11 @@ $found = !$family && $q !== '' ? fee_family_search($pdo, $q) : [];
 $receipts = $family ? fee_family_list($pdo, $parentId ? ['parent' => $parentId] : ['student' => $studentId]) : ($q === '' ? fee_family_list($pdo, [], 8) : []);
 
 // School services of earlier years that are still marked Unpaid are in no balance here; say so.
-$oldServices = 0.0;
+$oldServices = [];
 foreach ($family ? service_charges($pdo, ['students' => array_keys($family['children'])]) : [] as $c) {
-    $oldServices += $c['owed'] > 0 && $c['session'] !== $currSession ? $c['owed'] : 0;
+    if ($c['owed'] > 0 && $c['session'] !== $currSession) {
+        $oldServices[] = '<a href="service-payment.php?kind=' . $c['kind'] . '&amp;id=' . $c['id'] . '">' . $h($c['student'] . ', ' . $c['service'] . ', ' . fee_term_words($c['session'] . '|' . $c['term']) . ': ' . fee_money($c['owed'])) . '</a>';
+    }
 }
 $kidOwes = [];
 foreach ($lines as $l) {
@@ -203,8 +205,8 @@ rinda_ui_menu();
             <div class="btn-row"><button type="button" class="btn btn-secondary" id="fpAll">Pay all</button><button type="button" class="btn btn-secondary" id="fpAgain">Share again</button></div></header>
           <?= fee_lines_rows($lines, $in['line']) ?>
           <div class="block-body pt-3">
-            <?php if (array_filter($lines, static fn($l) => $l['kind'] !== 'invoice')): ?><p class="small text-muted mb-2">School services can only be paid in full, so they are ticked only when the money covers them.</p><?php endif; ?>
-            <?php if ($oldServices > 0): ?><p class="small text-muted mb-2">School services of earlier years still marked Unpaid are not in this list: <?= $h(fee_money($oldServices)) ?>. Mark them on the page of the service.</p><?php endif; ?>
+            <?php if (array_filter($lines, static fn($l) => $l['kind'] !== 'invoice')): ?><p class="small text-muted mb-2">School services come after the invoices. A service can be paid in part too.</p><?php endif; ?>
+            <?php if ($oldServices): ?><p class="small text-muted mb-2">School services of earlier years that are not paid are not in this list. Record a payment for one on its own page: <?= implode('; ', $oldServices) ?>.</p><?php endif; ?>
             <?php if ($same): ?>
               <div class="custom-control custom-checkbox mb-2"><input type="checkbox" class="custom-control-input" id="same_ok" name="same_ok" value="1"><label class="custom-control-label" for="same_ok">Yes, this is a second payment of the same sum. <a href="family-receipt.php?id=<?= $same ?>">See the first one</a></label></div>
             <?php endif; ?>
