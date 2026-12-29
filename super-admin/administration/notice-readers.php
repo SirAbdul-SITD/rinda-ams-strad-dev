@@ -91,7 +91,7 @@ rinda_ui_menu();
       <div class="chips" role="group" aria-label="Group"><?php foreach ($groups as $k => $label): ?><a class="chip" href="<?= $h($link(['to' => $k, 'show' => ''])) ?>"<?= $k === $to ? ' aria-current="true"' : '' ?>><?= $label ?></a><?php endforeach; ?></div>
     <?php endif; ?>
     <div class="stats">
-      <?= dash_kpi('Read by', $known ? count($read) . ' of ' . count($people) : 'Not known', $known ? $many . ($again ? ', since it was sent again on ' . date('j M Y', strtotime($from)) : '') : 'It was posted before Rinda kept this', 'eye', 'primary', '', $known && $people ? count($read) / count($people) * 100 : null) ?>
+      <?= dash_kpi('Read by', $known ? count($read) . ' of ' . count($people) : 'Not known', $known ? $many . ($again ? '. Who opened it before ' . date('j M Y', strtotime((string) notice_reads_since($pdo))) . ' is not known' : '') : 'It was posted before Rinda kept this', 'eye', 'primary', '', $known && $people ? count($read) / count($people) * 100 : null) ?>
       <?= dash_kpi('Sent', $sends ? (count($sends) === 1 ? 'Once' : count($sends) . ' times') : ($known ? 'Not as a message' : 'Not known'), $sends ? 'Last on ' . date('j M Y, g:ia', strtotime((string) $sends[0]['sent_at'])) : '', 'send', 'info') ?>
     </div>
     <p class="small text-muted">Read means that they opened it: in Messages<?= $to === 'parents' ? ', from the bell or on the School events page' : ' or from the bell' ?>. Reading only the email<?= $to === 'staff' ? ' or the card on the dashboard' : '' ?>, or &ldquo;Mark all as read&rdquo;, does not count.</p>

@@ -150,6 +150,7 @@ try {
                     // Not enough SMS credit: send everything else, and say so.
                     $skipped[] = preg_replace('/ Top up.*$/', '', $res['message']) . ' SMS was not sent';
                     $req['channels'] = array_values(array_diff($channels, ['sms']));
+                    $req['on_log'] = notice_send_note($pdo, $id, $audience, $req['channels'], $sender['name'], $inbox);
                     $res = $req['channels'] || $inbox ? msg_dispatch($pdo, $req, $sender, $SCH) : ['message' => ''] + $res;
                 }
             }
