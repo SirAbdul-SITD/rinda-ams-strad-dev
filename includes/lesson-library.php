@@ -6,6 +6,7 @@
  *   {level, subject, names: [what schools call the subject], notes: [{id, term, week, topic, subtopic, minutes, covers, objectives, ...}]}
  * index.json has only what a list needs; includes/lesson-library-index.php makes it. A page reads the index and at most one file,
  * and the drawings of that one, <level>-<subject>.figures.json (lesson-library-figures.php).
+ * A note may have "care", a sentence to read before the lesson (lesson-library-care.php).
  * A file or note that is not right is left out, so a mistake in one never stops the rest.
  *
  * Nothing here is a teacher's note until the teacher saves it: then it is an ordinary row of lesson_notes, by the same rules.
@@ -16,6 +17,7 @@
 require_once __DIR__ . '/lesson-library-on.php';
 require_once __DIR__ . '/lesson-notes.php';
 require_once __DIR__ . '/lesson-library-figures.php';
+require_once __DIR__ . '/lesson-library-care.php';
 
 if (!function_exists('lib_index')) {
     define('LIB_LEVELS', ['p1' => 'Primary 1', 'p2' => 'Primary 2', 'p3' => 'Primary 3', 'p4' => 'Primary 4', 'p5' => 'Primary 5', 'p6' => 'Primary 6',
@@ -82,6 +84,11 @@ if (!function_exists('lib_index')) {
             foreach ($bad as $x) {
                 $wrong[] = "$id $x";
             }
+            $why = '';
+            $one['care'] = lib_care_said($n, $why);
+            if ($why !== '') {
+                $wrong[] = "$id care ($why)";
+            }
             $notes[$id] = $one;
         }
         if (!$notes) {
@@ -93,7 +100,7 @@ if (!function_exists('lib_index')) {
         return $done[$key] = ['key' => $key, 'level' => $level, 'subject' => $subject, 'names' => $names, 'notes' => $notes, 'wrong' => $wrong];
     }
 
-    /** What the index says: [file key => ['level', 'subject', 'names', 'notes' => [id => [term, week, topic, subtopic, number of figures]]]], by class and subject. */
+    /** What the index says: [file key => ['level', 'subject', 'names', 'notes' => [id => [term, week, topic, subtopic, number of figures, has "care"]]]], by class and subject. */
     function lib_index(): array
     {
         static $out = null;
@@ -111,10 +118,11 @@ if (!function_exists('lib_index')) {
             if (!preg_match('/^' . LIB_KEY . '$/D', (string) $key) || !is_array($f) || !is_string($f['subject'] ?? null) || !is_array($f['names'] ?? null) || !is_array($f['notes'] ?? null)) {
                 continue;
             }
+            $care = array_flip(array_filter(is_array($f['care'] ?? null) ? $f['care'] : [], 'is_string'));
             $notes = [];
             foreach ($f['notes'] as $n) {
                 if (is_array($n) && in_array(count($n), [5, 6], true) && array_filter($n, 'is_scalar') === $n && lib_id($n[0] ?? '') !== '') {
-                    $notes[$n[0]] = [(int) $n[1], (int) $n[2], (string) $n[3], (string) $n[4], (int) ($n[5] ?? 0)];
+                    $notes[$n[0]] = [(int) $n[1], (int) $n[2], (string) $n[3], (string) $n[4], (int) ($n[5] ?? 0), isset($care[$n[0]])];
                 }
             }
             if ($notes) {
@@ -153,7 +161,8 @@ if (!function_exists('lib_index')) {
             }
             $figs = lib_figures_count($f, $said);
             $notes = array_map(static fn($n) => [$n['id'], $n['term'], $n['week'], $n['topic'], $n['subtopic'], $figs[$n['id']]], array_values($f['notes']));
-            $lines[] = json_encode($key) . ':' . json_encode(['subject' => $f['subject'], 'names' => $f['names'], 'notes' => $notes], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            $care = array_keys(array_filter($f['notes'], static fn($n) => $n['care'] !== '')); // beside the notes: an older version takes only notes of 5 or 6 parts
+            $lines[] = json_encode($key) . ':' . json_encode(['subject' => $f['subject'], 'names' => $f['names'], 'notes' => $notes] + ($care ? ['care' => $care] : []), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         }
         return "{\"files\":{\n" . implode(",\n", $lines) . "\n}}\n";
     }

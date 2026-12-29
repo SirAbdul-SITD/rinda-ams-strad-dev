@@ -25,9 +25,10 @@ if ($old && (!is_dir(LIB_DIR) || file_put_contents($path, $text, LOCK_EX) === fa
     exit(1);
 }
 $all = lib_index();
-$figs = 0;
+$figs = $care = 0;
 foreach ($all as $f) {
     $figs += array_sum(array_column($f['notes'], 4));
+    $care += count(array_filter(array_column($f['notes'], 5)));
 }
-echo count($all) . ' files, ' . array_sum(array_map(static fn($f) => count($f['notes']), $all)) . ' notes, ' . $figs . ' figures, ' . round(strlen($text) / 1024) . " KB\n";
+echo count($all) . ' files, ' . array_sum(array_map(static fn($f) => count($f['notes']), $all)) . ' notes, ' . $figs . ' figures, ' . $care . ' to read first, ' . round(strlen($text) / 1024) . " KB\n";
 exit($said ? 1 : 0);
