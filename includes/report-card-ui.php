@@ -406,7 +406,7 @@ if (!function_exists('rf_page')) {
       <?= rf_field() ?>
       <h2 class="h5">Who prints with which format</h2>
       <?php if (!$live): ?>
-        <p class="text-muted mb-0">Publish a format first. Until then every class keeps the standard printout.</p>
+        <p class="text-muted mb-0">Publish a format first. Until then a pupil's page keeps the standard printout, and Print results uses a ready format for a whole class.</p>
       <?php else: ?>
         <p class="text-muted">A class uses its own choice, then its section's, then the whole school's. Give the Islamiyyah section a format of its own and pupils in two classes get a separate card for it.</p>
         <div class="rf-use"><label>Whole school</label><?= $pick('all', $p['uses']['all'][0] ?? 0, 'Standard printout', 'Whole school') ?></div>
@@ -805,10 +805,7 @@ if (!function_exists('rf_page')) {
         $class = is_scalar($_GET['class_id'] ?? null) ? (int) $_GET['class_id'] : 0;
         $p['class'] = isset($p['classes'][$class]) ? $class : 0;
         $when = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'][$term] . ' ' . $session;
-        if (!$p['ready']) {
-            return $p;
-        }
-        $one = is_scalar($_GET['student'] ?? null) ? (int) $_GET['student'] : 0;
+        $one = !$p['ready'] ? 0 : (is_scalar($_GET['student'] ?? null) ? (int) $_GET['student'] : 0);
         if ($one) {
             if (!$may || $may($one, $session, $term)) {
                 $set = rc_print_set($pdo, [$one], $session, $term, $o);
@@ -832,7 +829,8 @@ if (!function_exists('rf_page')) {
                 $p['note'] = 'Tick at least one pupil.';
             } else {
                 @set_time_limit(180);
-                $set = rc_print_set($pdo, $ids, $session, $term, $o, $p['class']);
+                require_once __DIR__ . '/report-card-ready.php';
+                $set = rc_print_set($pdo, $ids, $session, $term, $o, $p['class'], $p['format'] ? null : rf_ready_design($pdo, $p['class']));
                 if ($set['cards']) {
                     rc_print_page($set, rc_meta($pdo, $session, $term), $o['image'], $p['classes'][$p['class']] . ', ' . $when, 'print-results.php?' . http_build_query(['class_id' => $p['class'], 'session' => $session, 'term' => $term]));
                 }
@@ -863,15 +861,15 @@ if (!function_exists('rf_page')) {
         $h = 'rf_e';
         ob_start(); ?>
   <div class="container-fluid">
-    <div class="phead"><div><h1 class="page-title">Print results</h1><p>Report cards for a whole class at once, in your school's own format.</p></div></div>
-    <?php if (!$p['ready']): ?><?= rf_not_ready($p['owner']) ?></div><?php return (string) ob_get_clean(); endif; ?>
+    <div class="phead"><div><h1 class="page-title">Print results</h1><p>Report cards for a whole class at once.</p></div></div>
     <?php if ($p['note'] !== ''): ?><div class="alert alert-warning" role="status"><?= $h($p['note']) ?></div><?php endif; ?>
     <?php if (!$p['classes']): ?><div class="alert alert-info"><?= $p['teacher'] === null ? 'There are no classes yet.' : 'Only class teachers can print a class. You are not a class teacher of any class yet.' ?></div></div><?php return (string) ob_get_clean(); endif; ?>
     <?= rc_choose($p) ?>
     <?php if ($p['class'] && !$p['format']): ?>
-      <div class="alert alert-info"><?= $h($p['classes'][$p['class']]) ?> still uses the standard printout, one pupil at a time from <a href="add-remarks.php">Remarks and results</a>.
-        <?= $canDesign ? 'To print the whole class, <a href="result-format.php">make a result format</a>, publish it and choose it for this class.' : 'The super admin can set up a result format for this class.' ?></div>
-    <?php elseif ($p['class']): $has = array_filter($p['pupils'], fn($s) => $s['has']); ?>
+      <p class="text-muted"><?= $h($p['classes'][$p['class']]) ?> has no format of its own yet, so it prints in a ready one with your school's name and logo.
+        <?= $canDesign && $p['ready'] ? 'You can <a href="result-format.php">choose or make another</a> at any time.' : '' ?></p>
+    <?php endif; ?>
+    <?php if ($p['class']): $has = array_filter($p['pupils'], fn($s) => $s['has']); ?>
       <form method="get" class="card mb-4" id="rcPick"><div class="card-body">
         <input type="hidden" name="class_id" value="<?= $p['class'] ?>"><input type="hidden" name="session" value="<?= $h($p['session']) ?>"><input type="hidden" name="term" value="<?= $p['term'] ?>">
         <?php if (!$p['pupils']): ?><p class="mb-0 text-muted">No pupils in this class for that term.</p><?php else: ?>
