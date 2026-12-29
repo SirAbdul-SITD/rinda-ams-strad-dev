@@ -21,8 +21,11 @@ if (!function_exists('scheme_weeks_save')) {
     function scheme_clean($pair): array
     {
         $pair = is_array($pair) ? array_values($pair) : [];
-        $text = static fn($v): string => trim(str_replace(["\r\n", "\r"], "\n", is_scalar($v) ? (string) $v : ''));
-        return [trim(preg_replace('/\s*\n\s*/', ' ', $text($pair[0] ?? ''))), $text($pair[1] ?? '')];
+        // Hard spaces too (text pasted from Word), as the page's script does: else an untouched week looks changed by somebody else.
+        $trim = static fn(string $v): string => preg_replace('/^[\s\p{Z}\x{FEFF}]+|[\s\p{Z}\x{FEFF}]+$/uD', '', $v) ?? trim($v);
+        $text = static fn($v): string => $trim(str_replace(["\r\n", "\r"], "\n", is_scalar($v) ? (string) $v : ''));
+        $topic = $text($pair[0] ?? '');
+        return [$trim(preg_replace('/\s*\n\s*/u', ' ', $topic) ?? $topic), $text($pair[1] ?? '')];
     }
 
     /**
@@ -338,8 +341,12 @@ document.addEventListener('DOMContentLoaded', function () {
   function keep() {
     clearTimeout(timer); timer = 0;
     var rows = {}, any = false;
-    weeks.forEach(function (w) { if (dirty(w)) { rows[w.n] = [w.was, [w.t.value, w.d.value], w.tried]; any = true; } });
-    try { if (any) { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), rows: rows })); keep.mine = true; } else if (keep.mine) { localStorage.removeItem(KEY); keep.mine = false; } } catch (e) { /* no room or not allowed: the page still works */ }
+    weeks.forEach(function (w) { if (dirty(w)) { rows[w.n] = [w.was, [w.t.value, w.d.value], w.tried]; w.kept = any = true; } });
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      weeks.forEach(function (w) { if (d && d.rows && d.rows[w.n] && !w.kept) { rows[w.n] = d.rows[w.n]; any = true; } }); // typed in another tab
+      if (any) localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), rows: rows })); else localStorage.removeItem(KEY);
+    } catch (e) { /* no room or not allowed: the page still works */ }
   }
   function restore() {
     var i, k, d = null, back = [];
@@ -351,9 +358,9 @@ document.addEventListener('DOMContentLoaded', function () {
       d = JSON.parse(localStorage.getItem(KEY) || 'null');
     } catch (e) { d = null; }
     if (!d || !d.rows) return;
-    keep.mine = true;
     weeks.forEach(function (w) {
       var r = d.rows[w.n], now = w.was, was;
+      if (r) w.kept = true;
       if (!r || same([line(r[1][0]), clean(r[1][1])], now)) return;
       w.t.value = r[1][0]; w.d.value = r[1][1]; w.tried = r[2] || []; back.push(w);
       was = [line(r[0][0]), clean(r[0][1])];
