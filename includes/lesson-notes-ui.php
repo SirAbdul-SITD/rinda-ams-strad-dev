@@ -852,7 +852,12 @@ function lnReady() {
             }
         }
         $canEdit = $subject && ($mine === null || in_array($subjectId, $mine, true));
-        $weeks = $subject ? ln_scheme($pdo, (int) $subject['class_id'], $subjectId, $term) : [];
+        try {
+            $weeks = $subject ? ln_scheme($pdo, (int) $subject['class_id'], $subjectId, $term) : [];
+        } catch (PDOException $e) { // a school that has not run the database update yet
+            error_log('scheme of work: ' . $e->getMessage());
+            return '<div class="container-fluid"><h2 class="page-title my-3">Scheme of work</h2><div class="alert alert-info">This is not switched on yet. Please ask the super admin to run Settings &gt; Database update.</div></div>';
+        }
         $csrf = ln_ui_csrf();
         $broken = array_filter($weeks, fn($r) => ln_ui_broken((string) ($r['details'] ?? '')));
         require_once __DIR__ . '/scheme-form.php';

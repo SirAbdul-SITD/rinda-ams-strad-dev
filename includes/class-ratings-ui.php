@@ -48,7 +48,8 @@ if (!function_exists('class_ratings_phone_html')) {
     <button type="button" class="btn btn-primary" id="rrpNext">Next<i class="fe fe-chevron-right ml-1" aria-hidden="true"></i></button>
   </div>
 </section>
-<noscript><style>.rrp{display:none!important}#rr.card{display:block!important}</style></noscript>
+<noscript><style>.rrp{display:none!important}#rr.card{display:block!important}#rrpPrev:disabled{background:transparent;border-color:var(--border);color:var(--text-3);opacity:1}
+</style></noscript>
 <script type="application/json" id="rrpData"><?= json_encode($data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE) ?></script>
         <?php
         return ob_get_clean() . class_ratings_phone_style() . class_ratings_phone_script();
@@ -168,7 +169,7 @@ document.addEventListener('DOMContentLoaded', function () {
     s.forEach(function (x, k) { var t = (k + 1) + '. ' + x[1] + (left(k) ? '' : ' \u2713'); if (at.options[k].text !== t) at.options[k].text = t; });
     at.value = n;
     $('rrpDone').textContent = (size - l) + ' of ' + size + ' done';
-    $('rrpAll').textContent = how === 'item' ? count(done, 'skill', 'skills') + ' of ' + s.length + ' finished' : count(done, 'pupil', 'pupils') + ' of ' + s.length + ' finished';
+    $('rrpAll').textContent = how === 'item' ? done + ' of ' + count(s.length, 'skill', 'skills') + ' finished' : done + ' of ' + count(s.length, 'pupil', 'pupils') + ' finished';
     $('rrpMeter').style.width = Math.round((size - l) / size * 100) + '%';
     $('rrpPrev').disabled = n === 0; $('rrpNext').disabled = n === s.length - 1;
     var rest = $('rrpRest');

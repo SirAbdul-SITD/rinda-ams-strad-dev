@@ -397,7 +397,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }, function () { clearTimeout(late); sending = false; offline = true; failed('Not saved. No connection. What you typed is kept on this device.'); });
   }
   function failed(text) { bad = text; keep(); status(); }
-  window.addEventListener('online', function () { if (bad && offline) save(true); });
+  window.addEventListener('online', function () { // an emptied week waits for the person: taking it out is asked first
+    if (bad && offline && !weeks.some(function (w) { var v = val(w); return dirty(w) && !v[0] && !v[1]; })) save(true);
+  });
   // Signed in again since this page was opened: take the new key and go on.
   function renew() {
     sending = true;
