@@ -13,6 +13,8 @@ msg_ensure($pdo);
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+require_once __DIR__ . '/../../includes/keep-message.php';
+keep_message_guard();
 $flash = $_SESSION['war_flash'] ?? null;
 $draft = $_SESSION['war_draft'] ?? ['phone' => '', 'body' => ''];
 unset($_SESSION['war_flash'], $_SESSION['war_draft']);
@@ -42,7 +44,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'create', 'messages/whatsapp-replies', 'Replied on WhatsApp to an unknown number');
         }
         $set($res['ok'] ? 'success' : 'danger', $res['message']);
-        if (!$res['ok']) { // not sent: keep what was typed
+        if ($res['ok']) {
+            keep_message_sent();
+        } else { // not sent: keep what was typed
             $_SESSION['war_draft'] = ['phone' => $phone, 'body' => (string) ($_POST['body'] ?? '')];
         }
     } elseif ($action === 'link') {
@@ -135,7 +139,7 @@ rinda_ui_menu();
                       <input type="hidden" name="phone" value="<?= $h($phone) ?>">
                       <label class="small font-weight-bold" for="reply<?= $key ?>">Reply on WhatsApp</label>
                       <?php if ($open && wa_configured()): ?>
-                        <textarea class="form-control form-control-sm mb-2" id="reply<?= $key ?>" name="body" rows="2" maxlength="4000" required><?= $draft['phone'] === (string) $phone ? $h($draft['body']) : '' ?></textarea>
+                        <textarea class="form-control form-control-sm mb-2" id="reply<?= $key ?>" name="body" data-keep="<?= $h(substr(hash('sha256', (string) $phone), 0, 16)) ?>" rows="2" maxlength="4000" required><?= $draft['phone'] === (string) $phone ? $h($draft['body']) : '' ?></textarea>
                         <button class="btn btn-sm btn-primary">Send reply</button>
                         <small class="text-muted d-block mt-1">Allowed until <?= $h(date('D g:ia', strtotime($t['last_in']) + 86400)) ?> (24 hours after their last message).</small>
                       <?php else: ?>
@@ -228,4 +232,5 @@ $(function () { if ($.fn.select2) { $('.js-parent').select2({ theme: 'bootstrap4
 </script>
 JS;
 }
+$extraScripts = ($extraScripts ?? '') . keep_message();
 require_once __DIR__ . '/../includes/foot.php';

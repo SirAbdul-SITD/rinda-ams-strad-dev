@@ -17,6 +17,8 @@ if ($open && !isset($teachers[$open]) && !isset($talks[$open])) {
 
 $draft = $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    require_once __DIR__ . '/../../includes/keep-message.php';
+    keep_message_guard();
     [$draft, $error] = smsg_clean($_POST['body'] ?? '');
     if (!csrf_ok()) {
         $error = 'Your session expired. Please send it again.';
@@ -28,6 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($error === '') {
         try {
             smsg_send($pdo, [$user_id], $open, true, $full_name, $draft);
+            keep_message_sent();
             header('Location: messages.php?teacher=' . $open, true, 303);
             exit;
         } catch (Throwable $e) {

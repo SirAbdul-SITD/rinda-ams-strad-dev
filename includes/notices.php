@@ -339,6 +339,10 @@ if (!function_exists('notice')) {
             header('Location: notifications.php', true, 303);
             exit;
         }
+        if (isset($_GET['news'])) {
+            require_once __DIR__ . '/notice-reads.php';
+            notice_read_news($pdo, push_people($portal), $userId, $_GET['news']);
+        }
         $rows = [];
         try {
             $st = $pdo->prepare('SELECT id, kind, title, body, url, created_at, read_at FROM app_notices WHERE who = ? AND user_id = ? ORDER BY created_at DESC, id DESC LIMIT 200');

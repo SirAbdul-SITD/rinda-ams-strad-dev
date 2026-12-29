@@ -190,10 +190,12 @@ if (!function_exists('smsg_teachers')) {
     /** The box to write in. $before: ready-made fields above it. */
     function smsg_form(string $label, string $draft, string $error, string $before = '', string $button = 'Send'): string
     {
+        require_once __DIR__ . '/keep-message.php';
+        $keep = isset($_GET['new']) ? 'new' : 'to-' . (int) ($_GET['teacher'] ?? $_GET['student'] ?? 0); // the text comes back only for the same person
         return '<form method="post" class="smsg-form" id="smsgForm" autocomplete="off">' . ($error !== '' ? '<div class="alert alert-danger" role="alert">' . sp_h($error) . '</div>' : '')
             . '<input type="hidden" name="csrf_token" value="' . sp_h($_SESSION['csrf_token'] ?? '') . '">' . $before
-            . '<label for="smsgBody">' . sp_h($label) . '</label><textarea class="form-control" id="smsgBody" name="body" rows="3" maxlength="' . SMSG_MAX . '" autocomplete="off" required aria-describedby="smsgLeft">'
-            . "\n" . sp_h($draft) . '</textarea><div class="smsg-send"><small class="text-muted" id="smsgLeft">Up to ' . number_format(SMSG_MAX) . ' characters. Text only.</small><button class="btn btn-primary"><i class="fe fe-send" aria-hidden="true"></i> ' . sp_h($button) . '</button></div></form>';
+            . '<label for="smsgBody">' . sp_h($label) . '</label><textarea class="form-control" id="smsgBody" name="body" rows="3" data-keep="' . sp_h($keep) . '" maxlength="' . SMSG_MAX . '" autocomplete="off" required aria-describedby="smsgLeft">'
+            . "\n" . sp_h($draft) . '</textarea><div class="smsg-send"><small class="text-muted" id="smsgLeft">Up to ' . number_format(SMSG_MAX) . ' characters. Text only.</small><button class="btn btn-primary"><i class="fe fe-send" aria-hidden="true"></i> ' . sp_h($button) . '</button></div></form>' . keep_message();
     }
 
     function smsg_style(): string

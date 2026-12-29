@@ -40,6 +40,10 @@ if (!function_exists('staff_inbox_page')) {
             if ($open && !$open['is_read']) {
                 $pdo->prepare('UPDATE staff_messages SET is_read = 1 WHERE id = ?')->execute([$open['id']]);
             }
+            if ($open && !empty($open['log_id'])) {
+                require_once __DIR__ . '/notice-reads.php';
+                notice_read_message($pdo, 'staff', $user_id, (int) $open['log_id']);
+            }
         }
         $q = trim((string) ($_GET['q'] ?? ''));
         $per = 20;

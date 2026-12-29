@@ -10,6 +10,7 @@ require_once __DIR__ . '/cbt.php';
 require_once __DIR__ . '/cbt-image.php';
 require_once __DIR__ . '/cbt-import.php';
 require_once __DIR__ . '/sheet-excel.php';
+require_once __DIR__ . '/cbt-parent.php';
 require_once dirname(__DIR__) . '/super-admin/includes/dash.php';
 
 /** The test, if this person may see it. */
@@ -122,6 +123,7 @@ function cbt_ui_post(PDO $pdo, array $viewer): void
                     notice_drop($pdo, $kind, 't' . $id);
                 }
                 notice_drop($pdo, 'test_change', 'again' . $id);
+                cbt_parent_untell($pdo, $id);
                 sp_log($pdo, $viewer, 'Online test deleted', $what);
                 sp_back($viewer['self'], $what . ' was deleted.');
             case 'copy':
@@ -210,8 +212,11 @@ function cbt_ui_post(PDO $pdo, array $viewer): void
                 sp_log($pdo, $viewer, $on ? 'Online test: scores released' : 'Online test: scores hidden', $what);
                 if ($on) {
                     cbt_ui_tell_scores($pdo, $t, $ids);
+                    cbt_parent_tell($pdo, $t, $ids);
+                } else {
+                    cbt_parent_untell($pdo, $id);
                 }
-                sp_back($back, $on ? 'Students can see their score now' . ((int) $t['show_answers'] ? ', with the right answers.' : '.') : 'The scores are hidden from the students again.');
+                sp_back($back, $on ? 'Students can see their score now' . ((int) $t['show_answers'] ? ', with the right answers.' : '.') . ' Parents see the score of their own child.' : 'The scores are hidden from the students and their parents again.');
             case 'ca_copy':
                 $back = $tab('results');
                 if (!$viewer['office'] && !isset(array_column(asg_subjects($pdo, $viewer['id']), null, 'id')[(int) $t['subject_id']])) {
@@ -947,15 +952,15 @@ function cbt_ui_results(PDO $pdo, array $viewer, array $t): string
     $say = '';
     if ($t['kind'] === 'test') {
         if ($t['released_at'] !== null) {
-            $say = 'Students have been able to see their scores since ' . date('j M, g:ia', strtotime($t['released_at'])) . ((int) $t['show_answers'] ? ', with the right answers.' : '.');
-            $act = cbt_ui_button($id, 'release', 'Hide the scores again', 'btn-secondary', ['on' => 0], 'Hide the scores from the students again?' . ((int) $t['show_answers'] ? ' Some may have seen the right answers already.' : ''));
+            $say = 'Students and their parents have been able to see the scores since ' . date('j M, g:ia', strtotime($t['released_at'])) . ((int) $t['show_answers'] ? ', with the right answers.' : '.');
+            $act = cbt_ui_button($id, 'release', 'Hide the scores again', 'btn-secondary', ['on' => 0], 'Hide the scores from the students and their parents again?' . ((int) $t['show_answers'] ? ' Some may have seen the right answers already.' : ''));
         } elseif (cbt_state($t) !== 'closed' || $writing) {
             $say = 'Students do not see scores yet. You can release them when the test is closed and everyone has handed in.';
         } elseif ($waiting) {
             $say = 'Mark the written answers, then you can release the scores.';
         } else {
             $say = 'Students do not see their scores yet.';
-            $act = cbt_ui_button($id, 'release', 'Release scores to students', 'btn-primary', ['on' => 1], 'Show every student their own score' . ((int) $t['show_answers'] ? ' and the right answers' : '') . '? They get a notice without the score.');
+            $act = cbt_ui_button($id, 'release', 'Release scores to students', 'btn-primary', ['on' => 1], 'Show every student their own score' . ((int) $t['show_answers'] ? ' and the right answers' : '') . '? Parents see the score of their own child too. They all get a notice without the score.');
         }
     } else {
         $say = 'Practice: students see their score at once. This list shows the latest try of each.';

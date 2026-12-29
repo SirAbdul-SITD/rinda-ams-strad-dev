@@ -38,6 +38,7 @@ return [
     // ---------- Parents
     'child_absent' => $k('Parents', 'Child marked absent today, or the mark was corrected', 'user-x', true, false),
     'results_parent' => $k('Parents', 'Results are out (when "tell parents" is ticked)', 'award', $inbox),
+    'test_scores_parent' => $k('Parents', 'Online test scores of a child are out', 'award'),
     'homework_parent' => $k('Parents', 'New or marked homework', 'clipboard', true, false),
     'fees' => $k('Parents', 'Fees: new invoice, payment, payment slip not accepted, discount, charge, reminder', 'credit-card', $waiting),
     'service' => $k('Parents', 'Meals, shuttle and other services: signed up, removed, paid', 'coffee', $waiting),

@@ -1921,3 +1921,28 @@ CREATE TABLE IF NOT EXISTS lesson_note_drafts (
   UNIQUE KEY uq_key (draft_key),
   KEY idx_teacher (teacher_id, state)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Who opened a notice, and each time a notice was sent (the same tables as in includes/notice-reads.php). The table notices is not changed.
+
+CREATE TABLE IF NOT EXISTS notice_reads (
+  notice_id INT NOT NULL,
+  who VARCHAR(10) NOT NULL,
+  user_id INT NOT NULL,
+  read_at DATETIME NOT NULL,
+  PRIMARY KEY (notice_id, who, user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS notice_sends (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  notice_id INT NOT NULL,
+  audience VARCHAR(10) NOT NULL,
+  seq INT NOT NULL,
+  whom VARCHAR(10) NOT NULL DEFAULT 'all',
+  people INT NOT NULL DEFAULT 0,
+  ways VARCHAR(60) NOT NULL DEFAULT '',
+  log_id INT NULL,
+  sent_by VARCHAR(150) NOT NULL DEFAULT '',
+  sent_at DATETIME NOT NULL,
+  result VARCHAR(500) NOT NULL DEFAULT '',
+  UNIQUE KEY uq_send (notice_id, audience, seq),
+  KEY idx_log (log_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

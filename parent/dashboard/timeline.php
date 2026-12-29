@@ -7,6 +7,8 @@ $page_title = 'School events | ' . ($SCH['name'] ?? 'Rinda');
 $upcoming = parent_calendar_events($pdo, date('Y-m-d'), 50);
 $past = parent_calendar_events($pdo, date('Y-m-d'), 20, true);
 $notices = parent_board_notices($pdo);
+require_once __DIR__ . '/../../includes/notice-reads.php';
+notice_read_events($pdo, (int) $user_id); // they are all shown here in full
 ?>
 <!doctype html>
 <html lang="en">
