@@ -33,6 +33,8 @@ $hv = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $payments = fee_payments_for($pdo, (int) $inv['id']);
 $charges = fee_charges_for($pdo, (int) $inv['id']);
 $paymentsTotal = fee_payments_total($payments);
+require_once __DIR__ . '/../../includes/fee-pay.php';
+$familyOf = fee_family_of($pdo, array_column($payments, 'id')); // payments that came with others in one sum
 $earlierPaid = round($invPaid - $paymentsTotal, 2); // paid before history was kept, or corrected with Change status
 $invBalance = fee_invoice_owed($inv);
 require_once __DIR__ . '/../../includes/fee-receipt.php';
@@ -236,6 +238,7 @@ $selfUrl = 'update-invoice-status.php?id=' . (int) $inv['id'] . ($back === 'isla
                               <?= $p['reference'] !== '' ? 'Ref ' . $hv($p['reference']) . '<br>' : '' ?>
                               <?= $p['note'] !== '' ? $hv($p['note']) . '<br>' : '' ?>
                               <span class="text-muted">by <?= $hv($p['recorded_by_name']) ?></span>
+                              <?php if (isset($familyOf[(int) $p['id']])): ?><br><a href="family-receipt.php?id=<?= $familyOf[(int) $p['id']] ?>">Family receipt <?= $hv(fee_family_number($familyOf[(int) $p['id']])) ?></a><?php endif; ?>
                               <?php if ($void): ?><br><span class="text-danger">Voided by <?= $hv($p['voided_by_name']) ?>: <?= $hv($p['void_reason']) ?></span><?php endif; ?>
                             </td>
                             <td class="text-right"><?php if (!$void): ?><button type="button" class="btn btn-sm btn-outline-danger text-nowrap pay-void" data-id="<?= (int) $p['id'] ?>" data-amount="₦<?= number_format((float) $p['amount'], 2) ?>" data-date="<?= $hv(date('j M Y', strtotime((string) $p['paid_on']))) ?>"

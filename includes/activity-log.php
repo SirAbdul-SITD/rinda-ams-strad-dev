@@ -191,7 +191,7 @@ if (!function_exists('activity_log')) {
         // These open a page, or write their own line (fee-payment).
         $quiet = ['student', 'edit_student', 'manage_parents', 'add_student_parent', 'parent', 'parents', 'students', 'link-student', 'class_management', 'message-parent',
             'student-assessment', 'subject-assessment', 'past-student-assessment', 'past-subject-assessment', 'past-students', 'past-subjects', 'student-remark',
-            'print', 'staff', 'edit_staff', 'update-invoice-status', 'invoice', 'fee-payment', 'change_invoice_status', 'invoice-reminder', 'steps'];
+            'print', 'staff', 'edit_staff', 'update-invoice-status', 'invoice', 'fee-payment', 'family-payment', 'family-receipt', 'debtors', 'payment-slips', 'change_invoice_status', 'invoice-reminder', 'steps'];
         if ($action === 'Form submitted' && (in_array($file, $quiet, true) || ($status !== null && $status >= 400))) {
             return '';
         }

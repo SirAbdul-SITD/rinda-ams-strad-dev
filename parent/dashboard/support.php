@@ -8,6 +8,12 @@ require('../settings.php');
 require_once __DIR__ . '/../../includes/support-tickets.php';
 $page_title = 'Help & Support | ' . ($SCH['name'] ?? 'Rinda');
 
+// "I have paid" was a message here before; it is a form of its own now. A saved link still leads there.
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && is_string($_GET['subject'] ?? null) && strncmp($_GET['subject'], 'I have paid fees', 16) === 0) {
+    header('Location: i-have-paid.php');
+    exit;
+}
+
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $csrf = $_SESSION['csrf_token'];
 $parentId = (int) $user_id;
@@ -226,6 +232,7 @@ $fmtDate = fn($d) => $d ? date('j M Y, g:ia', strtotime((string) $d)) : '';
                 <div class="col-lg-7 mb-4">
                   <div class="card shadow h-100">
                     <div class="card-header"><strong>New request</strong></div>
+                    <div class="card-body pb-0"><a href="i-have-paid.php">Have you paid fees? Send the slip here</a></div>
                     <form method="post" class="card-body">
                       <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
                       <input type="hidden" name="action" value="new">

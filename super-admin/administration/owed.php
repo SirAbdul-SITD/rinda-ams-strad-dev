@@ -53,7 +53,7 @@ rinda_ui_menu();
 <main role="main" class="main-content">
   <div class="container-fluid">
     <?= dash_header('Owed from earlier terms', 'What students still owe for the terms before ' . dash_term_label($viewTerm, $viewSession) . '.',
-        '<a class="btn btn-outline-primary" href="invoices.php">Student invoices</a>') ?>
+        '<a class="btn btn-outline-primary" href="debtors.php">All debtors</a><a class="btn btn-outline-primary" href="invoices.php">Student invoices</a>') ?>
 
     <?php if ($failed): ?>
       <div class="alert alert-danger">This list could not be loaded. Please try again later.</div>

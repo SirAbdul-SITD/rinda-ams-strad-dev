@@ -35,6 +35,12 @@ if (!function_exists('attention_items')) {
                 'text' => "$n admission application" . ($n === 1 ? ' is' : 's are') . ' waiting for review'];
         }
 
+        $n = (int) $one("SELECT COUNT(*) FROM fee_payment_slips WHERE status = 'waiting'");
+        if ($n > 0) {
+            $items[] = ['level' => 'warning', 'icon' => 'credit-card', 'count' => $n, 'href' => 'administration/payment-slips.php',
+                'text' => "$n payment slip" . ($n === 1 ? '' : 's') . ' from parents waiting for you'];
+        }
+
         $n = (int) $one("SELECT COUNT(*) FROM support_tickets WHERE status IN ('open','in_progress') AND last_reply_by = 'requester'");
         if ($n > 0) {
             $items[] = ['level' => 'warning', 'icon' => 'life-buoy', 'count' => $n, 'href' => 'messages/support-tickets.php?status=waiting',
