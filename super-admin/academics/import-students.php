@@ -10,6 +10,7 @@ $activePage = 'import-students';
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/admission-number.php';
+require_once __DIR__ . '/../../includes/student-number.php';
 require_once __DIR__ . '/../../includes/spreadsheet.php';
 require_once __DIR__ . '/../../includes/student-record.php';
 require_once __DIR__ . '/../../includes/parent-record.php';
@@ -170,9 +171,7 @@ $checkRow = function (array $r, array &$seenAdm, array &$seenChild, int $line) u
             $errors[] = "Admission no {$r['admission_no']} appears twice in the file";
         }
         $seenAdm[$key] = true;
-        $st = $pdo->prepare('SELECT COUNT(*) FROM students WHERE admission_no = ?');
-        $st->execute([$r['admission_no']]);
-        if ($st->fetchColumn()) {
+        if (student_ids_by_number($pdo, $r['admission_no'])) { // also when it was saved with a space around it
             $errors[] = "Admission no {$r['admission_no']} is already used";
         }
     } else {

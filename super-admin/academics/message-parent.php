@@ -3,6 +3,7 @@
 // to the parent's portal inbox (parent portal > Messages) and, if ticked, emailed.
 require('../settings.php');
 require_once __DIR__ . '/../../includes/message-preview.php';
+require_once __DIR__ . '/../../includes/keep-message.php';
 
 $mp = msg_parent_page($pdo, ['type' => 'super-admin', 'id' => (int) $user_id, 'name' => (string) $full_name], false, (string) (($SCH['name'] ?? '') ?: ($school_name ?: 'the school')), (string) ($SCH['mail_from'] ?? ''));
 $parent = $mp['parent'];

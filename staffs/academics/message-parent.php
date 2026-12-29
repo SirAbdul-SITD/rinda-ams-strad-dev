@@ -4,6 +4,7 @@
 // Teachers can only message parents of pupils in their own classes or subjects.
 require('../settings.php');
 require_once __DIR__ . '/../../includes/message-preview.php';
+require_once __DIR__ . '/../../includes/keep-message.php';
 
 $mp = msg_parent_page($pdo, ['type' => 'staff', 'id' => (int) $user_id, 'name' => (string) $full_name], true, (string) (($SCH['name'] ?? '') ?: ($school_name ?: 'the school')), (string) ($SCH['mail_from'] ?? ''));
 $parent = $mp['parent'];
