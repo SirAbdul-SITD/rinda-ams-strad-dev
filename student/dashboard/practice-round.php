@@ -81,13 +81,13 @@ foreach (pr_history($pdo, $student) as $r) {
         $rounds++;
     }
 }
-$again = ['exam' => $round['exam'], 'subject' => $mixed ? 'mock' : $file];
+$again = ['exam' => $round['exam'], 'subject' => $mixed ? 'mock' : $file] + (($hard = $round['exam'] !== CE_EXAM ? pr_hardness($round) : '') !== '' ? ['hard' => $hard] : []);
 
 $pageTitle = 'Practice result';
 $extraHead = QUIZ_REVIEW_CSS;
 require __DIR__ . '/../includes/page-top.php';
 ?>
-<header class="phead"><div><h1 class="page-title"><?= sp_h($name) ?></h1><p><?= sp_h($round['exam']) ?> style practice · <?= sp_h(ucfirst(cbt_when($round['finished_at']))) ?></p></div>
+<header class="phead"><div><h1 class="page-title"><?= sp_h($name) ?></h1><p><?= sp_h($round['exam']) ?> style practice · <?= $hard !== '' ? PR_HARD[$hard] . ' · ' : '' ?><?= sp_h(ucfirst(cbt_when($round['finished_at']))) ?></p></div>
   <div class="phead-actions"><a class="btn btn-secondary" href="<?= $home ?>">All practice</a><a class="btn btn-primary" href="<?= $home ?>?<?= sp_h(http_build_query($again + ['topic' => (string) $round['topic']])) ?>#prForm">Practise again</a></div></header>
 <section class="block"><div class="quiz-score"><p>Your score</p><strong><?= (int) $round['score'] ?> of <?= (int) $round['total'] ?></strong><p><?= pr_percent($round) ?>%<?= $rounds > 1 ? ' · Your best in ' . sp_h($round['subject']) . ': ' . $best . '%' : '' ?></p>
   <progress max="100" value="<?= pr_percent($round) ?>" aria-label="Your score"></progress>

@@ -3,7 +3,7 @@
  * Exam practice for JSS and SS students (Primary 5 and 6: entrance-practice.php, with the same rounds), and the page on which questions are answered one at a time.
  *
  * QUESTIONS are files in includes/data/practice/*.json:
- *   {subject, level: primary|jss|ss, exams: [Common Entrance | BECE | WAEC | NECO | JAMB], questions: [{id, topic, q, options: [2 to 8 texts], answer: number of the option from 0, why}]}
+ *   {subject, level: primary|jss|ss, exams: [Common Entrance | BECE | WAEC | NECO | JAMB], questions: [{id, topic, difficulty (easy | medium | hard, not in every file), q, options: [2 to 8 texts], answer: number of the option from 0, why}]}
  * A file or question that is not right is left out, so a mistake in one never stops the rest.
  *
  * ROUNDS are rows of practice_rounds. questions is JSON: [[file, question id, [option numbers in the order shown]], ...]; answers is JSON: {place from 1: option number}.
@@ -18,6 +18,7 @@ require_once __DIR__ . '/cbt.php';
 
 const PR_EXAMS = ['primary' => ['Common Entrance'], 'jss' => ['BECE'], 'ss' => ['WAEC', 'NECO', 'JAMB']];
 const PR_COUNTS = [10, 20, 40];
+const PR_HARD = ['easy' => 'Easy', 'medium' => 'Medium', 'hard' => 'Hard'];
 
 /** jss, ss, or '' for a class that has no exam practice. */
 function pr_level(array $student): string
@@ -26,7 +27,8 @@ function pr_level(array $student): string
     return $n >= 10 ? 'ss' : ($n >= 7 ? 'jss' : '');
 }
 
-/** All question files that can be read: [file name => ['subject', 'level', 'exams', 'questions' => [id => row], 'topics' => [topic => how many]]]. */
+/** All question files that can be read: [file name => ['subject', 'level', 'exams', 'questions' => [id => row], 'topics' => [topic => how many],
+ *  'hard' => [topic => [easy | medium | hard => how many]], empty when a question of the file has no difficulty]]. */
 function pr_banks(): array
 {
     static $out = null;
@@ -44,7 +46,7 @@ function pr_banks(): array
             error_log("practice questions: $key.json cannot be used");
             continue;
         }
-        $questions = $topics = [];
+        $questions = $topics = $hard = [];
         foreach ($d['questions'] as $q) {
             $id = is_array($q) && is_string($q['id'] ?? null) ? $q['id'] : '';
             $topic = is_string($q['topic'] ?? null) ? trim($q['topic']) : '';
@@ -58,9 +60,13 @@ function pr_banks(): array
             }
             $questions[$id] = ['topic' => $topic, 'q' => trim($q['q']), 'options' => $options, 'answer' => $q['answer'], 'why' => is_string($q['why'] ?? null) ? trim($q['why']) : ''];
             $topics[$topic] = ($topics[$topic] ?? 0) + 1;
+            $h = ($q['difficulty'] ?? '') === 'middle' ? 'medium' : (is_string($q['difficulty'] ?? null) ? $q['difficulty'] : '');
+            $questions[$id]['hard'] = isset(PR_HARD[$h]) ? $h : '';
+            $hard[$topic][$questions[$id]['hard']] = ($hard[$topic][$questions[$id]['hard']] ?? 0) + 1;
         }
         if ($questions) {
-            $out[$key] = ['subject' => $subject, 'level' => $level, 'exams' => $exams, 'questions' => $questions, 'topics' => $topics];
+            $out[$key] = ['subject' => $subject, 'level' => $level, 'exams' => $exams, 'questions' => $questions, 'topics' => $topics,
+                'hard' => array_filter($hard, static fn($h) => isset($h[''])) ? [] : $hard];
         }
     }
     uasort($out, static fn($a, $b) => strcasecmp($a['subject'], $b['subject']));
@@ -74,8 +80,8 @@ function pr_banks_for(array $student): array
     return array_filter(pr_banks(), static fn($b) => $b['level'] === $level);
 }
 
-/** Starts a round and gives its id. $topic '' = all topics. A round that was still open is ended first. */
-function pr_start(PDO $pdo, array $student, string $exam, string $file, string $topic, int $count, bool $timed): int
+/** Starts a round and gives its id. $topic '' = all topics; $hard '' = easy, medium and hard mixed. A round that was still open is ended first. */
+function pr_start(PDO $pdo, array $student, string $exam, string $file, string $topic, int $count, bool $timed, string $hard = ''): int
 {
     $bank = pr_banks_for($student)[$file] ?? null;
     if (!$bank || !in_array($exam, $bank['exams'], true)) {
@@ -84,6 +90,12 @@ function pr_start(PDO $pdo, array $student, string $exam, string $file, string $
     $ids = array_keys(array_filter($bank['questions'], static fn($q) => $topic === '' || $q['topic'] === $topic));
     if (!$ids) {
         throw new CbtError('Choose a topic from the list.');
+    }
+    if ($hard !== '' && $bank['hard']) {
+        $ids = array_values(array_filter($ids, static fn($id) => $bank['questions'][$id]['hard'] === $hard));
+        if (!$ids) {
+            throw new CbtError('There are no ' . (isset(PR_HARD[$hard]) ? $hard : 'such') . ' questions on this topic. Choose another one.');
+        }
     }
     if (!in_array($count, PR_COUNTS, true)) {
         throw new CbtError('Choose how many questions you want.');
@@ -123,6 +135,16 @@ function pr_start(PDO $pdo, array $student, string $exam, string $file, string $
 function pr_items(array $round): array
 {
     return array_filter((array) json_decode((string) $round['questions'], true), static fn($i) => is_array($i) && is_string($i[0] ?? null) && is_string($i[1] ?? null) && is_array($i[2] ?? null));
+}
+
+/** easy, medium or hard when all questions of the round are; '' when they are mixed or the file does not say. */
+function pr_hardness(array $round): string
+{
+    $all = [];
+    foreach (pr_items($round) as [$file, $qid]) {
+        $all[pr_banks()[$file]['questions'][$qid]['hard'] ?? ''] = true;
+    }
+    return count($all) === 1 ? (string) array_key_first($all) : '';
 }
 
 /** [place from 1 => option number] */

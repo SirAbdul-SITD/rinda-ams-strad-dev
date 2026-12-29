@@ -20,7 +20,7 @@ return [
                      'academics/parents.php', 'academics/parent.php', 'academics/add_parent.php', 'academics/edit_parent.php', 'academics/parent-slips.php', 'academics/parent-requests.php']],
         ['label' => 'Results', 'icon' => 'check-circle', 'href' => 'assessments/index.php', 'match' => ['assessments/']],
         ['label' => 'Lessons', 'icon' => 'book-open', 'href' => 'resources/index.php',
-         'match' => ['resources/', 'academics/lesson-notes.php', 'academics/scheme.php', 'academics/curriculum.php', 'academics/assignments.php', 'academics/online-classes.php', 'academics/tests.php', 'academics/entrance.php', 'academics/library.php']],
+         'match' => ['resources/', 'academics/lesson-notes.php', 'academics/scheme.php', 'academics/curriculum.php', 'academics/assignments.php', 'academics/online-classes.php', 'academics/tests.php', 'academics/entrance.php', 'academics/practice.php', 'academics/library.php']],
     ],
 
     // The Control Panel (the grid button in the top bar): name, icon, address, section it stands for.
