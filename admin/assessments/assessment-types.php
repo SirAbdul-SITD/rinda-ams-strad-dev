@@ -474,7 +474,7 @@ $classOptions = function (int $selected = 0, int $exclude = 0) use ($classes, $h
           </div>
         <?php else: ?>
           <?php $off = array_filter($classes, fn($cid) => isset($summary[$cid]) && !types_total_ok($reportTotal($summary[$cid])), ARRAY_FILTER_USE_KEY); if ($off): ?>
-            <div class="alert alert-warning" id="notHundred"><span class="fe fe-alert-triangle mr-2" aria-hidden="true"></span>The marks of <?= count($off) === 1 ? '1 class does' : count($off) . ' classes do' ?> not add up to 100:
+            <div class="alert alert-warning" id="notHundred"><span class="fe fe-alert-triangle mr-2" aria-hidden="true"></span>The marks of <?= count($off) === 1 ? '1 class' : count($off) . ' classes' ?> do not add up to 100:
               <?= implode(', ', array_map(fn($cid, $c) => '<a class="alert-link" href="?class_id=' . (int) $cid . '">' . $h(trim($c['class'])) . '</a> (' . $h($fmt($reportTotal($summary[$cid]))) . ')', array_keys($off), $off)) ?>.
               Report cards count every subject out of 100.</div>
           <?php endif; ?>

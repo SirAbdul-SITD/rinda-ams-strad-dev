@@ -480,7 +480,7 @@ HTML;
         D = cell.rinda || (cell.rinda = JSON.parse(cell.dataset.more || '{}'));
         all.call(tr.querySelectorAll(FORM)).forEach(function (f) {
           var id = +f.querySelector('input[name="assessment_id"]').value, i = f.querySelector('input[name="marks"]'), v = num(i.value), isExam = R.exams.indexOf(id) >= 0;
-          if (v !== v || (v > parseFloat(i.dataset.max) && !i.hasAttribute('data-over'))) v = num(i.defaultValue); // not a mark that can be saved: what is saved now
+          if (wrong(get(f))) v = num(i.defaultValue); // not a mark that can be saved: what is saved now
           if (isExam) {
             f.classList.toggle('is-gap', v === ''); i.placeholder = v === '' ? 'No mark' : '';
             if (v === 'ABS') absExam = true; else if (v !== '' && exam === null) { exam = v; own = true; }
