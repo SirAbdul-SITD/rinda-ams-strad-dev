@@ -25,6 +25,7 @@ if (!function_exists('sp_school_page')) {
         'elections' => ['Elections', 'elections-ui.php', 'elections', 'elections'],
         'library' => ['Library', 'library-ui.php', 'library', 'library'],
         'online' => ['Online classes', 'online-classes-ui.php', 'oc', 'oc'],
+        'register' => ['Attendance register', 'attendance-register-ui.php', 'areg', 'any'],
         'notices' => ['Notifications', 'notices.php', 'notices', 'any'],
     ]);
 

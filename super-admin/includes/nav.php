@@ -91,6 +91,7 @@ return [
             ['label' => 'Sections', 'href' => 'academics/section.php', 'icon' => 'copy'],
             ['label' => 'Subjects', 'href' => 'academics/subjects.php', 'icon' => 'server'],
             ['label' => 'Timetable', 'href' => 'academics/timetable.php', 'icon' => 'clock'],
+            ['label' => 'Attendance register', 'href' => 'academics/attendance-register.php', 'icon' => 'check-square'],
             ['label' => 'Student Groups', 'href' => 'academics/groups.php', 'icon' => 'layers'],
             ['label' => 'Class Management', 'href' => 'academics/class_management.php', 'icon' => 'fast-forward',
              'match' => ['academics/update_students_class.php']],
