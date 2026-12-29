@@ -465,6 +465,7 @@ if (!function_exists('ln_ui_post')) {
         }
         [$rows, $pager] = lnq_page(ln_list($pdo, $f));
         $showTeacher = $tab !== 'mine';
+        $care = lib_care_which($pdo, array_column($rows, 'id'));
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12">
@@ -491,14 +492,14 @@ if (!function_exists('ln_ui_post')) {
       <div class="col-8 col-md-4 mb-2"><input name="q" value="<?= asg_h($q) ?>" class="form-control form-control-sm" placeholder="Search topic" aria-label="Search"></div>
       <div class="col-4 col-md-2 mb-2"><button class="btn btn-sm btn-outline-primary btn-block">Show</button></div>
     </form>
-    <div class="card shadow-sm mb-4" id="lnList"><div class="list-group list-group-flush">
+    <?= $care ? lib_care_css() : '' ?><div class="card shadow-sm mb-4" id="lnList"><div class="list-group list-group-flush">
       <?php foreach ($rows as $r): ?>
         <a class="list-group-item list-group-item-action" href="<?= asg_h($v['self'] . '?id=' . (int) $r['id']) ?>">
           <div class="d-flex flex-wrap align-items-center">
             <span class="fe fe-file-text fe-24 text-muted mr-3"></span>
             <div class="mr-auto" style="min-width:0;flex:1 1 240px">
               <strong><?= asg_h($r['topic']) ?></strong><?= $r['subtopic'] && !cur_broken($r['subtopic']) ? ' <span class="text-muted">– ' . asg_h($r['subtopic']) . '</span>' : '' ?>
-              <div class="small text-muted"><?= asg_h($r['subject'] . ' · ' . $r['class'] . ' · Term ' . (int) $r['term'] . ', week ' . (int) $r['week'] . ($r['session'] ? ' · ' . $r['session'] : '') . ($showTeacher ? ' · ' . ($r['teacher'] ?: 'Unknown teacher') : '')) ?></div>
+              <div class="small text-muted"><?= asg_h($r['subject'] . ' · ' . $r['class'] . ' · Term ' . (int) $r['term'] . ', week ' . (int) $r['week'] . ($r['session'] ? ' · ' . $r['session'] : '') . ($showTeacher ? ' · ' . ($r['teacher'] ?: 'Unknown teacher') : '')) ?></div><?= lib_care_sign(isset($care[(int) $r['id']])) ?>
             </div>
             <div class="mt-2 mt-md-0"><?= ln_ui_badge($r['status']) ?></div>
           </div>
@@ -537,6 +538,7 @@ if (!function_exists('ln_ui_post')) {
         if (!$fixed && $lib['id'] !== '') {
             $figs['figures'] = lib_figures(lib_note($lib['id']));
         }
+        $careId = ($n ? lib_origin_id($pdo, (int) $n['id']) : '') ?: $lib['id'];
         // Scheme topics for the teacher's subjects, so choosing a week fills the topic.
         $scheme = [];
         if ($subjects) {
@@ -562,6 +564,7 @@ if (!function_exists('ln_ui_post')) {
     <?php endif; ?>
     <?php if (!$subjects): ?><div class="alert alert-warning">You have no subjects or class yet. Ask the school office to add you to a subject or a class.</div><?php endif; ?>
     <?php if ($broken): ?><div class="alert alert-info">Some Arabic lines below came from the curriculum with damaged letters. They are not shown when the note is read or printed. Please replace them with your own words.</div><?php endif; ?>
+    <?= lib_care_form($careId, lib_note($careId)['care'] ?? '', $n !== null) ?>
     <form method="post" class="card shadow-sm" id="lnForm" data-guard="<?= $d ? 'unsaved' : '' ?>" action="<?= asg_h($v['self']) ?>">
       <input type="hidden" name="csrf_token" value="<?= asg_h(ln_ui_csrf()) ?>">
       <input type="hidden" name="id" value="<?= $n ? (int) $n['id'] : '' ?>"><?= lnd_ui_hidden($open) ?><input type="hidden" name="library_id" value="<?= asg_h($lib['id']) ?>">
@@ -685,6 +688,7 @@ function lnReady() {
         }
         $figs = lib_figures_of($pdo, $id);
         $seen = $mark . ($figs['off'] ? '-plain' : ''); // the diagrams taken off or put back count as a change too
+        $care = lib_care_of($pdo, $id);
         $places = $figs['off'] ? [] : lib_fig_places($n, $figs['figures']);
         ob_start(); ?>
 <style>@media print{.sidebar-left,.topnav,.ln-noprint,.alert{display:none!important}.main-content{margin:0!important;padding:0!important}.card{box-shadow:none!important;border:0!important}}</style>
@@ -707,6 +711,7 @@ function lnReady() {
     <?= ln_ui_flash() . $changes . lnd_ui_script($v) ?>
     <?= $canReview ? lnq_css() . lnq_strip($v, $n, $left) : '' ?>
     <?php if ($broken): ?><div class="alert alert-info">Arabic lines that came from the curriculum with damaged letters are not shown here.<?= $owner ? ' Edit the note to write them in your own words.' : '' ?></div><?php endif; ?>
+    <?= $care !== '' ? lib_care_css() . lib_care_html($care) : '' ?>
     <div class="card shadow-sm mb-4"><div class="card-body">
       <div class="d-flex flex-wrap align-items-start mb-3">
         <div class="mr-auto"><h3 class="h4 mb-1"><?= asg_h($n['topic']) ?></h3>

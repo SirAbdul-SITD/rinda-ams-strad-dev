@@ -31,7 +31,7 @@ if (!function_exists('lib_ui_post')) {
         return 'lesson-library.php' . ($q ? '?' . http_build_query($q) : '');
     }
 
-    /** What the New lesson note form asks for: ?find=<own subject> (which notes there are) and ?note=<id> (one in full). */
+    /** What the New lesson note form asks for: ?find=<own subject> (which notes there are), ?note=<id> (one in full) and ?care=<id> (its sentence to read first). */
     function lib_ui_answer(PDO $pdo, array $v): void
     {
         header('Content-Type: application/json; charset=utf-8');
@@ -41,12 +41,15 @@ if (!function_exists('lib_ui_post')) {
             echo json_encode($a, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
             exit;
         };
+        if (isset($_GET['care'])) { // also while the library is off: the teacher may still have the text
+            $say(['ok' => true, 'care' => lib_care_html(lib_note($_GET['care'])['care'] ?? '')]);
+        }
         if (!lib_open($pdo)) {
             $say(['ok' => false, 'error' => 'The ready-made notes are switched off at your school.'], 403);
         }
         if (isset($_GET['note'])) {
             $n = lib_note($_GET['note']);
-            $n ? $say(['ok' => true, 'id' => $n['id'], 'term' => $n['term'], 'week' => $n['week'], 'fields' => lib_fields($n), 'figures' => lib_fig_small(lib_figures($n))])
+            $n ? $say(['ok' => true, 'id' => $n['id'], 'term' => $n['term'], 'week' => $n['week'], 'fields' => lib_fields($n), 'figures' => lib_fig_small(lib_figures($n)), 'care' => lib_care_html($n['care'])])
                 : $say(['ok' => false, 'error' => 'This ready-made note cannot be opened. Take another one, or write your own.'], 404);
         }
         $id = lib_ui_int($_GET, 'find');
@@ -66,7 +69,7 @@ if (!function_exists('lib_ui_post')) {
     {
         ln_ensure($pdo);
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            if (isset($_GET['find']) || isset($_GET['note'])) {
+            if (isset($_GET['find']) || isset($_GET['note']) || isset($_GET['care'])) {
                 lib_ui_answer($pdo, $v);
             }
             return;
@@ -215,7 +218,7 @@ if (!function_exists('lib_ui_post')) {
         } else {
             $body = lib_ui_browse($pdo, $v, $subject);
         }
-        return '<div class="container-fluid lib">' . lib_ui_css()
+        return '<div class="container-fluid lib">' . lib_ui_css() . lib_care_css()
             . (isset($_GET['id']) && $body !== null ? ln_ui_flash() . $body
                 : '<div class="phead"><div><h2 class="page-title">Ready-made notes</h2><p>' . ($v['kind'] === 'staff' ? 'Full lesson notes, week by week. Change one to fit your class, use it as it is, or write your own as always.'
                     : 'Full lesson notes, week by week, that your teachers can change or use. Here you can read them.') . '</p></div></div>' . ln_ui_flash() . ln_ui_tabs($v, 'library', $waiting)
@@ -319,10 +322,10 @@ if (!function_exists('lib_ui_post')) {
             return $h . lib_ui_whole($subject, $file, $term, $notes, $have, lib_ui_url($keep + ['term' => $term])) . '</section>';
         }
         $h .= '<div class="rows">';
-        foreach ($notes as $id => [, $week, $topic, $sub, $figs]) {
+        foreach ($notes as $id => [, $week, $topic, $sub, $figs, $care]) {
             $h .= '<a href="' . asg_h(lib_ui_url(['id' => $id, 'subject' => $keep['subject']])) . '"><b class="lib-week">Week ' . $week . '</b><span class="row-main"><strong>' . asg_h($topic) . '</strong>' . ($sub !== '' ? '<small>' . asg_h($sub) . '</small>' : '')
                 . ($figs ? '<small><span class="fe fe-image mr-1" aria-hidden="true"></span>' . $figs . ' diagram' . ($figs === 1 ? '' : 's') . '</small>' : '')
-                . (isset($have[$week]) ? '<small class="lib-has"><span class="fe fe-check mr-1" aria-hidden="true"></span>You have a note for this week</small>' : '') . '</span><span class="fe fe-chevron-right" aria-hidden="true"></span></a>';
+                . lib_care_sign($care) . (isset($have[$week]) ? '<small class="lib-has"><span class="fe fe-check mr-1" aria-hidden="true"></span>You have a note for this week</small>' : '') . '</span><span class="fe fe-chevron-right" aria-hidden="true"></span></a>';
         }
         $h .= '</div></section>';
         return $h . ($subject ? '<details class="block lib-more"><summary>Not the right notes for ' . asg_h($name) . '?</summary><div class="block-body">' . lib_ui_chooser($pdo, $v, $subject, $file) . '</div></details>' : '');
@@ -360,16 +363,17 @@ if (!function_exists('lib_ui_post')) {
         $h = '<form method="post" id="libTerm"><input type="hidden" name="csrf_token" value="' . asg_h(ln_ui_csrf()) . '"><input type="hidden" name="ln_action" value="lib_term"><input type="hidden" name="key" value="' . lnd_key() . '">'
             . '<input type="hidden" name="subject_id" value="' . $subject['id'] . '"><input type="hidden" name="file" value="' . asg_h($file) . '"><input type="hidden" name="term" value="' . $term . '">'
             . '<p class="lib-lead">Tick the weeks you want. They become drafts in your lesson notes. You read, change and submit each one yourself.</p><div class="rows">';
-        foreach ($notes as $id => [, $week, $topic, $sub]) {
+        foreach ($notes as $id => [, $week, $topic, $sub, , $care]) {
             $x = $have[$week] ?? null;
-            $h .= '<label class="lib-tick"><input type="checkbox" name="ids[]" value="' . asg_h($id) . '"' . ($x ? '' : ' checked') . '><b class="lib-week">Week ' . $week . '</b><span class="row-main"><strong>' . asg_h($topic) . '</strong>' . ($sub !== '' ? '<small>' . asg_h($sub) . '</small>' : '')
-                . ($x ? '<small class="lib-has">You already have: ' . asg_h($x['topic']) . ' (' . asg_h(LN_STATUSES[$x['status']] ?? $x['status']) . ')</small><input type="hidden" name="known[]" value="' . $x['id'] . '">' : '') . '</span></label>';
+            $h .= '<label class="lib-tick"><input type="checkbox" name="ids[]" value="' . asg_h($id) . '"' . ($x ? '' : ' checked') . ($care ? ' data-care' : '') . '><b class="lib-week">Week ' . $week . '</b><span class="row-main"><strong>' . asg_h($topic) . '</strong>' . ($sub !== '' ? '<small>' . asg_h($sub) . '</small>' : '')
+                . lib_care_sign($care) . ($x ? '<small class="lib-has">You already have: ' . asg_h($x['topic']) . ' (' . asg_h(LN_STATUSES[$x['status']] ?? $x['status']) . ')</small><input type="hidden" name="known[]" value="' . $x['id'] . '">' : '') . '</span></label>';
         }
         $where = $subject['subject'] . ', ' . $subject['class'] . ', ' . LIB_TERMS[$term];
         return $h . '</div><div class="lib-do"><button class="btn btn-primary" id="libTermGo">Make drafts</button><a class="btn btn-secondary" href="' . asg_h($back) . '">Cancel</a></div></form><script>
 (function () {
   var f = document.getElementById("libTerm"), b = document.getElementById("libTermGo"), sure = false;
   function n() { return f.querySelectorAll("input[type=checkbox]:checked").length; }
+  function care() { var c = f.querySelectorAll("input[data-care]:checked").length; return c ? " " + c + (c === 1 ? " note has" : " notes have") + " a sentence to read first. It stands above the note." : ""; }
   function say(c) { return c + (c === 1 ? " draft" : " drafts"); }
   function paint() { b.textContent = n() ? "Make " + say(n()) : "Make drafts"; }
   f.addEventListener("change", paint); window.addEventListener("pageshow", paint); paint();
@@ -377,7 +381,7 @@ if (!function_exists('lib_ui_post')) {
     if (sure) { sure = false; return; }
     e.preventDefault();
     if (!n()) { if (window.rindaToast) rindaToast("Tick at least one week.", "bad"); else alert("Tick at least one week."); return; }
-    rindaAsk({ title: "Make " + say(n()) + "?", text: ' . json_encode($where . '. Nothing is sent for approval.', JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ', yes: "Make " + say(n()), bad: false }).then(function (yes) { if (yes) { sure = true; if (f.requestSubmit) f.requestSubmit(b); else f.submit(); } });
+    rindaAsk({ title: "Make " + say(n()) + "?", text: ' . json_encode($where . '. Nothing is sent for approval.', JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ' + care(), yes: "Make " + say(n()), bad: false }).then(function (yes) { if (yes) { sure = true; if (f.requestSubmit) f.requestSubmit(b); else f.submit(); } });
   });
 })();
 </script>';
@@ -394,7 +398,7 @@ if (!function_exists('lib_ui_post')) {
         $mine = $other = [];
         $all = lib_index();
         foreach ($file !== '' ? [$file => $all[$file]] + $all : $all as $key => $f) {
-            foreach ($f['notes'] as $id => [$term, $week, $topic, $sub]) {
+            foreach ($f['notes'] as $id => [$term, $week, $topic, $sub, , $care]) {
                 $in = mb_strtolower("$topic $sub");
                 foreach ($words as $w) {
                     if (mb_strpos($in, $w) === false) {
@@ -402,7 +406,7 @@ if (!function_exists('lib_ui_post')) {
                     }
                 }
                 $own = $v['kind'] === 'staff' && isset($subjectOf[$key]);
-                $row = lib_ui_row(lib_ui_url(['id' => $id, 'subject' => $own ? $subjectOf[$key] : 0]), $topic, ($sub !== '' ? $sub . ' · ' : '') . lib_label($key) . ' · term ' . $term . ', week ' . $week);
+                $row = lib_ui_row(lib_ui_url(['id' => $id, 'subject' => $own ? $subjectOf[$key] : 0]), $topic, ($sub !== '' ? $sub . ' · ' : '') . lib_label($key) . ' · term ' . $term . ', week ' . $week, lib_care_sign($care));
                 if ($own || $key === $file) {
                     $mine[] = $row;
                 } else {
@@ -476,7 +480,7 @@ if (!function_exists('lib_ui_post')) {
             $h .= '<div class="alert alert-info lib-noprint">You can read this note. To use it, ask the school office to add you to a subject or a class.</div>';
         }
         $h .= '<article class="block lib-note"><header><p class="lib-over">' . asg_h(lib_label($n['file'])) . ' · ' . LIB_TERMS[$n['term']] . ', week ' . $n['week'] . ($n['duration'] !== '' ? ' · ' . asg_h($n['duration']) : '') . '</p><h2>' . asg_h($n['topic']) . '</h2>'
-            . ($n['subtopic'] !== '' ? '<p class="lib-sub">' . asg_h($n['subtopic']) . '</p>' : '') . '</header>';
+            . ($n['subtopic'] !== '' ? '<p class="lib-sub">' . asg_h($n['subtopic']) . '</p>' : '') . '</header>' . lib_care_html($n['care']);
         $figs = lib_fig_places($n, lib_figures($n));
         foreach (LN_SECTIONS as $k => [$label]) {
             $h .= $n[$k] !== '' ? '<section><h3>' . asg_h($label) . '</h3>' . lib_ui_text($n[$k], $figs[$k] ?? []) . '</section>' : '';

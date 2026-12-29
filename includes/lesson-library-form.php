@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', function () {
     pick.add(new Option('Choose a note\u2026', ''));
     [1, 2, 3].forEach(function (n) {
       var g = document.createElement('optgroup'); g.label = TERMS[n];
-      d.notes.forEach(function (x) { if (x[1] === n) g.appendChild(new Option('Week ' + x[2] + ': ' + x[3] + (x[4] ? ' \u2013 ' + x[4] : ''), x[0])); });
+      d.notes.forEach(function (x) { if (x[1] === n) g.appendChild(new Option('Week ' + x[2] + ': ' + x[3] + (x[4] ? ' \u2013 ' + x[4] : '') + (x[6] ? ' \u00b7 Read first' : ''), x[0])); });
       if (g.children.length) pick.appendChild(g);
     });
   }
@@ -108,6 +108,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!w.value) { t.value = d.term; w.value = d.week; }
     from.value = d.id;
     if (window.rindaFigs) rindaFigs(d.figures);
+    if (window.rindaCare) rindaCare(d.id, d.care);
     filled = state();
     form.dispatchEvent(new Event('input', { bubbles: true }));
     say.textContent = 'Filled in. Read it through and make it fit your class.';
