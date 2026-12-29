@@ -98,6 +98,8 @@ if (!function_exists('release_page')) {
             $p['classes'] = release_classes($pdo, $p['session'], $p['term']);
             $p['blank_waits'] = result_blank_waits($pdo, $p['session'], $p['term']);
             $p['missing'] = release_missing($pdo, $p['session'], $p['term']);
+            require_once __DIR__ . '/marks-missing-ui.php';
+            $p['cas'] = marks_missing_cas(marks_missing($pdo, $p['session'], $p['term']), array_map(static fn($s) => (int) $s['main'], release_reports($pdo, $p['session'], $p['term'])));
             $p['waiting'] = release_waiting($pdo, $p['session'], $p['term']);
             $p['over'] = is_scalar($_GET['check'] ?? null) && isset($p['classes'][(int) $_GET['check']]) ? (int) $_GET['check'] : 0;
             $p['over_rows'] = $p['over'] ? release_over_max($pdo, $p['over'], $p['session'], $p['term']) : [];
@@ -166,7 +168,7 @@ if (!function_exists('release_page')) {
       <div class="card shadow mb-4" id="check"><div class="card-body">
         <h5 class="mb-3">To check: <?= $h($c['class']) ?></h5>
         <?php $miss = $p['missing'][$p['over']] ?? ['subjects' => [], 'exam' => []]; ?>
-        <?php if (!$miss['subjects'] && !$miss['exam'] && !$p['over_rows'] && empty($miss['remark']) && empty($miss['days'])): ?><p class="mb-0">Nothing. All subjects have marks and no exam mark is missing.</p><?php endif; ?>
+        <?php if (!$miss['subjects'] && !$miss['exam'] && !$p['over_rows'] && empty($miss['remark']) && empty($miss['days']) && empty($p['cas'][$p['over']])): ?><p class="mb-0">Nothing. All subjects have marks and no exam mark is missing.</p><?php endif; ?>
         <?php if ($miss['subjects']): ?>
         <h6 class="mb-1">Subjects without marks</h6>
         <table class="table table-hover mb-4"><thead><tr><th>Subject</th><th>Action</th></tr></thead>
@@ -177,6 +179,10 @@ if (!function_exists('release_page')) {
         <p class="text-muted">They have C.A. marks here. The exam shows a dash on the report card, and the total there is the C.A. alone<?= $p['blank_waits'] ? ', without a grade. The subject is left out of the average and position until the exam mark is typed. Type 0 for a pupil who scored 0' : '' ?>.</p>
         <table class="table table-hover mb-4"><thead><tr><th>Subject</th><th>Pupils</th><th>Action</th></tr></thead>
           <tbody><?php foreach ($miss['exam'] as $sid => $x): ?><tr><td><?= $h($x['subject']) ?></td><td><?= $h(implode(', ', $x['names'])) ?></td><td><?= $open($sid) ?></td></tr><?php endforeach; ?></tbody></table>
+        <?php endif; ?>
+        <?= marks_missing_release_html($p['cas'][$p['over']] ?? [], $open) ?>
+        <?php if ($miss['subjects'] || $miss['exam'] || !empty($p['cas'][$p['over']])): ?>
+        <p class="mb-4"><a class="btn btn-outline-primary" href="missing-marks.php?<?= $h(http_build_query(['t' => $p['session'] . '|' . $p['term'], 'class' => $p['over']])) ?>">See the missing marks and remind the teachers</a></p>
         <?php endif; ?>
         <?php if (!empty($miss['remark']) || !empty($miss['days'])): ?>
         <h6 class="mb-1">Remarks and days present</h6>
@@ -218,7 +224,7 @@ if (!function_exists('release_page')) {
         </tr></thead>
         <tbody>
         <?php foreach ($p['classes'] as $id => $c): $out = $c['released_at'] !== null; $can = $c['reports'] > 0 && ($p['needed'] ? !$out : $c['told_at'] === null);
-          $miss = $c['reports'] > 0 ? release_missing_text($p['missing'][$id] ?? null) : [];
+          $miss = $c['reports'] > 0 ? array_merge(marks_missing_cas_text($p['cas'][$id] ?? []), release_missing_text($p['missing'][$id] ?? null)) : [];
           $missSay = $miss ? ' ' . implode(' and ', $miss) . '. ' . ($p['needed'] ? 'Parents will see the report cards as they are.' : 'Parents see the report cards as they are.') : ''; ?>
           <tr>
             <td><?php if ($can): ?><input type="checkbox" name="classes[]" value="<?= $id ?>" class="rel-pick" data-miss="<?= $h($miss ? $c['class'] . ': ' . implode(', ', $miss) : '') ?>" aria-label="Tick <?= $h($c['class']) ?>"><?php endif; ?></td>

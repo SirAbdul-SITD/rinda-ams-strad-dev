@@ -62,6 +62,7 @@ return [
             ['heading' => 'Marks'],
             ['label' => 'Enter marks by subject', 'href' => 'assessments/subjects.php', 'icon' => 'check-circle', 'match' => ['assessments/subject-assessment.php']],
             ['label' => 'Enter marks by pupil', 'href' => 'assessments/students.php', 'icon' => 'user-check', 'match' => ['assessments/student-assessment.php']],
+            ['label' => 'Missing marks', 'href' => 'assessments/missing-marks.php', 'icon' => 'alert-circle'],
             ['label' => 'Assessment Types', 'href' => 'assessments/assessment-types.php', 'icon' => 'sliders'],
         ], $canTypes ? [['label' => 'Copy assessment types', 'href' => 'assessments/copy-types.php', 'icon' => 'copy']] : [], $canGrade ? [['label' => 'Grading', 'href' => 'assessments/grading.php', 'icon' => 'award']] : [], [
             ['heading' => 'Results'],

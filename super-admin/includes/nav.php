@@ -126,6 +126,7 @@ return [
              'match' => ['assessments/subject-assessment.php']],
             ['label' => 'Enter marks by pupil', 'href' => 'assessments/students.php', 'icon' => 'user-check',
              'match' => ['assessments/student-assessment.php']],
+            ['label' => 'Missing marks', 'href' => 'assessments/missing-marks.php', 'icon' => 'alert-circle'],
             ['label' => 'Assessment Types', 'href' => 'assessments/assessment-types.php', 'icon' => 'sliders'],
             ['label' => 'Copy assessment types', 'href' => 'assessments/copy-types.php', 'icon' => 'copy'],
             ['heading' => 'Results'],
