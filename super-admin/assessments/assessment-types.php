@@ -3,7 +3,7 @@
 //
 // Each class has its own list of assessment types (C.A 1, C.A 2, ... and
 // Exams). They become the mark columns on "Mark by Subject" / "Mark by
-// Student", in the order they were added. Report cards count the best N (Settings > Grading)
+// Student", in the order they were added, with the exam last. Report cards count the best N (Settings > Grading)
 // C.A. scores plus the type named exactly "Exams", so the exam keeps that
 // name here. A type that already has marks can be edited but not deleted.
 declare(strict_types=1);
@@ -13,6 +13,7 @@ $activePage = 'assessment-types';
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/grading.php';
+require_once __DIR__ . '/../../includes/mark-grid.php';
 $bestCa = grading_best_ca($pdo);
 
 $csrf = $_SESSION['csrf_token'];
@@ -41,7 +42,7 @@ $weekText = fn(?int $n) => $n === null ? null : $n . ' week';
 
 $typesFor = function (int $cid) use ($pdo): array {
     $st = $pdo->prepare("SELECT t.*, (SELECT COUNT(*) FROM assessment_marks m WHERE m.assessment_id = t.assessment_id) AS used
-        FROM assessment_types t WHERE t.class_id = ? ORDER BY t.assessment_id");
+        FROM assessment_types t WHERE t.class_id = ? ORDER BY (TRIM(t.assessment_type) = 'Exams'), t.assessment_id");
     $st->execute([$cid]);
     return $st->fetchAll(PDO::FETCH_ASSOC);
 };
@@ -193,6 +194,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $back('danger', '"' . $row['assessment_type'] . '" can\'t be deleted because ' . (int) $row['used']
                 . ' mark(s) have been recorded for it. You can still rename it or change its marks.', (int) $row['class_id']);
         }
+        if (absent_read($pdo, 'SELECT id FROM mark_absences WHERE assessment_id = ? LIMIT 1', [$id])) {
+            $back('danger', '"' . $row['assessment_type'] . '" can\'t be deleted because pupils are marked absent (ABS) for it. You can still rename it or change its marks.', (int) $row['class_id']);
+        }
         $pdo->prepare('DELETE FROM assessment_types WHERE assessment_id = ?')->execute([$id]);
         $back('success', '"' . $row['assessment_type'] . '" removed from ' . $className((int) $row['class_id']) . '.', (int) $row['class_id']);
     }
@@ -327,12 +331,17 @@ rinda_ui_menu();
             </div>
             <div class="card-body">
               <?php if ($s): ?>
-                <p class="mb-3">Report card total for this class:
+                <p class="mb-3">Possible total on the report card:
                   <strong><?= $h($fmt($reportTotal($s))) ?></strong>
                   <span class="text-muted small">(best <?= (int) $bestCa ?> C.A.s + exam)</span>
                   <?php if (!$hasExam): ?><span class="badge badge-warning ml-1">No exam yet</span><?php endif; ?>
                   <?php if ($hasDupes($s)): ?><span class="badge badge-danger ml-1">Same name used twice</span><?php endif; ?>
                 </p>
+                <?php if (!types_total_ok($reportTotal($s))): ?>
+                  <div class="alert alert-warning" id="notHundred"><span class="fe fe-alert-triangle mr-2" aria-hidden="true"></span><?= $reportTotal($s) < 100
+                      ? 'A pupil with full marks gets only ' . $h($fmt($reportTotal($s))) . ' in each subject, but report cards count every subject out of 100. Add the C.A. or exam that is missing, or change the marks, so that they add up to 100.'
+                      : 'A pupil can get ' . $h($fmt($reportTotal($s))) . ' in one subject, but report cards count every subject out of 100. Change the marks so that they add up to 100.' ?></div>
+                <?php endif; ?>
               <?php endif; ?>
 
               <?php if (!$types): ?>
@@ -390,6 +399,11 @@ rinda_ui_menu();
             </div>
           </div>
         <?php else: ?>
+          <?php $off = array_filter($classes, fn($cid) => isset($summary[$cid]) && !types_total_ok($reportTotal($summary[$cid])), ARRAY_FILTER_USE_KEY); if ($off): ?>
+            <div class="alert alert-warning" id="notHundred"><span class="fe fe-alert-triangle mr-2" aria-hidden="true"></span>The marks of <?= count($off) === 1 ? '1 class does' : count($off) . ' classes do' ?> not add up to 100:
+              <?= implode(', ', array_map(fn($cid, $c) => '<a class="alert-link" href="?class_id=' . (int) $cid . '">' . $h(trim($c['class'])) . '</a> (' . $h($fmt($reportTotal($summary[$cid]))) . ')', array_keys($off), $off)) ?>.
+              Report cards count every subject out of 100.</div>
+          <?php endif; ?>
           <div class="card shadow mb-4">
             <div class="card-header d-flex align-items-center justify-content-between">
               <strong>All classes</strong>
@@ -397,7 +411,7 @@ rinda_ui_menu();
             </div>
             <div class="table-responsive">
               <table class="table table-hover mb-0">
-                <thead><tr><th>Class</th><th class="text-right">C.A.s</th><th class="text-right">Exam marks</th><th class="text-right">Report total</th><th></th><th class="text-right">Action</th></tr></thead>
+                <thead><tr><th>Class</th><th class="text-right">C.A.s</th><th class="text-right">Exam</th><th class="text-right">Possible</th><th></th><th class="text-right">Action</th></tr></thead>
                 <tbody>
                   <?php foreach ($classes as $cid => $c):
                       $s = $summary[$cid] ?? null; ?>
@@ -411,6 +425,7 @@ rinda_ui_menu();
                         <?php else: ?>
                           <?php if ($s['exam'] === null): ?><span class="badge badge-warning">No exam</span><?php endif; ?>
                           <?php if ($hasDupes($s)): ?><span class="badge badge-danger">Same name twice</span><?php endif; ?>
+                          <?php if (!types_total_ok($reportTotal($s))): ?><span class="badge badge-warning">Not 100</span><?php endif; ?>
                         <?php endif; ?>
                       </td>
                       <td class="text-right"><a class="btn btn-sm btn-outline-primary" href="?class_id=<?= $cid ?>">Manage</a></td>
