@@ -42,12 +42,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $on = $text('on') === '1';
                 result_lock_change($pdo, static fn(array $s) => ['all' => $on] + $s);
                 $log('Results settings changed', 'Teachers can change results of all past terms: ' . ($on ? 'yes' : 'no'));
-                $back('success', $on ? 'Saved. Teachers can now change results of every past term.' : 'Saved. Past terms are closed for teachers, except those opened below.');
+                $back('success', $on ? 'Saved. Teachers can now change results and attendance of every past term.' : 'Saved. Past terms are closed for teachers, except those opened below.');
             case 'attendance':
                 $on = $text('on') === '1';
                 result_lock_change($pdo, static fn(array $s) => ['attendance_closed' => !$on] + $s);
                 $log('Results settings changed', 'Teachers can change attendance of past terms: ' . ($on ? 'yes' : 'no'));
-                $back('success', $on ? 'Saved. Teachers can change the attendance of past terms.' : 'Saved. The attendance of past terms is closed for teachers, except in terms opened below.');
+                $back('success', $on ? 'Saved. Teachers can change the attendance of past terms.' : (result_lock_settings($pdo)['all'] ? 'Saved. It counts once you turn off "results of all past terms". Until then teachers can still change attendance too.' : 'Saved. The attendance of past terms is closed for teachers, except in terms opened below.'));
             case 'open':
                 $one = $terms[(static fn($p) => count($p) === 2 ? grading_term_key($p[0], $p[1]) : '')(explode('|', $text('term')))] ?? null;
                 $class = $text('class');
@@ -71,7 +71,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 });
                 $what = term_words($one['session'], $one['term']) . ', ' . $classOf((int) $class) . ', until ' . $day($until);
                 $log('Past term opened for teachers', $what);
-                $back('success', "Opened: $what. Teachers of the class can change those results" . (result_lock_settings($pdo)['attendance_closed'] ? ' and that attendance' : '') . ' until the end of that day.');
+                $say = "Opened: $what. Teachers of the class can change those results until the end of that day.";
+                if (result_lock_settings($pdo)['attendance_closed']) {
+                    try {
+                        $st = $pdo->prepare("SELECT 1 FROM academic_terms WHERE session = ? AND term_id = ? AND start_date > '1000-01-01'");
+                        $st->execute([$one['session'], $one['term']]);
+                        $dated = (bool) $st->fetchColumn();
+                    } catch (PDOException $e) {
+                        $dated = false;
+                    }
+                    if (!$dated) {
+                        $back('warning', "$say Its attendance stays closed, because the dates of this term are not set.");
+                    }
+                    $say .= strcasecmp($one['session'], rtrim((string) $curr_session)) === 0 ? ' They can change its attendance too.'
+                        : ' They can also correct attendance that was marked then. Days without marks in an earlier academic year stay as they are.';
+                }
+                $back('success', $say);
             case 'close':
                 $gone = null;
                 result_lock_change($pdo, static function (array $s) use ($text, &$gone) {
@@ -216,7 +231,7 @@ $extraScripts = <<<'JS'
 <script>
 document.getElementById('allForm').addEventListener('submit', function (e) {
   var box = document.getElementById('allOn');
-  if (box.checked && !box.defaultChecked && !confirm('Teachers will be able to change the results of every past term, also those parents already have. Turn this on?')) e.preventDefault();
+  if (box.checked && !box.defaultChecked && !confirm('Teachers will be able to change the results and attendance of every past term, also those parents already have. Turn this on?')) e.preventDefault();
 });
 </script>
 JS;

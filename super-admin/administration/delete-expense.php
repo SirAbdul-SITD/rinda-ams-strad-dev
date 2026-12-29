@@ -15,7 +15,7 @@ try {
     $old = $pdo->prepare('SELECT description, amount, date, session, term, note FROM expenses WHERE id = ?');
     $old->execute([$id]);
     $old = $old->fetch(PDO::FETCH_ASSOC);
-    if ($old && bursar_hides_salaries($pdo) && bursar_salary_line($old['description'], $old['note'])) {
+    if ($old && bursar_hides_salaries($pdo) && bursar_salary_line($pdo, (string) $old['description'], (string) $old['note'])) {
         echo json_encode(['success' => false, 'message' => 'Expense not found.']);
         exit;
     }

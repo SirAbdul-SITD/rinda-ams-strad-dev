@@ -31,7 +31,7 @@ $amount = (float) $amountRaw;
 
 // A bursar who may not see salary lines cannot write them or reach them by number either.
 if (bursar_hides_salaries($pdo)) {
-    if (bursar_salary_line($description, $note)) {
+    if (bursar_salary_line($pdo, $description, $note)) {
         respond(['success' => false, 'message' => 'Salaries are recorded by the main school account. If this is something else, use other words.'], 422);
     }
     $st = $pdo->prepare('SELECT 1 FROM expenses WHERE id = ? AND ' . bursar_salary_sql());

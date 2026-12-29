@@ -299,30 +299,25 @@ if (!function_exists('bursar_pages')) {
     // ------------------------------------------------------------ salaries under School Expenses
 
     /**
-     * Expenses have no category, so a salary line is known by its words, in the description or the note.
-     * bursar_salary_line() and bursar_salary_sql() use the same words and must always agree.
+     * Expenses have no category, so a salary line is known by its words, in the description or the note. This is the
+     * condition for the expenses table. $t: its short name in the query with a dot, or ''.
      */
-    function bursar_salary_words(): array
-    {
-        return ['salar', 'wage', 'payroll', 'payslip', 'pay slip', 'stipend', 'pension', 'staff pay'];
-    }
-
-    function bursar_salary_line(?string $description, ?string $note): bool
-    {
-        $text = str_replace('sewage', '', mb_strtolower($description . ' ' . $note));
-        foreach (bursar_salary_words() as $w) {
-            if (strpos($text, $w) !== false) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /** The same as a condition on the expenses table. $t: its short name in the query with a dot, or ''. */
     function bursar_salary_sql(string $t = ''): string
     {
-        $text = "REPLACE(LOWER(CONCAT(COALESCE({$t}description, ''), ' ', COALESCE({$t}note, ''))), 'sewage', '')";
-        return '(' . implode(' OR ', array_map(static fn($w) => "$text LIKE '%$w%'", bursar_salary_words())) . ')';
+        $text = "LOWER(CONCAT(COALESCE({$t}description, ''), ' ', COALESCE({$t}note, '')))";
+        foreach (['sewage', 'suspension'] as $not) { // they contain "wage" and "pension"
+            $text = "REPLACE($text, '$not', '')";
+        }
+        $words = ['salar', 'wage', 'payroll', 'payslip', 'pay slip', 'pay-slip', 'stipend', 'pension', 'remuneration', 'staff pay', 'staff allowance'];
+        return '(' . implode(' OR ', array_map(static fn($w) => "$text LIKE '%$w%'", $words)) . ')';
+    }
+
+    /** The same rule for words that are not saved yet. The database decides, so there is one rule only. */
+    function bursar_salary_line(PDO $pdo, string $description, string $note): bool
+    {
+        $st = $pdo->prepare('SELECT ' . bursar_salary_sql('x.') . ' FROM (SELECT ? AS description, ? AS note) x');
+        $st->execute([$description, $note]);
+        return (bool) $st->fetchColumn();
     }
 
     /** May bursars see salary lines under School Expenses? Settings > Permissions; yes until the owner says no. */

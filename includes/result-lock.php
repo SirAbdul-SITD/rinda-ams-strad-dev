@@ -139,12 +139,16 @@ if (!function_exists('result_lock_why')) {
         $start = '';
         $in = null; // the term this day belongs to; a day between two terms belongs to the one before it
         foreach ($terms as $t) {
+            $t['session'] = preg_replace('~^\s*(\d{4})\s*[-/]\s*(\d{4})\s*$~', '$1/$2', (string) $t['session']); // one spelling of the year
             if ($start === '' && !result_is_past_term($pdo, $t['session'], $t['term_id'])) {
                 $start = (string) $t['start_date'];
             }
             if ($in === null && $t['start_date'] <= $date) {
                 $in = $t;
             }
+        }
+        if ($start > date('Y-m-d')) {
+            $start = ''; // by its dates the current term has not begun: only days inside an earlier term are closed
         }
         if ($start === '' ? !$in || $date > $in['end_date'] : $date >= $start) {
             return null; // in the current term, or the dates do not say
