@@ -76,8 +76,8 @@ if (!function_exists('parent_children')) {
     function parent_children_rows(array $kids, callable $href, ?callable $end = null): string
     {
         if (!$kids) {
-            return '<section class="block">' . ui_empty('No child linked yet', 'The school links your children to your account. If yours are missing, send the school a message.',
-                'users', '<a class="btn btn-primary" href="support.php">Ask the school</a>') . '</section>';
+            return '<section class="block">' . ui_empty('No child linked yet', 'Type the name and admission number of your child, and the school links them to your account.',
+                'users', '<a class="btn btn-primary" href="link-child.php">Link my child</a>') . '</section>';
         }
         $out = '<section class="block"><div class="rows">';
         foreach ($kids as $k) {

@@ -1776,3 +1776,43 @@ CREATE TABLE IF NOT EXISTS service_parent_signups (
   KEY idx_service_parent_signups_item (kind, item_id),
   KEY idx_service_parent_signups_parent (parent_id, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- The second phone number of a parent (My details in the parent portal; the same table as in includes/parent-details.php).
+
+CREATE TABLE IF NOT EXISTS parent_details (
+  parent_id INT NOT NULL PRIMARY KEY,
+  phone2 VARCHAR(30) NOT NULL DEFAULT '',
+  updated_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Links sent to parents who change their own email address (the same table as in includes/parent-details.php).
+
+CREATE TABLE IF NOT EXISTS parent_email_changes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  parent_id INT NOT NULL,
+  old_email VARCHAR(255) NOT NULL DEFAULT '',
+  new_email VARCHAR(255) NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  state VARCHAR(10) NOT NULL DEFAULT 'waiting',
+  created_at DATETIME NOT NULL,
+  expires_at DATETIME NOT NULL,
+  UNIQUE KEY uq_token (token_hash),
+  KEY idx_parent (parent_id, state),
+  KEY idx_old (old_email(100))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Parents who ask the school to link their child (the same table as in includes/parent-requests.php).
+
+CREATE TABLE IF NOT EXISTS parent_child_requests (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  parent_id INT NOT NULL,
+  child_name VARCHAR(200) NOT NULL,
+  admission_no VARCHAR(60) NOT NULL,
+  relationship VARCHAR(20) NOT NULL,
+  status VARCHAR(12) NOT NULL DEFAULT 'waiting',
+  student_id INT NULL DEFAULT NULL,
+  decided_by VARCHAR(150) NULL DEFAULT NULL,
+  decided_at DATETIME NULL DEFAULT NULL,
+  created_at DATETIME NOT NULL,
+  KEY idx_parent (parent_id, status),
+  KEY idx_status (status, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

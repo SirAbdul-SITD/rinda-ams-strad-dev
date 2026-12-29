@@ -17,6 +17,16 @@ if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token']) || str
 }
 $csrfToken = $_SESSION['csrf_token'];
 
+// The child is asked for here too, so that the school can link them at once (includes/parent-requests.php).
+$askChild = true;
+try {
+  require_once __DIR__ . '/../includes/parent-requests.php';
+  $askChild = parent_requests_on(create_pdo());
+} catch (Throwable $x) {
+  error_log('parent register page: ' . $x->getMessage());
+}
+$stepCount = $askChild ? 4 : 3;
+
 $e = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $states = ['FCT', 'Abia', 'Adamawa', 'Akwa Ibom', 'Anambra', 'Bauchi', 'Bayelsa', 'Benue', 'Borno', 'Cross River', 'Delta',
   'Ebonyi', 'Edo', 'Ekiti', 'Enugu', 'Gombe', 'Imo', 'Jigawa', 'Kaduna', 'Kano', 'Katsina', 'Kebbi', 'Kogi', 'Kwara', 'Lagos',
@@ -82,11 +92,11 @@ ob_start();
     Parent portal
   </span>
   <h2>Create your account <span class="wave" aria-hidden="true">👋</span></h2>
-  <p class="hint">Three quick steps. You'll use your email and password to sign in.</p>
+  <p class="hint"><?= $askChild ? 'Four' : 'Three' ?> quick steps. You'll use your email and password to sign in.</p>
   <input type="hidden" name="csrf_token" value="<?= $e($csrfToken) ?>">
   <div>
-    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-    <div class="step-name" id="stepName">Step 1 of 3 · About you</div>
+    <div class="steps" aria-hidden="true"><i class="on"></i><?= str_repeat('<i></i>', $stepCount - 1) ?></div>
+    <div class="step-name" id="stepName">Step 1 of <?= $stepCount ?> · About you</div>
 
     <div class="step on" data-name="About you">
       <div class="roles" role="radiogroup" aria-label="You are the child's">
@@ -117,6 +127,14 @@ ob_start();
       <?= $field('ps', 'Parenting style at home <span class="opt">(optional)</span>', '<input id="ps" name="ps" type="text" maxlength="500">', 'heart') ?>
     </div>
 
+<?php if ($askChild): ?>
+    <div class="step" data-name="Your child" data-child>
+      <p class="hint" style="margin-top:0">Is your child already at the school? The school checks this and links your child to your account. If not, leave it empty and press Next.</p>
+      <?= $field('child_name', 'Name of your child <span class="opt">(optional)</span>', '<input id="child_name" name="child_name" type="text" maxlength="120" autocomplete="off" placeholder="First name and last name">', 'user') ?>
+      <?= $field('admission_no', 'Admission number <span class="opt">(optional)</span>', '<input id="admission_no" name="admission_no" type="text" maxlength="60" autocomplete="off" autocapitalize="characters" placeholder="It is on the report card">', 'bag') ?>
+    </div>
+
+<?php endif; ?>
     <div class="step" data-name="Your password">
       <?= $field('password', 'Password', '<input id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="8 or more, letters and numbers" required>', 'lock') ?>
       <div class="meter" aria-hidden="true"><b id="pwMeter"></b></div>
@@ -145,7 +163,7 @@ $script = <<<'JS'
 (function () {
   var form = document.getElementById('regForm'), steps = form.querySelectorAll('.step'), bars = form.querySelectorAll('.steps i');
   var back = document.getElementById('backBtn'), btn = document.getElementById('nextBtn'), label = document.getElementById('btnLabel');
-  var msg = document.getElementById('regMsg'), name = document.getElementById('stepName'), at = 0;
+  var msg = document.getElementById('regMsg'), name = document.getElementById('stepName'), at = 0, last = steps.length - 1;
   var reduce = (window.LOGIN_PAGE || {}).reduce;
   function say(t, good) {
     msg.textContent = t; msg.className = 'msg' + (good ? ' good' : '');
@@ -155,9 +173,9 @@ $script = <<<'JS'
     at = n;
     steps.forEach(function (s, i) { s.classList.toggle('on', i === n); });
     bars.forEach(function (b, i) { b.classList.toggle('on', i <= n); });
-    name.textContent = 'Step ' + (n + 1) + ' of 3 · ' + steps[n].dataset.name;
+    name.textContent = 'Step ' + (n + 1) + ' of ' + steps.length + ' · ' + steps[n].dataset.name;
     back.hidden = n === 0;
-    label.textContent = n === 2 ? 'Create my account' : 'Next';
+    label.textContent = n === last ? 'Create my account' : 'Next';
     say('');
     var first = steps[n].querySelector('input:not([type=radio]), select');
     if (first && n > 0) first.focus();
@@ -177,7 +195,11 @@ $script = <<<'JS'
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { em.classList.add('bad'); em.focus(); say('Please enter a valid email address.'); return false; }
       if (form.number.value.replace(/\D/g, '').length < 7) { form.number.classList.add('bad'); form.number.focus(); say('Please enter a valid phone number.'); return false; }
     }
-    if (n === 2) {
+    if (s.hasAttribute('data-child')) { // both or none
+      var kid = form.child_name.value.trim(), no = form.admission_no.value.trim(), miss = kid && !no ? form.admission_no : (!kid && no ? form.child_name : null);
+      if (miss) { miss.classList.add('bad'); miss.focus(); say(miss === form.admission_no ? "Please type your child's admission number too, or empty both boxes." : "Please type your child's name too, or empty both boxes."); return false; }
+    }
+    if (n === last) {
       if (form.password.value.length < 8) { form.password.classList.add('bad'); form.password.focus(); say('The password must be at least 8 characters.'); return false; }
       if (!/[A-Za-z]/.test(form.password.value) || !/\d/.test(form.password.value)) { form.password.classList.add('bad'); form.password.focus(); say('The password must contain at least one letter and one number.'); return false; }
       if (form.password.value !== form.confirm_password.value) { form.confirm_password.classList.add('bad'); form.confirm_password.focus(); say('The two passwords are not the same.'); return false; }
@@ -195,7 +217,7 @@ $script = <<<'JS'
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (!check(at)) return;
-    if (at < 2) return show(at + 1);
+    if (at < last) return show(at + 1);
     btn.classList.add('busy'); btn.disabled = true; label.textContent = 'Creating your account…'; say('');
     fetch('register_parent.php', { method: 'POST', body: new FormData(form), credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
       .then(function (r) { return r.json().catch(function () { return {}; }); })

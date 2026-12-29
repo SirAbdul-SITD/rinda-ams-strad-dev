@@ -43,6 +43,12 @@ if (!function_exists('attention_items')) {
                 'text' => "$n payment slip" . ($n === 1 ? '' : 's') . ' from parents waiting for you'];
         }
 
+        $n = (int) $one("SELECT COUNT(*) FROM parent_child_requests r INNER JOIN parents p ON p.id = r.parent_id AND COALESCE(p.status, 1) = 1 WHERE r.status = 'waiting'");
+        if ($n > 0) {
+            $items[] = ['level' => 'warning', 'icon' => 'user-plus', 'count' => $n, 'href' => 'academics/parent-requests.php',
+                'text' => "$n parent" . ($n === 1 ? ' asks' : 's ask') . ' to link a child'];
+        }
+
         $n = (int) $one("SELECT COUNT(*) FROM support_tickets WHERE status IN ('open','in_progress') AND last_reply_by = 'requester'");
         if ($n > 0) {
             $items[] = ['level' => 'warning', 'icon' => 'life-buoy', 'count' => $n, 'href' => 'messages/support-tickets.php?status=waiting',

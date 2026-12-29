@@ -257,6 +257,12 @@ if (!function_exists('demo_active')) {
         if (preg_match('#^((change|forgot|reset)[-_]password\.php|profile/(index|settings|edit_profile|profile)\.php|push\.php)$#', $path)) {
             return 'This demo account is shared, so its details and password cannot be changed.';
         }
+        if ($path === 'dashboard/my-details.php') {
+            return 'This demo account is shared, so its details and password cannot be changed.';
+        }
+        if ($path === 'dashboard/link-child.php' || $path === 'academics/parent-requests.php') {
+            return 'The demo cannot add, approve, disable or remove people. Everything else is yours to try.';
+        }
         if ($path === 'academics/parent-slips.php' && ($_POST['do'] ?? '') !== 'pick') {
             return 'Account details cannot be changed in the demo.';
         }

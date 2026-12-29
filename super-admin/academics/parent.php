@@ -185,6 +185,12 @@ function displayIfEmpty($value)
                               <p class="text-muted">Phone Number: </p>&nbsp;
                               <p class="parent-phone"><?= displayIfEmpty($parent['phoneNumber'] ?? ''); ?></p>
                             </div>
+                            <?php require_once __DIR__ . '/../../includes/parent-details.php'; if (($phone2 = parent_phone2($pdo, $parent_id)) !== ''): ?>
+                            <div class="row">
+                              <p class="text-muted">Second Phone Number: </p>&nbsp;
+                              <p><?= displayIfEmpty($phone2) ?></p>
+                            </div>
+                            <?php endif; ?>
                             <div class="row">
                               <p class="text-muted">State: </p>&nbsp;
                               <p class="parent-city"><?= displayIfEmpty($parent['state'] ?? ''); ?></p>

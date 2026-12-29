@@ -1713,6 +1713,41 @@ CREATE TABLE `other_income` (
   KEY idx_date (`date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `parent_child_requests` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `parent_id` INT NOT NULL,
+  `child_name` VARCHAR(200) NOT NULL,
+  `admission_no` VARCHAR(60) NOT NULL,
+  `relationship` VARCHAR(20) NOT NULL,
+  `status` VARCHAR(12) NOT NULL DEFAULT 'waiting',
+  `student_id` INT NULL DEFAULT NULL,
+  `decided_by` VARCHAR(150) NULL DEFAULT NULL,
+  `decided_at` DATETIME NULL DEFAULT NULL,
+  `created_at` DATETIME NOT NULL,
+  KEY idx_parent (parent_id, status),
+  KEY idx_status (status, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `parent_details` (
+  `parent_id` INT NOT NULL PRIMARY KEY,
+  `phone2` VARCHAR(30) NOT NULL DEFAULT '',
+  `updated_at` DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `parent_email_changes` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `parent_id` INT NOT NULL,
+  `old_email` VARCHAR(255) NOT NULL DEFAULT '',
+  `new_email` VARCHAR(255) NOT NULL,
+  `token_hash` CHAR(64) NOT NULL,
+  `state` VARCHAR(10) NOT NULL DEFAULT 'waiting',
+  `created_at` DATETIME NOT NULL,
+  `expires_at` DATETIME NOT NULL,
+  UNIQUE KEY uq_token (token_hash),
+  KEY idx_parent (parent_id, state),
+  KEY idx_old (old_email(100))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `parent_fee_notices` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `parent_id` int(11) NOT NULL,

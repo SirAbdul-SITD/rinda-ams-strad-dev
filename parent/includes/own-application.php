@@ -221,8 +221,10 @@ if (!function_exists('parent_app_new_ref')) {
         if ($ref === '') {
             return null;
         }
-        $st = $pdo->prepare("SELECT * FROM applications WHERE ref = ? AND (email = ? OR email = '') LIMIT 1");
-        $st->execute([$ref, $email]);
+        // Made with an address this account had before (includes/parent-details.php): it was remembered for the account.
+        $mine = isset(parent_app_remembered($pdo, $parentId)[$ref]) ? 1 : 0;
+        $st = $pdo->prepare("SELECT * FROM applications WHERE ref = ? AND (email = ? OR email = '' OR ? = 1) LIMIT 1");
+        $st->execute([$ref, $email, $mine]);
         $app = $st->fetch(PDO::FETCH_ASSOC);
         return ($app && parent_app_can_open($pdo, $parentId, $app)) ? $app : null;
     }

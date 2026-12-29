@@ -185,6 +185,12 @@ $canEditParent = admin_can($pdo, 'edit_parents'); ?>
                                 <?= displayIfEmpty($parent['phoneNumber']); ?>
                               </p>
                             </div>
+                            <?php require_once __DIR__ . '/../../includes/parent-details.php'; if (($phone2 = parent_phone2($pdo, $parent_id)) !== ''): ?>
+                            <div class="row">
+                              <p class="text-muted">Second Phone Number: </p>
+                              <p><?= displayIfEmpty($phone2) ?></p>
+                            </div>
+                            <?php endif; ?>
                             <div class="row">
                               <p class="text-muted">State: </p>
                               <p class="parent-city">

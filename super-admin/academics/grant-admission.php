@@ -141,9 +141,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
               $linkNote = ' The parent account that applied is now linked to the pupil.';
               $told = true;
             } elseif ($accounts) {
-              $linkNote = ' A parent account uses the same email address. If it is the family, link it under Parents.';
+              $linkNote = ' A parent account uses the same email address. If it is the family, open the application, press Add the parents and link it.';
             } else {
-              $linkNote = ' No parent account is linked yet: add or link one under Parents.';
+              $linkNote = ' No parent account is linked yet: open the application and press Add the parents.';
             }
           }
 
