@@ -25,6 +25,8 @@
  * their accountant; all three are off until switched on in Payroll Settings.
  */
 
+require_once __DIR__ . '/table-make.php';
+
 if (!function_exists('hr_ensure')) {
 
     /** Nigeria Tax Act 2025 personal income tax bands (annual, from January 2026). */
@@ -75,28 +77,28 @@ if (!function_exists('hr_ensure')) {
             $done = true;
             return;
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS hr_settings (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS hr_settings (
             name VARCHAR(60) NOT NULL PRIMARY KEY,
             value TEXT NULL,
             updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS allowances (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS allowances (
             id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL,
             status ENUM('active','inactive') NOT NULL DEFAULT 'active',
             created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS deductions (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS deductions (
             id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL,
             status ENUM('active','inactive') NOT NULL DEFAULT 'active',
             created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS staff_allowances (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS staff_allowances (
             id INT AUTO_INCREMENT PRIMARY KEY, staff_id INT NOT NULL, allowance_id INT NOT NULL,
             amount DECIMAL(12,2) NOT NULL DEFAULT 0, status ENUM('active','inactive') NOT NULL DEFAULT 'active',
             created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, KEY idx_staff (staff_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS staff_deductions (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS staff_deductions (
             id INT AUTO_INCREMENT PRIMARY KEY, staff_id INT NOT NULL, deduction_id INT NOT NULL,
             amount DECIMAL(12,2) NOT NULL DEFAULT 0, status ENUM('active','inactive') NOT NULL DEFAULT 'active',
             created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, KEY idx_staff (staff_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS payroll (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS payroll (
             id INT AUTO_INCREMENT PRIMARY KEY, staff_id INT NOT NULL, month DATE NOT NULL,
             basic_salary DECIMAL(12,2) NOT NULL, total_allowances DECIMAL(12,2) DEFAULT 0,
             total_deductions DECIMAL(12,2) DEFAULT 0, net_salary DECIMAL(12,2) NOT NULL,
@@ -104,20 +106,20 @@ if (!function_exists('hr_ensure')) {
             created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
             updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             UNIQUE KEY unique_payroll (staff_id, month)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS payroll_allowances (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS payroll_allowances (
             id INT AUTO_INCREMENT PRIMARY KEY, payroll_id INT NOT NULL, allowance_type VARCHAR(50) NOT NULL,
             amount DECIMAL(12,2) NOT NULL, description TEXT NULL,
             created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, KEY payroll_id (payroll_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS payroll_deductions (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS payroll_deductions (
             id INT AUTO_INCREMENT PRIMARY KEY, payroll_id INT NOT NULL, deduction_type VARCHAR(50) NOT NULL,
             amount DECIMAL(12,2) NOT NULL, description TEXT NULL,
             created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, KEY payroll_id (payroll_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS payroll_payments (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS payroll_payments (
             id INT AUTO_INCREMENT PRIMARY KEY, payroll_id INT NOT NULL, amount DECIMAL(12,2) NOT NULL,
             payment_date DATE NOT NULL, payment_method VARCHAR(50) NOT NULL, reference_number VARCHAR(100) NULL,
             status ENUM('pending','completed','failed') DEFAULT 'pending', notes TEXT NULL,
             created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, KEY payroll_id (payroll_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS staff_loans (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS staff_loans (
             id INT AUTO_INCREMENT PRIMARY KEY,
             staff_id INT NOT NULL,
             kind ENUM('loan','advance') NOT NULL DEFAULT 'loan',
@@ -129,7 +131,7 @@ if (!function_exists('hr_ensure')) {
             created_by INT NULL,
             created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
             KEY idx_staff (staff_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS staff_loan_repayments (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS staff_loan_repayments (
             id INT AUTO_INCREMENT PRIMARY KEY,
             loan_id INT NOT NULL,
             payroll_id INT NULL,
@@ -162,13 +164,17 @@ if (!function_exists('hr_ensure')) {
         // with the optional clean-up in Settings > Database update.
         $hasKey = $pdo->query("SHOW INDEX FROM staffs_attendance WHERE Key_name = 'uq_staff_date'")->fetch();
         if (!$hasKey && !$pdo->query('SELECT 1 FROM staffs_attendance GROUP BY staff_id, date HAVING COUNT(*) > 1 LIMIT 1')->fetch()) {
-            $pdo->exec('ALTER TABLE staffs_attendance ADD UNIQUE KEY uq_staff_date (staff_id, date)');
+            try {
+                $pdo->exec('ALTER TABLE staffs_attendance ADD UNIQUE KEY uq_staff_date (staff_id, date)');
+            } catch (PDOException $e) {
+                error_log('hr_ensure: ' . $e->getMessage()); // everything works without the key too
+            }
         }
 
         // How much of each fine each payslip took, so a fine bigger than one month's
         // net pay can be taken over several months. Fines already linked to a
         // payslip before this existed count as taken in full by that payslip.
-        $pdo->exec("CREATE TABLE IF NOT EXISTS penalty_deductions (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS penalty_deductions (
             id INT AUTO_INCREMENT PRIMARY KEY,
             penalty_id INT NOT NULL,
             payroll_id INT NOT NULL,

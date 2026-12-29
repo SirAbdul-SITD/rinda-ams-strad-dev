@@ -14,6 +14,8 @@
  */
 declare(strict_types=1);
 
+require_once __DIR__ . '/table-make.php';
+
 if (!function_exists('sp_ready')) {
     /** Counted up when includes/student-tables.php gets a new table. */
     define('SP_TABLES_VERSION', '1');
@@ -55,7 +57,7 @@ if (!function_exists('sp_ready')) {
 
     function sp_save(PDO $pdo, string $name, string $value): void
     {
-        $pdo->exec("CREATE TABLE IF NOT EXISTS app_settings (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS app_settings (
             name VARCHAR(64) NOT NULL PRIMARY KEY,
             value TEXT NULL,
             updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -71,7 +73,7 @@ if (!function_exists('sp_ready')) {
             return;
         }
         foreach (require __DIR__ . '/student-tables.php' as $sql) {
-            $pdo->exec($sql);
+            table_make($pdo, $sql);
         }
         sp_save($pdo, 'sp_tables', SP_TABLES_VERSION);
     }

@@ -18,6 +18,7 @@
  */
 require_once __DIR__ . '/fee-family.php';
 require_once __DIR__ . '/activity-log.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('fee_family_pay')) {
 
@@ -29,7 +30,7 @@ if (!function_exists('fee_family_pay')) {
             return;
         }
         fee_ledger_ensure($pdo);
-        $pdo->exec("CREATE TABLE IF NOT EXISTS fee_family_payments (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS fee_family_payments (
             id INT AUTO_INCREMENT PRIMARY KEY,
             form_key VARCHAR(64) NOT NULL,
             parent_id INT NULL,
@@ -51,7 +52,7 @@ if (!function_exists('fee_family_pay')) {
             KEY idx_fee_family_payments_parent (parent_id),
             KEY idx_fee_family_payments_student (student_id)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS fee_family_payment_lines (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS fee_family_payment_lines (
             id INT AUTO_INCREMENT PRIMARY KEY,
             family_payment_id INT NOT NULL,
             kind VARCHAR(20) NOT NULL DEFAULT 'invoice',

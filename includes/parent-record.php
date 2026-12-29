@@ -219,6 +219,12 @@ HTML;
     {
         $new = static fn(string $k): bool => $in[$k] !== trim((string) ($old[$k] ?? ''));
         $errors = [];
+        if ($new('phoneNumber') || $new('email')) { // one at a time, so that two parents never get the same one unseen; free again when this page ends
+            require_once __DIR__ . '/parent-children.php';
+            if (!parent_contact_lock($pdo)) {
+                return ['Another parent is being saved at this moment. Please press Save Changes again.'];
+            }
+        }
         foreach (['firstName' => 'first name', 'lastName' => 'last name'] as $k => $label) {
             if ($in[$k] === '' && $new($k)) {
                 $errors[] = "Please enter the $label.";
@@ -241,6 +247,40 @@ HTML;
             }
         }
         return $errors;
+    }
+
+    /**
+     * Edit Parent: names of the other parents who already have the new phone number, until the office has ticked that they
+     * share it. The tick ($shared) counts for that number only.
+     */
+    function parent_edit_same_phone(PDO $pdo, array $old, array $in, $shared): array
+    {
+        $key = phone_key($in['phoneNumber']);
+        if ($key === '' || $key === phone_key((string) ($old['phoneNumber'] ?? '')) || $shared === $key) {
+            return [];
+        }
+        $names = [];
+        foreach (phone_parents($pdo, $in['phoneNumber']) as $p) {
+            if ((int) $p['id'] !== (int) $old['id']) {
+                $names[] = ($p['name'] !== '' ? $p['name'] : 'A parent without a name') . ($p['active'] ? '' : ' (inactive account)');
+            }
+        }
+        return $names;
+    }
+
+    /** Edit Parent, under the phone number: who has it already, what that means at sign-in, and the tick to save it anyway. */
+    function parent_edit_same_phone_box(array $names, string $phone): string
+    {
+        if (!$names) {
+            return '';
+        }
+        $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+        $more = count($names) - 3;
+        $who = implode(', ', array_slice($names, 0, 3)) . ($more > 0 ? " and $more more" : '');
+        return '<div class="alert alert-warning mt-2 mb-0" id="samePhone" role="alert"><strong>' . $h($who) . (count($names) > 1 ? ' already have' : ' already has') . ' this phone number.</strong> Nothing is saved yet.'
+            . '<p class="mt-2 mb-2">If it is a mistake, correct the number. If they share one phone, for example husband and wife, you can save it. They can then both sign in with this number, each with their own password. '
+            . 'If both choose the same password, the number does not work: they must sign in with their email address, or get a new sign-in slip.</p>'
+            . '<label class="d-flex align-items-center m-0" style="min-height:44px;cursor:pointer"><input type="checkbox" name="same_phone" value="' . $h(phone_key($phone)) . '" class="mr-2" style="width:20px;height:20px;flex:none"> They share this phone. Save it.</label></div>';
     }
 
     /** proccess_link.php of both portals: links a child to a parent, or (change=1) corrects the relationship of a link. JSON {success, message}. */

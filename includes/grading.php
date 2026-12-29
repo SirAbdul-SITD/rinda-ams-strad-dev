@@ -17,6 +17,8 @@
  *   echo grade_label($total, $GRADING);      // A+ (EXCELLENT)
  */
 
+require_once __DIR__ . '/table-make.php';
+
 if (!function_exists('grading_scale')) {
     function grading_default_scale(): array
     {
@@ -40,7 +42,7 @@ if (!function_exists('grading_scale')) {
         }
         $done = true;
         try {
-            $pdo->exec("CREATE TABLE IF NOT EXISTS grading_scale (
+            table_make($pdo, "CREATE TABLE IF NOT EXISTS grading_scale (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 min_score DECIMAL(6,2) NOT NULL,
                 max_score DECIMAL(6,2) NOT NULL,

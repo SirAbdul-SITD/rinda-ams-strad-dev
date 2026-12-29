@@ -153,7 +153,7 @@ rinda_ui_menu();
         <div class="card shadow mb-4">
           <div class="card-body">
             <div class="row text-center mb-4">
-              <div class="col-4"><div class="h4 mb-0"><?= (int) $stats['tables'] ?></div><small class="text-muted">tables</small></div>
+              <div class="col-4"><div class="h4 mb-0"><?= (int) $stats['tables'] ?></div><small class="text-muted">lists (tables)</small></div>
               <div class="col-4"><div class="h4 mb-0">~<?= number_format((int) $stats['approx_rows']) ?></div><small class="text-muted">records</small></div>
               <div class="col-4"><div class="h4 mb-0"><?= $h($mb((int) $stats['bytes'])) ?></div><small class="text-muted">on the server</small></div>
             </div>
@@ -172,12 +172,12 @@ rinda_ui_menu();
           <div class="card-body small">
             <h5 class="card-title">Good to know</h5>
             <ul class="pl-3 mb-0">
-              <li>The file is a compressed SQL dump (<code>.sql.gz</code>) and is usually much smaller than the size above.</li>
-              <li><strong>Keep it safe.</strong> It holds children's and parents' personal details and everyone's (encrypted) passwords.
-                Store it somewhere private, such as an encrypted drive, never in a shared folder or email.</li>
+              <li>You get one packed file (its name ends in <code>.sql.gz</code>), usually much smaller than the size above. You cannot read it in Word or Excel: it is for putting everything back.</li>
+              <li><strong>Keep it safe.</strong> It holds children's and parents' personal details and everyone's passwords in secret code.
+                Keep it in a private place, such as a memory stick that you lock away. Never send it by email or leave it on a shared computer.</li>
               <li>Download one at least weekly, and before big changes such as promoting students or the start of a new academic year.</li>
-              <li>Uploaded files (photos, documents) are not in the database backup; your hosting provider's file backup covers those.</li>
-              <li>To restore, use phpMyAdmin &rsaquo; Import with this file, or ask your developer. Restoring replaces the current data.</li>
+              <li>Photos and documents that were uploaded are not in this file. Ask the company that hosts your website if it keeps a copy of those.</li>
+              <li>To put a backup back, give the file to your website technician (phpMyAdmin &rsaquo; Import). Everything saved after the backup is then lost.</li>
             </ul>
           </div>
         </div>

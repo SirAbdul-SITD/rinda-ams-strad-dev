@@ -36,7 +36,8 @@ if (!is_string($admission_no) || trim($admission_no) === '') {
   exit;
 }
 
-$admission_no = trim($admission_no);
+require_once __DIR__ . '/../../includes/student-number.php';
+
 
 // Safe defaults for header
 $gender = isset($gender) && is_string($gender) ? $gender : 'Male';
@@ -111,11 +112,11 @@ try {
       c.class AS class_name
     FROM students s
     LEFT JOIN classes c ON s.class_id = c.id
-    WHERE s.admission_no = :admission_no
+    WHERE s.id = :id
     LIMIT 1
   ";
   $stmt = $pdo->prepare($sql);
-  $stmt->execute([':admission_no' => $admission_no]);
+  $stmt->execute([':id' => student_id_by_number($pdo, $admission_no)]);
   $student = $stmt->fetch();
 } catch (Throwable $e) {
   error_log('[student.php] Failed loading student: ' . $e->getMessage());
@@ -268,7 +269,7 @@ if ($student) {
               <div class="alert alert-danger">Could not load student right now. Please refresh.</div>
             <?php elseif (!$student): ?>
               <h1 class="page-title">Student Profile</h1>
-              <?= ui_empty('Student not found', 'No student has the admission number ' . $admission_no . '.', 'user-x', '<a class="btn btn-primary" href="students.php">All students</a>') ?>
+              <?= ui_empty('Student not found', 'No student has the admission number ' . trim($admission_no) . '.', 'user-x', '<a class="btn btn-primary" href="students.php">All students</a>') ?>
             <?php else: ?>
               <div class="person mb-4">
                 <?= ui_avatar($name, $photo, 'lg') ?>

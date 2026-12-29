@@ -10,6 +10,7 @@
 
 require_once __DIR__ . '/fee-ledger.php';
 require_once __DIR__ . '/fee-totals.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('invoice_cancel_ensure')) {
 
@@ -20,7 +21,7 @@ if (!function_exists('invoice_cancel_ensure')) {
             return;
         }
         // amount_before is a DOUBLE like fees_invoices.amount, so that exactly the same amount is put back.
-        $pdo->exec("CREATE TABLE IF NOT EXISTS fee_invoice_cancellations (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS fee_invoice_cancellations (
             id INT AUTO_INCREMENT PRIMARY KEY,
             invoice_id INT NOT NULL,
             amount_before DOUBLE NOT NULL,

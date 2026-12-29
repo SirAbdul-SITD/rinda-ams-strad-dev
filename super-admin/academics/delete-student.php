@@ -126,7 +126,7 @@ try {
     error_log('delete-student list: ' . $e->getMessage());
     $flash = ['type' => 'danger', 'message' => 'Could not load students.'];
 }
-$search = (string) ($_GET['admission_no'] ?? '');
+$search = trim((string) ($_GET['admission_no'] ?? ''));
 
 require_once __DIR__ . '/../includes/head.php';
 rinda_ui_top();

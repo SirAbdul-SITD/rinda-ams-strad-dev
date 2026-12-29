@@ -1,14 +1,16 @@
 <?php require('../settings.php');
 require_once __DIR__ . '/../../includes/student-record.php';
+require_once __DIR__ . '/../../includes/student-number.php';
 
 // Opened by a form post (admission_no) or a link (?admission_no=).
-$admission_no = (string) ($_POST['admission_no'] ?? $_GET['admission_no'] ?? '');
-if ($admission_no === '') {
+$admission_no = $_POST['admission_no'] ?? $_GET['admission_no'] ?? '';
+if (!is_string($admission_no) || trim($admission_no) === '') {
   header("Location: students.php");
   exit;
 }
-$nameSt = $pdo->prepare("SELECT TRIM(CONCAT(firstName, ' ', lastName)) FROM students WHERE admission_no = ? LIMIT 1");
-$nameSt->execute([$admission_no]);
+$nameSt = $pdo->prepare("SELECT TRIM(CONCAT(firstName, ' ', lastName)) FROM students WHERE id = ?");
+$studentIs = student_id_by_number($pdo, $admission_no);
+$nameSt->execute([$studentIs]);
 $titleName = trim((string) $nameSt->fetchColumn()) ?: 'Student';
 ?>
 <!doctype html>
@@ -112,10 +114,10 @@ $titleName = trim((string) $nameSt->fetchColumn()) ?: 'Student';
                     $sql = "SELECT s.*, c.class
                     FROM students s
                     LEFT JOIN classes c ON s.class_id = c.id
-                    WHERE s.admission_no = :admission_no";
+                    WHERE s.id = :id";
 
                     $stmt = $pdo->prepare($sql);
-                    $stmt->bindParam(':admission_no', $admission_no);
+                    $stmt->bindParam(':id', $studentIs, PDO::PARAM_INT);
                     $stmt->execute();
                     $student = $stmt->fetch(PDO::FETCH_ASSOC);
 

@@ -25,7 +25,7 @@ require_once __DIR__ . '/../../includes/parent-record.php';
 $roles = ['Father', 'Mother', 'Guardian', 'Parent'];
 
 $parent_id = (int) ($_POST['parent_id'] ?? $_GET['parent_id'] ?? 0);
-$errors = [];
+$errors = $samePhone = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save'])) {
     if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
@@ -43,6 +43,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save'])) {
 
     if ($old) {
         $errors = array_merge($errors, parent_edit_changed($old, $in, $_POST['seen'] ?? null), parent_edit_errors($pdo, $old, $in));
+        $samePhone = parent_edit_same_phone($pdo, $old, $in, $_POST['same_phone'] ?? '');
+        if ($samePhone && !$errors) {
+            $errors[] = 'Another parent already has this phone number. Nothing is saved yet: please look at the phone number below.';
+        }
     }
     if ($in['role'] !== '' && !in_array($in['role'], $roles, true) && $in['role'] !== trim((string) ($old['role'] ?? ''))) {
         $in['role'] = 'Parent';
@@ -210,6 +214,7 @@ $need = fn($k) => trim((string) ($parent[$k] ?? '')) !== '' ? ' required' : ''; 
               <div class="form-group col-md-6">
                 <label for="phoneNumber">Phone Number</label>
                 <input class="form-control" id="phoneNumber" name="phoneNumber" type="tel" maxlength="200" value="<?= $v('phoneNumber') ?>">
+                <?= parent_edit_same_phone_box($samePhone, (string) $parent['phoneNumber']) ?>
               </div>
             </div>
             <div class="form-row">

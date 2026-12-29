@@ -9,6 +9,7 @@ $activePage = 'next-term';
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../includes/dash.php';
 require_once __DIR__ . '/../../includes/next-term.php';
+require_once __DIR__ . '/../../includes/academic-year.php';
 
 $csrf = (string) $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -102,6 +103,7 @@ if ($next) {
     $st->execute([$next['session']]);
     $yearOk = (bool) $st->fetchColumn();
 }
+$yearClosed = $next && !$yearOk && in_array($next['session'], $sessions, true); // it is there, so it only has to be opened
 $daysReady = term_days_ready($pdo);
 $when = !$dates ? 'Its dates are not set.' : ($left > 1 ? 'It ends on ' . next_term_day($dates['end']) . ", in $left days." : ($left >= 0 ? 'It ends ' . ($left ? 'tomorrow' : 'today') . '.' : 'It ended on ' . next_term_day($dates['end']) . '.'));
 $open = array_filter($steps, fn($s) => $s['state'] === 'todo');
@@ -140,7 +142,7 @@ rinda_ui_menu();
             <span class="empty-ico"><i class="fe fe-calendar" aria-hidden="true"></i></span>
             <h3>Your school has no current term yet</h3>
             <p>Add your academic year, then choose the term you are in now.</p>
-            <a class="btn btn-primary" href="<?= $sessions ? 'index.php#term' : 'sessions.php' ?>"><?= $sessions ? 'Choose the term' : 'Add the academic year' ?></a>
+            <a class="btn btn-primary" href="<?= $sessions ? 'index.php#term' : '#addYear' ?>"><?= $sessions ? 'Choose the term' : 'Add the academic year' ?></a>
           </div></section>
         <?php else: ?>
         <nav class="chips" aria-label="Parts of this page">
@@ -159,8 +161,13 @@ rinda_ui_menu();
           <section class="block" id="openNext">
             <header class="block-head"><h2>Open <?= $h($next ? term_change_name($next['session'], $next['term']) : 'the next term') ?></h2></header>
             <?php if (!$next || !$yearOk): ?>
-              <div class="block-body"><p class="mb-3">Add the academic year <?= $h($next['session'] ?? '') ?> first. Then type the dates of its First Term here.</p>
-                <a class="btn btn-primary" href="sessions.php">Academic years</a></div>
+              <div class="block-body"><?php if ($yearClosed): ?>
+                <p class="mb-3">The academic year <?= $h($next['session']) ?> is closed. Open it first: press Edit beside it and choose Open.</p>
+                <a class="btn btn-primary" href="sessions.php">Academic years</a>
+              <?php else: ?>
+                <p class="mb-3">Add the academic year <?= $h($next['session'] ?? '') ?> first. Then type the dates of its First Term here.</p>
+                <a class="btn btn-primary" href="#addYear">Add the academic year</a>
+              <?php endif; ?></div>
             <?php else: $no = count($steps) + 1; $d = $typed ?? [$nextDates['start'] ?? '', $nextDates['end'] ?? '']; ?>
               <ol class="rows steps-list" start="<?= $no ?>">
                 <li id="step-dates">
@@ -251,6 +258,9 @@ rinda_ui_menu();
           ['Marks, attendance, fees and invoices are entered for ' . term_change_name('', (int) $back[1]) . ' again, in every portal.',
            "What was already entered for $here is not deleted. It shows again when $here becomes the current term."],
           $movedUp ? ['Students were already promoted. Undo the promotion first, or the report cards of ' . term_change_name('', (int) $back[1]) . ' show their new classes.'] : [], 'Yes, go back');
+  }
+  if (!$yearOk && !$yearClosed && ($key !== '' || !$sessions)) {
+      echo year_window($pdo, $csrf, 'next', year_name((string) ($next['session'] ?? '')));
   }
   ?>
 </main>

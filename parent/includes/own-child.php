@@ -20,14 +20,16 @@ if (!function_exists('parent_child_by_admission')) {
     /** The student id of this parent's linked child with that admission number, or 0. */
     function parent_child_by_admission(PDO $pdo, $parentId, $admissionNo): int
     {
-        $admissionNo = trim((string) $admissionNo);
-        if ($admissionNo === '' || (int) $parentId <= 0) {
+        if ((int) $parentId <= 0) {
             return 0;
         }
-        $st = $pdo->prepare('SELECT s.id FROM students s INNER JOIN parent_student p ON p.student_id = s.id
-            WHERE s.admission_no = ? AND p.parent_id = ? AND p.status = 1 LIMIT 1');
-        $st->execute([$admissionNo, (int) $parentId]);
-        return (int) $st->fetchColumn();
+        require_once __DIR__ . '/../../includes/student-number.php';
+        foreach (student_ids_by_number($pdo, (string) $admissionNo) as $id) {
+            if (parent_owns_student($pdo, $parentId, $id)) {
+                return $id;
+            }
+        }
+        return 0;
     }
 }
 

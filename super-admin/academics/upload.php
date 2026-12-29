@@ -37,11 +37,10 @@ if (!is_string($csrf) || $csrf === '' || empty($_SESSION['csrf_token']) || !hash
 // Which student: the edit page sends its own admission number, so a second
 // open edit tab can't redirect the photo to another student.
 $studentId = $_SESSION['photo_id'] ?? null;
-$postedNo = trim((string) ($_POST['admission_no'] ?? ''));
-if ($postedNo !== '') {
-    $byNo = $pdo->prepare('SELECT id FROM students WHERE admission_no = ? LIMIT 1');
-    $byNo->execute([$postedNo]);
-    $studentId = $byNo->fetchColumn() ?: null;
+$postedNo = $_POST['admission_no'] ?? '';
+if (is_string($postedNo) && trim($postedNo) !== '') {
+    require_once __DIR__ . '/../../includes/student-number.php';
+    $studentId = student_id_by_number($pdo, $postedNo) ?: null;
 }
 $studentId = (int) filter_var($studentId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 

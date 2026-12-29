@@ -13,6 +13,7 @@
 
 require_once __DIR__ . '/online-classes.php';
 require_once __DIR__ . '/notices.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('parent_notif_items')) {
     /** An active child with the parents who may open their pages: name, admission_no, class, second (class), parents (ids). Null: nobody to tell. */
@@ -99,7 +100,7 @@ if (!function_exists('parent_notif_items')) {
             }
             $_SESSION['parent_seen_tickets'][$ref] = true;
             unset($_SESSION['parent_notif_cache']);
-            $pdo->exec(NOTICE_TABLE);
+            table_make($pdo, NOTICE_TABLE);
             $now = date('Y-m-d H:i:s');
             $pdo->prepare("INSERT INTO app_notices (who, user_id, kind, ref, title, body, url, created_at, read_at)
                 SELECT 'parent', ?, 'help_answer', ?, 'Help request answered', LEFT(subject, 160), ?, ?, ? FROM support_tickets
@@ -121,8 +122,9 @@ if (!function_exists('parent_notif_items')) {
         }
         try {
             if ($path === 'dashboard/student.php') {
-                $st = $pdo->prepare("UPDATE parent_fee_notices SET read_at = NOW() WHERE parent_id = ? AND kind = 'hostel' AND read_at IS NULL AND student_id IN (SELECT id FROM students WHERE admission_no = ?)");
-                $st->execute([$parentId, is_string($_GET['admission_no'] ?? null) ? $_GET['admission_no'] : '']);
+                $st = $pdo->prepare("UPDATE parent_fee_notices SET read_at = NOW() WHERE parent_id = ? AND kind = 'hostel' AND read_at IS NULL AND student_id = ?");
+                require_once __DIR__ . '/student-number.php';
+                $st->execute([$parentId, student_id_by_number($pdo, $_GET['admission_no'] ?? '')]);
                 if ($st->rowCount()) {
                     unset($_SESSION['parent_notif_cache']);
                 }

@@ -8,7 +8,7 @@ $pageTitle  = 'Timetable';
 $activePage = 'timetable';
 
 require_once __DIR__ . '/../settings.php';
-require_once __DIR__ . '/../../includes/timetable.php';
+require_once __DIR__ . '/../../includes/timetable-print.php';
 require_once __DIR__ . '/../../includes/class-list.php';
 
 timetable_ensure($pdo);
@@ -22,7 +22,7 @@ foreach ($pdo->query("SELECT id, TRIM(CONCAT(first_name, ' ', last_name)) AS nam
 }
 
 $view = (string) ($_GET['view'] ?? 'class');
-if (!in_array($view, ['class', 'teacher', 'periods'], true)) {
+if (!in_array($view, ['class', 'teacher', 'periods', 'print'], true)) {
     $view = 'class';
 }
 $classId = (int) ($_GET['class_id'] ?? 0);
@@ -292,9 +292,13 @@ require_once __DIR__ . '/../includes/head.php';
 rinda_ui_top();
 rinda_ui_menu();
 echo timetable_css();
+$sheets = $view === 'print' ? timetable_class_sheets($pdo, $classes)
+    : ($view === 'class' && $classId ? [['title' => $classes[$classId], 'grid' => $grid, 'show' => 'class']]
+    : ($view === 'teacher' && isset($teachers[$teacherId]) ? [['title' => $teachers[$teacherId], 'grid' => $grid, 'show' => 'teacher']] : []));
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
+    <?php timetable_sheets($pdo, $periods, $sheets); ?>
     <div class="row align-items-center my-3">
       <div class="col">
         <h2 class="page-title mb-1">Timetable</h2>
@@ -303,6 +307,9 @@ echo timetable_css();
       <div class="col-auto no-print mt-2 mt-md-0">
         <?php if (($view === 'class' && $classId) || ($view === 'teacher' && $teacherId)): ?>
           <button type="button" class="btn btn-outline-secondary" onclick="window.print()"><span class="fe fe-printer mr-2"></span>Print</button>
+        <?php endif; ?>
+        <?php if ($view === 'class' && $periods): ?>
+          <a class="btn btn-outline-secondary" href="timetable.php?view=print">Print all classes</a>
         <?php endif; ?>
       </div>
     </div>
@@ -317,7 +324,9 @@ echo timetable_css();
       <div class="alert alert-<?= $h($flash['type']) ?> no-print"><?= $h($flash['message']) ?></div>
     <?php endif; ?>
 
-    <?php if ($view === 'periods'): ?>
+    <?php if ($view === 'print'): ?>
+      <?= timetable_print_all($periods, $classes, $sheets) ?>
+    <?php elseif ($view === 'periods'): ?>
       <div class="card shadow mb-4">
         <div class="card-body">
           <div class="d-flex justify-content-between align-items-center mb-3">

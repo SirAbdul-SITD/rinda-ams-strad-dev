@@ -342,7 +342,7 @@ if (!function_exists('demo_active')) {
             return false;
         }
         $number = is_string($_POST['admission_no'] ?? null) ? trim($_POST['admission_no']) : '';
-        return $row && ((int) ($_POST['id'] ?? 0) === (int) $row['id'] || strcasecmp($number, (string) $row['admission_no']) === 0)
+        return $row && ((int) ($_POST['id'] ?? 0) === (int) $row['id'] || strcasecmp($number, trim((string) $row['admission_no'])) === 0)
             && (int) ($_POST['section'] ?? 1) === 1 && (int) ($_POST['class_id'] ?? 0) !== (int) $row['class_id'];
     }
 

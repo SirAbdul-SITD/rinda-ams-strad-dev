@@ -22,6 +22,7 @@
  */
 
 require_once __DIR__ . '/lms-materials.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('asg_ensure')) {
     /** Longest answer a student may type, in letters. */
@@ -48,7 +49,7 @@ if (!function_exists('asg_ensure')) {
                 $pdo->exec("ALTER TABLE assignments ADD COLUMN `$col` $def");
             }
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS assignment_scores (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS assignment_scores (
             id INT AUTO_INCREMENT PRIMARY KEY,
             assignment_id INT NOT NULL,
             student_id INT NOT NULL,
@@ -60,7 +61,7 @@ if (!function_exists('asg_ensure')) {
             UNIQUE KEY uq_asg_student (assignment_id, student_id),
             KEY idx_student (student_id)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS assignment_submissions (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS assignment_submissions (
             id INT AUTO_INCREMENT PRIMARY KEY,
             assignment_id INT NOT NULL,
             student_id INT NOT NULL,

@@ -96,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Test email', 'settings/email-design.php', ($ok ? 'sent' : 'failed') . " sample to $to");
         $why = (string) ($GLOBALS['smtp_last_error'] ?? '');
         $ok ? $back('success', "Sample sent to $to. If it isn't in the inbox within a few minutes, check the spam folder.")
-            : $back('danger', 'The sample could not be sent.' . ($why !== '' ? " $why" : (smtp_configured() ? '' : ' Set up SMTP in the .env file (Settings > School & Term > Email sending).')));
+            : $back('danger', 'The sample could not be sent.' . ($why !== '' ? " $why" : (smtp_configured() ? '' : ' Email sending is not set up yet: see Settings > School & Term > Email sending.')));
     }
     $back('danger', 'Unknown action.');
 }
@@ -240,7 +240,7 @@ $isPreset = isset($presets[$cur['accent']]);
                     <input type="email" form="edTest" name="to" class="form-control form-control-sm mr-2 mb-2" style="min-width: 220px" required placeholder="you@example.com" value="<?= $h($me) ?>" aria-label="Email address for the sample">
                     <button form="edTest" class="btn btn-sm btn-outline-primary mb-2"><span class="fe fe-send mr-1"></span>Send sample</button>
                   </div>
-                  <?php if (!smtp_configured()): ?><small class="text-warning d-block">SMTP is not set up in .env, so sending may not work on this server.</small><?php endif; ?>
+                  <?php if (!smtp_configured()): ?><small class="text-warning d-block">No mailbox for sending is set up yet, so the sample may not arrive. See School & Term, Email sending.</small><?php endif; ?>
                 </div>
               </div>
             </div>

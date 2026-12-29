@@ -2,7 +2,7 @@
 
 // From a list (posted) or from a link or the search box (?admission_no=)
 $admission_no = $_POST['admission_no'] ?? $_GET['admission_no'] ?? '';
-if (!is_string($admission_no) || $admission_no === '') {
+if (!is_string($admission_no) || trim($admission_no) === '') {
   header("Location: students.php");
   exit;
 }
@@ -10,12 +10,14 @@ if (!is_string($admission_no) || $admission_no === '') {
 // A teacher opens the profiles of the pupils they teach: class teacher of the pupil's class
 // (first or second), or teaching a subject in it. Anyone else gets the same page as a wrong number.
 require_once __DIR__ . '/../assessments/staff-scope.php';
-$ownPupil = $pdo->prepare('SELECT id, class_id, `2ndClass_id` AS second_class_id FROM students WHERE admission_no = ?');
-$ownPupil->execute([$admission_no]);
+require_once __DIR__ . '/../../includes/student-number.php';
+$ownPupil = $pdo->prepare('SELECT id, class_id, `2ndClass_id` AS second_class_id FROM students WHERE id = ?');
 $myClasses = staff_class_ids($pdo, $user_id);
 $pupil_id = 0;
-foreach ($ownPupil->fetchAll(PDO::FETCH_ASSOC) as $r) {
-  if (in_array((int) $r['class_id'], $myClasses, true) || in_array((int) $r['second_class_id'], $myClasses, true)) {
+foreach (student_ids_by_number($pdo, $admission_no) as $one) {
+  $ownPupil->execute([$one]);
+  $r = $ownPupil->fetch(PDO::FETCH_ASSOC);
+  if ($r && (in_array((int) $r['class_id'], $myClasses, true) || in_array((int) $r['second_class_id'], $myClasses, true))) {
     $pupil_id = (int) $r['id'];
     break;
   }

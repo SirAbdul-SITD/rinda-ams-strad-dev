@@ -10,12 +10,13 @@
  *   echo staff_inbox_html($pdo, $inbox);
  */
 require_once __DIR__ . '/message-send.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('staff_inbox_page')) {
     function staff_inbox_page(PDO $pdo, int $user_id): array
     {
         // The table comes with the database update; a school that has not run it yet sees an empty inbox.
-        $pdo->exec("CREATE TABLE IF NOT EXISTS staff_messages (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS staff_messages (
             id INT AUTO_INCREMENT PRIMARY KEY, staff_id INT NOT NULL, subject VARCHAR(255) NOT NULL, message TEXT NOT NULL,
             is_read TINYINT(1) NOT NULL DEFAULT 0, email_sent TINYINT(1) NOT NULL DEFAULT 0, email_attempted TINYINT(1) NOT NULL DEFAULT 0,
             created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, log_id INT NULL, KEY staff_id (staff_id), KEY created_at (created_at)

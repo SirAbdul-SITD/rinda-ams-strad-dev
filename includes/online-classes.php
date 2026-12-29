@@ -28,6 +28,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/student-portal.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('oc_ready')) {
     /** A refusal whose text may be shown to the person. */
@@ -93,7 +94,7 @@ if (!function_exists('oc_ready')) {
             return;
         }
         foreach (OC_TABLES as $sql) {
-            $pdo->exec($sql);
+            table_make($pdo, $sql);
         }
         sp_save($pdo, 'oc_tables', OC_VERSION);
     }

@@ -11,6 +11,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/parent-details.php';
 require_once __DIR__ . '/student-portal.php'; // sp_admission_key()
 require_once __DIR__ . '/notices.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('parent_request_make')) {
     define('PARENT_REQUESTS_WAITING', 5); // waiting for one parent at a time
@@ -19,7 +20,7 @@ if (!function_exists('parent_request_make')) {
     /** The same table is in new database/migrations_cleanup.sql. Never call this inside a transaction. */
     function parent_requests_ensure(PDO $pdo): void
     {
-        $pdo->exec("CREATE TABLE IF NOT EXISTS parent_child_requests (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS parent_child_requests (
             id INT AUTO_INCREMENT PRIMARY KEY,
             parent_id INT NOT NULL,
             child_name VARCHAR(200) NOT NULL,

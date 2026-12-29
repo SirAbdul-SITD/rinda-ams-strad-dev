@@ -12,6 +12,8 @@
  * through Help requests (support tickets), not here.
  */
 
+require_once __DIR__ . '/table-make.php';
+
 if (!function_exists('msg_ensure')) {
     function msg_ensure(PDO $pdo): void
     {
@@ -19,7 +21,7 @@ if (!function_exists('msg_ensure')) {
         if ($done || (($_SESSION['msg_schema_v'] ?? 0) === 6)) {
             return;
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS message_log (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS message_log (
             id INT AUTO_INCREMENT PRIMARY KEY,
             sender_type VARCHAR(20) NOT NULL,
             sender_id INT NULL,
@@ -34,7 +36,7 @@ if (!function_exists('msg_ensure')) {
             created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
             KEY idx_created (created_at)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS parent_messages (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS parent_messages (
             id INT AUTO_INCREMENT PRIMARY KEY,
             parent_id INT NOT NULL,
             log_id INT NULL,
@@ -54,7 +56,7 @@ if (!function_exists('msg_ensure')) {
             }
         }
         // v3: delivery report per person per channel (SMS / WhatsApp)
-        $pdo->exec("CREATE TABLE IF NOT EXISTS message_deliveries (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS message_deliveries (
             id INT AUTO_INCREMENT PRIMARY KEY,
             log_id INT NOT NULL,
             channel VARCHAR(10) NOT NULL,
@@ -79,7 +81,7 @@ if (!function_exists('msg_ensure')) {
         if ($sm && !in_array('log_id', $sm, true)) {
             $pdo->exec('ALTER TABLE staff_messages ADD COLUMN log_id INT NULL');
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS message_templates (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS message_templates (
             id INT AUTO_INCREMENT PRIMARY KEY,
             audience VARCHAR(20) NOT NULL,
             category VARCHAR(100) NOT NULL DEFAULT 'General',
@@ -98,7 +100,7 @@ if (!function_exists('msg_ensure')) {
                 $ins->execute($t);
             }
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS message_files (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS message_files (
             id INT AUTO_INCREMENT PRIMARY KEY,
             log_id INT NULL,
             schedule_id INT NULL,
@@ -110,7 +112,7 @@ if (!function_exists('msg_ensure')) {
             KEY idx_log (log_id),
             KEY idx_schedule (schedule_id)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS message_schedule (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS message_schedule (
             id INT AUTO_INCREMENT PRIMARY KEY,
             run_at DATETIME NOT NULL,
             status VARCHAR(12) NOT NULL DEFAULT 'pending',
@@ -126,14 +128,14 @@ if (!function_exists('msg_ensure')) {
             updated_at DATETIME NULL,
             KEY idx_due (status, run_at)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS parent_message_prefs (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS parent_message_prefs (
             parent_id INT NOT NULL PRIMARY KEY,
             email TINYINT(1) NOT NULL DEFAULT 1,
             sms TINYINT(1) NOT NULL DEFAULT 1,
             whatsapp TINYINT(1) NOT NULL DEFAULT 1,
             updated_at DATETIME NULL
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS message_inbound (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS message_inbound (
             id INT AUTO_INCREMENT PRIMARY KEY,
             channel VARCHAR(10) NOT NULL DEFAULT 'whatsapp',
             provider_id VARCHAR(128) NOT NULL,

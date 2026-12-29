@@ -34,6 +34,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // The questions, and what counts as a good answer: includes/application-form.php.
     $questions = application_questions($pdo, $SCH, false);
+    if (!empty($_POST['leave'])) { // "Close my application": what was typed since the last "Next" is kept as it is
+      require_once __DIR__ . '/../includes/application-leave.php';
+      $notSaved = application_leave_save($pdo, $ref, $questions, $_POST, $saved);
+      $_SESSION['app_typed'][$ref] = 1;
+      header('Content-Type: application/json');
+      echo json_encode(['success' => true, 'message' => 'Saved.', 'not_saved' => array_values($notSaved), 'names' => array_keys($notSaved)]);
+      exit;
+    }
     $draft = max(0, min(2, (int) ($_POST['draft'] ?? 0))); // "Next" on step 1 or 2 keeps that step's answers
     $wrong = application_check($pdo, $questions, $_POST, $saved, $draft);
     if ($wrong) {

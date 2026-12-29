@@ -8,6 +8,7 @@ $activePage = 'setup-guide';
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../includes/dash.php';
 require_once __DIR__ . '/../../includes/setup-guide.php';
+require_once __DIR__ . '/../../includes/academic-year.php';
 
 $csrf = (string) $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -83,6 +84,7 @@ rinda_ui_menu();
       </div>
     </div>
   </div>
+  <?= $steps['year']['state'] === 'done' ? '' : year_window($pdo, $csrf, 'setup') ?>
 </main>
 <?php
 require_once __DIR__ . '/../includes/foot.php';
