@@ -431,7 +431,7 @@ rinda_ui_menu();
           <a class="chip" href="#logo">Logo</a>
         </nav>
 
-        <form method="post" action="index.php" id="schoolSettingsForm" class="save-form<?= $errors ? ' is-changed' : '' ?>" data-session="<?= $h($savedSession) ?>" data-term="<?= $savedTerm ?>">
+        <form method="post" action="index.php" id="schoolSettingsForm" class="save-form<?= $errors ? ' is-changed' : '' ?>" data-lock="<?= result_lock_settings($pdo)['all'] ? 0 : 1 ?>" data-session="<?= $h($savedSession) ?>" data-term="<?= $savedTerm ?>">
           <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
           <input type="hidden" name="term_was" value="<?= $h($savedSession . '|' . $savedTerm) ?>">
 
@@ -731,7 +731,7 @@ $(function () {
     var changed = $('#curr_session').val() !== String(f.data('session')) || $('#term_id').val() !== String(f.data('term'));
     if (changed) {
       return leaving = confirm('Change the current academic year/term to ' + $('#curr_session').val() + ', '
-        + $('#term_id option:selected').text() + '? New fees, attendance and results will be recorded against it.'<?= result_lock_settings($pdo)['all'] ? '' : " + ' Teachers can only change the results of the current term.'" ?>);
+        + $('#term_id option:selected').text() + '? New fees, attendance and results will be recorded against it.' + (f.data('lock') ? ' Teachers can then only change the results of that term.' : ''));
     }
     return leaving = true;
   });
