@@ -16,6 +16,7 @@ if (!function_exists('admin_permissions')) {
             'grading' => ['Change grading', 'Admins can change the grade bands and how many C.A.s count (Assessments > Grading). A change counts from the current term on; they can also change the grading of one earlier term.'],
             'release_results' => ['Release results', 'Admins can release results to parents, hide them again, and choose whether results wait for release (Assessments > Release Results).'],
             'result_format' => ['Design the result format', "Admins can change the school's report card designs, signatures and stamp, and choose which classes use them (Assessments > Result format). Every admin can already print results."],
+            'student_export' => ['Export the student list', 'Admins can download the students as an Excel file from Academics > All Students and My Students. It has what they can already see on each student\'s page: address, phone, birth date, blood group and the parents.', true],
             'staff_files' => ['Staff photos and documents', "Admins can see staff documents (CV, letters, certificates, ID) on Academics > Staff, upload new ones, delete them, and change staff photos. Without it they see the staff directory and profiles only."],
         ];
     }
