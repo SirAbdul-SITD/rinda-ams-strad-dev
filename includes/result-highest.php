@@ -69,13 +69,14 @@ function result_highest_scores_for_class(PDO $pdo, string $who, $classId, $sessi
 
     require_once __DIR__ . '/result-marks.php';
     $waits = result_exam_waits($pdo, $classId, $session, $term); // a pupil without the exam mark is not compared yet
+    $zero = absent_is_zero($pdo, $session, $term); // an absent exam (ABS) is a mark of 0
     $highest = [];
     foreach (array_unique(array_merge(array_keys($ca), array_keys($exam))) as $sub) {
         $sub = (string) $sub;
         $max = 0;
         $students = array_unique(array_merge(array_keys($ca[$sub] ?? []), array_keys($exam[$sub] ?? [])));
         foreach ($students as $stu) {
-            if ($waits && !isset($exam[$sub][$stu])) {
+            if ($waits && !isset($exam[$sub][$stu]) && !($zero && absent_exam($pdo, $stu, $sub, $session, $term))) {
                 continue;
             }
             $marks = $ca[$sub][$stu] ?? [];

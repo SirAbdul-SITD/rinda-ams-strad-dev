@@ -1683,3 +1683,18 @@ CREATE TABLE IF NOT EXISTS term_grading (
   kept_by VARCHAR(150) NOT NULL DEFAULT '',
   PRIMARY KEY (session, term)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Pupils marked absent (ABS) for a test or exam (the same table as in includes/mark-absent.php). The marks themselves are not changed.
+
+CREATE TABLE IF NOT EXISTS mark_absences (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  subject_id INT NOT NULL,
+  assessment_id INT NOT NULL,
+  session VARCHAR(16) NOT NULL,
+  term INT NOT NULL,
+  marked_by VARCHAR(150) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL,
+  UNIQUE KEY uq_box (student_id, subject_id, assessment_id, session, term),
+  KEY idx_term (session, term),
+  KEY idx_type (assessment_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

@@ -12,6 +12,7 @@
 require_once __DIR__ . '/grading.php';
 require_once __DIR__ . '/result-class.php';
 require_once __DIR__ . '/result-highest.php';
+require_once __DIR__ . '/mark-absent.php';
 
 if (!function_exists('result_ca_pick')) {
     /**
@@ -145,6 +146,18 @@ if (!function_exists('result_ca_pick')) {
         return $out;
     }
 
+    /** Writes ABS into the empty cells of result_ca_cells(). $absent: assessment id => its name (absent_of()['ca']). */
+    function result_ca_absent(array $cells, array $absent, array $columns): array
+    {
+        foreach ($absent as $id => $name) {
+            $at = $columns['at'] === null ? array_search('', $cells, true) : ($columns['at'][$id] ?? array_search(mb_strtolower($name), array_map('mb_strtolower', $columns['heads']), true));
+            if ($at !== false && ($cells[$at] ?? null) === '') {
+                $cells[$at] = 'ABS';
+            }
+        }
+        return $cells;
+    }
+
     /** 14.00 -> "14", 12.50 -> "12.5" */
     function result_mark_text($n): string
     {
@@ -171,10 +184,10 @@ if (!function_exists('result_ca_pick')) {
         return $out;
     }
 
-    /** Said on the screen beside a subject whose exam mark has not been typed. */
-    function result_no_exam_note(bool $waits = false): string
+    /** Said on the screen beside a subject whose exam mark has not been typed, or whose pupil was absent for it. */
+    function result_no_exam_note(bool $waits = false, bool $absent = false): string
     {
-        return '<small class="d-block text-muted no-print">Exam not entered' . ($waits ? ', so not counted yet' : '') . '</small>';
+        return '<small class="d-block text-muted no-print">' . ($absent ? 'Absent for the exam' : 'Exam not entered') . ($waits ? ($absent ? ', so not counted' : ', so not counted yet') : '') . '</small>';
     }
 
     /**
@@ -187,11 +200,15 @@ if (!function_exists('result_ca_pick')) {
         $scale = grading_scale($pdo, $session, $term);
         $best = grading_best_ca($pdo, $session, $term);
         $marks = result_term_marks($pdo, $studentId, $session, $term);
+        $zero = absent_is_zero($pdo, $session, $term); // an absent exam counts as 0
         $rows = $picked = [];
         foreach (result_subjects($pdo, $classId, $session, $term, $studentId) as $s) {
             $m = $marks[(int) $s['id']] ?? ['ca' => [], 'exam' => null];
             $picked[] = ($pick = result_ca_pick($m['ca'], $best))['marks'];
-            $rows[] = ['subject' => $s, 'pick' => $pick, 'exam' => $m['exam'], 'has' => $m['ca'] || $m['exam'] !== null];
+            $abs = absent_of($pdo, $studentId, $s['id'], $session, $term);
+            $abs['exam'] = $abs['exam'] && $m['exam'] === null;
+            $e = $abs['exam'] && $zero ? 0.0 : $m['exam'];
+            $rows[] = ['subject' => $s, 'pick' => $pick, 'exam' => $e, 'has' => $m['ca'] || $e !== null || ($zero && $abs['ca']), 'abs' => $abs];
         }
         $columns = result_ca_columns($pdo, $classId, $best, $picked);
         $exam = result_types($pdo, $classId)['exam'];
@@ -201,13 +218,13 @@ if (!function_exists('result_ca_pick')) {
         foreach ($rows as $r) {
             $total = $r['pick']['sum'] + ($r['exam'] ?? 0);
             $high = result_highest_score($pdo, $past ? 'subjects' : $who, $highClass ?? $classId, $r['subject']['id'], $session, $term, 'Exams', $best);
-            $out .= '<tr class="text-center"><td class="text-left">' . $h($r['subject']['subject']) . ($r['has'] && $r['exam'] === null && $exam !== null ? ' ' . result_no_exam_note($waits) : '') . '</td>';
-            foreach (result_ca_cells($r['pick']['marks'], $columns) as $c) {
+            $out .= '<tr class="text-center"><td class="text-left">' . $h($r['subject']['subject']) . ($r['has'] && $r['exam'] === null && $exam !== null ? ' ' . result_no_exam_note($waits, $r['abs']['exam']) : '') . '</td>';
+            foreach (result_ca_absent(result_ca_cells($r['pick']['marks'], $columns), $r['abs']['ca'], $columns) as $c) {
                 $out .= '<td>' . $h($c) . '</td>';
             }
             $done = $r['has'] && !($waits && $r['exam'] === null);
             // A subject with no marks yet is left blank, as on the broadsheet, not graded as zero.
-            $out .= '<td>' . (!$r['has'] ? '' : ($r['exam'] === null ? '&mdash;' : result_mark_text($r['exam']))) . '</td>'
+            $out .= '<td>' . ($r['abs']['exam'] ? 'ABS' : (!$r['has'] ? '' : ($r['exam'] === null ? '&mdash;' : result_mark_text($r['exam'])))) . '</td>'
                 . '<td>' . ($r['has'] ? result_mark_text($total) : '') . '</td>'
                 . '<td class="text-left">' . ($done ? grade_label($total, $scale) : '&mdash;') . '</td>'
                 . '<td>' . ($done || $high > 0 ? result_mark_text($high) : '') . '</td></tr>';
@@ -219,6 +236,7 @@ if (!function_exists('result_ca_pick')) {
      * What is still to be typed for a term.
      *  - subjects: class id => [subject id => name], subjects in use without a single mark;
      *  - exam: student id => [subject id => ['subject', 'class_id', 'class', 'name' (of the pupil)]], C.A. marks but no exam mark.
+     *    A pupil marked absent (ABS) for the exam is not in it: nothing is still to be typed there.
      * A class without an exam among its assessment types is not asked for one.
      */
     function result_missing(PDO $pdo, string $session, int $term): array
@@ -261,7 +279,7 @@ if (!function_exists('result_ca_pick')) {
                               ORDER BY b.subject, name");
         $st->execute([$session, $term]);
         foreach ($st as $m) {
-            if (result_types($pdo, $m['class_id'])['exam'] !== null) {
+            if (result_types($pdo, $m['class_id'])['exam'] !== null && !absent_exam($pdo, $m['student_id'], $m['subject_id'], $session, $term)) {
                 $out['exam'][(int) $m['student_id']][(int) $m['subject_id']] = ['subject' => $m['subject'], 'class_id' => (int) $m['class_id'], 'class' => $m['class'], 'name' => $m['name']];
             }
         }

@@ -116,6 +116,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $used[] = $label;
                 }
             }
+            require_once __DIR__ . '/../../includes/mark-absent.php';
+            if (absent_read($pdo, 'SELECT id FROM mark_absences WHERE session = ? LIMIT 1', [$name])) {
+                $used[] = 'pupils marked absent (ABS)';
+            }
             if ($used) {
                 throw new RuntimeException("$name has " . implode(', ', $used) . ' recorded against it, so it can\'t be deleted. Close it instead.');
             }

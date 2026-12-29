@@ -419,7 +419,7 @@ if (!function_exists('rf_ready')) {
             $b = broadsheet_build($pdo, $classId, $session, $t);
             foreach ($b['students'] as $s) {
                 // A subject that still waits for its exam mark is not compared, placed or put into the year's average.
-                $terms[$t][$s['id']] = $b['waits'] ? array_replace($s['scores'], array_map(fn() => null, $s['no_exam'])) : $s['scores'];
+                $terms[$t][$s['id']] = $b['waits'] ? array_replace($s['scores'], array_map(fn() => null, $s['no_exam'] + $s['left_out'])) : $s['scores'];
             }
             $now = $b;
         }
@@ -481,6 +481,7 @@ if (!function_exists('rf_ready')) {
         $sum = 0.0;
         $n = 0;
         $waits = result_exam_waits($pdo, $classId, $session, $term);
+        $zero = absent_is_zero($pdo, $session, $term); // an absent exam (ABS) counts as 0
         $noExam = false; // C.A. marks without the exam mark, in a class that has an exam
         $subjects = result_subjects($pdo, $classId, $session, $term, $studentId);
         $picks = [];
@@ -491,15 +492,24 @@ if (!function_exists('rf_ready')) {
         foreach ($subjects as $s) {
             $sid = (int) $s['id'];
             $c = $picks[$sid];
-            $has = $c['marks'] || isset($exam[$sid]);
+            $abs = absent_of($pdo, $studentId, $sid, $session, $term);
+            $absExam = $abs['exam'] && !isset($exam[$sid]);
+            if ($absExam && $zero) {
+                $exam[$sid] = 0.0;
+            }
+            $has = $c['marks'] || isset($exam[$sid]) || ($zero && $abs['ca']);
+            foreach (($absExam ? [0 => 'exams'] : []) + $abs['ca'] as $name) { // for a column of one assessment by its name
+                $types[$sid][mb_strtolower($name)] ??= 'ABS';
+            }
             $total = $c['sum'] + ($exam[$sid] ?? 0);
-            $noExam = $noExam || ($has && !isset($exam[$sid]) && result_types($pdo, $classId)['exam'] !== null);
+            $noExam = $noExam || ($has && !isset($exam[$sid]) && !$absExam && result_types($pdo, $classId)['exam'] !== null);
             $done = $has && !($waits && !isset($exam[$sid]));
             $g = $done ? grade_for($total, $scale) : null;
             $cum = $stats['cum'][$studentId][$sid] ?? null;
             $cg = $cum === null ? null : grade_for($cum, $scale);
-            $r = ['subject' => trim((string) $s['subject']), 'ca' => result_ca_cells($c['marks'], $columns), 'types' => (object) ($types[$sid] ?? []), 'has' => (bool) $has,
-                'ca_total' => $c['marks'] ? rc_num($c['sum']) : '', 'exam' => isset($exam[$sid]) ? rc_num($exam[$sid]) : ($has ? '—' : ''), 'total' => $has ? rc_num($total) : '',
+            $r = ['subject' => trim((string) $s['subject']), 'ca' => result_ca_absent(result_ca_cells($c['marks'], $columns), $abs['ca'], $columns), 'types' => (object) ($types[$sid] ?? []),
+                'has' => $has || $absExam || $abs['ca'], 'left_out' => $absExam && !$done,
+                'ca_total' => $c['marks'] ? rc_num($c['sum']) : '', 'exam' => $absExam ? 'ABS' : (isset($exam[$sid]) ? rc_num($exam[$sid]) : ($has ? '—' : '')), 'total' => $has ? rc_num($total) : '',
                 'grade' => (string) ($g['grade'] ?? ''), 'remark' => (string) ($g['remark'] ?? ''),
                 'high' => rc_num(result_highest_score($pdo, $past ? 'subjects' : $who, $classId, $sid, $session, $term, 'Exams', $best)),
                 'low' => rc_num($stats['sub'][$sid]['low'] ?? null), 'avg' => ($a = $stats['sub'][$sid]['avg'] ?? null) === null ? '' : rc_num(round($a, 1)),

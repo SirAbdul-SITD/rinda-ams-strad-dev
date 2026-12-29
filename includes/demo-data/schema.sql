@@ -1419,6 +1419,21 @@ CREATE TABLE `lunch_members` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `mark_absences` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `student_id` int(11) NOT NULL,
+  `subject_id` int(11) NOT NULL,
+  `assessment_id` int(11) NOT NULL,
+  `session` varchar(16) NOT NULL,
+  `term` int(11) NOT NULL,
+  `marked_by` varchar(150) NOT NULL DEFAULT '',
+  `created_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_box` (`student_id`,`subject_id`,`assessment_id`,`session`,`term`),
+  KEY `idx_term` (`session`,`term`),
+  KEY `idx_type` (`assessment_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `materials` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) NOT NULL,

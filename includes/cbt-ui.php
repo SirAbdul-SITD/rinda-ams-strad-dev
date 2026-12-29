@@ -979,11 +979,13 @@ function cbt_ui_ca(PDO $pdo, array $viewer, array $t): string
     if (!$ca) {
         return '';
     }
-    $empty = array_filter($ca['rows'], static fn($r) => $r['current'] === null);
+    $away = count(array_filter($ca['rows'], static fn($r) => $r['absent']));
+    $empty = array_filter($ca['rows'], static fn($r) => $r['current'] === null && !$r['absent']);
     $other = array_filter($ca['rows'], static fn($r) => $r['current'] !== null && abs($r['current'] - $r['scaled']) >= 0.005);
-    $same = count($ca['rows']) - count($empty) - count($other);
+    $same = count($ca['rows']) - count($empty) - count($other) - $away;
     $out = '<section class="block"><header class="block-head"><h2>Copy to marks</h2><p>' . sp_h($ca['column'] . ', ' . cbt_marks_text($ca['max']) . ' · ' . $t['session'] . ', term ' . (int) $t['term']) . '</p></header><div class="block-body"><p>'
         . ($empty ? cbt_ui_n(count($empty), 'mark is', 'marks are') . ' still empty and can be filled with the score, scaled to ' . cbt_num($ca['max']) . '.' : 'No empty marks are left to fill.') . ($same ? ' ' . cbt_ui_n($same, 'mark is', 'marks are') . ' already the same.' : '')
+        . ($away ? ' ' . cbt_ui_n($away, 'student has', 'students have') . ' ABS (absent) on the marks page and stay' . ($away === 1 ? 's' : '') . ' so.' : '')
         . ($ca['waiting'] ? ' ' . cbt_ui_n($ca['waiting'], 'student is', 'students are') . ' left out until their work is handed in and marked.' : '') . '</p>'
         . ($empty && ($closed = asg_ca_closed($pdo, $t)) ? result_lock_note($closed) : ($empty ? cbt_ui_button((int) $t['id'], 'ca_copy', 'Fill ' . cbt_ui_n(count($empty), 'empty mark'), 'btn-primary', [], 'Write ' . cbt_ui_n(count($empty), 'mark') . ' into ' . $ca['column'] . '? Marks that are there already stay as they are. ' . asg_ca_past($pdo, $t)) : ''));
     if ($other) {

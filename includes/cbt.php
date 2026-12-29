@@ -1240,7 +1240,7 @@ function cbt_release(PDO $pdo, int $testId, bool $on): array
 }
 
 /**
- * What "Copy to marks" would do: ['column' => name, 'max' => marks, 'rows' => [[student_id, name, score, max, scaled, current or null], ...], 'waiting' => n], or null without a column.
+ * What "Copy to marks" would do: ['column' => name, 'max' => marks, 'rows' => [[student_id, name, score, max, scaled, current or null, 'absent' => has ABS], ...], 'waiting' => n], or null without a column.
  * waiting: students whose work is not finished or not marked yet.
  */
 function cbt_ca(PDO $pdo, array $test): ?array
@@ -1250,6 +1250,8 @@ function cbt_ca(PDO $pdo, array $test): ?array
         return null;
     }
     $have = asg_ca_existing($pdo, $test);
+    require_once __DIR__ . '/mark-absent.php';
+    $away = absent_pupils($pdo, $test['subject_id'], $test['ca_assessment_id'], $test['session'], $test['term']);
     $out = ['column' => $col['name'], 'max' => $col['marks'], 'rows' => [], 'waiting' => 0];
     foreach (cbt_sheet($pdo, $test) as $s) {
         if ($s['id'] === null || !(int) $s['in_class']) {
@@ -1261,7 +1263,7 @@ function cbt_ca(PDO $pdo, array $test): ?array
         }
         $id = (int) $s['student_id'];
         $out['rows'][] = ['student_id' => $id, 'name' => $s['name'], 'score' => (float) $s['score'], 'max' => (float) $s['max_score'],
-            'scaled' => round((float) $s['score'] / (float) $s['max_score'] * $col['marks'], 2), 'current' => $have[$id] ?? null];
+            'scaled' => round((float) $s['score'] / (float) $s['max_score'] * $col['marks'], 2), 'current' => $have[$id] ?? null, 'absent' => !isset($have[$id]) && isset($away[$id])];
     }
     return $out;
 }
@@ -1284,7 +1286,7 @@ function cbt_ca_copy(PDO $pdo, int $testId): int
         $ins = $pdo->prepare('INSERT INTO assessment_marks (student_id, subject_id, class_id, session, term, assessment_id, mark) VALUES (?, ?, ?, ?, ?, ?, ?)');
         $n = 0;
         foreach ($ca['rows'] as $r) {
-            if ($r['current'] === null) {
+            if ($r['current'] === null && !$r['absent']) {
                 $ins->execute([$r['student_id'], (int) $t['subject_id'], (int) $t['class_id'], (string) $t['session'], (int) $t['term'], (string) (int) $t['ca_assessment_id'], $r['scaled']]);
                 $log[] = [$r['student_id'], null, $r['scaled']];
                 $n++;

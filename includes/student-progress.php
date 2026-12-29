@@ -164,6 +164,9 @@ if (!function_exists('sp_badges')) {
                 $waits = result_exam_waits($pdo, $class, $session, $term);
                 foreach (result_subjects($pdo, $class, $session, $term, (int) $student['id']) as $s) {
                     $sid = (int) $s['id'];
+                    if (!isset($exam[$sid]) && absent_is_zero($pdo, $session, $term) && absent_exam($pdo, $student['id'], $sid, $session, $term)) {
+                        $exam[$sid] = 0.0; // the school counts an absent exam as 0
+                    }
                     if (!isset($exam[$sid]) && ($waits || !isset($ca[$sid]))) { // no marks, or not finished yet
                         continue;
                     }

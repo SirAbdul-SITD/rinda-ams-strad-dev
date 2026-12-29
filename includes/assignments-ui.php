@@ -126,7 +126,7 @@ if (!function_exists('asg_ui_post')) {
                     $msg .= ' ' . $copied . ' score' . ($copied === 1 ? '' : 's') . ' copied into empty ' . $caName . ' marks.';
                     if ($skipped) {
                         $diff = count(asg_ca_conflicts($pdo, $row));
-                        $msg .= ' ' . $skipped . ' pupil' . ($skipped === 1 ? '' : 's') . ' already had a ' . $caName . ' mark and ' . ($skipped === 1 ? 'was' : 'were') . ' left as they are'
+                        $msg .= ' ' . $skipped . ' pupil' . ($skipped === 1 ? '' : 's') . ' already had a ' . $caName . ' mark (or ABS) and ' . ($skipped === 1 ? 'was' : 'were') . ' left as they are'
                             . ($diff ? '; ' . $diff . ' of them ' . ($diff === 1 ? 'has' : 'have') . ' a different mark, listed below.' : ' (same mark as the homework).');
                     }
                 }
