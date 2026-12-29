@@ -8,6 +8,7 @@ $activePage = 'payroll-settings';
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/hr.php';
+require_once __DIR__ . '/../../includes/payroll-expenses.php';
 require_once __DIR__ . '/../includes/dash.php';
 
 hr_ensure($pdo);
@@ -50,6 +51,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'late_free_days' => (string) min(31, max(0, (int) ($_POST['late_free_days'] ?? 0))),
             'work_start' => $time('work_start', '08:00'),
             'late_after' => $time('late_after', '08:15'),
+            'payroll_to_expenses' => ($_POST['payroll_to_expenses'] ?? '') === '1' ? '1' : '0',
+            'payroll_cost' => ($_POST['payroll_cost'] ?? '') === 'net' ? 'net' : 'full',
             'tomprint_url' => mb_substr(trim((string) ($_POST['tomprint_url'] ?? '')), 0, 255),
             'tomprint_device' => mb_substr(trim((string) ($_POST['tomprint_device'] ?? '')), 0, 100),
         ];
@@ -103,7 +106,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             hr_settings_save($pdo, $values);
             $flash = ['type' => 'success', 'message' => 'Payroll settings saved. They apply to payslips generated or recalculated from now on; paid payslips do not change.'];
             activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Payroll settings changed', 'hr/payroll-settings.php',
-                'pension=' . $values['pension_on'] . ' nhf=' . $values['nhf_on'] . ' paye=' . $values['paye_on']);
+                'pension=' . $values['pension_on'] . ' nhf=' . $values['nhf_on'] . ' paye=' . $values['paye_on'] . ' expenses=' . $values['payroll_to_expenses'] . ' (' . $values['payroll_cost'] . ')');
         }
     }
     $_SESSION['psettings_flash'] = $flash;
@@ -216,11 +219,22 @@ try {
             <div class="card-header"><strong class="card-title mb-0">Other penalties (fines you record)</strong></div>
             <div class="card-body">
               <div class="custom-control custom-switch mb-2"><input type="checkbox" class="custom-control-input" id="pen" name="penalties_to_payroll" value="1" <?= $check('penalties_to_payroll') ?>><label class="custom-control-label" for="pen">Take unpaid staff penalties (fines) from the next payroll</label></div>
-              <p class="small text-muted">For fines that are not lateness or absence, recorded on the Penalties page. Each one is deducted once and marked resolved when the payroll that takes it is paid. If it is more than the staff member's net pay, payroll takes what fits and the rest comes off the next month.
-                When this is off, penalties are only recorded: payroll ignores them, and you mark them resolved yourself once collected.</p>
+              <p class="small text-muted">For fines that are not lateness or absence, recorded on the Penalties page. Each one is deducted once and marked settled when the payroll that takes it is paid. If it is more than the staff member's net pay, payroll takes what fits and the rest comes off the next month.
+                When this is off, penalties are only recorded: payroll ignores them, and you mark them settled yourself once collected.</p>
               <?php if ($absenceTypes): ?>
                 <div class="text-warning small"><span class="fe fe-alert-triangle mr-1"></span>You still have a penalty type for lateness or absence (<?= $h(implode(', ', $absenceTypes)) ?>). Lateness and absence are now taken from attendance above, so using that type as well would charge the same day twice.</div>
               <?php endif; ?>
+            </div>
+          </div>
+
+          <div class="card shadow-sm mb-4" id="payrollExpenses">
+            <div class="card-header"><strong class="card-title mb-0">Salaries in School Expenses</strong></div>
+            <div class="card-body">
+              <div class="custom-control custom-switch mb-2"><input type="checkbox" class="custom-control-input" id="pex" name="payroll_to_expenses" value="1" <?= $check('payroll_to_expenses') ?>><label class="custom-control-label" for="pex">Start with "Also add to School Expenses" ticked when salaries are marked paid</label></div>
+              <p class="small text-muted">Payroll then writes one line for the month's salaries and one for the school's part of the pension. It always asks first. If the salaries of that month are already in School Expenses, it says so and leaves the tick off. Payroll remembers your last answer here.</p>
+              <div class="form-group mb-0" style="max-width:480px"><label for="pcost">Count as salaries</label>
+                <select class="custom-select" id="pcost" name="payroll_cost"><?php foreach (pe_bases() as $k => $label): ?><option value="<?= $k ?>" <?= $k === $s['payroll_cost'] ? 'selected' : '' ?>><?= $h($label) ?></option><?php endforeach; ?></select>
+                <small class="form-text text-muted">Full pay is what staff cost the school: tax and pension taken from pay are sent on by the school. Days not worked and fines are left out. Months already in School Expenses keep the way they were counted.</small></div>
             </div>
           </div>
 

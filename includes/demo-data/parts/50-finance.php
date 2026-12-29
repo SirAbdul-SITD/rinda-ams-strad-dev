@@ -416,7 +416,44 @@ return static function (DemoBuilder $d): void {
         $spent('Printing of examination papers', 1000 * mt_rand(150, 210), $mid(9));
     }
     usort($spend, static fn($a, $b) => $a['date'] <=> $b['date']);
+    foreach ($spend as $i => &$row) {
+        $row = ['id' => $i + 1] + $row;
+    }
+    unset($row);
     $d->insert('expenses', $spend);
+
+    // Their categories (a few lines are left without one), and what came in besides the fees
+    require_once __DIR__ . '/../../money-lines.php';
+    $cats = $catOf = $lines = [];
+    foreach (['expense', 'income'] as $kind) {
+        foreach (money_book($kind)['start'] as $code => $name) {
+            $cats[] = ['id' => count($cats) + 1, 'kind' => $kind, 'name' => $name, 'code' => is_string($code) ? $code : ''];
+            $catOf[$kind][$name] = count($cats);
+        }
+    }
+    $d->insert('money_categories', $cats);
+    $d->insert('app_settings', [['name' => 'money_categories_made', 'value' => '1']]);
+    $find = ['salaries' => 'Salaries and pension', 'Electricity' => 'Electricity and water', 'Borehole' => 'Electricity and water', 'Diesel' => 'Fuel and diesel', 'Fuel' => 'Fuel and diesel', 'Internet' => 'Internet and phone',
+        'Painting' => 'Repairs and maintenance', 'Repair' => 'Repairs and maintenance', 'Plumbing' => 'Repairs and maintenance', 'Cleaning' => 'Cleaning', 'Food' => 'Food and kitchen', 'Exercise books' => 'Books and stationery',
+        'First aid' => 'Health and first aid', 'reagents' => 'Books and stationery', 'Excursion' => 'Events and trips', 'sports day' => 'Events and trips', 'Prize-giving' => 'Events and trips', 'examination papers' => 'Printing and exams'];
+    foreach ($spend as $row) {
+        foreach ($find as $word => $name) {
+            if (stripos($row['description'], $word) !== false) {
+                $lines[] = ['expense_id' => $row['id'], 'category_id' => $catOf['expense'][$name], 'set_by' => $by, 'set_at' => $row['create_datetime']];
+                break;
+            }
+        }
+    }
+    $d->insert('expense_category_lines', $lines);
+    $came = [];
+    foreach ($terms as $t) {
+        foreach ([[2, 'School hall for a wedding', 'Hall hire, Saturday', 150000.0, 'Hall and field rent'], [5, 'Football field, community league', 'League committee', 80000.0, 'Hall and field rent'], [6, 'Library books', 'Old students', 250000.0, 'Donations'], [8, 'Workbooks sold to parents', '', 96500.0, 'Book sales']] as [$week, $what, $from, $sum, $cat]) {
+            if (($day = $shift($t['start'], $week * 7 + 1)) <= $yesterday) {
+                $came[] = ['description' => $what, 'payer' => $from, 'amount' => $sum, 'session' => $t['session'], 'term' => $t['term'], 'date' => $day, 'category_id' => $catOf['income'][$cat], 'created_by' => $by, 'created_at' => "$day 10:15:00"];
+            }
+        }
+    }
+    $d->insert('other_income', $came);
 
     // ---- School shop ----
     $at = $terms[0]['start'] . ' 08:30:00';

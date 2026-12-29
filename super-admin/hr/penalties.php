@@ -52,6 +52,8 @@
     }
 
     .status-badge {
+      display: inline-block;
+      white-space: nowrap;
       padding: 5px 10px;
       border-radius: 15px;
       font-size: 12px;
@@ -103,12 +105,12 @@
         // Penalties summary: recorded penalties plus lateness/absence from attendance
         require_once __DIR__ . '/../../includes/hr.php';
         require_once __DIR__ . '/../includes/dash.php';
-        $active_penalties = $pending_penalties = $resolved_penalties = 0;
-        $total_amount = 0;
+        $open_penalties = $resolved_penalties = 0;
+        $open_amount = $total_amount = 0.0;
         try {
-          $penStats = hr_penalty_stats(hr_all_penalties($pdo));
-          $active_penalties = $penStats['active_count'];
-          $pending_penalties = $penStats['pending_count'];
+          $penStats = hr_penalty_stats($penAll = hr_all_penalties($pdo));
+          $open_penalties = $penStats['active_count'] + $penStats['pending_count'];
+          $open_amount = array_sum(array_map(fn($r) => in_array($r['status'], ['active', 'pending'], true) ? (float) $r['amount'] : 0.0, $penAll));
           $resolved_penalties = $penStats['resolved_count'];
           $total_amount = $penStats['resolved_amount'];
         } catch (Throwable $e) {
@@ -117,10 +119,10 @@
         ?>
 
         <div class="stats is-4">
-          <?= dash_kpi('Active', number_format($active_penalties), 'In force, not settled', 'alert-triangle', 'danger') ?>
-          <?= dash_kpi('Pending', number_format($pending_penalties), 'Not settled yet', 'clock', 'warning') ?>
-          <?= dash_kpi('Resolved', number_format($resolved_penalties), 'Settled', 'check-circle', 'success') ?>
-          <?= dash_kpi('Resolved amount', '₦' . preg_replace('/\.00$/', '', number_format($total_amount, 2)), 'Settled so far', 'dollar-sign', 'primary') ?>
+          <?= dash_kpi('Not settled', number_format($open_penalties), 'Still to be paid or taken from pay', 'clock', 'warning') ?>
+          <?= dash_kpi('Not settled amount', '₦' . preg_replace('/\.00$/', '', number_format($open_amount, 2)), 'Still open', 'alert-triangle', 'danger') ?>
+          <?= dash_kpi('Settled', number_format($resolved_penalties), 'Paid, taken from pay or let go', 'check-circle', 'success') ?>
+          <?= dash_kpi('Settled amount', '₦' . preg_replace('/\.00$/', '', number_format($total_amount, 2)), 'Settled so far', 'dollar-sign', 'primary') ?>
         </div>
 
         <!-- Penalties Table -->
@@ -283,7 +285,7 @@
         </div>
         <div class="modal-body">
           <form id="editPenaltyForm">
-            <input type="hidden" id="edit_penalty_id" name="penalty_id">
+            <input type="hidden" id="edit_penalty_id" name="penalty_id"><input type="hidden" id="edit_was" name="was">
             <div class="form-row">
               <div class="form-group col-md-6">
                 <label for="edit_staff_id">Staff Member</label>
@@ -342,9 +344,8 @@
             <div class="form-group">
               <label for="edit_status">Status</label>
               <select class="form-control" id="edit_status" name="status" required>
-                <option value="pending">Pending</option>
-                <option value="active">Active</option>
-                <option value="resolved">Resolved</option>
+                <option value="open">Not settled</option>
+                <option value="resolved">Settled</option>
               </select>
             </div>
           </form>
@@ -510,7 +511,7 @@
             data: 'date',
             name: 'date',
             render: function (data) {
-              return data ? moment(data).format('MMM D, YYYY') : '';
+              return data ? moment(data).format('D MMM YYYY') : '';
             }
           },
           {
@@ -521,8 +522,6 @@
               let badgeClass = '';
               switch (data) {
                 case 'active':
-                  badgeClass = 'status-active';
-                  break;
                 case 'pending':
                   badgeClass = 'status-pending';
                   break;
@@ -540,7 +539,7 @@
               } else if (row.source === 'attendance' && data === 'active') {
                 pay = '<div class="small text-muted">Comes off ' + penEsc(moment(row.date).format('MMM YYYY')) + ' payroll</div>';
               }
-              return `<span class="status-badge ${badgeClass}">${penEsc(data.charAt(0).toUpperCase() + data.slice(1))}</span>` + pay;
+              return `<span class="status-badge ${badgeClass}">${penEsc(row.status_word || data)}</span>` + pay;
             }
           },
           {
@@ -561,11 +560,9 @@
                   <i class="fe fe-edit-2"></i>
                 </button>`;
 
-              if (row.status === 'pending') {
+              if (row.status === 'pending' || row.status === 'active') {
                 buttons += `
-                  <button class="btn btn-sm btn-success resolve-penalty" data-id="${row.id}" title="Approve Penalty">
-                    <i class="fe fe-check"></i>
-                  </button>`;
+                  <button class="btn btn-sm btn-success resolve-penalty" data-id="${row.id}" data-who="${penEsc(row.staff_name)}" data-what="${penEsc(row.type)}">Mark settled</button>`;
               }
 
               buttons += `
@@ -671,8 +668,8 @@
               $('#view_type').val(penalty.type_name);
               $('#view_description').val(penalty.description);
               $('#view_amount').val('₦' + (parseFloat(penalty.amount) || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-              $('#view_date').val(moment(penalty.date).format('MMM D, YYYY'));
-              $('#view_status').val(penalty.status.charAt(0).toUpperCase() + penalty.status.slice(1));
+              $('#view_date').val(moment(penalty.date).format('D MMM YYYY'));
+              $('#view_status').val(penalty.status_word || penalty.status);
 
               // Show the view modal
               $('#viewPenaltyModal').modal('show');
@@ -688,23 +685,23 @@
 
       // Handle Resolve Penalty
       $(document).on('click', '.resolve-penalty', function () {
-        const penaltyId = $(this).data('id');
+        const penaltyId = $(this).data('id'), who = penEsc(this.dataset.who), what = penEsc(this.dataset.what);
         const confirmDialog = `
           <div class="modal fade" id="confirmResolveModal" tabindex="-1" role="dialog" aria-labelledby="confirmResolveModalLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
               <div class="modal-content">
                 <div class="modal-header">
-                  <h5 class="modal-title" id="confirmResolveModalLabel">Confirm Resolution</h5>
+                  <h5 class="modal-title" id="confirmResolveModalLabel">Mark settled?</h5>
                   <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                   </button>
                 </div>
                 <div class="modal-body">
-                  Are you sure you want to resolve this penalty?
+                  ${what} of ${who}. Use this when it was paid or you let it go. It will not be taken from pay, and they are told that it is settled.
                 </div>
                 <div class="modal-footer">
                   <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                  <button type="button" class="btn btn-success" id="confirmResolveBtn">Resolve</button>
+                  <button type="button" class="btn btn-success" id="confirmResolveBtn">Mark settled</button>
                 </div>
               </div>
             </div>
@@ -735,11 +732,11 @@
                   location.reload();
                 }, 1000);
               } else {
-                displayPopup(response.message || 'Error resolving penalty', false);
+                displayPopup(response.message || 'The penalty could not be settled. Please try again.', false);
               }
             },
             error: function () {
-              displayPopup('Error resolving penalty', false);
+              displayPopup('The penalty could not be settled. Please try again.', false);
             },
             complete: function () {
               $('#confirmResolveModal').modal('hide');
@@ -834,7 +831,8 @@
               $('#edit_description').val(penalty.description);
               $('#edit_amount').val(penalty.amount);
               $('#edit_date').val(penalty.date);
-              $('#edit_status').val(penalty.status);
+              $('#edit_status').val(penalty.status === 'resolved' ? 'resolved' : 'open');
+              $('#edit_was').val(penalty.was);
 
               // Show modal
               $('#editPenaltyModal').modal('show');

@@ -17,10 +17,14 @@ try {
 
     $rows = hr_all_penalties($pdo);
     $total = count($rows);
+    foreach ($rows as &$r) { // the word people see; the stored status stays
+        $r['status_word'] = hr_penalty_word((string) $r['status']);
+    }
+    unset($r);
 
     if ($search !== '') {
         $rows = array_values(array_filter($rows, function ($r) use ($search) {
-            foreach (['staff_name', 'department', 'type', 'description', 'status', 'date'] as $k) {
+            foreach (['staff_name', 'department', 'type', 'description', 'status_word', 'date'] as $k) {
                 if (stripos((string) ($r[$k] ?? ''), $search) !== false) {
                     return true;
                 }
@@ -29,7 +33,7 @@ try {
         }));
     }
 
-    $keys = ['staff_name', 'department', 'type', 'description', 'amount', 'date', 'status'];
+    $keys = ['staff_name', 'department', 'type', 'description', 'amount', 'date', 'status_word'];
     $key = $keys[$orderCol] ?? 'date';
     usort($rows, function ($a, $b) use ($key, $orderDir) {
         $c = $key === 'amount'

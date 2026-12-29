@@ -25,7 +25,7 @@ require __DIR__ . '/../includes/page-top.php';
                         <td><?= $h($p['type']) ?></td>
                         <td><?= $h($p['description']) ?></td>
                         <td class="text-right text-nowrap">&#8358;<?= number_format((float) $p['amount'], 2) ?><?php if (!empty($p['payroll_month'])): ?><div class="small text-muted">From <?= $h($p['payroll_month']) ?> pay</div><?php endif; ?></td>
-                        <td><span class="badge badge-<?= ['resolved' => 'success', 'not charged' => 'secondary'][$p['status']] ?? 'warning' ?>"><?= $h(ucfirst((string) $p['status'])) ?></span></td>
+                        <td><span class="badge badge-<?= ['resolved' => 'success', 'not charged' => 'secondary'][$p['status']] ?? 'warning' ?>"><?= $h(hr_penalty_word((string) $p['status'])) ?></span></td>
                       </tr>
                     <?php endforeach; ?>
                     <?php if (!$penalties): ?><tr><td colspan="5" class="text-center text-muted py-4">You have no penalties.</td></tr><?php endif; ?>

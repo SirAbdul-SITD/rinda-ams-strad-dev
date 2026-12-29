@@ -1,13 +1,14 @@
 <?php
 /*
  * HR > Penalties > Download Report (CSV).
- *   type=summary     one row per department: count and total per status
+ *   type=summary     one row per department: count and total, settled or not
  *   type=detailed    one row per penalty
  *   type=department  one row per penalty, grouped by department
  * The older report_type=active|pending|resolved filter is still accepted.
  */
 require '../settings.php';
 require __DIR__ . '/report-csv.php';
+require_once __DIR__ . '/../../includes/hr.php';
 
 $month = report_month($_GET['month'] ?? null);
 $type = $_GET['type'] ?? 'detailed';
@@ -31,10 +32,10 @@ if (in_array($statusFilter, ['active', 'pending', 'resolved'], true)) {
 
 switch ($type) {
     case 'summary':
-        $headers = ['Department', 'Penalties', 'Active', 'Pending', 'Resolved', 'Total Amount'];
+        $headers = ['Department', 'Penalties', 'Not settled', 'Settled', 'Total Amount'];
         $query = "SELECT COALESCE(d.department, 'No department') AS department,
                          COUNT(*),
-                         SUM(p.status = 'active'), SUM(p.status = 'pending'), SUM(p.status = 'resolved'),
+                         SUM(p.status IN ('active', 'pending')), SUM(p.status = 'resolved'),
                          SUM(p.amount)
                   $from
                   GROUP BY department
@@ -43,7 +44,7 @@ switch ($type) {
 
     case 'detailed':
     case 'department':
-        $headers = ['Staff', 'Department', 'Penalty Type', 'Description', 'Amount', 'Date', 'Status', 'Created At', 'Resolved At'];
+        $headers = ['Staff', 'Department', 'Penalty Type', 'Description', 'Amount', 'Date', 'Status', 'Created At', 'Settled At'];
         $query = "SELECT CONCAT(s.first_name, ' ', s.last_name),
                          COALESCE(d.department, 'No department'),
                          COALESCE(pt.type_name, p.type, ''),
@@ -60,6 +61,9 @@ try {
     $stmt = $pdo->prepare($query);
     $stmt->execute($params);
     $rows = $stmt->fetchAll(PDO::FETCH_NUM);
+    if ($type !== 'summary') {
+        $rows = array_map(static fn($r) => array_replace($r, [6 => hr_penalty_word((string) $r[6])]), $rows);
+    }
 } catch (PDOException $e) {
     error_log('download-penalty-report: ' . $e->getMessage());
     die('Could not build the report. Please try again.');
@@ -68,7 +72,7 @@ try {
 $totals = null;
 if ($type === 'summary') {
     $sum = fn(int $i) => array_sum(array_map(fn($r) => (float) $r[$i], $rows));
-    $totals = ['TOTAL', $sum(1), $sum(2), $sum(3), $sum(4), $sum(5)];
+    $totals = ['TOTAL', $sum(1), $sum(2), $sum(3), $sum(4)];
 }
 
 send_csv_report("penalty_report_{$month}_{$type}.csv", $headers, $rows, $totals);

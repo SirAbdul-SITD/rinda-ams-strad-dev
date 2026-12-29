@@ -16,9 +16,9 @@ try {
     // Start transaction
     $pdo->beginTransaction();
 
-    // First check if the penalty exists and is pending
+    // First check if the penalty exists and is not settled yet (stored as active or pending)
     $check_query = "SELECT p.id, p.status, p.staff_id, p.type, p.date, pr.status AS payroll_status, DATE_FORMAT(pr.month, '%M %Y') AS payroll_month
-        FROM penalties p LEFT JOIN payroll pr ON pr.id = p.payroll_id WHERE p.id = ?";
+        FROM penalties p LEFT JOIN payroll pr ON pr.id = p.payroll_id WHERE p.id = ? FOR UPDATE";
     $check_stmt = $pdo->prepare($check_query);
     $check_stmt->execute([$penalty_id]);
     $penalty = $check_stmt->fetch(PDO::FETCH_ASSOC);
@@ -27,21 +27,21 @@ try {
         throw new Exception('Penalty not found');
     }
 
-    if ($penalty['status'] !== 'pending') {
-        throw new Exception('Only pending penalties can be resolved');
+    if (!in_array($penalty['status'], ['active', 'pending'], true)) {
+        throw new Exception('This penalty is settled already.');
     }
     if ($penalty['payroll_status'] === 'pending') {
-        // It would read "resolved" while the unpaid payslip still takes the money.
-        throw new Exception('This penalty is on the unpaid ' . $penalty['payroll_month'] . ' payslip and is settled when that is paid. To waive it, discard that payslip, resolve the penalty, then prepare the payroll again.');
+        // It would read "Settled" while the unpaid payslip still takes the money.
+        throw new Exception('This penalty is on the unpaid ' . $penalty['payroll_month'] . ' payslip and is settled when that is paid. To let it go, discard that payslip, mark the penalty settled, then prepare the payroll again.');
     }
 
     // Update the penalty status to resolved
-    $update_query = "UPDATE penalties SET status = 'resolved', resolved_at = CURRENT_TIMESTAMP WHERE id = ? AND status = 'pending'";
+    $update_query = "UPDATE penalties SET status = 'resolved', resolved_at = CURRENT_TIMESTAMP WHERE id = ? AND status IN ('active', 'pending')";
     $update_stmt = $pdo->prepare($update_query);
     $result = $update_stmt->execute([$penalty_id]);
 
     if (!$result) {
-        throw new Exception('Failed to resolve penalty');
+        throw new Exception('The penalty could not be settled.');
     }
 
     // Commit transaction
@@ -52,7 +52,7 @@ try {
 
     echo json_encode([
         'success' => true,
-        'message' => 'Penalty resolved successfully'
+        'message' => 'Marked as settled.'
     ]);
 
 } catch (Exception $e) {

@@ -1,5 +1,6 @@
 <?php
 require_once '../settings.php';
+require_once __DIR__ . '/../../includes/hr.php';
 
 // Validate penalty ID
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
@@ -102,8 +103,8 @@ try {
                             </div>
                             <div class="col-md-6">
                                 <h6 class="text-muted">Status</h6>
-                                <span class="status-badge status-<?= htmlspecialchars((string) $penalty['status'], ENT_QUOTES, 'UTF-8') ?>">
-                                    <?= htmlspecialchars(ucfirst((string) $penalty['status']), ENT_QUOTES, 'UTF-8') ?>
+                                <span class="status-badge status-<?= $penalty['status'] === 'resolved' ? 'resolved' : 'pending' ?>">
+                                    <?= htmlspecialchars(hr_penalty_word((string) $penalty['status']), ENT_QUOTES, 'UTF-8') ?>
                                 </span>
                             </div>
                         </div>
@@ -116,8 +117,8 @@ try {
                     </div>
                     <div class="card-footer">
                         <button type="button" class="btn btn-secondary" onclick="window.close()">Close</button>
-                        <?php if ($penalty['status'] === 'pending'): ?>
-                        <button type="button" class="btn btn-success" onclick="resolvePenalty(<?= $penalty_id ?>)">Resolve Penalty</button>
+                        <?php if ($penalty['status'] !== 'resolved'): ?>
+                        <button type="button" class="btn btn-success" onclick="resolvePenalty(<?= $penalty_id ?>)">Mark settled</button>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -130,7 +131,7 @@ try {
     <script src="../js/bootstrap.min.js"></script>
     <script>
         function resolvePenalty(id) {
-            if (confirm('Are you sure you want to resolve this penalty?')) {
+            if (confirm('Mark this penalty settled? Use this when it was paid or you let it go.')) {
                 $.ajax({
                     url: 'resolve-penalty.php',
                     type: 'POST',
@@ -145,7 +146,7 @@ try {
                         }
                     },
                     error: function() {
-                        alert('Error resolving penalty');
+                        alert('The penalty could not be settled. Please try again.');
                     }
                 });
             }
