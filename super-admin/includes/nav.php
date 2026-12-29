@@ -102,6 +102,7 @@ return [
             ['label' => 'Add subjects to classes', 'href' => 'academics/bulk-subjects.php', 'icon' => 'plus-square'],
             ['label' => 'Subject teachers', 'href' => 'academics/bulk-teachers.php', 'icon' => 'user-check'],
             ['label' => 'Timetable', 'href' => 'academics/timetable.php', 'icon' => 'clock'],
+            ['label' => 'Attendance register', 'href' => 'academics/attendance-register.php', 'icon' => 'check-square'],
             ['label' => 'Student Groups', 'href' => 'academics/groups.php', 'icon' => 'layers'],
             ['label' => 'Class Management', 'href' => 'academics/class_management.php', 'icon' => 'fast-forward',
              'match' => ['academics/update_students_class.php']],

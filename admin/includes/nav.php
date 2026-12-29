@@ -46,6 +46,7 @@ return [
             ['label' => 'All Classes', 'href' => 'academics/all-classes.php', 'icon' => 'home', 'match' => ['academics/section.php', 'academics/groups.php']],
             ['label' => 'Class Management', 'href' => 'academics/class_management.php', 'icon' => 'fast-forward'],
             ['label' => 'Timetable', 'href' => 'academics/timetable.php', 'icon' => 'calendar'],
+            ['label' => 'Attendance register', 'href' => 'academics/attendance-register.php', 'icon' => 'check-square'],
             ['label' => 'Staff', 'href' => 'academics/staffs.php', 'icon' => 'briefcase', 'match' => ['academics/staff.php']],
             ['label' => 'Manage Parents', 'href' => 'academics/parents.php', 'icon' => 'user-plus',
              'match' => ['academics/parent.php', 'academics/add_parent.php', 'academics/edit_parent.php', 'academics/link-student.php', 'academics/manage_parents.php',

@@ -10,7 +10,7 @@ return [
     'tabs' => [
         ['label' => 'Today', 'icon' => 'home', 'href' => 'academics/index.php'],
         ['label' => 'Classes', 'icon' => 'users', 'href' => 'academics/classes.php',
-         'match' => ['academics/students.php', 'academics/student.php', 'academics/subjects.php', 'academics/mark_attendance.php', 'academics/view_attendance.php', 'academics/timetable.php']],
+         'match' => ['academics/students.php', 'academics/student.php', 'academics/subjects.php', 'academics/mark_attendance.php', 'academics/view_attendance.php', 'academics/attendance-register.php', 'academics/timetable.php']],
         ['label' => 'Marks', 'icon' => 'check-circle', 'href' => 'assessments/index.php', 'match' => ['assessments/']],
         ['label' => 'Messages', 'icon' => 'mail', 'href' => 'academics/messages.php', 'badge' => 'all_messages', 'match' => ['academics/message-class.php']],
     ],
@@ -34,6 +34,7 @@ return [
             ['label' => 'My Classes', 'href' => 'academics/classes.php', 'icon' => 'home'],
             ['label' => 'My Timetable', 'href' => 'academics/timetable.php', 'icon' => 'clock'],
             ['label' => 'Mark Student Attendance', 'href' => 'academics/mark_attendance.php', 'icon' => 'calendar', 'match' => ['academics/view_attendance.php']],
+            ['label' => 'Attendance register', 'href' => 'academics/attendance-register.php', 'icon' => 'file-text'],
             ...sp_school_menu($GLOBALS['pdo'] ?? null, 'staffs', 'academics', (int) ($GLOBALS['user_id'] ?? 0)),
             ['heading' => 'Whole school'],
             ['label' => 'All Students', 'href' => 'academics/all-students.php', 'icon' => 'users'],
