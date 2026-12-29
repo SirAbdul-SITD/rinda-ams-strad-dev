@@ -277,7 +277,7 @@ rinda_ui_menu();
                   <?php foreach ($types as $t): ?><input type="hidden" name="types[]" value="<?= $h($t) ?>"><?php endforeach; ?>
                   <?php if ($preview['cancelled']): $why = invoice_cancel_history($pdo, array_keys($preview['cancelled'])); ?>
                     <section class="block mb-3" id="ciCancelled">
-                      <header class="block-head"><div><h3>Cancelled before</h3><p>These fees were cancelled for these students, so they are not made again. Tick one to make it again.</p></div></header>
+                      <header class="block-head"><div><h3>Cancelled before</h3><p>These fees were cancelled for these students, so they are not made again. Tick one to make it again.</p></div><?php if (count($preview['cancelled']) > 1): ?><button type="button" class="btn btn-sm btn-outline-primary" id="ciAgainAll">Tick all</button><?php endif; ?></header>
                       <input type="hidden" name="again" value="">
                       <ul class="rows" style="max-height:24rem;overflow:auto">
                         <?php foreach ($preview['cancelled'] as $id => $r): $was = invoice_cancel_open($why[$id] ?? []); ?>
@@ -323,6 +323,13 @@ $extraScripts = <<<'HTML'
       button.disabled = n === 0;
     }
     form.addEventListener('change', count);
+    var all = document.getElementById('ciAgainAll');
+    if (all) all.addEventListener('click', function () {
+      var boxes = form.querySelectorAll('#ciCancelled input[type=checkbox]'), on = ticked().length < boxes.length;
+      boxes.forEach(function (b) { b.checked = on; });
+      all.textContent = on ? 'Clear ticks' : 'Tick all';
+      count();
+    });
     form.addEventListener('submit', function () {
       if (form.elements.again) form.elements.again.value = ticked().join(',');
       button.disabled = true;
