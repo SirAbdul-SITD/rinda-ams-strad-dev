@@ -130,6 +130,9 @@ $titleName = trim((string) $nameSt->fetchColumn()) ?: 'Student';
 
 
 
+                      require_once __DIR__ . '/../../includes/student-office.php';
+                      $secondClass = student_second_class($pdo, (int) $student['id']);
+
                       function getSessionName($sessionId)
                       {
                         global $pdo;
@@ -195,6 +198,12 @@ $titleName = trim((string) $nameSt->fetchColumn()) ?: 'Student';
                                 <?= displayIfEmpty($student['class']); ?>
                               </p>
                             </div>
+                            <?php if ($secondClass !== ''): ?>
+                              <div class="row">
+                                <p class="text-muted">Islamiyyah class: </p>
+                                <p><?= htmlspecialchars($secondClass, ENT_QUOTES, 'UTF-8') ?></p>
+                              </div>
+                            <?php endif; ?>
                             <div class="row">
                               <p class="text-muted">Gender: </p>
                               <p class="student-gender">
@@ -346,6 +355,7 @@ $titleName = trim((string) $nameSt->fetchColumn()) ?: 'Student';
                 </div> <!-- / .row- -->
               </div> <!-- / .card-body - -->
               <?php if ($student): ?>
+                <div class="mt-4"><?= student_office_card($pdo, 'admin', $student, student_office_parents($pdo, (int) $student['id']), (string) $curr_session, (int) $term) ?></div>
                 <div class="mt-4"><?= student_health_card($student, (string) ($_SESSION['csrf_token'] ?? '')) ?></div>
               <?php endif; ?>
             </div> <!-- / .card- -->
