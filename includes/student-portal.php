@@ -451,14 +451,29 @@ if (!function_exists('sp_ready')) {
         return in_array($staffId, sp_list($pdo, 'sp_librarians'), true);
     }
 
+    /** While students do not use the clubs page, a teacher sees Clubs only when they are in charge of one. */
+    function sp_staff_club_menu(PDO $pdo, int $staffId): array
+    {
+        try {
+            $st = $pdo->prepare('SELECT 1 FROM clubs WHERE teacher_id = ? AND status = 1 LIMIT 1');
+            $st->execute([$staffId]);
+            return $st->fetchColumn() ? [['label' => 'Clubs', 'href' => 'academics/clubs.php', 'icon' => 'users']] : [];
+        } catch (PDOException $e) {
+            return []; // no clubs at this school
+        }
+    }
+
     /**
      * Menu items of the student portal for the school's own portals; none while it is off.
      * $portal: 'super-admin' | 'admin' | 'staffs'. $part: 'academics' | 'learning' | 'messages'.
      */
     function sp_school_menu($pdo, string $portal, string $part, int $userId = 0): array
     {
-        if (!$pdo instanceof PDO || !sp_ready($pdo)) {
+        if (!$pdo instanceof PDO) {
             return [];
+        }
+        if (!sp_ready($pdo)) {
+            return $portal === 'staffs' && $part === 'academics' ? sp_staff_club_menu($pdo, $userId) : [];
         }
         $staff = $portal === 'staffs';
         $items = [];
@@ -484,8 +499,8 @@ if (!function_exists('sp_ready')) {
             if (!$staff && sp_feature($pdo, 'messages')) {
                 $items[] = ['label' => 'Student messages', 'href' => 'academics/student-messages.php', 'icon' => 'message-circle'];
             }
-            if (sp_feature($pdo, 'clubs')) {
-                $items[] = ['label' => 'Clubs', 'href' => 'academics/clubs.php', 'icon' => 'users'];
+            if ($staff) { // the office has Clubs and groups in its own menu
+                $items = array_merge($items, sp_feature($pdo, 'clubs') ? [['label' => 'Clubs', 'href' => 'academics/clubs.php', 'icon' => 'users']] : sp_staff_club_menu($pdo, $userId));
             }
             if (!$staff && sp_feature($pdo, 'elections')) {
                 $items[] = ['label' => 'Elections', 'href' => 'academics/elections.php', 'icon' => 'check-circle'];

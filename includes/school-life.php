@@ -94,13 +94,13 @@ if (!function_exists('life_tx')) {
         return $c === null ? 'Every class' : implode(', ', array_column(array_intersect_key(sp_all_classes($pdo), array_flip($c)), 'class'));
     }
 
-    /** Boxes to tick; a class chosen earlier stays in the list when its portal is closed. */
-    function life_class_boxes(PDO $pdo, ?string $json, string $label): string
+    /** Boxes to tick; a class chosen earlier stays in the list when its portal is closed. $every: classes without the student portal too. */
+    function life_class_boxes(PDO $pdo, ?string $json, string $label, bool $every = false): string
     {
         $chosen = life_classes($json) ?? [];
         $out = '<fieldset class="form-group"><legend class="h6">' . sp_h($label) . '</legend><p class="form-text mt-0">Leave all empty for every class.</p><div class="life-boxes">';
         foreach (sp_all_classes($pdo) as $c) {
-            if ($c['on'] || in_array($c['id'], $chosen, true)) {
+            if ($every || $c['on'] || in_array($c['id'], $chosen, true)) {
                 $out .= '<div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="class' . $c['id'] . '" name="classes[]" value="' . $c['id'] . '"' . (in_array($c['id'], $chosen, true) ? ' checked' : '')
                     . '><label class="custom-control-label" for="class' . $c['id'] . '">' . sp_h($c['class']) . '</label></div>';
             }

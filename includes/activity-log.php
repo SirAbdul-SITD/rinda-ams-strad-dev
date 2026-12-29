@@ -202,6 +202,7 @@ if (!function_exists('activity_log')) {
             'student-assessment', 'subject-assessment', 'past-student-assessment', 'past-subject-assessment', 'past-students', 'past-subjects', 'student-remark',
             'print', 'staff', 'edit_staff', 'update-invoice-status', 'invoice', 'fee-payment', 'family-payment', 'family-receipt', 'debtors', 'payment-slips', 'change_invoice_status', 'invoice-reminder', 'other-income-save', 'delete-expense', 'cancel-invoice', 'bill-students', 'parent-slips', 'steps',
              'service-payment',
+             'club-fees',
              'parent-requests',
             'bulk-subjects', 'bulk-teachers', 'copy-types', 'bulk-fees',
              'application-interview', 'application-photo'];
