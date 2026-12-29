@@ -16,7 +16,7 @@ if (!$past) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Modify Past Assessments - Assessments | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Past Results - Assessments | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -88,8 +88,8 @@ if (!$past) {
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="page-title">Edit Past Results: by Subject</h2>
-                <p class="mb-3">Choose a subject to change its marks for <?= htmlspecialchars((string) $term_name, ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?> Session</p>
+                <h2 class="page-title">Past Results: by Subject</h2>
+                <p class="mb-3">Choose a subject to see its marks for <?= htmlspecialchars((string) $term_name, ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?> Session</p>
               </div>
             </div>
 
@@ -170,7 +170,7 @@ if (!$past) {
                                 <?= htmlspecialchars((string) $subject['class'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <a href="past-subject-assessment.php?<?= htmlspecialchars(http_build_query(['subject' => (int) $subject['id'], 'session' => $session, 'term' => $term]), ENT_QUOTES, 'UTF-8') ?>" class="btn w-100 btn-primary"><i class="fe fe-check-circle fe-16" aria-hidden="true"></i> Edit marks</a>
+                                <a href="past-subject-assessment.php?<?= htmlspecialchars(http_build_query(['subject' => (int) $subject['id'], 'session' => $session, 'term' => $term]), ENT_QUOTES, 'UTF-8') ?>" class="btn w-100 btn-primary"><i class="fe fe-check-circle fe-16" aria-hidden="true"></i> See marks</a>
 
                               </td>
                             </tr>

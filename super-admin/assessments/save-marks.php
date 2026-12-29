@@ -31,6 +31,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
     }
+    // A past term: the page has asked first.
+    require_once __DIR__ . '/../../includes/result-lock.php';
+    if ($wait = result_past_wait($pdo, $session, $term)) {
+        header('Content-Type: application/json');
+        echo json_encode($wait);
+        exit;
+    }
     // An emptied box, confirmed on the page: remove that mark.
     require_once __DIR__ . '/../../includes/mark-limit.php';
     if ($wait = mark_turn($pdo, $student_id, $subject_id, $assessment_id, $session, $term)) {
@@ -112,6 +119,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $response['success'] = true;
             $response['message'] = 'Marks saved successfully.';
         }
+        result_lock_log($pdo, 'super-admin', $user_id, $full_name, $student_id, $subject_id, $assessment_id, $session, $term, $existing_marks['mark'] ?? null, $marks);
     } else {
         $response['message'] = 'Assessment Type not found.';
         $response['success'] = false;

@@ -18,7 +18,7 @@ if (!$past) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Modify Past Assessments - Assessments | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Past Results - Assessments | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -46,8 +46,8 @@ if (!$past) {
           <div class="col-12">
             <div class="row align-items-center my-3">
               <div class="col">
-                <h2 class="mb-2 page-title">Edit Past Results: by Student</h2>
-                <p class="mb-3">Choose a pupil from your classes to change their marks for <?= htmlspecialchars((string) $term_name, ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?> Session</p>
+                <h2 class="mb-2 page-title">Past Results: by Student</h2>
+                <p class="mb-3">Choose a pupil from your classes to see their marks for <?= htmlspecialchars((string) $term_name, ENT_QUOTES, 'UTF-8') ?> - <?= htmlspecialchars((string) $session, ENT_QUOTES, 'UTF-8') ?> Session</p>
               </div>
             </div>
             <div class="row my-4">
@@ -103,7 +103,7 @@ if (!$past) {
                             </td>
 
                             <td>
-                              <a href="past-student-assessment.php?<?= htmlspecialchars(http_build_query(['student' => (int) $student['id'], 'class_id' => (int) $student['class_id'], 'session' => $session, 'term' => $term]), ENT_QUOTES, 'UTF-8') ?>" class="btn w-100 btn-primary"><i class="fe fe-user-check fe-16" aria-hidden="true"></i> Edit marks</a>
+                              <a href="past-student-assessment.php?<?= htmlspecialchars(http_build_query(['student' => (int) $student['id'], 'class_id' => (int) $student['class_id'], 'session' => $session, 'term' => $term]), ENT_QUOTES, 'UTF-8') ?>" class="btn w-100 btn-primary"><i class="fe fe-user-check fe-16" aria-hidden="true"></i> See marks</a>
 
                             </td>
                           </tr>

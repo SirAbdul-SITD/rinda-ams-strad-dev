@@ -1,6 +1,7 @@
 <?php require_once __DIR__ . '/../../includes/mark-limit.php';
 require_once __DIR__ . '/../../includes/marks-lookup.php'; require '../settings.php';
 require_once __DIR__ . '/../../includes/result-class.php';
+require_once __DIR__ . '/../../includes/result-lock.php';
 
 $past = marks_past_term();
 if (!$past) {
@@ -18,7 +19,7 @@ if (!$past) {
   <meta name="description" content="">
   <meta name="author" content="">
   <link rel="icon" href="../assets/images/logo.jpg">
-  <title>Modify Past Assessments - Assessments | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
+  <title>Past Results - Assessments | <?= htmlspecialchars($school_name ?: "Rinda AMS") ?></title>
   <!-- Simple bar CSS -->
   <link rel="stylesheet" href="../css/simplebar.css">
   <!-- Icons CSS -->
@@ -141,7 +142,8 @@ if (!$past) {
                         $subjects = null;
                       } elseif ($subjects) {
                         ?>
-                        <h4 class="card-title">Marks Entry for
+                        <?php $closed = result_lock_why($pdo, $session, $term, [(int) $class_id]); echo result_lock_note($closed); // a past term is only shown, unless the owner opened it ?>
+                        <h4 class="card-title"><?= $closed === null ? 'Marks Entry for' : 'Marks of' ?>
                           <?= htmlspecialchars((string) $student['firstName'], ENT_QUOTES, 'UTF-8') ?>
                           <?= htmlspecialchars((string) $student['lastName'], ENT_QUOTES, 'UTF-8') ?>
                           <?= htmlspecialchars((string) ($subjects[0]['class'] ?? ''), ENT_QUOTES, 'UTF-8') ?>,
@@ -179,6 +181,10 @@ if (!$past) {
                                 // All marks for this grid are read once (includes/marks-lookup.php)
                                 $marks = marks_cell($pdo, 'student', $student_id, $subject['subject_id'], $assessment_id, $session, $term);
 
+                                if ($closed !== null) {
+                                  echo "<td class='text-center'>" . result_lock_mark($marks['mark'] ?? null) . "</td>";
+                                  continue;
+                                }
                                 // Display input field to enter marks
                                 echo "<td>";
                                 echo "<form action='save-marks.php' class='add_marks_form' method='POST'>";

@@ -48,6 +48,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    // A past term is closed for teachers unless the owner opened it.
+    require_once __DIR__ . '/../../includes/result-lock.php';
+    if ($why = result_lock_subject($pdo, $subject_id, $session, $term)) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => $why]);
+        exit;
+    }
+
     // The mark must be a number the column can hold and never negative (the page
     // only checks that in the browser). Decimals and zero are fine; the
     // assessment's maximum is checked below.
@@ -132,6 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $response['success'] = true;
             $response['message'] = 'Marks saved successfully.';
         }
+        result_lock_log($pdo, 'staffs', $user_id, $full_name, $student_id, $subject_id, $assessment_id, $session, $term, $existing_marks['mark'] ?? null, $marks);
     } else {
         $response['message'] = 'Assessment Type not found.';
         $response['success'] = false;

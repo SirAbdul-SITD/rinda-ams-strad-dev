@@ -86,8 +86,8 @@
         <div class="row justify-content-center">
           <div class="col-12">
             <div class="w-50 mx-auto text-center justify-content-center py-5 my-5">
-              <h2 class="page-title mb-0">Edit Past Results</h2>
-              <p class="lead text-muted mb-0">Please select an option below to modify past student results.</p>
+              <h2 class="page-title mb-0">Past Results</h2>
+              <p class="lead text-muted mb-0">Choose a session and term to see its marks. Marks of a past term can be changed only when the school owner has opened that term.</p>
             </div>
             <div class="row my-4">
               <div class="col-12 col-lg-6">
@@ -135,7 +135,7 @@
                         </div>
                       </div>
                       <div class="modal-footer">
-                        <button type="submit" class="btn mb-2 btn-success w-100">Modify Subject Marks</button>
+                        <button type="submit" class="btn mb-2 btn-success w-100">See marks by subject</button>
                       </div>
                     </form>
                   </div> <!-- .card-body -->
@@ -186,7 +186,7 @@
                         </div>
                       </div>
                       <div class="modal-footer">
-                        <button type="submit" class="btn mb-2 btn-success w-100">Modify Student Marks</button>
+                        <button type="submit" class="btn mb-2 btn-success w-100">See marks by student</button>
                       </div>
                     </form>
                   </div> <!-- .card-body -->

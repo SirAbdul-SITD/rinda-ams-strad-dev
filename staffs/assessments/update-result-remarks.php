@@ -21,6 +21,12 @@ if (!staff_can_remark_student($pdo, $user_id, $student_id, $session, $term)) {
     echo json_encode(['success' => false, 'message' => "You are not a class teacher of this student's class."]);
     exit;
 }
+// A past term is closed for teachers unless the owner opened it.
+require_once __DIR__ . '/../../includes/result-lock.php';
+if ($why = result_lock_pupil($pdo, $student_id, $session, $term)) {
+    echo json_encode(['success' => false, 'message' => $why]);
+    exit;
+}
 $class_teacher = checkEmpty($_POST['class_teacher']);
 $primary_head = checkEmpty($_POST['primary_head']);
 $islamiyya_teacher = checkEmpty($_POST['islamiyya_teacher']);

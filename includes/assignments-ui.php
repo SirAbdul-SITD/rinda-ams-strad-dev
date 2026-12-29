@@ -376,6 +376,8 @@ if (!function_exists('asg_ui_post')) {
         $scores = array_filter(array_column($sheet, 'score'), fn($s) => $s !== null);
         $marked = count(array_filter($sheet, fn($p) => $p['score'] !== null || ($p['marked_at'] !== null && ($p['status'] !== null || (string) $p['comment'] !== ''))));
         $csrf = asg_ui_csrf();
+        $closed = $ca ? asg_ca_closed($pdo, $row) : null; // C.A. marks of a past term, for a teacher
+        $past = $ca ? asg_ca_past($pdo, $row) : '';
         $forWhom = in_array((int) $row['class_id'], sp_classes($pdo), true) ? 'Comment for parents and student' : 'Comment for parents';
         ob_start(); ?>
 <div class="container-fluid">
@@ -449,7 +451,8 @@ if (!function_exists('asg_ui_post')) {
             </tbody>
           </table></div>
           <div class="card-footer d-flex flex-wrap align-items-center">
-            <?php if ($ca): ?>
+            <?php if ($closed): ?><span class="small text-muted mr-auto mb-2"><?= asg_h($closed) ?></span>
+            <?php elseif ($ca): ?>
               <div class="custom-control custom-checkbox mr-auto mb-2 mb-md-0"><input type="checkbox" class="custom-control-input" id="asgToCa" name="to_ca" value="1">
                 <label class="custom-control-label" for="asgToCa">Also copy scores into <?= asg_h($ca['name']) ?> (scaled to <?= $fmt($ca['marks']) ?> marks), only for pupils with no <?= asg_h($ca['name']) ?> mark yet. Existing marks are never changed here.</label></div>
             <?php else: ?><span class="small text-muted mr-auto">Link a C.A. column (Edit) to copy scores into the result sheet.</span><?php endif; ?>
@@ -458,8 +461,8 @@ if (!function_exists('asg_ui_post')) {
             <button class="btn btn-primary"<?= $sheet ? '' : ' disabled' ?>><span class="fe fe-check mr-1"></span>Save marking</button>
           </div>
         </form>
-        <?php $conf = $ca ? asg_ca_conflicts($pdo, $row) : []; if ($conf): ?>
-          <form method="post" class="card shadow-sm mt-4 border-warning" id="asgConflicts" onsubmit="return confirm('Replace the existing <?= asg_h(addslashes($ca['name'])) ?> mark of the ticked pupils on the result sheet?')">
+        <?php $conf = $ca && !$closed ? asg_ca_conflicts($pdo, $row) : []; if ($conf): ?>
+          <form method="post" class="card shadow-sm mt-4 border-warning" id="asgConflicts" onsubmit="return confirm('Replace the existing <?= asg_h(addslashes($ca['name'])) ?> mark of the ticked pupils on the result sheet?<?= $past !== '' ? ' ' . asg_h(addslashes($past)) : '' ?>')">
             <input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="id" value="<?= $id ?>"><input type="hidden" name="asg_action" value="ca_replace">
             <div class="card-header"><strong><?= count($conf) ?> pupil<?= count($conf) === 1 ? '' : 's' ?> already <?= count($conf) === 1 ? 'has' : 'have' ?> a different <?= asg_h($ca['name']) ?> mark</strong>
               <div class="small text-muted">These were not changed. Only replace a mark if you are sure, for example when this homework is meant to be that C.A.</div></div>

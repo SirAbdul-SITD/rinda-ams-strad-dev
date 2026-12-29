@@ -20,6 +20,12 @@ $islamiyya_teacher = checkEmpty($_POST['islamiyya_teacher']);
 $islamiyya_head = checkEmpty($_POST['islamiyya_head']);
 $school_head = checkEmpty($_POST['school_head']);
 
+// A past term: the page has asked first.
+require_once __DIR__ . '/../../includes/result-lock.php';
+if ($wait = result_past_wait($pdo, $session, $term)) {
+    echo json_encode($wait);
+    exit;
+}
 try {
     // Check if entry exists
     $query = "SELECT COUNT(*) FROM result_info WHERE session = :session AND term = :term AND student_id = :student_id";

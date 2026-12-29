@@ -31,6 +31,12 @@ if (!ctype_digit((string) $student_id) || !(int) $stmt_check_student->fetchColum
     exit;
 }
 
+// A past term: the page has asked first.
+require_once __DIR__ . '/../../includes/result-lock.php';
+if ($wait = result_past_wait($pdo, $session, $term)) {
+    echo json_encode($wait);
+    exit;
+}
 try {
     // Check if entry exists
     $query = "SELECT COUNT(*) FROM result_info WHERE session = :session AND term = :term AND student_id = :student_id";
