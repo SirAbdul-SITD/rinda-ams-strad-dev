@@ -42,6 +42,7 @@ if (!function_exists('cur_html')) {
             return $v['notes'] . (strpos($v['notes'], '?') === false ? '?' : '&') . http_build_query(['new' => 1, 'topic' => mb_substr($topic, 0, 255)] + ($sub !== '' ? ['subtopic' => mb_substr($sub, 0, 255)] : []));
         };
         ob_start(); ?>
+<style>@media (max-width:767.98px){.cur-go{display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem}}</style>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12 col-xl-10">
     <div class="d-flex flex-wrap align-items-center my-3">
@@ -91,8 +92,8 @@ if (!function_exists('cur_html')) {
               <?php foreach ($t['items'] as $item): ?>
                 <li class="list-group-item d-flex flex-wrap align-items-center py-2">
                   <span class="mr-auto small" style="flex:1 1 220px" dir="auto"><?= $h($item) ?></span>
-                  <?php if (isset($ready[lib_name((string) $item)])): ?><a class="small ml-2 cur-ready" href="<?= $h('lesson-library.php?id=' . $ready[lib_name((string) $item)]) ?>">Ready-made note</a><?php endif; ?>
-                  <?php if ($v['notes']): ?><a class="small ml-2" href="<?= $h($noteUrl($t['topic'], (string) $item)) ?>">Lesson note</a><?php endif; ?>
+                  <?php if (isset($ready[lib_name((string) $item)])): ?><a class="small ml-2 cur-ready cur-go" href="<?= $h('lesson-library.php?id=' . $ready[lib_name((string) $item)]) ?>">Ready-made note</a><?php endif; ?>
+                  <?php if ($v['notes']): ?><a class="small ml-2 cur-go" href="<?= $h($noteUrl($t['topic'], (string) $item)) ?>">Lesson note</a><?php endif; ?>
                 </li>
               <?php endforeach; ?>
             </ul>

@@ -106,7 +106,7 @@ if (!function_exists('lib_index')) {
             }
             $notes = [];
             foreach ($f['notes'] as $n) {
-                if (is_array($n) && count($n) === 5 && lib_id($n[0]) !== '') {
+                if (is_array($n) && count($n) === 5 && array_filter($n, 'is_scalar') === $n && lib_id($n[0] ?? '') !== '') {
                     $notes[$n[0]] = [(int) $n[1], (int) $n[2], (string) $n[3], (string) $n[4]];
                 }
             }
@@ -171,15 +171,21 @@ if (!function_exists('lib_index')) {
     function lib_level(string $class): string
     {
         $c = ' ' . strtoupper(trim(preg_replace('/[^\p{L}\p{N}&\/+,]+/u', ' ', $class) ?? '')) . ' ';
-        if (preg_match('/ (?:PRE\w*|NURSERY|NUR|KG|K G|KINDERGARTEN|CRECHE|RECEPTION|TODDLERS?|PLAY\w*|DAY ?CARE) /', $c)) {
+        if (preg_match('/(?<![\p{L}\p{N}])(?:PRE|PRE ?(?:P|PARATORY|SCHOOL|KG|NURSERY|BASIC|PRIMARY)|NURSERY|NUR|KG|K G|KINDERGARTEN|CRECHE|RECEPTION|TODDLERS?|PLAY\w*|DAY ?CARE|EARLY|EYFS|FOUNDATION)(?!\p{L})/u', $c)
+            || preg_match('/(?<!\d)\d{1,2}\s*\p{L}?\s*\p{Pd}\s*\d{1,2}(?!\d)/u', $class)) { // "Primary 4A-5A"
             return '';
         }
         $words = ['ONE' => 1, 'TWO' => 2, 'THREE' => 3, 'FOUR' => 4, 'FIVE' => 5, 'SIX' => 6, 'SEVEN' => 7, 'EIGHT' => 8, 'NINE' => 9, 'TEN' => 10, 'ELEVEN' => 11, 'TWELVE' => 12,
             'I' => 1, 'II' => 2, 'III' => 3, 'IV' => 4, 'V' => 5, 'VI' => 6, 'VII' => 7, 'VIII' => 8, 'IX' => 9];
         $sec = 'SEC(?:ONDARY)?(?: SCHOOL)?';
         $kinds = "(?<j>J ?S ?S?|JUNIOR (?:$sec|S ?S ?S?))|(?<s>S ?S ?S?|SENIOR (?:$sec|S ?S ?S?))|(?<p>PRIMARY(?: SCHOOL)?|PRI|PRY)|(?<b>BASIC|GRADE|YEAR)";
+        $digit = '(?:1[0-2]|[1-9])(?!\d)';
+        $word = '(?:ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN|ELEVEN|TWELVE)(?!\p{L})';
+        if (preg_match("/(?:[&\/+,]| AND | TO ) ?(?:$digit|$word)/u", $c)) { // two classes in one: "Primary One and Two", "JSS 1A/2A"
+            return '';
+        }
         $found = [];
-        preg_match_all("/(?<![\\p{L}\\p{N}])(?:$kinds) ?(?:(?<n>\\d{1,2})(?!\\d)|(?<w>" . implode('|', array_reverse(array_keys($words))) . ")(?!\\p{L}))(?<more>(?: ?(?:&|\\/|\\+|,|AND|TO) ?| )\\d{1,2}(?!\\d))?/u", $c, $all, PREG_SET_ORDER);
+        preg_match_all("/(?<![\\p{L}\\p{N}])(?:$kinds) ?(?:(?<n>\\d{1,2})(?!\\d)|(?<w>" . implode('|', array_reverse(array_keys($words))) . ")(?!\\p{L}))(?<more> (?:\\d{1,2}(?!\\d)|$word))?/u", $c, $all, PREG_SET_ORDER);
         foreach ($all as $m) {
             if (($m['more'] ?? '') !== '') {
                 return '';
@@ -196,10 +202,10 @@ if (!function_exists('lib_index')) {
             }
         }
         $level = count(array_unique($found)) === 1 ? $found[0] : '';
-        // "Upper Basic 1" is not Primary 1, and "Junior ... 1" never SS 1.
-        $not = ['JUNIOR' => 'ps', 'SENIOR' => 'pj', 'UPPER' => 'ps', 'SECONDARY' => 'p'];
+        // "Upper Basic 1" and "Basic 1 (JSS)" are not Primary 1, and "Junior ... 1" never SS 1.
+        $not = ['JUNIOR' => 'ps', 'SENIOR' => 'pj', 'UPPER' => 'ps', 'SECONDARY' => 'p', 'J ?S ?S?' => 'ps', '(?<!J )S ?S ?S?' => 'pj'];
         foreach ($not as $word => $wrong) {
-            if ($level !== '' && strpos($c, " $word ") !== false && strpos($wrong, $level[0]) !== false) {
+            if ($level !== '' && preg_match("/(?<![\\p{L}\\p{N}])$word(?!\\p{L})/u", $c) && strpos($wrong, $level[0]) !== false) {
                 return '';
             }
         }
@@ -226,18 +232,20 @@ if (!function_exists('lib_index')) {
         if ($level === '' || $want === '') {
             return '';
         }
-        $main = $hits = [];
-        foreach (lib_index() as $key => $f) {
-            if ($f['level'] !== $level) {
-                continue;
-            }
-            if (lib_name($f['subject']) === $want) {
-                $main[] = $key;
-            } elseif (in_array($want, array_map('lib_name', $f['names']), true)) {
-                $hits[] = $key;
+        static $by = null; // [level][name] => ['main' => files with this subject, 'also' => files that know it as another name]
+        if ($by === null) {
+            $by = [];
+            foreach (lib_index() as $key => $f) {
+                $main = lib_name($f['subject']);
+                $by[$f['level']][$main]['main'][] = $key;
+                foreach (array_unique(array_map('lib_name', $f['names'])) as $name) {
+                    if ($name !== $main) {
+                        $by[$f['level']][$name]['also'][] = $key;
+                    }
+                }
             }
         }
-        $hits = $main ?: $hits;
+        $hits = $by[$level][$want]['main'] ?? $by[$level][$want]['also'] ?? [];
         return count($hits) === 1 ? $hits[0] : '';
     }
 
@@ -377,7 +385,7 @@ if (!function_exists('lib_index')) {
             return;
         }
         $from = $id !== '' ? lib_note($id) : null;
-        if ($from ? lib_mark($in) === lib_mark($from) : $noteId && lib_origin($pdo, ['id' => $noteId] + $in) === 'same') {
+        if (($from && lib_mark($in) === lib_mark($from)) || ($noteId && lib_origin($pdo, ['id' => $noteId] + $in) === 'same')) {
             throw new RuntimeException('Your school asks you to change a ready-made note before you send it. Edit it to fit your class, then submit it. Nothing was sent.');
         }
     }

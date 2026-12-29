@@ -509,7 +509,7 @@ if (!function_exists('lib_ui_post')) {
         }
         return $h . '</select></div></div><p class="lib-warn" id="libHave" role="status" hidden></p><div class="lib-win-do"><button class="btn btn-primary" name="send" value="1">Send for approval</button><button class="btn btn-secondary" name="send" value="0">Save as draft</button><button type="button" class="btn btn-link" id="libNo">Cancel</button></div></form></dialog><script>
 (function () {
-  var win = document.getElementById("libWin"), f = document.getElementById("libUse"), have = ' . json_encode((object) $have, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE) . ', say = document.getElementById("libHave"), go = false;
+  var win = document.getElementById("libWin"), f = document.getElementById("libUse"), have = ' . json_encode((object) $have, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE) . ', say = document.getElementById("libHave"), go = false, last = null;
   function el(n) { return f.elements[n]; }
   function now() { return have[el("subject_id").value + "-" + el("term").value + "-" + el("week").value]; }
   function paint() { var x = now(); say.hidden = !x; say.textContent = x ? "You already have a note for this week: " + x : ""; }
@@ -517,8 +517,9 @@ if (!function_exists('lib_ui_post')) {
   document.getElementById("libNo").addEventListener("click", function () { if (win.close) win.close(); else win.removeAttribute("open"); });
   win.addEventListener("click", function (e) { if (e.target === win) win.close(); });
   f.addEventListener("change", paint);
+  f.addEventListener("click", function (e) { if (e.target.name === "send") last = e.target; });
   f.addEventListener("submit", function (e) {
-    var x = now(), b = e.submitter;
+    var x = now(), b = e.submitter || last;
     if (go || !x) { el("sure").value = go ? "1" : ""; go = false; return; }
     e.preventDefault();
     rindaAsk({ title: "Make a second note for this week?", text: "You already have: " + x + ". That one stays as it is.", yes: "Make a second one", bad: false }).then(function (yes) { if (yes) { go = true; if (f.requestSubmit) f.requestSubmit(b); else b.click(); } });

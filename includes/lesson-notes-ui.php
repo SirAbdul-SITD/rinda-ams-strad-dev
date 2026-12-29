@@ -657,7 +657,7 @@ function lnReady() {
         $changes = lnd_ui_on_note($pdo, $v, $n);
         $csrf = ln_ui_csrf();
         $hid = '<input type="hidden" name="csrf_token" value="' . asg_h($csrf) . '"><input type="hidden" name="id" value="' . $id . '">';
-        $from = $canReview ? lib_origin($pdo, $n) : '';
+        $from = $canReview && lib_on($pdo) ? lib_origin($pdo, $n) : '';
         $broken = false;
         foreach (['subtopic', ...array_keys(LN_SECTIONS)] as $k) { // only for reading; what is saved stays as it is
             if (ln_ui_broken((string) $n[$k])) {

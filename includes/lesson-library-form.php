@@ -62,7 +62,7 @@ if (!function_exists('lib_form_open')) {
 document.addEventListener('DOMContentLoaded', function () {
   function by(id) { return document.getElementById(id); }
   var s = by('lnSubject'), t = by('lnTerm'), w = by('lnWeek'), say = by('lnLibSay'), pick = by('lnLibPick'), use = by('lnLibUse'), read = by('lnLibRead'), form = by('lnForm'), from = form.elements.library_id;
-  var KEYS = ['objectives', 'materials', 'previous_knowledge', 'introduction', 'presentation', 'evaluation', 'conclusion', 'assignment'], TERMS = ['', 'First Term', 'Second Term', 'Third Term'], seen = {}, shown = '', filled = '';
+  var KEYS = ['objectives', 'materials', 'previous_knowledge', 'introduction', 'presentation', 'evaluation', 'conclusion', 'assignment'], TERMS = ['', 'First Term', 'Second Term', 'Third Term'], seen = {}, shown = '', filled = '', minutes = '';
   function get(url) { return fetch('lesson-library.php?' + url, { credentials: 'same-origin' }).then(function (r) { return r.json(); }); }
   function box(k) { return form.elements[k]; }
   function link(text, url) { var a = document.createElement('a'); a.href = url; a.textContent = text; return a; }
@@ -100,7 +100,8 @@ document.addEventListener('DOMContentLoaded', function () {
     get('find=' + id).then(function (d) { d.id = id; if (d.ok) seen[id] = d; paint(d); }, function () { paint({ id: id, ok: false, error: 'The ready-made notes cannot be reached. Check your connection; you can write your own.' }); });
   }
   function put(d) {
-    ['topic', 'subtopic', 'duration'].concat(KEYS).forEach(function (k) { box(k).value = d.fields[k] || ''; });
+    ['topic', 'subtopic'].concat(KEYS).forEach(function (k) { box(k).value = d.fields[k] || ''; });
+    if (!box('duration').value.trim() || box('duration').value === minutes) box('duration').value = minutes = d.fields.duration || ''; /* typed minutes stay */
     if (!w.value) { t.value = d.term; w.value = d.week; }
     from.value = d.id;
     filled = state();
@@ -123,7 +124,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (from.value && !KEYS.some(function (k) { return box(k).value.trim(); })) from.value = '';
   }, true);
   [s, t, w].forEach(function (e) { e.addEventListener('change', look); });
-  if (from.value) filled = state();
+  if (from.value) { filled = state(); minutes = box('duration').value; }
   look();
 });
 </script>

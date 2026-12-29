@@ -72,7 +72,7 @@ rinda_ui_menu();
         <button type="submit" class="btn btn-primary">Save</button>
       </div>
     </form>
-    <p class="text-muted">Whoever approves a lesson note sees whether it came from the ready-made notes, and whether the teacher changed it.</p>
+    <p class="text-muted">While they are on, whoever approves a lesson note sees whether it came from the ready-made notes, and whether the teacher changed it.</p>
   </div>
 </main>
 <?php
