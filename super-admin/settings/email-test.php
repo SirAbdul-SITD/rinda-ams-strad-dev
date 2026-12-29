@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals((string) ($_SESSION['c
     $why = (string) ($GLOBALS['smtp_last_error'] ?? '');
     $_SESSION['school_settings_flash'] = $ok
         ? ['type' => 'success', 'message' => "Test email sent to $to. If it isn't in the inbox within a few minutes, check the spam folder."]
-        : ['type' => 'danger', 'message' => "The test email could not be sent." . ($why !== '' ? " $why" : (smtp_configured() ? '' : ' This server has PHP mail() switched off; set up SMTP in the .env file.'))];
+        : ['type' => 'danger', 'message' => "The test email could not be sent." . ($why !== '' ? " $why" : (smtp_configured() ? '' : ' Email sending is not set up yet: show your website technician the note below.'))];
     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Test email', 'settings/email-test.php', ($ok ? 'sent' : 'failed') . " to $to");
 }
 $_SESSION['school_settings_flash']['at'] = 'emailSending';

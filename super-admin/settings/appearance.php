@@ -53,6 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $back('danger', 'Choose a colour, or type one like #2456d3.');
     }
     try {
+        require_once __DIR__ . '/../../includes/admin-permissions.php';
         admin_perm_ensure($pdo);
         $save = $pdo->prepare('INSERT INTO app_settings (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)');
         $save->execute(['ui_rail', $rail]);

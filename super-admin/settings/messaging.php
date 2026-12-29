@@ -105,13 +105,14 @@ $ok = fn(bool $on) => $on ? '<span class="badge badge-success">Set up</span>' : 
                 <button class="btn btn-sm btn-outline-primary"><span class="fe fe-send mr-1"></span>Send test SMS</button>
               </form>
             <?php endif; ?>
-            <p class="small text-muted mt-2 mb-1"><strong>How to set it up</strong></p>
-            <ol class="small text-muted pl-3">
+            <details class="more-info mt-2 mb-2"><summary>How to set it up (with your website technician)</summary>
+            <ol class="small text-muted pl-3 mt-2">
               <li>Create an account at bulksmsnigeria.com and fund the wallet.</li>
               <li>Register a sender ID (the name parents see, up to 11 characters, e.g. the school's short name) and wait for approval.</li>
               <li>Create an API token in the BulkSMSNigeria dashboard.</li>
               <li>Add to the <code>.env</code> file on the server: <code>BULKSMSNG_API_TOKEN=</code>your token and <code>SMS_SENDER_ID=</code>your sender ID. Optional: <code>SMS_GATEWAY=direct-corporate</code> for the corporate route (needs the sender ID approved for it), <code>SMS_SANDBOX=1</code> to test without sending.</li>
             </ol>
+            </details>
             <?php if ($smsOn): ?>
               <p class="small mb-2"><strong>Delivery reports:</strong>
                 <?php if ($smsHook !== ''): ?>
@@ -137,8 +138,8 @@ $ok = fn(bool $on) => $on ? '<span class="badge badge-success">Set up</span>' : 
                 <button class="btn btn-sm btn-outline-primary"><span class="fe fe-send mr-1"></span>Send test WhatsApp</button>
               </form>
             <?php endif; ?>
-            <p class="small text-muted mt-2 mb-1"><strong>How to set it up</strong></p>
-            <ol class="small text-muted pl-3">
+            <details class="more-info mt-2 mb-2"><summary>How to set it up (with your website technician)</summary>
+            <ol class="small text-muted pl-3 mt-2">
               <li>In Meta Business Manager, verify the school's business and add a phone number to a WhatsApp Business account (the number can't be in use on the WhatsApp app at the same time).</li>
               <li>At developers.facebook.com, create an app with WhatsApp, and note the <strong>Phone number ID</strong>.</li>
               <li>Create a <strong>System User</strong> with a permanent access token that has the WhatsApp messaging permission.</li>
@@ -146,7 +147,7 @@ $ok = fn(bool $on) => $on ? '<span class="badge badge-success">Set up</span>' : 
                 <code>Message from {{1}}: {{2}}</code><br><code>{{3}}</code><br>and wait for Meta to approve it.</li>
               <li>Add to the <code>.env</code> file: <code>WHATSAPP_TOKEN=</code>, <code>WHATSAPP_PHONE_NUMBER_ID=</code>, <code>WHATSAPP_TEMPLATE=school_notice</code>, <code>WHATSAPP_TEMPLATE_LANG=en</code> (the template's language code). If your template uses different variables, set <code>WHATSAPP_TEMPLATE_VARS</code> to their order, from <code>school, subject, message, name, link</code> (default <code>school,subject,message</code>).</li>
             </ol>
-            <p class="small mb-1 mt-3"><strong>Delivery reports (sent, delivered, read, failed)</strong> <?= $waSecretOn ? '<span class="badge badge-success">App secret set</span>' : '<span class="badge badge-warning">App secret missing</span>' ?></p>
+            <p class="small mb-1 mt-3"><strong>Delivery reports (sent, delivered, read, failed)</strong> <?= $waSecretOn ? '<span class="badge badge-success">Set up</span>' : '<span class="badge badge-warning">Not set up</span>' ?></p>
             <ol class="small text-muted pl-3">
               <li>In the app dashboard, open <strong>WhatsApp &gt; Configuration</strong> and under Webhook enter:<br>
                 Callback URL: <?= $waHook !== '' ? '<code>' . $h($waHook) . '</code>' : 'the management portal address followed by <code>/super-admin/webhooks/whatsapp.php</code> (it must be https)' ?><br>
@@ -154,31 +155,32 @@ $ok = fn(bool $on) => $on ? '<span class="badge badge-success">Set up</span>' : 
               <li>Press <strong>Verify and save</strong>, then subscribe to the <code>messages</code> field.</li>
               <li>Copy the <strong>App secret</strong> (App settings &gt; Basic) into <code>.env</code> as <code>WHATSAPP_APP_SECRET=</code>. Reports that aren't signed with it are refused.</li>
             </ol>
+            </details>
             <p class="small text-muted mb-0">WhatsApp only lets a school start a conversation with an approved template, so each message goes out as that template with the subject and text filled in (line breaks become spaces). Meta charges per message; Utility messages cost much less than Marketing ones. When parents write back on WhatsApp, their messages arrive in <a href="../messages/support-tickets.php">Support Tickets</a> (numbers not on a parent's record: <a href="../messages/whatsapp-replies.php">WhatsApp replies</a>). Your ticket reply goes back on WhatsApp if it is within 24 hours of their last message. Parents can reply STOP to turn school WhatsApp messages off and START to turn them on again.</p>
           </div>
         </div>
         <div class="card shadow mb-4" id="bounces">
-          <div class="card-header d-flex justify-content-between align-items-center"><strong>Email bounces</strong> <?= $ok(bounce_configured()) ?></div>
+          <div class="card-header d-flex justify-content-between align-items-center"><strong>Emails that come back</strong> <?= $ok(bounce_configured()) ?></div>
           <div class="card-body small">
             <p class="mb-2">Each email a message sends is listed in its delivery report under <a href="../messages/sent.php">Sent messages</a>. "Accepted" means the school's mail server took it. When an address doesn't exist, a "delivery failed" notice comes back to the school mailbox later; the system can read the mailbox and mark those emails failed.</p>
             <?php if (bounce_configured()): $bc = bounce_config(); ?>
-              <p class="mb-2">Reading <strong><?= $h($bc['host']) ?></strong> (port <?= (int) $bc['port'] ?>) about twice an hour from the cron job below. Only bounce notices are marked as read; other email is left alone.</p>
+              <p class="mb-2">Reading <strong><?= $h($bc['host']) ?></strong> (port <?= (int) $bc['port'] ?>) about twice an hour with the timer set below. Only bounce notices are marked as read; other email is left alone.</p>
               <form method="post" class="mb-0">
                 <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="action" value="bounces">
                 <button class="btn btn-sm btn-outline-primary"><span class="fe fe-inbox mr-1"></span>Check for bounced emails now</button>
               </form>
             <?php else: ?>
-              <p class="mb-0">To turn it on, add to <code>.env</code>: <code>BOUNCE_IMAP_HOST</code> (your mail server, often the same as <code>SMTP_HOST</code>), and <code>BOUNCE_IMAP_SECURE=ssl</code> with port 993. It logs in with the SMTP mailbox unless you set <code>BOUNCE_IMAP_USER</code> and <code>BOUNCE_IMAP_PASSWORD</code>.</p>
+              <p class="mb-0">To turn it on, your website technician adds to <code>.env</code>: <code>BOUNCE_IMAP_HOST</code> (your mail server, often the same as <code>SMTP_HOST</code>), and <code>BOUNCE_IMAP_SECURE=ssl</code> with port 993. It logs in with the SMTP mailbox unless you set <code>BOUNCE_IMAP_USER</code> and <code>BOUNCE_IMAP_PASSWORD</code>.</p>
             <?php endif; ?>
           </div>
         </div>
         <div class="card shadow mb-4">
           <div class="card-header"><strong>Scheduled messages and SMS cost estimates</strong></div>
           <div class="card-body small">
-            <p class="mb-2">Messages set to "Send later" go out from the server's cron job. Add this line to the server's crontab (cPanel: <em>Cron Jobs</em>), every 5 minutes:</p>
+            <p class="mb-2">For messages set to "Send later" to go out on time, your website technician adds this line to the timer of the server (cPanel: <em>Cron Jobs</em>), every 5 minutes:</p>
             <p><code><?= $h('*/5 * * * * php ' . realpath(__DIR__ . '/../../cron/send-scheduled-messages.php') . ' >/dev/null 2>&1') ?></code></p>
-            <p class="text-muted">Without it, due messages are still sent when someone next opens a page in Messages.</p>
-            <p class="mb-0">SMS cost estimates use ₦<?= $h(number_format(sms_page_price(), 2)) ?> per SMS page. Set <code>SMS_PAGE_PRICE</code> in <code>.env</code> to your BulkSMSNigeria price. Before a send, the system checks the SMS balance and warns if it looks too low.</p>
+            <p class="text-muted">Without it, such a message goes out when someone next opens a page in Messages.</p>
+            <p class="mb-0">SMS cost estimates use ₦<?= $h(number_format(sms_page_price(), 2)) ?> per SMS page. If your price is different, your website technician can change it (<code>SMS_PAGE_PRICE</code> in <code>.env</code>). Before a send, the system checks the SMS balance and warns if it looks too low.</p>
           </div>
         </div>
       </div>

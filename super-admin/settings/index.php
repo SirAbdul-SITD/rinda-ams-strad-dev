@@ -22,14 +22,14 @@ const TERM_NAMES = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
 
 // Payments & links: column => [label, max length, kind, help]
 const LINK_FIELDS = [
-    'bank_name' => ['Bank', 100, 'text', ''],
-    'bank_account_name' => ['Account name', 200, 'text', ''],
+    'bank_name' => ['Bank name', 100, 'text', ''],
+    'bank_account_name' => ['Account name', 200, 'text', 'The name on the bank account, as the bank writes it.'],
     'bank_account_number' => ['Account number', 30, 'text', 'Shown to parents in payment instructions and emails.'],
-    'site_url' => ['Main website address', 255, 'url', 'Where the uploads folder is served, e.g. https://www.yourschool.com. The parent portal loads photos from here.'],
-    'parent_portal_url' => ['Parent portal address', 255, 'url', 'Used for links in emails to parents, e.g. https://www.yourschool.com/parent.'],
-    'application_portal_url' => ['Application portal address', 255, 'url', 'Used for links in admission emails.'],
-    'mail_from_email' => ['Send emails from', 255, 'email', 'The "from" address on emails the system sends. When SMTP is set up (see Email sending below), the SMTP mailbox is used instead.'],
-    'notify_emails' => ['Notify about new applications', 1000, 'emails', 'One or more addresses, separated by commas.'],
+    'site_url' => ['Main website address', 255, 'url', 'The address of your school\'s Rinda website, e.g. https://www.yourschool.com. Pictures in the parent portal come from here.'],
+    'parent_portal_url' => ['Parent portal address', 255, 'url', 'The page where parents sign in. It is the link in emails to parents, e.g. https://www.yourschool.com/parent.'],
+    'application_portal_url' => ['Application portal address', 255, 'url', 'The page where families apply for a place. It is the link in admission emails, e.g. https://www.yourschool.com/application.'],
+    'mail_from_email' => ['Send emails from', 255, 'email', 'The address families see as the sender, e.g. office@yourschool.com. If your website technician has set up a mailbox for sending (see Email sending below), that one is used instead.'],
+    'notify_emails' => ['Notify about new applications', 1000, 'emails', 'Who gets an email when a family applies. One or more email addresses, separated by commas. Left empty, the school email above gets it.'],
 ];
 
 $flash = $_SESSION['school_settings_flash'] ?? null;
@@ -282,6 +282,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             if ($admPrefixIn !== admission_prefix_saved($pdo)) {
                 // Made here, before the transaction: creating a table ends an open one.
+                require_once __DIR__ . '/../../includes/admin-permissions.php';
                 admin_perm_ensure($pdo);
             }
             $pdo->beginTransaction();
@@ -348,7 +349,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->rollBack();
             }
             error_log('settings save: ' . $e->getMessage());
-            $errors[] = 'Could not save the settings. Has the latest database migration been run?';
+            $errors[] = 'The settings were not saved. Please try again. If it happens again, open Settings > Database update (main account) and run it.';
         }
     }
 }
@@ -382,6 +383,8 @@ if (demo_active()) { // private addresses are not for demo visitors
 }
 $savedSession = (string) ($row['curr_session'] ?? '');
 $savedTerm = (int) ($row['term_id'] ?? 0);
+// The addresses this site is opened with now, offered for an address box that is still empty. Nothing is saved until the owner does.
+$siteIs = $hasLinks && !demo_active() ? school_info_request_urls() : [];
 // Payment details and web addresses this school has not filled in yet (the first school has its
 // built-in ones). Shown as a prompt at the top of the page.
 $notFilled = [];
@@ -467,8 +470,8 @@ rinda_ui_menu();
           <div class="card shadow mb-4">
             <div class="card-header"><strong>Term dates</strong> <span class="text-muted small">for the academic year above</span></div>
             <div class="card-body">
-              <p class="text-muted small">When school opens (resumes) and closes (vacation) each term. Used by the
-                Academic Calendar and attendance.</p>
+              <p class="text-muted small">The day school resumes and the day it closes for the holiday, each term. Used by the
+                calendar, attendance and report cards.</p>
               <?php foreach (TERM_NAMES as $t => $label):
                   [$s, $e] = $termDates[$t] ?? ['', '']; ?>
                 <div class="form-row align-items-end">
@@ -494,6 +497,7 @@ rinda_ui_menu();
                 <div class="form-group col-md-6">
                   <label for="days_opened">Days school opened</label>
                   <input type="number" class="form-control" id="days_opened" name="days_opened" min="0" max="366" value="<?= $h($in['days_opened']) ?>">
+                  <small class="form-text text-muted">How many days the school was open for lessons in this term.</small>
                 </div>
                 <?php if ($hasDaysClosed): ?>
                 <div class="form-group col-md-6">
@@ -563,6 +567,7 @@ rinda_ui_menu();
                     <input type="<?= $kind === 'url' ? 'url' : ($kind === 'email' ? 'email' : 'text') ?>" class="form-control"
                       id="<?= $k ?>" name="<?= $k ?>" maxlength="<?= $max ?>"<?= $k === 'bank_account_number' ? ' inputmode="numeric"' : '' ?> value="<?= $h($in[$k]) ?>">
                     <?php if ($help !== ''): ?><small class="form-text text-muted"><?= $h($help) ?></small><?php endif; ?>
+                    <?php if ($in[$k] === '' && isset($siteIs[$k])): ?><button type="button" class="btn btn-sm btn-outline-primary mt-2 text-left use-address" style="white-space:normal;overflow-wrap:anywhere" data-for="<?= $k ?>" data-value="<?= $h($siteIs[$k]) ?>">Use <?= $h($siteIs[$k]) ?></button><?php endif; ?>
                   </div>
                 <?php endforeach; ?>
               </div>
@@ -609,7 +614,7 @@ rinda_ui_menu();
           </div>
 
           <?php if (!$hasDaysClosed || !$hasTerms || !$hasLinks): ?>
-            <p class="text-muted small">Term dates, days closed and payment details appear here once the latest database migration has been run.</p>
+            <p class="text-muted small">Term dates, days closed and payment details appear here after <a href="db-update.php">Database update</a> has been run (main account).</p>
           <?php endif; ?>
           <div class="form-actions">
             <span class="unsaved" role="status"><span<?= $errors ? '' : ' hidden' ?>>Changes not saved yet</span></span>
@@ -628,15 +633,15 @@ rinda_ui_menu();
           <div class="card-body">
             <?php if ($flash && $flashAt === 'emailSending'): ?><div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div><?php endif; ?>
             <?php if ($smtpOn): ?>
-              <p class="mb-2"><span class="fe fe-check-circle text-success mr-1"></span>Sending through <strong><?= $h($smtp['host']) ?></strong> (port <?= (int) $smtp['port'] ?>, <?= $h(strtoupper($smtp['secure'])) ?>) as <strong><?= $h($smtp['from']) ?></strong>.</p>
+              <p class="mb-2"><span class="fe fe-check-circle text-success mr-1"></span>Emails are sent from <strong><?= $h($smtp['from']) ?></strong>, through <?= $h($smtp['host']) ?>.</p>
             <?php elseif ($nativeMail): ?>
-              <p class="mb-2"><span class="fe fe-info text-primary mr-1"></span>Sending with the server's built-in mail. If emails don't arrive, show your website technician the note below.</p>
+              <p class="mb-2"><span class="fe fe-info text-primary mr-1"></span>Rinda sends emails in the simplest way your website allows. Send a test below. If it does not arrive, show your website technician the note below.</p>
             <?php else: ?>
               <p class="mb-2"><span class="fe fe-alert-triangle text-warning mr-1"></span><strong>Emails are not being sent.</strong> Your website technician can turn them on with the note below.</p>
             <?php endif; ?>
             <details class="more-info mb-3">
               <summary>For your website technician</summary>
-              <?php if (!$smtpOn && !$nativeMail): ?><p class="small text-muted mb-2">This server has PHP mail() switched off, so SMTP must be set up.</p><?php endif; ?>
+              <?php if ($smtpOn): ?><p class="small text-muted mb-2">Now in use: <?= $h($smtp['host']) ?>, port <?= (int) $smtp['port'] ?>, <?= $h(strtoupper($smtp['secure'])) ?>.</p><?php elseif (!$nativeMail): ?><p class="small text-muted mb-2">This server has PHP mail() switched off, so SMTP must be set up.</p><?php endif; ?>
               <p class="small text-muted mb-0">SMTP is set in the <code>.env</code> file on the server (the password is never stored in the database):
                 <code>SMTP_HOST</code>, <code>SMTP_PORT</code> (465 or 587), <code>SMTP_SECURE</code> (ssl or tls), <code>SMTP_USERNAME</code>, <code>SMTP_PASSWORD</code> and <code>MAIL_FROM</code>. The hosting provider gives you these for a mailbox.</p>
             </details>
@@ -697,6 +702,16 @@ $termsJson = json_encode($allTerms, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS 
 $extraScripts = <<<JS
 <script>
 var TERM_DATES = $termsJson, TERM_DAYS = $daysJson;
+document.querySelectorAll('.use-address').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var box = document.getElementById(b.dataset.for);
+    box.value = b.dataset.value;
+    box.dispatchEvent(new Event('input', { bubbles: true }));
+    box.dispatchEvent(new Event('change', { bubbles: true }));
+    b.hidden = true;
+    box.focus();
+  });
+});
 </script>
 JS;
 $extraScripts .= <<<'JS'

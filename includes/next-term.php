@@ -248,6 +248,7 @@ if (!function_exists('next_term_after')) {
     function next_term_preview_seen(PDO $pdo, string $session, int $term): void
     {
         if ($term === 3) {
+            require_once __DIR__ . '/admin-permissions.php';
             admin_perm_ensure($pdo);
             $pdo->prepare("INSERT INTO app_settings (name, value) VALUES ('promotion_preview', ?) ON DUPLICATE KEY UPDATE value = VALUES(value)")
                 ->execute([json_encode(['session' => $session, 'at' => date('Y-m-d')], JSON_UNESCAPED_SLASHES)]);

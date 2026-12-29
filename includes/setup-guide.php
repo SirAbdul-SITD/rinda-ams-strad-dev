@@ -24,6 +24,7 @@ if (!function_exists('setup_guide_on')) {
 
     function setup_guide_save(PDO $pdo, string $value): void
     {
+        require_once __DIR__ . '/admin-permissions.php';
         admin_perm_ensure($pdo);
         $pdo->prepare('INSERT INTO app_settings (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)')->execute([SETUP_GUIDE, $value]);
     }
