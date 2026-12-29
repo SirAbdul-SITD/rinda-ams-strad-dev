@@ -5,7 +5,7 @@
  * What a child was charged and has paid stays in the row of the service (lunch_members and so on: paid_amount, status,
  * payment_date), where service_charges() and every page that adds up fees reads it. This table sits beside it:
  *   service_payments   one row for each payment. A payment that was wrong is cancelled (kept, with who and why), never deleted.
- * Money that was recorded before this table was made has no row here; service_history() gives it as 'earlier'.
+ * Money that was recorded before this table was made has no row here until the next payment writes it down; service_history() gives it as 'earlier'.
  * Islamiyyah is not here: it is charged with ordinary invoices, which have their own payments (includes/fee-ledger.php).
  *
  *   $r = service_pay($pdo, 'lunch', 12, ['amount' => 20000.0, 'method' => 'Cash', 'paid_on' => '2026-11-25', 'reference' => '', 'note' => '', 'key' => $formKey, 'seen' => '0'], $who);
@@ -166,6 +166,11 @@ if (!function_exists('service_pay_ensure')) {
     function service_add(PDO $pdo, string $kind, array $m, float $amount, array $pay, array $who): array
     {
         $now = service_state($m);
+        $earlier = $now['paid'] > 0 ? service_history($pdo, $kind, $m)['earlier'] : 0.0;
+        if ($earlier > 0.004) { // a part from before a history was kept: written down with its own date, which the row of the service has no more after this payment
+            $pdo->prepare('INSERT INTO service_payments (kind, item_id, student_id, amount, paid_on, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+                ->execute([$kind, (int) $m['id'], (int) $m['student_id'], $earlier, service_paid_on($m), 'Recorded before payment history was kept', date('Y-m-d H:i:s')]);
+        }
         $pdo->prepare('INSERT INTO service_payments (form_key, kind, item_id, student_id, family_payment_id, amount, method, paid_on, reference, note, recorded_by, recorded_by_name, created_at)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
             ->execute([$pay['key'] ?? null, $kind, (int) $m['id'], (int) $m['student_id'], $pay['family'] ?? null, $amount, $pay['method'], $pay['paid_on'], $pay['reference'], $pay['note'],

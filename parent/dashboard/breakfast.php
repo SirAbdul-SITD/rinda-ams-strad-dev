@@ -49,7 +49,7 @@ if (isset($_POST['breakfast_id'], $_POST['student_id'], $_POST['amount_fare']) &
                     <td><?= $index + 1 ?></td>
                     <?= parent_service_child((string) $r['full_name'], (string) $r['status']) ?>
                     <td><?= htmlspecialchars($plan, ENT_QUOTES, 'UTF-8') ?></td>
-                    <td>₦<?= number_format((float) $r['fee'], 2) ?></td>
+                    <td>₦<?= number_format(service_state($r)['amount'], 2) ?></td>
                     <?= parent_service_status((string) $r['status'], (int) $r['student_id'], 'breakfast', $r) ?>
                   </tr>
                 <?php endforeach; ?>

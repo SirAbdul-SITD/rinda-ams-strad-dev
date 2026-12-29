@@ -180,6 +180,16 @@ if (!function_exists('service_signup_ensure')) {
             if ($g['cancelled_at'] !== null) {
                 return $stop('This sign-up is already cancelled.');
             }
+            // Everything is locked before the first ordinary read: that one fixes what this transaction sees, also of a payment saved while it waited.
+            $d = $isl ? (json_decode((string) $g['details'], true) ?: []) : [];
+            $ids = invoice_cancel_ids($d['invoices'] ?? []);
+            sort($ids);
+            if ($ids) {
+                $pdo->prepare('SELECT id FROM fees_invoices WHERE id IN (' . implode(',', array_fill(0, count($ids), '?')) . ') ORDER BY id FOR UPDATE')->execute($ids);
+            }
+            if (!$isl) {
+                service_row($pdo, $g['kind'], (int) $g['item_id'], true);
+            }
             $st = $pdo->prepare('SELECT 1 FROM parent_student p INNER JOIN students s ON s.id = p.student_id AND s.status = 1 WHERE p.parent_id = ? AND p.student_id = ? AND p.status = 1 LIMIT 1');
             $st->execute([$parentId, (int) $g['student_id']]);
             if (substr((string) $g['created_at'], 0, 10) !== date('Y-m-d') || !$st->fetchColumn()) {
@@ -187,12 +197,6 @@ if (!function_exists('service_signup_ensure')) {
             }
             $at = date('Y-m-d H:i:s');
             if ($isl) {
-                $d = json_decode((string) $g['details'], true) ?: [];
-                $ids = invoice_cancel_ids($d['invoices'] ?? []);
-                sort($ids);
-                if ($ids) {
-                    $pdo->prepare('SELECT id FROM fees_invoices WHERE id IN (' . implode(',', array_fill(0, count($ids), '?')) . ') ORDER BY id FOR UPDATE')->execute($ids);
-                }
                 [$why, $what, $amount] = service_signup_islamiyyah($pdo, $g);
                 if ($why !== '') {
                     return $stop($why);
@@ -213,7 +217,6 @@ if (!function_exists('service_signup_ensure')) {
                 $pdo->prepare('DELETE FROM islamiyyah_members WHERE id = ? AND student_id = ?')->execute([(int) $g['item_id'], (int) $g['student_id']]);
                 $name = 'Islamiyyah';
             } else {
-                service_row($pdo, $g['kind'], (int) $g['item_id'], true);
                 [$why, $what, $amount] = service_signup_plain($pdo, $g);
                 if ($why !== '') {
                     return $stop($why);
