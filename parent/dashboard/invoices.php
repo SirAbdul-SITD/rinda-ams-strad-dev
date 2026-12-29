@@ -3,6 +3,7 @@
 require('../settings.php');
 require_once __DIR__ . '/../includes/children.php';
 $page_title = "Fees | " . ($SCH['name'] ?? 'Rinda');
+$page_light = true; // see includes/head.php
 
 $loadError = false;
 $owed = null;

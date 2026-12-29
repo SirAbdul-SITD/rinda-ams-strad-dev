@@ -270,7 +270,7 @@ if (!function_exists('oc_ready')) {
     }
 
     /** See the top of this file. 'past' has the newest 60 of this school year; a cancelled class is left out once its time is over. */
-    function oc_for_student(PDO $pdo, array $student): array
+    function oc_for_student(PDO $pdo, array $student, bool $past = true): array
     {
         $out = ['first' => null, 'today' => [], 'next' => [], 'past' => []];
         if (!oc_ready($pdo)) {
@@ -283,7 +283,7 @@ if (!function_exists('oc_ready')) {
                 $out['first'] ??= $r;
             }
         }
-        $out['past'] = oc_list($pdo, $student, "o.ends_at <= ? AND o.status = 'on' AND (o.session IS NULL OR o.session = ? OR o.starts_at > ?)", [time(), oc_session($pdo), time() - 30 * 86400], 'o.starts_at DESC, o.id DESC LIMIT 60');
+        $out['past'] = !$past ? [] : oc_list($pdo, $student, "o.ends_at <= ? AND o.status = 'on' AND (o.session IS NULL OR o.session = ? OR o.starts_at > ?)", [time(), oc_session($pdo), time() - 30 * 86400], 'o.starts_at DESC, o.id DESC LIMIT 60');
         return $out;
     }
 
@@ -306,9 +306,10 @@ if (!function_exists('oc_ready')) {
         return oc_children($pdo, $parentId)[$studentId] ?? null;
     }
 
-    function oc_for_parent(PDO $pdo, int $parentId): array
+    /** $past = false: without the classes that are over, for pages that do not show them. */
+    function oc_for_parent(PDO $pdo, int $parentId, bool $past = true): array
     {
-        return oc_ready($pdo) ? array_map(static fn($kid) => ['child' => $kid, 'classes' => oc_for_student($pdo, $kid)], oc_children($pdo, $parentId)) : [];
+        return oc_ready($pdo) ? array_map(static fn($kid) => ['child' => $kid, 'classes' => oc_for_student($pdo, $kid, $past)], oc_children($pdo, $parentId)) : [];
     }
 
     function oc_bell_text(array $r): string

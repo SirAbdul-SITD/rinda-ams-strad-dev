@@ -2,6 +2,9 @@
 <script src="../js/jquery.min.js"></script>
 <?php include __DIR__ . '/../csrf-js.php'; ?>
 <script src="../js/popper.min.js"></script>
+<?php if (!empty($page_light)): /* see head.php */ ?>
+<script src="../js/bootstrap.min.js"></script>
+<?php return; endif; ?>
 <script src="../js/moment.min.js"></script>
 <script src="../js/bootstrap.min.js"></script>
 <script src="../js/simplebar.min.js"></script>

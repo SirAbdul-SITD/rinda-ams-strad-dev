@@ -72,6 +72,15 @@ function app_file(string $portal): void
             return;
         case 'logo': // the student portal shows the school's one logo from here
             $f = app_logo($portal);
+            if ((int) ($_GET['s'] ?? 0) === 96 && $f !== '' && (@getimagesize($f)[2] ?? 0) === IMAGETYPE_JPEG) { // the small one for the top bar and the menu; a PNG may be see-through and stays as it is
+                require_once __DIR__ . '/small-picture.php';
+                if (($small = small_picture($f, 96, false)) !== null) {
+                    header('Content-Type: image/jpeg');
+                    header('Cache-Control: public, max-age=604800');
+                    echo $small;
+                    return;
+                }
+            }
             header('Content-Type: image/' . (substr($f, -4) === '.png' ? 'png' : 'jpeg'));
             header('Cache-Control: public, max-age=604800');
             if ($f !== '') {

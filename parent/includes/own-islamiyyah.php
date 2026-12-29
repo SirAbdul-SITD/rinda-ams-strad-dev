@@ -21,12 +21,15 @@ if (!function_exists('islamiyyah_enrol')) {
      */
     function islamiyyah_offered_section(PDO $pdo): ?int
     {
-        $id = $pdo->query("SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1")->fetchColumn();
-        if ($id !== false) {
-            return (int) $id;
+        static $known = null; // the menu and the page both ask
+        if ($known === null) {
+            $id = $pdo->query("SELECT id FROM sections WHERE section = 'Islamiyyah' LIMIT 1")->fetchColumn();
+            if ($id === false) {
+                $id = $pdo->query('SELECT 1 FROM classes c INNER JOIN islamiyyah_fees f ON f.class_id = c.id WHERE c.section_id = 3 LIMIT 1')->fetchColumn() ? 3 : 0;
+            }
+            $known = (int) $id;
         }
-        $has = $pdo->query('SELECT 1 FROM classes c INNER JOIN islamiyyah_fees f ON f.class_id = c.id WHERE c.section_id = 3 LIMIT 1')->fetchColumn();
-        return $has ? 3 : null;
+        return $known ?: null;
     }
 
     /**

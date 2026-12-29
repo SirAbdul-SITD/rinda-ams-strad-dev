@@ -6,6 +6,7 @@ require_once __DIR__ . '/../includes/own-child.php';
 require_once __DIR__ . '/../includes/children.php';
 require_once __DIR__ . '/../includes/own-results.php';
 $page_title = 'Results | ' . ($SCH['name'] ?? 'Rinda');
+$page_light = true; // see includes/head.php
 
 $kids = $terms = $db_sessions = [];
 $kid = null;
